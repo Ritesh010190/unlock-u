@@ -11,7 +11,14 @@ import {
 	resetNotification,
 	personalFeedbackAcceptReject,
 } from '../../action/notification';
-import { fetchProgressReport, fetchStatusReport, fetchQuarterReport, getGoalsDetails } from '../../action/myGoal';
+import {
+	fetchProgressReport,
+	fetchStatusReport,
+	fetchQuarterReport,
+	getGoalsDetails,
+	getConversationById,
+	getNoteById,
+} from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
 import { logoutAction } from '../../action/signin';
 import {
@@ -30,6 +37,7 @@ import {
 	updateCurrentCycleId,
 	currentCycleIdObject,
 	getUserSelectedCycle,
+	teamCycleDetails,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -196,6 +204,9 @@ const mapDispatchToProps = (dispatch) =>
 			updateCurrentCycleId,
 			currentCycleIdObject,
 			getUserSelectedCycle,
+			getConversationById,
+			getNoteById,
+			teamCycleDetails,
 		},
 		dispatch
 	);

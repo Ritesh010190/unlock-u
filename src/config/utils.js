@@ -891,6 +891,25 @@ export const signalRConnection = (topicName) => {
 	});
 };
 
+export const getSelectedCycle = (cycleId, orgCycleList) => {
+	let saveCycleObject = { index: 0, quarter: {} };
+	if (orgCycleList && orgCycleList.length) {
+		let selectedCycle = [];
+		let currentCycleObj = orgCycleList.filter((item) =>
+			item.quarterDetails.some((quarter, index) => {
+				if (quarter.organisationCycleId === parseInt(cycleId)) {
+					saveCycleObject = {
+						cycleYear: item.year.toString(),
+						quarter: quarter,
+					};
+				}
+			})
+		);
+		selectedCycle = currentCycleObj;
+	}
+	return saveCycleObject;
+};
+
 export const getDueDays = (startDt, endDt) => {
 	const startDateValue = moment(startDt);
 	const endDateValue = moment(endDt);

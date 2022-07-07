@@ -23,6 +23,8 @@ const INITIAL_STATE = {
 	currentCycleId: {},
 	cycleIdDetails: {},
 	userSelectedCycle: {},
+	isUserAdded: false,
+	teamCycleDetails: [],
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -92,6 +94,16 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				userSelectedCycle: action.payload,
+			};
+		case actionTypes.USER_ADDED:
+			return {
+				...state,
+				isUserAdded: action.payload,
+			}
+		case actionTypes.TEAM_CYCLE_DETAILS:
+			return {
+				...state,
+				teamCycleDetails: action.payload,
 			};
 		default:
 			return { ...state };

@@ -3,6 +3,7 @@ import { Avatar, Box, Slider, TextField, Typography } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../Common/DatePicker';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
 import { KeyResultAttributes } from './KeyResultAttributes';
@@ -37,7 +38,15 @@ interface CreateKeyResultProps {
 	formData?: keyResultFormDataProps;
 	setIsDeleted?: any;
 	addNewKR: (item: any) => void;
-	updateFormDetail: (item: any, key: any, value: any, isKeyData: Boolean, keyAttribute: any) => void;
+	updateFormDetail: (
+		item: any,
+		key: any,
+		value: any,
+		isKeyData: Boolean,
+		keyAttribute: any,
+		resetContribtor: any,
+		stateDate?: any
+	) => void;
 	deleteAddedKR: (event: any, item: any) => void;
 	t: (name: String) => string;
 	objectiveEndDate?: string;
@@ -107,6 +116,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		calloutsData,
 		finalSubmitted,
 		userSelectedCycle,
+		currentCycleEndDate,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -178,12 +188,20 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	// 	setOpenCalender(false);
 	// 	updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
 	// };
+	const [keyResultEndDate, setKeyResultEndDate] = useState<any>('');
 	const handleDateCloseModal = (event: any, type: Number) => {
 		if (type === 1) {
 			if (modalPropsOKR.type === 'updateDateForKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
 				setOpenCalender(false);
-				updateFormDetail(modalPropsOKR.data.okr, 'dueDate', formatDate(new Date(modalPropsOKR.data.date)), false, {});
+				updateFormDetail(
+					modalPropsOKR.data.okr,
+					'dueDate',
+					formatDate(new Date(modalPropsOKR.data.date)),
+					false,
+					{},
+					keyResultEndDate
+				);
 			}
 		}
 		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
@@ -191,7 +209,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	const handleKREndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
 		setOpenCalender(false);
-		updateFormDetail(keyData, 'dueDate', formatDate(new Date(details.endOfMonthDate)), false, {});
+		updateFormDetail(keyData, 'dueDate', formatDate(new Date(details.endOfMonthDate)), false, {}, false);
 	};
 
 	const handleKeyboardButtonClick = (_event: React.ButtonHTMLAttributes<HTMLBaseElement>) => {
@@ -200,8 +218,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	const handleKRNameChange = (event: any) => {
 		const { value } = event.target;
-		updateFormDetail(keyData, 'owner', loginUserAvatar?.employeeId || Enums.ZERO, false, {});
-		updateFormDetail(keyData, 'keyDescription', value, false, {});
+		updateFormDetail(keyData, 'owner', loginUserAvatar?.employeeId || Enums.ZERO, false, {}, false);
+		updateFormDetail(keyData, 'keyDescription', value, false, {}, false);
 	};
 
 	const handleDrawerOpen = (event: any) => {
@@ -331,7 +349,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setShowKr(false);
 							setIsDataSaved && setIsDataSaved(false);
 						} else {
-							updateFormDetail(keyData, '', '', true, keyAttribute);
+							updateFormDetail(keyData, '', '', true, keyAttribute, false);
 							setKRAttrDateError(defaultKRDateError);
 							setOpenDrawer(false);
 							setKeyAttribute({});
@@ -452,6 +470,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		return Boolean(keyData) && keyData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && keyData.metricId;
 	};
 
+	const [selectedDateRange, setSelectedDateRange] = useState<any>([]);
+	const [allCycleDetails, setAllCycleDetails] = useState<any>([]);
+	useEffect(() => {
+		let getCycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
+		setAllCycleDetails(getCycleDetails);
+	}, []);
+
 	return (
 		<Fragment>
 			{keyData && (
@@ -526,45 +551,105 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										</Box>
 										<Box className='okr-col3'>
 											<Box className='date-settings'>
+												{console.log(props.objectiveDetail)}
 												<Box className='calender-date' id={'create-kr-cal-date'}>
 													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
-														<DatePicker
-															value={keyData.dueDate}
-															handleDateChange={(date: any) => {
-																if (keyData?.contributors.length >= 1) {
-																	setModalPropsOKR({
-																		open: true,
-																		type: 'updateDateForKR',
-																		message: t('updateKRAttribute'),
-																		module: 'user',
-																		data: { date: date, okr: keyData },
-																	});
-																} else {
-																	setOpenCalender(false);
-																	updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
-																}
-															}}
-															name={''}
-															showLabel={false}
-															minDate={new Date(objectiveStartDate || new Date())}
-															maxDate={new Date(objectiveEndDate || new Date())}
-															error={''}
-															helperText={''}
-															format='MMM d'
-															disableToolbar={false}
-															open={openCalender}
-															handleKeyboardButtonClick={handleKeyboardButtonClick}
+														<ReactDateRangePicker
+															currentCycleEndDate={currentCycleEndDate}
 															durationCycleDetail={durationCycleDetail}
-															handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-															module='add-key'
-															type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createKr' : ''}
+															satertDateValue={objectiveDetail.startDate}
+															endDateValue={objectiveDetail.endDate}
+															minimumDate={objectiveDetail.startDate}
+															maximumDate={objectiveDetail.endDate}
+															handleDateSelection={(
+																range: any,
+																start: any,
+																end: any,
+																selectionType: String,
+																isCycleChanged: Boolean
+															) => {
+																if (!isCycleChanged) {
+																	console.log(start, end);
+																	// dateChangeHandler(range, start, end, selectionType);
+																	if (keyData?.contributors.length >= 1) {
+																		setModalPropsOKR({
+																			open: true,
+																			type: 'updateDateForKR',
+																			message: t('updateKRAttribute'),
+																			module: 'user',
+																			data: { date: end, okr: keyData },
+																		});
+																	} else {
+																		// setKeyResultEndDate(start);
+																		// setOpenCalender(false);
+																		updateFormDetail(
+																			keyData,
+																			'dueDate',
+																			formatDate(new Date(end)),
+																			false,
+																			{},
+																			false,
+																			start
+																		);
+																	}
+																	setSelectedDateRange(range);
+																}
+																// else {
+																// 	updateDueDays(start, end, selectionType);
+																// 	setSelectedDateRange(range);
+																// }
+															}}
+															bottomChildComponent={<Typography variant='body2'>{`Due in ${10} days`}</Typography>}
+															allCycleDetails={allCycleDetails}
+															// selectedCycleDetails={selectedCycleDetails}
+															// setSelectedCycleDetails={setSelectedCycleDetails}
+															// dueDaysDiff={dueDaysDiff}
+															// setDueDaysDiff={setDueDaysDiff}
+															isCurrectCycle={props.userSelectedCycle.organisationCycleId}
+															isCycleVisible={false}
+															isEndOfMonthVisible={false}
+															numberOfCalendars={Enums.TWO}
+															selectedDateRange={selectedDateRange}
+															setSelectedDateRange={setSelectedDateRange}
+															isDateRangeTextFieldVisible={true}
 														/>
 													) : (
+														// <DatePicker
+														// 	value={keyData.dueDate}
+														// 	handleDateChange={(date: any) => {
+														// 		if (keyData?.contributors.length >= 1) {
+														// 			setModalPropsOKR({
+														// 				open: true,
+														// 				type: 'updateDateForKR',
+														// 				message: t('updateKRAttribute'),
+														// 				module: 'user',
+														// 				data: { date: date, okr: keyData },
+														// 			});
+														// 		} else {
+														// 			setOpenCalender(false);
+														// 			updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
+														// 		}
+														// 	}}
+														// 	name={''}
+														// 	showLabel={false}
+														// 	minDate={new Date(objectiveStartDate || new Date())}
+														// 	maxDate={new Date(objectiveEndDate || new Date())}
+														// 	error={''}
+														// 	helperText={''}
+														// 	format='MMM d'
+														// 	disableToolbar={false}
+														// 	open={openCalender}
+														// 	handleKeyboardButtonClick={handleKeyboardButtonClick}
+														// 	durationCycleDetail={durationCycleDetail}
+														// 	handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+														// 	module='add-key'
+														// 	type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createKr' : ''}
+														// />
 														getMonthDate(keyData.dueDate)
 													)}
 												</Box>
-												<Typography variant='h6'>{`${t('cycle')} ${userSelectedCycle?.symbol}, ${
-													userSelectedCycle?.year
+												<Typography variant='h6'>{`${t('cycle')} ${objectiveDetail?.symbol}, ${
+													objectiveDetail?.year
 												}`}</Typography>
 											</Box>
 										</Box>
