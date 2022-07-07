@@ -19,12 +19,14 @@ import DatePicker from '../../Common/DatePicker';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
-import { formatDate, getUserDetails } from '../../../config/utils';
+import { formatDate, getUserDetails, getDueDays, getMinDate } from '../../../config/utils';
 import '../style.scss';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -208,12 +210,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			const updatedData =
 				assignmentTypes && assignmentTypes.length
 					? assignmentTypes.map((item: any) => {
-							item.activeButton = '';
-							if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
-								item.activeButton = Enums.ACTIVE;
-							}
-							return item;
-					  })
+						item.activeButton = '';
+						if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
+							item.activeButton = Enums.ACTIVE;
+						}
+						return item;
+					})
 					: [];
 			setKRAssignmentTypes([...updatedData]);
 		}
@@ -243,8 +245,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				? date
 				: krContributorDetail[keyName]
 			: !datesDifferenceInDays
-			? date
-			: krContributorDetail[keyName];
+				? date
+				: krContributorDetail[keyName];
 	};
 	const checkNumber = (value: any) => {
 		const regexp = /^[0-9\b]+$/;
@@ -391,8 +393,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const selectedMetricId = keyAttribute?.metricId
 		? keyAttribute.metricId
 		: keyData?.metricId === 0
-		? 5
-		: keyData?.metricId;
+			? 5
+			: keyData?.metricId;
 	const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
 	let selectedCurrencyDetail: any = {};
 	const selectedMetric =
@@ -505,6 +507,30 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			setCallOut && setCallOut(initialCallout);
 		}
 	}, [contributorDetail && contributorDetail.length]);
+
+	useEffect(() => {
+		const startDateValue = krContributorDetail.startDate;
+		const endDateValue = krContributorDetail.dueDate;
+		updateDueDays(startDateValue, endDateValue);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [krContributorDetail.startDate,krContributorDetail.dueDate]);
+	
+	const updateDueDays = (startDt: any, endDt: any) => {
+		const diffInDays = getDueDays(startDt, endDt);
+		setDueDaysDiff(diffInDays);
+	};
+	const dateChangeHandler = (range: any, start: any, end: any, selectionType: any) => {
+		setKRContributorDetail({ ...krContributorDetail, startDate: formatDate(new Date(start)), dueDate: formatDate(new Date(end)) });
+		setKRAttrDateError(defaultKRDateError);
+		setKRContributorDetailDashboard({
+			...krContributorDetailDashboard,
+			startDate: formatDate(new Date(start)),
+			dueDate: formatDate(new Date(end)),
+		});
+	};
+	const [selectedDateRange, setSelectedDateRange] = useState<any>();
+	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
+
 	const getBecomeAContributor = () => {
 		return (
 			<Box>
@@ -596,86 +622,50 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
-						<DatePicker
-							id={'kr-contributor-start-date'}
-							value={krContributorDetail.startDate}
-							handleDateChange={(date: any) => {
-								setOpenCalender(false);
-								setKRContributorDetail({ ...krContributorDetail, startDate: formatDate(new Date(date)) });
-								setKRAttrDateError(defaultKRDateError);
-								setKRContributorDetailDashboard({
-									...krContributorDetailDashboard,
-									startDate: formatDate(new Date(date)),
-								});
-							}}
-							name={''}
-							showLabel={false}
-							minDate={new Date(keyAttribute?.startDate || keyData?.startDate || new Date())}
-							maxDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
-							error={(defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.error) || ''}
-							helperText={
-								(defaultKRDashboardDateError.type === 'Date' && defaultKRDashboardDateError?.helperText && (
-									<>
-										<ErrorIcon />
-										{defaultKRDashboardDateError?.helperText}
-									</>
-								)) ||
-								''
-							}
-							format='MMM d, yyyy'
-							open={openCalender}
-							disableToolbar={false}
+
+						<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
+						<ReactDateRangePicker
+							currentCycleEndDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
 							durationCycleDetail={durationCycleDetail}
-							handleEndOfMonthDateSelection={(details: any) => {
-								setOpenCalender(false);
-								setKRContributorDetail({
-									...krContributorDetail,
-									startDate: formatDate(new Date(details.endOfMonthDate)),
-								});
-								setKRContributorDetailDashboard({
-									...krContributorDetailDashboard,
-									startDate: formatDate(new Date(details.endOfMonthDate)),
-								});
-								setKRAttrDateError(defaultKRDateError);
+							satertDateValue={krContributorDetail.startDate}
+							endDateValue={krContributorDetail.dueDate}
+							minimumDate={new Date(keyAttribute?.startDate || keyData?.startDate || new Date())}
+							maximumDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
+							isDateRangeTextFieldVisible={true}
+							handleDateSelection={(
+								range: any,
+								start: any,
+								end: any,
+								selectionType: String,
+								isCycleChanged: Boolean
+							) => {
+								if (selectionType === 'range') {
+									const startDt = moment(start);
+									const endDt = moment(end);
+									setDueDaysDiff(endDt.diff(startDt, 'days'));
+								}
+								setSelectedDateRange(range);
+								dateChangeHandler(range, start, end, selectionType);
 							}}
-							module='key-attribute'
+							bottomChildComponent={<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>}
+							allCycleDetails={[]}
+							dueDaysDiff={dueDaysDiff}
+							setDueDaysDiff={setDueDaysDiff}
+							isCurrectCycle={props.userSelectedCycle.organisationCycleId}
+							isCycleVisible={false}
+							isEndOfMonthVisible={false}
+							numberOfCalendars={Enums.TWO}
+							selectedDateRange={selectedDateRange}
+							setSelectedDateRange={setSelectedDateRange}
 						/>
-						<DatePicker
-							id={'kr-contributor-due-date'}
-							value={krContributorDetail.dueDate}
-							handleDateChange={(date: any) => {
-								setKRContributorDetail({ ...krContributorDetail, dueDate: formatDate(new Date(date)) });
-								setOpenCalender(false);
-								setKRAttrDateError(defaultKRDateError);
-								setKRContributorDetailDashboard({
-									...krContributorDetailDashboard,
-									dueDate: formatDate(new Date(date)),
-								});
-							}}
-							name={''}
-							showLabel={true}
-							minDate={new Date(keyAttribute?.startDate || keyData?.startDate || new Date())}
-							maxDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
-							error={''}
-							helperText={''}
-							format='MMM d, yyyy'
-							open={openCalender}
-							disableToolbar={false}
-							durationCycleDetail={durationCycleDetail}
-							handleEndOfMonthDateSelection={(details: any) => {
-								setKRContributorDetail({
-									...krContributorDetail,
-									dueDate: formatDate(new Date(details.endOfMonthDate)),
-								});
-								setOpenCalender(false);
-								setKRAttrDateError(defaultKRDateError);
-								setKRContributorDetailDashboard({
-									...krContributorDetailDashboard,
-									dueDate: formatDate(new Date(details.endOfMonthDate)),
-								});
-							}}
-							module='key-attribute'
-						/>
+						<Box className='cycle-and-remaining-days'>
+							<Typography variant='h6'>
+								{`${t('cycle')} ${
+									props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
+								}`}
+							</Typography>
+							<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
+						</Box>
 					</Box>
 					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>{t('manageProgress')}</FormLabel>

@@ -177,10 +177,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		getCallAutoSave({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData], isTyped: true });
 	};
 
-	useEffect(() => {
-		console.log(objectiveDetail);
-	}, [objectiveDetail]);
-
 	/**
 	 *
 	 * @param details
