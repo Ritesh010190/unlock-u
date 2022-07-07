@@ -240,6 +240,15 @@ export default function ReactDateRangePicker(props) {
 				<Box className='timeline-field'>
 					<Box className='calendar-btn'>
 						<OKRButton
+							title={
+								selectionType === 'range'
+									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+										: ''
+									: selectedDateRange
+									? `${getMonthDateYear(selectedDateRange)}`
+									: ''
+							}
 							text={
 								selectionType === 'range'
 									? selectedDateRange
