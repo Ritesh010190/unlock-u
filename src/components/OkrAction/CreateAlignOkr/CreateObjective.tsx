@@ -151,7 +151,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 * @param date
 	 * @param _name
 	 */
-	const handleDateChange = (date: any, _name: any) => {
+	const handleDateChange = (date: any, _name: any, startDate?: any, cycle?: any) => {
 		setOpenCalender(false);
 		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
 			const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
@@ -167,11 +167,19 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setObjectiveDetail({
 			...objectiveDetail,
 			endDate: formatDate(date),
+			startDate: formatDate(startDate),
 			myGoalsDetails: [...updatedData],
 			isTyped: true,
+			objectiveCycleId: cycle?.organisationCycleId ? cycle.organisationCycleId : objectiveDetail.objectiveCycleId,
+			year: cycle?.year,
+			symbol: cycle?.symbol,
 		});
 		getCallAutoSave({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData], isTyped: true });
 	};
+
+	useEffect(() => {
+		console.log(objectiveDetail);
+	}, [objectiveDetail]);
 
 	/**
 	 *
@@ -276,7 +284,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 		value: any,
 		isKeyData: Boolean,
 		keyAttribute: any,
-		resetContribtor = false
+		resetContribtor = false,
+		startDate?: any
 	) => {
 		const { myGoalsDetails } = objectiveDetail;
 		let updatedDetail = [];
@@ -312,6 +321,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 						element.isNewKey = false;
 					}
 					element[key] = value;
+					if (startDate) {
+						element.startDate = startDate;
+					}
 				} else {
 					element.isTyped = false;
 				}

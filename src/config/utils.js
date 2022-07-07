@@ -7,6 +7,7 @@ import CryptoJS from 'crypto-js'; //imports
 import { Enums } from './enums';
 import ReactGA from 'react-ga';
 import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUpdated } from '../action/signalR';
+import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
 
 const signalR = require('@microsoft/signalr');
@@ -498,7 +499,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -884,9 +885,29 @@ export const signalRConnection = (topicName) => {
 				})
 				.catch((err) => {
 					console.log(err, 'Connection restart error');
+					store.dispatch(signalRConnectionStatus(false));
 				});
 		}, 5000);
 	});
+};
+
+export const getSelectedCycle = (cycleId, orgCycleList) => {
+	let saveCycleObject = { index: 0, quarter: {} };
+	if (orgCycleList && orgCycleList.length) {
+		let selectedCycle = [];
+		let currentCycleObj = orgCycleList.filter((item) =>
+			item.quarterDetails.some((quarter, index) => {
+				if (quarter.organisationCycleId === parseInt(cycleId)) {
+					saveCycleObject = {
+						cycleYear: item.year.toString(),
+						quarter: quarter,
+					};
+				}
+			})
+		);
+		selectedCycle = currentCycleObj;
+	}
+	return saveCycleObject;
 };
 
 export const getDueDays = (startDt, endDt) => {
