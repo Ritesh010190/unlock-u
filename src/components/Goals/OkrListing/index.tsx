@@ -1962,15 +1962,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		props.updateCurrentCycleId(props.cycleIdDetails);
 	};
 
-	const redirectToCycle = (cycleId: number) => {
-		if (props.teamCycleDetails?.length) {
-			let cycleObj = getSelectedCycle(cycleId, props.teamCycleDetails);
-			if (cycleObj?.quarter) {
-				props.updateCurrentCycleId(cycleObj?.quarter);
-			}
-		}
-	};
-
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
@@ -2027,7 +2018,6 @@ export const OkrListing: React.FC<any> = (props) => {
 							{t('watchingOKRS', { name: `${props.userSelectedCycle?.label}` })}
 						</Typography>
 					</Box>
-					<Button onClick={() => redirectToCycle(1315)}>Go to 2032 Q1</Button>
 				</>
 			)}
 			{props.dashboardProgressData && props.dashboardProgressData.hasOwnProperty('avgScore') && (

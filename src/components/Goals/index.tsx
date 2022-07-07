@@ -11,6 +11,7 @@ import {
 	getOkrProgressDetails,
 	createUUID,
 	formatDate,
+	getSelectedCycle,
 } from '../../config/utils';
 import { useSnackbar } from 'notistack';
 import clone from 'clone';
@@ -652,39 +653,58 @@ export const Goals: React.FC<any> = (props) => {
 			const dataToSave = isAdd ? [{ ...data }] : { ...data };
 			const response = await addUpdateObjective(dataToSave, isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
-				setShowArchiveList(false);
-				setFormSubmit(false);
-				if (type === Enums.ONE) {
-					showAddGoalForm(true);
-					fetchOkr(true);
-					fetchDashboardProgress();
-				} else if (type === Enums.TWO || type === Enums.THREE) {
-					showAddGoalForm(false);
-					fetchOkr(true);
-					fetchDashboardProgress();
-				} else if (type === Enums.FOUR) {
-					const responseModal = isAdd
-						? response?.data?.entityList && response?.data?.entityList.length
-							? response?.data?.entityList[0]
-							: {}
-						: response?.data?.entity || {};
-					return responseModal || {};
-				}
+				if (objectiveDetail.objectiveCycleId !== parseInt(currentCycleId)) {
+					redirectToCycle(objectiveDetail.objectiveCycleId);
+					setShowArchiveList(false);
+					setFormSubmit(false);
+					setTimeout(() => {
+						enqueueSnackbar(
+							type === Enums.THREE
+								? t('successMessageForOkrDraft')
+								: Boolean(response) && response.data && response.data.messageList
+								? response.data.messageList.Result
+								: t('successMessageForOkrCreation'),
+							{
+								variant: type === Enums.THREE ? 'info' : 'success',
+								autoHideDuration: 3000,
+							}
+						);
+					}, 1200);
+				} else {
+					setShowArchiveList(false);
+					setFormSubmit(false);
+					if (type === Enums.ONE) {
+						showAddGoalForm(true);
+						fetchOkr(true);
+						fetchDashboardProgress();
+					} else if (type === Enums.TWO || type === Enums.THREE) {
+						showAddGoalForm(false);
+						fetchOkr(true);
+						fetchDashboardProgress();
+					} else if (type === Enums.FOUR) {
+						const responseModal = isAdd
+							? response?.data?.entityList && response?.data?.entityList.length
+								? response?.data?.entityList[0]
+								: {}
+							: response?.data?.entity || {};
+						return responseModal || {};
+					}
 
-				setTimeout(() => {
-					enqueueSnackbar(
-						type === Enums.THREE
-							? t('successMessageForOkrDraft')
-							: Boolean(response) && response.data && response.data.messageList
-							? response.data.messageList.Result
-							: t('successMessageForOkrCreation'),
-						{
-							variant: type === Enums.THREE ? 'info' : 'success',
-							autoHideDuration: 3000,
-						}
-					);
-				}, 1200);
-				return 'success';
+					setTimeout(() => {
+						enqueueSnackbar(
+							type === Enums.THREE
+								? t('successMessageForOkrDraft')
+								: Boolean(response) && response.data && response.data.messageList
+								? response.data.messageList.Result
+								: t('successMessageForOkrCreation'),
+							{
+								variant: type === Enums.THREE ? 'info' : 'success',
+								autoHideDuration: 3000,
+							}
+						);
+					}, 1200);
+					return 'success';
+				}
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 				setFormSubmit(false);
 				const errorMessages = Object.values(response?.data?.messageList);
@@ -810,6 +830,15 @@ export const Goals: React.FC<any> = (props) => {
 			}, 3000);
 		}
 	}, [props.userSelectedCycle]);
+
+	const redirectToCycle = (cycleId: number) => {
+		if (props.teamCycleDetails?.length) {
+			let cycleObj = getSelectedCycle(cycleId, props.teamCycleDetails);
+			if (cycleObj?.quarter) {
+				props.updateCurrentCycleId(cycleObj?.quarter);
+			}
+		}
+	};
 
 	return (
 		<Fragment>

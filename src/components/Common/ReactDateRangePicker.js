@@ -235,8 +235,8 @@ export default function ReactDateRangePicker(props) {
 								? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
 								: ''
 							: selectedDateRange
-							? `${getMonthDateYear(selectedDateRange)}`
-							: ''
+								? `${getMonthDateYear(selectedDateRange)}`
+								: ''
 					}
 					onClick={handleCalenderToggle}
 				/>
@@ -246,13 +246,14 @@ export default function ReactDateRangePicker(props) {
 					<Box className='calendar-btn'>
 						<OKRButton
 							title={
-								selectionType === 'range'
-									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
-										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
-										: ''
-									: selectedDateRange
-									? `${getMonthDateYear(selectedDateRange)}`
-									: ''
+								props.isCreationFlow ? 'Set Timeline' :
+									selectionType === 'range'
+										? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+											? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+											: ''
+										: selectedDateRange
+											? `${getMonthDateYear(selectedDateRange)}`
+											: ''
 							}
 							text={
 								selectionType === 'range'
@@ -279,7 +280,7 @@ export default function ReactDateRangePicker(props) {
 				setAnchorEl={setCalenderAnchorEl}
 				popperClassName={'calender-control-popover'}
 				popperInnerClass={'calender-control-inner'}
-				handlePopperClose={() => {}}
+				handlePopperClose={() => { }}
 				useCustomStyle={isCustomStyle}
 				popperAnchorOrigin={popperAnchorOrigin}
 				popperTransformOrigin={popperTransformOrigin}
