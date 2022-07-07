@@ -4,11 +4,13 @@ import DateRangePicker from 'react-daterange-picker';
 import { CycleDropdown } from './CycleDropdown';
 import 'react-daterange-picker/dist/css/react-calendar.css';
 import moment from 'moment';
-import { formatDate, getEndDateForEveryMonthForQuarter, getMonthDateYear } from '../../config/utils';
+import { formatDate, getEndDateForEveryMonthForQuarter, getMonthDate, getMonthDateYear } from '../../config/utils';
 import { OKRPopover } from './OKRPopover';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { Enums } from '../../config/enums';
 import AlertDialog from './Dialog';
+import { OKRButton } from './OKRButton';
+import { CalenderIcon } from '../../config/svg/CommonSvg';
 
 // Not in use for now == below commented code is used for End Of month buttons
 /*const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
@@ -230,7 +232,19 @@ export default function ReactDateRangePicker(props) {
 					onClick={handleCalenderToggle}
 				/>
 			)}
-			{isOnlyDueDateVisible && <Typography>Jul 14</Typography>}
+			{isOnlyDueDateVisible && (
+				<Box className='timeline-field'>
+					<Box className='calendar-btn'>
+						<OKRButton text={getMonthDate(selectedDateRange.end)} icon={<CalenderIcon />} />
+					</Box>
+					<Box className='cycle-and-remaining-days'>
+						<Typography variant='h6'>Cycle, Q3</Typography>
+						<Box className='days-remaining-chip'>
+							<Typography variant='body2'>{`90 days remaining`}</Typography>
+						</Box>
+					</Box>
+				</Box>
+			)}
 			<OKRPopover
 				open={openCalender}
 				setOpen={setOpenCalender}
