@@ -54,9 +54,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		if (type === 1) {
 			if (modalPropsOKR.type === 'updateDateForOKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
-				handleDateChange(modalPropsOKR.data.date, '', modalPropsOKR.data.startDate);
+				handleDateChange(modalPropsOKR.data.date, '', modalPropsOKR.data.startDate, selectedCycleDetails);
 			} else if (modalPropsOKR.type === 'createFutureOkr') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
+				handleDateChange(modalPropsOKR.data.date, '', modalPropsOKR.data.startDate, selectedCycleDetails);
 			}
 		}
 		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
@@ -298,6 +299,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												endDateValue={objectiveDetail.endDate}
 												minimumDate={objectiveDetail.startDate}
 												maximumDate={new Date(currentCycleEndDate)}
+												isDateRangeTextFieldVisible={true}
 												handleDateSelection={(
 													range: any,
 													start: any,
@@ -376,8 +378,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createGoal' : ''}
 											/> */}
 										</Box>
-										<Typography variant='h6'>{`${t('cycle')} ${props.userSelectedCycle?.symbol}, ${
-											props.userSelectedCycle?.year
+										<Typography variant='h6'>{`${t('cycle')} ${
+											selectedCycleDetails?.symbol ? selectedCycleDetails.symbol : props.userSelectedCycle?.symbol
+										}, ${
+											selectedCycleDetails?.year ? selectedCycleDetails.year : props.userSelectedCycle?.year
 										}`}</Typography>
 									</Box>
 								</Box>
