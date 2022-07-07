@@ -7,6 +7,7 @@ import CryptoJS from 'crypto-js'; //imports
 import { Enums } from './enums';
 import ReactGA from 'react-ga';
 import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUpdated } from '../action/signalR';
+import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
 
 const signalR = require('@microsoft/signalr');
@@ -494,7 +495,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -880,6 +881,7 @@ export const signalRConnection = (topicName) => {
 				})
 				.catch((err) => {
 					console.log(err, 'Connection restart error');
+					store.dispatch(signalRConnectionStatus(false));
 				});
 		}, 5000);
 	});
