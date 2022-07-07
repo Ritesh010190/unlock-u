@@ -599,7 +599,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																// 	setSelectedDateRange(range);
 																// }
 															}}
-															bottomChildComponent={<Typography variant='body2'>{`Due in ${10} days`}</Typography>}
+															bottomChildComponent={`Due in ${10} days`}
 															allCycleDetails={allCycleDetails}
 															// selectedCycleDetails={selectedCycleDetails}
 															// setSelectedCycleDetails={setSelectedCycleDetails}
@@ -611,7 +611,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															numberOfCalendars={Enums.TWO}
 															selectedDateRange={selectedDateRange}
 															setSelectedDateRange={setSelectedDateRange}
-															isDateRangeTextFieldVisible={true}
+															isDateRangeTextFieldVisible={false}
+															isOnlyDueDateVisible={true}
 														/>
 													) : (
 														// <DatePicker

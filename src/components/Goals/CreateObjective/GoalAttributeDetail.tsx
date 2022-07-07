@@ -98,7 +98,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [isCurrectCycle, setIsCurrectCycle] = useState<any>(null);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
-	const selectionType = 'range';
+	const [selectionType, setSelectionType] = useState<any>('range');
 
 	useEffect(() => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
@@ -1840,6 +1840,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								setSelectedDateRange={setSelectedDateRange}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
+								isCycleDisable={true}
 							/>
 							<Box className='cycle-and-remaining-days'>
 								<Typography variant='h6'>

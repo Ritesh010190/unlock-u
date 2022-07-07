@@ -225,8 +225,12 @@ export default function ReactDateRangePicker(props) {
 					className='form-control'
 					readOnly={true}
 					value={
-						selectedDateRange && selectedDateRange.start && selectedDateRange.end
-							? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+						selectionType === 'range'
+							? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+								? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+								: ''
+							: selectedDateRange
+							? `${getMonthDateYear(selectedDateRange)}`
 							: ''
 					}
 					onClick={handleCalenderToggle}
@@ -235,9 +239,23 @@ export default function ReactDateRangePicker(props) {
 			{isOnlyDueDateVisible && (
 				<Box className='timeline-field'>
 					<Box className='calendar-btn'>
-						<OKRButton text={`${getMonthDate(selectedDateRange.end)} (Q3)`} icon={<CalendarIcon />} />
+						<OKRButton
+							text={
+								selectionType === 'range'
+									? selectedDateRange
+										? `${getMonthDate(selectedDateRange.end)} (${selectedCycleDetails?.symbol})`
+										: ''
+									: selectedDateRange
+									? `${getMonthDateYear(selectedDateRange)} (${selectedCycleDetails?.symbol})`
+									: ''
+							}
+							icon={<CalendarIcon />}
+							handleClick={(e) => {
+								handleCalenderToggle(e);
+							}}
+						/>
 					</Box>
-					<Typography variant='h6'>{`90 days remaining`}</Typography>
+					<Typography variant='h6'>{bottomChildComponent}</Typography>
 				</Box>
 			)}
 			<OKRPopover
@@ -294,12 +312,14 @@ export default function ReactDateRangePicker(props) {
 					</Box>
 				</Box>
 			</OKRPopover>
-			<AlertDialog
-				module={modalProps?.type === 'dateRangeCycleChange'}
-				message={modalProps?.message}
-				handleCloseModal={handleCloseModal}
-				modalOpen={modalProps?.open}
-			/>
+			{modalProps?.open && (
+				<AlertDialog
+					module={modalProps?.type === 'dateRangeCycleChange'}
+					message={modalProps?.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps?.open}
+				/>
+			)}
 		</>
 	);
 }

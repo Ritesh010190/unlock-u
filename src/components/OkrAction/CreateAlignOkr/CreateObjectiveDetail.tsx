@@ -299,7 +299,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												endDateValue={objectiveDetail.endDate}
 												minimumDate={objectiveDetail.startDate}
 												maximumDate={new Date(currentCycleEndDate)}
-												isDateRangeTextFieldVisible={true}
+												isDateRangeTextFieldVisible={false}
+												isOnlyDueDateVisible={true}
 												handleDateSelection={(
 													range: any,
 													start: any,
@@ -333,7 +334,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 														// });
 													}
 												}}
-												bottomChildComponent={<Typography variant='body2'>{`Due in ${10} days`}</Typography>}
+												bottomChildComponent={`Due in ${10} days`}
 												allCycleDetails={allCycleDetails}
 												selectedCycleDetails={selectedCycleDetails}
 												setSelectedCycleDetails={setSelectedCycleDetails}

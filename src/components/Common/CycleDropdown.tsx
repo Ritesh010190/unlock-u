@@ -78,8 +78,9 @@ export const CycleDropdown: React.FC<any> = (props) => {
 						: ''
 				} ${open ? 'open' : ''}`}
 				id='cycle-dropdown-btn'
-				icon={<DownFilledArrow />}
+				icon={!isCycleDisable ? <DownFilledArrow /> : <></>}
 				handleClick={handleClick}
+				disabled={isCycleDisable}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
