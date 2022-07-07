@@ -1105,7 +1105,6 @@ export const OkrListing: React.FC<any> = (props) => {
 																	setArchiveMyGoalList={setArchiveMyGoalList}
 																	myGoalList={myGoalList}
 																	setMyGoalList={setMyGoalList}
-																	showApiMsgs={showApiMsgs}
 																/>
 															</Fragment>
 														)}

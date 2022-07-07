@@ -307,7 +307,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 													selectionType: String,
 													isCycleChanged: Boolean
 												) => {
-													debugger;
 													if (!isCycleChanged) {
 														// dateChangeHandler(range, start, end, selectionType);
 														setSelectedDateRange(range);

@@ -359,9 +359,9 @@ export default function TenureNavigation(props) {
 							navId && navId === `${idx + 1}${item.year}`
 								? true
 								: cycleId && q.organisationCycleId === parseInt(cycleId)
-									? q.isCurrentQuarter
-									: false;
-						json.label = `${q.symbol}, ${item.year}`;
+								? q.isCurrentQuarter
+								: false;
+						json.label = `${q.symbol} ${item.year}`;
 						json.id = `${idx + 1}${item.year}`;
 						json.organisationCycleId = q.organisationCycleId;
 						json.endDate = q.endDate;

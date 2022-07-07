@@ -44,7 +44,7 @@ import {
 	viewPersonalFeedback,
 	personalFeedbackDetail,
 } from '../../action/personalFeedback';
-import { getObjectiveList, resetOkr, checkAlignStatus, getConversationById, getNoteById } from '../../action/myGoal';
+import { getObjectiveList, resetOkr, checkAlignStatus } from '../../action/myGoal';
 import { getOrganization } from '../../action/organization';
 import { getEmployeePermission } from '../../action/roles';
 import {
@@ -197,8 +197,6 @@ const mapDispatchToProps = (dispatch) =>
 			updateCurrentCycleId,
 			currentCycleIdObject,
 			getUserSelectedCycle,
-			getConversationById,
-			getNoteById,
 			teamCycleDetails,
 		},
 		dispatch

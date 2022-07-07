@@ -283,20 +283,6 @@
 					padding-top: 0.1875em;
 				}
 			}
-			.date-settings {
-				.MuiInputLabel-root {
-					display: none;
-				}
-				input {
-					padding: 0;
-					width: 4em;
-				}
-				.calender-date {
-					button {
-						padding: 0;
-					}
-				}
-			}
 			.delta-settings {
 				position: absolute;
 				@include flex;
@@ -704,52 +690,6 @@
 		.my-obj-listing-inner,
 		ul {
 			background-color: $color-okr-highlighter !important;
-		}
-	}
-}
-
-.date-settings {
-	.MuiInput-underline:before,
-	.MuiInput-underline:after {
-		display: none;
-	}
-	button {
-		svg {
-			width: 1em;
-			height: 1em;
-			path {
-				fill: $color-primary1;
-			}
-		}
-		.MuiTouchRipple-root {
-			display: none;
-		}
-	}
-	.MuiInputBase-root {
-		padding: 0;
-		border: 0;
-		margin: 0;
-	}
-	.cycle-date-field{
-		position: relative;
-		.days-remaining-chip{
-			padding: 5px 10px;
-			position: absolute;
-			top:-4px;
-			left:-9px;
-			visibility: hidden;
-			@include transition-default;
-			background: #F8F9F9;
-			@include border-radius(10px);
-			.MuiTypography-body2{
-				color: $color-primary1;
-				text-transform: uppercase;
-			}
-		}
-		&:hover{
-			.days-remaining-chip{
-				visibility: visible;
-			}
 		}
 	}
 }

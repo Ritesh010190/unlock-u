@@ -615,7 +615,6 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number, isAdd: Boolean) => {
-		debugger;
 		let maxGoalObjectiveId = 0;
 		if (listOkrResult.myGoalOkrResponses) {
 			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
