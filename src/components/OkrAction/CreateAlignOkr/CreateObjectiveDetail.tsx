@@ -7,7 +7,7 @@ import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
-import { getUserDetails } from '../../../config/utils';
+import { getDueDays, getUserDetails } from '../../../config/utils';
 import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -334,7 +334,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 														// });
 													}
 												}}
-												bottomChildComponent={`Due in ${10} days`}
+												bottomChildComponent={`Due in ${getDueDays(
+													objectiveDetail.startDate,
+													objectiveDetail.endDate
+												)} days`}
 												allCycleDetails={allCycleDetails}
 												selectedCycleDetails={selectedCycleDetails}
 												setSelectedCycleDetails={setSelectedCycleDetails}
@@ -347,6 +350,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												// selectionType={'range'}
 												selectedDateRange={selectedDateRange}
 												setSelectedDateRange={setSelectedDateRange}
+												isCreationFlow={true}
 											/>
 											{/* <DatePicker
 												className='calender-popup'
@@ -378,11 +382,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createGoal' : ''}
 											/> */}
 										</Box>
-										<Typography variant='h6'>{`${t('cycle')} ${
+										{/* <Typography variant='h6'>{`${t('cycle')} ${
 											selectedCycleDetails?.symbol ? selectedCycleDetails.symbol : props.userSelectedCycle?.symbol
 										}, ${
 											selectedCycleDetails?.year ? selectedCycleDetails.year : props.userSelectedCycle?.year
-										}`}</Typography>
+										}`}</Typography> */}
 									</Box>
 								</Box>
 								<Box className='okr-col4'>

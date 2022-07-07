@@ -11,6 +11,7 @@ import {
 	formatDate,
 	getCurrentUserDetails,
 	getDifferenceBetweenDates,
+	getDueDays,
 	getMonthDate,
 	getUserDetails,
 } from '../../../config/utils';
@@ -471,6 +472,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const [selectedDateRange, setSelectedDateRange] = useState<any>([]);
+	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(props.userSelectedCycle);
 	const [allCycleDetails, setAllCycleDetails] = useState<any>([]);
 	useEffect(() => {
 		let getCycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
@@ -551,7 +553,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										</Box>
 										<Box className='okr-col3'>
 											<Box className='date-settings'>
-												{console.log(props.objectiveDetail)}
 												<Box className='calender-date' id={'create-kr-cal-date'}>
 													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
 														<ReactDateRangePicker
@@ -599,10 +600,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																// 	setSelectedDateRange(range);
 																// }
 															}}
-															bottomChildComponent={`Due in ${10} days`}
+															bottomChildComponent={`Due in ${getDueDays(
+																objectiveDetail.startDate,
+																objectiveDetail.endDate
+															)} days`}
 															allCycleDetails={allCycleDetails}
-															// selectedCycleDetails={selectedCycleDetails}
-															// setSelectedCycleDetails={setSelectedCycleDetails}
+															selectedCycleDetails={selectedCycleDetails}
+															setSelectedCycleDetails={setSelectedCycleDetails}
 															// dueDaysDiff={dueDaysDiff}
 															// setDueDaysDiff={setDueDaysDiff}
 															isCurrectCycle={props.userSelectedCycle.organisationCycleId}
@@ -615,6 +619,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															isOnlyDueDateVisible={true}
 														/>
 													) : (
+														<></>
 														// <DatePicker
 														// 	value={keyData.dueDate}
 														// 	handleDateChange={(date: any) => {
@@ -646,12 +651,12 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														// 	module='add-key'
 														// 	type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createKr' : ''}
 														// />
-														getMonthDate(keyData.dueDate)
+														// getMonthDate(keyData.dueDate)
 													)}
 												</Box>
-												<Typography variant='h6'>{`${t('cycle')} ${objectiveDetail?.symbol}, ${
+												{/* <Typography variant='h6'>{`${t('cycle')} ${objectiveDetail?.symbol}, ${
 													objectiveDetail?.year
-												}`}</Typography>
+												}`}</Typography> */}
 											</Box>
 										</Box>
 										<Box className='okr-col4'>
