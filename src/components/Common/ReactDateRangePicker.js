@@ -142,6 +142,11 @@ export default function ReactDateRangePicker(props) {
 			startDT = formatDate(range?._d);
 		}
 		handleDateSelection(range, startDT, endDT, selectionType);
+		setSelectedDateRange(
+			selectionType === 'range'
+				? moment().range(new Date(startDT), new Date(endDT))
+				: moment(new Date(startDT))
+		);
 		setOpenCalender(false);
 	};
 	// below commented method is used for End Of month buttons click
@@ -256,8 +261,8 @@ export default function ReactDateRangePicker(props) {
 										? `${getMonthDate(selectedDateRange.end)} (${selectedCycleDetails?.symbol})`
 										: ''
 									: selectedDateRange
-										? `${getMonthDateYear(selectedDateRange)} (${selectedCycleDetails?.symbol})`
-										: ''
+									? `${getMonthDate(selectedDateRange)} (${selectedCycleDetails?.symbol})`
+									: ''
 							}
 							icon={<CalendarIcon />}
 							handleClick={(e) => {
