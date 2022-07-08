@@ -51,23 +51,6 @@
 			position: absolute;
 			left: 0;
 			top: -24px;
-			a {
-				color: $color-primary1;
-				font-style: normal;
-				margin-right: 0.625em;
-				svg {
-					display: inline-block;
-					vertical-align: middle;
-					margin-top: -2px;
-				}
-			}
-			p {
-				font-size: $font-size-h6;
-				line-height: $line-height5;
-				color: rgba($color-primary2, 0.5);
-				font-style: italic;
-				font-weight: $font-weight-bold;
-			}
 		}
 		.user-quick-search-type2 {
 			margin-top: 1.25em;
@@ -222,7 +205,7 @@
 	}
 	.ques-ans-list {
 		padding: 1.25em 0 1em 2.625em;
-		li {
+		> li {
 			position: relative;
 			padding: 1.75em 2em 2.25em;
 			margin-bottom: 10px;
@@ -467,4 +450,10 @@
 	.MuiTabs-indicator {
 		display: none;
 	}
+}
+
+.loading-center{
+	text-align: center;
+	padding-top: 50px;
+	padding-bottom: 50px;
 }
