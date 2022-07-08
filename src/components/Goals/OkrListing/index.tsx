@@ -168,8 +168,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		sourceType: 0,
 	});
 	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
-	//Pop-ups if cycle change using cycle selector inside calendar (Editing Future and current Cycle OKRs OP-7349) (not during creating)
-	const [editingOkrNotCreating, setEditingOkrNotCreating] = useState<boolean>(false)
+	//For Pop-ups if cycle change using cycle selector inside calendar (Editing Future and current Cycle OKRs OP-7349) (not during creating)
+	const [editModee, setEditModee] = useState(false);
+	console.log('okrlisting editModee', editModee);
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
@@ -859,6 +860,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		showAddGoalForm(false);
 		if (type === 1) {
 			setResToUseInCalendar(okr);
+			setEditModee(true);
 			const updatedOkr =
 				okr && okr?.contributors && okr?.myGoalsDetails
 					? {
@@ -1109,8 +1111,6 @@ export const OkrListing: React.FC<any> = (props) => {
 																	setArchiveMyGoalList={setArchiveMyGoalList}
 																	myGoalList={myGoalList}
 																	setMyGoalList={setMyGoalList}
-																	setEditingOkrNotCreating={setEditingOkrNotCreating}
-																	editingOkrNotCreating={editingOkrNotCreating}
 																/>
 															</Fragment>
 														)}
@@ -2110,7 +2110,11 @@ export const OkrListing: React.FC<any> = (props) => {
 
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 							{checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
-								<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
+								<CreateAlignOkr 
+									{...props} 
+									showAddGoalForm={showAddGoalFormAndUpdateList} 
+									panelOpenFrom={HOME} 
+								/>
 							) : (
 								<></>
 							)}
@@ -2169,8 +2173,9 @@ export const OkrListing: React.FC<any> = (props) => {
 									(tabValue === 0 || tabValue === 2) &&
 									showAddGoal
 								}
-								editingOkrNotCreating={editingOkrNotCreating}
 								resToUseInCalendar={resToUseInCalendar}
+								editModee={editModee}
+								setEditModee={setEditModee}
 							/>
 						</>
 					)}

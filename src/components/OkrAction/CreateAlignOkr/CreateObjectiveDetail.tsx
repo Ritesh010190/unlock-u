@@ -46,6 +46,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		activeOnboardingPanel,
 		finalSubmitted,
 		setFinalSubmitted,
+		editModee,
+		setEditModee,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
@@ -353,10 +355,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 													}
 												}}
 												bottomChildComponent={
-													props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
-														<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days`}</>
-													) : (
+													parseInt(selectedCycleDetails?.organisationCycleId) >
+													parseInt(props.userSelectedCycle?.organisationCycleId) ? (
 														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
+													) : (
+														<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days`}</>
 													)
 												}
 												allCycleDetails={allCycleDetails}
@@ -521,6 +524,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								calloutsData={calloutsData}
 								finalSubmitted={finalSubmitted}
 								krFocus={props.krFocus}
+								editModee={editModee}
+								setEditModee={setEditModee}
 								{...props}
 							/>
 						</Fragment>

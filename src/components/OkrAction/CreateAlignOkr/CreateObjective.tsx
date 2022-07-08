@@ -40,8 +40,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 		addObjectiveCallback,
 		appDrawerInfo,
 		isAnyDrawerOpened,
-		editingOkrNotCreating,
 		resToUseInCalendar,
+		editModee,
+		setEditModee,
 	} = props;
 
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
@@ -352,6 +353,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	const handleDrawerOpen = (_event: any) => {
+		setEditModee(false);
 		setShowKr(false);
 		setOpenDrawer(true);
 	};
@@ -995,7 +997,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setIsDataSaved={setIsDataSaved}
 				setFinalSubmitted={setFinalSubmitted}
 				finalSubmitted={finalSubmitted}
-				krFocus={krFocus}
+				krFocus={krFocus}	
+				editModee={editModee}
+				setEditModee={setEditModee}
 			/>
 			{openDrawer && (
 				<GoalAttributes
@@ -1016,8 +1020,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 					updateFormDetail={updateFormDetail}
 					keyData={goalDetail.kr}
 					parentKeyAttribute={parentKeyAttribute}
-					editingOkrNotCreating={editingOkrNotCreating}
 					resToUseInCalendar={resToUseInCalendar}
+					editModee={editModee}
+					setEditModee={setEditModee}
 				/>
 			)}
 			{showKr && (

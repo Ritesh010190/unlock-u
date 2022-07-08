@@ -38,8 +38,9 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		keyData,
 		parentKeyAttribute,
 		getPermissionResult,
-		editingOkrNotCreating,
 		resToUseInCalendar,
+		editModee,
+		setEditModee,
 	} = props;
 	const [goalAttributeModalProps, setGoalAttributeModalProps] = useState<GoalAttributeModalProps>({
 		open: false,
@@ -309,8 +310,9 @@ export const GoalAttributes: React.FC<any> = (props) => {
 							getPermissionResult.employeePermissions,
 							allowCreateOkrsOnBehalfOfAnotherPerson
 						)}
-						editingOkrNotCreating={editingOkrNotCreating}
 						resToUseInCalendar={resToUseInCalendar}
+						editModee={editModee}
+						setEditModee={setEditModee}
 					/>
 				}
 				moreButton={<></>}
