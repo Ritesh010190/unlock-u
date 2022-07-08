@@ -1833,10 +1833,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									}
 								}}
 								bottomChildComponent={
-									props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
-										<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
-									) : (
+									parseInt(selectedCycleDetails?.organisationCycleId) >
+									parseInt(isCurrectCycle?.organisationCycleId) ? (
 										<Typography variant='body2'>{`${dueDaysDiff} days term`}</Typography>
+									) : (
+										<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
 									)
 								}
 								allCycleDetails={allCycleDetails}

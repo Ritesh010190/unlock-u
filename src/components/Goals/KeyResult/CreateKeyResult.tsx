@@ -572,8 +572,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										</Box>
 										<Box className='okr-col3'>
 											<Box className='set-timeline-area'>
-												{console.log(keyData)}
-												{console.log('objectiveDetail', objectiveDetail)}
 												<Box className='calender-date' id={'create-kr-cal-date'}>
 													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
 														<ReactDateRangePicker
@@ -623,10 +621,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																// }
 															}}
 															bottomChildComponent={
-																props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
-																	<>{`Due in ${getDueDays(keyData.startDate, keyData.dueDate)} days`}</>
-																) : (
+																parseInt(selectedCycleDetails?.organisationCycleId) >
+																parseInt(props.userSelectedCycle?.organisationCycleId) ? (
 																	<>{`${getDueDays(keyData.startDate, keyData.dueDate)} days term`}</>
+																) : (
+																	<>{`Due in ${getDueDays(keyData.startDate, keyData.dueDate)} days`}</>
 																)
 															}
 															allCycleDetails={allCycleDetails}
