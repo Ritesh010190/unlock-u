@@ -197,12 +197,12 @@ export default function ReactDateRangePicker(props) {
 	 * @param {Number} year - Current selected year
 	 */
 
-	 useEffect(() => {
-		let numberOfContributor = resToUseInCalendar?.myGoalsDetails?.map((item) => item.contributors.length)
-		setContributor(numberOfContributor)
-		let score = resToUseInCalendar?.myGoalsDetails?.map((item) => item.score)
-		setScore(score)
-	}, [resToUseInCalendar?.myGoalsDetails])
+	useEffect(() => {
+		let numberOfContributor = resToUseInCalendar?.myGoalsDetails?.map((item) => item.contributors.length);
+		setContributor(numberOfContributor);
+		let score = resToUseInCalendar?.myGoalsDetails?.map((item) => item.score);
+		setScore(score);
+	}, [resToUseInCalendar?.myGoalsDetails]);
 
 	const handleCycleChange = (id, quarterData, year) => {
 		// below commented code is used for End Of month buttons
@@ -213,8 +213,13 @@ export default function ReactDateRangePicker(props) {
 			cycleDuration
 		);
 		durationForQuarter && setDurationCycleDetailForRange(durationForQuarter);*/
-		if (selectedCycleDetails?.organisationCycleId !== quarterData?.organisationCycleId && 
-			resToUseInCalendar?.myGoalsDetails?.length !== 0 && contributor > 1 && score > 0 && editingOkrNotCreating) {
+		if (
+			selectedCycleDetails?.organisationCycleId !== quarterData?.organisationCycleId &&
+			resToUseInCalendar?.myGoalsDetails?.length !== 0 &&
+			contributor > 1 &&
+			score > 0 &&
+			editingOkrNotCreating
+		) {
 			setModalProps({
 				...modalProps,
 				open: true,
@@ -222,15 +227,19 @@ export default function ReactDateRangePicker(props) {
 				type: 'dateRangeCycleChange',
 				cycleDetails: { quarterData, year },
 			});
-		} else if (selectedCycleDetails?.organisationCycleId !== quarterData?.organisationCycleId && 
-			resToUseInCalendar?.myGoalsDetails?.length !== 0 && contributor > 1 && editingOkrNotCreating) {
-				setModalProps({
-					...modalProps,
-					open: true,
-					message: '',
-					type: 'dateRangeCycleChange1',
-					cycleDetails: { quarterData, year },
-				});
+		} else if (
+			selectedCycleDetails?.organisationCycleId !== quarterData?.organisationCycleId &&
+			resToUseInCalendar?.myGoalsDetails?.length !== 0 &&
+			contributor > 1 &&
+			editingOkrNotCreating
+		) {
+			setModalProps({
+				...modalProps,
+				open: true,
+				message: '',
+				type: 'dateRangeCycleChange1',
+				cycleDetails: { quarterData, year },
+			});
 		} else {
 			setModalProps({ open: false, message: '' });
 			updateCycleDetails(quarterData, year);
@@ -373,7 +382,11 @@ export default function ReactDateRangePicker(props) {
 			{modalProps?.open && (
 				<AlertDialog
 					// module={modalProps?.type === 'dateRangeCycleChange'}
-					message={modalProps?.type === 'dateRangeCycleChange' ? t('OkrContributorAndContribution') : t('OkrContributorNoContribution')}
+					message={
+						modalProps?.type === 'dateRangeCycleChange'
+							? t('OkrContributorAndContribution')
+							: t('OkrContributorNoContribution')
+					}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps?.open}
 				/>
