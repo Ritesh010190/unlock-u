@@ -11,6 +11,7 @@ import {
 } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import {
+	getDueDays,
 	getMinDate,
 	getRandomBackgroundColor,
 	getRandomColor,
@@ -19,15 +20,13 @@ import {
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { OKRCKEditor } from '../../Common/OKRCKEditor';
-import { DownFilledArrow, SelectArrow } from '../../../config/svg/ArrowSvg';
-import { SearchOwnerPopover } from './SearchOwnerPopover';
 import AlertDialog from '../../Common/Dialog';
 import { LinkObjectivePopover } from '../LinkObjectivePopover';
 import { TeamsOkr } from '../TeamsOkr/TeamsOkr';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/constant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -55,6 +54,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		isCoachAccess,
 		isNewOkr,
 		setGaolAttrDateError,
+		editingOkrNotCreating,
+		resToUseInCalendar,
 	} = props;
 
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
@@ -85,12 +86,46 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const [linkObjectiveUserAnchorEl, setLinkObjectiveUserAnchorEl] = useState<HTMLElement | null>(null);
 	const [linkObjectiveUserOpen, setLinkObjectiveUserOpen] = useState<boolean>(false);
 	const [isLinkObjectiveInitiated, setIsLinkObjectiveInitiated] = useState<boolean>(false);
-	const [currentValue, setCurrentValue] = useState(0);
 	const [nature, setNature] = useState<number>(0);
 	const [otherTeams, setOtherTeams] = useState<number>(0);
 	const [myTeams, setMyTeams] = useState<number>(0);
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+
+	// Added below code for Date Range Picker ==> Start
+	const cycleId = getLocalStorageItem('cycleId') && parseInt(getLocalStorageItem('cycleId') || '0');
+	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
+	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
+	const [isCurrectCycle, setIsCurrectCycle] = useState<any>(null);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>();
+	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
+	const [selectionType, setSelectionType] = useState<any>('range');
+
+	useEffect(() => {
+		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
+			allCycleDetails.cycleDetails.forEach((cycleDetails: any) => {
+				const currentQuarterDetails = cycleDetails.quarterDetails.find(
+					(item: any) => item.organisationCycleId === cycleId
+				);
+				if (currentQuarterDetails) {
+					setSelectedCycleDetails({ ...currentQuarterDetails, year: cycleDetails?.year });
+					setIsCurrectCycle({ ...currentQuarterDetails, year: cycleDetails?.year });
+				}
+			});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [allCycleDetails]);
+	useEffect(() => {
+		if (selectionType === 'range') {
+			const startDateValue = goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate;
+			const endDateValue = goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate;
+			updateDueDays(startDateValue, endDateValue, selectionType);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	// Added below code for Date Range Picker ==> End
+
 	useEffect(() => {
 		if (getLocalStorageItem('showCallouts')) {
 			setShowCallouts(true);
@@ -915,11 +950,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const handleCloseModal = (e: any, action: any) => {
 		if (action === 1) {
 			if (modalProps.type === 'updateDateForKR') {
-				if (modalProps.data.type === 'startDate') {
-					updateStartDate(modalProps.data.date);
-				} else if (modalProps.data.type === 'dueDate') {
-					updateDueDate(modalProps.data.date);
+				const { dateDetails } = modalProps.data;
+				if (dateDetails) {
+					updateStartDate(dateDetails?.startDate.date || modalProps.data.date);
+					updateDueDate(dateDetails?.endDate.date || modalProps.data.date);
+					dateDetails?.range && setSelectedDateRange(dateDetails?.range);
+					updateDueDays(dateDetails?.startDate?.date, dateDetails?.endDate?.date, selectionType);
 				}
+				// if (modalProps.data.type === 'startDate') {
+				// 	updateStartDate(modalProps.data.date);
+				// } else if (modalProps.data.type === 'dueDate') {
+				// 	updateDueDate(modalProps.data.date);
+				// }
 			} else {
 				setModalProps({ ...modalProps, open: false });
 				resetObjectiveId();
@@ -928,6 +970,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (modalProps.type === 'private') {
 				objectiveDetail.isPrivate = !modalProps.data;
 				setGoalsAttribute({ ...goalsAttribute, isPrivate: !modalProps.data });
+			}
+			if (modalProps.type === 'updateDateForKR') {
+				selectedDateRange && setSelectedDateRange(selectedDateRange);
 			}
 			setIsReset(false);
 		}
@@ -1183,6 +1228,79 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			okrData.myGoalsDetails.filter((item: any) => item.keyDescription.length > 0).length > 0
 		);
 	};
+
+	// Added below code for Date Range Picker ==> Start
+	const dateChangeHandler = (range: any, start: any, end: any, selectionType: any) => {
+		const dateDetails = { startDate: { date: start }, endDate: { date: end }, range };
+		if (start) {
+			if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+				// setModalProps({
+				// 	open: true,
+				// 	type: 'updateDateForKR',
+				// 	message:
+				// 		goalDetail?.contributors?.length > 1 ? t('updateObjectiveAttribute') : t('updateObjAttrNoContributor'),
+				// 	module: 'user',
+				// 	event: null,
+				// 	data: { metricId: '', date: start, type: 'startDate', dateDetails },
+				// });
+			} else if (!Boolean(goalsAttribute?.goalObjectiveId)) {
+				// setModalProps({
+				// 	open: true,
+				// 	type: 'updateDateForKR',
+				// 	message: hasContributor(objectiveDetail) ? t('updateObjectiveAttribute') : t('updateObjAttrNoContributor'),
+				// 	module: 'user',
+				// 	event: null,
+				// 	data: { metricId: '', date: start, type: 'startDate', dateDetails },
+				// });
+			} else {
+				updateGoalStartDate(start, false);
+				range && setSelectedDateRange(range);
+				updateDueDays(start, end, selectionType);
+			}
+		}
+		if (start && end) {
+			setIsSaveDisabled(false);
+			if (
+				goalDetail &&
+				goalDetail.showAttributeDrawer &&
+				goalDetail.actionType === 'editGoal' &&
+				shouldDateChangePopup(goalsAttribute, end)
+			) {
+				//updateGoalDueDate(date, true);
+				setModalProps({
+					open: true,
+					type: 'updateDateForKR',
+					message:
+						goalDetail?.contributors?.length > 1 ? t('updateObjectiveAttribute') : t('updateObjAttrNoContributor'),
+					module: 'user',
+					event: null,
+					data: { metricId: '', date: end, type: 'dueDate', dateDetails },
+				});
+			} else if (!Boolean(goalsAttribute?.goalObjectiveId) && shouldDateChangePopup(objectiveDetail, end)) {
+				setModalProps({
+					open: true,
+					type: 'updateDateForKR',
+					message: hasContributor(objectiveDetail) ? t('updateObjectiveAttribute') : t('updateObjAttrNoContributor'),
+					module: 'user',
+					event: null,
+					data: { metricId: '', date: end, type: 'dueDate', dateDetails },
+				});
+			} else {
+				updateGoalStartDate(start, false);
+				updateGoalDueDate(end, false);
+				range && setSelectedDateRange(range);
+				updateDueDays(start, end, selectionType);
+			}
+		}
+	};
+
+	const updateDueDays = (startDt: any, endDt: any, rangeSelectionType: String) => {
+		if (rangeSelectionType === 'range') {
+			const diffInDays = getDueDays(startDt, endDt);
+			setDueDaysDiff(diffInDays);
+		}
+	};
+	// Added below code for Date Range Picker ==> End
 
 	return (
 		<Fragment>
@@ -1445,7 +1563,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											<Box className='okr-assign-btn-grp'>
 												<Box className='assigned-btn'>
 													<FormLabel component='legend' ref={inputRefOkrOwner}>
-														{!selectedTeams[0].organisationHead ? t('withoutOwnerText') : t('behalfOwner')}
+														{t('behalfOwner')}
 													</FormLabel>
 													<Box className='owner-main'>
 														<Box className='owner-details'>
@@ -1497,7 +1615,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									</Box>
 								)}
 						</Box>
-						<Box
+						{/* <Box
+							style={{ display: 'none' }}
 							className='drawer-input-field drawer-date-field helperText-bottom'
 							{...({ ref: inputRefOkrDate } as any)}
 						>
@@ -1664,6 +1783,85 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										: ''
 								}
 							/>
+						</Box> */}
+						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+							<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
+							<ReactDateRangePicker
+								type={'GoalAttribute'}
+								currentCycleEndDate={currentCycleEndDate}
+								durationCycleDetail={durationCycleDetail}
+								satertDateValue={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
+								endDateValue={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
+								minimumDate={
+									isNewOkr && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+										? objectiveDetail.startDate
+										: getMinDate(
+												goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+													? goalsAttribute.parentStartDate
+													: goalsAttribute.startDate
+													? goalsAttribute.startDate
+													: objectiveDetail.startDate
+										  ) > new Date()
+										? getMinDate(
+												goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
+													? goalsAttribute.parentStartDate
+													: goalsAttribute.startDate
+													? goalsAttribute.startDate
+													: objectiveDetail.startDate
+										  )
+										: new Date()
+								}
+								maximumDate={
+									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
+										? goalsAttribute.parentDueDate
+										: objectiveDetail.endDate
+										? objectiveDetail.endDate
+										: new Date(currentCycleEndDate)
+								}
+								handleDateSelection={(
+									range: any,
+									start: any,
+									end: any,
+									selectionType: String,
+									isCycleChanged: Boolean
+								) => {
+									if (!isCycleChanged) {
+										dateChangeHandler(range, start, end, selectionType);
+									} else {
+										updateDueDays(start, end, selectionType);
+										setSelectedDateRange(range);
+									}
+								}}
+								bottomChildComponent={
+									props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
+										<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
+									) : (
+										<Typography variant='body2'>{`${dueDaysDiff} days term`}</Typography>
+									)
+								}
+								allCycleDetails={allCycleDetails}
+								selectedCycleDetails={selectedCycleDetails}
+								setSelectedCycleDetails={setSelectedCycleDetails}
+								isCurrectCycle={isCurrectCycle}
+								isCycleVisible={true}
+								numberOfCalendars={Enums.TWO}
+								selectionType={selectionType}
+								selectedDateRange={selectedDateRange}
+								setSelectedDateRange={setSelectedDateRange}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								isCycleDisable={false}
+								editingOkrNotCreating={editingOkrNotCreating}
+								resToUseInCalendar={resToUseInCalendar}
+							/>
+							<Box className='cycle-and-remaining-days'>
+								<Typography variant='h6'>
+									{`${t('cycle')} ${
+										selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
+									}`}
+								</Typography>
+								<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
+							</Box>
 						</Box>
 						{!goalsAttribute.isPrivate && (
 							<Box className='drawer-input-field link-objective pos-rel'>

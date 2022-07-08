@@ -306,11 +306,12 @@ export const BecomeContributor: React.FC<any> = (props) => {
 						/>
 						{becomeAContributor && goalTypeId() === Enums.ONE && (
 							<Box className='drawer-field-row'>
-								
 								<AssignmentSelection
 									{...props}
 									keyData={
-										krContributorDetailDashboard
+										objectiveKRDetails && objectiveKRDetails.krDetails
+											? objectiveKRDetails.krDetails
+											: objectiveKRDetails.okrDetails
 									}
 									kr={
 										objectiveKRDetails && objectiveKRDetails.krDetails

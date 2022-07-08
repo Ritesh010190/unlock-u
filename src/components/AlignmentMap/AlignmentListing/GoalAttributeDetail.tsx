@@ -388,7 +388,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							}}
 						/>
 					</Box>
-
 					<Box hidden>
 						<Box className='okr-assign-btn-grp  linking-objective'>
 							<Box className='kr-field-row assigned-btn'>

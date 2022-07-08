@@ -11,7 +11,14 @@ import {
 	resetNotification,
 	personalFeedbackAcceptReject,
 } from '../../action/notification';
-import { fetchProgressReport, fetchStatusReport, fetchQuarterReport, getGoalsDetails } from '../../action/myGoal';
+import {
+	fetchProgressReport,
+	fetchStatusReport,
+	fetchQuarterReport,
+	getGoalsDetails,
+	getConversationById,
+	getNoteById,
+} from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
 import { logoutAction } from '../../action/signin';
 import {
@@ -30,6 +37,7 @@ import {
 	updateCurrentCycleId,
 	currentCycleIdObject,
 	getUserSelectedCycle,
+	teamCycleDetails,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -43,7 +51,7 @@ import {
 	viewPersonalFeedback,
 	personalFeedbackDetail,
 } from '../../action/personalFeedback';
-import { getObjectiveList, resetOkr, checkAlignStatus, getConversationById, getNoteById } from '../../action/myGoal';
+import { getObjectiveList, resetOkr, checkAlignStatus } from '../../action/myGoal';
 import { getOrganization } from '../../action/organization';
 import { getEmployeePermission } from '../../action/roles';
 import {
@@ -198,6 +206,7 @@ const mapDispatchToProps = (dispatch) =>
 			getUserSelectedCycle,
 			getConversationById,
 			getNoteById,
+			teamCycleDetails,
 		},
 		dispatch
 	);
