@@ -85,6 +85,8 @@ interface CreateKeyResultProps {
 	krFocus?: boolean;
 	userSelectedCycle?: any;
 	dateCycle?: any;
+	editModee?: any;
+	setEditModee?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -120,6 +122,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		userSelectedCycle,
 		currentCycleEndDate,
 		dateCycle,
+		editModee,
+		setEditModee,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -226,13 +230,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const handleDrawerOpen = (event: any) => {
+		setEditModee(false);
 		const { actionType } = goalDetail || {};
 		if (actionType !== 'editKR' && actionType !== 'addNewKr') {
 			setKeyAttribute({ ...keyAttribute, ...keyData });
 		}
 		setOpenDrawer(true);
 	};
-
+	console.log('editModee', editModee)
 	const isKRAttributeUpdated = () => {
 		if ((goalDetail && goalDetail.actionType === 'editKR') || goalDetail.actionType === 'addNewKr') {
 			const keyDetails = goalDetail?.okr.assignmentTypeId === 1 ? goalDetail.okr : goalDetail.kr;
@@ -572,8 +577,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										</Box>
 										<Box className='okr-col3'>
 											<Box className='set-timeline-area'>
-												{console.log(keyData)}
-												{console.log('objectiveDetail', objectiveDetail)}
 												<Box className='calender-date' id={'create-kr-cal-date'}>
 													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
 														<ReactDateRangePicker
@@ -623,10 +626,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																// }
 															}}
 															bottomChildComponent={
-																props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
-																	<>{`Due in ${getDueDays(keyData.startDate, keyData.dueDate)} days`}</>
-																) : (
+																parseInt(selectedCycleDetails?.organisationCycleId) >
+																parseInt(props.userSelectedCycle?.organisationCycleId) ? (
 																	<>{`${getDueDays(keyData.startDate, keyData.dueDate)} days term`}</>
+																) : (
+																	<>{`Due in ${getDueDays(keyData.startDate, keyData.dueDate)} days`}</>
 																)
 															}
 															allCycleDetails={allCycleDetails}

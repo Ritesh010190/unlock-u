@@ -54,8 +54,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		isCoachAccess,
 		isNewOkr,
 		setGaolAttrDateError,
-		editingOkrNotCreating,
 		resToUseInCalendar,
+		editModee,
+		setEditModee,
 	} = props;
 
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
@@ -1833,10 +1834,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									}
 								}}
 								bottomChildComponent={
-									props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
-										<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
-									) : (
+									parseInt(selectedCycleDetails?.organisationCycleId) >
+									parseInt(isCurrectCycle?.organisationCycleId) ? (
 										<Typography variant='body2'>{`${dueDaysDiff} days term`}</Typography>
+									) : (
+										<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
 									)
 								}
 								allCycleDetails={allCycleDetails}
@@ -1851,8 +1853,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
 								isCycleDisable={false}
-								editingOkrNotCreating={editingOkrNotCreating}
 								resToUseInCalendar={resToUseInCalendar}
+								editModee={editModee}
+								setEditModee={setEditModee}
 							/>
 							<Box className='cycle-and-remaining-days'>
 								<Typography variant='h6'>

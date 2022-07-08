@@ -89,8 +89,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		myArchiveGoalList,
 		setArchiveMyGoalList,
 		isPastCycle,
-		editingOkrNotCreating,
-		setEditingOkrNotCreating,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -356,10 +354,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [goalDetail]);
-
-	useEffect(() => {
-		setEditingOkrNotCreating(true)
-	}, [editingOkrNotCreating])
 
 	const updateDataBasedOnNewChanges = useCallback(
 		(detail: any) => {

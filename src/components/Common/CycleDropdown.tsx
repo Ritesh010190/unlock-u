@@ -29,6 +29,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 		isCurrectCycle,
 		isCycleDisable,
 		resToUseInCalendar,
+		editModee,
 	} = props;
 	const { t } = useTranslation();
 
@@ -42,7 +43,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 	const [notsource, setNotSource] = useState<boolean>(false);
 
 	useEffect(() => {
-		if (resToUseInCalendar) {
+		if (editModee) {
 			const okrSource = resToUseInCalendar?.source !== 0;
 			setNotSource(okrSource);
 		}
