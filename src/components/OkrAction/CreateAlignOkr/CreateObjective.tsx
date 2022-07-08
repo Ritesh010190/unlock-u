@@ -122,6 +122,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					? props.userSelectedCycle.endDate
 					: objectiveDetail.dueDate,
 			myGoalsDetails: updatedData,
+			symbol: props.userSelectedCycle.symbol,
 		});
 		// getKeyDetailObject;
 	}, []);
@@ -149,12 +150,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 		};
 	}, [goalDetail]);
 
-	useEffect(() => {
-		setObjectiveDetail({
-			...objectiveDetail,
-			symbol: props.userSelectedCycle.symbol,
-		});
-	}, [props.userSelectedCycle]);
+	// useEffect(() => {
+	// 	setObjectiveDetail({
+	// 		...objectiveDetail,
+	// 		symbol: props.userSelectedCycle.symbol,
+	// 	});
+	// }, [props.userSelectedCycle]);
 
 	/**
 	 * @param date

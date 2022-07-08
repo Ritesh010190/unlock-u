@@ -211,6 +211,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	}, [objectiveDetail.objectiveName]);
 
 	useEffect(() => {
+		console.log(objectiveDetail);
+	}, [objectiveDetail]);
+
+	useEffect(() => {
 		if (
 			showAddGoal &&
 			activeOnboardingPanel === 'createOkr' &&
@@ -297,7 +301,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												satertDateValue={objectiveDetail.startDate}
 												endDateValue={objectiveDetail.endDate}
 												minimumDate={objectiveDetail.startDate}
-												maximumDate={new Date(currentCycleEndDate)}
+												maximumDate={objectiveDetail.endDate}
 												isDateRangeTextFieldVisible={false}
 												isOnlyDueDateVisible={true}
 												handleDateSelection={(
