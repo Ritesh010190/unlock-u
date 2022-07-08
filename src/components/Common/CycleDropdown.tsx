@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
 	Box,
 	ClickAwayListener,
@@ -28,6 +28,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 		currentCycleYear,
 		isCurrectCycle,
 		isCycleDisable,
+		resToUseInCalendar,
 	} = props;
 	const { t } = useTranslation();
 
@@ -38,12 +39,18 @@ export const CycleDropdown: React.FC<any> = (props) => {
 		currentSelectedCycleYear,
 		cycleDuration,
 	});
+	const [notsource, setNotSource] = useState<any>();
+
+	useEffect(() => {
+		let okrSource = resToUseInCalendar?.source !== 0;
+		setNotSource(okrSource);
+	}, [resToUseInCalendar])
 
 	const handleChange = (panel: any) => (event: any, isExpanded: any) => {
 		setExpanded(isExpanded ? panel : false);
 	};
 	const handleClick = () => {
-		setOpen((prev: Boolean) => !prev);
+		!notsource && setOpen((prev: Boolean) => !prev);
 	};
 	const handleClickAway = () => {
 		setOpen(false);
@@ -63,9 +70,9 @@ export const CycleDropdown: React.FC<any> = (props) => {
 		<Box className='cycle-dropdown'>
 			<OKRButton
 				title={
-					parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrectCycle?.organisationCycleId)
+					notsource ? t('contributorCannot') : (parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrectCycle?.organisationCycleId)
 						? `${t('futureCycle')}`
-						: `${t('currentCycle')}`
+						: `${t('currentCycle')}`)
 				}
 				text={`${t('cycle')} : ${
 					selectedCycleDetails
@@ -78,9 +85,10 @@ export const CycleDropdown: React.FC<any> = (props) => {
 						: ''
 				} ${open ? 'open' : ''}`}
 				id='cycle-dropdown-btn'
-				icon={!isCycleDisable ? <DownFilledArrow /> : <></>}
+				icon={!isCycleDisable ? !notsource && <DownFilledArrow /> : <></>}
 				handleClick={handleClick}
 				disabled={isCycleDisable}
+				disableRipple={notsource}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>

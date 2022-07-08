@@ -11,6 +11,7 @@ import { Enums } from '../../config/enums';
 import AlertDialog from './Dialog';
 import { OKRButton } from './OKRButton';
 import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
+import { useTranslation } from 'react-i18next';
 
 // Not in use for now == below commented code is used for End Of month buttons
 /*const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
@@ -76,7 +77,10 @@ export default function ReactDateRangePicker(props) {
 		isOnlyDueDateVisible,
 		isCycleDisable = false,
 		KRDateRangeDetail,
+		editingOkrNotCreating,
+		resToUseInCalendar,
 	} = props;
+	// console.log(type, minimumDate, maximumDate, satertDateValue, endDateValue, selectedDateRange, KRDateRangeDetail);
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
 	const currentCycleYear = getLocalStorageItem('year') || null;
@@ -97,14 +101,23 @@ export default function ReactDateRangePicker(props) {
 		open: false,
 		message: '',
 	});
+	const [contributor, setContributor] = useState();
+	const [score, setScore] = useState();
+	const { t } = useTranslation();
 
-	// useEffect(() => {
-	// 	minimumDate && setSelectedMinDate(minimumDate);
-	// }, [minimumDate]);
+	useEffect(() => {
+		if (KRDateRangeDetail && KRDateRangeDetail.start && KRDateRangeDetail.end) {
+			minimumDate && setSelectedMinDate(minimumDate);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [minimumDate]);
 
-	// useEffect(() => {
-	// 	maximumDate && setSelectedMaxDate(maximumDate);
-	// }, [maximumDate]);
+	useEffect(() => {
+		if (KRDateRangeDetail && KRDateRangeDetail.start && KRDateRangeDetail.end) {
+			maximumDate && setSelectedMaxDate(maximumDate);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [maximumDate]);
 
 	// useEffect(() => {
 	// 	durationCycleDetail && setDurationCycleDetailForRange(durationCycleDetail);
@@ -119,7 +132,6 @@ export default function ReactDateRangePicker(props) {
 	}, [KRDateRangeDetail]);
 
 	useEffect(() => {
-		console.log('setSelectedDateRange ===>');
 		setSelectedDateRange(
 			selectionType === 'range'
 				? moment().range(new Date(satertDateValue), new Date(endDateValue))
@@ -184,6 +196,14 @@ export default function ReactDateRangePicker(props) {
 	 * @param {Object} quarterData - Selected cycle detils
 	 * @param {Number} year - Current selected year
 	 */
+
+	 useEffect(() => {
+		let numberOfContributor = resToUseInCalendar?.myGoalsDetails?.map((item) => item.contributors.length)
+		setContributor(numberOfContributor)
+		let score = resToUseInCalendar?.myGoalsDetails?.map((item) => item.score)
+		setScore(score)
+	}, [resToUseInCalendar?.myGoalsDetails])
+
 	const handleCycleChange = (id, quarterData, year) => {
 		// below commented code is used for End Of month buttons
 		/*const durationForQuarter = getEndDateForEveryMonthForQuarter(
@@ -193,14 +213,24 @@ export default function ReactDateRangePicker(props) {
 			cycleDuration
 		);
 		durationForQuarter && setDurationCycleDetailForRange(durationForQuarter);*/
-		if (selectedCycleDetails?.organisationCycleId !== quarterData?.organisationCycleId) {
+		if (selectedCycleDetails?.organisationCycleId !== quarterData?.organisationCycleId && 
+			resToUseInCalendar?.myGoalsDetails?.length !== 0 && contributor > 1 && score > 0 && editingOkrNotCreating) {
 			setModalProps({
 				...modalProps,
 				open: true,
-				message: 'Test Message',
+				message: '',
 				type: 'dateRangeCycleChange',
 				cycleDetails: { quarterData, year },
 			});
+		} else if (selectedCycleDetails?.organisationCycleId !== quarterData?.organisationCycleId && 
+			resToUseInCalendar?.myGoalsDetails?.length !== 0 && contributor > 1 && editingOkrNotCreating) {
+				setModalProps({
+					...modalProps,
+					open: true,
+					message: '',
+					type: 'dateRangeCycleChange1',
+					cycleDetails: { quarterData, year },
+				});
 		} else {
 			setModalProps({ open: false, message: '' });
 			updateCycleDetails(quarterData, year);
@@ -311,6 +341,7 @@ export default function ReactDateRangePicker(props) {
 								currentCycleYear={currentCycleYear}
 								isCurrectCycle={isCurrectCycle}
 								isCycleDisable={isCycleDisable}
+								resToUseInCalendar={resToUseInCalendar}
 							/>
 						)}
 					</Box>
@@ -339,8 +370,8 @@ export default function ReactDateRangePicker(props) {
 			</OKRPopover>
 			{modalProps?.open && (
 				<AlertDialog
-					module={modalProps?.type === 'dateRangeCycleChange'}
-					message={modalProps?.message}
+					// module={modalProps?.type === 'dateRangeCycleChange'}
+					message={modalProps?.type === 'dateRangeCycleChange' ? t('OkrContributorAndContribution') : t('OkrContributorNoContribution')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps?.open}
 				/>
