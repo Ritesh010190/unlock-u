@@ -27,7 +27,6 @@ import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 
-
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
 		keyData,
@@ -210,12 +209,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			const updatedData =
 				assignmentTypes && assignmentTypes.length
 					? assignmentTypes.map((item: any) => {
-						item.activeButton = '';
-						if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
-							item.activeButton = Enums.ACTIVE;
-						}
-						return item;
-					})
+							item.activeButton = '';
+							if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
+								item.activeButton = Enums.ACTIVE;
+							}
+							return item;
+					  })
 					: [];
 			setKRAssignmentTypes([...updatedData]);
 		}
@@ -245,8 +244,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				? date
 				: krContributorDetail[keyName]
 			: !datesDifferenceInDays
-				? date
-				: krContributorDetail[keyName];
+			? date
+			: krContributorDetail[keyName];
 	};
 	const checkNumber = (value: any) => {
 		const regexp = /^[0-9\b]+$/;
@@ -393,8 +392,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const selectedMetricId = keyAttribute?.metricId
 		? keyAttribute.metricId
 		: keyData?.metricId === 0
-			? 5
-			: keyData?.metricId;
+		? 5
+		: keyData?.metricId;
 	const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
 	let selectedCurrencyDetail: any = {};
 	const selectedMetric =
@@ -513,14 +512,18 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		const endDateValue = krContributorDetail.dueDate;
 		updateDueDays(startDateValue, endDateValue);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [krContributorDetail.startDate,krContributorDetail.dueDate]);
-	
+	}, [krContributorDetail.startDate, krContributorDetail.dueDate]);
+
 	const updateDueDays = (startDt: any, endDt: any) => {
 		const diffInDays = getDueDays(startDt, endDt);
 		setDueDaysDiff(diffInDays);
 	};
 	const dateChangeHandler = (range: any, start: any, end: any, selectionType: any) => {
-		setKRContributorDetail({ ...krContributorDetail, startDate: formatDate(new Date(start)), dueDate: formatDate(new Date(end)) });
+		setKRContributorDetail({
+			...krContributorDetail,
+			startDate: formatDate(new Date(start)),
+			dueDate: formatDate(new Date(end)),
+		});
 		setKRAttrDateError(defaultKRDateError);
 		setKRContributorDetailDashboard({
 			...krContributorDetailDashboard,
@@ -622,7 +625,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
-
 						<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 						<ReactDateRangePicker
 							type={'AddContributor'}

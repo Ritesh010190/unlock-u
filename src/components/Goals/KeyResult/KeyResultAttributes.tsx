@@ -198,17 +198,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			const updatedData =
 				Boolean(metricMasters) && metricMasters.length
 					? metricMasters.map(async (item: any, index: number) => {
-						let SvgIcon: any = `${item.name}Icon`;
-						let Icon: any = await import(`../../../config/svg/MyGoalSvg`);
-						item.Component = Icon[SvgIcon];
-						item.activeButton = '';
-						if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
-							//item.activeButton = Enums.ACTIVE;
-							//item.isDisabled = true;
-							//updateKeyAttrDetail('metricId', item.metricId);
-						}
-						return item;
-					})
+							let SvgIcon: any = `${item.name}Icon`;
+							let Icon: any = await import(`../../../config/svg/MyGoalSvg`);
+							item.Component = Icon[SvgIcon];
+							item.activeButton = '';
+							if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
+								//item.activeButton = Enums.ACTIVE;
+								//item.isDisabled = true;
+								//updateKeyAttrDetail('metricId', item.metricId);
+							}
+							return item;
+					  })
 					: [];
 			setMetricData(await Promise.all(updatedData));
 		} catch (e) {}
@@ -290,13 +290,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
 				? metricMasters.map((item: any) => {
-					item.activeButton = '';
-					item.isDisabled = false;
-					if (item.metricId === data.metricId) {
-						item.activeButton = 'active';
-					}
-					return item;
-				})
+						item.activeButton = '';
+						item.isDisabled = false;
+						if (item.metricId === data.metricId) {
+							item.activeButton = 'active';
+						}
+						return item;
+				  })
 				: [];
 		if (data.metricId === 2) {
 			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
@@ -717,7 +717,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		updateDueDays(startDateValue, endDateValue);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
-	
+
 	const updateDueDays = (startDt: any, endDt: any) => {
 		const diffInDays = getDueDays(startDt, endDt);
 		setDueDaysDiff(diffInDays);
@@ -730,7 +730,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
-	
 
 	return (
 		<Fragment>
@@ -902,10 +901,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
 										) > new Date()
 											? new Date(
-												goalDetail.actionType === 'editKR'
-													? goalDetail?.okr.startDate
-													: objectiveStartDate || new Date()
-											)
+													goalDetail.actionType === 'editKR'
+														? goalDetail?.okr.startDate
+														: objectiveStartDate || new Date()
+											  )
 											: new Date()
 									}
 									maxDate={
@@ -931,27 +930,33 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 								<ReactDateRangePicker
 									type={'KRAttribute'}
-									currentCycleEndDate={new Date(
-										goalDetail.actionType === 'editKR' ? goalDetail?.okr.dueDate : objectiveEndDate || new Date()
-									)}
+									currentCycleEndDate={
+										new Date(
+											goalDetail.actionType === 'editKR' ? goalDetail?.okr.dueDate : objectiveEndDate || new Date()
+										)
+									}
 									durationCycleDetail={durationCycleDetail}
 									satertDateValue={getMinDate(
 										keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 										goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
 									)}
 									endDateValue={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
-									minimumDate={new Date(
-										goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
-									) > new Date()
-										? new Date(
-											goalDetail.actionType === 'editKR'
-												? goalDetail?.okr.startDate
-												: objectiveStartDate || new Date()
+									minimumDate={
+										new Date(
+											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
+										) > new Date()
+											? new Date(
+													goalDetail.actionType === 'editKR'
+														? goalDetail?.okr.startDate
+														: objectiveStartDate || new Date()
+											  )
+											: new Date()
+									}
+									maximumDate={
+										new Date(
+											goalDetail.actionType === 'editKR' ? goalDetail?.okr.dueDate : objectiveEndDate || new Date()
 										)
-										: new Date()}
-									maximumDate={new Date(
-										goalDetail.actionType === 'editKR' ? goalDetail?.okr.dueDate : objectiveEndDate || new Date()
-									)}
+									}
 									isDateRangeTextFieldVisible={true}
 									handleDateSelection={(
 										range: any,
@@ -960,7 +965,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										selectionType: String,
 										isCycleChanged: Boolean
 									) => {
-										updateDueDays(start,end);
+										updateDueDays(start, end);
 										setSelectedDateRange(range);
 										dateChangeHandler(range, start, end, selectionType);
 									}}
@@ -980,7 +985,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<Box className='cycle-and-remaining-days'>
 									<Typography variant='h6'>
 										{`${t('cycle')} ${
-											props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
+											props.userSelectedCycle
+												? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}`
+												: ''
 										}`}
 									</Typography>
 									<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
@@ -1072,10 +1079,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													keyAttribute.startValue
 														? keyAttribute.startValue
 														: isStartValueUpdated
+														? keyAttribute.startValue
 															? keyAttribute.startValue
-																? keyAttribute.startValue
-																: ''
-															: keyData.startValue || ''
+															: ''
+														: keyData.startValue || ''
 												}
 												className='current-value helperText-bottom'
 												id={'kr-start-date'}
@@ -1100,8 +1107,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
+															inputComponent: NumberFormatComponent,
+														}),
 													startAdornment: (
 														<InputAdornment position='start'>
 															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1128,10 +1135,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													keyAttribute.targetValue
 														? keyAttribute.targetValue
 														: isTargetValueUpdated
+														? keyAttribute.targetValue
 															? keyAttribute.targetValue
-																? keyAttribute.targetValue
-																: ''
-															: keyData.targetValue || ''
+															: ''
+														: keyData.targetValue || ''
 												}
 												className='target-value helperText-bottom'
 												id={'kr-target-date'}
@@ -1156,8 +1163,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
+															inputComponent: NumberFormatComponent,
+														}),
 													startAdornment: (
 														<InputAdornment position='start'>
 															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1188,7 +1195,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							) : (
 								<>
 									{(goalDetail?.okr?.goalTypeId === 0 && goalDetail.actionType === 'editKR') ||
-										(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
+									(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
 										<Box className='drawer-input-field'>
 											<Box className='kr-assign-contributor assignee-data'>
 												<Box className='assign-contributor-label'>
@@ -1218,8 +1225,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-										objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
-										goalDetail?.kr?.isContributorOnly !== true ? (
+											objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
+									  goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
 										<Box

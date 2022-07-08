@@ -58,6 +58,7 @@
 		"@syncfusion/ej2-react-popups": "^19.1.54",
 		"@syncfusion/ej2-react-richtexteditor": "^19.1.54",
 		"@types/enzyme": "^3.10.8",
+		"@types/moment": "^2.13.0",
 		"@types/node": "^14.14.20",
 		"@types/react": "^17.0.0",
 		"@types/react-beautiful-dnd": "^13.0.0",
