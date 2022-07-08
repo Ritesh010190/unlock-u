@@ -128,6 +128,19 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	const [allCycleDetails, setAllCycleDetails] = useState<any>([]);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>([]);
+	const [OKRDateRangeDetail, setOKRDateRangeDetail] = useState<any>({
+		start: objectiveDetail.startDate,
+		end: objectiveDetail.endDate,
+	});
+
+	useEffect(() => {
+		setOKRDateRangeDetail({
+			...OKRDateRangeDetail,
+			start: objectiveDetail.startDate,
+			end: objectiveDetail.endDate,
+		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [objectiveDetail]);
 	useEffect(() => {
 		if (getLocalStorageItem('showCallouts')) {
 			setShowCallouts(true);
@@ -356,6 +369,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												selectedDateRange={selectedDateRange}
 												setSelectedDateRange={setSelectedDateRange}
 												isCreationFlow={true}
+												KRDateRangeDetail={OKRDateRangeDetail || null}
 											/>
 											{/* <DatePicker
 												className='calender-popup'
