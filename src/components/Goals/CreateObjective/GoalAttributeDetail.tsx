@@ -1832,7 +1832,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										setSelectedDateRange(range);
 									}
 								}}
-								bottomChildComponent={<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>}
+								bottomChildComponent={
+									props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
+										<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
+									) : (
+										<Typography variant='body2'>{`${dueDaysDiff} days term`}</Typography>
+									)
+								}
 								allCycleDetails={allCycleDetails}
 								selectedCycleDetails={selectedCycleDetails}
 								setSelectedCycleDetails={setSelectedCycleDetails}

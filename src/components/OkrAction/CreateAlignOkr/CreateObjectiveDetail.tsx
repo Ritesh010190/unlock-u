@@ -352,10 +352,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 														setSelectedDateRange(range);
 													}
 												}}
-												bottomChildComponent={`Due in ${getDueDays(
-													objectiveDetail.startDate,
-													objectiveDetail.endDate
-												)} days`}
+												bottomChildComponent={
+													props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
+														<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days`}</>
+													) : (
+														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
+													)
+												}
 												allCycleDetails={allCycleDetails}
 												selectedCycleDetails={selectedCycleDetails}
 												setSelectedCycleDetails={setSelectedCycleDetails}
