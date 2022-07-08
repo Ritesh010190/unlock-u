@@ -571,7 +571,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											</Box>
 										</Box>
 										<Box className='okr-col3'>
-											<Box className='date-settings'>
+											<Box className='set-timeline-area'>
 												{console.log(keyData)}
 												{console.log('objectiveDetail', objectiveDetail)}
 												<Box className='calender-date' id={'create-kr-cal-date'}>
@@ -622,7 +622,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																// 	setSelectedDateRange(range);
 																// }
 															}}
-															bottomChildComponent={`Due in ${getDueDays(keyData.startDate, keyData.dueDate)} days`}
+															bottomChildComponent={
+																props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
+																	<>{`Due in ${getDueDays(keyData.startDate, keyData.dueDate)} days`}</>
+																) : (
+																	<>{`${getDueDays(keyData.startDate, keyData.dueDate)} days term`}</>
+																)
+															}
 															allCycleDetails={allCycleDetails}
 															selectedCycleDetails={selectedCycleDetails}
 															setSelectedCycleDetails={setSelectedCycleDetails}

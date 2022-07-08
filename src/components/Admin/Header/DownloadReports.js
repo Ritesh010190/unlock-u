@@ -1,31 +1,10 @@
 import React, { useRef, useState } from 'react';
-import { Box, Checkbox, FormControl, FormControlLabel, MenuItem, Typography } from '@material-ui/core';
+import { Box, MenuItem, Typography } from '@material-ui/core';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { DownloadIcon } from '../../../config/svg/CommonSvg';
 import { CSVLink } from 'react-csv';
 import { Fragment } from 'react';
-import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
-
-const TeamReportCheck = ({ type, checkedValue, isDisabled, handleTeamReportCheckClick }) => (
-	<FormControl variant='outlined'>
-		<FormControlLabel
-			control={
-				<Checkbox
-					icon={<BorderCheckboxIcon />}
-					checkedIcon={<CheckedIcon />}
-					id={type}
-					name={type}
-					checked={Boolean(checkedValue)}
-					color='primary'
-					disabled={isDisabled}
-					onChange={(e) => handleTeamReportCheckClick(e)}
-				/>
-			}
-			label={''}
-		/>
-	</FormControl>
-);
 
 export default function DownloadReports(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -41,11 +20,6 @@ export default function DownloadReports(props) {
 	const [progressLoader, setProgressLoader] = useState(false);
 	const [quarterLoader, setQuarterLoader] = useState(false);
 	const [statusLoader, setStatusLoader] = useState(false);
-	const [reportCheckDetail, setReportCheckDetail] = useState({
-		StatusReport: directReports && roleId === 1 ? true : directReports && roleId !== 1 ? true : false,
-		QuarterReport: directReports && roleId === 1 ? true : directReports && roleId !== 1 ? true : false,
-		ProgressReport: directReports && roleId === 1 ? true : directReports && roleId !== 1 ? true : false,
-	});
 	const [statusReportData, setStatusReportData] = useState([]);
 	const [quarterReportData, setQuarterReportData] = useState([]);
 	const [progressReportData, setProgressReportData] = useState([]);
@@ -53,7 +27,7 @@ export default function DownloadReports(props) {
 	const statusReport = async () => {
 		if (!statusLoader) {
 			setStatusLoader(true);
-			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${reportCheckDetail.StatusReport}`;
+			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${roleId === 1 ? false : Boolean(directReports)}`;
 			await props
 				.fetchStatusReport(data)
 				.then((r) => setStatusReportData(r.data.entity))
@@ -66,7 +40,7 @@ export default function DownloadReports(props) {
 	const quarterReport = async () => {
 		if (!quarterLoader) {
 			setQuarterLoader(true);
-			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${reportCheckDetail.QuarterReport}`;
+			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${roleId === 1 ? false : Boolean(directReports)}`;
 			await props
 				.fetchQuarterReport(data)
 				.then((r) => setQuarterReportData(r.data.entity))
@@ -79,7 +53,7 @@ export default function DownloadReports(props) {
 	const progressReport = async () => {
 		if (!progressLoader) {
 			setProgressLoader(true);
-			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${reportCheckDetail.ProgressReport}`;
+			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${roleId === 1 ? false : Boolean(directReports)}`;
 			await props
 				.fetchProgressReport(data)
 				.then((r) => setProgressReportData(r.data.entity))
@@ -87,13 +61,6 @@ export default function DownloadReports(props) {
 			progressRef.current.link.click();
 			setProgressLoader(false);
 		}
-	};
-
-	const handleTeamReportCheckClick = (event) => {
-		const { checked, name } = event?.target;
-		const checkedData = { ...reportCheckDetail };
-		checkedData[name] = checked;
-		setReportCheckDetail(checkedData);
 	};
 
 	return (
@@ -114,16 +81,6 @@ export default function DownloadReports(props) {
 						<Typography onClick={statusReport} variant='button'>
 							Status Report
 						</Typography>
-						{!directReports && roleId === 1 ? (
-							<></>
-						) : (
-							<TeamReportCheck
-								type='StatusReport'
-								checkedValue={reportCheckDetail.StatusReport}
-								isDisabled={directReports && roleId !== 1 ? true : false}
-								handleTeamReportCheckClick={handleTeamReportCheckClick}
-							/>
-						)}
 						<CSVLink
 							data={statusReportData}
 							headers={[
@@ -152,16 +109,6 @@ export default function DownloadReports(props) {
 						<Typography onClick={quarterReport} variant='button'>
 							Quarter Report
 						</Typography>
-						{!directReports && roleId === 1 ? (
-							<></>
-						) : (
-							<TeamReportCheck
-								type='QuarterReport'
-								checkedValue={reportCheckDetail.QuarterReport}
-								isDisabled={directReports && roleId !== 1 ? true : false}
-								handleTeamReportCheckClick={handleTeamReportCheckClick}
-							/>
-						)}
 						<CSVLink
 							data={quarterReportData}
 							headers={[
@@ -194,16 +141,6 @@ export default function DownloadReports(props) {
 						<Typography onClick={progressReport} variant='button'>
 							Progress Report
 						</Typography>
-						{!directReports && roleId === 1 ? (
-							<></>
-						) : (
-							<TeamReportCheck
-								type='ProgressReport'
-								checkedValue={reportCheckDetail.ProgressReport}
-								isDisabled={directReports && roleId !== 1 ? true : false}
-								handleTeamReportCheckClick={handleTeamReportCheckClick}
-							/>
-						)}
 						<CSVLink
 							data={progressReportData}
 							headers={[

@@ -307,10 +307,12 @@ export default function ReactDateRangePicker(props) {
 							text={
 								selectionType === 'range'
 									? selectedDateRange
-										? `${getMonthDate(selectedDateRange.end)} (${selectedCycleDetails?.symbol})`
+										? `${getMonthDate(selectedDateRange.end)} (${selectedCycleDetails?.symbol}, ${
+												selectedCycleDetails?.year
+										  })`
 										: ''
 									: selectedDateRange
-									? `${getMonthDate(selectedDateRange)} (${selectedCycleDetails?.symbol})`
+									? `${getMonthDate(selectedDateRange)} (${selectedCycleDetails?.symbol},${selectedCycleDetails?.year})`
 									: ''
 							}
 							icon={<CalendarIcon />}
