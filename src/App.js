@@ -8,20 +8,21 @@ import './styles/syncfusion.css';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { MsalProvider } from '@azure/msal-react';
 import { msalConfig } from './config/azureAuthConfig';
-// import { GAinitialize, GApageView } from './config/utils';
+import { GAinitialize, GApageView } from './config/utils';
 import './styles/base.scss';
+import Footer from './containers/Footer';
 /**
  * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
  * We recommend initializing this outside of your root component to ensure it is not re-initialized on re-renders
  */
 
 const msalInstance = new PublicClientApplication(msalConfig);
-// GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
+process.env.REACT_APP_ENV === "trial" && GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
 const App = (props) => {
-	// useEffect(() => {
-	// 	GApageView(window.location.pathname + window.location.search);
-	// 	//console.log = console.warn = console.error = () => {};
-	// }, []);
+	useEffect(() => {
+		process.env.REACT_APP_ENV === "trial" && GApageView(window.location.pathname + window.location.search);
+		//console.log = console.warn = console.error = () => {};
+	}, []);
 	const theme = createTheme({
 		typography: {
 			fontFamily: ['Lato', 'sans-serif'].join(','),
@@ -32,7 +33,12 @@ const App = (props) => {
 		<Fragment>
 			<MsalProvider instance={msalInstance}>
 				<ThemeProvider theme={theme}>
-					{!(window !== window.parent && !window.opener) && <AppRoutes {...props} t={t} />}
+					{!(window !== window.parent && !window.opener) && (
+						<>
+							<AppRoutes {...props} t={t} />
+							<Footer {...props} t={t} />
+						</>
+					)}
 
 					<div className='screenlock-message'>
 						<Box className='screenlock-img'>

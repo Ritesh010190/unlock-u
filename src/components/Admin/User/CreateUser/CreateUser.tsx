@@ -91,7 +91,6 @@ export const CreateUser: React.FC<any> = (props) => {
 		let isValid = true;
 		let errorList: any = {};
 		let requireFields = userDataRequiredFields;
-
 		if (isGuidedTourShow === 'false' && isEditForm !== true) {
 			requireFields = freeTrialsRequiredFields;
 		}

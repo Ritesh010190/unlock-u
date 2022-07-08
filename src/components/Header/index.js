@@ -26,6 +26,7 @@ import { signalRConnection } from '../../config/utils';
 import { Enums } from '../../config/enums';
 
 export default function Header(props) {
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
 		loaderStatus,
 		listOkrResult,

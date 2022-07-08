@@ -9,7 +9,6 @@ import { DefaultOrigin, AZURE_LOGOUTURI } from '../config/constant';
 import { userIdentity, currentCycle } from '../config/utils';
 
 const msalInstance = new PublicClientApplication(msalConfig);
-
 axios.interceptors.request.use((req) => {
 	//set token in header
 	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));

@@ -1,6 +1,7 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Route, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
+// import ProductFruits from 'react-product-fruits';
 import SignIn from '../containers/Guest/SignIn';
 import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
@@ -51,7 +52,9 @@ import TermsOfUse from '../components/TermsOfUse';
 import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
-// import { GApageView } from './utils';
+import { GApageView } from './utils';
+import Footer from '../containers/Footer';
+
 export default function AppRoutes(props) {
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -59,9 +62,9 @@ export default function AppRoutes(props) {
 		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
 	);
 	const location = useLocation();
-	// useEffect(() => {
-	// 	GApageView(window.location.pathname + window.location.search);
-	// }, [location.pathname]);
+	useEffect(() => {
+		process.env.REACT_APP_ENV === "trial" && GApageView(window.location.pathname + window.location.search);
+	}, [location.pathname]);
 	const switchUser = (e, type, url) => {
 		e.preventDefault();
 		removeLocalStorageItem('currentUser');
@@ -333,6 +336,13 @@ export default function AppRoutes(props) {
 		checkForAuthorization(url);
 
 		const currentRoute = getLocalStorageItem('currentRoute');
+
+		// let username = userDetail?.firstName + ' ' + userDetail?.lastName
+
+		// const userInfo = {
+		// 	username: username,
+		// };
+
 		return (
 			<Fragment>
 				{currentRoute === ADMIN ? (
@@ -340,6 +350,7 @@ export default function AppRoutes(props) {
 						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={'main-wrapper'}>
 							{props.children}
+							{/* <ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} /> */}
 						</main>
 					</div>
 				) : (
@@ -347,9 +358,11 @@ export default function AppRoutes(props) {
 						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}>
 							{props.children}
+							{/* <ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} /> */}
 						</main>
 					</div>
 				)}
+				{/* <Footer {...props} /> */}
 			</Fragment>
 		);
 	};
