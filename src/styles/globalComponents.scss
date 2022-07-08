@@ -771,3 +771,37 @@
 		margin-top: 1.25em;
 	}
 }
+
+/**OKR dashboard conatiner css**/
+.guideme-home {
+	.wrapper-container {
+		padding-left: 0px;
+		padding-right: 0px;
+		.my-obj-title,
+		.progress-cards,
+		.okr-tab-panel {
+			padding-left: 3%;
+			padding-right: 3%;
+		}
+		.team-progress-cards {
+			padding-left: 0;
+			padding-right: 0;
+		}
+		.progress-cards,
+		.okr-tabpanel-actions {
+			margin-top: 0.5em;
+		}
+	}
+	.create-okr-card-wrap {
+		padding: 0 3%;
+	}
+	.my-obj-title {
+		&.sticky-header {
+			background: $color-white;
+			box-shadow: 0 4px 10px rgba($color-primary2, 0.2) !important;
+			&::after {
+				display: none;
+			}
+		}
+	}
+}

@@ -104,14 +104,17 @@ export const PageHeader: React.FC<any> = (props) => {
 	// 	setModalProps({ open: false, message: '' });
 	// };
 	const scrollPeopleHeader = (e: any) => {
-		const objElement = document.getElementById('goal-header');
+		const objElement = document.getElementById('obj-header');
+		const peopleElement = document.getElementById('goal-header');
 		const wrapElement = document.getElementById('wrap-container');
 
-		if (window.pageYOffset > 30) {
+		if (window.pageYOffset > 80) {
 			objElement?.classList.add('sticky-header');
+			peopleElement?.classList.add('sticky-header');
 			wrapElement?.classList.add('sticky-wrapelement');
 		} else {
 			objElement?.classList.remove('sticky-header');
+			peopleElement?.classList.remove('sticky-header');
 			wrapElement?.classList.remove('sticky-wrapelement');
 		}
 	};

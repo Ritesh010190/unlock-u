@@ -224,7 +224,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeOnboardingPanel]);
 	return (
-		<Collapse in={showAddGoal}>
+		<Collapse in={showAddGoal} className='create-okr-card-wrap'>
 			<Box className='create-okr-card' id='create-okr-card'>
 				{/* <OKRButton
 					className='cancel-btn'

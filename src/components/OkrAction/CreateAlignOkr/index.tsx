@@ -90,7 +90,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 			//topPos = topPos ? topPos - 50 : 0;
 
 			setTimeout(function () {
-				window.scroll({ top: finalPos - 120, left: 0, behavior: 'smooth' });
+				window.scroll({ top: finalPos - 20, left: 0, behavior: 'smooth' });
 			}, 500);
 		}
 	};

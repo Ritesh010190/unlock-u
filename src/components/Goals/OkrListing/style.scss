@@ -14,6 +14,7 @@
 			background: -webkit-linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
 			background: linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
 			filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#E5F0FF', endColorstr='#b3eef5ff',GradientType=0 );
+			display: none;
 		}
 	}
 
@@ -43,7 +44,7 @@
 	padding: 0.75em 0.3125em 0;
 	position: sticky;
 	background: linear-gradient(180deg, rgba(229, 240, 255, 1) 75.6%, rgba(229, 240, 255, 0) 100%);
-	top: 7.819em;
+	top: 3.755em;
 	left: 0;
 	width: 100%;
 	z-index: 9;
@@ -781,21 +782,21 @@
 	@include flex;
 	@include align-items(center);
 	@include justify-content(space-between);
-	margin: 1em 0 0.5em;
+	//margin: 1em 0 0.5em;
 	position: sticky;
-	top: 4em;
+	top: 0em;
 	left: 0;
 	width: 100%;
 	z-index: 9;
 	transition: all 0.3s ease-in-out;
 	background: rgba(229, 240, 255, 1);
 	&:after {
-		width: 100%;
+		width: calc(100% - 6%);
 		height: 1px;
 		content: '';
 		position: absolute;
 		top: 100%;
-		left: 0;
+		left: 3%;
 		background: linear-gradient(90deg, rgba(161, 171, 185, 0.5) 90.37%, rgba(229, 240, 255, 0) 100%);
 	}
 
@@ -1474,7 +1475,7 @@
 		top: 95px;
 	}
 	.people-main-wrapper {
-		padding-top: 65px;
+		//padding-top: 65px;
 	}
 	.wrapper-container {
 		//max-width: 98%;

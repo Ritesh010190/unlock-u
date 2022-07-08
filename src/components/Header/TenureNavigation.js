@@ -16,7 +16,7 @@ import {
 	Link,
 } from '@material-ui/core';
 import { BackArrow, RightArrowIcon } from '../../config/svg/GlobalSvg';
-import { DownFilledArrow, LeftArrow, RightArrow } from '../../config/svg/ArrowSvg';
+import { DownArrowIcon, LeftArrow, RightArrow } from '../../config/svg/ArrowSvg';
 import { HOME, USER_VIEW, ORGANIZATIONS } from '../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
@@ -71,7 +71,7 @@ const TenureStepper = (props) => {
 				className='tenure-stepper-text'
 				handleClick={handleTenureList}
 				id='tenure-btn'
-				icon={<DownFilledArrow />}
+				icon={<DownArrowIcon />}
 			/>
 
 			<MobileStepper
@@ -359,8 +359,8 @@ export default function TenureNavigation(props) {
 							navId && navId === `${idx + 1}${item.year}`
 								? true
 								: cycleId && q.organisationCycleId === parseInt(cycleId)
-									? q.isCurrentQuarter
-									: false;
+								? q.isCurrentQuarter
+								: false;
 						json.label = `${q.symbol}, ${item.year}`;
 						json.id = `${idx + 1}${item.year}`;
 						json.organisationCycleId = q.organisationCycleId;

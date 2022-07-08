@@ -342,7 +342,7 @@
 .tabpanel-inner {
 	//padding: 1.25em 0 0 0;
 	background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
-	min-height: calc(100vh - 224px);
+	min-height: calc(100vh - 217px);
 }
 
 .tabs-secondary {
@@ -355,7 +355,7 @@
 	left: 0;
 	width: 100%;
 	z-index: 9;
-	background: $color-border-tileLight1;
+	//background: $color-border-tileLight1;
 	&.secondary-tab-team {
 		@include align-items(center);
 		@include justify-content(space-between);
@@ -511,7 +511,7 @@
 	&.user-wrapper {
 		&.alignment-maps-wrapper,
 		&.people-maps-wrapper {
-			background: $color-border-tile;
+			//background: $color-border-tile;
 			padding-bottom: 0px;
 			overflow: hidden;
 			height: 100vh;

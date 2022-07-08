@@ -695,7 +695,7 @@ export default class RelaxedMap extends SampleBase {
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
 							//height={'1500px'}
-							height={'calc(100vh - 232px)'}
+							height={'calc(100vh - 217px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							//configures data source settings

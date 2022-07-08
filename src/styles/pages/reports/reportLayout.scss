@@ -7,7 +7,7 @@
 		padding: 0 60px;
 	}
 	.page-subheader {
-		padding-bottom: 1.5em;
+		//padding-bottom: 1.5em;
 	}
 }
 
@@ -84,12 +84,12 @@
 			}
 		}
 		.column-chart,
-		.spline-chart{
-			.chart-legend-default{
+		.spline-chart {
+			.chart-legend-default {
 				@include flex;
 				@include align-items(center);
 				@include justify-content(center);
-			}	
+			}
 		}
 	}
 }

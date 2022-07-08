@@ -14,7 +14,8 @@
 		z-index: 99;
 		@include transition(all 0.3s ease-in-out);
 		padding-bottom: 0;
-		background: $color-border-tileLight1;
+		//background: $color-border-tileLight1;
+		padding-top: 0px;
 		.content-header-wrap {
 			width: 100%;
 			@include flex;

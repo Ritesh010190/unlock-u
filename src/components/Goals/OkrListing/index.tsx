@@ -170,7 +170,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			checkRedirectToUrl();
 		}, 2000);
 
-		window.addEventListener('scroll', scrollList);
+		//window.addEventListener('scroll', scrollList);
 		addClassWelcome();
 
 		const currentSearchedTeam = JSON.parse(getLocalStorageItem('currentSearchedTeam') || '{}');
@@ -181,9 +181,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 
 		return () => {
-			const objHeadClass = document.getElementById('obj-header');
-			objHeadClass?.classList.remove('sticky');
-			window.removeEventListener('scroll', scrollList);
+			//const objHeadClass = document.getElementById('obj-header');
+			//objHeadClass?.classList.remove('sticky');
+			//window.removeEventListener('scroll', scrollList);
 		};
 	});
 
@@ -2172,7 +2172,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					getListing()
 				) : (
 					<>
-						<OkrTabPanel value={tabValue} index={0}>
+						<OkrTabPanel className='' value={tabValue} index={0}>
 							{getListing()}
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={1}>
