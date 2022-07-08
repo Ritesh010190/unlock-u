@@ -1286,6 +1286,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					data: { metricId: '', date: end, type: 'dueDate', dateDetails },
 				});
 			} else {
+				updateGoalStartDate(start, false);
 				updateGoalDueDate(end, false);
 				range && setSelectedDateRange(range);
 				updateDueDays(start, end, selectionType);
@@ -1614,7 +1615,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									</Box>
 								)}
 						</Box>
-						<Box
+						{/* <Box
 							style={{ display: 'none' }}
 							className='drawer-input-field drawer-date-field helperText-bottom'
 							{...({ ref: inputRefOkrDate } as any)}
@@ -1782,7 +1783,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										: ''
 								}
 							/>
-						</Box>
+						</Box> */}
 						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 							<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 							<ReactDateRangePicker

@@ -80,6 +80,7 @@ export default function ReactDateRangePicker(props) {
 		editingOkrNotCreating,
 		resToUseInCalendar,
 	} = props;
+	// console.log(type, minimumDate, maximumDate, satertDateValue, endDateValue, selectedDateRange, KRDateRangeDetail);
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
 	const currentCycleYear = getLocalStorageItem('year') || null;
@@ -104,13 +105,19 @@ export default function ReactDateRangePicker(props) {
 	const [score, setScore] = useState();
 	const { t } = useTranslation();
 
-	// useEffect(() => {
-	// 	minimumDate && setSelectedMinDate(minimumDate);
-	// }, [minimumDate]);
+	useEffect(() => {
+		if (KRDateRangeDetail && KRDateRangeDetail.start && KRDateRangeDetail.end) {
+			minimumDate && setSelectedMinDate(minimumDate);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [minimumDate]);
 
-	// useEffect(() => {
-	// 	maximumDate && setSelectedMaxDate(maximumDate);
-	// }, [maximumDate]);
+	useEffect(() => {
+		if (KRDateRangeDetail && KRDateRangeDetail.start && KRDateRangeDetail.end) {
+			maximumDate && setSelectedMaxDate(maximumDate);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [maximumDate]);
 
 	// useEffect(() => {
 	// 	durationCycleDetail && setDurationCycleDetailForRange(durationCycleDetail);
@@ -125,7 +132,6 @@ export default function ReactDateRangePicker(props) {
 	}, [KRDateRangeDetail]);
 
 	useEffect(() => {
-		console.log('setSelectedDateRange ===>');
 		setSelectedDateRange(
 			selectionType === 'range'
 				? moment().range(new Date(satertDateValue), new Date(endDateValue))
