@@ -77,8 +77,9 @@ export default function ReactDateRangePicker(props) {
 		isOnlyDueDateVisible,
 		isCycleDisable = false,
 		KRDateRangeDetail,
-		editingOkrNotCreating,
 		resToUseInCalendar,
+		editModee,
+		setEditModee,
 	} = props;
 	// console.log(type, minimumDate, maximumDate, satertDateValue, endDateValue, selectedDateRange, KRDateRangeDetail);
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -218,7 +219,7 @@ export default function ReactDateRangePicker(props) {
 			resToUseInCalendar?.myGoalsDetails?.length !== 0 &&
 			contributor > 1 &&
 			score > 0 &&
-			editingOkrNotCreating
+			editModee
 		) {
 			setModalProps({
 				...modalProps,
@@ -231,7 +232,7 @@ export default function ReactDateRangePicker(props) {
 			selectedCycleDetails?.organisationCycleId !== quarterData?.organisationCycleId &&
 			resToUseInCalendar?.myGoalsDetails?.length !== 0 &&
 			contributor > 1 &&
-			editingOkrNotCreating
+			editModee
 		) {
 			setModalProps({
 				...modalProps,
@@ -353,6 +354,8 @@ export default function ReactDateRangePicker(props) {
 								isCurrectCycle={isCurrectCycle}
 								isCycleDisable={isCycleDisable}
 								resToUseInCalendar={resToUseInCalendar}
+								editModee={editModee}
+								setEditModee={setEditModee}
 							/>
 						)}
 					</Box>

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Paper,
@@ -28,7 +28,9 @@ export interface CreateAlignOkrProps {
 	listOkrResult?: any;
 }
 export const CreateAlignOkr: React.FC<any> = (props) => {
-	const { showAddGoalForm } = props;
+	const { 
+		showAddGoalForm,
+	} = props;
 	const { t } = useTranslation();
 
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
@@ -42,6 +44,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	const currentYear = getLocalStorageItem('currentYear') || null;
 	const year: any = getLocalStorageItem('year') || null;
 	const anchorRef = useRef<HTMLButtonElement>(null);
+	const [discardingEditEnablingCreate, setDiscardingEditEnablingCreate] = useState(false);
 
 	const onHandleAddUserClick = (event: any) => {
 		setCustomStyle(false);
@@ -82,6 +85,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	};
 
 	const scrollTo = (e: any) => {
+		setDiscardingEditEnablingCreate(true);
 		let element = document.getElementById('dashboard');
 		if (element) {
 			let eleHeight = element!.offsetHeight;
@@ -94,7 +98,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 			}, 500);
 		}
 	};
-
+	
 	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(anchorEl ? false : true);

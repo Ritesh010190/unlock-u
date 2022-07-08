@@ -46,6 +46,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		activeOnboardingPanel,
 		finalSubmitted,
 		setFinalSubmitted,
+		editModee,
+		setEditModee,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
@@ -521,6 +523,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								calloutsData={calloutsData}
 								finalSubmitted={finalSubmitted}
 								krFocus={props.krFocus}
+								editModee={editModee}
+								setEditModee={setEditModee}
 								{...props}
 							/>
 						</Fragment>
