@@ -1729,10 +1729,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			setOkrType('1');
 		}
 	}, [showArchiveList]);
-	const handleOkrTypeChange = (event: any) => {
+	const handleOkrTypeChange = (tabValue: any) => {
 		setTabValue(0);
-		setOkrType(event.target.value);
-		currentDashboardTab(event.target.value);
+		setOkrType(tabValue);
+		currentDashboardTab(tabValue);
 	};
 
 	const handleOkrTypeClose = () => {
@@ -1922,6 +1922,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				tabToOpen,
 			})
 		);
+		if (newValue !== 0) {
+			showHideArchiveList(0);
+		}
 	};
 
 	// based on save action type calling okrTeamDetails api
@@ -2037,7 +2040,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				>
 					<Fragment>
 						<Box className='obj-title-wrap'>
-							{props.isFutureCycle !== true && (
+							{/* {props.isFutureCycle !== true && (
 								<Select
 									className='okr-type-select'
 									id='my-okr-selectbox'
@@ -2080,13 +2083,16 @@ export const OkrListing: React.FC<any> = (props) => {
 										{t('archive')}
 									</MenuItem>
 								</Select>
-							)}
+							)} */}
 							<OkrListingTabs
 								t={t}
 								okrType={okrType}
 								handleTabChange={handleTabChange}
 								tabValue={tabValue}
 								userDetail={userDetail}
+								showHideArchiveList={showHideArchiveList}
+								showArchiveList={showArchiveList}
+								handleOkrTypeChange={handleOkrTypeChange}
 								{...props}
 							/>
 							{!showAddGoal && props.isFutureCycle !== true && (

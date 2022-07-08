@@ -128,7 +128,6 @@
 		min-width: 270px;
 		max-width: 270px;
 		margin-left: -135px;
-
 		.MuiPaper-root {
 			//margin-top: -0.5625em;
 			.connnector-icon {
@@ -137,11 +136,53 @@
 			}
 			ul {
 				li {
-					padding-left: 0.625em;
-					padding-right: 0.625em;
+					padding: 0.625em;
 					.MuiTypography-root {
 						text-transform: capitalize;
 					}
+				}
+			}
+		}
+	}
+	&.popper-okr-menu {
+		margin-left: -95px;
+		margin-top: 5px;
+		z-index: 9990;
+		.MuiPaper-root {
+			ul {
+				li {
+					padding: 0.625em 1em;
+					.MuiTypography-root {
+						text-transform: capitalize;
+					}
+					&.active {
+						background: $color-secondary2;
+					}
+				}
+			}
+		}
+		.MuiPaper-root {
+			&::after,
+			&::before {
+				border: 10px solid transparent;
+				border-bottom-color: $color-white;
+				position: absolute;
+				content: '';
+				left: 40px;
+				top: -20px;
+			}
+		}
+
+		&[x-placement='top-start'] {
+			.MuiPaper-root {
+				margin-top: 0px;
+				margin-bottom: 0.3em;
+				&::after,
+				&::before {
+					border-top-color: $color-white;
+					border-bottom-color: transparent;
+					bottom: -20px;
+					top: auto;
 				}
 			}
 		}
