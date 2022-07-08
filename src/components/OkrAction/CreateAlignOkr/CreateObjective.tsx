@@ -168,6 +168,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				new Date(formatDate(date) || new Date()),
 				'days'
 			);
+
 			return {
 				...item,
 				isTyped: false,
@@ -175,8 +176,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					? formatDate(date)
 					: cycle?.organisationCycleId !== parseInt(cycleId)
 					? formatDate(date)
-					: item.dueDate,
-				startDate: startDate ? startDate : item.startDate,
+					: formatDate(date),
+				startDate: startDate,
 			};
 		});
 
