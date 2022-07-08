@@ -146,6 +146,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				item.checkInDetails?.trim() === '<p></p>' ||
 				item.checkInDetails?.trim() === '<p><br></p>'
 		).length;
+		setCheckInDataCopy = setCheckInDataCopy.map(
+			(item: any) => {
+				return {
+					...item,
+					checkInDetails: item.checkInDetails === null ? '' : item.checkInDetails,
+				}
+			}
+		);
 		if (findBlankField === checkInData.length) {
 			showApiMsgs(t('leastFieldError'), 'error');
 		} else {
