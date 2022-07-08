@@ -211,6 +211,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	}, [objectiveDetail.objectiveName]);
 
 	useEffect(() => {
+		console.log(objectiveDetail);
+	}, [objectiveDetail]);
+
+	useEffect(() => {
 		if (
 			showAddGoal &&
 			activeOnboardingPanel === 'createOkr' &&
