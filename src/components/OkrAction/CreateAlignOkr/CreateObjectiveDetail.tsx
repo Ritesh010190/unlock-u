@@ -355,10 +355,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 													}
 												}}
 												bottomChildComponent={
-													props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
-														<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days`}</>
-													) : (
+													parseInt(selectedCycleDetails?.organisationCycleId) >
+													parseInt(props.userSelectedCycle?.organisationCycleId) ? (
 														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
+													) : (
+														<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days`}</>
 													)
 												}
 												allCycleDetails={allCycleDetails}
