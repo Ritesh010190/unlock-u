@@ -571,7 +571,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											</Box>
 										</Box>
 										<Box className='okr-col3'>
-											<Box className='date-settings'>
+											<Box className='set-timeline-area'>
 												{console.log(keyData)}
 												{console.log('objectiveDetail', objectiveDetail)}
 												<Box className='calender-date' id={'create-kr-cal-date'}>

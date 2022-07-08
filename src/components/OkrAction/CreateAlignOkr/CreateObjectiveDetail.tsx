@@ -305,7 +305,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 								<Box className='okr-col3'>
-									<Box className='date-settings'>
+									<Box className='set-timeline-area'>
 										<Box className='calender-date' id={'create-okr-cal-date'}>
 											<ReactDateRangePicker
 												type={'CreateObjectiveAttribute'}
