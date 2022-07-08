@@ -55,9 +55,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			if (modalPropsOKR.type === 'updateDateForOKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
 				handleDateChange(modalPropsOKR.data.date, '', modalPropsOKR.data.startDate, selectedCycleDetails);
-			} else if (modalPropsOKR.type === 'createFutureOkr') {
-				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
-				handleDateChange(modalPropsOKR.data.date, '', modalPropsOKR.data.startDate, selectedCycleDetails);
+				setSelectedDateRange(modalPropsOKR.dateRange);
 			}
 		}
 		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
@@ -310,7 +308,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												) => {
 													if (!isCycleChanged) {
 														// dateChangeHandler(range, start, end, selectionType);
-														setSelectedDateRange(range);
+														// setSelectedDateRange(range);
+														console.log(range);
 														setModalPropsOKR({
 															open: true,
 															type: 'updateDateForOKR',
@@ -319,19 +318,19 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 																: t('updateObjAttrNoContributor'),
 															module: 'user',
 															data: { date: end, okr: objectiveDetail, startDate: start },
+															dateRange: range,
 														});
 													} else {
-														// updateDueDays(start, end, selectionType);
-														setSelectedDateRange(range);
-														// setModalPropsOKR({
-														// 	open: true,
-														// 	type: 'createFutureOkr',
-														// 	message: hasContributor(objectiveDetail)
-														// 		? t('onSelectFutureOkrWithContributors')
-														// 		: t('onSelectFutureOkrWithNoContributor'),
-														// 	module: 'user',
-														// 	data: { date: end, okr: objectiveDetail, startDate: start },
-														// });
+														setModalPropsOKR({
+															open: true,
+															type: 'updateDateForOKR',
+															message: hasContributor(objectiveDetail)
+																? t('updateObjectiveAttribute')
+																: t('updateObjAttrNoContributor'),
+															module: 'user',
+															data: { date: end, okr: objectiveDetail, startDate: start },
+															dateRange: range,
+														});
 													}
 												}}
 												bottomChildComponent={`Due in ${getDueDays(
@@ -478,6 +477,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								addNewKR={addNewKR}
 								updateFormDetail={updateFormDetail}
 								resetKeyAttributeById={resetKeyAttributeById}
+								dateCycle={selectedCycleDetails}
 								keyData={item}
 								deleteAddedKR={deleteAddedKR}
 								formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}

@@ -46,7 +46,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
-
+	const cycleId: any = getLocalStorageItem('cycleId') || 0;
 	const defaultGaolDateError = { error: '', helperText: '', type: '' };
 	const defaultFormError = { error: '', helperText: '', type: '' };
 
@@ -147,6 +147,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 		};
 	}, [goalDetail]);
 
+	useEffect(() => {
+		setObjectiveDetail({
+			...objectiveDetail,
+			symbol: props.userSelectedCycle.symbol,
+		});
+	}, [props.userSelectedCycle]);
+
 	/**
 	 * @param date
 	 * @param _name
@@ -161,9 +168,15 @@ export const CreateObjective: React.FC<any> = (props) => {
 			return {
 				...item,
 				isTyped: false,
-				dueDate: datesDifferenceInDays ? formatDate(date) : item.dueDate,
+				dueDate: datesDifferenceInDays
+					? formatDate(date)
+					: cycle?.organisationCycleId !== parseInt(cycleId)
+					? formatDate(date)
+					: item.dueDate,
+				startDate: startDate ? startDate : item.startDate,
 			};
 		});
+
 		setObjectiveDetail({
 			...objectiveDetail,
 			endDate: formatDate(date),
@@ -174,12 +187,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 			year: cycle?.year,
 			symbol: cycle?.symbol,
 		});
+
 		getCallAutoSave({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData], isTyped: true });
 	};
-
-	useEffect(() => {
-		console.log(objectiveDetail);
-	}, [objectiveDetail]);
 
 	/**
 	 *

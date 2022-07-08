@@ -881,7 +881,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				{...provided.draggableProps}
 				{...provided.dragHandleProps}
 				className={
-					(getLocalStorageItem('goalType') && okr.goalObjectiveId === highlightGoalId) ||
+					(getLocalStorageItem('goalType') && okr.goalObjectiveId === parseInt(highlightGoalId)) ||
 					okr.goalObjectiveId === highlightTeamsOkrId
 						? 'my-obj-listing-content obj-listing-content newly-highlighted'
 						: maxObjectiveId && okr.goalObjectiveId > maxObjectiveId

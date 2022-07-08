@@ -84,6 +84,7 @@ interface CreateKeyResultProps {
 	listOkrResult?: any;
 	krFocus?: boolean;
 	userSelectedCycle?: any;
+	dateCycle?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -118,6 +119,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		finalSubmitted,
 		userSelectedCycle,
 		currentCycleEndDate,
+		dateCycle,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const loginUserAvatar = getUserDetails();
@@ -470,14 +472,30 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		}
 		return Boolean(keyData) && keyData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && keyData.metricId;
 	};
+	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>();
 
-	const [selectedDateRange, setSelectedDateRange] = useState<any>([]);
-	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(props.userSelectedCycle);
+	useEffect(() => {
+		setSelectedCycleDetails(dateCycle);
+	}, [dateCycle]);
+
 	const [allCycleDetails, setAllCycleDetails] = useState<any>([]);
 	useEffect(() => {
 		let getCycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
 		setAllCycleDetails(getCycleDetails);
 	}, []);
+
+	const [selectedDateRange, setSelectedDateRange] = useState<any>({
+		start: keyData.startDate,
+		end: keyData.dueDate,
+	});
+
+	useEffect(() => {
+		setSelectedDateRange({
+			...selectedDateRange,
+			start: keyData.startDate,
+			end: keyData.dueDate,
+		});
+	}, [keyData]);
 
 	return (
 		<Fragment>
@@ -558,8 +576,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 														<ReactDateRangePicker
 															currentCycleEndDate={currentCycleEndDate}
 															durationCycleDetail={durationCycleDetail}
-															satertDateValue={objectiveDetail.startDate}
-															endDateValue={objectiveDetail.endDate}
+															satertDateValue={keyData.startDate}
+															endDateValue={keyData.dueDate}
 															minimumDate={objectiveDetail.startDate}
 															maximumDate={objectiveDetail.endDate}
 															handleDateSelection={(
@@ -570,7 +588,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																isCycleChanged: Boolean
 															) => {
 																if (!isCycleChanged) {
-																	console.log(start, end);
 																	// dateChangeHandler(range, start, end, selectionType);
 																	if (keyData?.contributors.length >= 1) {
 																		setModalPropsOKR({
@@ -600,10 +617,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																// 	setSelectedDateRange(range);
 																// }
 															}}
-															bottomChildComponent={`Due in ${getDueDays(
-																objectiveDetail.startDate,
-																objectiveDetail.endDate
-															)} days`}
+															bottomChildComponent={`Due in ${getDueDays(keyData.startDate, keyData.dueDate)} days`}
 															allCycleDetails={allCycleDetails}
 															selectedCycleDetails={selectedCycleDetails}
 															setSelectedCycleDetails={setSelectedCycleDetails}

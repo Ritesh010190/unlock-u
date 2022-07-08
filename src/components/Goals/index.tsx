@@ -620,8 +620,9 @@ export const Goals: React.FC<any> = (props) => {
 		if (listOkrResult.myGoalOkrResponses) {
 			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
 		}
-
-		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
+		if (parseInt(objectiveDetail.objectiveCycleId) === parseInt(currentCycleId)) {
+			setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
+		}
 		/**---Max Id ------------ */
 		setFormSubmit(true);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
@@ -654,9 +655,13 @@ export const Goals: React.FC<any> = (props) => {
 			const response = await addUpdateObjective(dataToSave, isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				if (objectiveDetail.objectiveCycleId !== parseInt(currentCycleId)) {
-					redirectToCycle(objectiveDetail.objectiveCycleId);
+					props.resetOkr();
 					setShowArchiveList(false);
 					setFormSubmit(false);
+					showAddGoalForm(false);
+					setLocalStorageItem('goalType', objectiveDetail.goalTypeId);
+					setLocalStorageItem('highlightGoal', response.data.entityList[0].goalObjectiveId);
+					redirectToCycle(objectiveDetail.objectiveCycleId);
 					setTimeout(() => {
 						enqueueSnackbar(
 							type === Enums.THREE
