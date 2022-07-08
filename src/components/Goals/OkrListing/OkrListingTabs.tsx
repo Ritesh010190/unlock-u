@@ -129,6 +129,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 							onClick={(e: any) => {
 								showHideArchiveList(0);
 								handleClose(e);
+								props.handleOkrTypeChange(0);
 							}}
 							className={tabValue === 0 && showArchiveList === false ? 'active' : ''}
 							id='my-okr-link'
@@ -142,6 +143,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 							onClick={(e: any) => {
 								showHideArchiveList(1);
 								handleClose(e);
+								props.handleOkrTypeChange(1);
 							}}
 							className={showArchiveList === true ? 'active' : ''}
 							id='archive-link'
