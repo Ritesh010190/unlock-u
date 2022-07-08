@@ -30,6 +30,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [directReporteesLoaded, setDirectReporteesLoaded] = useState<boolean>(false);
 	const [isEdit, setIsEdit] = useState<boolean>(false);
 	const [viewToShow, setViewToShow] = useState<string>('');
+	const [isDataSaving, setIsDataSaving] = useState<boolean>(false);
+	const [isDataLoaded, setIsDataLoaded] = useState<boolean>(false);
 
 	useEffect(() => {
 		setSelectedUser(userDetail);
@@ -73,8 +75,11 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 
 	const fetchDirectReportees = async () => {
+		setIsDataLoaded(false);
+		setCheckInData([]);
 		let directEmployeeRes = await props.getUserDirectEmployees(userDetail.employeeId);
 		if (directEmployeeRes.data.status === Enums.STATUS_SUCCESS) {
+			setIsDataLoaded(() => true);
 			setDirectReporteesLoaded(true);
 			if (directEmployeeRes.data.entityList.length) {
 				setDirectReportees(handleSelectedReportee(directEmployeeRes.data.entityList));
@@ -85,6 +90,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const fetchCheckInData = async () => {
 		let data = `empId=${selectedUser.employeeId}&startDate=${selectedDate.startDate}&endDate=${selectedDate.endDate}`;
 		let checkInDataResponse = await props.getCheckInData(data);
+		setIsDataLoaded(() => false);
+		setCheckInData([]);
 		if (checkInDataResponse.data.status === Enums.STATUS_SUCCESS) {
 			let data = checkInDataResponse.data.entityList;
 			let updateResponse = data.map((item: any) => {
@@ -96,6 +103,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			});
 			setCheckInData(updateResponse);
 			props.showLoader(false);
+			setIsDataLoaded(true);
 		}
 	};
 
@@ -112,6 +120,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setSelectedDate(getLastDate);
 				setCurrentDate(getLastDate);
 			}
+			setIsDataSaving(false);
 		}
 	};
 
@@ -121,16 +130,22 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 
 	const handleQuestionChange = (e: any, checkInQuestion: any, index: number) => {
-		const { value, name } = e.target;
 		let checkInDataClone = [...checkInData];
-		checkInDataClone[index].checkInDetails = value;
+		checkInDataClone[index].checkInDetails = e;
 		// checkInDataClone[index].isEdited = true;
 		setCheckInData(checkInDataClone);
 	};
 
 	const handleCheckInUpdate = async (e: any) => {
+		setIsDataSaving(true);
 		let setCheckInDataCopy = [...checkInData];
-		let findBlankField = setCheckInDataCopy.filter((item: any) => item.checkInDetails === '').length;
+		let findBlankField = setCheckInDataCopy.filter(
+			(item: any) =>
+				!item.checkInDetails ||
+				item.checkInDetails?.trim() === '' ||
+				item.checkInDetails?.trim() === '<p></p>' ||
+				item.checkInDetails?.trim() === '<p><br></p>'
+		).length;
 		if (findBlankField === checkInData.length) {
 			showApiMsgs(t('leastFieldError'), 'error');
 		} else {
@@ -160,9 +175,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	const onSelectedUser = (user: any, isDirectReportee?: boolean) => {
 		if (isDirectReportee) {
-			// fetchDirectReportees();
 			setSelectedUser(user);
-			window.scroll({ top: 120, behavior: 'smooth' });
+			window.scroll({ top: 0, behavior: 'smooth' });
 		} else {
 			setSelectedUser(user[0]);
 		}
@@ -170,6 +184,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 
 	const handleGoBack = useCallback(() => {
+		setIsDataLoaded(false);
 		setSelectedUser(userDetail);
 	}, [selectedUser]);
 
@@ -240,18 +255,25 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 					<WeekRangeTabPanel>
-						<QuesAns
-							checkInData={checkInData}
-							handleQuestionChange={handleQuestionChange}
-							handleCheckInUpdate={handleCheckInUpdate}
-							currentDate={currentDate}
-							viewToShow={viewToShow}
-							canCheckInEdit={canCheckInEdit}
-							showQuestionHeading={showQuestionHeading}
-							editCheckIn={editCheckIn}
-							isEdit={isEdit}
-							selectedUser={selectedUser}
-						/>
+						{isDataLoaded ? (
+							<QuesAns
+								checkInData={checkInData}
+								handleQuestionChange={handleQuestionChange}
+								handleCheckInUpdate={handleCheckInUpdate}
+								currentDate={currentDate}
+								viewToShow={viewToShow}
+								canCheckInEdit={canCheckInEdit}
+								showQuestionHeading={showQuestionHeading}
+								editCheckIn={editCheckIn}
+								isEdit={isEdit}
+								selectedUser={selectedUser}
+								isDataSaving={isDataSaving}
+							/>
+						) : (
+							<Box className='loading-center'>
+								<Typography>{t('loading')}</Typography>
+							</Box>
+						)}
 					</WeekRangeTabPanel>
 				</Box>
 				<Box className='col-one-third'>
