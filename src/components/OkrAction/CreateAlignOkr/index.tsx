@@ -44,7 +44,6 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	const currentYear = getLocalStorageItem('currentYear') || null;
 	const year: any = getLocalStorageItem('year') || null;
 	const anchorRef = useRef<HTMLButtonElement>(null);
-	const [discardingEditEnablingCreate, setDiscardingEditEnablingCreate] = useState(false);
 
 	const onHandleAddUserClick = (event: any) => {
 		setCustomStyle(false);
@@ -85,7 +84,6 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	};
 
 	const scrollTo = (e: any) => {
-		setDiscardingEditEnablingCreate(true);
 		let element = document.getElementById('dashboard');
 		if (element) {
 			let eleHeight = element!.offsetHeight;

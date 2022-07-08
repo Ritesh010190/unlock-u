@@ -170,7 +170,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
 	//For Pop-ups if cycle change using cycle selector inside calendar (Editing Future and current Cycle OKRs OP-7349) (not during creating)
 	const [editModee, setEditModee] = useState(false);
-	console.log('okrlisting editModee', editModee);
+	
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
