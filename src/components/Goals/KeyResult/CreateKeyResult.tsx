@@ -237,7 +237,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		}
 		setOpenDrawer(true);
 	};
-	console.log('editModee', editModee)
+	
 	const isKRAttributeUpdated = () => {
 		if ((goalDetail && goalDetail.actionType === 'editKR') || goalDetail.actionType === 'addNewKr') {
 			const keyDetails = goalDetail?.okr.assignmentTypeId === 1 ? goalDetail.okr : goalDetail.kr;
