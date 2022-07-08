@@ -151,7 +151,7 @@
 			z-index: 1;
 		}
 		&.virtualAlignmentList {
-			border-bottom: 1px solid $color-input-fieldLight1;
+			border-bottom: 1px solid rgba($color-input-field, 0.5);
 			&:hover {
 				@include box-shadow(none);
 				transform: none;

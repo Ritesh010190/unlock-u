@@ -736,7 +736,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 									]}
 
 									{alignmentMap &&
-										okr.employeeId &&
+										okr.employeeId >= 0 &&
 										userDetail.employeeId !== okr.employeeId && [
 											// checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
 											// 	<MenuItem
@@ -821,7 +821,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										]}
 
 									{alignmentMap &&
-										okr.employeeId &&
+										okr.employeeId >= 0 &&
 										userDetail.employeeId === okr.employeeId && [
 											!isLocked &&
 												goalType === 'okr' &&

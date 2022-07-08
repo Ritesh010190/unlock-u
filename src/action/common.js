@@ -20,13 +20,6 @@ export const showLoader = (showLoaderStatus) => {
 	};
 };
 
-export const userAdded = (userAddedStatus) => {
-	return {
-		type: actionTypes.USER_ADDED,
-		payload: userAddedStatus,
-	};
-};
-
 /**
  * Update Route
  * @param {*} route
@@ -207,3 +200,7 @@ export const getUserSelectedCycle = (payload) => ({
 	payload,
 });
 
+export const teamCycleDetails = (payload) => ({
+	type: actionTypes.TEAM_CYCLE_DETAILS,
+	payload,
+});

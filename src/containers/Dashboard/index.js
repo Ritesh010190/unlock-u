@@ -99,6 +99,7 @@ import {
 	userClosedGuidedTour,
 	updateCurrentCycleId,
 	currentCycleIdObject,
+	getCycleDetails,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -219,6 +220,7 @@ const mapStateToProps = (state) => {
 		currentCycleId: state.commonReducer.currentCycleId,
 		cycleIdDetails: state.commonReducer.cycleIdDetails,
 		userSelectedCycle: state.commonReducer.userSelectedCycle,
+		teamCycleDetails: state.commonReducer.teamCycleDetails,
 	};
 };
 
@@ -352,6 +354,7 @@ const mapDispatchToProps = (dispatch) =>
 			showRefreshSnackBar,
 			updateCurrentCycleId,
 			currentCycleIdObject,
+			getCycleDetails,
 		},
 		dispatch
 	);

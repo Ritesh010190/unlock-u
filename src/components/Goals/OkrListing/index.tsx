@@ -35,6 +35,7 @@ import {
 	contributorObject,
 	nextOKRObjectToEdit,
 	GAevent,
+	getSelectedCycle,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
@@ -59,6 +60,7 @@ import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg
 import { OKRButton } from '../../Common/OKRButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { CycleDropdown } from '../../Common/CycleDropdown';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -159,12 +161,15 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [showProgressCard, setShowProgressCard] = useState<boolean>(false);
 	const [nextObjectToEdit, setNextEditedObjective] = useState<any>(nextOKRObjectToEdit);
 
+	const [resToUseInCalendar, setResToUseInCalendar] = useState<any>();
 	const [alignedStatusData, setAlignedStatusData] = useState<any>({
 		source: 0,
 		goalKeyId: 0,
 		sourceType: 0,
 	});
 	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
+	//Pop-ups if cycle change using cycle selector inside calendar (Editing Future and current Cycle OKRs OP-7349) (not during creating)
+	const [editingOkrNotCreating, setEditingOkrNotCreating] = useState<boolean>(false)
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
@@ -853,6 +858,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any, key: number) => {
 		showAddGoalForm(false);
 		if (type === 1) {
+			setResToUseInCalendar(okr);
 			const updatedOkr =
 				okr && okr?.contributors && okr?.myGoalsDetails
 					? {
@@ -972,7 +978,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setSelectedContributorDetails({
 			...selectedContributorDetails,
 			...selectedUser,
-			cycleId:cycleId,
+			cycleId: cycleId,
 			goalObjectiveId: goalId,
 			goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
 			goalTypeId: okrDetails?.goalTypeId,
@@ -1103,7 +1109,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																	setArchiveMyGoalList={setArchiveMyGoalList}
 																	myGoalList={myGoalList}
 																	setMyGoalList={setMyGoalList}
-																	showApiMsgs={showApiMsgs}
+																	setEditingOkrNotCreating={setEditingOkrNotCreating}
+																	editingOkrNotCreating={editingOkrNotCreating}
 																/>
 															</Fragment>
 														)}
@@ -1337,7 +1344,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				setSelectedContributorDetails({
 					...selectedContributorDetails,
 					...selectedUser,
-					cycleId:cycleId,
+					cycleId: cycleId,
 					goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
 					goalTypeId: okrDetails?.goalTypeId,
 					krStatusId: Enums.ONE,
@@ -2162,6 +2169,8 @@ export const OkrListing: React.FC<any> = (props) => {
 									(tabValue === 0 || tabValue === 2) &&
 									showAddGoal
 								}
+								editingOkrNotCreating={editingOkrNotCreating}
+								resToUseInCalendar={resToUseInCalendar}
 							/>
 						</>
 					)}

@@ -153,12 +153,12 @@ const ReportFilter: React.FC<any> = (props: any) => {
 																</Typography>
 																<Typography variant='subtitle2'>
 																	<UserReportingToIcon />
-																	{team.teamHeadName && team.teamHeadName.length > 10 ? (
-																		<Tooltip arrow title={team?.teamHeadName} aria-label='Teams'>
-																			<span>{team?.teamHeadName.substring(0, 9)}...</span>
+																	{team.teamName && team.teamName.length > 10 ? (
+																		<Tooltip arrow title={team?.teamName} aria-label='Teams'>
+																			<span>{team?.teamName.substring(0, 9)}...</span>
 																		</Tooltip>
 																	) : (
-																		<span>{team.teamHeadName}</span>
+																		<span>{team.teamName}</span>
 																	)}
 																</Typography>
 															</Box>

@@ -76,7 +76,7 @@ import {
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../action/search';
-import { updatePage, updateRoute, getUserById, showLoader, userAdded } from '../../action/common';
+import { updatePage, updateRoute, getUserById, showLoader } from '../../action/common';
 import { Admin } from '../../components/Admin';
 import { globalSearchAPIWithTeam, searchTeamEmpAPI, searchEmployeeInRole } from '../../action/search';
 const mapStateToProps = (state) => {
@@ -94,7 +94,6 @@ const mapStateToProps = (state) => {
 		listMasterDataSuccess: state.commonReducer.listMasterDataSuccess,
 		listMasterDataError: state.commonReducer.listMasterDataError,
 		loaderStatus: state.commonReducer.loaderStatus,
-		isUserAdded: state.commonReducer.isUserAdded,
 		addUsersSuccess: state.usersReducer.addUsersSuccess,
 		addUsersPending: state.usersReducer.addUsersPending,
 		addUsersError: state.usersReducer.addUsersError,
@@ -240,7 +239,6 @@ const mapDispatchToProps = (dispatch) =>
 			assignedEmployeeTeam,
 			validateBulkFileUpload,
 			validateBulkEmailsUpload,
-			userAdded,
 		},
 		dispatch
 	);

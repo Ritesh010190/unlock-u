@@ -66,7 +66,7 @@
 				padding-top: 0.75em;
 				padding-bottom: 0.75em;
 				cursor: pointer;
-				border-bottom: 1px solid $color-input-fieldLight4;
+				border-bottom: 1px solid rgba($color-input-field, 0.2);
 				.MuiListItemAvatar-root {
 					min-width: 2em;
 					@include flex;
@@ -135,7 +135,7 @@
 .people-view-wrapper {
 	.people-feedback-btn {
 		background: $color-white;
-		border: 1px solid $color-input-fieldLight1;
+		border: 1px solid rgba($color-input-field, 0.5);
 		border-radius: 50px;
 		font-size: $font-size-h5;
 		color: $color-primary2;

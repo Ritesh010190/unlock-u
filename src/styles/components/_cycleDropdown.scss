@@ -1,3 +1,4 @@
+/**tenure drawer list start here**/
 .tenure-drawer {
 	// z-index: 9990 !important;
 	height: auto;
@@ -32,6 +33,8 @@
 		}
 	}
 }
+
+/**cycle list start here**/
 .tenure-list {
 	//border-top: 1px solid $color-input-fieldLight4;
 	height: calc(100vh - 64px);
@@ -143,5 +146,36 @@
 	}
 	.MuiTouchRipple-root {
 		display: none;
+	}
+}
+
+/**cycle dropdown start here**/
+
+.cycle-dropdown {
+	position: relative;
+	display: inline-block;
+	.tenure-list {
+		position: absolute;
+		z-index: 99;
+		top: 38px;
+		right: 0;
+		width: 282px;
+		height: auto;
+		max-height: 294px;
+		background: $color-white;
+		@include box-shadow(2px 0px 10px rgba($color-primary1, 0.12));
+		@include border-radius(8px);
+		.MuiPaper-elevation1 {
+			.MuiExpansionPanelSummary-root {
+				padding: 0 0.9375em;
+			}
+			.MuiExpansionPanelDetails-root {
+				nav {
+					.MuiListItem-button {
+						padding-left: 2.65em;
+					}
+				}
+			}
+		}
 	}
 }
