@@ -283,6 +283,20 @@
 					padding-top: 0.1875em;
 				}
 			}
+			.date-settings {
+				.MuiInputLabel-root {
+					display: none;
+				}
+				input {
+					padding: 0;
+					width: 4em;
+				}
+				.calender-date {
+					button {
+						padding: 0;
+					}
+				}
+			}
 			.delta-settings {
 				position: absolute;
 				@include flex;
