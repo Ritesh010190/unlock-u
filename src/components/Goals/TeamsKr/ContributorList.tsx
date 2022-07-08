@@ -753,6 +753,7 @@ export const DueDateInput = (props: any) => {
 	};
 	return (
 		<ReactDateRangePicker
+			type={'ContributorList'}
 			selectedCycleDetails={props.selectedCycleDetails}
 			currentCycleEndDate={new Date(props.data['dueDate'] || new Date())}
 			durationCycleDetail={props.durationCycleDetail}

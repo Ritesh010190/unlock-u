@@ -51,6 +51,7 @@ import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 
 export default function ReactDateRangePicker(props) {
 	const {
+		type,
 		isCustomStyle,
 		popperAnchorOrigin,
 		popperTransformOrigin,
@@ -74,6 +75,7 @@ export default function ReactDateRangePicker(props) {
 		isDateRangeTextFieldVisible,
 		isOnlyDueDateVisible,
 		isCycleDisable = false,
+		KRDateRangeDetail,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -109,6 +111,15 @@ export default function ReactDateRangePicker(props) {
 	// }, [durationCycleDetail]);
 
 	useEffect(() => {
+		if (KRDateRangeDetail && KRDateRangeDetail.start && KRDateRangeDetail.end) {
+			const range = moment().range(new Date(KRDateRangeDetail.start), new Date(KRDateRangeDetail.end));
+			setSelectedDateRange(range);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [KRDateRangeDetail]);
+
+	useEffect(() => {
+		console.log('setSelectedDateRange ===>');
 		setSelectedDateRange(
 			selectionType === 'range'
 				? moment().range(new Date(satertDateValue), new Date(endDateValue))

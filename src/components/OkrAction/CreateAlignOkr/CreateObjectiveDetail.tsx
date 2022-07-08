@@ -295,6 +295,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									<Box className='date-settings'>
 										<Box className='calender-date' id={'create-okr-cal-date'}>
 											<ReactDateRangePicker
+												type={'CreateObjectiveAttribute'}
 												currentCycleEndDate={currentCycleEndDate}
 												durationCycleDetail={durationCycleDetail}
 												satertDateValue={objectiveDetail.startDate}
@@ -313,7 +314,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 													if (!isCycleChanged) {
 														// dateChangeHandler(range, start, end, selectionType);
 														// setSelectedDateRange(range);
-														console.log(range);
+														// console.log(range);
 														setModalPropsOKR({
 															open: true,
 															type: 'updateDateForOKR',
@@ -325,16 +326,17 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 															dateRange: range,
 														});
 													} else {
-														setModalPropsOKR({
-															open: true,
-															type: 'updateDateForOKR',
-															message: hasContributor(objectiveDetail)
-																? t('updateObjectiveAttribute')
-																: t('updateObjAttrNoContributor'),
-															module: 'user',
-															data: { date: end, okr: objectiveDetail, startDate: start },
-															dateRange: range,
-														});
+														// setModalPropsOKR({
+														// 	open: true,
+														// 	type: 'updateDateForOKR',
+														// 	message: hasContributor(objectiveDetail)
+														// 		? t('updateObjectiveAttribute')
+														// 		: t('updateObjAttrNoContributor'),
+														// 	module: 'user',
+														// 	data: { date: end, okr: objectiveDetail, startDate: start },
+														// 	dateRange: range,
+														// });
+														setSelectedDateRange(range);
 													}
 												}}
 												bottomChildComponent={`Due in ${getDueDays(

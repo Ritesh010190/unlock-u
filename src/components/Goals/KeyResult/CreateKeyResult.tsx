@@ -484,14 +484,15 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setAllCycleDetails(getCycleDetails);
 	}, []);
 
-	const [selectedDateRange, setSelectedDateRange] = useState<any>({
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const [KRDateRangeDetail, setKRDateRangeDetail] = useState<any>({
 		start: keyData.startDate,
 		end: keyData.dueDate,
 	});
 
 	useEffect(() => {
-		setSelectedDateRange({
-			...selectedDateRange,
+		setKRDateRangeDetail({
+			...KRDateRangeDetail,
 			start: keyData.startDate,
 			end: keyData.dueDate,
 		});
@@ -574,6 +575,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 												<Box className='calender-date' id={'create-kr-cal-date'}>
 													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
 														<ReactDateRangePicker
+															type={'CreateKR'}
 															currentCycleEndDate={currentCycleEndDate}
 															durationCycleDetail={durationCycleDetail}
 															satertDateValue={keyData.startDate}
@@ -631,6 +633,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															setSelectedDateRange={setSelectedDateRange}
 															isDateRangeTextFieldVisible={false}
 															isOnlyDueDateVisible={true}
+															KRDateRangeDetail={KRDateRangeDetail || null}
 														/>
 													) : (
 														<></>
