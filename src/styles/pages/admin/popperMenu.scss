@@ -162,14 +162,16 @@
 			}
 		}
 		.MuiPaper-root {
-			&::after,
 			&::before {
-				border: 10px solid transparent;
-				border-bottom-color: $color-white;
-				position: absolute;
+				width: 15px;
+				height: 15px;
 				content: '';
+				position: absolute;
 				left: 40px;
-				top: -20px;
+				top: -8px;
+				background: $color-white;
+				transform: rotate(45deg);
+				@include box-shadow(-1px 0px 10px 0 rgba($color-primary2, 0.12));
 			}
 		}
 
