@@ -120,6 +120,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setSelectedDate(getLastDate);
 				setCurrentDate(getLastDate);
 			}
+			setIsDataSaving(false);
 		}
 	};
 
@@ -147,7 +148,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		).length;
 		if (findBlankField === checkInData.length) {
 			showApiMsgs(t('leastFieldError'), 'error');
-			setIsDataSaving(false);
 		} else {
 			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
@@ -155,7 +155,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				props.isCheckinSubmitted();
 				getCheckInDates();
 				setIsEdit(false);
-				setIsDataSaving(false);
 			}
 		}
 	};
