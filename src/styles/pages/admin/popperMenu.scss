@@ -179,11 +179,10 @@
 			.MuiPaper-root {
 				margin-top: 0px;
 				margin-bottom: 0.3em;
-				&::after,
+
 				&::before {
-					border-top-color: $color-white;
-					border-bottom-color: transparent;
-					bottom: -20px;
+					@include box-shadow(7px 3px 10px 0 rgba($color-primary2, 0.12));
+					bottom: -7px;
 					top: auto;
 				}
 			}
