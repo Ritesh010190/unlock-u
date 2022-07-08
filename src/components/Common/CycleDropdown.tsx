@@ -39,12 +39,14 @@ export const CycleDropdown: React.FC<any> = (props) => {
 		currentSelectedCycleYear,
 		cycleDuration,
 	});
-	const [notsource, setNotSource] = useState<any>();
+	const [notsource, setNotSource] = useState<boolean>(false);
 
 	useEffect(() => {
-		let okrSource = resToUseInCalendar?.source !== 0;
-		setNotSource(okrSource);
-	}, [resToUseInCalendar])
+		if (resToUseInCalendar) {
+			const okrSource = resToUseInCalendar?.source !== 0;
+			setNotSource(okrSource);
+		}
+	}, [resToUseInCalendar]);
 
 	const handleChange = (panel: any) => (event: any, isExpanded: any) => {
 		setExpanded(isExpanded ? panel : false);
@@ -70,9 +72,11 @@ export const CycleDropdown: React.FC<any> = (props) => {
 		<Box className='cycle-dropdown'>
 			<OKRButton
 				title={
-					notsource ? t('contributorCannot') : (parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrectCycle?.organisationCycleId)
+					notsource
+						? t('contributorCannot')
+						: parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrectCycle?.organisationCycleId)
 						? `${t('futureCycle')}`
-						: `${t('currentCycle')}`)
+						: `${t('currentCycle')}`
 				}
 				text={`${t('cycle')} : ${
 					selectedCycleDetails
