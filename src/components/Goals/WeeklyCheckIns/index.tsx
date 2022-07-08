@@ -154,7 +154,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		});
 		if (findBlankField === checkInData.length) {
 			showApiMsgs(t('leastFieldError'), 'error');
-			setIsDataSaving(true);
+			setIsDataSaving(false);
 		} else {
 			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
