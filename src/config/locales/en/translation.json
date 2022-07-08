@@ -290,7 +290,7 @@
 	"deleteConfirmationWithKr": "Are you sure you want to delete the Key Result with contributor?",
 	"deletedMessage": "{{message}} deleted successfully",
 	"deletedMessageFail": "Problem while deleting {{message}}",
-	"dueDate": "Due date",
+	"dueDate": "Timeline",
 	"progress": "Progress",
 	"percentScore": "% Score",
 	"enterObjective": "Please enter Objective",
