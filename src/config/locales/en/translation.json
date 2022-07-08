@@ -941,5 +941,8 @@
 	"withoutOwnerText": "Team selected has no Team Leader assigned yet. Dummy user \"Unlock Valet\" will be marked as a Temporary owner of this OKR & will be automatically replaced once admin adds a Leader for this team.",
 	"onSelectFutureOkrWithContributors": "Objective cycle have been modified which will be updated for all O/KR(s) and its contributor(s). Do you want to continue?",
 	"onSelectFutureOkrWithNoContributor": "You have modified Objective dates to future date that will move this okr to future cycle. Do you want to continue?",
-	"deltaProgressHover": "Progress percentage updated since past 7 days"
+	"deltaProgressHover": "Progress percentage updated since past 7 days",
+	"OkrContributorNoContribution": "Objective attribute(s) have been modified which will be updated for all O/KR(s) and its contributor(s) and their downstream contributors (if any). Do you want to continue?",
+	"OkrContributorAndContribution": "Objective attribute(s) have been modified which will be updated for all O/KR(s) and its contributor(s) and their downstream contributors (if any) however, all contributions made will be lost. Do you want to continue?",
+	"contributorCannot": "You are contributing to this OKR & hence cannot move this OKR to another cycle. Please request the Parent owner of the OKR to change cycle, if needed."
 }

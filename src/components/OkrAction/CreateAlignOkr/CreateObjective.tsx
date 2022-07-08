@@ -40,6 +40,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 		addObjectiveCallback,
 		appDrawerInfo,
 		isAnyDrawerOpened,
+		editingOkrNotCreating,
+		resToUseInCalendar,
 	} = props;
 
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
@@ -1013,6 +1015,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					updateFormDetail={updateFormDetail}
 					keyData={goalDetail.kr}
 					parentKeyAttribute={parentKeyAttribute}
+					editingOkrNotCreating={editingOkrNotCreating}
+					resToUseInCalendar={resToUseInCalendar}
 				/>
 			)}
 			{showKr && (
