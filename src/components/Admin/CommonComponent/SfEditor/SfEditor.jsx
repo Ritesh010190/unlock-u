@@ -248,7 +248,7 @@ export default class SfEditor extends React.Component {
 				<div className='control-section e-rte-custom-tbar-section' id='rteCustomTool'>
 					<div className='rte-control-section' ref={this.rteSectionRef} id='rteSection'>
 						<RichTextEditorComponent
-							id='EmotionIconstRTE'
+							id={this.props.editorId ? this.props.editorId :'EmotionIconstRTE'}
 							enabled={!this.props.isDisabled}
 							ref={(scope) => {
 								this.rteObj = scope;
