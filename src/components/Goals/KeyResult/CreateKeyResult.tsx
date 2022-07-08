@@ -496,7 +496,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			start: keyData.startDate,
 			end: keyData.dueDate,
 		});
-	}, [keyData]);
+	}, [keyData, dateCycle]);
 
 	return (
 		<Fragment>
@@ -572,6 +572,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										</Box>
 										<Box className='okr-col3'>
 											<Box className='date-settings'>
+												{console.log(keyData)}
+												{console.log('objectiveDetail', objectiveDetail)}
 												<Box className='calender-date' id={'create-kr-cal-date'}>
 													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
 														<ReactDateRangePicker
@@ -582,6 +584,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															endDateValue={keyData.dueDate}
 															minimumDate={objectiveDetail.startDate}
 															maximumDate={objectiveDetail.endDate}
+															isCreationFlow={true}
 															handleDateSelection={(
 																range: any,
 																start: any,
