@@ -54,6 +54,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		isCoachAccess,
 		isNewOkr,
 		setGaolAttrDateError,
+		editingOkrNotCreating,
+		resToUseInCalendar,
 	} = props;
 
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
@@ -1843,6 +1845,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
 								isCycleDisable={false}
+								editingOkrNotCreating={editingOkrNotCreating}
+								resToUseInCalendar={resToUseInCalendar}
 							/>
 							<Box className='cycle-and-remaining-days'>
 								<Typography variant='h6'>

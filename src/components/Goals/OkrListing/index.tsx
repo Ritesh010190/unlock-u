@@ -161,12 +161,15 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [showProgressCard, setShowProgressCard] = useState<boolean>(false);
 	const [nextObjectToEdit, setNextEditedObjective] = useState<any>(nextOKRObjectToEdit);
 
+	const [resToUseInCalendar, setResToUseInCalendar] = useState<any>();
 	const [alignedStatusData, setAlignedStatusData] = useState<any>({
 		source: 0,
 		goalKeyId: 0,
 		sourceType: 0,
 	});
 	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
+	//Pop-ups if cycle change using cycle selector inside calendar (Editing Future and current Cycle OKRs OP-7349) (not during creating)
+	const [editingOkrNotCreating, setEditingOkrNotCreating] = useState<boolean>(false)
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
@@ -855,6 +858,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any, key: number) => {
 		showAddGoalForm(false);
 		if (type === 1) {
+			setResToUseInCalendar(okr);
 			const updatedOkr =
 				okr && okr?.contributors && okr?.myGoalsDetails
 					? {
@@ -1105,6 +1109,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																	setArchiveMyGoalList={setArchiveMyGoalList}
 																	myGoalList={myGoalList}
 																	setMyGoalList={setMyGoalList}
+																	setEditingOkrNotCreating={setEditingOkrNotCreating}
+																	editingOkrNotCreating={editingOkrNotCreating}
 																/>
 															</Fragment>
 														)}
@@ -2163,6 +2169,8 @@ export const OkrListing: React.FC<any> = (props) => {
 									(tabValue === 0 || tabValue === 2) &&
 									showAddGoal
 								}
+								editingOkrNotCreating={editingOkrNotCreating}
+								resToUseInCalendar={resToUseInCalendar}
 							/>
 						</>
 					)}
