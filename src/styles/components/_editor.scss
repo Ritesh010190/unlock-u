@@ -139,6 +139,7 @@
 					}
 				}
 				.e-checkbox-wrapper {
+					display: none;
 					label {
 						@include flex;
 						@include align-items(center);
@@ -170,6 +171,15 @@
 			cursor: pointer;
 			user-select: none;
 			display: inline-block;
+		}
+	}
+	&.ans-box {
+		#rteSection {
+			.e-richtexteditor {
+				&.e-rte-tb-expand {
+					@include border-radius(6px);
+				}
+			}
 		}
 	}
 }
