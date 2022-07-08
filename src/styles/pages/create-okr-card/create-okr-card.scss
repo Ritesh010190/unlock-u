@@ -30,30 +30,30 @@
 		.MuiInputLabel-root {
 			display: none;
 		}
-		.date-settings {
-			width: 60%;
-			@include animation(fade-in 1.1s);
-			input {
-				padding: 0;
-				width: 3.75em;
-			}
-			.MuiInput-underline:before,
-			.MuiInput-underline:after {
-				display: none;
-			}
-			button {
-				svg {
-					width: 1em;
-					height: 1em;
-					path {
-						fill: $color-primary1;
-					}
-				}
-				.MuiTouchRipple-root {
-					display: none;
-				}
-			}
-		}
+		// .date-settings {
+		// 	width: 60%;
+		// 	@include animation(fade-in 1.1s);
+		// 	input {
+		// 		padding: 0;
+		// 		width: 3.75em;
+		// 	}
+		// 	.MuiInput-underline:before,
+		// 	.MuiInput-underline:after {
+		// 		display: none;
+		// 	}
+		// 	button {
+		// 		svg {
+		// 			width: 1em;
+		// 			height: 1em;
+		// 			path {
+		// 				fill: $color-primary1;
+		// 			}
+		// 		}
+		// 		.MuiTouchRipple-root {
+		// 			display: none;
+		// 		}
+		// 	}
+		// }
 	}
 	.okr-col4 {
 		width: 23%;

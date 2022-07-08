@@ -167,6 +167,7 @@ export default function TenureNavigation(props) {
 								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
 								setOrganizationCycle(resp.data.entity);
 								setStepperDetail(resp.data.entity);
+								props.teamCycleDetails(cycleDetails.cycleDetails);
 								// if (getLocalStorageItem('LoginAs') === 'user') {
 								// 	//== redirect to Url
 								// 	//== if set else redirect to HOME
@@ -194,6 +195,7 @@ export default function TenureNavigation(props) {
 				const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
 				setOrganizationCycle(cycleDetails);
 				setStepperDetail(cycleDetails);
+				props.teamCycleDetails(cycleDetails.cycleDetails);
 				if (getLocalStorageItem('redirectUrl')) {
 					//redirectToUrl();
 				}
@@ -326,12 +328,12 @@ export default function TenureNavigation(props) {
 		let saveCycleObject = { index: 0, quarter: {} };
 		if (organizationCycle.cycleDetails && organizationCycle.cycleDetails.length) {
 			let currentCycleObj = organizationCycle.cycleDetails.filter((item) =>
-				item.quarterDetails.reverse().some((quarter, index) => {
+				item.quarterDetails.some((quarter, index) => {
 					if (quarter.organisationCycleId === parseInt(props.currentCycleId.organisationCycleId)) {
 						saveCycleObject = {
 							cycleYear: item.year,
 							quarter: quarter,
-							index: `${index + 1}${cycleYear}`,
+							index: `${index + 1}${item.year}`,
 						};
 					}
 				})
@@ -361,7 +363,7 @@ export default function TenureNavigation(props) {
 								: cycleId && q.organisationCycleId === parseInt(cycleId)
 								? q.isCurrentQuarter
 								: false;
-						json.label = `${q.symbol}, ${item.year}`;
+						json.label = `${q.symbol} ${item.year}`;
 						json.id = `${idx + 1}${item.year}`;
 						json.organisationCycleId = q.organisationCycleId;
 						json.endDate = q.endDate;

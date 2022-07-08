@@ -27,6 +27,7 @@
 @import './components/badge';
 @import './components/avatar';
 @import './components/teamInfoCard';
+@import './components/dateRangePicker';
 @import './components/cycleDropdown';
 @import './pages/create-okr-card/create-okr-card.scss';
 
@@ -60,7 +61,7 @@ body {
 			padding: 0;
 			.MuiListItem-root {
 				height: 2.875em;
-				border-bottom: 1px solid $color-input-fieldLight4;
+				border-bottom: 1px solid rgba($color-input-field, 0.2);
 				&:last-child {
 					border: none;
 				}
@@ -405,7 +406,7 @@ body {
 		ul {
 			padding: 0;
 			li {
-				border-bottom: 1px solid $color-input-fieldLight4;
+				border-bottom: 1px solid rgba($color-input-field, 0.2);
 				padding: 0.75em 1.5em;
 				min-width: 170px;
 				&:last-child {
@@ -551,29 +552,52 @@ body {
 		margin-top: 140px;
 	}
 }
-.calender-date {
-	.MuiInputAdornment-positionEnd {
-		// position: absolute;
-		right: -0.5em;
+.date-settings {
+	.MuiInput-underline:before,
+	.MuiInput-underline:after {
+		display: none;
 	}
 	button {
-		position: absolute;
-		right: 0;
-		// bottom: 0;
-		display: flex;
-		@include align-items(center);
-		@include justify-content(flex-end);
-		width: 100%;
-		&:hover {
-			background-color: transparent;
-		}
 		svg {
+			width: 1em;
+			height: 1em;
 			path {
 				fill: $color-primary1;
 			}
 		}
 		.MuiTouchRipple-root {
 			display: none;
+		}
+	}
+	.MuiInputBase-root {
+		padding: 0;
+		border: 0;
+		margin: 0;
+	}
+	.calender-date {
+		.MuiInputAdornment-positionEnd {
+			// position: absolute;
+			right: -0.5em;
+		}
+		button {
+			position: absolute;
+			right: 0;
+			// bottom: 0;
+			display: flex;
+			@include align-items(center);
+			@include justify-content(flex-end);
+			width: 100%;
+			&:hover {
+				background-color: transparent;
+			}
+			svg {
+				path {
+					fill: $color-primary1;
+				}
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
 		}
 	}
 }
@@ -697,7 +721,7 @@ body {
 /*V2 CSS*/
 
 .default-dialog {
-	z-index: 9991 !important;
+	z-index: 99999 !important;
 	.MuiDialog-paper {
 		padding: 1.5em 1.25em 1.25em;
 		min-width: 432px;
@@ -773,7 +797,7 @@ body {
 // 					left: 5em;
 // 					width: calc(100% - 5em);
 // 					height: 1.4px;
-// 					background-color: $color-input-fieldLight1;
+// 					background-color: rgba($color-input-field, 0.5);
 // 					content: '';
 // 				}
 // 				.dropdown-item {
@@ -1192,7 +1216,7 @@ body {
 			@include justify-content(space-between);
 			padding: 0.7em 1em !important;
 			cursor: initial;
-			border-bottom: 1px solid $color-input-fieldLight4;
+			border-bottom: 1px solid rgba($color-input-field, 0.2);
 			@include align-items(flex-start);
 			font-size: 14px;
 			.MuiListItemText-root {

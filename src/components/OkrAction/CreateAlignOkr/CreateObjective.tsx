@@ -40,13 +40,16 @@ export const CreateObjective: React.FC<any> = (props) => {
 		addObjectiveCallback,
 		appDrawerInfo,
 		isAnyDrawerOpened,
+		resToUseInCalendar,
+		editModee,
+		setEditModee,
 	} = props;
 
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
-
+	const cycleId: any = getLocalStorageItem('cycleId') || 0;
 	const defaultGaolDateError = { error: '', helperText: '', type: '' };
 	const defaultFormError = { error: '', helperText: '', type: '' };
 
@@ -120,6 +123,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					? props.userSelectedCycle.endDate
 					: objectiveDetail.dueDate,
 			myGoalsDetails: updatedData,
+			symbol: props.userSelectedCycle.symbol,
 		});
 		// getKeyDetailObject;
 	}, []);
@@ -147,29 +151,48 @@ export const CreateObjective: React.FC<any> = (props) => {
 		};
 	}, [goalDetail]);
 
+	// useEffect(() => {
+	// 	setObjectiveDetail({
+	// 		...objectiveDetail,
+	// 		symbol: props.userSelectedCycle.symbol,
+	// 	});
+	// }, [props.userSelectedCycle]);
+
 	/**
 	 * @param date
 	 * @param _name
 	 */
-	const handleDateChange = (date: any, _name: any) => {
+	const handleDateChange = (date: any, _name: any, startDate?: any, cycle?: any) => {
 		setOpenCalender(false);
 		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
 			const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
 				new Date(formatDate(date) || new Date()),
 				'days'
 			);
+
 			return {
 				...item,
 				isTyped: false,
-				dueDate: datesDifferenceInDays ? formatDate(date) : item.dueDate,
+				dueDate: datesDifferenceInDays
+					? formatDate(date)
+					: cycle?.organisationCycleId !== parseInt(cycleId)
+					? formatDate(date)
+					: formatDate(date),
+				startDate: startDate,
 			};
 		});
+
 		setObjectiveDetail({
 			...objectiveDetail,
 			endDate: formatDate(date),
+			startDate: formatDate(startDate),
 			myGoalsDetails: [...updatedData],
 			isTyped: true,
+			objectiveCycleId: cycle?.organisationCycleId ? cycle.organisationCycleId : objectiveDetail.objectiveCycleId,
+			year: cycle?.year,
+			symbol: cycle?.symbol,
 		});
+
 		getCallAutoSave({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData], isTyped: true });
 	};
 
@@ -276,7 +299,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 		value: any,
 		isKeyData: Boolean,
 		keyAttribute: any,
-		resetContribtor = false
+		resetContribtor = false,
+		startDate?: any
 	) => {
 		const { myGoalsDetails } = objectiveDetail;
 		let updatedDetail = [];
@@ -312,6 +336,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 						element.isNewKey = false;
 					}
 					element[key] = value;
+					if (startDate) {
+						element.startDate = startDate;
+					}
 				} else {
 					element.isTyped = false;
 				}
@@ -326,6 +353,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	const handleDrawerOpen = (_event: any) => {
+		setEditModee(false);
 		setShowKr(false);
 		setOpenDrawer(true);
 	};
@@ -969,7 +997,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setIsDataSaved={setIsDataSaved}
 				setFinalSubmitted={setFinalSubmitted}
 				finalSubmitted={finalSubmitted}
-				krFocus={krFocus}
+				krFocus={krFocus}	
+				editModee={editModee}
+				setEditModee={setEditModee}
 			/>
 			{openDrawer && (
 				<GoalAttributes
@@ -990,6 +1020,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 					updateFormDetail={updateFormDetail}
 					keyData={goalDetail.kr}
 					parentKeyAttribute={parentKeyAttribute}
+					resToUseInCalendar={resToUseInCalendar}
+					editModee={editModee}
+					setEditModee={setEditModee}
 				/>
 			)}
 			{showKr && (

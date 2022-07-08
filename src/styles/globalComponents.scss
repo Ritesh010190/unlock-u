@@ -310,7 +310,7 @@
 			}
 			&.all-teams-btn {
 				background: $color-white;
-				border: 1.4px solid $color-input-fieldLight1;
+				border: 1.4px solid rgba($color-input-field, 0.5);
 				&.active {
 					@include box-shadow(5px 8px 24px rgba($color-primary2, 0.2));
 				}
@@ -772,6 +772,14 @@
 	}
 }
 
+/**left tabs space css start here**/
+.okr-tabs-space {
+	.MuiTabs-scroller {
+		&.MuiTabs-fixed {
+			margin-left: -1em;
+		}
+	}
+}
 /**OKR dashboard conatiner css**/
 .guideme-home {
 	.wrapper-container {

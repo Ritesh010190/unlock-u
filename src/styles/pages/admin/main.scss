@@ -121,7 +121,7 @@ body.admin-body-class {
 
 	/**default dialog box css start here**/
 	.default-dialog {
-		z-index: 9991 !important;
+		z-index: 99999 !important;
 		.MuiDialog-paper {
 			@include panel-shadow;
 			@include border-radius(6px);

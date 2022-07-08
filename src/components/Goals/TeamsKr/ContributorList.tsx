@@ -35,6 +35,7 @@ import { AvatarGroup } from '@material-ui/lab';
 import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import '../../../styles/pages/drawer/assignTargetPanel.scss';
 
 export const ContributorList: React.FC<any> = (props) => {
@@ -75,7 +76,6 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
 	const selectedYear = getLocalStorageItem('year') || year;
 
-	
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
 			setSelectedUsersData(contributorList);
@@ -584,15 +584,16 @@ export const ContributorList: React.FC<any> = (props) => {
 																		className='user-col3'
 																		ref={index === 0 ? inputRefcommonDueDate : inputRefcommonDueDateOther}
 																	>
-																		<Box className='date-settings'>
+																		<Box className='set-timeline-area'>
 																			<Box className='calender-date helperText-bottom'>
 																				{/*getMonthDate(selectedUser.dueDate)*/}
-																				<DueDateInput data={selectedUser} valueChanged={valueChanged} />
+																				<DueDateInput
+																					data={selectedUser}
+																					selectedCycleDetails={props.userSelectedCycle}
+																					okrDueDate={props.okr?.dueDate}
+																					valueChanged={valueChanged}
+																				/>
 																			</Box>
-																			<Typography variant='h6'>
-																				{`${t('cycle')}: `}
-																				{dueCycle ? dueCycle : props.userSelectedCycle.symbol + ', ' + selectedYear}
-																			</Typography>
 																		</Box>
 																	</ListItem>
 																</List>
@@ -745,26 +746,36 @@ export const TargetInputValue = (props: any) => {
 
 export const DueDateInput = (props: any) => {
 	const [endDate, setEndDate] = useState('');
+	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const valueChanged = (value: any, field: any, type: any) => {
 		setEndDate(getMonthDate(value));
 		props.valueChanged(field, type, value, props.data);
 	};
 	return (
-		<DatePicker
-			id={'kr-due-date'}
-			name={''}
-			showLabel={true}
-			format='MMM d'
-			open={true}
-			disableToolbar={false}
-			value={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
-			handleDateChange={(date: any) => {
-				valueChanged(date, 'dueDate', 'date');
+		<ReactDateRangePicker
+			type={'ContributorList'}
+			selectedCycleDetails={props.selectedCycleDetails}
+			currentCycleEndDate={new Date(props.data['dueDate'] || new Date())}
+			durationCycleDetail={props.durationCycleDetail}
+			satertDateValue={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
+			endDateValue={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
+			minimumDate={new Date().setDate(new Date().getDate() + 1)}
+			maximumDate={new Date(props.data['okrDueDate'] || props.data['dueDate'] || new Date())}
+			isDateRangeTextFieldVisible={false}
+			handleDateSelection={(range: any, start: any, end: any, selectionType: String, isCycleChanged: Boolean) => {
+				range && setSelectedDateRange(range);
+				valueChanged(new Date(formatDate(start)), 'dueDate', 'date');
 			}}
-			minDate={new Date().setDate((new Date()).getDate() + 1)}
-			maxDate={new Date(props.data['dueDate'] || new Date())}
-			error={props.data['invalid'] && props.data['invalid']['dueDate'] ? true : false}
-			helperText={props.data['invalid'] && props.data['invalid']['dueDate'] ? props.data['invalid']['dueDate'] : ''}
+			isOnlyDueDateVisible={true}
+			allCycleDetails={[]}
+			isCurrectCycle={props.userSelectedCycle?.organisationCycleId}
+			isCycleVisible={false}
+			isEndOfMonthVisible={false}
+			numberOfCalendars={Enums.ONE}
+			selectionType={'single'}
+			//selectedDateRange={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
+			selectedDateRange={selectedDateRange}
+			setSelectedDateRange={setSelectedDateRange}
 		/>
 	);
 };

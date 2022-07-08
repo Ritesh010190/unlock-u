@@ -1,0 +1,142 @@
+.calender-control-popover{
+    .MuiPopover-paper{
+        @include default-shadow;
+    }
+    .date-range-header{
+        padding: 10px 10px 10px 20px;
+        @include flex;
+        @include justify-content(space-between);
+        @include align-items(center);
+        border-bottom: 1.4px solid $color-hover;
+        .MuiTypography-body1{
+            font-size: $font-size-h5;
+        }
+    }
+    .calender-toolbar{
+        max-width: 630px;
+        button{
+            flex: 0 1 auto;
+        }
+    }
+    .DateRangePicker{
+        * {
+            font-family: $font-family-lato;
+        }
+        .DateRangePicker__Month{
+            width: 245px;
+            margin: 0 18px;
+        }
+        .DateRangePicker__MonthHeader{
+            text-transform: uppercase;
+            font-size: $font-size-subtitle2;
+            font-weight: $font-weight-bold;
+            color: $color-primary2;
+        }
+        .DateRangePicker__MonthDates{
+            .DateRangePicker__WeekdayHeading{
+                abbr[title]{
+                    font-size: $font-size-h6;
+                    font-weight: $font-weight-regular;
+                    color: $color-secondary1;
+                }
+            }
+            .DateRangePicker__Date{
+                font-size: $font-size-h5;
+                padding: 0.75em 0;
+                border: 0 solid $color-white;
+                border-right-width:0;
+                &.DateRangePicker__Date--is-selected{
+                    color: $color-primary2;
+                    .DateRangePicker__CalendarSelection{
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        top:0;
+                        background-color: rgba($color-text-selection, 0.3);
+                        border: none;
+                        &.DateRangePicker__CalendarSelection--start{
+                            background-color: $color-text-selection;
+                            border-radius: 100%;
+                            &:after{
+                                content: '';
+                                position: absolute;
+                                top:0;
+                                left: 50%;
+                                width: 50%;
+                                height: 100%;
+                                background-color: rgba($color-text-selection, 0.3);
+                            }
+                        }
+                        &.DateRangePicker__CalendarSelection--end{
+                            border-bottom-right-radius: 100%;
+                            border-top-right-radius: 100%;
+                        }
+                    }
+                    .DateRangePicker__CalendarSelection--single{
+                        @include border-radius(100%);
+                    }
+                }
+                &.DateRangePicker__Date--weekend{
+                    background-color: transparent;
+                }
+                &.DateRangePicker__Date--is-highlighted{
+                    .DateRangePicker__CalendarHighlight{
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        top:0;
+                        background-color: $color-text-selection;
+                        border: none;
+                        border-radius: 100%;
+                    }
+                }
+            }
+        }
+    }
+    .calender-footer-bar{
+        padding:  0.75em 1.25em;
+        .MuiTypography-body1{
+            font-size: $font-size-h5;
+        }
+    }
+}
+.set-timeline-area {
+    max-width: 120px;
+    @include animation(fade-in 1.1s);
+    .timeline-field{
+        .calendar-btn{
+            @include flex;
+            @include align-items(center);
+            @include justify-content(space-between);
+            button {
+                padding: 0;
+                .MuiButton-label{
+                    @include flex;
+                    @include justify-content(space-between);
+                    font-size: $font-size-h6;
+                    font-weight: $font-weight-bold;
+                    color: $color-primary1;
+                    svg {
+                        width: 14px;
+                        height: 14px;
+                        margin-right: 5px;
+                        path {
+                            fill: $color-primary1;
+                        }
+                    }
+                }
+                .MuiTouchRipple-root {
+                    display: none;
+                }
+                &:hover{
+                    background: transparent;
+                }
+            }
+        }
+    }
+	.MuiInputBase-root {
+		padding: 0;
+		border: 0;
+		margin: 0;
+	}
+}

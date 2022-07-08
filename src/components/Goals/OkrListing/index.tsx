@@ -35,6 +35,7 @@ import {
 	contributorObject,
 	nextOKRObjectToEdit,
 	GAevent,
+	getSelectedCycle,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
@@ -59,6 +60,7 @@ import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg
 import { OKRButton } from '../../Common/OKRButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { CycleDropdown } from '../../Common/CycleDropdown';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -159,12 +161,16 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [showProgressCard, setShowProgressCard] = useState<boolean>(false);
 	const [nextObjectToEdit, setNextEditedObjective] = useState<any>(nextOKRObjectToEdit);
 
+	const [resToUseInCalendar, setResToUseInCalendar] = useState<any>();
 	const [alignedStatusData, setAlignedStatusData] = useState<any>({
 		source: 0,
 		goalKeyId: 0,
 		sourceType: 0,
 	});
 	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
+	//For Pop-ups if cycle change using cycle selector inside calendar (Editing Future and current Cycle OKRs OP-7349) (not during creating)
+	const [editModee, setEditModee] = useState(false);
+	console.log('okrlisting editModee', editModee);
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
@@ -853,6 +859,8 @@ export const OkrListing: React.FC<any> = (props) => {
 	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any, key: number) => {
 		showAddGoalForm(false);
 		if (type === 1) {
+			setResToUseInCalendar(okr);
+			setEditModee(true);
 			const updatedOkr =
 				okr && okr?.contributors && okr?.myGoalsDetails
 					? {
@@ -972,7 +980,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setSelectedContributorDetails({
 			...selectedContributorDetails,
 			...selectedUser,
-			cycleId:cycleId,
+			cycleId: cycleId,
 			goalObjectiveId: goalId,
 			goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
 			goalTypeId: okrDetails?.goalTypeId,
@@ -1103,7 +1111,6 @@ export const OkrListing: React.FC<any> = (props) => {
 																	setArchiveMyGoalList={setArchiveMyGoalList}
 																	myGoalList={myGoalList}
 																	setMyGoalList={setMyGoalList}
-																	showApiMsgs={showApiMsgs}
 																/>
 															</Fragment>
 														)}
@@ -1337,7 +1344,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				setSelectedContributorDetails({
 					...selectedContributorDetails,
 					...selectedUser,
-					cycleId:cycleId,
+					cycleId: cycleId,
 					goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
 					goalTypeId: okrDetails?.goalTypeId,
 					krStatusId: Enums.ONE,
@@ -1722,10 +1729,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			setOkrType('1');
 		}
 	}, [showArchiveList]);
-	const handleOkrTypeChange = (event: any) => {
+	const handleOkrTypeChange = (tabValue: any) => {
 		setTabValue(0);
-		setOkrType(event.target.value);
-		currentDashboardTab(event.target.value);
+		setOkrType(tabValue);
+		currentDashboardTab(tabValue);
 	};
 
 	const handleOkrTypeClose = () => {
@@ -1915,6 +1922,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				tabToOpen,
 			})
 		);
+		if (newValue !== 0) {
+			showHideArchiveList(0);
+		}
 	};
 
 	// based on save action type calling okrTeamDetails api
@@ -2030,7 +2040,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				>
 					<Fragment>
 						<Box className='obj-title-wrap'>
-							{props.isFutureCycle !== true && (
+							{/* {props.isFutureCycle !== true && (
 								<Select
 									className='okr-type-select'
 									id='my-okr-selectbox'
@@ -2073,13 +2083,16 @@ export const OkrListing: React.FC<any> = (props) => {
 										{t('archive')}
 									</MenuItem>
 								</Select>
-							)}
+							)} */}
 							<OkrListingTabs
 								t={t}
 								okrType={okrType}
 								handleTabChange={handleTabChange}
 								tabValue={tabValue}
 								userDetail={userDetail}
+								showHideArchiveList={showHideArchiveList}
+								showArchiveList={showArchiveList}
+								handleOkrTypeChange={handleOkrTypeChange}
 								{...props}
 							/>
 							{!showAddGoal && props.isFutureCycle !== true && (
@@ -2103,7 +2116,11 @@ export const OkrListing: React.FC<any> = (props) => {
 
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 							{checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
-								<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
+								<CreateAlignOkr 
+									{...props} 
+									showAddGoalForm={showAddGoalFormAndUpdateList} 
+									panelOpenFrom={HOME} 
+								/>
 							) : (
 								<></>
 							)}
@@ -2162,6 +2179,9 @@ export const OkrListing: React.FC<any> = (props) => {
 									(tabValue === 0 || tabValue === 2) &&
 									showAddGoal
 								}
+								resToUseInCalendar={resToUseInCalendar}
+								editModee={editModee}
+								setEditModee={setEditModee}
 							/>
 						</>
 					)}

@@ -104,7 +104,7 @@
 	// 	max-width: 390px;
 	// 	width: 100%;
 	// 	border: none;
-	// 	border-bottom: 1.4px solid $color-input-fieldLight1;
+	// 	border-bottom: 1.4px solid rgba($color-input-field, 0.5);
 	// 	background: url(../../../images/search-icon.svg) no-repeat 6px center;
 	// 	background-size: 14px;
 	// 	background-color: $color-white;
@@ -256,7 +256,7 @@
 						padding: 1em 1.25em;
 						font-size: $font-size-h5;
 						line-height: 1.25;
-						//border: 1.4px solid $color-input-fieldLight1;
+						//border: 1.4px solid rgba($color-input-field, 0.5);
 						@include border-radius(6px);
 						background: $color-white;
 					}
@@ -304,11 +304,11 @@
 						}
 						&.task-edit-cancel {
 							margin-right: 2px;
-							color: $color-input-fieldLight1;
+							color: rgba($color-input-field, 0.5);
 							svg {
 								path {
-									fill: $color-input-fieldLight1;
-									stroke: $color-input-fieldLight1;
+									fill: rgba($color-input-field, 0.5);
+									stroke: rgba($color-input-field, 0.5);
 								}
 							}
 							&:hover {

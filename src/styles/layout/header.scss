@@ -54,8 +54,8 @@ body {
 						}
 					}
 					&.settings-link {
-						border-top: 1px solid $color-input-fieldLight1;
-						border-bottom: 1px solid $color-input-fieldLight1;
+						border-top: 1px solid rgba($color-input-field, 0.5);
+						border-bottom: 1px solid rgba($color-input-field, 0.5);
 					}
 					&:hover {
 						background: $color-hover;
@@ -354,7 +354,7 @@ body {
 		.notification-tabs-area {
 			.MuiTabs-root {
 				min-height: 63px;
-				border-bottom: 1px solid $color-input-fieldLight1;
+				border-bottom: 1px solid rgba($color-input-field, 0.5);
 				.MuiTab-root {
 					min-width: 100px;
 					min-height: 63px;
@@ -450,7 +450,6 @@ body {
 		@include custom-scrollbar;
 	}
 }
-
 .my-account {
 	z-index: 999 !important;
 	.MuiPaper-elevation1 {
@@ -550,7 +549,7 @@ body {
 			position: absolute;
 			left: 0;
 			bottom: 0;
-			border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+			border-bottom: 1px solid rgba($color-input-field, 0.5);
 			opacity: 0.5;
 		}
 		.okr-tabs {

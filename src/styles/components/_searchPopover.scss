@@ -202,7 +202,7 @@
 		min-width: 350px;
 		width: 100%;
 		border: none;
-		border: 1.4px solid $color-input-fieldLight1;
+		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
 		background: url(../../images/search-sprite.svg) no-repeat 0 0;
 		background-position: 15px 18px;
@@ -236,7 +236,7 @@
 		z-index: 1;
 		max-height: 300px !important;
 		border: 1.4px solid $color-primary1;
-		border-top-color: $color-input-fieldLight1;
+		border-top-color: rgba($color-input-field, 0.5);
 		margin-top: 0px;
 		a {
 			&.disabled {

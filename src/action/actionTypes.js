@@ -135,7 +135,6 @@ export const ADD_ORG_SUCCESS = 'ADD_ORG_SUCCESS';
 export const ADD_ORG_FAILED = 'ADD_ORG_FAILED';
 export const CALL_API = 'CALL_API';
 export const UPDATE_ORG_LIST = 'UPDATE_ORG_LIST';
-export const USER_ADDED = 'USER_ADDED';
 
 /**========================== Organization END ================================**/
 
@@ -401,3 +400,4 @@ export const SIGNAL_R_CONNECTION_STATUS = 'SIGNAL_R_CONNECTION_STATUS';
 export const CURRENT_ORG_CYCLE_ID = 'CURRENT_ORG_CYCLE_ID';
 export const CYCLE_ID_DETAILS = 'CYCLE_ID_DETAILS';
 export const USER_SELECTED_CYCLE = 'USER_SELECTED_CYCLE';
+export const TEAM_CYCLE_DETAILS = 'TEAM_CYCLE_DETAILS';

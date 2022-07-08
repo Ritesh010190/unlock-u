@@ -30,7 +30,8 @@
 				position: absolute;
 				top: 100%;
 				left: 0;
-				background: $color-input-fieldLight1;
+				background: rgba($color-input-field, 0.5);
+				opacity: 0.5;
 			}
 		}
 		.page-title {
