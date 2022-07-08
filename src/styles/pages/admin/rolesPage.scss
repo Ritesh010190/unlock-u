@@ -400,7 +400,7 @@
 	opacity: 0;
 	pointer-events: none;
 	.MuiInput-root {
-		border: 1.4px solid $color-input-fieldLight1;
+		border: 1.4px solid rgba($color-input-field, 0.5);
 		background: #e5e5e5;
 		@include border-radius(6px);
 		padding: 0 13px 0 9px;

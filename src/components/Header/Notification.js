@@ -83,7 +83,6 @@ export default function Notification(props) {
 	const [isCancel, setIsCancel] = useState(false)
 	const [cycleYear, setCycleYear] = useState(null);
 	const [quarterSymbol, setQuarterSymbol] = useState(null);
-	const [isNoteConversationExists, setIsNoteConversationExists] = useState(false);
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
@@ -253,7 +252,6 @@ export default function Notification(props) {
 		setCycleYear(null);
 		setModalOpen(false);
 		setNotificationId(0);
-		setIsNoteConversationExists(false);
 	};
 
 	const resetNotificationData = () => {
@@ -293,40 +291,30 @@ export default function Notification(props) {
 				setCycleYear(cycle.year);
 				setQuarterSymbol(quarter.symbol);
 			}
-			setIsCancel(true);
-			setNotSameCycleId(true);
-			setModalOpen(true);
+			setIsCancel(true)
+			setNotSameCycleId(true)
+			setModalOpen(true)
 		} else if (item?.url.toLowerCase().includes('notes')) {
-			const getNoteByIdResponse = await props.getNoteById(`noteId=${noteId}`);
-			if (
-				getNoteByIdResponse &&
-				getNoteByIdResponse.status === Enums.STATUS_SUCCESS &&
-				getNoteByIdResponse.data.entity
-			) {
-				removeLocalStorageItem('currentUser');
-				const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
-				const resp = await props.getUserById(data);
-				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-					if (resp.data.entityList) {
-						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
-					}
-					setLocalStorageItem(
-						'notesHighlight',
-						JSON.stringify({
-							noteId: noteId,
-							goalType: goalType,
-							goalId: goalId,
-							employeeId: item.notificationsBy,
-						})
-					);
-					history.push(USER_VIEW);
+			removeLocalStorageItem('currentUser');
+			const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
+			const resp = await props.getUserById(data);
+			if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+				if (resp.data.entityList) {
+					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 				}
-			} else {
-				setIsNoteConversationExists(true);
-				setModalOpen(true);
+				setLocalStorageItem(
+					'notesHighlight',
+					JSON.stringify({
+						noteId: noteId,
+						goalType: goalType,
+						goalId: goalId,
+						employeeId: item.notificationsBy,
+					})
+				);
+				history.push(USER_VIEW);
 			}
 		}
-	};
+	}
 
 	const handleConversationsDifferentCycleItem = async (e, item) => {
 		const itemArray = item.url && item.url.split('/');
@@ -350,18 +338,33 @@ export default function Notification(props) {
 				setCycleYear(cycle.year);
 				setQuarterSymbol(quarter.symbol);
 			}
-			setIsCancel(true);
-			setNotSameCycleId(true);
-			setModalOpen(true);
-		} else if (item?.url.toLowerCase().includes('conversations')) {
-			const getConversationResponse = await props.getConversationById(`conversationId=${conversationId}`);
-			if (
-				getConversationResponse &&
-				getConversationResponse.status === Enums.STATUS_SUCCESS &&
-				getConversationResponse.data.entity
-			) {
-				if (employeeId === userDetail.employeeId) {
-					//if request one to one Done on other's OKR
+			setIsCancel(true)
+			setNotSameCycleId(true)
+			setModalOpen(true)
+		} 
+		else if (item?.url.toLowerCase().includes('conversations')) {
+			if (employeeId === userDetail.employeeId) {
+				//if request one to one Done on other's OKR
+				props.resetOkr();
+				setLocalStorageItem(
+					'conversationHighlight',
+					JSON.stringify({
+						conversationId: conversationId,
+						goalType: conversationGoalType,
+						goalId: conversationGoalId,
+						employeeId: employeeId,
+					})
+				);
+				handleNotificationClose();
+				history.push(HOME);
+			} else {
+				//if request one to one Done on self OKR
+				const data = `empId=${employeeId}`;
+				const resp = await props.getUserById(data);
+				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+					if (resp.data.entityList) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
+					}
 					props.resetOkr();
 					setLocalStorageItem(
 						'conversationHighlight',
@@ -372,43 +375,19 @@ export default function Notification(props) {
 							employeeId: employeeId,
 						})
 					);
-					handleNotificationClose();
-					history.push(HOME);
-				} else {
-					//if request one to one Done on self OKR
-					const data = `empId=${employeeId}`;
-					const resp = await props.getUserById(data);
-					if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-						if (resp.data.entityList) {
-							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
-						}
-						props.resetOkr();
-						setLocalStorageItem(
-							'conversationHighlight',
-							JSON.stringify({
-								conversationId: conversationId,
-								goalType: conversationGoalType,
-								goalId: conversationGoalId,
-								employeeId: employeeId,
-							})
-						);
-						history.push(USER_VIEW);
-					}
+					history.push(USER_VIEW);
 				}
-			} else {
-				setIsNoteConversationExists(true);
-				setModalOpen(true);
 			}
 		}
-	};
+	}
 
 	const handleNotesDifferentCycle = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
 		if (itemArray && itemArray.length > 1) {
-			const type = itemArray[4] ? parseInt(itemArray[4]) : 0;
+			const type = itemArray[4] ? parseInt(itemArray[4]) : 0; 
 			let flag = false;
 			if (notification.url && notification.url.toLowerCase().includes('notes') && type > 0) {
-				flag = true;
+					flag = true;
 			} else {
 				flag = false;
 			}
@@ -1154,16 +1133,7 @@ export default function Notification(props) {
 						modalOpen={modalOpen}
 					/>
 				)}
-
-				{modalOpen && isNoteConversationExists && (
-					<AlertDialog
-						message={t('noteNotFound')}
-						handleCloseModal={handleCloseModal}
-						modalOpen={modalOpen}
-						isCancel={true}
-					/>
-				)}
-
+				
 				{modalOpen && notSameCycleId && (
 					<AlertDialog
 						message={t('notSameCycle', { notSameCycle: `${quarterSymbol}, ${cycleYear}` })}

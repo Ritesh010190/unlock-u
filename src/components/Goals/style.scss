@@ -70,7 +70,7 @@
 		background: $color-white;
 		padding: 0 1em;
 		@include transition-default;
-		border: 1px solid $color-input-fieldLight1;
+		border: 1px solid rgba($color-input-field, 0.5);
 		font-size: $font-size-h6 !important;
 		color: $color-primary2 !important;
 		font-weight: $font-weight-bold !important;
@@ -78,7 +78,7 @@
 		text-transform: uppercase !important;
 		&:hover {
 			background-color: $color-white;
-			box-shadow: 6px 9px 26px $color-input-fieldLight4;
+			box-shadow: 6px 9px 26px rgba($color-input-field, 0.2);
 		}
 		&.Mui-disabled {
 			color: $color-hover;
@@ -470,7 +470,7 @@
 		padding: 0;
 		li {
 			padding: 0 1.125em;
-			border-bottom: 1px solid $color-input-fieldLight4;
+			border-bottom: 1px solid rgba($color-input-field, 0.2);
 			&:hover {
 				background: $color-hover;
 			}
@@ -554,7 +554,7 @@
 				&.notStarted {
 					span,
 					.MuiTypography-body2 {
-						background: $color-input-fieldLight3;
+						background: rgba($color-input-field, 0.3);
 						color: $color-primary2;
 					}
 				}
@@ -612,7 +612,7 @@
 .contribute-okr-list {
 	background: $color-white;
 	@include transition-default;
-	border: 1px solid $color-input-fieldLight1;
+	border: 1px solid rgba($color-input-field, 0.5);
 	@include border-radius(6px);
 	margin-bottom: 0.75em;
 	padding: 1em;
@@ -879,7 +879,7 @@
 		@include align-items(center);
 		@include justify-content(center);
 		@include border-radius(24px);
-		background: $color-input-fieldLight1;
+		background: rgba($color-input-field, 0.5);
 		svg {
 			width: 12px;
 			height: 12px;
