@@ -61,10 +61,11 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
+		<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 			<Tab
+				className={`not-filled-icon`}
 				icon={<ObjectiveIcon />}
-				label={getTabText(t('AllTabLabel'), isUnreadFeedback.allUnread)}
+				label={getTabText(t('myOkrsLabel'), isUnreadFeedback.allUnread)}
 				onClick={() => {
 					addTeamOkrFilter(null);
 					addAlignmentFilter([]);
