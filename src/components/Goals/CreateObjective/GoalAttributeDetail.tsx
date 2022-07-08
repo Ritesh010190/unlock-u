@@ -1784,6 +1784,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 							<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 							<ReactDateRangePicker
+								type={'GoalAttribute'}
 								currentCycleEndDate={currentCycleEndDate}
 								durationCycleDetail={durationCycleDetail}
 								satertDateValue={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}

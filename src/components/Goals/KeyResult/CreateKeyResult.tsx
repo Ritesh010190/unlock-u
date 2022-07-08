@@ -574,6 +574,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 												<Box className='calender-date' id={'create-kr-cal-date'}>
 													{keyData.keyDescription && keyData.keyDescription.trim() !== '' ? (
 														<ReactDateRangePicker
+															type={'CreateKR'}
 															currentCycleEndDate={currentCycleEndDate}
 															durationCycleDetail={durationCycleDetail}
 															satertDateValue={keyData.startDate}

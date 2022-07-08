@@ -625,6 +625,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 
 						<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 						<ReactDateRangePicker
+							type={'AddContributor'}
 							currentCycleEndDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
 							durationCycleDetail={durationCycleDetail}
 							satertDateValue={krContributorDetail.startDate}

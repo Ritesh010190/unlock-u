@@ -930,6 +930,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 								<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 								<ReactDateRangePicker
+									type={'KRAttribute'}
 									currentCycleEndDate={new Date(
 										goalDetail.actionType === 'editKR' ? goalDetail?.okr.dueDate : objectiveEndDate || new Date()
 									)}

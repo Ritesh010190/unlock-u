@@ -51,6 +51,7 @@ import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 
 export default function ReactDateRangePicker(props) {
 	const {
+		type,
 		isCustomStyle,
 		popperAnchorOrigin,
 		popperTransformOrigin,
@@ -75,6 +76,7 @@ export default function ReactDateRangePicker(props) {
 		isOnlyDueDateVisible,
 		isCycleDisable = false,
 	} = props;
+	console.log(type, selectedDateRange, minimumDate, maximumDate);
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
 	const currentCycleYear = getLocalStorageItem('year') || null;
