@@ -796,7 +796,8 @@
 		position: absolute;
 		top: 100%;
 		left: 0;
-		background: linear-gradient(90deg, rgba(161, 171, 185, 0.5) 90.37%, rgba(229, 240, 255, 0) 100%);
+		background: rgba($color-input-field, 0.5);
+		opacity: 0.5;
 	}
 
 	// * {

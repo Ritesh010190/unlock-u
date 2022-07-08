@@ -771,3 +771,12 @@
 		margin-top: 1.25em;
 	}
 }
+
+/**left tabs space css start here**/
+.okr-tabs-space {
+	.MuiTabs-scroller {
+		&.MuiTabs-fixed {
+			margin-left: -1em;
+		}
+	}
+}

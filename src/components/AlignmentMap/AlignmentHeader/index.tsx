@@ -620,9 +620,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								</Fragment>
 							) : (
 								<Fragment>
-									<Typography variant='h3' className='page-title'>
+									{/* <Typography variant='h3' className='page-title'>
 										{t('alignmentMap')}
-									</Typography>
+									</Typography> */}
 									<AlignmentMapTabs
 										t={t}
 										tabValue={tabValue}
