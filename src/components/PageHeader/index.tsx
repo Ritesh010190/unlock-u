@@ -103,7 +103,6 @@ export const PageHeader: React.FC<any> = (props) => {
 	// 	setModalProps({ open: false, message: '' });
 	// };
 	const scrollPeopleHeader = (e: any) => {
-		
 		const objElement = document.getElementById('obj-header');
 		const peopleElement = document.getElementById('goal-header');
 		const wrapElement = document.getElementById('wrap-container');
@@ -120,13 +119,12 @@ export const PageHeader: React.FC<any> = (props) => {
 		if (window.pageYOffset >= 88) {
 			peopleElement?.classList.add('sticky-header');
 			objElement?.classList.add('sticky-header');
-			wrapElement?.classList.add('sticky-wrapelement');
+			//wrapElement?.classList.add('sticky-wrapelement');
 		}
 		if (window.pageYOffset < 70) {
 			peopleElement?.classList.remove('sticky-header');
 			objElement?.classList.remove('sticky-header');
-			wrapElement?.classList.remove('sticky-wrapelement');
-			
+			//wrapElement?.classList.remove('sticky-wrapelement');
 		}
 	};
 
@@ -141,9 +139,12 @@ export const PageHeader: React.FC<any> = (props) => {
 				id='goal-header'
 				// style={{ visibility: listOkrSuccess === 'success' ? 'visible' : 'hidden' }}
 			>
+				{listOkrResult && currentUser && (
+					<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+				)}
 				{/* {listOkrSuccess === 'success' && ( */}
-				<Box className='content-header-wrap'>
-					<Box className='content-header-left'>
+				{/* <Box className='content-header-wrap'>
+					<Box className='content-header-left'> */}
 						{/* {!currentUser && (
 							<Fragment>
 								<Box className='header-title'>
@@ -156,11 +157,11 @@ export const PageHeader: React.FC<any> = (props) => {
 								</Box>
 							</Fragment>
 						)} */}
-						{listOkrResult && currentUser && (
+						{/* {listOkrResult && currentUser && (
 							<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
-						)}
-					</Box>
-					<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}>
+						)} */}
+					{/* </Box>
+					<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}> */}
 						{/* {listOkrResult && listOkrResult.isLocked && !currentUser && (
 							<Tooltip title={`${t('lockTooltipText')}`} arrow>
 								<Button
@@ -173,12 +174,12 @@ export const PageHeader: React.FC<any> = (props) => {
 								</Button>
 							</Tooltip>
 						)} */}
-						{listOkrResult && !currentUser ? (
+						{/* {listOkrResult && !currentUser ? (
 							// <PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 							<></>
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						)}
+						)} */}
 
 						{/* {checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
 							<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
@@ -194,8 +195,8 @@ export const PageHeader: React.FC<any> = (props) => {
 								modalOpen={modalProps.open}
 							/>
 						)} */}
-					</Box>
-				</Box>
+					{/* </Box> */}
+				{/* </Box> */}
 				{/* )} */}
 			</Box>
 			{/* )} */}

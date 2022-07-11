@@ -41,7 +41,69 @@ export const PeopleHeader: React.FC<any> = (props) => {
 	});
 	return (
 		<Fragment>
-			<Box className='view-people-info'>
+			<Box className='people-header view-people-info'>
+				<Box className='back-to-main'>
+					<Typography variant='body2'>
+						<Link onClick={goBack} id='back-btn'>
+							<BackArrow /> {isTeamHeader ? t('backToOrgMap') : t('back')}
+						</Link>{' '}
+						{t('watchingObjective', { name: currentUser.firstName })}
+					</Typography>
+				</Box>
+				<Box className='people-info-wrap view-people-details'>
+					<Box className='people-info'>
+						{currentUser.imagePath ? (
+							<Avatar
+								alt=''
+								src={currentUser.imagePath}
+								className='view-people-img'
+								//onClick={handleAvatarOpen}
+							/>
+						) : (
+							<Avatar
+								className='view-people-img'
+								style={{
+									backgroundColor: getRandomBackgroundColor(currentUser.backGroundColorCode),
+									color: getRandomColor(currentUser.colorCode),
+								}}
+							>
+								{getUserName(currentUser)}
+							</Avatar>
+						)}
+						<Box className='profile-info-text'>
+							<Box className='profile-user-text'>
+								<Typography variant='h4'>{getFullName(currentUser)}</Typography>
+							</Box>
+							<List>
+								<ListItem>{listOkrResult.designation}</ListItem>
+								<ListItem>{listOkrResult.department}</ListItem>
+							</List>
+						</Box>
+					</Box>
+					<List className='view-profiles-okrs'>
+						<ListItem>
+							{listOkrResult.avgScore}
+							{t('percentScore')}
+						</ListItem>
+						<ListItem>
+							{listOkrResult.okrCount} {t('objectives')}
+						</ListItem>
+						<ListItem>
+							{listOkrResult.keyCount} {t('keyResults')}
+						</ListItem>
+					</List>
+				</Box>
+				<List className='view-profile-progress'>
+					{okrStatusDetails &&
+						okrStatusDetails
+							.slice(0)
+							.reverse()
+							.map((item: any) => (
+								<ListItem className={item.code}>{getStatusName(item.code, item.statusName)}</ListItem>
+							))}
+				</List>
+			</Box>
+			{/* <Box className='view-people-info'>
 				{currentUser.imagePath ? (
 					<Avatar
 						alt=''
@@ -101,7 +163,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 								))}
 					</List>
 				</Box>
-			</Box>
+			</Box> */}
 		</Fragment>
 	);
 };

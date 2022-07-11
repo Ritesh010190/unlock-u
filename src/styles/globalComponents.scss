@@ -819,3 +819,19 @@
 		}
 	}
 }
+
+.people-info-wrap {
+	.people-info {
+		@include flex;
+		width: 100%;
+		position: sticky;
+		top: 3em;
+		left: 0;
+		background: #fff;
+		z-index: 99;
+	}
+}
+.people-header {
+	display: block !important;
+	width: 100%;
+}
