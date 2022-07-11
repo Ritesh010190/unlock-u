@@ -140,6 +140,17 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
 		}
 	};
+	const updateGoalDateRangeCycleChangeUpdate = (cycleDetailData: any) => {
+		setIsSaveDisabled(false);
+		setGaolAttrDateError({});
+		setGoalsAttribute({
+			...goalsAttribute,
+			cycleDetailData: cycleDetailData,
+			startDate: cycleDetailData?.startDate,
+			endDate: cycleDetailData?.endDate,
+		});
+		// updateDateRangeCycleChangeUpdate(cycleDetailData);
+	};
 	const updateDueDate = (date: any) => {
 		setIsSaveDisabled(false);
 		setGaolAttrDateError({});
@@ -313,6 +324,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						resToUseInCalendar={resToUseInCalendar}
 						editModee={editModee}
 						setEditModee={setEditModee}
+						updateGoalDateRangeCycleChangeUpdate={updateGoalDateRangeCycleChangeUpdate}
 					/>
 				}
 				moreButton={<></>}
