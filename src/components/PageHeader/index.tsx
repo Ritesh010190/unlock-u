@@ -35,7 +35,6 @@ export const PageHeader: React.FC<any> = (props) => {
 	const currentUser = getLocalStorageItem('currentUser')
 		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
 		: null;
-
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPeopleHeader);
 		return () => {
@@ -104,26 +103,38 @@ export const PageHeader: React.FC<any> = (props) => {
 	// 	setModalProps({ open: false, message: '' });
 	// };
 	const scrollPeopleHeader = (e: any) => {
+		
 		const objElement = document.getElementById('obj-header');
 		const peopleElement = document.getElementById('goal-header');
 		const wrapElement = document.getElementById('wrap-container');
 
-		if (window.pageYOffset > 80) {
-			objElement?.classList.add('sticky-header');
+		// if (window.pageYOffset > 88) {
+		// 	objElement?.classList.add('sticky-header');
+		// 	peopleElement?.classList.add('sticky-header');
+		// 	wrapElement?.classList.add('sticky-wrapelement');
+		// } else {
+		// 	objElement?.classList.remove('sticky-header');
+		// 	peopleElement?.classList.remove('sticky-header');
+		// 	wrapElement?.classList.remove('sticky-wrapelement');
+		// }
+		if (window.pageYOffset >= 88) {
 			peopleElement?.classList.add('sticky-header');
+			objElement?.classList.add('sticky-header');
 			wrapElement?.classList.add('sticky-wrapelement');
-		} else {
-			objElement?.classList.remove('sticky-header');
+		}
+		if (window.pageYOffset < 70) {
 			peopleElement?.classList.remove('sticky-header');
+			objElement?.classList.remove('sticky-header');
 			wrapElement?.classList.remove('sticky-wrapelement');
+			
 		}
 	};
-	
+
 	return (
 		<Fragment>
 			{/* {!showArchiveList && ( */}
 			<Box
-				className='content-header'
+				className={`content-header `}
 				display='flex'
 				alignItems='center'
 				justifyContent='space-between'

@@ -22,9 +22,23 @@ export const Header: React.FC<any> = (props) => {
 			document.body.classList.remove('admin-body-class');
 		};
 	}, [history.location]);
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPageHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPageHeader);
+		};
+	});
+	const scrollPageHeader = (e: any) => {
+		const objElement = document.getElementById('page-subheader');
 
+		if (window.pageYOffset > 88) {
+			objElement?.classList.add('sticky');
+		} else {
+			objElement?.classList.remove('sticky');
+		}
+	};
 	return (
-		<Box className='page-subheader'>
+		<Box className='page-subheader' id='page-subheader'>
 			<Box className='page-subheader-inner'>
 				<HeaderTabs
 					tabSelected={props.tabSelected}

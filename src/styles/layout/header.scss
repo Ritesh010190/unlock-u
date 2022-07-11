@@ -537,6 +537,17 @@ body {
 /**subheader**/
 .page-subheader {
 	padding: 0em 60px 0em;
+	position: -webkit-sticky;
+	position: sticky;
+	top: 0em;
+	left: 0;
+	width: 100%;
+	z-index: 9;
+	&.sticky {
+		background: $color-white;
+		z-index: 99;
+		box-shadow: 0 4px 10px rgba($color-primary2, 0.2) !important;
+	}
 	.page-subheader-inner {
 		@include flex;
 		@include align-items(center);

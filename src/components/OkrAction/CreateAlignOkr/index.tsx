@@ -28,9 +28,7 @@ export interface CreateAlignOkrProps {
 	listOkrResult?: any;
 }
 export const CreateAlignOkr: React.FC<any> = (props) => {
-	const { 
-		showAddGoalForm,
-	} = props;
+	const { showAddGoalForm } = props;
 	const { t } = useTranslation();
 
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
@@ -85,22 +83,37 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 
 	const scrollTo = (e: any) => {
 		let element = document.getElementById('dashboard');
-		if (element) {
-			let eleHeight = element!.offsetHeight;
-			let topPos = element!.offsetTop;
-			let finalPos = topPos + eleHeight;
-			//topPos = topPos ? topPos - 50 : 0;
-
+		if (props.isFutureCycle === true) {
 			setTimeout(function () {
-				window.scroll({ top: finalPos - 20, left: 0, behavior: 'smooth' });
+				window.scroll({ top: 90, left: 0, behavior: 'smooth' });
+			}, 500);
+		} else {
+			setTimeout(function () {
+				window.scroll({ top: 280, left: 0, behavior: 'smooth' });
 			}, 500);
 		}
+
+		// if (element) {
+		// 	let eleHeight = element!.offsetHeight;
+		// 	let topPos = element!.offsetTop;
+		// 	let finalPos = topPos + eleHeight;
+		// 	//topPos = topPos ? topPos - 50 : 0;
+
+		// 	setTimeout(function () {
+		// 		window.scroll({ top: 328, left: 0, behavior: 'smooth' });
+		// 	}, 500);
+		// } else {
+		// 	let finalPos = 90;
+		// 	setTimeout(function () {
+		// 		window.scroll({ top: finalPos, left: 0, behavior: 'smooth' });
+		// 	}, 500);
+		// }
 	};
-	
+
 	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(anchorEl ? false : true);
-	removeLocalStorageItem('showCallouts');
+		removeLocalStorageItem('showCallouts');
 	};
 	const closePopup = () => {
 		GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
@@ -110,19 +123,21 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 
 	return (
 		<React.Fragment>
-			{!isLocked && !currentUser && (isCurrentCycle() || props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID) &&  (
-				<Tooltip title={`${t('createandAlign')}`} arrow>
-					<Button
-						className={open || addContributorOpen ? 'add-btn active' : 'add-btn'}
-						color='primary'
-						ref={anchorRef}
-						onClick={handleToggle}
-						id='create-okr-bn'
-					>
-						<AddIconSvg />
-					</Button>
-				</Tooltip>
-			)}
+			{!isLocked &&
+				!currentUser &&
+				(isCurrentCycle() || props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID) && (
+					<Tooltip title={`${t('createandAlign')}`} arrow>
+						<Button
+							className={open || addContributorOpen ? 'add-btn active' : 'add-btn'}
+							color='primary'
+							ref={anchorRef}
+							onClick={handleToggle}
+							id='create-okr-bn'
+						>
+							<AddIconSvg />
+						</Button>
+					</Tooltip>
+				)}
 
 			<Popper className='my-goal-actions' open={open || false} anchorEl={anchorEl} placement={'bottom-end'} transition>
 				{({ TransitionProps }) => (
