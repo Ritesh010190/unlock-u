@@ -131,21 +131,21 @@ export const PageHeader: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			{/* {!showArchiveList && ( */}
-			<Box
-				className={`content-header `}
-				display='flex'
-				alignItems='center'
-				justifyContent='space-between'
-				id='goal-header'
-				// style={{ visibility: listOkrSuccess === 'success' ? 'visible' : 'hidden' }}
-			>
-				{listOkrResult && currentUser && (
+			{listOkrResult && currentUser && (
+				<Box
+					className={`content-header `}
+					display='flex'
+					alignItems='center'
+					justifyContent='space-between'
+					id='goal-header'
+					// style={{ visibility: listOkrSuccess === 'success' ? 'visible' : 'hidden' }}
+				>
 					<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
-				)}
-				{/* {listOkrSuccess === 'success' && ( */}
-				{/* <Box className='content-header-wrap'>
+
+					{/* {listOkrSuccess === 'success' && ( */}
+					{/* <Box className='content-header-wrap'>
 					<Box className='content-header-left'> */}
-						{/* {!currentUser && (
+					{/* {!currentUser && (
 							<Fragment>
 								<Box className='header-title'>
 									<Typography variant='h2' className='my-name'>
@@ -157,12 +157,12 @@ export const PageHeader: React.FC<any> = (props) => {
 								</Box>
 							</Fragment>
 						)} */}
-						{/* {listOkrResult && currentUser && (
+					{/* {listOkrResult && currentUser && (
 							<PeopleHeader {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 						)} */}
 					{/* </Box>
 					<Box className={`content-header-right ${props.showAddGoal ? 'create-form-display' : ''}`}> */}
-						{/* {listOkrResult && listOkrResult.isLocked && !currentUser && (
+					{/* {listOkrResult && listOkrResult.isLocked && !currentUser && (
 							<Tooltip title={`${t('lockTooltipText')}`} arrow>
 								<Button
 									disabled={currentUser ? true : false}
@@ -174,20 +174,20 @@ export const PageHeader: React.FC<any> = (props) => {
 								</Button>
 							</Tooltip>
 						)} */}
-						{/* {listOkrResult && !currentUser ? (
+					{/* {listOkrResult && !currentUser ? (
 							// <PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 							<></>
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						)} */}
 
-						{/* {checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
+					{/* {checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
 							<CreateAlignOkr {...props} showAddGoalForm={showAddGoalForm} panelOpenFrom={HOME} />
 						) : (
 							<></>
 						)} */}
 
-						{/* {modalProps.open && (
+					{/* {modalProps.open && (
 							<AlertDialog
 								module='myGoal'
 								message={modalProps.message}
@@ -196,9 +196,10 @@ export const PageHeader: React.FC<any> = (props) => {
 							/>
 						)} */}
 					{/* </Box> */}
-				{/* </Box> */}
-				{/* )} */}
-			</Box>
+					{/* </Box> */}
+					{/* )} */}
+				</Box>
+			)}
 			{/* )} */}
 			{/* <OnBoardingPopup showAddGoalForm={showAddGoalForm} currentRoute={currentRoute} {...props} /> */}
 		</Fragment>

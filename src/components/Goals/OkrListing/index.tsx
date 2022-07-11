@@ -170,7 +170,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
 	//For Pop-ups if cycle change using cycle selector inside calendar (Editing Future and current Cycle OKRs OP-7349) (not during creating)
 	const [editModee, setEditModee] = useState(false);
-	
+
 	useEffect(() => {
 		setTimeout(() => {
 			checkRedirectToUrl();
@@ -1054,7 +1054,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						<DragDropContext onDragEnd={onDragEnd}>
 							<Droppable droppableId='list'>
 								{(provided: any) => (
-									<div ref={provided.innerRef} {...provided.droppableProps}>
+									<div ref={provided.innerRef} className='pad-container' {...provided.droppableProps}>
 										<Box className='my-obj-listing'>
 											{myGoalList && myGoalList.length > 0 ? (
 												myGoalList.map((okr: any, index: number) => (
@@ -1134,7 +1134,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									<NoListFound showSkeleton={true} />
 								</Fragment>
 							) : currentUser ? (
-								<Box textAlign='center'>
+								<Box textAlign='center' className='pad-container'>
 									<AnimatedIcon
 										className=''
 										width='516'
@@ -1146,7 +1146,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									<Typography>{t('usersGoalNoDataMsg2')}</Typography>
 								</Box>
 							) : prevCycleMsg ? (
-								<Box textAlign='center'>
+								<Box textAlign='center' className='pad-container'>
 									<AnimatedIcon
 										className=''
 										width='516'
@@ -1158,7 +1158,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
 								</Box>
 							) : currentRoute === '/team-view' && listOkrResult.myGoalOkrResponses.length === 0 ? (
-								<Box textAlign='center'>
+								<Box textAlign='center' className='pad-container'>
 									<AnimatedIcon
 										className=''
 										width='516'
@@ -1171,7 +1171,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								</Box>
 							) : (
 								<Box
-									className={` ${
+									className={`pad-container ${
 										Object.keys(cardDashboard).length > 0 || props.alignmentFilterData.length > 0
 											? 'no-okr-area'
 											: 'no-records-area'
@@ -2017,7 +2017,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 			{props.userSelectedCycle.label && props.isFutureCycle === true && !currentUser && (
 				<>
-					<Box className='back-to-main future-cycle-back'>
+					<Box className='back-to-main cycle-back'>
 						<Typography variant='body2'>
 							<Link id='back-btn' onClick={handleBackBtn}>
 								<BackArrow />
@@ -2031,15 +2031,15 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 			{props.dashboardProgressData && props.dashboardProgressData.hasOwnProperty('avgScore') && (
 				<Box
-					className='my-obj-title'
+					className='page-subheader page-subheader-home'
 					id='obj-header'
 					style={{
 						visibility:
 							readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
 					}}
 				>
-					<Fragment>
-						<Box className='obj-title-wrap'>
+					<Box className='page-subheader-inner'>
+						<Box className='page-subheader-left'>
 							{/* {props.isFutureCycle !== true && (
 								<Select
 									className='okr-type-select'
@@ -2101,7 +2101,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								</Box>
 							)}
 						</Box>
-						<Box className='my-obj-title-right'>
+						<Box className='page-subheader-right'>
 							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 								<Tooltip title={`${t('lockTooltipText')}`} arrow>
 									<Button
@@ -2116,16 +2116,12 @@ export const OkrListing: React.FC<any> = (props) => {
 
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 							{checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
-								<CreateAlignOkr 
-									{...props} 
-									showAddGoalForm={showAddGoalFormAndUpdateList} 
-									panelOpenFrom={HOME} 
-								/>
+								<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
 							) : (
 								<></>
 							)}
 						</Box>
-					</Fragment>
+					</Box>
 				</Box>
 			)}
 			{props.dashboardProgressData &&
@@ -2221,25 +2217,31 @@ export const OkrListing: React.FC<any> = (props) => {
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
-							<DirectReportCard
-								directReportFilter={directReportFilter}
-								userDetail={userDetail}
-								year={year}
-								cycleId={cycleId}
-								{...props}
-							/>
+							<Box className='pad-container'>
+								<DirectReportCard
+									directReportFilter={directReportFilter}
+									userDetail={userDetail}
+									year={year}
+									cycleId={cycleId}
+									{...props}
+								/>
+							</Box>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={3}>
-							<WeeklyCheckIns
-								{...props}
-								userDetail={userDetail}
-								year={year}
-								cycleId={currentCycleId}
-								showApiMsgs={showApiMsgs}
-							/>
+							<Box className='pad-container'>
+								<WeeklyCheckIns
+									{...props}
+									userDetail={userDetail}
+									year={year}
+									cycleId={currentCycleId}
+									showApiMsgs={showApiMsgs}
+								/>
+							</Box>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={4}>
-							<OrganisationChart {...props} isOrgDashboard={true} />
+							<Box className='pad-container'>
+								<OrganisationChart {...props} isOrgDashboard={true} />
+							</Box>
 						</OkrTabPanel>
 					</>
 				)}

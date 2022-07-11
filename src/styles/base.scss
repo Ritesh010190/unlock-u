@@ -37,14 +37,18 @@
 //pages
 @import './pages/onboarding/onboarding.scss';
 @import './pages/admin/noSearchRecord.scss';
+@import './pages/people/people.scss';
 
 //other
 @import './globalComponents.scss';
 
 .wrapper-container {
-	padding: 0 3% 3em;
+	padding: 0 0 3em;
 }
-
+.pad-container {
+	padding-left: 3% !important;
+	padding-right: 3% !important;
+}
 body {
 	.MuiChip-label {
 		font-weight: $font-weight-bold;

@@ -1,64 +1,64 @@
 @import '../../../styles/sass-utils/variables';
-.content-header {
-	padding: 2em 3%;
-	.content-header-left {
-		@include flex;
-		@include align-items(center);
-	}
-	&.content-header-primary {
-		position: -webkit-sticky;
-		position: sticky;
-		top: 4em;
-		left: 0;
-		width: 100%;
-		z-index: 99;
-		@include transition(all 0.3s ease-in-out);
-		padding-bottom: 0;
-		//background: $color-border-tileLight1;
-		padding-top: 0px;
-		.content-header-wrap {
-			width: 100%;
-			@include flex;
-			@include align-items(center);
-			@include justify-content(space-between);
-			position: relative;
-			min-height: 60px;
-			&:after {
-				width: 100%;
-				height: 1px;
-				content: '';
-				position: absolute;
-				top: 100%;
-				left: 0;
-				background: rgba($color-input-field, 0.5);
-				opacity: 0.5;
-			}
-		}
-		.page-title {
-			padding-right: 1em;
-		}
-		&.create-card-active {
-			padding-top: 0px;
-			background: linear-gradient(180deg, #cee3ff 89.6%, rgba(229, 240, 255, 0));
-			min-height: 4.8em;
-			@include align-items(flex-start);
-		}
-		.back-to-main {
-			@include flex;
-			position: absolute;
-			top: -0.825em;
-			left: 0px;
-			padding: 0px;
-			svg {
-				margin-right: 2px;
-				//margin-top: 0;
-			}
-			.back-to-main-link {
-				//@include flex;
-				//@include align-items(center);
-				//color: $color-primary1;
-				//font-style: normal;
-			}
-		}
-	}
-}
+// .content-header {
+// 	padding: 2em 3%;
+// 	.content-header-left {
+// 		@include flex;
+// 		@include align-items(center);
+// 	}
+// 	&.content-header-primary {
+// 		position: -webkit-sticky;
+// 		position: sticky;
+// 		top: 4em;
+// 		left: 0;
+// 		width: 100%;
+// 		z-index: 99;
+// 		@include transition(all 0.3s ease-in-out);
+// 		padding-bottom: 0;
+// 		//background: $color-border-tileLight1;
+// 		padding-top: 0px;
+// 		.content-header-wrap {
+// 			width: 100%;
+// 			@include flex;
+// 			@include align-items(center);
+// 			@include justify-content(space-between);
+// 			position: relative;
+// 			min-height: 60px;
+// 			&:after {
+// 				width: 100%;
+// 				height: 1px;
+// 				content: '';
+// 				position: absolute;
+// 				top: 100%;
+// 				left: 0;
+// 				background: rgba($color-input-field, 0.5);
+// 				opacity: 0.5;
+// 			}
+// 		}
+// 		.page-title {
+// 			padding-right: 1em;
+// 		}
+// 		&.create-card-active {
+// 			padding-top: 0px;
+// 			background: linear-gradient(180deg, #cee3ff 89.6%, rgba(229, 240, 255, 0));
+// 			min-height: 4.8em;
+// 			@include align-items(flex-start);
+// 		}
+// 		.back-to-main {
+// 			@include flex;
+// 			position: absolute;
+// 			top: -0.825em;
+// 			left: 0px;
+// 			padding: 0px;
+// 			svg {
+// 				margin-right: 2px;
+// 				//margin-top: 0;
+// 			}
+// 			.back-to-main-link {
+// 				//@include flex;
+// 				//@include align-items(center);
+// 				//color: $color-primary1;
+// 				//font-style: normal;
+// 			}
+// 		}
+// 	}
+// }

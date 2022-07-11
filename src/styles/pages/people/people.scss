@@ -1,0 +1,213 @@
+@import '../../sass-utils/variables';
+
+/*People View css*/
+.view-people-info {
+	width: 100%;
+	// &.people-map {
+	// 	@include align-items(center);
+	// 	flex: 1;
+	// 	@include justify-content(center);
+	// }
+	.back-to-main {
+		p {
+			padding-left: 88px;
+		}
+	}
+	.MuiAvatar-root,
+	.view-people-img {
+		width: 2.5em !important;
+		height: 2.5em !important;
+		@include border-radius(100%);
+		margin-right: 0.25em;
+		font-size: 2em !important;
+		margin-top: 0;
+		background: $color-bg-info;
+		color: $color-tags;
+	}
+	// .view-people-map-img {
+	// 	width: 5em;
+	// 	height: 5em;
+	// 	@include border-radius(100%);
+	// 	margin-right: 0.5em;
+	// 	font-size: 2em;
+	// }
+
+	ul {
+		padding: 0;
+		@include flex;
+		li {
+			padding: 0;
+			width: auto;
+		}
+		&.view-profiles-okrs {
+			margin: 1em 0 0.625em;
+			li {
+				margin-right: 1em;
+				background-color: $color-bg-profile;
+				padding: 0.43em 1.25em;
+				@include border-radius(2em);
+				font-size: $font-size-h6;
+				font-weight: $font-weight-bold;
+				min-width: 83px;
+				color: $color-primary2;
+				min-height: 32px;
+			}
+		}
+		&.view-profile-progress {
+			li {
+				margin-right: 0.625em;
+				span,
+				.MuiTypography-body2 {
+					width: 18px;
+					height: 18px;
+					@include flex;
+					@include align-items(center);
+					@include justify-content(center);
+					@include border-radius(1.5em);
+					font-weight: $font-weight-bold;
+					margin-right: 2px;
+					font-size: 10px;
+					line-height: 18px;
+					display: inline-block;
+					text-align: center;
+				}
+				p {
+					font-weight: $font-weight-bold;
+					font-size: $font-size-h6;
+					color: $color-primary2;
+				}
+				&.notStarted {
+					span,
+					.MuiTypography-body2 {
+						background: rgba($color-input-field, 0.3);
+						color: $color-primary2;
+					}
+				}
+				&.atRisk {
+					span,
+					.MuiTypography-body2 {
+						background: #ffbbbb;
+						color: $color-text-info;
+					}
+				}
+				&.lagging {
+					span,
+					.MuiTypography-body2 {
+						background: #ffca99;
+						color: $color-lagging;
+					}
+				}
+				&.onTrack {
+					span,
+					.MuiTypography-body2 {
+						background: rgba(9, 204, 140, 0.3);
+						color: $color-on-track;
+					}
+				}
+			}
+		}
+	}
+	.view-profile-user {
+		.profile-user-text {
+			@include flex;
+			.MuiTouchRipple-root {
+				display: none;
+			}
+		}
+		ul.view-profile-des {
+			padding-top: 0;
+			li {
+				font-size: $font-size-subtitle2;
+				font-weight: $font-weight-bold;
+				color: $color-secondary1;
+				padding-right: 0.416em;
+				margin-right: 0.416em;
+				border-right: 1px solid $color-secondary1;
+				line-height: 1;
+				&:last-child {
+					border: none;
+					padding: 0;
+					margin: 0;
+				}
+			}
+		}
+	}
+	.view-people-details {
+		padding: 0 3%;
+		position: -webkit-sticky;
+		position: sticky;
+
+		top: 0;
+		left: 0;
+		z-index: 99;
+		width: 100%;
+		.view-people-info {
+			@include flex;
+			@include align-items(flex-start);
+		}
+	}
+	.view-people-status {
+		ul {
+			padding-left: 88px;
+		}
+	}
+}
+
+.people-view-wrapper {
+	.page-subheader {
+		display: none !important;
+	}
+	.content-header {
+		@include align-items(flex-start);
+		width: 100%;
+		transition: none;
+		padding-left: 0%;
+		padding-right: 0%;
+		padding-bottom: 1.25em;
+		padding-top: 1.5em;
+		&.sticky-header {
+			.view-people-info {
+				.view-people-details {
+					background: $color-white;
+				}
+			}
+		}
+	}
+	.okr-listing-top-wrap {
+		top: 95px;
+	}
+	.wrapper-container {
+		&.welcome-wrap-content {
+			padding-bottom: 0px;
+			padding-top: 1.5em;
+			object {
+				width: 35%;
+			}
+		}
+	}
+	.people-action-message-wrap {
+		@include flex;
+		.action-message {
+			@include flex;
+			margin-left: 5px;
+			@include align-items(center);
+			.MuiTypography-body2 {
+				color: $color-primary2;
+				font-size: $font-size-p-body2;
+				line-height: 18px;
+				font-weight: $font-weight-bold;
+			}
+			.declined-text,
+			.accepted-text,
+			.pending-text,
+			.self-text {
+				padding: 0.125em 0.4375em !important;
+			}
+			svg {
+				margin-right: 5px;
+				max-width: 1em;
+				max-height: 1em;
+			}
+		}
+	}
+}

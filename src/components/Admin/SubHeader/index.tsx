@@ -41,9 +41,9 @@ export const SubHeader: React.FC<any> = (props) => {
 		const objElement = document.getElementById('page-admin-subheader');
 
 		if (window.pageYOffset > 88) {
-			objElement?.classList.add('sticky');
+			objElement?.classList.add('sticky-header');
 		} else {
-			objElement?.classList.remove('sticky');
+			objElement?.classList.remove('sticky-header');
 		}
 	};
 	return (

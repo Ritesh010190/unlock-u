@@ -41,8 +41,8 @@ export const PeopleHeader: React.FC<any> = (props) => {
 	});
 	return (
 		<Fragment>
-			<Box className='people-header view-people-info'>
-				<Box className='back-to-main'>
+			<Box className='view-people-info'>
+				<Box className='back-to-main pad-container'>
 					<Typography variant='body2'>
 						<Link onClick={goBack} id='back-btn'>
 							<BackArrow /> {isTeamHeader ? t('backToOrgMap') : t('back')}
@@ -50,8 +50,8 @@ export const PeopleHeader: React.FC<any> = (props) => {
 						{t('watchingObjective', { name: currentUser.firstName })}
 					</Typography>
 				</Box>
-				<Box className='people-info-wrap view-people-details'>
-					<Box className='people-info'>
+				<Box className='view-people-details'>
+					<Box className='view-people-info'>
 						{currentUser.imagePath ? (
 							<Avatar
 								alt=''
@@ -70,38 +70,40 @@ export const PeopleHeader: React.FC<any> = (props) => {
 								{getUserName(currentUser)}
 							</Avatar>
 						)}
-						<Box className='profile-info-text'>
+						<Box className='view-profile-user'>
 							<Box className='profile-user-text'>
 								<Typography variant='h4'>{getFullName(currentUser)}</Typography>
 							</Box>
-							<List>
+							<List className='view-profile-des'>
 								<ListItem>{listOkrResult.designation}</ListItem>
 								<ListItem>{listOkrResult.department}</ListItem>
 							</List>
+							<List className='view-profiles-okrs'>
+								<ListItem>
+									{listOkrResult.avgScore}
+									{t('percentScore')}
+								</ListItem>
+								<ListItem>
+									{listOkrResult.okrCount} {t('objectives')}
+								</ListItem>
+								<ListItem>
+									{listOkrResult.keyCount} {t('keyResults')}
+								</ListItem>
+							</List>
 						</Box>
 					</Box>
-					<List className='view-profiles-okrs'>
-						<ListItem>
-							{listOkrResult.avgScore}
-							{t('percentScore')}
-						</ListItem>
-						<ListItem>
-							{listOkrResult.okrCount} {t('objectives')}
-						</ListItem>
-						<ListItem>
-							{listOkrResult.keyCount} {t('keyResults')}
-						</ListItem>
+				</Box>
+				<Box className='view-people-status pad-container'>
+					<List className='view-profile-progress'>
+						{okrStatusDetails &&
+							okrStatusDetails
+								.slice(0)
+								.reverse()
+								.map((item: any) => (
+									<ListItem className={item.code}>{getStatusName(item.code, item.statusName)}</ListItem>
+								))}
 					</List>
 				</Box>
-				<List className='view-profile-progress'>
-					{okrStatusDetails &&
-						okrStatusDetails
-							.slice(0)
-							.reverse()
-							.map((item: any) => (
-								<ListItem className={item.code}>{getStatusName(item.code, item.statusName)}</ListItem>
-							))}
-				</List>
 			</Box>
 			{/* <Box className='view-people-info'>
 				{currentUser.imagePath ? (

@@ -543,7 +543,8 @@ body {
 	left: 0;
 	width: 100%;
 	z-index: 9;
-	&.sticky {
+	background: $color-secondary2;
+	&.sticky-header {
 		background: $color-white;
 		z-index: 99;
 		box-shadow: 0 4px 10px rgba($color-primary2, 0.2) !important;
@@ -553,6 +554,7 @@ body {
 		@include align-items(center);
 		@include justify-content(space-between);
 		position: relative;
+		min-height: 60px;
 		&::after {
 			content: '';
 			width: 100%;
@@ -569,7 +571,24 @@ body {
 			}
 		}
 	}
+	.page-subheader-left {
+		@include flex;
+		@include align-items(center);
+	}
 	.page-subheader-right {
 		@include flex;
+		@include align-items(center);
+		button {
+			margin-left: 1em;
+		}
+	}
+	&.page-subheader-home {
+		padding-left: 3%;
+		padding-right: 3%;
+		.okr-tabs-space {
+			.MuiTabs-scroller.MuiTabs-fixed {
+				margin-left: -1em;
+			}
+		}
 	}
 }

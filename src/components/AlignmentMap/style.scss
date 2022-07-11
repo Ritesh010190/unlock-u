@@ -87,7 +87,7 @@
 		.control-panel {
 			padding: 0 3%;
 			#toolbar_diagram {
-				right: 4.5%;
+				right: 3.5%;
 				position: fixed;
 				top: 10.8em;
 				z-index: 999;
@@ -140,6 +140,7 @@
 						width: 100%;
 						margin: 0;
 						padding: 0px;
+						font-family: $font-family-lato;
 					}
 					div {
 						display: none !important;
@@ -176,7 +177,7 @@
 						font-size: $font-size-h6;
 						white-space: nowrap;
 						z-index: 9999;
-						font-weight: $font-weight-bold;
+						//font-weight: $font-weight-bold;
 						top: 1.5em;
 						right: 0;
 						@include transform(translate(-3.2em, -50%));
@@ -342,16 +343,16 @@
 .tabpanel-inner {
 	//padding: 1.25em 0 0 0;
 	background: url(../../images/alignment-map-bg-3.svg) repeat 0 0;
-	min-height: calc(100vh - 217px);
+	min-height: calc(100vh - 224px);
 }
 
 .tabs-secondary {
-	padding: 1em 4% 1em;
+	padding: 1em 3% 1em;
 	@include flex;
 	@include align-items(center);
 	position: -webkit-sticky;
 	position: sticky;
-	top: 9.78em;
+	top: 9em;
 	left: 0;
 	width: 100%;
 	z-index: 9;
