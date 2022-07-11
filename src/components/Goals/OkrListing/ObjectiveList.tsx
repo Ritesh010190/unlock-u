@@ -39,7 +39,8 @@ import DeltaKrPopper from '../../Common/DeltaKrPopper';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { VirtualAlignment } from '../../Common/VirtualAlignment';
 import _ from 'lodash';
-import DatePicker from '../../Common/DatePicker';
+// import DatePicker from '../../Common/DatePicker';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { useSnackbar } from 'notistack';
 import { checkPermission } from '../../../config/rolePermission';
 import { createOkrs } from '../../Admin/AdminConstant';
@@ -874,6 +875,29 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
+	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	const cycleId = getLocalStorageItem('cycleId') && parseInt(getLocalStorageItem('cycleId') || '0');
+	const [selectedDateRange, setSelectedDateRange] = useState<any>();
+	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
+	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
+	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
+	const [isCurrectCycle, setIsCurrectCycle] = useState<any>(null);
+
+	useEffect(() => {
+		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
+			allCycleDetails.cycleDetails.forEach((cycleDetails: any) => {
+				const currentQuarterDetails = cycleDetails.quarterDetails.find(
+					(item: any) => item.organisationCycleId === cycleId
+				);
+				if (currentQuarterDetails) {
+					setSelectedCycleDetails({ ...currentQuarterDetails, year: cycleDetails?.year });
+					setIsCurrectCycle({ ...currentQuarterDetails, year: cycleDetails?.year });
+				}
+			});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [allCycleDetails]);
+
 	return (
 		<Fragment>
 			<Box
@@ -1125,7 +1149,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								/>
 							</ListItem>
 							<ListItem className='okr-col3'>
-								<Box className='date-settings'>
+								<Box className='set-timeline-area'>
 									<Box className='calender-date' id={`cal-date-${okr.goalObjectiveId}`} onClick={handleUserClickOnCard}>
 										{checkIfOkrList() &&
 										findKrStatusPending(okr) &&
@@ -1133,25 +1157,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											checkTeamIdAndOwner(okr) ||
 											(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
 											checkTeamIdAndCreatedBy(okr)) ? (
-											<DatePicker
+											<ReactDateRangePicker
+												type={'CreateObjectiveAttribute'}
 												currentCycleEndDate={currentCycleEndDate}
 												durationCycleDetail={props.durationCycleDetail}
-												value={okr.dueDate}
-												handleDateChange={(date: any) => {
-													setModalPropsOKR({
-														open: true,
-														type: 'updateDateForOKR',
-														message:
-															okr?.contributors?.length > 1
-																? t('updateObjectiveAttribute')
-																: t('updateObjAttrNoContributor'),
-														module: 'user',
-														data: { date: date, okr: okr },
-													});
-												}}
-												name={''}
-												showLabel={false}
-												minDate={
+												startDateValue={okr?.startDate}
+												endDateValue={okr.dueDate}
+												minimumDate={
 													getMinDate(
 														okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
 													) > new Date()
@@ -1160,19 +1172,96 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														  )
 														: new Date()
 												}
-												maxDate={
+												maximumDate={
 													okr?.importedId > 0 && okr.parentDueDate ? okr.parentDueDate : new Date(currentCycleEndDate)
 												}
-												error={''}
-												helperText={''}
-												format='MMM d'
-												handleKeyboardButtonClick={() => {}}
-												disableToolbar={false}
-												handleEndOfMonthDateSelection={null}
-												isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
-												appDrawerInfo={props.appDrawerInfo}
+												handleDateSelection={(
+													range: any,
+													start: any,
+													end: any,
+													selectionType: String,
+													isCycleChanged: Boolean
+												) => {
+													if (!isCycleChanged) {
+														setModalPropsOKR({
+															open: true,
+															type: 'updateDateForOKR',
+															message:
+																okr?.contributors?.length > 1
+																	? t('updateObjectiveAttribute')
+																	: t('updateObjAttrNoContributor'),
+															module: 'user',
+															data: { date: end, okr: okr },
+														});
+													} else {
+														updateDueDays(start, end, selectionType);
+														setSelectedDateRange(range);
+													}
+												}}
+												bottomChildComponent={
+													parseInt(selectedCycleDetails?.organisationCycleId) >
+													parseInt(isCurrentCycle?.organisationCycleId) ? (
+														<Typography variant='body2'>{`${dueDaysDiff} days term`}</Typography>
+													) : (
+														<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
+													)
+												}
+												allCycleDetails={allCycleDetails}
+												selectedCycleDetails={selectedCycleDetails}
+												setSelectedCycleDetails={setSelectedCycleDetails}
+												isCurrentCycle={isCurrentCycle}
+												isCycleVisible={true}
+												numberOfCalendars={Enums.TWO}
+												selectionType={'range'}
+												selectedDateRange={selectedDateRange}
+												setSelectedDateRange={setSelectedDateRange}
+												isDateRangeTextFieldVisible={false}
+												isOnlyDueDateVisible={true}
+												isCycleDisable={false}
+												// resToUseInCalendar={resToUseInCalendar}
+												// editModee={editModee}
+												// setEditModee={setEditModee}
 											/>
 										) : (
+											// <DatePicker
+											// 	currentCycleEndDate={currentCycleEndDate}
+											// 	durationCycleDetail={props.durationCycleDetail}
+											// 	value={okr.dueDate}
+											// 	handleDateChange={(date: any) => {
+											// 		setModalPropsOKR({
+											// 			open: true,
+											// 			type: 'updateDateForOKR',
+											// 			message:
+											// 				okr?.contributors?.length > 1
+											// 					? t('updateObjectiveAttribute')
+											// 					: t('updateObjAttrNoContributor'),
+											// 			module: 'user',
+											// 			data: { date: date, okr: okr },
+											// 		});
+											// 	}}
+											// 	name={''}
+											// 	showLabel={false}
+											// 	minDate={
+											// 		getMinDate(
+											// 			okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+											// 		) > new Date()
+											// 			? getMinDate(
+											// 					okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+											// 			  )
+											// 			: new Date()
+											// 	}
+											// 	maxDate={
+											// 		okr?.importedId > 0 && okr.parentDueDate ? okr.parentDueDate : new Date(currentCycleEndDate)
+											// 	}
+											// 	error={''}
+											// 	helperText={''}
+											// 	format='MMM d'
+											// 	handleKeyboardButtonClick={() => {}}
+											// 	disableToolbar={false}
+											// 	handleEndOfMonthDateSelection={null}
+											// 	isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
+											// 	appDrawerInfo={props.appDrawerInfo}
+											// />
 											getMonthDate(okr.dueDate)
 										)}
 									</Box>
@@ -1526,43 +1615,42 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														kr.keyDescription.trim() !== '' &&
 														(kr?.owner === userDetail?.employeeId ||
 															checkTeamIdAndCreatedBy(okr) ||
-															checkCanAddKr(okr, kr)) ? (
-															<DatePicker
-																id={'kr-due-date'}
-																value={kr.dueDate}
-																handleDateChange={(date: any) => {
-																	if (kr.contributors.length > 1) {
-																		setModalPropsOKR({
-																			open: true,
-																			type: 'updateDateForKR',
-																			message: t('updateKRAttribute'),
-																			module: 'user',
-																			data: { date: date, okr: kr },
-																		});
-																	} else {
-																		updateDashboardDueDate(date, kr, 2);
-																	}
-																}}
-																name={''}
-																showLabel={true}
-																minDate={
-																	new Date(kr.startDate || new Date()) > new Date()
-																		? new Date(kr.startDate || new Date())
-																		: new Date()
-																}
-																maxDate={new Date(kr.dueDate || new Date())}
-																error={''}
-																helperText={''}
-																format='MMM d'
-																disableToolbar={false}
-																durationCycleDetail={props.durationCycleDetail}
-																handleEndOfMonthDateSelection={(details: any) => {}}
-																isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
-																appDrawerInfo={props.appDrawerInfo}
-															/>
-														) : (
-															getMonthDate(kr.dueDate)
-														)}
+															checkCanAddKr(okr, kr))
+															? 'TEST'
+															: // <DatePicker
+															  // 	id={'kr-due-date'}
+															  // 	value={kr.dueDate}
+															  // 	handleDateChange={(date: any) => {
+															  // 		if (kr.contributors.length > 1) {
+															  // 			setModalPropsOKR({
+															  // 				open: true,
+															  // 				type: 'updateDateForKR',
+															  // 				message: t('updateKRAttribute'),
+															  // 				module: 'user',
+															  // 				data: { date: date, okr: kr },
+															  // 			});
+															  // 		} else {
+															  // 			updateDashboardDueDate(date, kr, 2);
+															  // 		}
+															  // 	}}
+															  // 	name={''}
+															  // 	showLabel={true}
+															  // 	minDate={
+															  // 		new Date(kr.startDate || new Date()) > new Date()
+															  // 			? new Date(kr.startDate || new Date())
+															  // 			: new Date()
+															  // 	}
+															  // 	maxDate={new Date(kr.dueDate || new Date())}
+															  // 	error={''}
+															  // 	helperText={''}
+															  // 	format='MMM d'
+															  // 	disableToolbar={false}
+															  // 	durationCycleDetail={props.durationCycleDetail}
+															  // 	handleEndOfMonthDateSelection={(details: any) => {}}
+															  // 	isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
+															  // 	appDrawerInfo={props.appDrawerInfo}
+															  // />
+															  getMonthDate(kr.dueDate)}
 													</Box>
 													<Typography variant='h6'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 												</Box>
