@@ -363,7 +363,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 														// 	dateRange: range,
 														// });
 														setSelectedDateRange(range);
-														handleDateChange(end, '', start, selectedCycleDetails, selectedQuarterData);
+														handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
 													}
 												}}
 												bottomChildComponent={
