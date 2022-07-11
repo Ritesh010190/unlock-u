@@ -26,7 +26,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 		cycleDuration,
 		selectedCycleDetails,
 		currentCycleYear,
-		isCurrectCycle,
+		isCurrentCycle,
 		isCycleDisable,
 		resToUseInCalendar,
 		editModee,
@@ -75,7 +75,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 				title={
 					notsource
 						? t('contributorCannot')
-						: parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrectCycle?.organisationCycleId)
+						: parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId)
 						? `${t('futureCycle')}`
 						: `${t('currentCycle')}`
 				}
@@ -85,7 +85,7 @@ export const CycleDropdown: React.FC<any> = (props) => {
 						: ''
 				}`}
 				className={`cycle-dropdown-btn ${
-					parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrectCycle?.organisationCycleId)
+					parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId)
 						? 'not-current-cycle'
 						: ''
 				} ${open ? 'open' : ''}`}

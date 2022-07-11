@@ -313,7 +313,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												type={'CreateObjectiveAttribute'}
 												currentCycleEndDate={currentCycleEndDate}
 												durationCycleDetail={durationCycleDetail}
-												satertDateValue={objectiveDetail.startDate}
+												startDateValue={objectiveDetail.startDate}
 												endDateValue={objectiveDetail.endDate}
 												minimumDate={objectiveDetail.startDate}
 												maximumDate={objectiveDetail.endDate}
@@ -367,7 +367,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												setSelectedCycleDetails={setSelectedCycleDetails}
 												// dueDaysDiff={dueDaysDiff}
 												// setDueDaysDiff={setDueDaysDiff}
-												isCurrectCycle={props.userSelectedCycle.organisationCycleId}
+												isCurrentCycle={props.userSelectedCycle.organisationCycleId}
 												isCycleVisible={true}
 												isEndOfMonthVisible={false}
 												numberOfCalendars={Enums.TWO}

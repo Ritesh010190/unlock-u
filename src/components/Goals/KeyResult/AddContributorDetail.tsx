@@ -630,7 +630,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							type={'AddContributor'}
 							currentCycleEndDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
 							durationCycleDetail={durationCycleDetail}
-							satertDateValue={krContributorDetail.startDate}
+							startDateValue={krContributorDetail.startDate}
 							endDateValue={krContributorDetail.dueDate}
 							minimumDate={new Date(keyAttribute?.startDate || keyData?.startDate || new Date())}
 							maximumDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
@@ -654,7 +654,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							allCycleDetails={[]}
 							dueDaysDiff={dueDaysDiff}
 							setDueDaysDiff={setDueDaysDiff}
-							isCurrectCycle={props.userSelectedCycle.organisationCycleId}
+							isCurrentCycle={props.userSelectedCycle.organisationCycleId}
 							isCycleVisible={false}
 							isEndOfMonthVisible={false}
 							numberOfCalendars={Enums.TWO}

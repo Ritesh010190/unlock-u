@@ -62,12 +62,12 @@ export default function ReactDateRangePicker(props) {
 		// durationCycleDetail, // This will be used for End Of month buttons creation
 		minimumDate,
 		maximumDate,
-		satertDateValue,
+		startDateValue,
 		endDateValue,
 		allCycleDetails,
 		selectedCycleDetails,
 		setSelectedCycleDetails,
-		isCurrectCycle,
+		isCurrentCycle,
 		isCycleVisible = false,
 		numberOfCalendars = Enums.TWO,
 		selectionType = 'range',
@@ -81,15 +81,15 @@ export default function ReactDateRangePicker(props) {
 		editModee,
 		setEditModee,
 	} = props;
-	// console.log(type, minimumDate, maximumDate, satertDateValue, endDateValue, selectedDateRange, KRDateRangeDetail);
+	// console.log(type, minimumDate, maximumDate, startDateValue, endDateValue, selectedDateRange, KRDateRangeDetail);
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
 	const currentCycleYear = getLocalStorageItem('year') || null;
 
 	// const [selectedDateRange, setSelectedDateRange] = useState(
 	// 	selectionType === 'range'
-	// 		? moment().range(new Date(satertDateValue), new Date(endDateValue))
-	// 		: moment(new Date(satertDateValue))
+	// 		? moment().range(new Date(startDateValue), new Date(endDateValue))
+	// 		: moment(new Date(startDateValue))
 	// );
 	const [selectedMinDate, setSelectedMinDate] = useState(minimumDate);
 	const [selectedMaxDate, setSelectedMaxDate] = useState(maximumDate);
@@ -135,8 +135,8 @@ export default function ReactDateRangePicker(props) {
 	useEffect(() => {
 		setSelectedDateRange(
 			selectionType === 'range'
-				? moment().range(new Date(satertDateValue), new Date(endDateValue))
-				: moment(new Date(satertDateValue))
+				? moment().range(new Date(startDateValue), new Date(endDateValue))
+				: moment(new Date(startDateValue))
 		);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -351,7 +351,7 @@ export default function ReactDateRangePicker(props) {
 								handleCycleChange={handleCycleChange}
 								selectedCycleDetails={selectedCycleDetails}
 								currentCycleYear={currentCycleYear}
-								isCurrectCycle={isCurrectCycle}
+								isCurrentCycle={isCurrentCycle}
 								isCycleDisable={isCycleDisable}
 								resToUseInCalendar={resToUseInCalendar}
 								editModee={editModee}

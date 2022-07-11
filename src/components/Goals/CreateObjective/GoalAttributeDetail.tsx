@@ -98,7 +98,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
-	const [isCurrectCycle, setIsCurrectCycle] = useState<any>(null);
+	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
 	const [selectionType, setSelectionType] = useState<any>('range');
@@ -111,7 +111,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				);
 				if (currentQuarterDetails) {
 					setSelectedCycleDetails({ ...currentQuarterDetails, year: cycleDetails?.year });
-					setIsCurrectCycle({ ...currentQuarterDetails, year: cycleDetails?.year });
+					setIsCurrentCycle({ ...currentQuarterDetails, year: cycleDetails?.year });
 				}
 			});
 		}
@@ -1791,7 +1791,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								type={'GoalAttribute'}
 								currentCycleEndDate={currentCycleEndDate}
 								durationCycleDetail={durationCycleDetail}
-								satertDateValue={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
+								startDateValue={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 								endDateValue={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
 								minimumDate={
 									isNewOkr && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
@@ -1835,7 +1835,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								}}
 								bottomChildComponent={
 									parseInt(selectedCycleDetails?.organisationCycleId) >
-									parseInt(isCurrectCycle?.organisationCycleId) ? (
+									parseInt(isCurrentCycle?.organisationCycleId) ? (
 										<Typography variant='body2'>{`${dueDaysDiff} days term`}</Typography>
 									) : (
 										<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
@@ -1844,7 +1844,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								allCycleDetails={allCycleDetails}
 								selectedCycleDetails={selectedCycleDetails}
 								setSelectedCycleDetails={setSelectedCycleDetails}
-								isCurrectCycle={isCurrectCycle}
+								isCurrentCycle={isCurrentCycle}
 								isCycleVisible={true}
 								numberOfCalendars={Enums.TWO}
 								selectionType={selectionType}
