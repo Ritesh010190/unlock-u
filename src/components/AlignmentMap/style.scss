@@ -1545,7 +1545,7 @@
 /**people more button **/
 .MuiButtonBase-root.people-feedback-btn {
 	background: $color-white;
-	border: 1px solid rgba($color-input-field, 0.5);
+	border: 1.4px solid $color-border-tile;
 	border-radius: 50px;
 	font-size: $font-size-h5;
 	color: $color-primary2;

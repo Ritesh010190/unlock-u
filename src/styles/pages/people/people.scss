@@ -19,7 +19,7 @@
 		.view-people-details {
 			@include align-items(flex-end);
 			.people-header-right {
-				//transform: translateY(30px);
+				//transform: translateY(70px);
 			}
 		}
 	}
@@ -33,7 +33,7 @@
 			@include align-items(flex-start);
 		}
 		.people-header-right {
-			margin-top: 2px;
+			margin-top: -4px;
 			@include transition-default;
 		}
 	}
