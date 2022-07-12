@@ -583,7 +583,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															type={'CreateKR'}
 															currentCycleEndDate={currentCycleEndDate}
 															durationCycleDetail={durationCycleDetail}
-															satertDateValue={keyData.startDate}
+															startDateValue={keyData.startDate}
 															endDateValue={keyData.dueDate}
 															minimumDate={objectiveDetail.startDate}
 															maximumDate={objectiveDetail.endDate}
@@ -638,7 +638,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															setSelectedCycleDetails={setSelectedCycleDetails}
 															// dueDaysDiff={dueDaysDiff}
 															// setDueDaysDiff={setDueDaysDiff}
-															isCurrectCycle={props.userSelectedCycle.organisationCycleId}
+															isCurrentCycle={props.userSelectedCycle.organisationCycleId}
 															isCycleVisible={false}
 															isEndOfMonthVisible={false}
 															numberOfCalendars={Enums.TWO}
