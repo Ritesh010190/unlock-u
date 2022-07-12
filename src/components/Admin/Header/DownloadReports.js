@@ -115,12 +115,16 @@ export default function DownloadReports(props) {
 								{ key: 'employeeCode', label: 'Employee ID' },
 								{ key: 'firstName', label: 'Employee First Name' },
 								{ key: 'lastName', label: 'Employee Last Name' },
-								{ key: 'objectiveName', label: 'OKR' },
-								{ key: 'objectiveDesc', label: 'OKR Description' },
-								{ key: 'firstNameRTo', label: 'Reporting To First Name' },
-								{ key: 'lastNameRTo', label: 'Reporting To Last Name' },
-								{ key: 'cycle', label: 'Cycle' },
-								{ key: 'score', label: 'Score' },
+								{ key: 'emailId', label: 'Email ID' },
+								{ key: 'reportingToFirstName', label: 'Reporting To First Name' },
+								{ key: 'reportingToLastName', label: 'Reporting To Last Name' },
+								{ key: 'objectiveName', label: 'Objective Name' },
+								{ key: 'objectiveDescription', label: 'Objective Description' },
+								{ key: 'objectiveScore', label: 'Objective Score' },
+								{ key: 'keyDescription', label: 'Key Description' },
+								{ key: 'keyStartDate', label: 'Key Start Date' },
+								{ key: 'keyDueDate', label: 'Key Due Date' },
+								{ key: 'keyScore', label: 'Key Score' },
 							]}
 							filename='quarterReports.csv'
 							style={{ display: 'none' }}
@@ -147,9 +151,10 @@ export default function DownloadReports(props) {
 								{ key: 'employeeCode', label: 'Employee ID' },
 								{ key: 'firstName', label: 'Employee First Name' },
 								{ key: 'lastName', label: 'Employee Last Name' },
-								{ key: 'orgOkrScore', label: 'Organizational Score' },
-								{ key: 'privateOkrScore', label: 'Private Score' },
-								{ key: 'totalOkrScore', label: 'Score' },
+								{ key: 'emailId', label: 'Email ID' },
+								{ key: 'objectiveCount', label: 'Objective Count' },
+								{ key: 'krCount', label: 'KR Count' },
+								{ key: 'progressScore', label: 'Progress Score' },
 							]}
 							filename='progressReports.csv'
 							style={{ display: 'none' }}

@@ -917,6 +917,24 @@ export const getDueDays = (startDt, endDt) => {
 	return diffInDays;
 };
 
+/**
+ * @param {Date} startDate 
+ * @param {Date} endDate 
+ * @returns difference between 2 days
+ */
 export const getDateRange = (startDate, endDate) => {
 	return moment().range(new Date(startDate), new Date(endDate));
+};
+
+/**
+ * @function sleep - use this function to call sync function
+ * @param {Number} ms - ms - milliSeconds
+ * @returns - dummy promise for wait to make sync function
+ * @example - const wait = sleep(2000);
+ * @example sleep(2000).then((resp) => {});
+ */
+export const sleep = (ms) => {
+	return new Promise((resolve) => {
+		setTimeout(resolve, ms);
+	});
 };
