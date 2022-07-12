@@ -810,7 +810,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)
 									}
 									durationCycleDetail={durationCycleDetail}
-									satertDateValue={getMinDate(
+									startDateValue={getMinDate(
 										keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 										goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
 									)}
@@ -847,7 +847,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									allCycleDetails={cycleDetail}
 									dueDaysDiff={dueDaysDiff}
 									setDueDaysDiff={setDueDaysDiff}
-									isCurrectCycle={props.userSelectedCycle.organisationCycleId}
+									isCurrentCycle={props.userSelectedCycle.organisationCycleId}
 									isCycleVisible={true}
 									isCycleDisable={true}
 									isEndOfMonthVisible={false}

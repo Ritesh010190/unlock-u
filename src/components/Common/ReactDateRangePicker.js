@@ -62,12 +62,12 @@ export default function ReactDateRangePicker(props) {
 		// durationCycleDetail, // This will be used for End Of month buttons creation
 		minimumDate,
 		maximumDate,
-		satertDateValue,
+		startDateValue,
 		endDateValue,
 		allCycleDetails,
 		selectedCycleDetails,
 		setSelectedCycleDetails,
-		isCurrectCycle,
+		isCurrentCycle,
 		isCycleVisible = false,
 		numberOfCalendars = Enums.TWO,
 		selectionType = 'range',
@@ -81,15 +81,14 @@ export default function ReactDateRangePicker(props) {
 		editModee,
 		setEditModee,
 	} = props;
-	// console.log(type, minimumDate, maximumDate, satertDateValue, endDateValue, selectedDateRange, KRDateRangeDetail);
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
 	const currentCycleYear = getLocalStorageItem('year') || null;
 
 	// const [selectedDateRange, setSelectedDateRange] = useState(
 	// 	selectionType === 'range'
-	// 		? moment().range(new Date(satertDateValue), new Date(endDateValue))
-	// 		: moment(new Date(satertDateValue))
+	// 		? moment().range(new Date(startDateValue), new Date(endDateValue))
+	// 		: moment(new Date(startDateValue))
 	// );
 	const [selectedMinDate, setSelectedMinDate] = useState(minimumDate);
 	const [selectedMaxDate, setSelectedMaxDate] = useState(maximumDate);
@@ -107,16 +106,16 @@ export default function ReactDateRangePicker(props) {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		if (type === 'CreateKR' && KRDateRangeDetail && KRDateRangeDetail.start && KRDateRangeDetail.end) {
-			minimumDate && setSelectedMinDate(minimumDate);
-		}
+		// if (type === 'CreateKR' && KRDateRangeDetail && KRDateRangeDetail.start && KRDateRangeDetail.end) {
+		minimumDate && setSelectedMinDate(minimumDate);
+		// }
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [minimumDate]);
 
 	useEffect(() => {
-		if (type === 'CreateKR' && KRDateRangeDetail && KRDateRangeDetail.start && KRDateRangeDetail.end) {
-			maximumDate && setSelectedMaxDate(maximumDate);
-		}
+		// if (type === 'CreateKR' && KRDateRangeDetail && KRDateRangeDetail.start && KRDateRangeDetail.end) {
+		maximumDate && setSelectedMaxDate(maximumDate);
+		// }
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [maximumDate]);
 
@@ -135,8 +134,8 @@ export default function ReactDateRangePicker(props) {
 	useEffect(() => {
 		setSelectedDateRange(
 			selectionType === 'range'
-				? moment().range(new Date(satertDateValue), new Date(endDateValue))
-				: moment(new Date(satertDateValue))
+				? moment().range(new Date(startDateValue), new Date(endDateValue))
+				: moment(new Date(startDateValue))
 		);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -165,7 +164,7 @@ export default function ReactDateRangePicker(props) {
 		} else {
 			startDT = formatDate(range?._d);
 		}
-		handleDateSelection(range, startDT, endDT, selectionType);
+		handleDateSelection(range, startDT, endDT, selectionType, false);
 		// setSelectedDateRange(
 		// 	selectionType === 'range' ? moment().range(new Date(startDT), new Date(endDT)) : moment(new Date(startDT))
 		// );
@@ -188,7 +187,7 @@ export default function ReactDateRangePicker(props) {
 			momentDate = moment(new Date(maxDateRange));
 		}
 		// setSelectedDateRange(momentDate);
-		handleDateSelection(momentDate, startDT, endDT, selectionType);
+		handleDateSelection(momentDate, startDT, endDT, selectionType, false);
 	};*/
 
 	/**
@@ -258,7 +257,10 @@ export default function ReactDateRangePicker(props) {
 		year && setCurrentSelectedCycleYear(year);
 		setSelectedCycleDetails({ ...quarterData, year });
 
-		handleDateSelection(momentDate, quarterData?.startDate, quarterData?.endDate, selectionType, true);
+		handleDateSelection(momentDate, quarterData?.startDate, quarterData?.endDate, selectionType, true, {
+			...quarterData,
+			year,
+		});
 	};
 
 	const handleCloseModal = (e, action) => {
@@ -296,7 +298,7 @@ export default function ReactDateRangePicker(props) {
 						<OKRButton
 							title={
 								props.isCreationFlow
-									? 'Set Timeline'
+									? 'Set a Timeline'
 									: selectionType === 'range'
 									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
 										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
@@ -325,63 +327,65 @@ export default function ReactDateRangePicker(props) {
 					<Typography variant='h6'>{bottomChildComponent}</Typography>
 				</Box>
 			)}
-			<OKRPopover
-				open={openCalender}
-				setOpen={setOpenCalender}
-				anchorEl={calenderAnchorEl}
-				setAnchorEl={setCalenderAnchorEl}
-				popperClassName={'calender-control-popover'}
-				popperInnerClass={'calender-control-inner'}
-				handlePopperClose={() => {}}
-				useCustomStyle={isCustomStyle}
-				popperAnchorOrigin={popperAnchorOrigin}
-				popperTransformOrigin={popperTransformOrigin}
-				popperAnchorPosition={popperAnchorPosition}
-				{...props}
-			>
-				<Box className='calender-control-area'>
-					<Box className='date-range-header' id='mainCylceDiv'>
-						<Typography>Set Dates</Typography>
-						{isCycleVisible && (
-							<CycleDropdown
-								allCycleDetails={allCycleDetails}
-								currentCycleId={currentCycleId}
-								currentSelectedCycleYear={currentSelectedCycleYear}
-								cycleDuration={cycleDuration}
-								handleCycleChange={handleCycleChange}
-								selectedCycleDetails={selectedCycleDetails}
-								currentCycleYear={currentCycleYear}
-								isCurrectCycle={isCurrectCycle}
-								isCycleDisable={isCycleDisable}
-								resToUseInCalendar={resToUseInCalendar}
-								editModee={editModee}
-								setEditModee={setEditModee}
-							/>
-						)}
-					</Box>
-					{/* {isEndOfMonthVisible && (
+			{openCalender && (
+				<OKRPopover
+					open={openCalender}
+					setOpen={setOpenCalender}
+					anchorEl={calenderAnchorEl}
+					setAnchorEl={setCalenderAnchorEl}
+					popperClassName={'calender-control-popover'}
+					popperInnerClass={'calender-control-inner'}
+					handlePopperClose={() => {}}
+					useCustomStyle={isCustomStyle}
+					popperAnchorOrigin={popperAnchorOrigin}
+					popperTransformOrigin={popperTransformOrigin}
+					popperAnchorPosition={popperAnchorPosition}
+					{...props}
+				>
+					<Box className='calender-control-area'>
+						<Box className='date-range-header' id='mainCylceDiv'>
+							<Typography>Set Dates</Typography>
+							{isCycleVisible && (
+								<CycleDropdown
+									allCycleDetails={allCycleDetails}
+									currentCycleId={currentCycleId}
+									currentSelectedCycleYear={currentSelectedCycleYear}
+									cycleDuration={cycleDuration}
+									handleCycleChange={handleCycleChange}
+									selectedCycleDetails={selectedCycleDetails}
+									currentCycleYear={currentCycleYear}
+									isCurrentCycle={isCurrentCycle}
+									isCycleDisable={isCycleDisable}
+									resToUseInCalendar={resToUseInCalendar}
+									editModee={editModee}
+									setEditModee={setEditModee}
+								/>
+							)}
+						</Box>
+						{/* {isEndOfMonthVisible && (
 						<ToolbarComponent
 							durationCycleDetailForRange={durationCycleDetailForRange}
 							onChange={onChange}
 							maximumDate={selectedMaxDate}
 						/>
 					)} */}
-					<DateRangePicker
-						numberOfCalendars={numberOfCalendars}
-						selectionType={selectionType} // single or range
-						singleDateRange={selectionType === 'range' ? true : false}
-						initialFromValue={selectionType === 'range' ? true : false}
-						// initialDate={moment(new Date(selectedMinDate))}
-						minimumDate={moment(new Date(selectedMinDate))}
-						maximumDate={moment(new Date(selectedMaxDate))}
-						value={selectedDateRange}
-						onSelect={handleSelect}
-					/>
-					<Box className='calender-footer-bar'>
-						<Typography>{bottomChildComponent}</Typography>
+						<DateRangePicker
+							numberOfCalendars={numberOfCalendars}
+							selectionType={selectionType} // single or range
+							singleDateRange={selectionType === 'range' ? true : false}
+							initialFromValue={selectionType === 'range' ? true : false}
+							// initialDate={moment(new Date(selectedMinDate))}
+							minimumDate={moment(new Date(selectedMinDate))}
+							maximumDate={moment(new Date(selectedMaxDate))}
+							value={selectedDateRange}
+							onSelect={handleSelect}
+						/>
+						<Box className='calender-footer-bar'>
+							<Typography>{bottomChildComponent}</Typography>
+						</Box>
 					</Box>
-				</Box>
-			</OKRPopover>
+				</OKRPopover>
+			)}
 			{modalProps?.open && (
 				<AlertDialog
 					// module={modalProps?.type === 'dateRangeCycleChange'}

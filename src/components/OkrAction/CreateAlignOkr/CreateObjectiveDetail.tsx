@@ -56,7 +56,12 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		if (type === 1) {
 			if (modalPropsOKR.type === 'updateDateForOKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
-				handleDateChange(modalPropsOKR.data.date, '', modalPropsOKR.data.startDate, selectedCycleDetails);
+				handleDateChange(
+					modalPropsOKR.data.date,
+					'',
+					modalPropsOKR.data.startDate,
+					modalPropsOKR.selectedQuarterData || selectedCycleDetails
+				);
 				setSelectedDateRange(modalPropsOKR.dateRange);
 			}
 		}
@@ -225,9 +230,9 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail.objectiveName]);
 
-	useEffect(() => {
-		console.log(objectiveDetail);
-	}, [objectiveDetail]);
+	// useEffect(() => {
+	// 	console.log(objectiveDetail);
+	// }, [objectiveDetail]);
 
 	useEffect(() => {
 		if (
@@ -251,6 +256,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	}, [activeOnboardingPanel]);
 
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(props.userSelectedCycle);
+
+	useEffect(() => {
+		objectiveDetail?.cycleDetailData && setSelectedCycleDetails(objectiveDetail?.cycleDetailData);
+	}, [objectiveDetail]);
 
 	return (
 		<Collapse in={showAddGoal} className='create-okr-card-wrap'>
@@ -313,7 +322,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												type={'CreateObjectiveAttribute'}
 												currentCycleEndDate={currentCycleEndDate}
 												durationCycleDetail={durationCycleDetail}
-												satertDateValue={objectiveDetail.startDate}
+												startDateValue={objectiveDetail.startDate}
 												endDateValue={objectiveDetail.endDate}
 												minimumDate={objectiveDetail.startDate}
 												maximumDate={objectiveDetail.endDate}
@@ -324,7 +333,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 													start: any,
 													end: any,
 													selectionType: String,
-													isCycleChanged: Boolean
+													isCycleChanged: Boolean,
+													selectedQuarterData: any
 												) => {
 													if (!isCycleChanged) {
 														// dateChangeHandler(range, start, end, selectionType);
@@ -339,6 +349,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 															module: 'user',
 															data: { date: end, okr: objectiveDetail, startDate: start },
 															dateRange: range,
+															selectedQuarterData: selectedQuarterData,
 														});
 													} else {
 														// setModalPropsOKR({
@@ -352,6 +363,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 														// 	dateRange: range,
 														// });
 														setSelectedDateRange(range);
+														handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
 													}
 												}}
 												bottomChildComponent={
@@ -367,7 +379,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												setSelectedCycleDetails={setSelectedCycleDetails}
 												// dueDaysDiff={dueDaysDiff}
 												// setDueDaysDiff={setDueDaysDiff}
-												isCurrectCycle={props.userSelectedCycle.organisationCycleId}
+												isCurrentCycle={props.userSelectedCycle.organisationCycleId}
 												isCycleVisible={true}
 												isEndOfMonthVisible={false}
 												numberOfCalendars={Enums.TWO}

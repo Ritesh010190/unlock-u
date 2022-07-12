@@ -499,7 +499,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) { }
+	} catch (e) {}
 };
 
 const getMonths = (start, end) =>
@@ -915,4 +915,17 @@ export const getDueDays = (startDt, endDt) => {
 	const endDateValue = moment(endDt);
 	const diffInDays = endDateValue.diff(startDateValue, 'days');
 	return diffInDays;
+};
+
+/**
+ * @function sleep - use this function to call sync function
+ * @param {Number} ms - ms - milliSeconds
+ * @returns - dummy promise for wait to make sync function
+ * @example - const wait = sleep(2000);
+ * @example sleep(2000).then((resp) => {});
+ */
+export const sleep = (ms) => {
+	return new Promise((resolve) => {
+		setTimeout(resolve, ms);
+	});
 };
