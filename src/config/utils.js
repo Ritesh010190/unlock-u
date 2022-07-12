@@ -916,3 +916,7 @@ export const getDueDays = (startDt, endDt) => {
 	const diffInDays = endDateValue.diff(startDateValue, 'days');
 	return diffInDays;
 };
+
+export const getDateRange = (startDate, endDate) => {
+	return moment().range(new Date(startDate), new Date(endDate));
+};

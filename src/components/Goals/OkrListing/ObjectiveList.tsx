@@ -25,6 +25,8 @@ import {
 	getUserName,
 	isCollaboratorOkr,
 	getDueDays,
+	getDateRange,
+	getSelectedCycle,
 } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
@@ -45,6 +47,7 @@ import { useSnackbar } from 'notistack';
 import { checkPermission } from '../../../config/rolePermission';
 import { createOkrs } from '../../Admin/AdminConstant';
 import { Cfr } from '../Cfr';
+import { KrDateSelectorComponent } from './KrDateSelection';
 import { keyDetailObject } from '../../Common/OkrUtil';
 import OkrNature from '../../Common/OkrNature';
 import AddNewKr from '../../Common/AddNewKr';
@@ -116,6 +119,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {} });
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
+	const [dueDaysDiffKr, setDueDaysDiffKr] = useState<any>(0);
 
 	useEffect(() => {
 		props.setCfrOpened && props.setCfrOpened(openCFR);
@@ -791,27 +795,47 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		if (type === 1) {
 			if (modalPropsOKR.type === 'updateDateForOKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
-				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr, 1);
+				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr, 1, modalPropsOKR.data.startDate);
+				setSelectedDateRange(modalPropsOKR.dateRange);
 			} else if (modalPropsOKR.type === 'updateDateForKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
-				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr, 2);
+				updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr, 2, modalPropsOKR.data.startDate);
 			} else if (modalPropsOKR.type === 'updateDateForKRNew') {
 				handleNewKeyResultChange(modalPropsOKR.data.date, 'dueDate', modalPropsOKR.data.okr);
+				setSelectedDateRange(modalPropsOKR.dateRange);
 			}
+		} else {
+			setSelectedDateRange(getDateRange(okr?.startDate, okr.dueDate));
+			getCurrentCycle();
 		}
 		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
 	};
 
-	const updateDashboardDueDate = async (dueDate: any, okr: any, type: Number) => {
+	const redirectToCycle = (cycleId: number) => {
+		if (props.teamCycleDetails?.length) {
+			let cycleObj = getSelectedCycle(cycleId, props.teamCycleDetails);
+			if (cycleObj?.quarter) {
+				props.updateCurrentCycleId(cycleObj?.quarter);
+			}
+		}
+	};
+
+	const updateDashboardDueDate = async (dueDate: any, okr: any, type: Number, startDate?: any) => {
 		const data = {
 			goalType: type,
 			goalId: okr.goalObjectiveId || okr.goalKeyId || 0,
 			endDate: formatDate(dueDate),
-			startDate: formatDate(okr.startDate),
+			startDate: startDate,
+			objectiveCycleId: selectedCycleDetails?.organisationCycleId,
+			year: selectedCycleDetails.year,
 		};
 		const response = await props.updateObjetciveDueDate(data);
 		if (response && response.data && response.data.status === 200) {
-			props.fetchOkr();
+			if (selectedCycleDetails.organisationCycleId !== cycleId) {
+				redirectToCycle(selectedCycleDetails.organisationCycleId);
+			} else {
+				props.fetchOkr();
+			}
 		} else if (response && response.data && response.data.status === 400) {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
@@ -875,15 +899,36 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
+	const updateDueDaysKr = (startDt: any, endDt: any, rangeSelectionType: String) => {
+		if (rangeSelectionType === 'range') {
+			const diffInDays = getDueDays(startDt, endDt);
+			return diffInDays;
+		}
+	};
+
+	useEffect(() => {
+		updateDueDays(okr?.startDate, okr.dueDate, 'range');
+	}, [okr]);
+
+	// useEffect(() => {
+	// 	setDueDaysDiffKr(okr?.startDate, okr.dueDate, 'range');
+	// }, [kr]);
+
 	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const cycleId = getLocalStorageItem('cycleId') && parseInt(getLocalStorageItem('cycleId') || '0');
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
+	const [selectedDateRangeKR, setSelectedDateRangeKr] = useState<any>();
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
 	const [isCurrectCycle, setIsCurrectCycle] = useState<any>(null);
 
 	useEffect(() => {
+		getCurrentCycle();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [allCycleDetails]);
+
+	const getCurrentCycle = () => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
 			allCycleDetails.cycleDetails.forEach((cycleDetails: any) => {
 				const currentQuarterDetails = cycleDetails.quarterDetails.find(
@@ -895,8 +940,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				}
 			});
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [allCycleDetails]);
+	};
 
 	return (
 		<Fragment>
@@ -1162,7 +1206,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												currentCycleEndDate={currentCycleEndDate}
 												durationCycleDetail={props.durationCycleDetail}
 												startDateValue={okr?.startDate}
-												endDateValue={okr.dueDate}
+												endDateValue={okr?.dueDate}
 												minimumDate={
 													getMinDate(
 														okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
@@ -1191,10 +1235,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	? t('updateObjectiveAttribute')
 																	: t('updateObjAttrNoContributor'),
 															module: 'user',
-															data: { date: end, okr: okr },
+															data: { date: end, okr: okr, startDate: start },
+															dateRange: range,
 														});
+														// updateDueDays(start, end, selectionType);
 													} else {
-														updateDueDays(start, end, selectionType);
+														// setModalPropsOKR({
+														// 	open: true,
+														// 	type: 'updateDateForOKR',
+														// 	message:
+														// 		okr?.contributors?.length > 1
+														// 			? t('updateObjectiveAttribute')
+														// 			: t('updateObjAttrNoContributor'),
+														// 	module: 'user',
+														// 	data: { date: end, okr: okr },
+														// });
+														// updateDueDays(start, end, selectionType);
 														setSelectedDateRange(range);
 													}
 												}}
@@ -1608,49 +1664,125 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												)}
 											</ListItem>
 											<ListItem className='okr-col3'>
-												<Box className='date-settings'>
+												<Box className='set-timeline-area'>
 													<Box className='calender-date' id={`cal-date-${kr.goalKeyId}`}>
 														{checkIfOkrList() &&
 														kr.keyDescription &&
 														kr.keyDescription.trim() !== '' &&
 														(kr?.owner === userDetail?.employeeId ||
 															checkTeamIdAndCreatedBy(okr) ||
-															checkCanAddKr(okr, kr))
-															? 'TEST'
-															: // <DatePicker
-															  // 	id={'kr-due-date'}
-															  // 	value={kr.dueDate}
-															  // 	handleDateChange={(date: any) => {
-															  // 		if (kr.contributors.length > 1) {
-															  // 			setModalPropsOKR({
-															  // 				open: true,
-															  // 				type: 'updateDateForKR',
-															  // 				message: t('updateKRAttribute'),
-															  // 				module: 'user',
-															  // 				data: { date: date, okr: kr },
-															  // 			});
-															  // 		} else {
-															  // 			updateDashboardDueDate(date, kr, 2);
-															  // 		}
-															  // 	}}
-															  // 	name={''}
-															  // 	showLabel={true}
-															  // 	minDate={
-															  // 		new Date(kr.startDate || new Date()) > new Date()
-															  // 			? new Date(kr.startDate || new Date())
-															  // 			: new Date()
-															  // 	}
-															  // 	maxDate={new Date(kr.dueDate || new Date())}
-															  // 	error={''}
-															  // 	helperText={''}
-															  // 	format='MMM d'
-															  // 	disableToolbar={false}
-															  // 	durationCycleDetail={props.durationCycleDetail}
-															  // 	handleEndOfMonthDateSelection={(details: any) => {}}
-															  // 	isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
-															  // 	appDrawerInfo={props.appDrawerInfo}
-															  // />
-															  getMonthDate(kr.dueDate)}
+															checkCanAddKr(okr, kr)) ? (
+															<KrDateSelectorComponent
+																{...props}
+																okr={okr}
+																kr={kr}
+																updateDashboardDueDate={updateDashboardDueDate}
+																setModalPropsOKR={setModalPropsOKR}
+																durationCycleDetail={props.durationCycleDetail}
+																updateDueDaysKr={updateDueDaysKr}
+																selectedCycleDetails={selectedCycleDetails}
+															/>
+														) : (
+															// <ReactDateRangePicker
+															// 	type={'CreateObjectiveAttribute'}
+															// 	currentCycleEndDate={currentCycleEndDate}
+															// 	durationCycleDetail={props.durationCycleDetail}
+															// 	startDateValue={kr?.startDate}
+															// 	endDateValue={kr.dueDate}
+															// 	minimumDate={
+															// 		new Date(okr.startDate || new Date()) > new Date()
+															// 			? new Date(okr.startDate || new Date())
+															// 			: new Date()
+															// 	}
+															// 	maximumDate={new Date(okr.dueDate || new Date())}
+															// 	handleDateSelection={(
+															// 		range: any,
+															// 		start: any,
+															// 		end: any,
+															// 		selectionType: String,
+															// 		isCycleChanged: Boolean
+															// 	) => {
+															// 		if (!isCycleChanged) {
+															// 			if (kr.contributors.length > 1) {
+															// 				setModalPropsOKR({
+															// 					open: true,
+															// 					type: 'updateDateForKR',
+															// 					message: t('updateKRAttribute'),
+															// 					module: 'user',
+															// 					data: { date: end, okr: kr, startDate: start },
+															// 				});
+															// 			} else {
+															// 				updateDashboardDueDate(end, kr, 2, start);
+															// 			}
+															// 		}
+															// 	}}
+															// 	bottomChildComponent={
+															// 		parseInt(selectedCycleDetails?.organisationCycleId) >
+															// 		parseInt(isCurrentCycle?.organisationCycleId) ? (
+															// 			<Typography variant='body2'>{`${updateDueDaysKr(
+															// 				kr?.startDate,
+															// 				kr.dueDate,
+															// 				'range'
+															// 			)} days term`}</Typography>
+															// 		) : (
+															// 			<Typography variant='body2'>{`Due in ${updateDueDaysKr(
+															// 				kr?.startDate,
+															// 				kr.dueDate,
+															// 				'range'
+															// 			)} days`}</Typography>
+															// 		)
+															// 	}
+															// 	allCycleDetails={allCycleDetails}
+															// 	selectedCycleDetails={selectedCycleDetails}
+															// 	setSelectedCycleDetails={setSelectedCycleDetails}
+															// 	// isCurrentCycle={isCurrentCycle}
+															// 	isCycleVisible={false}
+															// 	numberOfCalendars={Enums.TWO}
+															// 	selectionType={'range'}
+															// 	selectedDateRange={selectedDateRangeKR}
+															// 	setSelectedDateRange={setSelectedDateRangeKr}
+															// 	isDateRangeTextFieldVisible={false}
+															// 	isOnlyDueDateVisible={true}
+															// 	isCycleDisable={false}
+															// 	// resToUseInCalendar={resToUseInCalendar}
+															// 	// editModee={editModee}
+															// 	// setEditModee={setEditModee}
+															// />
+															// <DatePicker
+															// 	id={'kr-due-date'}
+															// 	value={kr.dueDate}
+															// 	handleDateChange={(date: any) => {
+															// 		if (kr.contributors.length > 1) {
+															// 			setModalPropsOKR({
+															// 				open: true,
+															// 				type: 'updateDateForKR',
+															// 				message: t('updateKRAttribute'),
+															// 				module: 'user',
+															// 				data: { date: date, okr: kr },
+															// 			});
+															// 		} else {
+															// 			updateDashboardDueDate(date, kr, 2);
+															// 		}
+															// 	}}
+															// 	name={''}
+															// 	showLabel={true}
+															// 	minDate={
+															// 		new Date(kr.startDate || new Date()) > new Date()
+															// 			? new Date(kr.startDate || new Date())
+															// 			: new Date()
+															// 	}
+															// 	maxDate={new Date(kr.dueDate || new Date())}
+															// 	error={''}
+															// 	helperText={''}
+															// 	format='MMM d'
+															// 	disableToolbar={false}
+															// 	durationCycleDetail={props.durationCycleDetail}
+															// 	handleEndOfMonthDateSelection={(details: any) => {}}
+															// 	isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
+															// 	appDrawerInfo={props.appDrawerInfo}
+															// />
+															getMonthDate(kr.dueDate)
+														)}
 													</Box>
 													<Typography variant='h6'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 												</Box>
@@ -1740,6 +1872,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							showArchiveList={showArchiveList}
 							enqueueSnackbar={enqueueSnackbar}
 							setNewKeyList={setNewKeyList}
+							currentCycleEndDate={currentCycleEndDate}
 						/>
 
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (

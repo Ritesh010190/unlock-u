@@ -1970,6 +1970,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									loggedInUserDetail={loggedInUserDetail}
 									isLinkObjectiveInitiated={isLinkObjectiveInitiated}
 									setIsLinkObjectiveInitiated={setIsLinkObjectiveInitiated}
+									selectedCycleDetails={selectedCycleDetails}
 								></LinkObjectivePopover>
 							</Box>
 						)}
