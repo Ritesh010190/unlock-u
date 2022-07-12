@@ -179,6 +179,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					? formatDate(date)
 					: formatDate(date),
 				startDate: startDate,
+				cycleDetailData: cycle,
 			};
 		});
 
@@ -191,6 +192,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			objectiveCycleId: cycle?.organisationCycleId ? cycle.organisationCycleId : objectiveDetail.objectiveCycleId,
 			year: cycle?.year,
 			symbol: cycle?.symbol,
+			cycleDetailData: cycle,
 		});
 
 		getCallAutoSave({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData], isTyped: true });
@@ -590,6 +592,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 								? goalsAttribute.linkedObjective
 								: objectiveDetail.linkedObjective,
 							isCoach: goalsAttribute.isCoach,
+							cycleDetailData: goalsAttribute?.cycleDetailData || null,
 						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
@@ -997,9 +1000,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setIsDataSaved={setIsDataSaved}
 				setFinalSubmitted={setFinalSubmitted}
 				finalSubmitted={finalSubmitted}
-				krFocus={krFocus}	
+				krFocus={krFocus}
 				editModee={editModee}
 				setEditModee={setEditModee}
+				goalsAttribute={goalsAttribute}
 			/>
 			{openDrawer && (
 				<GoalAttributes

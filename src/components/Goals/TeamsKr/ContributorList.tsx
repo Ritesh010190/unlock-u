@@ -757,7 +757,7 @@ export const DueDateInput = (props: any) => {
 			selectedCycleDetails={props.selectedCycleDetails}
 			currentCycleEndDate={new Date(props.data['dueDate'] || new Date())}
 			durationCycleDetail={props.durationCycleDetail}
-			satertDateValue={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
+			startDateValue={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
 			endDateValue={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
 			minimumDate={new Date().setDate(new Date().getDate() + 1)}
 			maximumDate={new Date(props.data['okrDueDate'] || props.data['dueDate'] || new Date())}
@@ -768,7 +768,7 @@ export const DueDateInput = (props: any) => {
 			}}
 			isOnlyDueDateVisible={true}
 			allCycleDetails={[]}
-			isCurrectCycle={props.userSelectedCycle?.organisationCycleId}
+			isCurrentCycle={props.userSelectedCycle?.organisationCycleId}
 			isCycleVisible={false}
 			isEndOfMonthVisible={false}
 			numberOfCalendars={Enums.ONE}
