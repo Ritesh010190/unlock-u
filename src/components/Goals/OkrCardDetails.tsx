@@ -186,7 +186,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 										imagePath={WelcomeImage}
 									/>
 									<Typography variant='h2'>{t('NoRecord')}</Typography>
-									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+									<Typography className='no-record-max'>{!props.isFutureCycle ? t('pastCycleNotFoundText') : t('futureCycleNotFoundText')}</Typography>
 								</>
 							) : (
 								
