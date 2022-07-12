@@ -1,29 +1,29 @@
 @import '../../styles/sass-utils/variables';
-.unlock-me-wrapper .content-header {
-	padding: 0 !important;
-}
-.content-header {
-	
-	.content-header-wrap {
-		@include flex;
-		@include align-items(center);
-		@include justify-content(space-between);
-		width: 100%;
-	}
-	.content-header-right {
-		@include flex;
-		@include align-items(center);
-		button {
-			margin-left: 1em;
-		}
+// .unlock-me-wrapper .content-header {
+// 	padding: 0 !important;
+// }
+// .content-header {
 
-		&.create-form-display {
-			.add-btn {
-				animation: none;
-			}
-		}
-	}
-}
+// 	.content-header-wrap {
+// 		@include flex;
+// 		@include align-items(center);
+// 		@include justify-content(space-between);
+// 		width: 100%;
+// 	}
+// 	.content-header-right {
+// 		@include flex;
+// 		@include align-items(center);
+// 		button {
+// 			margin-left: 1em;
+// 		}
+
+// 		&.create-form-display {
+// 			.add-btn {
+// 				animation: none;
+// 			}
+// 		}
+// 	}
+// }
 .my-goal-actions {
 	max-width: 305px;
 	width: 100%;

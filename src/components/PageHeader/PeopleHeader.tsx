@@ -5,10 +5,11 @@ import { BackArrow } from '../../config/svg/GlobalSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../config/app-url';
+import { PersonalFeedbackAction } from '../PersonalFeedback/PersonalFeedbackAction';
 
 export const PeopleHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-	const { currentUser, listOkrResult, listOkrStatusResult, isTeamHeader } = props;
+	const { currentUser, listOkrResult, listOkrStatusResult, isTeamHeader, userDetail } = props;
 
 	const { okrStatusDetails } = listOkrStatusResult;
 	const goBack = () => {
@@ -41,17 +42,17 @@ export const PeopleHeader: React.FC<any> = (props) => {
 	});
 	return (
 		<Fragment>
-			<Box className='view-people-info'>
-				<Box className='back-to-main pad-container'>
-					<Typography variant='body2'>
-						<Link onClick={goBack} id='back-btn'>
-							<BackArrow /> {isTeamHeader ? t('backToOrgMap') : t('back')}
-						</Link>{' '}
-						{t('watchingObjective', { name: currentUser.firstName })}
-					</Typography>
-				</Box>
+			<Box className='back-to-main back-to-main-people'>
+				<Typography variant='body2'>
+					<Link onClick={goBack} id='back-btn'>
+						<BackArrow /> {isTeamHeader ? t('backToOrgMap') : t('back')}
+					</Link>{' '}
+					{t('watchingObjective', { name: currentUser.firstName })}
+				</Typography>
+			</Box>
+			<Box className='view-people-info' id='people-info-header'>
 				<Box className='view-people-details'>
-					<Box className='view-people-info'>
+					<Box className='view-people-info-wrap'>
 						{currentUser.imagePath ? (
 							<Avatar
 								alt=''
@@ -73,11 +74,12 @@ export const PeopleHeader: React.FC<any> = (props) => {
 						<Box className='view-profile-user'>
 							<Box className='profile-user-text'>
 								<Typography variant='h4'>{getFullName(currentUser)}</Typography>
+
+								<List className='view-profile-des'>
+									<ListItem>{listOkrResult.designation}</ListItem>
+									<ListItem>{listOkrResult.department}</ListItem>
+								</List>
 							</Box>
-							<List className='view-profile-des'>
-								<ListItem>{listOkrResult.designation}</ListItem>
-								<ListItem>{listOkrResult.department}</ListItem>
-							</List>
 							<List className='view-profiles-okrs'>
 								<ListItem>
 									{listOkrResult.avgScore}
@@ -90,21 +92,29 @@ export const PeopleHeader: React.FC<any> = (props) => {
 									{listOkrResult.keyCount} {t('keyResults')}
 								</ListItem>
 							</List>
+							<Box className='view-people-status '>
+								<List className='view-profile-progress'>
+									{okrStatusDetails &&
+										okrStatusDetails
+											.slice(0)
+											.reverse()
+											.map((item: any) => (
+												<ListItem className={item.code}>{getStatusName(item.code, item.statusName)}</ListItem>
+											))}
+								</List>
+							</Box>
 						</Box>
 					</Box>
-				</Box>
-				<Box className='view-people-status pad-container'>
-					<List className='view-profile-progress'>
-						{okrStatusDetails &&
-							okrStatusDetails
-								.slice(0)
-								.reverse()
-								.map((item: any) => (
-									<ListItem className={item.code}>{getStatusName(item.code, item.statusName)}</ListItem>
-								))}
-					</List>
+					{isTeamHeader ? (
+						<></>
+					) : (
+						<Box className='people-header-right'>
+							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+						</Box>
+					)}
 				</Box>
 			</Box>
+
 			{/* <Box className='view-people-info'>
 				{currentUser.imagePath ? (
 					<Avatar
