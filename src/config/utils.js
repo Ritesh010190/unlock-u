@@ -914,7 +914,7 @@ export const getDueDays = (startDt, endDt) => {
 	const startDateValue = moment(startDt);
 	const endDateValue = moment(endDt);
 	const diffInDays = endDateValue.diff(startDateValue, 'days');
-	return diffInDays;
+	return diffInDays === 0 ? 1 : diffInDays; // ADDED FIX FOR - OP-9853 - In case of 0 days, this will return 1.
 };
 
 /**
