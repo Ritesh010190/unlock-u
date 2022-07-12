@@ -581,21 +581,18 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box
-				className={
-					showAddGoal === true
-						? 'content-header content-header-primary create-card-active'
-						: 'content-header content-header-primary'
-				}
-				//className='content-header content-header-primary'
-				display='flex'
-				alignItems='center'
-				justifyContent='space-between'
+				// className={
+				// 	showAddGoal === true
+				// 		? 'content-header content-header-primary create-card-active'
+				// 		: 'content-header content-header-primary'
+				// }
+				className='page-subheader page-subheader-home'
 				id=''
 			>
-				<Box className='content-header-wrap'>
-					<Box className='content-header-left'>
+				<Box className='page-subheader-inner'>
+					<Box className='page-subheader-left'>
 						{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && (
-							<Box className='back-to-main'>
+							<Box className='back-to-main cycle-back-amaps'>
 								<Typography variant='body2'>
 									<Link className='back-to-main-link' onClick={handleBackBtn}>
 										<BackArrow /> {t('back')}
@@ -607,7 +604,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						<Fragment>
 							{currentUser ? (
 								<Fragment>
-									<Box className='back-to-main'>
+									<Box className='back-to-main cycle-back-amaps'>
 										<Typography variant='body2'>
 											<Link className='back-to-main-link' onClick={goBackHandle}>
 												<BackArrow /> {t('back')}
@@ -644,7 +641,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							)}
 						</Fragment>
 					</Box>
-					<Box className={`content-header-right ${showAddGoal ? 'create-form-display' : ''}`}>
+					<Box className={`page-subheader-right ${showAddGoal ? 'create-form-display' : ''}`}>
 						{props.alignResult && props.alignResult.isLocked && !currentUser && (
 							<Tooltip title={`${t('lockTooltipText')}`} arrow>
 								<Button

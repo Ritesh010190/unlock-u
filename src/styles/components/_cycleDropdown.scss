@@ -1,17 +1,17 @@
 /**tenure drawer list start here**/
 .tenure-drawer {
-	// z-index: 9990 !important;
+	z-index: 9990 !important;
 	height: auto;
 	.MuiDrawer-paper {
 		//@include border-radius(6px);
-		width: 386px;
+		width: 400px;
 		left: auto;
 		box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
 		height: auto;
-		padding-top: 64px;
+		//padding-top: 64px;
 	}
 	.MuiBackdrop-root {
-		background: none;
+		//background: none;
 	}
 
 	.past-cycle-link {
@@ -37,7 +37,7 @@
 /**cycle list start here**/
 .tenure-list {
 	//border-top: 1px solid $color-input-fieldLight4;
-	height: calc(100vh - 64px);
+	height: 100vh;
 	overflow-y: auto;
 	@include custom-scrollbar;
 	.current-cycle-tag {

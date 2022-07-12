@@ -1,29 +1,29 @@
 @import '../../styles/sass-utils/variables';
-.unlock-me-wrapper .content-header {
-	padding: 0 !important;
-}
-.content-header {
-	
-	.content-header-wrap {
-		@include flex;
-		@include align-items(center);
-		@include justify-content(space-between);
-		width: 100%;
-	}
-	.content-header-right {
-		@include flex;
-		@include align-items(center);
-		button {
-			margin-left: 1em;
-		}
+// .unlock-me-wrapper .content-header {
+// 	padding: 0 !important;
+// }
+// .content-header {
 
-		&.create-form-display {
-			.add-btn {
-				animation: none;
-			}
-		}
-	}
-}
+// 	.content-header-wrap {
+// 		@include flex;
+// 		@include align-items(center);
+// 		@include justify-content(space-between);
+// 		width: 100%;
+// 	}
+// 	.content-header-right {
+// 		@include flex;
+// 		@include align-items(center);
+// 		button {
+// 			margin-left: 1em;
+// 		}
+
+// 		&.create-form-display {
+// 			.add-btn {
+// 				animation: none;
+// 			}
+// 		}
+// 	}
+// }
 .my-goal-actions {
 	max-width: 305px;
 	width: 100%;
@@ -135,7 +135,7 @@
 .people-view-wrapper {
 	.people-feedback-btn {
 		background: $color-white;
-		border: 1px solid rgba($color-input-field, 0.5);
+		border: 1.4px solid $color-border-tile;
 		border-radius: 50px;
 		font-size: $font-size-h5;
 		color: $color-primary2;

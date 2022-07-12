@@ -6,8 +6,9 @@
 	}
 	.organization-wrapper {
 		.navbar {
-			padding: 2em 40px 1.5em;
+			padding: 0.5em 40px 1em !important;
 			position: static;
+			margin-top: 1em;
 		}
 		.global-header-info {
 			.fit-screen-action {
@@ -481,133 +482,6 @@
 	}
 }
 
-/*People View css*/
-.view-people-info {
-	@include flex;
-	&.people-map {
-		@include align-items(center);
-		flex: 1;
-		@include justify-content(center);
-	}
-	.MuiAvatar-root,
-	.view-people-img {
-		width: 2.5em !important;
-		height: 2.5em !important;
-		@include border-radius(100%);
-		margin-right: 0.25em;
-		font-size: 2em !important;
-		margin-top: 0.78125em;
-		background: $color-bg-info;
-		color: $color-tags;
-	}
-	.view-people-map-img {
-		width: 5em;
-		height: 5em;
-		@include border-radius(100%);
-		margin-right: 0.5em;
-		font-size: 2em;
-	}
-
-	ul {
-		padding: 0;
-		@include flex;
-		li {
-			padding: 0;
-			width: auto;
-		}
-		&.view-profiles-okrs {
-			margin: 1em 0 0.625em;
-			li {
-				margin-right: 1em;
-				background-color: $color-bg-profile;
-				padding: 0.43em 1.25em;
-				@include border-radius(2em);
-				font-size: $font-size-h6;
-				font-weight: $font-weight-bold;
-				min-width: 83px;
-				color: $color-primary2;
-			}
-		}
-		&.view-profile-progress {
-			li {
-				margin-right: 0.625em;
-				span,
-				.MuiTypography-body2 {
-					width: 18px;
-					height: 18px;
-					@include flex;
-					@include align-items(center);
-					@include justify-content(center);
-					@include border-radius(1.5em);
-					font-weight: $font-weight-bold;
-					margin-right: 2px;
-					font-size: 10px;
-					line-height: 18px;
-					display: inline-block;
-					text-align: center;
-				}
-				p {
-					font-weight: $font-weight-bold;
-					font-size: $font-size-h6;
-					color: $color-primary2;
-				}
-				&.notStarted {
-					span,
-					.MuiTypography-body2 {
-						background: rgba($color-input-field, 0.3);
-						color: $color-primary2;
-					}
-				}
-				&.atRisk {
-					span,
-					.MuiTypography-body2 {
-						background: #ffbbbb;
-						color: $color-text-info;
-					}
-				}
-				&.lagging {
-					span,
-					.MuiTypography-body2 {
-						background: #ffca99;
-						color: $color-lagging;
-					}
-				}
-				&.onTrack {
-					span,
-					.MuiTypography-body2 {
-						background: rgba(9, 204, 140, 0.3);
-						color: $color-on-track;
-					}
-				}
-			}
-		}
-	}
-	.view-profile-user {
-		.profile-user-text {
-			@include flex;
-			.MuiTouchRipple-root {
-				display: none;
-			}
-		}
-		ul {
-			padding-top: 0;
-			li {
-				font-size: $font-size-subtitle2;
-				font-weight: $font-weight-bold;
-				color: $color-secondary1;
-				padding-right: 0.416em;
-				margin-right: 0.416em;
-				border-right: 1px solid $color-secondary1;
-				line-height: 1;
-				&:last-child {
-					border: none;
-					padding: 0;
-					margin: 0;
-				}
-			}
-		}
-	}
-}
 /*Contribute to OKR list  */
 .contribute-okr-list {
 	background: $color-white;
@@ -808,6 +682,7 @@
 /*Tab Panel Actions CSS*/
 .okr-tabpanel-actions {
 	padding: 1.375em 0 0.5em;
+	margin-top: 0.5em;
 	@include flex;
 	@include justify-content(space-between);
 

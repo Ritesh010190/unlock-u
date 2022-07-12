@@ -1,6 +1,7 @@
 @import '../../sass-utils/variables';
 
 .weekly-check-ins-wrap {
+	margin-top: 0.5em;
 	/**checkin head css start here**/
 	.check-ins-head {
 		@include flex;
@@ -452,7 +453,7 @@
 	}
 }
 
-.loading-center{
+.loading-center {
 	text-align: center;
 	padding-top: 50px;
 	padding-bottom: 50px;

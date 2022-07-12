@@ -125,162 +125,166 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 		}
 	};
 	return (
-		<Box className='progress-cards team-progress-cards' id='dashboard'>
-			<Box className='okr-tabpanel-card' id='team-progress-card'>
-				<Box className='okr-tabpanel-card-top'>
-					<Box className='user-info user-team-info'>
-						<Box className='user-img'>
-							{teamsOKRDetails?.teamLogo ? (
-								<Avatar
-									alt={`${teamsOKRDetails?.firstName} ${teamsOKRDetails?.lastName}`}
-									src={teamsOKRDetails?.teamLogo}
-								/>
-							) : (
-								<Avatar
-									className='avatar-default'
-									style={{
-										backgroundColor: getRandomBackgroundColor(teamsOKRDetails?.backGroundColorCode),
-										color: getRandomColor(teamsOKRDetails?.colorCode),
-									}}
-								>
-									{getUserName({ firstName: '', lastName: '', fullName: teamsOKRDetails?.teamName || '' })}
-								</Avatar>
-							)}
-						</Box>
-						<Box className='user-info-details'>
-							<Box className='card-team-name'>
-								<Typography variant='h6'>{teamsOKRDetails.teamName} </Typography>
-								<Typography variant='h2' id='team-okr-progress'>
-									{`${
-										teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
-									}%`}
-								</Typography>
-							</Box>
-
-							<Typography variant='subtitle2'>
-								{`Leader - `}
-								{teamsOKRDetails?.leaderEmployeeId === 0 ? (
-									teamsOKRDetails?.leaderName
+		<Box className='pad-container'>
+			<Box className='progress-cards team-progress-cards' id='dashboard'>
+				<Box className='okr-tabpanel-card' id='team-progress-card'>
+					<Box className='okr-tabpanel-card-top'>
+						<Box className='user-info user-team-info'>
+							<Box className='user-img'>
+								{teamsOKRDetails?.teamLogo ? (
+									<Avatar
+										alt={`${teamsOKRDetails?.firstName} ${teamsOKRDetails?.lastName}`}
+										src={teamsOKRDetails?.teamLogo}
+									/>
 								) : (
-									<Link
-										href='#'
-										onClick={(event: any) => {
-											event.preventDefault();
-											event.stopPropagation();
-											redirectToPeoplePage(event, teamsOKRDetails);
+									<Avatar
+										className='avatar-default'
+										style={{
+											backgroundColor: getRandomBackgroundColor(teamsOKRDetails?.backGroundColorCode),
+											color: getRandomColor(teamsOKRDetails?.colorCode),
 										}}
 									>
-										{teamsOKRDetails?.leaderName}
-									</Link>
+										{getUserName({ firstName: '', lastName: '', fullName: teamsOKRDetails?.teamName || '' })}
+									</Avatar>
 								)}
-							</Typography>
-						</Box>
-					</Box>
-					<Box className='okr-tabpanel-card-actions'>
-						{teamsOKRDetails.isDeltaVisible && (
-							<>
-								{teamsOKRDetails?.deltaProgress > 0 ? (
-									<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout2' }}>
-										<Typography
-											variant='body2'
-											id='team-delta-prg-started'
-											className='progress-started'
-											onClick={handleProgressOpen}
-										>
-											<ProgressUpArrow />
-											{`${teamsOKRDetails?.deltaProgress}%`}
-										</Typography>
-									</Tooltip>
-								) : (
-									<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout2' }}>
-										<Typography
-											id='team-delta-prg-not-started'
-											variant='body2'
-											className='progress-not-started progress-started'
-										>
-											{teamsOKRDetails?.deltaProgress < 0 && <ProgressDownArrow />}
-											{teamsOKRDetails?.deltaProgress}%
-										</Typography>
-									</Tooltip>
-								)}
-							</>
-						)}
-						<TeamsPopperMenu
-							team={teamsOKRDetails}
-							t={t}
-							currentUser={currentUser}
-							{...props}
-							isTeamsDashboard={true}
-							handleMenuAction={handleMenuAction}
-						/>
-					</Box>
-				</Box>
-				<Box className='okr-tabpanel-card-bottom'>
-					<Box className='user-progress-bar'>
-						<Slider
-							className={`linear-slider ${getCardColor(teamsOKRDetails?.progressCode)}`}
-							value={
-								teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
-							}
-							aria-label=''
-							valueLabelDisplay='off'
-							marks={false}
-							disabled
-							id='team-avg-progress-bar'
-						/>
-					</Box>
-					<Box className='tabpanel-okr-counts'>
-						<Box className='okr-counts-text'>
-							<Typography variant='h6' id='okr-count'>
-								<ObjectiveIcon />
-								{`${teamsOKRDetails?.okrCount || 0} Objective(s)`}
-							</Typography>
-							<Typography variant='h6' id='kr-count'>
-								<KeyResultIcon />
-								{`${teamsOKRDetails?.keyCount || 0} Key Result(s)`}
-							</Typography>
-						</Box>
-						<Box className='user-count-txt'>
-							<Tooltip title={`${t('contributorsLabel')}`} arrow>
-								<span>
-									<ProfileIcon />
-									<Typography variant='h6' id='team-emp-count'>
-										{teamsOKRDetails?.teamEmployeeCount || 0}
+							</Box>
+							<Box className='user-info-details'>
+								<Box className='card-team-name'>
+									<Typography variant='h6'>{teamsOKRDetails.teamName} </Typography>
+									<Typography variant='h2' id='team-okr-progress'>
+										{`${
+											teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0
+												? teamsOKRDetails?.teamAvgScore || 0
+												: 0
+										}%`}
 									</Typography>
-								</span>
-							</Tooltip>
+								</Box>
+
+								<Typography variant='subtitle2'>
+									{`Leader - `}
+									{teamsOKRDetails?.leaderEmployeeId === 0 ? (
+										teamsOKRDetails?.leaderName
+									) : (
+										<Link
+											href='#'
+											onClick={(event: any) => {
+												event.preventDefault();
+												event.stopPropagation();
+												redirectToPeoplePage(event, teamsOKRDetails);
+											}}
+										>
+											{teamsOKRDetails?.leaderName}
+										</Link>
+									)}
+								</Typography>
+							</Box>
+						</Box>
+						<Box className='okr-tabpanel-card-actions'>
+							{teamsOKRDetails.isDeltaVisible && (
+								<>
+									{teamsOKRDetails?.deltaProgress > 0 ? (
+										<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout2' }}>
+											<Typography
+												variant='body2'
+												id='team-delta-prg-started'
+												className='progress-started'
+												onClick={handleProgressOpen}
+											>
+												<ProgressUpArrow />
+												{`${teamsOKRDetails?.deltaProgress}%`}
+											</Typography>
+										</Tooltip>
+									) : (
+										<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout2' }}>
+											<Typography
+												id='team-delta-prg-not-started'
+												variant='body2'
+												className='progress-not-started progress-started'
+											>
+												{teamsOKRDetails?.deltaProgress < 0 && <ProgressDownArrow />}
+												{teamsOKRDetails?.deltaProgress}%
+											</Typography>
+										</Tooltip>
+									)}
+								</>
+							)}
+							<TeamsPopperMenu
+								team={teamsOKRDetails}
+								t={t}
+								currentUser={currentUser}
+								{...props}
+								isTeamsDashboard={true}
+								handleMenuAction={handleMenuAction}
+							/>
+						</Box>
+					</Box>
+					<Box className='okr-tabpanel-card-bottom'>
+						<Box className='user-progress-bar'>
+							<Slider
+								className={`linear-slider ${getCardColor(teamsOKRDetails?.progressCode)}`}
+								value={
+									teamsOKRDetails?.keyCount && teamsOKRDetails?.keyCount > 0 ? teamsOKRDetails?.teamAvgScore || 0 : 0
+								}
+								aria-label=''
+								valueLabelDisplay='off'
+								marks={false}
+								disabled
+								id='team-avg-progress-bar'
+							/>
+						</Box>
+						<Box className='tabpanel-okr-counts'>
+							<Box className='okr-counts-text'>
+								<Typography variant='h6' id='okr-count'>
+									<ObjectiveIcon />
+									{`${teamsOKRDetails?.okrCount || 0} Objective(s)`}
+								</Typography>
+								<Typography variant='h6' id='kr-count'>
+									<KeyResultIcon />
+									{`${teamsOKRDetails?.keyCount || 0} Key Result(s)`}
+								</Typography>
+							</Box>
+							<Box className='user-count-txt'>
+								<Tooltip title={`${t('contributorsLabel')}`} arrow>
+									<span>
+										<ProfileIcon />
+										<Typography variant='h6' id='team-emp-count'>
+											{teamsOKRDetails?.teamEmployeeCount || 0}
+										</Typography>
+									</span>
+								</Tooltip>
+							</Box>
 						</Box>
 					</Box>
 				</Box>
+				<ProgressCard
+					cardType={'onTrack'}
+					cardName={'On Track'}
+					cardData={teamsOKRDetails?.onTrack}
+					cardClassName={'green'}
+					cardId={'team-on-track-card'}
+				/>
+				<ProgressCard
+					cardType={'lagging'}
+					cardName={'Lagging'}
+					cardData={teamsOKRDetails?.lagging}
+					cardClassName={'yellow'}
+					cardId={'team-lagging-card'}
+				/>
+				<ProgressCard
+					cardType={'atRisk'}
+					cardName={'At Risk'}
+					cardData={teamsOKRDetails?.atRisk}
+					cardClassName={'red'}
+					cardId={'team-at-risk-card'}
+				/>
+				<ProgressCard
+					cardType={'notStarted'}
+					cardName={'Not Started'}
+					cardData={teamsOKRDetails?.notStarted}
+					cardClassName={'grey'}
+					cardId={'team-not-started-card'}
+				/>
 			</Box>
-			<ProgressCard
-				cardType={'onTrack'}
-				cardName={'On Track'}
-				cardData={teamsOKRDetails?.onTrack}
-				cardClassName={'green'}
-				cardId={'team-on-track-card'}
-			/>
-			<ProgressCard
-				cardType={'lagging'}
-				cardName={'Lagging'}
-				cardData={teamsOKRDetails?.lagging}
-				cardClassName={'yellow'}
-				cardId={'team-lagging-card'}
-			/>
-			<ProgressCard
-				cardType={'atRisk'}
-				cardName={'At Risk'}
-				cardData={teamsOKRDetails?.atRisk}
-				cardClassName={'red'}
-				cardId={'team-at-risk-card'}
-			/>
-			<ProgressCard
-				cardType={'notStarted'}
-				cardName={'Not Started'}
-				cardData={teamsOKRDetails?.notStarted}
-				cardClassName={'grey'}
-				cardId={'team-not-started-card'}
-			/>
 		</Box>
 	);
 };

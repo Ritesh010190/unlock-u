@@ -110,13 +110,11 @@
 	}
 }
 @media screen and (max-width: 1300px) {
-	.my-obj-title {
-		.obj-title-wrap {
-			.okr-tabs {
-				.MuiTab-root {
-					margin-left: 0.25em;
-					margin-right: 0.25em;
-				}
+	.page-subheader-home {
+		.okr-tabs {
+			.MuiTab-root {
+				margin-left: 0.25em;
+				margin-right: 0.25em;
 			}
 		}
 	}

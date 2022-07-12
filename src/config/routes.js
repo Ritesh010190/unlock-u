@@ -338,14 +338,17 @@ export default function AppRoutes(props) {
 				{currentRoute === ADMIN ? (
 					<div className={`admin-wrapper wrapper`}>
 						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
-						<main role='main' className={'main-wrapper'}>
+						<main role='main' className={'page-container main-wrapper'}>
 							{props.children}
 						</main>
 					</div>
 				) : (
 					<div className={`${url}-wrapper user-wrapper wrapper`}>
 						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
-						<main role='main' className={url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}>
+						<main
+							role='main'
+							className={`page-container ${url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}`}
+						>
 							{props.children}
 						</main>
 					</div>
