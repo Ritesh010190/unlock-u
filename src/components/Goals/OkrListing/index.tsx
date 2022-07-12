@@ -2188,7 +2188,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					getListing()
 				) : (
 					<>
-						<OkrTabPanel className='' value={tabValue} index={0}>
+						<OkrTabPanel value={tabValue} index={0}>
 							{getListing()}
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={1}>
