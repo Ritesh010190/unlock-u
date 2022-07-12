@@ -119,12 +119,10 @@ export const PageHeader: React.FC<any> = (props) => {
 		if (window.pageYOffset >= 88) {
 			peopleElement?.classList.add('sticky-header');
 			objElement?.classList.add('sticky-header');
-			//wrapElement?.classList.add('sticky-wrapelement');
 		}
 		if (window.pageYOffset < 70) {
 			peopleElement?.classList.remove('sticky-header');
 			objElement?.classList.remove('sticky-header');
-			//wrapElement?.classList.remove('sticky-wrapelement');
 		}
 	};
 

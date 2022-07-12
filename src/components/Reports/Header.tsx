@@ -29,16 +29,16 @@ export const Header: React.FC<any> = (props) => {
 		};
 	});
 	const scrollPageHeader = (e: any) => {
-		const objElement = document.getElementById('page-subheader');
-
-		if (window.pageYOffset > 88) {
+		const objElement = document.getElementById('page-report-subheader');
+		if (window.pageYOffset >= 88) {
 			objElement?.classList.add('sticky-header');
-		} else {
+		}
+		if (window.pageYOffset < 70) {
 			objElement?.classList.remove('sticky-header');
 		}
 	};
 	return (
-		<Box className='page-subheader' id='page-subheader'>
+		<Box className='page-subheader' id='page-report-subheader'>
 			<Box className='page-subheader-inner'>
 				<HeaderTabs
 					tabSelected={props.tabSelected}

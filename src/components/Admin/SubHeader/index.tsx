@@ -39,10 +39,10 @@ export const SubHeader: React.FC<any> = (props) => {
 	});
 	const scrollPageHeader = (e: any) => {
 		const objElement = document.getElementById('page-admin-subheader');
-
-		if (window.pageYOffset > 88) {
+		if (window.pageYOffset >= 88) {
 			objElement?.classList.add('sticky-header');
-		} else {
+		}
+		if (window.pageYOffset < 70) {
 			objElement?.classList.remove('sticky-header');
 		}
 	};
