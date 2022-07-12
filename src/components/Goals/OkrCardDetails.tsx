@@ -106,7 +106,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	};
 	return (
 		<Fragment>
-			{props.teamsOkrProgressData && props.teamsOkrProgressData.hasOwnProperty('teamAvgScore') ? (
+			{props.teamsOkrProgressData && !props.isFutureCycle && props.teamsOkrProgressData.hasOwnProperty('teamAvgScore') ? (
 				<TeamsDashboard
 					{...props}
 					handleMenuAction={handleMenuAction}
@@ -190,7 +190,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 										imagePath={WelcomeImage}
 									/>
 									<Typography variant='h2'>{t('NoRecord')}</Typography>
-									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+									<Typography className='no-record-max'>{!props.isFutureCycle ? t('pastCycleNotFoundText') : t('futureCycleNotFoundText')}</Typography>
 								</>
 							) : (
 								<>
