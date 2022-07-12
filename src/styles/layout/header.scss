@@ -2,12 +2,30 @@
 
 body {
 	.drawer-nav {
+		z-index: 9990 !important;
 		.MuiBackdrop-root {
-			background: none;
+			//background: none;
 		}
+		.drawer-nav-head {
+			@include flex;
+			@include align-items(center);
 
+			.nav-drawer-close {
+				margin-left: 0px;
+				width: 56px;
+				height: 64px;
+				margin-right: 10px;
+				margin-left: 5px;
+				@include border-radius(0px);
+			}
+			.logo-img {
+				img {
+					max-width: 118px;
+				}
+			}
+		}
 		.MuiDrawer-paper {
-			padding-top: $header-height;
+			//padding-top: $header-height;
 			width: 280px;
 			box-shadow: 1px 4px 12px rgba(174, 174, 174, 0.2);
 			@include flex;
@@ -15,6 +33,7 @@ body {
 			@include custom-scrollbar;
 			.drawer-link-list {
 				padding: 1.5em 0;
+				flex: 1 1;
 				li {
 					padding: 0;
 					font-size: $font-size-base;
@@ -138,9 +157,10 @@ body {
 
 /*Header CSS */
 .app-header {
-	background: $color-white !important;
-	box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2) !important;
+	background: $color-secondary2 !important;
+	box-shadow: none !important;
 	z-index: 9990 !important;
+	position: relative !important;
 	.MuiToolbar-root {
 		@include flex;
 		@include justify-content(space-between);
@@ -218,26 +238,34 @@ body {
 			margin-right: 1em;
 		}
 	}
+	.MuiLinearProgress-root {
+		position: absolute !important;
+		top: 0 !important;
+		z-index: 9990;
+		width: 100%;
+	}
 }
 .tenure-stepper {
 	position: relative;
-	min-width: 177px;
-	min-height: 40px;
+	min-width: 133px;
+	min-height: 30px;
 	@include flex;
 	@include align-items(center);
-	background: $color-hover;
-	padding: 0px 35px;
+	background: $color-white;
+	padding: 0px 28px;
 	@include border-radius(128px);
 	.MuiMobileStepper-root {
 		padding: 0px;
 		background: none;
 
 		button {
-			width: 30px;
-			height: 30px;
+			width: 20px;
+			height: 20px;
 			@include border-radius(50%);
 			background: rgba($color-primary2, 0.05);
 			position: absolute;
+			top: 50%;
+			margin-top: -10px;
 			&:hover {
 				background: rgba($color-primary2, 0.08);
 			}
@@ -251,7 +279,8 @@ body {
 				right: 5px;
 			}
 			svg {
-				width: 12px;
+				width: 8px;
+				height: 8px;
 				path {
 					stroke: $color-primary2;
 					stroke-width: 2px;
@@ -269,12 +298,9 @@ body {
 		background: none;
 		box-shadow: none;
 		position: static;
-		//left: 50%;
-		//top: 50%;
-		//transform: translate(-50%, -50%);
-		font-size: $font-size-h5;
-		font-weight: $font-weight-regular;
-		min-height: 38px;
+		font-size: $font-size-h6;
+		font-weight: $font-weight-bold;
+		min-height: 30px;
 		&:hover {
 			background: none;
 			box-shadow: none;
@@ -282,9 +308,13 @@ body {
 		.icon {
 			order: 2;
 			svg {
-				width: 14px;
+				width: 8px;
 				margin-left: 5px;
-				height: 14px;
+				height: 7px;
+				path {
+					stroke-width: 2px;
+					stroke: $color-primary2;
+				}
 			}
 		}
 		.MuiTouchRipple-root {
@@ -293,11 +323,15 @@ body {
 	}
 	&.not-current-cycle {
 		background: $color-primary1;
-		svg {
-			path {
-				fill: $color-white;
+		.icon {
+			svg {
+				path {
+					fill: $color-white;
+					stroke: $color-white;
+				}
 			}
 		}
+
 		.tenure-stepper-text {
 			color: $color-white;
 		}
@@ -503,12 +537,25 @@ body {
 }
 /**subheader**/
 .page-subheader {
-	padding: 1.5em 60px 1em;
+	padding: 0em 60px 0em;
+	position: -webkit-sticky;
+	position: sticky;
+	top: 0em;
+	left: 0;
+	width: 100%;
+	z-index: 9;
+	background: $color-secondary2;
+	&.sticky-header {
+		background: $color-white;
+		z-index: 99;
+		box-shadow: 0 4px 10px rgba($color-primary2, 0.2) !important;
+	}
 	.page-subheader-inner {
 		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
 		position: relative;
+		min-height: 60px;
 		&::after {
 			content: '';
 			width: 100%;
@@ -525,7 +572,24 @@ body {
 			}
 		}
 	}
+	.page-subheader-left {
+		@include flex;
+		@include align-items(center);
+	}
 	.page-subheader-right {
 		@include flex;
+		@include align-items(center);
+		button {
+			margin-left: 1em;
+		}
+	}
+	&.page-subheader-home {
+		padding-left: 3%;
+		padding-right: 3%;
+		.okr-tabs-space {
+			.MuiTabs-scroller.MuiTabs-fixed {
+				margin-left: -1em;
+			}
+		}
 	}
 }

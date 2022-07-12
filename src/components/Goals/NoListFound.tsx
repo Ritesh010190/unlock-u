@@ -9,7 +9,7 @@ export const NoListFound: React.FC<any> = (props) => {
 	const { showSkeleton } = props;
 	const { t } = useTranslation();
 	return (
-		<Box className='my-obj-listing'>
+		<Box className='my-obj-listing pad-container'>
 			{showSkeleton ? (
 				<Box className='my-obj-listing-content no-okr-listing'>
 					<Box className='my-obj-listing-inner'>

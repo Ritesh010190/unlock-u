@@ -116,7 +116,7 @@ export const Dashboard: React.FC<any> = (props) => {
 	};
 
 	return (
-		<>
+		<Box className='pad-container'>
 			<Box className='progress-cards' id='dashboard'>
 				<Box className='progress-cards-dashboard'>
 					<Box className='progress-main-card' id='my-progress-card'>
@@ -224,6 +224,6 @@ export const Dashboard: React.FC<any> = (props) => {
 					/>
 				)}
 			</Box>
-		</>
+		</Box>
 	);
 };

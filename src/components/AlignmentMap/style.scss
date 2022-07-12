@@ -87,7 +87,7 @@
 		.control-panel {
 			padding: 0 3%;
 			#toolbar_diagram {
-				right: 4.5%;
+				right: 3.5%;
 				position: fixed;
 				top: 10.8em;
 				z-index: 999;
@@ -140,6 +140,7 @@
 						width: 100%;
 						margin: 0;
 						padding: 0px;
+						font-family: $font-family-lato;
 					}
 					div {
 						display: none !important;
@@ -176,7 +177,7 @@
 						font-size: $font-size-h6;
 						white-space: nowrap;
 						z-index: 9999;
-						font-weight: $font-weight-bold;
+						//font-weight: $font-weight-bold;
 						top: 1.5em;
 						right: 0;
 						@include transform(translate(-3.2em, -50%));
@@ -346,16 +347,16 @@
 }
 
 .tabs-secondary {
-	padding: 1em 4% 1em;
+	padding: 1em 3% 1em;
 	@include flex;
 	@include align-items(center);
 	position: -webkit-sticky;
 	position: sticky;
-	top: 9.78em;
+	top: 9em;
 	left: 0;
 	width: 100%;
 	z-index: 9;
-	background: $color-border-tileLight1;
+	//background: $color-border-tileLight1;
 	&.secondary-tab-team {
 		@include align-items(center);
 		@include justify-content(space-between);
@@ -511,7 +512,7 @@
 	&.user-wrapper {
 		&.alignment-maps-wrapper,
 		&.people-maps-wrapper {
-			background: $color-border-tile;
+			//background: $color-border-tile;
 			padding-bottom: 0px;
 			overflow: hidden;
 			height: 100vh;
@@ -523,10 +524,10 @@
 					margin-bottom: 0.3125em;
 				}
 			}
-			.content-header {
-				padding-left: 4%;
-				padding-right: 4%;
-			}
+			// .content-header {
+			// 	padding-left: 4%;
+			// 	padding-right: 4%;
+			// }
 			.main-wrapper {
 				padding-bottom: 0px;
 				max-width: 100%;
