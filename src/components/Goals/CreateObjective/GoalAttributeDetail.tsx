@@ -1876,7 +1876,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
 									}`}
 								</Typography>
-								<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
+								<Typography variant='body2'>
+									{parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId)
+										? `${dueDaysDiff} days term`
+										: `Due in ${dueDaysDiff} days`}
+								</Typography>
 							</Box>
 						</Box>
 						{!goalsAttribute.isPrivate && (
