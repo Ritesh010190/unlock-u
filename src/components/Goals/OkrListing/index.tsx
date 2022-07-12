@@ -100,6 +100,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setTabZeroOnTeamCreateObjecive,
 		getPermissionResult,
 		readOnlyView,
+		isFutureCycle = true,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -2015,7 +2016,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{props.userSelectedCycle.label && props.isFutureCycle === true && !currentUser && (
+			{props.userSelectedCycle.label && isFutureCycle === true && !currentUser && (
 				<>
 					<Box className='back-to-main future-cycle-back'>
 						<Typography variant='body2'>
@@ -2095,7 +2096,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								handleOkrTypeChange={handleOkrTypeChange}
 								{...props}
 							/>
-							{!showAddGoal && props.isFutureCycle !== true && (
+							{!showAddGoal && isFutureCycle !== true && (
 								<Box className='goal-okr-filter alignment-map-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 								</Box>
@@ -2132,7 +2133,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.dashboardProgressData.hasOwnProperty('avgScore') &&
 				!currentUser &&
 				!showArchiveList &&
-				props.isFutureCycle != true &&
+				isFutureCycle != true &&
 				tabValue === 0 &&
 				((myGoalList.length > 0 &&
 					((props.listOkrResult &&

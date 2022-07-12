@@ -499,7 +499,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -915,6 +915,15 @@ export const getDueDays = (startDt, endDt) => {
 	const endDateValue = moment(endDt);
 	const diffInDays = endDateValue.diff(startDateValue, 'days');
 	return diffInDays;
+};
+
+/**
+ * @param {Date} startDate 
+ * @param {Date} endDate 
+ * @returns difference between 2 days
+ */
+export const getDateRange = (startDate, endDate) => {
+	return moment().range(new Date(startDate), new Date(endDate));
 };
 
 /**
