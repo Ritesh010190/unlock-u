@@ -112,7 +112,7 @@ export default function DownloadReports(props) {
 						<CSVLink
 							data={quarterReportData}
 							headers={[
-								{ key: 'employeeCode', label: 'Employee ID' },
+								{ key: 'employeeId', label: 'Employee ID' },
 								{ key: 'firstName', label: 'Employee First Name' },
 								{ key: 'lastName', label: 'Employee Last Name' },
 								{ key: 'emailId', label: 'Email ID' },
@@ -148,7 +148,7 @@ export default function DownloadReports(props) {
 						<CSVLink
 							data={progressReportData}
 							headers={[
-								{ key: 'employeeCode', label: 'Employee ID' },
+								{ key: 'employeeID', label: 'Employee ID' },
 								{ key: 'firstName', label: 'Employee First Name' },
 								{ key: 'lastName', label: 'Employee Last Name' },
 								{ key: 'emailId', label: 'Email ID' },
