@@ -731,6 +731,25 @@ export default function Notification(props) {
 		return false;
 	};
 
+	const checkRequestOneOnOneIfAccpetedOrDeclined = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
+			let flag = false;
+			if (notification.url && notification.url.includes('PersonalFeedback')) {
+				if (type === 3 && (notification.notificationTypeId === 6 || notification.notificationTypeId === 5)) {
+					flag = true;
+				} else {
+					flag = false;
+				}
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
+	};
+
 	const checkRequestOneOnOneType = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
 		if (itemArray && itemArray.length > 1) {
@@ -1005,6 +1024,28 @@ export default function Notification(props) {
 												<Typography variant='body2' id={`created-on-${item.id}`}>
 													{getTime(item.createdOn)}
 												</Typography>
+											</ListItemText>
+										) : checkRequestOneOnOneIfAccpetedOrDeclined(item) ? (
+											<ListItemText onClick={(e) => readNotifications(e, item)}>
+												<Typography
+													id={`notification-msg-${item.id}`}
+													component='p'
+													dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+												/>
+												<Typography variant='body2' id={`created-on-${item.id}`}>
+													{getTime(item.createdOn)}
+												</Typography>
+												<Box className='notification-actions'>
+													{item.notificationTypeId === 6 ? (
+														<Button className='btn-primary' id={`accept-btn-${item.id}`} color='primary' disabled>
+															{t('NotificationAccepted')}
+														</Button>
+													) : (
+														<Button className='btn-primary' id={`decline-btn-${item.id}`} color='primary' disabled>
+															{t('NotificationRejected')}
+														</Button>
+													)}
+												</Box>
 											</ListItemText>
 										) : (
 											<ListItemText onClick={(e) => readNotifications(e, item)}>

@@ -112,6 +112,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const handleKRBlur = () => setKrFocus(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
+	const [modalPropsOKRCalendar, setModalPropsOKRCalendar] = useState<any>({ open: false, type: '', message: '' });
 	const loginUserAvatar = getUserDetails();
 	const [finalSubmitted, setFinalSubmitted] = useState<boolean>(false);
 	const [openCFR, setOpenCFR] = useState<boolean>(false);
@@ -810,6 +811,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
 	};
+	const [changedCycle, setChangedCycle] = useState<boolean>(false);
+	const handleCycleChangeCloseModal = async (event: any, type: Number) => {
+		if (type === 1) {
+			if (modalPropsOKRCalendar.type === 'changeCycle') {
+				setModalPropsOKRCalendar({ open: false, type: '', message: '', module: '', data: {} });
+				// updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr, 1, modalPropsOKR.data.startDate);
+				setChangedCycle(true);
+				setSelectedDateRange(modalPropsOKRCalendar.dateRange);
+			}
+		} else {
+			setSelectedDateRange(getDateRange(okr?.startDate, okr.dueDate));
+			getCurrentCycle();
+		}
+		setModalPropsOKRCalendar({ open: false, type: '', message: '', module: '' });
+	};
 
 	const redirectToCycle = (cycleId: number) => {
 		if (props.teamCycleDetails?.length) {
@@ -1208,16 +1224,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												startDateValue={okr?.startDate}
 												endDateValue={okr?.dueDate}
 												minimumDate={
-													getMinDate(
-														okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
-													) > new Date()
+													selectedCycleDetails?.organisationCycleId !== cycleId
+														? selectedCycleDetails?.startDate
+														: getMinDate(
+																okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
+														  ) > new Date()
 														? getMinDate(
 																okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
 														  )
 														: new Date()
 												}
 												maximumDate={
-													okr?.importedId > 0 && okr.parentDueDate ? okr.parentDueDate : new Date(currentCycleEndDate)
+													selectedCycleDetails?.organisationCycleId !== cycleId
+														? selectedCycleDetails?.endDate
+														: okr?.importedId > 0 && okr.parentDueDate
+														? okr.parentDueDate
+														: new Date(currentCycleEndDate)
 												}
 												handleDateSelection={(
 													range: any,
@@ -1240,18 +1262,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														});
 														// updateDueDays(start, end, selectionType);
 													} else {
-														// setModalPropsOKR({
-														// 	open: true,
-														// 	type: 'updateDateForOKR',
-														// 	message:
-														// 		okr?.contributors?.length > 1
-														// 			? t('updateObjectiveAttribute')
-														// 			: t('updateObjAttrNoContributor'),
-														// 	module: 'user',
-														// 	data: { date: end, okr: okr },
-														// });
+														setModalPropsOKRCalendar({
+															open: true,
+															type: 'changeCycle',
+															message:
+																okr?.contributors?.length > 1
+																	? t('updateObjectiveAttribute')
+																	: t('updateObjAttrNoContributor'),
+															module: 'user',
+															data: { date: end, okr: okr, startDate: start },
+															dateRange: range,
+														});
 														// updateDueDays(start, end, selectionType);
-														setSelectedDateRange(range);
+														// updateDashboardDueDate(end, okr, 1, start);
+														// setSelectedDateRange(range);
 													}
 												}}
 												bottomChildComponent={
@@ -1989,6 +2013,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalPropsOKR.open}
 					isCancel={modalPropsOKR.module === 'validateForm' ? true : false}
+				/>
+			)}
+			{modalPropsOKRCalendar.open && (
+				<AlertDialog
+					module={modalPropsOKRCalendar.module ? modalPropsOKRCalendar.module : 'user'}
+					message={modalPropsOKRCalendar.message}
+					handleCloseModal={handleCycleChangeCloseModal}
+					modalOpen={modalPropsOKRCalendar.open}
+					isCancel={modalPropsOKRCalendar.module === 'validateForm' ? true : false}
 				/>
 			)}
 			{
