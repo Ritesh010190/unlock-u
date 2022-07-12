@@ -106,7 +106,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	}
 	return (
 		<Fragment>
-			{props.teamsOkrProgressData && props.teamsOkrProgressData.hasOwnProperty('teamAvgScore') ? (
+			{props.teamsOkrProgressData && !props.isFutureCycle && props.teamsOkrProgressData.hasOwnProperty('teamAvgScore') ? (
 				<TeamsDashboard
 					{...props}
 					handleMenuAction={handleMenuAction}
