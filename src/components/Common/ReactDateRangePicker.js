@@ -298,7 +298,7 @@ export default function ReactDateRangePicker(props) {
 						<OKRButton
 							title={
 								props.isCreationFlow
-									? 'Set Timeline'
+									? 'Set a Timeline'
 									: selectionType === 'range'
 									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
 										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
