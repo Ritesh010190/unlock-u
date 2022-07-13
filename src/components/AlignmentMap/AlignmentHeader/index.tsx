@@ -15,6 +15,7 @@ import {
 	getEndDateForEveryMonthForQuarter,
 	getUserDetails,
 	GAmodalView,
+	GAevent,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
@@ -147,6 +148,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	}, [tabValue]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
+		if (newValue === 1) {
+			process.env.REACT_APP_ENV === "trial" && GAevent('TeamOKRs', 'Clicked Team OKRs Inside Alignment Maps Section', 'Team OKRs');
+		} else if (newValue === 2) {
+			process.env.REACT_APP_ENV === "trial" && GAevent('DirectReports', 'Clicked Direct Reports Inside Alignment Maps Section', 'Direct Reports');
+		}
 		setTabButtonFilter('');
 		setTabValue(newValue);
 		setIsTabChanged(true);

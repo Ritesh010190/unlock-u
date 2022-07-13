@@ -27,6 +27,7 @@ import {
 	getUserName,
 	getRandomBackgroundColor,
 	getRandomColor,
+	GAevent,
 } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { CancelIcon } from '../../config/svg/Action';
@@ -211,6 +212,7 @@ export default function AskFeedback(props) {
 			setFormData({ ...formData, submit: true });
 
 			if (formData.message.trim() !== '') {
+				process.env.REACT_APP_ENV === "trial" && GAevent('Request1:1', 'Clicked send in Request1:1 to submit', 'Clicked on Request1:1');
 				feedbackRequest(event);
 			}
 		}
