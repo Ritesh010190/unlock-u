@@ -258,13 +258,9 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		setGaolAttrDateError({});
 
 		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
-			const datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isBefore(
-				new Date(formatDate(date) || new Date()),
-				'days'
-			);
 			return {
 				...item,
-				startDate: datesDifferenceInDays ? formatDate(date) : item.startDate,
+				startDate: formatDate(date)
 			};
 		});
 		setGoalsAttribute({ ...goalsAttribute, startDate: formatDate(date), myGoalsDetails: [...updatedData] });
