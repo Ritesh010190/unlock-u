@@ -309,9 +309,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 								<AssignmentSelection
 									{...props}
 									keyData={
-										objectiveKRDetails && objectiveKRDetails.krDetails
-											? objectiveKRDetails.krDetails
-											: objectiveKRDetails.okrDetails
+										krContributorDetailDashboard
 									}
 									kr={
 										objectiveKRDetails && objectiveKRDetails.krDetails
