@@ -156,7 +156,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			...goalsAttribute,
 			myGoalsDetails: [...updatedData],
 			isTyped: true,
-			cycleDetailData: cycleDetailData,
+			cycleDetailData: cycleDetailData || goalsAttribute.cycleDetailData,
 			startDate: cycleDetailData?.startDate,
 			objectiveCycleId: cycleDetailData?.organisationCycleId
 				? cycleDetailData.organisationCycleId
