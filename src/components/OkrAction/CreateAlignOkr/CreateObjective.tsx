@@ -180,7 +180,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 					? formatDate(date)
 					: formatDate(date),
 				startDate: startDate,
-				cycleDetailData: cycle,
+				objectiveCycleId: cycle?.organisationCycleId ? cycle.organisationCycleId : objectiveDetail.objectiveCycleId,
+				year: cycle?.year,
+				symbol: cycle?.symbol,
+				cycleDetailData: cycle || item?.cycleDetailData,
 			};
 		});
 
@@ -193,7 +196,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			objectiveCycleId: cycle?.organisationCycleId ? cycle.organisationCycleId : objectiveDetail.objectiveCycleId,
 			year: cycle?.year,
 			symbol: cycle?.symbol,
-			cycleDetailData: cycle,
+			cycleDetailData: cycle || objectiveDetail?.cycleDetailData,
 		});
 
 		getCallAutoSave({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData], isTyped: true });
@@ -593,7 +596,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 								? goalsAttribute.linkedObjective
 								: objectiveDetail.linkedObjective,
 							isCoach: goalsAttribute.isCoach,
-							cycleDetailData: goalsAttribute?.cycleDetailData || null,
+							cycleDetailData: goalsAttribute?.cycleDetailData || objectiveDetail?.cycleDetailData,
+							year: goalsAttribute?.cycleDetailData?.year || objectiveDetail?.cycleDetailData?.year ||  goalsAttribute?.year || objectiveDetail?.year,
+							objectiveCycleId: goalsAttribute?.cycleDetailData?.organisationCycleId || objectiveDetail?.cycleDetailData?.organisationCycleId ||  props.userSelectedCycle?.organisationCycleId,
 						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);

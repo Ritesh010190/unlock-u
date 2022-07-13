@@ -645,7 +645,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								if (selectionType === 'range') {
 									const startDt = moment(start);
 									const endDt = moment(end);
-									setDueDaysDiff(endDt.diff(startDt, 'days'));
+									const daysDiff = getDueDays(startDt, endDt);
+									setDueDaysDiff(daysDiff);
 								}
 								setSelectedDateRange(range);
 								dateChangeHandler(range, start, end, selectionType);

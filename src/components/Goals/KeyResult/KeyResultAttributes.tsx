@@ -105,6 +105,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [selectedMetricDetail, setSelectedMetricDetail] = useState<any>({});
 	const [goalTypeId, setGoalTypeId] = useState<number>(0);
 	const [krNatureData, setKrNatureData] = useState<any>({});
+	const [okrCycleDetail, setOkrCycleDetail] = useState<any>({});
+
+	useEffect(() => {
+		const { actionType } = goalDetail || {};
+		if (actionType === 'editKR') {
+			setOkrCycleDetail(props.userSelectedCycle)
+		}
+		else {
+			setOkrCycleDetail(objectiveDetail.cycleDetailData ? objectiveDetail.cycleDetailData : props.userSelectedCycle)
+		}
+	}, []);
 
 	useEffect(() => {
 		const { showAttributeDrawer, actionType } = goalDetail || {};
@@ -198,20 +209,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			const updatedData =
 				Boolean(metricMasters) && metricMasters.length
 					? metricMasters.map(async (item: any, index: number) => {
-							let SvgIcon: any = `${item.name}Icon`;
-							let Icon: any = await import(`../../../config/svg/MyGoalSvg`);
-							item.Component = Icon[SvgIcon];
-							item.activeButton = '';
-							if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
-								//item.activeButton = Enums.ACTIVE;
-								//item.isDisabled = true;
-								//updateKeyAttrDetail('metricId', item.metricId);
-							}
-							return item;
-					  })
+						let SvgIcon: any = `${item.name}Icon`;
+						let Icon: any = await import(`../../../config/svg/MyGoalSvg`);
+						item.Component = Icon[SvgIcon];
+						item.activeButton = '';
+						if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
+							//item.activeButton = Enums.ACTIVE;
+							//item.isDisabled = true;
+							//updateKeyAttrDetail('metricId', item.metricId);
+						}
+						return item;
+					})
 					: [];
 			setMetricData(await Promise.all(updatedData));
-		} catch (e) {}
+		} catch (e) { }
 	};
 
 	const handleCloseModal = (event: any, type: Number) => {
@@ -290,13 +301,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
 				? metricMasters.map((item: any) => {
-						item.activeButton = '';
-						item.isDisabled = false;
-						if (item.metricId === data.metricId) {
-							item.activeButton = 'active';
-						}
-						return item;
-				  })
+					item.activeButton = '';
+					item.isDisabled = false;
+					if (item.metricId === data.metricId) {
+						item.activeButton = 'active';
+					}
+					return item;
+				})
 				: [];
 		if (data.metricId === 2) {
 			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
@@ -820,10 +831,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
 										) > new Date()
 											? new Date(
-													goalDetail.actionType === 'editKR'
-														? goalDetail?.okr.startDate
-														: objectiveStartDate || new Date()
-											  )
+												goalDetail.actionType === 'editKR'
+													? goalDetail?.okr.startDate
+													: objectiveStartDate || new Date()
+											)
 											: new Date()
 									}
 									maximumDate={
@@ -847,22 +858,21 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									allCycleDetails={cycleDetail}
 									dueDaysDiff={dueDaysDiff}
 									setDueDaysDiff={setDueDaysDiff}
-									isCurrentCycle={props.userSelectedCycle.organisationCycleId}
+									isCurrentCycle={okrCycleDetail.organisationCycleId}
 									isCycleVisible={true}
 									isCycleDisable={true}
 									isEndOfMonthVisible={false}
 									numberOfCalendars={Enums.TWO}
 									selectedDateRange={selectedDateRange}
 									setSelectedDateRange={setSelectedDateRange}
-									selectedCycleDetails={props.userSelectedCycle}
+									selectedCycleDetails={okrCycleDetail}
 								/>
 								<Box className='cycle-and-remaining-days'>
 									<Typography variant='h6'>
-										{`${t('cycle')} ${
-											props.userSelectedCycle
-												? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}`
+										{`${t('cycle')} ${okrCycleDetail
+												? `${okrCycleDetail?.symbol}, ${okrCycleDetail?.year}`
 												: ''
-										}`}
+											}`}
 									</Typography>
 									<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
 								</Box>
@@ -953,10 +963,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													keyAttribute.startValue
 														? keyAttribute.startValue
 														: isStartValueUpdated
-														? keyAttribute.startValue
 															? keyAttribute.startValue
-															: ''
-														: keyData.startValue || ''
+																? keyAttribute.startValue
+																: ''
+															: keyData.startValue || ''
 												}
 												className='current-value helperText-bottom'
 												id={'kr-start-date'}
@@ -981,8 +991,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-															inputComponent: NumberFormatComponent,
-														}),
+														inputComponent: NumberFormatComponent,
+													}),
 													startAdornment: (
 														<InputAdornment position='start'>
 															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1009,10 +1019,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													keyAttribute.targetValue
 														? keyAttribute.targetValue
 														: isTargetValueUpdated
-														? keyAttribute.targetValue
 															? keyAttribute.targetValue
-															: ''
-														: keyData.targetValue || ''
+																? keyAttribute.targetValue
+																: ''
+															: keyData.targetValue || ''
 												}
 												className='target-value helperText-bottom'
 												id={'kr-target-date'}
@@ -1037,8 +1047,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-															inputComponent: NumberFormatComponent,
-														}),
+														inputComponent: NumberFormatComponent,
+													}),
 													startAdornment: (
 														<InputAdornment position='start'>
 															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1069,7 +1079,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							) : (
 								<>
 									{(goalDetail?.okr?.goalTypeId === 0 && goalDetail.actionType === 'editKR') ||
-									(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
+										(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
 										<Box className='drawer-input-field'>
 											<Box className='kr-assign-contributor assignee-data'>
 												<Box className='assign-contributor-label'>
@@ -1099,8 +1109,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-											objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
-									  goalDetail?.kr?.isContributorOnly !== true ? (
+										objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
+										goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
 										<Box
@@ -1154,7 +1164,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													updateCalloutPanel={props.updateCalloutPanel}
 													activeOnboardingPanel={activeOnboardingPanel}
 													getPermissionResult={getPermissionResult}
-													userSelectedCycle={props.userSelectedCycle}
+													userSelectedCycle={okrCycleDetail}
 												/>
 											) : (
 												<Box className='kr-assign-contributor assignee-data'>

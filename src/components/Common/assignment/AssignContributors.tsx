@@ -78,7 +78,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		metricName: '',
 		currencyName: '',
 		objectiveName: actionType === 'editKR' ? okr.objectiveName : objectiveDetail?.objectiveName,
-		cycleId: getLocalStorageItem('cycleId') || 0,
+		cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 		year,
 		isAddedNew: false,
 	};
@@ -117,7 +117,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				goalStatusId: okr.goalStatusId || 2,
 				goalTypeId: okr.goalTypeId || 2,
 				assignmentTypeId: okr.goalTypeId === 1 ? 2 : 1,
-				cycleId: getLocalStorageItem('cycleId') || 0,
+				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 			});
 		}
 	}, [okr]);
@@ -496,7 +496,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				krAssignerMessage: contributorDetail.krAssignerMessage,
 				imagePath: selectedTeam.imagePath,
 				goalStatusId: 2,
-				cycleId: getLocalStorageItem('cycleId') || 0,
+				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 				year: props.userSelectedCycle?.year,
 				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID,
 				teamName: selectedTeam.teamName,
@@ -560,7 +560,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				targetValue: selectedTeam.targetValue,
 				imagePath: selectedTeam.imagePath,
 				goalStatusId: 2,
-				cycleId: getLocalStorageItem('cycleId') || 0,
+				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 				year: props.userSelectedCycle?.year,
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
 				colorCode: selectedTeam.teamcolorCode,

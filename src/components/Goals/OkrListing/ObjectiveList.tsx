@@ -384,6 +384,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				...keyDetailObject,
 				id: createUUID(),
 				dueDate: okr.dueDate,
+				startDate: okr.startDate,
 				isNewKey: false,
 				owner: okr.isCoach === true ? okr.owner : userDetail?.employeeId,
 			},
@@ -804,8 +805,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			} else if (modalPropsOKR.type === 'updateDateForKRNew') {
 				handleNewKeyResultChange(modalPropsOKR.data.date, 'dueDate', modalPropsOKR.data.okr);
 				handleNewKeyResultChange(modalPropsOKR.data.startDate, 'startDate', modalPropsOKR.data.okr);
-				// setSelectedDateRange(modalPropsOKR.dateRange);
-				setSelectedDateRangeNewKR(modalPropsOKR.dateRange);
+				handleNewKeyResultChange(modalPropsOKR.dateRange, 'dateRange', modalPropsOKR.data.okr);
 			}
 		} else {
 			setSelectedDateRange(getDateRange(okr?.startDate, okr.dueDate));
@@ -940,7 +940,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
 	const [isCurrectCycle, setIsCurrectCycle] = useState<any>(null);
-	const [selectedDateRangeNewKR, setSelectedDateRangeNewKR] = useState<any>();
 
 	useEffect(() => {
 		getCurrentCycle();
@@ -1284,9 +1283,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												bottomChildComponent={
 													parseInt(selectedCycleDetails?.organisationCycleId) >
 													parseInt(isCurrentCycle?.organisationCycleId) ? (
-														<Typography variant='body2'>{`${dueDaysDiff} days term`}</Typography>
+														<>{`${dueDaysDiff} days term`}</>
 													) : (
-														<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
+														<>{`Due in ${dueDaysDiff} days`}</>
 													)
 												}
 												allCycleDetails={allCycleDetails}
@@ -1811,7 +1810,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															getMonthDate(kr.dueDate)
 														)}
 													</Box>
-													<Typography variant='h6'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col4'>
@@ -1900,9 +1898,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							enqueueSnackbar={enqueueSnackbar}
 							setNewKeyList={setNewKeyList}
 							currentCycleEndDate={currentCycleEndDate}
-							setSelectedDateRangeNewKR={setSelectedDateRangeNewKR}
-							selectedDateRangeNewKR={selectedDateRangeNewKR}
-							dueDaysDiffOkr={dueDaysDiff}
 							allCycleDetails={allCycleDetails}
 						/>
 
