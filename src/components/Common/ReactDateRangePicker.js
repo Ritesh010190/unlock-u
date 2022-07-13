@@ -84,12 +84,6 @@ export default function ReactDateRangePicker(props) {
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
 	const currentCycleYear = getLocalStorageItem('year') || null;
-
-	// const [selectedDateRange, setSelectedDateRange] = useState(
-	// 	selectionType === 'range'
-	// 		? moment().range(new Date(startDateValue), new Date(endDateValue))
-	// 		: moment(new Date(startDateValue))
-	// );
 	const [selectedMinDate, setSelectedMinDate] = useState(minimumDate);
 	const [selectedMaxDate, setSelectedMaxDate] = useState(maximumDate);
 	const [calenderAnchorEl, setCalenderAnchorEl] = useState(null);
@@ -165,9 +159,6 @@ export default function ReactDateRangePicker(props) {
 			startDT = formatDate(range?._d);
 		}
 		handleDateSelection(range, startDT, endDT, selectionType, false);
-		// setSelectedDateRange(
-		// 	selectionType === 'range' ? moment().range(new Date(startDT), new Date(endDT)) : moment(new Date(startDT))
-		// );
 		setOpenCalender(false);
 	};
 	// below commented method is used for End Of month buttons click
@@ -186,7 +177,6 @@ export default function ReactDateRangePicker(props) {
 		} else {
 			momentDate = moment(new Date(maxDateRange));
 		}
-		// setSelectedDateRange(momentDate);
 		handleDateSelection(momentDate, startDT, endDT, selectionType, false);
 	};*/
 

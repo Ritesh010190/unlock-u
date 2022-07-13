@@ -384,6 +384,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				...keyDetailObject,
 				id: createUUID(),
 				dueDate: okr.dueDate,
+				startDate: okr.startDate,
 				isNewKey: false,
 				owner: okr.isCoach === true ? okr.owner : userDetail?.employeeId,
 			},
@@ -804,8 +805,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			} else if (modalPropsOKR.type === 'updateDateForKRNew') {
 				handleNewKeyResultChange(modalPropsOKR.data.date, 'dueDate', modalPropsOKR.data.okr);
 				handleNewKeyResultChange(modalPropsOKR.data.startDate, 'startDate', modalPropsOKR.data.okr);
-				// setSelectedDateRange(modalPropsOKR.dateRange);
-				setSelectedDateRangeNewKR(modalPropsOKR.dateRange);
+				handleNewKeyResultChange(modalPropsOKR.dateRange, 'dateRange', modalPropsOKR.data.okr);
 			}
 		} else {
 			setSelectedDateRange(getDateRange(okr?.startDate, okr.dueDate));
@@ -940,7 +940,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
 	const [isCurrectCycle, setIsCurrectCycle] = useState<any>(null);
-	const [selectedDateRangeNewKR, setSelectedDateRangeNewKR] = useState<any>();
 
 	useEffect(() => {
 		getCurrentCycle();
@@ -1900,9 +1899,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							enqueueSnackbar={enqueueSnackbar}
 							setNewKeyList={setNewKeyList}
 							currentCycleEndDate={currentCycleEndDate}
-							setSelectedDateRangeNewKR={setSelectedDateRangeNewKR}
-							selectedDateRangeNewKR={selectedDateRangeNewKR}
-							dueDaysDiffOkr={dueDaysDiff}
 							allCycleDetails={allCycleDetails}
 						/>
 

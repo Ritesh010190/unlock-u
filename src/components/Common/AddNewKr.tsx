@@ -1,13 +1,12 @@
 // import * as React from 'react';
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useEffect, Fragment, useState } from 'react';
 import { Box, Typography, List, ListItem, TextField } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { removeLocalStorageItem } from '../../services/StorageService';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { UserAvatarGroup } from './UserAvatarGroup';
 import SkeletonAvatar from './SkeletonAvatar';
-import DatePicker from './DatePicker';
 import { getDueDays, getMinDate, getMonthDate } from '../../config/utils';
 import { OkrProgressBar } from '../OkrAction/OkrProgressBar';
 import ReactDateRangePicker from './ReactDateRangePicker';
@@ -42,34 +41,43 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		listOkrResult,
 		enqueueSnackbar,
 		setNewKeyList,
-		selectedDateRangeNewKR,
-		setSelectedDateRangeNewKR,
 		currentCycleEndDate,
-		dueDaysDiffOkr,
 		allCycleDetails,
 	} = props;
 
-	const [dueDaysDiff, setDueDaysDiff] = useState<any>(dueDaysDiffOkr || 0);
+	const [selectedDateRangeNewKR, setSelectedDateRangeNewKR] = useState<any>();
+	const [updatedNewKRList, setUpdatedNewKRList] = useState<any>(newKeyList);
 
 	useEffect(() => {
-		const startDateValue = getMinDate(okr.startDate);
-		const endDateValue = okr.endDate;
-		updateDueDays(startDateValue, endDateValue, 'range');
+		const updatedList =
+			newKeyList && newKeyList.length > 0
+				? newKeyList.map((item: any) => {
+						const startDateValue = new Date(item.startDate); // getMinDate
+						const endDateValue = new Date(item.dueDate);
+						const dueDaysCount = updateDueDays(startDateValue, endDateValue);
+						return {
+							...item,
+							dueDaysDiff: dueDaysCount,
+							dateRange: item?.dateRange || selectedDateRangeNewKR,
+						};
+				  })
+				: newKeyList;
+		setUpdatedNewKRList(updatedList);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [newKeyList]);
 
-	const updateDueDays = (startDt: any, endDt: any, rangeSelectionType: String) => {
-		if (rangeSelectionType === 'range') {
-			const diffInDays = getDueDays(startDt, endDt);
-			setDueDaysDiff(diffInDays);
-		}
+	const updateDueDays = (startDt: any, endDt: any) => {
+		// console.log(startDt, endDt);
+		const diffInDays = getDueDays(startDt, endDt);
+		return diffInDays;
 	};
+	// console.log('newKeyList ===> ', newKeyList, updatedNewKRList, okr);
 
 	return (
 		<>
-			{newKeyList &&
-				newKeyList.length > 0 &&
-				newKeyList.map((item: any) => (
+			{updatedNewKRList &&
+				updatedNewKRList.length > 0 &&
+				updatedNewKRList.map((item: any) => (
 					<Box className=''>
 						<Box
 							className='my-obj-listing-content kr-listing-content orphen-kr-content'
@@ -176,8 +184,8 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																durationCycleDetail={props.durationCycleDetail}
 																startDateValue={new Date(item.startDate || new Date())}
 																endDateValue={new Date(item.dueDate || new Date())}
-																minimumDate={new Date(item.startDate || new Date())}
-																maximumDate={new Date(item.dueDate || new Date())}
+																minimumDate={new Date(okr.startDate || item.startDate || new Date())}
+																maximumDate={new Date(okr.endDate || item.dueDate || new Date())}
 																handleDateSelection={(
 																	range: any,
 																	start: any,
@@ -197,17 +205,15 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																	} else {
 																		handleNewKeyResultChange(start, 'startDate', item);
 																		handleNewKeyResultChange(end, 'dueDate', item);
-																		updateDueDays(start, end, 'range');
+																		handleNewKeyResultChange(range, 'dateRange', item);
 																		setSelectedDateRangeNewKR(range);
 																	}
 																	// dateChangeHandler(range, start, end, selectionType);
 																}}
 																bottomChildComponent={
-																	<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
+																	<Typography variant='body2'>{`Due in ${item.dueDaysDiff} days`}</Typography>
 																}
 																allCycleDetails={allCycleDetails}
-																dueDaysDiff={dueDaysDiff}
-																setDueDaysDiff={setDueDaysDiff}
 																isCurrentCycle={props.userSelectedCycle.organisationCycleId}
 																isCycleVisible={true}
 																isCycleDisable={true}
