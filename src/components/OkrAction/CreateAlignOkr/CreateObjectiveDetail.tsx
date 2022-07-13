@@ -379,7 +379,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												setSelectedCycleDetails={setSelectedCycleDetails}
 												// dueDaysDiff={dueDaysDiff}
 												// setDueDaysDiff={setDueDaysDiff}
-												isCurrentCycle={props.userSelectedCycle.organisationCycleId}
+												isCurrentCycle={props.userSelectedCycle}
 												isCycleVisible={true}
 												isEndOfMonthVisible={false}
 												numberOfCalendars={Enums.TWO}
