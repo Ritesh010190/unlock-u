@@ -121,6 +121,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {} });
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const [dueDaysDiffKr, setDueDaysDiffKr] = useState<any>(0);
+	const [isUserChangedCycle, setIsUserChangedCycle] = useState<boolean>(false);
 
 	useEffect(() => {
 		props.setCfrOpened && props.setCfrOpened(openCFR);
@@ -1251,17 +1252,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													isCycleChanged: Boolean
 												) => {
 													if (!isCycleChanged) {
-														setModalPropsOKR({
-															open: true,
-															type: 'updateDateForOKR',
-															message:
-																okr?.contributors?.length > 1
-																	? t('updateObjectiveAttribute')
-																	: t('updateObjAttrNoContributor'),
-															module: 'user',
-															data: { date: end, okr: okr, startDate: start },
-															dateRange: range,
-														});
+														if (isUserChangedCycle) {
+															updateDashboardDueDate(end, okr, 1, start);
+															setIsUserChangedCycle(false);
+														} else {
+															setModalPropsOKR({
+																open: true,
+																type: 'updateDateForOKR',
+																message:
+																	okr?.contributors?.length > 1
+																		? t('updateObjectiveAttribute')
+																		: t('updateObjAttrNoContributor'),
+																module: 'user',
+																data: { date: end, okr: okr, startDate: start },
+																dateRange: range,
+															});
+														}
 														// updateDueDays(start, end, selectionType);
 													} else {
 														setModalPropsOKRCalendar({
@@ -1275,6 +1281,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															data: { date: end, okr: okr, startDate: start },
 															dateRange: range,
 														});
+														setIsUserChangedCycle(true);
 														// updateDueDays(start, end, selectionType);
 														// updateDashboardDueDate(end, okr, 1, start);
 														// setSelectedDateRange(range);
