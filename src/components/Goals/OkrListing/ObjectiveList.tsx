@@ -1283,9 +1283,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												bottomChildComponent={
 													parseInt(selectedCycleDetails?.organisationCycleId) >
 													parseInt(isCurrentCycle?.organisationCycleId) ? (
-														<Typography variant='body2'>{`${dueDaysDiff} days term`}</Typography>
+														<>{`${dueDaysDiff} days term`}</>
 													) : (
-														<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
+														<>{`Due in ${dueDaysDiff} days`}</>
 													)
 												}
 												allCycleDetails={allCycleDetails}
@@ -1810,7 +1810,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															getMonthDate(kr.dueDate)
 														)}
 													</Box>
-													<Typography variant='h6'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col4'>
