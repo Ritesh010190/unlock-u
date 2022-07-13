@@ -213,7 +213,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																bottomChildComponent={<>{`Due in ${item.dueDaysDiff} days`}</>}
 																allCycleDetails={allCycleDetails}
 																isCurrentCycle={props.userSelectedCycle.organisationCycleId}
-																isCycleVisible={true}
+																isCycleVisible={false}
 																isCycleDisable={true}
 																isEndOfMonthVisible={false}
 																numberOfCalendars={Enums.TWO}
