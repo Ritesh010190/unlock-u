@@ -48,13 +48,9 @@ export const KrDateSelectorComponent: React.FC<any> = (props) => {
 			}}
 			bottomChildComponent={
 				parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId) ? (
-					<Typography variant='body2'>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} days term`}</Typography>
+					<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} days term`}</>
 				) : (
-					<Typography variant='body2'>{`Due in ${updateDueDaysKr(
-						kr?.startDate,
-						kr.dueDate,
-						'range'
-					)} days`}</Typography>
+					<>{`Due in ${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} days`}</>
 				)
 			}
 			allCycleDetails={allCycleDetails}

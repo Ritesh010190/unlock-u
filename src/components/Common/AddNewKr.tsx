@@ -210,9 +210,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																	}
 																	// dateChangeHandler(range, start, end, selectionType);
 																}}
-																bottomChildComponent={
-																	<Typography variant='body2'>{`Due in ${item.dueDaysDiff} days`}</Typography>
-																}
+																bottomChildComponent={<>{`Due in ${item.dueDaysDiff} days`}</>}
 																allCycleDetails={allCycleDetails}
 																isCurrentCycle={props.userSelectedCycle.organisationCycleId}
 																isCycleVisible={true}
@@ -229,7 +227,6 @@ const AddNewKr: React.FC<any> = (props: any) => {
 															getMonthDate(item.dueDate)
 														)}
 													</Box>
-													<Typography variant='h6'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col4 newKrList'>

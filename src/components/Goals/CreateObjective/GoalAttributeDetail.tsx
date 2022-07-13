@@ -1849,9 +1849,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								bottomChildComponent={
 									parseInt(selectedCycleDetails?.organisationCycleId) >
 									parseInt(isCurrentCycle?.organisationCycleId) ? (
-										<Typography variant='body2'>{`${dueDaysDiff} days term`}</Typography>
+										<>{`${dueDaysDiff} days term`}</>
 									) : (
-										<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
+										<>{`Due in ${dueDaysDiff} days`}</>
 									)
 								}
 								allCycleDetails={allCycleDetails}
