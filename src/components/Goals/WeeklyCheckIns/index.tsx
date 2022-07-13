@@ -7,7 +7,7 @@ import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
-import { getUserName } from '../../../config/utils';
+import { getUserName, GAevent } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
@@ -158,6 +158,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			showApiMsgs(t('leastFieldError'), 'error');
 			setIsDataSaving(false);
 		} else {
+			process.env.REACT_APP_ENV === "trial" && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
 			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
 				handleAPImessages(submitCheckIn.data.messageList, 'success');

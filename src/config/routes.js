@@ -46,13 +46,13 @@ import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
 import { InternalServerError } from '../components/InternalServerError';
 import { toLower } from 'lodash';
-import { getParameterByName } from './utils';
+import { getParameterByName, GAevent, GApageView } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
 import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
-import { GApageView } from './utils';
+// import { GApageView } from './utils';
 import Footer from '../containers/Footer';
 
 export default function AppRoutes(props) {
@@ -73,11 +73,21 @@ export default function AppRoutes(props) {
 		if (type === 'admin') {
 			setLocalStorageItem('LoginAs', 'admin');
 			setLoginAs('admin');
+			if (url === ALIGNMENTMAPS) {
+				process.env.REACT_APP_ENV === "trial" && GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
+			} else if (url === REPORTS) {
+				process.env.REACT_APP_ENV === "trial" && GAevent('Reports', 'Clicked Reports Section', 'Reports');
+			}
 			history.push(url);
 			store.dispatch(updateRoute(url));
 		} else if (type === 'user') {
 			setLocalStorageItem('LoginAs', 'user');
 			setLoginAs('user');
+			if (url === ALIGNMENTMAPS) {
+				process.env.REACT_APP_ENV === "trial" && GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
+			} else if (url === REPORTS) {
+				process.env.REACT_APP_ENV === "trial" && GAevent('Reports', 'Clicked Reports Section', 'Reports');
+			}
 			store.dispatch(updateRoute(url));
 			history.push(url);
 		}

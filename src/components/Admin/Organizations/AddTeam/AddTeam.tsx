@@ -10,7 +10,7 @@ import { Enums } from '../../../../config/enums';
 import ImageEditor from '../ImageEditor';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import AvatarEditor from 'react-avatar-editor';
-import { createUUID } from '../../../../config/utils';
+import { createUUID, GAevent } from '../../../../config/utils';
 
 export const AddTeam: React.FC<any> = (props) => {
 	const {
@@ -319,6 +319,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
+			process.env.REACT_APP_ENV === "trial" && GAevent('AddTeam', 'Clicked Add Team', 'Add Team');
 			createTeam(event);
 		} else if (type === 'cancel' || type === 'close') {
 			if (formEdited) {
