@@ -1192,7 +1192,7 @@ export const OkrListing: React.FC<any> = (props) => {
 													onClick={(e) => {
 														showAddGoalForm(true);
 														setShowProgressCard(true);
-														scrollTo(e);
+														scrollToTop(e);
 													}}
 												>
 													<Box className='card-left'>
@@ -1970,7 +1970,17 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleBackBtn = () => {
 		props.updateCurrentCycleId(props.cycleIdDetails);
 	};
-
+	const scrollToTop = (e: any) => {
+		if (props.isFutureCycle === true) {
+			setTimeout(function () {
+				window.scroll({ top: 90, left: 0, behavior: 'smooth' });
+			}, 500);
+		} else {
+			setTimeout(function () {
+				window.scroll({ top: 280, left: 0, behavior: 'smooth' });
+			}, 500);
+		}
+	};
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
