@@ -262,7 +262,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	}, [objectiveDetail]);
 
 	return (
-		<Collapse in={showAddGoal}>
+		<Collapse in={showAddGoal} className='create-okr-card-wrap'>
 			<Box className='create-okr-card' id='create-okr-card'>
 				{/* <OKRButton
 					className='cancel-btn'

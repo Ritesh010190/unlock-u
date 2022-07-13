@@ -390,21 +390,17 @@
 }
 @-webkit-keyframes rotation {
 	0% {
-		opacity: 0;
-		@include transform(translateY(-100px));
+		transform: rotateZ(0deg);
 	}
 	100% {
-		opacity: 1;
-		@include transform(translateY(0));
+		transform: rotateZ(360deg);
 	}
 }
 @-moz-keyframes rotation {
 	0% {
-		opacity: 0;
-		@include transform(translateY(-100px));
+		transform: rotateZ(0deg);
 	}
 	100% {
-		opacity: 1;
-		@include transform(translateY(0));
+		transform: rotateZ(360deg);
 	}
 }

@@ -72,7 +72,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 
 				<Tab disabled={okrType === 1} icon={<TeamIcon />} value={1} label={t('TeamOkrsLabel')} {...a11yProps(1)} />
 
-				{userDetail.directReports && !props.isFutureCycle && (
+				{userDetail.directReports && (
 					<Tab
 						disabled={okrType === 1}
 						icon={<DirectReportsIcon />}

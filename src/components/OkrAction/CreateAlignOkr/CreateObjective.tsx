@@ -17,6 +17,7 @@ import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { CommonMessages } from '../../Common/CommonMessages';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getKeyDetailObject, getGoalDetailObject } from '../../Common/OkrUtil';
+import { Box } from '@material-ui/core';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -968,7 +969,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	/** render component elements */
 	return (
-		<Fragment>
+		<Box className='pad-container'>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
 			<CreateObjectiveDetail
 				t={t}
@@ -1065,6 +1066,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 					modalOpen={modalProps.open}
 				/>
 			)}
-		</Fragment>
+		</Box>
 	);
 };

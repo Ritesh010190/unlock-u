@@ -37,14 +37,18 @@
 //pages
 @import './pages/onboarding/onboarding.scss';
 @import './pages/admin/noSearchRecord.scss';
+@import './pages/people/people.scss';
 
 //other
 @import './globalComponents.scss';
 
 .wrapper-container {
-	padding: 0 3% 3em;
+	padding: 0 0 3em;
 }
-
+.pad-container {
+	padding-left: 3% !important;
+	padding-right: 3% !important;
+}
 body {
 	.MuiChip-label {
 		font-weight: $font-weight-bold;
@@ -97,11 +101,14 @@ body {
 .main-wrapper {
 	max-width: 100%;
 	min-height: calc(100vh + 3em);
-	padding: $header-height 0 3em;
+	padding: 1.5em 0 3em;
 	position: relative;
 	z-index: 1;
 }
-
+.page-container {
+	padding-top: 1.5em;
+	position: relative;
+}
 .top-heading-area {
 	padding-bottom: 1.5em;
 }
