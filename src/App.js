@@ -21,7 +21,7 @@ process.env.REACT_APP_ENV === "trial" && GAinitialize(process.env.REACT_APP_GOOG
 const App = (props) => {
 	useEffect(() => {
 		process.env.REACT_APP_ENV === "trial" && GApageView(window.location.pathname + window.location.search);
-		//console.log = console.warn = console.error = () => {};
+		//console.log = console.warn = console.error = () => {}; 
 	}, []);
 	const theme = createTheme({
 		typography: {
