@@ -69,7 +69,7 @@ export default function DownloadReports(props) {
 				<></>
 			) : (
 				<Fragment>
-					<MenuItem className='reports-download'>
+					<MenuItem className='reports-download' onClick={statusReport}>
 						<DownloadIcon />
 						{statusLoader && (
 							<Box className='spinner'>
@@ -78,9 +78,7 @@ export default function DownloadReports(props) {
 								<Box className='bounce3'></Box>
 							</Box>
 						)}
-						<Typography onClick={statusReport} variant='button'>
-							Status Report
-						</Typography>
+						<Typography variant='button'>Status Report</Typography>
 						<CSVLink
 							data={statusReportData}
 							headers={[
@@ -97,7 +95,7 @@ export default function DownloadReports(props) {
 						/>
 					</MenuItem>
 
-					<MenuItem className='reports-download'>
+					<MenuItem className='reports-download' onClick={quarterReport}>
 						<DownloadIcon />
 						{quarterLoader && (
 							<Box className='spinner'>
@@ -106,9 +104,7 @@ export default function DownloadReports(props) {
 								<Box className='bounce3'></Box>
 							</Box>
 						)}
-						<Typography onClick={quarterReport} variant='button'>
-							Quarter Report
-						</Typography>
+						<Typography variant='button'>Quarter Report</Typography>
 						<CSVLink
 							data={quarterReportData}
 							headers={[
@@ -133,7 +129,7 @@ export default function DownloadReports(props) {
 						/>
 					</MenuItem>
 
-					<MenuItem className='reports-download'>
+					<MenuItem className='reports-download' onClick={progressReport}>
 						<DownloadIcon />
 						{progressLoader && (
 							<Box className='spinner'>
@@ -142,9 +138,7 @@ export default function DownloadReports(props) {
 								<Box className='bounce3'></Box>
 							</Box>
 						)}
-						<Typography onClick={progressReport} variant='button'>
-							Progress Report
-						</Typography>
+						<Typography variant='button'>Progress Report</Typography>
 						<CSVLink
 							data={progressReportData}
 							headers={[
