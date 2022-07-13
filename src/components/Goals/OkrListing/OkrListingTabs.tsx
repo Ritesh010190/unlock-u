@@ -5,6 +5,7 @@ import { ObjectiveIcon, TeamIcon, DirectReportsIcon, CheckInsIcon, ArchiveIcon }
 import { CheckinInfoIcon, InfoIcon, OrgChartIcon } from '../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
+import { Enums } from '../../../config/enums';
 
 export const OkrTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -59,7 +60,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					label={
 						<>
 							{showArchiveList ? t('archive') : t('myOkrsLabel')}
-							{props.isFutureCycle !== true && (
+							{props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && (
 								<span className='arrowIcon' onClick={handleClick} id='my-okr-dropdown-icon'>
 									<BottomArrowIcon />
 								</span>
