@@ -957,7 +957,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				const { dateDetails } = modalProps.data;
 				if (dateDetails) {
 					updateStartDate(dateDetails?.startDate.date || modalProps.data.date);
-					updateDueDate(dateDetails?.endDate.date || modalProps.data.date);
+					updateDueDate(
+						dateDetails?.endDate.date || modalProps.data.date,
+						dateDetails?.startDate.date || modalProps.data.date
+					);
 					dateDetails?.range && setSelectedDateRange(dateDetails?.range);
 					updateDueDays(dateDetails?.startDate?.date, dateDetails?.endDate?.date, selectionType);
 				}
@@ -1243,7 +1246,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	) => {
 		if (isCycleChanged) {
 			updateGoalStartDate(start, false);
-			updateGoalDueDate(end, false);
+			updateGoalDueDate(end, false, start);
 			range && setSelectedDateRange(range);
 			updateDueDays(start, end, selectionType);
 			updateGoalDateRangeCycleChangeUpdate(selectedQuarterData);
@@ -1283,7 +1286,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					goalDetail.actionType === 'editGoal' &&
 					shouldDateChangePopup(goalsAttribute, end)
 				) {
-					//updateGoalDueDate(date, true);
+					//updateGoalDueDate(date, true, start);
 					setModalProps({
 						open: true,
 						type: 'updateDateForKR',
@@ -1304,7 +1307,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					});
 				} else {
 					updateGoalStartDate(start, false);
-					updateGoalDueDate(end, false);
+					updateGoalDueDate(end, false, start);
 					range && setSelectedDateRange(range);
 					updateDueDays(start, end, selectionType);
 				}
