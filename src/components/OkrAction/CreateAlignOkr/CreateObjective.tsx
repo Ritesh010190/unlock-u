@@ -180,6 +180,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 					? formatDate(date)
 					: formatDate(date),
 				startDate: startDate,
+				objectiveCycleId: cycle?.organisationCycleId ? cycle.organisationCycleId : objectiveDetail.objectiveCycleId,
+				year: cycle?.year,
+				symbol: cycle?.symbol,
 				cycleDetailData: cycle,
 			};
 		});

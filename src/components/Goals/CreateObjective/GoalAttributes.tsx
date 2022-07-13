@@ -81,14 +81,14 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			} else if (goalAttributeModalProps.type === '1') {
 				updateStartDate(goalAttributeModalProps.date);
 			} else if (goalAttributeModalProps.type === '2') {
-				updateDueDate(goalAttributeModalProps.date);
+				updateDueDate(goalAttributeModalProps.date, '');
 			}
 		}
 		if (goalAttributeModalProps.type !== 'owner' || type !== 1) {
 			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
 		}
 	};
-	const updateGoalDueDate = (date: any, type: Boolean) => {
+	const updateGoalDueDate = (date: any, type: Boolean, start: any) => {
 		if (type) {
 			const { okr } = goalDetail;
 			const updatedData = okr.myGoalsDetails.find((item: any) => {
@@ -133,39 +133,66 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					date,
 				});
 			} else {
-				updateDueDate(date);
+				updateDueDate(date, start);
 			}
 		} else {
-			updateDueDate(date);
+			updateDueDate(date, start);
 			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
 		}
 	};
 	const updateGoalDateRangeCycleChangeUpdate = (cycleDetailData: any) => {
 		setIsSaveDisabled(false);
 		setGaolAttrDateError({});
+		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
+			return {
+				...item,
+				isTyped: false,
+				startDate: formatDate(cycleDetailData?.startDate),
+				dueDate: formatDate(cycleDetailData?.endDate),
+			};
+		});
+
 		setGoalsAttribute({
 			...goalsAttribute,
+			myGoalsDetails: [...updatedData],
+			isTyped: true,
 			cycleDetailData: cycleDetailData,
 			startDate: cycleDetailData?.startDate,
+			objectiveCycleId: cycleDetailData?.organisationCycleId
+				? cycleDetailData.organisationCycleId
+				: objectiveDetail.objectiveCycleId,
+			year: cycleDetailData?.year,
+			symbol: cycleDetailData?.symbol,
 			endDate: cycleDetailData?.endDate,
 		});
-		// updateDateRangeCycleChangeUpdate(cycleDetailData);
 	};
-	const updateDueDate = (date: any) => {
+	const updateDueDate = (date: any, start: any) => {
 		setIsSaveDisabled(false);
 		setGaolAttrDateError({});
 
 		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
+			const datesDifferenceInDaysStart = moment(new Date(item.startDate || new Date())).isBefore(
+				new Date(formatDate(start) || new Date()),
+				'days'
+			);
 			const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
 				new Date(formatDate(date) || new Date()),
 				'days'
 			);
 			return {
 				...item,
+				isTyped: false,
+				startDate: datesDifferenceInDaysStart ? formatDate(start) : item.startDate,
 				dueDate: datesDifferenceInDays ? formatDate(date) : item.dueDate,
 			};
 		});
-		setGoalsAttribute({ ...goalsAttribute, endDate: formatDate(date), myGoalsDetails: [...updatedData] });
+		setGoalsAttribute({
+			...goalsAttribute,
+			startDate: formatDate(date),
+			endDate: formatDate(date),
+			isTyped: true,
+			myGoalsDetails: [...updatedData],
+		});
 	};
 	const updateGoalStartDate = (date: any, type: Boolean) => {
 		if (type) {
