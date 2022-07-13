@@ -49,6 +49,12 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		}
 	}, [linkObjectiveOpen]);
 
+	useEffect(() => {
+		linkSelected({ objectiveId: 0 });
+		setfilteredList([]);
+		clearSearch();
+	}, [props.selectedCycleDetails]);
+
 	const handleClose = (event: any) => {
 		setLinkObjectiveOpen(false);
 		if (initial.selected === null && searchValue !== '') {
@@ -83,7 +89,10 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		let apiRes;
 		if (userData) {
 			apiRes = await props.getLinkObjectiveData(
-				'?searchEmployeeId=' + userData.employeeId + '&searchEmployeeCycleId=' + cycleId
+				'?searchEmployeeId=' +
+					userData.employeeId +
+					'&searchEmployeeCycleId=' +
+					props?.selectedCycleDetails?.organisationCycleId
 			);
 		} else {
 			apiRes = await props.getLinkObjectiveData('');

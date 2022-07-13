@@ -847,7 +847,9 @@ export const Goals: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{(Boolean(currentUser) || props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID) && (
+			{(Boolean(currentUser) ||
+				(props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID &&
+					props.userSelectedCycle?.organisationCycleId !== parseInt(cycleId))) && (
 				<Dialog
 					className='search-dialog'
 					open={openDialog}
