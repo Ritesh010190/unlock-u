@@ -626,6 +626,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					</Box>
 					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 						<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
+						{console.log(props.userSelectedCycle)}
 						<ReactDateRangePicker
 							type={'AddContributor'}
 							currentCycleEndDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
@@ -652,7 +653,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								dateChangeHandler(range, start, end, selectionType);
 							}}
 							bottomChildComponent={
-								props.userSelectedCycle.organisationCycleId === Enums.FUTURE_CYCLE_ID ? (
+								props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 									<>{`${dueDaysDiff} days term`}</>
 								) : (
 									<>{`Due in ${dueDaysDiff} days`}</>
@@ -673,7 +674,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								{`${t('cycle')} ${props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
 									}`}
 							</Typography>
-							<Typography variant='body2'>{props.userSelectedCycle.organisationCycleId === Enums.FUTURE_CYCLE_ID ? (
+							<Typography variant='body2'>{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 									<>{`${dueDaysDiff} days term`}</>
 								) : (
 									<>{`Due in ${dueDaysDiff} days`}</>
