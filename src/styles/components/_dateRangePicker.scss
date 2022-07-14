@@ -94,9 +94,15 @@
         }
     }
     .calender-footer-bar{
+        @include flex;
+        @include align-items(center);
+        @include justify-content(space-between);
         padding:  0.75em 1.25em;
         .MuiTypography-body1{
             font-size: $font-size-h5;
+           &.selection-mssg{
+                color: $color-text-info;
+            }
         }
     }
 }
