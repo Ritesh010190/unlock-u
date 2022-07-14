@@ -1357,11 +1357,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												<Box className='calender-date'>
 													<Box className='timeline-field'>
 														<Box className='calendar-btn'>
-															<OKRButton text={getMonthDate(okr.dueDate)} icon={<CalendarIcon />} />
+															<OKRButton
+																text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
+																icon={<CalendarIcon />}
+															/>
 														</Box>
 														<Typography variant='h6'>
-															{parseInt(selectedCycleDetails?.organisationCycleId) >
-															parseInt(isCurrentCycle?.organisationCycleId) ? (
+															{selectedCycleDetails?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 																<>{`${dueDaysDiff} days term`}</>
 															) : (
 																<>{`Due in ${dueDaysDiff} days`}</>
