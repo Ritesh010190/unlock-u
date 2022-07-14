@@ -1292,6 +1292,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													parseInt(selectedCycleDetails?.organisationCycleId) >
 													parseInt(isCurrentCycle?.organisationCycleId) ? (
 														<>{`${dueDaysDiff} days term`}</>
+													) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
+														<>{`${dueDaysDiff} days term`}</>
 													) : (
 														<>{`Due in ${dueDaysDiff} days`}</>
 													)
@@ -1907,6 +1909,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							setNewKeyList={setNewKeyList}
 							currentCycleEndDate={currentCycleEndDate}
 							allCycleDetails={allCycleDetails}
+							isCurrectCycle={isCurrectCycle}
+							selectedCycleDetails={selectedCycleDetails}
 						/>
 
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
