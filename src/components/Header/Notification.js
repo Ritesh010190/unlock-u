@@ -84,8 +84,6 @@ export default function Notification(props) {
 	const [cycleYear, setCycleYear] = useState(null);
 	const [quarterSymbol, setQuarterSymbol] = useState(null);
 
-	console.log(props.teamCycleData);
-
 	/** call fetch notification at initial loading */
 	useEffect(() => {
 		const data = `EmployeeId=${userDetail.employeeId}`;

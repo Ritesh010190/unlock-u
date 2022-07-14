@@ -941,7 +941,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	useEffect(() => {
 		getCurrentCycle();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-		console.log(selectedCycleDetails);
 	}, [allCycleDetails, okr]);
 
 	useEffect(() => {
@@ -1215,7 +1214,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col3'>
 								<Box className='set-timeline-area'>
-									{console.log(selectedCycleDetails)}
 									<Box className='calender-date' id={`cal-date-${okr.goalObjectiveId}`} onClick={handleUserClickOnCard}>
 										{checkIfOkrList() &&
 										findKrStatusPending(okr) &&
