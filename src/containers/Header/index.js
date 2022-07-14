@@ -134,7 +134,7 @@ const mapStateToProps = (state) => {
 		currentCycleId: state.commonReducer.currentCycleId,
 		cycleIdDetails: state.commonReducer.cycleIdDetails,
 		userSelectedCycle: state.commonReducer.userSelectedCycle,
-		teamCycleDetails1: state.commonReducer.teamCycleDetails,
+		teamCycleData: state.commonReducer.teamCycleDetails,
 	};
 };
 

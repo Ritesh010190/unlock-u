@@ -945,7 +945,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	useEffect(() => {
 		getCurrentCycle();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [allCycleDetails]);
+		console.log(selectedCycleDetails);
+	}, [allCycleDetails, okr]);
 
 	const getCurrentCycle = () => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
@@ -1213,6 +1214,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col3'>
 								<Box className='set-timeline-area'>
+									{console.log(selectedCycleDetails)}
 									<Box className='calender-date' id={`cal-date-${okr.goalObjectiveId}`} onClick={handleUserClickOnCard}>
 										{checkIfOkrList() &&
 										findKrStatusPending(okr) &&
@@ -1227,7 +1229,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												startDateValue={okr?.startDate}
 												endDateValue={okr?.dueDate}
 												minimumDate={
-													selectedCycleDetails?.organisationCycleId !== cycleId
+													selectedCycleDetails?.cycleStatus === Enums.FUTURE_CYCLE_ID
 														? selectedCycleDetails?.startDate
 														: getMinDate(
 																okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
@@ -1238,7 +1240,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														: new Date()
 												}
 												maximumDate={
-													selectedCycleDetails?.organisationCycleId !== cycleId
+													selectedCycleDetails?.cycleStatus === Enums.FUTURE_CYCLE_ID
 														? selectedCycleDetails?.endDate
 														: okr?.importedId > 0 && okr.parentDueDate
 														? okr.parentDueDate
@@ -1288,8 +1290,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													}
 												}}
 												bottomChildComponent={
-													parseInt(selectedCycleDetails?.organisationCycleId) >
-													parseInt(isCurrentCycle?.organisationCycleId) ? (
+													props.userSelectedCycle.organisationCycleId === Enums.FUTURE_CYCLE_ID ? (
 														<>{`${dueDaysDiff} days term`}</>
 													) : (
 														<>{`Due in ${dueDaysDiff} days`}</>
