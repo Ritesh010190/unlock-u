@@ -80,7 +80,7 @@ export default function AppRoutes(props) {
 		}
 	};
 
-	const setRedirectDetails = (url, empId) => {
+	const setRedirectDetails = (url, empId, cycleId) => {
 		removeLocalStorageItem('currentUser');
 		//==== if user is accessing page
 		//==== user is not autorized then
@@ -109,6 +109,7 @@ export default function AppRoutes(props) {
 							objectiveId: id,
 							goalType: notificationsBy,
 							employeeId: employeeId,
+							cycleId: cycleId,
 						})
 					);
 				}
@@ -269,7 +270,7 @@ export default function AppRoutes(props) {
 				userDetail.loggedInAs === 'Admin'
 			) {
 				//=== in case of admin redirection to organization
-				setRedirectDetails(redirectUrl, empId);
+				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else if (
 				// if user already logged in
 				Boolean(redirectUrl) &&
@@ -303,9 +304,9 @@ export default function AppRoutes(props) {
 					store.dispatch(changeCycleId(cycleObj));
 					//setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				}
-				setRedirectDetails(redirectUrl, empId);
+				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
-				setRedirectDetails(redirectUrl, empId);
+				setRedirectDetails(redirectUrl, empId, cycleId);
 				if (Boolean(cycleId) && Boolean(year)) {
 					//setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				}

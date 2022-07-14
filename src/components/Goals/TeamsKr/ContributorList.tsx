@@ -591,6 +591,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																					data={selectedUser}
 																					selectedCycleDetails={props.userSelectedCycle}
 																					okrDueDate={props.okr?.dueDate}
+																					durationCycleDetail={props.durationCycleDetail}
 																					valueChanged={valueChanged}
 																				/>
 																			</Box>
@@ -759,7 +760,7 @@ export const DueDateInput = (props: any) => {
 			durationCycleDetail={props.durationCycleDetail}
 			startDateValue={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
 			endDateValue={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
-			minimumDate={new Date().setDate(new Date().getDate() + 1)}
+			minimumDate={new Date(props.data['startDate'] || new Date())}
 			maximumDate={new Date(props.data['okrDueDate'] || props.data['dueDate'] || new Date())}
 			isDateRangeTextFieldVisible={false}
 			handleDateSelection={(range: any, start: any, end: any, selectionType: String, isCycleChanged: Boolean) => {
@@ -768,12 +769,12 @@ export const DueDateInput = (props: any) => {
 			}}
 			isOnlyDueDateVisible={true}
 			allCycleDetails={[]}
-			isCurrentCycle={props.userSelectedCycle?.organisationCycleId}
+			isCurrentCycle={props.selectedCycleDetails?.organisationCycleId}
 			isCycleVisible={false}
 			isEndOfMonthVisible={false}
 			numberOfCalendars={Enums.ONE}
 			selectionType={'single'}
-			//selectedDateRange={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
+			//selectedDateRange={props.data['dueDate'] ?  moment(new Date(props.data['dueDate'])) : endDate ?  moment(new Date(endDate)) : ''}
 			selectedDateRange={selectedDateRange}
 			setSelectedDateRange={setSelectedDateRange}
 		/>

@@ -58,6 +58,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		editModee,
 		setEditModee,
 		updateGoalDateRangeCycleChangeUpdate,
+		currentCycleId,
 	} = props;
 
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
@@ -619,17 +620,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	useEffect(() => {
 		objectiveDetail.objectiveName && objectiveDetail.isCoach
 			? setGoalsAttribute({
-					...goalsAttribute,
-					isPrivate: objectiveDetail.isPrivate,
-					objectiveName: objectiveDetail.objectiveName,
-					isCoach: objectiveDetail.isCoach,
-			  })
+				...goalsAttribute,
+				isPrivate: objectiveDetail.isPrivate,
+				objectiveName: objectiveDetail.objectiveName,
+				isCoach: objectiveDetail.isCoach,
+			})
 			: objectiveDetail.objectiveName &&
-			  setGoalsAttribute({
-					...goalsAttribute,
-					isPrivate: objectiveDetail.isPrivate,
-					objectiveName: objectiveDetail.objectiveName,
-			  });
+			setGoalsAttribute({
+				...goalsAttribute,
+				isPrivate: objectiveDetail.isPrivate,
+				objectiveName: objectiveDetail.objectiveName,
+			});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail]);
 
@@ -990,11 +991,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (goalsAttribute.goalObjectiveId) {
 				const apiRes = await props.resetObjective(
 					'employeeId=' +
-						goalsAttribute.employeeId +
-						'&goalObjectiveId=' +
-						goalsAttribute.goalObjectiveId +
-						'&goalType=' +
-						modalProps.data.goalTypeId
+					goalsAttribute.employeeId +
+					'&goalObjectiveId=' +
+					goalsAttribute.goalObjectiveId +
+					'&goalType=' +
+					modalProps.data.goalTypeId
 				);
 			}
 			assignmentSetter(modalProps.data, modalProps.callReset);
@@ -1002,11 +1003,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (goalsAttribute.goalObjectiveId) {
 				const apiRes = await props.resetObjective(
 					'employeeId=' +
-						goalsAttribute.employeeId +
-						'&goalObjectiveId=' +
-						goalsAttribute.goalObjectiveId +
-						'&goalType=' +
-						goalsAttribute.goalTypeId
+					goalsAttribute.employeeId +
+					'&goalObjectiveId=' +
+					goalsAttribute.goalObjectiveId +
+					'&goalType=' +
+					goalsAttribute.goalTypeId
 				);
 			}
 			if (modalProps.callReset === true) {
@@ -1017,10 +1018,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (goalsAttribute.goalObjectiveId) {
 				const apiRes = await props.resetObjective(
 					'employeeId=' +
-						goalsAttribute.employeeId +
-						'&goalObjectiveId=' +
-						goalsAttribute.goalObjectiveId +
-						'&goalType=1'
+					goalsAttribute.employeeId +
+					'&goalObjectiveId=' +
+					goalsAttribute.goalObjectiveId +
+					'&goalType=1'
 				);
 			}
 			setUpdateModalProps(false);
@@ -1051,11 +1052,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				if (goalsAttribute.goalObjectiveId) {
 					const apiRes = await props.resetObjective(
 						'employeeId=' +
-							goalsAttribute.employeeId +
-							'&goalObjectiveId=' +
-							goalsAttribute.goalObjectiveId +
-							'&goalType=' +
-							2
+						goalsAttribute.employeeId +
+						'&goalObjectiveId=' +
+						goalsAttribute.goalObjectiveId +
+						'&goalType=' +
+						2
 					);
 				}
 				setCurrentGoalId(2);
@@ -1088,11 +1089,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				if (goalsAttribute.goalObjectiveId) {
 					const apiRes = await props.resetObjective(
 						'employeeId=' +
-							goalsAttribute.employeeId +
-							'&goalObjectiveId=' +
-							goalsAttribute.goalObjectiveId +
-							'&goalType=' +
-							1
+						goalsAttribute.employeeId +
+						'&goalObjectiveId=' +
+						goalsAttribute.goalObjectiveId +
+						'&goalType=' +
+						1
 					);
 				}
 				await setGoalsAttribute({
@@ -1391,11 +1392,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							<Box className='drawer-input-field'>
 								{/* Creation flow and if its user okr */}
 								{(loggedInUserDetail.isTeamLeader || isCoachAccess) &&
-								(isNewOkr ||
-									goalsAttribute.goalStatusId === 1 ||
-									goalsAttribute.owner === loggedInUserDetail.employeeId ||
-									goalsAttribute.isCoach) &&
-								(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO) ? (
+									(isNewOkr ||
+										goalsAttribute.goalStatusId === 1 ||
+										goalsAttribute.owner === loggedInUserDetail.employeeId ||
+										goalsAttribute.isCoach) &&
+									(!goalsAttribute.importedId || goalsAttribute.importedId === Enums.ZERO) ? (
 									<Box>
 										{
 											/*!objectiveDetail.isPrivate && (*/
@@ -1414,9 +1415,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															>
 																{goalTypes.map((item: any) => (
 																	<OKRButton
-																		className={`teams-btn assign-${item?.name?.toLowerCase()} ${
-																			item.goalTypeId === currentGoalId ? 'active' : ''
-																		}`}
+																		className={`teams-btn assign-${item?.name?.toLowerCase()} ${item.goalTypeId === currentGoalId ? 'active' : ''
+																			}`}
 																		handleClick={(event: any) => {
 																			onHandleAssignmentTypeClick(event, item);
 																		}}
@@ -1433,10 +1433,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																		disabled={
 																			!goalsAttribute.isCoachCreated
 																				? !(
-																						!goalsAttribute?.goalObjectiveId ||
-																						(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
-																							!goalsAttribute.importedId)
-																				  )
+																					!goalsAttribute?.goalObjectiveId ||
+																					(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
+																						!goalsAttribute.importedId)
+																				)
 																				: item.goalTypeId !== Enums.ONE
 																		}
 																		tooltipClassName='tooltip-layout4'
@@ -1491,9 +1491,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 																>
 																	{goalTypes.map((item: any) => (
 																		<OKRButton
-																			className={`teams-btn assign-${item?.name?.toLowerCase()} ${
-																				item.goalTypeId === currentGoalId ? 'active' : ''
-																			}`}
+																			className={`teams-btn assign-${item?.name?.toLowerCase()} ${item.goalTypeId === currentGoalId ? 'active' : ''
+																				}`}
 																			handleClick={(event: any) => {
 																				onHandleAssignmentTypeClick(event, item);
 																			}}
@@ -1529,7 +1528,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															<></>
 														)}
 														{goalsAttribute.goalTypeId === 1 &&
-														(selectedTeams === null || selectedTeams.length === 0) ? (
+															(selectedTeams === null || selectedTeams.length === 0) ? (
 															<span className='error-field'>
 																<ErrorIcon />
 																Please select a team
@@ -1590,9 +1589,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														<Box className='owner-details'>
 															<Fragment>
 																<Box
-																	className={`teams-listing ${
-																		goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
-																	}`}
+																	className={`teams-listing ${goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
+																		}`}
 																>
 																	<Box className='user-info'>
 																		<Box className='user-img'>
@@ -1859,8 +1857,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									parseInt(selectedCycleDetails?.organisationCycleId) >
 									parseInt(isCurrentCycle?.organisationCycleId) ? (
 										<>{`${dueDaysDiff} days term`}</>
+									) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
+										<>{`${dueDaysDiff} days term`}</>
 									) : (
-										<>{`Due in ${dueDaysDiff} days`}</>
+										<>{t('daysDueDiff', {
+											days: dueDaysDiff,
+										})}</>
 									)
 								}
 								allCycleDetails={allCycleDetails}
@@ -1881,14 +1883,18 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							/>
 							<Box className='cycle-and-remaining-days'>
 								<Typography variant='h6'>
-									{`${t('cycle')} ${
-										selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
-									}`}
+									{`${t('cycle')} ${selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
+										}`}
 								</Typography>
 								<Typography variant='body2'>
-									{parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId)
-										? `${dueDaysDiff} days term`
-										: `Due in ${dueDaysDiff} days`}
+									{parseInt(selectedCycleDetails?.organisationCycleId) >
+									parseInt(isCurrentCycle?.organisationCycleId) ? (
+										`${dueDaysDiff} days term`
+									) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
+										<>{`${dueDaysDiff} days term`}</>
+									) : (
+										`Due in ${dueDaysDiff} days`
+									)}
 								</Typography>
 							</Box>
 						</Box>
@@ -1916,7 +1922,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															{goalsAttribute.linkedObjective.dueCycle !== '' && (
 																<span
 																	className='objective-chip quarter-chip'
-																	// title={goalsAttribute.linkedObjective.dueCycle}
+																// title={goalsAttribute.linkedObjective.dueCycle}
 																>
 																	{' '}
 																	{goalsAttribute.linkedObjective.dueCycle}
@@ -1946,16 +1952,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															(goalDetail.actionType === 'editGoal' &&
 																(goalsAttribute.createdBy === loggedInUserDetail.employeeId ||
 																	goalsAttribute.owner === loggedInUserDetail.employeeId))) && (
-															<span
-																className='virtualdeleteicon'
-																id='virtual-delete-icon'
-																onClick={(e) => {
-																	linkSelected({ objectiveId: 0 });
-																}}
-															>
-																<VirtualDeleteIcon />
-															</span>
-														)}
+																<span
+																	className='virtualdeleteicon'
+																	id='virtual-delete-icon'
+																	onClick={(e) => {
+																		linkSelected({ objectiveId: 0 });
+																	}}
+																>
+																	<VirtualDeleteIcon />
+																</span>
+															)}
 													</Box>
 												</li>
 											</ul>
