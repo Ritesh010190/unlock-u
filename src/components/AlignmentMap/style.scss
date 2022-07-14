@@ -717,6 +717,15 @@
 		}
 		
 	}
+	.alignment-date-settings{
+		.calender-date{
+			button{
+				svg{
+					display: none;
+				}
+			}
+		}
+	}
 }
 .disable {
 	pointer-events: none;

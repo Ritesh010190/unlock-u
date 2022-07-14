@@ -285,7 +285,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 								setSelectedDateRange(range);
 								dateChangeHandler(range, start, end, selectionType);
 							}}
-							bottomChildComponent={props.userSelectedCycle.organisationCycleId === Enums.FUTURE_CYCLE_ID ? (
+							bottomChildComponent={props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 								<>{`${dueDaysDiff} days term`}</>
 							) : (
 								<>{`Due in ${dueDaysDiff} days`}</>
@@ -306,7 +306,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 									props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
 								}`}
 							</Typography>
-							<Typography variant='body2'>{props.userSelectedCycle.organisationCycleId === Enums.FUTURE_CYCLE_ID ? (
+							<Typography variant='body2'>{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 									<>{`${dueDaysDiff} days term`}</>
 								) : (
 									<>{`Due in ${dueDaysDiff} days`}</>

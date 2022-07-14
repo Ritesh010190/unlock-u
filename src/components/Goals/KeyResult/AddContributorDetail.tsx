@@ -652,7 +652,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								dateChangeHandler(range, start, end, selectionType);
 							}}
 							bottomChildComponent={
-								props.userSelectedCycle.organisationCycleId === Enums.FUTURE_CYCLE_ID ? (
+								props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 									<>{`${dueDaysDiff} days term`}</>
 								) : (
 									<>{`Due in ${dueDaysDiff} days`}</>
@@ -673,7 +673,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								{`${t('cycle')} ${props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
 									}`}
 							</Typography>
-							<Typography variant='body2'>{props.userSelectedCycle.organisationCycleId === Enums.FUTURE_CYCLE_ID ? (
+							<Typography variant='body2'>{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 									<>{`${dueDaysDiff} days term`}</>
 								) : (
 									<>{`Due in ${dueDaysDiff} days`}</>
