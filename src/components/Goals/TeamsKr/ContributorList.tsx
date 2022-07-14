@@ -746,35 +746,32 @@ export const TargetInputValue = (props: any) => {
 };
 
 export const DueDateInput = (props: any) => {
-	const [endDate, setEndDate] = useState('');
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
+	useEffect(() => {
+		props.data['okrDueDate'] && setSelectedDateRange(moment(new Date(props.data['okrDueDate'])));
+	}, [props]);
 	const valueChanged = (value: any, field: any, type: any) => {
-		setEndDate(getMonthDate(value));
 		props.valueChanged(field, type, value, props.data);
 	};
+
 	return (
 		<ReactDateRangePicker
 			type={'ContributorList'}
 			selectedCycleDetails={props.selectedCycleDetails}
-			currentCycleEndDate={new Date(props.data['dueDate'] || new Date())}
-			durationCycleDetail={props.durationCycleDetail}
-			startDateValue={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
-			endDateValue={props.data['dueDate'] ? props.data['dueDate'] : endDate ? endDate : ''}
-			minimumDate={new Date(props.data['startDate'] || new Date())}
-			maximumDate={new Date(props.data['okrDueDate'] || props.data['dueDate'] || new Date())}
-			isDateRangeTextFieldVisible={false}
+			startDateValue={props.data['dueDate'] || new Date()}
+			minimumDate={props.data['startDate'] || new Date()}
+			maximumDate={props['okrDueDate'] || props.data['dueDate'] || new Date()}
 			handleDateSelection={(range: any, start: any, end: any, selectionType: String, isCycleChanged: Boolean) => {
 				range && setSelectedDateRange(range);
 				valueChanged(new Date(formatDate(start)), 'dueDate', 'date');
 			}}
+			isDateRangeTextFieldVisible={false}
 			isOnlyDueDateVisible={true}
 			allCycleDetails={[]}
-			isCurrentCycle={props.selectedCycleDetails?.organisationCycleId}
 			isCycleVisible={false}
 			isEndOfMonthVisible={false}
 			numberOfCalendars={Enums.ONE}
 			selectionType={'single'}
-			//selectedDateRange={props.data['dueDate'] ?  moment(new Date(props.data['dueDate'])) : endDate ?  moment(new Date(endDate)) : ''}
 			selectedDateRange={selectedDateRange}
 			setSelectedDateRange={setSelectedDateRange}
 		/>
