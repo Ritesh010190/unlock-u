@@ -1,7 +1,7 @@
-import React, { Fragment, useState, useCallback, useEffect } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { Enums } from '../../../config/enums';
-import { Box, Chip, Collapse, List, ListItem, Typography, Tooltip } from '@material-ui/core';
+import { getDateRange } from '../../../config/utils';
 
 export const KrDateSelectorComponent: React.FC<any> = (props) => {
 	const {
@@ -19,6 +19,10 @@ export const KrDateSelectorComponent: React.FC<any> = (props) => {
 
 	const [selectedDateRangeKR, setSelectedDateRangeKr] = useState<any>();
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
+
+	useEffect(() => {
+		setSelectedDateRangeKr(getDateRange(kr?.startDate, kr.dueDate));
+	}, [kr]);
 
 	return (
 		<ReactDateRangePicker
@@ -39,9 +43,10 @@ export const KrDateSelectorComponent: React.FC<any> = (props) => {
 							type: 'updateDateForKR',
 							message: t('updateKRAttribute'),
 							module: 'user',
-							data: { date: end, okr: kr, startDate: start },
+							data: { date: end, okr: kr, startDate: start, dateRange: range },
 						});
 					} else {
+						// setSelectedDateRangeKr(range);
 						updateDashboardDueDate(end, kr, 2, start);
 					}
 				}
