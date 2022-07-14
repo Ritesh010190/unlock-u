@@ -1353,7 +1353,23 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											// 	isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
 											// 	appDrawerInfo={props.appDrawerInfo}
 											// />
-											getMonthDate(okr.dueDate)
+											<Box className='set-timeline-area'>
+												<Box className='calender-date'>
+													<Box className='timeline-field'>
+														<Box className='calendar-btn'>
+															<OKRButton text={getMonthDate(okr.dueDate)} icon={<CalendarIcon />} />
+														</Box>
+														<Typography variant='h6'>
+															{parseInt(selectedCycleDetails?.organisationCycleId) >
+															parseInt(isCurrentCycle?.organisationCycleId) ? (
+																<>{`${dueDaysDiff} days term`}</>
+															) : (
+																<>{`Due in ${dueDaysDiff} days`}</>
+															)}
+														</Typography>
+													</Box>
+												</Box>
+											</Box>
 										)}
 									</Box>
 								</Box>
@@ -1816,7 +1832,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															// 	isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
 															// 	appDrawerInfo={props.appDrawerInfo}
 															// />
-															getMonthDate(kr.dueDate)
+															<Box className='set-timeline-area'>
+																<Box className='calender-date'>
+																	<Box className='timeline-field'>
+																		<Box className='calendar-btn'>
+																			<OKRButton text={getMonthDate(kr.dueDate)} icon={<CalendarIcon />} />
+																		</Box>
+																		<Typography variant='h6'>Due in 9 days</Typography>
+																	</Box>
+																</Box>
+															</Box>
 														)}
 													</Box>
 												</Box>
