@@ -132,7 +132,7 @@ export default function ReactDateRangePicker(props) {
 				? moment().range(new Date(startDateValue), new Date(endDateValue))
 				: moment(new Date(startDateValue))
 		);
-		!startDateValue && setTestHoverMessage('Please select start date');
+		!startDateValue && setTestHoverMessage('Please select a start date');
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -379,7 +379,7 @@ export default function ReactDateRangePicker(props) {
 							value={selectedDateRange}
 							onSelect={handleSelect}
 							onSelectStart={(range) => {
-								setTestHoverMessage('Please select end date');
+								setTestHoverMessage('Please select an end date');
 								return true;
 							}}
 						/>
