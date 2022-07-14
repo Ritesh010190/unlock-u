@@ -285,7 +285,11 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 								setSelectedDateRange(range);
 								dateChangeHandler(range, start, end, selectionType);
 							}}
-							bottomChildComponent={<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>}
+							bottomChildComponent={props.userSelectedCycle.organisationCycleId === Enums.FUTURE_CYCLE_ID ? (
+								<>{`${dueDaysDiff} days term`}</>
+							) : (
+								<>{`Due in ${dueDaysDiff} days`}</>
+							)}
 							allCycleDetails={[]}
 							dueDaysDiff={dueDaysDiff}
 							setDueDaysDiff={setDueDaysDiff}
@@ -302,7 +306,11 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 									props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
 								}`}
 							</Typography>
-							<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
+							<Typography variant='body2'>{props.userSelectedCycle.organisationCycleId === Enums.FUTURE_CYCLE_ID ? (
+									<>{`${dueDaysDiff} days term`}</>
+								) : (
+									<>{`Due in ${dueDaysDiff} days`}</>
+								)}</Typography>
 						</Box>
 					</Box>
 					<Box className='drawer-input-field kr-measure-unit'>
