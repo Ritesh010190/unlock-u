@@ -58,6 +58,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		editModee,
 		setEditModee,
 		updateGoalDateRangeCycleChangeUpdate,
+		currentCycleId,
 	} = props;
 
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
@@ -1859,6 +1860,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									parseInt(selectedCycleDetails?.organisationCycleId) >
 									parseInt(isCurrentCycle?.organisationCycleId) ? (
 										<>{`${dueDaysDiff} days term`}</>
+									) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
+										<>{`${dueDaysDiff} days term`}</>
 									) : (
 										<>{`Due in ${dueDaysDiff} days`}</>
 									)
@@ -1886,9 +1889,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									}`}
 								</Typography>
 								<Typography variant='body2'>
-									{parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId)
-										? `${dueDaysDiff} days term`
-										: `Due in ${dueDaysDiff} days`}
+									{parseInt(selectedCycleDetails?.organisationCycleId) >
+									parseInt(isCurrentCycle?.organisationCycleId) ? (
+										`${dueDaysDiff} days term`
+									) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
+										<>{`${dueDaysDiff} days term`}</>
+									) : (
+										`Due in ${dueDaysDiff} days`
+									)}
 								</Typography>
 							</Box>
 						</Box>

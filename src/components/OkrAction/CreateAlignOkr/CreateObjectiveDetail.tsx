@@ -48,6 +48,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		setFinalSubmitted,
 		editModee,
 		setEditModee,
+		currentCycleId,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
@@ -408,6 +409,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												bottomChildComponent={
 													parseInt(selectedCycleDetails?.organisationCycleId) >
 													parseInt(props.userSelectedCycle?.organisationCycleId) ? (
+														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
+													) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
 														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
 													) : (
 														<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days`}</>
