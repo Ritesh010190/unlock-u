@@ -752,7 +752,6 @@ export const DueDateInput = (props: any) => {
 		setEndDate(getMonthDate(value));
 		props.valueChanged(field, type, value, props.data);
 	};
-	console.log(props);
 	return (
 		<ReactDateRangePicker
 			type={'ContributorList'}
