@@ -20,7 +20,7 @@ import {
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { DeleteIcon, NotificationAlertIcon } from '../../config/svg/CommonSvg';
 import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
-import { getQuarterStartEnd, getTime, getUserName, getSelectedCycle } from '../../config/utils';
+import { getQuarterStartEnd, getSelectedCycle, getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
@@ -451,10 +451,10 @@ export default function Notification(props) {
 	const handleNotesDifferentCycle = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
 		if (itemArray && itemArray.length > 1) {
-			const type = itemArray[4] ? parseInt(itemArray[4]) : 0; 
+			const type = itemArray[4] ? parseInt(itemArray[4]) : 0;
 			let flag = false;
 			if (notification.url && notification.url.toLowerCase().includes('notes') && type > 0) {
-					flag = true;
+				flag = true;
 			} else {
 				flag = false;
 			}
@@ -469,7 +469,7 @@ export default function Notification(props) {
 			const type1 = itemArray[5] ? parseInt(itemArray[5]) : 0;
 			let flag = false;
 			if (notification.url && notification.url.toLowerCase().includes('conversations') && type1 > 0) {
-					flag = true;
+				flag = true;
 			} else {
 				flag = false;
 			}
@@ -478,12 +478,28 @@ export default function Notification(props) {
 		return false;
 	};
 
+	const redirectToSelectedCycle = (cycleId) => {
+		if (props.teamCycleData && props.teamCycleData.length) {
+			let cycleObj = getSelectedCycle(cycleId, props.teamCycleData);
+			if (cycleObj.quarter) {
+				props.updateCurrentCycleId(cycleObj.quarter);
+			}
+		} else if (getLocalStorageItem('cycleDetail')) {
+			const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
+			if (cycleDetails.cycleDetails.length) {
+				let cycleObj = getSelectedCycle(cycleId, cycleDetails.cycleDetails);
+				if (cycleObj.quarter) {
+					props.updateCurrentCycleId(cycleObj.quarter);
+				}
+			}
+		}
+	};
+
 	/** read single notification */
 	const readNotifications = async (e, item) => {
 		if (Boolean(e)) {
 			e.preventDefault();
 		}
-
 		try {
 			if (Boolean(item.id) && item.id) {
 				props.readSingleNotification(item.id).then((resp) => {
@@ -545,6 +561,7 @@ export default function Notification(props) {
 				const itemArray = item.url && item.url.split('/');
 				const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
 				const id = itemArray[2] ? parseInt(itemArray[2]) : 0;
+				const orgCycleId = itemArray[5] ? parseInt(itemArray[5]) : 0;
 				if (type && type === 3) {
 					removeLocalStorageItem('currentUser');
 					const employeeId = Boolean(itemArray[4]) ? parseInt(itemArray[4]) : 0;
@@ -554,7 +571,12 @@ export default function Notification(props) {
 						setLocalStorageItem('goalType', goalType);
 						setLocalStorageItem('highlightGoal', id);
 						handleNotificationClose();
-						history.push(HOME);
+						if (orgCycleId !== parseInt(currentCycleId)) {
+							redirectToSelectedCycle(orgCycleId);
+							// history.push(HOME);
+						} else {
+							history.push(HOME);
+						}
 					} else {
 						//if request one to one Done on self OKR
 						const data = `empId=${employeeId}`;
@@ -569,7 +591,12 @@ export default function Notification(props) {
 							setLocalStorageItem('highlightGoalKey', id);
 							handleNotificationClose();
 							props.resetOkr();
-							history.push(USER_VIEW);
+							if (orgCycleId !== parseInt(currentCycleId)) {
+								redirectToSelectedCycle(orgCycleId);
+								history.push(USER_VIEW);
+							} else {
+								history.push(USER_VIEW);
+							}
 						}
 					}
 				} else if (id && id !== 0 && type && type !== 0) {
@@ -743,7 +770,12 @@ export default function Notification(props) {
 					setLocalStorageItem('goalType', item.goalType);
 					setLocalStorageItem('highlightGoal', goalId);
 					removeLocalStorageItem('redirectUrl');
-					history.push(USER_VIEW);
+					if (parseInt(item.cycleId) !== parseInt(currentCycleId)) {
+						redirectToSelectedCycle(parseInt(item.cycleId));
+						history.push(USER_VIEW);
+					} else {
+						history.push(USER_VIEW);
+					}
 				}
 			}
 		} catch (err) { }
@@ -879,6 +911,7 @@ export default function Notification(props) {
 			const itemArray = notification.url && notification.url.split('/');
 			const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
 			const okrId = itemArray[3] ? parseInt(itemArray[3]) : 0;
+			const orgCycleId = 823;
 			if (krId > 0) {
 				removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
@@ -888,14 +921,19 @@ export default function Notification(props) {
 					})
 				);
 				handleNotificationClose();
-				history.push(HOME);
-				props.updateRoute(HOME);
+				if (orgCycleId !== parseInt(currentCycleId)) {
+					redirectToCycle(orgCycleId);
+					history.push(HOME);
+				} else {
+					history.push(HOME);
+					props.updateRoute(HOME);
+				}
 			}
 		} catch (error) {
 			console.error(error);
 		}
 	};
-	
+
 	return (
 		<Box className='notification-area' id='notification-area'>
 			<Tooltip title={t('notificationLabel')} arrow>
@@ -1184,7 +1222,7 @@ export default function Notification(props) {
 							) : (
 								<></>
 							)}
-							 {alertData && alertData.length > 0 ? (
+							{alertData && alertData.length > 0 ? (
 								alertData.map((item) => (
 									<ListItem
 										key={`alert${item.id}`}
@@ -1241,7 +1279,7 @@ export default function Notification(props) {
 						modalOpen={modalOpen}
 					/>
 				)}
-				
+
 				{modalOpen && notSameCycleId && (
 					<AlertDialog
 						message={t('notSameCycle', { notSameCycle: `${quarterSymbol}, ${cycleYear}` })}

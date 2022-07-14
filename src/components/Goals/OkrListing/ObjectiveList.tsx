@@ -941,7 +941,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	useEffect(() => {
 		getCurrentCycle();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [allCycleDetails]);
+	}, [allCycleDetails, okr]);
 
 	useEffect(() => {
 		updateDueDays(okr?.startDate, okr.dueDate, 'range');
@@ -1228,7 +1228,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												startDateValue={okr?.startDate}
 												endDateValue={okr?.dueDate}
 												minimumDate={
-													selectedCycleDetails?.organisationCycleId !== cycleId
+													selectedCycleDetails?.cycleStatus === Enums.FUTURE_CYCLE_ID
 														? selectedCycleDetails?.startDate
 														: getMinDate(
 																okr?.importedId > 0 && okr.parentStartDate ? okr.parentStartDate : okr?.startDate
@@ -1239,7 +1239,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														: new Date()
 												}
 												maximumDate={
-													selectedCycleDetails?.organisationCycleId !== cycleId
+													selectedCycleDetails?.cycleStatus === Enums.FUTURE_CYCLE_ID
 														? selectedCycleDetails?.endDate
 														: okr?.importedId > 0 && okr.parentDueDate
 														? okr.parentDueDate
@@ -1289,8 +1289,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													}
 												}}
 												bottomChildComponent={
-													parseInt(selectedCycleDetails?.organisationCycleId) >
-													parseInt(isCurrentCycle?.organisationCycleId) ? (
+													props.userSelectedCycle.organisationCycleId === Enums.FUTURE_CYCLE_ID ? (
 														<>{`${dueDaysDiff} days term`}</>
 													) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
 														<>{`${dueDaysDiff} days term`}</>
@@ -1354,7 +1353,25 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											// 	isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
 											// 	appDrawerInfo={props.appDrawerInfo}
 											// />
-											getMonthDate(okr.dueDate)
+											<Box className='set-timeline-area'>
+												<Box className='calender-date'>
+													<Box className='timeline-field'>
+														<Box className='calendar-btn'>
+															<OKRButton
+																text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
+																icon={<CalendarIcon />}
+															/>
+														</Box>
+														<Typography variant='h6'>
+															{selectedCycleDetails?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+																<>{`${dueDaysDiff} days term`}</>
+															) : (
+																<>{`Due in ${dueDaysDiff} days`}</>
+															)}
+														</Typography>
+													</Box>
+												</Box>
+											</Box>
 										)}
 									</Box>
 								</Box>
@@ -1817,7 +1834,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															// 	isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
 															// 	appDrawerInfo={props.appDrawerInfo}
 															// />
-															getMonthDate(kr.dueDate)
+															<Box className='set-timeline-area'>
+																<Box className='calender-date'>
+																	<Box className='timeline-field'>
+																		<Box className='calendar-btn'>
+																			<OKRButton text={getMonthDate(kr.dueDate)} icon={<CalendarIcon />} />
+																		</Box>
+																		<Typography variant='h6'>Due in 9 days</Typography>
+																	</Box>
+																</Box>
+															</Box>
 														)}
 													</Box>
 												</Box>
