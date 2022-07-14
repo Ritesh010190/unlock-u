@@ -651,7 +651,16 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								setSelectedDateRange(range);
 								dateChangeHandler(range, start, end, selectionType);
 							}}
-							bottomChildComponent={<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>}
+							bottomChildComponent={parseInt(props.userSelectedCycle?.organisationCycleId) >
+								parseInt(props.userSelectedCycle?.organisationCycleId) ? (
+								<>{t('termDueDiff', {
+									days: dueDaysDiff,
+								})}</>
+							) : (
+								<>{t('daysDueDiff', {
+									days: dueDaysDiff,
+								})}</>
+							)}
 							allCycleDetails={[]}
 							dueDaysDiff={dueDaysDiff}
 							setDueDaysDiff={setDueDaysDiff}

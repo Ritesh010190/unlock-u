@@ -854,7 +854,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setSelectedDateRange(range);
 										dateChangeHandler(range, start, end, selectionType);
 									}}
-									bottomChildComponent={<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>}
+									bottomChildComponent={parseInt(okrCycleDetail?.organisationCycleId) >
+										parseInt(okrCycleDetail?.organisationCycleId) ? (
+										<>{t('termDueDiff', {
+											days: dueDaysDiff,
+										})}</>
+									) : (
+										<>{t('daysDueDiff', {
+											days: dueDaysDiff,
+										})}</>
+									)}
 									allCycleDetails={cycleDetail}
 									dueDaysDiff={dueDaysDiff}
 									setDueDaysDiff={setDueDaysDiff}
