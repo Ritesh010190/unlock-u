@@ -362,8 +362,8 @@ export default function ReactDateRangePicker(props) {
 						<DateRangePicker
 							numberOfCalendars={numberOfCalendars}
 							selectionType={selectionType} // single or range
-							singleDateRange={selectionType === 'range' ? true : false}
-							initialFromValue={selectionType === 'range' ? true : false}
+							singleDateRange={selectionType === 'range' ? true : true}
+							initialFromValue={selectionType === 'range' ? true : true}
 							// initialDate={moment(new Date(selectedMinDate))}
 							minimumDate={moment(new Date(selectedMinDate))}
 							maximumDate={moment(new Date(selectedMaxDate))}
