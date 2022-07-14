@@ -196,6 +196,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			...goalsAttribute,
 			startDate: formatDate(start),
 			endDate: formatDate(date),
+			dueDate: formatDate(date),
 			isTyped: true,
 			myGoalsDetails: [...updatedData],
 		});
@@ -260,7 +261,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
 			return {
 				...item,
-				startDate: formatDate(date)
+				startDate: formatDate(date),
 			};
 		});
 		setGoalsAttribute({ ...goalsAttribute, startDate: formatDate(date), myGoalsDetails: [...updatedData] });

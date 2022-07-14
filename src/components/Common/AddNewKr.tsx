@@ -43,6 +43,9 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		setNewKeyList,
 		currentCycleEndDate,
 		allCycleDetails,
+		isCurrectCycle,
+		selectedCycleDetails,
+		currentCycleId,
 	} = props;
 
 	const [selectedDateRangeNewKR, setSelectedDateRangeNewKR] = useState<any>();
@@ -67,11 +70,9 @@ const AddNewKr: React.FC<any> = (props: any) => {
 	}, [newKeyList]);
 
 	const updateDueDays = (startDt: any, endDt: any) => {
-		// console.log(startDt, endDt);
 		const diffInDays = getDueDays(startDt, endDt);
 		return diffInDays;
 	};
-	// console.log('newKeyList ===> ', newKeyList, updatedNewKRList, okr);
 
 	return (
 		<>
@@ -210,9 +211,19 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																	}
 																	// dateChangeHandler(range, start, end, selectionType);
 																}}
-																bottomChildComponent={<>{`Due in ${item.dueDaysDiff} days`}</>}
+																bottomChildComponent={
+																	parseInt(selectedCycleDetails?.organisationCycleId) >
+																	parseInt(isCurrectCycle?.organisationCycleId) ? (
+																		<>{`${item.dueDaysDiff} days term`}</>
+																	) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
+																		<>{`${item.dueDaysDiff} days term`}</>
+																	) : (
+																		<>{`Due in ${item.dueDaysDiff} days`}</>
+																	)
+																}
+																// bottomChildComponent={<>{`Due in ${item.dueDaysDiff} days`}</>}
 																allCycleDetails={allCycleDetails}
-																isCurrentCycle={props.userSelectedCycle.organisationCycleId}
+																isCurrentCycle={props.userSelectedCycle}
 																isCycleVisible={false}
 																isCycleDisable={true}
 																isEndOfMonthVisible={false}

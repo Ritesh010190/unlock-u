@@ -597,8 +597,15 @@ export const CreateObjective: React.FC<any> = (props) => {
 								: objectiveDetail.linkedObjective,
 							isCoach: goalsAttribute.isCoach,
 							cycleDetailData: goalsAttribute?.cycleDetailData || objectiveDetail?.cycleDetailData,
-							year: goalsAttribute?.cycleDetailData?.year || objectiveDetail?.cycleDetailData?.year ||  goalsAttribute?.year || objectiveDetail?.year,
-							objectiveCycleId: goalsAttribute?.cycleDetailData?.organisationCycleId || objectiveDetail?.cycleDetailData?.organisationCycleId ||  props.userSelectedCycle?.organisationCycleId,
+							year:
+								goalsAttribute?.cycleDetailData?.year ||
+								objectiveDetail?.cycleDetailData?.year ||
+								goalsAttribute?.year ||
+								objectiveDetail?.year,
+							objectiveCycleId:
+								goalsAttribute?.cycleDetailData?.organisationCycleId ||
+								objectiveDetail?.cycleDetailData?.organisationCycleId ||
+								props.userSelectedCycle?.organisationCycleId,
 						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
