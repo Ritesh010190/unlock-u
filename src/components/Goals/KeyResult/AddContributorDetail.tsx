@@ -626,7 +626,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					</Box>
 					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 						<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
-						{console.log(props.userSelectedCycle)}
 						<ReactDateRangePicker
 							type={'AddContributor'}
 							currentCycleEndDate={new Date(keyAttribute?.dueDate || keyData?.dueDate || new Date())}
