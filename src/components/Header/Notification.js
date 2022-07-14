@@ -479,7 +479,7 @@ export default function Notification(props) {
 	};
 
 	const redirectToSelectedCycle = (cycleId) => {
-		if (props.teamCycleData && props.teamCycleData.length) {
+		if (props.teamCycleData && props.teamCycleData.length && props.updateCurrentCycleId) {
 			let cycleObj = getSelectedCycle(cycleId, props.teamCycleData);
 			if (cycleObj.quarter) {
 				props.updateCurrentCycleId(cycleObj.quarter);
@@ -911,7 +911,7 @@ export default function Notification(props) {
 			const itemArray = notification.url && notification.url.split('/');
 			const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
 			const okrId = itemArray[3] ? parseInt(itemArray[3]) : 0;
-			const orgCycleId = 823;
+			const orgCycleId = itemArray[5] ? parseInt(itemArray[5]) : 0;
 			if (krId > 0) {
 				removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
@@ -922,8 +922,17 @@ export default function Notification(props) {
 				);
 				handleNotificationClose();
 				if (orgCycleId !== parseInt(currentCycleId)) {
-					redirectToCycle(orgCycleId);
-					history.push(HOME);
+					redirectToSelectedCycle(orgCycleId);
+					setTimeout(() => {
+						history.push(HOME);
+						setLocalStorageItem(
+							'redirectUrlAccept',
+							JSON.stringify({
+								url: `krAssignmentOpenDrawer/${krId}/${okrId}/${status}`,
+							})
+						);
+						props.updateRoute(HOME);
+					}, 0);
 				} else {
 					history.push(HOME);
 					props.updateRoute(HOME);

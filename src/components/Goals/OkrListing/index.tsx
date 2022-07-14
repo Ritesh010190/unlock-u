@@ -1788,10 +1788,13 @@ export const OkrListing: React.FC<any> = (props) => {
 	);
 
 	const checkRedirectToUrl = async () => {
+		debugger;
 		let redirectUrl: any = getLocalStorageItem('redirectUrl');
-		if (Boolean(redirectUrl)) {
+		let redirectUrlForAccept: any = getLocalStorageItem('redirectUrlAccept');
+		if (Boolean(redirectUrl) || Boolean(redirectUrlForAccept)) {
 			removeLocalStorageItem('redirectUrl');
-			redirectUrl = JSON.parse(redirectUrl);
+			removeLocalStorageItem('redirectUrlForAccept');
+			redirectUrl = redirectUrl ? JSON.parse(redirectUrl) : JSON.parse(redirectUrlForAccept);
 			if (redirectUrl.url && redirectUrl.url.includes('krAssignmentOpenDrawer')) {
 				const itemArray = redirectUrl.url.split('/');
 				const krId = itemArray[1] ? parseInt(itemArray[1]) : 0;
