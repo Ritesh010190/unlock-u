@@ -925,10 +925,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
-	useEffect(() => {
-		updateDueDays(okr?.startDate, okr.dueDate, 'range');
-	}, [okr]);
-
 	// useEffect(() => {
 	// 	setDueDaysDiffKr(okr?.startDate, okr.dueDate, 'range');
 	// }, [kr]);
@@ -946,6 +942,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		getCurrentCycle();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [allCycleDetails]);
+
+	useEffect(() => {
+		updateDueDays(okr?.startDate, okr.dueDate, 'range');
+		setSelectedDateRange(getDateRange(okr?.startDate, okr.dueDate));
+	}, [okr]);
 
 	const getCurrentCycle = () => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
@@ -1290,6 +1291,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												bottomChildComponent={
 													parseInt(selectedCycleDetails?.organisationCycleId) >
 													parseInt(isCurrentCycle?.organisationCycleId) ? (
+														<>{`${dueDaysDiff} days term`}</>
+													) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
 														<>{`${dueDaysDiff} days term`}</>
 													) : (
 														<>{`Due in ${dueDaysDiff} days`}</>
@@ -1906,6 +1909,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							setNewKeyList={setNewKeyList}
 							currentCycleEndDate={currentCycleEndDate}
 							allCycleDetails={allCycleDetails}
+							isCurrectCycle={isCurrectCycle}
+							selectedCycleDetails={selectedCycleDetails}
 						/>
 
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
