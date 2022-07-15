@@ -29,7 +29,10 @@ export const SearchUserPopover: React.FC<any> = (props) => {
 			open={addContributorOpen}
 			setOpen={setAddContributorOpen}
 			setAnchorEl={setAddContributorAnchorEl}
-			handlePopperClose={() => {}}
+			handlePopperClose={(event, reason) => {
+				setAddContributorOpen(false);
+				setAddContributorAnchorEl(null);
+			}}
 			useCustomStyle={isCustomStyle}
 			popperAnchorOrigin={popperAnchorOrigin}
 			popperTransformOrigin={popperTransformOrigin}
