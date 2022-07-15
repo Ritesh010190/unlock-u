@@ -1,15 +1,16 @@
 import React, { Fragment, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MenuList, MenuItem, Typography } from '@material-ui/core';
+import { MenuList, MenuItem, Typography, Box, IconButton } from '@material-ui/core';
 import { UnlockOkrIcon, OpinionIcon, JourneyIcon } from '../../../config/svg/DrawerSvg';
 import { CloseIcon } from '../../../config/svg/GlobalSvg';
-import DownloadReports from './DownloadReports';
+// import DownloadReports from './DownloadReports';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import Dialog from '@material-ui/core/Dialog';
 import '../../../styles/pages/about/about.scss';
 import Logo from '../../../images/okr-logo.svg';
 import { getQuarterStartEnd, getReadTimer } from '../../../config/utils';
+import { LeftArrow } from '../../../config/svg/ArrowSvg';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -107,6 +108,21 @@ export default function DrawerList(props) {
 
 	return (
 		<Fragment>
+			<Box className='drawer-nav-head'>
+				<IconButton
+					color='inherit'
+					aria-label={t('HeaderMainAriaLabel')}
+					onClick={(e) => props.handleToggle(2)}
+					edge='start'
+					className='nav-drawer-close'
+					id='nav-drawer-close'
+				>
+					<LeftArrow />
+				</IconButton>
+				<div className='logo-img'>
+					<img src={Logo} alt={t('HeaderDrawerListLogo')} />
+				</div>
+			</Box>
 			<MenuList className='drawer-link-list'>
 				<MenuItem className='settings-link' id='about-link'>
 					<Link onClick={(e) => openAboutUs(e, true)}>
@@ -114,7 +130,7 @@ export default function DrawerList(props) {
 						<Typography>{t('aboutUnlockOKR')}</Typography>
 					</Link>
 				</MenuItem>
-				{userDetail && userDetail.roleId && userDetail.roleId === 1 && <DownloadReports {...props} />}
+				{/* {userDetail && userDetail.roleId && userDetail.roleId === 1 && <DownloadReports {...props} />} */}
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem id='improvements-link'>

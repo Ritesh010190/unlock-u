@@ -11,6 +11,7 @@ export default function DownloadReports(props) {
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const { directReports, roleId } = userDetail || {};
 
 	const progressRef = useRef();
 	const quarterRef = useRef();
@@ -19,12 +20,14 @@ export default function DownloadReports(props) {
 	const [progressLoader, setProgressLoader] = useState(false);
 	const [quarterLoader, setQuarterLoader] = useState(false);
 	const [statusLoader, setStatusLoader] = useState(false);
-
 	const [statusReportData, setStatusReportData] = useState([]);
+	const [quarterReportData, setQuarterReportData] = useState([]);
+	const [progressReportData, setProgressReportData] = useState([]);
+
 	const statusReport = async () => {
 		if (!statusLoader) {
 			setStatusLoader(true);
-			const data = `cycle=${cycleId}&year=${selectedYear}`;
+			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${roleId === 1 ? false : Boolean(directReports)}`;
 			await props
 				.fetchStatusReport(data)
 				.then((r) => setStatusReportData(r.data.entity))
@@ -34,11 +37,10 @@ export default function DownloadReports(props) {
 		}
 	};
 
-	const [quarterReportData, setQuarterReportData] = useState([]);
 	const quarterReport = async () => {
 		if (!quarterLoader) {
 			setQuarterLoader(true);
-			const data = `cycle=${cycleId}&year=${selectedYear}`;
+			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${roleId === 1 ? false : Boolean(directReports)}`;
 			await props
 				.fetchQuarterReport(data)
 				.then((r) => setQuarterReportData(r.data.entity))
@@ -48,11 +50,10 @@ export default function DownloadReports(props) {
 		}
 	};
 
-	const [progressReportData, setProgressReportData] = useState([]);
 	const progressReport = async () => {
 		if (!progressLoader) {
 			setProgressLoader(true);
-			const data = `cycle=${cycleId}&year=${selectedYear}`;
+			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${roleId === 1 ? false : Boolean(directReports)}`;
 			await props
 				.fetchProgressReport(data)
 				.then((r) => setProgressReportData(r.data.entity))
@@ -64,9 +65,11 @@ export default function DownloadReports(props) {
 
 	return (
 		<Fragment>
-			{userDetail && userDetail.roleId && userDetail.roleId === 1 && (
+			{roleId !== 1 && !directReports ? (
+				<></>
+			) : (
 				<Fragment>
-					<MenuItem className='reports-download'>
+					<MenuItem className='reports-download' onClick={statusReport}>
 						<DownloadIcon />
 						{statusLoader && (
 							<Box className='spinner'>
@@ -75,9 +78,7 @@ export default function DownloadReports(props) {
 								<Box className='bounce3'></Box>
 							</Box>
 						)}
-						<Typography onClick={statusReport} variant='button'>
-							Status Report
-						</Typography>
+						<Typography variant='button'>Status Report</Typography>
 						<CSVLink
 							data={statusReportData}
 							headers={[
@@ -94,7 +95,7 @@ export default function DownloadReports(props) {
 						/>
 					</MenuItem>
 
-					<MenuItem className='reports-download'>
+					<MenuItem className='reports-download' onClick={quarterReport}>
 						<DownloadIcon />
 						{quarterLoader && (
 							<Box className='spinner'>
@@ -103,21 +104,22 @@ export default function DownloadReports(props) {
 								<Box className='bounce3'></Box>
 							</Box>
 						)}
-						<Typography onClick={quarterReport} variant='button'>
-							Quarter Report
-						</Typography>
+						<Typography variant='button'>Quarter Report</Typography>
 						<CSVLink
 							data={quarterReportData}
 							headers={[
-								{ key: 'employeeCode', label: 'Employee ID' },
+								{ key: 'employeeId', label: 'Employee ID' },
 								{ key: 'firstName', label: 'Employee First Name' },
 								{ key: 'lastName', label: 'Employee Last Name' },
-								{ key: 'objectiveName', label: 'OKR' },
-								{ key: 'objectiveDesc', label: 'OKR Description' },
-								{ key: 'firstNameRTo', label: 'Reporting To First Name' },
-								{ key: 'lastNameRTo', label: 'Reporting To Last Name' },
-								{ key: 'cycle', label: 'Cycle' },
-								{ key: 'score', label: 'Score' },
+								{ key: 'emailId', label: 'Email ID' },
+								{ key: 'reportingToFirstName', label: 'Reporting To First Name' },
+								{ key: 'reportingToLastName', label: 'Reporting To Last Name' },
+								{ key: 'objectiveName', label: 'Objective Name' },
+								{ key: 'objectiveScore', label: 'Objective Score' },
+								{ key: 'keyDescription', label: 'Key Description' },
+								{ key: 'keyStartDate', label: 'Key Start Date' },
+								{ key: 'keyDueDate', label: 'Key Due Date' },
+								{ key: 'keyScore', label: 'Key Score' },
 							]}
 							filename='quarterReports.csv'
 							style={{ display: 'none' }}
@@ -126,7 +128,7 @@ export default function DownloadReports(props) {
 						/>
 					</MenuItem>
 
-					<MenuItem className='reports-download'>
+					<MenuItem className='reports-download' onClick={progressReport}>
 						<DownloadIcon />
 						{progressLoader && (
 							<Box className='spinner'>
@@ -135,18 +137,17 @@ export default function DownloadReports(props) {
 								<Box className='bounce3'></Box>
 							</Box>
 						)}
-						<Typography onClick={progressReport} variant='button'>
-							Progress Report
-						</Typography>
+						<Typography variant='button'>Progress Report</Typography>
 						<CSVLink
 							data={progressReportData}
 							headers={[
-								{ key: 'employeeCode', label: 'Employee ID' },
+								{ key: 'employeeID', label: 'Employee ID' },
 								{ key: 'firstName', label: 'Employee First Name' },
 								{ key: 'lastName', label: 'Employee Last Name' },
-								{ key: 'orgOkrScore', label: 'Organizational Score' },
-								{ key: 'privateOkrScore', label: 'Private Score' },
-								{ key: 'totalOkrScore', label: 'Score' },
+								{ key: 'emailId', label: 'Email ID' },
+								{ key: 'objectiveCount', label: 'Objective Count' },
+								{ key: 'krCount', label: 'KR Count' },
+								{ key: 'progressScore', label: 'Progress Score' },
 							]}
 							filename='progressReports.csv'
 							style={{ display: 'none' }}
