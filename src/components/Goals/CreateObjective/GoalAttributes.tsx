@@ -164,6 +164,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			year: cycleDetailData?.year,
 			symbol: cycleDetailData?.symbol,
 			endDate: cycleDetailData?.endDate,
+			dueDate: cycleDetailData?.endDate,
 		});
 	};
 	const updateDueDate = (date: any, start: any) => {

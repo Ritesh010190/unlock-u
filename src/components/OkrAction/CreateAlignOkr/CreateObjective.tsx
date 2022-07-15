@@ -9,6 +9,7 @@ import {
 	createUUID,
 	getUserDetails,
 	getEndDateForEveryMonthForQuarter,
+	getSelectedCycle,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
@@ -457,6 +458,14 @@ export const CreateObjective: React.FC<any> = (props) => {
 		}
 		return true;
 	};
+	const redirectToCycle = (cycleId: number) => {
+		if (props.teamCycleDetails?.length) {
+			let cycleObj = getSelectedCycle(cycleId, props.teamCycleDetails);
+			if (cycleObj?.quarter) {
+				props.updateCurrentCycleId(cycleObj?.quarter);
+			}
+		}
+	};
 	/** handle close objective drawer */
 	const handleDrawerClose = async (event: any, type: String) => {
 		setShowKr(false);
@@ -499,34 +508,24 @@ export const CreateObjective: React.FC<any> = (props) => {
 									? goalsAttribute.owner
 									: goalsAttribute?.teamOkrRequests[0].organisationHead;
 						}
+						const selectedCycleDetails = goalsAttribute?.cycleDetailData || objectiveDetail?.cycleDetailData;
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
+							if (event && event.ownerChanged === true) {
+								setSnackbarProps({ show: true, message: t('ownerChangeSuccess'), variant: 'success' });
+							} else {
+								setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+							}
+							setLoader(false);
+							setLoader(false);
+							setIsSaveDisabled(true);
+							setGaolAttrDateError(defaultGaolDateError);
+							setOpenDrawer(false);
+							setGoalsAttribute({});
+							setGoalDetail({});
 							if (goalsAttribute.objectiveCycleId !== props.userSelectedCycle?.organisationCycleId) {
-								if (event && event.ownerChanged === true) {
-									setSnackbarProps({ show: true, message: t('ownerChangeSuccess'), variant: 'success' });
-								} else {
-									setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
-								}
-								setLoader(false);
-								setLoader(false);
-								setIsSaveDisabled(true);
-								setGaolAttrDateError(defaultGaolDateError);
-								setOpenDrawer(false);
-								setGoalsAttribute({});
-								setGoalDetail({});
 								props.redirectToCycleId(goalsAttribute.objectiveCycleId);
 							} else {
-								if (event && event.ownerChanged === true) {
-									setSnackbarProps({ show: true, message: t('ownerChangeSuccess'), variant: 'success' });
-								} else {
-									setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
-								}
-								setLoader(false);
-								setIsSaveDisabled(true);
-								setGaolAttrDateError(defaultGaolDateError);
-								setOpenDrawer(false);
-								setGoalsAttribute({});
-								setGoalDetail({});
 								fetchOkr();
 							}
 						} else if (response && response.data && response.data.status === 400) {

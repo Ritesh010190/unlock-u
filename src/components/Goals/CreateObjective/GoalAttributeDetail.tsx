@@ -1863,7 +1863,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
 										<>{`${dueDaysDiff} days term`}</>
 									) : (
-										<>{`Due in ${dueDaysDiff} days`}</>
+										<>
+											{t('daysDueDiff', {
+												days: dueDaysDiff,
+											})}
+										</>
 									)
 								}
 								allCycleDetails={allCycleDetails}

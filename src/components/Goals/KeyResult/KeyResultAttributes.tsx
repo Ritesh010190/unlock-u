@@ -879,7 +879,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setSelectedDateRange(range);
 										dateChangeHandler(range, start, end, selectionType);
 									}}
-									bottomChildComponent={<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>}
+									bottomChildComponent={okrCycleDetail.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+										<>{`${dueDaysDiff} days term`}</>
+									)  : (
+										<>{`Due in ${dueDaysDiff} days`}</>
+									)}
 									allCycleDetails={cycleDetail}
 									dueDaysDiff={dueDaysDiff}
 									setDueDaysDiff={setDueDaysDiff}
@@ -896,7 +900,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									<Typography variant='h6'>
 										{`${t('cycle')} ${okrCycleDetail ? `${okrCycleDetail?.symbol}, ${okrCycleDetail?.year}` : ''}`}
 									</Typography>
-									<Typography variant='body2'>{`Due in ${dueDaysDiff} days`}</Typography>
+									<Typography variant='body2'>{okrCycleDetail.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+										<>{`${dueDaysDiff} days term`}</>
+									)  : (
+										<>{`Due in ${dueDaysDiff} days`}</>
+									)}</Typography>
 								</Box>
 							</Box>
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
