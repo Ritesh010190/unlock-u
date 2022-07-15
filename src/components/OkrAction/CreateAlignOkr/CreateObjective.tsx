@@ -9,6 +9,7 @@ import {
 	createUUID,
 	getUserDetails,
 	getEndDateForEveryMonthForQuarter,
+	getSelectedCycle,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
@@ -457,6 +458,14 @@ export const CreateObjective: React.FC<any> = (props) => {
 		}
 		return true;
 	};
+	const redirectToCycle = (cycleId: number) => {
+		if (props.teamCycleDetails?.length) {
+			let cycleObj = getSelectedCycle(cycleId, props.teamCycleDetails);
+			if (cycleObj?.quarter) {
+				props.updateCurrentCycleId(cycleObj?.quarter);
+			}
+		}
+	};
 	/** handle close objective drawer */
 	const handleDrawerClose = async (event: any, type: String) => {
 		setShowKr(false);
@@ -499,6 +508,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 									? goalsAttribute.owner
 									: goalsAttribute?.teamOkrRequests[0].organisationHead;
 						}
+						const selectedCycleDetails = goalsAttribute?.cycleDetailData || objectiveDetail?.cycleDetailData;
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							if (event && event.ownerChanged === true) {
@@ -512,7 +522,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 							setOpenDrawer(false);
 							setGoalsAttribute({});
 							setGoalDetail({});
-							fetchOkr();
+							if (selectedCycleDetails.organisationCycleId !== cycleId) {
+								redirectToCycle(selectedCycleDetails.organisationCycleId);
+							} else {
+								fetchOkr();
+							}
 						} else if (response && response.data && response.data.status === 400) {
 							setLoader(false);
 							const responseAPIMessage = response.data.messageList;

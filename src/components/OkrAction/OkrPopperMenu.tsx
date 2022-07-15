@@ -70,6 +70,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const year = getLocalStorageItem('currentYear') || null;
 	const selectedYear = getLocalStorageItem('year') || year;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
@@ -422,7 +423,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				startValue: contributorDetail.startValue,
 				metricId: contributorDetail.metricId,
 				currencyId: contributorDetail.currencyId,
-				ObjectiveCycleId: currentCycleId,
+				ObjectiveCycleId: cycleId || currentCycleId,
 				objectiveName: contributorDetail.objectiveName,
 				TeamId: contributorDetail?.TeamId ? contributorDetail?.TeamId : 0,
 				IsSelf: true,
@@ -444,9 +445,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					props.getAlignmentData();
 				} else if (props.tabValue === 1) {
 					const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
-					const data = `empId=${
-						userDetail && userDetail.employeeId
-					}&cycle=${currentCycleId}&year=${selectedYear}${teamFilter}`;
+					const data = `empId=${userDetail && userDetail.employeeId}&cycle=${
+						cycleId || currentCycleId
+					}&year=${selectedYear}${teamFilter}`;
 					props.fetchTeamsAlignmentMap(data);
 				}
 				setLoader(false);
