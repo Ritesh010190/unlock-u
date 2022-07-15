@@ -517,13 +517,14 @@ export const CreateObjective: React.FC<any> = (props) => {
 								setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 							}
 							setLoader(false);
+							setLoader(false);
 							setIsSaveDisabled(true);
 							setGaolAttrDateError(defaultGaolDateError);
 							setOpenDrawer(false);
 							setGoalsAttribute({});
 							setGoalDetail({});
-							if (selectedCycleDetails.organisationCycleId !== cycleId) {
-								redirectToCycle(selectedCycleDetails.organisationCycleId);
+							if (goalsAttribute.objectiveCycleId !== props.userSelectedCycle?.organisationCycleId) {
+								props.redirectToCycleId(goalsAttribute.objectiveCycleId);
 							} else {
 								fetchOkr();
 							}
