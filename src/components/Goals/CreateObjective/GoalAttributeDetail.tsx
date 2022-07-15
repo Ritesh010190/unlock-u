@@ -653,7 +653,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		) {
 			if (goalDetail.actionType === 'editGoal') {
 				setIsReset(true);
-				setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: item, type: '' });
+				if (goalsAttribute?.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
+					const data = { open: false, message: '', data: item, type: '' };
+					setModalProps(data);
+					resetObjectiveId(data);
+				} else {
+					setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: item, type: '' });
+				}
 			} else {
 				let callReset = resetObjectiveContributor();
 				if (callReset === false) {
@@ -972,7 +978,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				// }
 			} else {
 				setModalProps({ ...modalProps, open: false });
-				resetObjectiveId();
+				resetObjectiveId({ ...modalProps, open: false });
 			}
 		} else {
 			if (modalProps.type === 'private') {
@@ -986,7 +992,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 		setModalProps({ open: false, data: '', type: '' });
 	};
-	const resetObjectiveId = async () => {
+	const resetObjectiveId = async (modalProps: any) => {
 		if (modalProps.type !== 'private' && modalProps.type !== 'teams' && modalProps.type !== 'coach') {
 			if (goalsAttribute.goalObjectiveId) {
 				const apiRes = await props.resetObjective(
