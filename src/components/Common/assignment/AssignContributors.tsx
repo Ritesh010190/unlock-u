@@ -689,33 +689,40 @@ export const AssignContributors: React.FC<any> = (props) => {
 		const resp = await checkAlignStatus(apiData);
 		const { entity } = resp.data;
 		let isAligned = false;
-		if (entity && entity?.isAligned === false) {
-			isAligned = false;
-		} else if (entity?.isAligned && entity?.alignStatus) {
-			isAligned = true;
-			if (entity?.alignStatus === Enums.ONE) {
-				//Pending
-				enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
-			} else if (entity?.alignStatus === Enums.THREE) {
-				//Declined
-				enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
+
+		if (props.isKeyResultDrawer) {
+			if (details?.contributors.find((item: any) => item.employeeId === selectedUser.employeeId)) {
+				isAligned = false;
+			}
+		} else {
+			if (entity && entity?.isAligned === false) {
+				isAligned = false;
+			} else if (entity?.isAligned && entity?.alignStatus) {
+				isAligned = true;
+				if (entity?.alignStatus === Enums.ONE) {
+					//Pending
+					enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				} else if (entity?.alignStatus === Enums.THREE) {
+					//Declined
+					enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				} else {
+					enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				}
 			} else {
 				enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});
 			}
-		} else {
-			enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-				variant: 'info',
-				autoHideDuration: 3000,
-			});
 		}
 		return isAligned;
 	};
