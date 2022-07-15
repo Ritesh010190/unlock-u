@@ -115,7 +115,6 @@ export default function DownloadReports(props) {
 								{ key: 'reportingToFirstName', label: 'Reporting To First Name' },
 								{ key: 'reportingToLastName', label: 'Reporting To Last Name' },
 								{ key: 'objectiveName', label: 'Objective Name' },
-								{ key: 'objectiveDescription', label: 'Objective Description' },
 								{ key: 'objectiveScore', label: 'Objective Score' },
 								{ key: 'keyDescription', label: 'Key Description' },
 								{ key: 'keyStartDate', label: 'Key Start Date' },
