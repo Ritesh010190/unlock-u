@@ -453,6 +453,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return isError;
 	};
 
+	const [isDataSaving, setIsDataSaving] = useState<boolean>(false);
+
 	const saveChanges = async (event: any, okr: any, saveType: number) => {
 		const data = okr;
 		const updatedOkr =
@@ -477,6 +479,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				: data;
 		updatedOkr.objectiveCycleId = props.userSelectedCycle.organisationCycleId;
 		if (saveType === 2) {
+			setIsDataSaving(true);
 			if (updatedOkr.myGoalsDetails && updatedOkr.myGoalsDetails.length > 0) {
 				const response = await saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
 				if (response === 'success') {
@@ -487,15 +490,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							props.getMyTeamOKR(props.selectedTeam);
 						}
 					}
+					setIsDataSaving(false);
 				}
 			} else {
 				showApiMsgs(t('atLeast1KrMsg'), 'error');
 			}
 		} else if (saveType === 3) {
+			setIsDataSaving(true);
 			const response = await saveAndEditObjectiveAndKr(updatedOkr, saveType, false);
 			if (response === 'success') {
 				setNewKeyList([]);
 				setIsAddClicked(false);
+				setIsDataSaving(false);
 			}
 		} else if (saveType === 1) {
 			if (okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE) {
@@ -819,7 +825,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		if (type === 1) {
 			if (modalPropsOKRCalendar.type === 'changeCycle') {
 				setModalPropsOKRCalendar({ open: false, type: '', message: '', module: '', data: {} });
-				// updateDashboardDueDate(modalPropsOKR.data.date, modalPropsOKR.data.okr, 1, modalPropsOKR.data.startDate);
+				updateDashboardDueDate(
+					modalPropsOKRCalendar.data.date,
+					modalPropsOKRCalendar.data.okr,
+					1,
+					modalPropsOKRCalendar.data.startDate
+				);
 				setChangedCycle(true);
 				setSelectedDateRange(modalPropsOKRCalendar.dateRange);
 			}
@@ -933,7 +944,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const cycleId = getLocalStorageItem('cycleId') && parseInt(getLocalStorageItem('cycleId') || '0');
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const [selectedDateRangeKR, setSelectedDateRangeKr] = useState<any>();
-	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
+	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(props.cycleIdDetails);
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
 	const [isCurrectCycle, setIsCurrectCycle] = useState<any>(null);
@@ -2004,7 +2015,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										<OKRButton
 											className='btn-primary'
 											text={t('createObjective')}
-											disabled={hasEmptyKr()}
+											disabled={hasEmptyKr() || isDataSaving}
 											handleClick={(e: any) => checkNewKrChanges(e, okr, 2)}
 											id={`save-draft-btn-${okr.goalObjectiveId}`}
 										/>

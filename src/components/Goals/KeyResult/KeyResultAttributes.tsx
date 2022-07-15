@@ -90,6 +90,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [isTargetValueUpdated, setIsTargetValueUpdated] = useState<Boolean>(false);
 	const [isStartValueUpdated, setIsStartValueUpdated] = useState<Boolean>(false);
 	const [isContributorUpdated, setIsContributorUpdated] = useState<Boolean>(false);
+	const [isMetricChanged, setIsMetricChanged] = useState<Boolean>(false);
 	const [krDesc, setKrDesc] = useState<boolean>(keyAttribute?.goalKeyId ? false : true);
 	const loggedInUserDetail = getUserDetails();
 
@@ -110,10 +111,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	useEffect(() => {
 		const { actionType } = goalDetail || {};
 		if (actionType === 'editKR') {
-			setOkrCycleDetail(props.userSelectedCycle)
-		}
-		else {
-			setOkrCycleDetail(objectiveDetail.cycleDetailData ? objectiveDetail.cycleDetailData : props.userSelectedCycle)
+			setOkrCycleDetail(props.userSelectedCycle);
+		} else {
+			setOkrCycleDetail(objectiveDetail.cycleDetailData ? objectiveDetail.cycleDetailData : props.userSelectedCycle);
 		}
 	}, []);
 
@@ -209,20 +209,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			const updatedData =
 				Boolean(metricMasters) && metricMasters.length
 					? metricMasters.map(async (item: any, index: number) => {
-						let SvgIcon: any = `${item.name}Icon`;
-						let Icon: any = await import(`../../../config/svg/MyGoalSvg`);
-						item.Component = Icon[SvgIcon];
-						item.activeButton = '';
-						if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
-							//item.activeButton = Enums.ACTIVE;
-							//item.isDisabled = true;
-							//updateKeyAttrDetail('metricId', item.metricId);
-						}
-						return item;
-					})
+							let SvgIcon: any = `${item.name}Icon`;
+							let Icon: any = await import(`../../../config/svg/MyGoalSvg`);
+							item.Component = Icon[SvgIcon];
+							item.activeButton = '';
+							if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
+								//item.activeButton = Enums.ACTIVE;
+								//item.isDisabled = true;
+								//updateKeyAttrDetail('metricId', item.metricId);
+							}
+							return item;
+					  })
 					: [];
 			setMetricData(await Promise.all(updatedData));
-		} catch (e) { }
+		} catch (e) {}
 	};
 
 	const handleCloseModal = (event: any, type: Number) => {
@@ -255,8 +255,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 					}));
-					setContributorDetails(updatedContributorDetails);
-					updateKeyAttrDetail('contributors', updatedContributorDetails);
+
+					if (goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
+						setKeyAttribute((prev: any) => ({
+							...keyAttribute,
+							contributors: [],
+						}));
+						setIsMetricChanged(true);
+						setContributorDetails([]);
+					} else {
+						setContributorDetails(updatedContributorDetails);
+						updateKeyAttrDetail('contributors', updatedContributorDetails);
+						setIsMetricChanged(true);
+					}
 				}
 				const target: HTMLElement | null = document.querySelector('.currency-btn');
 				setAnchorEl(target);
@@ -301,13 +312,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
 				? metricMasters.map((item: any) => {
-					item.activeButton = '';
-					item.isDisabled = false;
-					if (item.metricId === data.metricId) {
-						item.activeButton = 'active';
-					}
-					return item;
-				})
+						item.activeButton = '';
+						item.isDisabled = false;
+						if (item.metricId === data.metricId) {
+							item.activeButton = 'active';
+						}
+						return item;
+				  })
 				: [];
 		if (data.metricId === 2) {
 			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
@@ -318,10 +329,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			//setIsNoUnitOrBoolean(selectedCurrencyDetails);
 			setIsBoolean(null);
 			//updateKeyAttrDetail('currencyId', selectedCurrencyDetails?.dataId);
+			if (goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
+				setKeyAttribute({ ...keyAttribute, contributors: [], isMetricChanged: true });
+			}
 		} else {
 			setAnchorEl(null);
 			setOpenMenu(false);
-			setKeyAttribute({ ...keyAttribute, currencyId: 0 });
+			if (goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
+				setKeyAttribute({ ...keyAttribute, currencyId: 0, contributors: [], isMetricChanged: true });
+			} else {
+				setKeyAttribute({ ...keyAttribute, currencyId: 0 });
+			}
 		}
 		setMetricData(updatedData);
 		updateKeyAttrDetail('metricId', data.metricId);
@@ -351,7 +369,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setModalProps({
 					open: true,
 					type: 'AddKRContributor',
-					message: t('metricChangeAlert'),
+					message:
+						goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
+							? contributorDetails.length > 0
+								? t('allContributors')
+								: !contributorDetails.length && goalDetail.kr.currentValue > 0
+								? t('contributionLost')
+								: ''
+							: t('metricChangeAlert'),
 					module: 'user',
 					event,
 					data,
@@ -831,10 +856,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
 										) > new Date()
 											? new Date(
-												goalDetail.actionType === 'editKR'
-													? goalDetail?.okr.startDate
-													: objectiveStartDate || new Date()
-											)
+													goalDetail.actionType === 'editKR'
+														? goalDetail?.okr.startDate
+														: objectiveStartDate || new Date()
+											  )
 											: new Date()
 									}
 									maximumDate={
@@ -873,10 +898,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/>
 								<Box className='cycle-and-remaining-days'>
 									<Typography variant='h6'>
-										{`${t('cycle')} ${okrCycleDetail
-												? `${okrCycleDetail?.symbol}, ${okrCycleDetail?.year}`
-												: ''
-											}`}
+										{`${t('cycle')} ${okrCycleDetail ? `${okrCycleDetail?.symbol}, ${okrCycleDetail?.year}` : ''}`}
 									</Typography>
 									<Typography variant='body2'>{okrCycleDetail.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 										<>{`${dueDaysDiff} days term`}</>
@@ -908,10 +930,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												icon={<Component />}
 												text={item.description}
 												disabled={
-													goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE
-														? true
-														: item.isDisabled
+													goalDetail?.actionType === 'editKR' &&
+													goalDetail?.okr?.owner !== loggedInUserDetail.employeeId
 												}
+												// disabled={
+												// 	goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE
+												// 		? true
+												// 		: item.isDisabled
+												// }
 												title={
 													!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
 														item.name === 'Percentage' ? (
@@ -966,15 +992,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									<Box className='kr-metrics-fileds' {...({ ref: metricsFieldRef } as any)}>
 										<Box className='kr-metrics-fileds-inner'>
 											<TextField
-												disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
+												// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
+												disabled={
+													goalDetail?.actionType === 'editKR' && goalDetail.okr.owner !== loggedInUserDetail.employeeId
+												}
 												value={
 													keyAttribute.startValue
 														? keyAttribute.startValue
 														: isStartValueUpdated
+														? keyAttribute.startValue
 															? keyAttribute.startValue
-																? keyAttribute.startValue
-																: ''
-															: keyData.startValue || ''
+															: ''
+														: keyData.startValue || ''
 												}
 												className='current-value helperText-bottom'
 												id={'kr-start-date'}
@@ -999,8 +1028,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
+															inputComponent: NumberFormatComponent,
+														}),
 													startAdornment: (
 														<InputAdornment position='start'>
 															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1022,15 +1051,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												{'/'}
 											</Box>
 											<TextField
-												disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
+												// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
+												disabled={
+													goalDetail?.actionType === 'editKR' &&
+													goalDetail?.okr?.owner !== loggedInUserDetail.employeeId
+												}
 												value={
 													keyAttribute.targetValue
 														? keyAttribute.targetValue
 														: isTargetValueUpdated
+														? keyAttribute.targetValue
 															? keyAttribute.targetValue
-																? keyAttribute.targetValue
-																: ''
-															: keyData.targetValue || ''
+															: ''
+														: keyData.targetValue || ''
 												}
 												className='target-value helperText-bottom'
 												id={'kr-target-date'}
@@ -1055,8 +1088,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
+															inputComponent: NumberFormatComponent,
+														}),
 													startAdornment: (
 														<InputAdornment position='start'>
 															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1087,7 +1120,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							) : (
 								<>
 									{(goalDetail?.okr?.goalTypeId === 0 && goalDetail.actionType === 'editKR') ||
-										(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
+									(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
 										<Box className='drawer-input-field'>
 											<Box className='kr-assign-contributor assignee-data'>
 												<Box className='assign-contributor-label'>
@@ -1117,8 +1150,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-										objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
-										goalDetail?.kr?.isContributorOnly !== true ? (
+											objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
+									  goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
 										<Box
@@ -1173,6 +1206,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													activeOnboardingPanel={activeOnboardingPanel}
 													getPermissionResult={getPermissionResult}
 													userSelectedCycle={okrCycleDetail}
+													isKeyResultDrawer={
+														goalDetail.actionType === 'editKR' &&
+														goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
+															? true
+															: false
+													}
 												/>
 											) : (
 												<Box className='kr-assign-contributor assignee-data'>

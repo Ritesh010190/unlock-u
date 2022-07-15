@@ -210,8 +210,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 		let goalKeyId = kr?.goalKeyId ? kr.goalKeyId : 0;
 		let sourceId = kr?.source ? kr.source : goalKeyId;
 		if (completeOrgData.length === 0) {
+			let isMetricChanged = keyAttribute.isMetricChanged ? true : false;
 			const apiRes = await props.getOwnerTeamsData(
-				'?teamId=' + teamId + '&sourceId=' + sourceId + '&goalKeyId=' + goalKeyId
+				'?teamId=' +
+					teamId +
+					'&sourceId=' +
+					sourceId +
+					'&goalKeyId=' +
+					goalKeyId +
+					'&isMetricChanged=' +
+					isMetricChanged
 			);
 			setTreeNodesData(null);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
@@ -689,33 +697,40 @@ export const AssignContributors: React.FC<any> = (props) => {
 		const resp = await checkAlignStatus(apiData);
 		const { entity } = resp.data;
 		let isAligned = false;
-		if (entity && entity?.isAligned === false) {
-			isAligned = false;
-		} else if (entity?.isAligned && entity?.alignStatus) {
-			isAligned = true;
-			if (entity?.alignStatus === Enums.ONE) {
-				//Pending
-				enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
-			} else if (entity?.alignStatus === Enums.THREE) {
-				//Declined
-				enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
+
+		if (props.isKeyResultDrawer) {
+			if (details?.contributors.find((item: any) => item.employeeId === selectedUser.employeeId)) {
+				isAligned = false;
+			}
+		} else {
+			if (entity && entity?.isAligned === false) {
+				isAligned = false;
+			} else if (entity?.isAligned && entity?.alignStatus) {
+				isAligned = true;
+				if (entity?.alignStatus === Enums.ONE) {
+					//Pending
+					enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				} else if (entity?.alignStatus === Enums.THREE) {
+					//Declined
+					enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				} else {
+					enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				}
 			} else {
 				enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});
 			}
-		} else {
-			enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-				variant: 'info',
-				autoHideDuration: 3000,
-			});
 		}
 		return isAligned;
 	};
