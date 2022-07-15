@@ -210,6 +210,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		let goalKeyId = kr?.goalKeyId ? kr.goalKeyId : 0;
 		let sourceId = kr?.source ? kr.source : goalKeyId;
 		if (completeOrgData.length === 0) {
+			let isMetricChanged = keyAttribute.isMetricChanged ? true : false;
 			const apiRes = await props.getOwnerTeamsData(
 				'?teamId=' +
 					teamId +
@@ -218,9 +219,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					'&goalKeyId=' +
 					goalKeyId +
 					'&isMetricChanged=' +
-					keyAttribute?.isMetricChanged
-					? keyAttribute?.isMetricChanged
-					: false
+					isMetricChanged
 			);
 			setTreeNodesData(null);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {

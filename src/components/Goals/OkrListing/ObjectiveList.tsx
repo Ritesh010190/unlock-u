@@ -944,7 +944,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const cycleId = getLocalStorageItem('cycleId') && parseInt(getLocalStorageItem('cycleId') || '0');
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const [selectedDateRangeKR, setSelectedDateRangeKr] = useState<any>();
-	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(null);
+	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(props.cycleIdDetails);
 	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(null);
 	const [allCycleDetails, setAllCycleDetails] = useState<any>(cycleDetail);
 	const [isCurrectCycle, setIsCurrectCycle] = useState<any>(null);
