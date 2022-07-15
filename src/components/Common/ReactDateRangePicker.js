@@ -97,7 +97,6 @@ export default function ReactDateRangePicker(props) {
 	});
 	const [contributor, setContributor] = useState();
 	const [score, setScore] = useState();
-	// const [testHoverMessage, setTestHoverMessage] = useState();
 	const { t } = useTranslation();
 
 	useEffect(() => {
@@ -132,7 +131,6 @@ export default function ReactDateRangePicker(props) {
 				? moment().range(new Date(startDateValue), new Date(endDateValue))
 				: moment(new Date(startDateValue))
 		);
-		// !startDateValue && setTestHoverMessage('Please select a start date');
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -162,7 +160,6 @@ export default function ReactDateRangePicker(props) {
 		}
 		handleDateSelection(range, startDT, endDT, selectionType, false);
 		setOpenCalender(false);
-		// setTestHoverMessage('');
 	};
 	// below commented method is used for End Of month buttons click
 	/**
@@ -332,7 +329,6 @@ export default function ReactDateRangePicker(props) {
 						// if (reason !== 'backdropClick') {
 						setOpenCalender(false);
 						setCalenderAnchorEl(null);
-						// setTestHoverMessage('');
 						// }
 					}}
 					useCustomStyle={isCustomStyle}
@@ -378,17 +374,10 @@ export default function ReactDateRangePicker(props) {
 							maximumDate={moment(new Date(selectedMaxDate))}
 							value={selectedDateRange}
 							onSelect={handleSelect}
-							// onSelectStart={(range) => {
-							// 	setTestHoverMessage('Please select an end date');
-							// }}
 						/>
 						<Box className='calender-footer-bar'>
 							<Typography>{bottomChildComponent}</Typography>
-							{/* {selectionType === 'range' ? (
-								<Typography className='selection-mssg'>{'Need to select start and end date both'}</Typography>
-							) : (
-								<></>
-							)} */}
+							{selectionType === 'range' ? <Typography>{'Select start and end date'}</Typography> : <></>}
 						</Box>
 					</Box>
 				</OKRPopover>
