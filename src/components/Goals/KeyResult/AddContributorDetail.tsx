@@ -701,10 +701,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 										<></>
 									)
 								}
-								text={selectedMetric.description}
+								text={selectedMetric?.description}
 								disabled={true}
 							/>
-							{selectedMetric.name === 'NoUnits' || selectedMetric.name === 'Boolean' ? (
+							{selectedMetric?.name === 'NoUnits' || selectedMetric?.name === 'Boolean' ? (
 								<></>
 							) : (
 								<Box className='kr-metrics-fileds'>

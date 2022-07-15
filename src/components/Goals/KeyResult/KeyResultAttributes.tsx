@@ -23,6 +23,7 @@ import { OKRDrawer } from '../../Common/OKRDrawer';
 import DatePicker from '../../Common/DatePicker';
 import {
 	formatDate,
+	getDateRange,
 	getDueDays,
 	getRandomBackgroundColor,
 	getRandomColor,
@@ -753,6 +754,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		updateDueDays(startDateValue, endDateValue);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	useEffect(() => {
+		if(goalDetail?.okr?.startDate && goalDetail?.okr?.dueDate){
+			let startDate =
+			getMinDate(
+				keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+				goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
+			);
+			let endDate = keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate
+			setSelectedDateRange(getDateRange(startDate, endDate));
+	
+		}
+	}, [goalDetail?.okr?.startDate, goalDetail?.okr?.dueDate	]);
+
 
 	const updateDueDays = (startDt: any, endDt: any) => {
 		const diffInDays = getDueDays(startDt, endDt);
