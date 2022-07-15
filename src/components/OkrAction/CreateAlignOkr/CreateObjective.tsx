@@ -501,18 +501,34 @@ export const CreateObjective: React.FC<any> = (props) => {
 						}
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
-							if (event && event.ownerChanged === true) {
-								setSnackbarProps({ show: true, message: t('ownerChangeSuccess'), variant: 'success' });
+							if (goalsAttribute.objectiveCycleId !== props.userSelectedCycle?.organisationCycleId) {
+								if (event && event.ownerChanged === true) {
+									setSnackbarProps({ show: true, message: t('ownerChangeSuccess'), variant: 'success' });
+								} else {
+									setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+								}
+								setLoader(false);
+								setLoader(false);
+								setIsSaveDisabled(true);
+								setGaolAttrDateError(defaultGaolDateError);
+								setOpenDrawer(false);
+								setGoalsAttribute({});
+								setGoalDetail({});
+								props.redirectToCycleId(goalsAttribute.objectiveCycleId);
 							} else {
-								setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+								if (event && event.ownerChanged === true) {
+									setSnackbarProps({ show: true, message: t('ownerChangeSuccess'), variant: 'success' });
+								} else {
+									setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+								}
+								setLoader(false);
+								setIsSaveDisabled(true);
+								setGaolAttrDateError(defaultGaolDateError);
+								setOpenDrawer(false);
+								setGoalsAttribute({});
+								setGoalDetail({});
+								fetchOkr();
 							}
-							setLoader(false);
-							setIsSaveDisabled(true);
-							setGaolAttrDateError(defaultGaolDateError);
-							setOpenDrawer(false);
-							setGoalsAttribute({});
-							setGoalDetail({});
-							fetchOkr();
 						} else if (response && response.data && response.data.status === 400) {
 							setLoader(false);
 							const responseAPIMessage = response.data.messageList;

@@ -134,6 +134,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [keyAttribute, setKeyAttribute] = useState<any>({});
+	const [keyAttributeMetric, setKeyAttributeMetric] = useState<any>();
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	const [snackbarProps, setSnackbarProps] = useState<any>({});
 	const year = getLocalStorageItem('currentYear');
@@ -159,6 +160,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 						: [],
 				goalStatusId: okr.goalStatusId || 2,
 			});
+			setKeyAttributeMetric(keyDetails.metricId);
 			setOpenDrawer(true);
 		} else if (showAttributeDrawer && actionType === 'addNewKr') {
 			setOpenDrawer(true);
@@ -237,7 +239,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		}
 		setOpenDrawer(true);
 	};
-	
+
 	const isKRAttributeUpdated = () => {
 		if ((goalDetail && goalDetail.actionType === 'editKR') || goalDetail.actionType === 'addNewKr') {
 			const keyDetails = goalDetail?.okr.assignmentTypeId === 1 ? goalDetail.okr : goalDetail.kr;
@@ -319,7 +321,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			} else {
 				const { showAttributeDrawer, actionType } = goalDetail || {};
 				if (showAttributeDrawer && actionType === 'editKR') {
-					const data = { ...keyAttribute, year };
+					const data = {
+						...keyAttribute,
+						year,
+						// isMetricChanged: keyAttributeMetric === keyAttribute.metricId ? false : true,
+					};
 					if (validateAddKRForm(data)) {
 						setKrLoader(true);
 						setLocalStorageItem('lastSavedGoal', JSON.stringify(goalDetail.okr));

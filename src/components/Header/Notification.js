@@ -913,6 +913,7 @@ export default function Notification(props) {
 			const okrId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 			const orgCycleId = itemArray[5] ? parseInt(itemArray[5]) : 0;
 			if (krId > 0) {
+				handleNotificationClose();
 				removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
 					'redirectUrl',
@@ -920,23 +921,8 @@ export default function Notification(props) {
 						url: `krAssignmentOpenDrawer/${krId}/${okrId}/${status}`,
 					})
 				);
-				handleNotificationClose();
-				if (orgCycleId !== parseInt(currentCycleId)) {
-					redirectToSelectedCycle(orgCycleId);
-					setTimeout(() => {
-						history.push(HOME);
-						setLocalStorageItem(
-							'redirectUrlAccept',
-							JSON.stringify({
-								url: `krAssignmentOpenDrawer/${krId}/${okrId}/${status}`,
-							})
-						);
-						props.updateRoute(HOME);
-					}, 0);
-				} else {
-					history.push(HOME);
-					props.updateRoute(HOME);
-				}
+				history.push(HOME);
+				props.updateRoute(HOME);
 			}
 		} catch (error) {
 			console.error(error);
