@@ -1,7 +1,7 @@
 import React, { Fragment, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MenuList, MenuItem, Typography, Box, IconButton } from '@material-ui/core';
+import { MenuList, MenuItem, Typography } from '@material-ui/core';
 import { UnlockOkrIcon, OpinionIcon } from '../../config/svg/DrawerSvg';
 import { CloseIcon } from '../../config/svg/GlobalSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -11,7 +11,6 @@ import Logo from '../../images/okr-logo.svg';
 import { getQuarterStartEnd } from '../../config/utils';
 import { CallOutTooltip } from '../../components/OkrAction/CallOutTooltip';
 import DownloadReports from '../Admin/Header/DownloadReports';
-import { LeftArrow } from '../../config/svg/ArrowSvg';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -142,21 +141,6 @@ export default function DrawerList(props) {
 
 	return (
 		<Fragment>
-			<Box className='drawer-nav-head'>
-				<IconButton
-					color='inherit'
-					aria-label={t('HeaderMainAriaLabel')}
-					onClick={(e) => props.handleToggle(2)}
-					edge='start'
-					className='nav-drawer-close'
-					id='nav-drawer-close'
-				>
-					<LeftArrow />
-				</IconButton>
-				<div className='logo-img'>
-					<img src={Logo} alt={t('HeaderDrawerListLogo')} />
-				</div>
-			</Box>
 			<MenuList className='drawer-link-list'>
 				<MenuItem className='settings-link' id='about-link'>
 					<Link onClick={(e) => openAboutUs(e, true)}>
