@@ -89,7 +89,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 								id='due-date-title'
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('dueDate')}</span> <SortingIcon />
+									<span className='txt-wrap'>{t('timeLine')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>
