@@ -49,7 +49,11 @@
 	padding-left: 3% !important;
 	padding-right: 3% !important;
 }
+*{
+	font-family: $font-family-lato!important;
+}
 body {
+	font-family: $font-family-lato!important;
 	.MuiChip-label {
 		font-weight: $font-weight-bold;
 	}

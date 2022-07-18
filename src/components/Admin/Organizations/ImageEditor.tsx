@@ -148,7 +148,7 @@ export const ImageEditor: React.FC<any> = (props) => {
 								// @ts-expect-error
 								disableHiDPIScaling={false}
 								// crossOrigin={'anonymous'}
-								className='image-section'
+								className={image ? 'image-section-white-bg' : 'image-section'}
 							/>
 						</Box>
 					</Box>
