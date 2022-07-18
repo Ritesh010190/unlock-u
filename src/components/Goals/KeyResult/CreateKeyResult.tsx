@@ -87,6 +87,7 @@ interface CreateKeyResultProps {
 	dateCycle?: any;
 	editModee?: any;
 	setEditModee?: any;
+	currentCycleId?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -634,9 +635,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															bottomChildComponent={
 																parseInt(selectedCycleDetails?.organisationCycleId) >
 																parseInt(props.userSelectedCycle?.organisationCycleId) ? (
-																	<>{`${getDueDays(keyData.startDate, keyData.dueDate)} days term`}</>
+																	<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
+																) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(props.currentCycleId) ? (
+																	<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
 																) : (
-																	<>{`Due in ${getDueDays(keyData.startDate, keyData.dueDate)} days`}</>
+																	<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days`}</>
 																)
 															}
 															allCycleDetails={allCycleDetails}
