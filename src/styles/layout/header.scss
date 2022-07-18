@@ -161,6 +161,7 @@ body {
 	box-shadow: none !important;
 	z-index: 9990 !important;
 	position: relative !important;
+	padding-right: 0px !important;
 	.MuiToolbar-root {
 		@include flex;
 		@include justify-content(space-between);
@@ -445,7 +446,7 @@ body {
 		}
 	}
 	.MuiBackdrop-root {
-		background: rgba($color-primary2, 0.5);
+		//background: rgba($color-primary2, 0.5);
 	}
 	#menu-list-grow {
 		@include custom-scrollbar;
