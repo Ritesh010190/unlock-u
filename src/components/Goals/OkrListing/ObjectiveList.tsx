@@ -167,7 +167,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			setIsCfrUpdated(false);
 		}
 	}, [openCFR]);
-	
+
 	useEffect(() => {
 		let isConversationRedirection = getLocalStorageItem('isConversationRedirection');
 		if (currentUser) {
@@ -183,23 +183,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				}
 			}
 		} else if (
-				props.listOkrSuccess === 'success' &&
-				listOkrResult.myGoalOkrResponses?.length &&
-				!isConversationRedirection
-			) {
-				if (getLocalStorageItem('conversationHighlight')) {
-					setLocalStorageItem('isConversationRedirection', 'true');
-					getConversationById();
-				}
-		} 
+			props.listOkrSuccess === 'success' &&
+			listOkrResult.myGoalOkrResponses?.length &&
+			!isConversationRedirection
+		) {
+			if (getLocalStorageItem('conversationHighlight')) {
+				setLocalStorageItem('isConversationRedirection', 'true');
+				getConversationById();
+			}
+		}
 		// else if (
 		// 		props.listOkrSuccess === 'success' &&
 		// 		listOkrResult.myGoalOkrResponses?.length &&
 		// 		isConversationRedirection
 		// ) {
-			
+
 		// }
-		
 
 		let isNoteRedirection = getLocalStorageItem('isNoteRedirection');
 		if (
@@ -1291,10 +1290,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														setModalPropsOKRCalendar({
 															open: true,
 															type: 'changeCycle',
-															message:
-																okr?.contributors?.length > 1
-																	? t('updateObjectiveAttribute')
-																	: t('updateObjAttrNoContributor'),
+															message: t('ObjectiveCycleChange'),
 															module: 'user',
 															data: { date: end, okr: okr, startDate: start },
 															dateRange: range,
