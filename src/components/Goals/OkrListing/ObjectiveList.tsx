@@ -200,7 +200,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 		// }
 
-
 		let isNoteRedirection = getLocalStorageItem('isNoteRedirection');
 		if (
 			props.listOkrSuccess === 'success' &&
@@ -1291,10 +1290,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														setModalPropsOKRCalendar({
 															open: true,
 															type: 'changeCycle',
-															message:
-																okr?.contributors?.length > 1
-																	? t('updateObjectiveAttribute')
-																	: t('updateObjAttrNoContributor'),
+															message: t('ObjectiveCycleChange'),
 															module: 'user',
 															data: { date: end, okr: okr, startDate: start },
 															dateRange: range,
