@@ -97,6 +97,7 @@
 	min-width: 636px;
 	max-height: 400px;
 	max-height: unset;
+	min-height: 400px;
 	overflow-y: unset;
 	position: absolute;
 	background: $color-white;
@@ -142,6 +143,7 @@
 			@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 			@include border-radius(6px);
 			max-height: 306px;
+			//min-height: 306px;
 			overflow: auto;
 			.user-info:hover {
 				background-color: $color-hover;
@@ -179,7 +181,8 @@
 			.link_objective_data {
 				font-size: $font-size-base;
 				font-weight: $font-weight-bold;
-				max-height: 18em;
+				max-height: 285px;
+				min-height: 285px;
 				overflow: auto;
 				ul li {
 					border-bottom: 1.4px solid $color-hover;
