@@ -372,6 +372,7 @@ export default function Notification(props) {
 			setNotSameCycleId(true)
 			setModalOpen(true)
 		} else if (item?.url.toLowerCase().includes('conversations') && parseInt(conversationsCycleId) > parseInt(currentCycleId)) {
+			redirectToCycle(conversationsCycleId);
 			if (employeeId === userDetail.employeeId) {
 				//if request one to one Done on other's OKR
 				props.resetOkr();
@@ -385,9 +386,10 @@ export default function Notification(props) {
 					})
 				);
 				handleNotificationClose();
-				history.push(HOME);
+				setTimeout(() => {
+					history.push(HOME);
+				}, 1000);
 			} else {
-				redirectToCycle(conversationsCycleId);
 				//if request one to one Done on self OKR
 				const data = `empId=${employeeId}`;
 				const resp = await props.getUserById(data);
@@ -654,6 +656,8 @@ export default function Notification(props) {
 					props.updateRoute(HOME);
 				}
 			} else if (item.url && item.url.includes('KRAcceptDecline')) {
+				const krCycle = itemArray[5] ? parseInt(itemArray[5]) : 0; 
+				redirectToCycle(krCycle);
 				removeLocalStorageItem('currentUser');
 				const itemArray = item.url && item.url.split('/');
 				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0; // this is objective id

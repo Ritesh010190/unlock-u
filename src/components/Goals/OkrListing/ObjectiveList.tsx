@@ -167,7 +167,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			setIsCfrUpdated(false);
 		}
 	}, [openCFR]);
-
+	
 	useEffect(() => {
 		let isConversationRedirection = getLocalStorageItem('isConversationRedirection');
 		if (currentUser) {
@@ -182,8 +182,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					getConversationById();
 				}
 			}
-		} else {
-			if (
+		} else if (
 				props.listOkrSuccess === 'success' &&
 				listOkrResult.myGoalOkrResponses?.length &&
 				!isConversationRedirection
@@ -192,8 +191,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					setLocalStorageItem('isConversationRedirection', 'true');
 					getConversationById();
 				}
-			}
-		}
+		} 
+		// else if (
+		// 		props.listOkrSuccess === 'success' &&
+		// 		listOkrResult.myGoalOkrResponses?.length &&
+		// 		isConversationRedirection
+		// ) {
+			
+		// }
+		
 
 		let isNoteRedirection = getLocalStorageItem('isNoteRedirection');
 		if (
