@@ -51,7 +51,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
-	const cycleId: any = getLocalStorageItem('cycleId') || 0;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const defaultGaolDateError = { error: '', helperText: '', type: '' };
 	const defaultFormError = { error: '', helperText: '', type: '' };
 
@@ -171,13 +171,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 				new Date(formatDate(date) || new Date()),
 				'days'
 			);
-
+			const selectedCycleId: any = cycleId;
 			return {
 				...item,
 				isTyped: false,
 				dueDate: datesDifferenceInDays
 					? formatDate(date)
-					: cycle?.organisationCycleId !== parseInt(cycleId)
+					: cycle?.organisationCycleId !== parseInt(selectedCycleId)
 					? formatDate(date)
 					: formatDate(date),
 				startDate: startDate,
@@ -523,7 +523,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 							setOpenDrawer(false);
 							setGoalsAttribute({});
 							setGoalDetail({});
-							if (goalsAttribute.objectiveCycleId !== props.userSelectedCycle?.organisationCycleId) {
+							if (
+								goalsAttribute.objectiveCycleId &&
+								goalsAttribute.objectiveCycleId !== props.userSelectedCycle?.organisationCycleId
+							) {
 								props.redirectToCycleId(goalsAttribute.objectiveCycleId);
 							} else {
 								fetchOkr();
