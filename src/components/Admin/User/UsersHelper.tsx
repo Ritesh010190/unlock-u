@@ -63,9 +63,10 @@ export const isFieldValid = (field: string, fieldValue: any, t: any): string => 
 		case userDataFields.lastName:
 			if (fieldValue.trim() === '') {
 				return t(userDataRequiredFieldsErrorMsg[field]);
-			} else if (checkForSpace(fieldValue)) {
-				return t(userDataRequiredFieldsErrorMsg[field + 'Invalid']);
-			}
+			} 
+			// else if (checkForSpace(fieldValue)) {
+			// 	return t(userDataRequiredFieldsErrorMsg[field + 'Invalid']);
+			// }
 			return '';
 		case userDataFields.designation:
 			return fieldValue.trim() === '' ? t(userDataRequiredFieldsErrorMsg[field]) : '';
