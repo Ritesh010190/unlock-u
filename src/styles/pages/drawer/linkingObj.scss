@@ -151,9 +151,9 @@
 		}
 		.linking-objective-content {
 			position: absolute;
-			background-color: $color-white;
+			//background-color: $color-white;
 			min-height: 306px;
-			@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
+			//@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 			width: 100%;
 			z-index: -1;
 			top: 3em;
