@@ -950,5 +950,6 @@
 	"contributionLost": "Contribution/Progress made by you to this KR will be lost. Do you want to continue?",
 	"allContributors": "All Contributors (and their downstream contributors ) & their Contributions/Progress made to this KR (if any) will be lost and you will need to add contributors again with the updated metric values. Do you want to continue?",
 	"termDueDiff": "{{days}} days term",
-	"daysDueDiff": "Due in {{days}} days"
+	"daysDueDiff": "Due in {{days}} days",
+	"ObjectiveCycleChange": "You have modified the dates of Objective to another cycle which will impact the KR dates.  You will now be redirected to that cycles dashboard to view the changes. Do you want to continue?"
 }
