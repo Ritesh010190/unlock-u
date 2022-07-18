@@ -36,6 +36,7 @@ const mapStateToProps = (state) => {
 		orgReportStatus: state.reportsReducer.orgReportStatus,
 		leadingTeamsReport: state.reportsReducer.leadingTeamsReport,
 		myLeadingTeams: state.reportsReducer.myLeadingTeams,
+		userSelectedCycle: state.commonReducer.userSelectedCycle,
 	};
 };
 
