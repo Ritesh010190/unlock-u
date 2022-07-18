@@ -1239,7 +1239,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const shouldDateChangePopup = (okrData: any, date: any) => {
 		return (
 			new Date(date).toDateString() !== new Date(okrData.endDate).toDateString() &&
-			okrData.myGoalsDetails.filter((item: any) => item.keyDescription.length > 0).length > 0
+			okrData?.myGoalsDetails?.filter((item: any) => item.keyDescription.length > 0).length > 0
 		);
 	};
 	// Added below code for Date Range Picker ==> Start
