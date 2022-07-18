@@ -170,7 +170,7 @@ const LogoEditor = (props) => {
 							disableBoundaryChecks={false}
 							disableHiDPIScaling={false}
 							crossOrigin={'anonymous'}
-							className='image-section'
+							className={image ? 'image-section-white-bg' : 'image-section'}
 						/>
 					</Box>
 				</Box>
