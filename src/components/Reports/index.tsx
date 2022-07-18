@@ -30,7 +30,7 @@ const Reports = (props: any) => {
 
 	return (
 		<>
-			{isReportDataAvailable || props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
+			{isReportDataAvailable && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
 				<Fragment>
 					<Header
 						tabSelected={tabSelected}
