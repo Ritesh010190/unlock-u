@@ -537,7 +537,10 @@ export default function TenureNavigation(props) {
 																aria-controls='panel1a-content'
 																id='panel1a-header'
 															>
-																<Typography>Year {keys.year}</Typography>
+																<Typography>
+																	Year {keys.year}
+																	{keys.isOkrAvailable && <CycleIcon />}
+																</Typography>
 															</ExpansionPanelSummary>
 															<ExpansionPanelDetails>
 																<List component='nav' aria-label={t('HeaderTenureNavigation')}>
