@@ -301,6 +301,15 @@ export const OkrCard: React.FC<any> = (props) => {
 		}
 		return recentL;
 	};
+
+	useEffect(() => {
+		if (props.listOkrSuccess === 'success' && tabValue === 1) {
+			let teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+			getMyTeamOKR(teamData);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [props.listOkrSuccess]);
+
 	const getMyTeamOKR = (teamDetails: any) => {
 		const { teamId } = teamDetails;
 		if (teamId && !apiLoading) {
