@@ -36,7 +36,7 @@ import { UserAvatar } from '../Common/UserAvatar';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import moment from 'moment';
-
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -53,12 +53,16 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		kr,
 		t,
 	} = props;
+	const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [selectedGoalData, setSelectedGoalData] = useState<any>(null);
 	const [sourceContributor, setSourceContributor] = useState<any>();
 	const [parentData, setParentData] = useState<any>({});
+	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>();
+	const [selectedDateRange, setSelectedDateRange] = useState<any>();
+	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const filterGoal =
 		goalList &&
 		clone(goalList).filter(
@@ -69,7 +73,26 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 				goal.goalTypeId !== Enums.ONE &&
 				!goal.isPrivate
 		);
+	useEffect(() => {
+		const startDateValue = orphanKRData.startDate;
+		const endDateValue = orphanKRData.dueDate;
+		updateDueDays(startDateValue, endDateValue);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [orphanKRData?.startDate, orphanKRData.dueDate]);
 
+	useEffect(() => {
+		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
+			allCycleDetails.cycleDetails.forEach((cycleDetails: any) => {
+				const currentQuarterDetails = cycleDetails.quarterDetails.find(
+					(item: any) => item.organisationCycleId === props?.okr?.objectiveCycleId
+				);
+				if (currentQuarterDetails) {
+					setSelectedCycleDetails({ ...currentQuarterDetails, year: props?.okr?.year });
+				}
+			});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 	useEffect(() => {
 		const { metricId } = keyData;
 		if (metricId) {
@@ -181,13 +204,6 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		});
 	};
 
-	useEffect(() => {
-		const startDateValue = orphanKRData.startDate;
-		const endDateValue = orphanKRData.dueDate;
-		updateDueDays(startDateValue, endDateValue);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [orphanKRData?.startDate, orphanKRData.dueDate]);
-
 	const updateDueDays = (startDt: any, endDt: any) => {
 		const diffInDays = getDueDays(startDt, endDt);
 		setDueDaysDiff(diffInDays);
@@ -202,8 +218,6 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		krAttrDateError.type === 'Date' && setKRAttrDateError({ error: '', helperText: '', type: '' });
 		setIsAcceptKRFormUpdated(true);
 	};
-	const [selectedDateRange, setSelectedDateRange] = useState<any>();
-	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 
 	return (
 		<Box className='drawer-inner-content'>
@@ -259,7 +273,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
-					<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
+						<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 						<ReactDateRangePicker
 							type={'AddContributor'}
 							currentCycleEndDate={new Date(orphanKRData?.dueDate)}
@@ -285,15 +299,17 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 								setSelectedDateRange(range);
 								dateChangeHandler(range, start, end, selectionType);
 							}}
-							bottomChildComponent={props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-								<>{`${dueDaysDiff} days term`}</>
-							) : (
-								<>{`Due in ${dueDaysDiff} days`}</>
-							)}
+							bottomChildComponent={
+								selectedCycleDetails?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+									<>{`${dueDaysDiff} days term`}</>
+								) : (
+									<>{`Due in ${dueDaysDiff} days`}</>
+								)
+							}
 							allCycleDetails={[]}
 							dueDaysDiff={dueDaysDiff}
 							setDueDaysDiff={setDueDaysDiff}
-							isCurrentCycle={props.userSelectedCycle.organisationCycleId}
+							isCurrentCycle={props.userSelectedCycle}
 							isCycleVisible={false}
 							isEndOfMonthVisible={false}
 							numberOfCalendars={Enums.TWO}
@@ -303,14 +319,16 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 						<Box className='cycle-and-remaining-days'>
 							<Typography variant='h6'>
 								{`${t('cycle')} ${
-									props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
+									selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
 								}`}
 							</Typography>
-							<Typography variant='body2'>{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+							<Typography variant='body2'>
+								{selectedCycleDetails?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 									<>{`${dueDaysDiff} days term`}</>
 								) : (
 									<>{`Due in ${dueDaysDiff} days`}</>
-								)}</Typography>
+								)}
+							</Typography>
 						</Box>
 					</Box>
 					<Box className='drawer-input-field kr-measure-unit'>
