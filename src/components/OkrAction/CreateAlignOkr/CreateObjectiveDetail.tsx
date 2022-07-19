@@ -375,26 +375,37 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 														// dateChangeHandler(range, start, end, selectionType);
 														// setSelectedDateRange(range);
 														// console.log(range);
-														if (userCycleChanged && !isDisabled()) {
+														if (!isDisabled()) {
+															setModalPropsOKR({
+																open: true,
+																type: 'updateDateForOKR',
+																message: hasContributor(objectiveDetail)
+																	? t('updateObjectiveAttribute')
+																	: t('updateObjAttrNoContributor'),
+																module: 'user',
+																data: { date: end, okr: objectiveDetail, startDate: start },
+																dateRange: range,
+																selectedQuarterData: selectedQuarterData,
+															});
+														} else {
 															handleDateChange(end, '', start, selectedCycleDetails);
 															setUserCycleChanged(false);
-														} else {
-															if (isDisabled()) {
-																handleDateChange(end, '', start, selectedCycleDetails);
-																setUserCycleChanged(false);
-															} else {
-																setModalPropsOKR({
-																	open: true,
-																	type: 'updateDateForOKR',
-																	message: hasContributor(objectiveDetail)
-																		? t('updateObjectiveAttribute')
-																		: t('updateObjAttrNoContributor'),
-																	module: 'user',
-																	data: { date: end, okr: objectiveDetail, startDate: start },
-																	dateRange: range,
-																	selectedQuarterData: selectedQuarterData,
-																});
-															}
+															// if (isDisabled()) {
+															// 	handleDateChange(end, '', start, selectedCycleDetails);
+															// 	setUserCycleChanged(false);
+															// } else {
+															// 	setModalPropsOKR({
+															// 		open: true,
+															// 		type: 'updateDateForOKR',
+															// 		message: hasContributor(objectiveDetail)
+															// 			? t('updateObjectiveAttribute')
+															// 			: t('updateObjAttrNoContributor'),
+															// 		module: 'user',
+															// 		data: { date: end, okr: objectiveDetail, startDate: start },
+															// 		dateRange: range,
+															// 		selectedQuarterData: selectedQuarterData,
+															// 	});
+															// }
 														}
 													} else {
 														if (isDisabled()) {

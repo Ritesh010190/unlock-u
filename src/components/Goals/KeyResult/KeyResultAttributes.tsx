@@ -230,12 +230,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} catch (e) {}
 	};
 
-	const handleMetricChangeCloseModal = () => {
-		setChangeMetricModalProps({
-			...changeMetricModalProps,
-			open: false,
-			metricPopupDisplayed: true,
-		});
+	const handleMetricChangeCloseModal = (event: any, type: Number) => {
+		if (type === 1) {
+			setChangeMetricModalProps({
+				...changeMetricModalProps,
+				open: false,
+				metricPopupDisplayed: true,
+			});
+		} else {
+			setChangeMetricModalProps({
+				...changeMetricModalProps,
+				open: false,
+			});
+		}
 		// handelCurrentValueChange(changeMetricModalProps.event);
 	};
 
@@ -776,6 +783,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			);
 			let endDate = keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate;
 			setSelectedDateRange(getDateRange(startDate, endDate));
+			updateDueDays(startDate, endDate);
 		}
 	}, [goalDetail?.okr?.startDate, goalDetail?.okr?.dueDate]);
 
@@ -958,10 +966,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												id={`measure-btn-${index}`}
 												icon={<Component />}
 												text={item.description}
-												// disabled={
-												// 	goalDetail?.actionType === 'editKR' &&
-												// 	goalDetail?.okr?.owner !== loggedInUserDetail.employeeId
-												// }
+												disabled={
+													// goalDetail?.actionType === 'editKR' &&
+													// goalDetail?.okr?.owner !== loggedInUserDetail.employeeId &&
+													goalDetail?.kr?.importedId > 0
+												}
 												// disabled={
 												// 	goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE
 												// 		? true
@@ -1059,7 +1068,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															open: true,
 															event: event,
 															message: t('changeTargetValue'),
-															metricPopupDisplayed: true,
 														});
 													} else {
 														handelCurrentValueChange(event);
@@ -1134,7 +1142,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															open: true,
 															event: event,
 															message: t('changeTargetValue'),
-															metricPopupDisplayed: true,
 														});
 													} else {
 														handelTargetValueChange(event);
