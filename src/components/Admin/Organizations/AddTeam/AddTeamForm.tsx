@@ -224,6 +224,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 													}
 													disabled={isEditForm === true}
 													isMenuOpen={setIsMenuOpen}
+													hideLoadMore={true}
 												/>
 											</Box>
 										</Tooltip>

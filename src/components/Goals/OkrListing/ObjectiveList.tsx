@@ -1366,6 +1366,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											// 	isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
 											// 	appDrawerInfo={props.appDrawerInfo}
 											// />
+
 											<Box className='timeline-field'>
 												<Box className='calendar-btn'>
 													<OKRButton
@@ -1375,10 +1376,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													/>
 												</Box>
 												<Typography variant='h6'>
-													{selectedCycleDetails?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-														<>{`${dueDaysDiff} days term`}</>
-													) : (
+													{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
 														<>{`Due in ${dueDaysDiff} days`}</>
+													) : (
+														<>{`${dueDaysDiff} days term`}</>
 													)}
 												</Typography>
 											</Box>
@@ -1846,7 +1847,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															// />
 															<Box className='timeline-field'>
 																<Box className='calendar-btn'>
-																	<OKRButton disabled text={getMonthDate(kr.dueDate)} icon={<CalendarIcon />} />
+																	<OKRButton
+																		disabled
+																		text={`${getMonthDate(kr.dueDate)} (${props.userSelectedCycle.label})`}
+																		icon={<CalendarIcon />}
+																	/>
 																</Box>
 																<Typography variant='h6'>
 																	{parseInt(selectedCycleDetails?.organisationCycleId) >
@@ -1854,8 +1859,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		`${dueDaysDiff} days term`
 																	) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
 																		<>{`${dueDaysDiff} days term`}</>
+																	) : parseInt(selectedCycleDetails?.organisationCycleId) < parseInt(currentCycleId) ? (
+																		`${dueDaysDiff} days term`
 																	) : (
-																		`Due in ${dueDaysDiff} days`
+																		// `Due in ${dueDaysDiff} days`
+																		<></>
 																	)}
 																</Typography>
 															</Box>
