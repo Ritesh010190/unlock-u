@@ -20,6 +20,9 @@
 					@include border-radius(90px!important);
 					background: $color-editor-bar;
 				}
+				.e-icons {
+					font-family: 'e-icons' !important;
+				}
 			}
 			.e-rte-content {
 				@include border-radius(0px 0px 6px 6px);
