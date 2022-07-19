@@ -601,7 +601,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										) : (
 											<></>
 										),
-										okr.actionLevel > 0 && (
+										okr.actionLevel > 0 && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
 											<MenuItem
 												id={'nudge-person'}
 												onClick={(e) => {
@@ -666,22 +666,24 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('alignmentMap')} />
 											</MenuItem>
 										),
-										<MenuItem
-											key={`nudgeDirectReport`}
-											id={`nudge-direct-report`}
-											onClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												setAnchorEl(null);
-												setOpenMenu(false);
-												nudgePerson(okr);
-											}}
-										>
-											<ListItemIcon>
-												<NudgeTeamIcon />
-											</ListItemIcon>
-											<ListItemText primary={t('nudgePerson')} />
-										</MenuItem>,
+										props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
+											<MenuItem
+												key={`nudgeDirectReport`}
+												id={`nudge-direct-report`}
+												onClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													setAnchorEl(null);
+													setOpenMenu(false);
+													nudgePerson(okr);
+												}}
+											>
+												<ListItemIcon>
+													<NudgeTeamIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('nudgePerson')} />
+											</MenuItem>
+										),
 										checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
 											[
 												<MenuItem

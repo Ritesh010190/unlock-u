@@ -145,16 +145,15 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 			)}
 			{teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses && teamsOKRDetails?.myGoalOkrResponses.length ? (
 				<Fragment>
-					<Box className='pad-container'>
-						<OkrListingHead
-							sortGoalList={sortTeamGoalList}
-							sortingColumn={sortingColumn}
-							sortOrder={sortOrder}
-							showArchiveList={false}
-							expandCollapseAll={expandCollapseAll}
-							isExpandAll={isExpandAll}
-						/>
-					</Box>
+					<OkrListingHead
+						sortGoalList={sortTeamGoalList}
+						sortingColumn={sortingColumn}
+						sortOrder={sortOrder}
+						showArchiveList={false}
+						expandCollapseAll={expandCollapseAll}
+						isExpandAll={isExpandAll}
+					/>
+
 					<Box className='pad-container'>
 						<TeamsOkrList
 							{...props}
