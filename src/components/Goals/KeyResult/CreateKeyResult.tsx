@@ -10,6 +10,7 @@ import { KeyResultAttributes } from './KeyResultAttributes';
 import {
 	formatDate,
 	getCurrentUserDetails,
+	getDateRange,
 	getDifferenceBetweenDates,
 	getDueDays,
 	getMonthDate,
@@ -186,6 +187,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		props.setParentKeyAttribute && props.setParentKeyAttribute(keyAttribute);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [keyAttribute]);
+	
+	useEffect(() => {
+		setSelectedDateRange(getDateRange(keyData.startDate, keyData.dueDate));
+	}, [keyData.startDate, keyData.dueDate]);
 
 	useEffect(() => {
 		if (krFocus) {
@@ -635,11 +640,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 															bottomChildComponent={
 																parseInt(selectedCycleDetails?.organisationCycleId) >
 																parseInt(props.userSelectedCycle?.organisationCycleId) ? (
-																	<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
+																	<>{`${getDueDays(keyData.startDate, keyData.dueDate)} days term`}</>
 																) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(props.currentCycleId) ? (
-																	<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
+																	<>{`${getDueDays(keyData.startDate, keyData.dueDate)} days term`}</>
 																) : (
-																	<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days`}</>
+																	<>{`Due in ${getDueDays(keyData.startDate, keyData.dueDate)} days`}</>
 																)
 															}
 															allCycleDetails={allCycleDetails}
