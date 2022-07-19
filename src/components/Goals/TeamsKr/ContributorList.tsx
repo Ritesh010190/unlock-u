@@ -590,7 +590,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																				<DueDateInput
 																					data={selectedUser}
 																					selectedCycleDetails={props.userSelectedCycle}
-																					okrDueDate={props.okr?.dueDate}
+																					okrDueDate={keyAttribute?.dueDate}
 																					durationCycleDetail={props.durationCycleDetail}
 																					valueChanged={valueChanged}
 																				/>
