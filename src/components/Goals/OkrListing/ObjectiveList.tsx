@@ -1852,7 +1852,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																<Box className='calender-date'>
 																	<Box className='timeline-field'>
 																		<Box className='calendar-btn'>
-																			<OKRButton text={getMonthDate(kr.dueDate)} icon={<CalendarIcon />} />
+																			<OKRButton 
+																				text={`${getMonthDate(kr.dueDate)} (${props.userSelectedCycle.label})`}
+																				icon={<CalendarIcon />} 
+																			/>
 																		</Box>
 																		<Typography variant='h6'>
 																			{parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId) ? (

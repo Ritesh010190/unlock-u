@@ -764,7 +764,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			);
 			let endDate = keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate
 			setSelectedDateRange(getDateRange(startDate, endDate));
-	
+			updateDueDays(startDate, endDate);
 		}
 	}, [goalDetail?.okr?.startDate, goalDetail?.okr?.dueDate	]);
 
