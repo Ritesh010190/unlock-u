@@ -334,7 +334,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 														</Tooltip>
 													) : (
 														<Typography variant='h4'>
-															{(loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName).substring(0, 25) + '...'}
+															{loginUserAvatar?.firstName} {loginUserAvatar?.lastName}
 														</Typography>
 													)
 												}
@@ -433,7 +433,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																	</Tooltip>
 																) : (
 																	<Typography variant='h4'>
-																		{(item?.firstName + ' ' + item?.lastName).substring(0, 25) + '...'}
+																		{item?.firstName} {item?.lastName}
 																	</Typography>
 																)
 															}
