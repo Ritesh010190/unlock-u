@@ -172,19 +172,29 @@ export const CreateObjective: React.FC<any> = (props) => {
 				'days'
 			);
 			const selectedCycleId: any = cycleId;
+			let dueDt = datesDifferenceInDays
+				? formatDate(date)
+				: cycle?.organisationCycleId !== parseInt(selectedCycleId)
+					? formatDate(date)
+					: formatDate(date);
+			const updatedContributor = item?.contributors?.map((contrib: any) => {
+				return {
+					...contrib,
+					dueDate: dueDt,
+				    startDate: startDate,
+				}
+			});
+
 			return {
 				...item,
 				isTyped: false,
-				dueDate: datesDifferenceInDays
-					? formatDate(date)
-					: cycle?.organisationCycleId !== parseInt(selectedCycleId)
-					? formatDate(date)
-					: formatDate(date),
+				dueDate: dueDt,
 				startDate: startDate,
 				objectiveCycleId: cycle?.organisationCycleId ? cycle.organisationCycleId : objectiveDetail.objectiveCycleId,
 				year: cycle?.year,
 				symbol: cycle?.symbol,
 				cycleDetailData: cycle || item?.cycleDetailData,
+				contributors: updatedContributor,
 			};
 		});
 
@@ -246,11 +256,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 		const updatedData =
 			myGoalsDetails && myGoalsDetails.length > 0
 				? myGoalsDetails?.map((item: any) => {
-						return {
-							...item,
-							isTyped: false,
-						};
-				  })
+					return {
+						...item,
+						isTyped: false,
+					};
+				})
 				: [];
 		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: [...updatedData], objectiveName: value, isTyped: true });
 		getCallAutoSave({ ...objectiveDetail, myGoalsDetails: [...updatedData], objectiveName: value, isTyped: true });
@@ -550,8 +560,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 							goalTypeId: goalsAttribute.goalTypeId
 								? goalsAttribute.goalTypeId
 								: objectiveDetail.goalTypeId
-								? objectiveDetail.goalTypeId
-								: 2,
+									? objectiveDetail.goalTypeId
+									: 2,
 							goalNatureId: goalsAttribute.goalNatureId,
 							objectiveName: goalsAttribute.objectiveName
 								? goalsAttribute.objectiveName
@@ -560,8 +570,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 								goalsAttribute.isPrivate === false
 									? goalsAttribute.isPrivate
 									: objectiveDetail.isPrivate
-									? objectiveDetail.isPrivate
-									: goalsAttribute.isPrivate,
+										? objectiveDetail.isPrivate
+										: goalsAttribute.isPrivate,
 							objectiveDescription: goalsAttribute.objectiveDescription
 								? goalsAttribute.objectiveDescription
 								: objectiveDetail.objectiveDescription,
@@ -585,10 +595,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 										? goalsAttribute.owner
 										: objectiveDetail.owner
 									: goalsAttribute.teamOkrRequests[0]?.isMyTeam
-									? goalsAttribute.owner
 										? goalsAttribute.owner
-										: objectiveDetail.owner
-									: goalsAttribute.teamOkrRequests[0].organisationHead,
+											? goalsAttribute.owner
+											: objectiveDetail.owner
+										: goalsAttribute.teamOkrRequests[0].organisationHead,
 
 							// (goalsAttribute.teamOkrRequests[0]?.isMyTeam)
 							// 	? (goalsAttribute.owner ? goalsAttribute.owner : objectiveDetail.owner)
@@ -697,9 +707,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 					const updatedDetail =
 						myGoalsDetails && myGoalsDetails.length > 0
 							? myGoalsDetails.map((element: any, index: number) => {
-									element.goalKeyId = getGoalKeyId(element, index);
-									return element;
-							  })
+								element.goalKeyId = getGoalKeyId(element, index);
+								return element;
+							})
 							: [];
 					const request = {
 						...objectiveDetail,
@@ -801,27 +811,27 @@ export const CreateObjective: React.FC<any> = (props) => {
 			type === 4
 				? request
 				: type === 3 && request?.goalObjectiveId && request?.goalObjectiveId > 0
-				? request
-				: objectiveDetail;
+					? request
+					: objectiveDetail;
 		let isNew =
 			type === 4 && apiRequest?.goalObjectiveId && apiRequest?.goalObjectiveId > 0
 				? false
 				: type === 3 && apiRequest?.goalObjectiveId && apiRequest?.goalObjectiveId > 0
-				? false
-				: true;
+					? false
+					: true;
 		if (type === 1 || type === 2) {
 			if (autoSaveData) {
 				const { myGoalsDetails } = objectiveDetail;
 				const updatedDetail =
 					myGoalsDetails && myGoalsDetails.length > 0
 						? myGoalsDetails.map((element: any, index: number) => {
-								element.goalKeyId = getGoalKeyId(element, index);
-								element.contributors.map((ele: any) => {
-									ele.krStatusId = Enums.KR_STATUS_PENDING;
-									return ele;
-								});
-								return element;
-						  })
+							element.goalKeyId = getGoalKeyId(element, index);
+							element.contributors.map((ele: any) => {
+								ele.krStatusId = Enums.KR_STATUS_PENDING;
+								return ele;
+							});
+							return element;
+						})
 						: [];
 				const updatedRequest = {
 					...objectiveDetail,
@@ -836,13 +846,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 			const updatedDetail =
 				objectiveDetail.myGoalsDetails && objectiveDetail.myGoalsDetails.length > 0
 					? objectiveDetail.myGoalsDetails.map((element: any, index: number) => {
-							element.goalKeyId = getGoalKeyId(element, index);
-							element.contributors.map((ele: any) => {
-								ele.krStatusId = Enums.KR_STATUS_PENDING;
-								return ele;
-							});
-							return element;
-					  })
+						element.goalKeyId = getGoalKeyId(element, index);
+						element.contributors.map((ele: any) => {
+							ele.krStatusId = Enums.KR_STATUS_PENDING;
+							return ele;
+						});
+						return element;
+					})
 					: [];
 			const updatedRequest = {
 				...objectiveDetail,
@@ -978,13 +988,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 		const updatedDetail =
 			myGoalsDetails && myGoalsDetails.length > 0
 				? myGoalsDetails.map((element: any, index: number) => {
-						element.goalKeyId = getGoalKeyId(element, index);
-						element.contributors.map((ele: any) => {
-							ele.krStatusId = Enums.KR_STATUS_PENDING;
-							return ele;
-						});
-						return element;
-				  })
+					element.goalKeyId = getGoalKeyId(element, index);
+					element.contributors.map((ele: any) => {
+						ele.krStatusId = Enums.KR_STATUS_PENDING;
+						return ele;
+					});
+					return element;
+				})
 				: [];
 		// delayedQuery({
 
@@ -1082,8 +1092,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					isAutoSaving={isAutoSaving}
 					quarterSymbol={quarterSymbol}
 					setParentKeyAttribute={setParentKeyAttribute}
-					setCallOut={() => {}}
-					setAnchorElCallouts={() => {}}
+					setCallOut={() => { }}
+					setAnchorElCallouts={() => { }}
 					krFocus={krFocus}
 					{...props}
 				/>
