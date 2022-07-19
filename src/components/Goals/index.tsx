@@ -837,8 +837,11 @@ export const Goals: React.FC<any> = (props) => {
 	}, [props.userSelectedCycle]);
 
 	const redirectToCycle = (cycleId: number) => {
-		if (props.teamCycleDetails?.length) {
-			let cycleObj = getSelectedCycle(cycleId, props.teamCycleDetails);
+		const cycleDetails =
+			props.teamCycleDetails ||
+			(getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || ''));
+		if (cycleDetails?.length) {
+			let cycleObj = getSelectedCycle(cycleId, cycleDetails);
 			if (cycleObj?.quarter) {
 				props.updateCurrentCycleId(cycleObj?.quarter);
 			}
