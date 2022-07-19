@@ -1376,10 +1376,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															/>
 														</Box>
 														<Typography variant='h6'>
-															{selectedCycleDetails?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-																<>{`${dueDaysDiff} days term`}</>
-															) : (
+															{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
 																<>{`Due in ${dueDaysDiff} days`}</>
+															) 
+															: (
+																<>{`${dueDaysDiff} days term`}</>
 															)}
 														</Typography>
 													</Box>
@@ -1851,16 +1852,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																<Box className='calender-date'>
 																	<Box className='timeline-field'>
 																		<Box className='calendar-btn'>
-																			<OKRButton text={getMonthDate(kr.dueDate)} icon={<CalendarIcon />} />
+																			<OKRButton 
+																				text={`${getMonthDate(kr.dueDate)} (${props.userSelectedCycle.label})`}
+																				icon={<CalendarIcon />} 
+																			/>
 																		</Box>
-																		<Typography variant='h6'>{parseInt(selectedCycleDetails?.organisationCycleId) >
-																			parseInt(isCurrentCycle?.organisationCycleId) ? (
-																			`${dueDaysDiff} days term`
-																		) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-																			<>{`${dueDaysDiff} days term`}</>
-																		) : (
-																			`Due in ${dueDaysDiff} days`
-																		)}</Typography>
+																		<Typography variant='h6'>
+																			{parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId) ? (
+																				`${dueDaysDiff} days term`
+																			) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
+																				<>{`${dueDaysDiff} days term`}</>
+																			) 
+																			: parseInt(selectedCycleDetails?.organisationCycleId) < parseInt(currentCycleId) ? (
+																				`${dueDaysDiff} days term`
+																				// `Due in ${dueDaysDiff} days`
+																			) : <></>}
+																		</Typography>
 																	</Box>
 																</Box>
 															</Box>
