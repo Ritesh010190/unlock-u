@@ -710,7 +710,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								<Box className='kr-metrics-fileds'>
 									<Box className='kr-metrics-fileds-inner'>
 										<TextField
-											disabled={krContributorDetail?.isAddedNew ? false : true}
+											// disabled={krContributorDetail?.isAddedNew ? false : true}
 											value={krContributorDetail.startValue || ''}
 											className='current-value helperText-bottom'
 											id='kr-contributor-start-value'
@@ -766,7 +766,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											{'/'}
 										</Box>
 										<TextField
-											disabled={krContributorDetail?.isAddedNew ? false : true}
+											// disabled={krContributorDetail?.isAddedNew ? false : true}
 											value={krContributorDetail.targetValue || ''}
 											className='target-value helperText-bottom'
 											id='kr-contributor-target-value'
