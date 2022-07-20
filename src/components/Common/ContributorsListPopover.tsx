@@ -332,6 +332,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																{loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName}
 															</Typography>
 														</Tooltip>
+													) : loginUserAvatar?.firstName &&
+													  loginUserAvatar?.lastName &&
+													  (loginUserAvatar?.firstName + loginUserAvatar?.lastName).length > 15 ? (
+														<Tooltip title={loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName} arrow>
+															<Typography className='tooltip-text' component='span' variant='h4'>
+																{loginUserAvatar?.firstName + ' ' + loginUserAvatar?.lastName}
+															</Typography>
+														</Tooltip>
 													) : (
 														<Typography variant='h4'>
 															{loginUserAvatar?.firstName} {loginUserAvatar?.lastName}
@@ -426,6 +434,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																item?.firstName &&
 																item?.lastName &&
 																(item?.firstName + item?.lastName).length > 15 ? (
+																	<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																		<Typography className='tooltip-text' component='span' variant='h4'>
+																			{item?.firstName + ' ' + item?.lastName}
+																		</Typography>
+																	</Tooltip>
+																) : item?.firstName &&
+																  item?.lastName &&
+																  (item?.firstName + item?.lastName).length > 15 ? (
 																	<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
 																		<Typography className='tooltip-text' component='span' variant='h4'>
 																			{item?.firstName + ' ' + item?.lastName}

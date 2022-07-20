@@ -1807,6 +1807,14 @@
 				@include border-radius(100%);
 			}
 		}
+		.contributordetails-left{
+			.tooltip-text {			
+				display: block;			
+				max-width: 140px;			
+				overflow: hidden;			
+				text-overflow: ellipsis;			
+			}
+		}
 	}
 	&.contributorPopup-krLevel {
 		.contributor-details-inner {
