@@ -48,6 +48,7 @@ interface OKRDrawerProps {
 	appDrawerInfo?: any;
 	nextButtonTooltip?: any;
 	drawerHead?: any;
+	apiCallComplete?: any;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -84,6 +85,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		drawerHead = true,
 		isAnyDrawerOpened,
 		appDrawerInfo,
+		apiCallComplete,
 	} = props;
 	const { t } = useTranslation();
 	//callout popup
@@ -132,7 +134,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			}
 		}
 	}, [open]);
-
+	
 	return (
 		<Drawer
 			className={drawerClassName || 'main-drawer-panel main-drawer-titlepanel'}
@@ -224,7 +226,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 						{!Boolean(hideDefaultButton) ? (
 							<Box {...({ ref: saveButtonRef } as any)}>
 								<OKRButton
-									disabled={isSaveButtonDisabled || false}
+									disabled={(isSaveButtonDisabled || false) || apiCallComplete}
 									title={
 										activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
 											? nextButtonTooltip
