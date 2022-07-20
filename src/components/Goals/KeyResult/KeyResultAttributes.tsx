@@ -196,7 +196,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				);
 				setIsBoolean(null);
 			} else if (keyData.metricId === 4 || keyAttribute.metricId === 4) {
-				setIsBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId));
+				setIsBoolean(metricMasters?.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId));
 			} else {
 				setIsNoUnitOrBoolean(null);
 				setIsBoolean(null);
