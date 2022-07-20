@@ -182,6 +182,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					...contrib,
 					dueDate: dueDt,
 				    startDate: startDate,
+					year: cycle?.year,
+				    cycleId: cycle?.organisationCycleId ? cycle.organisationCycleId : objectiveDetail.objectiveCycleId,
 				}
 			});
 
