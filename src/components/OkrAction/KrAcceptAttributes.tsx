@@ -11,7 +11,7 @@ import { checkPermission } from '../../config/rolePermission';
 import { OneToOneModule } from '../Admin/AdminConstant';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 
 export const KrAcceptAttributes: React.FC<any> = (props) => {
 	const {
@@ -242,11 +242,14 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			setIsAcceptKRFormUpdated(false);
 			const response = await props.acceptKr(apiRequest);
 			setLoader(false);
-			console.log(props.userSelectedCycle);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				let userSelectedCycleId: any = cycleId;
 				if (orphanKRData?.objectiveCycleId !== parseInt(userSelectedCycleId)) {
 					setOpenDrawer({ open: false });
+					setTimeout(() => {
+						setLocalStorageItem('highlightGoal', orphanKRData?.goalObjectiveId);
+						setLocalStorageItem('goalType', 1);
+					}, 0);
 					setAcceptModalProps({ open: false, type: '', message: '', module: '' });
 					showApiMsgs(response?.data?.messageList?.Result, 'success');
 					props.redirectToCycleId(parseInt(orphanKRData?.objectiveCycleId));
