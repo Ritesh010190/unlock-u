@@ -178,6 +178,10 @@
 					fill: $color-secondary1;
 				}
 			}
+			h6 {
+				@include flex;
+				@include align-items(center);
+			}
 		}
 		.kr-progress-action {
 			cursor: pointer;
