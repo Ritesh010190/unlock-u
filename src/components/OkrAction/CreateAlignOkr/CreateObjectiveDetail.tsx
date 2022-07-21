@@ -375,10 +375,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 														// dateChangeHandler(range, start, end, selectionType);
 														// setSelectedDateRange(range);
 														// console.log(range);
-														if (userCycleChanged) {
-															handleDateChange(end, '', start, selectedCycleDetails);
-															setUserCycleChanged(false);
-														} else {
+														if (!isDisabled()) {
 															setModalPropsOKR({
 																open: true,
 																type: 'updateDateForOKR',
@@ -390,18 +387,43 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 																dateRange: range,
 																selectedQuarterData: selectedQuarterData,
 															});
+														} else {
+															handleDateChange(end, '', start, selectedCycleDetails);
+															setUserCycleChanged(false);
+															// if (isDisabled()) {
+															// 	handleDateChange(end, '', start, selectedCycleDetails);
+															// 	setUserCycleChanged(false);
+															// } else {
+															// 	setModalPropsOKR({
+															// 		open: true,
+															// 		type: 'updateDateForOKR',
+															// 		message: hasContributor(objectiveDetail)
+															// 			? t('updateObjectiveAttribute')
+															// 			: t('updateObjAttrNoContributor'),
+															// 		module: 'user',
+															// 		data: { date: end, okr: objectiveDetail, startDate: start },
+															// 		dateRange: range,
+															// 		selectedQuarterData: selectedQuarterData,
+															// 	});
+															// }
 														}
 													} else {
-														setModalPropsOKRCalendar({
-															open: true,
-															type: 'updateDateForOKR',
-															message: hasContributor(objectiveDetail)
-																? t('updateObjectiveAttribute')
-																: t('updateObjAttrNoContributor'),
-															module: 'user',
-															data: { date: end, okr: objectiveDetail, startDate: start },
-															dateRange: range,
-														});
+														if (isDisabled()) {
+															handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
+															setSelectedDateRange(range);
+															setUserCycleChanged(true);
+														} else {
+															setModalPropsOKRCalendar({
+																open: true,
+																type: 'updateDateForOKR',
+																message: hasContributor(objectiveDetail)
+																	? t('updateObjectiveAttribute')
+																	: t('updateObjAttrNoContributor'),
+																module: 'user',
+																data: { date: end, okr: objectiveDetail, startDate: start },
+																dateRange: range,
+															});
+														}
 														// setSelectedDateRange(range);
 														// handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
 													}

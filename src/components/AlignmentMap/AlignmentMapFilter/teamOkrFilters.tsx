@@ -110,25 +110,27 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box className='teams-filter-btns'>
-				{organisations.slice(0, 2).map((item: any) => (
-					<Fragment key={item.teamName}>
-						<OKRButton
-							className={`team-btn filterBtn ${
-								teamOkrFilterData && teamOkrFilterData.length && teamOkrFilterData[0].teamId === item.teamId
-									? 'active'
-									: ''
-							}`}
-							text={item.teamName}
-							handleClick={(e) => handleFilterClick(e, item)}
-							style={{
-								backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
-								color: getRandomColor(item.colorCode),
-							}}
-							percentage={item}
-							id={`team-name-${item?.teamId}`}
-						/>
-					</Fragment>
-				))}
+				{
+					organisations.length > 1 &&
+					(organisations.slice(0, 2).map((item: any) => (
+						<Fragment key={item.teamName}>
+							<OKRButton
+								className={`team-btn filterBtn ${teamOkrFilterData && teamOkrFilterData.length && teamOkrFilterData[0].teamId === item.teamId
+										? 'active'
+										: ''
+									}`}
+								text={item.teamName}
+								handleClick={(e) => handleFilterClick(e, item)}
+								style={{
+									backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+									color: getRandomColor(item.colorCode),
+								}}
+								percentage={item}
+								id={`team-name-${item?.teamId}`}
+							/>
+						</Fragment>
+					)))
+				}
 			</Box>
 
 			{organisations && organisations?.length > 2 && (

@@ -1346,6 +1346,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					...selectedContributorDetails,
 					...selectedUser,
 					cycleId: cycleId,
+					year: okrDetails.year,
 					goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
 					goalTypeId: okrDetails?.goalTypeId,
 					krStatusId: Enums.ONE,
@@ -1565,7 +1566,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				const response = await deleteContributor(data);
 				if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 					showApiMsgs(t('deletedMessage', { message: `${message}` }), 'success');
-					// fetchOkr();
+					fetchOkr();
 
 					// get objetiveId of kr which is being deleted
 					let cokr = myGoalList

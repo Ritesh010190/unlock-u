@@ -310,6 +310,16 @@ export const AddTeam: React.FC<any> = (props) => {
 				}
 			}
 		}
+		if (teamFormData?.teamLeaderId?.firstName === '' &&
+			teamFormData?.teamLeaderId?.lastName === '' &&
+			(teamFormData?.teamLeaderId?.employeeId === '' || 
+			teamFormData?.teamLeaderId?.employeeId === 0) &&
+			teamFormData?.teamLeaderId?.imagePath === '' &&
+			teamFormData?.parentId !== 0) {
+				setTimeout(() => {
+					showApiMsgs(t('unlockValetAddMsg'), 'success');
+				}, 1000);
+		}
 	};
 	//=================================//
 

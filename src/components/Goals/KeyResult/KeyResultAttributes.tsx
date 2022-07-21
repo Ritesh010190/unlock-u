@@ -23,6 +23,7 @@ import { OKRDrawer } from '../../Common/OKRDrawer';
 import DatePicker from '../../Common/DatePicker';
 import {
 	formatDate,
+	getDateRange,
 	getDueDays,
 	getRandomBackgroundColor,
 	getRandomColor,
@@ -78,6 +79,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		year,
 		activeOnboardingPanel,
 		getPermissionResult,
+		apiCallComplete,
+		setApiCallComplete,
 	} = props;
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -107,6 +110,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [goalTypeId, setGoalTypeId] = useState<number>(0);
 	const [krNatureData, setKrNatureData] = useState<any>({});
 	const [okrCycleDetail, setOkrCycleDetail] = useState<any>({});
+	const [changeMetricModalProps, setChangeMetricModalProps] = useState<any>({
+		open: false,
+		metricPopupDisplayed: false,
+	});
 
 	useEffect(() => {
 		const { actionType } = goalDetail || {};
@@ -191,7 +198,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				);
 				setIsBoolean(null);
 			} else if (keyData.metricId === 4 || keyAttribute.metricId === 4) {
-				setIsBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId));
+				setIsBoolean(metricMasters?.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId));
 			} else {
 				setIsNoUnitOrBoolean(null);
 				setIsBoolean(null);
@@ -223,6 +230,23 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					: [];
 			setMetricData(await Promise.all(updatedData));
 		} catch (e) {}
+	};
+
+	const handleMetricChangeCloseModal = (event: any, type: Number) => {
+		if (type === 1) {
+			setChangeMetricModalProps({
+				...changeMetricModalProps,
+				open: false,
+				metricPopupDisplayed: true,
+			});
+			checkNumber(changeMetricModalProps.value, changeMetricModalProps.keyName);
+		} else {
+			setChangeMetricModalProps({
+				...changeMetricModalProps,
+				open: false,
+			});
+		}
+		// handelCurrentValueChange(changeMetricModalProps.event);
 	};
 
 	const handleCloseModal = (event: any, type: Number) => {
@@ -416,7 +440,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		checkNumber(value, 'startValue');
 		setIsUpdated && setIsUpdated(true);
 		setIsStartValueUpdated(true);
-		if (contributorDetails.length > 0) {
+		if (contributorDetails.length > 0 && goalDetail?.okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
 			const updatedContributorDetails = contributorDetails.map((item: any) => ({
 				...item,
 				startValue: value,
@@ -435,7 +459,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setIsUpdated && setIsUpdated(true);
 		setIsTargetValueUpdated(true);
 		setKRAttrDateError({ error: '', helperText: '', type: '' });
-		if (contributorDetails.length > 0) {
+		if (contributorDetails.length > 0 && goalDetail?.okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
 			const updatedContributorDetails = contributorDetails.map((item: any) => ({
 				...item,
 				targetValue: value,
@@ -754,6 +778,18 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+	useEffect(() => {
+		if (goalDetail?.okr?.startDate && goalDetail?.okr?.dueDate) {
+			let startDate = getMinDate(
+				keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+				goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
+			);
+			let endDate = keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate;
+			setSelectedDateRange(getDateRange(startDate, endDate));
+			updateDueDays(startDate, endDate);
+		}
+	}, [goalDetail?.okr?.startDate, goalDetail?.okr?.dueDate]);
+
 	const updateDueDays = (startDt: any, endDt: any) => {
 		const diffInDays = getDueDays(startDt, endDt);
 		setDueDaysDiff(diffInDays);
@@ -770,6 +806,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<OKRDrawer
+				apiCallComplete={apiCallComplete}
 				headerTitle={t('KrAttributeText')}
 				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 				open={open}
@@ -781,6 +818,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				handleSaveClick={(event: any) => {
+					setApiCallComplete(true)
+					console.log(apiCallComplete)
 					props.updateCalloutPanel('');
 					handleDrawerClose(event, 'save');
 				}}
@@ -879,11 +918,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setSelectedDateRange(range);
 										dateChangeHandler(range, start, end, selectionType);
 									}}
-									bottomChildComponent={okrCycleDetail.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-										<>{`${dueDaysDiff} days term`}</>
-									)  : (
-										<>{`Due in ${dueDaysDiff} days`}</>
-									)}
+									bottomChildComponent={
+										okrCycleDetail.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+											<>{`${dueDaysDiff} days term`}</>
+										) : (
+											<>{`Due in ${dueDaysDiff} days`}</>
+										)
+									}
 									allCycleDetails={cycleDetail}
 									dueDaysDiff={dueDaysDiff}
 									setDueDaysDiff={setDueDaysDiff}
@@ -900,11 +941,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									<Typography variant='h6'>
 										{`${t('cycle')} ${okrCycleDetail ? `${okrCycleDetail?.symbol}, ${okrCycleDetail?.year}` : ''}`}
 									</Typography>
-									<Typography variant='body2'>{okrCycleDetail.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-										<>{`${dueDaysDiff} days term`}</>
-									)  : (
-										<>{`Due in ${dueDaysDiff} days`}</>
-									)}</Typography>
+									<Typography variant='body2'>
+										{okrCycleDetail.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+											<>{`${dueDaysDiff} days term`}</>
+										) : (
+											<>{`Due in ${dueDaysDiff} days`}</>
+										)}
+									</Typography>
 								</Box>
 							</Box>
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
@@ -930,8 +973,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												icon={<Component />}
 												text={item.description}
 												disabled={
-													goalDetail?.actionType === 'editKR' &&
-													goalDetail?.okr?.owner !== loggedInUserDetail.employeeId
+													// goalDetail?.actionType === 'editKR' &&
+													// goalDetail?.okr?.owner !== loggedInUserDetail.employeeId &&
+													goalDetail?.kr?.importedId > 0
 												}
 												// disabled={
 												// 	goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE
@@ -993,9 +1037,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										<Box className='kr-metrics-fileds-inner'>
 											<TextField
 												// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
-												disabled={
-													goalDetail?.actionType === 'editKR' && goalDetail.okr.owner !== loggedInUserDetail.employeeId
-												}
+												// disabled={goalDetail?.okr?.teamId > 0 && !goalDetail?.kr?.isAssigned}
 												value={
 													keyAttribute.startValue
 														? keyAttribute.startValue
@@ -1020,7 +1062,27 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													)) ||
 													''
 												}
-												onChange={handelCurrentValueChange}
+												onChange={(event: any) => {
+													if (
+														!keyAttribute?.isMetricChanged &&
+														goalDetail?.actionType === 'editKR' &&
+														goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+														!changeMetricModalProps.metricPopupDisplayed &&
+														keyAttribute?.contributors.length
+													) {
+														if (!changeMetricModalProps.open) {
+															setChangeMetricModalProps({
+																open: true,
+																event: event,
+																value: event.target.value,
+																keyName: 'startValue',
+																message: t('changeTargetValue'),
+															});
+														}
+													} else {
+														handelCurrentValueChange(event);
+													}
+												}}
 												InputLabelProps={{
 													shrink: true,
 												}}
@@ -1052,10 +1114,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</Box>
 											<TextField
 												// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
-												disabled={
-													goalDetail?.actionType === 'editKR' &&
-													goalDetail?.okr?.owner !== loggedInUserDetail.employeeId
-												}
+												// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.kr?.isAssigned}
 												value={
 													keyAttribute.targetValue
 														? keyAttribute.targetValue
@@ -1080,7 +1139,28 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													)) ||
 													''
 												}
-												onChange={handelTargetValueChange}
+												// onChange={handelTargetValueChange}
+												onChange={(event: any) => {
+													if (
+														!keyAttribute?.isMetricChanged &&
+														goalDetail?.actionType === 'editKR' &&
+														goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+														!changeMetricModalProps.metricPopupDisplayed &&
+														keyAttribute?.contributors.length
+													) {
+														if (!changeMetricModalProps.open) {
+															setChangeMetricModalProps({
+																open: true,
+																event: event,
+																message: t('changeTargetValue'),
+																value: event.target.value,
+																keyName: 'targetValue',
+															});
+														}
+													} else {
+														handelTargetValueChange(event);
+													}
+												}}
 												InputLabelProps={{
 													shrink: true,
 												}}
@@ -1255,6 +1335,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+					isCancel={false}
+				/>
+			)}
+			{changeMetricModalProps.open && (
+				<AlertDialog
+					module={changeMetricModalProps.module ? changeMetricModalProps.module : 'user'}
+					message={changeMetricModalProps.message}
+					handleCloseModal={handleMetricChangeCloseModal}
+					modalOpen={changeMetricModalProps.open}
 					isCancel={false}
 				/>
 			)}

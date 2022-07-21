@@ -715,12 +715,11 @@
 			flex-direction: column;
 			margin-right: 1.125em;
 		}
-		
 	}
-	.alignment-date-settings{
-		.calender-date{
-			button{
-				svg{
+	.alignment-date-settings {
+		.calender-date {
+			button {
+				svg {
 					display: none;
 				}
 			}
@@ -729,7 +728,7 @@
 }
 .disable {
 	pointer-events: none;
-	opacity: 0.7;	
+	opacity: 0.7;
 }
 .alignment-tab-panel {
 	.kr-list {
@@ -963,6 +962,8 @@
 		}
 		.MuiTextField-root {
 			width: 100%;
+			pointer-events: none;
+			cursor: text;
 			.MuiInputBase-root {
 				&.Mui-focused {
 					border: none;
@@ -1804,6 +1805,14 @@
 		.MuiAvatar-root {
 			img {
 				@include border-radius(100%);
+			}
+		}
+		.contributordetails-left{
+			.tooltip-text {			
+				display: block;			
+				max-width: 140px;			
+				overflow: hidden;			
+				text-overflow: ellipsis;			
 			}
 		}
 	}

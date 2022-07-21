@@ -230,7 +230,7 @@ export const ImageEditor = (props) => {
 							disableBoundaryChecks={false}
 							disableHiDPIScaling={false}
 							// crossOrigin={'anonymous'}
-							className='image-section'
+							className={image ? 'image-section-white-bg' : 'image-section'}
 							onImageReady={(event) => (event, 'onImageReady')}
 							onLoadSuccess={(imgInfo) => (imgInfo, 'imgInfo')}
 							onLoadFailure={(event) => (event, 'failure')}

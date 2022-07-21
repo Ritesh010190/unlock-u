@@ -116,12 +116,21 @@ export default function Notification(props) {
 	const [loader, setLoader] = useState(false);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 
-	const redirectToCycle = (cycleId) => {
+	const redirectToCycle = (cycleId, isPeopleView = 'no') => {
+		const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
 		if (props.teamCycleDetails1?.length) {
 			let cycleObj = getSelectedCycle(cycleId, props.teamCycleDetails1);
 			if (cycleObj?.quarter) {
 				props.updateCurrentCycleId(cycleObj?.quarter);
 			}
+		} else if (cycleDetails?.cycleDetails.length) {
+			let cycleObj = getSelectedCycle(cycleId, cycleDetails?.cycleDetails);
+			if (cycleObj?.quarter) {
+				props.updateCurrentCycleId(cycleObj?.quarter);
+			}
+		}
+		if (isPeopleView === 'peopleView') {
+			history.push(USER_VIEW);
 		}
 	};
 
@@ -304,13 +313,15 @@ export default function Notification(props) {
 			setNotSameCycleId(true)
 			setModalOpen(true)
 		} else if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) > parseInt(currentCycleId)) {
-			redirectToCycle(notesCycleId);
+			props.resetOkr();
 			removeLocalStorageItem('currentUser');
+			redirectToCycle(notesCycleId);
 			const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
 			const resp = await props.getUserById(data);
 			if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 				if (resp.data.entityList) {
 					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
+					// history.push(USER_VIEW);
 				}
 				setLocalStorageItem(
 					'notesHighlight',
@@ -321,7 +332,7 @@ export default function Notification(props) {
 						employeeId: item.notificationsBy,
 					})
 				);
-				history.push(USER_VIEW);
+				redirectToCycle(notesCycleId, 'peopleView');
 			}
 		}
 		else if (item?.url.toLowerCase().includes('notes')) {
@@ -372,6 +383,7 @@ export default function Notification(props) {
 			setNotSameCycleId(true)
 			setModalOpen(true)
 		} else if (item?.url.toLowerCase().includes('conversations') && parseInt(conversationsCycleId) > parseInt(currentCycleId)) {
+			redirectToCycle(conversationsCycleId);
 			if (employeeId === userDetail.employeeId) {
 				//if request one to one Done on other's OKR
 				props.resetOkr();
@@ -385,9 +397,10 @@ export default function Notification(props) {
 					})
 				);
 				handleNotificationClose();
-				history.push(HOME);
+				setTimeout(() => {
+					history.push(HOME);
+				}, 1000);
 			} else {
-				redirectToCycle(conversationsCycleId);
 				//if request one to one Done on self OKR
 				const data = `empId=${employeeId}`;
 				const resp = await props.getUserById(data);
@@ -654,6 +667,8 @@ export default function Notification(props) {
 					props.updateRoute(HOME);
 				}
 			} else if (item.url && item.url.includes('KRAcceptDecline')) {
+				const krCycle = itemArray[5] ? parseInt(itemArray[5]) : 0;
+				redirectToCycle(krCycle);
 				removeLocalStorageItem('currentUser');
 				const itemArray = item.url && item.url.split('/');
 				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0; // this is objective id

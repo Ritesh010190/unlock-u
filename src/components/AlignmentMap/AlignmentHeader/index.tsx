@@ -591,7 +591,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
-						{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && (
+						{!currentUser && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && (
 							<Box className='back-to-main cycle-back-amaps'>
 								<Typography variant='body2'>
 									<Link className='back-to-main-link' onClick={handleBackBtn}>

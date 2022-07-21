@@ -330,6 +330,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 							<Box className='relaxed-tab'>
 								{alignStatus === 'success' &&
 								alignResult.okrViewResponses &&
+								props.getPermissionResult?.employeePermissions &&
 								alignResult.okrViewResponses.length > 0 ? (
 									<RelaxedMap
 										{...props}
@@ -613,6 +614,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
 										currentUser={currentUser}
+										currentCycleId={currentCycleId}
 										alignmentFilterData={alignmentFilterData}
 										teamOkrFilterData={teamOkrFilterData}
 									/>

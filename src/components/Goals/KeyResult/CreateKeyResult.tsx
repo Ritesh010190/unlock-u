@@ -10,6 +10,7 @@ import { KeyResultAttributes } from './KeyResultAttributes';
 import {
 	formatDate,
 	getCurrentUserDetails,
+	getDateRange,
 	getDifferenceBetweenDates,
 	getDueDays,
 	getMonthDate,
@@ -87,6 +88,7 @@ interface CreateKeyResultProps {
 	dateCycle?: any;
 	editModee?: any;
 	setEditModee?: any;
+	currentCycleId?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -140,6 +142,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const year = getLocalStorageItem('currentYear');
 	const currentUser: any = getCurrentUserDetails();
 	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
+	const [apiCallComplete, setApiCallComplete] = useState<any>(false)
 	/** ======================================== */
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, kr, okr } = goalDetail || {};
@@ -185,6 +188,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		props.setParentKeyAttribute && props.setParentKeyAttribute(keyAttribute);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [keyAttribute]);
+	
+	useEffect(() => {
+		setSelectedDateRange(getDateRange(keyData.startDate, keyData.dueDate));
+	}, [keyData.startDate, keyData.dueDate]);
 
 	useEffect(() => {
 		if (krFocus) {
@@ -331,6 +338,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 						setLocalStorageItem('lastSavedGoal', JSON.stringify(goalDetail.okr));
 						const response = await props.updateKrAttributes(data);
 						if (response && response.data && response.data.status === 200) {
+							setApiCallComplete(false)
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 							setKrLoader(false);
 							setGoalDetail({});
@@ -635,6 +643,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																parseInt(selectedCycleDetails?.organisationCycleId) >
 																parseInt(props.userSelectedCycle?.organisationCycleId) ? (
 																	<>{`${getDueDays(keyData.startDate, keyData.dueDate)} days term`}</>
+																) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(props.currentCycleId) ? (
+																	<>{`${getDueDays(keyData.startDate, keyData.dueDate)} days term`}</>
 																) : (
 																	<>{`Due in ${getDueDays(keyData.startDate, keyData.dueDate)} days`}</>
 																)
@@ -813,6 +823,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setCallOut={setCallOut}
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
+							apiCallComplete={apiCallComplete}
+							setApiCallComplete={setApiCallComplete}
 							{...props}
 						/>
 					)}

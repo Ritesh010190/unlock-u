@@ -182,18 +182,23 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					getConversationById();
 				}
 			}
-		} else {
-			if (
-				props.listOkrSuccess === 'success' &&
-				listOkrResult.myGoalOkrResponses?.length &&
-				!isConversationRedirection
-			) {
-				if (getLocalStorageItem('conversationHighlight')) {
-					setLocalStorageItem('isConversationRedirection', 'true');
-					getConversationById();
-				}
+		} else if (
+			props.listOkrSuccess === 'success' &&
+			listOkrResult.myGoalOkrResponses?.length &&
+			!isConversationRedirection
+		) {
+			if (getLocalStorageItem('conversationHighlight')) {
+				setLocalStorageItem('isConversationRedirection', 'true');
+				getConversationById();
 			}
 		}
+		// else if (
+		// 		props.listOkrSuccess === 'success' &&
+		// 		listOkrResult.myGoalOkrResponses?.length &&
+		// 		isConversationRedirection
+		// ) {
+
+		// }
 
 		let isNoteRedirection = getLocalStorageItem('isNoteRedirection');
 		if (
@@ -214,7 +219,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			let hightLightNote: any = getLocalStorageItem('notesHighlight');
 			if (Boolean(hightLightNote)) {
 				hightLightNote = JSON.parse(hightLightNote);
-				if (hightLightNote && hightLightNote.noteId && listOkrResult.myGoalOkrResponses?.length) {
+				if (hightLightNote && hightLightNote.noteId && listOkrResult.myGoalOkrResponses?.length && props.getNoteById) {
 					const getNoteResponse = await props.getNoteById(`noteId=${hightLightNote.noteId}`);
 					if (getNoteResponse && getNoteResponse.data && getNoteResponse.data.status === 200) {
 						if (getNoteResponse.data.entity) {
@@ -1285,10 +1290,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														setModalPropsOKRCalendar({
 															open: true,
 															type: 'changeCycle',
-															message:
-																okr?.contributors?.length > 1
-																	? t('updateObjectiveAttribute')
-																	: t('updateObjAttrNoContributor'),
+															message: t('ObjectiveCycleChange'),
 															module: 'user',
 															data: { date: end, okr: okr, startDate: start },
 															dateRange: range,
@@ -1364,24 +1366,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											// 	isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
 											// 	appDrawerInfo={props.appDrawerInfo}
 											// />
-											<Box className='set-timeline-area'>
-												<Box className='calender-date'>
-													<Box className='timeline-field'>
-														<Box className='calendar-btn'>
-															<OKRButton
-																text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
-																icon={<CalendarIcon />}
-															/>
-														</Box>
-														<Typography variant='h6'>
-															{selectedCycleDetails?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-																<>{`${dueDaysDiff} days term`}</>
-															) : (
-																<>{`Due in ${dueDaysDiff} days`}</>
-															)}
-														</Typography>
-													</Box>
+
+											<Box className='timeline-field'>
+												<Box className='calendar-btn'>
+													<OKRButton
+														disabled
+														text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
+														icon={<CalendarIcon />}
+													/>
 												</Box>
+												<Typography variant='h6'>
+													{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
+														<>{`Due in ${dueDaysDiff} days`}</>
+													) : (
+														<>{`${dueDaysDiff} days term`}</>
+													)}
+												</Typography>
 											</Box>
 										)}
 									</Box>
@@ -1845,15 +1845,27 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															// 	isAnyDrawerOpened={() => props.isAnyDrawerOpened()}
 															// 	appDrawerInfo={props.appDrawerInfo}
 															// />
-															<Box className='set-timeline-area'>
-																<Box className='calender-date'>
-																	<Box className='timeline-field'>
-																		<Box className='calendar-btn'>
-																			<OKRButton text={getMonthDate(kr.dueDate)} icon={<CalendarIcon />} />
-																		</Box>
-																		<Typography variant='h6'>Due in 9 days</Typography>
-																	</Box>
+															<Box className='timeline-field'>
+																<Box className='calendar-btn'>
+																	<OKRButton
+																		disabled
+																		text={`${getMonthDate(kr.dueDate)} (${props.userSelectedCycle.label})`}
+																		icon={<CalendarIcon />}
+																	/>
 																</Box>
+																<Typography variant='h6'>
+																	{parseInt(selectedCycleDetails?.organisationCycleId) >
+																	parseInt(isCurrentCycle?.organisationCycleId) ? (
+																		`${dueDaysDiff} days term`
+																	) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
+																		<>{`${dueDaysDiff} days term`}</>
+																	) : parseInt(selectedCycleDetails?.organisationCycleId) < parseInt(currentCycleId) ? (
+																		`${dueDaysDiff} days term`
+																	) : (
+																		// `Due in ${dueDaysDiff} days`
+																		<></>
+																	)}
+																</Typography>
 															</Box>
 														)}
 													</Box>

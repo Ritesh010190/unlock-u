@@ -654,7 +654,10 @@ export const Goals: React.FC<any> = (props) => {
 			const dataToSave = isAdd ? [{ ...data }] : { ...data };
 			const response = await addUpdateObjective(dataToSave, isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
-				if (objectiveDetail.objectiveCycleId !== parseInt(props.userSelectedCycle.organisationCycleId)) {
+				if (
+					objectiveDetail.objectiveCycleId !== parseInt(props.userSelectedCycle.organisationCycleId) &&
+					!objectiveDetail?.isCoach
+				) {
 					props.resetOkr();
 					setShowArchiveList(false);
 					setFormSubmit(false);
@@ -837,8 +840,10 @@ export const Goals: React.FC<any> = (props) => {
 	}, [props.userSelectedCycle]);
 
 	const redirectToCycle = (cycleId: number) => {
-		if (props.teamCycleDetails?.length) {
-			let cycleObj = getSelectedCycle(cycleId, props.teamCycleDetails);
+		const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
+		const cycleDetails = props.teamCycleDetails || allCycleDetails?.cycleDetails;
+		if (cycleDetails?.length) {
+			let cycleObj = getSelectedCycle(cycleId, cycleDetails);
 			if (cycleObj?.quarter) {
 				props.updateCurrentCycleId(cycleObj?.quarter);
 			}
