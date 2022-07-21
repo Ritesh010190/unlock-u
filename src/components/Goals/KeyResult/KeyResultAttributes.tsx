@@ -194,7 +194,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 			if ([1, 2, 3].includes(keyData.metricId || keyAttribute.metricId)) {
 				setIsNoUnitOrBoolean(
-					metricMasters.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId)
+					metricMasters?.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId)
 				);
 				setIsBoolean(null);
 			} else if (keyData.metricId === 4 || keyAttribute.metricId === 4) {
@@ -326,6 +326,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (contributorDetails && contributorDetails.length) {
 			return true;
 		}
+
+		if (goalDetail.actionType === 'editKR' && goalDetail.kr.currentValue > 0) {
+			return true;
+		}
 		return false;
 	};
 
@@ -395,9 +399,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					type: 'AddKRContributor',
 					message:
 						goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
-							? contributorDetails.length > 0
+							? props.userSelectedCycle?.cycleStatus === 3 && contributorDetails.length
+								? t('futureCycleMetricUpdate')
+								: contributorDetails.length > 0
 								? t('allContributors')
-								: !contributorDetails.length && goalDetail.kr.currentValue > 0
+								: !contributorDetails.length && parseInt(goalDetail.kr.currentValue) > 0
 								? t('contributionLost')
 								: ''
 							: t('metricChangeAlert'),
@@ -818,8 +824,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				handleSaveClick={(event: any) => {
-					setApiCallComplete(true)
-					console.log(apiCallComplete)
+					setApiCallComplete && setApiCallComplete(true);
 					props.updateCalloutPanel('');
 					handleDrawerClose(event, 'save');
 				}}
