@@ -188,7 +188,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		props.setParentKeyAttribute && props.setParentKeyAttribute(keyAttribute);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [keyAttribute]);
-	
+
 	useEffect(() => {
 		setSelectedDateRange(getDateRange(keyData.startDate, keyData.dueDate));
 	}, [keyData.startDate, keyData.dueDate]);
