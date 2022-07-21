@@ -239,6 +239,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				open: false,
 				metricPopupDisplayed: true,
 			});
+			checkNumber(changeMetricModalProps.value, changeMetricModalProps.keyName);
 		} else {
 			setChangeMetricModalProps({
 				...changeMetricModalProps,
@@ -1069,11 +1070,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														!changeMetricModalProps.metricPopupDisplayed &&
 														keyAttribute?.contributors.length
 													) {
-														setChangeMetricModalProps({
-															open: true,
-															event: event,
-															message: t('changeTargetValue'),
-														});
+														if (!changeMetricModalProps.open) {
+															setChangeMetricModalProps({
+																open: true,
+																event: event,
+																value: event.target.value,
+																keyName: 'startValue',
+																message: t('changeTargetValue'),
+															});
+														}
 													} else {
 														handelCurrentValueChange(event);
 													}
@@ -1143,11 +1148,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														!changeMetricModalProps.metricPopupDisplayed &&
 														keyAttribute?.contributors.length
 													) {
-														setChangeMetricModalProps({
-															open: true,
-															event: event,
-															message: t('changeTargetValue'),
-														});
+														if (!changeMetricModalProps.open) {
+															setChangeMetricModalProps({
+																open: true,
+																event: event,
+																message: t('changeTargetValue'),
+																value: event.target.value,
+																keyName: 'targetValue',
+															});
+														}
 													} else {
 														handelTargetValueChange(event);
 													}
