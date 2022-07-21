@@ -118,9 +118,10 @@ export const KrContributorList: React.FC<any> = (props) => {
 		} else if (selectedMetric.name === 'Numbers') {
 			component = (
 				<>
-					<NumbersIcon />
 					{`${abbreviateNumber(item.startValue) || 0}/`}
+					<NumbersIcon />
 					{`${abbreviateNumber(item.targetValue) || 0}`}
+					<NumbersIcon />
 				</>
 			);
 		} else if (selectedMetric.metricId === 4 || selectedMetric.metricId === 5) {
