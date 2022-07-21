@@ -79,6 +79,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		year,
 		activeOnboardingPanel,
 		getPermissionResult,
+		apiCallComplete,
+		setApiCallComplete,
 	} = props;
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -237,6 +239,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				open: false,
 				metricPopupDisplayed: true,
 			});
+			checkNumber(changeMetricModalProps.value, changeMetricModalProps.keyName);
 		} else {
 			setChangeMetricModalProps({
 				...changeMetricModalProps,
@@ -803,6 +806,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<OKRDrawer
+				apiCallComplete={apiCallComplete}
 				headerTitle={t('KrAttributeText')}
 				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 				open={open}
@@ -814,6 +818,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				handleSaveClick={(event: any) => {
+					setApiCallComplete(true)
+					console.log(apiCallComplete)
 					props.updateCalloutPanel('');
 					handleDrawerClose(event, 'save');
 				}}
@@ -1064,11 +1070,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														!changeMetricModalProps.metricPopupDisplayed &&
 														keyAttribute?.contributors.length
 													) {
-														setChangeMetricModalProps({
-															open: true,
-															event: event,
-															message: t('changeTargetValue'),
-														});
+														if (!changeMetricModalProps.open) {
+															setChangeMetricModalProps({
+																open: true,
+																event: event,
+																value: event.target.value,
+																keyName: 'startValue',
+																message: t('changeTargetValue'),
+															});
+														}
 													} else {
 														handelCurrentValueChange(event);
 													}
@@ -1138,11 +1148,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														!changeMetricModalProps.metricPopupDisplayed &&
 														keyAttribute?.contributors.length
 													) {
-														setChangeMetricModalProps({
-															open: true,
-															event: event,
-															message: t('changeTargetValue'),
-														});
+														if (!changeMetricModalProps.open) {
+															setChangeMetricModalProps({
+																open: true,
+																event: event,
+																message: t('changeTargetValue'),
+																value: event.target.value,
+																keyName: 'targetValue',
+															});
+														}
 													} else {
 														handelTargetValueChange(event);
 													}

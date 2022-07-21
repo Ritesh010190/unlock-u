@@ -142,6 +142,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const year = getLocalStorageItem('currentYear');
 	const currentUser: any = getCurrentUserDetails();
 	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '' });
+	const [apiCallComplete, setApiCallComplete] = useState<any>(false)
 	/** ======================================== */
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, kr, okr } = goalDetail || {};
@@ -337,6 +338,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 						setLocalStorageItem('lastSavedGoal', JSON.stringify(goalDetail.okr));
 						const response = await props.updateKrAttributes(data);
 						if (response && response.data && response.data.status === 200) {
+							setApiCallComplete(false)
+							console.log(apiCallComplete)
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 							setKrLoader(false);
 							setGoalDetail({});
@@ -821,6 +824,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 							setCallOut={setCallOut}
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
+							apiCallComplete={apiCallComplete}
+							setApiCallComplete={setApiCallComplete}
 							{...props}
 						/>
 					)}
