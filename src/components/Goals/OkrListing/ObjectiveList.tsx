@@ -1321,7 +1321,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												setSelectedDateRange={setSelectedDateRange}
 												isDateRangeTextFieldVisible={false}
 												isOnlyDueDateVisible={true}
-												isCycleDisable={false}
+												isCycleDisable={okr?.importedId > 0 ? true : false}
 												// resToUseInCalendar={resToUseInCalendar}
 												// editModee={editModee}
 												// setEditModee={setEditModee}
