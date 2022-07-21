@@ -1887,7 +1887,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								setSelectedDateRange={setSelectedDateRange}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
-								isCycleDisable={false}
+								// isCycleDisable={false}
+								isCycleDisable={goalsAttribute?.importedId > 0 ? true : false}
 								resToUseInCalendar={resToUseInCalendar}
 								editModee={editModee}
 								setEditModee={setEditModee}

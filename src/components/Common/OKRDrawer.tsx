@@ -226,7 +226,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 						{!Boolean(hideDefaultButton) ? (
 							<Box {...({ ref: saveButtonRef } as any)}>
 								<OKRButton
-									disabled={(isSaveButtonDisabled || false) || apiCallComplete}
+									disabled={isSaveButtonDisabled || false}
 									title={
 										activeOnboardingPanel === 'memberListDrawer' && isSaveButtonDisabled && saveButtonText === 'Next'
 											? nextButtonTooltip
