@@ -39,8 +39,8 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 
 	const [krLoader, setKrLoader] = useState<Boolean>(false);
 	const [keyData, setKeyData] = useState<any>({});
+	const [apiCallComplete, setApiCallComplete] = useState<boolean>(false);
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-
 	const year = getLocalStorageItem('currentYear') || null;
 	const selectedYear = getLocalStorageItem('year') || year;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -227,6 +227,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 					updateContributors.contributors = contributors;
 					const data = { ...updateContributors, year };
 					if (validateAddKRForm(data)) {
+						setApiCallComplete(true);
 						/* 
 						// needed when to reload from here
 						setKrLoader(true);
@@ -238,6 +239,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 						props.setAlignmentMapAction(alignmentMapAction); */
 						const response = await props.updateKrAttributes(data);
 						if (response && response.data && response.data.status === 200) {
+							setApiCallComplete(false);
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 							// setKrLoader(false);
 							// setGoalDetail({});
@@ -513,6 +515,8 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 								loader={krLoader}
 								handleKebabClick={handleKebabClick}
 								diagramInstance={props.diagramInstance}
+								apiCallComplete={apiCallComplete}
+								setApiCallComplete={setApiCallComplete}
 							/>
 						)}
 					</Box>
