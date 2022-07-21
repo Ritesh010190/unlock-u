@@ -268,6 +268,9 @@ export default class RelaxedMap extends SampleBase {
 			};
 			this.props.setAlignmentMapAction(alignmentMapAction);
 		}
+		if(nextProps.okrMasterData !== this.props.okrMasterData){
+			return true;
+		}
 		// return true;
 		/* if (
 			nextProps &&

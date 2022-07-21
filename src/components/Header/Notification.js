@@ -118,6 +118,9 @@ export default function Notification(props) {
 
 	const redirectToCycle = (cycleId, isPeopleView = 'no') => {
 		const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
+		if (isPeopleView === 'peopleView') {
+			history.push(USER_VIEW);
+		}
 		if (props.teamCycleDetails1?.length) {
 			let cycleObj = getSelectedCycle(cycleId, props.teamCycleDetails1);
 			if (cycleObj?.quarter) {
@@ -128,9 +131,6 @@ export default function Notification(props) {
 			if (cycleObj?.quarter) {
 				props.updateCurrentCycleId(cycleObj?.quarter);
 			}
-		}
-		if (isPeopleView === 'peopleView') {
-			history.push(USER_VIEW);
 		}
 	};
 
