@@ -137,6 +137,18 @@
                 &:hover{
                     background: transparent;
                 }
+                &.Mui-disabled{
+                    .MuiButton-label{
+                        color: $color-secondary1;
+                    }
+                    .icon{
+                        svg{
+                            path{
+                                fill: $color-secondary1;
+                            }
+                        }
+                    }
+                }
             }
         }
     }

@@ -25,7 +25,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 	const loggedInUserDetail = getUserDetails();
 
 	useEffect(() => {
-		const { metricId } = keyData;
+		const { metricId, currencyId } = keyData;
 		if (metricId) {
 			const { metricMasters } = okrMasterData;
 			const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
@@ -33,7 +33,16 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 				metricMasters && metricMasters.length
 					? metricMasters.find((item: any) => item.metricId === selectedMetricId)
 					: null;
-			setSelectedMetric({ selectedMetric: selectedMetricData });
+			let selectedCurrencyDetail: any = {};
+			if (selectedMetricData && selectedMetricData?.name === 'Currency') {
+				const { metricDataMaster } = selectedMetricData;
+				const selectedCurrency =
+					metricDataMaster && metricDataMaster.length
+						? metricDataMaster.find((item: any) => item.dataId === currencyId)
+						: null;
+				selectedCurrencyDetail = selectedCurrency;
+			}
+			setSelectedMetric({ selectedMetric: selectedMetricData, selectedCurrencyDetail });
 		}
 		if (loggedInUserDetail.isTeamLeader === false) {
 			setCurrentGoalId(2);
@@ -61,10 +70,10 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 			contributorData = [];
 			setContributors([]);
 			setResetTeamsListingData(true);
-		} else{
+		} else {
 			setResetTeamsListingData(false);
 		}
-		updateData({ currentGoalId, 'contributors' : contributorData, selectedTeams });
+		updateData({ currentGoalId, 'contributors': contributorData, selectedTeams });
 	}, [currentGoalId, contributors, selectedTeams]);
 
 	return (
@@ -91,7 +100,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 				</Box>
 			)}
 			{checkPermission(getPermissionResult?.employeePermissions, assignOkr) &&
-			(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) ? (
+				(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) ? (
 				<AssignContributors
 					updatePage={props.updatePage}
 					getOwnerTeamsData={props.getOwnerTeamsData}
@@ -103,7 +112,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					okrMasterData={okrMasterData}
 					durationCycleDetail={durationCycleDetail}
 					currentUser={props.currentUser}
-					keyAttribute={{ ...kr, teamId: selectedTeams.length > 0 ? selectedTeams[0].id : 0 }}
+					keyAttribute={{ ...keyData, teamId: selectedTeams.length > 0 ? selectedTeams[0].id : 0 }}
 					objectiveDetail={okr}
 					year={props.year}
 					parentGoalTypeId={okr.goalTypeId}
@@ -113,20 +122,20 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					selectedMetricDetail={selectedMetric}
 					objectiveStartDate={okr?.startDate}
 					objectiveEndDate={okr?.endDate}
-					updateKeyAttrDetail={() => {}}
-					updateMetricDetails={() => {}} // addtarget
-					setIsContributorUpdated={() => {}}
+					updateKeyAttrDetail={() => { }}
+					updateMetricDetails={() => { }} // addtarget
+					setIsContributorUpdated={() => { }}
 					deleteContributor={props.deleteContributor}
 					isNoUnitOrBoolean={selectedMetric && (selectedMetric.metricId === 4 || selectedMetric.metricId === 5)}
 					isBoolean={selectedMetric && selectedMetric.metricId === 4}
-					isStartValueUpdated={() => {}}
-					isTargetValueUpdated={() => {}}
+					isStartValueUpdated={() => { }}
+					isTargetValueUpdated={() => { }}
 					showAttributeDrawer={true}
 					contributorDetails={contributors}
 					setContributorDetails={setContributors}
-					setCallOut={() => {}}
-					setAnchorElCallouts={() => {}}
-					updateCalloutPanel={() => {}}
+					setCallOut={() => { }}
+					setAnchorElCallouts={() => { }}
+					updateCalloutPanel={() => { }}
 					getPermissionResult={getPermissionResult}
 					resetTeamListData={resetTeamsListingData}
 					userSelectedCycle={props.userSelectedCycle}

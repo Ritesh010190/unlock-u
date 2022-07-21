@@ -79,6 +79,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		year,
 		activeOnboardingPanel,
 		getPermissionResult,
+		apiCallComplete,
+		setApiCallComplete,
 	} = props;
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -196,7 +198,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				);
 				setIsBoolean(null);
 			} else if (keyData.metricId === 4 || keyAttribute.metricId === 4) {
-				setIsBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId));
+				setIsBoolean(metricMasters?.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId));
 			} else {
 				setIsNoUnitOrBoolean(null);
 				setIsBoolean(null);
@@ -804,6 +806,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<OKRDrawer
+				apiCallComplete={apiCallComplete}
 				headerTitle={t('KrAttributeText')}
 				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 				open={open}
@@ -815,6 +818,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				handleSaveClick={(event: any) => {
+					setApiCallComplete(true)
+					console.log(apiCallComplete)
 					props.updateCalloutPanel('');
 					handleDrawerClose(event, 'save');
 				}}

@@ -614,6 +614,7 @@ export const AlignmentListing: React.FC<any> = (props) => {
 										updateProgress={updateProgress}
 										showEditLoader={showEditLoader}
 										currentUser={currentUser}
+										currentCycleId={currentCycleId}
 										alignmentFilterData={alignmentFilterData}
 										teamOkrFilterData={teamOkrFilterData}
 									/>

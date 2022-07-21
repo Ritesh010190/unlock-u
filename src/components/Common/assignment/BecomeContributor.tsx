@@ -69,7 +69,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			objectiveKRDetails.krDetails.contributors.length
 				? objectiveKRDetails.krDetails.contributors
 						.slice(0, 1)
-						.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+						.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED || items.employeeId === 0)
 				: [];
 		if (contributorsList.length > 0) {
 			setParentData(contributorsList[0]);

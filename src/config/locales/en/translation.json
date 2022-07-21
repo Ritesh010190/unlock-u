@@ -952,5 +952,7 @@
 	"termDueDiff": "{{days}} days term",
 	"daysDueDiff": "Due in {{days}} days",
 	"ObjectiveCycleChange": "You have modified the dates of Objective to another cycle which will impact the KR dates.  You will now be redirected to that cycles dashboard to view the changes. Do you want to continue?",
-	"changeTargetValue": "Changing the target here will not update the target for any of your contributors or their further contributors. You will need to manually edit values for contributors through the Manage Contributors option.  Do you want to continue?"
+	"changeTargetValue": "Changing the target here will not update the target for any of your contributors or their further contributors. You will need to manually edit values for contributors through the Manage Contributors option.  Do you want to continue?",
+	"unlockValetAddMsg": "Unlock Valet user will be added as a Temporary owner of this team until a New Team Leader is assigned"
+
 }
