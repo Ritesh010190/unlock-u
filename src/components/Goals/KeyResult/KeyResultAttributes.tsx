@@ -194,7 +194,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 			if ([1, 2, 3].includes(keyData.metricId || keyAttribute.metricId)) {
 				setIsNoUnitOrBoolean(
-					metricMasters.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId)
+					metricMasters?.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId)
 				);
 				setIsBoolean(null);
 			} else if (keyData.metricId === 4 || keyAttribute.metricId === 4) {
@@ -824,8 +824,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				handleSaveClick={(event: any) => {
-					setApiCallComplete(true)
-					console.log(apiCallComplete)
+					setApiCallComplete && setApiCallComplete(true);
 					props.updateCalloutPanel('');
 					handleDrawerClose(event, 'save');
 				}}
