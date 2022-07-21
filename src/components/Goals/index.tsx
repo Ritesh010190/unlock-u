@@ -654,7 +654,10 @@ export const Goals: React.FC<any> = (props) => {
 			const dataToSave = isAdd ? [{ ...data }] : { ...data };
 			const response = await addUpdateObjective(dataToSave, isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
-				if (objectiveDetail.objectiveCycleId !== parseInt(props.userSelectedCycle.organisationCycleId)) {
+				if (
+					objectiveDetail.objectiveCycleId !== parseInt(props.userSelectedCycle.organisationCycleId) &&
+					!objectiveDetail?.isCoach
+				) {
 					props.resetOkr();
 					setShowArchiveList(false);
 					setFormSubmit(false);
@@ -675,6 +678,8 @@ export const Goals: React.FC<any> = (props) => {
 							}
 						);
 					}, 1200);
+				} else if (objectiveDetail?.isCoach && type === 3) {
+					redirectToCycle(objectiveDetail.objectiveCycleId);
 				} else {
 					setShowArchiveList(false);
 					setFormSubmit(false);

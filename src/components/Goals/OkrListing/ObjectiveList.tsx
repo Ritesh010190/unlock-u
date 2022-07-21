@@ -232,7 +232,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			let hightLightNote: any = getLocalStorageItem('notesHighlight');
 			if (Boolean(hightLightNote)) {
 				hightLightNote = JSON.parse(hightLightNote);
-				if (hightLightNote && hightLightNote.noteId && listOkrResult.myGoalOkrResponses?.length) {
+				if (hightLightNote && hightLightNote.noteId && listOkrResult.myGoalOkrResponses?.length && props.getNoteById) {
 					const getNoteResponse = await props.getNoteById(`noteId=${hightLightNote.noteId}`);
 					if (getNoteResponse && getNoteResponse.data && getNoteResponse.data.status === 200) {
 						if (getNoteResponse.data.entity) {
@@ -1334,7 +1334,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												setSelectedDateRange={setSelectedDateRange}
 												isDateRangeTextFieldVisible={false}
 												isOnlyDueDateVisible={true}
-												isCycleDisable={false}
+												isCycleDisable={okr?.importedId > 0 ? true : false}
 												// resToUseInCalendar={resToUseInCalendar}
 												// editModee={editModee}
 												// setEditModee={setEditModee}

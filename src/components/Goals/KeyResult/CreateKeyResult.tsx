@@ -339,7 +339,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 						const response = await props.updateKrAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setApiCallComplete(false)
-							console.log(apiCallComplete)
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 							setKrLoader(false);
 							setGoalDetail({});

@@ -120,6 +120,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 				<>
 					<NumbersIcon />
 					{`${abbreviateNumber(item.startValue) || 0}/`}
+					<NumbersIcon />
 					{`${abbreviateNumber(item.targetValue) || 0}`}
 				</>
 			);
