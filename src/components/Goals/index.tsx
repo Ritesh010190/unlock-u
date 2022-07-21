@@ -678,6 +678,8 @@ export const Goals: React.FC<any> = (props) => {
 							}
 						);
 					}, 1200);
+				} else if (objectiveDetail?.isCoach && type === 3) {
+					redirectToCycle(objectiveDetail.objectiveCycleId);
 				} else {
 					setShowArchiveList(false);
 					setFormSubmit(false);
