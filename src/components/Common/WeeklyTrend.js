@@ -1,5 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
-import { CssBaseline } from '@material-ui/core';
+import React, { Fragment } from 'react';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { useTranslation } from 'react-i18next';
@@ -7,9 +6,9 @@ import { useTranslation } from 'react-i18next';
 const WeeklyTrend = (props) => {
 	const { t } = useTranslation();
 	const columnWithGroupedChartData = {
-		chart: {
-			type: 'spline',
-		},
+		// chart: {
+		// 	type: 'spline',
+		// },
 		title: {
 			text: '',
 		},
@@ -20,159 +19,127 @@ const WeeklyTrend = (props) => {
 			enabled: false,
 		},
 		xAxis: {
-			type: 'datetime',
-			dateTimeLabelFormats: {
-				// don't display the dummy year
-				month: '%e. %b',
-				year: '%b',
-			},
 			title: {
-				text: 'Date',
+				text: null,
+			},
+			categories: [
+				'Week 1<br/>May 2 2022',
+				'Week 2<br/>May 9 2022',
+				'Week 3<br/>May 16 2022',
+				'Week 4<br/>May 22 2022',
+				'Week 5<br/>May 30 2022',
+			],
+			labels: {
+				useHTML: true,
 			},
 		},
-		yAxis: {
-			title: {
-				text: 'Snow depth (m)',
+		yAxis: [
+			{
+				title: {
+					text: null,
+				},
+				labels: {
+					// align: 'left',
+					// x: 3,
+					// y: 16,
+					format: '{value} %',
+				},
+				min: 0,
+				max: 100,
+				margin: 20,
+				minTickInterval: 20,
+				// showFirstLabel: true,
 			},
-			min: 0,
-		},
+			{
+				// linkedTo: 0,
+				// gridLineWidth: 0,
+				opposite: true,
+				title: {
+					text: null,
+				},
+				labels: {
+					// align: 'right',
+					// x: -3,
+					// y: 16,
+					// format: '{value}',
+					useHTML: true,
+					formatter: (detail) => {
+						// console.log(detail?.value);
+						if (detail?.value === 0) {
+							return `<span>
+									<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+										<path
+											fill-rule='evenodd'
+											clip-rule='evenodd'
+											d='M3.75 5.25C3.54289 5.25 3.375 5.41789 3.375 5.625V24.375C3.375 24.5821 3.54289 24.75 3.75 24.75H26.25C26.4571 24.75 26.625 24.5821 26.625 24.375V9.375C26.625 9.16789 26.4571 9 26.25 9H15C14.6022 9 14.2206 8.84196 13.9393 8.56066L10.6287 5.25H3.75ZM0.375 5.625C0.375 3.76104 1.88604 2.25 3.75 2.25H11.25C11.6478 2.25 12.0294 2.40804 12.3107 2.68934L15.6213 6H26.25C28.114 6 29.625 7.51104 29.625 9.375V24.375C29.625 26.239 28.114 27.75 26.25 27.75H3.75C1.88604 27.75 0.375 26.239 0.375 24.375V5.625Z'
+											fill='#292929'
+										/>
+									</svg>
+								</span>`;
+						} else if (detail?.value === 50) {
+							return `<span>
+									<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+										<path
+											fill-rule='evenodd'
+											clip-rule='evenodd'
+											d='M3.75 5.25C3.54289 5.25 3.375 5.41789 3.375 5.625V24.375C3.375 24.5821 3.54289 24.75 3.75 24.75H26.25C26.4571 24.75 26.625 24.5821 26.625 24.375V9.375C26.625 9.16789 26.4571 9 26.25 9H15C14.6022 9 14.2206 8.84196 13.9393 8.56066L10.6287 5.25H3.75ZM0.375 5.625C0.375 3.76104 1.88604 2.25 3.75 2.25H11.25C11.6478 2.25 12.0294 2.40804 12.3107 2.68934L15.6213 6H26.25C28.114 6 29.625 7.51104 29.625 9.375V24.375C29.625 26.239 28.114 27.75 26.25 27.75H3.75C1.88604 27.75 0.375 26.239 0.375 24.375V5.625Z'
+											fill='#292929'
+										/>
+									</svg>
+								</span>`;
+						} else if (detail?.value === 100) {
+							return `<span>
+									<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+										<path
+											fill-rule='evenodd'
+											clip-rule='evenodd'
+											d='M3.75 5.25C3.54289 5.25 3.375 5.41789 3.375 5.625V24.375C3.375 24.5821 3.54289 24.75 3.75 24.75H26.25C26.4571 24.75 26.625 24.5821 26.625 24.375V9.375C26.625 9.16789 26.4571 9 26.25 9H15C14.6022 9 14.2206 8.84196 13.9393 8.56066L10.6287 5.25H3.75ZM0.375 5.625C0.375 3.76104 1.88604 2.25 3.75 2.25H11.25C11.6478 2.25 12.0294 2.40804 12.3107 2.68934L15.6213 6H26.25C28.114 6 29.625 7.51104 29.625 9.375V24.375C29.625 26.239 28.114 27.75 26.25 27.75H3.75C1.88604 27.75 0.375 26.239 0.375 24.375V5.625Z'
+											fill='#292929'
+										/>
+									</svg>
+								</span>`;
+						} else {
+							return;
+						}
+					},
+				},
+				min: 0,
+				max: 100,
+				margin: 20,
+				minTickInterval: 20,
+				// showFirstLabel: true,
+			},
+		],
 		tooltip: {
 			headerFormat: '<b>{series.name}</b><br>',
-			pointFormat: '{point.x:%e. %b}: {point.y:.2f} m',
+			pointFormat: '{point.y:.2f} %',
 		},
 
 		plotOptions: {
 			series: {
 				marker: {
-					enabled: true,
+					enabled: false,
 				},
 			},
 		},
 
 		colors: ['#6CF', '#39F', '#06C', '#036', '#000'],
-
-		// Define the data points. All series have a dummy year
-		// of 1970/71 in order to be compared on the same x axis. Note
-		// that in JavaScript, months start at 0 for January, 1 for February etc.
 		series: [
 			{
-				name: 'Winter 2014-2015',
-				data: [
-					[Date.UTC(1970, 10, 25), 0],
-					[Date.UTC(1970, 11, 6), 0.25],
-					[Date.UTC(1970, 11, 20), 1.41],
-					[Date.UTC(1970, 11, 25), 1.64],
-					[Date.UTC(1971, 0, 4), 1.6],
-					[Date.UTC(1971, 0, 17), 2.55],
-					[Date.UTC(1971, 0, 24), 2.62],
-					[Date.UTC(1971, 1, 4), 2.5],
-					[Date.UTC(1971, 1, 14), 2.42],
-					[Date.UTC(1971, 2, 6), 2.74],
-					[Date.UTC(1971, 2, 14), 2.62],
-					[Date.UTC(1971, 2, 24), 2.6],
-					[Date.UTC(1971, 3, 1), 2.81],
-					[Date.UTC(1971, 3, 11), 2.63],
-					[Date.UTC(1971, 3, 27), 2.77],
-					[Date.UTC(1971, 4, 4), 2.68],
-					[Date.UTC(1971, 4, 9), 2.56],
-					[Date.UTC(1971, 4, 14), 2.39],
-					[Date.UTC(1971, 4, 19), 2.3],
-					[Date.UTC(1971, 5, 4), 2],
-					[Date.UTC(1971, 5, 9), 1.85],
-					[Date.UTC(1971, 5, 14), 1.49],
-					[Date.UTC(1971, 5, 19), 1.27],
-					[Date.UTC(1971, 5, 24), 0.99],
-					[Date.UTC(1971, 5, 29), 0.67],
-					[Date.UTC(1971, 6, 3), 0.18],
-					[Date.UTC(1971, 6, 4), 0],
-				],
+				name: 'My Confidence',
+				data: [0, 40, 48, 55, 97],
 			},
 			{
-				name: 'Winter 2015-2016',
-				data: [
-					[Date.UTC(1970, 10, 9), 0],
-					[Date.UTC(1970, 10, 15), 0.23],
-					[Date.UTC(1970, 10, 20), 0.25],
-					[Date.UTC(1970, 10, 25), 0.23],
-					[Date.UTC(1970, 10, 30), 0.39],
-					[Date.UTC(1970, 11, 5), 0.41],
-					[Date.UTC(1970, 11, 10), 0.59],
-					[Date.UTC(1970, 11, 15), 0.73],
-					[Date.UTC(1970, 11, 20), 0.41],
-					[Date.UTC(1970, 11, 25), 1.07],
-					[Date.UTC(1970, 11, 30), 0.88],
-					[Date.UTC(1971, 0, 5), 0.85],
-					[Date.UTC(1971, 0, 11), 0.89],
-					[Date.UTC(1971, 0, 17), 1.04],
-					[Date.UTC(1971, 0, 20), 1.02],
-					[Date.UTC(1971, 0, 25), 1.03],
-					[Date.UTC(1971, 0, 30), 1.39],
-					[Date.UTC(1971, 1, 5), 1.77],
-					[Date.UTC(1971, 1, 26), 2.12],
-					[Date.UTC(1971, 3, 19), 2.1],
-					[Date.UTC(1971, 4, 9), 1.7],
-					[Date.UTC(1971, 4, 29), 0.85],
-					[Date.UTC(1971, 5, 7), 0],
-				],
+				name: 'My Progress',
+				data: [0, 45, 75, 85, 88],
 			},
 			{
-				name: 'Winter 2016-2017',
-				data: [
-					[Date.UTC(1970, 9, 15), 0],
-					[Date.UTC(1970, 9, 31), 0.09],
-					[Date.UTC(1970, 10, 7), 0.17],
-					[Date.UTC(1970, 10, 10), 0.1],
-					[Date.UTC(1970, 11, 10), 0.1],
-					[Date.UTC(1970, 11, 13), 0.1],
-					[Date.UTC(1970, 11, 16), 0.11],
-					[Date.UTC(1970, 11, 19), 0.11],
-					[Date.UTC(1970, 11, 22), 0.08],
-					[Date.UTC(1970, 11, 25), 0.23],
-					[Date.UTC(1970, 11, 28), 0.37],
-					[Date.UTC(1971, 0, 16), 0.68],
-					[Date.UTC(1971, 0, 19), 0.55],
-					[Date.UTC(1971, 0, 22), 0.4],
-					[Date.UTC(1971, 0, 25), 0.4],
-					[Date.UTC(1971, 0, 28), 0.37],
-					[Date.UTC(1971, 0, 31), 0.43],
-					[Date.UTC(1971, 1, 4), 0.42],
-					[Date.UTC(1971, 1, 7), 0.39],
-					[Date.UTC(1971, 1, 10), 0.39],
-					[Date.UTC(1971, 1, 13), 0.39],
-					[Date.UTC(1971, 1, 16), 0.39],
-					[Date.UTC(1971, 1, 19), 0.35],
-					[Date.UTC(1971, 1, 22), 0.45],
-					[Date.UTC(1971, 1, 25), 0.62],
-					[Date.UTC(1971, 1, 28), 0.68],
-					[Date.UTC(1971, 2, 4), 0.68],
-					[Date.UTC(1971, 2, 7), 0.65],
-					[Date.UTC(1971, 2, 10), 0.65],
-					[Date.UTC(1971, 2, 13), 0.75],
-					[Date.UTC(1971, 2, 16), 0.86],
-					[Date.UTC(1971, 2, 19), 1.14],
-					[Date.UTC(1971, 2, 22), 1.2],
-					[Date.UTC(1971, 2, 25), 1.27],
-					[Date.UTC(1971, 2, 27), 1.12],
-					[Date.UTC(1971, 2, 30), 0.98],
-					[Date.UTC(1971, 3, 3), 0.85],
-					[Date.UTC(1971, 3, 6), 1.04],
-					[Date.UTC(1971, 3, 9), 0.92],
-					[Date.UTC(1971, 3, 12), 0.96],
-					[Date.UTC(1971, 3, 15), 0.94],
-					[Date.UTC(1971, 3, 18), 0.99],
-					[Date.UTC(1971, 3, 21), 0.96],
-					[Date.UTC(1971, 3, 24), 1.15],
-					[Date.UTC(1971, 3, 27), 1.18],
-					[Date.UTC(1971, 3, 30), 1.12],
-					[Date.UTC(1971, 4, 3), 1.06],
-					[Date.UTC(1971, 4, 6), 0.96],
-					[Date.UTC(1971, 4, 9), 0.87],
-					[Date.UTC(1971, 4, 12), 0.88],
-					[Date.UTC(1971, 4, 15), 0.79],
-					[Date.UTC(1971, 4, 18), 0.54],
-					[Date.UTC(1971, 4, 21), 0.34],
-					[Date.UTC(1971, 4, 25), 0],
-				],
+				name: 'Avg. Team Confidence',
+				data: [0, 35, 80, 90, 92],
+			},
+			{
+				name: 'Avg. Team Progress',
+				data: [0, 30, 90, 95, 98],
 			},
 		],
 
@@ -190,6 +157,11 @@ const WeeklyTrend = (props) => {
 								},
 							},
 						},
+						legend: {
+							layout: 'vertical',
+							align: 'center',
+							verticalAlign: 'bottom',
+						},
 					},
 				},
 			],
@@ -198,7 +170,6 @@ const WeeklyTrend = (props) => {
 
 	return (
 		<Fragment>
-			<CssBaseline />
 			<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
 		</Fragment>
 	);
