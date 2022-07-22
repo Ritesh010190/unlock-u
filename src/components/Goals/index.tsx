@@ -71,10 +71,10 @@ export const Goals: React.FC<any> = (props) => {
 	const currentCycleId: any = getLocalStorageItem('currentCycleId') || 0;
 	const selectedYear = getLocalStorageItem('year') || year;
 	const cycleId: any = getLocalStorageItem('cycleId') || 0;
+	const isPeopleViewRedirectionInProgress: any = getLocalStorageItem('isPeopleViewRedirectionInProgress') || 0;
 	const userDetail: any = getUserDetails();
 	const currentUser: any = getCurrentUserDetails();
 	const [tabZeroOnTeamCreateObjecive, setTabZeroOnTeamCreateObjecive] = useState<Boolean>(false);
-
 	let getCycle = JSON.parse(getLocalStorageItem('otherCycleObjective') || '{}');
 
 	useEffect(() => {
@@ -331,15 +331,23 @@ export const Goals: React.FC<any> = (props) => {
 	};
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
+		debugger;
 		setGoalDetail({});
 		setShowAddGoal(false);
 		if (props.showRefreshSnackBar) {
 			props.showRefreshSnackBar(false);
 		}
-		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
+		if (
+			!currentUser &&
+			userDetail &&
+			userDetail.employeeId &&
+			!isDashboard &&
+			cycleId !== 0 &&
+			!isPeopleViewRedirectionInProgress
+		) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
-		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
+		} else if (currentUser && currentUser.employeeId && cycleId !== 0 && !isPeopleViewRedirectionInProgress) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
 		} else if (isDashboard && cycleId !== 0 && !currentUser) {
