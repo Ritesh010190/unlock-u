@@ -1591,7 +1591,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											<Box className='okr-assign-btn-grp'>
 												<Box className='assigned-btn'>
 													<FormLabel component='legend' ref={inputRefOkrOwner}>
-														{t('behalfOwner')}
+													{!selectedTeams[0].organisationHead ? t('withoutOwnerText') : t('behalfOwner')}
 													</FormLabel>
 													<Box className='owner-main'>
 														<Box className='owner-details'>
