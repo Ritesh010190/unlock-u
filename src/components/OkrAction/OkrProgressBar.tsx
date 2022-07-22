@@ -1188,7 +1188,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<Grow {...TransitionProps}>
 								<ClickAwayListener onClickAway={handleClose}>
 									<Box className='popper-inner' style={scaleStyle}>
-										{okr.krStatusId === Enums.KR_STATUS_PENDING
+									{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked
 											? getNonActionableProgressBar()
 											: tabValue === 0 ||
 											  (okr.teamId && okr.owner === userDetail.employeeId) ||
