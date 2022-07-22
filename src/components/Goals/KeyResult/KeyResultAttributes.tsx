@@ -1241,7 +1241,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-											objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
+											(objectiveDetail.owner !== loggedInUserDetail.employeeId && goalDetail?.actionType !== 'addNewKr')) &&
 									  goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
