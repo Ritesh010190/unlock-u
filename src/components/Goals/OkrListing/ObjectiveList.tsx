@@ -1863,7 +1863,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		`${dueDaysDiff} days term`
 																	) : (
 																		// `Due in ${dueDaysDiff} days`
-																		<></>
+																		<>{`Due in ${getDueDays(kr.startDate, kr.dueDate)} days`}</>
 																	)}
 																</Typography>
 															</Box>
