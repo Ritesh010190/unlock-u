@@ -331,7 +331,6 @@ export const Goals: React.FC<any> = (props) => {
 	};
 	/** fetch Okr */
 	const fetchOkr = (isLoader: boolean) => {
-		debugger;
 		setGoalDetail({});
 		setShowAddGoal(false);
 		if (props.showRefreshSnackBar) {
