@@ -21,6 +21,7 @@ import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import GuidedTour from '../Common/GuidedTour';
 import { TeamOkrListing } from './TeamOkrListing';
+import ReactGA from 'react-ga';
 
 export const Goals: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -130,6 +131,15 @@ export const Goals: React.FC<any> = (props) => {
 			isNewObjectiveFormOpened: showAddGoal,
 		});
 	}, [showAddGoal]);
+
+	useEffect(() => {
+		let userId = userDetail?.employeeId;
+		// let domainName = window.location.hostname;
+		if (process.env.REACT_APP_ENV === "trial") {
+			ReactGA.set({ userId: userId });
+			// ReactGA.set({ domainName: domainName });
+		} 
+	}, [process.env.REACT_APP_ENV === "trial"]);
 
 	const fetchDashboardProgress = () => {
 		if (userDetail.employeeId && cycleId && selectedYear) {
