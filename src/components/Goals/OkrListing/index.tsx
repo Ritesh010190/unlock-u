@@ -2127,7 +2127,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							)}
 
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							{checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
+							{checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
 								<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
 							) : (
 								<></>
