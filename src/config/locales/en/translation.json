@@ -957,5 +957,7 @@
 	"contributionProgress": "Contribution/Progress made by you to this KR will be lost. Do you want to continue?",
 	"futureCycleMetricUpdate": "All Contributors (and their downstream contributors, if any) will be lost and you will need to add contributors again with the updated metric values. Do you want to continue?",
 	"selectWeight":"Select Weight",
-	"weightDes":"5x means this Key Result has 5 times more impact on the Objective than 1x"
+	"weightLabel":"Weight",
+	"weightDes":"5x means this Key Result has 5 times more impact on the Objective than 1x",
+	"weightHover":"Key Result Weightage"
 }

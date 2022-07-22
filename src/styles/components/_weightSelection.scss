@@ -26,6 +26,13 @@
 				margin: 0 0.625em 0 0;
 				text-align: center;
 				background-color: $color-white;
+				&.Mui-disabled {
+					border-color: rgba($color-primary2, 0.3);
+					color: rgba($color-primary2, 0.5);
+				}
+			}
+			&.Mui-disabled {
+				opacity: 1 !important;
 			}
 		}
 	}

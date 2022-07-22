@@ -1468,6 +1468,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														</Box>
 													</Box>
 													<Box className='okr-keys card-toggle'>
+														<OKRButton title={t('weightHover')} className='btn-oval-shape' text={'1x'} />
 														<OKRButton
 															className='btn-gray-chip'
 															icon={kr?.importedId ? <LinkIcon /> : ''}
