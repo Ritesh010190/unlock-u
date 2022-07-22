@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Link } from '@material-ui/core';
 import { HOME, INSIGHT, ALIGNMENTMAPS, ADMIN, REPORTS } from '../../config/app-url';
 import { adminTabPermission } from '../../config/rolePermission';
+import { Enums } from '../../config/enums';
 
 export default function UserNavigation(props) {
 	const { currentRoute, updateRoute, location, resetOkr } = props;
@@ -23,7 +24,6 @@ export default function UserNavigation(props) {
 	) {
 		employeePermissions = props.getPermissionResult.employeePermissions;
 	}
-
 	return (
 		<MenuList>
 			<MenuItem
@@ -62,6 +62,7 @@ export default function UserNavigation(props) {
 			>
 				<Link>{t('reports')}</Link>
 			</MenuItem>
+
 			{adminTabPermission(employeePermissions) ? (
 				<MenuItem
 					id='admin'
@@ -72,8 +73,7 @@ export default function UserNavigation(props) {
 				>
 					<Link>{t('admin')}</Link>
 				</MenuItem>
-			) 
-			: (
+			) : (
 				<></>
 			)}
 		</MenuList>

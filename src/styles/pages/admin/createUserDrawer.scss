@@ -6,11 +6,11 @@
 		background: $color-bg-form;
 		padding: 0.75em 3.75em 0.75em 1.3125em;
 		min-height: 80px;
-		border: 1.4px solid $color-input-fieldLight1;
+		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
 		cursor: pointer;
 		&:hover {
-			border: 1.4px solid $color-input-fieldLight1;
+			border: 1.4px solid rgba($color-input-field, 0.5);
 		}
 		&.user-role__control--is-focused {
 			border: 1.4px solid $color-primary1;
@@ -149,10 +149,10 @@
 		overflow-y: auto;
 		@include custom-scrollbar;
 		@include border-radius(6px);
-		border: 1.4px solid $color-input-fieldLight1;
+		border: 1.4px solid rgba($color-input-field, 0.5);
 		background: $color-white;
 		&:hover {
-			border: 1.4px solid $color-input-fieldLight1;
+			border: 1.4px solid rgba($color-input-field, 0.5);
 		}
 		&.react-select__control--is-focused {
 			border: 1.4px solid $color-primary1;

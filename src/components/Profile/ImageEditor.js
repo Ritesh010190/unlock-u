@@ -7,10 +7,10 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../services/Storage
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { getRequest, postRequest, putRequest, deleteRequest } from '../../config/auth';
+import { getRequestImage } from '../../config/auth';
 
 export const ImageEditor = (props) => {
-	const { showImageEditor, setProfileDetail } = props;
+	const { showImageEditor, setProfileDetail, profileDetail } = props;
 	const userDetails = getLocalStorageItem('userDetail') && JSON.parse(getLocalStorageItem('userDetail'));
 	const { imagePath } = userDetails;
 	const [image, setImage] = useState(imagePath);
@@ -23,22 +23,27 @@ export const ImageEditor = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 
+	useEffect(() => {
+		imagePath && getUpdatedImage(imagePath);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [imagePath]);
+
 	const createFile = async (filePath) => {
 		try {
-			let response = await getRequest(filePath, undefined, { responseType: 'blob' });
-			return new File([response.data], "file.jpg", { type: 'image/jpeg' });
+			const response = await getRequestImage(filePath, undefined, { responseType: 'blob', isProfileUrl: true });
+			return new File([response.data], 'file.jpg', { type: 'image/jpeg' });
 		} catch (error) {
 			return null;
 		}
 	};
 
-	useEffect(() => {
-		createFile(imagePath).then(image => {
+	const getUpdatedImage = (imgPath) => {
+		createFile(imgPath).then((image) => {
 			if (image) {
 				setImage(image);
 			}
 		});
-	}, [imagePath]);
+	};
 
 	const uploadImage = (event) => {
 		props.setFormDataUpdated(true);
@@ -67,8 +72,7 @@ export const ImageEditor = (props) => {
 			} else {
 				event.target.value = '';
 			}
-		} catch (err) {
-		}
+		} catch (err) {}
 	};
 	const handleSliderChange = (event, newValue) => {
 		setSliderValue(newValue);
@@ -111,18 +115,17 @@ export const ImageEditor = (props) => {
 		if (resp.data.status === 200) {
 			setUploadingPic(false);
 			props.setFormDataUpdated(false);
-			props.getProfile('').then((response) => {
-				if (response && response.data && response.data.entity) {
-					setProfileDetail(response.data.entity);
-					const UserDetailUpdate = {
-						...userDetails,
-						imagePath: response.data.entity.imagePath,
-					};
-					setLocalStorageItem('userDetail', JSON.stringify(UserDetailUpdate));
-					setIsImageUpload(true);
-					showImageEditor({}, false);
-				}
-			});
+			// OP-9655 - removed get profile API call after update profile pic
+			if (resp && resp.data && resp.data.entity) {
+				setProfileDetail({ ...profileDetail, imagePath: resp.data.entity || '' });
+				const UserDetailUpdate = {
+					...userDetails,
+					imagePath: resp.data.entity,
+				};
+				setLocalStorageItem('userDetail', JSON.stringify(UserDetailUpdate));
+				setIsImageUpload(true);
+				showImageEditor({}, false);
+			}
 			enqueueSnackbar(t('ProfileImageUpdateText'), { variant: 'success', autoHideDuration: 5000 });
 		} else {
 			setUploadingPic(false);
@@ -153,7 +156,7 @@ export const ImageEditor = (props) => {
 						});
 					}
 				})
-				.catch(() => { });
+				.catch(() => {});
 		} else {
 			setImage(imagePath);
 			setIsImageUpload(true);
@@ -227,7 +230,7 @@ export const ImageEditor = (props) => {
 							disableBoundaryChecks={false}
 							disableHiDPIScaling={false}
 							// crossOrigin={'anonymous'}
-							className='image-section'
+							className={image ? 'image-section-white-bg' : 'image-section'}
 							onImageReady={(event) => (event, 'onImageReady')}
 							onLoadSuccess={(imgInfo) => (imgInfo, 'imgInfo')}
 							onLoadFailure={(event) => (event, 'failure')}

@@ -70,6 +70,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const year = getLocalStorageItem('currentYear') || null;
 	const selectedYear = getLocalStorageItem('year') || year;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
@@ -422,7 +423,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				startValue: contributorDetail.startValue,
 				metricId: contributorDetail.metricId,
 				currencyId: contributorDetail.currencyId,
-				ObjectiveCycleId: currentCycleId,
+				ObjectiveCycleId: cycleId || currentCycleId,
 				objectiveName: contributorDetail.objectiveName,
 				TeamId: contributorDetail?.TeamId ? contributorDetail?.TeamId : 0,
 				IsSelf: true,
@@ -444,9 +445,9 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					props.getAlignmentData();
 				} else if (props.tabValue === 1) {
 					const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
-					const data = `empId=${
-						userDetail && userDetail.employeeId
-					}&cycle=${currentCycleId}&year=${selectedYear}${teamFilter}`;
+					const data = `empId=${userDetail && userDetail.employeeId}&cycle=${
+						cycleId || currentCycleId
+					}&year=${selectedYear}${teamFilter}`;
 					props.fetchTeamsAlignmentMap(data);
 				}
 				setLoader(false);
@@ -600,7 +601,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										) : (
 											<></>
 										),
-										okr.actionLevel > 0 && (
+										okr.actionLevel > 0 && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
 											<MenuItem
 												id={'nudge-person'}
 												onClick={(e) => {
@@ -665,22 +666,24 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												<ListItemText primary={t('alignmentMap')} />
 											</MenuItem>
 										),
-										<MenuItem
-											key={`nudgeDirectReport`}
-											id={`nudge-direct-report`}
-											onClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-												setAnchorEl(null);
-												setOpenMenu(false);
-												nudgePerson(okr);
-											}}
-										>
-											<ListItemIcon>
-												<NudgeTeamIcon />
-											</ListItemIcon>
-											<ListItemText primary={t('nudgePerson')} />
-										</MenuItem>,
+										props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
+											<MenuItem
+												key={`nudgeDirectReport`}
+												id={`nudge-direct-report`}
+												onClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													setAnchorEl(null);
+													setOpenMenu(false);
+													nudgePerson(okr);
+												}}
+											>
+												<ListItemIcon>
+													<NudgeTeamIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('nudgePerson')} />
+											</MenuItem>
+										),
 										checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
 											[
 												<MenuItem
@@ -736,7 +739,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 									]}
 
 									{alignmentMap &&
-										okr.employeeId &&
+										okr.employeeId >= 0 &&
 										userDetail.employeeId !== okr.employeeId && [
 											// checkPermission(getPermissionResult.employeePermissions, feedbackModule) ? (
 											// 	<MenuItem
@@ -821,7 +824,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 										]}
 
 									{alignmentMap &&
-										okr.employeeId &&
+										okr.employeeId >= 0 &&
 										userDetail.employeeId === okr.employeeId && [
 											!isLocked &&
 												goalType === 'okr' &&

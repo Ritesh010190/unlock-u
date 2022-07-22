@@ -14,6 +14,7 @@
 			background: -webkit-linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
 			background: linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
 			filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#E5F0FF', endColorstr='#b3eef5ff',GradientType=0 );
+			display: none;
 		}
 	}
 
@@ -42,8 +43,8 @@
 	//margin-top: 0.375em;
 	padding: 0.75em 0.3125em 0;
 	position: sticky;
-	background: linear-gradient(180deg, rgba(229, 240, 255, 1) 75.6%, rgba(229, 240, 255, 0) 100%);
-	top: 7.819em;
+	background: $color-secondary2;
+	top: 3.755em;
 	left: 0;
 	width: 100%;
 	z-index: 9;
@@ -181,7 +182,7 @@
 							cursor: default;
 							svg {
 								path {
-									fill: $color-input-fieldLight1;
+									fill: rgba($color-input-field, 0.5);
 								}
 							}
 						}
@@ -707,30 +708,6 @@
 		}
 	}
 }
-
-.date-settings {
-	.MuiInput-underline:before,
-	.MuiInput-underline:after {
-		display: none;
-	}
-	button {
-		svg {
-			width: 1em;
-			height: 1em;
-			path {
-				fill: $color-primary1;
-			}
-		}
-		.MuiTouchRipple-root {
-			display: none;
-		}
-	}
-	.MuiInputBase-root {
-		padding: 0;
-		border: 0;
-		margin: 0;
-	}
-}
 .key-result-action {
 	padding-bottom: 0.3125em;
 }
@@ -777,79 +754,80 @@
 	}
 }
 
-.my-obj-title {
-	@include flex;
-	@include align-items(center);
-	@include justify-content(space-between);
-	margin: 1em 0 0.5em;
-	position: sticky;
-	top: 4em;
-	left: 0;
-	width: 100%;
-	z-index: 9;
-	transition: all 0.3s ease-in-out;
-	background: rgba(229, 240, 255, 1);
-	&:after {
-		width: 100%;
-		height: 1px;
-		content: '';
-		position: absolute;
-		top: 100%;
-		left: 0;
-		background: linear-gradient(90deg, rgba(161, 171, 185, 0.5) 90.37%, rgba(229, 240, 255, 0) 100%);
-	}
+// .my-obj-title {
+// 	@include flex;
+// 	@include align-items(center);
+// 	@include justify-content(space-between);
+// 	//margin: 1em 0 0.5em;
+// 	position: sticky;
+// 	top: 0em;
+// 	left: 0;
+// 	width: 100%;
+// 	z-index: 9;
+// 	transition: all 0.3s ease-in-out;
+// 	background: rgba(229, 240, 255, 1);
+// 	&:after {
+// 		width: calc(100% - 6%);
+// 		height: 1px;
+// 		content: '';
+// 		position: absolute;
+// 		top: 100%;
+// 		left: 3%;
+// 		background: rgba($color-input-field, 0.5);
+// 		opacity: 0.5;
+// 	}
 
-	// * {
-	// 	transition: all 0.3s ease-in-out;
-	// }
-	&.sticky {
-		.my-obj-title-right {
-			opacity: 1;
-			pointer-events: auto;
-		}
-	}
-	.home-title {
-		margin-right: 0.9375em;
-	}
-	.goal-okr-filter {
-		@include flex;
-		@include align-items(center);
-	}
-	.obj-title-wrap {
-		@include flex;
-		@include align-items(center);
-	}
-	.my-obj-title-right {
-		// opacity: 0;
-		@include flex;
-		@include align-items(center);
-		// pointer-events: none;
-		button {
-			margin-left: 1em;
-		}
-	}
-	.okr-type-select {
-		padding: 0;
-		border: none;
-		&:before,
-		&:after {
-			display: none;
-		}
-		.MuiSelect-root {
-			padding: 6px 24px 7px 0;
-			font-size: $font-size-h2;
-			font-weight: $font-weight-bold !important;
-			line-height: $line-height2;
-			&:focus {
-				background-color: transparent;
-			}
-		}
-		&.Mui-focused {
-			border: none;
-			box-shadow: none;
-		}
-	}
-}
+// 	// * {
+// 	// 	transition: all 0.3s ease-in-out;
+// 	// }
+// 	&.sticky {
+// 		.my-obj-title-right {
+// 			opacity: 1;
+// 			pointer-events: auto;
+// 		}
+// 	}
+// 	.home-title {
+// 		margin-right: 0.9375em;
+// 	}
+// 	.goal-okr-filter {
+// 		@include flex;
+// 		@include align-items(center);
+// 	}
+// 	.obj-title-wrap {
+// 		@include flex;
+// 		@include align-items(center);
+// 	}
+// 	.my-obj-title-right {
+// 		// opacity: 0;
+// 		@include flex;
+// 		@include align-items(center);
+// 		// pointer-events: none;
+// 		button {
+// 			margin-left: 1em;
+// 		}
+// 	}
+// 	.okr-type-select {
+// 		padding: 0;
+// 		border: none;
+// 		&:before,
+// 		&:after {
+// 			display: none;
+// 		}
+// 		.MuiSelect-root {
+// 			padding: 6px 24px 7px 0;
+// 			font-size: $font-size-h2;
+// 			font-weight: $font-weight-bold !important;
+// 			line-height: $line-height2;
+// 			&:focus {
+// 				background-color: transparent;
+// 			}
+// 		}
+// 		&.Mui-focused {
+// 			border: none;
+// 			box-shadow: none;
+// 		}
+// 	}
+// }
 
 .add-objective-dropdown {
 	.add-objective-select {
@@ -883,7 +861,7 @@
 		}
 		&.add-objective-select-list {
 			padding: 0em 0.375em 0.375em 0.375em;
-			border-bottom: 1.4px solid $color-input-fieldLight1;
+			border-bottom: 1.4px solid rgba($color-input-field, 0.5);
 			position: relative;
 			background: none !important;
 			&:after {
@@ -902,7 +880,7 @@
 			color: rgba($color-primary2, 0.5);
 			background: none !important;
 			line-height: 28px !important;
-			border-bottom: 1.4px solid $color-input-fieldLight1 !important;
+			border-bottom: 1.4px solid rgba($color-input-field, 0.5) !important;
 			padding: 0 0 0.375em !important;
 			position: relative;
 			.MuiTypography-root {
@@ -1087,7 +1065,7 @@
 		@include justify-content(space-between);
 		@include align-items(center);
 		position: relative;
-		border-bottom: 2px solid $color-input-fieldLight1;
+		border-bottom: 2px solid rgba($color-input-field, 0.5);
 		&:hover {
 			border-bottom: 2px solid $color-primary1;
 		}
@@ -1229,9 +1207,9 @@
 			height: 6px;
 			top: 4px;
 			width: 1px;
-			background-color: $color-input-fieldLight1;
+			background-color: rgba($color-input-field, 0.5);
 			&.MuiSlider-markActive {
-				background-color: $color-input-fieldLight1;
+				background-color: rgba($color-input-field, 0.5);
 				opacity: 1;
 			}
 		}
@@ -1304,7 +1282,7 @@
 			@include align-items(flex-start);
 			padding: 0.25em 0.5em;
 			min-height: 90px;
-			border: 1.4px solid $color-input-fieldLight1;
+			border: 1.4px solid rgba($color-input-field, 0.5);
 			@include border-radius(6px 6px 0 6px);
 			&:before,
 			&:after {
@@ -1347,11 +1325,11 @@
 				}
 				&.add-cfr-cancel {
 					margin-right: 2px;
-					color: $color-input-fieldLight1;
+					color: rgba($color-input-field, 0.5);
 					svg {
 						path {
-							fill: $color-input-fieldLight1;
-							stroke: $color-input-fieldLight1;
+							fill: rgba($color-input-field, 0.5);
+							stroke: rgba($color-input-field, 0.5);
 						}
 					}
 					&:hover {
@@ -1368,7 +1346,7 @@
 					//border-radius: 0px 4px 4px 4px;
 					background: $color-primary1;
 					&.btn-disabled {
-						background: $color-input-fieldLight1;
+						background: rgba($color-input-field, 0.5);
 						cursor: default;
 					}
 				}
@@ -1422,115 +1400,7 @@
 	width: 100%;
 	@include align-items(center);
 }
-.people-view-wrapper {
-	.content-header {
-		@include align-items(flex-start);
-		width: 100%;
-		@include transition-default;
-		padding-left: 4%;
-		padding-right: 4%;
-		padding-bottom: 0.6em;
-		padding-top: 1.8em;
-		.content-header-wrap {
-			@include align-items(flex-start);
-		}
-		.content-header-right {
-			padding-top: 21px;
-		}
-		&.sticky-header {
-			background: $color-white;
-			padding: 8px 4%;
-			width: 100%;
-			z-index: 9990;
-			position: fixed;
-			left: 0px;
-			top: 0px;
-			box-shadow: 0px 4px 12px rgba(41, 41, 41, 0.08);
-			.view-people-info {
-				.back-to-main,
-				.view-profile-progress {
-					display: none;
-				}
-				.view-people-img {
-					margin-top: 0px;
-					width: 2.1875em;
-					height: 2.1875em;
-					margin-right: 0.53125em;
-				}
-				.view-profiles-okrs {
-					margin-bottom: 0px;
-					li {
-						background-color: #e7eaed;
-					}
-				}
-			}
-			.content-header-right {
-				@include transform(translateY(72px));
-				padding-top: 0;
-			}
-		}
-	}
-	.okr-listing-top-wrap {
-		top: 95px;
-	}
-	.people-main-wrapper {
-		padding-top: 65px;
-	}
-	.wrapper-container {
-		max-width: 98%;
-		margin: 0 auto;
-		&.sticky-wrapelement {
-			padding-top: 65px;
-			padding-bottom: 80px;
-			&:before {
-				content: '';
-				width: 100%;
-				height: 54px;
-				background: -moz-linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
-				background: -webkit-linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
-				background: linear-gradient(180deg, rgba(229, 240, 255, 1) 89.6%, rgba(229, 240, 255, 0) 100%);
-				filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#E5F0FF', endColorstr='#b3eef5ff',GradientType=0 );
-				position: fixed;
-				left: 0;
-				width: 100%;
-				top: 97px;
-				z-index: 9;
-			}
-		}
-		&.welcome-wrap-content {
-			padding-bottom: 0px;
-			padding-top: 1.5em;
-			object {
-				width: 35%;
-			}
-		}
-	}
-	.people-action-message-wrap {
-		@include flex;
-		.action-message {
-			@include flex;
-			margin-left: 5px;
-			@include align-items(center);
-			.MuiTypography-body2 {
-				color: $color-primary2;
-				font-size: $font-size-p-body2;
-				line-height: 18px;
-				font-weight: $font-weight-bold;
-			}
-			.declined-text,
-			.accepted-text,
-			.pending-text,
-			.self-text {
-				padding: 0.125em 0.4375em !important;
-			}
-			svg {
-				margin-right: 5px;
-				max-width: 1em;
-				max-height: 1em;
-			}
-		}
-	}
-}
+
 .my-obj-listing {
 	ul {
 		li {
@@ -1637,8 +1507,8 @@
 		}
 	}
 	.textarea-expand {
-		-moz-appearance: textfield-multiline;
-		-webkit-appearance: textarea;
+		// -moz-appearance: textfield-multiline;
+		// -webkit-appearance: textarea;
 		resize: both;
 		overflow: auto;
 		min-width: 495px;
@@ -1666,8 +1536,8 @@
 		}
 	}
 	.tasks-expand {
-		-moz-appearance: textfield-multiline;
-		-webkit-appearance: textarea;
+		// -moz-appearance: textfield-multiline;
+		// -webkit-appearance: textarea;
 		resize: both;
 		overflow: auto;
 		min-width: 495px;
@@ -1692,7 +1562,7 @@
 					height: auto;
 					font-size: $font-size-h5;
 					line-height: 1.25;
-					border: 1.4px solid $color-input-fieldLight1;
+					border: 1.4px solid rgba($color-input-field, 0.5);
 					@include border-radius(6px);
 				}
 			}
@@ -1714,7 +1584,7 @@
 	border: 0px !important;
 	background: none;
 	border-radius: 0px !important;
-	border-bottom: 1.4px solid $color-input-fieldLight1 !important;
+	border-bottom: 1.4px solid rgba($color-input-field, 0.5) !important;
 	padding: 0 0 0.375em;
 	font-weight: $font-weight-regular !important;
 	font-size: 1em;
@@ -2072,7 +1942,7 @@ span.text-name {
 	}
 	.assign-contributor-message {
 		margin-top: 1.5em;
-		//border-bottom: 1.4px solid $color-input-fieldLight1;
+		//border-bottom: 1.4px solid rgba($color-input-field, 0.5);
 		padding: 0 0 0.75em;
 		&:hover {
 			//border-bottom: 1.4px solid $color-primary1;

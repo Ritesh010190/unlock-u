@@ -61,6 +61,7 @@ export enum Enums {
 	GLOBAL_SEARCH_PAGE_SIZE = 6,
 
 	MAX_CADENCE_FOR_CHECKIN_NOTIFICATON = 30,
+	MAX_PERIOD_FOR_EMAIL_TRIGGER = 30,
 	GRACE_PERIOD = 90,
 
 	/** CHECKIN STATUS */
@@ -68,6 +69,11 @@ export enum Enums {
 	NOT_YET_CHECKED_IN = 3,
 	CHECKED_IN_MISSED = 1,
 	CHECKED_IN_NO_DATA = 4,
+
+	/** Cycle Status */
+	FUTURE_CYCLE_ID = 3,
+	CURRENT_CYCLE_ID = 2,
+	PAST_CYCLE_ID = 1,
 
 	/** SignalR Topics*/
 	topicAddContributor = 'TopicAddContributor',

@@ -21,6 +21,7 @@ export const Dashboard: React.FC<any> = (props) => {
 		onTrack,
 		contributorsCount,
 		deltaProgress,
+		isDeltaVisible,
 	} = dashboardProgressData;
 
 	const { t } = useTranslation();
@@ -115,7 +116,7 @@ export const Dashboard: React.FC<any> = (props) => {
 	};
 
 	return (
-		<>
+		<Box className='pad-container'>
 			<Box className='progress-cards' id='dashboard'>
 				<Box className='progress-cards-dashboard'>
 					<Box className='progress-main-card' id='my-progress-card'>
@@ -128,17 +129,18 @@ export const Dashboard: React.FC<any> = (props) => {
 									</Typography>
 								</Box>
 								<Box className='p-card-title-right'>
-									{listOkrResult?.isDeltaVisible && (
-										<Typography
-											id='delta-progress-started'
-											variant='body2'
-											className='progress-started'
-											// onClick={handleProgressOpen}
-										>
-											{deltaProgress <= 0 ? <ProgressDownArrow /> : <ProgressUpArrow />}
-											{/* {displayScore(avgScore, deltaScoreData.lastSevenDaysProgress)}% */}
-											{deltaProgress}%
-										</Typography>
+									{isDeltaVisible && (
+										<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout2' }}>
+											<Typography
+												id='delta-progress-started'
+												variant='body2'
+												className='progress-started'
+												// onClick={handleProgressOpen}
+											>
+												{deltaProgress < 0 ? <ProgressDownArrow /> : deltaProgress > 0 ? <ProgressUpArrow /> : ''}
+												{deltaProgress}%
+											</Typography>
+										</Tooltip>
 									)}
 								</Box>
 							</Box>
@@ -222,6 +224,6 @@ export const Dashboard: React.FC<any> = (props) => {
 					/>
 				)}
 			</Box>
-		</>
+		</Box>
 	);
 };

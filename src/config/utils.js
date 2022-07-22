@@ -7,6 +7,7 @@ import CryptoJS from 'crypto-js'; //imports
 import { Enums } from './enums';
 import ReactGA from 'react-ga';
 import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUpdated } from '../action/signalR';
+import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
 
 const signalR = require('@microsoft/signalr');
@@ -91,6 +92,10 @@ export const getTime = (time = new Date()) => {
 export const getMonthDate = (time) => {
 	let date = new Date(time);
 	return moment(date).format('MMM D');
+};
+
+export const getMonthDateYear = (date) => {
+	return moment(new Date(date)).format('MMM D, YYYY');
 };
 
 export const formatDate = (date) => {
@@ -494,7 +499,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) { }
+	} catch (e) {}
 };
 
 const getMonths = (start, end) =>
@@ -606,14 +611,14 @@ export const getRandomBackgroundColor = (colorCode = null) => {
 	if (colorCode) {
 		return colorCode;
 	} else {
-		return '#ffe3e3';
+		return '#ffeded';
 	}
 };
 export const getRandomColor = (colorCode = null) => {
 	if (colorCode) {
 		return colorCode;
 	} else {
-		return '#ec6363';
+		return '#cb6228';
 	}
 };
 
@@ -868,25 +873,68 @@ export const signalRConnection = (topicName) => {
 			return true;
 		}
 	});
-	connection.start({ withCredentials: false }).catch((err) => console.error(err));
+	connection.start().catch((err) => console.error(err));
+
 	connection.onclose((e) => {
 		console.log(e, 'called connection closed');
-		connection
-			.stop()
-			.then((response) => {
-				console.log(response, 'Connection stopped');
-			})
-			.catch((error) => {
-				console.log(error, 'Connection stopped error');
-			});
-		connection
-			.start({ withCredentials: false })
-			.then((res) => {
-				console.log(res, 'Connection restarted');
-			})
-			.catch((err) => {
-				console.log(err, 'Connection restart error');
-			});
+		setTimeout(function () {
+			connection
+				.start()
+				.then((res) => {
+					console.log(res, 'Connection restarted');
+				})
+				.catch((err) => {
+					console.log(err, 'Connection restart error');
+					store.dispatch(signalRConnectionStatus(false));
+				});
+		}, 5000);
 	});
-	// connection.stop();
+};
+
+export const getSelectedCycle = (cycleId, orgCycleList) => {
+	let saveCycleObject = { index: 0, quarter: {} };
+	if (orgCycleList && orgCycleList.length) {
+		let selectedCycle = [];
+		let currentCycleObj = orgCycleList.filter((item) =>
+			item.quarterDetails.some((quarter, index) => {
+				if (quarter.organisationCycleId === parseInt(cycleId)) {
+					saveCycleObject = {
+						cycleYear: item.year.toString(),
+						quarter: quarter,
+					};
+				}
+			})
+		);
+		selectedCycle = currentCycleObj;
+	}
+	return saveCycleObject;
+};
+
+export const getDueDays = (startDt, endDt) => {
+	const startDateValue = moment(startDt);
+	const endDateValue = moment(endDt);
+	const diffInDays = endDateValue.diff(startDateValue, 'days');
+	return diffInDays + 1; // Added + 1 for - OP-9853
+};
+
+/**
+ * @param {Date} startDate
+ * @param {Date} endDate
+ * @returns difference between 2 days
+ */
+export const getDateRange = (startDate, endDate) => {
+	return moment().range(new Date(startDate), new Date(endDate));
+};
+
+/**
+ * @function sleep - use this function to call sync function
+ * @param {Number} ms - ms - milliSeconds
+ * @returns - dummy promise for wait to make sync function
+ * @example - const wait = sleep(2000);
+ * @example sleep(2000).then((resp) => {});
+ */
+export const sleep = (ms) => {
+	return new Promise((resolve) => {
+		setTimeout(resolve, ms);
+	});
 };

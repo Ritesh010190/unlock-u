@@ -37,7 +37,7 @@
 		margin-right: 1.625em;
 		width: 6.25em;
 		height: 6.25em;
-		border: 1px solid $color-input-fieldLight1;
+		border: 1px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
 		font-weight: $font-weight-regular;
 		background-color: $color-white;
@@ -58,7 +58,7 @@
 		}
 		&:hover {
 			background-color: $color-hover;
-			border: 1px solid $color-input-fieldLight1;
+			border: 1px solid rgba($color-input-field, 0.5);
 			box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
 		}
 		&.active {

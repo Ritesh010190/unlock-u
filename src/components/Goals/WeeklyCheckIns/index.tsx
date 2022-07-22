@@ -164,6 +164,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				props.isCheckinSubmitted();
 				getCheckInDates();
 				setIsEdit(false);
+				setIsDataSaving(false);
 			}
 		}
 	};

@@ -26,7 +26,7 @@ interface OKRPopoverProps {
 	open?: boolean;
 	setOpen?: any;
 	setAnchorEl?: any;
-	handlePopperClose?: (event: any) => void;
+	handlePopperClose?: (event: any, reason?: any) => void;
 	isButtonVisible?: Boolean;
 	isCancelButton?: Boolean;
 	children?: React.ReactNode;
@@ -58,10 +58,10 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 		popperAnchorPosition,
 	} = props;
 
-	const handleClose = (event: any) => {
-		setOpen(false);
-		setAnchorEl(null);
-		handlePopperClose && handlePopperClose(event);
+	const handleClose = (event: any, reason: any) => {
+		// setOpen(false);
+		// setAnchorEl(null);
+		handlePopperClose && handlePopperClose(event, reason);
 	};
 
 	return (

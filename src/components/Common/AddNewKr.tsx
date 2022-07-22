@@ -1,4 +1,5 @@
-import * as React from 'react';
+// import * as React from 'react';
+import React, { useEffect, Fragment, useState } from 'react';
 import { Box, Typography, List, ListItem, TextField } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { removeLocalStorageItem } from '../../services/StorageService';
@@ -6,9 +7,10 @@ import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { UserAvatarGroup } from './UserAvatarGroup';
 import SkeletonAvatar from './SkeletonAvatar';
-import DatePicker from './DatePicker';
-import { getMonthDate } from '../../config/utils';
+import { getDueDays, getMinDate, getMonthDate } from '../../config/utils';
 import { OkrProgressBar } from '../OkrAction/OkrProgressBar';
+import ReactDateRangePicker from './ReactDateRangePicker';
+import { Enums } from '../../config/enums';
 
 const AddNewKr: React.FC<any> = (props: any) => {
 	const {
@@ -39,12 +41,44 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		listOkrResult,
 		enqueueSnackbar,
 		setNewKeyList,
+		currentCycleEndDate,
+		allCycleDetails,
+		isCurrectCycle,
+		selectedCycleDetails,
+		currentCycleId,
 	} = props;
+
+	const [selectedDateRangeNewKR, setSelectedDateRangeNewKR] = useState<any>();
+	const [updatedNewKRList, setUpdatedNewKRList] = useState<any>(newKeyList);
+
+	useEffect(() => {
+		const updatedList =
+			newKeyList && newKeyList.length > 0
+				? newKeyList.map((item: any) => {
+						const startDateValue = new Date(item.startDate); // getMinDate
+						const endDateValue = new Date(item.dueDate);
+						const dueDaysCount = updateDueDays(startDateValue, endDateValue);
+						return {
+							...item,
+							dueDaysDiff: dueDaysCount,
+							dateRange: item?.dateRange || selectedDateRangeNewKR,
+						};
+				  })
+				: newKeyList;
+		setUpdatedNewKRList(updatedList);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [newKeyList]);
+
+	const updateDueDays = (startDt: any, endDt: any) => {
+		const diffInDays = getDueDays(startDt, endDt);
+		return diffInDays;
+	};
+
 	return (
 		<>
-			{newKeyList &&
-				newKeyList.length > 0 &&
-				newKeyList.map((item: any) => (
+			{updatedNewKRList &&
+				updatedNewKRList.length > 0 &&
+				updatedNewKRList.map((item: any) => (
 					<Box className=''>
 						<Box
 							className='my-obj-listing-content kr-listing-content orphen-kr-content'
@@ -137,7 +171,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 											</ListItem>
 
 											<ListItem className='okr-col3 newKrList'>
-												<Box className='date-settings'>
+												<Box className='set-timeline-area'>
 													<Box className='calender-date'>
 														{checkIfOkrList() &&
 														item.keyDescription &&
@@ -145,42 +179,65 @@ const AddNewKr: React.FC<any> = (props: any) => {
 														(item?.owner === userDetail?.employeeId ||
 															checkTeamIdAndCreatedBy(okr) ||
 															checkCanAddKr(okr, item)) ? (
-															<DatePicker
-																DialogProps={{
-																	className: 'calender-popup',
-																}}
-																//dialogClassName='calender-popup'
-																id={'kr-due-date'}
-																value={item.dueDate}
-																handleDateChange={(date: any) => {
+															<ReactDateRangePicker
+																type='addNewKRInList'
+																currentCycleEndDate={currentCycleEndDate}
+																durationCycleDetail={props.durationCycleDetail}
+																startDateValue={new Date(item.startDate || new Date())}
+																endDateValue={new Date(item.dueDate || new Date())}
+																minimumDate={new Date(okr.startDate || item.startDate || new Date())}
+																maximumDate={new Date(okr.endDate || item.dueDate || new Date())}
+																handleDateSelection={(
+																	range: any,
+																	start: any,
+																	end: any,
+																	selectionType: String,
+																	isCycleChanged: Boolean
+																) => {
 																	if (item.contributors.length > 0) {
 																		setModalPropsOKR({
 																			open: true,
 																			type: 'updateDateForKRNew',
 																			message: t('updateKRAttribute'),
 																			module: 'user',
-																			data: { date: date, okr: item },
+																			data: { date: end, okr: item, startDate: start },
+																			dateRange: range,
 																		});
 																	} else {
-																		handleNewKeyResultChange(date, 'dueDate', item);
+																		handleNewKeyResultChange(start, 'startDate', item);
+																		handleNewKeyResultChange(end, 'dueDate', item);
+																		handleNewKeyResultChange(range, 'dateRange', item);
+																		setSelectedDateRangeNewKR(range);
 																	}
+																	// dateChangeHandler(range, start, end, selectionType);
 																}}
-																name={''}
-																showLabel={true}
-																minDate={new Date(item.startDate || new Date())}
-																maxDate={new Date(item.dueDate || new Date())}
-																error={''}
-																helperText={''}
-																format='MMM d'
-																disableToolbar={false}
-																durationCycleDetail={props.durationCycleDetail}
-																handleEndOfMonthDateSelection={(details: any) => {}}
+																bottomChildComponent={
+																	parseInt(selectedCycleDetails?.organisationCycleId) >
+																	parseInt(isCurrectCycle?.organisationCycleId) ? (
+																		<>{`${item.dueDaysDiff} days term`}</>
+																	) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
+																		<>{`${item.dueDaysDiff} days term`}</>
+																	) : (
+																		<>{`Due in ${item.dueDaysDiff} days`}</>
+																	)
+																}
+																// bottomChildComponent={<>{`Due in ${item.dueDaysDiff} days`}</>}
+																allCycleDetails={allCycleDetails}
+																isCurrentCycle={props.userSelectedCycle}
+																isCycleVisible={false}
+																isCycleDisable={true}
+																isEndOfMonthVisible={false}
+																numberOfCalendars={Enums.TWO}
+																selectedDateRange={selectedDateRangeNewKR}
+																setSelectedDateRange={setSelectedDateRangeNewKR}
+																selectedCycleDetails={props.userSelectedCycle}
+																isDateRangeTextFieldVisible={false}
+																isOnlyDueDateVisible={true}
 															/>
 														) : (
 															getMonthDate(item.dueDate)
 														)}
 													</Box>
-													<Typography variant='h6'>{okr.dueCycle ? `${t('cycle')}: ${okr.dueCycle}` : ''}</Typography>
 												</Box>
 											</ListItem>
 											<ListItem className='okr-col4 newKrList'>

@@ -84,8 +84,8 @@
 			position: relative;
 			.drawer-inner-content {
 				.drawer-tabs-panel {
-					max-height: calc(100vh - 220px);
-					min-height: calc(100vh - 220px);
+					max-height: calc(100vh - 215px);
+					min-height: calc(100vh - 215px);
 					overflow-y: auto;
 					@include custom-scrollbar;
 					padding: 3.75em 0;
@@ -214,6 +214,21 @@
 		&:first-child {
 			margin-right: 30px;
 		}
+	}
+	input{
+		&.form-control{
+			width: 246px;
+			padding: 0.85em 1em;
+			border: 1.4px solid rgba($color-input-field, 0.5);
+			@include border-radius(6px);
+			font-family: $font-family-lato;
+		}
+	}
+	.cycle-and-remaining-days{
+		margin-top: 0.5em;
+		max-width: 246px;
+		@include flex;
+		@include justify-content(space-between);
 	}
 }
 /**virtuallink drawer top head**/

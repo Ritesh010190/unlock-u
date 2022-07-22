@@ -97,6 +97,9 @@ import {
 	getGuidedTourActivity,
 	currentDashboardTab,
 	userClosedGuidedTour,
+	updateCurrentCycleId,
+	currentCycleIdObject,
+	getCycleDetails,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -214,6 +217,10 @@ const mapStateToProps = (state) => {
 		appDrawerInfo: state.signalRReducer.appDrawerInfo,
 		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
 		currentCycleData: state.signReducer.currentCycleData,
+		currentCycleId: state.commonReducer.currentCycleId,
+		cycleIdDetails: state.commonReducer.cycleIdDetails,
+		userSelectedCycle: state.commonReducer.userSelectedCycle,
+		teamCycleDetails: state.commonReducer.teamCycleDetails,
 	};
 };
 
@@ -345,6 +352,9 @@ const mapDispatchToProps = (dispatch) =>
 			updateDashboardProgress,
 			isAnyDrawerOpened,
 			showRefreshSnackBar,
+			updateCurrentCycleId,
+			currentCycleIdObject,
+			getCycleDetails,
 		},
 		dispatch
 	);

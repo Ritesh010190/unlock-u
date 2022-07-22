@@ -23,6 +23,8 @@ import { OKRDrawer } from '../../Common/OKRDrawer';
 import DatePicker from '../../Common/DatePicker';
 import {
 	formatDate,
+	getDateRange,
+	getDueDays,
 	getRandomBackgroundColor,
 	getRandomColor,
 	getReadTimer,
@@ -52,6 +54,7 @@ import { calloutsDataForKeyResult, defaultCalloutProps } from '../../../config/c
 import { checkPermission } from '../../../config/rolePermission';
 import { assignOkr } from '../../Admin/AdminConstant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -76,6 +79,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		year,
 		activeOnboardingPanel,
 		getPermissionResult,
+		apiCallComplete,
+		setApiCallComplete,
 	} = props;
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -88,6 +93,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [isTargetValueUpdated, setIsTargetValueUpdated] = useState<Boolean>(false);
 	const [isStartValueUpdated, setIsStartValueUpdated] = useState<Boolean>(false);
 	const [isContributorUpdated, setIsContributorUpdated] = useState<Boolean>(false);
+	const [isMetricChanged, setIsMetricChanged] = useState<Boolean>(false);
 	const [krDesc, setKrDesc] = useState<boolean>(keyAttribute?.goalKeyId ? false : true);
 	const loggedInUserDetail = getUserDetails();
 
@@ -103,6 +109,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [selectedMetricDetail, setSelectedMetricDetail] = useState<any>({});
 	const [goalTypeId, setGoalTypeId] = useState<number>(0);
 	const [krNatureData, setKrNatureData] = useState<any>({});
+	const [okrCycleDetail, setOkrCycleDetail] = useState<any>({});
+	const [changeMetricModalProps, setChangeMetricModalProps] = useState<any>({
+		open: false,
+		metricPopupDisplayed: false,
+	});
+
+	useEffect(() => {
+		const { actionType } = goalDetail || {};
+		if (actionType === 'editKR') {
+			setOkrCycleDetail(props.userSelectedCycle);
+		} else {
+			setOkrCycleDetail(objectiveDetail.cycleDetailData ? objectiveDetail.cycleDetailData : props.userSelectedCycle);
+		}
+	}, []);
 
 	useEffect(() => {
 		const { showAttributeDrawer, actionType } = goalDetail || {};
@@ -174,11 +194,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}
 			if ([1, 2, 3].includes(keyData.metricId || keyAttribute.metricId)) {
 				setIsNoUnitOrBoolean(
-					metricMasters.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId)
+					metricMasters?.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId)
 				);
 				setIsBoolean(null);
 			} else if (keyData.metricId === 4 || keyAttribute.metricId === 4) {
-				setIsBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId));
+				setIsBoolean(metricMasters?.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId));
 			} else {
 				setIsNoUnitOrBoolean(null);
 				setIsBoolean(null);
@@ -212,6 +232,23 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		} catch (e) {}
 	};
 
+	const handleMetricChangeCloseModal = (event: any, type: Number) => {
+		if (type === 1) {
+			setChangeMetricModalProps({
+				...changeMetricModalProps,
+				open: false,
+				metricPopupDisplayed: true,
+			});
+			checkNumber(changeMetricModalProps.value, changeMetricModalProps.keyName);
+		} else {
+			setChangeMetricModalProps({
+				...changeMetricModalProps,
+				open: false,
+			});
+		}
+		// handelCurrentValueChange(changeMetricModalProps.event);
+	};
+
 	const handleCloseModal = (event: any, type: Number) => {
 		event.preventDefault();
 		if (type === 1) {
@@ -242,8 +279,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 					}));
-					setContributorDetails(updatedContributorDetails);
-					updateKeyAttrDetail('contributors', updatedContributorDetails);
+
+					if (goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
+						setKeyAttribute((prev: any) => ({
+							...keyAttribute,
+							contributors: [],
+						}));
+						setIsMetricChanged(true);
+						setContributorDetails([]);
+					} else {
+						setContributorDetails(updatedContributorDetails);
+						updateKeyAttrDetail('contributors', updatedContributorDetails);
+						setIsMetricChanged(true);
+					}
 				}
 				const target: HTMLElement | null = document.querySelector('.currency-btn');
 				setAnchorEl(target);
@@ -278,6 +326,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (contributorDetails && contributorDetails.length) {
 			return true;
 		}
+
+		if (goalDetail.actionType === 'editKR' && goalDetail.kr.currentValue !== goalDetail.kr.startValue) {
+			return true;
+		}
 		return false;
 	};
 
@@ -305,10 +357,17 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			//setIsNoUnitOrBoolean(selectedCurrencyDetails);
 			setIsBoolean(null);
 			//updateKeyAttrDetail('currencyId', selectedCurrencyDetails?.dataId);
+			if (goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
+				setKeyAttribute({ ...keyAttribute, contributors: [], isMetricChanged: true });
+			}
 		} else {
 			setAnchorEl(null);
 			setOpenMenu(false);
-			setKeyAttribute({ ...keyAttribute, currencyId: 0 });
+			if (goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
+				setKeyAttribute({ ...keyAttribute, currencyId: 0, contributors: [], isMetricChanged: true });
+			} else {
+				setKeyAttribute({ ...keyAttribute, currencyId: 0 });
+			}
 		}
 		setMetricData(updatedData);
 		updateKeyAttrDetail('metricId', data.metricId);
@@ -338,7 +397,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setModalProps({
 					open: true,
 					type: 'AddKRContributor',
-					message: t('metricChangeAlert'),
+					message:
+						goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
+							? props.userSelectedCycle?.cycleStatus === 3 && contributorDetails.length
+								? t('futureCycleMetricUpdate')
+								: contributorDetails.length > 0
+								? t('allContributors')
+								: !contributorDetails.length && parseInt(goalDetail.kr.currentValue) > 0
+								? t('contributionLost')
+								: ''
+							: t('metricChangeAlert'),
 					module: 'user',
 					event,
 					data,
@@ -378,7 +446,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		checkNumber(value, 'startValue');
 		setIsUpdated && setIsUpdated(true);
 		setIsStartValueUpdated(true);
-		if (contributorDetails.length > 0) {
+		if (contributorDetails.length > 0 && goalDetail?.okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
 			const updatedContributorDetails = contributorDetails.map((item: any) => ({
 				...item,
 				startValue: value,
@@ -397,7 +465,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setIsUpdated && setIsUpdated(true);
 		setIsTargetValueUpdated(true);
 		setKRAttrDateError({ error: '', helperText: '', type: '' });
-		if (contributorDetails.length > 0) {
+		if (contributorDetails.length > 0 && goalDetail?.okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) {
 			const updatedContributorDetails = contributorDetails.map((item: any) => ({
 				...item,
 				targetValue: value,
@@ -706,9 +774,46 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 	};
 
+	useEffect(() => {
+		const startDateValue = getMinDate(
+			keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+			goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
+		);
+		const endDateValue = keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate;
+		updateDueDays(startDateValue, endDateValue);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		// setApiCallComplete && setApiCallComplete(false);
+	}, []);
+
+	useEffect(() => {
+		if (goalDetail?.okr?.startDate && goalDetail?.okr?.dueDate) {
+			let startDate = getMinDate(
+				keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
+				goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
+			);
+			let endDate = keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate;
+			setSelectedDateRange(getDateRange(startDate, endDate));
+			updateDueDays(startDate, endDate);
+		}
+	}, [goalDetail?.okr?.startDate, goalDetail?.okr?.dueDate]);
+
+	const updateDueDays = (startDt: any, endDt: any) => {
+		const diffInDays = getDueDays(startDt, endDt);
+		setDueDaysDiff(diffInDays);
+	};
+
+	const dateChangeHandler = (range: any, start: any, end: any, selectionType: any) => {
+		updateKeyAttrDetail('startDate', formatDate(new Date(start)));
+		updateKeyAttrDetail('dueDate', formatDate(new Date(end)));
+	};
+	const [selectedDateRange, setSelectedDateRange] = useState<any>();
+	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
+	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
+
 	return (
 		<Fragment>
 			<OKRDrawer
+				apiCallComplete={apiCallComplete}
 				headerTitle={t('KrAttributeText')}
 				drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 				open={open}
@@ -720,6 +825,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				handleSaveClick={(event: any) => {
+					// setApiCallComplete && setApiCallComplete(true);
 					props.updateCalloutPanel('');
 					handleDrawerClose(event, 'save');
 				}}
@@ -730,6 +836,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				}}
 				hideDefaultButton={false}
 				// isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
+				isSaveButtonDisabled={apiCallComplete}
 				loader={loader}
 				isAnyDrawerOpened={props.isAnyDrawerOpened}
 				appDrawerInfo={props.appDrawerInfo}
@@ -775,127 +882,80 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									id='inputKrTitle'
 								/>
 							</Box>
-							<Box
-								className='drawer-input-field drawer-date-field helperText-bottom'
-								{...({ ref: inputRefKrDate } as any)}
-							>
-								<DatePicker
-									id={'kr-start-date'}
-									value={getMinDate(
+							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+								<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
+								<ReactDateRangePicker
+									type={'KRAttribute'}
+									currentCycleEndDate={
+										new Date(
+											goalDetail.actionType === 'editKR' ? goalDetail?.okr.dueDate : objectiveEndDate || new Date()
+										)
+									}
+									durationCycleDetail={durationCycleDetail}
+									startDateValue={getMinDate(
 										keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 										goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
 									)}
-									handleDateChange={(date: any) => {
-										if (goalDetail.actionType === 'editKR' && keyAttribute?.contributors?.length > 0) {
-											setModalProps({
-												open: true,
-												type: 'updateDateForKR',
-												message: t('updateKRAttribute'),
-												module: 'user',
-												event: null,
-												data: { metricId: '', date: date, type: 'startDate' },
-											});
-										} else if (!Boolean(keyAttribute?.goalKeyId) && keyAttribute?.contributors?.length > 0) {
-											setModalProps({
-												open: true,
-												type: 'updateDateForKR',
-												message: t('updateKRAttribute'),
-												module: 'user',
-												event: null,
-												data: { metricId: '', date: date, type: 'startDate' },
-											});
-										} else {
-											setKRAttrDateError({ error: '', helperText: '', type: '' });
-											updateKeyAttrDetail('startDate', formatDate(new Date(date)));
-										}
-									}}
-									name={'startDate'}
-									showLabel={false}
-									minDate={
+									endDateValue={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
+									minimumDate={
 										new Date(
 											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
-										)
+										) > new Date()
+											? new Date(
+													goalDetail.actionType === 'editKR'
+														? goalDetail?.okr.startDate
+														: objectiveStartDate || new Date()
+											  )
+											: new Date()
 									}
-									maxDate={
+									maximumDate={
 										new Date(
 											goalDetail.actionType === 'editKR' ? goalDetail?.okr.dueDate : objectiveEndDate || new Date()
 										)
 									}
-									error={(krAttrDateError.type === 'Date' && krAttrDateError?.error) || ''}
-									helperText={
-										(krAttrDateError.type === 'Date' && krAttrDateError?.helperText && (
-											<>
-												<ErrorIcon />
-												{krAttrDateError?.helperText}
-											</>
-										)) ||
-										''
-									}
-									format='MMM d, yyyy'
-									open={openCalender}
-									disableToolbar={false}
-									durationCycleDetail={durationCycleDetail}
-									handleEndOfMonthDateSelection={(details: any) => {
-										updateKeyAttrDetail('startDate', formatDate(new Date(details.endOfMonthDate)));
-										setKRAttrDateError({ error: '', helperText: '', type: '' });
+									isDateRangeTextFieldVisible={true}
+									handleDateSelection={(
+										range: any,
+										start: any,
+										end: any,
+										selectionType: String,
+										isCycleChanged: Boolean
+									) => {
+										updateDueDays(start, end);
+										setSelectedDateRange(range);
+										dateChangeHandler(range, start, end, selectionType);
 									}}
-									module='key-attribute'
-									type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'goal' : ''}
-								/>
-								<DatePicker
-									id={'kr-due-date'}
-									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
-									handleDateChange={(date: any) => {
-										if (goalDetail.actionType === 'editKR' && keyAttribute?.contributors?.length > 0) {
-											setModalProps({
-												open: true,
-												type: 'updateDateForKR',
-												message: t('updateKRAttribute'),
-												module: 'user',
-												event: null,
-												data: { metricId: '', date: date, type: 'dueDate' },
-											});
-										} else if (!Boolean(keyAttribute?.goalKeyId) && keyAttribute?.contributors?.length > 0) {
-											setModalProps({
-												open: true,
-												type: 'updateDateForKR',
-												message: t('updateKRAttribute'),
-												module: 'user',
-												event: null,
-												data: { metricId: '', date: date, type: 'dueDate' },
-											});
-										} else {
-											setKRAttrDateError({ error: '', helperText: '', type: '' });
-											updateKeyAttrDetail('dueDate', formatDate(new Date(date)));
-										}
-									}}
-									name={'dueDate'}
-									showLabel={true}
-									minDate={
-										new Date(
-											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
-										) > (new Date()) ? new Date(
-											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
-										) : (new Date())
-									}
-									maxDate={
-										new Date(
-											goalDetail.actionType === 'editKR' ? goalDetail?.okr.dueDate : objectiveEndDate || new Date()
+									bottomChildComponent={
+										okrCycleDetail.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+											<>{`${dueDaysDiff} days term`}</>
+										) : (
+											<>{`Due in ${dueDaysDiff} days`}</>
 										)
 									}
-									error={''}
-									helperText={''}
-									format='MMM d, yyyy'
-									open={openCalender}
-									disableToolbar={false}
-									durationCycleDetail={durationCycleDetail}
-									handleEndOfMonthDateSelection={(details: any) => {
-										updateKeyAttrDetail('dueDate', formatDate(new Date(details.endOfMonthDate)));
-										setKRAttrDateError({ error: '', helperText: '', type: '' });
-									}}
-									module='key-attribute'
-									type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'goal' : ''}
+									allCycleDetails={cycleDetail}
+									dueDaysDiff={dueDaysDiff}
+									setDueDaysDiff={setDueDaysDiff}
+									isCurrentCycle={okrCycleDetail.organisationCycleId}
+									isCycleVisible={true}
+									isCycleDisable={true}
+									isEndOfMonthVisible={false}
+									numberOfCalendars={Enums.TWO}
+									selectedDateRange={selectedDateRange}
+									setSelectedDateRange={setSelectedDateRange}
+									selectedCycleDetails={okrCycleDetail}
 								/>
+								<Box className='cycle-and-remaining-days'>
+									<Typography variant='h6'>
+										{`${t('cycle')} ${okrCycleDetail ? `${okrCycleDetail?.symbol}, ${okrCycleDetail?.year}` : ''}`}
+									</Typography>
+									<Typography variant='body2'>
+										{okrCycleDetail.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+											<>{`${dueDaysDiff} days term`}</>
+										) : (
+											<>{`Due in ${dueDaysDiff} days`}</>
+										)}
+									</Typography>
+								</Box>
 							</Box>
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
 								<FormLabel component='legend' ref={porgressMeasureRef}>
@@ -920,10 +980,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												icon={<Component />}
 												text={item.description}
 												disabled={
-													goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE
-														? true
-														: item.isDisabled
+													// goalDetail?.actionType === 'editKR' &&
+													// goalDetail?.okr?.owner !== loggedInUserDetail.employeeId &&
+													goalDetail?.kr?.importedId > 0
 												}
+												// disabled={
+												// 	goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE
+												// 		? true
+												// 		: item.isDisabled
+												// }
 												title={
 													!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? (
 														item.name === 'Percentage' ? (
@@ -978,7 +1043,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									<Box className='kr-metrics-fileds' {...({ ref: metricsFieldRef } as any)}>
 										<Box className='kr-metrics-fileds-inner'>
 											<TextField
-												disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
+												// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
+												// disabled={goalDetail?.okr?.teamId > 0 && !goalDetail?.kr?.isAssigned}
 												value={
 													keyAttribute.startValue
 														? keyAttribute.startValue
@@ -1003,7 +1069,27 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													)) ||
 													''
 												}
-												onChange={handelCurrentValueChange}
+												onChange={(event: any) => {
+													if (
+														!keyAttribute?.isMetricChanged &&
+														goalDetail?.actionType === 'editKR' &&
+														goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+														!changeMetricModalProps.metricPopupDisplayed &&
+														keyAttribute?.contributors.length
+													) {
+														if (!changeMetricModalProps.open) {
+															setChangeMetricModalProps({
+																open: true,
+																event: event,
+																value: event.target.value,
+																keyName: 'startValue',
+																message: t('changeTargetValue'),
+															});
+														}
+													} else {
+														handelCurrentValueChange(event);
+													}
+												}}
 												InputLabelProps={{
 													shrink: true,
 												}}
@@ -1034,7 +1120,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												{'/'}
 											</Box>
 											<TextField
-												disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
+												// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
+												// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.kr?.isAssigned}
 												value={
 													keyAttribute.targetValue
 														? keyAttribute.targetValue
@@ -1059,7 +1146,28 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													)) ||
 													''
 												}
-												onChange={handelTargetValueChange}
+												// onChange={handelTargetValueChange}
+												onChange={(event: any) => {
+													if (
+														!keyAttribute?.isMetricChanged &&
+														goalDetail?.actionType === 'editKR' &&
+														goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+														!changeMetricModalProps.metricPopupDisplayed &&
+														keyAttribute?.contributors.length
+													) {
+														if (!changeMetricModalProps.open) {
+															setChangeMetricModalProps({
+																open: true,
+																event: event,
+																message: t('changeTargetValue'),
+																value: event.target.value,
+																keyName: 'targetValue',
+															});
+														}
+													} else {
+														handelTargetValueChange(event);
+													}
+												}}
 												InputLabelProps={{
 													shrink: true,
 												}}
@@ -1129,7 +1237,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-											objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
+											(objectiveDetail.owner !== loggedInUserDetail.employeeId && goalDetail?.actionType !== 'addNewKr')) &&
 									  goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
@@ -1184,6 +1292,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													updateCalloutPanel={props.updateCalloutPanel}
 													activeOnboardingPanel={activeOnboardingPanel}
 													getPermissionResult={getPermissionResult}
+													userSelectedCycle={okrCycleDetail}
+													isKeyResultDrawer={
+														goalDetail.actionType === 'editKR' &&
+														goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
+															? true
+															: false
+													}
 												/>
 											) : (
 												<Box className='kr-assign-contributor assignee-data'>
@@ -1227,6 +1342,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+					isCancel={false}
+				/>
+			)}
+			{changeMetricModalProps.open && (
+				<AlertDialog
+					module={changeMetricModalProps.module ? changeMetricModalProps.module : 'user'}
+					message={changeMetricModalProps.message}
+					handleCloseModal={handleMetricChangeCloseModal}
+					modalOpen={changeMetricModalProps.open}
 					isCancel={false}
 				/>
 			)}
