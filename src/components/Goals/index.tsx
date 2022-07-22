@@ -133,13 +133,13 @@ export const Goals: React.FC<any> = (props) => {
 	}, [showAddGoal]);
 
 	useEffect(() => {
-		let userId = userDetail?.employeeId;
 		// let domainName = window.location.hostname;
 		if (process.env.REACT_APP_ENV === "trial") {
+			let userId = userDetail?.employeeId;
 			ReactGA.set({ userId: userId });
 			// ReactGA.set({ domainName: domainName });
 		} 
-	}, [process.env.REACT_APP_ENV === "trial"]);
+	}, []);
 
 	const fetchDashboardProgress = () => {
 		if (userDetail.employeeId && cycleId && selectedYear) {
