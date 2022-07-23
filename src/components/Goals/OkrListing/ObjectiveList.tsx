@@ -1184,20 +1184,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										)}
 									</Box>
 								</Box>
-								{props.readOnlyView === true ? (
-									<></>
-								) : (
-									<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
-										<Conversation
-											selectTab={'conversation'}
-											handleCfrOpen={handleCfrOpen}
-											modalCfrData={modalCfrData}
-											type={1}
-											okr={okr}
-											{...props}
-										/>
-									</Box>
-								)}
 							</ListItem>
 							<ListItem className='okr-col2' onClick={handleUserClickOnCard}>
 								<UserAvatarGroup
@@ -1386,6 +1372,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										)}
 									</Box>
 								</Box>
+								{props.readOnlyView === true ? (
+									<></>
+								) : (
+									<Box onClick={(e) => handleUserClickOnCard(e)}>
+										<Conversation
+											selectTab={'conversation'}
+											handleCfrOpen={handleCfrOpen}
+											modalCfrData={modalCfrData}
+											type={1}
+											okr={okr}
+											{...props}
+										/>
+									</Box>
+								)}
 							</ListItem>
 							<ListItem className='okr-col4'>
 								<OkrProgressBar
@@ -1626,20 +1626,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														)}
 													</Box>
 												</Box>
-												{props.readOnlyView === true ? (
-													<></>
-												) : (
-													<Box className='okr-col1-right' onClick={(e) => handleUserClickOnCard(e)}>
-														<Conversation
-															selectTab={'conversation'}
-															handleCfrOpen={handleCfrOpen}
-															modalCfrData={modalCfrData}
-															kr={kr}
-															type={2}
-															{...props}
-														/>
-													</Box>
-												)}
 											</ListItem>
 											<ListItem className='okr-col2'>
 												{props.teamsOkr ? (
@@ -1870,6 +1856,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														)}
 													</Box>
 												</Box>
+												{props.readOnlyView === true ? (
+													<></>
+												) : (
+													<Box className='' onClick={(e) => handleUserClickOnCard(e)}>
+														<Conversation
+															selectTab={'conversation'}
+															handleCfrOpen={handleCfrOpen}
+															modalCfrData={modalCfrData}
+															kr={kr}
+															type={2}
+															{...props}
+														/>
+													</Box>
+												)}
 											</ListItem>
 											<ListItem className='okr-col4'>
 												{kr.hasRecent === true &&
