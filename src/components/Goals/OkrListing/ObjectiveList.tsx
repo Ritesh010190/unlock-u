@@ -1065,6 +1065,39 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 											id={`card-toggle-btn-${okr.goalObjectiveId}`}
 										/>
+										{okr.teamName && okr.teamName.length > 0 && !props.teamsOkr && (
+											<Box className='teams-chips'>
+												<Tooltip title={okr.teamName} arrow>
+													<Chip
+														style={{
+															backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
+															color: getRandomColor(okr?.colorCode),
+														}}
+														label={getUserName({
+															firstName: '',
+															lastName: '',
+															fullName: okr.teamName || '',
+														})}
+													/>
+												</Tooltip>
+												{okr.parentTeamDetail && okr.parentTeamDetail.teamName && (
+													<Tooltip title={okr.parentTeamDetail.teamName} arrow>
+														<Chip
+															style={{
+																backgroundColor: getRandomBackgroundColor(okr.parentTeamDetail.backGroundColorCode),
+																color: getRandomColor(okr.parentTeamDetail.colorCode),
+															}}
+															icon={parentTeamIcon(okr.parentTeamDetail.colorCode)}
+															label={getUserName({
+																firstName: '',
+																lastName: '',
+																fullName: okr.parentTeamDetail.teamName || '',
+															})}
+														/>
+													</Tooltip>
+												)}
+											</Box>
+										)}
 										<Box className='set-timeline-area'>
 											<Box
 												className='calender-date'
@@ -1205,40 +1238,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												)}
 											</Box>
 										</Box>
-										{okr.teamName && okr.teamName.length > 0 && !props.teamsOkr && (
-											<Box className='teams-chips'>
-												<Tooltip title={okr.teamName} arrow>
-													<Chip
-														style={{
-															backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
-															color: getRandomColor(okr?.colorCode),
-														}}
-														label={getUserName({
-															firstName: '',
-															lastName: '',
-															fullName: okr.teamName || '',
-														})}
-													/>
-												</Tooltip>
-												{okr.parentTeamDetail && okr.parentTeamDetail.teamName && (
-													<Tooltip title={okr.parentTeamDetail.teamName} arrow>
-														<Chip
-															style={{
-																backgroundColor: getRandomBackgroundColor(okr.parentTeamDetail.backGroundColorCode),
-																color: getRandomColor(okr.parentTeamDetail.colorCode),
-															}}
-															icon={parentTeamIcon(okr.parentTeamDetail.colorCode)}
-															label={getUserName({
-																firstName: '',
-																lastName: '',
-																fullName: okr.parentTeamDetail.teamName || '',
-															})}
-														/>
-													</Tooltip>
-												)}
-											</Box>
-										)}
-
 										{isPastCycle && (
 											<OkrFieldActions
 												handleListAction={handleListAction}
