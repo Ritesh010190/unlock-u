@@ -4,7 +4,6 @@ body {
 		z-index: 99999 !important;
 		.MuiTooltip-tooltip {
 			background: $color-primary2;
-			font-weight: $font-weight-regular;
 			@include tooltip-shadow;
 			color: $color-white;
 			font-size: $font-size-h6;
@@ -33,7 +32,11 @@ body {
 			font-size: $font-size-h6;
 			font-weight: $font-weight-bold;
 			line-height: $line-height5;
+		}
+		em {
 			font-weight: $font-weight-regular;
+			margin-top: 0.625em;
+			display: block;
 		}
 		&.tooltip-layout-with-icon {
 			.MuiTooltip-tooltip {

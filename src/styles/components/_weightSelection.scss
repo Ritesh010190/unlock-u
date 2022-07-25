@@ -8,9 +8,12 @@
 				display: none;
 				&.Mui-checked {
 					& + .MuiFormControlLabel-label {
-						background: $color-bg-form;
+						background: $color-secondary2;
 						border-color: $color-primary1;
 						color: $color-primary1;
+						&:hover {
+							box-shadow: none;
+						}
 					}
 				}
 			}
@@ -29,6 +32,9 @@
 				&.Mui-disabled {
 					border-color: rgba($color-primary2, 0.3);
 					color: rgba($color-primary2, 0.5);
+				}
+				&:hover {
+					@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 				}
 			}
 			&.Mui-disabled {
