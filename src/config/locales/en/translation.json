@@ -959,7 +959,7 @@
 	"selectWeight":"Select Weight",
 	"weightLabel":"Weight",
 	"weightDes":"5x means this Key Result has 5 times more impact on the Objective than 1x",
-	"weightHover":"Key Result Weightage",
+	"weightHover":"Key Result Weight",
 	"confidenceLabel":"Set your Confidence Level",
 	"confidenceDes":"Express how you feel about achieving this Key Result",
 	"highLabel":"High",
