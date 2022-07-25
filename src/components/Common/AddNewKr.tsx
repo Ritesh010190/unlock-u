@@ -110,7 +110,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 												/>
 											</Box>
 											{item.keyDescription && item.keyDescription.trim() !== '' && (
-												<>
+												<Box className='listing-add-kr card-toggle'>
 													<Box className='set-timeline-area'>
 														<Box className='calender-date'>
 															{checkIfOkrList() &&
@@ -221,7 +221,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 															icon={<DeleteIcon />}
 														/>
 													</Box>
-												</>
+												</Box>
 											)}
 										</Box>
 									</ListItem>

@@ -1451,11 +1451,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													</Box>
 													<Box className='okr-keys card-toggle'>
 														<OKRButton title={t('weightHover')} className='btn-oval-shape' text={'1x'} />
-														<OKRButton
+														{/* <OKRButton
 															className='btn-gray-chip'
 															icon={kr?.importedId ? <LinkIcon /> : ''}
 															text={'Key Result'}
-														/>
+														/> */}
 														{kr.teamName && kr.teamName.length > 0 && (
 															<Box className='teams-chips'>
 																<Tooltip title={kr.teamName} arrow>
@@ -1509,15 +1509,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																					<Typography variant='h6'>
 																						{parseInt(selectedCycleDetails?.organisationCycleId) >
 																						parseInt(isCurrentCycle?.organisationCycleId) ? (
-																							`${dueDaysDiff} days term`
+																							<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} days term`}</>
 																						) : parseInt(selectedCycleDetails?.organisationCycleId) >
 																						  parseInt(currentCycleId) ? (
-																							<>{`${dueDaysDiff} days term`}</>
-																						) : parseInt(selectedCycleDetails?.organisationCycleId) <
-																						  parseInt(currentCycleId) ? (
-																							`${dueDaysDiff} days term`
+																							<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} days term`}</>
 																						) : (
-																							<></>
+																							<>{`Due in ${updateDueDaysKr(
+																								kr?.startDate,
+																								kr.dueDate,
+																								'range'
+																							)} days`}</>
 																						)}
 																					</Typography>
 																				}

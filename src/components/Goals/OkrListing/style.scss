@@ -394,6 +394,12 @@
 						}
 						.card-toggle {
 							padding-left: 2.5625em;
+							&.listing-new-kr{
+								padding: 0;
+								.set-timeline-area{
+									margin: 0;
+								}
+							}
 						}
 					}
 					.orphen-kr-content {
@@ -504,7 +510,7 @@
 				@include align-items(center);
 				position: absolute;
 				top: -0.1875em;
-				left: 0.3125em;
+				left: 1em;
 				background: $color-bg-tag;
 				opacity: 0;
 				@include transition(all ease-in-out 0.6s);
@@ -638,7 +644,7 @@
 				.action-message {
 					@include flex;
 					@include align-items(center);
-					margin-left: 0.3125em;
+					margin-left: 1em;
 					.MuiTypography-body2 {
 						margin-left: 0.3125em;
 					}
@@ -652,7 +658,7 @@
 				margin: 0;
 				.MuiChip-root {
 					height: 23px;
-					margin: 0 0 0 0.5em;
+					margin: 0 0 0 1em;
 					padding: 0;
 					background: #e5eabe;
 					color: #798902;
