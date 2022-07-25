@@ -212,7 +212,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				getNotesByNoteId();
 			}
 		}
-	}, [props.listOkrSuccess]);
+	}, [props.listOkrSuccess, listOkrResult]);
 
 	const getNotesByNoteId = async () => {
 		if (!openCFR) {
@@ -1862,8 +1862,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	) : parseInt(selectedCycleDetails?.organisationCycleId) < parseInt(currentCycleId) ? (
 																		`${dueDaysDiff} days term`
 																	) : (
-																		// `Due in ${dueDaysDiff} days`
-																		<></>
+																		<>{`Due in ${getDueDays(kr.startDate, kr.dueDate)} days`}</>
 																	)}
 																</Typography>
 															</Box>
