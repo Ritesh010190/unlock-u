@@ -7,7 +7,7 @@ export const KrWeight: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	return (
 		<Box className='weight-selection'>
-			<FormLabel id='weight-label'>{`${viewOnly ? t('weightLabel') : t('selectWeight')}`}</FormLabel>
+			<FormLabel id='weight-label' className='label-des'>{`${viewOnly ? t('weightLabel') : t('selectWeight')}`}</FormLabel>
 			<Typography className='short-des-text'>{t('weightDes')}</Typography>
 			<RadioGroup
 				row

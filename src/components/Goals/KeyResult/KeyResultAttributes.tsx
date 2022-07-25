@@ -966,7 +966,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<KrConfidence {...props} />
 							</Box> */}
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
-								<FormLabel component='legend' ref={porgressMeasureRef}>
+								<FormLabel className='label-des' component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}
 								</FormLabel>
 								<Box className='choose-metric-msg'>

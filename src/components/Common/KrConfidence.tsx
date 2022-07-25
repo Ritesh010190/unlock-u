@@ -9,7 +9,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	return (
 		<Box className='confidence-selection'>
-			<FormLabel id='confidence-label'>{t('confidenceLabel')}</FormLabel>
+			<FormLabel id='confidence-label' className='label-des'>{t('confidenceLabel')}</FormLabel>
 			<Typography className='short-des-text'>{t('confidenceDes')}</Typography>
 			<List disablePadding>
 				<ListItem>

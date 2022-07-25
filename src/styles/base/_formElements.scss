@@ -22,7 +22,7 @@ body {
 	}
 
 	.MuiFormLabel-root {
-		padding-bottom: 0.75em;
+		padding-bottom: 0.625em;
 		position: static;
 		transform: unset;
 		font-size: $font-size-h5;
@@ -43,6 +43,9 @@ body {
 		}
 		.asterisk {
 			margin-left: 2px;
+		}
+		&.label-des {
+			padding-bottom: 3px;
 		}
 	}
 	.MuiAutocomplete-inputRoot[class*='MuiInput-root'] {
