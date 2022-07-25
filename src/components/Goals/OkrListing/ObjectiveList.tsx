@@ -212,7 +212,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				getNotesByNoteId();
 			}
 		}
-	}, [props.listOkrSuccess]);
+	}, [props.listOkrSuccess, listOkrResult]);
 
 	const getNotesByNoteId = async () => {
 		if (!openCFR) {
