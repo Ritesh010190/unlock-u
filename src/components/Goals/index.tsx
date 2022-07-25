@@ -631,7 +631,7 @@ export const Goals: React.FC<any> = (props) => {
 		if (listOkrResult.myGoalOkrResponses) {
 			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
 		}
-		if (parseInt(objectiveDetail.objectiveCycleId) === parseInt(currentCycleId)) {
+		if (parseInt(objectiveDetail.objectiveCycleId) === parseInt(cycleId)) {
 			setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		}
 		/**---Max Id ------------ */
@@ -822,7 +822,7 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (props.showRefreshOptionSnackBar) {
 			setTimeout(() => {
-				props.showRefreshSnackBar(false);
+				props.showRefreshSnackBar && props.showRefreshSnackBar(false);
 			}, 4000);
 		}
 	}, [props.showRefreshOptionSnackBar]);
