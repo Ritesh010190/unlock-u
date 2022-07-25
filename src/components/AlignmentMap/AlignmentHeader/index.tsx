@@ -500,7 +500,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		// 	type: 'myGoal',
 		// 	module: 'myGoal',
 		// });
-		console.log(props?.alignResult);
 		if (!props?.alignResult?.isScoreLocked) {
 			enqueueSnackbar(t('duringGracePeriod'), {
 				variant: 'error',
