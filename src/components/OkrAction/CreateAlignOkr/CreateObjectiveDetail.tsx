@@ -318,142 +318,113 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 								inputRef={inputRefOkrTitle}
 							/>
-						</Box>
-						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
-							<Fragment>
-								<Box className='okr-col2 contributors'>
-									<Box className='contributors-avatar-group'>
-										<UserAvatarGroup
-											{...props}
-											contributorDetails={objectiveDetail?.contributors}
-											avatarClassName=''
-											isButtonVisible={false}
-											max={3}
-											handleAddUserClick={() => {}}
-											loginUserAvatar={
-												objectiveDetail?.isCoach === true
-													? {
-															firstName: objectiveDetail?.ownerFirstName,
-															lastName: objectiveDetail?.ownerLastName,
-															imagePath: objectiveDetail?.ownerImagePath,
-															employeeId: objectiveDetail?.employeeId,
-													  }
-													: loginUserAvatar
+							<Box className='set-timeline-area'>
+								<Box className='calender-date' id={'create-okr-cal-date'}>
+									<ReactDateRangePicker
+										type={'CreateObjectiveAttribute'}
+										currentCycleEndDate={currentCycleEndDate}
+										durationCycleDetail={durationCycleDetail}
+										startDateValue={objectiveDetail.startDate}
+										endDateValue={objectiveDetail.endDate}
+										minimumDate={
+											selectedCycleDetails.cycleStatus === Enums.CURRENT_CYCLE_ID
+												? new Date()
+												: selectedCycleDetails.startDate
+										}
+										maximumDate={selectedCycleDetails.endDate}
+										isDateRangeTextFieldVisible={false}
+										isOnlyDueDateVisible={true}
+										handleDateSelection={(
+											range: any,
+											start: any,
+											end: any,
+											selectionType: String,
+											isCycleChanged: Boolean,
+											selectedQuarterData: any
+										) => {
+											if (!isCycleChanged) {
+												// dateChangeHandler(range, start, end, selectionType);
+												// setSelectedDateRange(range);
+												// console.log(range);
+												if (!isDisabled()) {
+													setModalPropsOKR({
+														open: true,
+														type: 'updateDateForOKR',
+														message: hasContributor(objectiveDetail)
+															? t('updateObjectiveAttribute')
+															: t('updateObjAttrNoContributor'),
+														module: 'user',
+														data: { date: end, okr: objectiveDetail, startDate: start },
+														dateRange: range,
+														selectedQuarterData: selectedQuarterData,
+													});
+												} else {
+													handleDateChange(end, '', start, selectedCycleDetails);
+													setUserCycleChanged(false);
+													// if (isDisabled()) {
+													// 	handleDateChange(end, '', start, selectedCycleDetails);
+													// 	setUserCycleChanged(false);
+													// } else {
+													// 	setModalPropsOKR({
+													// 		open: true,
+													// 		type: 'updateDateForOKR',
+													// 		message: hasContributor(objectiveDetail)
+													// 			? t('updateObjectiveAttribute')
+													// 			: t('updateObjAttrNoContributor'),
+													// 		module: 'user',
+													// 		data: { date: end, okr: objectiveDetail, startDate: start },
+													// 		dateRange: range,
+													// 		selectedQuarterData: selectedQuarterData,
+													// 	});
+													// }
+												}
+											} else {
+												if (isDisabled()) {
+													handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
+													setSelectedDateRange(range);
+													setUserCycleChanged(true);
+												} else {
+													setModalPropsOKRCalendar({
+														open: true,
+														type: 'updateDateForOKR',
+														message: hasContributor(objectiveDetail)
+															? t('updateObjectiveAttribute')
+															: t('updateObjAttrNoContributor'),
+														module: 'user',
+														data: { date: end, okr: objectiveDetail, startDate: start },
+														dateRange: range,
+													});
+												}
+												// setSelectedDateRange(range);
+												// handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
 											}
-											currentUser={false}
-											contributorDetailsType={true}
-											showTarget={false}
-										/>
-									</Box>
-								</Box>
-								<Box className='okr-col3'>
-									<Box className='set-timeline-area'>
-										<Box className='calender-date' id={'create-okr-cal-date'}>
-											<ReactDateRangePicker
-												type={'CreateObjectiveAttribute'}
-												currentCycleEndDate={currentCycleEndDate}
-												durationCycleDetail={durationCycleDetail}
-												startDateValue={objectiveDetail.startDate}
-												endDateValue={objectiveDetail.endDate}
-												minimumDate={
-													selectedCycleDetails.cycleStatus === Enums.CURRENT_CYCLE_ID
-														? new Date()
-														: selectedCycleDetails.startDate
-												}
-												maximumDate={selectedCycleDetails.endDate}
-												isDateRangeTextFieldVisible={false}
-												isOnlyDueDateVisible={true}
-												handleDateSelection={(
-													range: any,
-													start: any,
-													end: any,
-													selectionType: String,
-													isCycleChanged: Boolean,
-													selectedQuarterData: any
-												) => {
-													if (!isCycleChanged) {
-														// dateChangeHandler(range, start, end, selectionType);
-														// setSelectedDateRange(range);
-														// console.log(range);
-														if (!isDisabled()) {
-															setModalPropsOKR({
-																open: true,
-																type: 'updateDateForOKR',
-																message: hasContributor(objectiveDetail)
-																	? t('updateObjectiveAttribute')
-																	: t('updateObjAttrNoContributor'),
-																module: 'user',
-																data: { date: end, okr: objectiveDetail, startDate: start },
-																dateRange: range,
-																selectedQuarterData: selectedQuarterData,
-															});
-														} else {
-															handleDateChange(end, '', start, selectedCycleDetails);
-															setUserCycleChanged(false);
-															// if (isDisabled()) {
-															// 	handleDateChange(end, '', start, selectedCycleDetails);
-															// 	setUserCycleChanged(false);
-															// } else {
-															// 	setModalPropsOKR({
-															// 		open: true,
-															// 		type: 'updateDateForOKR',
-															// 		message: hasContributor(objectiveDetail)
-															// 			? t('updateObjectiveAttribute')
-															// 			: t('updateObjAttrNoContributor'),
-															// 		module: 'user',
-															// 		data: { date: end, okr: objectiveDetail, startDate: start },
-															// 		dateRange: range,
-															// 		selectedQuarterData: selectedQuarterData,
-															// 	});
-															// }
-														}
-													} else {
-														if (isDisabled()) {
-															handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
-															setSelectedDateRange(range);
-															setUserCycleChanged(true);
-														} else {
-															setModalPropsOKRCalendar({
-																open: true,
-																type: 'updateDateForOKR',
-																message: hasContributor(objectiveDetail)
-																	? t('updateObjectiveAttribute')
-																	: t('updateObjAttrNoContributor'),
-																module: 'user',
-																data: { date: end, okr: objectiveDetail, startDate: start },
-																dateRange: range,
-															});
-														}
-														// setSelectedDateRange(range);
-														// handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
-													}
-												}}
-												bottomChildComponent={
-													parseInt(selectedCycleDetails?.organisationCycleId) >
-													parseInt(props.userSelectedCycle?.organisationCycleId) ? (
-														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
-													) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
-													) : (
-														<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days`}</>
-													)
-												}
-												allCycleDetails={allCycleDetails}
-												selectedCycleDetails={selectedCycleDetails}
-												setSelectedCycleDetails={setSelectedCycleDetails}
-												// dueDaysDiff={dueDaysDiff}
-												// setDueDaysDiff={setDueDaysDiff}
-												isCurrentCycle={props.userSelectedCycle}
-												isCycleVisible={true}
-												isEndOfMonthVisible={false}
-												numberOfCalendars={Enums.TWO}
-												// selectionType={'range'}
-												selectedDateRange={selectedDateRange}
-												setSelectedDateRange={setSelectedDateRange}
-												isCreationFlow={true}
-												KRDateRangeDetail={OKRDateRangeDetail || null}
-											/>
-											{/* <DatePicker
+										}}
+										bottomChildComponent={
+											parseInt(selectedCycleDetails?.organisationCycleId) >
+											parseInt(props.userSelectedCycle?.organisationCycleId) ? (
+												<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
+											) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
+												<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
+											) : (
+												<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days`}</>
+											)
+										}
+										allCycleDetails={allCycleDetails}
+										selectedCycleDetails={selectedCycleDetails}
+										setSelectedCycleDetails={setSelectedCycleDetails}
+										// dueDaysDiff={dueDaysDiff}
+										// setDueDaysDiff={setDueDaysDiff}
+										isCurrentCycle={props.userSelectedCycle}
+										isCycleVisible={true}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.TWO}
+										// selectionType={'range'}
+										selectedDateRange={selectedDateRange}
+										setSelectedDateRange={setSelectedDateRange}
+										isCreationFlow={true}
+										KRDateRangeDetail={OKRDateRangeDetail || null}
+									/>
+									{/* <DatePicker
 												className='calender-popup'
 												value={objectiveDetail.endDate}
 												handleDateChange={(date: any) => {
@@ -482,14 +453,42 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												module='goal'
 												type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createGoal' : ''}
 											/> */}
-										</Box>
-										{/* <Typography variant='h6'>{`${t('cycle')} ${
+								</Box>
+								{/* <Typography variant='h6'>{`${t('cycle')} ${
 											selectedCycleDetails?.symbol ? selectedCycleDetails.symbol : props.userSelectedCycle?.symbol
 										}, ${
 											selectedCycleDetails?.year ? selectedCycleDetails.year : props.userSelectedCycle?.year
 										}`}</Typography> */}
+							</Box>
+						</Box>
+						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
+							<Fragment>
+								<Box className='okr-col2 contributors'>
+									<Box className='contributors-avatar-group'>
+										<UserAvatarGroup
+											{...props}
+											contributorDetails={objectiveDetail?.contributors}
+											avatarClassName=''
+											isButtonVisible={false}
+											max={3}
+											handleAddUserClick={() => {}}
+											loginUserAvatar={
+												objectiveDetail?.isCoach === true
+													? {
+															firstName: objectiveDetail?.ownerFirstName,
+															lastName: objectiveDetail?.ownerLastName,
+															imagePath: objectiveDetail?.ownerImagePath,
+															employeeId: objectiveDetail?.employeeId,
+													  }
+													: loginUserAvatar
+											}
+											currentUser={false}
+											contributorDetailsType={true}
+											showTarget={false}
+										/>
 									</Box>
 								</Box>
+								<Box className='okr-col3'></Box>
 								<Box className='okr-col4'>
 									<Box className='obj-progress'>
 										<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />

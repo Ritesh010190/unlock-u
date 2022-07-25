@@ -1068,7 +1068,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														? keyAttribute.startValue
 															? keyAttribute.startValue
 															: ''
-														: keyData.startValue || ''
+														: keyAttribute.startValue || ''
 												}
 												className='current-value helperText-bottom'
 												id={'kr-start-date'}
@@ -1145,7 +1145,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														? keyAttribute.targetValue
 															? keyAttribute.targetValue
 															: ''
-														: keyData.targetValue || ''
+														: keyAttribute.targetValue || ''
 												}
 												className='target-value helperText-bottom'
 												id={'kr-target-date'}
