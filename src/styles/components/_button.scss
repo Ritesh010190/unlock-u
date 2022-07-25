@@ -552,13 +552,34 @@ body {
 			}
 		}
 		&.Mui-disabled {
-			.icon{
-				svg{
-					path{
-						fill:rgba($color-primary2, 0.5);
+			.icon {
+				svg {
+					path {
+						fill: rgba($color-primary2, 0.5);
 					}
 				}
 			}
+		}
+	}
+
+	.btn-oval-shape {
+		font-size: $font-size-subtitle2;
+		line-height: $line-height5;
+		font-weight: $font-weight-bold;
+		color: $color-secondary1;
+		border: 1.4px solid $color-secondary1;
+		@include border-radius(100px);
+		min-width: 26px;
+		min-height: 20px;
+		padding: 0 0.625em;
+		margin: 0 1em 0 0;
+		text-align: center;
+		@include flex;
+		@include align-items(center);
+		&:hover {
+			background: $color-bg-form;
+			border-color: $color-primary1;
+			color: $color-primary1;
 		}
 	}
 }

@@ -37,6 +37,7 @@ import { ErrorIcon } from '../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { KrWeight } from '../Common/KrWeight';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -271,6 +272,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
 							fullWidth
 						/>
+					</Box>
+					<Box className='drawer-input-field helperText-bottom'>
+						<KrWeight {...props} viewOnly={true} />
 					</Box>
 					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 						<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>

@@ -26,6 +26,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { KrWeight } from '../../Common/KrWeight';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -623,6 +624,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
 							fullWidth
 						/>
+					</Box>
+					<Box className='drawer-input-field helperText-bottom'>
+						<KrWeight {...props} viewOnly={true} />
 					</Box>
 					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 						<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>

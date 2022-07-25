@@ -55,6 +55,7 @@ import { checkPermission } from '../../../config/rolePermission';
 import { assignOkr } from '../../Admin/AdminConstant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { KrWeight } from '../../Common/KrWeight';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -881,6 +882,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									//onBlur={callOutOwnerType}
 									id='inputKrTitle'
 								/>
+							</Box>
+							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+								   <KrWeight {...props}/>
 							</Box>
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 								<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
