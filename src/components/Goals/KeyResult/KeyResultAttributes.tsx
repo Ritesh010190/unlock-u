@@ -320,6 +320,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					updateKeyAttrDetail('dueDate', formatDate(new Date(modalProps.data.date)));
 				}
 			}
+			if (goalDetail.actionType === 'editKR') {
+				checkNumber(0, 'startValue');
+				checkNumber(0, 'targetValue');
+			}
 		}
 		setModalProps(staticModalProps);
 	};
@@ -416,6 +420,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			} else {
 				setModalProps(staticModalProps);
 				updateMetricDetails(event, data, 1);
+				if (goalDetail.actionType === 'editKR') {
+					checkNumber(0, 'startValue');
+					checkNumber(0, 'targetValue');
+				}
 			}
 		} catch (e) {
 			console.error(e);
