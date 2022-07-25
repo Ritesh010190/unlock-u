@@ -403,6 +403,7 @@ export default function Notification(props) {
 		) {
 			if (employeeId === userDetail.employeeId) {
 				setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
+				removeLocalStorageItem('currentUser');
 				//if request one to one Done on other's OKR
 				props.resetOkr();
 				setLocalStorageItem(
@@ -793,6 +794,7 @@ export default function Notification(props) {
 				removeLocalStorageItem('currentUser');
 				const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
 				const resp = await props.getUserById(data);
+				// setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 					if (resp.data.entityList) {
 						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
