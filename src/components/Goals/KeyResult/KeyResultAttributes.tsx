@@ -338,8 +338,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const updateMetricDetails = (event: any, data: any, type: Number) => {
-		updateKeyAttrDetail('startValue', Enums.ZERO);
-		updateKeyAttrDetail('targetValue', Enums.ZERO);
+		if (goalDetail.actionType === 'editKR') {
+			updateKeyAttrDetail('startValue', Enums.ZERO);
+			updateKeyAttrDetail('targetValue', Enums.ZERO);
+		}
 		const { metricMasters } = okrMasterData;
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
