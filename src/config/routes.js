@@ -232,6 +232,7 @@ export default function AppRoutes(props) {
 						goalType: goalType,
 						goalId: goalId,
 						employeeId: employeeId,
+						cycleId: cycleId,
 					})
 				);
 			}
@@ -278,7 +279,12 @@ export default function AppRoutes(props) {
 				Boolean(userDetail) &&
 				parseInt(userDetail.employeeId) === parseInt(empId)
 			) {
-				if (cycleId && year && (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year)) {
+				if (
+					(urlType === 'conversations' || urlType === 'notes') &&
+					cycleId &&
+					year &&
+					(getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year)
+				) {
 					//in case other cycleId or year
 					//check if cycle id or year is different than current
 					let cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail'));
@@ -294,15 +300,16 @@ export default function AppRoutes(props) {
 						})
 					);
 					let cycleObj = {
-						cycleId: cycleId,
+						cycleId: parseInt(cycleId),
 						quarterData: saveCycleObject.quarter,
 						id: saveCycleObject.index,
 						year: year,
 						currentCycle: currentCycle,
 						cycleChangedStatus: false,
 					};
+					// store.dispatch(updateCurrentCycleId(saveCycleObject.quarter));
 					store.dispatch(changeCycleId(cycleObj));
-					//setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
+					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				}
 				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
