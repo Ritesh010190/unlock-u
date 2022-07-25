@@ -137,8 +137,8 @@
 				padding: 0;
 			}
 			&.okr-col1 {
-				width: 50%;
-				min-width: 50%;
+				width: 45%;
+				min-width: 45%;
 				@include flex;
 				@include justify-content(space-between);
 				.okr-col1-left {
@@ -168,8 +168,11 @@
 				min-width: 17%;
 			}
 			&.okr-col3 {
-				width: 13%;
-				min-width: 13%;
+				width: 18%;
+				min-width: 18%;
+				@include flex;
+				@include align-items(center);
+				@include justify-content(space-between);
 				.conversation-listing-action {
 					.conversation-btn {
 						padding: 0;
