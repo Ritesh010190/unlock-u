@@ -56,6 +56,7 @@ import { assignOkr } from '../../Admin/AdminConstant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { KrWeight } from '../../Common/KrWeight';
+import { KrConfidence } from '../../Common/KrConfidence';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -892,7 +893,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/>
 							</Box>
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
-								   <KrWeight {...props}/>
+								<KrWeight {...props} />
 							</Box>
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 								<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
@@ -969,8 +970,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									</Typography>
 								</Box>
 							</Box>
+							{/* <Box className='drawer-input-field drawer-date-field helperText-bottom'>
+								<KrConfidence {...props} />
+							</Box> */}
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
-								<FormLabel component='legend' ref={porgressMeasureRef}>
+								<FormLabel className='label-des' component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}
 								</FormLabel>
 								<Box className='choose-metric-msg'>

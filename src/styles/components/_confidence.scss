@@ -1,0 +1,33 @@
+/**confidence selection css start here**/
+.confidence-selection {
+	ul {
+		@include flex;
+		margin-top: 0.625em;
+		li {
+			width: auto;
+			padding: 0;
+			margin-right: 1.25em;
+			button {
+				min-width: 6.5625em;
+				min-height: 2.75em;
+				padding: 0.625em;
+				border: 1.4px solid rgba($color-input-field, 0.5);
+				@include border-radius(6px);
+				color: $color-secondary1;
+				svg {
+					margin-right: 0.625em;
+				}
+				&:hover {
+					border: 1.4px solid rgba($color-input-field, 0.5);
+					@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
+				}
+				&.active {
+					background: $color-secondary2;
+					border: 1.4px solid $color-primary1;
+					color: $color-primary1;
+					box-shadow: none;
+				}
+			}
+		}
+	}
+}

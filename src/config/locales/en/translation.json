@@ -960,5 +960,13 @@
 	"selectWeight":"Select Weight",
 	"weightLabel":"Weight",
 	"weightDes":"5x means this Key Result has 5 times more impact on the Objective than 1x",
-	"weightHover":"Key Result Weightage"
+	"weightHover":"Key Result Weight",
+	"confidenceLabel":"Set your Confidence Level",
+	"confidenceDes":"Express how you feel about achieving this Key Result",
+	"highLabel":"High",
+	"mediumLabel":"Medium",
+	"lowLabel":"Low",
+	"highTooltip":"We believe we will reach our goal",
+	"mediumTooltip":"There is a chance we will not reach our goal but we think we can accomplish it.",
+	"lowTooltip":"We do not think we will reach our goal, unless we adopt a new strategy"
 }
