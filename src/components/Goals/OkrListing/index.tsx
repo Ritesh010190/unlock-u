@@ -2149,7 +2149,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0))) ||
 					showProgressCard ||
 					Object.keys(cardDashboard).length > 0 ||
-					props.alignmentFilterData.length > 0) && (
+					(props.alignmentFilterData && props.alignmentFilterData.length > 0)) && (
 					<Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />
 				)}
 			{((!goalDetail.showAttributeDrawer &&

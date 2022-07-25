@@ -758,6 +758,7 @@ export default function Notification(props) {
 							employeeId: employeeId,
 						})
 					);
+					removeLocalStorageItem('isPeopleViewRedirectionInProgress');
 					handleNotificationClose();
 					// if (item.cycleId !== currentCycleId) {
 					// 	// setTimeout(() => {
@@ -768,6 +769,7 @@ export default function Notification(props) {
 					//if request one to one Done on self OKR
 					const data = `empId=${employeeId}`;
 					const resp = await props.getUserById(data);
+					// setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 						if (resp.data.entityList) {
 							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
@@ -782,6 +784,7 @@ export default function Notification(props) {
 								employeeId: employeeId,
 							})
 						);
+						removeLocalStorageItem('isPeopleViewRedirectionInProgress');
 						history.push(USER_VIEW);
 					}
 				}
@@ -791,7 +794,9 @@ export default function Notification(props) {
 				const goalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
 				const goalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 				const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
-				removeLocalStorageItem('currentUser');
+				// history.push(USER_VIEW);
+				// removeLocalStorageItem('currentUser');
+				props.resetOkr();
 				const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
 				const resp = await props.getUserById(data);
 				// setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
@@ -799,6 +804,7 @@ export default function Notification(props) {
 					if (resp.data.entityList) {
 						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 					}
+					// props.resetOkr();
 					setLocalStorageItem(
 						'notesHighlight',
 						JSON.stringify({
@@ -808,6 +814,7 @@ export default function Notification(props) {
 							employeeId: employeeId,
 						})
 					);
+					removeLocalStorageItem('isPeopleViewRedirectionInProgress');
 					history.push(USER_VIEW);
 				}
 			} else if (item.url && item.url.includes('people-view')) {
