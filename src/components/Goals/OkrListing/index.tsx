@@ -1511,7 +1511,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			let hasContributor = keyData?.contributors.filter((item: any) => item.employeeId !== userDetail.employeeId);
 			if (findKrLength === 1 && Boolean(hasContributor) && hasContributor.length > 0) {
 				message = t('deleteConfirmationWithKrcontributor');
-			} else if(Boolean(hasContributor) && hasContributor.length > 0) {
+			} else if (Boolean(hasContributor) && hasContributor.length > 0) {
 				message = t('deleteConfirmationWithKr');
 			} else {
 				message = t('deleteConfirmationForAlignment', {

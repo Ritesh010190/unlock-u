@@ -178,9 +178,12 @@ export const Goals: React.FC<any> = (props) => {
 
 					if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '2') {
 						setTimeout(() => {
+							setHighlightGoalId(0);
+							setHighlightKR(0);
 							removeLocalStorageItem('highlightGoal');
 							removeLocalStorageItem('goalType');
 							removeLocalStorageItem('highlightGoalKey');
+							setMaxObjectiveId(0);
 						}, 20000);
 					} else {
 						setTimeout(() => {
@@ -189,6 +192,7 @@ export const Goals: React.FC<any> = (props) => {
 							removeLocalStorageItem('highlightGoal');
 							removeLocalStorageItem('goalType');
 							removeLocalStorageItem('highlightGoalKey');
+							setMaxObjectiveId(0);
 						}, 7000);
 					}
 				}
