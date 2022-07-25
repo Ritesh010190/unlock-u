@@ -133,11 +133,10 @@ export const Goals: React.FC<any> = (props) => {
 	}, [showAddGoal]);
 
 	useEffect(() => {
-		// let domainName = window.location.hostname;
 		if (process.env.REACT_APP_ENV === "trial") {
-			let userId = userDetail?.employeeId;
+			let domainName = window.location.hostname;
+			let userId = userDetail?.employeeId + ' ' + domainName;
 			ReactGA.set({ userId: userId });
-			// ReactGA.set({ domainName: domainName });
 		} 
 	}, []);
 
