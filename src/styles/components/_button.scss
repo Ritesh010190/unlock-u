@@ -566,8 +566,8 @@ body {
 		font-size: $font-size-subtitle2;
 		line-height: $line-height5;
 		font-weight: $font-weight-bold;
-		color: $color-secondary1;
-		border: 1.4px solid $color-secondary1;
+		color: $color-primary1;
+		border: 1.4px solid $color-primary1;
 		@include border-radius(100px);
 		min-width: 26px;
 		min-height: 20px;
@@ -577,7 +577,7 @@ body {
 		@include flex;
 		@include align-items(center);
 		&:hover {
-			background: $color-bg-form;
+			background: none;
 			border-color: $color-primary1;
 			color: $color-primary1;
 		}
