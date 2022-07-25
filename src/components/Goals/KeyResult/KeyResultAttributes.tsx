@@ -327,7 +327,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			return true;
 		}
 
-		if (goalDetail.actionType === 'editKR' && goalDetail.kr.currentValue > 0) {
+		if (goalDetail.actionType === 'editKR' && goalDetail.kr.currentValue !== goalDetail.kr.startValue) {
 			return true;
 		}
 		return false;
@@ -782,6 +782,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const endDateValue = keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate;
 		updateDueDays(startDateValue, endDateValue);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
+		// setApiCallComplete && setApiCallComplete(false);
 	}, []);
 
 	useEffect(() => {
@@ -824,7 +825,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				handleSaveClick={(event: any) => {
-					setApiCallComplete && setApiCallComplete(true);
+					// setApiCallComplete && setApiCallComplete(true);
 					props.updateCalloutPanel('');
 					handleDrawerClose(event, 'save');
 				}}
@@ -835,6 +836,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				}}
 				hideDefaultButton={false}
 				// isSaveButtonDisabled={isKRAttributeUpdated() && !isContributorUpdated}
+				isSaveButtonDisabled={apiCallComplete}
 				loader={loader}
 				isAnyDrawerOpened={props.isAnyDrawerOpened}
 				appDrawerInfo={props.appDrawerInfo}
@@ -1235,7 +1237,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-											objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
+											(objectiveDetail.owner !== loggedInUserDetail.employeeId && goalDetail?.actionType !== 'addNewKr')) &&
 									  goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
