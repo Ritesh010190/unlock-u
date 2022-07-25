@@ -52,6 +52,7 @@ import { keyDetailObject } from '../../Common/OkrUtil';
 import OkrNature from '../../Common/OkrNature';
 import AddNewKr from '../../Common/AddNewKr';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import { KrConfidencePopper } from '../../Common/KrConfidencePopper';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -1354,6 +1355,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								/>
 							</ListItem>
 							<ListItem className='okr-col3'>
+							  <Box className='confidence-btn-wrap'></Box>
 								{props.readOnlyView === true ? (
 									<></>
 								) : (
@@ -1773,6 +1775,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												)}
 											</ListItem>
 											<ListItem className='okr-col3'>
+												<Box className='confidence-btn-wrap'>
+													<KrConfidencePopper kr={kr} type={2} {...props} />
+												</Box>
+
 												{props.readOnlyView === true ? (
 													<></>
 												) : (

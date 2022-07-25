@@ -33,3 +33,45 @@
 		}
 	}
 }
+
+/**okr listing css start here**/
+.confidence-btn-wrap {
+	min-width: 80px;
+	h6 {
+		@include flex;
+		align-items: center;
+		cursor: pointer;
+		.confi-text {
+			opacity: 0;
+			@include transition-default;
+			color: $color-primary1;
+		}
+		svg {
+			margin-right: 5px;
+			width: 30px;
+			height: 30px;
+		}
+		&.not-set {
+		}
+	}
+}
+/**enable confi btn on kr hover css start here**/
+.my-obj-listing {
+	.my-obj-listing-content {
+		.okr-keys-listing {
+			.MuiCollapse-wrapperInner {
+				.my-obj-listing-inner {
+					ul {
+						&:hover {
+							.confi-action-btn {
+								.confi-text {
+									opacity: 1;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
