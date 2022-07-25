@@ -571,15 +571,27 @@ body {
 		@include border-radius(100px);
 		min-width: 26px;
 		min-height: 20px;
-		padding: 0 0.625em;
+		padding: 0;
 		margin: 0 1em 0 0;
 		text-align: center;
 		@include flex;
 		@include align-items(center);
+		.MuiButton-label {
+			padding: 0 0.625em;
+		}
 		&:hover {
 			background: none;
 			border-color: $color-primary1;
 			color: $color-primary1;
+		}
+		&.Mui-disabled {
+			border-color: $color-secondary1;
+			color: $color-secondary1;
+			cursor: text;
+			.MuiButton-label {
+				cursor: text;
+				pointer-events: auto;
+			}
 		}
 	}
 }

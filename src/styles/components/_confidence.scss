@@ -8,14 +8,16 @@
 			padding: 0;
 			margin-right: 1.25em;
 			button {
-				min-width: 6.5625em;
-				min-height: 2.75em;
+				min-width: 7.5em;
+				min-height: 3.14em;
 				padding: 0.625em;
 				border: 1.4px solid rgba($color-input-field, 0.5);
 				@include border-radius(6px);
 				color: $color-secondary1;
+				font-size: $font-size-h5;
+				line-height: $line-height3;
 				svg {
-					margin-right: 0.625em;
+					margin-right: 0.714em;
 				}
 				&:hover {
 					border: 1.4px solid rgba($color-input-field, 0.5);
