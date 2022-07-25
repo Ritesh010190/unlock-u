@@ -5,6 +5,14 @@ import { useTranslation } from 'react-i18next';
 
 const WeeklyTrend = (props) => {
 	const { t } = useTranslation();
+	const categories = [
+		'Week 1<br/>May 2 2022',
+		'Week 2<br/>May 9 2022',
+		'Week 3<br/>May 16 2022',
+		'Week 4<br/>May 22 2022',
+		'Week 5<br/>May 30 2022',
+		'',
+	];
 	const columnWithGroupedChartData = {
 		// chart: {
 		// 	type: 'spline',
@@ -22,16 +30,18 @@ const WeeklyTrend = (props) => {
 			title: {
 				text: null,
 			},
-			categories: [
-				'Week 1<br/>May 2 2022',
-				'Week 2<br/>May 9 2022',
-				'Week 3<br/>May 16 2022',
-				'Week 4<br/>May 22 2022',
-				'Week 5<br/>May 30 2022',
-			],
+			tickWidth: 0,
+			gridLineWidth: 0,
 			labels: {
 				useHTML: true,
-				align: 'left',
+				align: 'center',
+				formatter: (detail) => {
+					// console.log(detail);
+					// console.log(categories[detail?.value]);
+					return categories[detail?.value];
+				},
+				// x: -5,
+				// y: 3,
 			},
 		},
 		yAxis: [
@@ -40,9 +50,6 @@ const WeeklyTrend = (props) => {
 					text: null,
 				},
 				labels: {
-					// align: 'left',
-					// x: 3,
-					// y: 16,
 					format: '{value} %',
 				},
 				min: 0,
@@ -59,10 +66,6 @@ const WeeklyTrend = (props) => {
 					text: null,
 				},
 				labels: {
-					// align: 'right',
-					// x: -3,
-					// y: 16,
-					// format: '{value}',
 					useHTML: true,
 					formatter: (detail) => {
 						if (detail?.value === 0) {
