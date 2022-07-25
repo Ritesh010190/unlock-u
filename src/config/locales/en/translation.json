@@ -968,5 +968,9 @@
 	"lowLabel":"Low",
 	"highTooltip":"We believe we will reach our goal",
 	"mediumTooltip":"There is a chance we will not reach our goal but we think we can accomplish it.",
-	"lowTooltip":"We do not think we will reach our goal, unless we adopt a new strategy"
+	"lowTooltip":"We do not think we will reach our goal, unless we adopt a new strategy",
+	"notSetLabel":"Not Set",
+	"notSetTooltip":"You won't be able to change the confidence level until the Key Result has been accepted.",
+	"confidenceAlert":"Since two weeks ago no confidence is updated."
+	
 }

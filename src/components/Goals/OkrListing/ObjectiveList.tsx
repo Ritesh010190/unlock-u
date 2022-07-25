@@ -52,6 +52,7 @@ import { keyDetailObject } from '../../Common/OkrUtil';
 import OkrNature from '../../Common/OkrNature';
 import AddNewKr from '../../Common/AddNewKr';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import { KrConfidencePopper } from '../../Common/KrConfidencePopper';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -1357,6 +1358,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								/>
 							</ListItem>
 							<ListItem className='okr-col3'>
+								<Box className='confidence-btn-wrap'>
+									<KrConfidencePopper okr={okr} type={1} {...props} />
+								</Box>
 								{props.readOnlyView === true ? (
 									<></>
 								) : (
@@ -1453,12 +1457,19 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														</Box>
 													</Box>
 													<Box className='okr-keys card-toggle'>
-														<OKRButton title={t('weightHover')} className='btn-oval-shape' text={'1x'} />
+														<OKRButton
+															title={t('weightHover')}
+															className='btn-oval-shape'
+															text={'1x'}
+															//disabled={true}
+															buttonType={'disableButtonTooltip'}
+															wrapClassName='btn-weight'
+														/>
 														{/* <OKRButton
 															className='btn-gray-chip'
 															icon={kr?.importedId ? <LinkIcon /> : ''}
 															text={'Key Result'}
-														/> */}
+														/>  */}
 														{kr.teamName && kr.teamName.length > 0 && (
 															<Box className='teams-chips'>
 																<Tooltip title={kr.teamName} arrow>
