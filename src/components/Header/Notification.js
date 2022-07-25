@@ -742,10 +742,12 @@ export default function Notification(props) {
 				const conversationGoalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
 				const conversationGoalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 				const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
-				// removeLocalStorageItem('currentUser');
+				removeLocalStorageItem('currentUser');
 				if (employeeId === userDetail.employeeId) {
 					//if request one to one Done on other's OKR
-					props.resetOkr();
+					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
+					// props.resetOkr();
+					// history.push(HOME);
 					setLocalStorageItem(
 						'conversationHighlight',
 						JSON.stringify({
@@ -756,7 +758,11 @@ export default function Notification(props) {
 						})
 					);
 					handleNotificationClose();
-					history.push(HOME);
+					// if (item.cycleId !== currentCycleId) {
+					// 	// setTimeout(() => {
+					// 	redirectToCycle(parseInt(item.cycleId), 'home');
+					// 	// }, 0);
+					// }
 				} else {
 					//if request one to one Done on self OKR
 					const data = `empId=${employeeId}`;
