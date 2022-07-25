@@ -1358,7 +1358,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								/>
 							</ListItem>
 							<ListItem className='okr-col3'>
-							  <Box className='confidence-btn-wrap'></Box>
+								<Box className='confidence-btn-wrap'>
+									<KrConfidencePopper okr={okr} type={1} {...props} />
+								</Box>
 								{props.readOnlyView === true ? (
 									<></>
 								) : (
@@ -1461,6 +1463,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															text={'1x'}
 															//disabled={true}
 															buttonType={'disableButtonTooltip'}
+															wrapClassName='btn-weight'
 														/>
 														<OKRButton
 															className='btn-gray-chip'

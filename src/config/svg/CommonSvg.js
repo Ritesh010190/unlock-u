@@ -1391,7 +1391,7 @@ export const OkrIcon = () => (
 		</defs>
 	</svg>
 );
-export const CheckinInfoIcon = () => (
+export const AlertInfoIcon = () => (
 	<svg width='16' height='17' viewBox='0 0 16 17' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<rect x='16' y='16.1426' width='16' height='16' rx='8' transform='rotate(-180 16 16.1426)' fill='#CB6228' />
 		<path

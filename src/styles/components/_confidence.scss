@@ -18,6 +18,8 @@
 				line-height: $line-height3;
 				svg {
 					margin-right: 0.714em;
+					width: 25px;
+					height: 25px;
 				}
 				&:hover {
 					border: 1.4px solid rgba($color-input-field, 0.5);
@@ -54,8 +56,25 @@
 		&.not-set {
 		}
 	}
+	.confi-action-btn {
+		padding-left: 20px;
+		position: relative;
+		.confidence-alert {
+			position: absolute;
+			left: 0;
+			top: 50%;
+			margin-top: -8px;
+			height: 17px;
+			&.alert-okr {
+				position: static;
+				margin: 0;
+				width: 30px;
+				text-align: center;
+			}
+		}
+	}
 }
-/**enable confi btn on kr hover css start here**/
+/**enable confidence btn on kr hover css start here**/
 .my-obj-listing {
 	.my-obj-listing-content {
 		.okr-keys-listing {
