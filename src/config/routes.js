@@ -205,7 +205,7 @@ export default function AppRoutes(props) {
 			const goalId = urlItem[3] ? parseInt(urlItem[3]) : 0;
 			const employeeId = urlItem[4] ? parseInt(urlItem[4]) : 0;
 			if (noteId > 0 && employeeId > 0) {
-				removeLocalStorageItem('currentUser');
+				// removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
 					'redirectUrl',
 					JSON.stringify({
@@ -309,6 +309,11 @@ export default function AppRoutes(props) {
 					};
 					// store.dispatch(updateCurrentCycleId(saveCycleObject.quarter));
 					store.dispatch(changeCycleId(cycleObj));
+					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
+					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
+				} else if (urlType === 'notes') {
+					history.push(USER_VIEW);
+					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				}
 				setRedirectDetails(redirectUrl, empId, cycleId);
