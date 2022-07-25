@@ -168,6 +168,7 @@
 				min-width: 17%;
 			}
 			&.okr-col3 {
+				padding-right: 2em;
 				width: 18%;
 				min-width: 18%;
 				@include flex;
@@ -394,7 +395,7 @@
 						}
 						.card-toggle {
 							padding-left: 2.5625em;
-							&.listing-new-kr{
+							&.listing-add-kr{
 								padding: 0;
 								.set-timeline-area{
 									margin: 0;
@@ -658,7 +659,7 @@
 				margin: 0;
 				.MuiChip-root {
 					height: 23px;
-					margin: 0 0 0 1em;
+					margin: 0 0 0 12px;
 					padding: 0;
 					background: #e5eabe;
 					color: #798902;
