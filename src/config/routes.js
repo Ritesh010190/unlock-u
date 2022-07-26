@@ -311,7 +311,7 @@ export default function AppRoutes(props) {
 					store.dispatch(changeCycleId(cycleObj));
 					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
-				} else if (urlType === 'notes') {
+				} else if (urlType === 'notes' || urlType === 'conversations') {
 					history.push(USER_VIEW);
 					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
