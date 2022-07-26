@@ -178,6 +178,8 @@
 					.conversation-btn {
 						padding: 0;
 						svg {
+							width: 24px;
+							height: 24px;
 							path {
 								fill: $color-primary1;
 							}
@@ -344,6 +346,11 @@
 					left: 0.5em;
 					transform: translateY(-50%);
 				}
+				.card-toggle {
+					.btn-blue-chip{
+						@include border-radius(100px);
+					}
+				}
 				&:hover {
 					.card-toggle {
 						.okr-field-actions {
@@ -364,7 +371,7 @@
 			}
 			.okr-keys-listing {
 				.MuiCollapse-wrapperInner {
-					padding-left: 2.3em;
+					padding-left: 2.5625em;
 					padding-top: 4px;
 					.my-obj-listing-inner {
 						padding: 0px;
@@ -658,13 +665,19 @@
 			.teams-chips {
 				margin: 0;
 				.MuiChip-root {
-					height: 23px;
+					height: 20px;
 					margin: 0 0 0 12px;
 					padding: 0;
 					background: #e5eabe;
 					color: #798902;
 					@include border-radius(12px);
 					border: 1.4px solid $color-white;
+					.MuiChip-label{
+						padding-left: 7px;
+						padding-right: 7px;
+						font-size: $font-size-subtitle2;
+						line-height: $line-height3;
+					}
 				}
 				.MuiChip-icon {
 					margin-left: 10px;

@@ -12,10 +12,10 @@
 			margin: 0;
 		}
 	}
-	ul {
+	.MuiList-root {
 		@include flex;
 
-		li {
+		.MuiListItem-root {
 			width: auto;
 			padding: 0;
 			margin-right: 1.25em;
@@ -28,8 +28,8 @@
 				color: $color-secondary1;
 				svg {
 					margin-right: 0.714em;
-					width: 25px;
-					height: 25px;
+					width: 24px;
+					height: 24px;
 				}
 				&:hover {
 					border: 1.4px solid rgba($color-input-field, 0.5);
@@ -109,6 +109,53 @@
 							}
 						}
 					}
+				}
+			}
+		}
+	}
+}
+
+/**contributor list popover css start here**/
+.confidence-list-popper {
+	background: $color-white;
+	@include box-shadow(2px 0px 10px rgba($color-primary1, 0.12));
+	@include border-radius(6px);
+	z-index: 99999;
+	max-height: 58px;
+	max-width: 297px;
+	min-width: 297px;
+	padding: 0.625em 0.75em;
+	margin-top: -45px;
+	margin-left: 90px;
+	&[x-placement*='top'] {
+		margin-top: 0;
+		margin-bottom: -43px;
+	}
+	.confidence-selection {
+		.confidence-row {
+			margin: 0px;
+		}
+		.MuiList-root {
+			.MuiListItem-root {
+				margin: 0px 0.75em 0 0px;
+				button {
+					border-color: $color-white;
+					min-width: auto;
+					min-height: auto;
+					padding: 7px;
+					@include border-radius(100%);
+					svg {
+						margin: 0px;
+					}
+					&.active {
+						border-color: $color-primary1;
+					}
+					&:hover {
+						box-shadow: none;
+					}
+				}
+				&:last-child {
+					margin-right: 0px;
 				}
 			}
 		}
