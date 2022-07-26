@@ -85,6 +85,13 @@
 				text-align: center;
 			}
 		}
+		&.people-confi-btn {
+			h6 {
+				.confi-text {
+					color: $color-secondary1;
+				}
+			}
+		}
 	}
 }
 /**enable confidence btn on kr hover css start here**/
