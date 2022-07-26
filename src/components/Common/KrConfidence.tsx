@@ -5,8 +5,9 @@ import { OKRButton } from './OKRButton';
 import { HappyEmoji, NuetralEmoji, SadEmoji, WeeklyTrendsIcon } from '../../config/svg/CommonSvg';
 
 export const KrConfidence: React.FC<any> = (props) => {
-	const { confidenceLabel } = props;
+	const { confidenceLabel, handleOpenWeeklyTrend } = props;
 	const { t } = useTranslation();
+
 	return (
 		<Box className='confidence-selection'>
 			{confidenceLabel && (
@@ -68,6 +69,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 					id='weekly-trend'
 					text={t('weeklyTrendsLabel')}
 					icon={<WeeklyTrendsIcon />}
+					handleClick={handleOpenWeeklyTrend}
 				/>
 			</Box>
 		</Box>
