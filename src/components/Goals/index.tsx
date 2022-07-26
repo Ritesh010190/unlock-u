@@ -134,9 +134,8 @@ export const Goals: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (process.env.REACT_APP_ENV === "trial") {
-			let domain_name = window.location.hostname;
-			let domainName = domain_name;
-			ReactGA.set({ domainName: domainName });
+			let instanceName = window.location.hostname;
+			ReactGA.set({ userId: instanceName });
 		} 
 	}, []);
 
