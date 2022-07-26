@@ -806,7 +806,7 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (props.showRefreshOptionSnackBar) {
 			setTimeout(() => {
-				props.showRefreshSnackBar(false);
+				props.showRefreshSnackBar && props.showRefreshSnackBar(false);
 			}, 4000);
 		}
 	}, [props.showRefreshOptionSnackBar]);

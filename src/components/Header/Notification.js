@@ -296,6 +296,7 @@ export default function Notification(props) {
 	};
 
 	const handleNotesDifferentCycleItem = async (e, item) => {
+		const cycleId = getLocalStorageItem('cycleId') || 0;
 		const itemArray = item.url && item.url.split('/');
 		const noteId = itemArray[1] ? parseInt(itemArray[1]) : 0;
 		const goalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
@@ -321,7 +322,8 @@ export default function Notification(props) {
 			setIsCancel(true)
 			setNotSameCycleId(true)
 			setModalOpen(true)
-		} else if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) > parseInt(currentCycleId)) {
+		} else if (item?.url.toLowerCase().includes('notes') &&
+			(parseInt(notesCycleId) > parseInt(currentCycleId) || parseInt(notesCycleId) !== parseInt(cycleId))) {
 			setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 			props.resetOkr();
 			history.push(USER_VIEW);
@@ -369,6 +371,7 @@ export default function Notification(props) {
 	};
 
 	const handleConversationsDifferentCycleItem = async (e, item) => {
+		const cycleId = getLocalStorageItem('cycleId') || 0;
 		const itemArray = item.url && item.url.split('/');
 		const conversationId = itemArray[1] ? parseInt(itemArray[1]) : 0;
 		const conversationGoalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
@@ -399,7 +402,7 @@ export default function Notification(props) {
 			setModalOpen(true)
 		} else if (
 			item?.url.toLowerCase().includes('conversations') &&
-			parseInt(conversationsCycleId) > parseInt(currentCycleId)
+			(parseInt(conversationsCycleId) > parseInt(currentCycleId) || parseInt(conversationsCycleId) !== parseInt(cycleId))
 		) {
 			if (employeeId === userDetail.employeeId) {
 				setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
