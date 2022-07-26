@@ -1460,7 +1460,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<OKRButton
 															title={t('weightHover')}
 															className='btn-oval-shape'
-															text={'1x'}
+															text={`${kr.weightId}x`}
 															//disabled={true}
 															buttonType={'disableButtonTooltip'}
 															wrapClassName='btn-weight'
