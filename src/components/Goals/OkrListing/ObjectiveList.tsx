@@ -212,7 +212,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				getNotesByNoteId();
 			}
 		}
-	}, [props.listOkrSuccess, listOkrResult]);
+	}, [props.listOkrSuccess]);
 
 	const getNotesByNoteId = async () => {
 		if (!openCFR) {
@@ -258,9 +258,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							removeLocalStorageItem('notesHighlight');
 							removeLocalStorageItem('isNoteRedirection');
 						}
-					} else {
-						removeLocalStorageItem('notesHighlight');
-						removeLocalStorageItem('isNoteRedirection');
 					}
 				} else {
 					removeLocalStorageItem('isNoteRedirection');
@@ -1865,7 +1862,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	) : parseInt(selectedCycleDetails?.organisationCycleId) < parseInt(currentCycleId) ? (
 																		`${dueDaysDiff} days term`
 																	) : (
-																		// `Due in ${dueDaysDiff} days`
 																		<>{`Due in ${getDueDays(kr.startDate, kr.dueDate)} days`}</>
 																	)}
 																</Typography>

@@ -71,10 +71,10 @@ export const Goals: React.FC<any> = (props) => {
 	const currentCycleId: any = getLocalStorageItem('currentCycleId') || 0;
 	const selectedYear = getLocalStorageItem('year') || year;
 	const cycleId: any = getLocalStorageItem('cycleId') || 0;
-	const isPeopleViewRedirectionInProgress: any = getLocalStorageItem('isPeopleViewRedirectionInProgress') || 0;
 	const userDetail: any = getUserDetails();
 	const currentUser: any = getCurrentUserDetails();
 	const [tabZeroOnTeamCreateObjecive, setTabZeroOnTeamCreateObjecive] = useState<Boolean>(false);
+
 	let getCycle = JSON.parse(getLocalStorageItem('otherCycleObjective') || '{}');
 
 	useEffect(() => {
@@ -178,12 +178,9 @@ export const Goals: React.FC<any> = (props) => {
 
 					if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '2') {
 						setTimeout(() => {
-							setHighlightGoalId(0);
-							setHighlightKR(0);
 							removeLocalStorageItem('highlightGoal');
 							removeLocalStorageItem('goalType');
 							removeLocalStorageItem('highlightGoalKey');
-							setMaxObjectiveId(0);
 						}, 20000);
 					} else {
 						setTimeout(() => {
@@ -192,7 +189,6 @@ export const Goals: React.FC<any> = (props) => {
 							removeLocalStorageItem('highlightGoal');
 							removeLocalStorageItem('goalType');
 							removeLocalStorageItem('highlightGoalKey');
-							setMaxObjectiveId(0);
 						}, 7000);
 					}
 				}
@@ -340,20 +336,13 @@ export const Goals: React.FC<any> = (props) => {
 		if (props.showRefreshSnackBar) {
 			props.showRefreshSnackBar(false);
 		}
-		if (
-			!currentUser &&
-			userDetail &&
-			userDetail.employeeId &&
-			!isDashboard &&
-			cycleId !== 0 &&
-			!isPeopleViewRedirectionInProgress
-		) {
+		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
-		} else if (currentUser && currentUser.employeeId && cycleId !== 0 && !isPeopleViewRedirectionInProgress) {
+		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
-		} else if (isDashboard && cycleId !== 0 && !currentUser && !isPeopleViewRedirectionInProgress) {
+		} else if (isDashboard && cycleId !== 0 && !currentUser) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			// added CASE: team - so that api can triggered when team-okr progress updated.
 			if (
@@ -631,7 +620,7 @@ export const Goals: React.FC<any> = (props) => {
 		if (listOkrResult.myGoalOkrResponses) {
 			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
 		}
-		if (parseInt(objectiveDetail.objectiveCycleId) === parseInt(cycleId)) {
+		if (parseInt(objectiveDetail.objectiveCycleId) === parseInt(currentCycleId)) {
 			setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		}
 		/**---Max Id ------------ */
@@ -810,7 +799,7 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (props.showRefreshOptionSnackBar) {
 			setTimeout(() => {
-				props.showRefreshSnackBar && props.showRefreshSnackBar(false);
+				props.showRefreshSnackBar(false);
 			}, 4000);
 		}
 	}, [props.showRefreshOptionSnackBar]);
@@ -822,7 +811,7 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (props.showRefreshOptionSnackBar) {
 			setTimeout(() => {
-				props.showRefreshSnackBar && props.showRefreshSnackBar(false);
+				props.showRefreshSnackBar(false);
 			}, 4000);
 		}
 	}, [props.showRefreshOptionSnackBar]);
