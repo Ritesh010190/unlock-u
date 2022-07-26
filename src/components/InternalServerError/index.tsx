@@ -44,7 +44,7 @@ export const InternalServerError: React.FC<any> = (props) => {
 		script.async = true;
 		script2.type = 'text/javascript';
 		script2.src =
-			'https://workspace.compunnel.com/s/56730ade5b3fdaa1e3162b422b430e6d-T/-vlzq2r/814001/1b2186679a631144916156ab6aec18b5/4.0.3/_/download/batch/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector.js?locale=en-US&collectorId=b7f0e5f9';
+			'https://servicedesk.compunnel.com/s/ba53967f66ec0096b89bb4fd64ec1120-T/8bkccv/814001/1b2186679a631144916156ab6aec18b5/4.0.3/_/download/batch/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector.js?locale=en-US&collectorId=7dfe95aa';
 		script2.async = true;
 
 		document.head.append(script);
