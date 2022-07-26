@@ -54,8 +54,9 @@ const WeeklyTrend = (props) => {
 				},
 				min: 0,
 				max: 100,
-				margin: 0,
-				minTickInterval: 1,
+				// margin: 0,
+				minTickInterval: 20,
+				tickInterval: 20,
 				// showFirstLabel: true,
 			},
 			{
@@ -68,6 +69,7 @@ const WeeklyTrend = (props) => {
 				labels: {
 					useHTML: true,
 					formatter: (detail) => {
+						console.log(detail?.value);
 						if (detail?.value === 0) {
 							return `<svg width='25' height='25' viewBox='0 0 25 25' fill='none' xmlns='http://www.w3.org/2000/svg'>
 									<g style='mix-blend-mode:luminosity'>
@@ -102,7 +104,7 @@ const WeeklyTrend = (props) => {
 										/>
 									</g>
 								</svg>`;
-						} else if (detail?.value === 25) {
+						} else if (detail?.value === 40) {
 							return `<svg width='25' height='25' viewBox='0 0 25 25' fill='none' xmlns='http://www.w3.org/2000/svg'>
 									<path
 										d='M12.7607 24.3242C19.3882 24.3242 24.7607 18.9516 24.7607 12.3242C24.7607 5.6968 19.3882 0.324219 12.7607 0.324219C6.13332 0.324219 0.760742 5.6968 0.760742 12.3242C0.760742 18.9516 6.13332 24.3242 12.7607 24.3242Z'
@@ -136,7 +138,7 @@ const WeeklyTrend = (props) => {
 										fill-opacity='0.25'
 									/>
 								</svg>`;
-						} else if (detail?.value === 50) {
+						} else if (detail?.value === 60) {
 							return `<svg width='25' height='25' viewBox='0 0 25 25' fill='none' xmlns='http://www.w3.org/2000/svg'>
 									<path
 										d='M12.7607 24.3242C19.3882 24.3242 24.7607 18.9516 24.7607 12.3242C24.7607 5.6968 19.3882 0.324219 12.7607 0.324219C6.13332 0.324219 0.760742 5.6968 0.760742 12.3242C0.760742 18.9516 6.13332 24.3242 12.7607 24.3242Z'
@@ -169,7 +171,7 @@ const WeeklyTrend = (props) => {
 									/>
 								</svg>`;
 						} else if (detail?.value === 100) {
-							return `<svg style='margin-top: 5px' width='25' height='25' viewBox='0 0 25 25' fill='none' xmlns='http://www.w3.org/2000/svg'>
+							return `<svg style='margin-top: 7px' width='25' height='25' viewBox='0 0 25 25' fill='none' xmlns='http://www.w3.org/2000/svg'>
 									<path
 										d='M12.7607 24.3242C19.3882 24.3242 24.7607 18.9516 24.7607 12.3242C24.7607 5.6968 19.3882 0.324219 12.7607 0.324219C6.13332 0.324219 0.760742 5.6968 0.760742 12.3242C0.760742 18.9516 6.13332 24.3242 12.7607 24.3242Z'
 										fill='#A7E29D'
@@ -201,14 +203,15 @@ const WeeklyTrend = (props) => {
 									/>
 								</svg>`;
 						} else {
-							return;
+							return; // `${detail?.value} %`;
 						}
 					},
 				},
 				min: 0,
 				max: 100,
-				margin: 0,
-				minTickInterval: 1,
+				// margin: 0,
+				minTickInterval: 20,
+				tickInterval: 20,
 				// showFirstLabel: true,
 			},
 		],

@@ -154,15 +154,6 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 							<Box className='bounce3'></Box>
 						</Box>
 					)}
-					{kr && (
-						<OKRButton
-							className={`settings-btn`}
-							id={`weekly-trend-${id}`}
-							icon={<SettingsIcon />}
-							title={'Weekly Trend Chart'}
-							handleClick={(e: any) => handleOpen(e, 'weeklyTrend')}
-						/>
-					)}
 				</Box>
 			) : (
 				<></>
