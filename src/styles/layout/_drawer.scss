@@ -42,6 +42,11 @@
 }
 .main-drawer-panel {
 	z-index: 9990 !important;
+	.highcharts-legend {
+		.highcharts-graph {
+			display: none !important;
+		}
+	}
 	.MuiDrawer-paper {
 		overflow: inherit;
 		width: 860px;

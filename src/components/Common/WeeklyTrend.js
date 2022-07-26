@@ -4,15 +4,9 @@ import HighchartsReact from 'highcharts-react-official';
 import { useTranslation } from 'react-i18next';
 
 const WeeklyTrend = (props) => {
+	const { categories, chartData, chartColors } = props;
 	const { t } = useTranslation();
-	const categories = [
-		'Week 1<br/>May 2 2022',
-		'Week 2<br/>May 9 2022',
-		'Week 3<br/>May 16 2022',
-		'Week 4<br/>May 22 2022',
-		'Week 5<br/>May 30 2022',
-		'',
-	];
+
 	const columnWithGroupedChartData = {
 		// chart: {
 		// 	type: 'spline',
@@ -219,35 +213,15 @@ const WeeklyTrend = (props) => {
 			headerFormat: '<b>{series.name}</b><br>',
 			pointFormat: '{point.y:.2f} %',
 		},
-
+		colors: [], //chartColors,
+		series: chartData,
 		plotOptions: {
 			series: {
 				marker: {
-					enabled: false,
+					enabled: true,
 				},
 			},
 		},
-
-		colors: ['#6CF', '#39F', '#06C', '#036', '#000'],
-		series: [
-			{
-				name: 'My Confidence',
-				data: [0, 40, 48, 55, 97],
-			},
-			{
-				name: 'My Progress',
-				data: [0, 45, 75, 85, 88],
-			},
-			{
-				name: 'Avg. Team Confidence',
-				data: [0, 35, 80, 90, 92],
-			},
-			{
-				name: 'Avg. Team Progress',
-				data: [0, 30, 90, 95, 98],
-			},
-		],
-
 		responsive: {
 			rules: [
 				{

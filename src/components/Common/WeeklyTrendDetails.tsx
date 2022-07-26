@@ -1,16 +1,118 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import { OKRDrawer } from './OKRDrawer';
 import WeeklyTrend from './WeeklyTrend';
+import { OKRButton } from './OKRButton';
 
 export const WeeklyTrendDetails: React.FC<any> = (props) => {
 	const { openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer } = props;
 	const { t } = useTranslation();
+	const staticChartColors = ['#6CF', '#39F', '#06C', '#036'];
+	const staticCategories = [
+		'Week 1<br/>May 2 2022',
+		'Week 2<br/>May 9 2022',
+		'Week 3<br/>May 16 2022',
+		'Week 4<br/>May 22 2022',
+		'Week 5<br/>May 30 2022',
+		'',
+	];
+	const chartStaticData = [
+		{
+			name: 'My Confidence',
+			lineWidth: 1,
+			color: '#6CF',
+			marker: {
+				enabled: true,
+				symbol: 'circle',
+			},
+			data: [0, 40, 48, 55, 97],
+		},
+		{
+			name: 'My Progress',
+			lineWidth: 1,
+			color: '#39F',
+			marker: {
+				enabled: true,
+				symbol: 'circle',
+			},
+			data: [0, 45, 75, 85, 88],
+		},
+		{
+			name: 'Avg. Team Confidence',
+			lineWidth: 1,
+			color: '#06C',
+			marker: {
+				enabled: true,
+				symbol: 'circle',
+			},
+			data: [0, 35, 80, 90, 92],
+		},
+		{
+			name: 'Avg. Team Progress',
+			lineWidth: 1,
+			color: '#036',
+			marker: {
+				enabled: true,
+				symbol: 'circle',
+			},
+			data: [0, 30, 90, 95, 98],
+		},
+	];
+	const [zoomTypeValue, setZoomTypeValue] = useState<String>('1M');
+	const [chartData, setChartData] = useState<any>([]);
+	const [categories, setCategories] = useState<any>([]);
+	const [chartColors, setChartColors] = useState<any>([]);
+
+	useEffect(() => {
+		// console.log('useEffect ===>', zoomTypeValue);
+		if (zoomTypeValue === '1W') {
+			setChartData(generateSeriesData(zoomTypeValue));
+			setCategories(generateCategories(zoomTypeValue));
+			setChartColors(staticChartColors);
+		} else if (zoomTypeValue === '1M') {
+			setChartData(generateSeriesData(zoomTypeValue));
+			setCategories(generateCategories(zoomTypeValue));
+			setChartColors(staticChartColors);
+		} else if (zoomTypeValue === '3M') {
+			setChartData(generateSeriesData(zoomTypeValue));
+			setCategories(generateCategories(zoomTypeValue));
+			setChartColors(staticChartColors);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [zoomTypeValue]);
+
+	const generateCategories = (zoomValue: String) => {
+		// console.log('generateCategories ===>', zoomValue);
+		if (zoomValue === '1W') {
+			return ['May 2 2022', 'May 3 2022', 'May 4 2022', 'May 5 2022', 'May 6 2022'];
+		} else if (zoomValue === '1M') {
+			return staticCategories;
+		} else if (zoomValue === '3M') {
+			return staticCategories;
+		}
+	};
+	const generateSeriesData = (zoomValue: String) => {
+		// console.log('generateSeriesData ===>', zoomValue);
+		if (zoomValue === '1W') {
+			return chartStaticData;
+		} else if (zoomValue === '1M') {
+			return chartStaticData;
+		} else if (zoomValue === '3M') {
+			return chartStaticData;
+		}
+	};
 
 	const handleDrawerClose = (event: any) => {
 		event.preventDefault();
+		event.stopPropagation();
 		setOpenWeeklyTrendDrawer({ open: false, data: '' });
+	};
+
+	const handleZoomClick = (event: any, zoomType: String) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setZoomTypeValue(zoomType || '1W');
 	};
 
 	return (
@@ -23,7 +125,22 @@ export const WeeklyTrendDetails: React.FC<any> = (props) => {
 				children={
 					<Fragment>
 						<Box padding={5}>
-							<WeeklyTrend />
+							<Box className='my-chart-class'>
+								<Box>
+									<Typography>Zoom: </Typography>
+									<OKRButton text={'1W'} title={'1 Week'} handleClick={(event: any) => handleZoomClick(event, '1W')} />
+									<OKRButton text={'1M'} title={'1 Month'} handleClick={(event: any) => handleZoomClick(event, '1M')} />
+									<OKRButton
+										text={'3M'}
+										title={'3 Months'}
+										handleClick={(event: any) => handleZoomClick(event, '3M')}
+									/>
+								</Box>
+								<Box>Date FIlter</Box>
+							</Box>
+							{chartData && chartData.length && (
+								<WeeklyTrend categories={categories} chartData={chartData} chartColors={chartColors} />
+							)}
 						</Box>
 					</Fragment>
 				}
