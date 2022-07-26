@@ -125,17 +125,15 @@
 	max-width: 297px;
 	min-width: 297px;
 	padding: 0.625em 0.75em;
-	margin-top: -45px;
-	margin-left: 84px;
-	&[x-placement*='top'] {
-		margin-top: 0;
-		margin-bottom: -43px;
-	}
-	&.high-popper {
-		margin-left: 164px;
+	margin-top: -15px;
+	margin-left: 2px;
+	transform: none !important;
+
+	&.middle-popper {
+		margin-left: -50px;
 	}
 	&.low-popper {
-		margin-left: 58px;
+		margin-left: -103px;
 	}
 	.confidence-selection {
 		.confidence-row {

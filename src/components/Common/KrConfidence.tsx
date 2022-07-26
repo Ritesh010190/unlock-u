@@ -38,7 +38,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 					<ListItem component={'div'}>
 						<OKRButton
 							id='conf-medium'
-							tooltipClassName='tooltip-layout5'
+							tooltipClassName='tooltip-layout7'
 							text={confidenceLabel ? t('mediumLabel') : ''}
 							icon={<NuetralEmoji />}
 							title={
@@ -52,7 +52,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 					<ListItem component={'div'}>
 						<OKRButton
 							id='conf-sad'
-							tooltipClassName='tooltip-layout4'
+							tooltipClassName='tooltip-layout8'
 							text={confidenceLabel ? t('lowLabel') : ''}
 							icon={<SadEmoji />}
 							title={

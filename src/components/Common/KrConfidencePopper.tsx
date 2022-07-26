@@ -67,7 +67,15 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 					</Typography>
 				</Typography> */}
 
-					<Popper open={open} anchorEl={anchorEl} transition container={anchorEl} className='confidence-list-popper'>
+					{/* need to add class in popper based on confidence label */}
+					<Popper
+						open={open}
+						anchorEl={anchorEl}
+						transition
+						container={anchorEl}
+						className='confidence-list-popper '
+						placement='top-start'
+					>
 						<ClickAwayListener onClickAway={handleClose}>
 							<KrConfidence {...props} confidenceLabel={false} handleOpenWeeklyTrend={handleOpenWeeklyTrend} />
 						</ClickAwayListener>
