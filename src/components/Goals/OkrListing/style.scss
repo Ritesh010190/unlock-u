@@ -137,8 +137,8 @@
 				padding: 0;
 			}
 			&.okr-col1 {
-				width: 45%;
-				min-width: 45%;
+				width: 46%;
+				min-width: 46%;
 				@include flex;
 				@include justify-content(space-between);
 				.okr-col1-left {
@@ -168,9 +168,9 @@
 				min-width: 17%;
 			}
 			&.okr-col3 {
-				padding-right: 2em;
-				width: 18%;
-				min-width: 18%;
+				padding-right: 1.5em;
+				width: 17%;
+				min-width: 17%;
 				@include flex;
 				@include align-items(center);
 				@include justify-content(space-between);
@@ -221,7 +221,7 @@
 				}
 			}
 			.okr-objective {
-				max-width: 85%;
+				max-width: 100%;
 				min-height: 2em;
 				position: relative;
 				.okr-after-edit {
@@ -387,7 +387,7 @@
 							}
 						}
 						.okr-objective {
-							max-width: 84%;
+							max-width: 100%;
 							padding-left: 2.5625em;
 							svg {
 								left: 0.4375em;

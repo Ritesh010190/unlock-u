@@ -1558,7 +1558,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																				icon={<CalendarIcon />}
 																			/>
 																		</Box>
-																		<Typography variant='h6'>
+																		{/* <Typography variant='h6'>
 																			{parseInt(selectedCycleDetails?.organisationCycleId) >
 																			parseInt(isCurrentCycle?.organisationCycleId) ? (
 																				`${dueDaysDiff} days term`
@@ -1572,7 +1572,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																				// `Due in ${dueDaysDiff} days`
 																				<></>
 																			)}
-																		</Typography>
+																		</Typography> */}
 																	</Box>
 																)}
 															</Box>
