@@ -689,7 +689,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 					{/* <Box className='drawer-input-field drawer-date-field helperText-bottom'>
-						<KrConfidence {...props} />
+						<KrConfidence {...props} confidenceLabel={true}/>
 					</Box> */}
 					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>{t('manageProgress')}</FormLabel>

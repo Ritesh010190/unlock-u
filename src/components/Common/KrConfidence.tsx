@@ -5,22 +5,26 @@ import { OKRButton } from './OKRButton';
 import { HappyEmoji, NuetralEmoji, SadEmoji, WeeklyTrendsIcon } from '../../config/svg/CommonSvg';
 
 export const KrConfidence: React.FC<any> = (props) => {
-	const { viewOnly } = props;
+	const { confidenceLabel } = props;
 	const { t } = useTranslation();
 	return (
 		<Box className='confidence-selection'>
-			<FormLabel id='confidence-label' className='label-des'>
-				{t('confidenceLabel')}
-			</FormLabel>
-			<Typography className='short-des-text'>{t('confidenceDes')}</Typography>
+			{confidenceLabel && (
+				<>
+					<FormLabel id='confidence-label' className='label-des'>
+						{t('confidenceLabel')}
+					</FormLabel>
+					<Typography className='short-des-text'>{t('confidenceDes')}</Typography>
+				</>
+			)}
 			<Box className='confidence-row'>
-				<List disablePadding>
-					<ListItem>
+				<List disablePadding component={'div'}>
+					<ListItem component={'div'}>
 						<OKRButton
 							className='active'
 							id='conf-high'
 							tooltipClassName='tooltip-layout3'
-							text={t('highLabel')}
+							text={confidenceLabel ? t('highLabel') : ''}
 							icon={<HappyEmoji />}
 							title={
 								<>
@@ -30,11 +34,11 @@ export const KrConfidence: React.FC<any> = (props) => {
 							}
 						/>
 					</ListItem>
-					<ListItem>
+					<ListItem component={'div'}>
 						<OKRButton
 							id='conf-medium'
 							tooltipClassName='tooltip-layout5'
-							text={t('mediumLabel')}
+							text={confidenceLabel ? t('mediumLabel') : ''}
 							icon={<NuetralEmoji />}
 							title={
 								<>
@@ -44,11 +48,11 @@ export const KrConfidence: React.FC<any> = (props) => {
 							}
 						/>
 					</ListItem>
-					<ListItem>
+					<ListItem component={'div'}>
 						<OKRButton
 							id='conf-sad'
 							tooltipClassName='tooltip-layout4'
-							text={t('lowLabel')}
+							text={confidenceLabel ? t('lowLabel') : ''}
 							icon={<SadEmoji />}
 							title={
 								<>
@@ -59,7 +63,12 @@ export const KrConfidence: React.FC<any> = (props) => {
 						/>
 					</ListItem>
 				</List>
-				<OKRButton className='btn-link-type1' id='weekly-trend' text={t('weeklyTrendsLabel')} icon={<WeeklyTrendsIcon />} />
+				<OKRButton
+					className='btn-link-type1'
+					id='weekly-trend'
+					text={t('weeklyTrendsLabel')}
+					icon={<WeeklyTrendsIcon />}
+				/>
 			</Box>
 		</Box>
 	);
