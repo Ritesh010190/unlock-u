@@ -120,7 +120,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setSelectedDate(getLastDate);
 				setCurrentDate(getLastDate);
 			}
-			setIsDataSaving(false);
 		}
 	};
 

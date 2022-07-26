@@ -116,21 +116,29 @@ export default function Notification(props) {
 	const [loader, setLoader] = useState(false);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 
-	const redirectToCycle = (cycleId, isPeopleView = 'no') => {
+	const redirectToCycle = (cycleId, redirect = '') => {
 		const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
-		if (isPeopleView === 'peopleView') {
-			history.push(USER_VIEW);
-		}
+		// if (isPeopleView === 'peopleView') {
+		// 	history.push(USER_VIEW);
+		// }
 		if (props.teamCycleDetails1?.length) {
 			let cycleObj = getSelectedCycle(cycleId, props.teamCycleDetails1);
 			if (cycleObj?.quarter) {
+				removeLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 				props.updateCurrentCycleId(cycleObj?.quarter);
+				// history.push(HOME);
 			}
 		} else if (cycleDetails?.cycleDetails.length) {
 			let cycleObj = getSelectedCycle(cycleId, cycleDetails?.cycleDetails);
 			if (cycleObj?.quarter) {
+				removeLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 				props.updateCurrentCycleId(cycleObj?.quarter);
 			}
+		}
+		if (redirect === 'home') {
+			setTimeout(() => {
+				history.push(HOME);
+			}, 1000);
 		}
 	};
 
@@ -288,12 +296,14 @@ export default function Notification(props) {
 	};
 
 	const handleNotesDifferentCycleItem = async (e, item) => {
+		const cycleId = getLocalStorageItem('cycleId') || 0;
 		const itemArray = item.url && item.url.split('/');
 		const noteId = itemArray[1] ? parseInt(itemArray[1]) : 0;
 		const goalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
 		const goalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 		const notesCycleId = itemArray[4] ? parseInt(itemArray[4]) : 0;
 		let employeeId = null;
+		handleReadNotification(item);
 		if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) < parseInt(currentCycleId)) {
 			const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
 			let quarter = null;
@@ -312,16 +322,19 @@ export default function Notification(props) {
 			setIsCancel(true)
 			setNotSameCycleId(true)
 			setModalOpen(true)
-		} else if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) > parseInt(currentCycleId)) {
+		} else if (item?.url.toLowerCase().includes('notes') &&
+			(parseInt(notesCycleId) > parseInt(currentCycleId) || parseInt(notesCycleId) !== parseInt(cycleId))) {
+			setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 			props.resetOkr();
+			history.push(USER_VIEW);
 			removeLocalStorageItem('currentUser');
-			redirectToCycle(notesCycleId);
+			// redirectToCycle(notesCycleId);
 			const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
 			const resp = await props.getUserById(data);
 			if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 				if (resp.data.entityList) {
 					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
-					// history.push(USER_VIEW);
+					history.push(USER_VIEW);
 				}
 				setLocalStorageItem(
 					'notesHighlight',
@@ -355,16 +368,21 @@ export default function Notification(props) {
 				history.push(USER_VIEW);
 			}
 		}
-	}
+	};
 
 	const handleConversationsDifferentCycleItem = async (e, item) => {
+		const cycleId = getLocalStorageItem('cycleId') || 0;
 		const itemArray = item.url && item.url.split('/');
 		const conversationId = itemArray[1] ? parseInt(itemArray[1]) : 0;
 		const conversationGoalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
 		const conversationGoalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 		const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
 		const conversationsCycleId = itemArray[5] ? parseInt(itemArray[5]) : 0;
-		if (item?.url.toLowerCase().includes('conversations') && parseInt(conversationsCycleId) < parseInt(currentCycleId)) {
+		handleReadNotification(item);
+		if (
+			item?.url.toLowerCase().includes('conversations') &&
+			parseInt(conversationsCycleId) < parseInt(currentCycleId)
+		) {
 			const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
 			let quarter = null;
 			const cycle = cycleDetails.cycleDetails.find(item => {
@@ -379,12 +397,16 @@ export default function Notification(props) {
 				setCycleYear(cycle.year);
 				setQuarterSymbol(quarter.symbol);
 			}
-			setIsCancel(true)
-			setNotSameCycleId(true)
-			setModalOpen(true)
-		} else if (item?.url.toLowerCase().includes('conversations') && parseInt(conversationsCycleId) > parseInt(currentCycleId)) {
-			redirectToCycle(conversationsCycleId);
+			setIsCancel(true);
+			setNotSameCycleId(true);
+			setModalOpen(true);
+		} else if (
+			item?.url.toLowerCase().includes('conversations') &&
+			(parseInt(conversationsCycleId) > parseInt(currentCycleId) || parseInt(conversationsCycleId) !== parseInt(cycleId))
+		) {
 			if (employeeId === userDetail.employeeId) {
+				setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
+				removeLocalStorageItem('currentUser');
 				//if request one to one Done on other's OKR
 				props.resetOkr();
 				setLocalStorageItem(
@@ -396,11 +418,16 @@ export default function Notification(props) {
 						employeeId: employeeId,
 					})
 				);
+
 				handleNotificationClose();
 				setTimeout(() => {
-					history.push(HOME);
-				}, 1000);
+					redirectToCycle(conversationsCycleId, 'home');
+				}, 0);
 			} else {
+				setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
+				props.resetOkr();
+				history.push(USER_VIEW);
+				removeLocalStorageItem('currentUser');
 				//if request one to one Done on self OKR
 				const data = `empId=${employeeId}`;
 				const resp = await props.getUserById(data);
@@ -408,7 +435,7 @@ export default function Notification(props) {
 					if (resp.data.entityList) {
 						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 					}
-					props.resetOkr();
+					history.push(USER_VIEW);
 					setLocalStorageItem(
 						'conversationHighlight',
 						JSON.stringify({
@@ -418,13 +445,13 @@ export default function Notification(props) {
 							employeeId: employeeId,
 						})
 					);
-					history.push(USER_VIEW);
+					redirectToCycle(conversationsCycleId);
 				}
 			}
-		}
-		else if (item?.url.toLowerCase().includes('conversations')) {
+		} else if (item?.url.toLowerCase().includes('conversations')) {
 			if (employeeId === userDetail.employeeId) {
 				//if request one to one Done on other's OKR
+				removeLocalStorageItem('currentUser');
 				props.resetOkr();
 				setLocalStorageItem(
 					'conversationHighlight',
@@ -459,7 +486,7 @@ export default function Notification(props) {
 				}
 			}
 		}
-	}
+	};
 
 	const handleNotesDifferentCycle = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
@@ -506,6 +533,19 @@ export default function Notification(props) {
 				}
 			}
 		}
+	};
+
+	const handleReadNotification = (item) => {
+		props.readSingleNotification(item.id).then((resp) => {
+			if (resp) {
+				const element = document.getElementById(`notification${item.id}`);
+				if (element) {
+					element.classList.remove('unread-message');
+				}
+			}
+			const data = `EmployeeId=${userDetail.employeeId}`;
+			props.userUnreadNotification(data);
+		});
 	};
 
 	/** read single notification */
@@ -707,10 +747,12 @@ export default function Notification(props) {
 				const conversationGoalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
 				const conversationGoalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 				const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
-				// removeLocalStorageItem('currentUser');
+				removeLocalStorageItem('currentUser');
 				if (employeeId === userDetail.employeeId) {
 					//if request one to one Done on other's OKR
-					props.resetOkr();
+					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
+					// props.resetOkr();
+					// history.push(HOME);
 					setLocalStorageItem(
 						'conversationHighlight',
 						JSON.stringify({
@@ -720,12 +762,18 @@ export default function Notification(props) {
 							employeeId: employeeId,
 						})
 					);
+					removeLocalStorageItem('isPeopleViewRedirectionInProgress');
 					handleNotificationClose();
-					history.push(HOME);
+					// if (item.cycleId !== currentCycleId) {
+					// 	// setTimeout(() => {
+					// 	redirectToCycle(parseInt(item.cycleId), 'home');
+					// 	// }, 0);
+					// }
 				} else {
 					//if request one to one Done on self OKR
 					const data = `empId=${employeeId}`;
 					const resp = await props.getUserById(data);
+					// setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 						if (resp.data.entityList) {
 							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
@@ -740,6 +788,7 @@ export default function Notification(props) {
 								employeeId: employeeId,
 							})
 						);
+						removeLocalStorageItem('isPeopleViewRedirectionInProgress');
 						history.push(USER_VIEW);
 					}
 				}
@@ -749,13 +798,17 @@ export default function Notification(props) {
 				const goalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
 				const goalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 				const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
-				removeLocalStorageItem('currentUser');
+				// history.push(USER_VIEW);
+				// removeLocalStorageItem('currentUser');
+				props.resetOkr();
 				const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
 				const resp = await props.getUserById(data);
+				// setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 					if (resp.data.entityList) {
 						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 					}
+					// props.resetOkr();
 					setLocalStorageItem(
 						'notesHighlight',
 						JSON.stringify({
@@ -765,6 +818,7 @@ export default function Notification(props) {
 							employeeId: employeeId,
 						})
 					);
+					removeLocalStorageItem('isPeopleViewRedirectionInProgress');
 					history.push(USER_VIEW);
 				}
 			} else if (item.url && item.url.includes('people-view')) {

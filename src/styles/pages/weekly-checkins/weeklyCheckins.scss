@@ -52,27 +52,7 @@
 			position: absolute;
 			left: 0;
 			top: -24px;
-			a {
-				color: $color-primary1;
-				font-style: normal;
-				margin-right: 0.625em;
-				svg {
-					display: inline-block;
-					vertical-align: middle;
-					margin-top: -2px;
-					path{fill: #39a3fa}
-				}
-			}
-			p {
-				font-size: $font-size-h6;
-				line-height: $line-height5;
-				color: rgba($color-primary2, 0.5);
-				font-style: italic;
-				font-weight: $font-weight-bold;
 		}
-		
-		}
-		
 		.user-quick-search-type2 {
 			margin-top: 1.25em;
 		}

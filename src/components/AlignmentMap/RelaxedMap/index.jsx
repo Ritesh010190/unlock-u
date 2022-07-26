@@ -269,12 +269,17 @@ export default class RelaxedMap extends SampleBase {
 			this.props.setAlignmentMapAction(alignmentMapAction);
 		}
 		if(nextProps.okrMasterData !== this.props.okrMasterData){
-            diagramInstance.refresh();
-			diagramTimer = setTimeout(() => {
-				this.Reset(); 
-			}, 100);
 			return true;
 		}
+		// return true;
+		/* if (
+			nextProps &&
+			nextProps.alignmentMapAction &&
+			(nextProps.alignmentMapAction.actionType !== this.props.alignmentMapAction.actionType ||
+				nextProps.alignmentMapAction.status === 'RELOAD')
+		) {
+			return true;
+		} */
 		return false;
 	}
 	onItemClick(args) {
