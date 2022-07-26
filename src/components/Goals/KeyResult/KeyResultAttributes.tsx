@@ -820,6 +820,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 
+	const handleWeightChange = (event: any) => {
+		const { value } = event.target;
+		setKeyAttribute({
+			...keyAttribute,
+			weightId: parseInt(value),
+		});
+		setIsUpdated(true);
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -893,7 +902,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/>
 							</Box>
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
-								<KrWeight {...props} />
+								<KrWeight {...props} handleWeightChange={handleWeightChange} />
 							</Box>
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 								<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
