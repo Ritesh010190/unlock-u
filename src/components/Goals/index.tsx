@@ -353,7 +353,7 @@ export const Goals: React.FC<any> = (props) => {
 		} else if (currentUser && currentUser.employeeId && cycleId !== 0 && !isPeopleViewRedirectionInProgress) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
-		} else if (isDashboard && cycleId !== 0 && !currentUser) {
+		} else if (isDashboard && cycleId !== 0 && !currentUser && !isPeopleViewRedirectionInProgress) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			// added CASE: team - so that api can triggered when team-okr progress updated.
 			if (
@@ -810,7 +810,7 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (props.showRefreshOptionSnackBar) {
 			setTimeout(() => {
-				props.showRefreshSnackBar(false);
+				props.showRefreshSnackBar && props.showRefreshSnackBar(false);
 			}, 4000);
 		}
 	}, [props.showRefreshOptionSnackBar]);
