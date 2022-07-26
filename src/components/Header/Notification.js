@@ -397,9 +397,9 @@ export default function Notification(props) {
 				setCycleYear(cycle.year);
 				setQuarterSymbol(quarter.symbol);
 			}
-			setIsCancel(true)
-			setNotSameCycleId(true)
-			setModalOpen(true)
+			setIsCancel(true);
+			setNotSameCycleId(true);
+			setModalOpen(true);
 		} else if (
 			item?.url.toLowerCase().includes('conversations') &&
 			(parseInt(conversationsCycleId) > parseInt(currentCycleId) || parseInt(conversationsCycleId) !== parseInt(cycleId))
@@ -451,6 +451,7 @@ export default function Notification(props) {
 		} else if (item?.url.toLowerCase().includes('conversations')) {
 			if (employeeId === userDetail.employeeId) {
 				//if request one to one Done on other's OKR
+				removeLocalStorageItem('currentUser');
 				props.resetOkr();
 				setLocalStorageItem(
 					'conversationHighlight',

@@ -53,6 +53,7 @@ import OkrNature from '../../Common/OkrNature';
 import AddNewKr from '../../Common/AddNewKr';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
 import { KrConfidencePopper } from '../../Common/KrConfidencePopper';
+import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -123,6 +124,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const [dueDaysDiffKr, setDueDaysDiffKr] = useState<any>(0);
 	const [isUserChangedCycle, setIsUserChangedCycle] = useState<boolean>(false);
+	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
 
 	useEffect(() => {
 		props.setCfrOpened && props.setCfrOpened(openCFR);
@@ -982,6 +984,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleOpenWeeklyTrend = (event: any) => {
+		setOpenWeeklyTrendDrawer({ open: true });
+	};
+
 	return (
 		<Fragment>
 			<Box
@@ -1359,7 +1365,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col3'>
 								<Box className='confidence-btn-wrap'>
-									<KrConfidencePopper okr={okr} type={1} {...props} />
+									<KrConfidencePopper okr={okr} type={1} handleOpenWeeklyTrend={handleOpenWeeklyTrend} {...props} />
 								</Box>
 								{props.readOnlyView === true ? (
 									<></>
@@ -1783,7 +1789,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='okr-col3'>
 												<Box className='confidence-btn-wrap'>
-													<KrConfidencePopper kr={kr} type={2} currentUser={currentUser} {...props} />
+													<KrConfidencePopper
+														kr={kr}
+														type={2}
+														currentUser={currentUser}
+														handleOpenWeeklyTrend={handleOpenWeeklyTrend}
+														{...props}
+													/>
 												</Box>
 												{props.readOnlyView === true ? (
 													<></>
@@ -2046,6 +2058,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					appDrawerInfo={props.appDrawerInfo}
 				/>
 			}
+			{openWeeklyTrendDrawer.open && (
+				<WeeklyTrendDetails
+					{...props}
+					openWeeklyTrendDrawer={openWeeklyTrendDrawer}
+					setOpenWeeklyTrendDrawer={setOpenWeeklyTrendDrawer}
+				/>
+			)}
 		</Fragment>
 	);
 };
