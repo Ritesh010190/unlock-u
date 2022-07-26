@@ -52,7 +52,6 @@ import { keyDetailObject } from '../../Common/OkrUtil';
 import OkrNature from '../../Common/OkrNature';
 import AddNewKr from '../../Common/AddNewKr';
 import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
-import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
 import { KrConfidencePopper } from '../../Common/KrConfidencePopper';
 
 export const ObjectiveList: React.FC<any> = (props) => {
@@ -124,7 +123,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const [dueDaysDiffKr, setDueDaysDiffKr] = useState<any>(0);
 	const [isUserChangedCycle, setIsUserChangedCycle] = useState<boolean>(false);
-	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false, data: '' });
 
 	useEffect(() => {
 		props.setCfrOpened && props.setCfrOpened(openCFR);
@@ -135,27 +133,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	}, [openCFR]);
 
 	const handleCfrOpen = (event: any, type: number, kr: any, okr: any, tabToOpen?: string) => {
-		if (tabToOpen === 'weeklyTrend') {
-			setOpenWeeklyTrendDrawer({
-				open: true,
-				data: {
-					type: type,
-					okr: okr,
-					kr: kr,
-				},
-			});
-		} else {
-			if (Boolean(okr) || Boolean(kr)) {
-				setOpenCFR(true);
-				if (tabToOpen) {
-					setCurrentTab(tabToOpen);
-				}
-				setModalCfrData({
-					type: type,
-					okr: okr,
-					kr: kr,
-				});
+		if (Boolean(okr) || Boolean(kr)) {
+			setOpenCFR(true);
+			if (tabToOpen) {
+				setCurrentTab(tabToOpen);
 			}
+			setModalCfrData({
+				type: type,
+				okr: okr,
+				kr: kr,
+			});
 		}
 	};
 
@@ -2059,13 +2046,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					appDrawerInfo={props.appDrawerInfo}
 				/>
 			}
-			{openWeeklyTrendDrawer.open && (
-				<WeeklyTrendDetails
-					{...props}
-					openWeeklyTrendDrawer={openWeeklyTrendDrawer}
-					setOpenWeeklyTrendDrawer={setOpenWeeklyTrendDrawer}
-				/>
-			)}
 		</Fragment>
 	);
 };

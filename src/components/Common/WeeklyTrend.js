@@ -203,7 +203,7 @@ const WeeklyTrend = (props) => {
 									/>
 								</svg>`;
 						} else {
-							return; // `${detail?.value} %`;
+							return;
 						}
 					},
 				},
