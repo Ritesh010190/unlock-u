@@ -271,6 +271,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							removeLocalStorageItem('notesHighlight');
 							removeLocalStorageItem('isNoteRedirection');
 						}
+					} else {
+						removeLocalStorageItem('notesHighlight');
+						removeLocalStorageItem('isNoteRedirection');
 					}
 				} else {
 					removeLocalStorageItem('isNoteRedirection');
