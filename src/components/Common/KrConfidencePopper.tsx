@@ -18,9 +18,9 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 			</Tooltip>
 			{type === 2 && (
 				<>
-					{/* Not Set */}
-					<Tooltip arrow={true} title={`${t('notSetTooltip')}`} classes={{ popper: 'tooltip-layout7' }}>
-						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className='not-set'>
+					{/* Not Set not-set class */}
+					<Tooltip arrow={true} title={`${t('notSetTooltip')}`} classes={{ popper: 'tooltip-layout6' }}>
+						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className=''>
 							<NotSetEmoji />
 							<Typography component='span' variant='h6' className='confi-text'>
 								{t('notSetLabel')}

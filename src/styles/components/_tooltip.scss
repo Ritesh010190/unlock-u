@@ -93,6 +93,12 @@ body {
 				min-width: 250px;
 			}
 		}
+		&.tooltip-layout6 {
+			.MuiTooltip-tooltip {
+				max-width: 260px;
+				min-width: 260px;
+			}
+		}
 		&.add-another-tooltip {
 			.MuiTooltip-tooltip {
 				margin: 0px 0 0px -46px;
@@ -103,6 +109,14 @@ body {
 		&.tooltip-layout-margin {
 			.MuiTooltip-tooltip {
 				margin: 5px 0 !important;
+			}
+		}
+		&.tooltip-alert {
+			.MuiTooltip-tooltip {
+				background: $color-tags;
+			}
+			.MuiTooltip-arrow {
+				color: $color-tags;
 			}
 		}
 	}

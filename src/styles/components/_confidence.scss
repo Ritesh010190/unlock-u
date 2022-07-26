@@ -1,8 +1,20 @@
 /**confidence selection css start here**/
 .confidence-selection {
+	.confidence-row {
+		margin-top: 0.625em;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		.btn-link {
+			font-size: $font-size-h6;
+			line-height: $line-height5;
+			font-weight: $font-weight-bold;
+			margin: 0;
+		}
+	}
 	ul {
 		@include flex;
-		margin-top: 0.625em;
+
 		li {
 			width: auto;
 			padding: 0;
@@ -52,6 +64,9 @@
 			height: 30px;
 		}
 		&.not-set {
+			.confi-text {
+				color: rgba($color-primary2, 0.4);
+			}
 		}
 	}
 	.confi-action-btn {
