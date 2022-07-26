@@ -47,7 +47,7 @@ const WeeklyTrend = (props) => {
 		yAxis: [
 			{
 				title: {
-					text: null,
+					text: 'Progress',
 				},
 				labels: {
 					format: '{value} %',
