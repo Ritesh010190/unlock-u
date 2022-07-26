@@ -1783,7 +1783,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='okr-col3'>
 												<Box className='confidence-btn-wrap'>
-													<KrConfidencePopper kr={kr} type={2} {...props} />
+													<KrConfidencePopper kr={kr} type={2} currentUser={currentUser} {...props} />
 												</Box>
 												{props.readOnlyView === true ? (
 													<></>

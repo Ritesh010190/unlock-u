@@ -972,9 +972,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									</Typography>
 								</Box>
 							</Box>
-							{/* <Box className='drawer-input-field drawer-date-field helperText-bottom'>
+							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 								<KrConfidence {...props} />
-							</Box> */}
+							</Box>
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
 								<FormLabel className='label-des' component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}
@@ -1243,7 +1243,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													</Box>
 													<Box>
 														<OKRButton
-															className={`manage-contri-btn disabled no-pointer`}
+															className={`btn-link-type1 disabled no-pointer`}
 															disabled={true}
 															icon={<EditIcon />}
 															text={t('manageContributor')}
@@ -1335,7 +1335,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														</Box>
 														<Box>
 															<OKRButton
-																className={`manage-contri-btn disabled no-pointer`}
+																className={`btn-link-type1 disabled no-pointer`}
 																disabled={true}
 																icon={<EditIcon />}
 																text={t('manageContributor')}

@@ -4,12 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji, AlertInfoIcon } from '../../config/svg/CommonSvg';
 
 export const KrConfidencePopper: React.FC<any> = (props) => {
-	const { kr, okr, type } = props;
+	const { kr, okr, type, currentUser } = props;
 	const { t } = useTranslation();
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 	return (
-		<Box className='confi-action-btn'>
+		<Box className={`confi-action-btn ${currentUser ? 'people-confi-btn' : ''}`}>
 			{/* alert icon */}
 			<Tooltip arrow={true} title={`${t('confidenceAlert')}`} classes={{ popper: 'tooltip-alert' }}>
 				<Typography className={`confidence-alert ${type === 1 ? 'alert-okr' : ''}`}>
@@ -18,9 +18,9 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 			</Tooltip>
 			{type === 2 && (
 				<>
-					{/* Not Set */}
-					<Tooltip arrow={true} title={`${t('notSetTooltip')}`} classes={{ popper: 'tooltip-layout7' }}>
-						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className='not-set'>
+					{/* Not Set not-set class */}
+					<Tooltip arrow={true} title={`${t('notSetTooltip')}`} classes={{ popper: 'tooltip-layout6' }}>
+						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className=''>
 							<NotSetEmoji />
 							<Typography component='span' variant='h6' className='confi-text'>
 								{t('notSetLabel')}

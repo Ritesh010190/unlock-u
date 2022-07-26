@@ -335,6 +335,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					</Box>
+					{/* <Box className='drawer-input-field drawer-date-field helperText-bottom'>
+						<KrConfidence {...props} />
+					</Box> */}
 					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>How will you measure progress?</FormLabel>
 						<Box display='flex'>
