@@ -613,14 +613,14 @@ export const ContributorList: React.FC<any> = (props) => {
 						}}
 						handleSaveClick={(event: any) => {
 							handleNext(2);
-							/*setAnchorElCallouts && setAnchorElCallouts(null);
+							setAnchorElCallouts && setAnchorElCallouts(null);
 							setCallOut && setCallOut(initialCallout);
 							props.updateCalloutPanel && props.updateCalloutPanel('');
 							if (saveButtonText !== 'Next') {
 								setTimeout(() => {
 									props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
 								}, 500);
-							}*/
+							}
 						}}
 						handleCancelClick={(e: any) => {
 							checkAssignContributorUpdated(e);

@@ -205,7 +205,7 @@ export default function AppRoutes(props) {
 			const goalId = urlItem[3] ? parseInt(urlItem[3]) : 0;
 			const employeeId = urlItem[4] ? parseInt(urlItem[4]) : 0;
 			if (noteId > 0 && employeeId > 0) {
-				// removeLocalStorageItem('currentUser');
+				removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
 					'redirectUrl',
 					JSON.stringify({
@@ -232,7 +232,6 @@ export default function AppRoutes(props) {
 						goalType: goalType,
 						goalId: goalId,
 						employeeId: employeeId,
-						cycleId: cycleId,
 					})
 				);
 			}
@@ -279,12 +278,7 @@ export default function AppRoutes(props) {
 				Boolean(userDetail) &&
 				parseInt(userDetail.employeeId) === parseInt(empId)
 			) {
-				if (
-					(urlType === 'conversations' || urlType === 'notes') &&
-					cycleId &&
-					year &&
-					(getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year)
-				) {
+				if (cycleId && year && (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year)) {
 					//in case other cycleId or year
 					//check if cycle id or year is different than current
 					let cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail'));
@@ -300,21 +294,15 @@ export default function AppRoutes(props) {
 						})
 					);
 					let cycleObj = {
-						cycleId: parseInt(cycleId),
+						cycleId: cycleId,
 						quarterData: saveCycleObject.quarter,
 						id: saveCycleObject.index,
 						year: year,
 						currentCycle: currentCycle,
 						cycleChangedStatus: false,
 					};
-					// store.dispatch(updateCurrentCycleId(saveCycleObject.quarter));
 					store.dispatch(changeCycleId(cycleObj));
-					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
-					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
-				} else if (urlType === 'notes' || urlType === 'conversations') {
-					history.push(USER_VIEW);
-					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
-					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
+					//setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				}
 				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {

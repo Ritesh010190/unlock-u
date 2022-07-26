@@ -1509,14 +1509,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (goalType === 2) {
 			const findKrLength = okr && okr.myGoalsDetails ? okr.myGoalsDetails?.length : 0;
 			let hasContributor = keyData?.contributors.filter((item: any) => item.employeeId !== userDetail.employeeId);
-			if (findKrLength === 1 && Boolean(hasContributor) && hasContributor.length > 0) {
-				message = t('deleteConfirmationWithKrcontributor');
-			} else if (Boolean(hasContributor) && hasContributor.length > 0) {
-				message = t('deleteConfirmationWithKr');
-			} else {
+			if (findKrLength === 1) {
 				message = t('deleteConfirmationForAlignment', {
 					type: t('keyResult'),
 				});
+			} else if (Boolean(hasContributor) && hasContributor.length > 0) {
+				message = t('deleteConfirmationWithKr');
 			}
 		}
 
@@ -2129,7 +2127,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							)}
 
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
+							{checkPermission(getPermissionResult.employeePermissions, createOkrs) ? (
 								<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
 							) : (
 								<></>
@@ -2151,7 +2149,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0))) ||
 					showProgressCard ||
 					Object.keys(cardDashboard).length > 0 ||
-					(props.alignmentFilterData && props.alignmentFilterData.length > 0)) && (
+					props.alignmentFilterData.length > 0) && (
 					<Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />
 				)}
 			{((!goalDetail.showAttributeDrawer &&
