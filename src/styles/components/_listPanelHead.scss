@@ -70,3 +70,24 @@
 		color: $color-secondary1;
 	}
 }
+.okr-listing-head{
+	@include flex;
+	@include justify-content(space-between);
+	@include align-items(center);
+	padding-bottom: 10px;
+	.list-filter-btn {
+		padding: 0.375em 1em;
+		font-size: $font-size-h5;
+		background: $color-bg-filterbtn;
+		border: 1.4px solid $color-border-tile;
+		@include border-radius(43px);
+		svg {
+			margin-right: 0.5em;
+		}
+		&.active {
+			background: $color-white;
+			border-color: $color-white;
+			@include default-shadow;
+		}
+	}
+}

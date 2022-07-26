@@ -82,6 +82,28 @@ body {
 			}
 		}
 	}
+	.btn-link-type1 {
+		@extend .btn-link;
+		height: auto;
+		font-size: $font-size-h6;
+		line-height: $line-height5;
+		font-weight: $font-weight-bold;
+		color: $color-primary1;
+		text-decoration: none !important;
+		margin: 0px;
+		&.disabled,
+		&.Mui-disabled {
+			pointer-events: none;
+			opacity: 0.8;
+			color: rgba($color-primary2, 0.5);
+			svg {
+				opacity: 0.6;
+				path {
+					fill: rgba($color-primary2, 0.7);
+				}
+			}
+		}
+	}
 	.btn-small-text {
 		padding: 0;
 		@include transition(0.25s);
@@ -571,8 +593,8 @@ body {
 		@include border-radius(100px);
 		min-width: 26px;
 		min-height: 20px;
-		padding: 0 0.625em;
-		margin: 0 1em 0 0;
+		padding: 0;
+		margin: 0;
 		text-align: center;
 		@include flex;
 		@include align-items(center);

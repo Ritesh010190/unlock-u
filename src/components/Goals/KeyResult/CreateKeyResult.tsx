@@ -338,6 +338,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 						setKrLoader(true);
 						setLocalStorageItem('lastSavedGoal', JSON.stringify(goalDetail.okr));
 						setApiCallComplete(true);
+						if (data.metricId === Enums.FOUR || data.metricId === Enums.FIVE) {
+							data.targetValue = 100;
+						}
 						const response = await props.updateKrAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setApiCallComplete(false);

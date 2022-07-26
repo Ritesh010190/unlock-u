@@ -27,6 +27,7 @@ import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { KrWeight } from '../../Common/KrWeight';
+import { KrConfidence } from '../../Common/KrConfidence';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -210,12 +211,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			const updatedData =
 				assignmentTypes && assignmentTypes.length
 					? assignmentTypes.map((item: any) => {
-						item.activeButton = '';
-						if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
-							item.activeButton = Enums.ACTIVE;
-						}
-						return item;
-					})
+							item.activeButton = '';
+							if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
+								item.activeButton = Enums.ACTIVE;
+							}
+							return item;
+					  })
 					: [];
 			setKRAssignmentTypes([...updatedData]);
 		}
@@ -245,8 +246,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				? date
 				: krContributorDetail[keyName]
 			: !datesDifferenceInDays
-				? date
-				: krContributorDetail[keyName];
+			? date
+			: krContributorDetail[keyName];
 	};
 	const checkNumber = (value: any) => {
 		const regexp = /^[0-9\b]+$/;
@@ -393,8 +394,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const selectedMetricId = keyAttribute?.metricId
 		? keyAttribute.metricId
 		: keyData?.metricId === 0
-			? 5
-			: keyData?.metricId;
+		? 5
+		: keyData?.metricId;
 	const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
 	let selectedCurrencyDetail: any = {};
 	const selectedMetric =
@@ -674,16 +675,22 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						/>
 						<Box className='cycle-and-remaining-days'>
 							<Typography variant='h6'>
-								{`${t('cycle')} ${props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
-									}`}
+								{`${t('cycle')} ${
+									props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
+								}`}
 							</Typography>
-							<Typography variant='body2'>{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+							<Typography variant='body2'>
+								{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 									<>{`${dueDaysDiff} days term`}</>
 								) : (
 									<>{`Due in ${dueDaysDiff} days`}</>
-								)}</Typography>
+								)}
+							</Typography>
 						</Box>
 					</Box>
+					{/* <Box className='drawer-input-field drawer-date-field helperText-bottom'>
+						<KrConfidence {...props} confidenceLabel={true}/>
+					</Box> */}
 					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>{t('manageProgress')}</FormLabel>
 						<Box display='flex'>

@@ -1,9 +1,21 @@
 /**confidence selection css start here**/
 .confidence-selection {
-	ul {
-		@include flex;
+	.confidence-row {
 		margin-top: 0.625em;
-		li {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		.btn-link {
+			font-size: $font-size-h6;
+			line-height: $line-height5;
+			font-weight: $font-weight-bold;
+			margin: 0;
+		}
+	}
+	.MuiList-root {
+		@include flex;
+
+		.MuiListItem-root {
 			width: auto;
 			padding: 0;
 			margin-right: 1.25em;
@@ -15,7 +27,9 @@
 				@include border-radius(6px);
 				color: $color-secondary1;
 				svg {
-					margin-right: 0.625em;
+					margin-right: 0.714em;
+					width: 25px;
+					height: 25px;
 				}
 				&:hover {
 					border: 1.4px solid rgba($color-input-field, 0.5);
@@ -26,6 +40,118 @@
 					border: 1.4px solid $color-primary1;
 					color: $color-primary1;
 					box-shadow: none;
+				}
+			}
+		}
+	}
+}
+
+/**okr listing css start here**/
+.confidence-btn-wrap {
+	min-width: 80px;
+	h6 {
+		@include flex;
+		align-items: center;
+		cursor: pointer;
+		.confi-text {
+			opacity: 0;
+			@include transition-default;
+			color: $color-primary1;
+		}
+		svg {
+			margin-right: 5px;
+			width: 30px;
+			height: 30px;
+		}
+		&.not-set {
+			.confi-text {
+				color: rgba($color-primary2, 0.4);
+			}
+		}
+	}
+	.confi-action-btn {
+		padding-left: 20px;
+		position: relative;
+		.confidence-alert {
+			position: absolute;
+			left: 0;
+			top: 50%;
+			margin-top: -8px;
+			height: 17px;
+			&.alert-okr {
+				position: static;
+				margin: 0;
+				width: 30px;
+				text-align: center;
+			}
+		}
+		&.people-confi-btn {
+			h6 {
+				.confi-text {
+					color: $color-secondary1;
+				}
+			}
+		}
+	}
+}
+/**enable confidence btn on kr hover css start here**/
+.my-obj-listing {
+	.my-obj-listing-content {
+		.okr-keys-listing {
+			.MuiCollapse-wrapperInner {
+				.my-obj-listing-inner {
+					ul {
+						&:hover {
+							.confi-action-btn {
+								.confi-text {
+									opacity: 1;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+/**contributor list popover css start here**/
+.confidence-list-popper {
+	background: #ffffff;
+	@include box-shadow(2px 0px 10px rgba($color-primary1, 0.12));
+	border-radius: 0.375em;
+	z-index: 99999;
+	max-height: 58px;
+	max-width: 297px;
+	min-width: 297px;
+	padding: 10px 18px;
+	.confidence-selection {
+		.confidence-row {
+			margin: 0px;
+		}
+		.MuiList-root {
+			.MuiListItem-root {
+				margin: 0px 5px 0 0px;
+				button {
+					//border: 0px;
+					border-color: $color-white;
+					min-width: auto;
+					min-height: auto;
+					//background: none;
+					padding: 10px;
+					@include border-radius(100%);
+					svg {
+						margin: 0px;
+					}
+					&.active {
+						border-color: $color-primary1;
+					}
+					&:hover {
+						box-shadow: none;
+					}
+				}
+				&:last-child {
+					margin-right: 0px;
 				}
 			}
 		}

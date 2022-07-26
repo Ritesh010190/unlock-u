@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Badge, Box, ListItem, ListItemAvatar, ListItemText, Tab, Tabs, Tooltip } from '@material-ui/core';
 import { ObjectiveIcon, TeamIcon, DirectReportsIcon, CheckInsIcon, ArchiveIcon } from '../../../config/svg/MyGoalSvg';
-import { CheckinInfoIcon, InfoIcon, OrgChartIcon } from '../../../config/svg/CommonSvg';
+import { AlertInfoIcon, InfoIcon, OrgChartIcon } from '../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../config/enums';
@@ -90,7 +90,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 								<Badge
 									className='badge-icon'
 									overlap='rectangular'
-									badgeContent={props.checkInResult?.isAlert && <CheckinInfoIcon />}
+									badgeContent={props.checkInResult?.isAlert && <AlertInfoIcon />}
 								>
 									{t('checkInsLabel')}
 								</Badge>

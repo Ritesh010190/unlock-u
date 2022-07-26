@@ -340,8 +340,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const updateMetricDetails = (event: any, data: any, type: Number) => {
-		updateKeyAttrDetail('startValue', Enums.ZERO);
-		updateKeyAttrDetail('targetValue', Enums.ZERO);
+		if (goalDetail.actionType === 'editKR') {
+			updateKeyAttrDetail('startValue', Enums.ZERO);
+			updateKeyAttrDetail('targetValue', Enums.ZERO);
+		}
 		const { metricMasters } = okrMasterData;
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
@@ -979,9 +981,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									</Typography>
 								</Box>
 							</Box>
-							{/* <Box className='drawer-input-field drawer-date-field helperText-bottom'>
-								<KrConfidence {...props} />
-							</Box> */}
+							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+								<KrConfidence {...props} confidenceLabel={true} />
+							</Box>
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
 								<FormLabel className='label-des' component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}
@@ -1077,7 +1079,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														? keyAttribute.startValue
 															? keyAttribute.startValue
 															: ''
-														: keyData.startValue || ''
+														: keyAttribute.startValue || ''
 												}
 												className='current-value helperText-bottom'
 												id={'kr-start-date'}
@@ -1154,7 +1156,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														? keyAttribute.targetValue
 															? keyAttribute.targetValue
 															: ''
-														: keyData.targetValue || ''
+														: keyAttribute.targetValue || ''
 												}
 												className='target-value helperText-bottom'
 												id={'kr-target-date'}
@@ -1250,7 +1252,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													</Box>
 													<Box>
 														<OKRButton
-															className={`manage-contri-btn disabled no-pointer`}
+															className={`btn-link-type1 disabled no-pointer`}
 															disabled={true}
 															icon={<EditIcon />}
 															text={t('manageContributor')}
@@ -1342,7 +1344,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														</Box>
 														<Box>
 															<OKRButton
-																className={`manage-contri-btn disabled no-pointer`}
+																className={`btn-link-type1 disabled no-pointer`}
 																disabled={true}
 																icon={<EditIcon />}
 																text={t('manageContributor')}
