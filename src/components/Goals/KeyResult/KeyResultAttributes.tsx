@@ -57,6 +57,7 @@ import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { KrWeight } from '../../Common/KrWeight';
 import { KrConfidence } from '../../Common/KrConfidence';
+import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -821,6 +822,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
+
+	const handleOpenWeeklyTrend = (event: any) => {
+		setOpenWeeklyTrendDrawer({ open: true });
+	};
 
 	return (
 		<Fragment>
@@ -973,7 +979,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
-								<KrConfidence {...props} confidenceLabel={true} />
+								<KrConfidence {...props} confidenceLabel={true} handleOpenWeeklyTrend={handleOpenWeeklyTrend} />
 							</Box>
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
 								<FormLabel className='label-des' component='legend' ref={porgressMeasureRef}>
@@ -1255,7 +1261,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-											(objectiveDetail.owner !== loggedInUserDetail.employeeId && goalDetail?.actionType !== 'addNewKr')) &&
+											(objectiveDetail.owner !== loggedInUserDetail.employeeId &&
+												goalDetail?.actionType !== 'addNewKr')) &&
 									  goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
@@ -1387,6 +1394,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					showPrevious={callOut.prev}
 					showDone={callOut.done}
 					activeOnboardingPanel={activeOnboardingPanel}
+				/>
+			)}
+			{openWeeklyTrendDrawer.open && (
+				<WeeklyTrendDetails
+					{...props}
+					openWeeklyTrendDrawer={openWeeklyTrendDrawer}
+					setOpenWeeklyTrendDrawer={setOpenWeeklyTrendDrawer}
 				/>
 			)}
 		</Fragment>
