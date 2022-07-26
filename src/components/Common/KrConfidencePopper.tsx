@@ -1,13 +1,24 @@
-import React from 'react';
-import { Box, Tooltip, Typography } from '@material-ui/core';
+import React, { useState } from 'react';
+import { Box, ClickAwayListener, Popper, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji, AlertInfoIcon } from '../../config/svg/CommonSvg';
+import { KrConfidence } from './KrConfidence';
 
 export const KrConfidencePopper: React.FC<any> = (props) => {
 	const { kr, okr, type, currentUser } = props;
 	const { t } = useTranslation();
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
 	return (
 		<Box className={`confi-action-btn ${currentUser ? 'people-confi-btn' : ''}`}>
 			{/* alert icon */}
@@ -17,9 +28,14 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 				</Typography>
 			</Tooltip>
 			{type === 2 && (
-				<>
-					{/* Not Set not-set class */}
-					<Tooltip arrow={true} title={`${t('notSetTooltip')}`} classes={{ popper: 'tooltip-layout6' }}>
+				<Box
+					aria-owns={open ? 'mouse-over-popover' : undefined}
+					aria-haspopup='true'
+					onMouseOver={handleOpen}
+					onMouseLeave={handleClose}
+				>
+					{/* Not Set not-set class  {`${t('notSetTooltip')}`}*/}
+					<Tooltip arrow={true} title={''} classes={{ popper: 'tooltip-layout6' }}>
 						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className=''>
 							<NotSetEmoji />
 							<Typography component='span' variant='h6' className='confi-text'>
@@ -50,7 +66,13 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 						{t('lowLabel')}
 					</Typography>
 				</Typography> */}
-				</>
+
+					<Popper open={open} anchorEl={anchorEl} transition container={anchorEl} className='confidence-list-popper'>
+						<ClickAwayListener onClickAway={handleClose}>
+							<KrConfidence {...props} confidenceLabel={false} />
+						</ClickAwayListener>
+					</Popper>
+				</Box>
 			)}
 		</Box>
 	);
