@@ -452,7 +452,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							okrMasterData={props.okrMasterData}
 							tabValue={props.tabValue}
 							diagramInstance={props.diagramInstance}
-							isScoreLocked={props.listOkrResult.isScoreLocked}
+							isScoreLocked={props.alignResult.isScoreLocked}
 							userSelectedCycle={props.userSelectedCycle}
 						/>
 
