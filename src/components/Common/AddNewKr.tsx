@@ -7,7 +7,7 @@ import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { UserAvatarGroup } from './UserAvatarGroup';
 import SkeletonAvatar from './SkeletonAvatar';
-import { getDueDays, getMinDate, getMonthDate } from '../../config/utils';
+import { getDueDays, getMonthDate, getMonthDateYear } from '../../config/utils';
 import { OkrProgressBar } from '../OkrAction/OkrProgressBar';
 import ReactDateRangePicker from './ReactDateRangePicker';
 import { Enums } from '../../config/enums';
@@ -124,6 +124,29 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																		<OKRButton
 																			text={`${getMonthDate(item.dueDate)} (${props.userSelectedCycle.label})`}
 																			icon={<CalendarIcon />}
+																			handleClick={(e: any) => {
+																				props.updateCalloutPanel && props.updateCalloutPanel('');
+																				setTimeout(() => {
+																					props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
+																				}, 500);
+
+																				showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList);
+																				removeLocalStorageItem('showCallouts');
+																			}}
+																			title={
+																				<>
+																					<Typography variant='h6'>
+																						{`${getMonthDateYear(item.startDate)} - ${getMonthDateYear(item.dueDate)}`}
+																					</Typography>
+																					<Typography variant='h6'>
+																						{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
+																							<>{`Due in ${item.dueDaysDiff} days`}</>
+																						) : (
+																							<>{`${item.dueDaysDiff} days term`}</>
+																						)}
+																					</Typography>
+																				</>
+																			}
 																		/>
 																	</Box>
 																</Box>
