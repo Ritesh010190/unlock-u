@@ -884,7 +884,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)) ||
 										''
 									}
-									minRows={2}
+									rows={2}
 									placeholder={t('KeyResultPlaceholderText')}
 									InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
 									inputRef={inputRefKrTitle}
