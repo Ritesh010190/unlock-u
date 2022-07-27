@@ -85,7 +85,8 @@ export const CycleDropdown: React.FC<any> = (props) => {
 						: ''
 				}`}
 				className={`cycle-dropdown-btn ${
-					parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId)
+					parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId) &&
+					!isCycleDisable
 						? 'not-current-cycle'
 						: ''
 				} ${open ? 'open' : ''}`}
