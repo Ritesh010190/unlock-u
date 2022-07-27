@@ -27,6 +27,7 @@ import {
 	getDueDays,
 	getDateRange,
 	getSelectedCycle,
+	getMonthDateYear,
 } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
@@ -1077,19 +1078,46 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										/>
 										{okr.teamName && okr.teamName.length > 0 && !props.teamsOkr && (
 											<Box className='teams-chips'>
-												<Tooltip title={okr.teamName} arrow>
-													<Chip
-														style={{
-															backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
-															color: getRandomColor(okr?.colorCode),
-														}}
-														label={getUserName({
-															firstName: '',
-															lastName: '',
-															fullName: okr.teamName || '',
-														})}
-													/>
-												</Tooltip>
+												{checkIfOkrList() &&
+												findKrStatusPending(okr) &&
+												(checkOkrOwner(okr) ||
+													checkTeamIdAndOwner(okr) ||
+													(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
+													checkTeamIdAndCreatedBy(okr)) ? (
+													<Tooltip title={okr.teamName} arrow>
+														<Chip
+															style={{
+																backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
+																color: getRandomColor(okr?.colorCode),
+																cursor: 'pointer',
+															}}
+															onClick={(e: any) => {
+																props.updateCalloutPanel('');
+																showGoalAndKrAttribute(e, okr, null, 1);
+																removeLocalStorageItem('showCallouts');
+															}}
+															label={getUserName({
+																firstName: '',
+																lastName: '',
+																fullName: okr.teamName || '',
+															})}
+														/>
+													</Tooltip>
+												) : (
+													<Tooltip title={okr.teamName} arrow>
+														<Chip
+															style={{
+																backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
+																color: getRandomColor(okr?.colorCode),
+															}}
+															label={getUserName({
+																firstName: '',
+																lastName: '',
+																fullName: okr.teamName || '',
+															})}
+														/>
+													</Tooltip>
+												)}
 												{okr.parentTeamDetail && okr.parentTeamDetail.teamName && (
 													<Tooltip title={okr.parentTeamDetail.teamName} arrow>
 														<Chip
@@ -1124,15 +1152,24 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<Box className='calendar-btn'>
 															<OKRButton
 																text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
-																icon={<CalendarIcon />}
+																handleClick={(e: any) => {
+																	props.updateCalloutPanel('');
+																	showGoalAndKrAttribute(e, okr, null, 1);
+																	removeLocalStorageItem('showCallouts');
+																}}
 																title={
-																	<Typography variant='h6'>
-																		{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
-																			<>{`Due in ${dueDaysDiff} days`}</>
-																		) : (
-																			<>{`${dueDaysDiff} days term`}</>
-																		)}
-																	</Typography>
+																	<>
+																		<Typography variant='h6'>
+																			{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
+																		</Typography>
+																		<Typography variant='h6'>
+																			{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
+																				<>{`Due in ${dueDaysDiff} days`}</>
+																			) : (
+																				<>{`${dueDaysDiff} days term`}</>
+																			)}
+																		</Typography>
+																	</>
 																}
 															/>
 														</Box>
@@ -1232,15 +1269,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															<OKRButton
 																disabled
 																text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
-																icon={<CalendarIcon />}
+																buttonType={'disableButtonTooltip'}
 																title={
-																	<Typography variant='h6'>
-																		{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
-																			<>{`Due in ${dueDaysDiff} days`}</>
-																		) : (
-																			<>{`${dueDaysDiff} days term`}</>
-																		)}
-																	</Typography>
+																	<>
+																		<Typography variant='h6'>
+																			{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
+																		</Typography>
+																		<Typography variant='h6'>
+																			{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
+																				<>{`Due in ${dueDaysDiff} days`}</>
+																			) : (
+																				<>{`${dueDaysDiff} days term`}</>
+																			)}
+																		</Typography>
+																	</>
 																}
 															/>
 														</Box>
@@ -1524,23 +1566,40 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		<Box className='calendar-btn'>
 																			<OKRButton
 																				text={`${getMonthDate(kr.dueDate)} (${props.userSelectedCycle.label})`}
-																				icon={<CalendarIcon />}
+																				handleClick={(e: any) => {
+																					props.updateCalloutPanel('');
+																					showGoalAndKrAttribute(e, okr, kr, 2);
+																					removeLocalStorageItem('showCallouts');
+																				}}
 																				title={
-																					<Typography variant='h6'>
-																						{parseInt(selectedCycleDetails?.organisationCycleId) >
-																						parseInt(isCurrentCycle?.organisationCycleId) ? (
-																							<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} days term`}</>
-																						) : parseInt(selectedCycleDetails?.organisationCycleId) >
-																						  parseInt(currentCycleId) ? (
-																							<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} days term`}</>
-																						) : (
-																							<>{`Due in ${updateDueDaysKr(
-																								kr?.startDate,
-																								kr.dueDate,
-																								'range'
-																							)} days`}</>
-																						)}
-																					</Typography>
+																					<>
+																						<Typography variant='h6'>
+																							{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(kr.dueDate)}`}
+																						</Typography>
+																						<Typography variant='h6'>
+																							{parseInt(selectedCycleDetails?.organisationCycleId) >
+																							parseInt(isCurrentCycle?.organisationCycleId) ? (
+																								<>{`${updateDueDaysKr(
+																									kr?.startDate,
+																									kr.dueDate,
+																									'range'
+																								)} days term`}</>
+																							) : parseInt(selectedCycleDetails?.organisationCycleId) >
+																							  parseInt(currentCycleId) ? (
+																								<>{`${updateDueDaysKr(
+																									kr?.startDate,
+																									kr.dueDate,
+																									'range'
+																								)} days term`}</>
+																							) : (
+																								<>{`Due in ${updateDueDaysKr(
+																									kr?.startDate,
+																									kr.dueDate,
+																									'range'
+																								)} days`}</>
+																							)}
+																						</Typography>
+																					</>
 																				}
 																			/>
 																		</Box>
@@ -1561,7 +1620,37 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																			<OKRButton
 																				disabled
 																				text={`${getMonthDate(kr.dueDate)} (${props.userSelectedCycle.label})`}
-																				icon={<CalendarIcon />}
+																				buttonType={'disableButtonTooltip'}
+																				title={
+																					<>
+																						<Typography variant='h6'>
+																							{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(kr.dueDate)}`}
+																						</Typography>
+																						<Typography variant='h6'>
+																							{parseInt(selectedCycleDetails?.organisationCycleId) >
+																							parseInt(isCurrentCycle?.organisationCycleId) ? (
+																								<>{`${updateDueDaysKr(
+																									kr?.startDate,
+																									kr.dueDate,
+																									'range'
+																								)} days term`}</>
+																							) : parseInt(selectedCycleDetails?.organisationCycleId) >
+																							  parseInt(currentCycleId) ? (
+																								<>{`${updateDueDaysKr(
+																									kr?.startDate,
+																									kr.dueDate,
+																									'range'
+																								)} days term`}</>
+																							) : (
+																								<>{`Due in ${updateDueDaysKr(
+																									kr?.startDate,
+																									kr.dueDate,
+																									'range'
+																								)} days`}</>
+																							)}
+																						</Typography>
+																					</>
+																				}
 																			/>
 																		</Box>
 																		{/* <Typography variant='h6'>
