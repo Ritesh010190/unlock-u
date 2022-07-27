@@ -55,6 +55,7 @@ import { checkPermission } from '../../../config/rolePermission';
 import { assignOkr } from '../../Admin/AdminConstant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { KababIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -988,7 +989,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												key={index}
 												id={`measure-btn-${index}`}
 												icon={<Component />}
-												text={item.description}
+												text={
+													item.name === 'Currency' ? (
+														<>
+															{item.description}
+															<KababIcon />
+														</>
+													) : (
+														item.description
+													)
+												}
 												disabled={
 													// goalDetail?.actionType === 'editKR' &&
 													// goalDetail?.okr?.owner !== loggedInUserDetail.employeeId &&

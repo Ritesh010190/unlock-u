@@ -51,10 +51,20 @@
 			}
 		}
 		&.currency-btn {
-			background-image: url(../../../images/more-h.svg);
-			background-size: 1.25em;
-			background-repeat: no-repeat;
-			background-position: bottom;
+			// background-image: url(../../../images/more-h-sprite.svg);
+			// background-size: 73px;
+			// background-repeat: no-repeat;
+			// background-position: center 85px;
+			position: relative;
+			.MuiButton-label {
+				> svg {
+					width: 14px;
+					height: 14px;
+					@include transform(rotate(90deg));
+					position: absolute;
+					bottom: -4px;
+				}
+			}
 		}
 		&:hover {
 			background-color: $color-hover;
@@ -71,7 +81,8 @@
 					fill: $color-primary1;
 				}
 			}
-			&.currency-btn {
+			&.currency-btn,
+			&#measure-btn-Currency {
 				svg {
 					path {
 						stroke: $color-primary1;
