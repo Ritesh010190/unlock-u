@@ -51,6 +51,7 @@ export const Cfr: React.FC<any> = (props) => {
 			props.resetTasks();
 			removeLocalStorageItem('conversationHighlight');
 			removeLocalStorageItem('notesHighlight');
+			removeLocalStorageItem('isConversationRedirection');
 		};
 	}, []);
 
