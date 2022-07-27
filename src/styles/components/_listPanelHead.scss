@@ -91,4 +91,45 @@
 			@include default-shadow;
 		}
 	}
+	.expand-all {
+		@include flex;
+		@include align-items(center);
+		svg {
+			max-width: 13px;
+		}
+		.expand-txt {
+			opacity: 0;
+			font-size: 0px;
+			text-transform: capitalize;
+		}
+		.expand-all-inner {
+			@include flex;
+			@include align-items(center);
+			padding: 5px 1.0625em 5px 0.625em;
+			@include border-radius(1em);
+			cursor: pointer;
+			@include transition-default;
+			&.collapse-active {
+				svg {
+					@include transform(rotate(90deg));
+				}
+			}
+		}
+		&:hover {
+			.expand-all-inner {
+				background: $color-white;
+				.expand-txt {
+					opacity: 1;
+					font-size: 12px;
+				}
+			}
+			.sort-obj-title {
+				opacity: 0;
+			}
+			svg {
+				margin-right: 0.3em;
+				@include transition-rotate;
+			}
+		}
+	}
 }

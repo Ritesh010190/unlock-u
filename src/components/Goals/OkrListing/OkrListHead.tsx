@@ -9,6 +9,7 @@ import { OKRButton } from '../../Common/OKRButton';
 
 export const OkrListingHead: React.FC<any> = (props) => {
 	const { t } = useTranslation();
+	const { showArchiveList, isExpandAll, expandCollapseAll } = props;
 	// const {
 	// 	sortingColumn,
 	// 	sortOrder,
@@ -109,8 +110,38 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		// 	</Box>
 		// </Box>
 		<Box className='okr-listing-head pad-container'>
-			<Typography variant='h2'>{t('OkrLevel')}</Typography>
-			<OKRButton className='list-filter-btn' icon={<NewFilterIcon />} text={t('filterLabel')} />
+			<Box className='okr-listing-head-left'>
+				<Box className='expand-all'>
+					<Box
+						className={isExpandAll ? 'expand-all-inner collapse-active' : 'expand-all-inner'}
+						onClick={() => {
+							showArchiveList ? expandCollapseAll(2) : expandCollapseAll(1);
+						}}
+					>
+						{!isExpandAll ? (
+							<Fragment>
+								<RightArrowIcon />
+								<Typography variant='body2' className='expand-txt'>
+									{t('expendAllLabel')}
+								</Typography>
+							</Fragment>
+						) : (
+							<Fragment>
+								<RightArrowIcon />
+								<Typography variant='body2' className='expand-txt'>
+									{t('collapseAllLabel')}
+								</Typography>
+							</Fragment>
+						)}
+					</Box>
+					<Typography className='sort-obj-title' variant='h2'>
+						{t('OkrLevel')}
+					</Typography>
+				</Box>
+			</Box>
+			<Box className='okr-listing-head-right'>
+				<OKRButton className='list-filter-btn' icon={<NewFilterIcon />} text={t('filterLabel')} />
+			</Box>
 		</Box>
 	);
 };
