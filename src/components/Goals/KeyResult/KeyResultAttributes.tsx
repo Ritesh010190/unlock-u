@@ -58,6 +58,7 @@ import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { KrWeight } from '../../Common/KrWeight';
 import { KrConfidence } from '../../Common/KrConfidence';
 import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
+import { KababIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -892,7 +893,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)) ||
 										''
 									}
-									minRows={2}
+									rows={2}
 									placeholder={t('KeyResultPlaceholderText')}
 									InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
 									inputRef={inputRefKrTitle}
@@ -1002,7 +1003,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												key={index}
 												id={`measure-btn-${index}`}
 												icon={<Component />}
-												text={item.description}
+												text={
+													item.name === 'Currency' ? (
+														<>
+															{item.description}
+															<KababIcon />
+														</>
+													) : (
+														item.description
+													)
+												}
 												disabled={
 													// goalDetail?.actionType === 'editKR' &&
 													// goalDetail?.okr?.owner !== loggedInUserDetail.employeeId &&

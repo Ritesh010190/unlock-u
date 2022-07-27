@@ -37,12 +37,12 @@
 		margin-right: 1.625em;
 		width: 6.25em;
 		height: 6.25em;
-		border: 1px solid rgba($color-input-field, 0.5);
+		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
 		font-weight: $font-weight-regular;
 		background-color: $color-white;
 		@include transition-default;
-		color: $color-primary2;
+		color: $color-secondary1;
 		.MuiButton-label {
 			@include flex;
 			flex-direction: column;
@@ -51,21 +51,45 @@
 			}
 		}
 		&.currency-btn {
-			background-image: url(../../../images/more-h.svg);
-			background-size: 1.25em;
-			background-repeat: no-repeat;
-			background-position: bottom;
+			// background-image: url(../../../images/more-h-sprite.svg);
+			// background-size: 73px;
+			// background-repeat: no-repeat;
+			// background-position: center 85px;
+			position: relative;
+			.MuiButton-label {
+				> svg {
+					width: 14px;
+					height: 14px;
+					@include transform(rotate(90deg));
+					position: absolute;
+					bottom: -4px;
+				}
+			}
 		}
 		&:hover {
 			background-color: $color-hover;
-			border: 1px solid rgba($color-input-field, 0.5);
+			border: 1.4px solid rgba($color-input-field, 0.5);
 			box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
 		}
 		&.active {
 			background-color: $color-secondary2;
-			border: 1px solid $color-primary1;
-			color: $color-primary2;
+			border: 1.4px solid $color-primary1;
+			color: $color-primary1;
 			box-shadow: none;
+			svg {
+				path {
+					fill: $color-primary1;
+				}
+			}
+			&.currency-btn,
+			&#measure-btn-Currency {
+				svg {
+					path {
+						stroke: $color-primary1;
+						stroke-width: 0.4px;
+					}
+				}
+			}
 		}
 	}
 	&.choose-metric-field {
