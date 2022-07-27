@@ -24,7 +24,8 @@ export const QuesAns: React.FC<any> = (props) => {
 		selectedUser,
 	} = props;
 	const { t } = useTranslation();
-
+	
+	
 	return (
 		<>
 			<Box className='ques-ans-area'>
@@ -34,7 +35,7 @@ export const QuesAns: React.FC<any> = (props) => {
 					) : (
 						<Typography variant='h3'>{t('checkinsHeading2')}</Typography>
 					)} */}
-					{currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData.length > 0 && canCheckInEdit() && (
+					{checkInData.length > 0 && canCheckInEdit() && (
 						<OKRButton
 							handleClick={(e) => editCheckIn()}
 							icon={<EditIcon />}
