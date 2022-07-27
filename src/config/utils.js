@@ -9,7 +9,7 @@ import ReactGA from 'react-ga';
 import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUpdated } from '../action/signalR';
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
-
+import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
 const signalR = require('@microsoft/signalr');
 
 export const userIdentity = () => {
@@ -937,4 +937,30 @@ export const sleep = (ms) => {
 	return new Promise((resolve) => {
 		setTimeout(resolve, ms);
 	});
+};
+
+export const confidenceIcon = (value) => {
+	switch (value) {
+		case 1:
+			return <SadEmoji />;
+		case 2:
+			return <NuetralEmoji />;
+		case 3:
+			return <HappyEmoji />;
+		default:
+			return <NotSetEmoji />
+	}
+};
+
+export const confidenceIconId = (value) => {
+	switch (value) {
+		case 1:
+			return 'conf-low';
+		case 2:
+			return 'conf-medium';
+		case 3:
+			return 'conf-high';
+		default:
+			return 'conf-notset';
+	}
 };
