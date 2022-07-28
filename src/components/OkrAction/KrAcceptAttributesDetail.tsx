@@ -274,7 +274,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 						/>
 					</Box>
 					<Box className='drawer-input-field helperText-bottom'>
-						<KrWeight {...props} viewOnly={true} />
+						<KrWeight keyAttribute={kr} {...props} viewOnly={true} />
 					</Box>
 					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 						<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
