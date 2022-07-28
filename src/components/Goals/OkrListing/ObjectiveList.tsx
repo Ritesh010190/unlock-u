@@ -1515,12 +1515,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															title={t('weightHover')}
 															className='btn-oval-shape'
 															text={`${kr.weightId}x`}
-															//disabled={true}
 															buttonType={'disableButtonTooltip'}
 															wrapClassName='btn-weight'
 															handleClick={(e) => handleWeightClick(e, okr, kr, 2)}
 															disabled={
-																kr?.owner !== userDetail?.employeeId || currentUser || isLocked || props.readOnlyView
+																currentUser ||
+																isLocked ||
+																props.readOnlyView ||
+																(props.teamsOkr && kr?.owner !== userDetail?.employeeId)
 															}
 														/>
 														{/* <OKRButton
