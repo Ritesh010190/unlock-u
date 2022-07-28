@@ -13,7 +13,7 @@ import AlertDialog from '../../Common/Dialog';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { goalDetailObject, keyDetailObject } from '../../Common/OkrUtil';
 
-export interface RelaxedCardProps { }
+export interface RelaxedCardProps {}
 
 const KrResultItemCard: React.FC<any> = (props: any) => {
 	const { t, currentUser, data, handleDeleteOkr, setOpenDrawer, setModalProps, krItem, teamOkrFilterData } = props;
@@ -250,8 +250,9 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 								props.getAlignmentData();
 							} else if (props.tabValue === 1) {
 								const teamFilter = getTeamFilterQueryString(teamOkrFilterData);
-								const data = `empId=${userDetail && userDetail.employeeId
-									}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
+								const data = `empId=${
+									userDetail && userDetail.employeeId
+								}&cycle=${cycleId}&year=${selectedYear}${teamFilter}`;
 								props.fetchTeamsAlignmentMap(data);
 							}
 							/* 
@@ -321,6 +322,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 			(keyAttribute.startValue && keyAttribute.startValue !== keyData.startValue) ||
 			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
 			(keyAttribute?.keyNotes && keyAttribute?.keyNotes !== keyData.keyNotes) ||
+			(keyAttribute?.weightId && keyAttribute?.weightId !== keyData.weightId) ||
 			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription)
 			? false
 			: true;

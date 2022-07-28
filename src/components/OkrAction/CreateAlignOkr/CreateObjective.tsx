@@ -341,6 +341,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					element.keyDescription = keyAttribute.keyDescription ? keyAttribute.keyDescription : element.keyDescription;
 					element.krMsg = keyAttribute.krMsg ? keyAttribute.krMsg : element.krMsg;
 					element.isNewKey = false;
+					element.weightId = keyAttribute.weightId;
 				}
 				if (resetContribtor === true) {
 					element.contributors = [];

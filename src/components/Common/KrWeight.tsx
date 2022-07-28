@@ -3,24 +3,36 @@ import { Box, FormControlLabel, FormLabel, Radio, RadioGroup, Typography } from 
 import { useTranslation } from 'react-i18next';
 
 export const KrWeight: React.FC<any> = (props) => {
-	const { viewOnly } = props;
+	const { viewOnly, okrMasterData, handleWeightChange, keyAttribute } = props;
+	const { weights } = okrMasterData;
 	const { t } = useTranslation();
+
 	return (
 		<Box className='weight-selection'>
-			<FormLabel id='weight-label' className='label-des'>{`${viewOnly ? t('weightLabel') : t('selectWeight')}`}</FormLabel>
+			<FormLabel id='weight-label' className='label-des'>{`${
+				viewOnly ? t('weightLabel') : t('selectWeight')
+			}`}</FormLabel>
 			<Typography className='short-des-text'>{t('weightDes')}</Typography>
 			<RadioGroup
 				row
 				className='weight-group'
-				defaultValue='1x'
 				aria-labelledby='weight-selection'
 				name='weight-selection'
+				value={keyAttribute.weightId}
+				onChange={handleWeightChange}
 			>
-				<FormControlLabel id='weight-one' value='1x' control={<Radio />} label='1x' />
-				<FormControlLabel id='weight-two' value='2x' control={<Radio />} label='2x' />
-				<FormControlLabel id='weight-three' value='3x' control={<Radio />} label='3x' />
-				<FormControlLabel id='weight-four' value='4x' control={<Radio />} label='4x' />
-				<FormControlLabel disabled id='weight-five' value='5x' control={<Radio />} label='5x' />
+				{weights &&
+					weights.length > 0 &&
+					weights.map((item: any, index: number) => (
+						<FormControlLabel
+							key={item.weightId}
+							disabled={viewOnly}
+							id={item.weightId}
+							value={item.weightId}
+							control={<Radio />}
+							label={item.weightValue}
+						/>
+					))}
 			</RadioGroup>
 		</Box>
 	);

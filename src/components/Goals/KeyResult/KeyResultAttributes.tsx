@@ -829,6 +829,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setOpenWeeklyTrendDrawer({ open: true });
 	};
 
+	const handleWeightChange = (event: any) => {
+		const { value } = event.target;
+		updateKeyAttrDetail('weightId', parseInt(value));
+		// setIsUpdated(true);
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -901,9 +907,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									id='inputKrTitle'
 								/>
 							</Box>
-							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
-								<KrWeight {...props} />
-							</Box>
+							{keyAttribute.weightId && (
+								<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+									<KrWeight
+										{...props}
+										handleWeightChange={handleWeightChange}
+										viewOnly={goalDetail?.kr?.importedId > 0}
+									/>
+								</Box>
+							)}
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 								<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 								<ReactDateRangePicker

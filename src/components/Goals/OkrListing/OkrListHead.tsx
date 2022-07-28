@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect } from 'react';
 import { Box, List, ListItem, Typography } from '@material-ui/core';
-import { SortIcon } from '../../../config/svg/CommonSvg';
+import { CollapseAllIcon, ExpandAllIcon, SortIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import './style.scss';
 import { NewFilterIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
@@ -112,7 +112,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		<Box className='okr-listing-head pad-container'>
 			<Box className='okr-listing-head-left'>
 				<Box className='expand-all'>
-					<Box
+					{/* <Box
 						className={isExpandAll ? 'expand-all-inner collapse-active' : 'expand-all-inner'}
 						onClick={() => {
 							showArchiveList ? expandCollapseAll(2) : expandCollapseAll(1);
@@ -133,7 +133,14 @@ export const OkrListingHead: React.FC<any> = (props) => {
 								</Typography>
 							</Fragment>
 						)}
-					</Box>
+					</Box> */}
+					<OKRButton
+						handleClick={() => {
+							showArchiveList ? expandCollapseAll(2) : expandCollapseAll(1);
+						}}
+						icon={!isExpandAll ? <ExpandAllIcon /> : <CollapseAllIcon />}
+						title={!isExpandAll ? t('expendAllLabel') : t('collapseAllLabel')}
+					/>
 					<Typography className='sort-obj-title' variant='h2'>
 						{t('OkrLevel')}
 					</Typography>
