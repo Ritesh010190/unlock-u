@@ -94,8 +94,15 @@
 	.expand-all {
 		@include flex;
 		@include align-items(center);
+		margin-left: -2.25em;
 		svg {
-			max-width: 13px;
+			width: 14px;
+			height: 14px;
+		}
+		button{
+			margin-right: 5px;
+			padding: 8px;
+			@include border-radius(30px);
 		}
 		.expand-txt {
 			opacity: 0;
@@ -123,11 +130,7 @@
 					font-size: 12px;
 				}
 			}
-			.sort-obj-title {
-				opacity: 0;
-			}
 			svg {
-				margin-right: 0.3em;
 				@include transition-rotate;
 			}
 		}
