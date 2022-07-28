@@ -86,6 +86,7 @@ export const getKeyDetailObject = () => {
 		isNewKey: true,
 		owner: 0 || Enums.ZERO,
 		krMsg: '',
+		weightId: 1,
 	};
 };
 

@@ -15,7 +15,7 @@ import {
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
-import { CrossIcon, ReportsFilterIcon, TeamUserIcon, UserReportingToIcon } from '../../config/svg/CommonSvgIcon';
+import { CrossIcon, NewFilterIcon, TeamUserIcon, UserReportingToIcon } from '../../config/svg/CommonSvgIcon';
 import { BorderCheckboxIcon, CheckedIcon, ErrorIcon, UnCheckedIcon } from '../../config/svg/formElementIcons';
 import { OKRButton } from '../Common/OKRButton';
 import '../../styles/pages/reports/filter.scss';
@@ -42,8 +42,8 @@ const ReportFilter: React.FC<any> = (props: any) => {
 			<Box className='report-filter'>
 				<OKRButton
 					className={`report-filter-btn ${anchorEl ? 'active' : ''}`}
-					icon={<ReportsFilterIcon />}
-					text='Filters'
+					icon={<NewFilterIcon />}
+					text={t('filterLabel')}
 					handleClick={(e) => handleFilterBtnClick(e)}
 					id={`btn-${filterId}`}
 				/>

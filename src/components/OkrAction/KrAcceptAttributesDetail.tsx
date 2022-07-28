@@ -37,6 +37,7 @@ import { ErrorIcon } from '../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { KrWeight } from '../Common/KrWeight';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -272,6 +273,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
+					<Box className='drawer-input-field helperText-bottom'>
+						<KrWeight keyAttribute={kr} {...props} viewOnly={true} />
+					</Box>
 					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 						<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 						<ReactDateRangePicker
@@ -331,6 +335,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					</Box>
+					{/* <Box className='drawer-input-field drawer-date-field helperText-bottom'>
+						<KrConfidence {...props} confidenceLabel={true} />
+					</Box> */}
 					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>How will you measure progress?</FormLabel>
 						<Box display='flex'>
