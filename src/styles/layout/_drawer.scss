@@ -122,7 +122,7 @@
 						min-height: calc(100vh - 153px);
 						overflow-y: auto;
 						@include custom-scrollbar;
-						padding: 3.75em 0;
+						padding: 3.125em 0;
 						margin: 0;
 						position: relative;
 					}
@@ -192,17 +192,17 @@
 		}
 		.drawer-form-fields {
 			.drawer-input-field {
-				padding: 0 0 2.5em;
+				padding: 0 0 1.875em;
 			}
 		}
 	}
 }
 /**drawer field row**/
 .drawer-field-bottom {
-	margin-bottom: 2.5em !important;
+	margin-bottom: 1.875em !important;
 }
 .drawer-field-row {
-	padding: 0 3.75em 2.5em;
+	padding: 0 3.75em 1.875em;
 }
 .key-result-head {
 	padding-bottom: 0px !important;
@@ -220,16 +220,16 @@
 			margin-right: 30px;
 		}
 	}
-	input{
-		&.form-control{
-			width: 246px;
-			padding: 0.85em 1em;
+	input {
+		&.form-control {
+			width: 230px;
+			padding: 0.32em 1em;
 			border: 1.4px solid rgba($color-input-field, 0.5);
 			@include border-radius(6px);
 			font-family: $font-family-lato;
 		}
 	}
-	.cycle-and-remaining-days{
+	.cycle-and-remaining-days {
 		margin-top: 0.5em;
 		max-width: 246px;
 		@include flex;
