@@ -25,7 +25,7 @@ export const QuesAns: React.FC<any> = (props) => {
 		selectedDate,
 	} = props;
 	const { t } = useTranslation();
-	console.log('checkInData', checkInData)
+	
 	return (
 		<>
 			<Box className='ques-ans-area'>
