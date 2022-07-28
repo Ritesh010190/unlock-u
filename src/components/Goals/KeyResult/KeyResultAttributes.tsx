@@ -824,11 +824,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	const handleWeightChange = (event: any) => {
 		const { value } = event.target;
-		setKeyAttribute({
-			...keyAttribute,
-			weightId: parseInt(value),
-		});
-		setIsUpdated(true);
+		updateKeyAttrDetail('weightId', parseInt(value));
+		// setIsUpdated(true);
 	};
 
 	return (
@@ -903,9 +900,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									id='inputKrTitle'
 								/>
 							</Box>
-							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
-								<KrWeight {...props} handleWeightChange={handleWeightChange} />
-							</Box>
+							{keyAttribute.weightId && (
+								<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+									<KrWeight
+										{...props}
+										handleWeightChange={handleWeightChange}
+										viewOnly={goalDetail?.kr?.importedId > 0}
+									/>
+								</Box>
+							)}
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 								<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 								<ReactDateRangePicker
@@ -1264,7 +1267,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-											(objectiveDetail.owner !== loggedInUserDetail.employeeId && goalDetail?.actionType !== 'addNewKr')) &&
+											(objectiveDetail.owner !== loggedInUserDetail.employeeId &&
+												goalDetail?.actionType !== 'addNewKr')) &&
 									  goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (

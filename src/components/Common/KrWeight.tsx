@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Box, FormControlLabel, FormLabel, Radio, RadioGroup, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 
 export const KrWeight: React.FC<any> = (props) => {
-	const { viewOnly, okrMasterData, handleWeightChange, goalDetail, keyAttribute } = props;
+	const { viewOnly, okrMasterData, handleWeightChange, keyAttribute } = props;
 	const { weights } = okrMasterData;
 	const { t } = useTranslation();
 
@@ -16,7 +16,6 @@ export const KrWeight: React.FC<any> = (props) => {
 			<RadioGroup
 				row
 				className='weight-group'
-				// defaultValue={goalDetail.weightId}
 				aria-labelledby='weight-selection'
 				name='weight-selection'
 				value={keyAttribute.weightId}
@@ -25,7 +24,14 @@ export const KrWeight: React.FC<any> = (props) => {
 				{weights &&
 					weights.length > 0 &&
 					weights.map((item: any, index: number) => (
-						<FormControlLabel id={item.weightId} value={item.weightId} control={<Radio />} label={item.weightValue} />
+						<FormControlLabel
+							key={item.weightId}
+							disabled={viewOnly}
+							id={item.weightId}
+							value={item.weightId}
+							control={<Radio />}
+							label={item.weightValue}
+						/>
 					))}
 			</RadioGroup>
 		</Box>

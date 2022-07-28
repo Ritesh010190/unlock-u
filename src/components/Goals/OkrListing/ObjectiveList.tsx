@@ -982,6 +982,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleWeightClick = (e: any, okr: any, kr: any, type: number) => {
+		if (!currentUser) {
+			showGoalAndKrAttribute(e, okr, kr, type);
+		}
+	};
+
 	return (
 		<Fragment>
 			<Box
@@ -1464,6 +1470,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															//disabled={true}
 															buttonType={'disableButtonTooltip'}
 															wrapClassName='btn-weight'
+															handleClick={(e) => handleWeightClick(e, okr, kr, 2)}
+															disabled={
+																kr?.owner !== userDetail?.employeeId || currentUser || isLocked || props.readOnlyView
+															}
 														/>
 														{/* <OKRButton
 															className='btn-gray-chip'
