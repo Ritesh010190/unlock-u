@@ -318,6 +318,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					updateKeyAttrDetail('dueDate', formatDate(new Date(modalProps.data.date)));
 				}
 			}
+			if (goalDetail.actionType === 'editKR') {
+				checkNumber(0, 'startValue');
+				checkNumber(0, 'targetValue');
+			}
 		}
 		setModalProps(staticModalProps);
 	};
@@ -334,8 +338,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const updateMetricDetails = (event: any, data: any, type: Number) => {
-		updateKeyAttrDetail('startValue', Enums.ZERO);
-		updateKeyAttrDetail('targetValue', Enums.ZERO);
+		if (goalDetail.actionType === 'editKR') {
+			updateKeyAttrDetail('startValue', Enums.ZERO);
+			updateKeyAttrDetail('targetValue', Enums.ZERO);
+		}
 		const { metricMasters } = okrMasterData;
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
@@ -414,6 +420,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			} else {
 				setModalProps(staticModalProps);
 				updateMetricDetails(event, data, 1);
+				if (goalDetail.actionType === 'editKR') {
+					checkNumber(0, 'startValue');
+					checkNumber(0, 'targetValue');
+				}
 			}
 		} catch (e) {
 			console.error(e);
@@ -1052,7 +1062,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														? keyAttribute.startValue
 															? keyAttribute.startValue
 															: ''
-														: keyData.startValue || ''
+														: keyAttribute.startValue || ''
 												}
 												className='current-value helperText-bottom'
 												id={'kr-start-date'}
@@ -1129,7 +1139,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 														? keyAttribute.targetValue
 															? keyAttribute.targetValue
 															: ''
-														: keyData.targetValue || ''
+														: keyAttribute.targetValue || ''
 												}
 												className='target-value helperText-bottom'
 												id={'kr-target-date'}
@@ -1237,7 +1247,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-											objectiveDetail.owner !== loggedInUserDetail.employeeId) &&
+											(objectiveDetail.owner !== loggedInUserDetail.employeeId && goalDetail?.actionType !== 'addNewKr')) &&
 									  goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
