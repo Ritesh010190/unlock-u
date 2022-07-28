@@ -240,9 +240,9 @@ body {
 		}
 	}
 	.MuiLinearProgress-root {
-		position: absolute !important;
+		position: fixed !important;
 		top: 0 !important;
-		z-index: 9990;
+		z-index: 9999;
 		width: 100%;
 	}
 }
