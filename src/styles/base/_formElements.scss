@@ -70,6 +70,9 @@ body {
 			border: 1.4px solid $color-text-info;
 		}
 	}
+	.MuiInput-inputMultiline {
+		@include custom-scrollbar;
+	}
 	.MuiInputBase-root {
 		padding: 0.85em 1em;
 		border: 1.4px solid rgba($color-input-field, 0.5);

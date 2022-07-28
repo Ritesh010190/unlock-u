@@ -145,14 +145,17 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				item.checkInDetails?.trim() === '<p></p>' ||
 				item.checkInDetails?.trim() === '<p><br></p>'
 		).length;
+		
 		setCheckInDataCopy = setCheckInDataCopy.map(
 			(item: any) => {
 				return {
 					...item,
 					checkInDetails: item.checkInDetails === null ? '' : item.checkInDetails,
+					checkInDate: selectedDate.startDate,
 				}
 			}
 		);
+		
 		if (findBlankField === checkInData.length) {
 			showApiMsgs(t('leastFieldError'), 'error');
 			setIsDataSaving(false);
@@ -198,7 +201,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	}, [selectedUser]);
 
 	const canCheckInEdit = () => {
-		if (currentDate.startDate === selectedDate.startDate && selectedUser.employeeId === userDetail.employeeId) {
+		if (selectedUser.employeeId === userDetail.employeeId) {
 			return true;
 		}
 		return false;

@@ -444,7 +444,7 @@
 	"mySelfLabel": "Myself",
 	"porgressMeasure": "How would you like to measure the progress?",
 	"linkObjeativeTitle": "Virtually Link this Objective to other users Individual or Team Objective",
-	"linkObjeativeDescription": "You can Virtually link your OKR to another user's OKR to identify that your OKR is supporting their effort for that objective. No direct contribution will be calculated to their OKR progress",
+	"linkObjeativeDescription": "To support another user's effort, you can virtually link your OKR to theirs, but there will be no direct contribution to their OKR progress.",
 	"goalAttributeText": "Objective Attributes",
 	"giveNameGoalAttributeText": "Hey, lets give a name to your Objective",
 	"KrAttributeText": "Key Result Attributes",
