@@ -63,7 +63,7 @@ const WeeklyTrend = (props) => {
 				labels: {
 					useHTML: true,
 					formatter: (detail) => {
-						console.log(detail?.value);
+						// console.log('yAxis ==> ', detail?.value);
 						if (detail?.value === 0) {
 							return `<svg width='25' height='25' viewBox='0 0 25 25' fill='none' xmlns='http://www.w3.org/2000/svg'>
 									<g style='mix-blend-mode:luminosity'>
@@ -209,10 +209,10 @@ const WeeklyTrend = (props) => {
 				// showFirstLabel: true,
 			},
 		],
-		tooltip: {
-			headerFormat: '<b>{series.name}</b><br>',
-			pointFormat: '{point.y:.2f} %',
-		},
+		// tooltip: {
+		// 	headerFormat: '<b>{series.name}</b><br>',
+		// 	pointFormat: '{point.y:.2f} %',
+		// },
 		colors: [], //chartColors,
 		series: chartData,
 		plotOptions: {
