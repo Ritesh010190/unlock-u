@@ -1409,7 +1409,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col3'>
 								<Box className='confidence-btn-wrap'>
-									<KrConfidencePopper okr={okr} type={1} handleOpenWeeklyTrend={handleOpenWeeklyTrend} {...props} />
+									<KrConfidencePopper okr={okr} type={1} handleOpenWeeklyTrend={handleOpenWeeklyTrend} {...props}
+									confidenceValue={0} />
 								</Box>
 								{props.readOnlyView === true ? (
 									<></>
@@ -1887,6 +1888,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														type={2}
 														currentUser={currentUser}
 														handleOpenWeeklyTrend={handleOpenWeeklyTrend}
+														confidenceValue={kr.confidenceId}
 														{...props}
 													/>
 												</Box>
