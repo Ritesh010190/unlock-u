@@ -598,6 +598,10 @@ body {
 		text-align: center;
 		@include flex;
 		@include align-items(center);
+		background: none !important;
+		.MuiTouchRipple-root {
+			display: none;
+		}
 		.MuiButton-label {
 			padding: 0 0.625em;
 		}
