@@ -26,7 +26,38 @@ export const WeeklyTrendDetails: React.FC<any> = (props) => {
 				enabled: true,
 				symbol: 'circle',
 			},
-			data: [0, 40, 48, 55, 97],
+			tooltip: {
+				headerFormat: '<b>{series.name}</b><br>',
+				pointFormat: '{point.xLabel} - {point.type} - {point.y}%',
+			},
+			yAxis: 1,
+			data: [
+				{
+					y: 0,
+					xLabel: 'May 2 2022',
+					type: 'Not Set',
+				},
+				{
+					y: 20,
+					xLabel: 'May 9 2022',
+					type: 'Low',
+				},
+				{
+					y: 40,
+					xLabel: 'May 16 2022',
+					type: 'Low',
+				},
+				{
+					y: 89,
+					xLabel: 'May 22 2022',
+					type: 'High',
+				},
+				{
+					y: 90,
+					xLabel: 'May 30 2022',
+					type: 'High',
+				},
+			],
 		},
 		{
 			name: 'My Progress',
@@ -35,6 +66,10 @@ export const WeeklyTrendDetails: React.FC<any> = (props) => {
 			marker: {
 				enabled: true,
 				symbol: 'circle',
+			},
+			tooltip: {
+				headerFormat: '<b>{series.name}</b><br>',
+				pointFormat: '{point.y:.2f} %',
 			},
 			data: [0, 45, 75, 85, 88],
 		},
@@ -46,7 +81,39 @@ export const WeeklyTrendDetails: React.FC<any> = (props) => {
 				enabled: true,
 				symbol: 'circle',
 			},
-			data: [0, 35, 80, 90, 92],
+			tooltip: {
+				headerFormat: '<b>{series.name}</b><br>',
+				pointFormat: '{point.xLabel} - {point.type} - {point.y}%',
+			},
+			yAxis: 1,
+			data: [
+				{
+					y: 0,
+					xLabel: 'May 2 2022',
+					type: 'Not Set',
+				},
+				{
+					y: 35,
+					xLabel: 'May 9 2022',
+					type: 'Medium',
+				},
+				{
+					y: 80,
+					xLabel: 'May 16 2022',
+					type: 'High',
+				},
+				{
+					y: 90,
+					xLabel: 'May 22 2022',
+					type: 'High',
+				},
+				{
+					y: 92,
+					xLabel: 'May 30 2022',
+					type: 'High',
+				},
+			],
+			// data: [0, 35, 80, 90, 92],
 		},
 		{
 			name: 'Avg. Team Progress',
@@ -55,6 +122,10 @@ export const WeeklyTrendDetails: React.FC<any> = (props) => {
 			marker: {
 				enabled: true,
 				symbol: 'circle',
+			},
+			tooltip: {
+				headerFormat: '<b>{series.name}</b><br>',
+				pointFormat: '{point.y:.2f} %',
 			},
 			data: [0, 30, 90, 95, 98],
 		},
