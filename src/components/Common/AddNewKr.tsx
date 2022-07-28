@@ -2,16 +2,16 @@
 import React, { useEffect, Fragment, useState } from 'react';
 import { Box, Typography, List, ListItem, TextField } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
-import { removeLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { UserAvatarGroup } from './UserAvatarGroup';
 import SkeletonAvatar from './SkeletonAvatar';
 import { getDueDays, getMonthDate, getMonthDateYear } from '../../config/utils';
 import { OkrProgressBar } from '../OkrAction/OkrProgressBar';
-import ReactDateRangePicker from './ReactDateRangePicker';
+// import ReactDateRangePicker from './ReactDateRangePicker';
 import { Enums } from '../../config/enums';
-import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
+// import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 
 const AddNewKr: React.FC<any> = (props: any) => {
 	const {
@@ -49,10 +49,15 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		currentCycleId,
 	} = props;
 
-	const [selectedDateRangeNewKR, setSelectedDateRangeNewKR] = useState<any>();
+	// const [selectedDateRangeNewKR, setSelectedDateRangeNewKR] = useState<any>();
 	const [updatedNewKRList, setUpdatedNewKRList] = useState<any>(newKeyList);
 
 	useEffect(() => {
+		// This will use to update Add new KR Start and End date if we updated OKR date
+		const updatedGoalObjId = getLocalStorageItem('updatedGoalObjId') || null;
+		const goalObjectiveId = updatedGoalObjId ? parseInt(updatedGoalObjId) : updatedGoalObjId;
+		// console.log(goalObjectiveId, okr?.goalObjectiveId);
+
 		const updatedList =
 			newKeyList && newKeyList.length > 0
 				? newKeyList.map((item: any) => {
@@ -62,11 +67,14 @@ const AddNewKr: React.FC<any> = (props: any) => {
 						return {
 							...item,
 							dueDaysDiff: dueDaysCount,
-							dateRange: item?.dateRange || selectedDateRangeNewKR,
+							dateRange: item?.dateRange || null,
 						};
 				  })
 				: newKeyList;
 		setUpdatedNewKRList(updatedList);
+		setTimeout(() => {
+			removeLocalStorageItem('updatedGoalObjId');
+		}, 2000);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [newKeyList]);
 
@@ -209,6 +217,20 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																	<Box className='calendar-btn'>
 																		<OKRButton
 																			text={`${getMonthDate(item.dueDate)} (${props.userSelectedCycle.label})`}
+																			title={
+																				<>
+																					<Typography variant='h6'>
+																						{`${getMonthDateYear(item.startDate)} - ${getMonthDateYear(item.dueDate)}`}
+																					</Typography>
+																					<Typography variant='h6'>
+																						{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
+																							<>{`Due in ${item.dueDaysDiff} days`}</>
+																						) : (
+																							<>{`${item.dueDaysDiff} days term`}</>
+																						)}
+																					</Typography>
+																				</>
+																			}
 																		/>
 																	</Box>
 																</Box>
