@@ -1886,6 +1886,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<KrConfidencePopper
 														kr={kr}
 														type={2}
+														canUpdateConfidence={!currentUser && kr.krStatusId !== Enums.KR_STATUS_PENDING}
 														currentUser={currentUser}
 														handleOpenWeeklyTrend={handleOpenWeeklyTrend}
 														confidenceValue={kr.confidenceId}

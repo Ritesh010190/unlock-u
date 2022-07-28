@@ -987,6 +987,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										updateKeyAttrDetail('confidenceId', confidenceValue);
 									}}
 									confidenceValue={keyAttribute.confidenceId}
+									showWeekelyTrend={true}
 								/>
 							</Box>
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
