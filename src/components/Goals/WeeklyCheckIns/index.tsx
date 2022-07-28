@@ -135,6 +135,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setCheckInData(checkInDataClone);
 	};
 
+	
 	const handleCheckInUpdate = async (e: any) => {
 		setIsDataSaving(true);
 		let setCheckInDataCopy = [...checkInData];
@@ -280,6 +281,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 								isEdit={isEdit}
 								selectedUser={selectedUser}
 								isDataSaving={isDataSaving}
+								selectedDate={selectedDate}
 							/>
 						) : (
 							<Box className='loading-center'>
