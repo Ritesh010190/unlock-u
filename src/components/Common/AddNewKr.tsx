@@ -111,6 +111,14 @@ const AddNewKr: React.FC<any> = (props: any) => {
 											</Box>
 											{item.keyDescription && item.keyDescription.trim() !== '' && (
 												<Box className='listing-add-kr card-toggle'>
+													<OKRButton
+														title={t('weightHover')}
+														className='btn-oval-shape'
+														text={`${item.weightId}x`}
+														buttonType={'disableButtonTooltip'}
+														wrapClassName='btn-weight'
+														handleClick={(e) => showGoalAndKrAttribute(e, okr, item, 2, 1, setNewKeyList)}
+													/>
 													<Box className='set-timeline-area'>
 														<Box className='calender-date'>
 															{checkIfOkrList() &&
