@@ -104,6 +104,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			setCheckInData(updateResponse);
 			props.showLoader(false);
 			setIsDataLoaded(true);
+			if (selectedDate.checkInStatus !== Enums.STATUS_CHECKED_ID) {
+				setIsDataSaving(false)
+			}
 		}
 	};
 
