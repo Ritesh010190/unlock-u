@@ -1276,17 +1276,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															updateDashboardDueDate(end, okr, 1, start);
 															setIsUserChangedCycle(false);
 														} else {
-															setModalPropsOKR({
-																open: true,
-																type: 'updateDateForOKR',
-																message:
-																	okr?.contributors?.length > 1
-																		? t('updateObjectiveAttribute')
-																		: t('updateObjAttrNoContributor'),
-																module: 'user',
-																data: { date: end, okr: okr, startDate: start },
-																dateRange: range,
-															});
+															if (okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
+																setModalPropsOKR({
+																	open: true,
+																	type: 'updateDateForOKR',
+																	message:
+																		okr?.contributors?.length > 1
+																			? t('updateObjectiveAttribute')
+																			: t('updateObjAttrNoContributor'),
+																	module: 'user',
+																	data: { date: end, okr: okr, startDate: start },
+																	dateRange: range,
+																});
+															} else {
+																updateDashboardDueDate(end, okr, 1, start);
+																setSelectedDateRange(range);
+															}
 														}
 														// updateDueDays(start, end, selectionType);
 													} else {
