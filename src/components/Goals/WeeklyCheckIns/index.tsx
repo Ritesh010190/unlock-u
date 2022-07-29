@@ -280,6 +280,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 								isEdit={isEdit}
 								selectedUser={selectedUser}
 								isDataSaving={isDataSaving}
+								selectedDate={selectedDate}
 							/>
 						) : (
 							<Box className='loading-center'>

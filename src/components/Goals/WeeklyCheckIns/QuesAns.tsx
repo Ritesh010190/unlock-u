@@ -22,6 +22,7 @@ export const QuesAns: React.FC<any> = (props) => {
 		isEdit,
 		// showQuestionHeading,
 		selectedUser,
+		selectedDate,
 	} = props;
 	const { t } = useTranslation();
 	
@@ -35,7 +36,7 @@ export const QuesAns: React.FC<any> = (props) => {
 					) : (
 						<Typography variant='h3'>{t('checkinsHeading2')}</Typography>
 					)} */}
-					{checkInData.length > 0 && canCheckInEdit() && (
+					{selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData.length > 0 && canCheckInEdit() && (
 						<OKRButton
 							handleClick={(e) => editCheckIn()}
 							icon={<EditIcon />}
@@ -60,6 +61,9 @@ export const QuesAns: React.FC<any> = (props) => {
 							<Typography variant='h2'>{t('itwasMissedPrimaryText')}</Typography>
 							<Typography>
 								{t('itwasMissedSecondaryText', { userName: `${selectedUser.firstName} ${selectedUser.lastName}` })}
+							</Typography>
+							<Typography>
+								{t('itwasMissedTertiaryText')}
 							</Typography>
 						</Box>
 					</Box>
@@ -92,9 +96,9 @@ export const QuesAns: React.FC<any> = (props) => {
 									<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
 									<Typography variant='h3'>{item.checkInPoints}</Typography>
 									<Box className='ans-box editior-pane'>
-										{canCheckInEdit() && !(currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
+									{canCheckInEdit() && !(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
 											<SfEditor
-												className={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
+												className={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
 												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
 												value={item.checkInDetails}
 												skipBlankCheck={true}
@@ -127,8 +131,8 @@ export const QuesAns: React.FC<any> = (props) => {
 							<OKRButton
 								handleClick={(e) => handleCheckInUpdate(e)}
 								className='btn-primary'
-								disabled={(currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) || props.isDataSaving}
-								text={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? t('submitted') : t('submit')}
+								disabled={(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) || props.isDataSaving}
+								text={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? t('submitted') : t('submit')}
 								id={'ques-submit-btn'}
 							/>
 						</Box>
