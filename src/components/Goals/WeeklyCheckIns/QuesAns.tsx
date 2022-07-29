@@ -61,6 +61,9 @@ export const QuesAns: React.FC<any> = (props) => {
 							<Typography>
 								{t('itwasMissedSecondaryText', { userName: `${selectedUser.firstName} ${selectedUser.lastName}` })}
 							</Typography>
+							<Typography>
+								{t('itwasMissedTertiaryText')}
+							</Typography>
 						</Box>
 					</Box>
 				) : viewToShow === 'noYetChecked' ? (
