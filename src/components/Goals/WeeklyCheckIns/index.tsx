@@ -113,10 +113,15 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		let response = await props.getCheckInWeeklyDates(empId);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			if (response.data.entityList.length) {
-				let reverseDates = response.data.entityList.reverse();
-				let getLastDate = reverseDates.slice(-1)[0];
+				let reverseDates: any = response.data.entityList.reverse();
+				let getLastDate;
+				if(tabSelected !== 0){
+					getLastDate = reverseDates.slice(tabSelected)[0];
+				} else {
+					getLastDate = reverseDates.slice(-1)[0];
+				}
 				setCheckInDates(reverseDates);
-				setTabSelected(reverseDates.length - 1);
+				setTabSelected(tabSelected ? tabSelected : reverseDates.length - 1);
 				setSelectedDate(getLastDate);
 				setCurrentDate(getLastDate);
 			}
