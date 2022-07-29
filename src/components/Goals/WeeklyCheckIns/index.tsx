@@ -17,7 +17,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [checkInDates, setCheckInDates] = React.useState<any>([]);
+	const [checkInData, setCheckInData] = useState<any>([]);
 	const handleTabChange = (event: any, newValue: Number) => {
+		setCheckInData([]);
 		setTabSelected(newValue);
 		setIsEdit(false);
 	};
@@ -25,7 +27,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [currentDate, setCurrentDate] = useState<any>({});
 	const [selectedDate, setSelectedDate] = useState<any>({});
-	const [checkInData, setCheckInData] = useState<any>([]);
 	const [directReportees, setDirectReportees] = useState<any>([]);
 	const [directReporteesLoaded, setDirectReporteesLoaded] = useState<boolean>(false);
 	const [isEdit, setIsEdit] = useState<boolean>(false);
