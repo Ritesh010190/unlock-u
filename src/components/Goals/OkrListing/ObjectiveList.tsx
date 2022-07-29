@@ -1897,6 +1897,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														currentUser={currentUser}
 														handleOpenWeeklyTrend={handleOpenWeeklyTrend}
 														confidenceValue={kr.confidenceId}
+														isTeamView={props.isTeamView}
 														{...props}
 													/>
 												</Box>

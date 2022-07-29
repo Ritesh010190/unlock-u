@@ -58,17 +58,20 @@
 			opacity: 0;
 			@include transition-default;
 			color: $color-primary1;
+			&.disabled-text {
+				color: rgba($color-primary2, 0.4) !important;
+			}
 		}
 		svg {
 			margin-right: 5px;
 			width: 30px;
 			height: 30px;
 		}
-		&.not-set {
-			.confi-text {
-				color: rgba($color-primary2, 0.4);
-			}
-		}
+		// &.not-set {
+		// 	.confi-text {
+		// 		color: rgba($color-primary2, 0.4);
+		// 	}
+		// }
 	}
 	.confi-action-btn {
 		padding-left: 20px;

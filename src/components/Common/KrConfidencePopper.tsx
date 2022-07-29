@@ -62,7 +62,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 					<Tooltip arrow={true} title={''} classes={{ popper: 'tooltip-layout6' }}>
 						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className=''>
 							{confidenceIcon(confidenceValue)}
-							<Typography component='span' variant='h6' className={`confi-text ${props.currentUser ? 'disabled-text' : ''}`}>
+							<Typography component='span' variant='h6' className={`confi-text ${props.currentUser || props.isTeamView ? 'disabled-text' : ''}`}>
 								{confidenceValue === 0 && t('notSetLabel')}
 
 							</Typography>
@@ -74,7 +74,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 						anchorEl={anchorEl}
 						transition
 						container={anchorEl}
-						className={`confidence-list-popper ${confidenceIconId(confidenceValue)} ${props.currentUser ? 'confidence-people-popper' : ''}`}
+						className={`confidence-list-popper ${confidenceIconId(confidenceValue)} ${props.currentUser || props.isTeamView ? 'confidence-people-popper' : ''}`}
 						placement='top-start'
 					>
 						<ClickAwayListener onClickAway={handleClose}>
