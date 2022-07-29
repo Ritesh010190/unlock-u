@@ -58,6 +58,7 @@ import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { KrWeight } from '../../Common/KrWeight';
 import { KrConfidence } from '../../Common/KrConfidence';
 import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
+import { KababIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -828,6 +829,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setOpenWeeklyTrendDrawer({ open: true });
 	};
 
+	const handleWeightChange = (event: any) => {
+		const { value } = event.target;
+		updateKeyAttrDetail('weightId', parseInt(value));
+		// setIsUpdated(true);
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -892,7 +899,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										)) ||
 										''
 									}
-									minRows={2}
+									rows={2}
 									placeholder={t('KeyResultPlaceholderText')}
 									InputProps={{ 'aria-label': t('keyResult'), disableUnderline: true }}
 									inputRef={inputRefKrTitle}
@@ -900,9 +907,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									id='inputKrTitle'
 								/>
 							</Box>
-							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
-								<KrWeight {...props} />
-							</Box>
+							{keyAttribute.weightId && (
+								<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+									<KrWeight
+										{...props}
+										handleWeightChange={handleWeightChange}
+										viewOnly={goalDetail?.kr?.importedId > 0}
+									/>
+								</Box>
+							)}
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 								<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 								<ReactDateRangePicker
@@ -1011,7 +1024,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												key={index}
 												id={`measure-btn-${index}`}
 												icon={<Component />}
-												text={item.description}
+												text={
+													item.name === 'Currency' ? (
+														<>
+															{item.description}
+															<KababIcon />
+														</>
+													) : (
+														item.description
+													)
+												}
 												disabled={
 													// goalDetail?.actionType === 'editKR' &&
 													// goalDetail?.okr?.owner !== loggedInUserDetail.employeeId &&

@@ -985,6 +985,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleWeightClick = (e: any, okr: any, kr: any, type: number) => {
+		if (!currentUser) {
+			showGoalAndKrAttribute(e, okr, kr, type);
+		}
+	};
+
 	const handleOpenWeeklyTrend = (event: any) => {
 		setOpenWeeklyTrendDrawer({ open: true });
 	};
@@ -1152,7 +1158,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<Box className='calendar-btn'>
 															<OKRButton
 																text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
-																icon={<CalendarIcon />}
 																handleClick={(e: any) => {
 																	props.updateCalloutPanel('');
 																	showGoalAndKrAttribute(e, okr, null, 1);
@@ -1270,7 +1275,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															<OKRButton
 																disabled
 																text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
-																icon={<CalendarIcon />}
 																buttonType={'disableButtonTooltip'}
 																title={
 																	<>
@@ -1511,10 +1515,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<OKRButton
 															title={t('weightHover')}
 															className='btn-oval-shape'
-															text={'1x'}
-															//disabled={true}
+															text={`${kr.weightId}x`}
 															buttonType={'disableButtonTooltip'}
 															wrapClassName='btn-weight'
+															handleClick={(e) => handleWeightClick(e, okr, kr, 2)}
+															disabled={
+																currentUser ||
+																isLocked ||
+																props.readOnlyView ||
+																kr.krStatusId === Enums.KR_STATUS_PENDING ||
+																(props.teamsOkr && kr?.owner !== userDetail?.employeeId)
+															}
 														/>
 														{/* <OKRButton
 															className='btn-gray-chip'
@@ -1569,7 +1580,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		<Box className='calendar-btn'>
 																			<OKRButton
 																				text={`${getMonthDate(kr.dueDate)} (${props.userSelectedCycle.label})`}
-																				icon={<CalendarIcon />}
 																				handleClick={(e: any) => {
 																					props.updateCalloutPanel('');
 																					showGoalAndKrAttribute(e, okr, kr, 2);
@@ -1624,7 +1634,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																			<OKRButton
 																				disabled
 																				text={`${getMonthDate(kr.dueDate)} (${props.userSelectedCycle.label})`}
-																				icon={<CalendarIcon />}
 																				buttonType={'disableButtonTooltip'}
 																				title={
 																					<>
@@ -1751,7 +1760,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																/>
 															)
 														)}
-
 														{currentUser && (
 															<OkrFieldActions
 																peopleViewActions={true}
@@ -1772,7 +1780,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																}
 															/>
 														)}
-
 														{isPastCycle && (
 															<OkrFieldActions
 																openCFR={openCFR}

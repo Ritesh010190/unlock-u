@@ -598,10 +598,26 @@ body {
 		text-align: center;
 		@include flex;
 		@include align-items(center);
+		background: none !important;
+		.MuiTouchRipple-root {
+			display: none;
+		}
+		.MuiButton-label {
+			padding: 0 0.625em;
+		}
 		&:hover {
 			background: none;
 			border-color: $color-primary1;
 			color: $color-primary1;
+		}
+		&.Mui-disabled {
+			border-color: $color-secondary1;
+			color: $color-secondary1;
+			//cursor: text;
+			.MuiButton-label {
+				//cursor: text;
+				//pointer-events: auto;
+			}
 		}
 	}
 }
