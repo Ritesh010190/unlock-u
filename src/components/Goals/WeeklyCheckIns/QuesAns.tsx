@@ -9,6 +9,7 @@ import { EditIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
 import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
+import moment from 'moment';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -36,15 +37,26 @@ export const QuesAns: React.FC<any> = (props) => {
 					) : (
 						<Typography variant='h3'>{t('checkinsHeading2')}</Typography>
 					)} */}
-					{selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData.length > 0 && canCheckInEdit() && (
-						<OKRButton
-							handleClick={(e) => editCheckIn()}
-							icon={<EditIcon />}
-							text={t('editResponses')}
-							className={'btn-link'}
-							disabled={isEdit}
-							id={'edit-res-btn'}
-						></OKRButton>
+					{selectedDate?.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData?.length > 0 && canCheckInEdit() && (
+						<Box className='cont-style'>
+							<OKRButton
+								handleClick={(e) => editCheckIn()}
+								icon={<EditIcon />}
+								text={t('editResponses')}
+								className={'btn-link'}
+								disabled={isEdit}
+								id={'edit-res-btn'}
+							></OKRButton>
+							
+							{/* {console.log('checkInData', checkInData[0])} */}
+							{checkInData[0]?.isAfterCycleCutoff && 
+								<Typography 
+									className='text-style'
+								>
+									Last updated on {moment(checkInData[0]?.checkInSubmitDate).format('MM/DD/YYYY')}
+								</Typography>
+							}
+						</Box>
 					)}
 				</Box>
 
