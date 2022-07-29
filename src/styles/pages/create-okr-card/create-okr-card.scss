@@ -166,14 +166,14 @@
 				height: 16px;
 				margin-right: 5px;
 			}
-			&.delete-btn {
-				color: $color-primary2;
-				svg {
-					path {
-						fill: $color-primary2;
-					}
-				}
-			}
+			// &.delete-btn {
+			// 	color: $color-primary2;
+			// 	svg {
+			// 		path {
+			// 			fill: $color-primary2;
+			// 		}
+			// 	}
+			// }
 		}
 		.MuiButton-text.settings-btn-disable {
 			color: $color-input-field;

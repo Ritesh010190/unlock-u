@@ -30,6 +30,7 @@ export const keyDetailObject = {
 	isNewKey: true,
 	owner: 0 || Enums.ZERO,
 	krMsg: '',
+	weightId: 1,
 };
 
 export const goalDetailObject = {
