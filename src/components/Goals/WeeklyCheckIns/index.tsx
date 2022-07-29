@@ -171,7 +171,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				props.isCheckinSubmitted();
 				getCheckInDates();
 				setIsEdit(false);
-				setIsDataSaving(false);
+				// setIsDataSaving(false);
 			}
 		}
 	};
@@ -220,6 +220,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 
 	const editCheckIn = useCallback(() => {
+		setIsDataSaving(false);
 		setIsEdit((prev) => !prev);
 	}, [isEdit]);
 
@@ -286,6 +287,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 								selectedUser={selectedUser}
 								isDataSaving={isDataSaving}
 								selectedDate={selectedDate}
+								setIsDataSaving={setIsDataSaving}
 							/>
 						) : (
 							<Box className='loading-center'>
