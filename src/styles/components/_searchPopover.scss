@@ -192,8 +192,8 @@
 		display: none;
 	}
 	.rbt-input-main {
-		padding: 0 3em 0 3em;
-		height: 50px;
+		padding: 0.69em 3em;
+		//height: 50px;
 		font-weight: $font-weight-regular;
 		font-size: $font-size-h5;
 		line-height: $line-height4;
@@ -205,15 +205,15 @@
 		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
 		background: url(../../images/search-sprite.svg) no-repeat 0 0;
-		background-position: 15px 18px;
+		background-position: 15px 11px;
 		font-family: $font-family-lato;
 		background-color: $color-white;
 		position: relative;
 		z-index: 2;
-		min-height: 52px;
+		//min-height: 52px;
 
 		&:focus {
-			background-position: 15px -96px;
+			background-position: 15px -103px;
 			border-color: $color-primary1;
 			@include box-shadow(0px 0px 5px rgba($color-primary1, 0.5));
 		}

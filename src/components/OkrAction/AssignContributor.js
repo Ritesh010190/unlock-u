@@ -29,7 +29,7 @@ export default function AssignContributor(props) {
 				customId={'assign-contri-src'}
 			/>
 
-			<Box className='contributors-chip'>
+			<Box className='contributors-chip dfdfd'>
 				<List>
 					{goal &&
 						goal.selectedUser &&

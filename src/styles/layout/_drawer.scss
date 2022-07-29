@@ -122,7 +122,7 @@
 						min-height: calc(100vh - 153px);
 						overflow-y: auto;
 						@include custom-scrollbar;
-						padding: 3.125em 0;
+						padding: 1.875em 0;
 						margin: 0;
 						position: relative;
 					}
@@ -144,7 +144,7 @@
 						min-height: calc(100vh - 65px);
 						overflow-y: auto;
 						@include custom-scrollbar;
-						padding: 3.75em 0;
+						padding: 1.875em 0;
 						margin: 0;
 						position: relative;
 						&.okr-drawer-form-area {
@@ -182,7 +182,7 @@
 					}
 					.drawer-content-subpanel {
 						@extend .drawer-tabs-panel;
-						padding: 2.5em 3.75em;
+						padding: 1.875em 3.75em;
 					}
 				}
 			}
@@ -223,7 +223,9 @@
 	input {
 		&.form-control {
 			width: 230px;
-			padding: 0.32em 1em;
+			padding: 0.714em 1em;
+			font-size: $font-size-h5;
+			line-height: $line-height4;
 			border: 1.4px solid rgba($color-input-field, 0.5);
 			@include border-radius(6px);
 			font-family: $font-family-lato;
