@@ -1522,6 +1522,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																currentUser ||
 																isLocked ||
 																props.readOnlyView ||
+																kr.krStatusId === Enums.KR_STATUS_PENDING ||
 																(props.teamsOkr && kr?.owner !== userDetail?.employeeId)
 															}
 														/>
@@ -1758,7 +1759,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																/>
 															)
 														)}
-
 														{currentUser && (
 															<OkrFieldActions
 																peopleViewActions={true}
@@ -1779,7 +1779,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																}
 															/>
 														)}
-
 														{isPastCycle && (
 															<OkrFieldActions
 																openCFR={openCFR}
