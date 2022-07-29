@@ -140,6 +140,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setCheckInData(checkInDataClone);
 	};
 
+	
 	const handleCheckInUpdate = async (e: any) => {
 		setIsDataSaving(true);
 		let setCheckInDataCopy = [...checkInData];

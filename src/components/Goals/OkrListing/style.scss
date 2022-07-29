@@ -137,8 +137,8 @@
 				padding: 0;
 			}
 			&.okr-col1 {
-				width: 50%;
-				min-width: 50%;
+				width: 46%;
+				min-width: 46%;
 				@include flex;
 				@include justify-content(space-between);
 				.okr-col1-left {
@@ -162,11 +162,24 @@
 						}
 					}
 				}
-				.okr-col1-right {
-					width: 10%;
+			}
+			&.okr-col2 {
+				width: 17%;
+				min-width: 17%;
+			}
+			&.okr-col3 {
+				padding-right: 1.5em;
+				width: 17%;
+				min-width: 17%;
+				@include flex;
+				@include align-items(center);
+				@include justify-content(space-between);
+				.conversation-listing-action {
 					.conversation-btn {
 						padding: 0;
 						svg {
+							width: 24px;
+							height: 24px;
 							path {
 								fill: $color-primary1;
 							}
@@ -189,14 +202,6 @@
 					}
 				}
 			}
-			&.okr-col2 {
-				width: 17%;
-				min-width: 17%;
-			}
-			&.okr-col3 {
-				width: 13%;
-				min-width: 13%;
-			}
 			&.okr-col4 {
 				width: 20%;
 				min-width: 20%;
@@ -218,7 +223,7 @@
 				}
 			}
 			.okr-objective {
-				max-width: 85%;
+				max-width: 100%;
 				min-height: 2em;
 				position: relative;
 				.okr-after-edit {
@@ -341,6 +346,11 @@
 					left: 0.5em;
 					transform: translateY(-50%);
 				}
+				.card-toggle {
+					.btn-blue-chip{
+						@include border-radius(100px);
+					}
+				}
 				&:hover {
 					.card-toggle {
 						.okr-field-actions {
@@ -361,7 +371,7 @@
 			}
 			.okr-keys-listing {
 				.MuiCollapse-wrapperInner {
-					padding-left: 2.3em;
+					padding-left: 2.5625em;
 					padding-top: 4px;
 					.my-obj-listing-inner {
 						padding: 0px;
@@ -384,7 +394,7 @@
 							}
 						}
 						.okr-objective {
-							max-width: 84%;
+							max-width: 100%;
 							padding-left: 2.5625em;
 							svg {
 								left: 0.4375em;
@@ -392,6 +402,9 @@
 						}
 						.card-toggle {
 							padding-left: 2.5625em;
+							&.listing-add-kr{
+								padding: 0;
+							}
 						}
 					}
 					.orphen-kr-content {
@@ -502,7 +515,7 @@
 				@include align-items(center);
 				position: absolute;
 				top: -0.1875em;
-				left: 0.3125em;
+				left: 1em;
 				background: $color-bg-tag;
 				opacity: 0;
 				@include transition(all ease-in-out 0.6s);
@@ -636,7 +649,7 @@
 				.action-message {
 					@include flex;
 					@include align-items(center);
-					margin-left: 0.3125em;
+					margin-left: 1em;
 					.MuiTypography-body2 {
 						margin-left: 0.3125em;
 					}
@@ -649,13 +662,19 @@
 			.teams-chips {
 				margin: 0;
 				.MuiChip-root {
-					height: 23px;
-					margin: 0 0 0 0.5em;
+					height: 20px;
+					margin: 0 0 0 12px;
 					padding: 0;
 					background: #e5eabe;
 					color: #798902;
 					@include border-radius(12px);
 					border: 1.4px solid $color-white;
+					.MuiChip-label{
+						padding-left: 7px;
+						padding-right: 7px;
+						font-size: $font-size-subtitle2;
+						line-height: $line-height3;
+					}
 				}
 				.MuiChip-icon {
 					margin-left: 10px;

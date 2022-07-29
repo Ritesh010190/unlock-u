@@ -109,11 +109,15 @@
 .set-timeline-area {
     max-width: 120px;
     @include animation(fade-in 1.1s);
+    margin-left: 0.75em;
     .timeline-field{
         .calendar-btn{
             @include flex;
             @include align-items(center);
             @include justify-content(space-between);
+            > span{
+                @include flex;
+            }
             button {
                 padding: 0;
                 .MuiButton-label{

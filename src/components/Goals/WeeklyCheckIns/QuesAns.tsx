@@ -26,8 +26,7 @@ export const QuesAns: React.FC<any> = (props) => {
 		setIsDataSaving,
 	} = props;
 	const { t } = useTranslation();
-	
-	
+
 	return (
 		<>
 			<Box className='ques-ans-area'>
@@ -63,9 +62,7 @@ export const QuesAns: React.FC<any> = (props) => {
 							<Typography>
 								{t('itwasMissedSecondaryText', { userName: `${selectedUser.firstName} ${selectedUser.lastName}` })}
 							</Typography>
-							<Typography>
-								{t('itwasMissedTertiaryText')}
-							</Typography>
+							<Typography>{t('itwasMissedTertiaryText')}</Typography>
 						</Box>
 					</Box>
 				) : viewToShow === 'noYetChecked' ? (
@@ -97,7 +94,7 @@ export const QuesAns: React.FC<any> = (props) => {
 									<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
 									<Typography variant='h3'>{item.checkInPoints}</Typography>
 									<Box className='ans-box editior-pane'>
-									{canCheckInEdit() && !(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
+										{canCheckInEdit() && !(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
 											<SfEditor
 												className={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
 												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
@@ -132,7 +129,7 @@ export const QuesAns: React.FC<any> = (props) => {
 							<OKRButton
 								handleClick={(e) => {
 									setIsDataSaving(true);
-									handleCheckInUpdate(e)
+									handleCheckInUpdate(e);
 								}}
 								className='btn-primary'
 								disabled={(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) || props.isDataSaving}
