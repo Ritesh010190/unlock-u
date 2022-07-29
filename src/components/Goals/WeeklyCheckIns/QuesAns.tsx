@@ -23,6 +23,7 @@ export const QuesAns: React.FC<any> = (props) => {
 		// showQuestionHeading,
 		selectedUser,
 		selectedDate,
+		setIsDataSaving,
 	} = props;
 	const { t } = useTranslation();
 	
@@ -128,7 +129,10 @@ export const QuesAns: React.FC<any> = (props) => {
 						</Box>
 						<Box className='ques-and-action'>
 							<OKRButton
-								handleClick={(e) => handleCheckInUpdate(e)}
+								handleClick={(e) => {
+									setIsDataSaving(true);
+									handleCheckInUpdate(e)
+								}}
 								className='btn-primary'
 								disabled={(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) || props.isDataSaving}
 								text={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? t('submitted') : t('submit')}
