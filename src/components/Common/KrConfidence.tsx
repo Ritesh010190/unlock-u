@@ -2,10 +2,11 @@ import React from 'react';
 import { Box, FormControlLabel, FormLabel, List, ListItem, Radio, RadioGroup, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from './OKRButton';
-import { HappyEmoji, NuetralEmoji, SadEmoji, WeeklyTrendsIcon } from '../../config/svg/CommonSvg';
+import { WeeklyTrendsIcon } from '../../config/svg/CommonSvg';
+import { confidenceIcon, confidenceIconId } from '../../config/utils';
 
 export const KrConfidence: React.FC<any> = (props) => {
-	const { confidenceLabel, handleOpenWeeklyTrend } = props;
+	const { confidenceLabel, handleOpenWeeklyTrend, confidenceValue, handleConfidenceClick , showWeekelyTrend} = props;
 	const { t } = useTranslation();
 
 	return (
@@ -20,57 +21,35 @@ export const KrConfidence: React.FC<any> = (props) => {
 			)}
 			<Box className='confidence-row'>
 				<List disablePadding component={'div'}>
-					<ListItem component={'div'}>
-						<OKRButton
-							className='active'
-							id='conf-high'
-							tooltipClassName='tooltip-layout3'
-							text={confidenceLabel ? t('highLabel') : ''}
-							icon={<HappyEmoji />}
-							title={
-								<>
-									<Typography>{t('highLabel')}</Typography>
-									<em>{t('highTooltip')}</em>
-								</>
-							}
-						/>
-					</ListItem>
-					<ListItem component={'div'}>
-						<OKRButton
-							id='conf-medium'
-							tooltipClassName='tooltip-layout7'
-							text={confidenceLabel ? t('mediumLabel') : ''}
-							icon={<NuetralEmoji />}
-							title={
-								<>
-									{t('mediumLabel')}
-									<em>{t('mediumTooltip')}</em>
-								</>
-							}
-						/>
-					</ListItem>
-					<ListItem component={'div'}>
-						<OKRButton
-							id='conf-sad'
-							tooltipClassName='tooltip-layout8'
-							text={confidenceLabel ? t('lowLabel') : ''}
-							icon={<SadEmoji />}
-							title={
-								<>
-									{t('lowLabel')}
-									<em>{t('lowTooltip')}</em>
-								</>
-							}
-						/>
-					</ListItem>
+					{props.okrMasterData.confidences.map((item: any) => (
+						item.confidenceValue !== 0 ?
+							<ListItem component={'div'}>
+								<OKRButton
+									className={`${item.confidenceValue === confidenceValue ? 'active ' : ''}`}
+									id={confidenceIconId(item.confidenceValue)}
+									tooltipClassName='tooltip-layout3'
+									text={confidenceLabel ? item.confidenceName : ''}
+									icon={confidenceIcon(item.confidenceValue)}
+									title={
+										<>
+											<Typography>{item.confidenceName}</Typography>
+											<em>{item.description}</em>
+										</>
+									}
+									handleClick={() => handleConfidenceClick(item.confidenceValue)}
+								/>
+							</ListItem>
+							:
+							<></>
+					))}
 				</List>
-				<OKRButton
+				{(confidenceValue !== 0 && showWeekelyTrend) && <OKRButton
 					className='btn-link-type1'
 					id='weekly-trend'
 					text={t('weeklyTrendsLabel')}
 					icon={<WeeklyTrendsIcon />}
 					handleClick={handleOpenWeeklyTrend}
-				/>
+				/>}
 			</Box>
 		</Box>
 	);

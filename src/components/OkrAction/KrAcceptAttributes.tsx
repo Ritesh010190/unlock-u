@@ -233,6 +233,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 					: 2,
 				keyNotes: orphanKRData?.keyNotes,
 				objectiveDescription: orphanKRData?.objectiveDescription,
+				confidenceId: orphanKRData?.confidenceId,
 			};
 			if (orphanKRData?.GoalTypeId === 1) {
 				apiRequest.IsSelf = false;

@@ -129,15 +129,21 @@
 	margin-left: 2px;
 	transform: none !important;
 
-	&.middle-popper {
+	&.conf-medium,
+	&.conf-notset {
 		margin-left: -50px;
 	}
-	&.low-popper {
+	&.conf-low {
 		margin-left: -103px;
+	}
+	&.conf-notset {
+		//max-width: initial;
+		min-width: 170px;
 	}
 	&.confidence-people-popper {
 		max-width: 198px;
 		min-width: 198px;
+		margin-left: 2px !important;
 	}
 	.confidence-selection {
 		.confidence-row {
@@ -160,6 +166,7 @@
 					}
 					&:hover {
 						box-shadow: none;
+						//background: none;
 					}
 				}
 				&:last-child {

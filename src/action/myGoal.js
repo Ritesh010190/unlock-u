@@ -60,6 +60,7 @@ import {
 	checkInData,
 	postCheckInAPI,
 	getReportingEmployeeDataAPI,
+	updateConfidenceApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -906,5 +907,10 @@ export const getUserDirectEmployees = (data) => {
 export const updateCheckInData = (data, type) => {
 	return () => {
 		return postCheckInAPI(data);
+	};
+};
+export const updateConfidenceData = (data) => {
+	return () => {
+		return updateConfidenceApi(data);
 	};
 };
