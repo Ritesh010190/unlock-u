@@ -156,6 +156,7 @@ export const TeamView: React.FC<any> = (props) => {
 								showArchiveList={false}
 								readOnlyView={true}
 								isFutureCycle={false}
+								isTeamView={true}
 							/>
 						</Box>
 					}
