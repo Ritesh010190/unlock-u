@@ -339,7 +339,7 @@ export default function ReactDateRangePicker(props) {
 				>
 					<Box className='calender-control-area'>
 						<Box className='date-range-header' id='mainCylceDiv'>
-							<Typography>Set Dates</Typography>
+							<Typography>Set Start Date & Due Date</Typography>
 							{isCycleVisible && (
 								<CycleDropdown
 									allCycleDetails={allCycleDetails}
@@ -377,7 +377,17 @@ export default function ReactDateRangePicker(props) {
 						/>
 						<Box className='calender-footer-bar'>
 							<Typography>{bottomChildComponent}</Typography>
-							{selectionType === 'range' ? <Typography>{'Select start and end date'}</Typography> : <></>}
+							{selectionType === 'range' ? (
+								<Typography>{`Selected Timeline: ${
+									selectionType === 'range'
+										? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+											? getMonthDateYear(selectedDateRange.start) + '-' + getMonthDateYear(selectedDateRange.end)
+											: ''
+										: ''
+								}`}</Typography>
+							) : (
+								<></>
+							)}
 						</Box>
 					</Box>
 				</OKRPopover>
