@@ -115,6 +115,9 @@
             @include flex;
             @include align-items(center);
             @include justify-content(space-between);
+            > span{
+                @include flex;
+            }
             button {
                 padding: 0;
                 .MuiButton-label{
