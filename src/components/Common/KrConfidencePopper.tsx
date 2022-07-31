@@ -8,7 +8,7 @@ import { Enums } from '../../config/enums';
 import { useSnackbar } from 'notistack';
 
 export const KrConfidencePopper: React.FC<any> = (props) => {
-	const { kr, okr, type, currentUser, handleOpenWeeklyTrend, confidenceValue, canUpdateConfidence } = props;
+	const { kr, okr, type, currentUser, handleOpenWeeklyTrend, confidenceValue, canUpdateConfidence, showWeekelyTrend = true } = props;
 	const { t } = useTranslation();
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
@@ -74,7 +74,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 						anchorEl={anchorEl}
 						transition
 						container={anchorEl}
-						className={`confidence-list-popper ${confidenceIconId(confidenceValue)} ${props.currentUser || props.isTeamView ? 'confidence-people-popper' : ''}`}
+						className={`confidence-list-popper ${confidenceIconId(confidenceValue)} ${props.currentUser || props.isTeamView || !showWeekelyTrend ? 'confidence-people-popper' : ''}`}
 						placement='top-start'
 					>
 						<ClickAwayListener onClickAway={handleClose}>
@@ -88,10 +88,23 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 									}
 
 								}}
-								showWeekelyTrend={true}
+								showWeekelyTrend={showWeekelyTrend}
 							/>
 						</ClickAwayListener>
 					</Popper>
+				</Box>
+			)}
+
+         {type === 3 && (
+				<Box>
+					<Tooltip arrow={true} title={'' + t('notSetTooltip')} classes={{ popper: 'tooltip-layout6' }}>
+						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className=''>
+							{confidenceIcon(0)}
+							<Typography component='span' variant='h6' className={`disabled-text`}>
+								{t('notSetLabel')}
+							</Typography>
+						</Typography>
+					</Tooltip>
 				</Box>
 			)}
 		</Box>

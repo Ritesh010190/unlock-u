@@ -11,6 +11,7 @@ import { getDueDays, getMonthDate, getMonthDateYear } from '../../config/utils';
 import { OkrProgressBar } from '../OkrAction/OkrProgressBar';
 // import ReactDateRangePicker from './ReactDateRangePicker';
 import { Enums } from '../../config/enums';
+import { KrConfidencePopper } from './KrConfidencePopper';
 // import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 
 const AddNewKr: React.FC<any> = (props: any) => {
@@ -307,7 +308,22 @@ const AddNewKr: React.FC<any> = (props: any) => {
 												</Box>
 											</ListItem>
 
-											<ListItem className='okr-col3 newKrList'></ListItem>
+											<ListItem className='okr-col3 newKrList'>
+											{item.keyDescription && item.keyDescription.trim() !== '' && (<Box className='confidence-btn-wrap'>
+													
+													<KrConfidencePopper
+														kr={item}
+														type={!item.confidenceId ? 3 : 2}
+														canUpdateConfidence={false}
+														currentUser={currentUser}
+														confidenceValue={item.confidenceId}
+														showWeekelyTrend={false}
+														isTeamView={props.isTeamView}
+														{...props}
+													/>
+
+												</Box>)}
+											</ListItem>
 											<ListItem className='okr-col4 newKrList'>
 												<OkrProgressBar
 													{...props}
