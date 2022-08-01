@@ -52,6 +52,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		setAnchorElCallouts,
 		initialCallout,
 		calloutsData,
+		hideKrConfidence,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
@@ -687,7 +688,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					</Box>
-					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+					{!hideKrConfidence && <Box className='drawer-input-field drawer-date-field helperText-bottom'>
 						<KrConfidence {...props}
 							confidenceLabel={true}
 							handleConfidenceClick={(confidenceValue: number) => {
@@ -695,12 +696,16 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 									...krContributorDetail,
 									confidenceId: confidenceValue,
 								});
-
+								
+								setKRContributorDetailDashboard({
+									...krContributorDetailDashboard,
+									confidenceId: confidenceValue,
+								});
 							}}
 							confidenceValue={krContributorDetail.confidenceId}
 							showWeekelyTrend={false} />
 
-					</Box>
+					</Box>}
 					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>{t('manageProgress')}</FormLabel>
 						<Box display='flex'>

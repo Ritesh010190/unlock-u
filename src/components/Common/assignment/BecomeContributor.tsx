@@ -303,6 +303,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 							}
 							setCallOut={() => {}}
 							setAnchorElCallouts={() => {}}
+							hideKrConfidence={!becomeAContributor}
 						/>
 						{becomeAContributor && goalTypeId() === Enums.ONE && (
 							<Box className='drawer-field-row'>
