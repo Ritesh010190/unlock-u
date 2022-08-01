@@ -484,6 +484,16 @@ export const getOkrMasterData = () => {
 		return getOkrMasterDataApi()
 			.then((response) => {
 				if (response.status === 200) {
+					let confidenceMapping={}
+					response.data.entity.confidences.forEach((element) => {
+						confidenceMapping[element.confidenceValue] = {
+							name:element.confidenceName,
+							descrip:element.description
+						}
+					}
+					);
+					response.data.entity.confidenceMapping = confidenceMapping
+
 					dispatch(getOkrMasterCompleted(response.data));
 				} else {
 					dispatch(getOkrMasterFailed(response));
