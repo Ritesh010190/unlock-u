@@ -9,7 +9,15 @@ import { OKRButton } from '../../Common/OKRButton';
 
 export const OkrListingHead: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-	const { showArchiveList, isExpandAll, expandCollapseAll } = props;
+	const {
+		showArchiveList,
+		isExpandAll,
+		expandCollapseAll,
+		showAddGoal,
+		isFutureCycle,
+		myArchiveGoalList,
+		getFilter,
+	} = props;
 	// const {
 	// 	sortingColumn,
 	// 	sortOrder,
@@ -112,28 +120,6 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		<Box className='okr-listing-head pad-container'>
 			<Box className='okr-listing-head-left'>
 				<Box className='expand-all'>
-					{/* <Box
-						className={isExpandAll ? 'expand-all-inner collapse-active' : 'expand-all-inner'}
-						onClick={() => {
-							showArchiveList ? expandCollapseAll(2) : expandCollapseAll(1);
-						}}
-					>
-						{!isExpandAll ? (
-							<Fragment>
-								<RightArrowIcon />
-								<Typography variant='body2' className='expand-txt'>
-									{t('expendAllLabel')}
-								</Typography>
-							</Fragment>
-						) : (
-							<Fragment>
-								<RightArrowIcon />
-								<Typography variant='body2' className='expand-txt'>
-									{t('collapseAllLabel')}
-								</Typography>
-							</Fragment>
-						)}
-					</Box> */}
 					<OKRButton
 						handleClick={() => {
 							showArchiveList ? expandCollapseAll(2) : expandCollapseAll(1);
@@ -147,7 +133,11 @@ export const OkrListingHead: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className='okr-listing-head-right'>
-				<OKRButton className='list-filter-btn' icon={<NewFilterIcon />} text={t('filterLabel')} />
+				{!showAddGoal && isFutureCycle !== true && (
+					<Box className='goal-okr-filter alignment-map-filter'>
+						{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
+					</Box>
+				)}
 			</Box>
 		</Box>
 	);

@@ -26,6 +26,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 		fetchOkr,
 		goalDetail,
 		cardDashboard,
+		getFilter,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -106,7 +107,9 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	};
 	return (
 		<Fragment>
-			{props.teamsOkrProgressData && !props.isFutureCycle && props.teamsOkrProgressData.hasOwnProperty('teamAvgScore') ? (
+			{props.teamsOkrProgressData &&
+			!props.isFutureCycle &&
+			props.teamsOkrProgressData.hasOwnProperty('teamAvgScore') ? (
 				<TeamsDashboard
 					{...props}
 					handleMenuAction={handleMenuAction}
@@ -152,6 +155,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 						showArchiveList={false}
 						expandCollapseAll={expandCollapseAll}
 						isExpandAll={isExpandAll}
+						getFilter={getFilter}
 					/>
 
 					<Box className='pad-container'>
@@ -189,7 +193,9 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 										imagePath={WelcomeImage}
 									/>
 									<Typography variant='h2'>{t('NoRecord')}</Typography>
-									<Typography className='no-record-max'>{!props.isFutureCycle ? t('pastCycleNotFoundText') : t('futureCycleNotFoundText')}</Typography>
+									<Typography className='no-record-max'>
+										{!props.isFutureCycle ? t('pastCycleNotFoundText') : t('futureCycleNotFoundText')}
+									</Typography>
 								</>
 							) : (
 								<>
