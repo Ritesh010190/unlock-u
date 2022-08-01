@@ -100,7 +100,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 					<Tooltip arrow={true} title={'' + t('notSetTooltip')} classes={{ popper: 'tooltip-layout6' }}>
 						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className=''>
 							{confidenceIcon(0)}
-							<Typography component='span' variant='h6' className={`disabled-text`}>
+							<Typography component='span' variant='h6' className={`confi-text disabled-text`}>
 								{t('notSetLabel')}
 							</Typography>
 						</Typography>
