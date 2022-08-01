@@ -26,11 +26,11 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 	};
 	const handleConfidenceUpdate = async (value: number) => {
 
-		let responseConfidence = await props.updateConfidenceData({
+		const responseConfidence = await props.updateConfidenceData({
 			"goalKeyId": id,
 			"confidenceId": value
 		});
-		let messages = responseConfidence?.data?.messageList?.result;
+		const messages = responseConfidence?.data?.messageList?.result;
 		if (responseConfidence.data.status === Enums.STATUS_SUCCESS) {
 			enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
 			if (props.getMyTeamOKR) {
@@ -101,7 +101,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 
          {type === 3 && (
 				<Box>
-					<Tooltip arrow={true} title={'' + t('notSetTooltip')} classes={{ popper: 'tooltip-layout6' }}>
+					<Tooltip arrow={true} title={`${t('notSetTooltip')}`} classes={{ popper: 'tooltip-layout6' }}>
 						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className=''>
 							{confidenceIcon(0)}
 							<Typography component='span' variant='h6' className={`confi-text disabled-text`}>
