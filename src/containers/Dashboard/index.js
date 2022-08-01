@@ -65,6 +65,7 @@ import {
 	getCheckInData,
 	updateCheckInData,
 	getUserDirectEmployees,
+	updateConfidenceData,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -355,6 +356,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateCurrentCycleId,
 			currentCycleIdObject,
 			getCycleDetails,
+			updateConfidenceData,
 		},
 		dispatch
 	);

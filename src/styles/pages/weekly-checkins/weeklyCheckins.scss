@@ -34,7 +34,7 @@
 			padding: 0 1.875em;
 		}
 		.check-ins-content-head {
-			padding: 40px 0;
+			padding: 40px 0 20px;
 			.user-avatar {
 				width: 80px;
 				height: 80px;
@@ -195,9 +195,12 @@
 		}
 		.text-style {
 			margin-right: 15px;
+			color: $color-primary2;
+    		opacity: 0.5;
 		}
 		.btn-link {
 			height: auto;
+			line-height: $line-height2;
 			svg {
 				margin-right: 5px;
 				path {

@@ -157,6 +157,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 					initialCallout={initialCallout}
 					calloutsData={calloutsData}
 					anchorElCallouts={anchorElCallouts}
+					hideKrConfidence={true}
 				/>
 			) : (
 				<OKRDrawer

@@ -68,6 +68,14 @@
 			transform: rotate(45deg);
 		}
 	}
+	&.dashboard-filter-list{
+		.MuiPaper-elevation1 {
+			&:before {
+				left: auto;
+				right: 1em;
+			}
+		}
+	}
 	.okrDashboard,
 	.alignmentFilterWrap {
 		max-height: 300px;
