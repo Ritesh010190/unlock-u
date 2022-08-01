@@ -1436,6 +1436,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					: contributorDetail.goalTypeId
 					? contributorDetail.goalTypeId
 					: 2,
+				confidenceId:contributorDetail.confidenceId,
 			};
 			if (contributorDetail.GoalTypeId === 1) {
 				krDetails.IsSelf = false;
