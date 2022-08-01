@@ -45,7 +45,7 @@
                 @include flex;
                 @include justify-content(space-between);
                 @include flex-direction(column);
-                background: linear-gradient(180deg, rgba(167, 226, 157, 0.2) 21.18%, rgba(255, 217, 59, 0.2) 48.97%, rgba(246, 129, 129, 0.2) 77.13%, rgba(216, 209, 209, 0.2) 92.35%);;
+                background: linear-gradient(180deg, rgba(167, 226, 157, 0.2) 21.18%, rgba(255, 217, 59, 0.2) 48.97%, rgba(246, 129, 129, 0.2) 77.13%, rgba(216, 209, 209, 0.2) 92.35%);
                 @include border-radius(25px);
                 svg{
                     width: 25px;
