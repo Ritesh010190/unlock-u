@@ -1,0 +1,55 @@
+// @import '../sass-utils/variables';
+.kr-weekly-trends-area{
+    padding: 2em 3.75em 5em;
+    background: $color-bg-form;
+    .weekly-trends-chart-area{
+        padding: 1.25em;
+        background: $color-white;
+        border: 1.4px solid $color-secondary2;
+        @include border-radius(6px);
+        .weekly-trends-chart-top{
+            margin-bottom: 30px;
+            @include flex;
+            @include justify-content(space-between);
+            .weekly-trends-zoom-filter{
+                @include flex;
+                @include align-items(center);
+                button{
+                    margin: 0 5px;
+                    padding: 1px 6px;
+                    font-size: $font-size-subtitle2;
+                    font-weight: $font-weight-bold;
+                    color: $color-secondary1;
+                    line-height: 1.5;
+                    border: 1.4px solid $color-secondary1;
+                    @include border-radius(20px);
+                    &.active{
+                        color: $color-primary1;
+                        border-color: $color-primary1;
+                        background: $color-secondary2;
+                    }
+                }
+            }
+        }
+        .weekly-trends-chart-bottom{
+            position: relative;
+            width: 638px;
+            height: 400px;
+            padding-right: 40px;
+            .confidence-chart-emoticons{
+                position: absolute;
+                right:0;
+                top: 0;
+                width: 30px;
+                height: 322px;
+                @include flex;
+                @include justify-content(space-between);
+                @include flex-direction(column);
+                svg{
+                    width: 25px;
+                    height: 25px;
+                }
+            }
+        }
+    }
+}

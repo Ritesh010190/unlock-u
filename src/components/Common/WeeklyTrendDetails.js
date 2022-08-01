@@ -1,0 +1,124 @@
+import React, { Fragment, useEffect, useState } from 'react';
+// import { useTranslation } from 'react-i18next';
+import { Box, Typography } from '@material-ui/core';
+import { OKRDrawer } from './OKRDrawer';
+import WeeklyTrend from './WeeklyTrend';
+import { OKRButton } from './OKRButton';
+import chartStaticDetails from './WeeklyTrendStaticData.json';
+
+export const WeeklyTrendDetails = (props) => {
+	const { openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer } = props;
+	// const { t } = useTranslation();
+	const staticChartColors = ['#2BEDE1', '#9F9CF5', '#FF9BE9', '#EA9246'];
+	const [zoomTypeValue, setZoomTypeValue] = useState('1M');
+	const [chartData, setChartData] = useState([]);
+	const [categories, setCategories] = useState([]);
+	const [chartColors, setChartColors] = useState([]);
+
+	useEffect(() => {
+		if (zoomTypeValue === '1W') {
+			setChartData(generateSeriesData(zoomTypeValue));
+			setCategories(generateCategories(zoomTypeValue));
+			setChartColors(staticChartColors);
+		} else if (zoomTypeValue === '1M') {
+			setChartData(generateSeriesData(zoomTypeValue));
+			setCategories(generateCategories(zoomTypeValue));
+			setChartColors(staticChartColors);
+		} else if (zoomTypeValue === '3M') {
+			setChartData(generateSeriesData(zoomTypeValue));
+			setCategories(generateCategories(zoomTypeValue));
+			setChartColors(staticChartColors);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [zoomTypeValue]);
+
+	const generateCategories = (zoomValue) => {
+		if (zoomValue === '1W') {
+			return chartStaticDetails[zoomValue]?.categoriesData;
+		} else if (zoomValue === '1M') {
+			return chartStaticDetails[zoomValue]?.categoriesData;
+		} else if (zoomValue === '3M') {
+			return chartStaticDetails[zoomValue]?.categoriesData;
+		}
+	};
+	const generateSeriesData = (zoomValue) => {
+		// console.log('generateSeriesData ===>', zoomValue);
+		if (zoomValue === '1W') {
+			return chartStaticDetails[zoomValue]?.chartData;
+		} else if (zoomValue === '1M') {
+			return chartStaticDetails[zoomValue]?.chartData;
+		} else if (zoomValue === '3M') {
+			return chartStaticDetails[zoomValue]?.chartData;
+		}
+	};
+
+	const handleDrawerClose = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setOpenWeeklyTrendDrawer({ open: false, data: '' });
+	};
+
+	const handleZoomClick = (event, zoomType) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setZoomTypeValue(zoomType || '1W');
+	};
+
+	return (
+		<Fragment>
+			<OKRDrawer
+				open={openWeeklyTrendDrawer?.open || true}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				drawerClassName={'main-drawer-panel main-drawer-titlepanel drawer-no-footer'}
+				headerTitle={'Key Result Weekly Trend'}
+				children={
+					<Box className='drawer-inner-content'>
+						<Box className='kr-weekly-trends-area'>
+							<Box className='weekly-trends-chart-area'>
+								<Box className='weekly-trends-chart-top'>
+									<Box className='weekly-trends-zoom-filter'>
+										<Typography variant='subtitle2'>Zoom: </Typography>
+										<Box>
+											<OKRButton
+												className={zoomTypeValue === '1W' ? 'active' : ''}
+												text={'1W'}
+												title={'1 Week'}
+												handleClick={(event) => handleZoomClick(event, '1W')}
+											/>
+											<OKRButton
+												className={zoomTypeValue === '1M' ? 'active' : ''}
+												text={'1M'}
+												title={'1 Month'}
+												handleClick={(event) => handleZoomClick(event, '1M')}
+											/>
+											<OKRButton
+												className={zoomTypeValue === '3M' ? 'active' : ''}
+												text={'3M'}
+												title={'3 Months'}
+												handleClick={(event) => handleZoomClick(event, '3M')}
+											/>
+										</Box>
+									</Box>
+									<Box className='weekly-trends-date-filter'>
+										<Typography variant='subtitle2'>Date Filter</Typography>
+									</Box>
+								</Box>
+
+								{chartData && chartData.length && (
+									<WeeklyTrend categories={categories} chartData={chartData} chartColors={chartColors} />
+								)}
+							</Box>
+						</Box>
+					</Box>
+				}
+				moreButton={false}
+				handleDrawerClose={(event) => handleDrawerClose(event)}
+				handleSaveClick={(event) => handleDrawerClose(event)}
+				handleCancelClick={(event) => handleDrawerClose(event)}
+				hideDefaultButton={true}
+				isAnyDrawerOpened={props.isAnyDrawerOpened}
+				appDrawerInfo={props.appDrawerInfo}
+			/>
+		</Fragment>
+	);
+};
