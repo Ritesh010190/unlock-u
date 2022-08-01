@@ -147,6 +147,13 @@
 		max-width: 198px;
 		min-width: 198px;
 		margin-left: 2px !important;
+		.MuiList-root {
+			.MuiListItem-root {
+				button {
+					cursor: default;
+				}
+			}
+		}
 	}
 	.confidence-selection {
 		.confidence-row {
