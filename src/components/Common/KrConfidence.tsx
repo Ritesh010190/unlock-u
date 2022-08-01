@@ -49,6 +49,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 					text={t('weeklyTrendsLabel')}
 					icon={<WeeklyTrendsIcon />}
 					handleClick={handleOpenWeeklyTrend}
+					disabled={props.isPastCycle || props.isFutureCycle}
 				/>}
 			</Box>
 		</Box>
