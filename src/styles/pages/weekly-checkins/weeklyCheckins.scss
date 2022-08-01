@@ -187,6 +187,15 @@
 	.ques-ans-head {
 		@include flex;
 		@include justify-content(flex-end);
+		.cont-style {
+			@include flex;
+			flex-direction: column;
+			@include justify-content(flex-start);
+			@include align-items(flex-end);
+		}
+		.text-style {
+			margin-right: 15px;
+		}
 		.btn-link {
 			height: auto;
 			svg {
