@@ -10,8 +10,11 @@
 		border-radius: unset;
 		background: transparent;
 		.MuiInputBase-root {
-			padding-left: 2.6em;
+			padding-left: 3em;
 			padding-right: 1.3em;
+			input {
+				border-radius: 0px;
+			}
 		}
 		.search-icon {
 			width: 1.5em;

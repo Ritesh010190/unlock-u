@@ -205,7 +205,7 @@
 		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
 		background: url(../../images/search-sprite.svg) no-repeat 0 0;
-		background-position: 15px 11px;
+		background-position: 15px 12px;
 		font-family: $font-family-lato;
 		background-color: $color-white;
 		position: relative;
@@ -213,7 +213,7 @@
 		//min-height: 52px;
 
 		&:focus {
-			background-position: 15px -103px;
+			background-position: 15px -102px;
 			border-color: $color-primary1;
 			@include box-shadow(0px 0px 5px rgba($color-primary1, 0.5));
 		}
