@@ -139,14 +139,21 @@
 	&.conf-low {
 		margin-left: -103px;
 	}
-	&.conf-notset {
+	&.confidence-no-trend {
 		//max-width: initial;
-		//min-width: 170px;
+		min-width: 170px;
+		margin-left: -50px;
 	}
 	&.confidence-people-popper {
-		max-width: 198px;
-		min-width: 198px;
+		min-width: 198px !important;
 		margin-left: 2px !important;
+		.MuiList-root {
+			.MuiListItem-root {
+				button {
+					cursor: default;
+				}
+			}
+		}
 	}
 	.confidence-selection {
 		.confidence-row {
