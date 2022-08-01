@@ -56,7 +56,7 @@
 }
 .feedback-comments-area {
 	.feedback-message {
-		margin-top: 0.5em;
+		margin-top: 0;
 		margin-bottom: 0 !important;
 		.MuiFormControl-root {
 			margin-bottom: 0 !important;
@@ -236,7 +236,7 @@
 			padding-bottom: 0.5em;
 		}
 		.MuiFormControl-root {
-			margin-bottom: 2em;
+			//margin-bottom: 1.875em;
 		}
 	}
 }

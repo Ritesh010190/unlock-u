@@ -46,7 +46,7 @@
 	display: flex;
 	@include align-items(center);
 	@include justify-content(space-between);
-	margin-bottom: 2em;
+	//margin-bottom: 2em;
 
 	.edit-details-wrapper {
 		display: flex;
@@ -97,11 +97,11 @@
 .phone-input-field {
 	.PhoneInput {
 		.PhoneInputInput {
-			padding: 14px 0 14px 32px;
+			padding: 0.69em 0 0.69em 32px;
 			font-weight: $font-weight-regular !important;
-			font-size: $font-size-base;
+			font-size: $font-size-h5;
 			color: $color-primary2;
-			line-height: $line-height2;
+			line-height: $line-height4;
 			height: auto;
 			@include border-radius(6px);
 			@include transition(0.25s);
@@ -116,7 +116,7 @@
 		}
 		.PhoneInputCountry {
 			width: 30px;
-			height: 50px;
+			height: 38px;
 			/* padding-left: 11px; */
 			margin: 0;
 			margin-left: 4px;
@@ -139,6 +139,9 @@
 			position: absolute;
 			right: 4px;
 		}
+		MuiFormLabel-root {
+			opacity: 1;
+		}
 	}
 	&.disable {
 		opacity: 0.8;
@@ -147,6 +150,10 @@
 		}
 		.PhoneInputCountryIcon {
 			opacity: 0.6;
+		}
+		.MuiFormLabel-root {
+			opacity: 0.8;
+			color: rgba(41, 41, 41, 0.5);
 		}
 	}
 }
