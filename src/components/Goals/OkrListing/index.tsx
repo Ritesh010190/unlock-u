@@ -1130,10 +1130,10 @@ export const OkrListing: React.FC<any> = (props) => {
 					<>
 						<Box className='welcome-content dashboard' id='welcome-id'>
 							{showAddGoal ? (
-								<Fragment>
-									<OkrListingHead showAddGoal={showAddGoal} />
+								<>
+									{getListHeader()}
 									<NoListFound showSkeleton={true} />
-								</Fragment>
+								</>
 							) : currentUser ? (
 								<Box textAlign='center' className='pad-container'>
 									<AnimatedIcon
@@ -1772,6 +1772,8 @@ export const OkrListing: React.FC<any> = (props) => {
 							viewName={tabButtonFilter}
 							{...props}
 							addDirectReportSortBy={addDirectReportSortBy}
+							dashboardListing={true}
+							tabValue={tabValue}
 						/>
 					)}
 				</>
@@ -1787,6 +1789,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			showArchiveList={showArchiveList}
 			expandCollapseAll={expandCollapseAll}
 			isExpandAll={isExpandAll}
+			showAddGoal={showAddGoal}
+			isFutureCycle={isFutureCycle}
+			myArchiveGoalList={myArchiveGoalList}
+			getFilter={getFilter}
 		/>
 	);
 
@@ -2109,7 +2115,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								handleOkrTypeChange={handleOkrTypeChange}
 								{...props}
 							/>
-							{!showAddGoal && isFutureCycle !== true && (
+							{!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
 								<Box className='goal-okr-filter alignment-map-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 								</Box>
@@ -2228,6 +2234,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								addObjectiveCallback={addObjectiveCallback}
 								cardDashboard={cardDashboard}
 								showApiMsgs={showApiMsgs}
+								getFilter={getFilter}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>
