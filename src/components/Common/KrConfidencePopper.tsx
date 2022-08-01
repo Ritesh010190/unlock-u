@@ -8,7 +8,7 @@ import { Enums } from '../../config/enums';
 import { useSnackbar } from 'notistack';
 
 export const KrConfidencePopper: React.FC<any> = (props) => {
-	const { kr, okr, type, currentUser, handleOpenWeeklyTrend, confidenceValue, canUpdateConfidence, showWeekelyTrend = true } = props;
+	const { kr, okr, type, currentUser, handleOpenWeeklyTrend, confidenceValue, canUpdateConfidence, updateKrData, showWeekelyTrend = true } = props;
 	const { t } = useTranslation();
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
@@ -63,7 +63,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className=''>
 							{confidenceIcon(confidenceValue)}
 							<Typography component='span' variant='h6' className={`confi-text ${props.currentUser || props.isTeamView ? 'disabled-text' : ''}`}>
-								{confidenceValue === 0 && t('notSetLabel')}
+								{!confidenceValue && t('notSetLabel')}
 
 							</Typography>
 						</Typography>
@@ -85,10 +85,14 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 								handleConfidenceClick={(confidenceValue: number) => {
 									if (canUpdateConfidence) {
 										handleConfidenceUpdate(confidenceValue);
+									}else{
+										updateKrData && updateKrData(confidenceValue)
+										handleClose();
 									}
 
 								}}
 								showWeekelyTrend={showWeekelyTrend}
+								showOnlySelected={props.currentUser || props.isTeamView}
 							/>
 						</ClickAwayListener>
 					</Popper>

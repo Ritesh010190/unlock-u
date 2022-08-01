@@ -313,12 +313,14 @@ const AddNewKr: React.FC<any> = (props: any) => {
 													
 													<KrConfidencePopper
 														kr={item}
-														type={!item.confidenceId ? 3 : 2}
+														type={2}
 														canUpdateConfidence={false}
 														currentUser={currentUser}
 														confidenceValue={item.confidenceId}
 														showWeekelyTrend={false}
 														isTeamView={props.isTeamView}
+														updateKrData={(confidenceId:number) => handleNewKeyResultChange(confidenceId, 'confidenceId', item)}
+
 														{...props}
 													/>
 

@@ -6,7 +6,7 @@ import { WeeklyTrendsIcon } from '../../config/svg/CommonSvg';
 import { confidenceIcon, confidenceIconId } from '../../config/utils';
 
 export const KrConfidence: React.FC<any> = (props) => {
-	const { confidenceLabel, handleOpenWeeklyTrend, confidenceValue, handleConfidenceClick , showWeekelyTrend} = props;
+	const { confidenceLabel, handleOpenWeeklyTrend, confidenceValue, handleConfidenceClick , showWeekelyTrend, showOnlySelected} = props;
 	const { t } = useTranslation();
 
 	return (
@@ -22,7 +22,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 			<Box className='confidence-row'>
 				<List disablePadding component={'div'}>
 					{props.okrMasterData.confidences.map((item: any) => (
-						item.confidenceValue !== 0 ?
+						(item.confidenceValue !== 0 && !showOnlySelected) || (showOnlySelected && item.confidenceValue === confidenceValue ) ?
 							<ListItem component={'div'}>
 								<OKRButton
 									className={`${item.confidenceValue === confidenceValue ? 'active ' : ''}`}
@@ -43,7 +43,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 							<></>
 					))}
 				</List>
-				{(confidenceValue !== 0 && showWeekelyTrend) && <OKRButton
+				{(showWeekelyTrend) && <OKRButton
 					className='btn-link-type1'
 					id='weekly-trend'
 					text={t('weeklyTrendsLabel')}
