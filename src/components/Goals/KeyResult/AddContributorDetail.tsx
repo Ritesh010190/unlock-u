@@ -52,6 +52,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		setAnchorElCallouts,
 		initialCallout,
 		calloutsData,
+		hideKrConfidence,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
@@ -211,12 +212,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			const updatedData =
 				assignmentTypes && assignmentTypes.length
 					? assignmentTypes.map((item: any) => {
-							item.activeButton = '';
-							if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
-								item.activeButton = Enums.ACTIVE;
-							}
-							return item;
-					  })
+						item.activeButton = '';
+						if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
+							item.activeButton = Enums.ACTIVE;
+						}
+						return item;
+					})
 					: [];
 			setKRAssignmentTypes([...updatedData]);
 		}
@@ -246,8 +247,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				? date
 				: krContributorDetail[keyName]
 			: !datesDifferenceInDays
-			? date
-			: krContributorDetail[keyName];
+				? date
+				: krContributorDetail[keyName];
 	};
 	const checkNumber = (value: any) => {
 		const regexp = /^[0-9\b]+$/;
@@ -394,8 +395,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const selectedMetricId = keyAttribute?.metricId
 		? keyAttribute.metricId
 		: keyData?.metricId === 0
-		? 5
-		: keyData?.metricId;
+			? 5
+			: keyData?.metricId;
 	const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
 	let selectedCurrencyDetail: any = {};
 	const selectedMetric =
@@ -675,9 +676,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						/>
 						<Box className='cycle-and-remaining-days'>
 							<Typography variant='h6'>
-								{`${t('cycle')} ${
-									props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
-								}`}
+								{`${t('cycle')} ${props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
+									}`}
 							</Typography>
 							<Typography variant='body2'>
 								{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
@@ -688,9 +688,24 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					</Box>
-					{/* <Box className='drawer-input-field drawer-date-field helperText-bottom'>
-						<KrConfidence {...props} confidenceLabel={true}/>
-					</Box> */}
+					{!hideKrConfidence && <Box className='drawer-input-field drawer-date-field helperText-bottom'>
+						<KrConfidence {...props}
+							confidenceLabel={true}
+							handleConfidenceClick={(confidenceValue: number) => {
+								setKRContributorDetail({
+									...krContributorDetail,
+									confidenceId: confidenceValue,
+								});
+								
+								setKRContributorDetailDashboard({
+									...krContributorDetailDashboard,
+									confidenceId: confidenceValue,
+								});
+							}}
+							confidenceValue={krContributorDetail.confidenceId}
+							showWeekelyTrend={false} />
+
+					</Box>}
 					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>{t('manageProgress')}</FormLabel>
 						<Box display='flex'>

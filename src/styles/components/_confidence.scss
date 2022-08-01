@@ -58,17 +58,20 @@
 			opacity: 0;
 			@include transition-default;
 			color: $color-primary1;
+			&.disabled-text {
+				color: rgba($color-primary2, 0.4) !important;
+			}
 		}
 		svg {
 			margin-right: 5px;
 			width: 30px;
 			height: 30px;
 		}
-		&.not-set {
-			.confi-text {
-				color: rgba($color-primary2, 0.4);
-			}
-		}
+		// &.not-set {
+		// 	.confi-text {
+		// 		color: rgba($color-primary2, 0.4);
+		// 	}
+		// }
 	}
 	.confi-action-btn {
 		padding-left: 20px;
@@ -129,15 +132,28 @@
 	margin-left: 2px;
 	transform: none !important;
 
-	&.middle-popper {
+	&.conf-medium,
+	&.conf-notset {
 		margin-left: -50px;
 	}
-	&.low-popper {
+	&.conf-low {
 		margin-left: -103px;
 	}
+	&.confidence-no-trend {
+		//max-width: initial;
+		min-width: 170px;
+		margin-left: -50px;
+	}
 	&.confidence-people-popper {
-		max-width: 198px;
-		min-width: 198px;
+		min-width: 198px !important;
+		margin-left: 2px !important;
+		.MuiList-root {
+			.MuiListItem-root {
+				button {
+					cursor: default;
+				}
+			}
+		}
 	}
 	.confidence-selection {
 		.confidence-row {
@@ -160,6 +176,7 @@
 					}
 					&:hover {
 						box-shadow: none;
+						//background: none;
 					}
 				}
 				&:last-child {

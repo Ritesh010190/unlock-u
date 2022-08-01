@@ -58,6 +58,7 @@ import {
 	getCheckInData,
 	updateCheckInData,
 	getUserDirectEmployees,
+	updateConfidenceData,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -301,6 +302,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateDashboardProgress,
 			isAnyDrawerOpened,
 			getCycleDetails,
+			updateConfidenceData,
 		},
 		dispatch
 	);
