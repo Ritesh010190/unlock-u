@@ -251,8 +251,16 @@
 	}
 }
 .error-search {
-	max-width: 370px;
+	//max-width: 370px;
 	.rbt-input-main {
 		border-color: $color-text-info;
+	}
+	.error-field {
+		z-index: 9;
+	}
+	.search-menu-active {
+		& + .error-field {
+			z-index: initial;
+		}
 	}
 }

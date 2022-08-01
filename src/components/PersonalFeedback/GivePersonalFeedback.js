@@ -494,7 +494,7 @@ const GivePersonalFeedback = (props) => {
 				{Boolean(selectedRating) || hover !== -1 ? (
 					<Typography variant='body2'>{labels[hover !== -1 ? hover : parseInt(selectedRating)]}</Typography>
 				) : (
-					<> </>
+					<></>
 				)}
 				{Boolean(formData) && formData.submit && !selectedValue ? (
 					<Typography className='error-field' variant='caption' color='error'>
@@ -754,7 +754,7 @@ const GivePersonalFeedback = (props) => {
 						<form className='okr-form-fields personal-feedback-form' noValidate autoComplete='off'>
 							{loggedInUser && !Boolean(currentUser) && !Boolean(feedbackData) ? (
 								<Box
-									className={` drawer-field-bottom ${
+									className={` drawer-field-bottom helperText-bottom ${
 										Boolean(formData) && formData.raisedForId === 0 && formData.submit ? 'error-search' : ''
 									} `}
 								>

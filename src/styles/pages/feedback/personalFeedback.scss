@@ -57,7 +57,7 @@
 .feedback-comments-area {
 	.feedback-message {
 		margin-top: 0;
-		margin-bottom: 0 !important;
+		margin-bottom: 0.5em !important;
 		.MuiFormControl-root {
 			margin-bottom: 0 !important;
 		}
@@ -114,6 +114,9 @@
 	}
 }
 .feedback-scale {
+	.MuiFormLabel-root {
+		padding-bottom: 0px;
+	}
 	.MuiSwitch-track {
 		border: none;
 	}
@@ -154,7 +157,7 @@
 	.praise-rating {
 		position: relative;
 		flex: 0 0 50%;
-		padding-bottom: 1.96875em;
+		padding-bottom: 1.2em;
 		.Mui-disabled {
 			opacity: 1;
 		}
@@ -168,10 +171,11 @@
 			color: rgba($color-primary2, 0.5);
 			position: absolute;
 			left: 0;
-			bottom: 1.125em;
+			bottom: 0.8em;
 		}
 		.error-field {
-			bottom: 0px;
+			bottom: -5px;
+			@include flex;
 		}
 	}
 }
@@ -244,6 +248,14 @@
 	.feedback-ratings-area {
 		width: 100%;
 		padding-top: 1em;
+		.praise-area {
+			.praise-rating {
+				padding-bottom: 1.875em;
+				.MuiTypography-body2 {
+					bottom: 1em;
+				}
+			}
+		}
 	}
 	.okr-form-fields {
 		.pf-conversation {
