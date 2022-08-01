@@ -26,7 +26,9 @@ export const AlignmentMap: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		document.body.classList.add('alignment-body-class');
-		props.getOkrMasterData();
+		if (!Boolean(props?.okrMasterData)) {
+			props.getOkrMasterData();
+		}
 		getOkrStatusList(`organisationId=${userDetail && userDetail.organisationId}`);
 		if (cycleId !== 0) {
 			fetchOkr();
