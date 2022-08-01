@@ -254,3 +254,6 @@ export const CHECKINSTATUS = `${okrCheckins}/checkIn/IsCheckInSubmitted`;
 export const CHECKINDATES = `${okrCheckins}/checkIn/CheckInWeeklyDates`;
 export const CHECKINDATA = `${okrCheckins}/checkIn`;
 export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;
+
+//confidence
+export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;

@@ -28,6 +28,8 @@ import {
 	getDateRange,
 	getSelectedCycle,
 	getMonthDateYear,
+	confidenceIconId,
+	confidenceIcon,
 } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
@@ -1413,7 +1415,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</ListItem>
 							<ListItem className='okr-col3'>
 								<Box className='confidence-btn-wrap'>
-									<KrConfidencePopper okr={okr} type={1} handleOpenWeeklyTrend={handleOpenWeeklyTrend} {...props} />
+									<KrConfidencePopper okr={okr} type={1} handleOpenWeeklyTrend={handleOpenWeeklyTrend} {...props}
+									confidenceValue={0} />
 								</Box>
 								{props.readOnlyView === true ? (
 									<></>
@@ -1889,13 +1892,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='okr-col3'>
 												<Box className='confidence-btn-wrap'>
+													
 													<KrConfidencePopper
 														kr={kr}
-														type={2}
+														type={kr.krStatusId === Enums.KR_STATUS_PENDING ? 3 : 2}
+														canUpdateConfidence={!currentUser && kr.krStatusId !== Enums.KR_STATUS_PENDING}
 														currentUser={currentUser}
 														handleOpenWeeklyTrend={handleOpenWeeklyTrend}
+														confidenceValue={kr.confidenceId}
+														isTeamView={props.isTeamView}
 														{...props}
 													/>
+
 												</Box>
 												{props.readOnlyView === true ? (
 													<></>
