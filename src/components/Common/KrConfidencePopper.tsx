@@ -74,7 +74,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 						anchorEl={anchorEl}
 						transition
 						container={anchorEl}
-						className={`confidence-list-popper ${confidenceIconId(confidenceValue)} ${props.currentUser || props.isTeamView || !showWeekelyTrend ? 'confidence-people-popper' : ''}`}
+						className={`confidence-list-popper ${confidenceIconId(confidenceValue)} ${!showWeekelyTrend ? 'confidence-no-trend' : props.currentUser || props.isTeamView ? 'confidence-people-popper' : ''}`}
 						placement='top-start'
 					>
 						<ClickAwayListener onClickAway={handleClose}>
