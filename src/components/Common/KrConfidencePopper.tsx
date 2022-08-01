@@ -8,7 +8,7 @@ import { Enums } from '../../config/enums';
 import { useSnackbar } from 'notistack';
 
 export const KrConfidencePopper: React.FC<any> = (props) => {
-	const { kr, okr, type, currentUser, handleOpenWeeklyTrend, confidenceValue, canUpdateConfidence, updateKrData, showWeekelyTrend = true } = props;
+	const { kr, okr, type, currentUser, handleOpenWeeklyTrend, confidenceValue, canUpdateConfidence, updateKrData, showWeekelyTrend = true, hidePopover } = props;
 	const { t } = useTranslation();
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
@@ -72,7 +72,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 					
 					{/* need to add class in popper based on confidence label */}
 					<Popper
-						open={open}
+						open={open && !hidePopover}
 						anchorEl={anchorEl}
 						transition
 						container={anchorEl}
