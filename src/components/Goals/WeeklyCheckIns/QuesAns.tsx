@@ -52,6 +52,7 @@ export const QuesAns: React.FC<any> = (props) => {
 							{checkInData[0]?.isAfterCycleCutoff && 
 								<Typography 
 									className='text-style'
+									variant='body2'
 								>
 									Last updated on {moment(checkInData[0]?.checkInSubmitDate).format('MM/DD/YYYY')}
 								</Typography>
