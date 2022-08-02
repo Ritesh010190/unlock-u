@@ -223,6 +223,8 @@ export default function Login(props) {
 		} else {
 			if (!isAuthenticated) {
 				handleLogin('redirect');
+			} else {
+				props.history.push(HOME);
 			}
 		}
 
