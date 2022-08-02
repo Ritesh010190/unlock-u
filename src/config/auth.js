@@ -70,6 +70,8 @@ const processQueue = (error, token = null) => {
 			prom.resolve(token);
 		}
 	});
+	process.env.REACT_APP_ENV === "dev" && process.env.REACT_APP_ENV === "qa" && 
+	console.log('testing on dev and qa', 'processQueue', error, token, failedQueue);
 
 	failedQueue = [];
 };
@@ -86,10 +88,14 @@ axios.interceptors.response.use(
 			window.location = '/forbidden';
 		} else if (error.response.status === 401 && !originalRequest._retry) {
 			if (isRefreshed) {
+				process.env.REACT_APP_ENV === "dev" && process.env.REACT_APP_ENV === "qa" && 
+				console.log('testing on dev and qa', '401 isRefreshed', isRefreshed)
 				originalRequest.headers['Authorization'] = 'Bearer ' + newToken;
 				return axios(originalRequest);
 			}
 			if (isRefreshing) {
+				process.env.REACT_APP_ENV === "dev" && process.env.REACT_APP_ENV === "qa" && 
+				console.log('testing on dev and qa', '401 isRefreshing', isRefreshing)
 				return new Promise(function (resolve, reject) {
 					failedQueue.push({ resolve, reject });
 				})
@@ -163,6 +169,10 @@ axios.interceptors.response.use(
 						isRefreshing = false;
 					});
 			});
+		} 
+		else if (error.response.status === 401) {
+			process.env.REACT_APP_ENV === "dev" && process.env.REACT_APP_ENV === "qa" && 
+			console.log('for catching 401 continuous calls')
 		}
 
 		return Promise.reject(error);
