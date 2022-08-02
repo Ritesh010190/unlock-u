@@ -180,7 +180,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											)}
 										</Box>
 										<Box className='leader-detail'>
-											{organisationDetails.teamHeadName?.trim() ? (
+											{organisationDetails.teamHeadName ? (
 												<Chip
 													avatar={
 														<Avatar src={organisationDetails.teamHeadImage || ''}>
