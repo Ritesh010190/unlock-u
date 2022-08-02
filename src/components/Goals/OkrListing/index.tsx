@@ -989,6 +989,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			krStatusName: 'Pending',
 			assignmentTypeId: assignmentTypeId || Enums.TWO,
 			keyResult: keyDescription || '',
+			keyDescription: keyDescription || '',
 			score: score || Enums.ZERO,
 			startDate: startDate || '',
 			dueDate: dueDate || '',
