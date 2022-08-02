@@ -222,7 +222,7 @@ export default function Login(props) {
 			});
 		} else {
 			if (!isAuthenticated) {
-				handleLogin('popup');
+				handleLogin('redirect');
 			} else {
 				props.history.push(HOME);
 			}
