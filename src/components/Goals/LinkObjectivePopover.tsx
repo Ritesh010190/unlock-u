@@ -50,9 +50,11 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 	}, [linkObjectiveOpen]);
 
 	useEffect(() => {
-		linkSelected({ objectiveId: 0 });
-		setfilteredList([]);
-		clearSearch();
+		if (props?.selectedCycleDetails && props?.selectedCycleDetails?.organisationCycleId !== parseInt(cycleId)) {
+			linkSelected({ objectiveId: 0 });
+			setfilteredList([]);
+			clearSearch();
+		}
 	}, [props.selectedCycleDetails]);
 
 	const handleClose = (event: any) => {
