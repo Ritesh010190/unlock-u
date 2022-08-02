@@ -32,6 +32,7 @@
 @import './pages/create-okr-card/create-okr-card.scss';
 @import './components/weightSelection';
 @import './components/confidence';
+@import './components/weeklyTrends';
 
 //pages
 @import './layout/drawer';
@@ -843,8 +844,9 @@ body {
 // 	}
 // }
 .welcome-content {
-	&.dashboard {
-		margin-top: 2em;
+	&.dashboard,
+	&.teams-dashboard {
+		margin-top: 3em;
 		margin-bottom: 12em;
 	}
 	object {

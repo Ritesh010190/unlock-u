@@ -244,6 +244,7 @@
 	"orgCycleInvalid": "Organizational Cycle ID is incorrect",
 	"request4Editing": "{{emailID}} has requested for unlock to modify their OKRs.",
 	"request4AlreadyRaised": "You have already raised an unlock request sometime back. Would you still want to proceed?",
+	"expandAndCollapseLabel": "Expand/Collapse All",
 	"expendAllLabel": "Expand All",
 	"collapseAllLabel": "Collapse All",
 	"seeAlignedToYou": "See how you have aligned to your organization's Objectives",

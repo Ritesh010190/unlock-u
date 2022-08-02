@@ -1131,12 +1131,10 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Fragment>
 				) : props.listOkrSuccess === 'success' ? (
 					<>
+						{getListHeader()}
 						<Box className='welcome-content dashboard' id='welcome-id'>
 							{showAddGoal ? (
-								<>
-									{getListHeader()}
-									<NoListFound showSkeleton={true} />
-								</>
+								<NoListFound showSkeleton={true} />
 							) : currentUser ? (
 								<Box textAlign='center' className='pad-container'>
 									<AnimatedIcon
@@ -1176,13 +1174,15 @@ export const OkrListing: React.FC<any> = (props) => {
 							) : (
 								<Box
 									className={`pad-container ${
-										Object.keys(cardDashboard).length > 0 || ( props.alignmentFilterData && props.alignmentFilterData.length > 0)
+										Object.keys(cardDashboard).length > 0 ||
+										(props.alignmentFilterData && props.alignmentFilterData.length > 0)
 											? 'no-okr-area'
 											: 'no-records-area'
 									}`}
 								>
 									<Box className='no-record-message'>
-										{Object.keys(cardDashboard).length > 0 || ( props.alignmentFilterData && props.alignmentFilterData.length > 0) ? (
+										{Object.keys(cardDashboard).length > 0 ||
+										(props.alignmentFilterData && props.alignmentFilterData.length > 0) ? (
 											<>
 												<Typography variant='h2' component='h2'>
 													{t('noOkrFound')}
@@ -1438,7 +1438,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					: contributorDetail.goalTypeId
 					? contributorDetail.goalTypeId
 					: 2,
-				confidenceId:contributorDetail.confidenceId,
+				confidenceId: contributorDetail.confidenceId,
 			};
 			if (contributorDetail.GoalTypeId === 1) {
 				krDetails.IsSelf = false;
@@ -1797,6 +1797,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			isFutureCycle={isFutureCycle}
 			myArchiveGoalList={myArchiveGoalList}
 			getFilter={getFilter}
+			myGoalList={myGoalList}
 		/>
 	);
 
