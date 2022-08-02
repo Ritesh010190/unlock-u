@@ -33,7 +33,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 									title={
 										<>
 											<Typography>{item.confidenceName}</Typography>
-											<em>{item.description}</em>
+											{ item.confidenceValue !== 0 && <em>{item.description}</em>}
 										</>
 									}
 									handleClick={() => handleConfidenceClick(item.confidenceValue)}
@@ -49,7 +49,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 					text={t('weeklyTrendsLabel')}
 					icon={<WeeklyTrendsIcon />}
 					handleClick={handleOpenWeeklyTrend}
-					disabled={props.isPastCycle || props.isFutureCycle}
+					//disabled={props.isPastCycle || props.isFutureCycle}
 				/>}
 			</Box>
 		</Box>
