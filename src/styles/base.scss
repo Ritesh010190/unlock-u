@@ -844,7 +844,8 @@ body {
 // 	}
 // }
 .welcome-content {
-	&.dashboard {
+	&.dashboard,
+	&.teams-dashboard {
 		margin-top: 3em;
 		margin-bottom: 12em;
 	}

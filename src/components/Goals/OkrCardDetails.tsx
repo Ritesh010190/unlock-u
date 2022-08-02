@@ -173,7 +173,7 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 			) : (
 				<>
 					<OkrListingHead showAddGoal={showAddGoal} getFilter={getFilter} myGoalList={myGoalList} />
-					<Box className='welcome-content ' id='welcome-id'>
+					<Box className='welcome-content teams-dashboard' id='welcome-id'>
 						{showAddGoal ? (
 							<Fragment>
 								<NoListFound showSkeleton={true} />
