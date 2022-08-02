@@ -1172,9 +1172,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		</Typography>
 																		<Typography variant='h6'>
 																			{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
-																				<>{`Due in ${dueDaysDiff} days`}</>
+																				<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
 																			) : (
-																				<>{`${dueDaysDiff} days term`}</>
+																				<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 																			)}
 																		</Typography>
 																	</>
@@ -1285,9 +1285,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		</Typography>
 																		<Typography variant='h6'>
 																			{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
-																				<>{`Due in ${dueDaysDiff} days`}</>
+																				<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
 																			) : (
-																				<>{`${dueDaysDiff} days term`}</>
+																				<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 																			)}
 																		</Typography>
 																	</>
@@ -1595,24 +1595,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																						<Typography variant='h6'>
 																							{parseInt(selectedCycleDetails?.organisationCycleId) >
 																							parseInt(isCurrentCycle?.organisationCycleId) ? (
-																								<>{`${updateDueDaysKr(
-																									kr?.startDate,
-																									kr.dueDate,
-																									'range'
-																								)} days term`}</>
+																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
+																									dueDaysDiff > 1 ? 'days' : 'day'
+																								} term`}</>
 																							) : parseInt(selectedCycleDetails?.organisationCycleId) >
 																							  parseInt(currentCycleId) ? (
-																								<>{`${updateDueDaysKr(
-																									kr?.startDate,
-																									kr.dueDate,
-																									'range'
-																								)} days term`}</>
+																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
+																									dueDaysDiff > 1 ? 'days' : 'day'
+																								} term`}</>
 																							) : (
-																								<>{`Due in ${updateDueDaysKr(
-																									kr?.startDate,
-																									kr.dueDate,
-																									'range'
-																								)} days`}</>
+																								<>{`Due in ${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
+																									dueDaysDiff > 1 ? 'days' : 'day'
+																								}`}</>
 																							)}
 																						</Typography>
 																					</>
@@ -1645,24 +1639,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																						<Typography variant='h6'>
 																							{parseInt(selectedCycleDetails?.organisationCycleId) >
 																							parseInt(isCurrentCycle?.organisationCycleId) ? (
-																								<>{`${updateDueDaysKr(
-																									kr?.startDate,
-																									kr.dueDate,
-																									'range'
-																								)} days term`}</>
+																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
+																									dueDaysDiff > 1 ? 'days' : 'day'
+																								} term`}</>
 																							) : parseInt(selectedCycleDetails?.organisationCycleId) >
 																							  parseInt(currentCycleId) ? (
-																								<>{`${updateDueDaysKr(
-																									kr?.startDate,
-																									kr.dueDate,
-																									'range'
-																								)} days term`}</>
+																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
+																									dueDaysDiff > 1 ? 'days' : 'day'
+																								} term`}</>
 																							) : (
-																								<>{`Due in ${updateDueDaysKr(
-																									kr?.startDate,
-																									kr.dueDate,
-																									'range'
-																								)} days`}</>
+																								<>{`Due in ${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
+																									dueDaysDiff > 1 ? 'days' : 'day'
+																								}`}</>
 																							)}
 																						</Typography>
 																					</>
