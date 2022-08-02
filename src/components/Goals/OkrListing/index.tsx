@@ -970,6 +970,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			metricId,
 			goalKeyId,
 			source,
+			weightId,
 		} = Boolean(krDetails) ? krDetails : okrDetails;
 		const selectedUser = getUserDetails();
 		let sourceType = Enums.TWO;
@@ -1003,6 +1004,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			metricId: metricId || Enums.ZERO,
 			goalKeyId: goalKeyId || Enums.ZERO,
 			isAddedNew: true,
+			weightId: weightId ? weightId : 1,
 		});
 		setAddContributorAnchorEl(null);
 		setAddContributorAnchorEl1(null);
