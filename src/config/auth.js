@@ -171,6 +171,7 @@ axios.interceptors.response.use(
 			});
 		} 
 		else if (error.response.status === 401) {
+			process.env.REACT_APP_ENV === "dev" && process.env.REACT_APP_ENV === "qa" && 
 			console.log('for catching 401 continuous calls')
 		}
 
