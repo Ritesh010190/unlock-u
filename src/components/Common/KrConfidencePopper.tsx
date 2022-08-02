@@ -8,7 +8,7 @@ import { Enums } from '../../config/enums';
 import { useSnackbar } from 'notistack';
 
 export const KrConfidencePopper: React.FC<any> = (props) => {
-	const { kr, okr, type, currentUser, handleOpenWeeklyTrend, confidenceValue, canUpdateConfidence, updateKrData, showWeekelyTrend = true, hidePopover } = props;
+	const { kr, okr, type, currentUser, handleOpenWeeklyTrend, confidenceValue = 0, canUpdateConfidence, updateKrData, showWeekelyTrend = true, hidePopover } = props;
 	const { t } = useTranslation();
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
