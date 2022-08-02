@@ -659,9 +659,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							}}
 							bottomChildComponent={
 								props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-									<>{`${dueDaysDiff} days term`}</>
+									<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 								) : (
-									<>{`Due in ${dueDaysDiff} days`}</>
+									<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
 								)
 							}
 							allCycleDetails={[]}
