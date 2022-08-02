@@ -65,6 +65,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	const [uploadedImage, setUploadedImage] = useState('');
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 	const [isSaveInProgress, setIsSaveInProgress] = useState(false);
+	const [tlStatus, setTlStatus] = useState(false);
 
 	useEffect(() => {
 		if (isEditForm === true && teamDetails) {
@@ -82,6 +83,7 @@ export const AddTeam: React.FC<any> = (props) => {
 					imagePath: teamDetails.teamHeadImage,
 					employeeId: teamDetails.teamHeadId,
 				};
+				setTlStatus(true);
 			}
 			if (teamDetails.parent && teamDetails.parent.teamName) {
 				teamFormDetails.parentId = [
@@ -310,7 +312,8 @@ export const AddTeam: React.FC<any> = (props) => {
 				}
 			}
 		}
-		if (teamFormData?.teamLeaderId?.firstName === '' &&
+		if (((isEditForm && tlStatus) || !isEditForm) && 
+			teamFormData?.teamLeaderId?.firstName === '' &&
 			teamFormData?.teamLeaderId?.lastName === '' &&
 			(teamFormData?.teamLeaderId?.employeeId === '' || 
 			teamFormData?.teamLeaderId?.employeeId === 0) &&
@@ -320,6 +323,7 @@ export const AddTeam: React.FC<any> = (props) => {
 					showApiMsgs(t('unlockValetAddMsg'), 'success');
 				}, 1000);
 		}
+		setTlStatus(false);
 	};
 	//=================================//
 
