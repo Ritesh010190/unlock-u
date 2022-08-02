@@ -907,6 +907,7 @@
 	"checkinsHeading2": "Reasons to be proud.",
 	"itwasMissedPrimaryText": "It was Missed",
 	"itwasMissedSecondaryText": "Assist {{userName}} in keeping up with his weekly check-ins.",
+	"itwasMissedTertiaryText": "Check-ins can still be submitted for this week.",
 	"checkinNotes": "<strong>Note:</strong> You can modify your responses multiple times before due date. Everyone will be able to see your check-in responses.",
 	"submitted": "Submitted",
 	"submit": "Submit",
