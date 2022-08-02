@@ -4,8 +4,8 @@
 .user-role-dropdown {
 	.user-role__control {
 		background: $color-bg-form;
-		padding: 0.75em 3.75em 0.75em 1.3125em;
-		min-height: 80px;
+		padding: 0.69em 3.75em 0.69em 1.3125em;
+		min-height: 40px;
 		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
 		cursor: pointer;
@@ -73,7 +73,7 @@
 		overflow: hidden;
 		//z-index: 99;
 		top: 0px;
-		padding-top: 80px;
+		padding-top: 45px;
 		> div {
 			@include custom-scrollbar;
 		}
@@ -144,8 +144,8 @@
 /**search select dropdown css start here**/
 .select-search-dropdown {
 	.react-select__control {
-		min-height: 3.25em;
-		max-height: 3.25em;
+		min-height: 40px;
+		max-height: 40px;
 		overflow-y: auto;
 		@include custom-scrollbar;
 		@include border-radius(6px);
@@ -163,10 +163,12 @@
 		}
 
 		.react-select__value-container {
-			padding: 0.5em 1em;
+			padding: 0.3em 1em;
 			margin: 0px;
 			.react-select__input-container {
 				margin: 0px;
+				font-size: $font-size-h5;
+				line-height: $line-height4;
 			}
 			.react-select__multi-value {
 				background: $color-bg-info;
@@ -235,6 +237,8 @@
 			color: rgba($color-primary2, 0.5);
 			font-weight: $font-weight-regular;
 			margin: 0px;
+			font-size: $font-size-h5;
+			line-height: $line-height4;
 		}
 		.react-select__indicators {
 			.react-select__indicator-separator,
@@ -305,6 +309,7 @@
 		&#team-org-dropdown {
 			.react-select__multi-value {
 				margin-top: 0;
+				margin-bottom: 0;
 			}
 		}
 	}
@@ -318,7 +323,7 @@
 				}
 				.react-select__value-container {
 					.react-select__input-container {
-						background-position: 0px -107.5px;
+						background-position: 0px -110px;
 					}
 				}
 			}
@@ -328,8 +333,10 @@
 				}
 				.react-select__input-container {
 					background: url(../../../images/search-sprite.svg) no-repeat 0 0;
-					background-position: 0px 7px;
+					background-position: 0px 4px;
 					padding-left: 26px;
+					font-size: $font-size-h5;
+					line-height: $line-height4;
 				}
 				.react-select__multi-value + .react-select__input-container {
 					background: none;

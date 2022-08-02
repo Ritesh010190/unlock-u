@@ -49,7 +49,7 @@ body {
 		}
 	}
 	.MuiAutocomplete-inputRoot[class*='MuiInput-root'] {
-		padding: 0.85em 1em;
+		padding: 0.69em 1em;
 	}
 	.MuiInputBase-root,
 	.MuiInputBase-input,
@@ -455,6 +455,7 @@ body {
 		background: $color-bg-form;
 		padding: 0 3.75em;
 		//padding-top: 2.5em;
+		margin-bottom: 1.875em;
 		.drawer-input-field {
 			padding-left: 0;
 			padding-right: 0;
@@ -477,7 +478,7 @@ body {
 		}
 	}
 	.note-text {
-		padding: 3.75em;
+		padding: 2em 3.75em;
 		.MuiTypography-subtitle1 {
 			font-weight: $font-weight-bold;
 			font-style: italic;

@@ -185,7 +185,11 @@
 .growth-opportuniy-area {
 	padding: 0.75em 1.5em 1.75em 1.5em;
 	.growth-ratings {
-		margin-bottom: 2.25em;
+		margin-bottom: 2em;
+		@include align-items(center);
+		.error-field {
+			bottom: -19px;
+		}
 		.growth-ratings-label {
 			width: 45%;
 		}

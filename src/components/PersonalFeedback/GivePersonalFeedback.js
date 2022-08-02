@@ -521,7 +521,7 @@ const GivePersonalFeedback = (props) => {
 						{label}
 					</Typography>
 				</Box>
-				<Box className='growth-ratings-slider'>
+				<Box className='growth-ratings-slider helperText-bottom'>
 					<Slider
 						defaultValue={0}
 						name={`${name}`}
@@ -537,7 +537,7 @@ const GivePersonalFeedback = (props) => {
 						disabled={disable}
 					/>
 					{Boolean(formData) && formData.submit && !selectedValue ? (
-						<Typography variant='caption' color='error'>
+						<Typography variant='caption' color='error' className='error-field'>
 							{/* {`${t('giveForPleaseSelect')} ${label}.`} */}
 							{t('giveForPleaseSelect')}
 						</Typography>

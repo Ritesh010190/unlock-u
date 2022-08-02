@@ -93,7 +93,7 @@
 					min-height: calc(100vh - 215px);
 					overflow-y: auto;
 					@include custom-scrollbar;
-					padding: 3.75em 0;
+					padding: 1.875em 0;
 					margin: 0;
 					position: relative;
 				}
@@ -173,7 +173,7 @@
 					.drawer-tabs-panel {
 						max-height: calc(100vh - 153px);
 						min-height: calc(100vh - 153px);
-						padding: 2.5em 3em;
+						padding: 1.875em 3em;
 						&.drawer-upload-image-panel {
 							padding: 0;
 							max-height: calc(100vh - 89px);

@@ -262,5 +262,10 @@
 		& + .error-field {
 			z-index: initial;
 		}
+		& + .contributors-chip {
+			& + .error-field {
+				z-index: initial;
+			}
+		}
 	}
 }

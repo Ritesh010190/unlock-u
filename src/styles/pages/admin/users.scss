@@ -614,6 +614,7 @@
 		@include flex;
 		@include justify-content(flex-end);
 		padding-top: 1.25em;
+		//padding-bottom: 1.25em;
 		.action-btn-count {
 			flex: 1;
 			margin-top: -12px;
@@ -622,14 +623,16 @@
 	}
 	.css-1s2u09g-control,
 	.css-1pahdxg-control {
-		min-height: 52px;
-		max-height: 90px;
+		min-height: 40px;
+		max-height: 62px;
 		overflow-y: auto;
 		@include custom-scrollbar;
 		@include border-radius(6px);
 		// max-height: 6em;
 		.css-319lph-ValueContainer {
-			padding: 0.5em 1.25em;
+			padding: 0.1em 1.25em;
+			font-size: $font-size-h5;
+			line-height: $line-height4;
 		}
 		.primary-text {
 			//font-weight: $font-weight-bold;
@@ -678,13 +681,13 @@
 	}
 }
 .users-listing {
-	margin-top: 1.5625em;
+	//margin-top: 1.5625em;
 	margin-bottom: 1.5625em;
 	.userCount {
 		padding: 1.25em 0.75em 0;
 	}
 	.okr-list-panel-head {
-		padding: 1em 0.75em 1.25em;
+		padding: 1em 0.75em 0.25em;
 		.MuiList-root {
 			.MuiListItem-gutters {
 				padding: 0 0 0 1.25em;
