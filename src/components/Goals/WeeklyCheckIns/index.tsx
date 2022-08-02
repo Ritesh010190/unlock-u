@@ -123,13 +123,17 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
             if (response.data.entityList.length) {
                 let reverseDates: any = response.data.entityList.reverse();
                 let getLastDate;
-                getLastDate = reverseDates.slice(-1)[0];
                 if (isFirstLoad) {
+					getLastDate = reverseDates.slice(-1)[0];
                     setTabSelected(reverseDates.length - 1);
                     setIsFirstLoad(false);
                     setSelectedDate(getLastDate);
                     setCurrentDate(getLastDate);
-                }
+                } else {
+					getLastDate = reverseDates.slice(tabSelected)[0];
+                    setSelectedDate(getLastDate);
+                    setCurrentDate(getLastDate);
+				}
                 props.showLoader(false);
                 setCheckInDates(reverseDates);
             }
