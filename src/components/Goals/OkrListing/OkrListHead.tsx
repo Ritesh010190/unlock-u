@@ -17,6 +17,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		isFutureCycle,
 		myArchiveGoalList,
 		getFilter,
+		myGoalList,
 	} = props;
 	// const {
 	// 	sortingColumn,
@@ -120,13 +121,27 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		<Box className='okr-listing-head pad-container'>
 			<Box className='okr-listing-head-left'>
 				<Box className='expand-all'>
-					<OKRButton
+					{/* <OKRButton
 						handleClick={() => {
 							showArchiveList ? expandCollapseAll(2) : expandCollapseAll(1);
 						}}
 						icon={!isExpandAll ? <ExpandAllIcon /> : <CollapseAllIcon />}
 						title={!isExpandAll ? t('expendAllLabel') : t('collapseAllLabel')}
-					/>
+					/> */}
+					{myGoalList.length > 0 && (
+						<OKRButton
+							className={isExpandAll ? 'expand-all-inner collapse-active' : 'expand-all-inner'}
+							handleClick={() => {
+								showArchiveList ? expandCollapseAll(2) : expandCollapseAll(1);
+							}}
+							title={
+								<Typography variant='body2' className='expand-txt'>
+									{t('expandAndCollapseLabel')}
+								</Typography>
+							}
+							text={<RightArrowIcon />}
+						/>
+					)}
 					<Typography className='sort-obj-title' variant='h2'>
 						{t('OkrLevel')}
 					</Typography>
