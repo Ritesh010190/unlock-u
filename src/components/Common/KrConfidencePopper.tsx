@@ -8,7 +8,7 @@ import { Enums } from '../../config/enums';
 import { useSnackbar } from 'notistack';
 
 export const KrConfidencePopper: React.FC<any> = (props) => {
-	const { kr, okr, type, currentUser, handleOpenWeeklyTrend, confidenceValue, canUpdateConfidence, updateKrData, showWeekelyTrend = true } = props;
+	const { kr, okr, type, currentUser, handleOpenWeeklyTrend, confidenceValue = 0, canUpdateConfidence, updateKrData, showWeekelyTrend = true, hidePopover } = props;
 	const { t } = useTranslation();
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
@@ -62,19 +62,21 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 					<Tooltip arrow={true} title={''} classes={{ popper: 'tooltip-layout6' }}>
 						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className=''>
 							{confidenceIcon(confidenceValue)}
-							<Typography component='span' variant='h6' className={`confi-text ${props.currentUser || props.isTeamView ? 'disabled-text' : ''}`}>
-								{!confidenceValue && t('notSetLabel')}
+							<Typography component='span' variant='h6' className={`confi-text ${(props.currentUser || props.isTeamView || props.isPastCycle) && !confidenceValue ? 'disabled-text' : ''}`}>
+		
+								{props.okrMasterData.confidenceMapping && props.okrMasterData.confidenceMapping[confidenceValue].name}
 
 							</Typography>
 						</Typography>
 					</Tooltip>
+					
 					{/* need to add class in popper based on confidence label */}
 					<Popper
-						open={open}
+						open={open && !hidePopover}
 						anchorEl={anchorEl}
 						transition
 						container={anchorEl}
-						className={`confidence-list-popper ${confidenceIconId(confidenceValue)} ${props.currentUser || props.isTeamView || !showWeekelyTrend ? 'confidence-people-popper' : ''}`}
+						className={`confidence-list-popper ${confidenceIconId(confidenceValue)} ${!showWeekelyTrend ? 'confidence-no-trend' : props.currentUser || props.isTeamView || props.isPastCycle ? 'confidence-people-popper' : ''}`}
 						placement='top-start'
 					>
 						<ClickAwayListener onClickAway={handleClose}>
@@ -92,7 +94,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 
 								}}
 								showWeekelyTrend={showWeekelyTrend}
-								showOnlySelected={props.currentUser || props.isTeamView}
+								showOnlySelected={props.currentUser || props.isTeamView || props.isPastCycle}
 							/>
 						</ClickAwayListener>
 					</Popper>

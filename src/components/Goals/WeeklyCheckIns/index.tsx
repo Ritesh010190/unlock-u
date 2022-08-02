@@ -18,8 +18,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [checkInDates, setCheckInDates] = React.useState<any>([]);
 	const [checkInData, setCheckInData] = useState<any>([]);
+	const [isFirstLoad, setIsFirstLoad] = useState<boolean>(true);
+
 	const handleTabChange = (event: any, newValue: Number) => {
-		setCheckInData([]);
+		if (newValue !== tabSelected) {
+			setCheckInData([]);
+		}
 		setTabSelected(newValue);
 		setIsEdit(false);
 	};
@@ -112,31 +116,35 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 
 	const getCheckInDates = async () => {
-		let empId = `empId=${selectedUser.employeeId}`;
-		props.showLoader(true);
-		let response = await props.getCheckInWeeklyDates(empId);
-		if (response.data.status === Enums.STATUS_SUCCESS) {
-			if (response.data.entityList.length) {
-				let reverseDates: any = response.data.entityList.reverse();
-				let getLastDate;
-				if(tabSelected !== 0){
-					getLastDate = reverseDates.slice(tabSelected)[0];
-				} else {
+        let empId = `empId=${selectedUser.employeeId}`;
+        props.showLoader(true);
+        let response = await props.getCheckInWeeklyDates(empId);
+        if (response.data.status === Enums.STATUS_SUCCESS) {
+            if (response.data.entityList.length) {
+                let reverseDates: any = response.data.entityList.reverse();
+                let getLastDate;
+                if (isFirstLoad) {
 					getLastDate = reverseDates.slice(-1)[0];
+                    setTabSelected(reverseDates.length - 1);
+                    setIsFirstLoad(false);
+                    setSelectedDate(getLastDate);
+                    setCurrentDate(getLastDate);
+                } else {
+					getLastDate = reverseDates.slice(tabSelected)[0];
+                    setSelectedDate(getLastDate);
+                    setCurrentDate(getLastDate);
 				}
-				setCheckInDates(reverseDates);
-				setTabSelected(tabSelected ? tabSelected : reverseDates.length - 1);
-				setSelectedDate(getLastDate);
-				setCurrentDate(getLastDate);
-			}
-		}
-	};
+                props.showLoader(false);
+                setCheckInDates(reverseDates);
+            }
+        }
+    };
 
 	const handleSelectDate = (e: React.ChangeEvent<HTMLInputElement>, checkInDate: any) => {
 		e.preventDefault();
 		setSelectedDate(checkInDate);
 	};
-
+	
 	const handleQuestionChange = (e: any, checkInQuestion: any, index: number) => {
 		let checkInDataClone = [...checkInData];
 		checkInDataClone[index].checkInDetails = e;
@@ -196,19 +204,22 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 
 	const onSelectedUser = (user: any, isDirectReportee?: boolean) => {
-		if (isDirectReportee) {
-			setSelectedUser(user);
-			window.scroll({ top: 0, behavior: 'smooth' });
-		} else {
-			setSelectedUser(user[0]);
-		}
-		setIsEdit(false);
-	};
+        if (isDirectReportee) {
+            setSelectedUser(user);
+            window.scroll({ top: 0, behavior: 'smooth' });
+            setIsFirstLoad(true);
+        } else {
+            setSelectedUser(user[0]);
+            setIsFirstLoad(true);
+        }
+        setIsEdit(false);
+    };
 
 	const handleGoBack = useCallback(() => {
-		setIsDataLoaded(false);
-		setSelectedUser(userDetail);
-	}, [selectedUser]);
+        setIsDataLoaded(false);
+        setSelectedUser(userDetail);
+        setIsFirstLoad(true);
+    }, [selectedUser]);
 
 	const canCheckInEdit = () => {
 		if (selectedUser.employeeId === userDetail.employeeId) {
@@ -228,7 +239,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsDataSaving(false);
 		setIsEdit((prev) => !prev);
 	}, [isEdit]);
-
+	
 	return (
 		<Box className='weekly-check-ins-wrap'>
 			<Box className='check-ins-head'>
