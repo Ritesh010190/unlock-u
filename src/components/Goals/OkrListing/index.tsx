@@ -665,7 +665,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn, currentValue, metricId, currencyId } = respData;
+			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore } = respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -724,9 +724,10 @@ export const OkrListing: React.FC<any> = (props) => {
 					});
 					return item;
 				});
-				const getKeyPercentage = goalData.myGoalsDetails.map((keys: any) => keys.score);
-				const percentageKeys = getKeyPercentage.reduce((sum, keys) => sum + keys);
-				const progressionScore = parseInt(percentageKeys) / goalData.myGoalsDetails.length;
+				// const getKeyPercentage = goalData.myGoalsDetails.map((keys: any) => keys.score);
+				// const percentageKeys = getKeyPercentage.reduce((sum, keys) => sum + keys);
+				// const progressionScore = parseInt(percentageKeys) / goalData.myGoalsDetails.length;
+				const progressionScore = okrScore;
 
 				updatedList = updatedKrList.map((item: any) => {
 					if (item.goalObjectiveId === goalData.goalObjectiveId) {
@@ -1130,10 +1131,10 @@ export const OkrListing: React.FC<any> = (props) => {
 					<>
 						<Box className='welcome-content dashboard' id='welcome-id'>
 							{showAddGoal ? (
-								<Fragment>
-									<OkrListingHead showAddGoal={showAddGoal} />
+								<>
+									{getListHeader()}
 									<NoListFound showSkeleton={true} />
-								</Fragment>
+								</>
 							) : currentUser ? (
 								<Box textAlign='center' className='pad-container'>
 									<AnimatedIcon
@@ -1173,13 +1174,13 @@ export const OkrListing: React.FC<any> = (props) => {
 							) : (
 								<Box
 									className={`pad-container ${
-										Object.keys(cardDashboard).length > 0 || props.alignmentFilterData.length > 0
+										Object.keys(cardDashboard).length > 0 || ( props.alignmentFilterData && props.alignmentFilterData.length > 0)
 											? 'no-okr-area'
 											: 'no-records-area'
 									}`}
 								>
 									<Box className='no-record-message'>
-										{Object.keys(cardDashboard).length > 0 || props.alignmentFilterData.length > 0 ? (
+										{Object.keys(cardDashboard).length > 0 || ( props.alignmentFilterData && props.alignmentFilterData.length > 0) ? (
 											<>
 												<Typography variant='h2' component='h2'>
 													{t('noOkrFound')}
@@ -1435,6 +1436,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					: contributorDetail.goalTypeId
 					? contributorDetail.goalTypeId
 					: 2,
+				confidenceId:contributorDetail.confidenceId,
 			};
 			if (contributorDetail.GoalTypeId === 1) {
 				krDetails.IsSelf = false;
@@ -1772,6 +1774,8 @@ export const OkrListing: React.FC<any> = (props) => {
 							viewName={tabButtonFilter}
 							{...props}
 							addDirectReportSortBy={addDirectReportSortBy}
+							dashboardListing={true}
+							tabValue={tabValue}
 						/>
 					)}
 				</>
@@ -1787,6 +1791,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			showArchiveList={showArchiveList}
 			expandCollapseAll={expandCollapseAll}
 			isExpandAll={isExpandAll}
+			showAddGoal={showAddGoal}
+			isFutureCycle={isFutureCycle}
+			myArchiveGoalList={myArchiveGoalList}
+			getFilter={getFilter}
 		/>
 	);
 
@@ -2109,7 +2117,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								handleOkrTypeChange={handleOkrTypeChange}
 								{...props}
 							/>
-							{!showAddGoal && isFutureCycle !== true && (
+							{!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
 								<Box className='goal-okr-filter alignment-map-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 								</Box>
@@ -2228,6 +2236,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								addObjectiveCallback={addObjectiveCallback}
 								cardDashboard={cardDashboard}
 								showApiMsgs={showApiMsgs}
+								getFilter={getFilter}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>

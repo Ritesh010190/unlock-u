@@ -26,6 +26,8 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { KrWeight } from '../../Common/KrWeight';
+import { KrConfidence } from '../../Common/KrConfidence';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -50,6 +52,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		setAnchorElCallouts,
 		initialCallout,
 		calloutsData,
+		hideKrConfidence,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
@@ -624,6 +627,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
+					<Box className='drawer-input-field helperText-bottom'>
+						<KrWeight keyAttribute={keyAttribute} {...props} viewOnly={true} />
+					</Box>
 					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 						<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 						<ReactDateRangePicker
@@ -673,13 +679,33 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								{`${t('cycle')} ${props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
 									}`}
 							</Typography>
-							<Typography variant='body2'>{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+							<Typography variant='body2'>
+								{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 									<>{`${dueDaysDiff} days term`}</>
 								) : (
 									<>{`Due in ${dueDaysDiff} days`}</>
-								)}</Typography>
+								)}
+							</Typography>
 						</Box>
 					</Box>
+					{!hideKrConfidence && <Box className='drawer-input-field drawer-date-field helperText-bottom'>
+						<KrConfidence {...props}
+							confidenceLabel={true}
+							handleConfidenceClick={(confidenceValue: number) => {
+								setKRContributorDetail({
+									...krContributorDetail,
+									confidenceId: confidenceValue,
+								});
+								
+								setKRContributorDetailDashboard({
+									...krContributorDetailDashboard,
+									confidenceId: confidenceValue,
+								});
+							}}
+							confidenceValue={krContributorDetail.confidenceId}
+							showWeekelyTrend={false} />
+
+					</Box>}
 					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>{t('manageProgress')}</FormLabel>
 						<Box display='flex'>

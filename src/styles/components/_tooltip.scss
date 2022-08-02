@@ -4,7 +4,6 @@ body {
 		z-index: 99999 !important;
 		.MuiTooltip-tooltip {
 			background: $color-primary2;
-			font-weight: $font-weight-regular;
 			@include tooltip-shadow;
 			color: $color-white;
 			font-size: $font-size-h6;
@@ -33,7 +32,11 @@ body {
 			font-size: $font-size-h6;
 			font-weight: $font-weight-bold;
 			line-height: $line-height5;
+		}
+		em {
 			font-weight: $font-weight-regular;
+			margin-top: 0.625em;
+			display: block;
 		}
 		&.tooltip-layout-with-icon {
 			.MuiTooltip-tooltip {
@@ -90,6 +93,26 @@ body {
 				min-width: 250px;
 			}
 		}
+		&.tooltip-layout6 {
+			.MuiTooltip-tooltip {
+				max-width: 260px;
+				min-width: 260px;
+			}
+		}
+		&.tooltip-layout7,
+		&.conf-medium {
+			.MuiTooltip-tooltip {
+				max-width: 225px;
+				min-width: 225px;
+			}
+		}
+		&.tooltip-layout8,
+		&.conf-low {
+			.MuiTooltip-tooltip {
+				max-width: 210px;
+				min-width: 210px;
+			}
+		}
 		&.add-another-tooltip {
 			.MuiTooltip-tooltip {
 				margin: 0px 0 0px -46px;
@@ -100,6 +123,14 @@ body {
 		&.tooltip-layout-margin {
 			.MuiTooltip-tooltip {
 				margin: 5px 0 !important;
+			}
+		}
+		&.tooltip-alert {
+			.MuiTooltip-tooltip {
+				background: $color-tags;
+			}
+			.MuiTooltip-arrow {
+				color: $color-tags;
 			}
 		}
 	}

@@ -707,8 +707,8 @@ export default function Notification(props) {
 					props.updateRoute(HOME);
 				}
 			} else if (item.url && item.url.includes('KRAcceptDecline')) {
-				const krCycle = itemArray[5] ? parseInt(itemArray[5]) : 0;
-				redirectToCycle(krCycle);
+				// const krCycle = itemArray[5] ? parseInt(itemArray[5]) : 0;
+				// redirectToCycle(krCycle);
 				removeLocalStorageItem('currentUser');
 				const itemArray = item.url && item.url.split('/');
 				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0; // this is objective id

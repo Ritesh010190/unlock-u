@@ -100,7 +100,7 @@ export const Goals: React.FC<any> = (props) => {
 			if (!Boolean(props?.okrMasterData)) {
 				props.getOkrMasterData();
 			}
-			fetchOkr(true);
+			fetchOkr(true);  
 		}
 
 		if (userDetail.employeeId && cycleId && selectedYear) {
