@@ -1287,31 +1287,40 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			}
 			if (start && end) {
 				setIsSaveDisabled(false);
-				if (
-					goalDetail &&
-					goalDetail.showAttributeDrawer &&
-					goalDetail.actionType === 'editGoal' &&
-					shouldDateChangePopup(goalsAttribute, end)
-				) {
-					//updateGoalDueDate(date, true, start);
-					setModalProps({
-						open: true,
-						type: 'updateDateForKR',
-						message:
-							goalDetail?.contributors?.length > 1 ? t('updateObjectiveAttribute') : t('updateObjAttrNoContributor'),
-						module: 'user',
-						event: null,
-						data: { metricId: '', date: end, type: 'dueDate', dateDetails },
-					});
-				} else if (!Boolean(goalsAttribute?.goalObjectiveId) && shouldDateChangePopup(objectiveDetail, end)) {
-					setModalProps({
-						open: true,
-						type: 'updateDateForKR',
-						message: hasContributor(objectiveDetail) ? t('updateObjectiveAttribute') : t('updateObjAttrNoContributor'),
-						module: 'user',
-						event: null,
-						data: { metricId: '', date: end, type: 'dueDate', dateDetails },
-					});
+				if (goalsAttribute?.myGoalsDetails && goalsAttribute?.myGoalsDetails.length > 0) {
+					if (
+						goalDetail &&
+						goalDetail.showAttributeDrawer &&
+						goalDetail.actionType === 'editGoal' &&
+						shouldDateChangePopup(goalsAttribute, end)
+					) {
+						//updateGoalDueDate(date, true, start);
+						setModalProps({
+							open: true,
+							type: 'updateDateForKR',
+							message:
+								goalDetail?.contributors?.length > 1 ? t('updateObjectiveAttribute') : t('updateObjAttrNoContributor'),
+							module: 'user',
+							event: null,
+							data: { metricId: '', date: end, type: 'dueDate', dateDetails },
+						});
+					} else if (!Boolean(goalsAttribute?.goalObjectiveId) && shouldDateChangePopup(objectiveDetail, end)) {
+						setModalProps({
+							open: true,
+							type: 'updateDateForKR',
+							message: hasContributor(objectiveDetail)
+								? t('updateObjectiveAttribute')
+								: t('updateObjAttrNoContributor'),
+							module: 'user',
+							event: null,
+							data: { metricId: '', date: end, type: 'dueDate', dateDetails },
+						});
+					} else {
+						updateGoalStartDate(start, false);
+						updateGoalDueDate(end, false, start);
+						range && setSelectedDateRange(range);
+						updateDueDays(start, end, selectionType);
+					}
 				} else {
 					updateGoalStartDate(start, false);
 					updateGoalDueDate(end, false, start);
@@ -1591,7 +1600,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											<Box className='okr-assign-btn-grp'>
 												<Box className='assigned-btn'>
 													<FormLabel component='legend' ref={inputRefOkrOwner}>
-													{!selectedTeams[0].organisationHead ? t('withoutOwnerText') : t('behalfOwner')}
+														{!selectedTeams[0].organisationHead ? t('withoutOwnerText') : t('behalfOwner')}
 													</FormLabel>
 													<Box className='owner-main'>
 														<Box className='owner-details'>
@@ -1865,13 +1874,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								bottomChildComponent={
 									parseInt(selectedCycleDetails?.organisationCycleId) >
 									parseInt(isCurrentCycle?.organisationCycleId) ? (
-										<>{`${dueDaysDiff} days term`}</>
+										<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 									) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-										<>{`${dueDaysDiff} days term`}</>
+										<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 									) : (
 										<>
 											{t('daysDueDiff', {
 												days: dueDaysDiff,
+												day: dueDaysDiff > 1 ? 'days' : 'day',
 											})}
 										</>
 									)
@@ -1902,11 +1912,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								<Typography variant='body2'>
 									{parseInt(selectedCycleDetails?.organisationCycleId) >
 									parseInt(isCurrentCycle?.organisationCycleId) ? (
-										`${dueDaysDiff} days term`
+										`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`
 									) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-										<>{`${dueDaysDiff} days term`}</>
+										<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 									) : (
-										`Due in ${dueDaysDiff} days`
+										`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`
 									)}
 								</Typography>
 							</Box>

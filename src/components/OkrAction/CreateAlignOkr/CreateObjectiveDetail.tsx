@@ -288,10 +288,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		objectiveDetail?.cycleDetailData && setSelectedCycleDetails(objectiveDetail?.cycleDetailData);
 	}, [objectiveDetail]);
 
-	useEffect(() => {
-		console.log(selectedCycleDetails);
-	}, [selectedCycleDetails]);
-
 	return (
 		<Collapse in={showAddGoal} className='create-okr-card-wrap'>
 			<Box className='create-okr-card' id='create-okr-card'>
@@ -431,11 +427,17 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												bottomChildComponent={
 													parseInt(selectedCycleDetails?.organisationCycleId) >
 													parseInt(props.userSelectedCycle?.organisationCycleId) ? (
-														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
+														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} ${
+															getDueDays(objectiveDetail.startDate, objectiveDetail.endDate) > 1 ? 'days' : 'day'
+														} term`}</>
 													) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
+														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} ${
+															getDueDays(objectiveDetail.startDate, objectiveDetail.endDate) > 1 ? 'days' : 'day'
+														} term`}</>
 													) : (
-														<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days`}</>
+														<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} ${
+															getDueDays(objectiveDetail.startDate, objectiveDetail.endDate) > 1 ? 'days' : 'day'
+														}`}</>
 													)
 												}
 												allCycleDetails={allCycleDetails}
@@ -643,6 +645,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							handleClick={(e: any) => {
 								handleSaveObjective(e, 3);
 							}}
+							disabled={isAutoSaving}
 						/>
 						<Typography>{t('orLabel')}</Typography>
 						<OKRButton
