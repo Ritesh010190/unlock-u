@@ -1902,6 +1902,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															confidenceValue={kr.confidenceId}
 															isTeamView={props.isTeamView}
 															//hidePopover={props.isPastCycle}
+															showWeekelyTrend={!props.isFutureCycle}
 															{...props}
 														/>
 													)}

@@ -44,7 +44,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 
 	};
 	return (
-		<Box className={`confi-action-btn ${currentUser ? 'people-confi-btn' : ''}`}>
+		<Box className={`confi-action-btn ${props.currentUser || props.isTeamView || props.isPastCycle ? 'people-confi-btn' : ''}`}>
 			{/* alert icon */}
 			{/*<Tooltip arrow={true} title={`${t('confidenceAlert')}`} classes={{ popper: 'tooltip-alert' }}>
 				<Typography className={`confidence-alert ${type === 1 ? 'alert-okr' : ''}`}>
