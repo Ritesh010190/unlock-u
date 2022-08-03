@@ -99,11 +99,7 @@
 				font-size: $font-size-h6;
 				width: 30px;
 				height: 30px;
-				//font-weight: $font-weight-regular;
 				border: 1.4px solid $color-bg-teamstag !important;
-			}
-			&.MuiSkeleton-root {
-				background: $color-hover;
 			}
 			&.not-two-digit {
 				.MuiAvatarGroup-avatar {
@@ -120,4 +116,16 @@
 			}
 		}
 	}
+}
+/**trend contributors popover css start here**/
+.trend-contributors-popper {
+	background: $color-white;
+	@include box-shadow(2px 0px 10px rgba($color-primary1, 0.12));
+	@include border-radius(6px);
+	z-index: 99999;
+	max-width: 297px;
+	min-width: 297px;
+	padding: 0.625em 0.75em;
+
+	//transform: none !important;
 }
