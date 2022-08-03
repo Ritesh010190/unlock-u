@@ -60,23 +60,28 @@
 				"data": [
 					{
 						"y": 0,
-						"xLabel": "May 2 2022"
+						"xLabel": "May 2 2022",
+						"type": ""
 					},
 					{
 						"y": 45,
-						"xLabel": "May 9 2022"
+						"xLabel": "May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 75,
-						"xLabel": "May 16 2022"
+						"xLabel": "May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 85,
-						"xLabel": "May 22 2022"
+						"xLabel": "May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 88,
-						"xLabel": "May 30 2022"
+						"xLabel": "May 30 2022",
+						"type": ""
 					}
 				]
 			},
@@ -137,23 +142,28 @@
 				"data": [
 					{
 						"y": 0,
-						"xLabel": "May 2 2022"
+						"xLabel": "May 2 2022",
+						"type": ""
 					},
 					{
 						"y": 30,
-						"xLabel": "May 9 2022"
+						"xLabel": "May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 90,
-						"xLabel": "May 16 2022"
+						"xLabel": "May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 95,
-						"xLabel": "May 22 2022"
+						"xLabel": "May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 100,
-						"xLabel": "May 30 2022"
+						"xLabel": "May 30 2022",
+						"type": ""
 					}
 				]
 			}
@@ -227,23 +237,28 @@
 				"data": [
 					{
 						"y": 0,
-						"xLabel": "May 2 2022"
+						"xLabel": "May 2 2022",
+						"type": ""
 					},
 					{
 						"y": 45,
-						"xLabel": "May 9 2022"
+						"xLabel": "May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 75,
-						"xLabel": "May 16 2022"
+						"xLabel": "May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 85,
-						"xLabel": "May 22 2022"
+						"xLabel": "May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 88,
-						"xLabel": "May 30 2022"
+						"xLabel": "May 30 2022",
+						"type": ""
 					}
 				]
 			},
@@ -304,23 +319,28 @@
 				"data": [
 					{
 						"y": 0,
-						"xLabel": "May 2 2022"
+						"xLabel": "May 2 2022",
+						"type": ""
 					},
 					{
 						"y": 30,
-						"xLabel": "May 9 2022"
+						"xLabel": "May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 90,
-						"xLabel": "May 16 2022"
+						"xLabel": "May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 95,
-						"xLabel": "May 22 2022"
+						"xLabel": "May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 98,
-						"xLabel": "May 30 2022"
+						"xLabel": "May 30 2022",
+						"type": ""
 					}
 				]
 			}
@@ -436,51 +456,63 @@
 				"data": [
 					{
 						"y": 0,
-						"xLabel": "Week 1 - May 2 2022"
+						"xLabel": "Week 1 - May 2 2022",
+						"type": ""
 					},
 					{
 						"y": 20,
-						"xLabel": "Week 2 - May 9 2022"
+						"xLabel": "Week 2 - May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 30,
-						"xLabel": "Week 3 - May 16 2022"
+						"xLabel": "Week 3 - May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 40,
-						"xLabel": "Week 4 - May 22 2022"
+						"xLabel": "Week 4 - May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 45,
-						"xLabel": "Week 5 - May 30 2022"
+						"xLabel": "Week 5 - May 30 2022",
+						"type": ""
 					},
 					{
 						"y": 55,
-						"xLabel": "Week 6 - May 9 2022"
+						"xLabel": "Week 6 - May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 60,
-						"xLabel": "Week 7 - May 16 2022"
+						"xLabel": "Week 7 - May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 65,
-						"xLabel": "Week 8 - May 22 2022"
+						"xLabel": "Week 8 - May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 70,
-						"xLabel": "Week 9 - May 30 2022"
+						"xLabel": "Week 9 - May 30 2022",
+						"type": ""
 					},
 					{
 						"y": 80,
-						"xLabel": "Week 10 - May 9 2022"
+						"xLabel": "Week 10 - May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 90,
-						"xLabel": "Week 11 - May 16 2022"
+						"xLabel": "Week 11 - May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 100,
-						"xLabel": "Week 12 - May 22 2022"
+						"xLabel": "Week 12 - May 22 2022",
+						"type": ""
 					}
 				]
 			},
@@ -576,51 +608,63 @@
 				"data": [
 					{
 						"y": 0,
-						"xLabel": "Week 1 - May 2 2022"
+						"xLabel": "Week 1 - May 2 2022",
+						"type": ""
 					},
 					{
 						"y": 15,
-						"xLabel": "Week 2 - May 9 2022"
+						"xLabel": "Week 2 - May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 25,
-						"xLabel": "Week 3 - May 16 2022"
+						"xLabel": "Week 3 - May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 35,
-						"xLabel": "Week 4 - May 22 2022"
+						"xLabel": "Week 4 - May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 40,
-						"xLabel": "Week 5 - May 30 2022"
+						"xLabel": "Week 5 - May 30 2022",
+						"type": ""
 					},
 					{
 						"y": 58,
-						"xLabel": "Week 6 - May 9 2022"
+						"xLabel": "Week 6 - May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 60,
-						"xLabel": "Week 7 - May 16 2022"
+						"xLabel": "Week 7 - May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 68,
-						"xLabel": "Week 8 - May 22 2022"
+						"xLabel": "Week 8 - May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 75,
-						"xLabel": "Week 9 - May 30 2022"
+						"xLabel": "Week 9 - May 30 2022",
+						"type": ""
 					},
 					{
 						"y": 85,
-						"xLabel": "Week 10 - May 9 2022"
+						"xLabel": "Week 10 - May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 94,
-						"xLabel": "Week 11 - May 16 2022"
+						"xLabel": "Week 11 - May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 100,
-						"xLabel": "Week 12 - May 22 2022"
+						"xLabel": "Week 12 - May 22 2022",
+						"type": ""
 					}
 				]
 			}
