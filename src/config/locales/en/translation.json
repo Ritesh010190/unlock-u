@@ -482,9 +482,9 @@
 	"more": "More",
 	"addedAsContributor": "Congrats! You have successfully become a contributor",
 	"addAContributor": "Add a Contributor",
-	"updateObjectiveAttribute": "Objective attribute(s) have been modified which will be updated for all O/KR(s) and its contributor(s). Do you want to continue?",
+	"updateObjectiveAttribute": "Objective attribute(s) have been modified, & the same values will be updated for all its KR(s) and contributor(s), (if any). Do you want to continue?",
 	"updateObjAttrNoContributor": "You have modified Objective dates that will also impact the KR dates. Do you want to continue?",
-	"updateKRAttribute": "KR attribute(s) have been modified which will be updated for all contributor(s). Do you want to continue?",
+	"updateKRAttribute": "KR attribute(s) have been modified, & the same values will be updated for all its contributor(s), (if any). Do you want to continue?",
 	"declinedUserMessage": "has previously declined this OKR",
 	"pendingUserMessage": "Request to accept this KR is already pending with",
 	"unSavedItemAlertMessage": "All the particulars of the current OKR will be automatically saved as a draft in your home page. Would you want to discard this OKR?",
@@ -953,8 +953,8 @@
 	"contributionLost": "Contribution/Progress made by you to this KR will be lost. Do you want to continue?",
 	"allContributors": "All Contributors (and their downstream contributors ) & their Contributions/Progress made to this KR (if any) will be lost and you will need to add contributors again with the updated metric values. Do you want to continue?",
 	"termDueDiff": "{{days}} days term",
-	"daysDueDiff": "Due in {{days}} {{day}}",
-	"ObjectiveCycleChange": "You have modified the dates of Objective to another cycle which will impact the KR dates.  You will now be redirected to that cycles dashboard to view the changes. Do you want to continue?",
+	"daysDueDiff": "Due in {{days}} days",
+	"ObjectiveCycleChange": "You have modified the dates of Objective to another cycle which will impact the KR dates & contributor (if any) dates.  You will now be redirected to that cycles dashboard to view the changes. Do you want to continue?",
 	"changeTargetValue": "Changing the target here will not update the target for any of your contributors or their further contributors. You will need to manually edit values for contributors through the Manage Contributors option.  Do you want to continue?",
 	"unlockValetAddMsg": "Unlock Valet user will be added as a Temporary owner of this team until a New Team Leader is assigned",
 	"contributionProgress": "Contribution/Progress made by you to this KR will be lost. Do you want to continue?",
@@ -974,5 +974,9 @@
 	"notSetLabel": "Not Set",
 	"notSetTooltip": "You won't be able to change the confidence level until the Key Result has been accepted.",
 	"confidenceAlert": "Since two weeks ago no confidence is updated.",
-	"weeklyTrendsLabel": "Weekly Trends"
+	"weeklyTrendsLabel": "Weekly Trends",
+	"dateRangeTitle": "Set: Start Date - Due Date",
+	"singleDateTitle": "Set: Due Date",
+	"dateRangeBottomRightText": "Selected Timeline",
+	"blankSelection": "Set a Timeline"
 }
