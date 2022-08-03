@@ -430,13 +430,16 @@ body {
 				}
 			}
 		}
+		.desc-wrap-field {
+			margin-top: 0.625em;
+		}
 		.role-status-field {
 			position: relative;
 			width: 104px;
 		}
 		&.drawer-input-blug-bg {
 			background: $color-bg-form;
-			padding: 2.5em 3.75em;
+			padding: 1.875em 3.75em;
 		}
 		.Mui-disabled {
 			opacity: 0.8 !important;
@@ -465,7 +468,7 @@ body {
 		}
 		.drawer-form-fields-group {
 			border-color: $color-expanded-tiles;
-			padding-top: 2.5em;
+			padding-top: 1.875em;
 		}
 	}
 	.MuiFormLabel-root,

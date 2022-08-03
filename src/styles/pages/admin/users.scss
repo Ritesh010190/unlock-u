@@ -471,7 +471,7 @@
 	.user-permissions-head {
 		@include flex;
 		@include justify-content(space-between);
-		padding: 2.5em 0 0;
+		padding: 1.875em 0 0;
 		border-top: 1.4px solid rgba($color-primary2, 0.1);
 		.MuiLink-root {
 			@include flex;
