@@ -9,6 +9,7 @@ import chartStaticDetails from './WeeklyTrendStaticData.json';
 import moment from 'moment';
 import { getDueDays } from '../../config/utils';
 import { Enums } from '../../config/enums';
+import { KrTrendContributors } from './KrTrendContributors';
 
 export const WeeklyTrendDetails = (props) => {
 	// console.log('props ===> ', props);
@@ -84,7 +85,8 @@ export const WeeklyTrendDetails = (props) => {
 				headerTitle={'Key Result Weekly Trend'}
 				children={
 					<Box className='drawer-inner-content'>
-						<Box className='kr-weekly-trends-area'>
+						<Box className='drawer-content-panel okr-drawer-form-area kr-weekly-trends-area'>
+							<KrTrendContributors {...props} />
 							<Box className='weekly-trends-chart-area'>
 								<Box className='weekly-trends-chart-top'>
 									<Box className='weekly-trends-zoom-filter'>
