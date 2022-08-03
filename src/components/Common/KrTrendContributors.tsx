@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Avatar, Box, ClickAwayListener, List, ListItem, Popper, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji, AlertInfoIcon } from '../../config/svg/CommonSvg';
+import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from '../../config/svg/CommonSvg';
 import { AvatarGroup } from '@material-ui/lab';
+import { OKRButton } from './OKRButton';
 
 export const KrTrendContributors: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -23,7 +24,7 @@ export const KrTrendContributors: React.FC<any> = (props) => {
 				aria-owns={open ? 'mouse-over-popover' : undefined}
 				aria-haspopup='true'
 				onMouseOver={handleOpen}
-				//onMouseLeave={handleClose}
+				onMouseLeave={handleClose}
 			>
 				<Avatar className={'contributors-owner'} key={'owner-user-icon'} alt={'owner-user-icon'} src={''}>
 					OA
@@ -53,7 +54,7 @@ export const KrTrendContributors: React.FC<any> = (props) => {
 					placement='bottom-start'
 				>
 					<ClickAwayListener onClickAway={handleClose}>
-						<List>
+						<List disablePadding>
 							<ListItem>
 								<Box className='user-info'>
 									<Box className='user-img'>
@@ -62,8 +63,32 @@ export const KrTrendContributors: React.FC<any> = (props) => {
 										</Avatar>
 									</Box>
 									<Box className='user-info-details'>
-										<Typography variant='h4'>Smrita Gupta</Typography>
+										<Tooltip arrow title={'Smrita Gupta'}>
+											<Typography variant='h5'>Smrita Gupta</Typography>
+										</Tooltip>
 									</Box>
+								</Box>
+								<Box className='col'>
+									<Typography variant='h5'>67%</Typography>
+									<OKRButton id={'confidence-lavel'} icon={<HappyEmoji />} />
+								</Box>
+							</ListItem>
+							<ListItem>
+								<Box className='user-info'>
+									<Box className='user-img'>
+										<Avatar className={''} key={'user-icon'} alt={'user-icon'} src={''}>
+											GP
+										</Avatar>
+									</Box>
+									<Box className='user-info-details'>
+										<Tooltip arrow title={'Smrita Gupta'}>
+											<Typography variant='h5'>Smrita Gupta</Typography>
+										</Tooltip>
+									</Box>
+								</Box>
+								<Box className='col'>
+									<Typography variant='h5'>67%</Typography>
+									<OKRButton id={'confidence-lavel'} icon={<NuetralEmoji />} />
 								</Box>
 							</ListItem>
 						</List>
