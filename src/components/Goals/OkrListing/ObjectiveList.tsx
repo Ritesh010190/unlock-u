@@ -2033,6 +2033,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										text={t('saveAsDraft')}
 										handleClick={(e: any) => checkNewKrChanges(e, okr, 3)}
 										id={`save-draft-btn-${okr.goalObjectiveId}`}
+										disabled={isDataSaving}
 									/>
 									<Typography>{t('orLabel')}</Typography>
 								</Fragment>
