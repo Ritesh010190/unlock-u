@@ -19,35 +19,33 @@ export const KrTrendContributors: React.FC<any> = (props) => {
 		<Box className='trend-contributors'>
 			<Box
 				display='flex'
-				className='trend-contributors-list'
+				className='trend-contributors-group'
 				aria-owns={open ? 'mouse-over-popover' : undefined}
 				aria-haspopup='true'
 				onMouseOver={handleOpen}
 				onMouseLeave={handleClose}
 			>
-				<AvatarGroup max={4} className={'contributors-group'}>
+				<Avatar className={'contributors-owner'} key={'owner-user-icon'} alt={'owner-user-icon'} src={''}>
+					OA
+				</Avatar>
+				<AvatarGroup max={3} className={'contributors-group-list'}>
 					<Avatar className={''} key={'user-icon'} alt={'user-icon'} src={''}>
-						text
+						SG
 					</Avatar>
 					<Avatar className={''} key={'user-icon'} alt={'user-icon'} src={''}>
-						text
+						NV
 					</Avatar>
 					<Avatar className={''} key={'user-icon'} alt={'user-icon'} src={''}>
-						text
+						GP
 					</Avatar>
 					<Avatar className={''} key={'user-icon'} alt={'user-icon'} src={''}>
-						text
+						RS
 					</Avatar>
 				</AvatarGroup>
-				<Popper
-					open={open }
-					anchorEl={anchorEl}
-					transition
-					container={anchorEl}
-					className={`confidence-list-popper `}
-					placement='top-start'
-				>
-					<ClickAwayListener onClickAway={handleClose}>list</ClickAwayListener>
+				<Popper open={open} anchorEl={anchorEl} transition container={anchorEl} className={``} placement='top-start'>
+					<ClickAwayListener onClickAway={handleClose}>
+						<>sdsdsd</>
+					</ClickAwayListener>
 				</Popper>
 			</Box>
 		</Box>
