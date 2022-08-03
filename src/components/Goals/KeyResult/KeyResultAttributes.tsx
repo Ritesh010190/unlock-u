@@ -984,9 +984,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									</Typography>
 									<Typography variant='body2'>
 										{okrCycleDetail.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-											<>{`${dueDaysDiff} days term`}</>
+											<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 										) : (
-											<>{`Due in ${dueDaysDiff} days`}</>
+											<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
 										)}
 									</Typography>
 								</Box>

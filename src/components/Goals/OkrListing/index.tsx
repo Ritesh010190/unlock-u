@@ -295,6 +295,11 @@ export const OkrListing: React.FC<any> = (props) => {
 				}
 				return item;
 			});
+			// if (updatedList.filter((item: any) => item[key] === false).length === myGoalList.length) {
+			// 	setIsExpandAll(false)
+			// } else if (updatedList.filter((item: any) => item[key] === true).length === myGoalList.length) {
+			// 	setIsExpandAll(true)
+			// }
 			setMyGoalList(updatedList);
 			if (lastProgressUpdate && lastProgressUpdate.goalObjectiveId) {
 				setLastProgressUpdate({});

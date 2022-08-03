@@ -329,25 +329,27 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							</Typography>
 							<Typography variant='body2'>
 								{selectedCycleDetails?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-									<>{`${dueDaysDiff} days term`}</>
+									<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 								) : (
-									<>{`Due in ${dueDaysDiff} days`}</>
+									<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
 								)}
 							</Typography>
 						</Box>
 					</Box>
-				 <Box className='drawer-input-field drawer-date-field helperText-bottom'>
-						<KrConfidence {...props}
-									confidenceLabel={true}
-									handleConfidenceClick={(confidenceValue: number) => {
-										setOrphanKRData({
-											...orphanKRData,
-											confidenceId: confidenceValue,
-										})
-									}}
-									confidenceValue={orphanKRData.confidenceId}
-									showWeekelyTrend={false} />
-					</Box> 
+					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+						<KrConfidence
+							{...props}
+							confidenceLabel={true}
+							handleConfidenceClick={(confidenceValue: number) => {
+								setOrphanKRData({
+									...orphanKRData,
+									confidenceId: confidenceValue,
+								});
+							}}
+							confidenceValue={orphanKRData.confidenceId}
+							showWeekelyTrend={false}
+						/>
+					</Box>
 					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>How will you measure progress?</FormLabel>
 						<Box display='flex'>

@@ -1865,13 +1865,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								bottomChildComponent={
 									parseInt(selectedCycleDetails?.organisationCycleId) >
 									parseInt(isCurrentCycle?.organisationCycleId) ? (
-										<>{`${dueDaysDiff} days term`}</>
+										<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 									) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-										<>{`${dueDaysDiff} days term`}</>
+										<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 									) : (
 										<>
 											{t('daysDueDiff', {
 												days: dueDaysDiff,
+												day: dueDaysDiff > 1 ? 'days' : 'day',
 											})}
 										</>
 									)
@@ -1902,11 +1903,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								<Typography variant='body2'>
 									{parseInt(selectedCycleDetails?.organisationCycleId) >
 									parseInt(isCurrentCycle?.organisationCycleId) ? (
-										`${dueDaysDiff} days term`
+										`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`
 									) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-										<>{`${dueDaysDiff} days term`}</>
+										<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 									) : (
-										`Due in ${dueDaysDiff} days`
+										`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`
 									)}
 								</Typography>
 							</Box>

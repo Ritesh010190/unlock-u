@@ -304,26 +304,27 @@ export default function Notification(props) {
 		const notesCycleId = itemArray[4] ? parseInt(itemArray[4]) : 0;
 		let employeeId = null;
 		handleReadNotification(item);
-		if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) < parseInt(currentCycleId)) {
-			const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
-			let quarter = null;
-			const cycle = cycleDetails.cycleDetails.find(item => {
-				const q = item.quarterDetails.find(it => it.organisationCycleId === notesCycleId);
-				if (q) {
-					quarter = q;
-					return true;
-				}
-				return false;
-			});
-			if (cycle && quarter) {
-				setCycleYear(cycle.year);
-				setQuarterSymbol(quarter.symbol);
-			}
-			setIsCancel(true)
-			setNotSameCycleId(true)
-			setModalOpen(true)
-		} else if (item?.url.toLowerCase().includes('notes') &&
-			(parseInt(notesCycleId) > parseInt(currentCycleId) || parseInt(notesCycleId) !== parseInt(cycleId))) {
+		// if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) < parseInt(currentCycleId)) {
+		// 	const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
+		// 	let quarter = null;
+		// 	const cycle = cycleDetails.cycleDetails.find(item => {
+		// 		const q = item.quarterDetails.find(it => it.organisationCycleId === notesCycleId);
+		// 		if (q) {
+		// 			quarter = q;
+		// 			return true;
+		// 		}
+		// 		return false;
+		// 	});
+		// 	if (cycle && quarter) {
+		// 		setCycleYear(cycle.year);
+		// 		setQuarterSymbol(quarter.symbol);
+		// 	}
+		// 	setIsCancel(true)
+		// 	setNotSameCycleId(true)
+		// 	setModalOpen(true)
+		// } else 
+
+		if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) !== parseInt(cycleId)) {
 			setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 			props.resetOkr();
 			history.push(USER_VIEW);
@@ -347,8 +348,7 @@ export default function Notification(props) {
 				);
 				redirectToCycle(notesCycleId, 'peopleView');
 			}
-		}
-		else if (item?.url.toLowerCase().includes('notes')) {
+		} else if (item?.url.toLowerCase().includes('notes')) {
 			removeLocalStorageItem('currentUser');
 			const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
 			const resp = await props.getUserById(data);
@@ -379,31 +379,30 @@ export default function Notification(props) {
 		const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
 		const conversationsCycleId = itemArray[5] ? parseInt(itemArray[5]) : 0;
 		handleReadNotification(item);
-		if (
-			item?.url.toLowerCase().includes('conversations') &&
-			parseInt(conversationsCycleId) < parseInt(currentCycleId)
-		) {
-			const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
-			let quarter = null;
-			const cycle = cycleDetails.cycleDetails.find(item => {
-				const q = item.quarterDetails.find(it => it.organisationCycleId === conversationsCycleId);
-				if (q) {
-					quarter = q;
-					return true;
-				}
-				return false;
-			});
-			if (cycle && quarter) {
-				setCycleYear(cycle.year);
-				setQuarterSymbol(quarter.symbol);
-			}
-			setIsCancel(true);
-			setNotSameCycleId(true);
-			setModalOpen(true);
-		} else if (
-			item?.url.toLowerCase().includes('conversations') &&
-			(parseInt(conversationsCycleId) > parseInt(currentCycleId) || parseInt(conversationsCycleId) !== parseInt(cycleId))
-		) {
+		// if (
+		// 	item?.url.toLowerCase().includes('conversations') &&
+		// 	parseInt(conversationsCycleId) < parseInt(currentCycleId)
+		// ) {
+		// 	const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
+		// 	let quarter = null;
+		// 	const cycle = cycleDetails.cycleDetails.find(item => {
+		// 		const q = item.quarterDetails.find(it => it.organisationCycleId === conversationsCycleId);
+		// 		if (q) {
+		// 			quarter = q;
+		// 			return true;
+		// 		}
+		// 		return false;
+		// 	});
+		// 	if (cycle && quarter) {
+		// 		setCycleYear(cycle.year);
+		// 		setQuarterSymbol(quarter.symbol);
+		// 	}
+		// 	setIsCancel(true);
+		// 	setNotSameCycleId(true);
+		// 	setModalOpen(true);
+		// } else 
+
+		if (item?.url.toLowerCase().includes('conversations') && parseInt(conversationsCycleId) !== parseInt(cycleId)) {
 			if (employeeId === userDetail.employeeId) {
 				setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 				removeLocalStorageItem('currentUser');
