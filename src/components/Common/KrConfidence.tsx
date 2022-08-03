@@ -27,13 +27,13 @@ export const KrConfidence: React.FC<any> = (props) => {
 								<OKRButton
 									className={`${item.confidenceValue === confidenceValue ? 'active ' : ''}`}
 									id={confidenceIconId(item.confidenceValue)}
-									tooltipClassName={`tooltip-layout3 ${confidenceIconId(item.confidenceValue)}`}
+									tooltipClassName={`${item.confidenceValue !== 0 && 'tooltip-layout3 '+ confidenceIconId(item.confidenceValue)}`}
 									text={confidenceLabel ? item.confidenceName : ''}
 									icon={confidenceIcon(item.confidenceValue)}
 									title={
 										<>
 											<Typography>{item.confidenceName}</Typography>
-											<em>{item.description}</em>
+											{ item.confidenceValue !== 0 && <em>{item.description}</em>}
 										</>
 									}
 									handleClick={() => handleConfidenceClick(item.confidenceValue)}
@@ -49,7 +49,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 					text={t('weeklyTrendsLabel')}
 					icon={<WeeklyTrendsIcon />}
 					handleClick={handleOpenWeeklyTrend}
-					disabled={props.isPastCycle || props.isFutureCycle}
+					//disabled={props.isPastCycle || props.isFutureCycle}
 				/>}
 			</Box>
 		</Box>
