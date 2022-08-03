@@ -4,7 +4,7 @@
 .user-role-dropdown {
 	.user-role__control {
 		background: $color-bg-form;
-		padding: 0.69em 3.75em 0.69em 1.3125em;
+		padding: 0.5em 3.75em 0.5em 1.3125em;
 		min-height: 40px;
 		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
@@ -83,10 +83,10 @@
 			max-height: 250px;
 			.user-role__option {
 				border-bottom: 1.4px solid $color-hover;
-				padding: 0.8125em 4.0625em 0.8125em 1.25em;
+				padding: 0.625em 4.0625em 0.625em 1.25em;
 				@include flex;
 				@include align-items(center);
-				min-height: 50px;
+				min-height: 40px;
 				cursor: pointer;
 				&:last-child {
 					border-bottom: 0px;
