@@ -4,16 +4,27 @@ import { Box, Typography } from '@material-ui/core';
 import { OKRDrawer } from './OKRDrawer';
 import WeeklyTrend from './WeeklyTrend';
 import { OKRButton } from './OKRButton';
+import ReactDateRangePicker from './ReactDateRangePicker';
 import chartStaticDetails from './WeeklyTrendStaticData.json';
+import moment from 'moment';
+import { getDueDays } from '../../config/utils';
+import { Enums } from '../../config/enums';
 
 export const WeeklyTrendDetails = (props) => {
-	const { openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer } = props;
+	// console.log('props ===> ', props);
+	const { openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer, userSelectedCycle } = props;
+	// console.log('userSelectedCycle ===> ', userSelectedCycle);
+	// console.log('openWeeklyTrendDrawer ===> ', openWeeklyTrendDrawer);
+	const { okr, type, confidenceValue } = openWeeklyTrendDrawer?.data || {};
+	// console.log('openWeeklyTrendDrawer Details ===> ', okr, type, confidenceValue);
 	// const { t } = useTranslation();
 	const staticChartColors = ['#2BEDE1', '#9F9CF5', '#FF9BE9', '#EA9246'];
 	const [zoomTypeValue, setZoomTypeValue] = useState('1M');
 	const [chartData, setChartData] = useState([]);
 	const [categories, setCategories] = useState([]);
 	const [chartColors, setChartColors] = useState([]);
+	const [selectedDateRange, setSelectedDateRange] = useState(null);
+	const [dueDaysDiff, setDueDaysDiff] = useState(0);
 
 	useEffect(() => {
 		if (zoomTypeValue === '1W') {
@@ -99,8 +110,46 @@ export const WeeklyTrendDetails = (props) => {
 											/>
 										</Box>
 									</Box>
+
 									<Box className='weekly-trends-date-filter'>
 										<Typography variant='subtitle2'>Date Filter</Typography>
+										<ReactDateRangePicker
+											type={'WeeklyTrend'}
+											currentCycleEndDate={new Date(okr?.dueDate || new Date())}
+											startDateValue={okr.startDate}
+											endDateValue={okr.dueDate}
+											minimumDate={new Date(okr?.startDate || new Date())}
+											maximumDate={new Date(okr?.dueDate || new Date())}
+											handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
+												if (selectionType === 'range') {
+													const startDt = moment(start);
+													const endDt = moment(end);
+													const daysDiff = getDueDays(startDt, endDt);
+													setDueDaysDiff(daysDiff);
+												}
+												setSelectedDateRange(range);
+												// dateChangeHandler(range, start, end, selectionType);
+												console.log(range, start, end, selectionType);
+											}}
+											bottomChildComponent={
+												userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+													<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
+												) : (
+													<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
+												)
+											}
+											allCycleDetails={[]}
+											dueDaysDiff={dueDaysDiff}
+											setDueDaysDiff={setDueDaysDiff}
+											isCurrentCycle={userSelectedCycle}
+											selectedDateRange={selectedDateRange}
+											setSelectedDateRange={setSelectedDateRange}
+											numberOfCalendars={Enums.TWO}
+											isDateRangeTextFieldVisible={false}
+											isOnlyDueDateVisible={false}
+											isCycleVisible={false}
+											isEndOfMonthVisible={false}
+										/>
 									</Box>
 								</Box>
 

@@ -220,20 +220,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			const updatedData =
 				Boolean(metricMasters) && metricMasters.length
 					? metricMasters.map(async (item: any, index: number) => {
-						let SvgIcon: any = `${item.name}Icon`;
-						let Icon: any = await import(`../../../config/svg/MyGoalSvg`);
-						item.Component = Icon[SvgIcon];
-						item.activeButton = '';
-						if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
-							//item.activeButton = Enums.ACTIVE;
-							//item.isDisabled = true;
-							//updateKeyAttrDetail('metricId', item.metricId);
-						}
-						return item;
-					})
+							let SvgIcon: any = `${item.name}Icon`;
+							let Icon: any = await import(`../../../config/svg/MyGoalSvg`);
+							item.Component = Icon[SvgIcon];
+							item.activeButton = '';
+							if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
+								//item.activeButton = Enums.ACTIVE;
+								//item.isDisabled = true;
+								//updateKeyAttrDetail('metricId', item.metricId);
+							}
+							return item;
+					  })
 					: [];
 			setMetricData(await Promise.all(updatedData));
-		} catch (e) { }
+		} catch (e) {}
 	};
 
 	const handleMetricChangeCloseModal = (event: any, type: Number) => {
@@ -350,13 +350,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
 				? metricMasters.map((item: any) => {
-					item.activeButton = '';
-					item.isDisabled = false;
-					if (item.metricId === data.metricId) {
-						item.activeButton = 'active';
-					}
-					return item;
-				})
+						item.activeButton = '';
+						item.isDisabled = false;
+						if (item.metricId === data.metricId) {
+							item.activeButton = 'active';
+						}
+						return item;
+				  })
 				: [];
 		if (data.metricId === 2) {
 			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
@@ -412,10 +412,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							? props.userSelectedCycle?.cycleStatus === 3 && contributorDetails.length
 								? t('futureCycleMetricUpdate')
 								: contributorDetails.length > 0
-									? t('allContributors')
-									: !contributorDetails.length && parseInt(goalDetail.kr.currentValue) > 0
-										? t('contributionLost')
-										: ''
+								? t('allContributors')
+								: !contributorDetails.length && parseInt(goalDetail.kr.currentValue) > 0
+								? t('contributionLost')
+								: ''
 							: t('metricChangeAlert'),
 					module: 'user',
 					event,
@@ -825,8 +825,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
 
-	const handleOpenWeeklyTrend = (event: any) => {
-		setOpenWeeklyTrendDrawer({ open: true });
+	const handleOpenWeeklyTrend = (event: any, details: any, type: number, confidenceValue: number) => {
+		setOpenWeeklyTrendDrawer({ open: true, data: { okr: details, type, confidenceValue } });
 	};
 
 	const handleWeightChange = (event: any) => {
@@ -936,10 +936,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
 										) > new Date()
 											? new Date(
-												goalDetail.actionType === 'editKR'
-													? goalDetail?.okr.startDate
-													: objectiveStartDate || new Date()
-											)
+													goalDetail.actionType === 'editKR'
+														? goalDetail?.okr.startDate
+														: objectiveStartDate || new Date()
+											  )
 											: new Date()
 									}
 									maximumDate={
@@ -995,7 +995,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<KrConfidence
 									{...props}
 									confidenceLabel={true}
-									handleOpenWeeklyTrend={handleOpenWeeklyTrend}
+									handleOpenWeeklyTrend={(event: any) =>
+										handleOpenWeeklyTrend(
+											event,
+											keyAttribute,
+											props?.type || keyAttribute.krStatusId === Enums.KR_STATUS_PENDING ? 3 : 2,
+											keyAttribute.confidenceId
+										)
+									}
 									handleConfidenceClick={(confidenceValue: number) => {
 										updateKeyAttrDetail('confidenceId', confidenceValue);
 									}}
@@ -1104,10 +1111,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													keyAttribute.startValue
 														? keyAttribute.startValue
 														: isStartValueUpdated
+														? keyAttribute.startValue
 															? keyAttribute.startValue
-																? keyAttribute.startValue
-																: ''
-															: keyAttribute.startValue || ''
+															: ''
+														: keyAttribute.startValue || ''
 												}
 												className='current-value helperText-bottom'
 												id={'kr-start-date'}
@@ -1152,8 +1159,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
+															inputComponent: NumberFormatComponent,
+														}),
 													startAdornment: (
 														<InputAdornment position='start'>
 															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1181,10 +1188,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													keyAttribute.targetValue
 														? keyAttribute.targetValue
 														: isTargetValueUpdated
+														? keyAttribute.targetValue
 															? keyAttribute.targetValue
-																? keyAttribute.targetValue
-																: ''
-															: keyAttribute.targetValue || ''
+															: ''
+														: keyAttribute.targetValue || ''
 												}
 												className='target-value helperText-bottom'
 												id={'kr-target-date'}
@@ -1230,8 +1237,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-														inputComponent: NumberFormatComponent,
-													}),
+															inputComponent: NumberFormatComponent,
+														}),
 													startAdornment: (
 														<InputAdornment position='start'>
 															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1262,7 +1269,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							) : (
 								<>
 									{(goalDetail?.okr?.goalTypeId === 0 && goalDetail.actionType === 'editKR') ||
-										(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
+									(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
 										<Box className='drawer-input-field'>
 											<Box className='kr-assign-contributor assignee-data'>
 												<Box className='assign-contributor-label'>
@@ -1292,9 +1299,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-										(objectiveDetail.owner !== loggedInUserDetail.employeeId &&
-											goalDetail?.actionType !== 'addNewKr')) &&
-										goalDetail?.kr?.isContributorOnly !== true ? (
+											(objectiveDetail.owner !== loggedInUserDetail.employeeId &&
+												goalDetail?.actionType !== 'addNewKr')) &&
+									  goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
 										<Box
@@ -1351,7 +1358,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													userSelectedCycle={okrCycleDetail}
 													isKeyResultDrawer={
 														goalDetail.actionType === 'editKR' &&
-															goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
+														goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
 															? true
 															: false
 													}
