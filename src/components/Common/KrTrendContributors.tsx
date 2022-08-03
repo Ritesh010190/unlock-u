@@ -8,7 +8,17 @@ export const KrTrendContributors: React.FC<any> = (props) => {
 	
 	return (
 		 <Box>
-			
+			   {/* <AvatarGroup
+								max={max || 10}
+								className={}
+							>
+								<Avatar
+												className={`}
+												key={`user-icon-${item.employeeId}`}
+												alt={`${item.firstName} ${item.lastName}`}
+												src={item.imagePath || item.image || ''}
+											/>
+							</AvatarGroup> */}
 		 </Box>
 	);
 };
