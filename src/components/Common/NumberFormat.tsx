@@ -25,6 +25,7 @@ export const NumberFormatComponent = (props: any) => {
 			}}
 			thousandSeparator
 			isNumericString
+			allowNegative={false}
 			allowLeadingZeros={true}
 		/>
 	);
