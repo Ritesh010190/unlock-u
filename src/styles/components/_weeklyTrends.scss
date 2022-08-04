@@ -60,10 +60,19 @@
 			}
 		}
 	}
+	.wt-chart-info{
+		padding-bottom: 7px;
+		@include flex;
+		@include justify-content(space-between);
+		.MuiTypography-subtitle1{
+			font-style: italic;
+		}
+	}
 }
 
 /**trend contributor css start here**/
 .trend-contributors {
+	margin-bottom: 1.5em;
 	.trend-contributors-group {
 		position: relative;
 		display: inline-flex;

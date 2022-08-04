@@ -12,6 +12,7 @@ import AlertDialog from './Dialog';
 import { OKRButton } from './OKRButton';
 import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
+import { ForwardArrow } from '../../config/svg/ArrowSvg';
 
 // Not in use for now == below commented code is used for End Of month buttons
 /*const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
@@ -266,21 +267,21 @@ export default function ReactDateRangePicker(props) {
 	return (
 		<>
 			{type === 'WeeklyTrend' && (
-				<Box className='timeline-field'>
+				<Box className='timeline-field wt-timeline-field'>
 					<Box className='calendar-btn'>
 						<OKRButton
+							className='wt-date-btn'
 							title={selectedDateRange && selectedDateRange.start ? `${getMonthDateYear(selectedDateRange.start)}` : ''}
 							text={selectedDateRange && selectedDateRange.start ? `${getMonthDateYear(selectedDateRange.start)}` : ''}
-							icon={<CalendarIcon />}
 							handleClick={(e) => {
 								handleCalenderToggle(e);
 							}}
 						/>
-						<Typography>-</Typography>
+						<ForwardArrow />
 						<OKRButton
+							className='wt-date-btn'
 							title={selectedDateRange && selectedDateRange.end ? `${getMonthDateYear(selectedDateRange.end)}` : ''}
 							text={selectedDateRange && selectedDateRange.end ? `${getMonthDateYear(selectedDateRange.end)}` : ''}
-							icon={<CalendarIcon />}
 							handleClick={(e) => {
 								handleCalenderToggle(e);
 							}}
