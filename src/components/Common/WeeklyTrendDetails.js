@@ -114,7 +114,6 @@ export const WeeklyTrendDetails = (props) => {
 									</Box>
 
 									<Box className='weekly-trends-date-filter'>
-										<Typography variant='subtitle2'>Date Filter</Typography>
 										<ReactDateRangePicker
 											type={'WeeklyTrend'}
 											currentCycleEndDate={new Date(okr?.dueDate || new Date())}
