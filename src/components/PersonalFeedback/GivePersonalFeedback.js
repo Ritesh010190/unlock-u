@@ -631,7 +631,7 @@ const GivePersonalFeedback = (props) => {
 											}
 										/>
 									</ListItem>
-									<List className='comments-sub-list'>
+									<List className='comments-sub-list comments-sub-given-list'>
 										<ListItem>
 											<ListItemText primary={`${feedbackData.askByRequestRemark}`} />
 										</ListItem>

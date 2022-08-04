@@ -76,9 +76,15 @@
 			}
 		}
 		&.comments-sub-list {
+			margin-top: 1em;
 			li {
 				padding-left: 4em;
 				font-size: 14px;
+			}
+			&.comments-sub-given-list {
+				li {
+					padding-left: 0px;
+				}
 			}
 		}
 		li {
