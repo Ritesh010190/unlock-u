@@ -130,6 +130,7 @@
             button {
                 padding: 0;
                 .MuiButton-label{
+                    min-width: 95px;
                     @include flex;
                     @include justify-content(space-between);
                     font-size: $font-size-h6;
