@@ -311,7 +311,7 @@ export default function ReactDateRangePicker(props) {
 						<OKRButton
 							title={
 								props.isCreationFlow
-									? 'Set a Timeline'
+									? t('blankSelection')
 									: selectionType === 'range'
 									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
 										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
@@ -362,7 +362,11 @@ export default function ReactDateRangePicker(props) {
 				>
 					<Box className='calender-control-area'>
 						<Box className='date-range-header' id='mainCylceDiv'>
-							<Typography>Set Dates</Typography>
+							{selectionType === 'range' ? (
+								<Typography>{t('dateRangeTitle')}</Typography>
+							) : (
+								<Typography>{t('singleDateTitle')}</Typography>
+							)}
 							{isCycleVisible && (
 								<CycleDropdown
 									allCycleDetails={allCycleDetails}
@@ -400,7 +404,17 @@ export default function ReactDateRangePicker(props) {
 						/>
 						<Box className='calender-footer-bar'>
 							<Typography>{bottomChildComponent}</Typography>
-							{selectionType === 'range' ? <Typography>{'Select start and end date'}</Typography> : <></>}
+							{selectionType === 'range' ? (
+								<Typography>{`${t('dateRangeBottomRightText')}: ${
+									selectionType === 'range'
+										? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+											? getMonthDateYear(selectedDateRange.start) + ' - ' + getMonthDateYear(selectedDateRange.end)
+											: ''
+										: ''
+								}`}</Typography>
+							) : (
+								<></>
+							)}
 						</Box>
 					</Box>
 				</OKRPopover>

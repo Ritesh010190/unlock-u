@@ -68,8 +68,17 @@
                             }
                         }
                         &.DateRangePicker__CalendarSelection--end{
-                            border-bottom-right-radius: 100%;
-                            border-top-right-radius: 100%;
+                            background-color: $color-text-selection;
+                            border-radius: 100%;
+                            &::before{
+                                content: '';
+                                position: absolute;
+                                top:0;
+                                right: 50%;
+                                width: 50%;
+                                height: 100%;
+                                background-color: rgba($color-text-selection, 0.3);
+                            }
                         }
                     }
                     .DateRangePicker__CalendarSelection--single{

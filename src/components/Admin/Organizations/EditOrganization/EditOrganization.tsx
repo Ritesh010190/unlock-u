@@ -35,6 +35,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [cycleList, setCycleList] = useState([]);
 	const [selectedCycle, setSelectedCycle] = useState({});
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
+	const [orgOriginalData, setOrgOriginalData] = useState<any>({});
 	const [selectedDate, setDate] = useState(moment('2020-12-12'));
 	const [errors, setErrors] = useState<any>({});
 	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
@@ -174,6 +175,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (parentOrganisation && parentOrganisation.teamId) {
 			setOrganisationDetails(parentOrganisation);
+			setOrgOriginalData(parentOrganisation)
 			let updateList = [];
 			updateList =
 				parentOrganisation.assignedUsers.length > 0
@@ -277,6 +279,11 @@ export const EditOrganization: React.FC<any> = (props) => {
 					showApiMsgs(t('orgUpdatedSuccess'), 'success');
 					props.handleOrgUpdate();
 					handleClose();
+					if (response.data?.entity?.teamHeadId === 0 && orgOriginalData.teamHeadId != response.data?.entity?.teamHeadId) {
+							setTimeout(() => {
+								showApiMsgs(t('unlockValetAddMsg'), 'success');
+							}, 1000);
+					}
 				} else {
 					const responseAPI = response.data.messageList;
 					const keys = Object.keys(responseAPI);
@@ -492,13 +499,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		let isValidForm = true;
 		if (organisationDetails.teamName === '') {
 			isValidForm = false;
-		} else if (organisationDetails.teamName !== '' && organisationDetails.teamHeadId === 0) {
-			setErrors({
-				errors,
-				leader: t('selectTeamLeader'),
-			});
-			isValidForm = false;
-		}
+		} 
 		return isValidForm;
 	};
 
