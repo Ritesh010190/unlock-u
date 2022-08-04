@@ -2172,3 +2172,14 @@ body .MuiPopover-root {
 		}
 	}
 }
+.overlayForRedirection{
+	position: fixed;
+	top: 4px;
+	left: 0;
+	width: 100%;
+	height: calc(100% + 56px);
+	background-color: #fff;
+	opacity: 0.5;
+	z-index: 9999;
+	pointer-events: none;
+}

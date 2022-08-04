@@ -139,6 +139,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																<Box className='timeline-field'>
 																	<Box className='calendar-btn'>
 																		<OKRButton
+																			tooltipClassName='tooltip-layout3'
 																			text={`${getMonthDate(item.dueDate)} (${props.userSelectedCycle.label})`}
 																			handleClick={(e: any) => {
 																				props.updateCalloutPanel && props.updateCalloutPanel('');
@@ -225,6 +226,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																<Box className='timeline-field'>
 																	<Box className='calendar-btn'>
 																		<OKRButton
+																			tooltipClassName='tooltip-layout3'
 																			text={`${getMonthDate(item.dueDate)} (${props.userSelectedCycle.label})`}
 																			title={
 																				<>
@@ -309,22 +311,23 @@ const AddNewKr: React.FC<any> = (props: any) => {
 											</ListItem>
 
 											<ListItem className='okr-col3 newKrList'>
-											{item.keyDescription && item.keyDescription.trim() !== '' && (<Box className='confidence-btn-wrap'>
-													
-													<KrConfidencePopper
-														kr={item}
-														type={2}
-														canUpdateConfidence={false}
-														currentUser={currentUser}
-														confidenceValue={item.confidenceId}
-														showWeekelyTrend={false}
-														isTeamView={props.isTeamView}
-														updateKrData={(confidenceId:number) => handleNewKeyResultChange(confidenceId, 'confidenceId', item)}
-
-														{...props}
-													/>
-
-												</Box>)}
+												{item.keyDescription && item.keyDescription.trim() !== '' && (
+													<Box className='confidence-btn-wrap'>
+														<KrConfidencePopper
+															kr={item}
+															type={2}
+															canUpdateConfidence={false}
+															currentUser={currentUser}
+															confidenceValue={item.confidenceId}
+															showWeekelyTrend={false}
+															isTeamView={props.isTeamView}
+															updateKrData={(confidenceId: number) =>
+																handleNewKeyResultChange(confidenceId, 'confidenceId', item)
+															}
+															{...props}
+														/>
+													</Box>
+												)}
 											</ListItem>
 											<ListItem className='okr-col4 newKrList'>
 												<OkrProgressBar
