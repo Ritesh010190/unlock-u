@@ -411,7 +411,7 @@
 	"ProfileImageFileTypeText": "Invalid file type. It should be",
 	"ProfileImageUpdateText": "Profile image updated successfully!",
 	"ProfileImageLabelText": "Upload Image",
-	"ProfileImageZoomText": "Zoom",
+	"zoomLabel": "Zoom",
 	"ProfileImageStraightenText": "Straighten",
 	"InsightsOneOnOne": "1:1 requested",
 	"InsightsRequested": "Requested",
@@ -978,5 +978,7 @@
 	"dateRangeTitle": "Set: Start Date - Due Date",
 	"singleDateTitle": "Set: Due Date",
 	"dateRangeBottomRightText": "Selected Timeline",
-	"blankSelection": "Set a Timeline"
+	"blankSelection": "Set a Timeline",
+	"wtZoomInfoText": "Click and drag in plot area to zoom in.",
+	"wtUpdatedOn": "Updated on Jun 8, 2022 05:18"
 }

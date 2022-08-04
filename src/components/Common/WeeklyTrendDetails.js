@@ -1,19 +1,107 @@
 import React, { Fragment, useEffect, useState } from 'react';
-// import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@material-ui/core';
 import { OKRDrawer } from './OKRDrawer';
 import WeeklyTrend from './WeeklyTrend';
 import { OKRButton } from './OKRButton';
+import ReactDateRangePicker from './ReactDateRangePicker';
 import chartStaticDetails from './WeeklyTrendStaticData.json';
+import moment from 'moment';
+import { getDueDays, getMonthDateYear } from '../../config/utils';
+import { Enums } from '../../config/enums';
+import { KrTrendContributors } from './KrTrendContributors';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const WeeklyTrendDetails = (props) => {
-	const { openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer } = props;
-	// const { t } = useTranslation();
-	const staticChartColors = ['#2BEDE1', '#9F9CF5', '#FF9BE9', '#EA9246'];
-	const [zoomTypeValue, setZoomTypeValue] = useState('1M');
+	const {
+		t,
+		openWeeklyTrendDrawer,
+		setOpenWeeklyTrendDrawer,
+		userSelectedCycle,
+		getWeeklyTrendDetails,
+		okrMasterData,
+	} = props;
+	const { confidences } = okrMasterData || {};
+	const { okr, type, confidenceValue } = openWeeklyTrendDrawer?.data || {};
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const staticChartColors = ['#2BEDE1', '#9F9CF5', '#FF9BE9', '#EA9246']; // ['#6CF', '#39F', '#06C', '#036']
+	const chartDefaultData = [
+		{
+			name: 'My Confidence',
+			lineWidth: 1,
+			color: staticChartColors[0],
+			marker: {
+				enabled: true,
+				symbol: 'circle',
+			},
+			tooltip: {
+				useHTML: true,
+				headerShape: 'square',
+				headerFormat: '<span style="text-align: center"><b>{series.name}</b></span>',
+				pointFormat: '<span> on {point.xLabel} is {point.type}</span>',
+			},
+			yAxis: 1,
+			data: [],
+		},
+		{
+			name: 'My Progress',
+			lineWidth: 1,
+			color: staticChartColors[1],
+			marker: {
+				enabled: true,
+				symbol: 'circle',
+			},
+			tooltip: {
+				headerFormat: '<b>{series.name}</b><br>',
+				pointFormat: '{point.xLabel} - {point.y:.2f} %',
+			},
+			data: [],
+		},
+		{
+			name: 'Avg. Team Confidence',
+			lineWidth: 1,
+			color: staticChartColors[2],
+			marker: {
+				enabled: true,
+				symbol: 'circle',
+			},
+			tooltip: {
+				useHTML: true,
+				headerFormat: '<span style="text-align: center"><b>{series.name}</b></span>',
+				pointFormat: '<span> on {point.xLabel} is {point.type}</span>',
+			},
+			yAxis: 1,
+			data: [],
+		},
+		{
+			name: 'Avg. Team Progress',
+			lineWidth: 1,
+			color: staticChartColors[3],
+			marker: {
+				enabled: true,
+				symbol: 'circle',
+			},
+			tooltip: {
+				headerFormat: '<b>{series.name}</b><br>',
+				pointFormat: '{point.xLabel} - {point.y:.2f} %',
+			},
+			data: [],
+		},
+	];
+
+	const [zoomTypeValue, setZoomTypeValue] = useState(); //'1M'
 	const [chartData, setChartData] = useState([]);
 	const [categories, setCategories] = useState([]);
 	const [chartColors, setChartColors] = useState([]);
+	const [selectedDateRange, setSelectedDateRange] = useState(null);
+	const [dueDaysDiff, setDueDaysDiff] = useState(0);
+	const [weeklyTrendAPIResp, setWeeklyTrendAPIResp] = useState(null);
+	const [contributorList, setContributorList] = useState([]);
+	const [ownerData, setOwnerData] = useState({});
+
+	useEffect(() => {
+		getWeeklyTrendData();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	useEffect(() => {
 		if (zoomTypeValue === '1W') {
@@ -42,7 +130,6 @@ export const WeeklyTrendDetails = (props) => {
 		}
 	};
 	const generateSeriesData = (zoomValue) => {
-		// console.log('generateSeriesData ===>', zoomValue);
 		if (zoomValue === '1W') {
 			return chartStaticDetails[zoomValue]?.chartData;
 		} else if (zoomValue === '1M') {
@@ -64,6 +151,138 @@ export const WeeklyTrendDetails = (props) => {
 		setZoomTypeValue(zoomType || '1W');
 	};
 
+	const getWeeklyTrendData = () => {
+		const requestPayload = `goalKeyId=${okr?.goalKeyId || 0}&cycle=${cycleId || 0}`;
+		getWeeklyTrendDetails(requestPayload)
+			.then((resp) => {
+				if (resp && resp?.status && resp?.status === 200 && resp?.data) {
+					const { entity } = resp?.data || {};
+					if (entity) {
+						const { auditReportDetails, weeklyTrendContributors } = entity || {};
+						setWeeklyTrendAPIResp(entity);
+						convertAPIRespForChart(auditReportDetails);
+						convertAPIRespForContributor(weeklyTrendContributors);
+					} else {
+						console.warn('No Data...', resp);
+					}
+				}
+			})
+			.catch((error) => {
+				console.error(error);
+			});
+	};
+
+	const convertAPIRespForChart = (auditReportDetails) => {
+		const categoriesData = [];
+		const seriesOneData = [];
+		const seriesTwoData = [];
+		const seriesThreeData = [];
+		const seriesFourData = [];
+
+		auditReportDetails &&
+			auditReportDetails.length &&
+			[...auditReportDetails].forEach((element, indexVal) => {
+				const {
+					date,
+					myConfidenceId,
+					averageConfidenceId,
+					myConfidence,
+					myProgress,
+					averageConfidence,
+					averageProgress,
+				} = element;
+				const myConfType =
+					confidences && confidences.length
+						? confidences.find((item) => item?.confidenceValue === myConfidenceId)
+						: { confidenceName: 'Low' };
+				const avgConfType =
+					confidences && confidences.length
+						? confidences.find((item) => item?.confidenceValue === averageConfidenceId)
+						: { confidenceName: 'Low' };
+				const xCategory = date ? getMonthDateYear(date) : '';
+				categoriesData.push(xCategory);
+				seriesOneData.push({
+					y: myConfidence ? parseInt(myConfidence) : 0,
+					xLabel: xCategory || '',
+					type: myConfType?.confidenceName || '',
+				});
+				seriesTwoData.push({
+					y: myProgress ? parseInt(myProgress) : 0,
+					xLabel: xCategory || '',
+					type: '',
+				});
+				seriesThreeData.push({
+					y: averageConfidence ? parseInt(averageConfidence) : 0,
+					xLabel: xCategory || '',
+					type: avgConfType?.confidenceName || '',
+				});
+				seriesFourData.push({
+					y: averageProgress ? parseInt(averageProgress) : 0,
+					xLabel: xCategory || '',
+					type: '',
+				});
+			});
+		chartDefaultData.forEach((ele, index) => {
+			if (index === 0) {
+				ele.data = [...seriesOneData];
+			}
+			if (index === 1) {
+				ele.data = [...seriesTwoData];
+			}
+			if (index === 2) {
+				ele.data = [...seriesThreeData];
+			}
+			if (index === 3) {
+				ele.data = [...seriesFourData];
+			}
+		});
+		// console.log('categoriesData ===> ', chartDefaultData, categoriesData);
+		setChartData(chartDefaultData || []);
+		setCategories(categoriesData || []);
+		setChartColors(staticChartColors);
+	};
+
+	const convertAPIRespForContributor = (weeklyTrendContributors) => {
+		// const weeklyTrendContributors = chartStaticDetails?.APIResp?.entity?.weeklyTrendContributors;
+		const onlyContributor =
+			weeklyTrendContributors && weeklyTrendContributors.length
+				? weeklyTrendContributors.filter((item) => item.isOwner !== 1)
+				: [];
+		onlyContributor && onlyContributor.length && setContributorList([...onlyContributor]);
+		setOwnerData(
+			weeklyTrendContributors && weeklyTrendContributors.length
+				? weeklyTrendContributors.find((item) => item.isOwner === 1)
+				: {}
+		);
+	};
+
+	const dateChangeHandler = (_range, start, end, _selectionType) => {
+		const { auditReportDetails } = weeklyTrendAPIResp || {};
+		const dateObj = {
+			start: start ? getMonthDateYear(start) : '',
+			end: end ? getMonthDateYear(end) : '',
+			startIndex: 0,
+			lastIndex: auditReportDetails.length - 1,
+		};
+		auditReportDetails &&
+			auditReportDetails.length &&
+			[...auditReportDetails].forEach((element, indexVal) => {
+				const { date } = element;
+				const xCategory = date ? getMonthDateYear(date) : '';
+				if (xCategory === dateObj.start) {
+					dateObj.startIndex = indexVal;
+				}
+				if (xCategory === dateObj.end) {
+					dateObj.lastIndex = indexVal;
+				}
+			});
+		const filterData = auditReportDetails.filter(
+			(_item, index) => index >= dateObj.startIndex && index <= dateObj.lastIndex
+		);
+		console.log(filterData);
+		convertAPIRespForChart(auditReportDetails);
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -73,11 +292,21 @@ export const WeeklyTrendDetails = (props) => {
 				headerTitle={'Key Result Weekly Trend'}
 				children={
 					<Box className='drawer-inner-content'>
-						<Box className='kr-weekly-trends-area'>
+						<Box className='drawer-content-panel okr-drawer-form-area kr-weekly-trends-area'>
+							<KrTrendContributors
+								max={Enums.THREE}
+								confidences={confidences}
+								contributorList={contributorList}
+								ownerData={ownerData}
+							/>
+							<Box className='wt-chart-info'>
+								<Typography variant='subtitle1'>{t('wtZoomInfoText')}</Typography>
+								<Typography variant='subtitle2'>{t('wtUpdatedOn')}</Typography>
+							</Box>
 							<Box className='weekly-trends-chart-area'>
-								<Box className='weekly-trends-chart-top'>
+								<Box className='weekly-trends-chart-top' style={{ display: 'none' }}>
 									<Box className='weekly-trends-zoom-filter'>
-										<Typography variant='subtitle2'>Zoom: </Typography>
+										<Typography variant='subtitle2'>{t('zoomLabel')}:</Typography>
 										<Box>
 											<OKRButton
 												className={zoomTypeValue === '1W' ? 'active' : ''}
@@ -99,13 +328,52 @@ export const WeeklyTrendDetails = (props) => {
 											/>
 										</Box>
 									</Box>
+
 									<Box className='weekly-trends-date-filter'>
-										<Typography variant='subtitle2'>Date Filter</Typography>
+										<ReactDateRangePicker
+											type={'WeeklyTrend'}
+											currentCycleEndDate={new Date(okr?.dueDate || new Date())}
+											startDateValue={okr.startDate}
+											endDateValue={okr.dueDate}
+											minimumDate={new Date(okr?.startDate || new Date())}
+											maximumDate={new Date(okr?.dueDate || new Date())}
+											handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
+												if (selectionType === 'range') {
+													const startDt = moment(start);
+													const endDt = moment(end);
+													const daysDiff = getDueDays(startDt, endDt);
+													setDueDaysDiff(daysDiff);
+												}
+												setSelectedDateRange(range);
+												dateChangeHandler(range, start, end, selectionType);
+											}}
+											bottomChildComponent={
+												userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+													<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
+												) : (
+													<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
+												)
+											}
+											allCycleDetails={[]}
+											dueDaysDiff={dueDaysDiff}
+											setDueDaysDiff={setDueDaysDiff}
+											isCurrentCycle={userSelectedCycle}
+											selectedDateRange={selectedDateRange}
+											setSelectedDateRange={setSelectedDateRange}
+											selectionType={'range'}
+											numberOfCalendars={Enums.TWO}
+											isDateRangeTextFieldVisible={false}
+											isOnlyDueDateVisible={false}
+											isCycleVisible={false}
+											isEndOfMonthVisible={false}
+										/>
 									</Box>
 								</Box>
 
-								{chartData && chartData.length && (
+								{chartData && chartData.length ? (
 									<WeeklyTrend categories={categories} chartData={chartData} chartColors={chartColors} />
+								) : (
+									<></>
 								)}
 							</Box>
 						</Box>

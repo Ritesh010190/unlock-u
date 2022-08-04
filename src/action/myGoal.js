@@ -61,6 +61,7 @@ import {
 	postCheckInAPI,
 	getReportingEmployeeDataAPI,
 	updateConfidenceApi,
+	getWeeklyTrendDetailsAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -484,15 +485,14 @@ export const getOkrMasterData = () => {
 		return getOkrMasterDataApi()
 			.then((response) => {
 				if (response.status === 200) {
-					let confidenceMapping={}
+					let confidenceMapping = {};
 					response.data.entity.confidences.forEach((element) => {
 						confidenceMapping[element.confidenceValue] = {
-							name:element.confidenceName,
-							descrip:element.description
-						}
-					}
-					);
-					response.data.entity.confidenceMapping = confidenceMapping
+							name: element.confidenceName,
+							descrip: element.description,
+						};
+					});
+					response.data.entity.confidenceMapping = confidenceMapping;
 
 					dispatch(getOkrMasterCompleted(response.data));
 				} else {
@@ -922,5 +922,11 @@ export const updateCheckInData = (data, type) => {
 export const updateConfidenceData = (data) => {
 	return () => {
 		return updateConfidenceApi(data);
+	};
+};
+
+export const getWeeklyTrendDetails = (data) => {
+	return () => {
+		return getWeeklyTrendDetailsAPI(data);
 	};
 };

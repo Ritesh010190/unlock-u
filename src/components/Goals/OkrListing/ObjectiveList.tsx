@@ -993,8 +993,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleOpenWeeklyTrend = (event: any) => {
-		setOpenWeeklyTrendDrawer({ open: true });
+	const handleOpenWeeklyTrend = (event: any, okr: any, type: number, confidenceValue: number) => {
+		setOpenWeeklyTrendDrawer({ open: true, data: { okr, type, confidenceValue } });
 	};
 
 	return (
@@ -1420,7 +1420,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									<KrConfidencePopper
 										okr={okr}
 										type={1}
-										handleOpenWeeklyTrend={handleOpenWeeklyTrend}
+										handleOpenWeeklyTrend={(event: any) => handleOpenWeeklyTrend(event, okr, 1, 0)}
 										{...props}
 										confidenceValue={0}
 									/>
@@ -1894,7 +1894,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															type={kr.krStatusId === Enums.KR_STATUS_PENDING ? 3 : 2}
 															canUpdateConfidence={!currentUser && kr.krStatusId !== Enums.KR_STATUS_PENDING}
 															currentUser={currentUser}
-															handleOpenWeeklyTrend={handleOpenWeeklyTrend}
+															handleOpenWeeklyTrend={(event: any) =>
+																handleOpenWeeklyTrend(
+																	event,
+																	kr,
+																	kr.krStatusId === Enums.KR_STATUS_PENDING ? 3 : 2,
+																	kr.confidenceId
+																)
+															}
 															confidenceValue={kr.confidenceId}
 															isTeamView={props.isTeamView}
 															//hidePopover={props.isPastCycle}
