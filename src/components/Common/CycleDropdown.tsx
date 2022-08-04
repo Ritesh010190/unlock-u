@@ -128,12 +128,12 @@ export const CycleDropdown: React.FC<any> = (props) => {
 									(keys.cycleStatus === Enums.CURRENT_CYCLE_ID || keys.cycleStatus === Enums.FUTURE_CYCLE_ID) && (
 										<ExpansionPanel
 											key={`navigation-${idx}`}
-											expanded={
-												currentCycleId &&
-												keys.quarterDetails.find((item: any) => item.organisationCycleId === currentCycleId)
-													? true
-													: expanded === keys
-											}
+											// expanded={
+											// 	currentCycleId &&
+											// 	keys.quarterDetails.find((item: any) => item.organisationCycleId === parseInt(currentCycleId))
+											// 		? true
+											// 		: expanded === keys
+											// }
 											onChange={handleChange(keys)}
 											id={`navigation-${idx}`}
 										>

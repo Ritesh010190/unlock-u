@@ -312,7 +312,8 @@ export const AddTeam: React.FC<any> = (props) => {
 				}
 			}
 		}
-		if (((isEditForm && tlStatus) || !isEditForm) && teamFormData?.teamLeaderId?.firstName === '' &&
+		if (((isEditForm && tlStatus) || !isEditForm) && 
+			teamFormData?.teamLeaderId?.firstName === '' &&
 			teamFormData?.teamLeaderId?.lastName === '' &&
 			(teamFormData?.teamLeaderId?.employeeId === '' || 
 			teamFormData?.teamLeaderId?.employeeId === 0) &&
