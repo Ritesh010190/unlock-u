@@ -146,14 +146,14 @@
 	&.disable {
 		opacity: 0.8;
 		.PhoneInputInput {
-			color: rgba(41, 41, 41, 0.4);
+			color: rgba($color-primary2, 0.4);
 		}
 		.PhoneInputCountryIcon {
 			opacity: 0.6;
 		}
 		.MuiFormLabel-root {
 			opacity: 0.8;
-			color: rgba(41, 41, 41, 0.5);
+			color: rgba($color-primary2, 0.5);
 		}
 	}
 }
