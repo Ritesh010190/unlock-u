@@ -200,7 +200,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 					isSaveButtonDisabled={false}
 					saveButtonText={'Next'}
 					showBackButton={currentScreen === 1}
-					drawerClassName={'main-drawer-panel main-drawer-subpanel'}
+					drawerClassName={'main-drawer-panel main-drawer-subpanel drawer-no-footer'}
 					isAnyDrawerOpened={props.isAnyDrawerOpened}
 					appDrawerInfo={props.appDrawerInfo}
 					// hideCloseIcon={true}

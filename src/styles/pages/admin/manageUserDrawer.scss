@@ -27,7 +27,7 @@
 		}
 	}
 	.users-listing {
-		margin: 0.5em -0.625em 0;
+		margin: 0em -0.625em 0;
 		.chip-group {
 			@include flex;
 			flex-wrap: wrap;
@@ -43,5 +43,8 @@
 				}
 			}
 		}
+	}
+	.userCount {
+		padding-top: 0px;
 	}
 }

@@ -94,9 +94,13 @@ export const ManageUserPermissionForm: React.FC<any> = (props) => {
 								disableSearch={true}
 							/>
 						</Box>
-						<Box className='role-description'>
-							<Box dangerouslySetInnerHTML={{ __html: selectedRole[0]?.roleDescription }}></Box>
-						</Box>
+						{selectedRole && selectedRole[0]?.roleDescription ? (
+							<Box className='role-description'>
+								<Box dangerouslySetInnerHTML={{ __html: selectedRole[0]?.roleDescription }}></Box>
+							</Box>
+						) : (
+							<></>
+						)}
 					</Box>
 				</Box>
 				<Box className='user-permissions-panel'>

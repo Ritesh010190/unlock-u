@@ -27,18 +27,18 @@
 		@include border-radius(6px);
 		@include flex;
 		cursor: pointer;
-		min-height: 283px;
+		min-height: 264px;
 		.upload-file-inner {
 			text-align: center;
 			.upload-img {
 				@include flex;
 				margin: auto;
-				padding-top: 3em;
+				//padding-top: 3em;
 				padding-bottom: 1.25em;
 			}
 
 			h4 {
-				padding-bottom: 2.5em;
+				//padding-bottom: 2.5em;
 				a {
 					color: $color-primary1;
 					text-decoration: none;

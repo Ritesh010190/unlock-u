@@ -247,7 +247,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 										</Typography>
 										<AnimatedIcon
 											className=''
-											width='355'
+											width='250'
 											type='image/svg+xml'
 											alt='No Colleagues'
 											imagePath={noColleaguesImg}
