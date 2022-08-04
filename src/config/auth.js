@@ -88,8 +88,10 @@ axios.interceptors.response.use(
 		} else if (error.response.status === 401 && !originalRequest._retry) {
 			if (isRefreshed) {
 				console.log('401 isRefreshed', isRefreshed)
-				originalRequest.headers['Authorization'] = 'Bearer ' + newToken;
-				return axios(originalRequest);
+				if (newToken) {
+					originalRequest.headers['Authorization'] = 'Bearer ' + newToken;
+					return axios(originalRequest);
+				}
 			}
 			if (isRefreshing) {
 				console.log('401 isRefreshing', isRefreshing)
@@ -97,8 +99,10 @@ axios.interceptors.response.use(
 					failedQueue.push({ resolve, reject });
 				})
 					.then((token) => {
-						originalRequest.headers['Authorization'] = 'Bearer ' + token;
-						return axios(originalRequest);
+						if (token) {
+							originalRequest.headers['Authorization'] = 'Bearer ' + token;
+							return axios(originalRequest);
+						}
 					})
 					.catch((err) => {
 						//logoutUser();
@@ -148,7 +152,7 @@ axios.interceptors.response.use(
 								// console.log('401-token-newtoken-tokenExpTime', tokenExpTime);
 								// console.log('401-token-newtoken-currentdateTime', toDate(Date.now()));
 								processQueue(null, response.idToken);
-								resolve(axios(originalRequest));
+								newToken && resolve(axios(originalRequest));
 							}
 						}
 					})

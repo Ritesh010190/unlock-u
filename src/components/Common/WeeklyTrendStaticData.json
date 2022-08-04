@@ -1,4 +1,102 @@
 {
+	"APIResp": {
+		"entity": {
+			"auditReportDetails": [
+				{
+					"date": "2022-08-03T00:00:00",
+					"myConfidence": 33,
+					"myProgress": 40,
+					"averageConfidence": 66,
+					"averageProgress": 50
+				},
+				{
+					"date": "2022-08-04T00:00:00",
+					"myConfidence": 0,
+					"myProgress": 45,
+					"averageConfidence": 100,
+					"averageProgress": 80
+				},
+				{
+					"date": "2022-08-05T00:00:00",
+					"myConfidence": 0,
+					"myProgress": 30,
+					"averageConfidence": 100,
+					"averageProgress": 85
+				},
+				{
+					"date": "2022-08-06T00:00:00",
+					"myConfidence": 0,
+					"myProgress": 60,
+					"averageConfidence": 66,
+					"averageProgress": 100
+				},
+				{
+					"date": "2022-08-07T00:00:00",
+					"myConfidence": 0,
+					"myProgress": 80,
+					"averageConfidence": 66,
+					"averageProgress": 100
+				}
+			],
+			"weeklyTrendContributors": [
+				{
+					"employeeId": 1499,
+					"firstName": "Navin",
+					"lastName": "Sengar",
+					"fullName": "Navin Sengar",
+					"imagePath": null,
+					"progress": 100,
+					"confidenceId": 3,
+					"isOwner": 1
+				},
+				{
+					"employeeId": 2541,
+					"firstName": "Aashish",
+					"lastName": "Juyal",
+					"fullName": "Aashish Juyal",
+					"imagePath": null,
+					"progress": 0,
+					"confidenceId": 0,
+					"isOwner": 0
+				},
+				{
+					"employeeId": 2522,
+					"firstName": "Alok",
+					"lastName": "Parhi",
+					"fullName": "Alok Parhi",
+					"imagePath": "https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/6136d2eb-2afc-4122-96f4-9a751ae03a77.png",
+					"progress": 40,
+					"confidenceId": 2,
+					"isOwner": 0
+				},
+				{
+					"employeeId": 2248,
+					"firstName": "Dharmender",
+					"lastName": "Chauhan",
+					"fullName": "Dharmender Chauhan",
+					"imagePath": null,
+					"progress": 40,
+					"confidenceId": 3,
+					"isOwner": 0
+				},
+				{
+					"employeeId": 2244,
+					"firstName": "NitinPrakashJha",
+					"lastName": "RanaSingShekhawat",
+					"fullName": "NitinPrakashJha RanaSingShekhawat",
+					"imagePath": null,
+					"progress": 40,
+					"confidenceId": 3,
+					"isOwner": 0
+				}
+			]
+		},
+		"entityList": null,
+		"messageList": {},
+		"messageType": "Success",
+		"isSuccess": true,
+		"status": 200
+	},
 	"1W": {
 		"categoriesData": ["May 2 2022", "May 3 2022", "May 4 2022", "May 5 2022", "May 6 2022"],
 		"chartData": [
@@ -60,23 +158,28 @@
 				"data": [
 					{
 						"y": 0,
-						"xLabel": "May 2 2022"
+						"xLabel": "May 2 2022",
+						"type": ""
 					},
 					{
 						"y": 45,
-						"xLabel": "May 9 2022"
+						"xLabel": "May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 75,
-						"xLabel": "May 16 2022"
+						"xLabel": "May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 85,
-						"xLabel": "May 22 2022"
+						"xLabel": "May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 88,
-						"xLabel": "May 30 2022"
+						"xLabel": "May 30 2022",
+						"type": ""
 					}
 				]
 			},
@@ -137,23 +240,28 @@
 				"data": [
 					{
 						"y": 0,
-						"xLabel": "May 2 2022"
+						"xLabel": "May 2 2022",
+						"type": ""
 					},
 					{
 						"y": 30,
-						"xLabel": "May 9 2022"
+						"xLabel": "May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 90,
-						"xLabel": "May 16 2022"
+						"xLabel": "May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 95,
-						"xLabel": "May 22 2022"
+						"xLabel": "May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 100,
-						"xLabel": "May 30 2022"
+						"xLabel": "May 30 2022",
+						"type": ""
 					}
 				]
 			}
@@ -227,23 +335,28 @@
 				"data": [
 					{
 						"y": 0,
-						"xLabel": "May 2 2022"
+						"xLabel": "May 2 2022",
+						"type": ""
 					},
 					{
 						"y": 45,
-						"xLabel": "May 9 2022"
+						"xLabel": "May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 75,
-						"xLabel": "May 16 2022"
+						"xLabel": "May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 85,
-						"xLabel": "May 22 2022"
+						"xLabel": "May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 88,
-						"xLabel": "May 30 2022"
+						"xLabel": "May 30 2022",
+						"type": ""
 					}
 				]
 			},
@@ -304,23 +417,28 @@
 				"data": [
 					{
 						"y": 0,
-						"xLabel": "May 2 2022"
+						"xLabel": "May 2 2022",
+						"type": ""
 					},
 					{
 						"y": 30,
-						"xLabel": "May 9 2022"
+						"xLabel": "May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 90,
-						"xLabel": "May 16 2022"
+						"xLabel": "May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 95,
-						"xLabel": "May 22 2022"
+						"xLabel": "May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 98,
-						"xLabel": "May 30 2022"
+						"xLabel": "May 30 2022",
+						"type": ""
 					}
 				]
 			}
@@ -436,51 +554,63 @@
 				"data": [
 					{
 						"y": 0,
-						"xLabel": "Week 1 - May 2 2022"
+						"xLabel": "Week 1 - May 2 2022",
+						"type": ""
 					},
 					{
 						"y": 20,
-						"xLabel": "Week 2 - May 9 2022"
+						"xLabel": "Week 2 - May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 30,
-						"xLabel": "Week 3 - May 16 2022"
+						"xLabel": "Week 3 - May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 40,
-						"xLabel": "Week 4 - May 22 2022"
+						"xLabel": "Week 4 - May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 45,
-						"xLabel": "Week 5 - May 30 2022"
+						"xLabel": "Week 5 - May 30 2022",
+						"type": ""
 					},
 					{
 						"y": 55,
-						"xLabel": "Week 6 - May 9 2022"
+						"xLabel": "Week 6 - May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 60,
-						"xLabel": "Week 7 - May 16 2022"
+						"xLabel": "Week 7 - May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 65,
-						"xLabel": "Week 8 - May 22 2022"
+						"xLabel": "Week 8 - May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 70,
-						"xLabel": "Week 9 - May 30 2022"
+						"xLabel": "Week 9 - May 30 2022",
+						"type": ""
 					},
 					{
 						"y": 80,
-						"xLabel": "Week 10 - May 9 2022"
+						"xLabel": "Week 10 - May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 90,
-						"xLabel": "Week 11 - May 16 2022"
+						"xLabel": "Week 11 - May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 100,
-						"xLabel": "Week 12 - May 22 2022"
+						"xLabel": "Week 12 - May 22 2022",
+						"type": ""
 					}
 				]
 			},
@@ -576,51 +706,63 @@
 				"data": [
 					{
 						"y": 0,
-						"xLabel": "Week 1 - May 2 2022"
+						"xLabel": "Week 1 - May 2 2022",
+						"type": ""
 					},
 					{
 						"y": 15,
-						"xLabel": "Week 2 - May 9 2022"
+						"xLabel": "Week 2 - May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 25,
-						"xLabel": "Week 3 - May 16 2022"
+						"xLabel": "Week 3 - May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 35,
-						"xLabel": "Week 4 - May 22 2022"
+						"xLabel": "Week 4 - May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 40,
-						"xLabel": "Week 5 - May 30 2022"
+						"xLabel": "Week 5 - May 30 2022",
+						"type": ""
 					},
 					{
 						"y": 58,
-						"xLabel": "Week 6 - May 9 2022"
+						"xLabel": "Week 6 - May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 60,
-						"xLabel": "Week 7 - May 16 2022"
+						"xLabel": "Week 7 - May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 68,
-						"xLabel": "Week 8 - May 22 2022"
+						"xLabel": "Week 8 - May 22 2022",
+						"type": ""
 					},
 					{
 						"y": 75,
-						"xLabel": "Week 9 - May 30 2022"
+						"xLabel": "Week 9 - May 30 2022",
+						"type": ""
 					},
 					{
 						"y": 85,
-						"xLabel": "Week 10 - May 9 2022"
+						"xLabel": "Week 10 - May 9 2022",
+						"type": ""
 					},
 					{
 						"y": 94,
-						"xLabel": "Week 11 - May 16 2022"
+						"xLabel": "Week 11 - May 16 2022",
+						"type": ""
 					},
 					{
 						"y": 100,
-						"xLabel": "Week 12 - May 22 2022"
+						"xLabel": "Week 12 - May 22 2022",
+						"type": ""
 					}
 				]
 			}

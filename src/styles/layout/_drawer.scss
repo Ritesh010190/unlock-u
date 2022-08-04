@@ -140,8 +140,8 @@
 				padding: 0;
 				.drawer-inner-content {
 					.drawer-content-panel {
-						max-height: calc(100vh - 65px);
-						min-height: calc(100vh - 65px);
+						max-height: calc(100vh - 60px);
+						min-height: calc(100vh - 60px);
 						overflow-y: auto;
 						@include custom-scrollbar;
 						padding: 1.875em 0;
@@ -150,6 +150,9 @@
 						&.okr-drawer-form-area {
 							padding-left: 3.75em;
 							padding-right: 3.75em;
+						}
+						&.kr-weekly-trends-area{
+							padding-top: 2em;
 						}
 					}
 				}
