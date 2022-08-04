@@ -10,14 +10,17 @@
 		border-radius: unset;
 		background: transparent;
 		.MuiInputBase-root {
-			padding-left: 2.6em;
+			padding-left: 3em;
 			padding-right: 1.3em;
+			input {
+				border-radius: 0px;
+			}
 		}
 		.search-icon {
 			width: 1.5em;
 			height: 14px;
 			cursor: pointer;
-			top: 20px;
+			top: 14px;
 			left: 12px;
 			svg {
 				width: 14px;
@@ -56,8 +59,8 @@
 }
 .feedback-comments-area {
 	.feedback-message {
-		margin-top: 0.5em;
-		margin-bottom: 0 !important;
+		margin-top: 0;
+		margin-bottom: 0.5em !important;
 		.MuiFormControl-root {
 			margin-bottom: 0 !important;
 		}
@@ -114,6 +117,9 @@
 	}
 }
 .feedback-scale {
+	.MuiFormLabel-root {
+		padding-bottom: 0px;
+	}
 	.MuiSwitch-track {
 		border: none;
 	}
@@ -154,7 +160,7 @@
 	.praise-rating {
 		position: relative;
 		flex: 0 0 50%;
-		padding-bottom: 1.96875em;
+		padding-bottom: 1.2em;
 		.Mui-disabled {
 			opacity: 1;
 		}
@@ -168,17 +174,22 @@
 			color: rgba($color-primary2, 0.5);
 			position: absolute;
 			left: 0;
-			bottom: 1.125em;
+			bottom: 0.8em;
 		}
 		.error-field {
-			bottom: 0px;
+			bottom: -5px;
+			@include flex;
 		}
 	}
 }
 .growth-opportuniy-area {
 	padding: 0.75em 1.5em 1.75em 1.5em;
 	.growth-ratings {
-		margin-bottom: 2.25em;
+		margin-bottom: 2em;
+		@include align-items(center);
+		.error-field {
+			bottom: -19px;
+		}
 		.growth-ratings-label {
 			width: 45%;
 		}
@@ -236,14 +247,22 @@
 			padding-bottom: 0.5em;
 		}
 		.MuiFormControl-root {
-			margin-bottom: 2em;
+			//margin-bottom: 1.875em;
 		}
 	}
 }
 .comments-sub-list {
 	.feedback-ratings-area {
 		width: 100%;
-		padding-top: 1em;
+		//padding-top: 1em;
+		.praise-area {
+			.praise-rating {
+				padding-bottom: 1.875em;
+				.MuiTypography-body2 {
+					bottom: 1em;
+				}
+			}
+		}
 	}
 	.okr-form-fields {
 		.pf-conversation {

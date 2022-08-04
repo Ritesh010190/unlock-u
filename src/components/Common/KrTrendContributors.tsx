@@ -112,13 +112,6 @@ export const KrTrendContributors: React.FC<KrTrendContributorsProps> = (props) =
 						<></>
 					)}
 				</AvatarGroup>
-				{/* {contributorList && contributorList.length > 0 && contributorList.length > max && (
-					<Box
-						className={`total-member-count ${contributorList.length - (max - Enums.ONE) > 9 ? 'not-two-digit' : ''}`}
-					>
-						+{contributorList.length - (max - Enums.ONE)}
-					</Box>
-				)} */}
 				<Popper
 					open={open}
 					anchorEl={anchorEl}

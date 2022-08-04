@@ -1159,6 +1159,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<Box className='timeline-field'>
 														<Box className='calendar-btn'>
 															<OKRButton
+																tooltipClassName='tooltip-layout3'
 																text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
 																handleClick={(e: any) => {
 																	props.updateCalloutPanel('');
@@ -1275,6 +1276,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													<Box className='timeline-field'>
 														<Box className='calendar-btn'>
 															<OKRButton
+																tooltipClassName='tooltip-layout3'
 																disabled
 																text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
 																buttonType={'disableButtonTooltip'}
@@ -1586,6 +1588,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	<Box className='timeline-field'>
 																		<Box className='calendar-btn'>
 																			<OKRButton
+																				tooltipClassName='tooltip-layout3'
 																				text={`${getMonthDate(kr.dueDate)} (${props.userSelectedCycle.label})`}
 																				handleClick={(e: any) => {
 																					props.updateCalloutPanel('');

@@ -5,6 +5,11 @@
 	@include align-items(center);
 	.kr-metrics-fileds-inner {
 		@include flex;
+		.MuiFormHelperText-root {
+			&.Mui-error {
+				min-width: 220px;
+			}
+		}
 	}
 	.matrics-field-seprator {
 		@include flex;

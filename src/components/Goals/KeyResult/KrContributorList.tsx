@@ -318,7 +318,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 	}, [props.activeOnboardingPanel]);
 	return (
 		<Box className='drawer-inner-content'>
-			<Box className='drawer-content-subpanel'>
+			<Box className='drawer-content-panel okr-drawer-form-area'>
 				<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
 					{filteredConList && filteredConList.length ? (
 						<Box className='kr-contributor-listing' onClick={() => {}}>
