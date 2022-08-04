@@ -13,7 +13,7 @@ import { KrTrendContributors } from './KrTrendContributors';
 
 export const WeeklyTrendDetails = (props) => {
 	// console.log('props ===> ', props);
-	const { openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer, userSelectedCycle } = props;
+	const { t, openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer, userSelectedCycle } = props;
 	// console.log('userSelectedCycle ===> ', userSelectedCycle);
 	// console.log('openWeeklyTrendDrawer ===> ', openWeeklyTrendDrawer);
 	const { okr, type, confidenceValue } = openWeeklyTrendDrawer?.data || {};
@@ -87,10 +87,14 @@ export const WeeklyTrendDetails = (props) => {
 					<Box className='drawer-inner-content'>
 						<Box className='drawer-content-panel okr-drawer-form-area kr-weekly-trends-area'>
 							<KrTrendContributors {...props} />
+							<Box className='wt-chart-info'>
+								<Typography variant='subtitle1'>{t('wtZoomInfoText')}</Typography>
+								<Typography variant='subtitle2'>{t('wtUpdatedOn')}</Typography>
+							</Box>
 							<Box className='weekly-trends-chart-area'>
 								<Box className='weekly-trends-chart-top'>
 									<Box className='weekly-trends-zoom-filter'>
-										<Typography variant='subtitle2'>Zoom: </Typography>
+										<Typography variant='subtitle2'>{t('zoomLabel')}:</Typography>
 										<Box>
 											<OKRButton
 												className={zoomTypeValue === '1W' ? 'active' : ''}
@@ -114,7 +118,6 @@ export const WeeklyTrendDetails = (props) => {
 									</Box>
 
 									<Box className='weekly-trends-date-filter'>
-										<Typography variant='subtitle2'>Date Filter</Typography>
 										<ReactDateRangePicker
 											type={'WeeklyTrend'}
 											currentCycleEndDate={new Date(okr?.dueDate || new Date())}
