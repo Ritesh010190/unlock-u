@@ -40,13 +40,54 @@
 			],
 			"weeklyTrendContributors": [
 				{
-					"employeeId": 620,
-					"firstName": "Atik",
-					"lastName": "Jain",
-					"fullName": "Atik Jain",
+					"employeeId": 1499,
+					"firstName": "Navin",
+					"lastName": "Sengar",
+					"fullName": "Navin Sengar",
 					"imagePath": null,
 					"progress": 100,
-					"confidenceId": 0
+					"confidenceId": 3,
+					"isOwner": 1
+				},
+				{
+					"employeeId": 2541,
+					"firstName": "Aashish",
+					"lastName": "Juyal",
+					"fullName": "Aashish Juyal",
+					"imagePath": null,
+					"progress": 0,
+					"confidenceId": 0,
+					"isOwner": 0
+				},
+				{
+					"employeeId": 2522,
+					"firstName": "Alok",
+					"lastName": "Parhi",
+					"fullName": "Alok Parhi",
+					"imagePath": "https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/6136d2eb-2afc-4122-96f4-9a751ae03a77.png",
+					"progress": 40,
+					"confidenceId": 2,
+					"isOwner": 0
+				},
+				{
+					"employeeId": 2248,
+					"firstName": "Dharmender",
+					"lastName": "Chauhan",
+					"fullName": "Dharmender Chauhan",
+					"imagePath": null,
+					"progress": 40,
+					"confidenceId": 3,
+					"isOwner": 0
+				},
+				{
+					"employeeId": 2244,
+					"firstName": "NitinPrakashJha",
+					"lastName": "RanaSingShekhawat",
+					"fullName": "NitinPrakashJha RanaSingShekhawat",
+					"imagePath": null,
+					"progress": 40,
+					"confidenceId": 3,
+					"isOwner": 0
 				}
 			]
 		},
