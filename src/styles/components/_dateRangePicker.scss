@@ -80,6 +80,9 @@
                                 background-color: rgba($color-text-selection, 0.3);
                             }
                         }
+                        &.DateRangePicker__CalendarSelection--single{
+                            background-color: $color-text-selection;
+                        }
                     }
                     .DateRangePicker__CalendarSelection--single{
                         @include border-radius(100%);
