@@ -97,8 +97,10 @@ export const WeeklyTrendDetails = (props) => {
 	const [weeklyTrendAPIResp, setWeeklyTrendAPIResp] = useState(null);
 	const [contributorList, setContributorList] = useState([]);
 	const [ownerData, setOwnerData] = useState({});
+	const [loader, setLoader] = useState(true);
 
 	useEffect(() => {
+		setLoader(true);
 		getWeeklyTrendData();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -166,6 +168,7 @@ export const WeeklyTrendDetails = (props) => {
 						console.warn('No Data...', resp);
 					}
 				}
+				setLoader(false);
 			})
 			.catch((error) => {
 				console.error(error);
@@ -287,96 +290,101 @@ export const WeeklyTrendDetails = (props) => {
 		<Fragment>
 			<OKRDrawer
 				open={openWeeklyTrendDrawer?.open || true}
+				loader={loader}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				drawerClassName={'main-drawer-panel main-drawer-titlepanel drawer-no-footer'}
 				headerTitle={'Key Result Weekly Trend'}
 				children={
 					<Box className='drawer-inner-content'>
-						<Box className='drawer-content-panel okr-drawer-form-area kr-weekly-trends-area'>
-							<KrTrendContributors
-								max={Enums.THREE}
-								confidences={confidences}
-								contributorList={contributorList}
-								ownerData={ownerData}
-							/>
-							<Box className='wt-chart-info'>
-								<Typography variant='subtitle1'>{t('wtZoomInfoText')}</Typography>
-								<Typography variant='subtitle2'>{t('wtUpdatedOn')}</Typography>
-							</Box>
-							<Box className='weekly-trends-chart-area'>
-								<Box className='weekly-trends-chart-top' style={{ display: 'none' }}>
-									<Box className='weekly-trends-zoom-filter'>
-										<Typography variant='subtitle2'>{t('zoomLabel')}:</Typography>
-										<Box>
-											<OKRButton
-												className={zoomTypeValue === '1W' ? 'active' : ''}
-												text={'1W'}
-												title={'1 Week'}
-												handleClick={(event) => handleZoomClick(event, '1W')}
-											/>
-											<OKRButton
-												className={zoomTypeValue === '1M' ? 'active' : ''}
-												text={'1M'}
-												title={'1 Month'}
-												handleClick={(event) => handleZoomClick(event, '1M')}
-											/>
-											<OKRButton
-												className={zoomTypeValue === '3M' ? 'active' : ''}
-												text={'3M'}
-												title={'3 Months'}
-												handleClick={(event) => handleZoomClick(event, '3M')}
+						{chartData && chartData.length ? (
+							<Box className='drawer-content-panel okr-drawer-form-area kr-weekly-trends-area'>
+								<KrTrendContributors
+									max={Enums.THREE}
+									confidences={confidences}
+									contributorList={contributorList}
+									ownerData={ownerData}
+								/>
+								{/* <Box className='wt-chart-info'>
+									<Typography variant='subtitle1'>{t('wtZoomInfoText')}</Typography>
+									<Typography variant='subtitle2'>{t('wtUpdatedOn')}</Typography>
+								</Box> */}
+								<Box className='weekly-trends-chart-area'>
+									<Box className='weekly-trends-chart-top' style={{ display: 'none' }}>
+										<Box className='weekly-trends-zoom-filter'>
+											<Typography variant='subtitle2'>{t('zoomLabel')}:</Typography>
+											<Box>
+												<OKRButton
+													className={zoomTypeValue === '1W' ? 'active' : ''}
+													text={'1W'}
+													title={'1 Week'}
+													handleClick={(event) => handleZoomClick(event, '1W')}
+												/>
+												<OKRButton
+													className={zoomTypeValue === '1M' ? 'active' : ''}
+													text={'1M'}
+													title={'1 Month'}
+													handleClick={(event) => handleZoomClick(event, '1M')}
+												/>
+												<OKRButton
+													className={zoomTypeValue === '3M' ? 'active' : ''}
+													text={'3M'}
+													title={'3 Months'}
+													handleClick={(event) => handleZoomClick(event, '3M')}
+												/>
+											</Box>
+										</Box>
+
+										<Box className='weekly-trends-date-filter'>
+											<ReactDateRangePicker
+												type={'WeeklyTrend'}
+												currentCycleEndDate={new Date(okr?.dueDate || new Date())}
+												startDateValue={okr.startDate}
+												endDateValue={okr.dueDate}
+												minimumDate={new Date(okr?.startDate || new Date())}
+												maximumDate={new Date(okr?.dueDate || new Date())}
+												handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
+													if (selectionType === 'range') {
+														const startDt = moment(start);
+														const endDt = moment(end);
+														const daysDiff = getDueDays(startDt, endDt);
+														setDueDaysDiff(daysDiff);
+													}
+													setSelectedDateRange(range);
+													dateChangeHandler(range, start, end, selectionType);
+												}}
+												bottomChildComponent={
+													userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+														<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
+													) : (
+														<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
+													)
+												}
+												allCycleDetails={[]}
+												dueDaysDiff={dueDaysDiff}
+												setDueDaysDiff={setDueDaysDiff}
+												isCurrentCycle={userSelectedCycle}
+												selectedDateRange={selectedDateRange}
+												setSelectedDateRange={setSelectedDateRange}
+												selectionType={'range'}
+												numberOfCalendars={Enums.TWO}
+												isDateRangeTextFieldVisible={false}
+												isOnlyDueDateVisible={false}
+												isCycleVisible={false}
+												isEndOfMonthVisible={false}
 											/>
 										</Box>
 									</Box>
 
-									<Box className='weekly-trends-date-filter'>
-										<ReactDateRangePicker
-											type={'WeeklyTrend'}
-											currentCycleEndDate={new Date(okr?.dueDate || new Date())}
-											startDateValue={okr.startDate}
-											endDateValue={okr.dueDate}
-											minimumDate={new Date(okr?.startDate || new Date())}
-											maximumDate={new Date(okr?.dueDate || new Date())}
-											handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
-												if (selectionType === 'range') {
-													const startDt = moment(start);
-													const endDt = moment(end);
-													const daysDiff = getDueDays(startDt, endDt);
-													setDueDaysDiff(daysDiff);
-												}
-												setSelectedDateRange(range);
-												dateChangeHandler(range, start, end, selectionType);
-											}}
-											bottomChildComponent={
-												userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-													<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
-												) : (
-													<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
-												)
-											}
-											allCycleDetails={[]}
-											dueDaysDiff={dueDaysDiff}
-											setDueDaysDiff={setDueDaysDiff}
-											isCurrentCycle={userSelectedCycle}
-											selectedDateRange={selectedDateRange}
-											setSelectedDateRange={setSelectedDateRange}
-											selectionType={'range'}
-											numberOfCalendars={Enums.TWO}
-											isDateRangeTextFieldVisible={false}
-											isOnlyDueDateVisible={false}
-											isCycleVisible={false}
-											isEndOfMonthVisible={false}
-										/>
-									</Box>
+									{chartData && chartData.length ? (
+										<WeeklyTrend categories={categories} chartData={chartData} chartColors={chartColors} />
+									) : (
+										<></>
+									)}
 								</Box>
-
-								{chartData && chartData.length ? (
-									<WeeklyTrend categories={categories} chartData={chartData} chartColors={chartColors} />
-								) : (
-									<></>
-								)}
 							</Box>
-						</Box>
+						) : (
+							<></>
+						)}
 					</Box>
 				}
 				moreButton={false}
