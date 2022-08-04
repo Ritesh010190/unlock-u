@@ -178,6 +178,7 @@
 .wt-timeline-field{
     .calendar-btn{
         @include flex;
+        @include align-items(center);
         .wt-date-btn{
             margin: 0 5px;
             padding: 1px 6px;
@@ -188,6 +189,13 @@
             text-transform: uppercase!important;
             border: 1.4px solid $color-secondary1;
             @include border-radius(20px);
+        }
+    }
+    svg{
+        width: 10px;
+        height: 8px;
+        path{
+            stroke: $color-secondary1;
         }
     }
 }

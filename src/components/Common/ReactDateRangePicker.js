@@ -12,6 +12,7 @@ import AlertDialog from './Dialog';
 import { OKRButton } from './OKRButton';
 import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
+import { ForwardArrow } from '../../config/svg/ArrowSvg';
 
 // Not in use for now == below commented code is used for End Of month buttons
 /*const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
@@ -276,7 +277,7 @@ export default function ReactDateRangePicker(props) {
 								handleCalenderToggle(e);
 							}}
 						/>
-						<Typography>-</Typography>
+						<ForwardArrow />
 						<OKRButton
 							className='wt-date-btn'
 							title={selectedDateRange && selectedDateRange.end ? `${getMonthDateYear(selectedDateRange.end)}` : ''}
