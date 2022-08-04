@@ -226,8 +226,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			if (Boolean(hightLightNote)) {
 				hightLightNote = JSON.parse(hightLightNote);
 				if (hightLightNote && hightLightNote.noteId && listOkrResult.myGoalOkrResponses?.length && props.getNoteById) {
+					// props.setShowOverlay(true);
+					props.showLoader(true);
+					const elem = document.createElement('div');
+					elem.className = 'overlayForRedirection';
+					document.body.appendChild(elem);
 					const getNoteResponse = await props.getNoteById(`noteId=${hightLightNote.noteId}`);
 					if (getNoteResponse && getNoteResponse.data && getNoteResponse.data.status === 200) {
+						props.showLoader(false);
 						if (getNoteResponse.data.entity) {
 							if (hightLightNote.goalType === 2) {
 								let selectedKR = {};
@@ -264,9 +270,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							removeLocalStorageItem('notesHighlight');
 							removeLocalStorageItem('isNoteRedirection');
 						}
+						// props.setShowOverlay(false);
+						props.showLoader(false);
+						document.querySelectorAll('.overlayForRedirection').forEach((el) => el.remove());
 					} else {
 						removeLocalStorageItem('notesHighlight');
 						removeLocalStorageItem('isNoteRedirection');
+						document.querySelectorAll('.overlayForRedirection').forEach((el) => el.remove());
+						props.showLoader(false);
 					}
 				} else {
 					removeLocalStorageItem('isNoteRedirection');
@@ -287,6 +298,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					hightLightConversation.conversationId &&
 					listOkrResult.myGoalOkrResponses?.length
 				) {
+					const elem = document.createElement('div');
+					elem.className = 'overlayForRedirection';
+					document.body.appendChild(elem);
+					props.showLoader(true);
 					const getConversationResponse = await props.getConversationById(
 						`conversationId=${hightLightConversation.conversationId}`
 					);
@@ -338,9 +353,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							removeLocalStorageItem('conversationHighlight');
 							removeLocalStorageItem('isConversationRedirection');
 						}
+						props.showLoader(false);
+						document.querySelectorAll('.overlayForRedirection').forEach((el) => el.remove());
 					} else {
 						removeLocalStorageItem('isConversationRedirection');
 						removeLocalStorageItem('conversationHighlight');
+						props.showLoader(false);
+						document.querySelectorAll('.overlayForRedirection').forEach((el) => el.remove());
 					}
 				}
 			}
