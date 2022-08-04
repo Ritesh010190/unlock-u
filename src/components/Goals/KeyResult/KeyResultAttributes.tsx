@@ -1093,8 +1093,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									)}
 								</Box>
 							</Box>
-							<Box className='drawer-input-field'>
-								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
+
+							{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
+								<Box className='drawer-input-field'>
 									<Box className='kr-metrics-fileds' {...({ ref: metricsFieldRef } as any)}>
 										<Box className='kr-metrics-fileds-inner'>
 											<TextField
@@ -1251,12 +1252,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											/>
 										</Box>
 									</Box>
-								) : Boolean(isBoolean) ? (
-									<></>
-								) : (
-									<> </>
-								)}
-							</Box>
+								</Box>
+							) : Boolean(isBoolean) ? (
+								<></>
+							) : (
+								<> </>
+							)}
+
 							{checkObjectiveIsPrivate() ? (
 								<></>
 							) : (
