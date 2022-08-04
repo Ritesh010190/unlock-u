@@ -1,4 +1,61 @@
 {
+	"APIResp": {
+		"entity": {
+			"auditReportDetails": [
+				{
+					"date": "2022-08-03T00:00:00",
+					"myConfidence": 33,
+					"myProgress": 40,
+					"averageConfidence": 66,
+					"averageProgress": 50
+				},
+				{
+					"date": "2022-08-04T00:00:00",
+					"myConfidence": 0,
+					"myProgress": 45,
+					"averageConfidence": 100,
+					"averageProgress": 80
+				},
+				{
+					"date": "2022-08-05T00:00:00",
+					"myConfidence": 0,
+					"myProgress": 30,
+					"averageConfidence": 100,
+					"averageProgress": 85
+				},
+				{
+					"date": "2022-08-06T00:00:00",
+					"myConfidence": 0,
+					"myProgress": 60,
+					"averageConfidence": 66,
+					"averageProgress": 100
+				},
+				{
+					"date": "2022-08-07T00:00:00",
+					"myConfidence": 0,
+					"myProgress": 80,
+					"averageConfidence": 66,
+					"averageProgress": 100
+				}
+			],
+			"weeklyTrendContributors": [
+				{
+					"employeeId": 620,
+					"firstName": "Atik",
+					"lastName": "Jain",
+					"fullName": "Atik Jain",
+					"imagePath": null,
+					"progress": 100,
+					"confidenceId": 0
+				}
+			]
+		},
+		"entityList": null,
+		"messageList": {},
+		"messageType": "Success",
+		"isSuccess": true,
+		"status": 200
+	},
 	"1W": {
 		"categoriesData": ["May 2 2022", "May 3 2022", "May 4 2022", "May 5 2022", "May 6 2022"],
 		"chartData": [

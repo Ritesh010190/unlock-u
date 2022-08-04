@@ -10,13 +10,15 @@ import moment from 'moment';
 import { getDueDays } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { KrTrendContributors } from './KrTrendContributors';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const WeeklyTrendDetails = (props) => {
-	// console.log('props ===> ', props);
-	const { openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer, userSelectedCycle } = props;
+	// console.log('WeeklyTrendDetails props ===> ', props, props?.getWeeklyTrendDetails);
+	const { openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer, userSelectedCycle, getWeeklyTrendDetails } = props;
 	// console.log('userSelectedCycle ===> ', userSelectedCycle);
 	// console.log('openWeeklyTrendDrawer ===> ', openWeeklyTrendDrawer);
 	const { okr, type, confidenceValue } = openWeeklyTrendDrawer?.data || {};
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 	// console.log('openWeeklyTrendDrawer Details ===> ', okr, type, confidenceValue);
 	// const { t } = useTranslation();
 	const staticChartColors = ['#2BEDE1', '#9F9CF5', '#FF9BE9', '#EA9246'];
@@ -26,6 +28,33 @@ export const WeeklyTrendDetails = (props) => {
 	const [chartColors, setChartColors] = useState([]);
 	const [selectedDateRange, setSelectedDateRange] = useState(null);
 	const [dueDaysDiff, setDueDaysDiff] = useState(0);
+
+	useEffect(() => {
+		const { auditReportDetails, weeklyTrendContributors } = chartStaticDetails?.APIResp?.entity || {};
+		convertAPIRespForChart(auditReportDetails);
+		convertAPIRespForContributor(weeklyTrendContributors);
+		/*
+		const requestPayload = {
+			goalKeyId: okr?.goalKeyId || 0,
+			cycle: cycleId || 0,
+		};
+		///okr/api/Report/AuditWeeklyTrend?goalKeyId=22243&cycle=822
+		getWeeklyTrendDetails(requestPayload)
+			.then((resp) => {
+				console.log('getWeeklyTrendDetails ===>', resp);
+				if (resp && resp?.status && resp?.status === 200) {
+					// const { entity } = resp;
+					// const { auditReportDetails, weeklyTrendContributors } = entity || {};
+					// convertAPIRespForChart(auditReportDetails);
+					// convertAPIRespForContributor(weeklyTrendContributors);
+				}
+			})
+			.catch((error) => {
+				console.log(error);
+			});
+		*/
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [chartStaticDetails]);
 
 	useEffect(() => {
 		if (zoomTypeValue === '1W') {
@@ -76,6 +105,16 @@ export const WeeklyTrendDetails = (props) => {
 		setZoomTypeValue(zoomType || '1W');
 	};
 
+	const convertAPIRespForChart = (auditReportDetails) => {
+		console.log(auditReportDetails);
+		// setChartData();
+		// setCategories();
+		// setChartColors(staticChartColors);
+	};
+	const convertAPIRespForContributor = (weeklyTrendContributors) => {
+		console.log(weeklyTrendContributors);
+	};
+
 	return (
 		<Fragment>
 			<OKRDrawer
@@ -88,7 +127,7 @@ export const WeeklyTrendDetails = (props) => {
 						<Box className='drawer-content-panel okr-drawer-form-area kr-weekly-trends-area'>
 							<KrTrendContributors {...props} />
 							<Box className='weekly-trends-chart-area'>
-								<Box className='weekly-trends-chart-top'>
+								<Box className='weekly-trends-chart-top' style={{ display: 'none' }}>
 									<Box className='weekly-trends-zoom-filter'>
 										<Typography variant='subtitle2'>Zoom: </Typography>
 										<Box>
