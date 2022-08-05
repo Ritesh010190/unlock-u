@@ -12,6 +12,7 @@ import AlertDialog from './Dialog';
 import { OKRButton } from './OKRButton';
 import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
+import { ForwardArrow } from '../../config/svg/ArrowSvg';
 
 // Not in use for now == below commented code is used for End Of month buttons
 /*const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
@@ -265,7 +266,30 @@ export default function ReactDateRangePicker(props) {
 
 	return (
 		<>
-			{isDateRangeTextFieldVisible && (
+			{type === 'WeeklyTrend' && (
+				<Box className='timeline-field wt-timeline-field'>
+					<Box className='calendar-btn'>
+						<OKRButton
+							className='wt-date-btn'
+							title={selectedDateRange && selectedDateRange.start ? `${getMonthDateYear(selectedDateRange.start)}` : ''}
+							text={selectedDateRange && selectedDateRange.start ? `${getMonthDateYear(selectedDateRange.start)}` : ''}
+							handleClick={(e) => {
+								handleCalenderToggle(e);
+							}}
+						/>
+						<ForwardArrow />
+						<OKRButton
+							className='wt-date-btn'
+							title={selectedDateRange && selectedDateRange.end ? `${getMonthDateYear(selectedDateRange.end)}` : ''}
+							text={selectedDateRange && selectedDateRange.end ? `${getMonthDateYear(selectedDateRange.end)}` : ''}
+							handleClick={(e) => {
+								handleCalenderToggle(e);
+							}}
+						/>
+					</Box>
+				</Box>
+			)}
+			{type !== 'WeeklyTrend' && isDateRangeTextFieldVisible && (
 				<input
 					type='text'
 					className='form-control'
@@ -282,13 +306,13 @@ export default function ReactDateRangePicker(props) {
 					onClick={handleCalenderToggle}
 				/>
 			)}
-			{isOnlyDueDateVisible && (
+			{type !== 'WeeklyTrend' && isOnlyDueDateVisible && (
 				<Box className='timeline-field'>
 					<Box className='calendar-btn'>
 						<OKRButton
 							title={
 								props.isCreationFlow
-									? 'Set a Timeline'
+									? t('blankSelection')
 									: selectionType === 'range'
 									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
 										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
@@ -339,7 +363,11 @@ export default function ReactDateRangePicker(props) {
 				>
 					<Box className='calender-control-area'>
 						<Box className='date-range-header' id='mainCylceDiv'>
-							<Typography>Set Dates</Typography>
+							{selectionType === 'range' ? (
+								<Typography>{t('dateRangeTitle')}</Typography>
+							) : (
+								<Typography>{t('singleDateTitle')}</Typography>
+							)}
 							{isCycleVisible && (
 								<CycleDropdown
 									allCycleDetails={allCycleDetails}
@@ -377,7 +405,17 @@ export default function ReactDateRangePicker(props) {
 						/>
 						<Box className='calender-footer-bar'>
 							<Typography>{bottomChildComponent}</Typography>
-							{selectionType === 'range' ? <Typography>{'Select start and end date'}</Typography> : <></>}
+							{selectionType === 'range' ? (
+								<Typography>{`${t('dateRangeBottomRightText')}: ${
+									selectionType === 'range'
+										? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+											? getMonthDateYear(selectedDateRange.start) + ' - ' + getMonthDateYear(selectedDateRange.end)
+											: ''
+										: ''
+								}`}</Typography>
+							) : (
+								<></>
+							)}
 						</Box>
 					</Box>
 				</OKRPopover>

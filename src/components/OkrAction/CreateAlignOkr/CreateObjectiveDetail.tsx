@@ -288,10 +288,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		objectiveDetail?.cycleDetailData && setSelectedCycleDetails(objectiveDetail?.cycleDetailData);
 	}, [objectiveDetail]);
 
-	useEffect(() => {
-		console.log(selectedCycleDetails);
-	}, [selectedCycleDetails]);
-
 	return (
 		<Collapse in={showAddGoal} className='create-okr-card-wrap'>
 			<Box className='create-okr-card' id='create-okr-card'>

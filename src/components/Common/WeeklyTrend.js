@@ -39,32 +39,43 @@ const WeeklyTrend = (props) => {
 				useHTML: true,
 				align: 'center',
 				formatter: (detail) => {
-					// console.log(detail);
-					// console.log(categories[detail?.value]);
 					return categories[detail?.value];
 				},
-				// x: -5,
-				// y: 3,
+				style: {
+					color: '#738FB5',
+					fontSize: '10px',
+					fontWeight: '700',
+					textTransform: 'uppercase',
+				},
 			},
 		},
 		yAxis: [
 			{
 				title: {
 					text: 'Progress',
+					style: {
+						color: '#738FB5',
+						fontSize: '10px',
+						fontWeight: '700',
+						textTransform: 'uppercase',
+					},
 				},
 				labels: {
+					useHTML: true,
 					format: '{value} %',
+					style: {
+						color: '#738FB5',
+						fontSize: '10px',
+						fontWeight: '700',
+						textTransform: 'uppercase',
+					},
 				},
 				min: 0,
 				max: 100,
-				// margin: 0,
 				minTickInterval: 20,
 				tickInterval: 20,
-				// showFirstLabel: true,
 			},
 			{
-				// linkedTo: 0,
-				// gridLineWidth: 0,
 				opposite: true,
 				title: {
 					text: null,
@@ -72,30 +83,44 @@ const WeeklyTrend = (props) => {
 				labels: {
 					useHTML: true,
 					formatter: (detail) => {
-						// console.log('yAxis ==> ', detail?.value);
 						return;
 					},
 				},
 				min: 0,
 				max: 100,
-				// margin: 0,
 				minTickInterval: 20,
 				tickInterval: 20,
-				// showFirstLabel: true,
 			},
 		],
 		tooltip: {
 			useHTML: true,
-			// 	headerFormat: '<b>{series.name}</b><br>',
-			// pointFormat: '{point.y:.2f} %',
+			backgroundColor: '#292929',
+			borderColor: 'none',
+			style: {
+				color: '#fff',
+				fontWeight: 'bold',
+				fontFamily: 'Lato',
+				fontSize: '12px',
+				zIndex: '1',
+			},
 		},
-		colors: [], //chartColors,
+		colors: [],
 		series: chartData,
 		plotOptions: {
 			series: {
 				marker: {
 					enabled: true,
 				},
+			},
+		},
+		legend: {
+			itemStyle: {
+				color: '#292929',
+				fontWeight: 'normal',
+				textOverflow: 'undefined',
+				width: '120px',
+				fontFamily: 'Lato',
+				fontSize: '14px',
 			},
 		},
 		responsive: {

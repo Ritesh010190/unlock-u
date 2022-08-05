@@ -59,6 +59,7 @@ import {
 	updateCheckInData,
 	getUserDirectEmployees,
 	updateConfidenceData,
+	getWeeklyTrendDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -74,7 +75,7 @@ import {
 	showLoader,
 	updateGoalType,
 	getUserById,
-	getCycleDetails
+	getCycleDetails,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -303,6 +304,7 @@ const mapDispatchToProps = (dispatch) =>
 			isAnyDrawerOpened,
 			getCycleDetails,
 			updateConfidenceData,
+			getWeeklyTrendDetails,
 		},
 		dispatch
 	);
