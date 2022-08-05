@@ -198,6 +198,7 @@
 						z-index: 22 !important;
 						font-size: $font-size-subtitle2;
 						font-weight: $font-weight-bold;
+						border: 0px;
 					}
 					&.MuiAvatar-colorDefault.removeBlue:nth-child(10) {
 						background: $color-bg-info;
@@ -205,6 +206,8 @@
 						font-size: $font-size-h6;
 						width: 30px;
 						height: 30px;
+						@include border-radius(50%!important);
+						border: 1.4px solid $color-bg-teamstag !important;
 					}
 				}
 			}
@@ -454,7 +457,7 @@
 				}
 			}
 		}
-		&.dashboard-filter-chip{
+		&.dashboard-filter-chip {
 			position: absolute;
 			right: 180px;
 		}
