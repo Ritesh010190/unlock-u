@@ -75,6 +75,14 @@ const WeeklyTrend = (props) => {
 		],
 		tooltip: {
 			useHTML: true,
+			backgroundColor: '#292929',
+			borderColor: 'none',
+			style: {
+				color: '#fff',
+				fontWeight: 'bold',
+				fontFamily: 'Lato',
+				fontSize: '12px',
+			},
 		},
 		colors: [],
 		series: chartData,
