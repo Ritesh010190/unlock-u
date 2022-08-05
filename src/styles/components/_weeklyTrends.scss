@@ -60,11 +60,11 @@
 			}
 		}
 	}
-	.wt-chart-info{
+	.wt-chart-info {
 		padding-bottom: 7px;
 		@include flex;
 		@include justify-content(space-between);
-		.MuiTypography-subtitle1{
+		.MuiTypography-subtitle1 {
 			font-style: italic;
 		}
 	}
@@ -133,7 +133,7 @@
 /**trend contributors popover css start here**/
 .trend-contributors-popper {
 	background: $color-white;
-	@include box-shadow(2px 0px 10px rgba($color-primary1, 0.12));
+	@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
 	@include border-radius(6px);
 	z-index: 99999;
 	max-width: 276px;
@@ -143,6 +143,9 @@
 	margin-left: -5px;
 	transform: none !important;
 	ul {
+		max-height: 268px;
+		overflow-y: auto;
+		@include custom-scrollbar;
 		li {
 			padding: 5px 10px;
 			@include flex;
@@ -177,6 +180,10 @@
 					cursor: default;
 					&:hover {
 						background: none;
+					}
+					svg {
+						width: 25px;
+						height: 25px;
 					}
 				}
 			}
