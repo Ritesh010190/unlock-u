@@ -96,6 +96,7 @@
 		padding: 0;
 		border: 1.4px solid $color-primary1;
 		margin-left: -15px;
+		z-index: 99;
 		.user-role__option {
 			&:first-child {
 				&::after {
