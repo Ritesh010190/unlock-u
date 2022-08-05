@@ -4,17 +4,18 @@ import { Avatar, Box, ClickAwayListener, List, ListItem, Popper, Tooltip, Typogr
 // import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from '../../config/svg/CommonSvg';
 import { AvatarGroup } from '@material-ui/lab';
 import { OKRButton } from './OKRButton';
-import { confidenceIcon, getUserName } from '../../config/utils';
+import { confidenceIcon, getOkrProgressDetails, getUserName } from '../../config/utils';
 import { Enums } from '../../config/enums';
 interface KrTrendContributorsProps {
 	ownerData: any;
 	contributorList: any;
 	max: number;
 	confidences: any;
+	dueDate: any;
 }
 
 export const KrTrendContributors: React.FC<KrTrendContributorsProps> = (props) => {
-	const { contributorList, max, confidences, ownerData } = props;
+	const { contributorList, max, confidences, ownerData, dueDate } = props;
 
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -35,6 +36,15 @@ export const KrTrendContributors: React.FC<KrTrendContributorsProps> = (props) =
 				? confidences.find((item: any) => item?.confidenceId === rec?.confidenceId)
 				: { confidenceId: 0 };
 		return confidenceIcon(myConfidence?.confidenceId);
+	};
+
+	const getContributorProgressColor = (progress: any) => {
+		const { color } = getOkrProgressDetails({
+			value: progress,
+			dueDate: dueDate,
+		});
+
+		return color || '';
 	};
 
 	const HoverListItem = ({ rec, isOwner }: any) => {
@@ -62,7 +72,10 @@ export const KrTrendContributors: React.FC<KrTrendContributorsProps> = (props) =
 					</Box>
 				</Box>
 				<Box className='col'>
-					<Typography variant='h5'>{`${rec?.progress}%`}</Typography>
+					<Typography
+						variant='h5'
+						style={{ color: getContributorProgressColor(rec?.progress) || '' }}
+					>{`${rec?.progress}%`}</Typography>
 					<OKRButton icon={getConfidenceIcon(rec)} />
 				</Box>
 			</ListItem>
