@@ -825,8 +825,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
 
-	const handleOpenWeeklyTrend = (event: any, details: any, type: number, confidenceValue: number) => {
-		setOpenWeeklyTrendDrawer({ open: true, data: { okr: details, type, confidenceValue } });
+	const handleOpenWeeklyTrend = (event: any, details: any, type: number, confidenceValue: number, goalData: any) => {
+		setOpenWeeklyTrendDrawer({ open: true, data: { okr: details, type, confidenceValue, rootDetail: goalData } });
 	};
 
 	const handleWeightChange = (event: any) => {
@@ -1000,7 +1000,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											event,
 											keyAttribute,
 											props?.type || keyAttribute.krStatusId === Enums.KR_STATUS_PENDING ? 3 : 2,
-											keyAttribute.confidenceId
+											keyAttribute.confidenceId,
+											goalDetail
 										)
 									}
 									handleConfidenceClick={(confidenceValue: number) => {

@@ -21,8 +21,10 @@ export const WeeklyTrendDetails = (props) => {
 		okrMasterData,
 	} = props;
 	const { confidences } = okrMasterData || {};
-	const { okr, type, confidenceValue } = openWeeklyTrendDrawer?.data || {};
+	const { okr, type, confidenceValue, rootDetail } = openWeeklyTrendDrawer?.data || {};
+	const { employeeId } = rootDetail || {};
 	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const staticChartColors = ['#2BEDE1', '#9F9CF5', '#FF9BE9', '#EA9246']; // ['#6CF', '#39F', '#06C', '#036']
 	const chartDefaultData = [
 		{
@@ -57,7 +59,7 @@ export const WeeklyTrendDetails = (props) => {
 			data: [],
 		},
 		{
-			name: 'Avg. Team Confidence',
+			name: 'Avg. Contributor Confidence',
 			lineWidth: 1,
 			color: staticChartColors[2],
 			marker: {
@@ -73,7 +75,7 @@ export const WeeklyTrendDetails = (props) => {
 			data: [],
 		},
 		{
-			name: 'Avg. Team Progress',
+			name: 'Avg. Contributor Progress',
 			lineWidth: 1,
 			color: staticChartColors[3],
 			marker: {
@@ -162,7 +164,7 @@ export const WeeklyTrendDetails = (props) => {
 					if (entity) {
 						const { auditReportDetails, weeklyTrendContributors } = entity || {};
 						setWeeklyTrendAPIResp(entity);
-						convertAPIRespForChart(auditReportDetails);
+						convertAPIRespForChart(auditReportDetails, weeklyTrendContributors);
 						convertAPIRespForContributor(weeklyTrendContributors);
 					} else {
 						console.warn('No Data...', resp);
@@ -175,12 +177,16 @@ export const WeeklyTrendDetails = (props) => {
 			});
 	};
 
-	const convertAPIRespForChart = (auditReportDetails) => {
+	const convertAPIRespForChart = (auditReportDetails, weeklyTrendContributors) => {
 		const categoriesData = [];
 		const seriesOneData = [];
 		const seriesTwoData = [];
 		const seriesThreeData = [];
 		const seriesFourData = [];
+		const krOwner =
+			weeklyTrendContributors && weeklyTrendContributors.length
+				? weeklyTrendContributors.find((item) => item.isOwner === 1)
+				: {};
 
 		auditReportDetails &&
 			auditReportDetails.length &&
@@ -225,21 +231,50 @@ export const WeeklyTrendDetails = (props) => {
 					type: '',
 				});
 			});
-		chartDefaultData.forEach((ele, index) => {
-			if (index === 0) {
-				ele.data = [...seriesOneData];
-			}
-			if (index === 1) {
-				ele.data = [...seriesTwoData];
-			}
-			if (index === 2) {
-				ele.data = [...seriesThreeData];
-			}
-			if (index === 3) {
-				ele.data = [...seriesFourData];
-			}
-		});
-		// console.log('categoriesData ===> ', chartDefaultData, categoriesData);
+		// console.log('openWeeklyTrendDrawer ===> ', employeeId, okr, rootDetail);
+		// console.log('userDetail ===> ', userDetail?.employeeId, krOwner);
+		if (userDetail?.employeeId === employeeId) {
+			chartDefaultData.forEach((ele, index) => {
+				if (index === 0) {
+					// My Confidence
+					ele.data = [...seriesOneData];
+				}
+				if (index === 1) {
+					// My Progress
+					ele.data = [...seriesTwoData];
+				}
+				if (index === 2) {
+					// Avg. Contributor Confidence
+					ele.data = [...seriesThreeData];
+				}
+				if (index === 3) {
+					// Avg. Contributor Progress
+					ele.data = [...seriesFourData];
+				}
+			});
+		} else {
+			chartDefaultData.forEach((ele, index) => {
+				if (index === 0) {
+					// My Confidence
+					ele.name = `${krOwner?.firstName}'s Confidence`;
+					ele.data = [...seriesOneData];
+				}
+				if (index === 1) {
+					// My Progress
+					ele.name = `${krOwner?.firstName}'s Progress`;
+					ele.data = [...seriesTwoData];
+				}
+				if (index === 2) {
+					// Avg. Contributor Confidence
+					ele.data = [...seriesThreeData];
+				}
+				if (index === 3) {
+					// Avg. Contributor Progress
+					ele.data = [...seriesFourData];
+				}
+			});
+		}
+
 		setChartData(chartDefaultData || []);
 		setCategories(categoriesData || []);
 		setChartColors(staticChartColors);
@@ -298,17 +333,21 @@ export const WeeklyTrendDetails = (props) => {
 					<Box className='drawer-inner-content'>
 						{chartData && chartData.length ? (
 							<Box className='drawer-content-panel okr-drawer-form-area kr-weekly-trends-area'>
-								<KrTrendContributors
-									max={Enums.THREE}
-									confidences={confidences}
-									contributorList={contributorList}
-									ownerData={ownerData}
-									dueDate={okr.dueDate}
-								/>
-								{/* <Box className='wt-chart-info'>
+								{userDetail?.employeeId === employeeId ? (
+									<KrTrendContributors
+										max={Enums.THREE}
+										confidences={confidences}
+										contributorList={contributorList}
+										ownerData={ownerData}
+										dueDate={okr.dueDate}
+									/>
+								) : (
+									<></>
+								)}
+								<Box className='wt-chart-info'>
 									<Typography variant='subtitle1'>{t('wtZoomInfoText')}</Typography>
-									<Typography variant='subtitle2'>{t('wtUpdatedOn')}</Typography>
-								</Box> */}
+									{/* <Typography variant='subtitle2'>{t('wtUpdatedOn')}</Typography> */}
+								</Box>
 								<Box className='weekly-trends-chart-area'>
 									<Box className='weekly-trends-chart-top' style={{ display: 'none' }}>
 										<Box className='weekly-trends-zoom-filter'>

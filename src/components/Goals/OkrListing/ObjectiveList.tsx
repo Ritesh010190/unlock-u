@@ -1012,8 +1012,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleOpenWeeklyTrend = (event: any, okr: any, type: number, confidenceValue: number) => {
-		setOpenWeeklyTrendDrawer({ open: true, data: { okr, type, confidenceValue } });
+	const handleOpenWeeklyTrend = (event: any, kr: any, type: number, confidenceValue: number, okr: any) => {
+		setOpenWeeklyTrendDrawer({ open: true, data: { okr: kr, type, confidenceValue, rootDetail: okr } });
 	};
 
 	return (
@@ -1439,7 +1439,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									<KrConfidencePopper
 										okr={okr}
 										type={1}
-										handleOpenWeeklyTrend={(event: any) => handleOpenWeeklyTrend(event, okr, 1, 0)}
+										handleOpenWeeklyTrend={(event: any) => handleOpenWeeklyTrend(event, okr, 1, 0, '')}
 										{...props}
 										confidenceValue={0}
 									/>
@@ -1918,7 +1918,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	event,
 																	kr,
 																	kr.krStatusId === Enums.KR_STATUS_PENDING ? 3 : 2,
-																	kr.confidenceId
+																	kr.confidenceId,
+																	okr
 																)
 															}
 															confidenceValue={kr.confidenceId}
