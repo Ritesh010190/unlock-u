@@ -33,9 +33,9 @@ export const KrTrendContributors: React.FC<KrTrendContributorsProps> = (props) =
 	const getConfidenceIcon = (rec: any) => {
 		const myConfidence =
 			confidences && confidences.length
-				? confidences.find((item: any) => item?.confidenceId === rec?.confidenceId)
+				? confidences.find((item: any) => item?.confidenceValue === rec?.confidenceId)
 				: { confidenceId: 0 };
-		return confidenceIcon(myConfidence?.confidenceId);
+		return confidenceIcon(myConfidence?.confidenceId || 0);
 	};
 
 	const getContributorProgressColor = (progress: any) => {
