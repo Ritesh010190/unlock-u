@@ -121,6 +121,18 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			autoHideDuration: 2000,
 		});
 	};
+
+	useEffect(() => {
+		if (myGoalList.length) {
+			let expandLength = myGoalList.filter((item: any) => item.expand).length;
+			if (expandLength === myGoalList.length) {
+				props.setIsExpandAll(true);
+			} else {
+				props.setIsExpandAll(false);
+			}
+		}
+	}, [myGoalList]);
+
 	const showActionButton = (e: any, goal: any, key: any) => {
 		if (!showArchiveList) {
 			const updatedList = myGoalList.map((item: any) => {
