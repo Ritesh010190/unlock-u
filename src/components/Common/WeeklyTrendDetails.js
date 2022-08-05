@@ -293,7 +293,7 @@ export const WeeklyTrendDetails = (props) => {
 				loader={loader}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				drawerClassName={'main-drawer-panel main-drawer-titlepanel drawer-no-footer'}
-				headerTitle={'Key Result Weekly Trend'}
+				headerTitle={'Key Result Trend'}
 				children={
 					<Box className='drawer-inner-content'>
 						{chartData && chartData.length ? (
