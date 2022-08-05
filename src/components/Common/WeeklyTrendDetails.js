@@ -303,6 +303,7 @@ export const WeeklyTrendDetails = (props) => {
 									confidences={confidences}
 									contributorList={contributorList}
 									ownerData={ownerData}
+									dueDate={okr.dueDate}
 								/>
 								{/* <Box className='wt-chart-info'>
 									<Typography variant='subtitle1'>{t('wtZoomInfoText')}</Typography>
