@@ -1138,7 +1138,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Fragment>
 				) : props.listOkrSuccess === 'success' ? (
 					<>
-						{getListHeader()}
+						{(showAddGoal && Object.keys(cardDashboard).length > 0) ||
+							(props.alignmentFilterData && props.alignmentFilterData.length > 0 && getListHeader())}
 						<Box className='welcome-content dashboard' id='welcome-id'>
 							{showAddGoal ? (
 								<NoListFound showSkeleton={true} />
