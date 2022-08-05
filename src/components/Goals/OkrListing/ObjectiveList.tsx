@@ -1166,7 +1166,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											)
 										)}
 
-										{currentUser && (
+										{currentUser && !isPastCycle && (
 											<OkrFieldActions
 												peopleViewActions={true}
 												handleListAction={handleListAction}
@@ -1592,7 +1592,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															)
 														)}
 
-														{currentUser && (
+														{currentUser && !isPastCycle && (
 															<OkrFieldActions
 																peopleViewActions={true}
 																openCFR={openCFR}
