@@ -41,15 +41,34 @@ const WeeklyTrend = (props) => {
 				formatter: (detail) => {
 					return categories[detail?.value];
 				},
+				style: {
+					color: '#738FB5',
+					fontSize: '10px',
+					fontWeight: '700',
+					textTransform: 'uppercase',
+				},
 			},
 		},
 		yAxis: [
 			{
 				title: {
 					text: 'Progress',
+					style: {
+						color: '#738FB5',
+						fontSize: '10px',
+						fontWeight: '700',
+						textTransform: 'uppercase',
+					},
 				},
 				labels: {
+					useHTML: true,
 					format: '{value} %',
+					style: {
+						color: '#738FB5',
+						fontSize: '10px',
+						fontWeight: '700',
+						textTransform: 'uppercase',
+					},
 				},
 				min: 0,
 				max: 100,
@@ -75,6 +94,15 @@ const WeeklyTrend = (props) => {
 		],
 		tooltip: {
 			useHTML: true,
+			backgroundColor: '#292929',
+			borderColor: 'none',
+			style: {
+				color: '#fff',
+				fontWeight: 'bold',
+				fontFamily: 'Lato',
+				fontSize: '12px',
+				zIndex: '1',
+			},
 		},
 		colors: [],
 		series: chartData,
@@ -83,6 +111,16 @@ const WeeklyTrend = (props) => {
 				marker: {
 					enabled: true,
 				},
+			},
+		},
+		legend: {
+			itemStyle: {
+				color: '#292929',
+				fontWeight: 'normal',
+				textOverflow: 'undefined',
+				width: '120px',
+				fontFamily: 'Lato',
+				fontSize: '14px',
 			},
 		},
 		responsive: {
