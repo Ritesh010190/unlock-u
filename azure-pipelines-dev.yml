@@ -31,7 +31,7 @@ steps:
   inputs:
     script: |
       echo Installing sonarScanner tool
-      npm i nodejs-sonar-scanner --save-dev 
+      npm install -D sonarqube-scanner 
 
       echo Start Scanner
       sonar-scanner  -Dsonar.host.url="https://ci-builds.compunnel.com/sonar" -Dsonar.projectKey="ork-frontend-dev" -Dsonar.sources="." -Dsonar.projectName="ork-frontend-dev" -Dsonar.login="acc7f98a49336e1a70e4e472d559e1199cf6021b"
