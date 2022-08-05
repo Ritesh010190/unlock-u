@@ -90,6 +90,8 @@
 			margin: 0;
 		}
 		.MuiAvatarGroup-avatar {
+			@include box-shadow(-1px 0px 2px rgba($color-primary2, 0.15));
+
 			&:first-child {
 				z-index: 0 !important;
 			}
@@ -114,17 +116,17 @@
 				height: 30px;
 				border: 1.4px solid $color-bg-teamstag !important;
 			}
-			&.not-two-digit {
-				.MuiAvatarGroup-avatar {
-					&.MuiAvatar-colorDefault:nth-child(3) {
-						@include border-radius(168px);
-						padding: 0 5px;
-						width: auto;
-						height: 18px;
-						margin-top: 1px;
-						font-size: $font-size-subtitle2;
-						border: 0px;
-					}
+		}
+		.not-two-digit {
+			.MuiAvatarGroup-avatar {
+				&.MuiAvatar-colorDefault:nth-child(3) {
+					@include border-radius(168px);
+					padding: 0 5px;
+					width: auto;
+					height: 18px;
+					margin-top: 1px;
+					font-size: $font-size-subtitle2;
+					border: 0px;
 				}
 			}
 		}
