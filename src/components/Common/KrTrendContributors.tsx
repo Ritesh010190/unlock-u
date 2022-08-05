@@ -52,9 +52,9 @@ export const KrTrendContributors: React.FC<KrTrendContributorsProps> = (props) =
 						</Avatar>
 					</Box>
 					<Box className='user-info-details'>
-						{rec?.fullName && rec?.fullName.length > 15 ? (
+						{rec?.fullName && rec?.fullName.length > 16 ? (
 							<Tooltip arrow title={rec?.fullName} aria-label='Full Name'>
-								<Typography variant='h5'>{rec?.fullName.substring(0, 15)}...</Typography>
+								<Typography variant='h5'>{rec?.fullName.substring(0, 16)}...</Typography>
 							</Tooltip>
 						) : (
 							<Typography variant='h5'>{rec?.fullName || ''}</Typography>
