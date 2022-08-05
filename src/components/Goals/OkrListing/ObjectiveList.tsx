@@ -1170,15 +1170,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												onClick={handleUserClickOnCard}
 											>
 												{checkIfOkrList() &&
-													findKrStatusPending(okr) &&
-													(checkOkrOwner(okr) ||
-														checkTeamIdAndOwner(okr) ||
-														(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
-														checkTeamIdAndCreatedBy(okr)) ? (
+												findKrStatusPending(okr) &&
+												(checkOkrOwner(okr) ||
+													checkTeamIdAndOwner(okr) ||
+													(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
+													checkTeamIdAndCreatedBy(okr)) ? (
 													<Box className='timeline-field'>
 														<Box className='calendar-btn'>
 															<OKRButton
-																text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
+																text={`${getMonthDate(okr.dueDate)} (${okr?.dueCycle})`}
 																handleClick={(e: any) => {
 																	props.updateCalloutPanel('');
 																	showGoalAndKrAttribute(e, okr, null, 1);
@@ -1592,15 +1592,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<Box className='set-timeline-area'>
 															<Box className='calender-date' id={`cal-date-${kr.goalKeyId}`}>
 																{checkIfOkrList() &&
-																	kr.keyDescription &&
-																	kr.keyDescription.trim() !== '' &&
-																	(kr?.owner === userDetail?.employeeId ||
-																		checkTeamIdAndCreatedBy(okr) ||
-																		checkCanAddKr(okr, kr)) ? (
+																kr.keyDescription &&
+																kr.keyDescription.trim() !== '' &&
+																(kr?.owner === userDetail?.employeeId ||
+																	checkTeamIdAndCreatedBy(okr) ||
+																	checkCanAddKr(okr, kr)) ? (
 																	<Box className='timeline-field'>
 																		<Box className='calendar-btn'>
 																			<OKRButton
-																				text={`${getMonthDate(kr.dueDate)} (${props.userSelectedCycle.label})`}
+																				text={`${getMonthDate(kr.dueDate)} (${okr?.dueCycle})`}
 																				handleClick={(e: any) => {
 																					props.updateCalloutPanel('');
 																					showGoalAndKrAttribute(e, okr, kr, 2);
