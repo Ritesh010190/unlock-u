@@ -3,7 +3,7 @@
 	padding: 2em 3.75em 5em;
 	background: $color-bg-form;
 	.weekly-trends-chart-area {
-		padding: 1.25em;
+		padding: 1.5em 1.25em 0 0.25em;
 		background: $color-white;
 		border: 1.4px solid $color-secondary2;
 		@include border-radius(6px);
@@ -33,7 +33,6 @@
 		}
 		.weekly-trends-chart-bottom {
 			position: relative;
-			width: 638px;
 			height: 400px;
 			padding-right: 40px;
 			.confidence-chart-emoticons {

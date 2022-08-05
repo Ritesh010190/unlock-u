@@ -167,6 +167,8 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 							teamOKRData={teamsOKRDetails?.myGoalOkrResponses}
 							getMyTeamOKR={getMyTeamOKR}
 							fetchOkr={fetchOkr}
+							isExpandAll={isExpandAll}
+							setIsExpandAll={setIsExpandAll}
 						/>
 					</Box>
 				</Fragment>
