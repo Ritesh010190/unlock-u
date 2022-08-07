@@ -2012,7 +2012,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				item.myGoalsDetails[index].isConfidenceAlert = false;
 				let okrConfidence = false;
 				item.myGoalsDetails.forEach((krItem: any, krIndex: number) => {
-					if(krIndex !== index && krItem.isConfidenceAlert === true) {
+					if(krIndex !== index && krItem.isConfidenceAlert) {
 						okrConfidence = true;
 					}
 				});
