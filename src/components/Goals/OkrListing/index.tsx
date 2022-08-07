@@ -1122,6 +1122,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	myGoalList={myGoalList}
 																	setMyGoalList={setMyGoalList}
 																	showApiMsgs={showApiMsgs}
+																	updateConfidence={updateConfidence}
 																/>
 															</Fragment>
 														)}
@@ -2004,6 +2005,15 @@ export const OkrListing: React.FC<any> = (props) => {
 			}, 500);
 		}
 	};
+	const updateConfidence = (okr: any, index: number, value:number) => {
+		const updatedKrList = myGoalList.map((item: any) => {
+			if (item.goalObjectiveId === okr.goalObjectiveId) {
+				item.myGoalsDetails[index].confidenceId = value;
+			}
+			return item;
+		});
+		setMyGoalList(updatedKrList);
+	}
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}

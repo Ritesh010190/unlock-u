@@ -27,7 +27,7 @@ import { Enums } from '../../config/enums';
 import { OKRButton } from '../Common/OKRButton';
 import { DownFilledArrow, ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import { CancelIcon } from '../../config/svg/Action';
-import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
+import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { USER_VIEW, HOME } from '../../config/app-url';
 import { TeamsPopperMenu } from './TeamsOkr/TeamsPopperMenu';
 import AlertDialog from '../Common/Dialog';
@@ -325,14 +325,25 @@ export const OkrCard: React.FC<any> = (props) => {
 
 					//Keep an original copy for filter
 					let originalTeamGoalList = clone(response?.data.entity);
+					const confidenceOkr = getLocalStorageItem('confidenceOkr')
 					originalTeamGoalList.myGoalOkrResponses.map((item: any) => {
 						let { okrProgress } = getOkrProgressDetails({
 							value: item.score,
 							dueDate: item.dueDate,
 						});
+						if (confidenceOkr && parseInt(confidenceOkr) === item.goalObjectiveId) {
+							item.expand = true;
+						}
 						item.okrProgress = okrProgress;
 						return item;
 					});
+					data?.entity.myGoalOkrResponses.map((item: any) => {
+						if (confidenceOkr && parseInt(confidenceOkr) === item.goalObjectiveId) {
+							item.expand = true;
+						}
+						return item;
+					});
+					removeLocalStorageItem('confidenceOkr');
 					setTeamsOKR(teamDetails);
 					setOriginalGoalList(setRecentData(originalTeamGoalList));
 

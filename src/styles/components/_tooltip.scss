@@ -132,7 +132,19 @@ body {
 			.MuiTooltip-arrow {
 				color: $color-tags;
 			}
+			ul {
+				padding: 0;
+				margin-left: 12px;
+				li {
+					margin: 0;
+					padding: 0;
+					position: relative;
+					display: list-item;
+					list-style-type: disc;
+				}
+			}
 		}
+		
 	}
 
 	/**tooltip html css start here**/
