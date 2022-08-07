@@ -932,7 +932,7 @@ export const getWeeklyTrendDetails = (data) => {
 	};
 };
 
-/** Checkins */
+/** Confidence */
 
 const fetchConfidenceAlertPending = () => ({
 	type: actionTypes.CONFIDENCE_ALERT_PENDING,
