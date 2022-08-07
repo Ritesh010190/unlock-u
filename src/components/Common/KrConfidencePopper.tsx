@@ -6,16 +6,17 @@ import { KrConfidence } from './KrConfidence';
 import { confidenceIcon, confidenceIconId } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { useSnackbar } from 'notistack';
+import { setLocalStorageItem } from '../../services/StorageService';
 
 export const KrConfidencePopper: React.FC<any> = (props) => {
-	const { kr, okr, type, currentUser, handleOpenWeeklyTrend, confidenceValue = 0, canUpdateConfidence, updateKrData, showWeekelyTrend = true, hidePopover } = props;
+	const { kr, okr, type, currentUser, krIndex, handleOpenWeeklyTrend, confidenceValue = 0, canUpdateConfidence, updateKrData, showWeekelyTrend = true, hidePopover } = props;
 	const { t } = useTranslation();
-	const keyData = type === 2 ? kr : okr;
+	const keyData = type === 1 ? okr : kr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [isApiCalled, setIsApiCalled] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
-
 	const handleOpen = (event: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
@@ -25,32 +26,41 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 		setAnchorEl(null);
 	};
 	const handleConfidenceUpdate = async (value: number) => {
-
-		const responseConfidence = await props.updateConfidenceData({
-			"goalKeyId": id,
-			"confidenceId": value
-		});
-		const messages = responseConfidence?.data?.messageList?.result;
-		if (responseConfidence.data.status === Enums.STATUS_SUCCESS) {
-			enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
-			if (props.getMyTeamOKR) {
-				props.getMyTeamOKR(props.selectedTeam);
+		if (!isApiCalled) {
+			setIsApiCalled(true);
+			props.showLoader(true);
+			const responseConfidence = await props.updateConfidenceData({
+				"goalKeyId": id,
+				"confidenceId": value
+			});
+			const messages = responseConfidence?.data?.messageList?.result;
+			if (responseConfidence.data.status === Enums.STATUS_SUCCESS) {
+				await props.showLoader(false);
+				enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
+				props.updateConfidence && props.updateConfidence(okr, krIndex, value);
+				setLocalStorageItem('confidenceOkr', okr.goalObjectiveId);
+				setIsApiCalled(false);
 			} else {
-				props.fetchOkr();
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+				setIsApiCalled(false);
 			}
-		} else {
-			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		}
-
 	};
 	return (
-		<Box className={`confi-action-btn ${props.currentUser || props.isTeamView || props.isPastCycle ? 'people-confi-btn' : ''}`}>
-			{/* alert icon */}
-			{/*<Tooltip arrow={true} title={`${t('confidenceAlert')}`} classes={{ popper: 'tooltip-alert' }}>
+		<Box
+			className={`confi-action-btn ${
+				props.currentUser || props.isTeamView || props.isPastCycle ? 'people-confi-btn' : ''
+			}`}
+		>
+			{ keyData?.isConfidenceAlert && <Tooltip
+				arrow={true}
+				title={`${type === 1 ? t('updateConfidence') : t('confidenceAlert')}`}
+				classes={{ popper: `tooltip-alert  ${type === 1 ? '' : 'tooltip-layout2'}` }}
+			>
 				<Typography className={`confidence-alert ${type === 1 ? 'alert-okr' : ''}`}>
 					<AlertInfoIcon />
 				</Typography>
-	</Tooltip>*/}
+			</Tooltip>}
 			{type === 2 && (
 				<Box
 					aria-owns={open ? 'mouse-over-popover' : undefined}
@@ -63,16 +73,16 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className=''>
 							{confidenceIcon(confidenceValue)}
 							<Typography component='span' variant='h6' className={`confi-text ${(props.currentUser || props.isTeamView || props.isPastCycle) && !confidenceValue ? 'disabled-text' : ''}`}>
-		
+
 								{props.okrMasterData.confidenceMapping && props.okrMasterData.confidenceMapping[confidenceValue].name}
 
 							</Typography>
 						</Typography>
 					</Tooltip>
-					
+
 					{/* need to add class in popper based on confidence label */}
 					<Popper
-						open={open && !hidePopover}
+						open={open && !hidePopover && !isApiCalled}
 						anchorEl={anchorEl}
 						transition
 						container={anchorEl}
@@ -86,8 +96,9 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 								handleOpenWeeklyTrend={handleOpenWeeklyTrend}
 								handleConfidenceClick={(confidenceValue: number) => {
 									if (canUpdateConfidence) {
+										handleClose();
 										handleConfidenceUpdate(confidenceValue);
-									}else{
+									} else {
 										updateKrData && updateKrData(confidenceValue)
 										handleClose();
 									}
@@ -101,7 +112,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 				</Box>
 			)}
 
-         {type === 3 && (
+			{type === 3 && (
 				<Box>
 					<Tooltip arrow={true} title={`${t('notSetTooltip')}`} classes={{ popper: 'tooltip-layout6' }}>
 						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className=''>
