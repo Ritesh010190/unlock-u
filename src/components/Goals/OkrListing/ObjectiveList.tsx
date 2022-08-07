@@ -98,6 +98,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		myArchiveGoalList,
 		setArchiveMyGoalList,
 		isPastCycle,
+		updateConfidence,
 	} = props;
 
 	const [newKeyList, setNewKeyList] = useState<any>([]);
@@ -1012,8 +1013,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleOpenWeeklyTrend = (event: any, okr: any, type: number, confidenceValue: number) => {
-		setOpenWeeklyTrendDrawer({ open: true, data: { okr, type, confidenceValue } });
+	const handleOpenWeeklyTrend = (event: any, kr: any, type: number, confidenceValue: number, okr: any) => {
+		setOpenWeeklyTrendDrawer({ open: true, data: { okr: kr, type, confidenceValue, rootDetail: okr } });
 	};
 
 	return (
@@ -1179,7 +1180,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<Box className='calendar-btn'>
 															<OKRButton
 																tooltipClassName='tooltip-layout3'
-																text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
+																text={`${getMonthDate(okr.dueDate)} (${okr?.dueCycle})`}
 																handleClick={(e: any) => {
 																	props.updateCalloutPanel('');
 																	showGoalAndKrAttribute(e, okr, null, 1);
@@ -1439,7 +1440,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									<KrConfidencePopper
 										okr={okr}
 										type={1}
-										handleOpenWeeklyTrend={(event: any) => handleOpenWeeklyTrend(event, okr, 1, 0)}
+										handleOpenWeeklyTrend={(event: any) => handleOpenWeeklyTrend(event, okr, 1, 0, '')}
 										{...props}
 										confidenceValue={0}
 									/>
@@ -1494,7 +1495,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					</Box>
 					<Collapse className='okr-keys-listing' in={okr.expand || expendKeyResult(okr)}>
 						{okr.myGoalsDetails &&
-							okr.myGoalsDetails.map((kr: any) => (
+							okr.myGoalsDetails.map((kr: any, krIndex:number) => (
 								<Box
 									className={
 										highlightKR === kr.goalKeyId
@@ -1608,7 +1609,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		<Box className='calendar-btn'>
 																			<OKRButton
 																				tooltipClassName='tooltip-layout3'
-																				text={`${getMonthDate(kr.dueDate)} (${props.userSelectedCycle.label})`}
+																				text={`${getMonthDate(kr.dueDate)} (${okr?.dueCycle})`}
 																				handleClick={(e: any) => {
 																					props.updateCalloutPanel('');
 																					showGoalAndKrAttribute(e, okr, kr, 2);
@@ -1656,7 +1657,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																		<Box className='calendar-btn'>
 																			<OKRButton
 																				disabled
-																				text={`${getMonthDate(kr.dueDate)} (${props.userSelectedCycle.label})`}
+																				text={`${getMonthDate(kr.dueDate)} (${okr?.dueCycle})`}
 																				buttonType={'disableButtonTooltip'}
 																				title={
 																					<>
@@ -1910,21 +1911,25 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													{((props.teamsOkr && okr?.owner === userDetail?.employeeId) || !props.teamsOkr) && (
 														<KrConfidencePopper
 															kr={kr}
+															okr={okr}
+															krIndex={krIndex}
 															type={kr.krStatusId === Enums.KR_STATUS_PENDING ? 3 : 2}
-															canUpdateConfidence={!currentUser && kr.krStatusId !== Enums.KR_STATUS_PENDING}
+															canUpdateConfidence={!currentUser && kr.krStatusId !== Enums.KR_STATUS_PENDING && okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE && !props.isPastCycle}
 															currentUser={currentUser}
 															handleOpenWeeklyTrend={(event: any) =>
 																handleOpenWeeklyTrend(
 																	event,
 																	kr,
 																	kr.krStatusId === Enums.KR_STATUS_PENDING ? 3 : 2,
-																	kr.confidenceId
+																	kr.confidenceId,
+																	okr
 																)
 															}
 															confidenceValue={kr.confidenceId}
 															isTeamView={props.isTeamView}
-															//hidePopover={props.isPastCycle}
+															hidePopover={currentUser && props.isFutureCycle}
 															showWeekelyTrend={!props.isFutureCycle}
+															updateConfidence={updateConfidence}
 															{...props}
 														/>
 													)}

@@ -142,6 +142,7 @@ export const Goals: React.FC<any> = (props) => {
 		const goalListUpdated = updateExpandOption(false);
 		setMyGoalList(goalListUpdated);
 		if (props.listOkrSuccess === 'success') {
+			removeLocalStorageItem('confidenceOkr');
 			if (props.listOkrResult) {
 				setMyGoalList(goalListUpdated);
 				updateCheckedOption(false);
@@ -382,6 +383,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	const getUpdatedMainList = (objectiveData: any, objective: any, isExpand: boolean) => {
+		const confidenceOkr = getLocalStorageItem('confidenceOkr')
 		return objectiveData.map((item: any) => {
 			item.myGoalsDetails = item.myGoalsDetails
 				? item.myGoalsDetails.map((subItem: any) => ({
@@ -395,7 +397,10 @@ export const Goals: React.FC<any> = (props) => {
 			} else {
 				if (objective && parseInt(objective) === item.goalObjectiveId) {
 					item.expand = true;
-				} else {
+				} 
+			    else if (confidenceOkr && parseInt(confidenceOkr) === item.goalObjectiveId) {
+				item.expand = true;
+				}else {
 					item.expand = isExpand;
 				}
 			}

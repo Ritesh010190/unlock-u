@@ -1122,6 +1122,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	myGoalList={myGoalList}
 																	setMyGoalList={setMyGoalList}
 																	showApiMsgs={showApiMsgs}
+																	updateConfidence={updateConfidence}
 																/>
 															</Fragment>
 														)}
@@ -1138,7 +1139,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Fragment>
 				) : props.listOkrSuccess === 'success' ? (
 					<>
-						{getListHeader()}
+						{(showAddGoal && Object.keys(cardDashboard).length > 0) ||
+							(props.alignmentFilterData && props.alignmentFilterData.length > 0 && getListHeader())}
 						<Box className='welcome-content dashboard' id='welcome-id'>
 							{showAddGoal ? (
 								<NoListFound showSkeleton={true} />
@@ -2003,6 +2005,15 @@ export const OkrListing: React.FC<any> = (props) => {
 			}, 500);
 		}
 	};
+	const updateConfidence = (okr: any, index: number, value:number) => {
+		const updatedKrList = myGoalList.map((item: any) => {
+			if (item.goalObjectiveId === okr.goalObjectiveId) {
+				item.myGoalsDetails[index].confidenceId = value;
+			}
+			return item;
+		});
+		setMyGoalList(updatedKrList);
+	}
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}

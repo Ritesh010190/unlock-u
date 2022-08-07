@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { Badge, Box, ListItem, ListItemAvatar, ListItemText, Tab, Tabs, Tooltip } from '@material-ui/core';
+import { Badge, Box, List, ListItem, ListItemAvatar, ListItemText, Tab, Tabs, Tooltip } from '@material-ui/core';
 import { ObjectiveIcon, TeamIcon, DirectReportsIcon, CheckInsIcon, ArchiveIcon } from '../../../config/svg/MyGoalSvg';
 import { AlertInfoIcon, InfoIcon, OrgChartIcon } from '../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
@@ -59,7 +59,30 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					icon={showArchiveList ? <ArchiveIcon /> : <ObjectiveIcon />}
 					label={
 						<>
-							{showArchiveList ? t('archive') : t('myOkrsLabel')}
+							{showArchiveList ? (
+								t('archive')
+							) : (
+								<Box className='btn-text-wrap'>
+									<Tooltip
+										placement='top'
+										arrow
+										classes={{ popper: 'tooltip-alert' }}
+										title={
+											<List>
+												<ListItem>{t('receivedNewRequest')}</ListItem>
+												<ListItem>{t('updateConfidence')}</ListItem>
+											</List>
+										}
+									>
+										<Badge
+											className={'badge-icon okr-badge-icon'}
+											overlap='rectangular'
+											badgeContent={<AlertInfoIcon />}
+										></Badge>
+									</Tooltip>
+									{t('myOkrsLabel')}
+								</Box>
+							)}
 							{props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && (
 								<span className='arrowIcon' onClick={handleClick} id='my-okr-dropdown-icon'>
 									<BottomArrowIcon />
