@@ -2021,6 +2021,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			return item;
 		});
 		setMyGoalList(updatedKrList);
+		if (cycleId) {
+			const data = `cycle=${cycleId}`;
+			props.getConfidenceAlertDetails(data);
+		}
 	}
 	return (
 		<Fragment>
