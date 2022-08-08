@@ -1044,24 +1044,24 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<Box className='okr-col1-left'>
 									<Box className='okr-status-info'>
 										{!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
-											<Tooltip
-												title={`This item will be available till ${getMonthDate(
-													listOkrResult.goalSubmitDate
-												)}. Submit it, if you want to keep it.`}
-												arrow
-											>
-												<Chip className='draft-chip' label={t('draft')} />
-											</Tooltip>
-										) : !isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
-											<Tooltip
-												title={`This item will be available till ${getMonthDate(
-													listOkrResult.goalSubmitDate
-												)}. Submit it, if you want to keep it.`}
-												arrow
-											>
-												<Chip className='draft-chip' label={t('draft')} />
-											</Tooltip>
+											// <Tooltip
+											// 	title={`This item will be available till ${getMonthDate(
+											// 		listOkrResult.goalSubmitDate
+											// 	)}. Submit it, if you want to keep it.`}
+											// 	arrow
+											// >
+											<Chip className='draft-chip' label={t('draft')} />
+										) : // </Tooltip>
+										!isLocked && okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && okr?.isLastStatusDraft ? (
+											// <Tooltip
+											// 	title={`This item will be available till ${getMonthDate(
+											// 		listOkrResult.goalSubmitDate
+											// 	)}. Submit it, if you want to keep it.`}
+											// 	arrow
+											// >
+											<Chip className='draft-chip' label={t('draft')} />
 										) : (
+											// </Tooltip>
 											<></>
 										)}
 										<OkrNature {...props} okr={okr} />
@@ -1495,7 +1495,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 					</Box>
 					<Collapse className='okr-keys-listing' in={okr.expand || expendKeyResult(okr)}>
 						{okr.myGoalsDetails &&
-							okr.myGoalsDetails.map((kr: any, krIndex:number) => (
+							okr.myGoalsDetails.map((kr: any, krIndex: number) => (
 								<Box
 									className={
 										highlightKR === kr.goalKeyId
@@ -1914,7 +1914,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															okr={okr}
 															krIndex={krIndex}
 															type={kr.krStatusId === Enums.KR_STATUS_PENDING ? 3 : 2}
-															canUpdateConfidence={!currentUser && kr.krStatusId !== Enums.KR_STATUS_PENDING && okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE && !props.isPastCycle}
+															canUpdateConfidence={
+																!currentUser &&
+																kr.krStatusId !== Enums.KR_STATUS_PENDING &&
+																okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
+																!props.isPastCycle
+															}
 															currentUser={currentUser}
 															handleOpenWeeklyTrend={(event: any) =>
 																handleOpenWeeklyTrend(
