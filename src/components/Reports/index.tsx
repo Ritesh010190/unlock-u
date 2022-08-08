@@ -13,6 +13,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import NoReports from './NoReports';
 import TeamLoadDistribution from './TeamLoadDistribution';
 import { GAevent } from '../../config/utils';
+import { Enums } from '../../config/enums';
 
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
@@ -20,9 +21,11 @@ const Reports = (props: any) => {
 	const { t } = useTranslation();
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue === 1) {
-			process.env.REACT_APP_ENV === "trial" && GAevent('TeamReports', 'Clicked Team Reports Inside Reports Section', 'Team Reports');
+			process.env.REACT_APP_ENV === 'trial' &&
+				GAevent('TeamReports', 'Clicked Team Reports Inside Reports Section', 'Team Reports');
 		} else if (newValue === 2) {
-			process.env.REACT_APP_ENV === "trial" && GAevent('OrgReports', 'Clicked Org Reports Inside Reports Section', 'Org Reports');
+			process.env.REACT_APP_ENV === 'trial' &&
+				GAevent('OrgReports', 'Clicked Org Reports Inside Reports Section', 'Org Reports');
 		}
 		setTabSelected(newValue);
 	};
@@ -36,7 +39,7 @@ const Reports = (props: any) => {
 
 	return (
 		<>
-			{isReportDataAvailable ? (
+			{isReportDataAvailable && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
 				<Fragment>
 					<Header
 						tabSelected={tabSelected}

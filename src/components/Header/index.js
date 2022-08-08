@@ -12,7 +12,19 @@ import MyAccount from './MyAccount';
 import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
-import { AppBar, Toolbar, IconButton, Drawer, Box, Typography, Tooltip, Dialog, Slide, DialogContent, DialogContentText } from '@material-ui/core';
+import {
+	AppBar,
+	Toolbar,
+	IconButton,
+	Drawer,
+	Box,
+	Typography,
+	Tooltip,
+	Dialog,
+	Slide,
+	DialogContent,
+	DialogContentText,
+} from '@material-ui/core';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -193,7 +205,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -214,7 +226,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -227,7 +239,7 @@ export default function Header(props) {
 		<Fragment>
 			{userDetail && (
 				<Fragment>
-					<AppBar className='app-header' position='fixed' onClick={checkDrawer}>
+					<AppBar className='app-header' onClick={checkDrawer}>
 						<Toolbar>
 							<Box className='header-left'>
 								<IconButton
@@ -268,6 +280,7 @@ export default function Header(props) {
 								/>
 							</Box>
 						</Toolbar>
+
 						{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
 					</AppBar>
 					<Drawer
@@ -275,8 +288,8 @@ export default function Header(props) {
 						anchor='left'
 						open={open}
 						onClose={handleDrawerClose}
-					// onEscapeKeyDown={handleDrawerClose}
-					// onBackdropClick={handleDrawerClose}
+						// onEscapeKeyDown={handleDrawerClose}
+						// onBackdropClick={handleDrawerClose}
 					>
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>

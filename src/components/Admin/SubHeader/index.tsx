@@ -31,8 +31,23 @@ export const SubHeader: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPageHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPageHeader);
+		};
+	});
+	const scrollPageHeader = (e: any) => {
+		const objElement = document.getElementById('page-admin-subheader');
+		if (window.pageYOffset >= 88) {
+			objElement?.classList.add('sticky-header');
+		}
+		if (window.pageYOffset < 70) {
+			objElement?.classList.remove('sticky-header');
+		}
+	};
 	return (
-		<Box className='page-subheader'>
+		<Box className='page-subheader' id='page-admin-subheader'>
 			<Box className='page-subheader-inner'>
 				<AdminListingTabs tabSelected={props.tabSelected} handleTabChange={props.handleTabChange} {...props} />
 

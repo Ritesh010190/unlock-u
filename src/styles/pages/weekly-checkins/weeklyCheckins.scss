@@ -1,6 +1,7 @@
 @import '../../sass-utils/variables';
 
 .weekly-check-ins-wrap {
+	margin-top: 0.5em;
 	/**checkin head css start here**/
 	.check-ins-head {
 		@include flex;
@@ -33,7 +34,7 @@
 			padding: 0 1.875em;
 		}
 		.check-ins-content-head {
-			padding: 40px 0;
+			padding: 40px 0 20px;
 			.user-avatar {
 				width: 80px;
 				height: 80px;
@@ -123,7 +124,7 @@
 	// 	max-width: 390px;
 	// 	width: 100%;
 	// 	border: none;
-	// 	border-bottom: 1.4px solid $color-input-fieldLight1;
+	// 	border-bottom: 1.4px solid rgba($color-input-field, 0.5);
 	// 	background: url(../../../images/search-icon.svg) no-repeat 6px center;
 	// 	background-size: 14px;
 	// 	background-color: $color-white;
@@ -206,8 +207,20 @@
 	.ques-ans-head {
 		@include flex;
 		@include justify-content(flex-end);
+		.cont-style {
+			@include flex;
+			flex-direction: column;
+			@include justify-content(flex-start);
+			@include align-items(flex-end);
+		}
+		.text-style {
+			margin-right: 15px;
+			color: $color-primary2;
+    		opacity: 0.5;
+		}
 		.btn-link {
 			height: auto;
+			line-height: $line-height2;
 			svg {
 				margin-right: 5px;
 				path {
@@ -275,7 +288,7 @@
 						padding: 1em 1.25em;
 						font-size: $font-size-h5;
 						line-height: 1.25;
-						//border: 1.4px solid $color-input-fieldLight1;
+						//border: 1.4px solid rgba($color-input-field, 0.5);
 						@include border-radius(6px);
 						background: $color-white;
 					}
@@ -323,11 +336,11 @@
 						}
 						&.task-edit-cancel {
 							margin-right: 2px;
-							color: $color-input-fieldLight1;
+							color: rgba($color-input-field, 0.5);
 							svg {
 								path {
-									fill: $color-input-fieldLight1;
-									stroke: $color-input-fieldLight1;
+									fill: rgba($color-input-field, 0.5);
+									stroke: rgba($color-input-field, 0.5);
 								}
 							}
 							&:hover {
@@ -472,7 +485,7 @@
 	}
 }
 
-.loading-center{
+.loading-center {
 	text-align: center;
 	padding-top: 50px;
 	padding-bottom: 50px;

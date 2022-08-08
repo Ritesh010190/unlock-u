@@ -185,11 +185,11 @@ export const IndividualKr: React.FC<any> = (props) => {
 
 	const handleNext = async (screenNumber: number) => {
 		if (screenNumber === 1) {
+			setCurrentScreen(screenNumber);
 			prepareContributorList();
 		} else {
 			onSaveContributorDetailClick({}, selectedContributorDetails);
 		}
-		setCurrentScreen(screenNumber);
 	};
 
 	return (
@@ -246,7 +246,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 			) : (
 				<span></span>
 			)}
-			{modalProps && modalProps.open && (
+			{modalProps.open && (
 				<AlertDialog
 					module='organization'
 					message={modalProps.message}

@@ -35,6 +35,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [cycleList, setCycleList] = useState([]);
 	const [selectedCycle, setSelectedCycle] = useState({});
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
+	const [orgOriginalData, setOrgOriginalData] = useState<any>({});
 	const [selectedDate, setDate] = useState(moment('2020-12-12'));
 	const [errors, setErrors] = useState<any>({});
 	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
@@ -47,8 +48,18 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [formError, setFormError] = useState({});
 	const [teamData, setTeamData] = useState({ imagePath: '', imageName: '' });
 	const [uploadedImage, setUploadedImage] = useState('');
-	const [zeroNotAllowed, setZeroNotAllowed] = useState<boolean>(false)
+	const [zeroNotAllowed, setZeroNotAllowed] = useState<boolean>(false);
 	const [cadenceDaysError, setCadenceDaysError] = useState<any>({
+		error: '',
+		helperText: '',
+		type: '',
+	});
+	const [emailPlanningPeriodError, setEmailPlanningPeriodError] = useState<any>({
+		error: '',
+		helperText: '',
+		type: '',
+	});
+	const [emailExecutionPeriodError, setEmailExecutionPeriodError] = useState<any>({
 		error: '',
 		helperText: '',
 		type: '',
@@ -164,6 +175,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (parentOrganisation && parentOrganisation.teamId) {
 			setOrganisationDetails(parentOrganisation);
+			setOrgOriginalData(parentOrganisation)
 			let updateList = [];
 			updateList =
 				parentOrganisation.assignedUsers.length > 0
@@ -199,17 +211,26 @@ export const EditOrganization: React.FC<any> = (props) => {
 	}, [cycleMasterData, parentOrganisation]);
 
 	const handleOrgSave = async () => {
-		if (validateForm()) { 
+		if (validateForm()) {
 			if (organisationDetails?.cadenceDays === 0) {
-				setZeroNotAllowed(true)
+				setZeroNotAllowed(true);
 				setCadenceDaysError({
 					error: t('zeroNotAllowedText'),
 					helperText: t('zeroNotAllowedText'),
 					type: 'cadenceDays',
-				})
-				
-				return false
-			} 
+				});
+
+				return false;
+			} else if (organisationDetails?.emailExecutionPeriod === 0 && organisationDetails?.isEmailExecutionPeriod) {
+				setZeroNotAllowed(true);
+				setEmailExecutionPeriodError({
+					error: t('zeroNotAllowedText'),
+					helperText: t('zeroNotAllowedText'),
+					type: 'emailExecutionPeriod',
+				});
+
+				return false;
+			}
 			// else {
 			// 	setZeroNotAllowed(false)
 			// 	setCadenceDaysError({
@@ -245,6 +266,10 @@ export const EditOrganization: React.FC<any> = (props) => {
 					gracePeriod: organisationDetails.gracePeriod,
 					cycleStartDate: organisationDetails.cycleStartDate,
 					cadenceDays: organisationDetails.cadenceDays,
+					emailPlanningPeriod: organisationDetails.emailPlanningPeriod,
+					emailExecutionPeriod: organisationDetails.emailExecutionPeriod,
+					isEmailPlanningPeriod: organisationDetails.isEmailPlanningPeriod,
+					isEmailExecutionPeriod: organisationDetails.isEmailExecutionPeriod,
 					assignedUsers: usersList,
 				};
 
@@ -254,6 +279,11 @@ export const EditOrganization: React.FC<any> = (props) => {
 					showApiMsgs(t('orgUpdatedSuccess'), 'success');
 					props.handleOrgUpdate();
 					handleClose();
+					if (response.data?.entity?.teamHeadId === 0 && orgOriginalData.teamHeadId != response.data?.entity?.teamHeadId) {
+							setTimeout(() => {
+								showApiMsgs(t('unlockValetAddMsg'), 'success');
+							}, 1000);
+					}
 				} else {
 					const responseAPI = response.data.messageList;
 					const keys = Object.keys(responseAPI);
@@ -469,23 +499,25 @@ export const EditOrganization: React.FC<any> = (props) => {
 		let isValidForm = true;
 		if (organisationDetails.teamName === '') {
 			isValidForm = false;
-		} else if (organisationDetails.teamName !== '' && organisationDetails.teamHeadId === 0) {
-			setErrors({
-				errors,
-				leader: t('selectTeamLeader'),
-			});
-			isValidForm = false;
-		}
+		} 
 		return isValidForm;
 	};
 
 	const handleOrganisationFieldsChange = (e: any) => {
 		const { name, value } = e.target;
 		if (e.target.value !== 0) {
-			setZeroNotAllowed(false)
+			setZeroNotAllowed(false);
 		}
 		let organisation = { ...organisationDetails };
 		organisation[name] = parseInt(value);
+		setOrganisationDetails(organisation);
+		setFormEdited(true);
+	};
+
+	const handleOrganisationToggleChange = (e: any) => {
+		const { name, checked } = e.target;
+		let organisation = { ...organisationDetails };
+		organisation[name] = checked;
 		setOrganisationDetails(organisation);
 		setFormEdited(true);
 	};
@@ -606,6 +638,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 							zeroNotAllowed={zeroNotAllowed}
 							setZeroNotAllowed={setZeroNotAllowed}
 							cadenceDaysError={cadenceDaysError}
+							emailPlanningPeriodError={emailPlanningPeriodError}
+							emailExecutionPeriodError={emailExecutionPeriodError}
+							handleOrganisationToggleChange={handleOrganisationToggleChange}
 						/>
 					</Box>
 				}
