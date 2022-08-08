@@ -2009,6 +2009,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		const updatedKrList = myGoalList.map((item: any) => {
 			if (item.goalObjectiveId === okr.goalObjectiveId) {
 				item.myGoalsDetails[index].confidenceId = value;
+				item.myGoalsDetails[index].isConfidenceAlert = false;
+				let okrConfidence = false;
+				item.myGoalsDetails.forEach((krItem: any, krIndex: number) => {
+					if(krIndex !== index && krItem.isConfidenceAlert) {
+						okrConfidence = true;
+					}
+				});
+				item.isConfidenceAlert = okrConfidence;
 			}
 			return item;
 		});
