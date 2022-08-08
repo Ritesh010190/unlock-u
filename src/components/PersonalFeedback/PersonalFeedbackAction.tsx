@@ -188,6 +188,10 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 		}
 	};
 
+	const navigateAlignmentMaps = (e: any) => {
+		e.preventDefault();
+	};
+
 	return (
 		<Fragment>
 			{!feedbackRedirection && (
@@ -260,6 +264,12 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 													<RequestOneOnOneIcon />
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOne')} />
+											</MenuItem>
+											<MenuItem id='ppl-req-one-btn' onClick={(e) => navigateAlignmentMaps(e)}>
+												<ListItemIcon>
+													<RequestOneOnOneIcon />
+												</ListItemIcon>
+												<ListItemText primary={t('alignmentMap')} />
 											</MenuItem>
 										</MenuList>
 									</ClickAwayListener>
