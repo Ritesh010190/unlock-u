@@ -107,7 +107,10 @@ export const Goals: React.FC<any> = (props) => {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data);
 		}
-
+		if (cycleId) {
+			const data = `cycle=${cycleId}`;
+			props.getConfidenceAlertDetails(data);
+		}
 		return () => {
 			setShowAddGoal(false);
 			clearAllFilter();

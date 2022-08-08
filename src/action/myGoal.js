@@ -62,6 +62,7 @@ import {
 	getReportingEmployeeDataAPI,
 	updateConfidenceApi,
 	getWeeklyTrendDetailsAPI,
+	getConfidenceAlertAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -928,5 +929,35 @@ export const updateConfidenceData = (data) => {
 export const getWeeklyTrendDetails = (data) => {
 	return () => {
 		return getWeeklyTrendDetailsAPI(data);
+	};
+};
+
+/** Confidence */
+
+const fetchConfidenceAlertPending = () => ({
+	type: actionTypes.CONFIDENCE_ALERT_PENDING,
+});
+const fetchConfidenceAlertCompleted = (payload) => ({
+	type: actionTypes.CONFIDENCE_ALERT_SUCCESS,
+	payload,
+});
+const fetchConfidenceAlertFailed = (error) => ({
+	type: actionTypes.CONFIDENCE_ALERT_FAILED,
+	error,
+});
+export const getConfidenceAlertDetails = (data) => {
+	return (dispatch) => {
+		dispatch(fetchConfidenceAlertPending());
+		return getConfidenceAlertAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchConfidenceAlertCompleted(response.data));
+				} else {
+					dispatch(fetchConfidenceAlertFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchConfidenceAlertFailed(error));
+			});
 	};
 };

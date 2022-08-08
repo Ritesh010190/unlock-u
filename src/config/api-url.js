@@ -258,3 +258,5 @@ export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;
 //confidence
 export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;
 export const GET_WEEKLY_TREND_DETAILS = `${OkrManagement}/Report/AuditWeeklyTrend`;
+export const GET_CONFIDENCE_ALERT = `${OkrManagement}/Confidence/Alert`;
+
