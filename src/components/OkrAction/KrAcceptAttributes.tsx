@@ -186,6 +186,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				goalId: props.KRType === 'WithParent' ? openDrawer.okr.goalObjectiveId : openDrawer.kr.goalKeyId,
 				sourceContributor: sourceData,
 				declineMessage: '',
+				isKrButtonClicked: true,
 			});
 		} else if (type === 'close') {
 			if (isAcceptKRFormUpdated) {
