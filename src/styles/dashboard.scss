@@ -28,7 +28,7 @@ $csspieheight: 50px;
 			padding: 1em;
 			@include flex;
 			@include transition-default;
-			flex-direction: column;
+			@include flex-direction(column);
 			@include justify-content(space-between);
 			min-height: 8.75em;
 			@include border-radius(6px);

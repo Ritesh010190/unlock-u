@@ -108,7 +108,7 @@ body {
 	.MuiSwitch-root {
 		width: 24px;
 		height: 14px;
-		display: flex;
+		@include flex;
 		padding: 0;
 		.MuiSwitch-track {
 			opacity: 1;
@@ -700,7 +700,7 @@ body {
 	//margin-left: 5px;
 	@include custom-scrollbar;
 	.MuiPickersYearSelection-container {
-		display: flex;
+		@include flex;
 		flex-wrap: wrap;
 		align-content: stretch;
 		height: auto !important;
@@ -709,7 +709,7 @@ body {
 			flex: 1 0 25%;
 			cursor: pointer;
 			height: 50px;
-			display: flex;
+			@include flex;
 			@include align-items(center);
 			@include justify-content(center);
 			margin: 0px !important;

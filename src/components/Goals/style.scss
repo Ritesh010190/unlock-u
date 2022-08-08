@@ -509,7 +509,7 @@
 	}
 	ul {
 		padding: 0;
-		display: flex;
+		@include flex;
 		@include justify-content(space-between);
 		@include align-items(center);
 		li {
@@ -676,7 +676,7 @@
 	@include border-radius(3px);
 	font-size: $font-size-h5;
 	min-width: 47px;
-	display: flex;
+	@include flex;
 	@include align-items(center);
 	@include justify-content(center);
 	p {
@@ -888,9 +888,9 @@
 	.assign-target-title {
 		padding-bottom: 1em;
 		color: $color-primary1;
-		display: flex;
+		@include flex;
 		.assign-title {
-			display: flex;
+			@include flex;
 			flex: 1;
 		}
 	}
@@ -908,7 +908,7 @@
 }
 
 .dispFlex {
-	display: flex;
+	@include flex;
 }
 
 .user-avatar-main {

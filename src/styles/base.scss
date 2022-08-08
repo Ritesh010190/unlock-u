@@ -598,7 +598,7 @@ body {
 			position: absolute;
 			right: 0;
 			// bottom: 0;
-			display: flex;
+			@include flex;
 			@include align-items(center);
 			@include justify-content(flex-end);
 			width: 100%;
@@ -1074,7 +1074,7 @@ body {
 			.contributor-info {
 				@include flex;
 				@include justify-content(center);
-				flex-direction: column;
+				@include flex-direction(column);
 			}
 		}
 	}

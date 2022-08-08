@@ -13,7 +13,7 @@
 		@include flex;
 		@include justify-content(center);
 		padding: 5em;
-		flex-direction: column;
+		@include flex-direction(column);
 		p {
 			padding-bottom: 1em;
 		}

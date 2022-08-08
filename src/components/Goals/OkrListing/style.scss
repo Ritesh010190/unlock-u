@@ -418,7 +418,7 @@
 				.obj-progress {
 					@include flex;
 					@include justify-content(center);
-					flex-direction: column;
+					@include flex-direction(column);
 					.MuiSlider-root {
 						height: 6px;
 						.MuiSlider-rail,
@@ -1160,7 +1160,7 @@
 		.MuiSwitch-root {
 			width: 24px;
 			height: 14px;
-			display: flex;
+			@include flex;
 			padding: 0;
 			margin-right: 0px;
 			.MuiSwitch-track {
@@ -1722,7 +1722,7 @@
 	padding-left: 1em;
 }
 .teams-list .k-checkbox-wrapper {
-	display: flex;
+	@include flex;
 }
 
 .kr-assign-contributor {
@@ -1782,7 +1782,7 @@
 	background-color: unset !important;
 }
 .teams-okr-btns {
-	display: flex;
+	@include flex;
 	@include justify-content(flex-end);
 	padding: 1em;
 	background-color: $color-hover;
@@ -1855,7 +1855,7 @@
 .selected-t1-menu {
 	width: 100%;
 	display: -webkit-flex;
-	display: flex;
+	@include flex;
 	padding: 0.7em;
 	min-width: 200px;
 	border-bottom: 1px solid $color-hover;
@@ -1880,7 +1880,7 @@
 }
 
 span.userText {
-	display: flex;
+	@include flex;
 	flex: 1;
 	padding-right: 1em;
 }
@@ -1909,7 +1909,7 @@ span.text-name {
 }
 
 .teams-list .e-treeview .e-list-item.e-active > .e-text-content {
-	display: flex;
+	@include flex;
 	.e-checkbox-wrapper {
 		margin-top: 1.5em;
 	}
@@ -2071,7 +2071,7 @@ span.text-name {
 	margin-top: 2em !important;
 	width: 100%;
 	.assign-contributor-label {
-		display: flex;
+		@include flex;
 		@include align-items(center);
 		@include justify-content(space-between);
 		padding-bottom: 0.9375em;
@@ -2092,7 +2092,7 @@ span.text-name {
 	}
 }
 span.external-user {
-	display: flex;
+	@include flex;
 	flex-direction: row;
 	font-size: $font-size-h6;
 	font-weight: $font-weight-bold;
@@ -2141,7 +2141,7 @@ body .MuiPopover-root {
 	}
 }
 // .teams-kr-tag {
-// 	display: flex;
+// 	@include flex;
 // 	padding-left: 0px !important;
 // 	.team-avatar {
 // 		float: left;

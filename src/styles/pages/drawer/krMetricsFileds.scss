@@ -50,7 +50,7 @@
 		color: $color-secondary1;
 		.MuiButton-label {
 			@include flex;
-			flex-direction: column;
+			@include flex-direction(column);
 			svg {
 				margin: 0.5em 0;
 			}

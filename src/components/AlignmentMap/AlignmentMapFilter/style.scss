@@ -206,7 +206,7 @@
 				.MuiSwitch-root {
 					width: 24px;
 					height: 14px;
-					display: flex;
+					@include flex;
 					padding: 0;
 					margin-right: 4px;
 					.MuiSwitch-track {
@@ -245,7 +245,7 @@
 				padding: 0px 0 0.416em;
 			}
 			ul {
-				display: flex;
+				@include flex;
 				li {
 					display: inline-block;
 					width: auto;

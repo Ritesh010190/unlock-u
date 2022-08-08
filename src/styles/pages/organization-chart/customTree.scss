@@ -80,7 +80,7 @@
 			width: 19.25em;
 			.MuiCardHeader-root {
 				padding: 0 0.5em;
-				flex-direction: column;
+				@include flex-direction(column);
 				margin-top: -1.25em;
 				.MuiCardHeader-avatar {
 					margin: 0;
@@ -129,7 +129,7 @@
 			.MuiCardContent-root {
 				padding: 0;
 				@include flex;
-				flex-direction: column;
+				@include flex-direction(column);
 				@include align-items(center);
 				.MuiTypography-h4 {
 					min-height: 22px;
