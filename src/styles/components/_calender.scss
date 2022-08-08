@@ -8,7 +8,7 @@ body{
             min-height: 160px;
         }
         .MuiPickersCalendarHeader-switchHeader{
-            border-bottom: 1.4px solid $color-input-fieldLight1;
+            border-bottom: 1.4px solid rgba($color-input-field, 0.5);
         }
         .MuiPickersCalendarHeader-daysHeader{
             .MuiPickersCalendarHeader-dayLabel{

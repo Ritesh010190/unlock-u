@@ -42,11 +42,12 @@
 				.btn-wrap {
 					@include transition-default;
 					opacity: 0;
+					@include flex;
+					flex-direction: column;
 					button {
 						padding: 0;
 						width: auto;
 						height: auto;
-						display: block;
 						&.edit-btn {
 							margin-bottom: 1.25em;
 						}

@@ -36,7 +36,7 @@ export const Conversations: React.FC<any> = (props) => {
 		setIsTaskEdited,
 		isTaskEdited,
 		setShowDialog,
-		getCycleDetails,
+		isPastCycle,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -57,66 +57,11 @@ export const Conversations: React.FC<any> = (props) => {
 	const [listData, setListData] = useState<any[]>([]);
 	const [disableBtn, setDisableBtn] = useState<boolean>(false);
 	const [listPending, setListPending] = useState<boolean>(true);
-	const [currentCycleId, setCurrentCycleId] = useState(0);
-	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-	const [organizationCycle, setOrganizationCycle] = useState([]);
-	const [modalProps, setModalProps] = useState({ open: false, message: '' });
-	const [readOnlyCfr, setReadOnlyCfr] = useState<boolean>(false);
-
-	const selectedCycleId = parseInt(localStorage.getItem('cycleId') || '');
-
+	
 	React.useEffect(() => {
 		setListPending(true);
 		getConversation();
 	}, []);
-
-	const showErrorPopup = () => {
-		if (getLocalStorageItem('LoginAs') === 'user') {
-			setModalProps({
-				open: true,
-				message: t('notStardedCycle'),
-			});
-		}
-	};
-
-	useEffect(() => {
-		if (userDetail) {
-			if (!getLocalStorageItem('cycleDetail')) {
-				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp: any) => {
-					if (resp.status === 200) {
-						try {
-							if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
-								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
-								setOrganizationCycle(resp.data.entity);
-							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
-								showErrorPopup();
-							}
-						} catch (err) {}
-					}
-				});
-			} else {
-				const cycleList = JSON.parse(getLocalStorageItem('cycleDetail') || '{}');
-				setOrganizationCycle(cycleList);
-				if (cycleList) {
-					const cycleDetails = cycleList.cycleDetails.find((item: any) => item.isCurrentYear);
-					if (cycleDetails) {
-						const currentDetail = cycleDetails.quarterDetails.find((item: any) => item.isCurrentQuarter);
-						const { organisationCycleId } = currentDetail;
-						setCurrentCycleId(organisationCycleId);
-					}
-				}
-			}
-			
-		}
-	}, []);
-
-	useEffect(() => {
-		if (currentCycleId === selectedCycleId) {
-			setReadOnlyCfr(false)
-		} else if (currentCycleId !== selectedCycleId) {
-			setReadOnlyCfr(true)
-		}
-	}, [currentCycleId, selectedCycleId])
 
 	React.useEffect(() => {
 		if (props.getConversationStatus === 'success') {
@@ -389,12 +334,10 @@ export const Conversations: React.FC<any> = (props) => {
 		}
 	};
 
-	// console.log('readOnlyCfr = ', readOnlyCfr, 'currentCycleId = ', currentCycleId, 'selectedCycleId = ', selectedCycleId)
-
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
-				{!readOnlyCfr ?
+				{!isPastCycle ?
 					<AddText
 						{...props}
 						tabSelected={tabSelected}
@@ -498,7 +441,7 @@ export const Conversations: React.FC<any> = (props) => {
 															<></>
 														)}
 													</Box>
-													{loggedInUserDetail.employeeId === item.createdBy && !readOnlyCfr && (
+													{loggedInUserDetail.employeeId === item.createdBy && !isPastCycle && (
 														<OKRButton
 															title={t('moreOptions')}
 															className={`menu-btn ${
@@ -515,7 +458,7 @@ export const Conversations: React.FC<any> = (props) => {
 													className={`like-btn ${item.isLiked ? 'active' : ''}`}
 													text={item.totalLikeCount ? item.totalLikeCount : ' 0'}
 													handleClick={(e: any) => {
-														!readOnlyCfr && likeConversationClicked(item);
+														!isPastCycle && likeConversationClicked(item);
 													}}
 													icon={item.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
 													title={
@@ -528,7 +471,7 @@ export const Conversations: React.FC<any> = (props) => {
 														) : undefined
 													}
 													tooltipClassName={'tooltip-html'}
-													disableRipple={readOnlyCfr}
+													disableRipple={isPastCycle}
 												/>
 											</Box>
 										</ListItem>

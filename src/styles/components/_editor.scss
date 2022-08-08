@@ -6,7 +6,7 @@
 	#rteSection {
 		height: auto;
 		.e-richtexteditor.e-rte-tb-expand {
-			border: 1.4px solid $color-input-fieldLight1;
+			border: 1.4px solid rgba($color-input-field, 0.5);
 			@include default-shadow;
 			@include border-radius(6px 6px 0px 6px);
 			padding: 0.714em 0.714em;
@@ -19,6 +19,9 @@
 				.e-toolbar-items {
 					@include border-radius(90px!important);
 					background: $color-editor-bar;
+				}
+				.e-icons {
+					font-family: 'e-icons' !important;
 				}
 			}
 			.e-rte-content {
@@ -125,7 +128,7 @@
 				}
 
 				.e-input {
-					border-color: $color-input-fieldLight1;
+					border-color: rgba($color-input-field, 0.5);
 					font-weight: $font-weight-regular;
 					color: $color-primary2;
 					&:focus {

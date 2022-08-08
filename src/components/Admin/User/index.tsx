@@ -218,8 +218,8 @@ export const User: React.FC<any> = (props) => {
 				...checkedUser,
 				{
 					employeeId: user.employeeId,
-					year: user.currentCycleYear,
-					cycle: user.currentCycleId,
+					// year: user.currentCycleYear,
+					// cycle: user.currentCycleId,
 					reportingTo: user.reportingTo,
 				},
 			]);
@@ -244,8 +244,8 @@ export const User: React.FC<any> = (props) => {
 				(user: any) =>
 					typeof checkedUser.find((item: any) => item.employeeId === user.employeeId) === 'undefined' && {
 						employeeId: user.employeeId,
-						year: user.currentCycleYear,
-						cycle: user.currentCycleId,
+						// year: user.currentCycleYear,
+						// cycle: user.currentCycleId,
 						reportingTo: user.reportingTo,
 					}
 			);
@@ -271,8 +271,8 @@ export const User: React.FC<any> = (props) => {
 				let data = [
 					{
 						employeeId: userDetail.employeeId,
-						year: userDetail.currentCycleYear,
-						cycle: userDetail.currentCycleId,
+						// year: userDetail.currentCycleYear,
+						// cycle: userDetail.currentCycleId,
 					},
 				];
 				const response = await props.unlockUsers(data);
@@ -487,7 +487,7 @@ export const User: React.FC<any> = (props) => {
 		setOpenManageUserPermDrawer(!openManageUserPermDrawer);
 		setSelectedUser(user);
 	};
-
+	
 	/***** ========== Search List User Popover End =========== *****/
 	return (
 		<Box className='admin-tabpanel-inner'>
@@ -755,7 +755,7 @@ export const User: React.FC<any> = (props) => {
 					)}
 				</>
 			)}
-
+			
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 				<Box className='user-listing-area'>
 					{userList &&
@@ -833,50 +833,52 @@ export const User: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 										<Box className='user-actions'>
-											{checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
-												<>
-													{user && user.lockStatus === -1 && (
-														//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-														<OKRButton
-															title={getTranslationText('userAlreadyUnlocked')}
-															className='unlock-purple-btn'
-															icon={<UnLockIcon />}
-															id={`unlock-icon-${user?.employeeId}`}
-														/>
-													)}
-													{user && user.lockStatus === 0 && (
-														//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-														<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
-															<OKRButton
-																handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
-																icon={<LockIcon />}
-																id={`lock-icon-${user?.employeeId}`}
-															/>
-														</Tooltip>
-													)}
-													{user && user.lockStatus === 1 && (
-														//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
+											{
+											// checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
+											// 	<>
+											// 		{user && user.lockStatus === -1 && (
+											// 			//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
+											// 			<OKRButton
+											// 				title={getTranslationText('userAlreadyUnlocked')}
+											// 				className='unlock-purple-btn'
+											// 				icon={<UnLockIcon />}
+											// 				id={`unlock-icon-${user?.employeeId}`}
+											// 			/>
+											// 		)}
+											// 		{user && user.lockStatus === 0 && (
+											// 			//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
+											// 			<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
+											// 				<OKRButton
+											// 					handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
+											// 					icon={<LockIcon />}
+											// 					id={`lock-icon-${user?.employeeId}`}
+											// 				/>
+											// 			</Tooltip>
+											// 		)}
+											// 		{user && user.lockStatus === 1 && (
+											// 			//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
 
-														<OKRButton
-															title={getTranslationText('userUnclokedLabel')}
-															handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
-															icon={<LockIcon />}
-															id={`lock-icon-${user?.employeeId}`}
-														/>
-													)}
-													{/* lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON */}
-													{user && user.lockStatus === 2 && (
-														<OKRButton
-															title={getTranslationText('userAlreadyUnlocked')}
-															className='unlock-purple-btn'
-															icon={<UnLockIcon />}
-															id={`unlock-icon-${user?.employeeId}`}
-														/>
-													)}
-												</>
-											) : (
-												<></>
-											)}
+											// 			<OKRButton
+											// 				title={getTranslationText('userUnclokedLabel')}
+											// 				handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
+											// 				icon={<LockIcon />}
+											// 				id={`lock-icon-${user?.employeeId}`}
+											// 			/>
+											// 		)}
+											// 		{/* lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON */}
+											// 		{user && user.lockStatus === 2 && (
+											// 			<OKRButton
+											// 				title={getTranslationText('userAlreadyUnlocked')}
+											// 				className='unlock-purple-btn'
+											// 				icon={<UnLockIcon />}
+											// 				id={`unlock-icon-${user?.employeeId}`}
+											// 			/>
+											// 		)}
+											// 	</>
+											// ) : (
+											// 	<></>
+											// )
+											}
 
 											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
 												<OKRButton

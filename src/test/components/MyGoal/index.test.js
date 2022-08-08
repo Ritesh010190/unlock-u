@@ -16,9 +16,9 @@ jest.mock('react-router-dom', () => ({
 
 describe('MyGoal index file', () => {
 	const props = {
-		listOkrResult: {
-			isUnLockRequested: true,
-		},
+		// listOkrResult: {
+		// 	isUnLockRequested: true,
+		// },
 		addGoalsStatus: 'success',
 		getOkrStatusList: jest.fn(),
 		resetFeedback: jest.fn(),

@@ -23,12 +23,23 @@
 		}
 		&.Mui-selected {
 			color: $color-primary1;
-			svg {
-				path {
-					fill: $color-primary1;
+			&:not(.not-filled-icon) {
+				svg {
+					path {
+						fill: $color-primary1;
+					}
+				}
+			}
+
+			&.my-okr-tab.selected {
+				svg {
+					path {
+						fill: $color-primary1;
+					}
 				}
 			}
 		}
+
 		&.btn-circle-white {
 			margin-top: 0.6em;
 			min-width: auto;
@@ -70,15 +81,40 @@
 			margin-left: -0.4375em;
 		}
 	}
+
+	/**Myokrs tab dashbord css start here**/
+	.my-okr-tab {
+		.arrowIcon {
+			padding: 0 5px;
+			display: block;
+			svg {
+				width: 10px;
+				height: 8px;
+				margin: 3px 0 0 0px;
+				path {
+					stroke: $color-primary2;
+					stroke-width: 2px;
+				}
+			}
+		}
+		&.Mui-selected {
+			.arrowIcon {
+				svg {
+					path {
+						stroke: $color-primary1;
+						stroke-width: 3px;
+					}
+				}
+			}
+		}
+	}
 }
 @media screen and (max-width: 1300px) {
-	.my-obj-title {
-		.obj-title-wrap {
-			.okr-tabs {
-				.MuiTab-root {
-					margin-left: 0.25em;
-					margin-right: 0.25em;
-				}
+	.page-subheader-home {
+		.okr-tabs {
+			.MuiTab-root {
+				margin-left: 0.25em;
+				margin-right: 0.25em;
 			}
 		}
 	}

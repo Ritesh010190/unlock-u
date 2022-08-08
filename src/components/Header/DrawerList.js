@@ -1,7 +1,7 @@
-import React, { Fragment, useState, useRef } from 'react';
+import React, { Fragment, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MenuList, MenuItem, Typography } from '@material-ui/core';
+import { MenuList, MenuItem, Typography, Box, IconButton } from '@material-ui/core';
 import { UnlockOkrIcon, OpinionIcon } from '../../config/svg/DrawerSvg';
 import { CloseIcon } from '../../config/svg/GlobalSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -11,6 +11,7 @@ import Logo from '../../images/okr-logo.svg';
 import { getQuarterStartEnd } from '../../config/utils';
 import { CallOutTooltip } from '../../components/OkrAction/CallOutTooltip';
 import DownloadReports from '../Admin/Header/DownloadReports';
+import { LeftArrow } from '../../config/svg/ArrowSvg';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -78,19 +79,23 @@ export default function DrawerList(props) {
 		e.preventDefault();
 		e.stopPropagation();
 		props.handleToggle(2);
+		
+		document.getElementById('atlwdg-trigger').click();
+	};
 
+	useEffect(() => {
 		const script = document.createElement('script');
 		const script2 = document.createElement('script');
 
 		script.type = 'text/javascript';
 		script.src =
-			'https://workspace.compunnel.com/s/d41d8cd98f00b204e9800998ecf8427e-CDN/-vlzq2r/814001/1b2186679a631144916156ab6aec18b5/2.2.4.7/_/download/batch/com.atlassian.plugins.jquery:jquery/com.atlassian.plugins.jquery:jquery.js?collectorId=b7f0e5f9';
+			'https://servicedesk.compunnel.com/s/d41d8cd98f00b204e9800998ecf8427e-CDN/8bkccv/814001/1b2186679a631144916156ab6aec18b5/2.2.4.7/_/download/batch/com.atlassian.plugins.jquery:jquery/com.atlassian.plugins.jquery:jquery.js?collectorId=7dfe95aa';
 		script.async = true;
 		script2.type = 'text/javascript';
 		script2.src =
-			'https://workspace.compunnel.com/s/56730ade5b3fdaa1e3162b422b430e6d-T/-vlzq2r/814001/1b2186679a631144916156ab6aec18b5/4.0.3/_/download/batch/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector.js?locale=en-US&collectorId=b7f0e5f9';
+			'https://servicedesk.compunnel.com/s/ba53967f66ec0096b89bb4fd64ec1120-T/8bkccv/814001/1b2186679a631144916156ab6aec18b5/4.0.3/_/download/batch/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector.js?locale=en-US&collectorId=7dfe95aa';
 		script2.async = true;
-
+		
 		document.head.append(script);
 		document.head.append(script2);
 
@@ -104,7 +109,7 @@ export default function DrawerList(props) {
 				customfield_11308: window.location.hostname,
 			},
 		};
-	};
+	}, [])
 
 	const openAboutUs = (e, value) => {
 		e.preventDefault();
@@ -141,6 +146,21 @@ export default function DrawerList(props) {
 
 	return (
 		<Fragment>
+			<Box className='drawer-nav-head'>
+				<IconButton
+					color='inherit'
+					aria-label={t('HeaderMainAriaLabel')}
+					onClick={(e) => props.handleToggle(2)}
+					edge='start'
+					className='nav-drawer-close'
+					id='nav-drawer-close'
+				>
+					<LeftArrow />
+				</IconButton>
+				<div className='logo-img'>
+					<img src={Logo} alt={t('HeaderDrawerListLogo')} />
+				</div>
+			</Box>
 			<MenuList className='drawer-link-list'>
 				<MenuItem className='settings-link' id='about-link'>
 					<Link onClick={(e) => openAboutUs(e, true)}>

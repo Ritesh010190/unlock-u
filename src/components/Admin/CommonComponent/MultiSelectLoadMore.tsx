@@ -26,6 +26,7 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 		getOptions,
 		disabled,
 		isMenuOpen,
+		hideLoadMore,
 	} = props;
 	const { t } = useTranslation();
 
@@ -36,6 +37,9 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 
 	const performSearch = async (finder = '', pageIndex = 1, pageSize = 15, append = false) => {
 		setApiLoading(true);
+		if (hideLoadMore) {
+			pageSize = 200;
+		}
 		const response = await getOptions('finder=' + finder + '&pageIndex=' + pageIndex + '&pageSize=' + pageSize);
 		if (response.data.status === 200) {
 			let options = Object.assign([], optionsList);
@@ -222,7 +226,7 @@ export const MultiSelectLoadMore: React.FC<any> = (props) => {
 		return (
 			<components.MenuList {...props}>
 				<Box className='menu-list'>{props.children}</Box>
-				{!apiLoading && paggingInfo.totalPages > 1 && paggingInfo.pageIndex !== paggingInfo.totalPages ? (
+				{!hideLoadMore && !apiLoading && paggingInfo.totalPages > 1 && paggingInfo.pageIndex !== paggingInfo.totalPages ? (
 					<Box className='dropdown-footer'>
 						<OKRButton className='btn-link' handleClick={loadMore} text={t('loadMore')}></OKRButton>
 					</Box>

@@ -73,7 +73,7 @@
 				}
 			}
 			&:hover {
-				background-color: $color-hover;
+				background-color: rgba($color-primary2, 0.05);
 				&.home {
 					svg {
 						opacity: 0;

@@ -17,22 +17,25 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		isExpandAll,
 		showAddGoal,
 	} = props;
-	const scrollListHeader = (e: any) => {
-		let listobjelement = document.getElementById('list-header');
-		let listtopPos = listobjelement?.offsetTop;
-		listtopPos = listtopPos ? listtopPos - 148 : 0;
-		if (window.pageYOffset > listtopPos) {
-			listobjelement?.classList.add('sticky-list-head');
-		} else {
-			listobjelement?.classList.remove('sticky-list-head');
-		}
-	};
-	useEffect(() => {
-		window.addEventListener('scroll', scrollListHeader);
-	});
+	// const scrollListHeader = (e: any) => {
+	// 	let listobjelement = document.getElementById('list-header');
+	// 	let listtopPos = listobjelement?.offsetTop;
+	// 	listtopPos = listtopPos ? listtopPos - 148 : 0;
+	// 	if (window.pageYOffset > listtopPos) {
+	// 		listobjelement?.classList.add('sticky-list-head');
+	// 	} else {
+	// 		listobjelement?.classList.remove('sticky-list-head');
+	// 	}
+	// };
+	// useEffect(() => {
+	// 	window.addEventListener('scroll', scrollListHeader);
+	// });
 	return (
 		<Fragment>
-			<Box className={`okr-listing-top-wrap ${props.showAddGoal ? 'create-form-display' : ''}`} id='list-header'>
+			<Box
+				className={`okr-listing-top-wrap pad-container ${props.showAddGoal ? 'create-form-display' : ''}`}
+				id='list-header'
+			>
 				<Box className='okr-list-panel-head'>
 					<List component='ul'>
 						<ListItem className='okr-col1'>
@@ -86,7 +89,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 								id='due-date-title'
 							>
 								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('dueDate')}</span> <SortingIcon />
+									<span className='txt-wrap'>{t('timeLine')}</span> <SortingIcon />
 								</span>
 							</Typography>
 						</ListItem>

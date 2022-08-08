@@ -11,7 +11,7 @@ import { checkPermission } from '../../config/rolePermission';
 import { OneToOneModule } from '../Admin/AdminConstant';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem} from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 
 export const KrAcceptAttributes: React.FC<any> = (props) => {
 	const {
@@ -56,6 +56,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 						goalObjectiveId: objectiveData?.goalObjectiveId,
 						goalTypeId: okr.goalTypeId,
 						objectiveDescription: objectiveData?.objectiveDescription,
+						objectiveCycleId: objectiveData?.objectiveCycleId,
 				  }
 				: {};
 		setOrphanKRData({ ...keyData, ...myObj });
@@ -134,32 +135,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			});
 			handleAcceptDrawerClose(event, type, orphanKRData);
 		} else if (validateAddContributorForm(orphanKRData)) {
-			let contributorsList = [];
-			if (isAlignment) {
-				if (KRType === 'WithParent' && okr && okr.okrContributors && okr.okrContributors.length > 0) {
-					contributorsList = okr.okrContributors;
-				}
-			} else {
-				if (KRType === 'WithParent' && okr && okr.myGoalsDetails && okr.myGoalsDetails.length > 0) {
-					contributorsList = okr.myGoalsDetails.filter((kr: any) => {
-						let hasContributor = kr.contributors.filter(
-							(items: any) =>
-								items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
-						);
-						return hasContributor.length > 0;
-					});
-				}
-			}
-			setKRAttrDateError({
-				error: '',
-				helperText: '',
-				type: '',
-			});
-			if (contributorsList.length > 0) {
-				setAcceptModalProps({ open: true, data: '', message: t('alertMyKr') });
-			} else {
-				handleAcceptDrawerClose(event, type, orphanKRData);
-			}
+			handleAcceptDrawerClose(event, type, orphanKRData);
 		}
 	};
 	const handleCloseModal = (e: any, action: any) => {
@@ -267,17 +243,31 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			const response = await props.acceptKr(apiRequest);
 			setLoader(false);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
-				if (loggedInUserDetail.employeeId && cycleId && selectedYear) {
-					const data = `empId=${loggedInUserDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-					props.getDashboardProgress(data);
-				}
-				setOpenDrawer({ open: false });
-				setAcceptModalProps({ open: false, type: '', message: '', module: '' });
-				showApiMsgs(response?.data?.messageList?.Result, 'success');
-				fetchOkr();
-				if (isAlignment) {
-					const endpoint = `empId=${loggedInUserDetail && loggedInUserDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-					props.getAlignmentList(endpoint);
+				let userSelectedCycleId: any = cycleId;
+				if (orphanKRData?.objectiveCycleId !== parseInt(userSelectedCycleId)) {
+					setOpenDrawer({ open: false });
+					setTimeout(() => {
+						setLocalStorageItem('highlightGoal', orphanKRData?.goalObjectiveId);
+						setLocalStorageItem('goalType', 1);
+					}, 0);
+					setAcceptModalProps({ open: false, type: '', message: '', module: '' });
+					showApiMsgs(response?.data?.messageList?.Result, 'success');
+					props.redirectToCycleId(parseInt(orphanKRData?.objectiveCycleId));
+				} else {
+					if (loggedInUserDetail.employeeId && cycleId && selectedYear) {
+						const data = `empId=${loggedInUserDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+						props.getDashboardProgress(data);
+					}
+					setOpenDrawer({ open: false });
+					setAcceptModalProps({ open: false, type: '', message: '', module: '' });
+					showApiMsgs(response?.data?.messageList?.Result, 'success');
+					fetchOkr();
+					if (isAlignment) {
+						const endpoint = `empId=${
+							loggedInUserDetail && loggedInUserDetail.employeeId
+						}&cycle=${cycleId}&year=${selectedYear}`;
+						props.getAlignmentList(endpoint);
+					}
 				}
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 				const errorMessages = Object.values(response?.data?.messageList);

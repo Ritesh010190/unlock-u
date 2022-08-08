@@ -76,6 +76,7 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 	const [keyRes, setKeyRes] = useState<boolean>(false);
 	const [showKr, setShowKr] = useState(false);
 	const [modalPropsKR, setModalPropsKR] = useState<any>({ open: false, type: '', message: '' });
+	const [apiCallComplete, setApiCallComplete] = useState<any>(false);
 
 	const handleAcceptDeclineClick = async (open: Boolean, okr: any, kr: any, type: String, KRType: String) => {
 		const krDetail = await props.getKrDetail(okr.objectiveId);
@@ -175,9 +176,11 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 				if (showAttributeDrawer && actionType === 'editKR') {
 					const data = { ...keyAttribute, year };
 					if (validateAddKRForm(data)) {
+						setApiCallComplete(true);
 						const response = await props.updateKrAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+							setApiCallComplete(false);
 							props.fetchOkr();
 							if (props.tabValue === 0) {
 								props.getAlignmentData();
@@ -747,6 +750,8 @@ const StandaloneCard: React.FC<any> = (props: any) => {
 												keyData={dataUpdated.okr}
 												setCallOut={() => {}}
 												setAnchorElCallouts={() => {}}
+												setApiCallComplete={setApiCallComplete}
+												apiCallComplete={apiCallComplete}
 											/>
 										)}
 									</Box>

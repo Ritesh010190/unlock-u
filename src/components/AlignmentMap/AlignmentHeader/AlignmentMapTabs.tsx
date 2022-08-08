@@ -4,6 +4,7 @@ import { Box, Tab, Tabs, Badge } from '@material-ui/core';
 import { ObjectiveIcon, DirectReportsIcon, TeamIcon } from '../../../config/svg/MyGoalSvg';
 import { checkPermission } from '../../../config/rolePermission';
 import { feedbackModule } from '../../Admin/AdminConstant';
+import { Enums } from '../../../config/enums';
 
 export const AlignmentMapTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -60,10 +61,11 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Tabs className='okr-tabs' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
+		<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 			<Tab
+				className={`not-filled-icon`}
 				icon={<ObjectiveIcon />}
-				label={getTabText(t('AllTabLabel'), isUnreadFeedback.allUnread)}
+				label={getTabText(t('myOkrsLabel'), isUnreadFeedback.allUnread)}
 				onClick={() => {
 					addTeamOkrFilter(null);
 					addAlignmentFilter([]);
@@ -83,7 +85,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 				{...a11yProps(1)}
 			/>
 
-			{userDetail.directReports === true && (
+			{props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && userDetail.directReports === true && (
 				<Tab
 					icon={<DirectReportsIcon />}
 					label={t('DirectReportsLable')}

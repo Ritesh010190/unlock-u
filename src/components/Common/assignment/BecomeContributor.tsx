@@ -69,7 +69,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			objectiveKRDetails.krDetails.contributors.length
 				? objectiveKRDetails.krDetails.contributors
 						.slice(0, 1)
-						.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+						.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED || items.employeeId === 0)
 				: [];
 		if (contributorsList.length > 0) {
 			setParentData(contributorsList[0]);
@@ -216,37 +216,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 	const handleDrawerCloseClick = (event: any) => {
 		if (validateAddContributorForm(krContributorDetailDashboard)) {
 			setKRAttrDateError(defaultKRDateError);
-			let contributorsList = [];
-			if (alignmentMap) {
-				if (
-					objectiveKRDetails &&
-					objectiveKRDetails.okrDetails &&
-					objectiveKRDetails.okrDetails.okrContributors &&
-					objectiveKRDetails.okrDetails.okrContributors.length > 0
-				) {
-					contributorsList = objectiveKRDetails.okrDetails.okrContributors;
-				}
-			} else {
-				if (
-					objectiveKRDetails &&
-					objectiveKRDetails.okrDetails &&
-					objectiveKRDetails.okrDetails.myGoalsDetails &&
-					objectiveKRDetails.okrDetails.myGoalsDetails.length > 0
-				) {
-					contributorsList = objectiveKRDetails.okrDetails.myGoalsDetails.filter((kr: any) => {
-						let hasContributor = kr?.contributors.filter(
-							(items: any) =>
-								items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
-						);
-						return hasContributor.length > 0;
-					});
-				}
-			}
-			if (contributorsList.length > 0) {
-				setModalProps({ open: true, data: '', message: t('alertMyKr') });
-			} else {
-				onSaveBecomeContributorClick && onSaveBecomeContributorClick(event, krContributorDetailDashboard);
-			}
+			onSaveBecomeContributorClick && onSaveBecomeContributorClick(event, krContributorDetailDashboard);
 		}
 	};
 
@@ -339,9 +309,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 								<AssignmentSelection
 									{...props}
 									keyData={
-										objectiveKRDetails && objectiveKRDetails.krDetails
-											? objectiveKRDetails.krDetails
-											: objectiveKRDetails.okrDetails
+										krContributorDetailDashboard
 									}
 									kr={
 										objectiveKRDetails && objectiveKRDetails.krDetails

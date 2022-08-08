@@ -6,7 +6,8 @@ import DatePicker from '../../Common/DatePicker';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
-import { getUserDetails } from '../../../config/utils';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { getDueDays, getUserDetails } from '../../../config/utils';
 import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -45,15 +46,50 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		activeOnboardingPanel,
 		finalSubmitted,
 		setFinalSubmitted,
+		editModee,
+		setEditModee,
+		currentCycleId,
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
 	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '', module: '', data: {} });
-	const handleDateCloseModal = (event: any, type: Number) => {
+	const [modalPropsOKRCalendar, setModalPropsOKRCalendar] = useState<any>({
+		open: false,
+		type: '',
+		message: '',
+		module: '',
+		data: {},
+	});
+	const [userCycleChanged, setUserCycleChanged] = useState<boolean>(false);
+
+	const handleDateCloseModalCalendar = (event: any, type: Number, startDate?: any) => {
+		if (type === 1) {
+			if (modalPropsOKRCalendar.type === 'updateDateForOKR') {
+				setModalPropsOKRCalendar({ open: false, type: '', message: '', module: '', data: {} });
+				setSelectedDateRange(modalPropsOKRCalendar.dateRange);
+				handleDateChange(
+					modalPropsOKRCalendar.data.date,
+					'',
+					modalPropsOKRCalendar.data.startDate,
+					modalPropsOKRCalendar.selectedQuarterData || selectedCycleDetails
+				);
+				setUserCycleChanged(true);
+			}
+		}
+		setModalPropsOKRCalendar({ open: false, type: '', message: '', module: '' });
+	};
+
+	const handleDateCloseModal = (event: any, type: Number, startDate?: any) => {
 		if (type === 1) {
 			if (modalPropsOKR.type === 'updateDateForOKR') {
 				setModalPropsOKR({ open: false, type: '', message: '', module: '', data: {} });
-				handleDateChange(modalPropsOKR.data.date, '');
+				handleDateChange(
+					modalPropsOKR.data.date,
+					'',
+					modalPropsOKR.data.startDate,
+					modalPropsOKR.selectedQuarterData || selectedCycleDetails
+				);
+				setSelectedDateRange(modalPropsOKR.dateRange);
 			}
 		}
 		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
@@ -124,10 +160,28 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
+	const [allCycleDetails, setAllCycleDetails] = useState<any>([]);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>([]);
+	const [OKRDateRangeDetail, setOKRDateRangeDetail] = useState<any>({
+		start: objectiveDetail.startDate,
+		end: objectiveDetail.endDate,
+	});
+
+	useEffect(() => {
+		setOKRDateRangeDetail({
+			...OKRDateRangeDetail,
+			start: objectiveDetail.startDate,
+			end: objectiveDetail.endDate,
+		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [objectiveDetail]);
 	useEffect(() => {
 		if (getLocalStorageItem('showCallouts')) {
 			setShowCallouts(true);
 		}
+
+		let getCycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
+		setAllCycleDetails(getCycleDetails);
 	}, []);
 
 	const initialCallout = defaultCalloutProps;
@@ -203,6 +257,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail.objectiveName]);
 
+	// useEffect(() => {
+	// 	console.log(objectiveDetail);
+	// }, [objectiveDetail]);
+
 	useEffect(() => {
 		if (
 			showAddGoal &&
@@ -223,8 +281,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeOnboardingPanel]);
+
+	const [selectedCycleDetails, setSelectedCycleDetails] = useState<any>(props.userSelectedCycle);
+
+	useEffect(() => {
+		objectiveDetail?.cycleDetailData && setSelectedCycleDetails(objectiveDetail?.cycleDetailData);
+	}, [objectiveDetail]);
+
 	return (
-		<Collapse in={showAddGoal}>
+		<Collapse in={showAddGoal} className='create-okr-card-wrap'>
 			<Box className='create-okr-card' id='create-okr-card'>
 				{/* <OKRButton
 					className='cancel-btn'
@@ -278,9 +343,113 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 								<Box className='okr-col3'>
-									<Box className='date-settings'>
+									<Box className='set-timeline-area'>
 										<Box className='calender-date' id={'create-okr-cal-date'}>
-											<DatePicker
+											<ReactDateRangePicker
+												type={'CreateObjectiveAttribute'}
+												currentCycleEndDate={currentCycleEndDate}
+												durationCycleDetail={durationCycleDetail}
+												startDateValue={objectiveDetail.startDate}
+												endDateValue={objectiveDetail.endDate}
+												minimumDate={
+													selectedCycleDetails.cycleStatus === Enums.CURRENT_CYCLE_ID
+														? new Date()
+														: selectedCycleDetails.startDate
+												}
+												maximumDate={selectedCycleDetails.endDate}
+												isDateRangeTextFieldVisible={false}
+												isOnlyDueDateVisible={true}
+												handleDateSelection={(
+													range: any,
+													start: any,
+													end: any,
+													selectionType: String,
+													isCycleChanged: Boolean,
+													selectedQuarterData: any
+												) => {
+													if (!isCycleChanged) {
+														// dateChangeHandler(range, start, end, selectionType);
+														// setSelectedDateRange(range);
+														// console.log(range);
+														if (!isDisabled()) {
+															setModalPropsOKR({
+																open: true,
+																type: 'updateDateForOKR',
+																message: hasContributor(objectiveDetail)
+																	? t('updateObjectiveAttribute')
+																	: t('updateObjAttrNoContributor'),
+																module: 'user',
+																data: { date: end, okr: objectiveDetail, startDate: start },
+																dateRange: range,
+																selectedQuarterData: selectedQuarterData,
+															});
+														} else {
+															handleDateChange(end, '', start, selectedCycleDetails);
+															setUserCycleChanged(false);
+															// if (isDisabled()) {
+															// 	handleDateChange(end, '', start, selectedCycleDetails);
+															// 	setUserCycleChanged(false);
+															// } else {
+															// 	setModalPropsOKR({
+															// 		open: true,
+															// 		type: 'updateDateForOKR',
+															// 		message: hasContributor(objectiveDetail)
+															// 			? t('updateObjectiveAttribute')
+															// 			: t('updateObjAttrNoContributor'),
+															// 		module: 'user',
+															// 		data: { date: end, okr: objectiveDetail, startDate: start },
+															// 		dateRange: range,
+															// 		selectedQuarterData: selectedQuarterData,
+															// 	});
+															// }
+														}
+													} else {
+														if (isDisabled()) {
+															handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
+															setSelectedDateRange(range);
+															setUserCycleChanged(true);
+														} else {
+															setModalPropsOKRCalendar({
+																open: true,
+																type: 'updateDateForOKR',
+																message: hasContributor(objectiveDetail)
+																	? t('updateObjectiveAttribute')
+																	: t('updateObjAttrNoContributor'),
+																module: 'user',
+																data: { date: end, okr: objectiveDetail, startDate: start },
+																dateRange: range,
+															});
+														}
+														// setSelectedDateRange(range);
+														// handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
+													}
+												}}
+												bottomChildComponent={
+													parseInt(selectedCycleDetails?.organisationCycleId) >
+													parseInt(props.userSelectedCycle?.organisationCycleId) ? (
+														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
+													) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
+														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
+													) : (
+														<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days`}</>
+													)
+												}
+												allCycleDetails={allCycleDetails}
+												selectedCycleDetails={selectedCycleDetails}
+												setSelectedCycleDetails={setSelectedCycleDetails}
+												// dueDaysDiff={dueDaysDiff}
+												// setDueDaysDiff={setDueDaysDiff}
+												isCurrentCycle={props.userSelectedCycle}
+												isCycleVisible={true}
+												isEndOfMonthVisible={false}
+												numberOfCalendars={Enums.TWO}
+												// selectionType={'range'}
+												selectedDateRange={selectedDateRange}
+												setSelectedDateRange={setSelectedDateRange}
+												isCreationFlow={true}
+												KRDateRangeDetail={OKRDateRangeDetail || null}
+											/>
+											{/* <DatePicker
 												className='calender-popup'
 												value={objectiveDetail.endDate}
 												handleDateChange={(date: any) => {
@@ -308,9 +477,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
 												module='goal'
 												type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'createGoal' : ''}
-											/>
+											/> */}
 										</Box>
-										<Typography variant='h6'>{`${t('cycle')} ${quarterSymbol}, ${year}`}</Typography>
+										{/* <Typography variant='h6'>{`${t('cycle')} ${
+											selectedCycleDetails?.symbol ? selectedCycleDetails.symbol : props.userSelectedCycle?.symbol
+										}, ${
+											selectedCycleDetails?.year ? selectedCycleDetails.year : props.userSelectedCycle?.year
+										}`}</Typography> */}
 									</Box>
 								</Box>
 								<Box className='okr-col4'>
@@ -402,6 +575,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								addNewKR={addNewKR}
 								updateFormDetail={updateFormDetail}
 								resetKeyAttributeById={resetKeyAttributeById}
+								dateCycle={selectedCycleDetails}
 								keyData={item}
 								deleteAddedKR={deleteAddedKR}
 								formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}
@@ -422,6 +596,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								calloutsData={calloutsData}
 								finalSubmitted={finalSubmitted}
 								krFocus={props.krFocus}
+								editModee={editModee}
+								setEditModee={setEditModee}
 								{...props}
 							/>
 						</Fragment>
@@ -515,6 +691,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						handleCloseModal={handleDateCloseModal}
 						modalOpen={modalPropsOKR.open}
 						isCancel={modalPropsOKR.module === 'validateForm' ? true : false}
+					/>
+				)}
+				{modalPropsOKRCalendar.open && (
+					<AlertDialog
+						module={modalPropsOKRCalendar.module ? modalPropsOKRCalendar.module : 'user'}
+						message={modalPropsOKRCalendar.message}
+						handleCloseModal={handleDateCloseModalCalendar}
+						modalOpen={modalPropsOKRCalendar.open}
+						isCancel={modalPropsOKRCalendar.module === 'validateForm' ? true : false}
 					/>
 				)}
 			</Box>

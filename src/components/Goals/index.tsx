@@ -11,6 +11,7 @@ import {
 	getOkrProgressDetails,
 	createUUID,
 	formatDate,
+	getSelectedCycle,
 } from '../../config/utils';
 import { useSnackbar } from 'notistack';
 import clone from 'clone';
@@ -49,7 +50,7 @@ export const Goals: React.FC<any> = (props) => {
 	});
 	const [dashboardDetails, setDashboardDetails] = useState<any>();
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
+	// const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [clearDashboardFilter, setClearDashboardFilter] = useState<Boolean>(false);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
@@ -63,18 +64,17 @@ export const Goals: React.FC<any> = (props) => {
 	const [alreadyShown, setAlreadyShown] = useState<boolean>(false);
 	const [highlightGoalId, setHighlightGoalId] = useState<Number>(0);
 	const [highlightKR, setHighlightKR] = useState<Number>(0);
-
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
-	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const currentCycleId: any = getLocalStorageItem('currentCycleId') || 0;
 	const selectedYear = getLocalStorageItem('year') || year;
-	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const cycleId: any = getLocalStorageItem('cycleId') || 0;
+	const isPeopleViewRedirectionInProgress: any = getLocalStorageItem('isPeopleViewRedirectionInProgress') || 0;
 	const userDetail: any = getUserDetails();
 	const currentUser: any = getCurrentUserDetails();
 	const [tabZeroOnTeamCreateObjecive, setTabZeroOnTeamCreateObjecive] = useState<Boolean>(false);
-
 	let getCycle = JSON.parse(getLocalStorageItem('otherCycleObjective') || '{}');
 
 	useEffect(() => {
@@ -146,7 +146,7 @@ export const Goals: React.FC<any> = (props) => {
 				setMyGoalList(goalListUpdated);
 				updateCheckedOption(false);
 				setDashboardDetails(props.listOkrResult);
-				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
+				// setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 				// if (props.listOkrResult.isDeltaVisible) {
 				// 	props.getDeltaScore(data, false);
@@ -178,9 +178,12 @@ export const Goals: React.FC<any> = (props) => {
 
 					if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '2') {
 						setTimeout(() => {
+							setHighlightGoalId(0);
+							setHighlightKR(0);
 							removeLocalStorageItem('highlightGoal');
 							removeLocalStorageItem('goalType');
 							removeLocalStorageItem('highlightGoalKey');
+							setMaxObjectiveId(0);
 						}, 20000);
 					} else {
 						setTimeout(() => {
@@ -189,6 +192,7 @@ export const Goals: React.FC<any> = (props) => {
 							removeLocalStorageItem('highlightGoal');
 							removeLocalStorageItem('goalType');
 							removeLocalStorageItem('highlightGoalKey');
+							setMaxObjectiveId(0);
 						}, 7000);
 					}
 				}
@@ -336,13 +340,20 @@ export const Goals: React.FC<any> = (props) => {
 		if (props.showRefreshSnackBar) {
 			props.showRefreshSnackBar(false);
 		}
-		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
+		if (
+			!currentUser &&
+			userDetail &&
+			userDetail.employeeId &&
+			!isDashboard &&
+			cycleId !== 0 &&
+			!isPeopleViewRedirectionInProgress
+		) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
-		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
+		} else if (currentUser && currentUser.employeeId && cycleId !== 0 && !isPeopleViewRedirectionInProgress) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
-		} else if (isDashboard && cycleId !== 0 && !currentUser) {
+		} else if (isDashboard && cycleId !== 0 && !currentUser && !isPeopleViewRedirectionInProgress) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			// added CASE: team - so that api can triggered when team-okr progress updated.
 			if (
@@ -620,8 +631,9 @@ export const Goals: React.FC<any> = (props) => {
 		if (listOkrResult.myGoalOkrResponses) {
 			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
 		}
-
-		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
+		if (parseInt(objectiveDetail.objectiveCycleId) === parseInt(cycleId)) {
+			setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
+		}
 		/**---Max Id ------------ */
 		setFormSubmit(true);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
@@ -653,39 +665,67 @@ export const Goals: React.FC<any> = (props) => {
 			const dataToSave = isAdd ? [{ ...data }] : { ...data };
 			const response = await addUpdateObjective(dataToSave, isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
-				setShowArchiveList(false);
-				setFormSubmit(false);
-				if (type === Enums.ONE) {
-					showAddGoalForm(true);
-					fetchOkr(true);
-					fetchDashboardProgress();
-				} else if (type === Enums.TWO || type === Enums.THREE) {
+				if (
+					objectiveDetail.objectiveCycleId !== parseInt(props.userSelectedCycle.organisationCycleId) &&
+					!objectiveDetail?.isCoach
+				) {
+					props.resetOkr();
+					setShowArchiveList(false);
+					setFormSubmit(false);
 					showAddGoalForm(false);
-					fetchOkr(true);
-					fetchDashboardProgress();
-				} else if (type === Enums.FOUR) {
-					const responseModal = isAdd
-						? response?.data?.entityList && response?.data?.entityList.length
-							? response?.data?.entityList[0]
-							: {}
-						: response?.data?.entity || {};
-					return responseModal || {};
-				}
+					setLocalStorageItem('goalType', objectiveDetail.goalTypeId);
+					setLocalStorageItem('highlightGoal', response.data.entityList[0].goalObjectiveId);
+					redirectToCycle(objectiveDetail.objectiveCycleId);
+					setTimeout(() => {
+						enqueueSnackbar(
+							type === Enums.THREE
+								? t('successMessageForOkrDraft')
+								: Boolean(response) && response.data && response.data.messageList
+								? response.data.messageList.Result
+								: t('successMessageForOkrCreation'),
+							{
+								variant: type === Enums.THREE ? 'info' : 'success',
+								autoHideDuration: 3000,
+							}
+						);
+					}, 1200);
+				} else if (objectiveDetail?.isCoach && type === 3) {
+					redirectToCycle(objectiveDetail.objectiveCycleId);
+				} else {
+					setShowArchiveList(false);
+					setFormSubmit(false);
+					if (type === Enums.ONE) {
+						showAddGoalForm(true);
+						fetchOkr(true);
+						fetchDashboardProgress();
+					} else if (type === Enums.TWO || type === Enums.THREE) {
+						showAddGoalForm(false);
+						fetchOkr(true);
+						fetchDashboardProgress();
+					} else if (type === Enums.FOUR) {
+						const responseModal = isAdd
+							? response?.data?.entityList && response?.data?.entityList.length
+								? response?.data?.entityList[0]
+								: {}
+							: response?.data?.entity || {};
+						return responseModal || {};
+					}
 
-				setTimeout(() => {
-					enqueueSnackbar(
-						type === Enums.THREE
-							? t('successMessageForOkrDraft')
-							: Boolean(response) && response.data && response.data.messageList
-							? response.data.messageList.Result
-							: t('successMessageForOkrCreation'),
-						{
-							variant: type === Enums.THREE ? 'info' : 'success',
-							autoHideDuration: 3000,
-						}
-					);
-				}, 1200);
-				return 'success';
+					setTimeout(() => {
+						enqueueSnackbar(
+							type === Enums.THREE
+								? t('successMessageForOkrDraft')
+								: Boolean(response) && response.data && response.data.messageList
+								? response.data.messageList.Result
+								: t('successMessageForOkrCreation'),
+							{
+								variant: type === Enums.THREE ? 'info' : 'success',
+								autoHideDuration: 3000,
+							}
+						);
+					}, 1200);
+					return 'success';
+				}
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
 				setFormSubmit(false);
 				const errorMessages = Object.values(response?.data?.messageList);
@@ -770,7 +810,7 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (props.showRefreshOptionSnackBar) {
 			setTimeout(() => {
-				props.showRefreshSnackBar(false);
+				props.showRefreshSnackBar && props.showRefreshSnackBar(false);
 			}, 4000);
 		}
 	}, [props.showRefreshOptionSnackBar]);
@@ -782,7 +822,7 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (props.showRefreshOptionSnackBar) {
 			setTimeout(() => {
-				props.showRefreshSnackBar(false);
+				props.showRefreshSnackBar && props.showRefreshSnackBar(false);
 			}, 4000);
 		}
 	}, [props.showRefreshOptionSnackBar]);
@@ -802,10 +842,32 @@ export const Goals: React.FC<any> = (props) => {
 			setMyGoalList(isFilter === 0 ? myOkrs : filteredArray);
 		}
 	};
+	useEffect(() => {
+		if (props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !currentUser && !alreadyShown) {
+			setOpenDialog(true);
+			setAlreadyShown(true);
+			setTimeout(() => {
+				setOpenDialog(false);
+			}, 3000);
+		}
+	}, [props.userSelectedCycle]);
+
+	const redirectToCycle = (cycleId: number) => {
+		const allCycleDetails = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
+		const cycleDetails = props.teamCycleDetails || allCycleDetails?.cycleDetails;
+		if (cycleDetails?.length) {
+			let cycleObj = getSelectedCycle(cycleId, cycleDetails);
+			if (cycleObj?.quarter) {
+				props.updateCurrentCycleId(cycleObj?.quarter);
+			}
+		}
+	};
 
 	return (
 		<Fragment>
-			{currentUser && (
+			{(Boolean(currentUser) ||
+				(props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID &&
+					props.userSelectedCycle?.organisationCycleId !== parseInt(cycleId))) && (
 				<Dialog
 					className='search-dialog'
 					open={openDialog}
@@ -819,6 +881,8 @@ export const Goals: React.FC<any> = (props) => {
 							<Typography variant='h4'>
 								{currentUser
 									? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
+									: props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+									? t('watchingOKRS', { name: `${props.userSelectedCycle.label}` })
 									: ''}
 							</Typography>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
@@ -882,6 +946,14 @@ export const Goals: React.FC<any> = (props) => {
 						filterMyOkr={filterMyOkr}
 						tabZeroOnTeamCreateObjecive={tabZeroOnTeamCreateObjecive}
 						setTabZeroOnTeamCreateObjecive={setTabZeroOnTeamCreateObjecive}
+						isFutureCycle={
+							(props.userSelectedCycle && props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID) ||
+							(props.userSelectedCycle && props.userSelectedCycle?.cycleStatus === Enums.CURRENT_CYCLE_ID)
+								? false
+								: true
+						}
+						isPastCycle={props?.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID}
+						redirectToCycleId={redirectToCycle}
 					/>
 				</Box>
 			</Box>

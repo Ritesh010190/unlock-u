@@ -11,7 +11,14 @@ import {
 	resetNotification,
 	personalFeedbackAcceptReject,
 } from '../../action/notification';
-import { fetchProgressReport, fetchStatusReport, fetchQuarterReport, getGoalsDetails } from '../../action/myGoal';
+import {
+	fetchProgressReport,
+	fetchStatusReport,
+	fetchQuarterReport,
+	getGoalsDetails,
+	getConversationById,
+	getNoteById,
+} from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
 import { logoutAction } from '../../action/signin';
 import {
@@ -27,6 +34,10 @@ import {
 	getGuidedTourActivity,
 	isFederationUser,
 	signalRConnectionStatus,
+	updateCurrentCycleId,
+	currentCycleIdObject,
+	getUserSelectedCycle,
+	teamCycleDetails,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -120,6 +131,11 @@ const mapStateToProps = (state) => {
 		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
 		isSignalRConnected: state.commonReducer.isSignalRConnected,
 		okrType: state.commonReducer.okrType,
+		currentCycleId: state.commonReducer.currentCycleId,
+		cycleIdDetails: state.commonReducer.cycleIdDetails,
+		userSelectedCycle: state.commonReducer.userSelectedCycle,
+		teamCycleData: state.commonReducer.teamCycleDetails,
+		teamCycleDetails1: state.commonReducer.teamCycleDetails,
 	};
 };
 
@@ -187,6 +203,12 @@ const mapDispatchToProps = (dispatch) =>
 			showNotification,
 			signalRConnectionStatus,
 			showRefreshSnackBar,
+			updateCurrentCycleId,
+			currentCycleIdObject,
+			getUserSelectedCycle,
+			getConversationById,
+			getNoteById,
+			teamCycleDetails,
 		},
 		dispatch
 	);

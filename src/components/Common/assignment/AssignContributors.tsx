@@ -52,6 +52,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		showAssignKrTitleCallouts,
 		calloutsData,
 		getPermissionResult,
+		resetTeamListData,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -77,7 +78,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		metricName: '',
 		currencyName: '',
 		objectiveName: actionType === 'editKR' ? okr.objectiveName : objectiveDetail?.objectiveName,
-		cycleId: getLocalStorageItem('currentCycleId') || 0,
+		cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 		year,
 		isAddedNew: false,
 	};
@@ -116,7 +117,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				goalStatusId: okr.goalStatusId || 2,
 				goalTypeId: okr.goalTypeId || 2,
 				assignmentTypeId: okr.goalTypeId === 1 ? 2 : 1,
-				cycleId: getLocalStorageItem('currentCycleId') || 0,
+				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 			});
 		}
 	}, [okr]);
@@ -135,6 +136,12 @@ export const AssignContributors: React.FC<any> = (props) => {
 			setShowKrAddMessage(false);
 		}
 	}, [contributorDetails]);
+
+	useEffect(() => {
+		if (resetTeamListData) {
+			setCompleteOrgData([]);
+		}
+	}, [resetTeamListData]);
 
 	const onHandleAddUserClick = (event: any) => {
 		if (goalTypeId === 2 || isContributorOnly === true) {
@@ -203,8 +210,16 @@ export const AssignContributors: React.FC<any> = (props) => {
 		let goalKeyId = kr?.goalKeyId ? kr.goalKeyId : 0;
 		let sourceId = kr?.source ? kr.source : goalKeyId;
 		if (completeOrgData.length === 0) {
+			let isMetricChanged = keyAttribute.isMetricChanged ? true : false;
 			const apiRes = await props.getOwnerTeamsData(
-				'?teamId=' + teamId + '&sourceId=' + sourceId + '&goalKeyId=' + goalKeyId
+				'?teamId=' +
+					teamId +
+					'&sourceId=' +
+					sourceId +
+					'&goalKeyId=' +
+					goalKeyId +
+					'&isMetricChanged=' +
+					isMetricChanged
 			);
 			setTreeNodesData(null);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
@@ -489,8 +504,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				krAssignerMessage: contributorDetail.krAssignerMessage,
 				imagePath: selectedTeam.imagePath,
 				goalStatusId: 2,
-				cycleId: getLocalStorageItem('currentCycleId') || 0,
-				year: year,
+				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
+				year: props.userSelectedCycle?.year,
 				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID,
 				teamName: selectedTeam.teamName,
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
@@ -553,8 +568,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				targetValue: selectedTeam.targetValue,
 				imagePath: selectedTeam.imagePath,
 				goalStatusId: 2,
-				cycleId: getLocalStorageItem('currentCycleId') || 0,
-				year: year,
+				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
+				year: props.userSelectedCycle?.year,
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
 				colorCode: selectedTeam.teamcolorCode,
 				selectedMetric: selectedMetricDetail,
@@ -682,33 +697,40 @@ export const AssignContributors: React.FC<any> = (props) => {
 		const resp = await checkAlignStatus(apiData);
 		const { entity } = resp.data;
 		let isAligned = false;
-		if (entity && entity?.isAligned === false) {
-			isAligned = false;
-		} else if (entity?.isAligned && entity?.alignStatus) {
-			isAligned = true;
-			if (entity?.alignStatus === Enums.ONE) {
-				//Pending
-				enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
-			} else if (entity?.alignStatus === Enums.THREE) {
-				//Declined
-				enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
-					variant: 'info',
-					autoHideDuration: 3000,
-				});
+
+		if (props.isKeyResultDrawer) {
+			if (details?.contributors.find((item: any) => item.employeeId === selectedUser.employeeId)) {
+				isAligned = false;
+			}
+		} else {
+			if (entity && entity?.isAligned === false) {
+				isAligned = false;
+			} else if (entity?.isAligned && entity?.alignStatus) {
+				isAligned = true;
+				if (entity?.alignStatus === Enums.ONE) {
+					//Pending
+					enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				} else if (entity?.alignStatus === Enums.THREE) {
+					//Declined
+					enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				} else {
+					enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+						variant: 'info',
+						autoHideDuration: 3000,
+					});
+				}
 			} else {
 				enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});
 			}
-		} else {
-			enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-				variant: 'info',
-				autoHideDuration: 3000,
-			});
 		}
 		return isAligned;
 	};
