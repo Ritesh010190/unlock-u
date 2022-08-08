@@ -1067,6 +1067,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 
 	const getKrSettingValue = () => {
+		console.log(okr);
 		return (
 			<Fragment>
 				{okr.metricId === 1 ? (

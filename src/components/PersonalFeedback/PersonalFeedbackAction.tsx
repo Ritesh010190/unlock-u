@@ -20,7 +20,7 @@ import AlertDialog from '../Common/Dialog';
 import { NudgeTeamIcon, ViewPeopleOkrIcon } from '../../config/svg/CommonSvg';
 import { Enums } from '../../config/enums';
 import { getCurrentUserDetails } from '../../config/utils';
-import { ALIGNMENTMAPS, USER_VIEW } from '../../config/app-url';
+import { ALIGNMENTMAPS, PEOPLEMAPS, USER_VIEW } from '../../config/app-url';
 
 export const PersonalFeedbackAction: React.FC<any> = (props) => {
 	const { loggedInUser, feedbackRedirection, showPersonalFeedback, resetPFData, setFeedbackData } = props;
@@ -188,10 +188,6 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 		}
 	};
 
-	const navigateAlignmentMaps = (e: any) => {
-		e.preventDefault();
-	};
-
 	return (
 		<Fragment>
 			{!feedbackRedirection && (
@@ -265,7 +261,23 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOne')} />
 											</MenuItem>
-											<MenuItem id='ppl-req-one-btn' onClick={(e) => navigateAlignmentMaps(e)}>
+											<MenuItem
+												id='ppl-alignmentMaps'
+												onClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+													setLocalStorageItem(
+														'backUrl',
+														JSON.stringify({
+															url: USER_VIEW,
+															tabToOpen: 'peopleView',
+															isPeopleView: true,
+														})
+													);
+													props.history.push(PEOPLEMAPS);
+													props.updateRoute(PEOPLEMAPS);
+												}}
+											>
 												<ListItemIcon>
 													<RequestOneOnOneIcon />
 												</ListItemIcon>
