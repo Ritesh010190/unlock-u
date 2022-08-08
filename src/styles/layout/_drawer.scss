@@ -211,7 +211,7 @@
 	padding-bottom: 0px !important;
 }
 .user-team-wrap {
-	display: flex;
+	@include flex;
 	align-items: center;
 	margin-top: 1em;
 }
@@ -244,7 +244,7 @@
 /**virtuallink drawer top head**/
 .objectiveName {
 	.objectiveDetails {
-		display: flex;
+		@include flex;
 		@include align-items(center);
 		img {
 			margin-right: 0.5em;

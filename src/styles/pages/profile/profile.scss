@@ -1,7 +1,7 @@
 @import '../../sass-utils/variables';
 
 .profile-user-info {
-	display: flex;
+	@include flex;
 	flex-direction: row;
 
 	.profile-image-wrapper {
@@ -18,8 +18,8 @@
 	}
 	.user-description {
 		margin-left: 20px;
-		display: flex;
-		flex-direction: column;
+		@include flex;
+		@include flex-direction(column);
 		@include justify-content(space-around);
 		.user-role-subtitle {
 			//font-weight: 300;
@@ -43,13 +43,13 @@
 
 .details-wrapper {
 	width: 100%;
-	display: flex;
+	@include flex;
 	@include align-items(center);
 	@include justify-content(space-between);
 	//margin-bottom: 2em;
 
 	.edit-details-wrapper {
-		display: flex;
+		@include flex;
 		@include align-items(center);
 		cursor: pointer;
 		svg {

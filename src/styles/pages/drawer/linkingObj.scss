@@ -35,7 +35,7 @@
 		width: 80%;
 		li {
 			cursor: default;
-			display: flex;
+			@include flex;
 			p {
 				font-weight: $font-weight-bold;
 			}

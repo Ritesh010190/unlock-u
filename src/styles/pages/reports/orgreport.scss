@@ -88,7 +88,7 @@
 		@include border-radius(6px);
 		padding: 0.625em;
 		@include flex;
-		flex-direction: column;
+		@include flex-direction(column);
 		@include align-items(center);
 		@include justify-content(center);
 		position: relative;
@@ -126,7 +126,7 @@
 	}
 	.chart-legend-default {
 		margin-bottom: 0.5em;
-		display: flex;
+		@include flex;
 		@include justify-content(center);
 		ul {
 			li {

@@ -17,7 +17,7 @@
 				.cell-wrap {
 					padding: 1.429em 1.15em;
 					margin-bottom: 0.5em;
-					flex-direction: column;
+					@include flex-direction(column);
 					@include align-items(flex-start);
 					@include justify-content(flex-start);
 					@include border-radius(6px);
@@ -111,7 +111,7 @@
 					.cell-wrap {
 						border-left: 1.4px solid $color-border-tile;
 						@include border-radius(6px 0px 0px 6px);
-						flex-direction: column;
+						@include flex-direction(column);
 						@include align-items(flex-start);
 						padding: 1em 2.125em;
 						.MuiTypography-subtitle2 {
@@ -154,7 +154,7 @@
 
 						&:first-child {
 							.cell-wrap {
-								flex-direction: column;
+								@include flex-direction(column);
 								@include align-items(flex-start);
 								border-right: 1px solid #cee3ff;
 								padding-left: 2.85em;

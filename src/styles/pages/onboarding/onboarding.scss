@@ -577,7 +577,7 @@
 		position: absolute;
 		width: 100%;
 		left: 0;
-		display: flex;
+		@include flex;
 		@include justify-content(space-between);
 		padding: 0 1.375em;
 		bottom: 1.625em;
