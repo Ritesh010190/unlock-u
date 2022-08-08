@@ -113,7 +113,7 @@
 			border-width: 0;
 			display: block;
 			.k-mid {
-				display: flex;
+				@include flex;
 				-ms-flex-direction: row;
 				flex-direction: row;
 				-ms-flex-align: center;

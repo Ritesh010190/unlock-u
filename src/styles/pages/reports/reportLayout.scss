@@ -169,7 +169,7 @@
 	background-repeat: no-repeat, no-repeat;
 	.no-record-message {
 		@include flex;
-		flex-direction: column;
+		@include flex-direction(column);
 		@include align-items(center);
 		.MuiTypography-h3 {
 			padding-bottom: 0.25em;

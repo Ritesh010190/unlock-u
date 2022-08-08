@@ -10,7 +10,7 @@
 .inner-area-wrapper {
 	height: 100%;
 	@include align-items(center);
-	display: flex;
+	@include flex;
 	@include justify-content(center);
 	.inner {
 		text-align: center;
@@ -46,7 +46,7 @@
 	height: 100vh;
 
 	.inner-wrapper-area {
-		display: flex;
+		@include flex;
 
 		@include align-items(center);
 
