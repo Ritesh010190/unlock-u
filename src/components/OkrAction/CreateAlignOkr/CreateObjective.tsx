@@ -10,6 +10,7 @@ import {
 	getUserDetails,
 	getEndDateForEveryMonthForQuarter,
 	GAevent,
+	getSelectedCycle,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
@@ -18,6 +19,7 @@ import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { CommonMessages } from '../../Common/CommonMessages';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getKeyDetailObject, getGoalDetailObject } from '../../Common/OkrUtil';
+import { Box } from '@material-ui/core';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -41,13 +43,16 @@ export const CreateObjective: React.FC<any> = (props) => {
 		addObjectiveCallback,
 		appDrawerInfo,
 		isAnyDrawerOpened,
+		resToUseInCalendar,
+		editModee,
+		setEditModee,
 	} = props;
 
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
-
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const defaultGaolDateError = { error: '', helperText: '', type: '' };
 	const defaultFormError = { error: '', helperText: '', type: '' };
 
@@ -90,6 +95,42 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [parentKeyAttribute, setParentKeyAttribute] = useState<any>({});
 	const [krFocus, setKrFocus] = useState<Boolean>(false);
 
+	useEffect(() => {
+		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
+			return {
+				...item,
+				dueDate:
+					props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+						? props.userSelectedCycle.endDate
+						: item.dueDate,
+				startDate:
+					props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+						? props.userSelectedCycle.startDate
+						: item.startDate,
+			};
+		});
+		setObjectiveDetail({
+			...objectiveDetail,
+			startDate:
+				props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+					? props.userSelectedCycle.startDate
+					: objectiveDetail.startDate,
+			endDate:
+				props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+					? props.userSelectedCycle.endDate
+					: objectiveDetail.endDate,
+			objectiveCycleId: props.userSelectedCycle?.organisationCycleId,
+			year: props.userSelectedCycle?.year,
+			dueDate:
+				props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+					? props.userSelectedCycle.endDate
+					: objectiveDetail.dueDate,
+			myGoalsDetails: updatedData,
+			symbol: props.userSelectedCycle.symbol,
+		});
+		// getKeyDetailObject;
+	}, []);
+
 	/** ======================================== */
 	useEffect(() => {
 		setShowKr(false);
@@ -113,29 +154,65 @@ export const CreateObjective: React.FC<any> = (props) => {
 		};
 	}, [goalDetail]);
 
+	// useEffect(() => {
+	// 	setObjectiveDetail({
+	// 		...objectiveDetail,
+	// 		symbol: props.userSelectedCycle.symbol,
+	// 	});
+	// }, [props.userSelectedCycle]);
+
 	/**
 	 * @param date
 	 * @param _name
 	 */
-	const handleDateChange = (date: any, _name: any) => {
+	const handleDateChange = (date: any, _name: any, startDate?: any, cycle?: any) => {
 		setOpenCalender(false);
 		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
 			const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
 				new Date(formatDate(date) || new Date()),
 				'days'
 			);
+			const selectedCycleId: any = cycleId;
+			let dueDt = datesDifferenceInDays
+				? formatDate(date)
+				: cycle?.organisationCycleId !== parseInt(selectedCycleId)
+				? formatDate(date)
+				: formatDate(date);
+			const updatedContributor = item?.contributors?.map((contrib: any) => {
+				return {
+					...contrib,
+					dueDate: dueDt,
+					startDate: startDate,
+					year: cycle?.year,
+					cycleId: cycle?.organisationCycleId ? cycle.organisationCycleId : objectiveDetail.objectiveCycleId,
+				};
+			});
+
 			return {
 				...item,
 				isTyped: false,
-				dueDate: datesDifferenceInDays ? formatDate(date) : item.dueDate,
+				dueDate: dueDt,
+				startDate: startDate,
+				objectiveCycleId: cycle?.organisationCycleId ? cycle.organisationCycleId : objectiveDetail.objectiveCycleId,
+				year: cycle?.year,
+				symbol: cycle?.symbol,
+				cycleDetailData: cycle || item?.cycleDetailData,
+				contributors: updatedContributor,
 			};
 		});
+
 		setObjectiveDetail({
 			...objectiveDetail,
 			endDate: formatDate(date),
+			startDate: formatDate(startDate),
 			myGoalsDetails: [...updatedData],
 			isTyped: true,
+			objectiveCycleId: cycle?.organisationCycleId ? cycle.organisationCycleId : objectiveDetail.objectiveCycleId,
+			year: cycle?.year,
+			symbol: cycle?.symbol,
+			cycleDetailData: cycle || objectiveDetail?.cycleDetailData,
 		});
+
 		getCallAutoSave({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData], isTyped: true });
 	};
 
@@ -242,7 +319,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 		value: any,
 		isKeyData: Boolean,
 		keyAttribute: any,
-		resetContribtor = false
+		resetContribtor = false,
+		startDate?: any
 	) => {
 		const { myGoalsDetails } = objectiveDetail;
 		let updatedDetail = [];
@@ -278,6 +356,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 						element.isNewKey = false;
 					}
 					element[key] = value;
+					if (startDate) {
+						element.startDate = startDate;
+					}
 				} else {
 					element.isTyped = false;
 				}
@@ -292,6 +373,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	const handleDrawerOpen = (_event: any) => {
+		setEditModee(false);
 		setShowKr(false);
 		setOpenDrawer(true);
 	};
@@ -389,6 +471,14 @@ export const CreateObjective: React.FC<any> = (props) => {
 		}
 		return true;
 	};
+	const redirectToCycle = (cycleId: number) => {
+		if (props.teamCycleDetails?.length) {
+			let cycleObj = getSelectedCycle(cycleId, props.teamCycleDetails);
+			if (cycleObj?.quarter) {
+				props.updateCurrentCycleId(cycleObj?.quarter);
+			}
+		}
+	};
 	/** handle close objective drawer */
 	const handleDrawerClose = async (event: any, type: String) => {
 		setShowKr(false);
@@ -426,10 +516,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 						}
 
 						if (goalsAttribute.goalTypeId === 1) {
-							data.owner = goalsAttribute.isCoach === true
-								? goalsAttribute.owner
-								: goalsAttribute?.teamOkrRequests[0].organisationHead;
+							data.owner =
+								goalsAttribute.isCoach === true
+									? goalsAttribute.owner
+									: goalsAttribute?.teamOkrRequests[0].organisationHead;
 						}
+						const selectedCycleDetails = goalsAttribute?.cycleDetailData || objectiveDetail?.cycleDetailData;
 						const response = await props.updateGoalAttributes(data);
 						if (response && response.data && response.data.status === 200) {
 							if (event && event.ownerChanged === true) {
@@ -438,12 +530,20 @@ export const CreateObjective: React.FC<any> = (props) => {
 								setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 							}
 							setLoader(false);
+							setLoader(false);
 							setIsSaveDisabled(true);
 							setGaolAttrDateError(defaultGaolDateError);
 							setOpenDrawer(false);
 							setGoalsAttribute({});
 							setGoalDetail({});
-							fetchOkr();
+							if (
+								goalsAttribute.objectiveCycleId &&
+								goalsAttribute.objectiveCycleId !== props.userSelectedCycle?.organisationCycleId
+							) {
+								props.redirectToCycleId(goalsAttribute.objectiveCycleId);
+							} else {
+								fetchOkr();
+							}
 						} else if (response && response.data && response.data.status === 400) {
 							setLoader(false);
 							const responseAPIMessage = response.data.messageList;
@@ -527,6 +627,16 @@ export const CreateObjective: React.FC<any> = (props) => {
 								? goalsAttribute.linkedObjective
 								: objectiveDetail.linkedObjective,
 							isCoach: goalsAttribute.isCoach,
+							cycleDetailData: goalsAttribute?.cycleDetailData || objectiveDetail?.cycleDetailData,
+							year:
+								goalsAttribute?.cycleDetailData?.year ||
+								objectiveDetail?.cycleDetailData?.year ||
+								goalsAttribute?.year ||
+								objectiveDetail?.year,
+							objectiveCycleId:
+								goalsAttribute?.cycleDetailData?.organisationCycleId ||
+								objectiveDetail?.cycleDetailData?.organisationCycleId ||
+								props.userSelectedCycle?.organisationCycleId,
 						});
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
@@ -771,7 +881,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 			const response = await saveAndEditObjectiveAndKr(apiRequest, type, isNew);
 			if (response === 'success') {
 				if (type !== 4) {
-					type === 3 && process.env.REACT_APP_ENV === "trial" && GAevent('SaveasDraft', 'Clicked Save as Draft', 'Save as Draft');
+					type === 3 &&
+						process.env.REACT_APP_ENV === 'trial' &&
+						GAevent('SaveasDraft', 'Clicked Save as Draft', 'Save as Draft');
 					removeLocalStorageItem('showCallouts');
 					props.updateCalloutPanel('');
 				}
@@ -903,7 +1015,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	/** render component elements */
 	return (
-		<Fragment>
+		<Box className='pad-container'>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
 			<CreateObjectiveDetail
 				t={t}
@@ -936,6 +1048,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setFinalSubmitted={setFinalSubmitted}
 				finalSubmitted={finalSubmitted}
 				krFocus={krFocus}
+				editModee={editModee}
+				setEditModee={setEditModee}
+				goalsAttribute={goalsAttribute}
 			/>
 			{openDrawer && (
 				<GoalAttributes
@@ -956,6 +1071,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 					updateFormDetail={updateFormDetail}
 					keyData={goalDetail.kr}
 					parentKeyAttribute={parentKeyAttribute}
+					resToUseInCalendar={resToUseInCalendar}
+					editModee={editModee}
+					setEditModee={setEditModee}
 				/>
 			)}
 			{showKr && (
@@ -994,6 +1112,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 					modalOpen={modalProps.open}
 				/>
 			)}
-		</Fragment>
+		</Box>
 	);
 };

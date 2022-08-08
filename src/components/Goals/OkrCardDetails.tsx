@@ -98,15 +98,15 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	const isFilterSelected = () => {
 		let filters: boolean = false;
 		Object.keys(cardDashboard).forEach((element: any) => {
-			if(cardDashboard[element] === true) {
+			if (cardDashboard[element] === true) {
 				filters = true;
 			}
 		});
 		return filters;
-	}
+	};
 	return (
 		<Fragment>
-			{props.teamsOkrProgressData && props.teamsOkrProgressData.hasOwnProperty('teamAvgScore') ? (
+			{props.teamsOkrProgressData && !props.isFutureCycle && props.teamsOkrProgressData.hasOwnProperty('teamAvgScore') ? (
 				<TeamsDashboard
 					{...props}
 					handleMenuAction={handleMenuAction}
@@ -153,13 +153,16 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 						expandCollapseAll={expandCollapseAll}
 						isExpandAll={isExpandAll}
 					/>
-					<TeamsOkrList
-						{...props}
-						teamsOKR={teamsOKR}
-						teamOKRData={teamsOKRDetails?.myGoalOkrResponses}
-						getMyTeamOKR={getMyTeamOKR}
-						fetchOkr={fetchOkr}
-					/>
+
+					<Box className='pad-container'>
+						<TeamsOkrList
+							{...props}
+							teamsOKR={teamsOKR}
+							teamOKRData={teamsOKRDetails?.myGoalOkrResponses}
+							getMyTeamOKR={getMyTeamOKR}
+							fetchOkr={fetchOkr}
+						/>
+					</Box>
 				</Fragment>
 			) : (
 				<Box className='welcome-content ' id='welcome-id'>
@@ -169,13 +172,13 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 							<NoListFound showSkeleton={true} />
 						</Fragment>
 					) : currentUser ? (
-						<Box textAlign='center' className='team-okr-no-record'>
+						<Box textAlign='center' className='team-okr-no-record pad-container'>
 							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
 							<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
 							<Typography>{t('usersGoalNoDataMsg2')}</Typography>
 						</Box>
 					) : (
-						<Box textAlign='center' className='team-okr-no-record'>
+						<Box textAlign='center' className='team-okr-no-record pad-container'>
 							{prevCycleMsg ? (
 								<>
 									<AnimatedIcon
@@ -186,10 +189,9 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 										imagePath={WelcomeImage}
 									/>
 									<Typography variant='h2'>{t('NoRecord')}</Typography>
-									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+									<Typography className='no-record-max'>{!props.isFutureCycle ? t('pastCycleNotFoundText') : t('futureCycleNotFoundText')}</Typography>
 								</>
 							) : (
-								
 								<>
 									{isFilterSelected() || props.alignmentFilterData.length > 0 ? (
 										<Box className='no-okr-area'>

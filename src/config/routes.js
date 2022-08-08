@@ -93,7 +93,7 @@ export default function AppRoutes(props) {
 		}
 	};
 
-	const setRedirectDetails = (url, empId) => {
+	const setRedirectDetails = (url, empId, cycleId) => {
 		removeLocalStorageItem('currentUser');
 		//==== if user is accessing page
 		//==== user is not autorized then
@@ -122,6 +122,7 @@ export default function AppRoutes(props) {
 							objectiveId: id,
 							goalType: notificationsBy,
 							employeeId: employeeId,
+							cycleId: cycleId,
 						})
 					);
 				}
@@ -217,7 +218,7 @@ export default function AppRoutes(props) {
 			const goalId = urlItem[3] ? parseInt(urlItem[3]) : 0;
 			const employeeId = urlItem[4] ? parseInt(urlItem[4]) : 0;
 			if (noteId > 0 && employeeId > 0) {
-				removeLocalStorageItem('currentUser');
+				// removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
 					'redirectUrl',
 					JSON.stringify({
@@ -244,6 +245,7 @@ export default function AppRoutes(props) {
 						goalType: goalType,
 						goalId: goalId,
 						employeeId: employeeId,
+						cycleId: cycleId,
 					})
 				);
 			}
@@ -282,7 +284,7 @@ export default function AppRoutes(props) {
 				userDetail.loggedInAs === 'Admin'
 			) {
 				//=== in case of admin redirection to organization
-				setRedirectDetails(redirectUrl, empId);
+				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else if (
 				// if user already logged in
 				Boolean(redirectUrl) &&
@@ -290,7 +292,12 @@ export default function AppRoutes(props) {
 				Boolean(userDetail) &&
 				parseInt(userDetail.employeeId) === parseInt(empId)
 			) {
-				if (cycleId && year && (getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year)) {
+				if (
+					(urlType === 'conversations' || urlType === 'notes') &&
+					cycleId &&
+					year &&
+					(getLocalStorageItem('cycleId') !== cycleId || getLocalStorageItem('year') !== year)
+				) {
 					//in case other cycleId or year
 					//check if cycle id or year is different than current
 					let cycleDetail = JSON.parse(getLocalStorageItem('cycleDetail'));
@@ -306,19 +313,25 @@ export default function AppRoutes(props) {
 						})
 					);
 					let cycleObj = {
-						cycleId: cycleId,
+						cycleId: parseInt(cycleId),
 						quarterData: saveCycleObject.quarter,
 						id: saveCycleObject.index,
 						year: year,
 						currentCycle: currentCycle,
 						cycleChangedStatus: false,
 					};
+					// store.dispatch(updateCurrentCycleId(saveCycleObject.quarter));
 					store.dispatch(changeCycleId(cycleObj));
-					//setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
+					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
+					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
+				} else if (urlType === 'notes' || urlType === 'conversations') {
+					history.push(USER_VIEW);
+					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
+					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				}
-				setRedirectDetails(redirectUrl, empId);
+				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
-				setRedirectDetails(redirectUrl, empId);
+				setRedirectDetails(redirectUrl, empId, cycleId);
 				if (Boolean(cycleId) && Boolean(year)) {
 					//setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				}
@@ -358,7 +371,7 @@ export default function AppRoutes(props) {
 				{currentRoute === ADMIN ? (
 					<div className={`admin-wrapper wrapper`}>
 						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
-						<main role='main' className={'main-wrapper'}>
+						<main role='main' className={'page-container main-wrapper'}>
 							{props.children}
 							{/* <ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} /> */}
 						</main>
@@ -366,7 +379,10 @@ export default function AppRoutes(props) {
 				) : (
 					<div className={`${url}-wrapper user-wrapper wrapper`}>
 						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
-						<main role='main' className={url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}>
+						<main
+							role='main'
+							className={`page-container ${url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}`}
+						>
 							{props.children}
 							{/* <ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} /> */}
 						</main>

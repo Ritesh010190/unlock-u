@@ -123,7 +123,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 													// @ts-expect-error
 													disableHiDPIScaling={false}
 													id='team-logo'
-													className='team-logo image-section'
+													className={image ? 'team-logo image-section-white-bg' : 'team-logo image-section'}
 												/>
 											</Box>
 										) : (
@@ -224,6 +224,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 													}
 													disabled={isEditForm === true}
 													isMenuOpen={setIsMenuOpen}
+													hideLoadMore={true}
 												/>
 											</Box>
 										</Tooltip>

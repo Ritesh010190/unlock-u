@@ -74,7 +74,7 @@
 		}
 		.org-node-card {
 			background: $color-white;
-			border: 1px solid $color-input-fieldLight3;
+			border: 1px solid rgba($color-input-field, 0.3);
 			@include border-radius(6px);
 			box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
 			width: 19.25em;

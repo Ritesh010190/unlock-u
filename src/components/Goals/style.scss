@@ -6,8 +6,9 @@
 	}
 	.organization-wrapper {
 		.navbar {
-			padding: 2em 40px 1.5em;
+			padding: 0.5em 40px 1em !important;
 			position: static;
+			margin-top: 1em;
 		}
 		.global-header-info {
 			.fit-screen-action {
@@ -70,7 +71,7 @@
 		background: $color-white;
 		padding: 0 1em;
 		@include transition-default;
-		border: 1px solid $color-input-fieldLight1;
+		border: 1px solid rgba($color-input-field, 0.5);
 		font-size: $font-size-h6 !important;
 		color: $color-primary2 !important;
 		font-weight: $font-weight-bold !important;
@@ -78,7 +79,7 @@
 		text-transform: uppercase !important;
 		&:hover {
 			background-color: $color-white;
-			box-shadow: 6px 9px 26px $color-input-fieldLight4;
+			box-shadow: 6px 9px 26px rgba($color-input-field, 0.2);
 		}
 		&.Mui-disabled {
 			color: $color-hover;
@@ -470,7 +471,7 @@
 		padding: 0;
 		li {
 			padding: 0 1.125em;
-			border-bottom: 1px solid $color-input-fieldLight4;
+			border-bottom: 1px solid rgba($color-input-field, 0.2);
 			&:hover {
 				background: $color-hover;
 			}
@@ -481,157 +482,11 @@
 	}
 }
 
-/*People View css*/
-.view-people-info {
-	@include flex;
-	&.people-map {
-		@include align-items(center);
-		flex: 1;
-		@include justify-content(center);
-	}
-	.MuiAvatar-root,
-	.view-people-img {
-		width: 2.5em !important;
-		height: 2.5em !important;
-		@include border-radius(100%);
-		margin-right: 0.25em;
-		font-size: 2em !important;
-		margin-top: 0.78125em;
-		background: $color-bg-info !important;
-		color: $color-tags !important;
-	}
-	.view-people-map-img {
-		width: 5em;
-		height: 5em;
-		@include border-radius(100%);
-		margin-right: 0.5em;
-		font-size: 2em;
-	}
-	.back-to-main {
-		padding-bottom: 0.625em;
-		a {
-			color: $color-primary1;
-			font-style: normal;
-			margin-right: 0.625em;
-			svg {
-				display: inline-block;
-				vertical-align: middle;
-				margin-top: -2px;
-			}
-		}
-		p {
-			font-size: $font-size-h6;
-			color: rgba($color-primary2, 0.5);
-			font-style: italic;
-			line-height: 12px;
-			font-weight: $font-weight-bold;
-		}
-	}
-	ul {
-		padding: 0;
-		@include flex;
-		li {
-			padding: 0;
-			width: auto;
-		}
-		&.view-profiles-okrs {
-			margin: 1em 0 0.625em;
-			li {
-				margin-right: 1em;
-				background-color: $color-bg-profile;
-				padding: 0.43em 1.25em;
-				@include border-radius(2em);
-				font-size: $font-size-h6;
-				font-weight: $font-weight-bold;
-				min-width: 83px;
-				color: $color-primary2;
-			}
-		}
-		&.view-profile-progress {
-			li {
-				margin-right: 0.625em;
-				span,
-				.MuiTypography-body2 {
-					width: 18px;
-					height: 18px;
-					@include flex;
-					@include align-items(center);
-					@include justify-content(center);
-					@include border-radius(1.5em);
-					font-weight: $font-weight-bold;
-					margin-right: 2px;
-					font-size: 10px;
-					line-height: 18px;
-					display: inline-block;
-					text-align: center;
-				}
-				p {
-					font-weight: $font-weight-bold;
-					font-size: $font-size-h6;
-					color: $color-primary2;
-				}
-				&.notStarted {
-					span,
-					.MuiTypography-body2 {
-						background: $color-input-fieldLight3;
-						color: $color-primary2;
-					}
-				}
-				&.atRisk {
-					span,
-					.MuiTypography-body2 {
-						background: #ffbbbb;
-						color: $color-text-info;
-					}
-				}
-				&.lagging {
-					span,
-					.MuiTypography-body2 {
-						background: #ffca99;
-						color: $color-lagging;
-					}
-				}
-				&.onTrack {
-					span,
-					.MuiTypography-body2 {
-						background: rgba(9, 204, 140, 0.3);
-						color: $color-on-track;
-					}
-				}
-			}
-		}
-	}
-	.view-profile-user {
-		.profile-user-text {
-			@include flex;
-			.MuiTouchRipple-root {
-				display: none;
-			}
-		}
-		ul {
-			padding-top: 0;
-			li {
-				font-size: $font-size-subtitle2;
-				font-weight: $font-weight-bold;
-				color: $color-secondary1;
-				padding-right: 0.416em;
-				margin-right: 0.416em;
-				border-right: 1px solid $color-secondary1;
-				line-height: 1;
-				&:last-child {
-					border: none;
-					padding: 0;
-					margin: 0;
-				}
-			}
-		}
-	}
-}
 /*Contribute to OKR list  */
 .contribute-okr-list {
 	background: $color-white;
 	@include transition-default;
-	border: 1px solid $color-input-fieldLight1;
+	border: 1px solid rgba($color-input-field, 0.5);
 	@include border-radius(6px);
 	margin-bottom: 0.75em;
 	padding: 1em;
@@ -827,6 +682,7 @@
 /*Tab Panel Actions CSS*/
 .okr-tabpanel-actions {
 	padding: 1.375em 0 0.5em;
+	margin-top: 0.5em;
 	@include flex;
 	@include justify-content(space-between);
 
@@ -898,7 +754,7 @@
 		@include align-items(center);
 		@include justify-content(center);
 		@include border-radius(24px);
-		background: $color-input-fieldLight1;
+		background: rgba($color-input-field, 0.5);
 		svg {
 			width: 12px;
 			height: 12px;
@@ -1070,7 +926,7 @@
 	opacity: 0.4;
 }
 
-.refreshDashboard{
+.refreshDashboard {
 	z-index: 999999;
 	background-color: #fff;
 	position: fixed;
@@ -1119,7 +975,7 @@
 							}
 						}
 					}
-					&.signalR{
+					&.signalR {
 						text-align: center;
 					}
 				}
