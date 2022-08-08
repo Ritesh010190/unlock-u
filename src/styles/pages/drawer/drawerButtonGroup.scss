@@ -3,7 +3,7 @@
 	.MuiButton-root {
 		@include btn;
 		background-color: transparent;
-		border: 1px solid $color-input-fieldLight1 !important;
+		border: 1px solid rgba($color-input-field, 0.5) !important;
 		color: $color-primary2;
 		@include border-radius(3em);
 		font-weight: $font-weight-regular;

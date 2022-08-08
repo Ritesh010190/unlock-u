@@ -301,6 +301,15 @@ export const OkrCard: React.FC<any> = (props) => {
 		}
 		return recentL;
 	};
+
+	useEffect(() => {
+		if (props.listOkrSuccess === 'success' && tabValue === 1) {
+			let teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
+			getMyTeamOKR(teamData);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [props.listOkrSuccess]);
+
 	const getMyTeamOKR = (teamDetails: any) => {
 		const { teamId } = teamDetails;
 		if (teamId && !apiLoading) {
@@ -582,7 +591,7 @@ export const OkrCard: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='okr-tabpanel-actions'>
+			<Box className='okr-tabpanel-actions pad-container'>
 				<Box className='teams-filter'>
 					<Box className='teams-filter-btns'>
 						{showTeamsBar && teamDetails && teamDetails?.length >= 2 ? (
@@ -749,12 +758,12 @@ export const OkrCard: React.FC<any> = (props) => {
 						cardDashboard={cardDashboard}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
-					<Box>No Teams Available</Box>
+					<Box className='pad-container'>No Teams Available</Box>
 				) : (
 					<Box></Box>
 				)
 			) : (
-				<Box hidden className='okr-card-main'>
+				<Box hidden className='okr-card-main pad-container'>
 					{showTeamsBar && teamDetails && teamDetails?.length > 0 ? (
 						teamDetails.map((team: any, index: number) => (
 							<Box
@@ -854,7 +863,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			)}
 
 			{teamDetails && teamDetails.length < 1 && (
-				<Box textAlign='center'>
+				<Box textAlign='center' className='pad-container'>
 					<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
 					{prevCycleMsg ? (
 						<>

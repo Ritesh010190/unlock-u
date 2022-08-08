@@ -85,7 +85,21 @@ export const TeamView: React.FC<any> = (props) => {
 			setListLoading(false);
 		}
 	};
-
+	const scrollTeamHeader = (e: any) => {
+		const peopleElement = document.getElementById('people-info-header');
+		if (window.pageYOffset >= 88) {
+			peopleElement?.classList.add('sticky-header');
+		}
+		if (window.pageYOffset < 70) {
+			peopleElement?.classList.remove('sticky-header');
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', scrollTeamHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollTeamHeader);
+		};
+	});
 	return (
 		<Fragment>
 			{currentOrgData && (
@@ -112,27 +126,9 @@ export const TeamView: React.FC<any> = (props) => {
 
 			{!listLoading && (
 				<Fragment>
-					<Box
-						className='content-header'
-						display='flex'
-						alignItems='center'
-						justifyContent='space-between'
-						id='goal-header'
-					>
-						{/* {listOkrSuccess === 'success' && ( */}
-						<Box className='content-header-wrap'>
-							<Box className='content-header-left'>
-								{teamDetails && (
-									<PeopleHeader
-										{...props}
-										isTeamHeader={true}
-										currentUser={teamDetails}
-										listOkrResult={listTeamResult}
-									/>
-								)}
-							</Box>
-						</Box>
-					</Box>
+					{teamDetails && (
+						<PeopleHeader {...props} isTeamHeader={true} currentUser={teamDetails} listOkrResult={listTeamResult} />
+					)}
 				</Fragment>
 			)}
 

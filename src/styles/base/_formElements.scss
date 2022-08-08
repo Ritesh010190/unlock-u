@@ -69,7 +69,7 @@ body {
 	}
 	.MuiInputBase-root {
 		padding: 0.85em 1em;
-		border: 1.4px solid $color-input-fieldLight1;
+		border: 1.4px solid rgba($color-input-field, 0.5);
 		&:before,
 		&:after {
 			display: none;
@@ -236,6 +236,16 @@ body {
 			}
 			.select-search-dropdown .react-select__menu {
 				border-color: $color-text-info;
+			}
+		}
+	}
+	.field-label-twocol {
+		label {
+			@include flex;
+			@include justify-content(space-between);
+			> div {
+				@include flex;
+				@include align-items(center);
 			}
 		}
 	}
@@ -516,11 +526,11 @@ body {
 		background: $color-white;
 		padding: 0.75em 3.75em 0.75em 1.3125em;
 		min-height: 52px;
-		border: 1.4px solid $color-input-fieldLight1;
+		border: 1.4px solid rgba($color-input-field, 0.5);
 		@include border-radius(6px);
 		cursor: pointer;
 		&:hover {
-			border: 1.4px solid $color-input-fieldLight1;
+			border: 1.4px solid rgba($color-input-field, 0.5);
 		}
 		&.dropdown-default__control--is-focused {
 			border: 1.4px solid $color-primary1;
@@ -720,6 +730,7 @@ body {
 	svg {
 		path {
 			stroke: $color-primary2;
+			stroke-width: 0.4px;
 		}
 	}
 }

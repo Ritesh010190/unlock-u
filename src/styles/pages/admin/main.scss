@@ -5,12 +5,8 @@
 @import './overwrite.scss';
 
 .main-wrapper {
-	max-width: 100%;
-	min-height: calc(100vh + 3em);
-	padding: $header-height 0 3em;
-	position: relative;
-	z-index: 1;
 	.page-content-wrapper {
+		padding-top: 1em;
 		.admin-role-tab,
 		.admin-user-tab {
 			padding: 0 60px; /* Temproraly added this css on admin-role-tab later it will move globally on page-content wrapper */
@@ -125,7 +121,7 @@ body.admin-body-class {
 
 	/**default dialog box css start here**/
 	.default-dialog {
-		z-index: 9991 !important;
+		z-index: 99999 !important;
 		.MuiDialog-paper {
 			@include panel-shadow;
 			@include border-radius(6px);

@@ -48,6 +48,7 @@ export const QuesAns: React.FC<any> = (props) => {
 								id={'edit-res-btn'}
 							></OKRButton>
 							
+							{/* {console.log('checkInData', checkInData[0])} */}
 							{checkInData[0]?.isAfterCycleCutoff && 
 								<Typography 
 									className='text-style'

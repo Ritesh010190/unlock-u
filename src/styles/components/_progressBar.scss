@@ -5,8 +5,8 @@
 		width: 100%;
 		max-width: calc(100% - 40px);
 		min-height: 60px;
-		> .kr-progress{
-			max-width: 100%!important;
+		> .kr-progress {
+			max-width: 100% !important;
 		}
 		button {
 			padding: 0;
@@ -100,7 +100,7 @@
 						min-width: 3.5em;
 						height: 2.25em;
 						@include border-radius(6px);
-						background: $color-input-fieldLight1;
+						background: rgba($color-input-field, 0.5);
 						opacity: 0.5;
 						span[class^='PrivateValueLabel-label'],
 						> span {
@@ -137,7 +137,7 @@
 						height: 0px;
 						border-left: 6px solid transparent;
 						border-right: 6px solid transparent;
-						border-top: 9px solid $color-input-fieldLight1;
+						border-top: 9px solid rgba($color-input-field, 0.5);
 						position: absolute;
 						bottom: -9px;
 						left: 50%;
@@ -174,13 +174,22 @@
 			svg {
 				width: 10px;
 				height: 10px;
-				path{
+				path {
 					fill: $color-secondary1;
 				}
+			}
+			h6 {
+				@include flex;
+				@include align-items(center);
 			}
 		}
 		.kr-progress-action {
 			cursor: pointer;
+		}
+		&.no-cursor {
+			.MuiSlider-root {
+				cursor: text;
+			}
 		}
 	}
 	.create-kr {

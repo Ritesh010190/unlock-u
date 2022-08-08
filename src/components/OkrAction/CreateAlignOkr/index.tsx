@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Paper,
@@ -18,6 +18,7 @@ import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getCurrentUserDetails, isCurrentCycle, GAevent } from '../../../config/utils';
+import { Enums } from '../../../config/enums';
 
 export interface CreateAlignOkrProps {
 	showAddGoalForm?: (hideShowFlag: Boolean) => void;
@@ -81,28 +82,37 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	};
 
 	const scrollTo = (e: any) => {
-		let element = document.getElementById('dashboard');
-		if (element) {
-			let eleHeight = element!.offsetHeight;
-			let topPos = element!.offsetTop;
-			let finalPos = topPos + eleHeight;
-			//topPos = topPos ? topPos - 50 : 0;
-
+		//let element = document.getElementById('dashboard');
+		if (props.isFutureCycle === true) {
 			setTimeout(function () {
-				window.scroll({ top: finalPos - 120, left: 0, behavior: 'smooth' });
+				window.scroll({ top: 90, left: 0, behavior: 'smooth' });
+			}, 500);
+		} else {
+			setTimeout(function () {
+				window.scroll({ top: 280, left: 0, behavior: 'smooth' });
 			}, 500);
 		}
+
+		// if (element) {
+		// 	let eleHeight = element!.offsetHeight;
+		// 	let topPos = element!.offsetTop;
+		// 	let finalPos = topPos + eleHeight;
+		// 	//topPos = topPos ? topPos - 50 : 0;
+
+		// 	setTimeout(function () {
+		// 		window.scroll({ top: 328, left: 0, behavior: 'smooth' });
+		// 	}, 500);
+		// } else {
+		// 	let finalPos = 90;
+		// 	setTimeout(function () {
+		// 		window.scroll({ top: finalPos, left: 0, behavior: 'smooth' });
+		// 	}, 500);
+		// }
 	};
 
 	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
-		if (year !== currentYear) {
-			window.location.reload();
-			setAnchorEl(null);
-			setOpen(false);
-		} else {
-			setAnchorEl(anchorEl ? null : event.currentTarget);
-			setOpen(anchorEl ? false : true);
-		}
+		setAnchorEl(anchorEl ? null : event.currentTarget);
+		setOpen(anchorEl ? false : true);
 		removeLocalStorageItem('showCallouts');
 	};
 	const closePopup = () => {
@@ -113,19 +123,21 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 
 	return (
 		<React.Fragment>
-			{!isLocked && !currentUser && isCurrentCycle() && (
-				<Tooltip title={`${t('createandAlign')}`} arrow>
-					<Button
-						className={open || addContributorOpen ? 'add-btn active' : 'add-btn'}
-						color='primary'
-						ref={anchorRef}
-						onClick={handleToggle}
-						id='create-okr-bn'
-					>
-						<AddIconSvg />
-					</Button>
-				</Tooltip>
-			)}
+			{!isLocked &&
+				!currentUser &&
+				(isCurrentCycle() || props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID) && (
+					<Tooltip title={`${t('createandAlign')}`} arrow>
+						<Button
+							className={open || addContributorOpen ? 'add-btn active' : 'add-btn'}
+							color='primary'
+							ref={anchorRef}
+							onClick={handleToggle}
+							id='create-okr-bn'
+						>
+							<AddIconSvg />
+						</Button>
+					</Tooltip>
+				)}
 
 			<Popper className='my-goal-actions' open={open || false} anchorEl={anchorEl} placement={'bottom-end'} transition>
 				{({ TransitionProps }) => (

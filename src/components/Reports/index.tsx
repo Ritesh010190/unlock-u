@@ -12,6 +12,7 @@ import MyEngagementReport from './MyEngagementReport';
 import { getLocalStorageItem } from '../../services/StorageService';
 import NoReports from './NoReports';
 import TeamLoadDistribution from './TeamLoadDistribution';
+import { Enums } from '../../config/enums';
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(0);
@@ -29,7 +30,7 @@ const Reports = (props: any) => {
 
 	return (
 		<>
-			{isReportDataAvailable ? (
+			{isReportDataAvailable && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
 				<Fragment>
 					<Header
 						tabSelected={tabSelected}

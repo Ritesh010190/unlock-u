@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Link } from '@material-ui/core';
 import { HOME, INSIGHT, ALIGNMENTMAPS, ADMIN, REPORTS } from '../../../config/app-url';
+import { Enums } from '../../../config/enums';
 
 export default function AdminNavigation(props) {
 	const { currentRoute, updateRoute, location } = props;
@@ -31,15 +32,15 @@ export default function AdminNavigation(props) {
 			>
 				<Link>{t('alignmentMaps')}</Link>
 			</MenuItem>
-			 <MenuItem
+			{props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && <MenuItem
 				className={currentRoute === REPORTS ? 'active' : ''}
 				onClick={(e) => {
 					props.switchUser(e, 'user', REPORTS);
 				}}
 			>
 				<Link>{t('reports')}</Link>
-			</MenuItem> 
-			{/*<MenuItem
+			</MenuItem>}
+			{/* <MenuItem
 				className={currentRoute === INSIGHT ? 'active' : ''}
 				onClick={(e) => {
 					props.switchUser(e, 'user', INSIGHT);

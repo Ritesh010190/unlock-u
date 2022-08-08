@@ -110,6 +110,7 @@ const mapStateToProps = (state) => {
 
 		getPermissionStatus: state.rolesReducer.getPermissionStatus,
 		getPermissionResult: state.rolesReducer.getPermissionResult,
+		userSelectedCycle: state.commonReducer.userSelectedCycle,
 	};
 };
 

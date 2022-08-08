@@ -11,6 +11,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { getCurrentUserDetails, getTime } from '../../../../config/utils';
 import { AddText } from '../AddText';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
+import { Enums } from '../../../../config/enums';
 
 export const Tasks: React.FC<any> = (props) => {
 	const {
@@ -30,7 +31,7 @@ export const Tasks: React.FC<any> = (props) => {
 		setIsTaskEdited,
 		isTaskEdited,
 		setShowDialog,
-		getCycleDetails,
+		isPastCycle,
 	} = props;
 	const { t } = useTranslation();
 	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
@@ -39,60 +40,6 @@ export const Tasks: React.FC<any> = (props) => {
 	const [taskText, setTaskText] = React.useState<string>('');
 	const [addTaskChanged, setAddTaskChanged] = React.useState<boolean>(false);
 	const currentUser = getCurrentUserDetails();
-	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-	const [organizationCycle, setOrganizationCycle] = useState([]);
-	const [currentCycleId, setCurrentCycleId] = useState(0);
-	const [modalProps, setModalProps] = useState({ open: false, message: '' });
-	const selectedCycleId = parseInt(localStorage.getItem('cycleId') || '');
-	const [readOnlyCfr, setReadOnlyCfr] = useState<boolean>(false);
-
-	useEffect(() => {
-		if (userDetail) {
-			if (!getLocalStorageItem('cycleDetail')) {
-				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp: any) => {
-					if (resp.status === 200) {
-						try {
-							if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
-								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
-								setOrganizationCycle(resp.data.entity);
-							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
-								showErrorPopup();
-							}
-						} catch (err) {}
-					}
-				});
-			} else {
-				const cycleList = JSON.parse(getLocalStorageItem('cycleDetail') || '{}');
-				setOrganizationCycle(cycleList);
-				if (cycleList) {
-					const cycleDetails = cycleList.cycleDetails.find((item: any) => item.isCurrentYear);
-					if (cycleDetails) {
-						const currentDetail = cycleDetails.quarterDetails.find((item: any) => item.isCurrentQuarter);
-						const { organisationCycleId } = currentDetail;
-						setCurrentCycleId(organisationCycleId);
-					}
-				}
-			}
-			
-		}
-	}, []);
-
-	useEffect(() => {
-		if (currentCycleId === selectedCycleId) {
-			setReadOnlyCfr(false)
-		} else if (currentCycleId !== selectedCycleId) {
-			setReadOnlyCfr(true)
-		}
-	}, [currentCycleId, selectedCycleId])
-
-	const showErrorPopup = () => {
-		if (getLocalStorageItem('LoginAs') === 'user') {
-			setModalProps({
-				open: true,
-				message: t('notStardedCycle'),
-			});
-		}
-	};
 
 	React.useEffect(() => {
 		if (isTaskEdited) {
@@ -321,7 +268,7 @@ export const Tasks: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
-				{canEditOrModify() && !readOnlyCfr ? (
+				{canEditOrModify() && !isPastCycle ? (
 					<>
 						<AddText
 							{...props}
@@ -344,7 +291,7 @@ export const Tasks: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					</>
-				)  : readOnlyCfr ?
+				)  : isPastCycle ?
 				(<Box className='task-help-text'>
 					<Typography className='helper-text'>
 						{t('tasksNotPermitted')}
@@ -371,8 +318,8 @@ export const Tasks: React.FC<any> = (props) => {
 										!canEditOrModify() ? 'task-view-only' : task.isEditMode ? 'task-is-active' : ''
 									}`}
 								>
-									<Box className={`task-text-field ${!readOnlyCfr && 'quick-hover'}`}>
-										{!readOnlyCfr && <Checkbox
+									<Box className={`task-text-field ${!isPastCycle && 'quick-hover'}`}>
+										{!isPastCycle && <Checkbox
 											className='task-checkbox'
 											icon={<BorderCheckboxIcon />}
 											checkedIcon={<CheckedIcon />}
@@ -386,7 +333,7 @@ export const Tasks: React.FC<any> = (props) => {
 										)}
 										{task.openEditMode && (
 											<>
-												{!readOnlyCfr ? <TextField
+												{!isPastCycle ? <TextField
 													disabled={!canEditOrModify() || task.isCompleted}
 													onChange={(e) => handleTaskChange(e, index)}
 													value={task.taskName}
@@ -401,7 +348,7 @@ export const Tasks: React.FC<any> = (props) => {
 													  	{task.taskName}
 													  </Typography>
 												  </Box>}
-												{canEditOrModify() && !readOnlyCfr ? (
+												{canEditOrModify() && !isPastCycle ? (
 													<Box className='task-edit-actions'>
 														<OKRButton
 															className='task-edit-cancel'
@@ -420,7 +367,7 @@ export const Tasks: React.FC<any> = (props) => {
 															}}
 														/>
 													</Box>
-												) : readOnlyCfr ? <></> : null}
+												) : isPastCycle ? <></> : null}
 											</>
 										)}
 									</Box>
@@ -438,13 +385,13 @@ export const Tasks: React.FC<any> = (props) => {
 										</Typography>
 									</Box>
 								</Box>
-								{canEditOrModify() && !task.disabled && !readOnlyCfr ? (
+								{canEditOrModify() && !task.disabled && !isPastCycle ? (
 									<OKRButton
 										handleClick={(e) => handleDeleteTask(e, task)}
 										className='delete-btn'
 										icon={<DeleteIcon />}
 									/>
-								) : readOnlyCfr ? <></> : null
+								) : isPastCycle ? <></> : null
 							
 							}
 							</ListItem>

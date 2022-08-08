@@ -17,7 +17,14 @@ import {
 	updateObjetciveDueDate,
 } from '../../action/alignment';
 import { searchEmployee, globalSearchAPIWithTeam } from '../../action/search';
-import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute, getUserById } from '../../action/common';
+import {
+	updatePage,
+	getPreviousCycleDetails,
+	updateRoute,
+	updatePrevRoute,
+	getUserById,
+	updateCurrentCycleId,
+} from '../../action/common';
 import {
 	updateStatus,
 	getOkrStatusList,
@@ -118,6 +125,8 @@ const mapStateToProps = (state) => {
 
 		getPermissionStatus: state.rolesReducer.getPermissionStatus,
 		getPermissionResult: state.rolesReducer.getPermissionResult,
+		userSelectedCycle: state.commonReducer.userSelectedCycle,
+		cycleIdDetails: state.commonReducer.cycleIdDetails,
 	};
 };
 
@@ -194,6 +203,7 @@ const mapDispatchToProps = (dispatch) =>
 			getOnboardingCount,
 			updateCalloutPanel,
 			getDashboardProgress,
+			updateCurrentCycleId,
 		},
 		dispatch
 	);

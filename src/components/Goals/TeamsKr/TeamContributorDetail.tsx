@@ -130,10 +130,10 @@ export const TeamContributorDetail: React.FC<any> = (props) => {
 			setKRAttrDateError(defaultKRDateError);
 			onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetail);
 		}
-		props.updateCalloutPanel && props.updateCalloutPanel('');
+		/*props.updateCalloutPanel && props.updateCalloutPanel('');
 		setTimeout(() => {
 			props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-		}, 500);
+		}, 500);*/
 	};
 
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {

@@ -38,6 +38,9 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		keyData,
 		parentKeyAttribute,
 		getPermissionResult,
+		resToUseInCalendar,
+		editModee,
+		setEditModee,
 	} = props;
 	const [goalAttributeModalProps, setGoalAttributeModalProps] = useState<GoalAttributeModalProps>({
 		open: false,
@@ -78,14 +81,14 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			} else if (goalAttributeModalProps.type === '1') {
 				updateStartDate(goalAttributeModalProps.date);
 			} else if (goalAttributeModalProps.type === '2') {
-				updateDueDate(goalAttributeModalProps.date);
+				updateDueDate(goalAttributeModalProps.date, '');
 			}
 		}
 		if (goalAttributeModalProps.type !== 'owner' || type !== 1) {
 			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
 		}
 	};
-	const updateGoalDueDate = (date: any, type: Boolean) => {
+	const updateGoalDueDate = (date: any, type: Boolean, start: any) => {
 		if (type) {
 			const { okr } = goalDetail;
 			const updatedData = okr.myGoalsDetails.find((item: any) => {
@@ -130,28 +133,74 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					date,
 				});
 			} else {
-				updateDueDate(date);
+				updateDueDate(date, start);
 			}
 		} else {
-			updateDueDate(date);
+			updateDueDate(date, start);
 			setGoalAttributeModalProps({ open: false, type: '', message: '', module: '', date: '' });
 		}
 	};
-	const updateDueDate = (date: any) => {
+	const updateGoalDateRangeCycleChangeUpdate = (cycleDetailData: any) => {
+		setIsSaveDisabled(false);
+		setGaolAttrDateError({});
+		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
+			return {
+				...item,
+				isTyped: false,
+				startDate: formatDate(cycleDetailData?.startDate),
+				dueDate: formatDate(cycleDetailData?.endDate),
+			};
+		});
+
+		setGoalsAttribute({
+			...goalsAttribute,
+			myGoalsDetails: [...updatedData],
+			isTyped: true,
+			cycleDetailData: cycleDetailData || goalsAttribute.cycleDetailData,
+			startDate: cycleDetailData?.startDate,
+			objectiveCycleId: cycleDetailData?.organisationCycleId
+				? cycleDetailData.organisationCycleId
+				: objectiveDetail.objectiveCycleId,
+			year: cycleDetailData?.year,
+			symbol: cycleDetailData?.symbol,
+			endDate: cycleDetailData?.endDate,
+			dueDate: cycleDetailData?.endDate,
+		});
+	};
+	const updateDueDate = (date: any, start: any) => {
 		setIsSaveDisabled(false);
 		setGaolAttrDateError({});
 
 		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
-			const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
-				new Date(formatDate(date) || new Date()),
-				'days'
-			);
+			// const datesDifferenceInDaysStart = moment(new Date(item.startDate || new Date())).isBefore(
+			// 	new Date(formatDate(start) || new Date()),
+			// 	'days'
+			// );
+			// const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
+			// 	new Date(formatDate(date) || new Date()),
+			// 	'days'
+			// );
+			// return {
+			// 	...item,
+			// 	isTyped: false,
+			// 	startDate: datesDifferenceInDaysStart ? formatDate(start) : item.startDate,
+			// 	dueDate: datesDifferenceInDays ? formatDate(date) : item.dueDate,
+			// };
 			return {
 				...item,
-				dueDate: datesDifferenceInDays ? formatDate(date) : item.dueDate,
+				isTyped: false,
+				startDate: formatDate(start),
+				dueDate: formatDate(date),
 			};
 		});
-		setGoalsAttribute({ ...goalsAttribute, endDate: formatDate(date), myGoalsDetails: [...updatedData] });
+		setGoalsAttribute({
+			...goalsAttribute,
+			startDate: formatDate(start),
+			endDate: formatDate(date),
+			dueDate: formatDate(date),
+			isTyped: true,
+			myGoalsDetails: [...updatedData],
+		});
 	};
 	const updateGoalStartDate = (date: any, type: Boolean) => {
 		if (type) {
@@ -211,13 +260,9 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		setGaolAttrDateError({});
 
 		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
-			const datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isBefore(
-				new Date(formatDate(date) || new Date()),
-				'days'
-			);
 			return {
 				...item,
-				startDate: datesDifferenceInDays ? formatDate(date) : item.startDate,
+				startDate: formatDate(date),
 			};
 		});
 		setGoalsAttribute({ ...goalsAttribute, startDate: formatDate(date), myGoalsDetails: [...updatedData] });
@@ -307,6 +352,10 @@ export const GoalAttributes: React.FC<any> = (props) => {
 							getPermissionResult.employeePermissions,
 							allowCreateOkrsOnBehalfOfAnotherPerson
 						)}
+						resToUseInCalendar={resToUseInCalendar}
+						editModee={editModee}
+						setEditModee={setEditModee}
+						updateGoalDateRangeCycleChangeUpdate={updateGoalDateRangeCycleChangeUpdate}
 					/>
 				}
 				moreButton={<></>}

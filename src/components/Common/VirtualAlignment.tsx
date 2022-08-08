@@ -57,7 +57,7 @@ export const VirtualAlignment: React.FC<any> = (props) => {
 										onClick={(e) => sortVirtualAlignmentList(e, 'dueDate')}
 									>
 										<span className='sortable-label'>
-											<span className='txt-wrap'>{t('dueDate')}</span> <SortIcon />
+											<span className='txt-wrap'>{t('timeLine')}</span> <SortIcon />
 										</span>
 									</Typography>
 								</ListItem>
