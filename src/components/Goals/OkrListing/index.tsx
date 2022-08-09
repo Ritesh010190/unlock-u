@@ -256,6 +256,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					setOpenTeamDetails(teamDetails);
 				}
 				removeLocalStorageItem('backUrl');
+				removeLocalStorageItem('backUrlAlignmentMaps');
 			} else if (
 				backUrl.tabToOpen &&
 				backUrl.tabToOpen === 'directReport' &&
@@ -269,6 +270,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID
 			) {
 				removeLocalStorageItem('backUrl');
+				removeLocalStorageItem('backUrlAlignmentMaps');
 				setTabValue(4);
 			} else if (
 				backUrl.tabToOpen &&
@@ -276,6 +278,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID
 			) {
 				removeLocalStorageItem('backUrl');
+				removeLocalStorageItem('backUrlAlignmentMaps');
 				setTabValue(3);
 			}
 		}

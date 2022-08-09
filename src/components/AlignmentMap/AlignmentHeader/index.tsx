@@ -28,7 +28,7 @@ import { CreateObjective } from '../../OkrAction/CreateAlignOkr/CreateObjective'
 import { AlignmentMapDirectReportsSecondaryTabs } from './AlignmentMapDirectReportsSecondaryTabs';
 import { AlignmentMapFilter } from '../AlignmentMapFilter';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { ALIGNMENTMAPS, HOME } from '../../../config/app-url';
+import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../../config/app-url';
 import Feedback from '../../Feedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import { AlignmentMap } from '../../../config/url';
@@ -183,18 +183,25 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	};
 
 	const goBackHandle = () => {
-		removeLocalStorageItem('currentUser');
 		props.resetOkr();
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
-		if (props.prevRoute) {
-			props.history.push(props.prevRoute);
-			props.updateRoute(props.prevRoute);
-		} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
-			props.history.push(ALIGNMENTMAPS);
-			props.updateRoute(ALIGNMENTMAPS);
+		const backUrlAlignmentMaps = JSON.parse(getLocalStorageItem('backUrlAlignmentMaps') || '{}');
+		if (backUrlAlignmentMaps && backUrlAlignmentMaps.url === USER_VIEW) {
+			props.history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+			removeLocalStorageItem('backUrlAlignmentMaps');
 		} else {
-			props.history.push(HOME);
-			props.updateRoute(HOME);
+			removeLocalStorageItem('currentUser');
+			if (props.prevRoute) {
+				props.history.push(props.prevRoute);
+				props.updateRoute(props.prevRoute);
+			} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
+				props.history.push(ALIGNMENTMAPS);
+				props.updateRoute(ALIGNMENTMAPS);
+			} else {
+				props.history.push(HOME);
+				props.updateRoute(HOME);
+			}
 		}
 	};
 	const scrollListHeader = (e: any) => {
