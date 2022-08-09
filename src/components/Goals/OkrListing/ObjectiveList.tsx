@@ -1958,6 +1958,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											<ListItem className='okr-col4'>
 												{kr.hasRecent === true &&
 													checkIfOkrList() &&
+													props.userSelectedCycle.organisationCycleId !== Enums.FUTURE_CYCLE_ID &&
 													kr.contributors.length > 0 &&
 													(okr?.owner === userDetail?.employeeId ||
 														checkTeamIdAndCreatedBy(okr) ||

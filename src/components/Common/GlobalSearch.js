@@ -275,6 +275,7 @@ const GlobalSearch = (props) => {
 		if (backUrl) {
 			setLocalStorageItem('backUrl', backUrl);
 			removeLocalStorageItem('globalBackUrl');
+			removeLocalStorageItem('backUrlAlignmentMaps');
 		}
 
 		try {
