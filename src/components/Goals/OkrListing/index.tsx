@@ -1050,17 +1050,20 @@ export const OkrListing: React.FC<any> = (props) => {
 		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
 		return (
 			<>
+				{showArchiveList && myArchiveGoalList.length > 0
+					? getListHeader()
+					: props.listOkrSuccess === 'success' && props.listOkrResult.myGoalOkrResponses.length > 0
+					? getListHeader()
+					: (showAddGoal && Object.keys(cardDashboard).length > 0) ||
+					  (props.alignmentFilterData && props.alignmentFilterData.length > 0)
+					? getListHeader()
+					: ''}
 				{myGoalList.length > 0 &&
 				((props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0) ||
 					(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0)) ? (
 					<Fragment>
-						{showArchiveList && myArchiveGoalList.length > 0
-							? getListHeader()
-							: props.listOkrSuccess === 'success' || props.listOkrSuccess === 'pending'
-							? getListHeader()
-							: ''}
 						<DragDropContext onDragEnd={onDragEnd}>
 							<Droppable droppableId='list'>
 								{(provided: any) => (
@@ -1139,8 +1142,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Fragment>
 				) : props.listOkrSuccess === 'success' ? (
 					<>
-						{(showAddGoal && Object.keys(cardDashboard).length > 0) ||
-							(props.alignmentFilterData && props.alignmentFilterData.length > 0 && getListHeader())}
+						{/* {(showAddGoal && Object.keys(cardDashboard).length > 0) ||
+							(props.alignmentFilterData && props.alignmentFilterData.length > 0 && getListHeader())} */}
 						<Box className='welcome-content dashboard' id='welcome-id'>
 							{showAddGoal ? (
 								<NoListFound showSkeleton={true} />
@@ -2005,14 +2008,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			}, 500);
 		}
 	};
-	const updateConfidence = (okr: any, index: number, value:number) => {
+	const updateConfidence = (okr: any, index: number, value: number) => {
 		const updatedKrList = myGoalList.map((item: any) => {
 			if (item.goalObjectiveId === okr.goalObjectiveId) {
 				item.myGoalsDetails[index].confidenceId = value;
 				item.myGoalsDetails[index].isConfidenceAlert = false;
 				let okrConfidence = false;
 				item.myGoalsDetails.forEach((krItem: any, krIndex: number) => {
-					if(krIndex !== index && krItem.isConfidenceAlert) {
+					if (krIndex !== index && krItem.isConfidenceAlert) {
 						okrConfidence = true;
 					}
 				});
@@ -2025,7 +2028,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			const data = `cycle=${cycleId}`;
 			props.getConfidenceAlertDetails(data);
 		}
-	}
+	};
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
