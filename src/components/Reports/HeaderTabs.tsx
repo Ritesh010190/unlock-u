@@ -93,6 +93,7 @@ export const HeaderTabs: React.FC<any> = (props) => {
 				{(loggedInUserDetail.roleId === 1 || loggedInUserDetail.roleId === 2) && (
 					<Tab icon={<OrgReportsIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
 				)}
+				<Tab icon={<ReportsIcon />} label={'Reports Part 2'} value={3} {...a11yProps(3)} />
 			</Tabs>
 			<PopperMenu
 				anchorEl={anchorEl}

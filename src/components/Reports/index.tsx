@@ -13,9 +13,10 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import NoReports from './NoReports';
 import TeamLoadDistribution from './TeamLoadDistribution';
 import { Enums } from '../../config/enums';
+import { ReportsPart2 } from './ReportsPart2';
 const Reports = (props: any) => {
-	const [tabSelected, setTabSelected] = useState<Number>(0);
-	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(0);
+	const [tabSelected, setTabSelected] = useState<Number>(3);
+	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(3);
 	const { t } = useTranslation();
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
@@ -61,6 +62,9 @@ const Reports = (props: any) => {
 							</ReportTabPanel>
 							<ReportTabPanel value={tabSelected} index={2}>
 								<OrgReports {...props} />
+							</ReportTabPanel>
+							<ReportTabPanel value={tabSelected} index={3}>
+								<ReportsPart2 {...props} />
 							</ReportTabPanel>
 						</Box>
 					</Box>
