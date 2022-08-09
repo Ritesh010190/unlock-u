@@ -151,7 +151,7 @@
 							padding-left: 3.75em;
 							padding-right: 3.75em;
 						}
-						&.kr-weekly-trends-area{
+						&.kr-weekly-trends-area {
 							padding-top: 2em;
 						}
 					}
@@ -225,7 +225,7 @@
 	}
 	input {
 		&.form-control {
-			width: 230px;
+			width: 240px;
 			padding: 0.714em 1em;
 			font-size: $font-size-h5;
 			line-height: $line-height4;
@@ -236,7 +236,7 @@
 	}
 	.cycle-and-remaining-days {
 		margin-top: 0.5em;
-		max-width: 246px;
+		max-width: 240px;
 		@include flex;
 		@include justify-content(space-between);
 	}
