@@ -1672,6 +1672,17 @@ export const OkrListing: React.FC<any> = (props) => {
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
+	useEffect(() => {
+		if (myGoalList.length) {
+			let expandLength = myGoalList.filter((item: any) => item.expand).length;
+			if (expandLength === myGoalList.length) {
+				setIsExpandAll(true);
+			} else {
+				setIsExpandAll(false);
+			}
+		}
+	}, [myGoalList]);
+
 	const expandCollapseAll = (type: number) => {
 		if (type === 1) {
 			setIsExpandAll(!isExpandAll);
