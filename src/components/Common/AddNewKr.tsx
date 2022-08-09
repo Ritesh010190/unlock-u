@@ -333,7 +333,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 												<OkrProgressBar
 													{...props}
 													parentOkr={okr}
-													okr={okr}
+													okr={item}
 													type={'kr'}
 													t={t}
 													updateProgress={updateProgress}
