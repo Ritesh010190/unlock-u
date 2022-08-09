@@ -25,7 +25,7 @@ export const WeeklyTrendDetails = (props) => {
 	const { employeeId } = rootDetail || {};
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const staticChartColors = ['#2BEDE1', '#9F9CF5', '#FF9BE9', '#EA9246']; // ['#6CF', '#39F', '#06C', '#036']
+	const staticChartColors = ['#EA9246', '#FF9BE9', '#9F9CF5', '#2BEDE1']; // ['#6CF', '#39F', '#06C', '#036']
 	const chartDefaultData = [
 		{
 			name: 'My Confidence',
