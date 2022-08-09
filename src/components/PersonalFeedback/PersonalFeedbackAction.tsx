@@ -17,7 +17,7 @@ import { setLocalStorageItem } from '../../services/StorageService';
 import { DownFilledArrow } from '../../config/svg/ArrowSvg';
 import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 import AlertDialog from '../Common/Dialog';
-import { NudgeTeamIcon, ViewPeopleOkrIcon } from '../../config/svg/CommonSvg';
+import { AlignmentMapIcon, NudgeTeamIcon, ViewPeopleOkrIcon } from '../../config/svg/CommonSvg';
 import { Enums } from '../../config/enums';
 import { getCurrentUserDetails } from '../../config/utils';
 import { ALIGNMENTMAPS, PEOPLEMAPS, USER_VIEW } from '../../config/app-url';
@@ -243,6 +243,30 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 													</MenuItem>
 												),
 											]}
+											{!props.peopleAlignmentMap && (
+												<MenuItem
+													id='ppl-alignmentMaps'
+													onClick={(e) => {
+														e.preventDefault();
+														e.stopPropagation();
+														setLocalStorageItem(
+															'backUrlAlignmentMaps',
+															JSON.stringify({
+																url: USER_VIEW,
+																tabToOpen: 'peopleView',
+																isPeopleView: true,
+															})
+														);
+														props.history.push(PEOPLEMAPS);
+														props.updateRoute(PEOPLEMAPS);
+													}}
+												>
+													<ListItemIcon>
+														<AlignmentMapIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('viewAlignmentMaps')} />
+												</MenuItem>
+											)}
 											<MenuItem id='ppl-ask-pf-btn' onClick={(e) => openDrawer(e, 'askPersonalFeedback')}>
 												<ListItemIcon>
 													<AskFeedbackIcon />
@@ -260,28 +284,6 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 													<RequestOneOnOneIcon />
 												</ListItemIcon>
 												<ListItemText primary={t('requestOnetoOne')} />
-											</MenuItem>
-											<MenuItem
-												id='ppl-alignmentMaps'
-												onClick={(e) => {
-													e.preventDefault();
-													e.stopPropagation();
-													setLocalStorageItem(
-														'backUrl',
-														JSON.stringify({
-															url: USER_VIEW,
-															tabToOpen: 'peopleView',
-															isPeopleView: true,
-														})
-													);
-													props.history.push(PEOPLEMAPS);
-													props.updateRoute(PEOPLEMAPS);
-												}}
-											>
-												<ListItemIcon>
-													<RequestOneOnOneIcon />
-												</ListItemIcon>
-												<ListItemText primary={t('alignmentMap')} />
 											</MenuItem>
 										</MenuList>
 									</ClickAwayListener>

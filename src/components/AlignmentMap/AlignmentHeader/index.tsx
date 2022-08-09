@@ -185,21 +185,23 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	const goBackHandle = () => {
 		props.resetOkr();
 		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
-		if (!backUrl?.isPeopleView) {
-			removeLocalStorageItem('currentUser');
-		}
-		if (props.prevRoute) {
-			props.history.push(props.prevRoute);
-			props.updateRoute(props.prevRoute);
-		} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
-			props.history.push(ALIGNMENTMAPS);
-			props.updateRoute(ALIGNMENTMAPS);
-		} else if (backUrl.isPeopleView) {
+		const backUrlAlignmentMaps = JSON.parse(getLocalStorageItem('backUrlAlignmentMaps') || '{}');
+		if (backUrlAlignmentMaps && backUrlAlignmentMaps.url === USER_VIEW) {
 			props.history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
+			removeLocalStorageItem('backUrlAlignmentMaps');
 		} else {
-			props.history.push(HOME);
-			props.updateRoute(HOME);
+			removeLocalStorageItem('currentUser');
+			if (props.prevRoute) {
+				props.history.push(props.prevRoute);
+				props.updateRoute(props.prevRoute);
+			} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
+				props.history.push(ALIGNMENTMAPS);
+				props.updateRoute(ALIGNMENTMAPS);
+			} else {
+				props.history.push(HOME);
+				props.updateRoute(HOME);
+			}
 		}
 	};
 	const scrollListHeader = (e: any) => {
