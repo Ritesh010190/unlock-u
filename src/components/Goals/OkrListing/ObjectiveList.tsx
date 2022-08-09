@@ -1624,16 +1624,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																							{parseInt(selectedCycleDetails?.organisationCycleId) >
 																							parseInt(isCurrentCycle?.organisationCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									dueDaysDiff > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
 																								} term`}</>
 																							) : parseInt(selectedCycleDetails?.organisationCycleId) >
 																							  parseInt(currentCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									dueDaysDiff > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
 																								} term`}</>
 																							) : (
 																								<>{`Due in ${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									dueDaysDiff > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
 																								}`}</>
 																							)}
 																						</Typography>
@@ -1958,7 +1958,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											<ListItem className='okr-col4'>
 												{kr.hasRecent === true &&
 													checkIfOkrList() &&
-													props.userSelectedCycle.organisationCycleId !== Enums.FUTURE_CYCLE_ID &&
+													props.userSelectedCycle.cycleStatus === Enums.CURRENT_CYCLE_ID &&
 													kr.contributors.length > 0 &&
 													(okr?.owner === userDetail?.employeeId ||
 														checkTeamIdAndCreatedBy(okr) ||
