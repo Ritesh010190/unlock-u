@@ -723,6 +723,13 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								getAlignmentData={getAlignmentData}
 								isLocked={props.alignResult && props.alignResult.isLocked}
 								setIsUnreadFeedback={setIsUnreadFeedback}
+								
+						isFutureCycle={
+							(props.userSelectedCycle && props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID) ||
+							(props.userSelectedCycle && props.userSelectedCycle?.cycleStatus === Enums.CURRENT_CYCLE_ID)
+								? false
+								: true
+						}
 							/>
 						}
 					</AlignmentMapTabPanel>
@@ -752,6 +759,13 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								deleteTeamOkrKr={deleteTeamOkrKr}
 								reloadTeam={reloadTeam}
 								setIsUnreadFeedback={setIsUnreadFeedback}
+								
+						isFutureCycle={
+							(props.userSelectedCycle && props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID) ||
+							(props.userSelectedCycle && props.userSelectedCycle?.cycleStatus === Enums.CURRENT_CYCLE_ID)
+								? false
+								: true
+						}
 							/>
 						}
 					</AlignmentMapTabPanel>
@@ -777,6 +791,13 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 								getAlignmentData={getAlignmentData}
 								isLocked={props.alignResult && props.alignResult.isLocked}
 								setIsUnreadFeedback={setIsUnreadFeedback}
+								
+						isFutureCycle={
+							(props.userSelectedCycle && props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID) ||
+							(props.userSelectedCycle && props.userSelectedCycle?.cycleStatus === Enums.CURRENT_CYCLE_ID)
+								? false
+								: true
+						}
 							/>
 						}
 					</AlignmentMapTabPanel>
