@@ -1,79 +1,27 @@
 import axios from 'axios';
 import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
-import store from '../store/configureStore';
-import { userUnreadNotification, adminUnreadNotification } from '../action/notification';
+// import store from '../store/configureStore';
+// import { userUnreadNotification, adminUnreadNotification } from '../action/notification';
 import jwtDecode from 'jwt-decode';
 import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
-import { DefaultOrigin, AZURE_LOGOUTURI } from '../config/constant';
+import { DefaultOrigin } from '../config/constant';
 import { userIdentity, currentCycle } from '../config/utils';
 
 const msalInstance = new PublicClientApplication(msalConfig);
+let myToken = '';
 
 axios.interceptors.request.use((req) => {
-	//set token in header
-	const tokenId = getLocalStorageItem('tokenId');
 	if (!req.isProfileUrl) {
 		// we will not be require all these headers for loading profile image
-		req.headers['Authorization'] = 'Bearer ' + JSON.parse(tokenId);
-
+		//set token in header
+		const tokenId = getLocalStorageItem('tokenId');
 		const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
+		req.headers['Authorization'] = 'Bearer ' + JSON.parse(tokenId);
 		req.headers['AccessTokenId'] = accessTokenId;
-
-		// const token = jwtDecode(tokenId);
-		// const loginRequired = getLocalStorageItem('signInStatus');
-		// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-		// console.log('Request ===> ', tokenId, token);
-		// let tokenExpTime = token && token?.exp ? toDate(token.exp) : 0; // get current date
-		// tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 5, 0, 0); //set token exp time to 5 min before
-
-		// if (loginRequired && userDetail) {
-		// 	if (!Boolean(token) || tokenExpTime <= toDate(Date.now())) {
-		// 		// console.log('inside testing');
-		// 		refreshToken(null, 'req');
-		// 	}
-		// }
 	}
-	// if (
-	// 	loginRequired &&
-	// 	userDetail &&
-	// 	((req && req.method === 'post') || req.method === 'put' || req.method === 'delete')
-	// ) {
-	// 	setTimeout(() => {
-	// 		const data = `EmployeeId=${userDetail.employeeId}`;
-	// 		if (getLocalStorageItem('LoginAs') === 'admin') {
-	// 			store.dispatch(adminUnreadNotification(data));
-	// 		}
-	// 		// else {
-	// 		// 	store.dispatch(userUnreadNotification(data));
-	// 		// }
-	// 	}, 2000);
-	// }
 	return req;
 });
-
-// axios.interceptors.response.use(null, (error) => {
-// 	showErrorDialog(error);
-// 	return Promise.reject(error);
-// });
-// for multiple requests
-// let isRefreshing = false;
-// let failedQueue = [];
-// let isRefreshed = false;
-// let newToken = {};
-
-// const processQueue = (error, token = null) => {
-// 	failedQueue.forEach((prom) => {
-// 		if (error) {
-// 			prom.reject(error);
-// 		} else {
-// 			prom.resolve(token);
-// 		}
-// 	});
-// 	console.log('processQueue', error, token, failedQueue);
-
-// 	failedQueue = [];
-// };
 
 axios.interceptors.response.use(
 	function (response) {
@@ -86,124 +34,12 @@ axios.interceptors.response.use(
 		} else if (error.response.status === 403) {
 			window.location = '/forbidden';
 		} else if (error.response.status === 401 && !originalRequest._retry) {
-			// if (isRefreshed) {
-			// 	console.log('401 isRefreshed', isRefreshed);
-			// 	if (newToken) {
-			// 		originalRequest.headers['Authorization'] = 'Bearer ' + newToken;
-			// 		return axios(originalRequest);
-			// 	}
-			// }
-			// if (isRefreshing) {
-			// 	console.log('401 isRefreshing', isRefreshing);
-			// 	return new Promise(function (resolve, reject) {
-			// 		failedQueue.push({ resolve, reject });
-			// 	})
-			// 		.then((token) => {
-			// 			if (token) {
-			// 				originalRequest.headers['Authorization'] = 'Bearer ' + token;
-			// 				return axios(originalRequest);
-			// 			}
-			// 		})
-			// 		.catch((err) => {
-			// 			//logoutUser();
-			// 			clearLocalStorage();
-			// 			sessionStorage.clear();
-			// 			//handleLogin('redirect');
-			// 			window.location.href = window.location.origin;
-			// 			return Promise.reject(err);
-			// 		});
-			// }
-			// originalRequest._retry = true;
-			// isRefreshing = true;
-			// return new Promise(function (resolve, reject) {
-			// 	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
-			// 	msalInstance
-			// 		.acquireTokenSilent({
-			// 			...loginRequest,
-			// 			account: msalAccounts,
-			// 		})
-			// 		.then((response) => {
-			// 			const token = jwtDecode(response.idToken);
-			// 			if (!Boolean(token)) {
-			// 				//logoutUser();
-			// 				// console.log('401-token-null');
-			// 				clearLocalStorage();
-			// 				sessionStorage.clear();
-			// 				//handleLogin('redirect');
-			// 				window.location.href = window.location.origin;
-			// 			} else {
-			// 				let tokenExpTime = toDate(token.exp); // get current date
-			// 				if (tokenExpTime <= toDate(Date.now())) {
-			// 					// console.log('401-token-sametoken-tokenExpTime', tokenExpTime);
-			// 					// console.log('401-token-sametoken-currentdateTime', toDate(Date.now()));
-			// 					//logoutUser();
-			// 					clearLocalStorage();
-			// 					sessionStorage.clear();
-			// 					//handleLogin('redirect');
-			// 					window.location.href = window.location.origin;
-			// 				} else {
-			// 					setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-			// 					setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
-			// 					axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
-			// 					originalRequest.headers['Authorization'] = 'Bearer ' + response.idToken;
-			// 					isRefreshed = true;
-			// 					newToken = response.idToken;
-			// 					// console.log('401-token-newtoken-tokenExpTime', tokenExpTime);
-			// 					// console.log('401-token-newtoken-currentdateTime', toDate(Date.now()));
-			// 					processQueue(null, response.idToken);
-			// 					newToken && resolve(axios(originalRequest));
-			// 				}
-			// 			}
-			// 		})
-			// 		.catch((err) => {
-			// 			console.log('401-token-error', error);
-			// 			processQueue(err, null);
-			// 			reject(err);
-			// 			//logoutUser();
-			// 			clearLocalStorage();
-			// 			sessionStorage.clear();
-			// 			//handleLogin('redirect');
-			// 			window.location.href = window.location.origin;
-			// 		})
-			// 		.finally(() => {
-			// 			console.log('Finally');
-			// 			isRefreshing = false;
-			// 		});
-			// });
 			return new Promise(function (resolve, reject) {
 				refreshToken(originalRequest, 'resp', resolve, reject);
 			});
 		}
-		//  else if (error.response.status === 401) {
-		// 	console.log('for catching 401 continuous calls');
-		// }
-
-		// return Promise.reject(error);
 	}
 );
-//AAD login
-const handleLogin = (loginType) => {
-	if (loginType === 'redirect') {
-		// handle auth redired/do all initial setup for msal
-		msalInstance
-			.handleRedirectPromise()
-			.then((authResult) => {
-				// Check if user signed in
-				const accounts = JSON.parse(getLocalStorageItem('msalAccounts'));
-				const isAuthenticated = getLocalStorageItem('isAuthenticated');
-				if (!accounts || !isAuthenticated) {
-					// redirect anonymous user to login page
-					msalInstance.loginRedirect(loginRequest).catch((error) => {
-						// console.log(error);
-					});
-				}
-			})
-			.catch((err) => {
-				// TODO: Handle errors
-				// console.log(err);
-			});
-	}
-};
 const refreshToken = (orgReq, type, resolve, reject) => {
 	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 	msalInstance
@@ -214,17 +50,12 @@ const refreshToken = (orgReq, type, resolve, reject) => {
 		.then((response) => {
 			const token = jwtDecode(response.idToken);
 			if (token === null) {
-				// console.log('refreshToken-token-null');
 				clearLocalStorage();
 				sessionStorage.clear();
 				window.location.href = window.location.origin;
-				//logoutUser();
 			} else {
-				let tokenExpTime = toDate(token.exp); // get current date
+				const tokenExpTime = toDate(token.exp); // get current date
 				if (tokenExpTime <= toDate(Date.now())) {
-					// console.log('refreshToken-token-sametoken-tokenExpTime', tokenExpTime);
-					// console.log('refreshToken-token-sametoken-currentdateTime', toDate(Date.now()));
-					//logoutUser();
 					clearLocalStorage();
 					sessionStorage.clear();
 					window.location.href = window.location.origin;
@@ -234,30 +65,26 @@ const refreshToken = (orgReq, type, resolve, reject) => {
 					if (type === 'resp') {
 						axios.defaults.headers.common['Authorization'] = 'Bearer ' + response.idToken;
 						orgReq.headers['Authorization'] = 'Bearer ' + response.idToken;
-						// isRefreshed = true;
-						// newToken = response.idToken;
-						// console.log('401-token-newtoken-tokenExpTime', tokenExpTime);
-						// console.log('401-token-newtoken-currentdateTime', toDate(Date.now()));
-						// processQueue(null, response.idToken);
 						response.idToken && resolve(axios(orgReq));
 					}
 				}
 			}
 		})
 		.catch((error) => {
-			// console.log('refreshToken-token-error', error);
-			// console.log(error);
-			//logoutUser();
 			clearLocalStorage();
 			sessionStorage.clear();
 			window.location.href = window.location.origin;
 		});
 };
-const logoutUser = () => {
-	clearLocalStorage();
-	sessionStorage.clear();
-	window.location.href = AZURE_LOGOUTURI;
+const refreshTokenPreRequest = (req) => {
+	const msalAccounts = JSON.parse(getLocalStorageItem('msalAccounts'));
+	return msalInstance.acquireTokenSilent({
+		...loginRequest,
+		account: msalAccounts,
+		forceRefresh: true,
+	});
 };
+
 const toDate = (eObj) => {
 	let currentDate = new Date();
 	let mEpoch = eObj;
@@ -268,10 +95,17 @@ const toDate = (eObj) => {
 };
 
 export const request = async (path, data, method, axiosConfig) => {
+	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	const loginRequired = getLocalStorageItem('signInStatus');
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const tenantId = getLocalStorageItem('TenantId');
+
 	let headers = {};
 	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+	const token = jwtDecode(myToken || tokenId);
+	let tokenExpTime = token && token?.exp ? toDate(token.exp) : 0; // get current date
+	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 5, 0, 0); //set token exp time to 5 min before
+
 	if (loginRequired) {
 		headers = {
 			'Content-Type': 'application/json',
@@ -294,6 +128,41 @@ export const request = async (path, data, method, axiosConfig) => {
 		};
 	}
 
+	console.log('request ==> tokenExpTime ==> ', tokenExpTime, toDate(Date.now()));
+	if (loginRequired && userDetail) {
+		if (!Boolean(token) || tokenExpTime <= toDate(Date.now())) {
+			const response = await refreshTokenPreRequest();
+			if (response) {
+				const token = jwtDecode(response.idToken);
+				if (!Boolean(token)) {
+					clearLocalStorage();
+					sessionStorage.clear();
+					window.location.href = window.location.origin;
+				} else {
+					const tokenExpTime = toDate(token.exp);
+					if (tokenExpTime <= toDate(Date.now())) {
+						clearLocalStorage();
+						sessionStorage.clear();
+						window.location.href = window.location.origin;
+					} else {
+						myToken = response.idToken;
+						setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
+						setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+						return initiateAxiosCall(method, path, headers, data, axiosConfig);
+					}
+				}
+			} else {
+				return initiateAxiosCall(method, path, headers, data, axiosConfig);
+			}
+		} else {
+			return initiateAxiosCall(method, path, headers, data, axiosConfig);
+		}
+	} else {
+		return initiateAxiosCall(method, path, headers, data, axiosConfig);
+	}
+};
+
+const initiateAxiosCall = (method, path, headers, data, axiosConfig) => {
 	return axios({
 		method,
 		url: path,
