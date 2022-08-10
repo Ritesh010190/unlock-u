@@ -945,10 +945,10 @@ const fetchConfidenceAlertFailed = (error) => ({
 	type: actionTypes.CONFIDENCE_ALERT_FAILED,
 	error,
 });
-export const getConfidenceAlertDetails = () => {
+export const getConfidenceAlertDetails = (data) => {
 	return (dispatch) => {
 		dispatch(fetchConfidenceAlertPending());
-		return getConfidenceAlertAPI()
+		return getConfidenceAlertAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(fetchConfidenceAlertCompleted(response.data));
