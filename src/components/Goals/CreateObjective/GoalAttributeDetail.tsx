@@ -1469,7 +1469,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													) : (
 														<></>
 													)}
-													{goalsAttribute.goalTypeId === 1 && (selectedTeams === null || selectedTeams.length === 0) ? (
+													{!showTeamsOkr &&
+													goalsAttribute.goalTypeId === 1 &&
+													(selectedTeams === null || selectedTeams.length === 0) ? (
 														<span className='error-field'>
 															<ErrorIcon />
 															{t('selectTeam')}
