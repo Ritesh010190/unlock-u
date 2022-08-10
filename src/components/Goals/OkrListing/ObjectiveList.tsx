@@ -1913,7 +1913,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															kr={kr}
 															okr={okr}
 															krIndex={krIndex}
-															type={kr.krStatusId === Enums.KR_STATUS_PENDING ? 3 : 2}
+															type={(kr.krStatusId === Enums.KR_STATUS_PENDING && okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE) ? 3 : 2}
 															canUpdateConfidence={
 																!currentUser &&
 																kr.krStatusId !== Enums.KR_STATUS_PENDING &&
@@ -1932,7 +1932,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															}
 															confidenceValue={kr.confidenceId}
 															isTeamView={props.isTeamView}
-															hidePopover={currentUser && props.isFutureCycle}
+															hidePopover={(currentUser && props.isFutureCycle) || okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE}
 															showWeekelyTrend={!props.isFutureCycle && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT}
 															updateConfidence={updateConfidence}
 															{...props}
