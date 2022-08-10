@@ -1908,7 +1908,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='okr-col3'>
 												<Box className='confidence-btn-wrap'>
-													{((props.teamsOkr && okr?.owner === userDetail?.employeeId) || !props.teamsOkr) && (
+													{(((props.teamsOkr && okr?.owner === userDetail?.employeeId) || !props.teamsOkr) && !props.isTeamView) && (
 														<KrConfidencePopper
 															kr={kr}
 															okr={okr}
@@ -1933,7 +1933,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															confidenceValue={kr.confidenceId}
 															isTeamView={props.isTeamView}
 															hidePopover={currentUser && props.isFutureCycle}
-															showWeekelyTrend={!props.isFutureCycle}
+															showWeekelyTrend={!props.isFutureCycle && okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT}
 															updateConfidence={updateConfidence}
 															{...props}
 														/>
