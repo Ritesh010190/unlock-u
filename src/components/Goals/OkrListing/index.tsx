@@ -1055,7 +1055,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			<>
 				{showArchiveList && myArchiveGoalList.length > 0
 					? getListHeader()
-					: props.listOkrSuccess === 'success' && props.listOkrResult.myGoalOkrResponses.length > 0
+					: props.listOkrSuccess === 'success' &&
+					  props.listOkrResult &&
+					  props.listOkrResult.myGoalOkrResponses &&
+					  props.listOkrResult.myGoalOkrResponses.length > 0
 					? getListHeader()
 					: (showAddGoal && Object.keys(cardDashboard).length > 0) ||
 					  (props.alignmentFilterData && props.alignmentFilterData.length > 0)
