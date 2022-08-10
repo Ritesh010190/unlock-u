@@ -54,7 +54,7 @@ export const WeeklyTrendDetails = (props) => {
 			},
 			tooltip: {
 				headerFormat: '<b>{series.name}</b><br>',
-				pointFormat: '{point.xLabel} - {point.y:.2f} %',
+				pointFormat: '{point.xLabel}: {point.y} %',
 			},
 			data: [],
 		},
@@ -84,7 +84,7 @@ export const WeeklyTrendDetails = (props) => {
 			},
 			tooltip: {
 				headerFormat: '<b>{series.name}</b><br>',
-				pointFormat: '{point.xLabel} - {point.y:.2f} %',
+				pointFormat: '{point.xLabel}: {point.y} %',
 			},
 			data: [],
 		},
