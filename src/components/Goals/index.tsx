@@ -100,7 +100,7 @@ export const Goals: React.FC<any> = (props) => {
 			if (!Boolean(props?.okrMasterData)) {
 				props.getOkrMasterData();
 			}
-			fetchOkr(true);  
+			fetchOkr(true);
 		}
 
 		if (userDetail.employeeId && cycleId && selectedYear) {
@@ -210,8 +210,8 @@ export const Goals: React.FC<any> = (props) => {
 				}
 
 				if (cycleId) {
-					
-					props.getConfidenceAlertDetails();
+					const data = `cycle=${cycleId}`;
+					props.getConfidenceAlertDetails(data);
 				}
 				setRecentContributor(goalListUpdated);
 			}
@@ -386,7 +386,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	const getUpdatedMainList = (objectiveData: any, objective: any, isExpand: boolean) => {
-		const confidenceOkr = getLocalStorageItem('confidenceOkr')
+		const confidenceOkr = getLocalStorageItem('confidenceOkr');
 		return objectiveData.map((item: any) => {
 			item.myGoalsDetails = item.myGoalsDetails
 				? item.myGoalsDetails.map((subItem: any) => ({
@@ -400,10 +400,9 @@ export const Goals: React.FC<any> = (props) => {
 			} else {
 				if (objective && parseInt(objective) === item.goalObjectiveId) {
 					item.expand = true;
-				} 
-			    else if (confidenceOkr && parseInt(confidenceOkr) === item.goalObjectiveId) {
-				item.expand = true;
-				}else {
+				} else if (confidenceOkr && parseInt(confidenceOkr) === item.goalObjectiveId) {
+					item.expand = true;
+				} else {
 					item.expand = isExpand;
 				}
 			}
