@@ -1472,7 +1472,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													{goalsAttribute.goalTypeId === 1 && (selectedTeams === null || selectedTeams.length === 0) ? (
 														<span className='error-field'>
 															<ErrorIcon />
-															Please select a team
+															{t('selectTeam')}
 														</span>
 													) : (
 														<></>
@@ -1548,7 +1548,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														(selectedTeams === null || selectedTeams.length === 0) ? (
 															<span className='error-field'>
 																<ErrorIcon />
-																Please select a team
+																{t('selectTeam')}
 															</span>
 														) : (
 															<></>
