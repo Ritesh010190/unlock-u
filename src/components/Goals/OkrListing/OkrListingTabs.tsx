@@ -69,10 +69,12 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 											arrow
 											classes={{ popper: 'tooltip-alert' }}
 											title={
-												<List>
-													{props.confidenceAlertData?.isNewOkrAlert && <ListItem>{t('receivedNewRequest')}</ListItem>}
-													{props.confidenceAlertData?.isConfidenceAlert && <ListItem>{t('updateConfidence')}</ListItem>}
-												</List>
+												props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ?
+													<List>
+														<ListItem>{t('receivedNewRequest')}</ListItem>
+														<ListItem>{t('updateConfidence')}</ListItem>
+													</List> : props.confidenceAlertData?.isNewOkrAlert ? t('receivedNewRequest')
+														: t('updateConfidence')
 											}
 										>
 											<Badge
