@@ -161,4 +161,5 @@ export const postCheckInAPI = (data) => postRequest(`${CHECKINDATA}`, data);
 //Confidence
 export const updateConfidenceApi = (data) => putRequest(`${UPDATE_CONFIDENCE}`, data);
 export const getWeeklyTrendDetailsAPI = (data) => getRequest(`${GET_WEEKLY_TREND_DETAILS}?${data}`, data);
-export const getConfidenceAlertAPI = (data) => getRequest(`${GET_CONFIDENCE_ALERT}`);
+export const getConfidenceAlertAPI = (data) => getRequest(`${GET_CONFIDENCE_ALERT}?${data}`, data);
+
