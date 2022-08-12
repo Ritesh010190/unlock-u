@@ -65,6 +65,34 @@ export default function AppRoutes(props) {
 	useEffect(() => {
 		process.env.REACT_APP_ENV === "trial" && GApageView(window.location.pathname + window.location.search);
 	}, [location.pathname]);
+	useEffect(() => {
+		window.addEventListener('productfruits_card_custom_btn_click', (e) => {
+			if (e.detail.id == 'my-button-1') {
+				switchUser(e, 'user', HOME);
+				window.productFruits.api.tours.advanceToNextStep(4281);
+			} else if (e.detail.id == 'my-button-2') {
+				switchUser(e, 'user', HOME);
+				window.productFruits.api.tours.advanceToNextStep(2503);
+			} else if (e.detail.id == 'my-button-3') {
+				switchUser(e, 'user', HOME);
+				window.productFruits.api.tours.advanceToNextStep(2500);
+			}
+		});
+		return () => {
+			window.removeEventListener('productfruits_card_custom_btn_click', (e) => {
+				if (e.detail.id == 'my-button-1') {
+					switchUser(e, 'user', HOME);
+					window.productFruits.api.tours.advanceToNextStep(4281);
+				} else if (e.detail.id == 'my-button-2') {
+					switchUser(e, 'user', HOME);
+					window.productFruits.api.tours.advanceToNextStep(2503);
+				} else if (e.detail.id == 'my-button-3') {
+					switchUser(e, 'user', HOME);
+					window.productFruits.api.tours.advanceToNextStep(2500);
+				}
+			});
+		}
+	}, []);
 	const switchUser = (e, type, url) => {
 		e.preventDefault();
 		removeLocalStorageItem('currentUser');
