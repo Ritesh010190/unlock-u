@@ -1,28 +1,12 @@
 import React, { useState, useEffect, Fragment, useRef } from 'react';
-import {
-	Box,
-	FormLabel,
-	InputAdornment,
-	TextField,
-	Typography,
-	// ButtonGroup,
-	// List,
-	// ListItem,
-	// ListItemAvatar,
-	// MenuItem,
-	// Menu,
-	// MenuList,
-	// Button,
-} from '@material-ui/core';
+import { Box, FormLabel, InputAdornment, TextField, Typography } from '@material-ui/core';
 import moment from 'moment';
-import DatePicker from '../../Common/DatePicker';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
-import { formatDate, getUserDetails, getDueDays, getMinDate } from '../../../config/utils';
+import { formatDate, getDueDays } from '../../../config/utils';
 import '../style.scss';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
-import { getLocalStorageItem } from '../../../services/StorageService';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
@@ -33,9 +17,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
 		keyData,
 		durationCycleDetail,
-		// onHandleCancelClick,
-		onSaveContributorDetailClick,
-		onSaveBecomeContributorClick,
 		selectedContributorDetails,
 		okrMasterData,
 		keyAttribute,
@@ -55,44 +36,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		hideKrConfidence,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
-	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [krContributorDetail, setKRContributorDetail] = useState<any>(selectedContributorDetails);
 	const [isWithParentObjective, setIsWithParentObjective] = useState<Boolean>(false);
 	const [krAssignmentTypes, setKRAssignmentTypes] = useState<any>(selectedContributorDetails);
 	const [contributorDetail, setContributorDetail] = useState<any>([]);
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
-	const [selectedGoalData, setSelectedGoalData] = useState<any>(null);
-	const [anchorEl, setAnchorEl] = useState<any>(null);
-	const [goalList, setGoalList] = useState<any>([]);
-
-	const year = getLocalStorageItem('currentYear') || null;
-	const selectedYear = getLocalStorageItem('year') || year;
-	const cycleId = getLocalStorageItem('cycleId') || 0;
-	const userDetail: any = getUserDetails();
-
-	useEffect(() => {
-		// if (type === 3) {
-		// 	fetchOkrForCurrentUser();
-		// }
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [type]);
-
-	const fetchOkrForCurrentUser = async () => {
-		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-		const response = await props.fetchObjectiveList(data);
-		if (response && response.data.isSuccess) {
-			const goals = response.data?.entity?.myGoalOkrResponses;
-			const filteredGoal = goals?.filter(
-				(goal: any) =>
-					(goal.krStatusId !== Enums.KR_STATUS_DECLINED || goal.krStatusId !== Enums.KR_STATUS_PENDING) &&
-					goal.assignmentTypeId !== 1 &&
-					goal.teamId === 0
-			);
-			setGoalList(filteredGoal);
-		} else {
-			setGoalList([]);
-		}
-	};
 
 	useEffect(() => {
 		const { startDate, dueDate, metricId, keyDescription } = keyAttribute;
@@ -212,12 +160,12 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			const updatedData =
 				assignmentTypes && assignmentTypes.length
 					? assignmentTypes.map((item: any) => {
-						item.activeButton = '';
-						if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
-							item.activeButton = Enums.ACTIVE;
-						}
-						return item;
-					})
+							item.activeButton = '';
+							if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
+								item.activeButton = Enums.ACTIVE;
+							}
+							return item;
+					  })
 					: [];
 			setKRAssignmentTypes([...updatedData]);
 		}
@@ -247,156 +195,16 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				? date
 				: krContributorDetail[keyName]
 			: !datesDifferenceInDays
-				? date
-				: krContributorDetail[keyName];
-	};
-	const checkNumber = (value: any) => {
-		const regexp = /^[0-9\b]+$/;
-		const regexpWithDecimal = /^(\d*\.)?\d+$/;
-		if (Boolean(keyData) && keyData.currencyId === 2) {
-			// this is for decimal
-			if (value === '' || regexpWithDecimal.test(value)) {
-				return parseFloat(!Boolean(value) ? 0 : value);
-			}
-		} else {
-			// this is for number only
-			if (value === '' || regexp.test(value)) {
-				return parseInt(!Boolean(value) ? 0 : value);
-			}
-		}
-	};
-	const validateAddContributorForm = (formData: any) => {
-		if (formData.assignmentTypeId === Enums.TWO) {
-			if (!formData.objectiveName) {
-				setKRAttrDateError({
-					error: t('objectiveNameError'),
-					helperText: t('objectiveNameError'),
-					type: 'objectiveName',
-				});
-				return false;
-			} else if (formData.objectiveName.trim() === '') {
-				setKRAttrDateError({
-					error: t('objectiveNameError'),
-					helperText: t('objectiveNameError'),
-					type: 'objectiveName',
-				});
-				return false;
-			}
-		}
-		if (!formData.keyResult) {
-			setKRAttrDateError({
-				error: t('keyResultError'),
-				helperText: t('keyResultError'),
-				type: 'keyResult',
-			});
-			return false;
-		} else if (formData.keyResult.trim() === '') {
-			setKRAttrDateError({
-				error: t('keyResultError'),
-				helperText: t('keyResultError'),
-				type: 'keyResult',
-			});
-			return false;
-		}
-		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			formData.startValue = !formData.startValue ? 0 : formData.startValue;
-			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
-			if (formData.startValue === formData.targetValue) {
-				setKRAttrDateError({
-					error: t('startCurrentSameError'),
-					helperText: t('startCurrentSameError'),
-					type: 'targetValue',
-				});
-				return false;
-			}
-		}
-		return true;
-	};
-	const onHandleSaveClick = (event: any) => {
-		const datesDifferenceInDays = moment(new Date(krContributorDetail.startDate || new Date())).isAfter(
-			new Date(krContributorDetail.dueDate || new Date()),
-			'days'
-		);
-		if (Boolean(datesDifferenceInDays)) {
-			setKRAttrDateError({
-				error: t('startDateDueDateError'),
-				helperText: t('startDateDueDateError'),
-				type: 'Date',
-			});
-		} else {
-			if (validateAddContributorForm(krContributorDetail)) {
-				setKRAttrDateError(defaultKRDateError);
-				if (type === 3) {
-					onSaveBecomeContributorClick && onSaveBecomeContributorClick(event, krContributorDetail);
-				} else {
-					onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetail);
-				}
-			}
-		}
-	};
-	const handleClickListItem = (event: any) => {
-		setAnchorEl(event.currentTarget);
-	};
-	const handleClose = () => {
-		setAnchorEl(null);
-	};
-	const handleMenuItemClick = (event: any, selectedGoal: any) => {
-		if (selectedGoalData && selectedGoalData?.goalObjectiveId === selectedGoal?.goalObjectiveId) {
-			setSelectedGoalData(null);
-			setContributorDetail({
-				...contributorDetail,
-				objectiveName: '',
-				goalObjectiveId: Enums.ZERO,
-				//assignmentTypeId: Enums.ONE,
-				assignmentTypeId: Enums.TWO,
-			});
-			if (type === 3) {
-				setKRContributorDetailDashboard({
-					...krContributorDetailDashboard,
-					objectiveName: '',
-					goalObjectiveId: Enums.ZERO,
-					//assignmentTypeId: Enums.ONE,
-					assignmentTypeId: Enums.TWO,
-				});
-				setKRContributorDetail({
-					...krContributorDetail,
-					objectiveName: '',
-					goalObjectiveId: Enums.ZERO,
-					//assignmentTypeId: Enums.ONE,
-					assignmentTypeId: Enums.TWO,
-				});
-			}
-		} else {
-			setContributorDetail({
-				...contributorDetail,
-				objectiveName: selectedGoal?.objectiveName || '',
-				goalObjectiveId: selectedGoal?.goalObjectiveId || Enums.ZERO,
-				//assignmentTypeId: selectedGoal.assignmentTypeId || Enums.ONE,
-				assignmentTypeId: Enums.TWO,
-			});
-			setSelectedGoalData(selectedGoal);
-			if (type === 3) {
-				setKRContributorDetail({
-					...krContributorDetail,
-					objectiveName: selectedGoal?.objectiveName || '',
-					goalObjectiveId: selectedGoal?.goalObjectiveId || Enums.ZERO,
-				});
-				setKRContributorDetailDashboard({
-					...krContributorDetailDashboard,
-					objectiveName: selectedGoal?.objectiveName || '',
-					goalObjectiveId: selectedGoal?.goalObjectiveId || Enums.ZERO,
-				});
-			}
-		}
-		setAnchorEl(null);
+			? date
+			: krContributorDetail[keyName];
 	};
 
 	const { metricMasters } = okrMasterData;
 	const selectedMetricId = keyAttribute?.metricId
 		? keyAttribute.metricId
 		: keyData?.metricId === 0
-			? 5
-			: keyData?.metricId;
+		? 5
+		: keyData?.metricId;
 	const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
 	let selectedCurrencyDetail: any = {};
 	const selectedMetric =
@@ -412,84 +220,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		selectedCurrencyDetail = selectedCurrency;
 	}
 
-	// const onHandleAssignmentTypeClick = (event: any, item: any) => {
-	// 	if (item.name === 'StandAlone') {
-	// 		setIsWithParentObjective(false);
-	// 	} else if (item.name === 'WithParentObjective') {
-	// 		setIsWithParentObjective(true);
-	// 	} else {
-	// 		setIsWithParentObjective(false);
-	// 	}
-
-	// 	if (type === 3) {
-	// 		if (item.name === 'WithParentObjective') {
-	// 			setKRContributorDetail({
-	// 				...krContributorDetail,
-	// 				goalObjectiveId: selectedContributorDetails.goalObjectiveId,
-	// 				assignmentTypeId: Enums.TWO,
-	// 				//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
-	// 			});
-	// 		} else {
-	// 			setKRContributorDetail({
-	// 				...krContributorDetail,
-	// 				goalObjectiveId: Enums.ZERO,
-	// 				assignmentTypeId: Enums.TWO,
-	// 				//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
-	// 			});
-	// 		}
-	// 	} else {
-	// 		setKRContributorDetail({
-	// 			...krContributorDetail,
-	// 			assignmentTypeId: Enums.TWO,
-	// 			//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
-	// 		});
-	// 	}
-
-	// 	setKRContributorDetailDashboard({
-	// 		...krContributorDetailDashboard,
-	// 		assignmentTypeId: Enums.TWO,
-	// 		//assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
-	// 	});
-
-	// 	type === 1 && setAssignmentTypeId(Enums.TWO);
-
-	// 	if (okrMasterData) {
-	// 		const { assignmentTypes } = okrMasterData;
-	// 		const updatedData =
-	// 			assignmentTypes && assignmentTypes.length
-	// 				? assignmentTypes.map((assignmentType: any) => {
-	// 						assignmentType.activeButton = '';
-	// 						if (item.assignmentTypeId === assignmentType.assignmentTypeId) {
-	// 							assignmentType.activeButton = Enums.ACTIVE;
-	// 						}
-	// 						return assignmentType;
-	// 				  })
-	// 				: [];
-	// 		setKRAssignmentTypes([...updatedData]);
-	// 	}
-	// };
-
-	// const isAssignmentObjectiveDisabled = (item: any) => {
-	// 	if (krContributorDetail?.goalTypeId === 1 && item?.assignmentTypeId === 1) {
-	// 		return true;
-	// 	}
-	// 	if (krContributorDetail?.isAddedNew && krContributorDetail.objectiveName) {
-	// 		return false;
-	// 	} else if (!krContributorDetail.objectiveName) {
-	// 		return true;
-	// 	} else if (
-	// 		!krContributorDetail?.isAddedNew &&
-	// 		krContributorDetail.objectiveName &&
-	// 		krContributorDetail.goalStatusId === Enums.GOAL_STATUS_DRAFT
-	// 	) {
-	// 		return false;
-	// 	} else if (!krContributorDetail?.isAddedNew && krContributorDetail.goalStatusId !== Enums.GOAL_STATUS_DRAFT) {
-	// 		return true;
-	// 	}
-
-	// 	return false;
-	// };
-	//callouts
 	const krAssignType: any = useRef();
 	useEffect(() => {
 		props.updateCalloutPanel('');
@@ -676,8 +406,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						/>
 						<Box className='cycle-and-remaining-days'>
 							<Typography variant='h6'>
-								{`${t('cycle')} ${props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
-									}`}
+								{`${t('cycle')} ${
+									props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
+								}`}
 							</Typography>
 							<Typography variant='body2'>
 								{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
@@ -688,24 +419,27 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					</Box>
-					{!hideKrConfidence && <Box className='drawer-input-field drawer-date-field helperText-bottom'>
-						<KrConfidence {...props}
-							confidenceLabel={true}
-							handleConfidenceClick={(confidenceValue: number) => {
-								setKRContributorDetail({
-									...krContributorDetail,
-									confidenceId: confidenceValue,
-								});
-								
-								setKRContributorDetailDashboard({
-									...krContributorDetailDashboard,
-									confidenceId: confidenceValue,
-								});
-							}}
-							confidenceValue={krContributorDetail.confidenceId}
-							showWeekelyTrend={false} />
+					{!hideKrConfidence && (
+						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+							<KrConfidence
+								{...props}
+								confidenceLabel={true}
+								handleConfidenceClick={(confidenceValue: number) => {
+									setKRContributorDetail({
+										...krContributorDetail,
+										confidenceId: confidenceValue,
+									});
 
-					</Box>}
+									setKRContributorDetailDashboard({
+										...krContributorDetailDashboard,
+										confidenceId: confidenceValue,
+									});
+								}}
+								confidenceValue={krContributorDetail.confidenceId}
+								showWeekelyTrend={false}
+							/>
+						</Box>
+					)}
 					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>{t('manageProgress')}</FormLabel>
 						<Box display='flex'>
@@ -736,7 +470,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								<Box className='kr-metrics-fileds'>
 									<Box className='kr-metrics-fileds-inner'>
 										<TextField
-											// disabled={krContributorDetail?.isAddedNew ? false : true}
 											value={krContributorDetail.startValue || ''}
 											className='current-value helperText-bottom'
 											id='kr-contributor-start-value'
@@ -757,9 +490,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 												''
 											}
 											onChange={(event: any) => {
-												// event.preventDefault();
-												// event.stopPropagation();
-
 												const { value } = event?.target;
 												setKRContributorDetail({ ...krContributorDetail, startValue: value });
 												setKRContributorDetailDashboard({
@@ -792,7 +522,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											{'/'}
 										</Box>
 										<TextField
-											// disabled={krContributorDetail?.isAddedNew ? false : true}
 											value={krContributorDetail.targetValue || ''}
 											className='target-value helperText-bottom'
 											id='kr-contributor-target-value'
@@ -849,26 +578,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							)}
 						</Box>
 					</Box>
-					{/* <Box className='drawer-input-field'>
-						<TextField
-							className='kr-text-field'
-							value={krContributorDetail?.krAssignerMessage}
-							id='kr-assign-msg'
-							onChange={(event: any) => {
-								const { value } = event.target;
-								setKRContributorDetail({ ...krContributorDetail, krAssignerMessage: value });
-								setKRContributorDetailDashboard({
-									...krContributorDetailDashboard,
-									krAssignerMessage: value,
-								});
-							}}
-							multiline
-							rows={2}
-							label={t('addMessage')}
-							InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
-							fullWidth
-						/>
-					</Box> */}
 				</form>
 			</Box>
 		);

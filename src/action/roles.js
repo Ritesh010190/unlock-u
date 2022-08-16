@@ -298,7 +298,8 @@ export const getEmployeePermission = (data, history) => {
 				}
 			})
 			.catch((error) => {
-				history && history.push(UNAUTHORIZED)
+				// Commented below line to execute axios interceptors logic
+				// history && history.push(UNAUTHORIZED)
 				dispatch(getPermissionFailed(error));
 			});
 	};
