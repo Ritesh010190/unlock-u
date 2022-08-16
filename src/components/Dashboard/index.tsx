@@ -9,7 +9,7 @@ import { ContributorsListPopover } from '../Common/ContributorsListPopover';
 import { KeyResultIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
 
 export const Dashboard: React.FC<any> = (props) => {
-	const { listOkrResult, deltaScoreData, handleCardClick, cardDashboard, dashboardProgressData } = props;
+	const { deltaScoreData, handleCardClick, cardDashboard, dashboardProgressData } = props;
 	const {
 		progressCode,
 		avgScore,
@@ -43,10 +43,11 @@ export const Dashboard: React.FC<any> = (props) => {
 		}
 		return colorClass;
 	};
-	const handleProgressOpen = (event: any) => {
-		setAnchorEl(event.currentTarget);
-		setOpen(true);
-	};
+
+	// const handleProgressOpen = (event: any) => {
+	// 	setAnchorEl(event.currentTarget);
+	// 	setOpen(true);
+	// };
 
 	/**
 	 * Method to display number
@@ -54,9 +55,9 @@ export const Dashboard: React.FC<any> = (props) => {
 	 * @param lastProgress Number
 	 * @returns Number
 	 */
-	const displayScore = (avgScore: number, lastProgress: number) => {
-		return Math.max(0, avgScore - lastProgress);
-	};
+	// const displayScore = (avgScore: number, lastProgress: number) => {
+	// 	return Math.max(0, avgScore - lastProgress);
+	// };
 
 	const ProgressCard = (cardDetails: any) => {
 		const { cardName, cardData, cardClassName, cardType, cardId } = cardDetails;
@@ -72,15 +73,6 @@ export const Dashboard: React.FC<any> = (props) => {
 						{cardData && cardData.length > 0 && cardData[0] && cardData[0].score ? (
 							<>
 								<Typography variant='h2' id={`score-${cardId}`}>{`${cardData[0].score}%`}</Typography>
-								{/* {listOkrResult?.isDeltaVisible &&
-									(deltaScoreData[cardType] && deltaScoreData[cardType] > 0 ? (
-										<Typography variant='body2' id={`delta-score-${cardId}`} className='progress-started'>
-											<ProgressUpArrow />
-											{`${displayScore(cardData[0].score, deltaScoreData[cardType])}%`}
-										</Typography>
-									) : (
-										<></>
-									))} */}
 							</>
 						) : (
 							<Typography variant='h2'>0%</Typography>
@@ -221,6 +213,7 @@ export const Dashboard: React.FC<any> = (props) => {
 						loginUserAvatar={false}
 						poperContainer={false}
 						popupView={popupView}
+						setPopupView={setPopupView}
 					/>
 				)}
 			</Box>
