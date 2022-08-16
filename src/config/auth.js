@@ -37,6 +37,8 @@ axios.interceptors.response.use(
 			return new Promise(function (resolve, reject) {
 				refreshToken(originalRequest, 'resp', resolve, reject);
 			});
+		} else {
+			reloadApplication();
 		}
 	}
 );
