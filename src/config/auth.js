@@ -152,7 +152,9 @@ export const request = async (path, data, method, axiosConfig) => {
 					}
 				}
 			} else {
-				return initiateAxiosCall(method, path, headers, data, axiosConfig);
+				clearLocalStorage();
+				sessionStorage.clear();
+				window.location.href = window.location.origin;
 			}
 		} else {
 			return initiateAxiosCall(method, path, headers, data, axiosConfig);
