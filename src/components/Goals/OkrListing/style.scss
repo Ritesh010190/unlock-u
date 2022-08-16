@@ -214,7 +214,7 @@
 
 				.kr-progress {
 					width: 100%;
-					max-width: calc(100% - 40px);
+					max-width: calc(100% - 39px);
 					padding-top: 2em;
 					&.not-accepted-progress,
 					&.orphan-kr-progress {
@@ -1278,6 +1278,10 @@
 	.progress-non-actionable {
 		.non-action-text {
 			margin-bottom: 0.75em;
+		}
+		.addOn {
+			margin-bottom: 10px;
+			font-size: $font-size-base;
 		}
 		.non-action-matric {
 			@include flex;
