@@ -26,8 +26,6 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	const [allSelected, setAllSelected] = useState<boolean>(true);
 	const [showDrawer, setShowDrawer] = useState<boolean>(false);
 	const [copyOriginalData, setCopyOriginalData] = useState<any>([]);
-	// const [feedbackData, setFeedbackData] = useState([]);
-	// const [currentUser, setCurrentUser] = useState<any>(getUserDetails());
 	const [attentionCount, setAttentionCount] = useState<Number>(0);
 	const [isFilterApplied, setIsFilterApplied] = useState<boolean>(false);
 	const [currentFilter, setCurrentFilter] = useState<any>({});
