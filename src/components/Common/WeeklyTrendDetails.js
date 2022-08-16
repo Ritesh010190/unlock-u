@@ -6,7 +6,7 @@ import { OKRButton } from './OKRButton';
 import ReactDateRangePicker from './ReactDateRangePicker';
 import chartStaticDetails from './WeeklyTrendStaticData.json';
 import moment from 'moment';
-import { getDueDays, getMonthDateYear } from '../../config/utils';
+import { getDueDays, getMonthDateYear, getMonthDate } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { KrTrendContributors } from './KrTrendContributors';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -208,8 +208,9 @@ export const WeeklyTrendDetails = (props) => {
 					confidences && confidences.length
 						? confidences.find((item) => item?.confidenceValue === averageConfidenceId)
 						: { confidenceName: 'Low' };
+				const xCategoryData = date ? getMonthDate(date) : '';
 				const xCategory = date ? getMonthDateYear(date) : '';
-				categoriesData.push(xCategory);
+				categoriesData.push(xCategoryData);
 				seriesOneData.push({
 					y: myConfidence ? parseInt(myConfidence) : 0,
 					xLabel: xCategory || '',
