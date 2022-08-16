@@ -494,7 +494,7 @@
 .highcharts-tooltip > span {
 	background: $color-primary2;
 	border: 0px;
-	border-radius: 2px;
+	@include border-radius(2px);
 	box-shadow: none;
 	padding: 8px;
 	z-index: 9999 !important;
