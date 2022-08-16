@@ -60,7 +60,9 @@
 					display: inline-block;
 					vertical-align: middle;
 					margin-top: -2px;
-					path{fill: #39a3fa}
+					path {
+						fill: #39a3fa;
+					}
 				}
 			}
 			p {
@@ -69,10 +71,9 @@
 				color: rgba($color-primary2, 0.5);
 				font-style: italic;
 				font-weight: $font-weight-bold;
+			}
 		}
-		
-		}
-		
+
 		.user-quick-search-type2 {
 			margin-top: 1.25em;
 		}
@@ -216,7 +217,7 @@
 		.text-style {
 			margin-right: 15px;
 			color: $color-primary2;
-    		opacity: 0.5;
+			opacity: 0.5;
 		}
 		.btn-link {
 			height: auto;
@@ -489,4 +490,12 @@
 	text-align: center;
 	padding-top: 50px;
 	padding-bottom: 50px;
+}
+.highcharts-tooltip > span {
+	background: $color-primary2;
+	border: 0px;
+	@include border-radius(2px);
+	box-shadow: none;
+	padding: 8px;
+	z-index: 9999 !important;
 }
