@@ -100,6 +100,7 @@ export const WeeklyTrendDetails = (props) => {
 	const [contributorList, setContributorList] = useState([]);
 	const [ownerData, setOwnerData] = useState({});
 	const [loader, setLoader] = useState(true);
+	const [chartMinMaxDate, setChartMinMaxDate] = useState();
 
 	useEffect(() => {
 		setLoader(true);
@@ -166,6 +167,14 @@ export const WeeklyTrendDetails = (props) => {
 						setWeeklyTrendAPIResp(entity);
 						convertAPIRespForChart(auditReportDetails, weeklyTrendContributors);
 						convertAPIRespForContributor(weeklyTrendContributors);
+						let dateRangeObj = null;
+						if (auditReportDetails && auditReportDetails.length > 0) {
+							dateRangeObj = {
+								start: auditReportDetails[0]?.date || new Date(okr?.startDate || new Date()),
+								end: auditReportDetails[auditReportDetails.length - 1]?.date || new Date(okr?.dueDate || new Date()),
+							};
+						}
+						setChartMinMaxDate(dateRangeObj);
 					} else {
 						console.warn('No Data...', resp);
 					}
@@ -232,8 +241,6 @@ export const WeeklyTrendDetails = (props) => {
 					type: '',
 				});
 			});
-		// console.log('openWeeklyTrendDrawer ===> ', employeeId, okr, rootDetail);
-		// console.log('userDetail ===> ', userDetail?.employeeId, krOwner);
 		if (userDetail?.employeeId === employeeId) {
 			chartDefaultData.forEach((ele, index) => {
 				if (index === 0) {
@@ -318,8 +325,7 @@ export const WeeklyTrendDetails = (props) => {
 		const filterData = auditReportDetails.filter(
 			(_item, index) => index >= dateObj.startIndex && index <= dateObj.lastIndex
 		);
-		console.log(filterData);
-		convertAPIRespForChart(auditReportDetails);
+		convertAPIRespForChart(filterData && filterData.length ? filterData : auditReportDetails);
 	};
 
 	return (
@@ -350,10 +356,12 @@ export const WeeklyTrendDetails = (props) => {
 									{/* <Typography variant='subtitle2'>{t('wtUpdatedOn')}</Typography> */}
 								</Box>
 								<Box className='weekly-trends-chart-area'>
-									<Box className='weekly-trends-chart-top' style={{ display: 'none' }}>
+									<Box className='weekly-trends-chart-top'>
 										<Box className='weekly-trends-zoom-filter'>
-											<Typography variant='subtitle2'>{t('zoomLabel')}:</Typography>
-											<Box>
+											<Typography variant='subtitle2' style={{ display: 'none' }}>
+												{t('zoomLabel')}:
+											</Typography>
+											<Box style={{ display: 'none' }}>
 												<OKRButton
 													className={zoomTypeValue === '1W' ? 'active' : ''}
 													text={'1W'}
@@ -376,43 +384,46 @@ export const WeeklyTrendDetails = (props) => {
 										</Box>
 
 										<Box className='weekly-trends-date-filter'>
-											<ReactDateRangePicker
-												type={'WeeklyTrend'}
-												currentCycleEndDate={new Date(okr?.dueDate || new Date())}
-												startDateValue={okr.startDate}
-												endDateValue={okr.dueDate}
-												minimumDate={new Date(okr?.startDate || new Date())}
-												maximumDate={new Date(okr?.dueDate || new Date())}
-												handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
-													if (selectionType === 'range') {
-														const startDt = moment(start);
-														const endDt = moment(end);
-														const daysDiff = getDueDays(startDt, endDt);
-														setDueDaysDiff(daysDiff);
+											{chartMinMaxDate && chartMinMaxDate.start && chartMinMaxDate.end ? (
+												<ReactDateRangePicker
+													type={'WeeklyTrend'}
+													startDateValue={chartMinMaxDate.start}
+													endDateValue={chartMinMaxDate.end}
+													minimumDate={new Date(chartMinMaxDate.start || new Date())}
+													maximumDate={new Date(chartMinMaxDate.end || new Date())}
+													handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
+														if (selectionType === 'range') {
+															const startDt = moment(start);
+															const endDt = moment(end);
+															const daysDiff = getDueDays(startDt, endDt);
+															setDueDaysDiff(daysDiff);
+														}
+														setSelectedDateRange(range);
+														dateChangeHandler(range, start, end, selectionType);
+													}}
+													bottomChildComponent={
+														userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+															<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
+														) : (
+															<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
+														)
 													}
-													setSelectedDateRange(range);
-													dateChangeHandler(range, start, end, selectionType);
-												}}
-												bottomChildComponent={
-													userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-														<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
-													) : (
-														<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
-													)
-												}
-												allCycleDetails={[]}
-												dueDaysDiff={dueDaysDiff}
-												setDueDaysDiff={setDueDaysDiff}
-												isCurrentCycle={userSelectedCycle}
-												selectedDateRange={selectedDateRange}
-												setSelectedDateRange={setSelectedDateRange}
-												selectionType={'range'}
-												numberOfCalendars={Enums.TWO}
-												isDateRangeTextFieldVisible={false}
-												isOnlyDueDateVisible={false}
-												isCycleVisible={false}
-												isEndOfMonthVisible={false}
-											/>
+													allCycleDetails={[]}
+													dueDaysDiff={dueDaysDiff}
+													setDueDaysDiff={setDueDaysDiff}
+													isCurrentCycle={userSelectedCycle}
+													selectedDateRange={selectedDateRange}
+													setSelectedDateRange={setSelectedDateRange}
+													selectionType={'range'}
+													numberOfCalendars={Enums.TWO}
+													isDateRangeTextFieldVisible={false}
+													isOnlyDueDateVisible={false}
+													isCycleVisible={false}
+													isEndOfMonthVisible={false}
+												/>
+											) : (
+												<></>
+											)}
 										</Box>
 									</Box>
 
