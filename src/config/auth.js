@@ -133,28 +133,26 @@ export const request = async (path, data, method, axiosConfig) => {
 		if (!Boolean(token) || tokenExpTime <= toDate(Date.now())) {
 			const response = await refreshTokenPreRequest();
 			if (response) {
-				const token = jwtDecode(response.idToken);
+				const idToken = response.idToken ? response.idToken : null;
+				const accessToken = response.accessToken ? response.accessToken : null;
+				const token = idToken ? jwtDecode(idToken) : null;
 				if (!Boolean(token)) {
-					clearLocalStorage();
-					sessionStorage.clear();
-					window.location.href = window.location.origin;
+					reloadApplication();
 				} else {
-					const tokenExpTime = toDate(token.exp);
-					if (tokenExpTime <= toDate(Date.now())) {
-						clearLocalStorage();
-						sessionStorage.clear();
-						window.location.href = window.location.origin;
-					} else {
-						myToken = response.idToken;
-						setLocalStorageItem('tokenId', JSON.stringify(response.idToken));
-						setLocalStorageItem('accessTokenId', JSON.stringify(response.accessToken));
+					const tokenExpTime = token.exp ? toDate(token.exp) : null;
+					if (tokenExpTime && tokenExpTime <= toDate(Date.now())) {
+						reloadApplication();
+					} else if (idToken && accessToken) {
+						myToken = idToken;
+						setLocalStorageItem('tokenId', JSON.stringify(idToken));
+						setLocalStorageItem('accessTokenId', JSON.stringify(accessToken));
 						return initiateAxiosCall(method, path, headers, data, axiosConfig);
+					} else {
+						reloadApplication();
 					}
 				}
 			} else {
-				clearLocalStorage();
-				sessionStorage.clear();
-				window.location.href = window.location.origin;
+				reloadApplication();
 			}
 		} else {
 			return initiateAxiosCall(method, path, headers, data, axiosConfig);
@@ -162,6 +160,12 @@ export const request = async (path, data, method, axiosConfig) => {
 	} else {
 		return initiateAxiosCall(method, path, headers, data, axiosConfig);
 	}
+};
+
+const reloadApplication = () => {
+	clearLocalStorage();
+	sessionStorage.clear();
+	window.location.href = window.location.origin;
 };
 
 const initiateAxiosCall = (method, path, headers, data, axiosConfig) => {
