@@ -826,7 +826,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
 
 	const handleOpenWeeklyTrend = (event: any, details: any, type: number, confidenceValue: number, goalData: any) => {
-		setOpenWeeklyTrendDrawer({ open: true, data: { okr: details, type, confidenceValue, rootDetail: goalData } });
+		let krData = { ...goalData };
+		if (goalData?.okr?.employeeId) {
+			krData = { ...goalData?.okr };
+		} else if (krData) {
+			krData.employeeId = objectiveDetail?.employeeId || 0;
+		}
+		setOpenWeeklyTrendDrawer({ open: true, data: { okr: details, type, confidenceValue, rootDetail: krData } });
 	};
 
 	const handleWeightChange = (event: any) => {
@@ -1008,7 +1014,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										updateKeyAttrDetail('confidenceId', confidenceValue);
 									}}
 									confidenceValue={keyAttribute.confidenceId}
-									showWeekelyTrend={goalDetail.actionType === 'editKR'}
+									showWeekelyTrend={goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT && !props.isFutureCycle }
 								/>
 							</Box>
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>

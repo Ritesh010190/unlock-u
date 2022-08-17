@@ -1,18 +1,15 @@
-// import * as React from 'react';
 import React, { useEffect, Fragment, useState } from 'react';
 import { Box, Typography, List, ListItem, TextField } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { removeLocalStorageItem } from '../../services/StorageService';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { UserAvatarGroup } from './UserAvatarGroup';
 import SkeletonAvatar from './SkeletonAvatar';
 import { getDueDays, getMonthDate, getMonthDateYear } from '../../config/utils';
 import { OkrProgressBar } from '../OkrAction/OkrProgressBar';
-// import ReactDateRangePicker from './ReactDateRangePicker';
 import { Enums } from '../../config/enums';
 import { KrConfidencePopper } from './KrConfidencePopper';
-// import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 
 const AddNewKr: React.FC<any> = (props: any) => {
 	const {
@@ -34,7 +31,6 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		userDetail,
 		checkTeamIdAndCreatedBy,
 		checkCanAddKr,
-		setModalPropsOKR,
 		updateProgress,
 		t,
 		showEditLoader,
@@ -43,21 +39,13 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		listOkrResult,
 		enqueueSnackbar,
 		setNewKeyList,
-		currentCycleEndDate,
-		allCycleDetails,
-		isCurrectCycle,
 		selectedCycleDetails,
-		currentCycleId,
 	} = props;
 
-	// const [selectedDateRangeNewKR, setSelectedDateRangeNewKR] = useState<any>();
 	const [updatedNewKRList, setUpdatedNewKRList] = useState<any>(newKeyList);
 
 	useEffect(() => {
 		// This will use to update Add new KR Start and End date if we updated OKR date
-		const updatedGoalObjId = getLocalStorageItem('updatedGoalObjId') || null;
-		const goalObjectiveId = updatedGoalObjId ? parseInt(updatedGoalObjId) : updatedGoalObjId;
-		// console.log(goalObjectiveId, okr?.goalObjectiveId);
 
 		const updatedList =
 			newKeyList && newKeyList.length > 0
@@ -168,61 +156,6 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																	</Box>
 																</Box>
 															) : (
-																// <ReactDateRangePicker
-																// 	type='addNewKRInList'
-																// 	currentCycleEndDate={currentCycleEndDate}
-																// 	durationCycleDetail={props.durationCycleDetail}
-																// 	startDateValue={new Date(item.startDate || new Date())}
-																// 	endDateValue={new Date(item.dueDate || new Date())}
-																// 	minimumDate={new Date(okr.startDate || item.startDate || new Date())}
-																// 	maximumDate={new Date(okr.endDate || item.dueDate || new Date())}
-																// 	handleDateSelection={(
-																// 		range: any,
-																// 		start: any,
-																// 		end: any,
-																// 		selectionType: String,
-																// 		isCycleChanged: Boolean
-																// 	) => {
-																// 		if (item.contributors.length > 0) {
-																// 			setModalPropsOKR({
-																// 				open: true,
-																// 				type: 'updateDateForKRNew',
-																// 				message: t('updateKRAttribute'),
-																// 				module: 'user',
-																// 				data: { date: end, okr: item, startDate: start },
-																// 				dateRange: range,
-																// 			});
-																// 		} else {
-																// 			handleNewKeyResultChange(start, 'startDate', item);
-																// 			handleNewKeyResultChange(end, 'dueDate', item);
-																// 			handleNewKeyResultChange(range, 'dateRange', item);
-																// 			setSelectedDateRangeNewKR(range);
-																// 		}
-																// 		// dateChangeHandler(range, start, end, selectionType);
-																// 	}}
-																// 	bottomChildComponent={
-																// 		parseInt(selectedCycleDetails?.organisationCycleId) >
-																// 		parseInt(isCurrectCycle?.organisationCycleId) ? (
-																// 			<>{`${item.dueDaysDiff} days term`}</>
-																// 		) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-																// 			<>{`${item.dueDaysDiff} days term`}</>
-																// 		) : (
-																// 			<>{`Due in ${item.dueDaysDiff} days`}</>
-																// 		)
-																// 	}
-																// 	// bottomChildComponent={<>{`Due in ${item.dueDaysDiff} days`}</>}
-																// 	allCycleDetails={allCycleDetails}
-																// 	isCurrentCycle={props.userSelectedCycle}
-																// 	isCycleVisible={false}
-																// 	isCycleDisable={true}
-																// 	isEndOfMonthVisible={false}
-																// 	numberOfCalendars={Enums.TWO}
-																// 	selectedDateRange={selectedDateRangeNewKR}
-																// 	setSelectedDateRange={setSelectedDateRangeNewKR}
-																// 	selectedCycleDetails={props.userSelectedCycle}
-																// 	isDateRangeTextFieldVisible={false}
-																// 	isOnlyDueDateVisible={true}
-																// />
 																<Box className='timeline-field'>
 																	<Box className='calendar-btn'>
 																		<OKRButton
@@ -333,7 +266,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 												<OkrProgressBar
 													{...props}
 													parentOkr={okr}
-													okr={okr}
+													okr={item}
 													type={'kr'}
 													t={t}
 													updateProgress={updateProgress}

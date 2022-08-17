@@ -94,8 +94,10 @@ const WeeklyTrend = (props) => {
 		],
 		tooltip: {
 			useHTML: true,
-			backgroundColor: '#292929',
+			backgroundColor: 'rgba(41,41,41,1)',
 			borderColor: 'none',
+			boxShadow: 'none',
+			padding: 0,
 			style: {
 				color: '#fff',
 				fontWeight: 'bold',
@@ -111,6 +113,7 @@ const WeeklyTrend = (props) => {
 				marker: {
 					enabled: true,
 				},
+				stickyTracking: false,
 			},
 		},
 		legend: {
