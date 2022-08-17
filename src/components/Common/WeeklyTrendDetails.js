@@ -401,13 +401,7 @@ export const WeeklyTrendDetails = (props) => {
 														setSelectedDateRange(range);
 														dateChangeHandler(range, start, end, selectionType);
 													}}
-													bottomChildComponent={
-														userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-															<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
-														) : (
-															<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
-														)
-													}
+													bottomChildComponent={<></>}
 													allCycleDetails={[]}
 													dueDaysDiff={dueDaysDiff}
 													setDueDaysDiff={setDueDaysDiff}
