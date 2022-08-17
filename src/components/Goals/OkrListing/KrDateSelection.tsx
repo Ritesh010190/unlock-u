@@ -75,6 +75,7 @@ export const KrDateSelectorComponent: React.FC<any> = (props) => {
 			// resToUseInCalendar={resToUseInCalendar}
 			// editModee={editModee}
 			// setEditModee={setEditModee}
+			dateLabel={props.dateLabel}
 		/>
 	);
 };

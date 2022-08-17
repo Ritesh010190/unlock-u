@@ -290,23 +290,23 @@ export default function ReactDateRangePicker(props) {
 								props.isCreationFlow
 									? t('blankSelection')
 									: selectionType === 'range'
-									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
-										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
-										: ''
-									: selectedDateRange
-									? `${getMonthDateYear(selectedDateRange)}`
-									: ''
+										? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+											? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+											: ''
+										: selectedDateRange
+											? `${getMonthDateYear(selectedDateRange)}`
+											: ''
 							}
 							text={
 								selectionType === 'range'
 									? selectedDateRange
-										? `${getMonthDate(selectedDateRange.end)} (${selectedCycleDetails?.symbol}, ${
-												selectedCycleDetails?.year
-										  })`
+										? props.dateLabel ? `${getMonthDate(selectedDateRange.end)} (${props.dateLabel})` :
+											`${getMonthDate(selectedDateRange.end)} (${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year
+											})`
 										: ''
 									: selectedDateRange
-									? `${getMonthDate(selectedDateRange)} (${selectedCycleDetails?.symbol},${selectedCycleDetails?.year})`
-									: ''
+										? `${getMonthDate(selectedDateRange)} (${selectedCycleDetails?.symbol},${selectedCycleDetails?.year})`
+										: ''
 							}
 							icon={<CalendarIcon />}
 							handleClick={(e) => {
