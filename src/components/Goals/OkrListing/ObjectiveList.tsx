@@ -1330,6 +1330,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												isDateRangeTextFieldVisible={false}
 												isOnlyDueDateVisible={true}
 												isCycleDisable={okr?.importedId > 0 ? true : false}
+												dateLabel={okr?.dueCycle}
 												// resToUseInCalendar={resToUseInCalendar}
 												// editModee={editModee}
 												// setEditModee={setEditModee}
@@ -1379,7 +1380,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												<Box className='calendar-btn'>
 													<OKRButton
 														disabled
-														text={`${getMonthDate(okr.dueDate)} (${props.userSelectedCycle.label})`}
+														text={`${getMonthDate(okr.dueDate)} (${okr?.dueCycle})`}
 														icon={<CalendarIcon />}
 													/>
 												</Box>
@@ -1753,6 +1754,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																durationCycleDetail={props.durationCycleDetail}
 																updateDueDaysKr={updateDueDaysKr}
 																selectedCycleDetails={selectedCycleDetails}
+																dateLabel={okr?.dueCycle}
 															/>
 														) : (
 															// <ReactDateRangePicker
@@ -1857,7 +1859,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																<Box className='calendar-btn'>
 																	<OKRButton
 																		disabled
-																		text={`${getMonthDate(kr.dueDate)} (${props.userSelectedCycle.label})`}
+																		text={`${getMonthDate(kr.dueDate)} (${okr?.dueCycle})`}
 																		icon={<CalendarIcon />}
 																	/>
 																</Box>
