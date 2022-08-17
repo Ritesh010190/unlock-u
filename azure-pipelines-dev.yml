@@ -41,7 +41,7 @@ steps:
   inputs:
     script: |
       echo Run Sonar End
-      npm run sonar-scanner end /d:sonar.login="93b5c0fc414ec27ae0a9ece16ac59bf105ed41aa"
+      sonar-scanner end /d:sonar.login="93b5c0fc414ec27ae0a9ece16ac59bf105ed41aa"
 
 - script: 
     set "REACT_APP_STAGE=$(stage)" && npm install -g env-cmd && npm run build:dev
