@@ -34,14 +34,14 @@ steps:
       npm i nodejs-sonar-scanner --save-dev
 
       echo Start Scanner
-      #sonar-scanner  -Dsonar.host.url="https://ci-builds.compunnel.com/sonar" -Dsonar.projectKey="ork-frontend-dev" -Dsonar.sources="." -Dsonar.projectName="ork-frontend-dev" -Dsonar.login="acc7f98a49336e1a70e4e472d559e1199cf6021b"
+      npm run sonar-scanner  -Dsonar.host.url="https://ci-builds.compunnel.com/sonar" -Dsonar.projectKey="ork-frontend-dev" -Dsonar.sources="." -Dsonar.projectName="ork-frontend-dev" -Dsonar.login="acc7f98a49336e1a70e4e472d559e1199cf6021b"
 
 - task: CmdLine@2
   displayName: 'Collect Sonar results and Upload'
   inputs:
     script: |
       echo Run Sonar End
-      npm run sonar end /d:sonar.login="93b5c0fc414ec27ae0a9ece16ac59bf105ed41aa"
+      npm run sonar-scanner end /d:sonar.login="93b5c0fc414ec27ae0a9ece16ac59bf105ed41aa"
 
 - script: 
     set "REACT_APP_STAGE=$(stage)" && npm install -g env-cmd && npm run build:dev
