@@ -25,6 +25,10 @@
 			max-width: 22.125em;
 			margin: 0 auto;
 			margin-bottom: 1.625em;
+			a {
+				color: $color-primary1;
+				//text-decoration: underline;
+			}
 		}
 		.btn-group {
 			.btn-primary {
