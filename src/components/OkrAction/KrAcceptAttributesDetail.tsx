@@ -13,27 +13,15 @@ import {
 	ListItem,
 	Menu,
 	Avatar,
-	ButtonGroup,
 } from '@material-ui/core';
-import DatePicker from '../Common/DatePicker';
 import { OKRButton } from '../Common/OKRButton';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
-import {
-	formatDate,
-	getCurrencyIcon,
-	getDueDays,
-	getFullName,
-	getMonthDate,
-	getRandomBackgroundColor,
-	getRandomColor,
-	getUserName,
-} from '../../config/utils';
+import { formatDate, getCurrencyIcon, getDueDays, getFullName, getMonthDate, getUserName } from '../../config/utils';
 import { UserAvatarGroup } from '../Common/UserAvatarGroup';
 import { Enums } from '../../config/enums';
 import { NumberFormatComponent } from '../Common/NumberFormat';
 import { AssignmentSelection } from '../Common/assignment/AssignmentSelection';
 import { UserAvatar } from '../Common/UserAvatar';
-import { ErrorIcon } from '../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -491,22 +479,6 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							</List>
 						</Box>
 					)}
-					{/* <Box className='kr-field-row'>
-						<TextField
-							className='kr-text-field'
-							value={orphanKRData?.krAssigneeMessage}
-							onChange={(event: any) => {
-								const { value } = event.target;
-								setOrphanKRData({ ...orphanKRData, krAssigneeMessage: value });
-								setIsAcceptKRFormUpdated(true);
-							}}
-							multiline
-							rows={2}
-							label='Message'
-							InputProps={{ 'aria-label': 'Message', disableUnderline: true }}
-							fullWidth
-						/>
-					</Box> */}
 					{KRType === 'Standalone' ? (
 						<Box className='kr-field-row add-objective-dropdown'>
 							<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>

@@ -1,15 +1,4 @@
-import {
-	Avatar,
-	Box,
-	ClickAwayListener,
-	Grow,
-	List,
-	ListItem,
-	Paper,
-	Popper,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import { Avatar, Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { Fragment, useState } from 'react';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
@@ -17,7 +6,7 @@ import { RecentRedIcon } from '../../config/svg/CommonSvg';
 import { getUserName, getRandomColor, getRandomBackgroundColor } from '../../config/utils';
 
 const DeltaKrPopper: React.FC<any> = (props: any) => {
-	const { kr, recentContribution } = props;
+	const { recentContribution } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
@@ -25,13 +14,6 @@ const DeltaKrPopper: React.FC<any> = (props: any) => {
 		event.preventDefault();
 		setAnchorEl(null);
 		setOpenFilter(false);
-	};
-
-	const handleToggleFilter = (event: any) => {
-		if (recentContribution?.contributorsRecentProgress.length !== 0) {
-			setAnchorEl(event.currentTarget);
-			setOpenFilter((prev) => !prev);
-		}
 	};
 
 	const showDelta = (event: any) => {

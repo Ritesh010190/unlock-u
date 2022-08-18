@@ -9,8 +9,6 @@ import {
 	getUserDetails,
 	getCurrentUserDetails,
 	getOkrProgressDetails,
-	createUUID,
-	formatDate,
 	getSelectedCycle,
 } from '../../config/utils';
 import { useSnackbar } from 'notistack';
@@ -21,7 +19,6 @@ import './style.scss';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import GuidedTour from '../Common/GuidedTour';
-import { TeamOkrListing } from './TeamOkrListing';
 
 export const Goals: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -48,7 +45,7 @@ export const Goals: React.FC<any> = (props) => {
 		score: [],
 		type: [],
 	});
-	const [dashboardDetails, setDashboardDetails] = useState<any>();
+	// const [dashboardDetails, setDashboardDetails] = useState<any>();
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	// const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -145,7 +142,7 @@ export const Goals: React.FC<any> = (props) => {
 			if (props.listOkrResult) {
 				setMyGoalList(goalListUpdated);
 				updateCheckedOption(false);
-				setDashboardDetails(props.listOkrResult);
+				// setDashboardDetails(props.listOkrResult);
 				// setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 				// if (props.listOkrResult.isDeltaVisible) {
@@ -761,18 +758,8 @@ export const Goals: React.FC<any> = (props) => {
 
 	const showHideArchiveList = (show: number) => {
 		if (show === 0) {
-			// const updatedList = myGoalList.map((item: any) => {
-			// 	item.expand = false;
-			// 	return item;
-			// });
-			// setMyGoalList(updatedList);
 			setShowArchiveList(false);
 		} else {
-			// const updatedList = myArchiveGoalList.map((item: any) => {
-			// 	item.expand = false;
-			// 	return item;
-			// });
-			// setArchiveMyGoalList(updatedList);
 			setShowArchiveList(true);
 		}
 	};

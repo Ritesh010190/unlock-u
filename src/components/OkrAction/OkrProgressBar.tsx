@@ -853,6 +853,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								: '',
 						})}
 					</Typography>
+					{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 
+						<Typography variant='h6' className='addOn'>
+							{t('progRestricted')}
+						</Typography>
+					}
 					{okr.metricId === 1 ? (
 						//=== Percentage
 						<Box className='non-action-matric'>
