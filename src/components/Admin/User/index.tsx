@@ -16,6 +16,8 @@ import {
 	TextField,
 	InputAdornment,
 	IconButton,
+	Popper,
+	ClickAwayListener,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import {
@@ -1022,23 +1024,15 @@ export const User: React.FC<any> = (props) => {
 													}
 													label={user?.employeeTeamResponses?.teamName}
 												/>
-											</Box>										
+											</Box>
 											<Box className='user-team-item'>
 												<OKRButton className='btn-count' text={'2'} />
 											</Box>
-											<OKRPopper
-												{...props}
-												openPopper={openPopper}
-												setOpenPopper={setOpenPopper}
-												anchorEl={anchorTeamEl}
-												setAnchorEl={setAnchorTeamEl}
-												popperClassName='popper-wrap'
-												children={
-													<>
-														<TeamList />
-													</>
-												}
-											/>
+											<Popper open={openPopper} anchorEl={anchorTeamEl} transition className={`popper-wrap`}>
+												<ClickAwayListener onClickAway={handleClose}>
+													<TeamList />
+												</ClickAwayListener>
+											</Popper>
 										</Box>
 									</ListItem>
 									{/* Out of scope for 2.9.12 */}
