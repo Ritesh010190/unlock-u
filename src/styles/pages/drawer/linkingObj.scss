@@ -1,7 +1,7 @@
 @import '../../sass-utils/variables';
 .linking-objective {
-	padding-bottom: 1em;
-	padding-top: 0.5em;
+	// padding-bottom: 1em;
+	// padding-top: 0.5em;
 	cursor: pointer;
 	.link-objective-label {
 		font-size: $font-size-base;
@@ -35,7 +35,7 @@
 		width: 80%;
 		li {
 			cursor: default;
-			display: flex;
+			@include flex;
 			p {
 				font-weight: $font-weight-bold;
 			}

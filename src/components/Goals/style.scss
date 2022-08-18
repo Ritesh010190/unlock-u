@@ -176,7 +176,7 @@
 						border: 1.4px solid $color-bg-teamstag !important;
 					}
 					&:nth-child(5) {
-						z-index: 17 !important;
+						z-index: 18 !important;
 					}
 					&:nth-child(6) {
 						z-index: 18 !important;
@@ -198,6 +198,7 @@
 						z-index: 22 !important;
 						font-size: $font-size-subtitle2;
 						font-weight: $font-weight-bold;
+						border: 0px;
 					}
 					&.MuiAvatar-colorDefault.removeBlue:nth-child(10) {
 						background: $color-bg-info;
@@ -205,6 +206,8 @@
 						font-size: $font-size-h6;
 						width: 30px;
 						height: 30px;
+						@include border-radius(50%!important);
+						border: 1.4px solid $color-bg-teamstag !important;
 					}
 				}
 			}
@@ -298,7 +301,7 @@
 				background: $color-hover;
 				box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
 				.MuiList-root {
-					border-bottom: 2px solid transparent;
+					border-bottom: 1.4px solid transparent;
 				}
 			}
 			.contributor-user-avatar {
@@ -316,7 +319,7 @@
 			}
 			.MuiList-root {
 				@include flex;
-				border-bottom: 2px solid $color-hover;
+				border-bottom: 1.4px solid $color-hover;
 				padding-top: 16px;
 				padding-bottom: 16px;
 				.MuiListItem-gutters {
@@ -454,7 +457,7 @@
 				}
 			}
 		}
-		&.dashboard-filter-chip{
+		&.dashboard-filter-chip {
 			position: absolute;
 			right: 180px;
 		}
@@ -506,7 +509,7 @@
 	}
 	ul {
 		padding: 0;
-		display: flex;
+		@include flex;
 		@include justify-content(space-between);
 		@include align-items(center);
 		li {
@@ -673,7 +676,7 @@
 	@include border-radius(3px);
 	font-size: $font-size-h5;
 	min-width: 47px;
-	display: flex;
+	@include flex;
 	@include align-items(center);
 	@include justify-content(center);
 	p {
@@ -885,9 +888,9 @@
 	.assign-target-title {
 		padding-bottom: 1em;
 		color: $color-primary1;
-		display: flex;
+		@include flex;
 		.assign-title {
-			display: flex;
+			@include flex;
 			flex: 1;
 		}
 	}
@@ -905,7 +908,7 @@
 }
 
 .dispFlex {
-	display: flex;
+	@include flex;
 }
 
 .user-avatar-main {

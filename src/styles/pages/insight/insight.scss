@@ -10,7 +10,7 @@
 	.avatar-chart {
 		width: 40px;
 		height: 40px;
-		display: flex;
+		@include flex;
 		overflow: hidden;
 		position: relative;
 		font-size: 1em;
@@ -121,7 +121,7 @@
 						top: 0;
 						height: 83px;
 						line-height: 32;
-						display: flex;
+						@include flex;
 						border-radius: 50%;
 						background: $color-bubble;
 						.bubble-label-1 {
@@ -210,7 +210,7 @@
 		cursor: default;
 		ul {
 			padding: 0;
-			display: flex;
+			@include flex;
 			@include justify-content(space-between);
 			@include align-items(center);
 			li {
@@ -234,7 +234,7 @@
 				}
 				&.okr-col4 {
 					width: 23%;
-					display: flex;
+					@include flex;
 					@include align-items(center);
 					@include justify-content(flex-end);
 					.MuiBox-root {
@@ -296,7 +296,7 @@
 			overflow-y: auto;
 			overflow-x: hidden;
 			@include flex;
-			flex-direction: column;
+			@include flex-direction(column);
 			@include justify-content(space-between);
 			@include custom-scrollbar;
 			.contributor-pagination-wrapper {
@@ -356,8 +356,8 @@
 }
 .bubble-wrapper {
 	position: relative;
-	display: flex;
-	flex-direction: column;
+	@include flex;
+	@include flex-direction(column);
 	@include align-items(center);
 	.bubble-label-1,
 	.bubble-label-2 {

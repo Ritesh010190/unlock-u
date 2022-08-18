@@ -5,6 +5,11 @@
 	@include align-items(center);
 	.kr-metrics-fileds-inner {
 		@include flex;
+		.MuiFormHelperText-root {
+			&.Mui-error {
+				min-width: 220px;
+			}
+		}
 	}
 	.matrics-field-seprator {
 		@include flex;
@@ -45,7 +50,7 @@
 		color: $color-secondary1;
 		.MuiButton-label {
 			@include flex;
-			flex-direction: column;
+			@include flex-direction(column);
 			svg {
 				margin: 0.5em 0;
 			}

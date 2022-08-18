@@ -3,7 +3,7 @@
 .mng-perm-top {
 	padding: 0 3.75em;
 	.user-info {
-		margin-bottom: 2.1875em;
+		margin-bottom: 1.875em;
 		.user-img {
 			margin-right: 1.25em;
 			margin-top: 0;
@@ -24,7 +24,7 @@
 }
 .user-role-detail {
 	max-width: 82%;
-	margin-bottom: 2.5em;
+	margin-bottom: 1.875em;
 }
 /**user role dropdown without bg**/
 .user-role-dropdown.user-role-dropdown-nobg {
@@ -96,6 +96,7 @@
 		padding: 0;
 		border: 1.4px solid $color-primary1;
 		margin-left: -15px;
+		z-index: 99;
 		.user-role__option {
 			&:first-child {
 				&::after {

@@ -28,6 +28,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 		setAnchorElCallouts,
 		initialCallout,
 		calloutsData,
+		hideKrConfidence,
 	} = props;
 	const [selectedContributorDetailsD, setSelectedContributorDetails] = useState<any>(selectedContributorDetails);
 	const [krContributorDetailDashboard, setKRContributorDetailDashboard] = useState<any>(selectedContributorDetailsD);
@@ -155,6 +156,7 @@ export const AddEditContributorDetail: React.FC<any> = (props) => {
 								setAnchorElCallouts={setAnchorElCallouts}
 								initialCallout={initialCallout}
 								calloutsData={calloutsData}
+								hideKrConfidence={hideKrConfidence}
 							/>
 						</Box>
 					</Box>

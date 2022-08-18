@@ -2,8 +2,8 @@
 
 .chart-contributors-list {
 	.okr-progress {
-		display: flex;
-		flex-direction: column;
+		@include flex;
+		@include flex-direction(column);
 		margin-top: 7px;
 		margin-bottom: 10px;
 
@@ -20,7 +20,7 @@
 
 	.contributor-pagination-wrapper {
 		width: 100%;
-		display: flex;
+		@include flex;
 		@include justify-content(space-around);
 		user-select: none;
 

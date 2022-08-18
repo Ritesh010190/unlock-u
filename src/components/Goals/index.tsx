@@ -9,8 +9,6 @@ import {
 	getUserDetails,
 	getCurrentUserDetails,
 	getOkrProgressDetails,
-	createUUID,
-	formatDate,
 	getSelectedCycle,
 } from '../../config/utils';
 import { useSnackbar } from 'notistack';
@@ -21,7 +19,6 @@ import './style.scss';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import GuidedTour from '../Common/GuidedTour';
-import { TeamOkrListing } from './TeamOkrListing';
 
 export const Goals: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -48,7 +45,7 @@ export const Goals: React.FC<any> = (props) => {
 		score: [],
 		type: [],
 	});
-	const [dashboardDetails, setDashboardDetails] = useState<any>();
+	// const [dashboardDetails, setDashboardDetails] = useState<any>();
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	// const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -100,14 +97,13 @@ export const Goals: React.FC<any> = (props) => {
 			if (!Boolean(props?.okrMasterData)) {
 				props.getOkrMasterData();
 			}
-			fetchOkr(true);  
+			fetchOkr(true);
 		}
 
 		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data);
 		}
-
 		return () => {
 			setShowAddGoal(false);
 			clearAllFilter();
@@ -142,10 +138,11 @@ export const Goals: React.FC<any> = (props) => {
 		const goalListUpdated = updateExpandOption(false);
 		setMyGoalList(goalListUpdated);
 		if (props.listOkrSuccess === 'success') {
+			removeLocalStorageItem('confidenceOkr');
 			if (props.listOkrResult) {
 				setMyGoalList(goalListUpdated);
 				updateCheckedOption(false);
-				setDashboardDetails(props.listOkrResult);
+				// setDashboardDetails(props.listOkrResult);
 				// setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 				const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 				// if (props.listOkrResult.isDeltaVisible) {
@@ -209,6 +206,10 @@ export const Goals: React.FC<any> = (props) => {
 					}, 5000);
 				}
 
+				if (cycleId) {
+					const data = `cycle=${cycleId}`;
+					props.getConfidenceAlertDetails(data);
+				}
 				setRecentContributor(goalListUpdated);
 			}
 
@@ -382,6 +383,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	const getUpdatedMainList = (objectiveData: any, objective: any, isExpand: boolean) => {
+		const confidenceOkr = getLocalStorageItem('confidenceOkr');
 		return objectiveData.map((item: any) => {
 			item.myGoalsDetails = item.myGoalsDetails
 				? item.myGoalsDetails.map((subItem: any) => ({
@@ -394,6 +396,8 @@ export const Goals: React.FC<any> = (props) => {
 				item.expand = true;
 			} else {
 				if (objective && parseInt(objective) === item.goalObjectiveId) {
+					item.expand = true;
+				} else if (confidenceOkr && parseInt(confidenceOkr) === item.goalObjectiveId) {
 					item.expand = true;
 				} else {
 					item.expand = isExpand;
@@ -754,18 +758,8 @@ export const Goals: React.FC<any> = (props) => {
 
 	const showHideArchiveList = (show: number) => {
 		if (show === 0) {
-			// const updatedList = myGoalList.map((item: any) => {
-			// 	item.expand = false;
-			// 	return item;
-			// });
-			// setMyGoalList(updatedList);
 			setShowArchiveList(false);
 		} else {
-			// const updatedList = myArchiveGoalList.map((item: any) => {
-			// 	item.expand = false;
-			// 	return item;
-			// });
-			// setArchiveMyGoalList(updatedList);
 			setShowArchiveList(true);
 		}
 	};

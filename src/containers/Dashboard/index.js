@@ -66,6 +66,8 @@ import {
 	updateCheckInData,
 	getUserDirectEmployees,
 	updateConfidenceData,
+	getWeeklyTrendDetails,
+	getConfidenceAlertDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -222,6 +224,7 @@ const mapStateToProps = (state) => {
 		cycleIdDetails: state.commonReducer.cycleIdDetails,
 		userSelectedCycle: state.commonReducer.userSelectedCycle,
 		teamCycleDetails: state.commonReducer.teamCycleDetails,
+		confidenceAlertData: state.okrReducer.confidenceAlertData,
 	};
 };
 
@@ -357,6 +360,8 @@ const mapDispatchToProps = (dispatch) =>
 			currentCycleIdObject,
 			getCycleDetails,
 			updateConfidenceData,
+			getWeeklyTrendDetails,
+			getConfidenceAlertDetails,
 		},
 		dispatch
 	);
