@@ -303,7 +303,7 @@ export const WeeklyTrendDetails = (props) => {
 	};
 
 	const dateChangeHandler = (_range, start, end, _selectionType) => {
-		const { auditReportDetails } = weeklyTrendAPIResp || {};
+		const { auditReportDetails, weeklyTrendContributors } = weeklyTrendAPIResp || {};
 		const dateObj = {
 			start: start ? getMonthDateYear(start) : '',
 			end: end ? getMonthDateYear(end) : '',
@@ -325,7 +325,7 @@ export const WeeklyTrendDetails = (props) => {
 		const filterData = auditReportDetails.filter(
 			(_item, index) => index >= dateObj.startIndex && index <= dateObj.lastIndex
 		);
-		convertAPIRespForChart(filterData && filterData.length ? filterData : auditReportDetails);
+		convertAPIRespForChart(filterData && filterData.length ? filterData : auditReportDetails, weeklyTrendContributors);
 	};
 
 	return (
