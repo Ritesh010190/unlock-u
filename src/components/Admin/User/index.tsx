@@ -56,6 +56,7 @@ import { UserSearchListPopover } from '../CommonComponent/UserSearchListPopover'
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import UserImage from '../../../images/my-user-bg.svg';
 import { OKRPopper } from '../../Common/OKRPopper';
+import { TeamList } from '../../Common/TeamList';
 
 export const User: React.FC<any> = (props) => {
 	const {
@@ -982,7 +983,7 @@ export const User: React.FC<any> = (props) => {
 											aria-owns={openPopper ? 'mouse-over-popover' : undefined}
 											aria-haspopup='true'
 											onMouseOver={handleTeamOpen}
-											//onMouseLeave={handleTeamClose}
+											onMouseLeave={handleTeamClose}
 										>
 											<Box className='user-team-item'>
 												<IconButton className='leader-icon'>
@@ -1021,83 +1022,7 @@ export const User: React.FC<any> = (props) => {
 													}
 													label={user?.employeeTeamResponses?.teamName}
 												/>
-											</Box>
-											<Box className='user-team-item'>
-												<IconButton className='leader-icon'>
-													<LeaderIcon />
-												</IconButton>
-												<Chip
-													className='user-team-chip'
-													style={{
-														backgroundColor: getRandomBackgroundColor(user?.employeeTeamResponses?.backGroundColorCode),
-														color: getRandomColor(user?.employeeTeamResponses?.colorCode),
-													}}
-													avatar={
-														user?.employeeTeamResponses?.imagePath ? (
-															<Avatar
-																className='avatar-default'
-																alt={user?.employeeTeamResponses?.teamName}
-																src={user?.employeeTeamResponses?.imagePath}
-															/>
-														) : (
-															<Avatar
-																style={{
-																	backgroundColor: getRandomBackgroundColor(
-																		user?.employeeTeamResponses?.backGroundColorCode
-																	),
-																	color: getRandomColor(user?.employeeTeamResponses?.colorCode),
-																}}
-																src={user?.employeeTeamResponses?.imagePath}
-															>
-																{getUserName({
-																	firstName: '',
-																	lastName: '',
-																	fullName: user?.employeeTeamResponses?.teamName,
-																})}
-															</Avatar>
-														)
-													}
-													label={user?.employeeTeamResponses?.teamName}
-												/>
-											</Box>
-											<Box className='user-team-item'>
-												<IconButton className='leader-icon'>
-													<LeaderIcon />
-												</IconButton>
-												<Chip
-													className='user-team-chip'
-													style={{
-														backgroundColor: getRandomBackgroundColor(user?.employeeTeamResponses?.backGroundColorCode),
-														color: getRandomColor(user?.employeeTeamResponses?.colorCode),
-													}}
-													avatar={
-														user?.employeeTeamResponses?.imagePath ? (
-															<Avatar
-																className='avatar-default'
-																alt={user?.employeeTeamResponses?.teamName}
-																src={user?.employeeTeamResponses?.imagePath}
-															/>
-														) : (
-															<Avatar
-																style={{
-																	backgroundColor: getRandomBackgroundColor(
-																		user?.employeeTeamResponses?.backGroundColorCode
-																	),
-																	color: getRandomColor(user?.employeeTeamResponses?.colorCode),
-																}}
-																src={user?.employeeTeamResponses?.imagePath}
-															>
-																{getUserName({
-																	firstName: '',
-																	lastName: '',
-																	fullName: user?.employeeTeamResponses?.teamName,
-																})}
-															</Avatar>
-														)
-													}
-													label={user?.employeeTeamResponses?.teamName}
-												/>
-											</Box>
+											</Box>										
 											<Box className='user-team-item'>
 												<OKRButton className='btn-count' text={'2'} />
 											</Box>
@@ -1108,7 +1033,11 @@ export const User: React.FC<any> = (props) => {
 												anchorEl={anchorTeamEl}
 												setAnchorEl={setAnchorTeamEl}
 												popperClassName='popper-wrap'
-												children={<>test</>}
+												children={
+													<>
+														<TeamList />
+													</>
+												}
 											/>
 										</Box>
 									</ListItem>
