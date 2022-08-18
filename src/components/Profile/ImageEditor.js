@@ -239,7 +239,7 @@ export const ImageEditor = (props) => {
 				</Box>
 				<Box display='flex' alignItems='center' justifyContent='space-between' className='image-setting'>
 					<Box width={'100%'} p={2}>
-						<Typography>{t('ProfileImageZoomText')}</Typography>
+						<Typography>{t('zoomLabel')}</Typography>
 						<Slider
 							step={0.1}
 							min={1}

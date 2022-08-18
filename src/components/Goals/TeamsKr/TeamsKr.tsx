@@ -272,6 +272,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							setAnchorElCallouts={setAnchorElCallouts}
 							initialCallout={initialCallout}
 							calloutsData={calloutsData}
+							hideKrConfidence={true}
 						/>
 					) : currentScreen === 2 ? (
 						<TeamContributorDetail

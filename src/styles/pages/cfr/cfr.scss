@@ -11,7 +11,7 @@
 					height: 100vh;
 					padding: 0;
 					@include flex;
-					flex-direction: column;
+					@include flex-direction(column);
 				}
 				.MuiLinearProgress-colorPrimary {
 					position: absolute;
@@ -312,7 +312,7 @@
 			@include align-items(flex-start);
 			@include transition-default;
 			margin-bottom: 0.125em;
-			flex-direction: column;
+			@include flex-direction(column);
 			border: 1.4px solid transparent;
 			@include border-radius(6px);
 			.task-text-field {

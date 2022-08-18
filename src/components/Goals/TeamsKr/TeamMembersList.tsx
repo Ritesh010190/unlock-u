@@ -17,7 +17,7 @@ import { OKRDrawer } from '../../Common/OKRDrawer';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { LinkDeleteIcon, ExternalContributorIcon } from '../../../config/svg/CommonSvg';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';

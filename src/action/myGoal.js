@@ -60,6 +60,9 @@ import {
 	checkInData,
 	postCheckInAPI,
 	getReportingEmployeeDataAPI,
+	updateConfidenceApi,
+	getWeeklyTrendDetailsAPI,
+	getConfidenceAlertAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -483,6 +486,15 @@ export const getOkrMasterData = () => {
 		return getOkrMasterDataApi()
 			.then((response) => {
 				if (response.status === 200) {
+					let confidenceMapping = {};
+					response.data.entity.confidences.forEach((element) => {
+						confidenceMapping[element.confidenceValue] = {
+							name: element.confidenceName,
+							descrip: element.description,
+						};
+					});
+					response.data.entity.confidenceMapping = confidenceMapping;
+
 					dispatch(getOkrMasterCompleted(response.data));
 				} else {
 					dispatch(getOkrMasterFailed(response));
@@ -906,5 +918,46 @@ export const getUserDirectEmployees = (data) => {
 export const updateCheckInData = (data, type) => {
 	return () => {
 		return postCheckInAPI(data);
+	};
+};
+export const updateConfidenceData = (data) => {
+	return () => {
+		return updateConfidenceApi(data);
+	};
+};
+
+export const getWeeklyTrendDetails = (data) => {
+	return () => {
+		return getWeeklyTrendDetailsAPI(data);
+	};
+};
+
+/** Confidence */
+
+const fetchConfidenceAlertPending = () => ({
+	type: actionTypes.CONFIDENCE_ALERT_PENDING,
+});
+const fetchConfidenceAlertCompleted = (payload) => ({
+	type: actionTypes.CONFIDENCE_ALERT_SUCCESS,
+	payload,
+});
+const fetchConfidenceAlertFailed = (error) => ({
+	type: actionTypes.CONFIDENCE_ALERT_FAILED,
+	error,
+});
+export const getConfidenceAlertDetails = (data) => {
+	return (dispatch) => {
+		dispatch(fetchConfidenceAlertPending());
+		return getConfidenceAlertAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchConfidenceAlertCompleted(response.data));
+				} else {
+					dispatch(fetchConfidenceAlertFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchConfidenceAlertFailed(error));
+			});
 	};
 };

@@ -68,7 +68,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	const [becomeAContributor, setBecomeAContributor] = useState<boolean>(false);
 	const [openAddContributorDrawer, setOpenAddContributorDrawer] = useState<boolean>(false);
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
-	const [standAloneKRDetail, setStandAloneKRDetail] = useState<any>({ actionType: '', okr: {}, kr: {} });
 	const [openObjDrawer, setOpenObjDrawer] = useState<Boolean>(false);
 	const defaultKRDateError = { error: '', helperText: '', type: '' };
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
@@ -121,6 +120,18 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			autoHideDuration: 2000,
 		});
 	};
+
+	useEffect(() => {
+		if (myGoalList.length) {
+			let expandLength = myGoalList.filter((item: any) => item.expand).length;
+			if (expandLength === myGoalList.length) {
+				props.setIsExpandAll(true);
+			} else {
+				props.setIsExpandAll(false);
+			}
+		}
+	}, [myGoalList]);
+
 	const showActionButton = (e: any, goal: any, key: any) => {
 		if (!showArchiveList) {
 			const updatedList = myGoalList.map((item: any) => {
@@ -217,7 +228,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			}
 			props.setIsProgressUpdate(true);
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn } = respData;
+			const { employeeId, score, updatedOn, okrScore } = respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -270,9 +281,10 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					});
 					return item;
 				});
-				const getKeyPercentage = goalData.myGoalsDetails.map((keys: any) => keys.score);
-				const percentageKeys = getKeyPercentage.reduce((sum, keys) => sum + keys);
-				const progressionScore = parseInt(percentageKeys) / goalData.myGoalsDetails.length;
+				// const getKeyPercentage = goalData.myGoalsDetails.map((keys: any) => keys.score);
+				// const percentageKeys = getKeyPercentage.reduce((sum, keys) => sum + keys);
+				// const progressionScore = parseInt(percentageKeys) / goalData.myGoalsDetails.length;
+				const progressionScore = okrScore;
 
 				updatedList = updatedKrList.map((item: any) => {
 					if (item.goalObjectiveId === goalData.goalObjectiveId) {
@@ -364,7 +376,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		setBecomeAContributor(true);
 	};
 	const showAddToObjective = (e: any, okr: any, kr: any, type: any) => {
-		setStandAloneKRDetail({ actionType: 'assignGoal', okr, kr });
 		handleDrawerObjOpen(e);
 	};
 	const handleDrawerObjOpen = (event: any) => {
@@ -843,6 +854,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					: contributorDetail.goalTypeId
 					? contributorDetail.goalTypeId
 					: 2,
+				confidenceId: contributorDetail.confidenceId,
 			};
 			if (contributorDetail?.GoalTypeId === 1) {
 				krDetails.IsSelf = false;

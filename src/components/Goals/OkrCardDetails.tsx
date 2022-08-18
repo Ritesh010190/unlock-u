@@ -26,6 +26,8 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 		fetchOkr,
 		goalDetail,
 		cardDashboard,
+		getFilter,
+		myGoalList,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -106,7 +108,9 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	};
 	return (
 		<Fragment>
-			{props.teamsOkrProgressData && !props.isFutureCycle && props.teamsOkrProgressData.hasOwnProperty('teamAvgScore') ? (
+			{props.teamsOkrProgressData &&
+			!props.isFutureCycle &&
+			props.teamsOkrProgressData.hasOwnProperty('teamAvgScore') ? (
 				<TeamsDashboard
 					{...props}
 					handleMenuAction={handleMenuAction}
@@ -152,6 +156,8 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 						showArchiveList={false}
 						expandCollapseAll={expandCollapseAll}
 						isExpandAll={isExpandAll}
+						getFilter={getFilter}
+						myGoalList={myGoalList}
 					/>
 
 					<Box className='pad-container'>
@@ -161,63 +167,83 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 							teamOKRData={teamsOKRDetails?.myGoalOkrResponses}
 							getMyTeamOKR={getMyTeamOKR}
 							fetchOkr={fetchOkr}
+							isExpandAll={isExpandAll}
+							setIsExpandAll={setIsExpandAll}
 						/>
 					</Box>
 				</Fragment>
 			) : (
-				<Box className='welcome-content ' id='welcome-id'>
-					{showAddGoal ? (
-						<Fragment>
-							<OkrListingHead showAddGoal={showAddGoal} />
-							<NoListFound showSkeleton={true} />
-						</Fragment>
-					) : currentUser ? (
-						<Box textAlign='center' className='team-okr-no-record pad-container'>
-							<AnimatedIcon className='' width='516' type='image/svg+xml' alt='WelcomeImage' imagePath={WelcomeImage} />
-							<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
-							<Typography>{t('usersGoalNoDataMsg2')}</Typography>
-						</Box>
-					) : (
-						<Box textAlign='center' className='team-okr-no-record pad-container'>
-							{prevCycleMsg ? (
-								<>
-									<AnimatedIcon
-										className=''
-										width='516'
-										type='image/svg+xml'
-										alt='WelcomeImage'
-										imagePath={WelcomeImage}
-									/>
-									<Typography variant='h2'>{t('NoRecord')}</Typography>
-									<Typography className='no-record-max'>{!props.isFutureCycle ? t('pastCycleNotFoundText') : t('futureCycleNotFoundText')}</Typography>
-								</>
-							) : (
-								<>
-									{isFilterSelected() || props.alignmentFilterData.length > 0 ? (
-										<Box className='no-okr-area'>
-											<Typography variant='h2' component='h2'>
-												{t('noOkrFound')}
-											</Typography>
-											<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
-										</Box>
-									) : (
-										<>
-											<AnimatedIcon
-												className=''
-												width='516'
-												type='image/svg+xml'
-												alt='WelcomeImage'
-												imagePath={WelcomeImage}
-											/>
-											<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
-											<Typography>{t('myGoalNoDataMsg2')}</Typography>
-										</>
-									)}
-								</>
-							)}
-						</Box>
-					)}
-				</Box>
+				<>
+					{(showAddGoal && isFilterSelected()) ||
+						(props.alignmentFilterData.length > 0 && (
+							<OkrListingHead
+								showAddGoal={showAddGoal}
+								getFilter={getFilter}
+								myGoalList={myGoalList}
+								expandCollapseAll={expandCollapseAll}
+							/>
+						))}
+					<Box className='welcome-content teams-dashboard' id='welcome-id'>
+						{showAddGoal ? (
+							<Fragment>
+								<NoListFound showSkeleton={true} />
+							</Fragment>
+						) : currentUser ? (
+							<Box textAlign='center' className='team-okr-no-record pad-container'>
+								<AnimatedIcon
+									className=''
+									width='516'
+									type='image/svg+xml'
+									alt='WelcomeImage'
+									imagePath={WelcomeImage}
+								/>
+								<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
+								<Typography>{t('usersGoalNoDataMsg2')}</Typography>
+							</Box>
+						) : (
+							<Box textAlign='center' className='team-okr-no-record pad-container'>
+								{prevCycleMsg ? (
+									<>
+										<AnimatedIcon
+											className=''
+											width='516'
+											type='image/svg+xml'
+											alt='WelcomeImage'
+											imagePath={WelcomeImage}
+										/>
+										<Typography variant='h2'>{t('NoRecord')}</Typography>
+										<Typography className='no-record-max'>
+											{!props.isFutureCycle ? t('pastCycleNotFoundText') : t('futureCycleNotFoundText')}
+										</Typography>
+									</>
+								) : (
+									<>
+										{isFilterSelected() || props.alignmentFilterData.length > 0 ? (
+											<Box className='no-okr-area'>
+												<Typography variant='h2' component='h2'>
+													{t('noOkrFound')}
+												</Typography>
+												<img width='440' alt={t('globalSearchNoRecord')} src={noRecordFound} />
+											</Box>
+										) : (
+											<>
+												<AnimatedIcon
+													className=''
+													width='516'
+													type='image/svg+xml'
+													alt='WelcomeImage'
+													imagePath={WelcomeImage}
+												/>
+												<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+												<Typography>{t('myGoalNoDataMsg2')}</Typography>
+											</>
+										)}
+									</>
+								)}
+							</Box>
+						)}
+					</Box>
+				</>
 			)}
 			{open && (
 				<ContributorsListPopover

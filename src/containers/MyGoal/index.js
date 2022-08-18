@@ -58,6 +58,9 @@ import {
 	getCheckInData,
 	updateCheckInData,
 	getUserDirectEmployees,
+	updateConfidenceData,
+	getWeeklyTrendDetails,
+	getConfidenceAlertDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -73,7 +76,7 @@ import {
 	showLoader,
 	updateGoalType,
 	getUserById,
-	getCycleDetails
+	getCycleDetails,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -184,6 +187,7 @@ const mapStateToProps = (state) => {
 		appDrawerInfo: state.signalRReducer.appDrawerInfo,
 		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
 		userSelectedCycle: state.commonReducer.userSelectedCycle,
+		confidenceAlertData: state.okrReducer.confidenceAlertData,
 	};
 };
 
@@ -301,6 +305,9 @@ const mapDispatchToProps = (dispatch) =>
 			updateDashboardProgress,
 			isAnyDrawerOpened,
 			getCycleDetails,
+			updateConfidenceData,
+			getWeeklyTrendDetails,
+			getConfidenceAlertDetails,
 		},
 		dispatch
 	);

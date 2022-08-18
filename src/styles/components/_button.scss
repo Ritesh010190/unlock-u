@@ -82,6 +82,28 @@ body {
 			}
 		}
 	}
+	.btn-link-type1 {
+		@extend .btn-link;
+		height: auto;
+		font-size: $font-size-h6;
+		line-height: $line-height5;
+		font-weight: $font-weight-bold;
+		color: $color-primary1;
+		text-decoration: none !important;
+		margin: 0px;
+		&.disabled,
+		&.Mui-disabled {
+			pointer-events: none;
+			opacity: 0.8;
+			color: rgba($color-primary2, 0.5);
+			svg {
+				opacity: 0.6;
+				path {
+					fill: rgba($color-primary2, 0.7);
+				}
+			}
+		}
+	}
 	.btn-small-text {
 		padding: 0;
 		@include transition(0.25s);
@@ -552,12 +574,49 @@ body {
 			}
 		}
 		&.Mui-disabled {
-			.icon{
-				svg{
-					path{
-						fill:rgba($color-primary2, 0.5);
+			.icon {
+				svg {
+					path {
+						fill: rgba($color-primary2, 0.5);
 					}
 				}
+			}
+		}
+	}
+
+	.btn-oval-shape {
+		font-size: $font-size-subtitle2;
+		line-height: $line-height5;
+		font-weight: $font-weight-bold;
+		color: $color-primary1;
+		border: 1.4px solid $color-primary1;
+		@include border-radius(100px);
+		min-width: 26px;
+		min-height: 20px;
+		padding: 0;
+		margin: 0;
+		text-align: center;
+		@include flex;
+		@include align-items(center);
+		background: none !important;
+		.MuiTouchRipple-root {
+			display: none;
+		}
+		.MuiButton-label {
+			padding: 0 0.625em;
+		}
+		&:hover {
+			background: none;
+			border-color: $color-primary1;
+			color: $color-primary1;
+		}
+		&.Mui-disabled {
+			border-color: $color-secondary1;
+			color: $color-secondary1;
+			//cursor: text;
+			.MuiButton-label {
+				//cursor: text;
+				//pointer-events: auto;
 			}
 		}
 	}
