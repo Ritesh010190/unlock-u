@@ -15,6 +15,7 @@ import {
 	ListItemText,
 	TextField,
 	InputAdornment,
+	IconButton,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import {
@@ -29,7 +30,7 @@ import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { deleteUsers, editUsers } from '../AdminConstant';
 import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
-import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon, LeaderIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
 import {
 	UnLockIcon,
@@ -54,6 +55,7 @@ import { CreateUser } from './CreateUser/CreateUser';
 import { UserSearchListPopover } from '../CommonComponent/UserSearchListPopover';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import UserImage from '../../../images/my-user-bg.svg';
+import { OKRPopper } from '../../Common/OKRPopper';
 
 export const User: React.FC<any> = (props) => {
 	const {
@@ -88,6 +90,8 @@ export const User: React.FC<any> = (props) => {
 
 	const [editUserDetails, setEditUserDetail] = useState<any>({});
 	const [isUserEdited, setIsUserEdited] = useState(false);
+	const [anchorTeamEl, setAnchorTeamEl] = useState<HTMLElement | null>(null);
+	const [openPopper, setOpenPopper] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (props.listUsersPending && (!props.listUsersResult || props.listUsersResult.length === 0)) {
@@ -489,6 +493,14 @@ export const User: React.FC<any> = (props) => {
 	};
 	
 	/***** ========== Search List User Popover End =========== *****/
+	const handleTeamOpen = (event: any) => {
+		setAnchorTeamEl(event.currentTarget);
+		setOpenPopper(true);
+	};
+	const handleTeamClose = () => {
+		setOpenPopper(false);
+		setAnchorTeamEl(null);
+	};
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -755,7 +767,7 @@ export const User: React.FC<any> = (props) => {
 					)}
 				</>
 			)}
-			
+
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 				<Box className='user-listing-area'>
 					{userList &&
@@ -834,50 +846,49 @@ export const User: React.FC<any> = (props) => {
 										</Box>
 										<Box className='user-actions'>
 											{
-											// checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
-											// 	<>
-											// 		{user && user.lockStatus === -1 && (
-											// 			//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-											// 			<OKRButton
-											// 				title={getTranslationText('userAlreadyUnlocked')}
-											// 				className='unlock-purple-btn'
-											// 				icon={<UnLockIcon />}
-											// 				id={`unlock-icon-${user?.employeeId}`}
-											// 			/>
-											// 		)}
-											// 		{user && user.lockStatus === 0 && (
-											// 			//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-											// 			<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
-											// 				<OKRButton
-											// 					handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
-											// 					icon={<LockIcon />}
-											// 					id={`lock-icon-${user?.employeeId}`}
-											// 				/>
-											// 			</Tooltip>
-											// 		)}
-											// 		{user && user.lockStatus === 1 && (
-											// 			//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-
-											// 			<OKRButton
-											// 				title={getTranslationText('userUnclokedLabel')}
-											// 				handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
-											// 				icon={<LockIcon />}
-											// 				id={`lock-icon-${user?.employeeId}`}
-											// 			/>
-											// 		)}
-											// 		{/* lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON */}
-											// 		{user && user.lockStatus === 2 && (
-											// 			<OKRButton
-											// 				title={getTranslationText('userAlreadyUnlocked')}
-											// 				className='unlock-purple-btn'
-											// 				icon={<UnLockIcon />}
-											// 				id={`unlock-icon-${user?.employeeId}`}
-											// 			/>
-											// 		)}
-											// 	</>
-											// ) : (
-											// 	<></>
-											// )
+												// checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
+												// 	<>
+												// 		{user && user.lockStatus === -1 && (
+												// 			//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
+												// 			<OKRButton
+												// 				title={getTranslationText('userAlreadyUnlocked')}
+												// 				className='unlock-purple-btn'
+												// 				icon={<UnLockIcon />}
+												// 				id={`unlock-icon-${user?.employeeId}`}
+												// 			/>
+												// 		)}
+												// 		{user && user.lockStatus === 0 && (
+												// 			//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
+												// 			<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
+												// 				<OKRButton
+												// 					handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
+												// 					icon={<LockIcon />}
+												// 					id={`lock-icon-${user?.employeeId}`}
+												// 				/>
+												// 			</Tooltip>
+												// 		)}
+												// 		{user && user.lockStatus === 1 && (
+												// 			//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
+												// 			<OKRButton
+												// 				title={getTranslationText('userUnclokedLabel')}
+												// 				handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
+												// 				icon={<LockIcon />}
+												// 				id={`lock-icon-${user?.employeeId}`}
+												// 			/>
+												// 		)}
+												// 		{/* lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON */}
+												// 		{user && user.lockStatus === 2 && (
+												// 			<OKRButton
+												// 				title={getTranslationText('userAlreadyUnlocked')}
+												// 				className='unlock-purple-btn'
+												// 				icon={<UnLockIcon />}
+												// 				id={`unlock-icon-${user?.employeeId}`}
+												// 			/>
+												// 		)}
+												// 	</>
+												// ) : (
+												// 	<></>
+												// )
 											}
 
 											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
@@ -966,39 +977,140 @@ export const User: React.FC<any> = (props) => {
 										</Box>
 									</ListItem>
 									<ListItem className='user-col5'>
-										<Chip
-											className='user-team-chip'
-											style={{
-												backgroundColor: getRandomBackgroundColor(user?.employeeTeamResponses?.backGroundColorCode),
-												color: getRandomColor(user?.employeeTeamResponses?.colorCode),
-											}}
-											avatar={
-												user?.employeeTeamResponses?.imagePath ? (
-													<Avatar
-														className='avatar-default'
-														alt={user?.employeeTeamResponses?.teamName}
-														src={user?.employeeTeamResponses?.imagePath}
-													/>
-												) : (
-													<Avatar
-														style={{
-															backgroundColor: getRandomBackgroundColor(
-																user?.employeeTeamResponses?.backGroundColorCode
-															),
-															color: getRandomColor(user?.employeeTeamResponses?.colorCode),
-														}}
-														src={user?.employeeTeamResponses?.imagePath}
-													>
-														{getUserName({
-															firstName: '',
-															lastName: '',
-															fullName: user?.employeeTeamResponses?.teamName,
-														})}
-													</Avatar>
-												)
-											}
-											label={user?.employeeTeamResponses?.teamName}
-										/>
+										<Box
+											className='user-team-col'
+											aria-owns={openPopper ? 'mouse-over-popover' : undefined}
+											aria-haspopup='true'
+											onMouseOver={handleTeamOpen}
+											//onMouseLeave={handleTeamClose}
+										>
+											<Box className='user-team-item'>
+												<IconButton className='leader-icon'>
+													<LeaderIcon />
+												</IconButton>
+												<Chip
+													className='user-team-chip'
+													style={{
+														backgroundColor: getRandomBackgroundColor(user?.employeeTeamResponses?.backGroundColorCode),
+														color: getRandomColor(user?.employeeTeamResponses?.colorCode),
+													}}
+													avatar={
+														user?.employeeTeamResponses?.imagePath ? (
+															<Avatar
+																className='avatar-default'
+																alt={user?.employeeTeamResponses?.teamName}
+																src={user?.employeeTeamResponses?.imagePath}
+															/>
+														) : (
+															<Avatar
+																style={{
+																	backgroundColor: getRandomBackgroundColor(
+																		user?.employeeTeamResponses?.backGroundColorCode
+																	),
+																	color: getRandomColor(user?.employeeTeamResponses?.colorCode),
+																}}
+																src={user?.employeeTeamResponses?.imagePath}
+															>
+																{getUserName({
+																	firstName: '',
+																	lastName: '',
+																	fullName: user?.employeeTeamResponses?.teamName,
+																})}
+															</Avatar>
+														)
+													}
+													label={user?.employeeTeamResponses?.teamName}
+												/>
+											</Box>
+											<Box className='user-team-item'>
+												<IconButton className='leader-icon'>
+													<LeaderIcon />
+												</IconButton>
+												<Chip
+													className='user-team-chip'
+													style={{
+														backgroundColor: getRandomBackgroundColor(user?.employeeTeamResponses?.backGroundColorCode),
+														color: getRandomColor(user?.employeeTeamResponses?.colorCode),
+													}}
+													avatar={
+														user?.employeeTeamResponses?.imagePath ? (
+															<Avatar
+																className='avatar-default'
+																alt={user?.employeeTeamResponses?.teamName}
+																src={user?.employeeTeamResponses?.imagePath}
+															/>
+														) : (
+															<Avatar
+																style={{
+																	backgroundColor: getRandomBackgroundColor(
+																		user?.employeeTeamResponses?.backGroundColorCode
+																	),
+																	color: getRandomColor(user?.employeeTeamResponses?.colorCode),
+																}}
+																src={user?.employeeTeamResponses?.imagePath}
+															>
+																{getUserName({
+																	firstName: '',
+																	lastName: '',
+																	fullName: user?.employeeTeamResponses?.teamName,
+																})}
+															</Avatar>
+														)
+													}
+													label={user?.employeeTeamResponses?.teamName}
+												/>
+											</Box>
+											<Box className='user-team-item'>
+												<IconButton className='leader-icon'>
+													<LeaderIcon />
+												</IconButton>
+												<Chip
+													className='user-team-chip'
+													style={{
+														backgroundColor: getRandomBackgroundColor(user?.employeeTeamResponses?.backGroundColorCode),
+														color: getRandomColor(user?.employeeTeamResponses?.colorCode),
+													}}
+													avatar={
+														user?.employeeTeamResponses?.imagePath ? (
+															<Avatar
+																className='avatar-default'
+																alt={user?.employeeTeamResponses?.teamName}
+																src={user?.employeeTeamResponses?.imagePath}
+															/>
+														) : (
+															<Avatar
+																style={{
+																	backgroundColor: getRandomBackgroundColor(
+																		user?.employeeTeamResponses?.backGroundColorCode
+																	),
+																	color: getRandomColor(user?.employeeTeamResponses?.colorCode),
+																}}
+																src={user?.employeeTeamResponses?.imagePath}
+															>
+																{getUserName({
+																	firstName: '',
+																	lastName: '',
+																	fullName: user?.employeeTeamResponses?.teamName,
+																})}
+															</Avatar>
+														)
+													}
+													label={user?.employeeTeamResponses?.teamName}
+												/>
+											</Box>
+											<Box className='user-team-item'>
+												<OKRButton className='btn-count' text={'2'} />
+											</Box>
+											<OKRPopper
+												{...props}
+												openPopper={openPopper}
+												setOpenPopper={setOpenPopper}
+												anchorEl={anchorTeamEl}
+												setAnchorEl={setAnchorTeamEl}
+												popperClassName='popper-wrap'
+												children={<>test</>}
+											/>
+										</Box>
 									</ListItem>
 									{/* Out of scope for 2.9.12 */}
 									{/* <ListItem className='user-col6'>

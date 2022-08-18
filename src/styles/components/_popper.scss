@@ -1,0 +1,10 @@
+.popper-wrap {
+	.user-quick-search-popover {
+		background: $color-white;
+		@include box-shadow(2px 2px 30px rgba($color-primary2, 0.12));
+		@include border-radius(6px);
+		padding: 0.9em 0 0 0;
+		z-index: 9999;
+		margin-top: 0.5em;
+	}
+}
