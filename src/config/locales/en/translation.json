@@ -984,5 +984,8 @@
 	"updateConfidence": "Update Confidence",
 	"receivedNewRequest": "Received New Request",
 	"viewAlignmentMaps": "View Alignment Maps",
-	"selectTeam":"Please select a team"
+	"selectTeam":"Please select a team",
+	"businessEmail":"Business Email",
+	"businessName":"Business Name",
+	"businessDomainName":"Business Domain Name"
 }
