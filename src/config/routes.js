@@ -413,7 +413,7 @@ export default function AppRoutes(props) {
 			<Route path={TERMS_OF_USE} exact component={TermsOfUseComponent} />
 			<Route path={'/logout'} exact component={LogoutComponent} />
 			<Route path={'/500'} exact component={InternalServerErrorComponent} />
-			<Route path={'/under-maintainence'} exact component={UnderMaintainenceComponent} />
+			<Route path={'/under-maintenance'} exact component={UnderMaintainenceComponent} />
 
 			<RenderRoute>
 				<PrivateRoute path={ADMIN} exact component={Admin} />
