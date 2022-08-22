@@ -26,7 +26,7 @@ interface FreeTrialProps {
 export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
 	const { handleClose, open } = props;
 	const { t } = useTranslation();
-	const [credentials, setCredentials] = useState({ staticUserName: 'abcd', staticPassword: 'abcd' });
+	const [credentials, setCredentials] = useState({ staticUserName: 'FreeTrialUser', staticPassword: 'Admin@123' });
 	const [param, setParam] = useState({ userName: '', password: '' });
   
 	const handleCredentials = (parame: any, e: any) => {
