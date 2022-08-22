@@ -95,6 +95,7 @@ export const User: React.FC<any> = (props) => {
 	const [isUserEdited, setIsUserEdited] = useState(false);
 	const [anchorTeamEl, setAnchorTeamEl] = useState<HTMLElement | null>(null);
 	const [openPopper, setOpenPopper] = useState<boolean>(false);
+	const [currentUser, setCurrentUser] = useState<any>(0);
 
 	useEffect(() => {
 		if (props.listUsersPending && (!props.listUsersResult || props.listUsersResult.length === 0)) {
@@ -494,15 +495,17 @@ export const User: React.FC<any> = (props) => {
 		setOpenManageUserPermDrawer(!openManageUserPermDrawer);
 		setSelectedUser(user);
 	};
-	
+
 	/***** ========== Search List User Popover End =========== *****/
-	const handleTeamOpen = (event: any) => {
+	const handleTeamOpen = (event: any, employeeId: any) => {
 		setAnchorTeamEl(event.currentTarget);
 		setOpenPopper(true);
+		setCurrentUser(employeeId);
 	};
 	const handleTeamClose = () => {
 		setOpenPopper(false);
 		setAnchorTeamEl(null);
+		setCurrentUser(0);
 	};
 	return (
 		<Box className='admin-tabpanel-inner'>
@@ -984,7 +987,7 @@ export const User: React.FC<any> = (props) => {
 											className='user-team-col'
 											aria-owns={openPopper ? 'mouse-over-popover' : undefined}
 											aria-haspopup='true'
-											onMouseOver={handleTeamOpen}
+											onMouseOver={(e: any) => handleTeamOpen(e, user?.employeeId)}
 											onMouseLeave={handleTeamClose}
 										>
 											<Box className='user-team-item'>
@@ -1028,7 +1031,13 @@ export const User: React.FC<any> = (props) => {
 											<Box className='user-team-item'>
 												<OKRButton className='btn-count' text={'2'} />
 											</Box>
-											<Popper open={openPopper} anchorEl={anchorTeamEl} transition className={`popper-wrap`}>
+											<Popper
+												key={user?.employeeCode}
+												open={openPopper && user?.employeeId === currentUser}
+												anchorEl={anchorTeamEl}
+												transition
+												className={`popper-wrap`}
+											>
 												<ClickAwayListener onClickAway={handleClose}>
 													<TeamList />
 												</ClickAwayListener>
