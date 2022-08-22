@@ -38,7 +38,7 @@ function SimpleDialog(props) {
 						<Typography>{`${t('version')} ${userDetail.version}`}</Typography>
 						{/* <p>Product ID: {userDetail.productID}</p> */}
 						<Typography>{`${t('license')} ${userDetail.license}`}</Typography>
-						<Typography>{`${t('belongsTo')} ${userDetail.belongsTo}`}</Typography>
+						{/* <Typography>{`${t('belongsTo')} ${userDetail.belongsTo}`}</Typography> */}
 						<Typography className='about-copy-reserve'>
 							&copy; {currentYear} {t('infoproRights')}
 						</Typography>
