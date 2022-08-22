@@ -501,6 +501,22 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		);
 	};
 
+	const handleProgressChange = (event: any) => {
+		const { value } = event.target;
+		let assignmentTypeId = okr.assignmentTypeId;
+		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
+			assignmentTypeId = parentOkr.assignmentTypeId;
+		}
+		setProgressValue(value);
+		// delayedQuery({
+		// 	goalKeyId: okr.goalKeyId || okr.krId,
+		// 	assignmentTypeId: assignmentTypeId,
+		// 	newValue: value,
+		// 	currentYear: currentYear,
+		// });
+		// updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, value, currentYear, parentOkr);
+	};
+
 	const getActionableProgressBar = () => {
 		return (
 			<Paper>
@@ -508,7 +524,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					{t('updateProgressLabel')}
 				</Typography>
 				{okr.metricId === 1 ? (
-					//=== Percentage
+					//=== Percentage -- dashboard
 					<Fragment>
 						<Box className='currency-updated-field'>
 							<TextField
@@ -530,7 +546,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								</Typography>
 							</Box>
 						</Box>
-
 						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
 							<Box className='progress-save-loader'>
 								<Box className='spinner'>
@@ -635,7 +650,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : okr.metricId === 5 ? (
 					//=== No Unit
 					<Fragment>
-						<Typography>{progressValue}%</Typography>
+						<Typography>{progressValue > 100 ? 100 : progressValue}%</Typography>
 						<Box className='no-unit-progress'>
 							<Slider
 								aria-label={t('MyGoalProgressSlider')}
@@ -649,6 +664,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								onChangeCommitted={handleSliderChange}
 								onChange={(e, val) => setProgressValue(val)}
 							/>
+							<TextField value={progressValue} onChange={handleProgressChange} />
 						</Box>
 
 						{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
@@ -853,14 +869,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								: '',
 						})}
 					</Typography>
-					{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 
-						<Typography variant='h6' className='addOn'>
-							{t('progRestricted')}
-						</Typography>
-					}
 					{okr.metricId === 1 ? (
 						//=== Percentage
 						<Box className='non-action-matric'>
+							TYYTT
 							<Box className='non-action-left'>
 								<FormLabel component='legend'>Current</FormLabel>
 								<Typography variant='body1'>
