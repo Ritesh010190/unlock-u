@@ -18,6 +18,7 @@ import {
 	okrConversation,
 	okrCheckins,
 	OkrTrial,
+	OkrTrialEnv,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -262,4 +263,4 @@ export const GET_WEEKLY_TREND_DETAILS = `${OkrManagement}/Report/AuditWeeklyTren
 export const GET_CONFIDENCE_ALERT = `${OkrManagement}/Confidence/Alert`;
 
 //Free Trial
-export const FREE_TRIAL = `${OkrTrial}/BookDemo`;
+export const FREE_TRIAL = `${OkrTrialEnv}/bookdemo`;

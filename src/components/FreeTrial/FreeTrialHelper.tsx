@@ -3,36 +3,36 @@
 export const freeTrialDataFields = {
 	firstName: 'firstName',
 	lastName: 'lastName',
-	businessEmail: 'businessEmail',
-	businessName: 'businessName',
-	businessDomainName: 'businessDomainName',
+	emailId: 'emailId',
+	companyName: 'companyName',
+	domain: 'domain',
 	password: 'password',
 };
 
 export interface FreeTrialDataProps {
 	firstName: string;
 	lastName: string;
-	businessEmail: string;
-	businessName: string;
-	businessDomainName: string;
+	emailId: string;
+	companyName: string;
+	domain: string;
 	password: string;
 }
 
 export const defaultFreeTrialData: FreeTrialDataProps = {
     firstName: '',
 	lastName: '',
-	businessEmail: '',
-	businessName: '',
-	businessDomainName: '',
+	emailId: '',
+	companyName: '',
+	domain: '',
 	password: '',
 }
 
 export const FreeTrialRequiredFieldsErrorMsg: any = {
     firstName: 'firstNameRequired',
 	lastName: 'lastNameRequired',
-	businessEmail: 'businessEmailRequired',
-	businessName: 'businessNameRequired',
-	businessDomainName: 'businessDomainNameRequired',
+	emailId: 'businessEmailRequired',
+	companyName: 'businessNameRequired',
+	domain: 'businessDomainNameRequired',
 	password: 'passwordRequired',
     emailIdInvalid: '',
     domainExists: '',
@@ -42,9 +42,9 @@ export const isFieldValid = (field: string, fieldValue: any, t: any): string => 
     switch (field) {
         case freeTrialDataFields.firstName:
         case freeTrialDataFields.lastName:
-        case freeTrialDataFields.businessEmail:
-        case freeTrialDataFields.businessName:
-        case freeTrialDataFields.businessDomainName:
+        case freeTrialDataFields.emailId:
+        case freeTrialDataFields.companyName:
+        case freeTrialDataFields.domain:
         case freeTrialDataFields.password:
             if (fieldValue.trim() === '') {
                 return t(FreeTrialRequiredFieldsErrorMsg[field]);
@@ -58,9 +58,9 @@ export const prepareApiPayload = (payload: any): FreeTrialDataProps => {
     let createFreeTrialPayload: FreeTrialDataProps = Object.assign({}, defaultFreeTrialData);
     createFreeTrialPayload.firstName = payload.firstName;
     createFreeTrialPayload.lastName = payload.lastName;
-    createFreeTrialPayload.businessEmail = payload.businessEmail;
-    createFreeTrialPayload.businessName = payload.businessName;
-    createFreeTrialPayload.businessDomainName = payload.businessDomainName;
+    createFreeTrialPayload.emailId = payload.emailId;
+    createFreeTrialPayload.companyName = payload.companyName;
+    createFreeTrialPayload.domain = payload.domain;
     createFreeTrialPayload.password = payload.password;
     return createFreeTrialPayload;
 }

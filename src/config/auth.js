@@ -7,6 +7,7 @@ import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { DefaultOrigin } from '../config/constant';
 import { userIdentity, currentCycle } from '../config/utils';
+import CryptoJS from 'crypto-js'; 
 
 const msalInstance = new PublicClientApplication(msalConfig);
 let myToken = '';
@@ -171,6 +172,7 @@ const reloadApplication = () => {
 };
 
 const initiateAxiosCall = (method, path, headers, data, axiosConfig) => {
+	console.log('Testing', method, path, headers, data, axiosConfig);
 	return axios({
 		method,
 		url: path,
@@ -196,6 +198,29 @@ const requestImage = (path, data, method, axiosConfig) => {
 		...(axiosConfig || {}),
 	});
 };
+
+const getCryptoToken = () => {
+	let key = CryptoJS.enc.Utf8.parse('aB8978GGjkio02K4');
+	let iv = CryptoJS.enc.Utf8.parse('huI5K8o90Lhn4Jel');
+	let encryptedToken = CryptoJS.AES.encrypt(CryptoJS.enc.Utf8.parse(new Date().toUTCString()), key, {
+		keySize: 128 / 8,
+		iv: iv,
+		mode: CryptoJS.mode.CBC,
+		padding: CryptoJS.pad.Pkcs7,
+	});
+	return encryptedToken;
+}
+
+export const requestFreeTrial = (path, data, method, axiosConfig) => {
+	let headers = {};
+	headers = {
+		'Ocp-Apim-Subscription-Key': '00bcb85ed6ee444eb0abeed43f1b75fe',
+		token: getCryptoToken(),
+	};
+	return initiateAxiosCall(method, path, headers, data, axiosConfig);
+}
+
+export const postRequestFreeTrial = (path, data, axiosConfig) => requestFreeTrial(path, data, 'POST', axiosConfig);
 
 export const getRequest = (path, data, axiosConfig) => request(path, data, 'GET', axiosConfig);
 export const getRequestImage = (path, data, axiosConfig) => requestImage(path, data, 'GET', axiosConfig);

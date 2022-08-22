@@ -1,4 +1,4 @@
-import { getRequest, postRequest, deleteRequest, putRequest } from '../config/auth';
+import { getRequest, postRequest, deleteRequest, putRequest, postRequestFreeTrial } from '../config/auth';
 import {
 	OKR_LISTING,
 	ADD_GOALS,
@@ -165,4 +165,4 @@ export const getWeeklyTrendDetailsAPI = (data) => getRequest(`${GET_WEEKLY_TREND
 export const getConfidenceAlertAPI = (data) => getRequest(`${GET_CONFIDENCE_ALERT}?${data}`, data);
 
 //Free Trial
-export const freeTrialApi = (data) => postRequest(`${FREE_TRIAL}`, data);
+export const freeTrialApi = (data) => postRequestFreeTrial(`${FREE_TRIAL}`, data, { isProfileUrl: true });
