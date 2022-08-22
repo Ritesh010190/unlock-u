@@ -812,7 +812,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	}, [goalDetail?.okr?.startDate, goalDetail?.okr?.dueDate]);
 
 	const updateDueDays = (startDt: any, endDt: any) => {
-		const diffInDays = getDueDays(startDt, endDt);
+		const diffInDays = getDueDays(startDt, endDt, okrCycleDetail);
 		setDueDaysDiff(diffInDays);
 	};
 

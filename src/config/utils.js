@@ -910,8 +910,11 @@ export const getSelectedCycle = (cycleId, orgCycleList) => {
 	return saveCycleObject;
 };
 
-export const getDueDays = (startDt, endDt) => {
-	const startDateValue = moment(startDt);
+export const getDueDays = (startDt, endDt, selectedCycleDetails) => {
+	let startDateValue = moment(startDt);
+	if(selectedCycleDetails.cycleStatus === Enums.CURRENT_CYCLE_ID){
+		startDateValue = moment(new Date());
+	}
 	const endDateValue = moment(endDt);
 	const diffInDays = endDateValue.diff(startDateValue, 'days');
 	return diffInDays + 1; // Added + 1 for - OP-9853
