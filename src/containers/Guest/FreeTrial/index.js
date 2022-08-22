@@ -1,20 +1,20 @@
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import { bindActionCreators } from 'redux';
-import FreeTrial from '../../../components/FreeTrial';
-import { getEmployeePermission } from '../../../action/roles';
+import { FreeTrial } from '../../../components/FreeTrial';
+import { freeTrialApiDetails } from '../../../action/myGoal';
 
 const mapStateToProps = (state) => {
 	return {
-		getPermissionStatus: state.rolesReducer.getPermissionStatus,
-		getPermissionResult: state.rolesReducer.getPermissionResult,
+		freeTrialData: state.okrReducer.freeTrialData,
+		freeTrialStatus: state.okrReducer.freeTrialStatus,
 	};
 };
 
 const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
-			getEmployeePermission,
+			freeTrialApiDetails,
 		},
 		dispatch
 	);

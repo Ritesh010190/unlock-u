@@ -33,6 +33,8 @@ const INITIAL_STATE = {
 	taskStatus: '',
 	checkInData: {},
 	checkInStatus: '',
+	freeTrialData: {},
+	freeTrialStatus: '',
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -396,6 +398,27 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				confidenceAlertStatus: 'failed',
 			};
 		}
+		case actionTypes.FREE_TRIAL_PENDING: {
+			return {
+				...state,
+				freeTrialData: {},
+				freeTrialStatus: 'pending',
+			};
+		};
+		case actionTypes.FREE_TRIAL_SUCCESS: {
+			return {
+				...state,
+				freeTrialData: action.payload.messageList.emailId,
+				freeTrialStatus: 'success',
+			};
+		};
+		case actionTypes.FREE_TRIAL_FAILED: {
+			return {
+				...state,
+				freeTrialData: {},
+				freeTrialStatus: 'failed',
+			};
+		};
 		default:
 			return state;
 	}

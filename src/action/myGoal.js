@@ -63,6 +63,7 @@ import {
 	updateConfidenceApi,
 	getWeeklyTrendDetailsAPI,
 	getConfidenceAlertAPI,
+	freeTrialApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -961,3 +962,28 @@ export const getConfidenceAlertDetails = (data) => {
 			});
 	};
 };
+const freeTrialApiPending = () => ({
+	type: actionTypes.FREE_TRIAL_PENDING,
+});
+const freeTrialApiSuccess = (payload) => ({
+	type: actionTypes.FREE_TRIAL_SUCCESS,
+	payload,
+});
+const freeTrialApiFailure = (error) => ({
+	type: actionTypes.FREE_TRIAL_FAILED,
+	error,
+})
+export const freeTrialApiDetails = (data) => (dispatch) => {
+	dispatch(freeTrialApiPending());
+	freeTrialApi(data)
+		.then((response) => {
+			if (response?.status === 200) {
+				dispatch(freeTrialApiSuccess(response?.data));
+			} else {
+				dispatch(freeTrialApiFailure(response?.messageList[0]));
+			}
+		})
+		.catch((error) => {
+			dispatch(freeTrialApiFailure(error));
+		})
+}

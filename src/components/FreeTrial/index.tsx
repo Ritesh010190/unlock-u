@@ -1,5 +1,5 @@
-import React, { Fragment } from 'react';
-import { Box, TextField, InputAdornment } from '@material-ui/core';
+import React, { Fragment, useEffect, useState } from 'react';
+import { Box, TextField, InputAdornment, Modal } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import {
 	BusinessName,
@@ -10,17 +10,109 @@ import {
 	ErrorIcon,
 } from '../../config/svg/formElementIcons';
 import { OKRButton } from '../Common/OKRButton';
+import { freeTrialDataFields, defaultFreeTrialData, prepareApiPayload } from './FreeTrialHelper';
 import Logo from '../../images/okr-logo.svg';
 
-export default function FreeTrial(props) {
+interface SimpleModalProps {
+	handleClose?: any;
+	open?: any;
+}
+
+interface FreeTrialProps {
+	
+}
+
+export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
+	const { handleClose, open } = props;
+	  const body = (
+		<div>
+		  <h2 id="simple-modal-title">Text in a modal</h2>
+		  <p id="simple-modal-description">
+			Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
+		  </p>
+		  <button onClick={handleClose}>
+			Submit
+		  </button>
+		</div>
+	  );
+
+	  return (
+		<Modal
+			open={open}
+			onClose={handleClose}
+			aria-labelledby="simple-modal-title"
+			aria-describedby="simple-modal-description"
+		>
+			{body}
+		</Modal>
+	  )
+}
+
+export const FreeTrial: React.FC<any> = (props) => {
+	const {
+		freeTrialApiDetails,
+	} = props;
+	const [freeTrialFormData, setFreeTrialFormData] = useState<any>(defaultFreeTrialData);
+	const [freeTrialFormError, setFreeTrialFormError] = useState<any>({});
+	const [loader, setLoader] = useState(false);
 	const { t } = useTranslation();
+	const [open, setOpen] = useState(false);
+	const handleOpen = () => {
+		setOpen(true);
+	  };
+	
+	  const handleClose = () => {
+		setOpen(false);
+	  };
+
+
+	useEffect(() => {
+		console.log('in the url');
+		handleOpen();
+	}, []);
+
+	const getFreeTrialFieldData = (field: string) => {
+		return freeTrialFormData[field];
+	}
+
+	const setFreeTrialFieldData = (field: string, value: any) => {
+		setFreeTrialFormData({ ...freeTrialFormData, [field]: value });
+		setFreeTrialFormError({ ...freeTrialFormError, [field]: '' });
+	};
+
+	const handleSaveClick = async (event: React.ChangeEvent<HTMLInputElement>) => {
+		setLoader(true);
+		event.preventDefault();
+		let createFreeTrialPayload: any = prepareApiPayload(freeTrialFormData);
+		let response = await freeTrialApiDetails(createFreeTrialPayload);
+		console.log('inside', response)
+		setLoader(false);
+		if (response.data.status === 200) {
+
+		} else {
+			if (response?.data?.messageList) {
+				if (response?.data?.messageList.message) {
+					
+				} else {
+					setFreeTrialFormError(response?.data?.messageList);
+				}
+			}
+			setLoader(false);
+		}
+	}
+
 	return (
 		<>
+			{open && <SimpleModal handleClose={handleClose} open={open} />}
 			<Box className='free-trial-create-form'>
 				<div className='logo-img'>
 					<img src={Logo} alt={t('HeaderLogo')} />
 				</div>
-				<form className='drawer-form-fields' noValidate autoComplete='off'>
+				<form 
+					className='drawer-form-fields' 
+					noValidate 
+					autoComplete='off'
+				>
 					<Box className='drawer-form-fields-group'>
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<TextField
@@ -34,7 +126,7 @@ export default function FreeTrial(props) {
 									</Fragment>
 								}
 								placeholder={t('firstNameLabel')}
-								value={''}
+								value={getFreeTrialFieldData(freeTrialFormData.firstName)}
 								name={t('firstNameLabel')}
 								//error={''}
 								// helperText={
@@ -43,7 +135,7 @@ export default function FreeTrial(props) {
 								// 	</>
 								// }
 								onChange={(e) => {
-									e.preventDefault();
+									setFreeTrialFieldData(freeTrialDataFields.firstName, e.target.value);
 								}}
 								InputLabelProps={{
 									shrink: true,
@@ -61,10 +153,10 @@ export default function FreeTrial(props) {
 									</Fragment>
 								}
 								placeholder={t('lastNameLabel')}
-								value={''}
+								value={getFreeTrialFieldData(freeTrialFormData.lastName)}
 								name={t('lastNameLabel')}
 								onChange={(e) => {
-									e.preventDefault();
+									setFreeTrialFieldData(freeTrialDataFields.lastName, e.target.value);
 								}}
 								// error={''}
 								// helperText={
@@ -98,10 +190,10 @@ export default function FreeTrial(props) {
 								// 			<ErrorIcon /> {''}
 								// 		</>
 								// }
-								value={''}
+								value={getFreeTrialFieldData(freeTrialFormData.businessEmail)}
 								name={t('businessEmail')}
 								onChange={(e) => {
-									//e.target.value
+									setFreeTrialFieldData(freeTrialDataFields.businessEmail, e.target.value);
 								}}
 								InputLabelProps={{
 									shrink: true,
@@ -122,7 +214,7 @@ export default function FreeTrial(props) {
 									</Fragment>
 								}
 								placeholder={t('businessName')}
-								value={''}
+								value={getFreeTrialFieldData(freeTrialFormData.businessName)}
 								name={t('businessName')}
 								//error={''}
 								// helperText={
@@ -131,7 +223,7 @@ export default function FreeTrial(props) {
 								// 	</>
 								// }
 								onChange={(e) => {
-									e.preventDefault();
+									setFreeTrialFieldData(freeTrialDataFields.businessName, e.target.value);
 								}}
 								InputLabelProps={{
 									shrink: true,
@@ -152,7 +244,7 @@ export default function FreeTrial(props) {
 									</Fragment>
 								}
 								placeholder={t('businessDomainName')}
-								value={''}
+								value={getFreeTrialFieldData(freeTrialFormData.businessDomainName)}
 								name={t('businessDomainName')}
 								//error={''}
 								// helperText={
@@ -161,7 +253,7 @@ export default function FreeTrial(props) {
 								// 	</>
 								// }
 								onChange={(e) => {
-									e.preventDefault();
+									setFreeTrialFieldData(freeTrialDataFields.businessDomainName, e.target.value);
 								}}
 								InputLabelProps={{
 									shrink: true,
@@ -186,7 +278,7 @@ export default function FreeTrial(props) {
 									</Fragment>
 								}
 								placeholder={t('passwordPlaceholder')}
-								value={''}
+								value={getFreeTrialFieldData(freeTrialFormData.password)}
 								type='password'
 								name={t('passwordPlaceholder')}
 								//error={''}
@@ -196,7 +288,7 @@ export default function FreeTrial(props) {
 								// 	</>
 								// }
 								onChange={(e) => {
-									e.preventDefault();
+									setFreeTrialFieldData(freeTrialDataFields.password, e.target.value);
 								}}
 								InputLabelProps={{
 									shrink: true,
@@ -206,7 +298,13 @@ export default function FreeTrial(props) {
 						</Box>
 
 						<Box className='form-submit'>
-							<OKRButton className={'btn-primary'} id={'start-free-trail'} text={'Start Free Trial'} />
+							<OKRButton 
+								disabled={false}
+								className={'btn-primary'} 
+								id={'start-free-trail'} 
+								text={(t('startFreeTrialBtn'))} 
+								// handleClick={handleSaveClick}
+							/>
 						</Box>
 					</Box>
 				</form>

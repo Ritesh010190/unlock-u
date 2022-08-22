@@ -66,6 +66,7 @@ import {
 	UPDATE_CONFIDENCE,
 	GET_WEEKLY_TREND_DETAILS,
 	GET_CONFIDENCE_ALERT,
+	FREE_TRIAL,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -163,3 +164,5 @@ export const updateConfidenceApi = (data) => putRequest(`${UPDATE_CONFIDENCE}`, 
 export const getWeeklyTrendDetailsAPI = (data) => getRequest(`${GET_WEEKLY_TREND_DETAILS}?${data}`, data);
 export const getConfidenceAlertAPI = (data) => getRequest(`${GET_CONFIDENCE_ALERT}?${data}`, data);
 
+//Free Trial
+export const freeTrialApi = (data) => postRequest(`${FREE_TRIAL}`, data);

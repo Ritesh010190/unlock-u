@@ -987,5 +987,10 @@
 	"selectTeam":"Please select a team",
 	"businessEmail":"Business Email",
 	"businessName":"Business Name",
-	"businessDomainName":"Business Domain Name"
+	"businessDomainName":"Business Domain Name",
+	"businessEmailRequired": "Please enter Business Email",
+	"businessNameRequired": "Please enter Business Name",
+	"businessDomainNameRequired": "Please enter Business Domain Name",
+	"passwordRequired": "Please enter Password",
+	"startFreeTrialBtn": "Start Free Trial"
 }
