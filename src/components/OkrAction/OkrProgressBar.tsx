@@ -213,7 +213,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
-		const regexp = /^[0-9\b]+$/;
+		const regexp = /^[0-9\\.b]+$/;
 		if (newValue === '' || regexp.test(newValue)) {
 			// newValue = parseInt(!Boolean(newValue) ? 0 : newValue);
 			setProgressValue(newValue);
@@ -552,6 +552,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								onChange={(e: any) => {
 									handleFieldChange(e.target.value);
 								}}
+								name='currency'
 								InputProps={{
 									inputComponent: NumberFormatComponent,
 									startAdornment: (
@@ -587,6 +588,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 								onChange={(e: any) => handleFieldChange(e.target.value)}
 								InputProps={{
+									inputComponent: NumberFormatComponent,
 									startAdornment: (
 										<InputAdornment position='start'>
 											<NumbersIcon />
@@ -853,11 +855,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								: '',
 						})}
 					</Typography>
-					{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 
+					{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && (
 						<Typography variant='h6' className='addOn'>
 							{t('progRestricted')}
 						</Typography>
-					}
+					)}
 					{okr.metricId === 1 ? (
 						//=== Percentage
 						<Box className='non-action-matric'>
