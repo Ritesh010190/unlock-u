@@ -24,29 +24,96 @@ interface FreeTrialProps {
 
 export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
 	const { handleClose, open } = props;
-	  const body = (
-		<div>
-		  <h2 id="simple-modal-title">Text in a modal</h2>
-		  <p id="simple-modal-description">
-			Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
-		  </p>
-		  <button onClick={handleClose}>
-			Submit
-		  </button>
-		</div>
-	  );
+	const { t } = useTranslation();
+	const body = (
+		<form className='drawer-form-fields' noValidate autoComplete='off'>
+			<Box className='drawer-input-field'>
+				<TextField
+					id='userName'
+					fullWidth
+					className='helperText-bottom'
+					required
+					label={
+						<Fragment>
+							<NameIcon />
+							{t('userName')}
+						</Fragment>
+					}
+					placeholder={t('userName')}
+					value={''}
+					name={t('userName')}
+					//error={''}
+					// helperText={
+					// 	<>
+					// 		<ErrorIcon /> error txt
+					// 	</>
+					// }
+					onChange={(e) => {
+						e.preventDefault();
+					}}
+					InputLabelProps={{
+						shrink: true,
+					}}
+					InputProps={{ 'aria-label': t('userName'), disableUnderline: true }}
+				/>
+			</Box>
+			<Box className='drawer-input-field'>
+				<TextField
+					id='userpsw'
+					fullWidth
+					className='helperText-bottom'
+					required
+					label={
+						<Fragment>
+							<BusinessPassword />
+							{t('passwordPlaceholder')}
+						</Fragment>
+					}
+					placeholder={t('passwordPlaceholder')}
+					value={''}
+					type='password'
+					name={t('passwordPlaceholder')}
+					//error={''}
+					// helperText={
+					// 	<>
+					// 		<ErrorIcon />
+					// 	</>
+					// }
+					onChange={(e) => {
+						e.preventDefault();
+					}}
+					InputLabelProps={{
+						shrink: true,
+					}}
+					InputProps={{ 'aria-label': t('passwordPlaceholder'), disableUnderline: true }}
+				/>
+			</Box>
 
-	  return (
+			<Box className='drawer-input-field form-submit'>
+				<OKRButton
+					disabled={false}
+					className={'btn-primary'}
+					id={'user-submit'}
+					text={t('submit')}
+					// handleClick={handleSaveClick}
+				/>
+			</Box>
+			{/* <button onClick={handleClose}>Submit</button> */}
+		</form>
+	);
+
+	return (
 		<Modal
 			open={open}
 			onClose={handleClose}
-			aria-labelledby="simple-modal-title"
-			aria-describedby="simple-modal-description"
+			aria-labelledby='simple-modal-title'
+			aria-describedby='simple-modal-description'
+			className='free-auth-popup'
 		>
-			{body}
+			<div className='free-auth-popup-inner'>{body}</div>
 		</Modal>
-	  )
-}
+	);
+};
 
 export const FreeTrial: React.FC<any> = (props) => {
 	const {

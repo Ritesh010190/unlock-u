@@ -992,5 +992,6 @@
 	"businessNameRequired": "Please enter Business Name",
 	"businessDomainNameRequired": "Please enter Business Domain Name",
 	"passwordRequired": "Please enter Password",
-	"startFreeTrialBtn": "Start Free Trial"
+	"startFreeTrialBtn": "Start Free Trial",
+	"userName":"User Name"
 }
