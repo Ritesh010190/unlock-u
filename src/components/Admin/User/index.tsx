@@ -1029,7 +1029,7 @@ export const User: React.FC<any> = (props) => {
 												/>
 											</Box>
 											<Box className='user-team-item'>
-												<OKRButton className='btn-count' text={'2'} />
+												<OKRButton className='btn-count' text={'+2'} />
 											</Box>
 											<Popper
 												key={user?.employeeCode}
@@ -1037,6 +1037,7 @@ export const User: React.FC<any> = (props) => {
 												anchorEl={anchorTeamEl}
 												transition
 												className={`popper-wrap`}
+												placement='bottom-start'
 											>
 												<ClickAwayListener onClickAway={handleClose}>
 													<TeamList />

@@ -4,7 +4,7 @@ import { TeamUserIcon, UserReportingToIcon } from '../../config/svg/CommonSvgIco
 
 export const TeamList: React.FC<any> = (props) => {
 	return (
-		<List className='user-team-lists-inner' component='div' disablePadding>
+		<List className='team-chip-hover popper-inner' component='div' disablePadding>
 			<ListItem component='div' key={'1'} id={`team-list-${1}`}>
 				<ListItemText className='team-details' disableTypography>
 					<ListItemAvatar>
@@ -61,6 +61,7 @@ export const TeamList: React.FC<any> = (props) => {
 					</Box>
 				</ListItemText>
 			</ListItem>
+			
 		</List>
 	);
 };
