@@ -25,7 +25,7 @@ export default function AlertDialog(props) {
 		} else if (module === 'calloutOnboarding') {
 			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else if (module === 'relogin') {
-			return type === 1 ? t('cancelBtn') : t('reloginLabel');
+			return type === 1 ? '' : t('reloginLabel');
 		} else {
 			return type === 1 ? t('cancelBtn') : t('yesLabel');
 		}
