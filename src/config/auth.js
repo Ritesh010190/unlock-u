@@ -133,27 +133,34 @@ export const request = async (path, data, method, axiosConfig) => {
 	console.log('request ==> tokenExpTime ==> ', tokenExpTime, toDate(Date.now()));
 	if (loginRequired && userDetail) {
 		if (!Boolean(token) || tokenExpTime <= toDate(Date.now())) {
-			const response = await refreshTokenPreRequest();
-			if (response) {
-				const idToken = response.idToken ? response.idToken : null;
-				const accessToken = response.accessToken ? response.accessToken : null;
-				const token = idToken ? jwtDecode(idToken) : null;
-				if (!Boolean(token)) {
-					reloadApplication();
-				} else {
-					const tokenExpTime = token.exp ? toDate(token.exp) : null;
-					if (tokenExpTime && tokenExpTime <= toDate(Date.now())) {
+			try {
+				const response = await refreshTokenPreRequest();
+				console.log('request ==> ', response);
+				if (response) {
+					const idToken = response.idToken ? response.idToken : null;
+					const accessToken = response.accessToken ? response.accessToken : null;
+					const token = idToken ? jwtDecode(idToken) : null;
+					if (!Boolean(token)) {
 						reloadApplication();
-					} else if (idToken && accessToken) {
-						myToken = idToken;
-						setLocalStorageItem('tokenId', JSON.stringify(idToken));
-						setLocalStorageItem('accessTokenId', JSON.stringify(accessToken));
-						return initiateAxiosCall(method, path, headers, data, axiosConfig);
 					} else {
-						reloadApplication();
+						const tokenExpTime = token.exp ? toDate(token.exp) : null;
+						if (tokenExpTime && tokenExpTime <= toDate(Date.now())) {
+							reloadApplication();
+						} else if (idToken && accessToken) {
+							myToken = idToken;
+							setLocalStorageItem('tokenId', JSON.stringify(idToken));
+							setLocalStorageItem('accessTokenId', JSON.stringify(accessToken));
+							return initiateAxiosCall(method, path, headers, data, axiosConfig);
+						} else {
+							reloadApplication();
+						}
 					}
+				} else {
+					reloadApplication();
 				}
-			} else {
+			} catch (error) {
+				console.log('request ==> ', error);
+				console.debug(error);
 				reloadApplication();
 			}
 		} else {
