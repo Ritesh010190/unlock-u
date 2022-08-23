@@ -128,7 +128,40 @@
 							}
 						}
 						.MuiChip-label {
+							font-size: $font-size-h6;
 							line-height: $line-height2;
+						}
+					}
+					.user-team-col {
+						display: inline-flex;
+						@include align-items(center);
+						flex-wrap: wrap;
+						width: 100%;
+						margin: -10px 0 0 -5px;
+
+						.user-team-item {
+							@include flex;
+							@include align-items(center);
+							margin: 10px 0 0 5px;
+							.leader-icon {
+								width: 20px;
+								height: 20px;
+								padding: 0px;
+								background: $color-bg-form;
+								position: relative;
+								margin-right: -5px;
+								z-index: 9;
+								cursor: default;
+								svg {
+									width: 12px;
+									height: 12px;
+								}
+							}
+						}
+						&.user-team-multi-col {
+							.user-team-chip {
+								max-width: 7.5em;
+							}
 						}
 					}
 				}
@@ -328,7 +361,7 @@
 	width: 360px;
 	margin-top: 0.5em;
 	margin-left: -1em;
-	z-index: 9;
+	z-index: 99;
 	position: absolute;
 	left: -3em;
 	top: 2em;
