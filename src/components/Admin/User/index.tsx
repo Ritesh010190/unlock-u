@@ -507,6 +507,46 @@ export const User: React.FC<any> = (props) => {
 		setAnchorTeamEl(null);
 		setCurrentUser(0);
 	};
+
+	const teamDisplayLogic = (team: any) => {
+		return (
+			<Box className='user-team-item'>
+				{team.isTeamLeader && (
+					<IconButton className='leader-icon'>
+						<LeaderIcon />
+					</IconButton>
+				)}
+				<Chip
+					className='user-team-chip'
+					style={{
+						backgroundColor: getRandomBackgroundColor(team?.backGroundColorCode),
+						color: getRandomColor(team?.colorCode),
+					}}
+					avatar={
+						team?.imagePath ? (
+							<Avatar className='avatar-default' alt={team?.teamName} src={team?.imagePath} />
+						) : (
+							<Avatar
+								style={{
+									backgroundColor: getRandomBackgroundColor(team?.backGroundColorCode),
+									color: getRandomColor(team?.colorCode),
+								}}
+								src={team?.imagePath}
+							>
+								{getUserName({
+									firstName: '',
+									lastName: '',
+									fullName: team?.teamName,
+								})}
+							</Avatar>
+						)
+					}
+					label={team?.teamName}
+				/>
+			</Box>
+		);
+	};
+
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -995,88 +1035,14 @@ export const User: React.FC<any> = (props) => {
 											<Box className='team-row'>
 												{user?.employeeTeamResponses.length > 0 &&
 													user?.employeeTeamResponses.map((team: any, index: number) => (
-														<Fragment>
-															{index <= 1 && (
-																<Box className='user-team-item'>
-																	{team.isTeamLeader && (
-																		<IconButton className='leader-icon'>
-																			<LeaderIcon />
-																		</IconButton>
-																	)}
-																	<Chip
-																		className='user-team-chip'
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(team?.backGroundColorCode),
-																			color: getRandomColor(team?.colorCode),
-																		}}
-																		avatar={
-																			team?.imagePath ? (
-																				<Avatar className='avatar-default' alt={team?.teamName} src={team?.imagePath} />
-																			) : (
-																				<Avatar
-																					style={{
-																						backgroundColor: getRandomBackgroundColor(team?.backGroundColorCode),
-																						color: getRandomColor(team?.colorCode),
-																					}}
-																					src={team?.imagePath}
-																				>
-																					{getUserName({
-																						firstName: '',
-																						lastName: '',
-																						fullName: team?.teamName,
-																					})}
-																				</Avatar>
-																			)
-																		}
-																		label={team?.teamName}
-																	/>
-																</Box>
-															)}
-														</Fragment>
+														<Fragment>{index <= 1 && teamDisplayLogic(team)}</Fragment>
 													))}
 											</Box>
 
 											<Box className='team-row'>
 												{user?.employeeTeamResponses.length >= 3 &&
 													user?.employeeTeamResponses.map((team: any, index: number) => (
-														<Fragment>
-															{index === 2 && (
-																<Box className='user-team-item'>
-																	{team.isTeamLeader && (
-																		<IconButton className='leader-icon'>
-																			<LeaderIcon />
-																		</IconButton>
-																	)}
-																	<Chip
-																		className='user-team-chip'
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(team?.backGroundColorCode),
-																			color: getRandomColor(team?.colorCode),
-																		}}
-																		avatar={
-																			team?.imagePath ? (
-																				<Avatar className='avatar-default' alt={team?.teamName} src={team?.imagePath} />
-																			) : (
-																				<Avatar
-																					style={{
-																						backgroundColor: getRandomBackgroundColor(team?.backGroundColorCode),
-																						color: getRandomColor(team?.colorCode),
-																					}}
-																					src={team?.imagePath}
-																				>
-																					{getUserName({
-																						firstName: '',
-																						lastName: '',
-																						fullName: team?.teamName,
-																					})}
-																				</Avatar>
-																			)
-																		}
-																		label={team?.teamName}
-																	/>
-																</Box>
-															)}
-														</Fragment>
+														<Fragment>{index === 2 && teamDisplayLogic(team)}</Fragment>
 													))}
 												{user?.employeeTeamResponses.length > 3 && (
 													<Box className='user-team-item'>
