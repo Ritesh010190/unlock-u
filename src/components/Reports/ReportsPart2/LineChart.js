@@ -4,31 +4,66 @@ import HighchartsReact from 'highcharts-react-official';
 import { Box, Typography } from '@material-ui/core';
 
 export const LineChart = (props) => {
+	const staticChartColors = ['#EA9246', '#FF9BE9', '#9F9CF5', '#2BEDE1'];
 	const columnWithGroupedChartData = {
 		chart: {
-			type: 'line',
+			type: 'areaspline',
 		},
 		credits: {
 			enabled: false,
 		},
 		title: {
-			text: '',
+			align: 'left',
+			text: '4 Weeks Report',
 		},
 		subtitle: {
 			text: '',
 		},
 		xAxis: {
-			categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+			title: {
+				text: 'Weeks',
+				style: {
+					color: '#738FB5',
+					fontSize: '10px',
+					fontWeight: '700',
+					textTransform: 'uppercase',
+				},
+			},
+			tickWidth: 0,
+			gridLineWidth: 0,
+			categories: ['Mar 14', 'Mar 21', 'Mar 28', 'Apr 4'],
 		},
 		yAxis: {
 			title: {
-				text: '',
+				text: 'Engagement Count',
+				style: {
+					color: '#738FB5',
+					fontSize: '10px',
+					fontWeight: '700',
+					textTransform: 'uppercase',
+				},
 			},
+			labels: {
+				useHTML: true,
+				format: '{value}',
+				style: {
+					color: '#738FB5',
+					fontSize: '10px',
+					fontWeight: '700',
+					textTransform: 'uppercase',
+				},
+			},
+			min: 0,
+			max: 5,
+			minTickInterval: 1,
+			tickInterval: 1,
 		},
 		tooltip: {
 			useHTML: true,
 			backgroundColor: '#292929',
 			borderColor: 'none',
+			headerFormat: '<span style="font-size:11px">Details</span><br>',
+			pointFormat: '<span style="color:{point.color}">{series.name}</span>: <b>{point.y}</b><br/>',
 			style: {
 				color: '#fff',
 				fontWeight: 'bold',
@@ -38,33 +73,87 @@ export const LineChart = (props) => {
 			},
 		},
 		plotOptions: {
-			line: {
-				dataLabels: {
+			series: {
+				marker: {
 					enabled: true,
 				},
-				enableMouseTracking: true,
+				stickyTracking: false,
 			},
+		},
+		legend: {
+			enabled: false,
+			itemStyle: {
+				color: '#292929',
+				fontWeight: 'normal',
+				textOverflow: 'undefined',
+				width: '120px',
+				fontFamily: 'Lato',
+				fontSize: '14px',
+			},
+		},
+		responsive: {
+			rules: [
+				{
+					condition: {
+						maxWidth: 400,
+					},
+					chartOptions: {
+						plotOptions: {
+							series: {
+								marker: {
+									radius: 2.5,
+								},
+							},
+							pointStart: 0,
+						},
+						legend: {
+							layout: 'vertical',
+							align: 'center',
+							verticalAlign: 'bottom',
+						},
+					},
+				},
+			],
 		},
 		series: [
 			{
-				name: 'Reggane',
-				data: [16.0, 18.2, 23.1, 27.9, 32.2, 36.4, 39.8, 38.4, 35.5, 29.2, 22.0, 17.8],
+				name: 'Me',
+				marker: {
+					enabled: true,
+					symbol: 'circle',
+				},
+				color: staticChartColors[0],
+				data: [2, 3, 1, 4],
 			},
 			{
-				name: 'Tallinn',
-				data: [-2.9, -3.6, -0.6, 4.8, 10.2, 14.5, 17.6, 16.5, 12.0, 6.5, 2.0, -0.9],
+				name: 'My Team Members',
+				marker: {
+					enabled: true,
+					symbol: 'circle',
+				},
+				color: staticChartColors[1],
+				data: [1, 2, 4, 5],
+			},
+			{
+				name: 'Org. Members',
+				marker: {
+					enabled: true,
+					symbol: 'circle',
+				},
+				color: staticChartColors[2],
+				data: [3, 2, 1, 0],
 			},
 		],
 	};
 
 	return (
 		<>
-			<Box className='weekly-trends-chart-bottom'>
-				<Typography variant='h4'>Line Chart</Typography>
-				<Box>
-					<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
-				</Box>
-			</Box>
+			{/* <Box className='weekly-trends-chart-bottom'> */}
+			{/* <Typography variant='h4'>Line Chart</Typography> */}
+			{/* <Box> */}
+			<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
+			{/* </Box>
+			</Box> */}
 		</>
 	);
 };

@@ -2,26 +2,32 @@ import React from 'react';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
-import { Box, IconButton, Menu, MenuItem, Typography } from '@material-ui/core';
+import { Avatar, Box, IconButton, Menu, MenuItem, Typography } from '@material-ui/core';
 import MoreVertIcon from '@material-ui/icons/MoreVert';
+import highchartsMore from 'highcharts/highcharts-more';
+import stock from 'highcharts/modules/stock';
+import { getUserName } from '../../../config/utils';
+
+highchartsMore(Highcharts);
+stock(Highcharts);
 
 const CustomLabel = ({ _name, _flag, _ctx, _employeeDetails }) => {
 	// console.log(name, flag, ctx);
 	const [anchorEl, setAnchorEl] = React.useState(null);
-	const open = Boolean(anchorEl);
-	const ITEM_HEIGHT = 48;
-	const options = ['None', 'Titania', 'Triton', 'Umbriel'];
-	setTimeout(() => {
-		const idDoc = document.getElementById('open_custom_menu');
-		console.log(idDoc);
-		if (idDoc) {
-			idDoc.addEventListener('click', function (event) {
-				event.preventDefault();
-				event.stopPropagation();
-				console.log('Working...', event);
-			});
-		}
-	}, 5000);
+	// const open = Boolean(anchorEl);
+	// const ITEM_HEIGHT = 48;
+	// const options = ['None', 'Titania', 'Triton', 'Umbriel'];
+	// setTimeout(() => {
+	// 	const idDoc = document.getElementById('open_custom_menu');
+	// 	console.log(idDoc);
+	// 	if (idDoc) {
+	// 		idDoc.addEventListener('click', function (event) {
+	// 			event.preventDefault();
+	// 			event.stopPropagation();
+	// 			console.log('Working...', event);
+	// 		});
+	// 	}
+	// }, 5000);
 
 	const handleClick = (event) => {
 		setAnchorEl(event.currentTarget);
@@ -38,13 +44,25 @@ const CustomLabel = ({ _name, _flag, _ctx, _employeeDetails }) => {
 				<Typography>&nbsp;&nbsp;&nbsp;&nbsp;Team</Typography>
 			</Box>
 			<Box className='flag' display='flex' justifyContent='center' alignItems='center'>
-				<img
+				<Avatar
+					className={'avatar-type3'}
+					src={
+						'https://unlockokrblobcdnqa.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/e892a454-8a5c-4334-8ec0-e6b12aae119b.jpg'
+					}
+				>
+					{getUserName({
+						firstName: 'Navin',
+						lastName: 'Pratap',
+						fullName: `Navin Pratap`,
+					})}
+				</Avatar>
+				{/* <img
 					alt=''
 					height={30}
 					width={30}
 					src='https://unlockokrblobcdnqa.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/e892a454-8a5c-4334-8ec0-e6b12aae119b.jpg'
-				/>
-				<Box>
+				/> */}
+				{/* <Box>
 					<IconButton
 						aria-label='more'
 						aria-controls='long-menu'
@@ -73,7 +91,7 @@ const CustomLabel = ({ _name, _flag, _ctx, _employeeDetails }) => {
 							</MenuItem>
 						))}
 					</Menu>
-				</Box>
+				</Box> */}
 			</Box>
 		</Box>
 	);
@@ -214,15 +232,30 @@ export const ColumnStackedGrouped = (props) => {
 			isOwner: 0,
 		},
 	];
+	const staticChartColors = ['#07A363', '#FF9401', '#FF0000', '#D5DAE1'];
+	// Grey - #D5DAE1
+	// Yellow - #FF9401
+	// Green - #07A363
+	// Red - #FF0000
 	const columnWithGroupedChartData = {
 		chart: {
 			type: 'column',
+			scrollablePlotArea: {
+				// minWidth: 200,
+				scrollPositionX: 1,
+			},
+			// zoomType: 'x',
+			// panning: true,
+			// panKey: 'shift',
+			// scrollablePlotArea: {
+			// 	minWidth: 400,
+			// },
 		},
 		credits: {
 			enabled: false,
 		},
 		title: {
-			text: '',
+			text: 'Overall Performance',
 		},
 		xAxis: {
 			title: {
@@ -237,6 +270,7 @@ export const ColumnStackedGrouped = (props) => {
 			labels: {
 				useHTML: true,
 				animate: true,
+				overflow: 'justify',
 				formatter: (ctx) => {
 					return renderToString(
 						<CustomLabel name={ctx.value} flag={ctx.value} ctx={ctx} employeeDetails={employeeDetails} />
@@ -246,6 +280,12 @@ export const ColumnStackedGrouped = (props) => {
 					textAlign: 'center',
 				},
 			},
+			min: 0,
+			max: 4,
+			scrollbar: {
+				enabled: true,
+			},
+			tickLength: 0,
 		},
 		yAxis: [
 			{
@@ -303,20 +343,10 @@ export const ColumnStackedGrouped = (props) => {
 				tickInterval: 2,
 			},
 		],
-		// yAxis: {
-		// 	allowDecimals: false,
-		// 	min: 0,
-		// 	title: {
-		// 		text: '',
-		// 	},
-		// },
 		legend: {
-			enabled: false,
+			enabled: true,
 		},
 		tooltip: {
-			// formatter: function () {
-			// 	return '<b>' + this.x + '</b><br/>' + this.series.name + ': ' + this.y + '<br/>Total: ' + this.point.stackTotal;
-			// },
 			shared: false,
 			useHTML: true,
 			backgroundColor: '#292929',
@@ -332,6 +362,14 @@ export const ColumnStackedGrouped = (props) => {
 		plotOptions: {
 			column: {
 				stacking: 'normal',
+				dataLabels: {
+					enabled: true,
+					useHTML: true,
+					borderWidth: 0,
+					// borderColor: '#fff',
+					format: '<span>{point.y}</span>',
+					// style: {},
+				},
 			},
 			series: {
 				marker: {
@@ -359,6 +397,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 08, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[0],
 					},
 					{
 						y: 1,
@@ -366,6 +405,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 09, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[0],
 					},
 					{
 						y: 1,
@@ -373,6 +413,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 10, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[0],
 					},
 					{
 						y: 1,
@@ -380,6 +421,103 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 11, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
 					},
 				],
 			},
@@ -402,6 +540,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 08, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[1],
 					},
 					{
 						y: 2,
@@ -409,6 +548,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 09, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[1],
 					},
 					{
 						y: 2,
@@ -416,6 +556,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 10, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[1],
 					},
 					{
 						y: 5,
@@ -423,6 +564,103 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 11, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Individual',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Individual',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 5,
+						xLabel: 'Individual',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Individual',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Individual',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 5,
+						xLabel: 'Individual',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Individual',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Individual',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 5,
+						xLabel: 'Individual',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
 					},
 				],
 			},
@@ -445,6 +683,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 08, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[2],
 					},
 					{
 						y: 1,
@@ -452,6 +691,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 09, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[2],
 					},
 					{
 						y: 3,
@@ -459,6 +699,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 10, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[2],
 					},
 					{
 						y: 2,
@@ -466,6 +707,103 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 11, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 3,
+						xLabel: 'Individual',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 2,
+						xLabel: 'Individual',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 3,
+						xLabel: 'Individual',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 2,
+						xLabel: 'Individual',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 1,
+						xLabel: 'Individual',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 3,
+						xLabel: 'Individual',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 2,
+						xLabel: 'Individual',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
 					},
 				],
 			},
@@ -492,6 +830,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 08, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[0],
 					},
 					{
 						y: 1,
@@ -499,6 +838,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 09, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[0],
 					},
 					{
 						y: 2,
@@ -506,6 +846,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 10, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[0],
 					},
 					{
 						y: 3,
@@ -513,6 +854,103 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 11, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Team',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Team',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 3,
+						xLabel: 'Team',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Team',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Team',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 3,
+						xLabel: 'Team',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Team',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 1,
+						xLabel: 'Team',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
+					},
+					{
+						y: 3,
+						xLabel: 'Team',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[0],
 					},
 				],
 			},
@@ -538,6 +976,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 08, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[1],
 					},
 					{
 						y: 2,
@@ -545,6 +984,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 09, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[1],
 					},
 					{
 						y: 2,
@@ -552,6 +992,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 10, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[1],
 					},
 					{
 						y: 2,
@@ -559,6 +1000,103 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 11, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 1,
+						xLabel: 'Team',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 1,
+						xLabel: 'Team',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 1,
+						xLabel: 'Team',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[1],
 					},
 				],
 			},
@@ -584,6 +1122,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 08, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[2],
 					},
 					{
 						y: 2,
@@ -591,6 +1130,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 09, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[2],
 					},
 					{
 						y: 4,
@@ -598,6 +1138,7 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 10, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[2],
 					},
 					{
 						y: 1,
@@ -605,13 +1146,110 @@ export const ColumnStackedGrouped = (props) => {
 						date: 'Aug 11, 21 (Q3)',
 						totalTeam: '',
 						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 3,
+						xLabel: 'Team',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 4,
+						xLabel: 'Team',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 1,
+						xLabel: 'Team',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 3,
+						xLabel: 'Team',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 4,
+						xLabel: 'Team',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 1,
+						xLabel: 'Team',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 3,
+						xLabel: 'Team',
+						date: 'Aug 08, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 2,
+						xLabel: 'Team',
+						date: 'Aug 09, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 4,
+						xLabel: 'Team',
+						date: 'Aug 10, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
+					},
+					{
+						y: 1,
+						xLabel: 'Team',
+						date: 'Aug 11, 21 (Q3)',
+						totalTeam: '',
+						totalMember: '',
+						color: staticChartColors[2],
 					},
 				],
 			},
 			{
 				name: 'Overall Progress',
 				type: 'spline',
-				data: [7, 7, 7, 7],
+				data: [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7],
 				tooltip: {
 					useHTML: true,
 					headerShape: 'square',

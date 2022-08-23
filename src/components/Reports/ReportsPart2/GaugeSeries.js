@@ -16,105 +16,107 @@ export const GaugeSeries = (props) => {
 			enabled: false,
 		},
 		title: {
-			text: 'Speedometer',
+			text: '',
 		},
 		pane: {
-			startAngle: -150,
-			endAngle: 150,
+			startAngle: -100,
+			endAngle: 100,
 			background: [
 				{
-					backgroundColor: {
-						linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
-						stops: [
-							[0, '#FFF'],
-							[1, '#333'],
-						],
-					},
+					backgroundColor: '#fff',
 					borderWidth: 0,
-					outerRadius: '109%',
+					outerRadius: 0,
 				},
 				{
-					backgroundColor: {
-						linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
-						stops: [
-							[0, '#333'],
-							[1, '#FFF'],
-						],
-					},
-					borderWidth: 1,
-					outerRadius: '107%',
-				},
-				{
-					// default background
-				},
-				{
-					backgroundColor: '#DDD',
+					backgroundColor: '#fff',
 					borderWidth: 0,
-					outerRadius: '105%',
-					innerRadius: '103%',
+					outerRadius: 0,
+				},
+				{
+					backgroundColor: '#fff',
+					borderWidth: 0,
+					outerRadius: 0,
+				},
+				{
+					backgroundColor: '#fff',
+					borderWidth: 0,
+					outerRadius: 0,
+					innerRadius: 0,
 				},
 			],
 		},
+
 		// the value axis
 		yAxis: {
 			min: 0,
-			max: 200,
+			max: 100,
 
 			minorTickInterval: 'auto',
 			minorTickWidth: 1,
 			minorTickLength: 10,
 			minorTickPosition: 'inside',
-			minorTickColor: '#666',
+			minorTickColor: '',
 
 			tickPixelInterval: 30,
 			tickWidth: 2,
 			tickPosition: 'inside',
 			tickLength: 10,
-			tickColor: '#666',
+			tickColor: '',
 			labels: {
 				step: 2,
 				rotation: 'auto',
+				formatter: function () {
+					return '';
+				},
 			},
 			title: {
-				text: 'km/h',
+				text: '',
 			},
 			plotBands: [
 				{
 					from: 0,
-					to: 120,
-					color: '#55BF3B', // green
-				},
-				{
-					from: 120,
-					to: 160,
-					color: '#DDDF0D', // yellow
-				},
-				{
-					from: 160,
-					to: 200,
+					to: 30,
 					color: '#DF5353', // red
+				},
+				{
+					from: 30,
+					to: 70,
+					color: '#DDDF0D', // yellow
+					className: 'my-Custom-class',
+					thickness: 20,
+				},
+				{
+					from: 70,
+					to: 100,
+					color: '#55BF3B', // green
 				},
 			],
 		},
+		// plotOptions: {
+		// 	gauge: {
+		// 		visible: true,
+		// 	},
+		// },
 		tooltip: {
-			useHTML: true,
-			backgroundColor: '#292929',
-			borderColor: 'none',
-			style: {
-				color: '#fff',
-				fontWeight: 'bold',
-				fontFamily: 'Lato',
-				fontSize: '12px',
-				zIndex: '1',
-			},
+			enabled: false,
+			visible: false,
 		},
 		series: [
 			{
-				name: 'Speed',
-				data: [80],
-				tooltip: {
-					valueSuffix: ' km/h',
-				},
+				name: 'Progress',
+				data: [
+					{
+						y: 80,
+						opacity: 0,
+						dataLabels: {
+							useHTML: true,
+							borderWidth: 0,
+							borderColor: '#fff',
+							format: '{series.name}<br><span style="font-size:2em; font-weight: bold">{point.y} %</span>',
+							style: {},
+						},
+					},
+				],
 			},
 		],
 	};

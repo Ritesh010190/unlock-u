@@ -12,9 +12,9 @@ export const ReportsPart2 = (props) => {
 	return (
 		<Box>
 			<Typography variant='h2'>Welcome to Reports Part 2</Typography>
-			{/* <ActivityGaugeChart /> */}
+			<ActivityGaugeChart />
 			<GaugeSeries />
-			<LineChart />
+			{/* <LineChart /> */}
 			<ColumnComparison />
 			<ColumnStackedGrouped />
 		</Box>
