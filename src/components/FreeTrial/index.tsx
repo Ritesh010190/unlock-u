@@ -10,7 +10,13 @@ import {
 	ErrorIcon,
 } from '../../config/svg/formElementIcons';
 import { OKRButton } from '../Common/OKRButton';
-import { freeTrialDataFields, defaultFreeTrialData, prepareApiPayload } from './FreeTrialHelper';
+import { 
+	freeTrialDataFields, 
+	defaultFreeTrialData, 
+	prepareApiPayload, 
+	freeTrialDataRequiredFields, 
+	isFieldValid, 
+} from './FreeTrialHelper';
 import Logo from '../../images/okr-logo.svg';
 
 interface SimpleModalProps {
@@ -164,11 +170,26 @@ export const FreeTrial: React.FC<any> = (props) => {
 	}
 
 	useEffect(() => {
-		handleOpen();
+		// handleOpen();
 	}, []);
 	
 	const getFreeTrialFieldData = (field: string) => {
 		return freeTrialFormData[field];
+	}
+
+	const validateUserForm = (): boolean => {
+		let isValid = true;
+		let errorList: any = {};
+		let requireFields = freeTrialDataRequiredFields;
+		requireFields.forEach((fieldName: string) => {
+			let fieldError = isFieldValid(fieldName, freeTrialFormData[fieldName], t);
+			if (fieldError !== '') {
+				errorList[fieldName] = fieldError;
+			}
+			isValid = isValid && fieldError === '';
+		});
+		setFreeTrialFormError(errorList);
+		return isValid;
 	}
 
 	const setFreeTrialFieldData = (field: string, value: any) => {
@@ -177,22 +198,25 @@ export const FreeTrial: React.FC<any> = (props) => {
 	};
 
 	const handleSaveClick = async (event: React.ChangeEvent<HTMLInputElement>) => {
-		setLoader(true);
-		event.preventDefault();
-		let createFreeTrialPayload: any = prepareApiPayload(freeTrialFormData);
-		let response = await freeTrialApiDetails(createFreeTrialPayload);
-		setLoader(false);
-		if (response?.status === 200) {
+		if (validateUserForm() === true) {
+			setLoader(true);
+			event.preventDefault();
+			let createFreeTrialPayload: any = prepareApiPayload(freeTrialFormData);
+			let response = await freeTrialApiDetails(createFreeTrialPayload);
 			setLoader(false);
-		} else {
-			if (response?.messageList) {
-				if (response?.messageList.message) {
-					
-				} else {
-					setFreeTrialFormError(response?.messageList);
+			if (response?.status === 200) {
+				setLoader(false);
+				setFreeTrialFormError({});
+			} else {
+				if (response?.messageList) {
+					if (response?.messageList.message) {
+						
+					} else {
+						setFreeTrialFormError(response?.messageList);
+					}
 				}
+				setLoader(false);
 			}
-			setLoader(false);
 		}
 	}
 
@@ -223,12 +247,13 @@ export const FreeTrial: React.FC<any> = (props) => {
 								placeholder={t('firstNameLabel')}
 								value={getFreeTrialFieldData(freeTrialFormData.firstName)}
 								name={t('firstNameLabel')}
-								//error={''}
-								// helperText={
-								// 	<>
-								// 		<ErrorIcon /> error txt
-								// 	</>
-								// }
+								error={(freeTrialFormError && freeTrialFormError[freeTrialFormData.firstName]) || ''}
+								helperText={
+									freeTrialFormError && freeTrialFormError[freeTrialFormData.firstName] &&
+									<>
+										<ErrorIcon /> error txt
+									</>
+								}
 								onChange={(e) => {
 									setFreeTrialFieldData(freeTrialDataFields.firstName, e.target.value);
 								}}

@@ -27,6 +27,8 @@ export const defaultFreeTrialData: FreeTrialDataProps = {
 	password: '',
 }
 
+export const freeTrialDataRequiredFields = ['firstName', 'lastName', 'emailId', 'companyName', 'domain', 'password'];
+
 export const FreeTrialRequiredFieldsErrorMsg: any = {
     firstName: 'firstNameRequired',
 	lastName: 'lastNameRequired',
