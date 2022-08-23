@@ -1,11 +1,3 @@
-import axios from "axios";
-// import { 
-//     freeTrialApiEmailIdDetails,
-//     freeTrialApiDomainDetails,
-//     freeTrialApiPasswordDetails,
-// } from '../../action/myGoal';
-import { isValidEmail } from '../../config/utils';
-
 export const freeTrialDataFields = {
 	firstName: 'firstName',
 	lastName: 'lastName',
@@ -75,7 +67,6 @@ export const isFieldValid = async (field: string, fieldValue: any, t: any, apis:
             }
 			return '';
         case freeTrialDataFields.password:
-            // console.log('freeTrialDataFields.password', freeTrialDataFields.password)
             if (fieldValue.trim() === '') {
                 return t(FreeTrialRequiredFieldsErrorMsg[field]);
             } else {

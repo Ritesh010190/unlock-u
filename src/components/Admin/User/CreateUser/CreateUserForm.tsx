@@ -210,7 +210,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 				<></>
 			)}
 			<form className='drawer-form-fields' noValidate autoComplete='off'>
-				{console.log('formError', formError, userDataFields)}
 				<>
 					<Box className='drawer-form-fields-group'>
 						<Box className='drawer-input-field drawer-input-field-col2'>

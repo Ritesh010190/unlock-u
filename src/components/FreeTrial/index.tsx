@@ -135,7 +135,7 @@ export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
 			aria-labelledby='simple-modal-title'
 			aria-describedby='simple-modal-description'
 			className='free-auth-popup'
-			// disableEscapeKeyDown
+			disableEscapeKeyDown
 		>
 			<div className='free-auth-popup-inner'>{body}</div>
 		</Modal>
@@ -166,7 +166,6 @@ export const FreeTrial: React.FC<any> = (props) => {
 	  };
 	
 	  const onCloseModal = (event: any, reason: any) => {
-		console.log('again1', reason)
 		if (reason && reason === "backdropClick") {
 			console.log('again2')
 			return
@@ -175,7 +174,7 @@ export const FreeTrial: React.FC<any> = (props) => {
 	}
 
 	useEffect(() => {
-		// handleOpen();
+		handleOpen();
 	}, []);
 	
 	const getFreeTrialFieldData = (field: string) => {
