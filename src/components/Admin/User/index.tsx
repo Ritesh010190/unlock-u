@@ -990,46 +990,54 @@ export const User: React.FC<any> = (props) => {
 											onMouseOver={(e: any) => handleTeamOpen(e, user?.employeeId)}
 											onMouseLeave={handleTeamClose}
 										>
-											<Box className='user-team-item'>
-												<IconButton className='leader-icon'>
-													<LeaderIcon />
-												</IconButton>
-												<Chip
-													className='user-team-chip'
-													style={{
-														backgroundColor: getRandomBackgroundColor(user?.employeeTeamResponses?.backGroundColorCode),
-														color: getRandomColor(user?.employeeTeamResponses?.colorCode),
-													}}
-													avatar={
-														user?.employeeTeamResponses?.imagePath ? (
-															<Avatar
-																className='avatar-default'
-																alt={user?.employeeTeamResponses?.teamName}
-																src={user?.employeeTeamResponses?.imagePath}
-															/>
-														) : (
-															<Avatar
-																style={{
-																	backgroundColor: getRandomBackgroundColor(
-																		user?.employeeTeamResponses?.backGroundColorCode
-																	),
-																	color: getRandomColor(user?.employeeTeamResponses?.colorCode),
-																}}
-																src={user?.employeeTeamResponses?.imagePath}
-															>
-																{getUserName({
-																	firstName: '',
-																	lastName: '',
-																	fullName: user?.employeeTeamResponses?.teamName,
-																})}
-															</Avatar>
-														)
-													}
-													label={user?.employeeTeamResponses?.teamName}
-												/>
+											<Box className='team-row'>
+												<Box className='user-team-item'>
+													<IconButton className='leader-icon'>
+														<LeaderIcon />
+													</IconButton>
+													<Chip
+														className='user-team-chip'
+														style={{
+															backgroundColor: getRandomBackgroundColor(
+																user?.employeeTeamResponses?.backGroundColorCode
+															),
+															color: getRandomColor(user?.employeeTeamResponses?.colorCode),
+														}}
+														avatar={
+															user?.employeeTeamResponses?.imagePath ? (
+																<Avatar
+																	className='avatar-default'
+																	alt={user?.employeeTeamResponses?.teamName}
+																	src={user?.employeeTeamResponses?.imagePath}
+																/>
+															) : (
+																<Avatar
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(
+																			user?.employeeTeamResponses?.backGroundColorCode
+																		),
+																		color: getRandomColor(user?.employeeTeamResponses?.colorCode),
+																	}}
+																	src={user?.employeeTeamResponses?.imagePath}
+																>
+																	{getUserName({
+																		firstName: '',
+																		lastName: '',
+																		fullName: user?.employeeTeamResponses?.teamName,
+																	})}
+																</Avatar>
+															)
+														}
+														label={user?.employeeTeamResponses?.teamName}
+													/>
+												</Box>
+												
 											</Box>
+											<Box className='team-row'>
+											
 											<Box className='user-team-item'>
 												<OKRButton className='btn-count' text={'+2'} />
+												</Box>
 											</Box>
 											<Popper
 												key={user?.employeeCode}
@@ -1038,6 +1046,7 @@ export const User: React.FC<any> = (props) => {
 												transition
 												className={`popper-wrap`}
 												placement='bottom-start'
+												//container={anchorTeamEl}
 											>
 												<ClickAwayListener onClickAway={handleClose}>
 													<TeamList />
