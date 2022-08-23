@@ -30,9 +30,9 @@ export const TeamList: React.FC<any> = (props) => {
 								</Avatar>
 							</ListItemAvatar>
 							<Box className='team-info'>
-								{team?.teamName.length > 26 ? (
+								{team?.teamName.length > 22 ? (
 									<Tooltip arrow title={team?.teamName}>
-										<Typography variant='h4'>{team?.teamName.substring(0, 26)}...</Typography>
+										<Typography variant='h4'>{team?.teamName.substring(0, 22)}...</Typography>
 									</Tooltip>
 								) : (
 									<Typography variant='h4'>{team?.teamName}</Typography>
@@ -44,9 +44,9 @@ export const TeamList: React.FC<any> = (props) => {
 									{team.isTeamLeader && (
 										<Typography variant='subtitle2'>
 											<UserReportingToIcon />
-											{userFullName.length > 15 ? (
+											{userFullName.length > 25 ? (
 												<Tooltip arrow title={userFullName}>
-													<span>{userFullName.substring(0, 15)}...</span>
+													<span>{userFullName.substring(0, 25)}...</span>
 												</Tooltip>
 											) : (
 												<Fragment>{userFullName}</Fragment>
