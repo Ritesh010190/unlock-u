@@ -508,7 +508,7 @@ export const User: React.FC<any> = (props) => {
 		setCurrentUser(0);
 	};
 
-	const teamDisplayLogic = (team: any) => {
+	const teamDisplayLogic = (team: any, charLength: any) => {
 		return (
 			<Box className='user-team-item'>
 				{team.isTeamLeader && (
@@ -541,7 +541,9 @@ export const User: React.FC<any> = (props) => {
 							</Avatar>
 						)
 					}
-					label={team?.teamName}
+					label={
+						team?.teamName.length > charLength ? <>{team?.teamName.substring(0, charLength)}...</> : team?.teamName
+					}
 				/>
 			</Box>
 		);
@@ -1035,14 +1037,16 @@ export const User: React.FC<any> = (props) => {
 											<Box className='team-row'>
 												{user?.employeeTeamResponses.length > 0 &&
 													user?.employeeTeamResponses.map((team: any, index: number) => (
-														<Fragment>{index <= 1 && teamDisplayLogic(team)}</Fragment>
+														<Fragment>
+															{index <= 1 && teamDisplayLogic(team, user?.employeeTeamResponses.length === 1 ? 14 : 6)}
+														</Fragment>
 													))}
 											</Box>
 
 											<Box className='team-row'>
 												{user?.employeeTeamResponses.length >= 3 &&
 													user?.employeeTeamResponses.map((team: any, index: number) => (
-														<Fragment>{index === 2 && teamDisplayLogic(team)}</Fragment>
+														<Fragment>{index === 2 && teamDisplayLogic(team, 6)}</Fragment>
 													))}
 												{user?.employeeTeamResponses.length > 3 && (
 													<Box className='user-team-item'>

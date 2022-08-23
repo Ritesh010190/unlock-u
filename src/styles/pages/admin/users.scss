@@ -106,8 +106,8 @@
 				&.user-col5 {
 					.user-team-chip {
 						position: relative;
-						max-width: 12em;
-						padding: 0 7px 0 37px;
+						//max-width: 12em;
+						padding: 0 10px 0 40px;
 						@include border-radius(12px);
 						font-size: $font-size-h6;
 						min-height: 22px;
@@ -165,7 +165,7 @@
 						}
 						&.user-team-multi-col {
 							.user-team-chip {
-								max-width: 7.5em;
+								//max-width: 7.5em;
 							}
 						}
 					}
