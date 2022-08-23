@@ -1,4 +1,4 @@
-import React, { useEffect, Fragment } from 'react';
+import React, { useEffect, useState, Fragment } from 'react';
 import { Typography, Box } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ThemeProvider, createTheme } from '@material-ui/core/styles';
@@ -10,6 +10,7 @@ import { MsalProvider } from '@azure/msal-react';
 import { msalConfig } from './config/azureAuthConfig';
 // import { GAinitialize, GApageView } from './config/utils';
 import './styles/base.scss';
+import AlertDialog from './components/Common/Dialog';
 /**
  * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
  * We recommend initializing this outside of your root component to ensure it is not re-initialized on re-renders
@@ -28,6 +29,15 @@ const App = (props) => {
 		},
 	});
 	const { t } = useTranslation();
+	const [modalOpen, setModalOpen] = useState(false);
+	const handleCloseModal = (e, type) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setModalOpen(false);
+	};
+	useEffect(() => {
+		setModalOpen(true);
+	}, []);
 	return (
 		<Fragment>
 			<MsalProvider instance={msalInstance}>
@@ -51,6 +61,14 @@ const App = (props) => {
 					</div>
 				</ThemeProvider>
 			</MsalProvider>
+			{modalOpen && (
+				<AlertDialog
+					module='relogin'
+					message={t('reloginMessage')}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalOpen}
+				/>
+			)}
 		</Fragment>
 	);
 };

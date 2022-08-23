@@ -984,5 +984,7 @@
 	"updateConfidence": "Update Confidence",
 	"receivedNewRequest": "Received New Request",
 	"viewAlignmentMaps": "View Alignment Maps",
-	"selectTeam":"Please select a team"
+	"selectTeam":"Please select a team",
+	"reloginLabel": "Re-login",
+	"reloginMessage": "System was left idol for a very long time please re-login"
 }
