@@ -986,5 +986,5 @@
 	"viewAlignmentMaps": "View Alignment Maps",
 	"selectTeam":"Please select a team",
 	"reloginLabel": "Re-login",
-	"reloginMessage": "System was left idle for a very long time please re-login"
+	"reloginMessage": "System was left idle for a very long time, please re-login"
 }

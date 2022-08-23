@@ -7,6 +7,8 @@ import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { DefaultOrigin } from '../config/constant';
 import { userIdentity, currentCycle } from '../config/utils';
+import store from '../store/configureStore';
+import { showIdleStatePopup } from '../action/common';
 
 const msalInstance = new PublicClientApplication(msalConfig);
 let myToken = '';
@@ -130,12 +132,11 @@ export const request = async (path, data, method, axiosConfig) => {
 		};
 	}
 
-	console.log('request ==> tokenExpTime ==> ', tokenExpTime, toDate(Date.now()));
+	// console.log('request ==> tokenExpTime ==> ', tokenExpTime, toDate(Date.now()));
 	if (loginRequired && userDetail) {
 		if (!Boolean(token) || tokenExpTime <= toDate(Date.now())) {
 			try {
 				const response = await refreshTokenPreRequest();
-				console.log('request ==> ', response);
 				if (response) {
 					const idToken = response.idToken ? response.idToken : null;
 					const accessToken = response.accessToken ? response.accessToken : null;
@@ -159,9 +160,8 @@ export const request = async (path, data, method, axiosConfig) => {
 					reloadApplication();
 				}
 			} catch (error) {
-				console.log('request ==> ', error);
 				console.debug(error);
-				reloadApplication();
+				store.dispatch(showIdleStatePopup(true));
 			}
 		} else {
 			return initiateAxiosCall(method, path, headers, data, axiosConfig);
