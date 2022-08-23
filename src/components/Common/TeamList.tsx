@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React from 'react';
 import { Avatar, Box, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
 import { TeamUserIcon, UserReportingToIcon } from '../../config/svg/CommonSvgIcon';
 
@@ -61,7 +61,6 @@ export const TeamList: React.FC<any> = (props) => {
 					</Box>
 				</ListItemText>
 			</ListItem>
-			
 		</List>
 	);
 };
