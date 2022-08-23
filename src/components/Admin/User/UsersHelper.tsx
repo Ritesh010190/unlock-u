@@ -11,7 +11,7 @@ export const userDataFields = {
 	designation: 'designation',
 	reportingTo: 'reportingTo',
 	roleId: 'roleId',
-	teamId: 'teamId',
+	teamId: 'teamRequests',
 };
 
 export interface UserDataProps {
@@ -22,7 +22,7 @@ export interface UserDataProps {
 	designation: string;
 	reportingTo: number;
 	roleId: number;
-	teamId: number;
+	teamRequests: any[];
 	employeeId?: number;
 }
 
@@ -35,10 +35,10 @@ export const defaultUserData: UserDataProps = {
 	designation: '',
 	reportingTo: 0,
 	roleId: 0,
-	teamId: 0,
+	teamRequests: [],
 };
 export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
-export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId'];
+export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamRequests'];
 export const userDataRequiredFieldsErrorMsg: any = {
 	firstName: 'firstNameRequired',
 	firstNameInvalid: 'firstNameInvalid',
@@ -47,7 +47,7 @@ export const userDataRequiredFieldsErrorMsg: any = {
 	emailIdInvalid: 'emailInvalid',
 	emailId: 'emailRequired',
 	designation: 'designationRequired',
-	teamId: 'organizationRequired',
+	teamRequests: 'organizationRequired',
 };
 
 /**
@@ -63,7 +63,7 @@ export const isFieldValid = (field: string, fieldValue: any, t: any): string => 
 		case userDataFields.lastName:
 			if (fieldValue.trim() === '') {
 				return t(userDataRequiredFieldsErrorMsg[field]);
-			} 
+			}
 			// else if (checkForSpace(fieldValue)) {
 			// 	return t(userDataRequiredFieldsErrorMsg[field + 'Invalid']);
 			// }
@@ -86,7 +86,7 @@ export const isFieldValid = (field: string, fieldValue: any, t: any): string => 
 	}
 };
 
-export const prepareApiPayload = (payload: any): UserDataProps => {
+export const prepareApiPayload = (payload: any, editUserDetails: any): UserDataProps => {
 	let createUserPayload: UserDataProps = Object.assign({}, defaultUserData);
 	createUserPayload.firstName = payload.firstName;
 	createUserPayload.lastName = payload.lastName;
@@ -100,8 +100,14 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 	if (payload.reportingTo && payload.reportingTo.length > 0) {
 		createUserPayload.reportingTo = payload.reportingTo[0].value;
 	}
-	if (payload.teamId && payload.teamId.length > 0) {
-		createUserPayload.teamId = payload.teamId[0].value;
+	if (payload.teamRequests && payload.teamRequests.length > 0) {
+
+		createUserPayload.teamRequests = payload.teamRequests.map((teamData: any) => {
+			return {
+				isActive: true,
+				teamId: teamData.teamId
+			};
+		});
 	}
 	return createUserPayload;
 };
@@ -109,7 +115,7 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 export const prepareAddAnotherFormData = (formData: any) => {
 	let formDefaultData = Object.assign({}, defaultUserData);
 	formDefaultData.designation = formData.designation;
-	formDefaultData.teamId = formData.teamId;
+	formDefaultData.teamRequests = formData.teamRequests;
 	formDefaultData.roleId = formData.roleId;
 	return formDefaultData;
 };
@@ -133,17 +139,18 @@ export const prepareEditUserFormData = (userData: any) => {
 	} else {
 		formDefaultData.reportingTo = 0;
 	}
-	formDefaultData.teamId = [
-		{
-			label: userData.employeeTeamResponses.teamName,
-			value: userData.employeeTeamResponses.teamId,
-			imagePath: userData.employeeTeamResponses.imagePath,
-			secondaryText: userData.employeeTeamResponses.organisationHead,
-			count: userData.employeeTeamResponses.employeeCount,
-			colorCode: userData.employeeTeamResponses.colorCode,
-			backGroundColorCode: userData.employeeTeamResponses.backGroundColorCode,
-		},
-	];
+	formDefaultData.teamRequests = userData.employeeTeamResponses.map((employeeTeam: any) => {
+
+		return {
+			label: employeeTeam.teamName,
+			value: employeeTeam.teamId,
+			imagePath: employeeTeam.imagePath,
+			secondaryText: employeeTeam.organisationHead,
+			count: employeeTeam.employeeCount,
+			colorCode: employeeTeam.colorCode,
+			backGroundColorCode: employeeTeam.backGroundColorCode,
+		}
+	});
 	formDefaultData.roleId = [
 		{
 			label: userData.roleName,
