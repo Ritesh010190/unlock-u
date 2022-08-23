@@ -38,6 +38,8 @@ axios.interceptors.response.use(
 			return new Promise(function (resolve, reject) {
 				refreshToken(originalRequest, 'resp', resolve, reject);
 			});
+		} else if (error.response.status === 400) {
+			return error
 		} else {
 			reloadApplication();
 		}
@@ -179,7 +181,6 @@ const reloadApplication = () => {
 };
 
 const initiateAxiosCall = (method, path, headers, data, axiosConfig) => {
-	console.log('Testing', method, path, headers, data, axiosConfig);
 	return axios({
 		method,
 		url: path,

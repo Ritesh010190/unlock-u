@@ -142,9 +142,14 @@ export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
 	);
 };
 
+let timerId: NodeJS.Timeout;
+
 export const FreeTrial: React.FC<any> = (props) => {
 	const {
 		freeTrialApiDetails,
+		freeTrialApiEmailIdDetails,
+		freeTrialApiDomainDetails,
+		freeTrialApiPasswordDetails,
 	} = props;
 	const [freeTrialFormData, setFreeTrialFormData] = useState<any>(defaultFreeTrialData);
 	const [freeTrialFormError, setFreeTrialFormError] = useState<any>({});
@@ -177,28 +182,40 @@ export const FreeTrial: React.FC<any> = (props) => {
 		return freeTrialFormData[field];
 	}
 
-	const validateUserForm = (): boolean => {
+	const validateUserForm = async () => {
 		let isValid = true;
 		let errorList: any = {};
 		let requireFields = freeTrialDataRequiredFields;
-		requireFields.forEach((fieldName: string) => {
-			let fieldError = isFieldValid(fieldName, freeTrialFormData[fieldName], t);
+		for (let i = 0; i < requireFields.length; i++) {
+			const fieldName = requireFields[i];
+			let fieldError = await isFieldValid(fieldName, freeTrialFormData[fieldName], t, {password: freeTrialApiPasswordDetails, domain: freeTrialApiDomainDetails, email: freeTrialApiEmailIdDetails});
 			if (fieldError !== '') {
 				errorList[fieldName] = fieldError;
 			}
 			isValid = isValid && fieldError === '';
-		});
+		}
 		setFreeTrialFormError(errorList);
 		return isValid;
 	}
-
+	
 	const setFreeTrialFieldData = (field: string, value: any) => {
 		setFreeTrialFormData({ ...freeTrialFormData, [field]: value });
 		setFreeTrialFormError({ ...freeTrialFormError, [field]: '' });
+
+		if (timerId) {
+			clearTimeout(timerId);
+		}
+		timerId = setTimeout(() => validateFreeTrialFieldData(field, value), 300);
 	};
 
+	const validateFreeTrialFieldData = async (field: string, value: any) => {
+		let fieldError = await isFieldValid(field, value, t, { password: freeTrialApiPasswordDetails, domain: freeTrialApiDomainDetails, email: freeTrialApiEmailIdDetails });
+		setFreeTrialFormError({ ...freeTrialFormError, [field]: fieldError || '' });
+	}
+
 	const handleSaveClick = async (event: React.ChangeEvent<HTMLInputElement>) => {
-		if (validateUserForm() === true) {
+		event.preventDefault();
+		if (await validateUserForm() === true) {
 			setLoader(true);
 			event.preventDefault();
 			let createFreeTrialPayload: any = prepareApiPayload(freeTrialFormData);
@@ -227,6 +244,7 @@ export const FreeTrial: React.FC<any> = (props) => {
 				<div className='logo-img'>
 					<img src={Logo} alt={t('HeaderLogo')} />
 				</div>
+				{console.log('freeTrialFormError', freeTrialFormError, freeTrialFormData)}
 				<form 
 					className='drawer-form-fields' 
 					noValidate 
@@ -245,13 +263,13 @@ export const FreeTrial: React.FC<any> = (props) => {
 									</Fragment>
 								}
 								placeholder={t('firstNameLabel')}
-								value={getFreeTrialFieldData(freeTrialFormData.firstName)}
+								value={getFreeTrialFieldData(freeTrialDataFields.firstName)}
 								name={t('firstNameLabel')}
-								error={(freeTrialFormError && freeTrialFormError[freeTrialFormData.firstName]) || ''}
+								error={(freeTrialFormError && freeTrialFormError[freeTrialDataFields.firstName]) || ''}
 								helperText={
-									freeTrialFormError && freeTrialFormError[freeTrialFormData.firstName] &&
+									freeTrialFormError && freeTrialFormError[freeTrialDataFields.firstName] &&
 									<>
-										<ErrorIcon /> error txt
+										<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.firstName] || ''}
 									</>
 								}
 								onChange={(e) => {
@@ -273,17 +291,18 @@ export const FreeTrial: React.FC<any> = (props) => {
 									</Fragment>
 								}
 								placeholder={t('lastNameLabel')}
-								value={getFreeTrialFieldData(freeTrialFormData.lastName)}
+								value={getFreeTrialFieldData(freeTrialDataFields.lastName)}
 								name={t('lastNameLabel')}
 								onChange={(e) => {
 									setFreeTrialFieldData(freeTrialDataFields.lastName, e.target.value);
 								}}
-								// error={''}
-								// helperText={
-								// 	<>
-								// 			<ErrorIcon /> {''}
-								// 		</>
-								// }
+								error={(freeTrialFormError && freeTrialFormError[freeTrialDataFields.lastName]) || ''}
+								helperText={
+									freeTrialFormError && freeTrialFormError[freeTrialDataFields.lastName] &&
+									<>
+										<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.lastName] || ''}
+									</>
+								}
 								InputLabelProps={{
 									shrink: true,
 								}}
@@ -303,14 +322,14 @@ export const FreeTrial: React.FC<any> = (props) => {
 									</Fragment>
 								}
 								placeholder={t('emailAddressPlaceholder')}
-								// error={''}
-
-								// helperText={
-								// 	<>
-								// 			<ErrorIcon /> {''}
-								// 		</>
-								// }
-								value={getFreeTrialFieldData(freeTrialFormData.emailId)}
+								error={(freeTrialFormError && freeTrialFormError[freeTrialDataFields.emailId]) || ''}
+								helperText={
+									freeTrialFormError && freeTrialFormError[freeTrialDataFields.emailId] &&
+									<>
+										<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.emailId] || ''}
+									</>
+								}
+								value={getFreeTrialFieldData(freeTrialDataFields.emailId)}
 								name={t('businessEmail')}
 								onChange={(e) => {
 									setFreeTrialFieldData(freeTrialDataFields.emailId, e.target.value);
@@ -334,14 +353,15 @@ export const FreeTrial: React.FC<any> = (props) => {
 									</Fragment>
 								}
 								placeholder={t('businessName')}
-								value={getFreeTrialFieldData(freeTrialFormData.companyName)}
+								value={getFreeTrialFieldData(freeTrialDataFields.companyName)}
 								name={t('businessName')}
-								//error={''}
-								// helperText={
-								// 	<>
-								// 		<ErrorIcon />
-								// 	</>
-								// }
+								error={(freeTrialFormError && freeTrialFormError[freeTrialDataFields.companyName]) || ''}
+								helperText={
+									freeTrialFormError && freeTrialFormError[freeTrialDataFields.companyName] &&
+									<>
+										<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.companyName] || ''}
+									</>
+								}
 								onChange={(e) => {
 									setFreeTrialFieldData(freeTrialDataFields.companyName, e.target.value);
 								}}
@@ -364,14 +384,15 @@ export const FreeTrial: React.FC<any> = (props) => {
 									</Fragment>
 								}
 								placeholder={t('businessDomainName')}
-								value={getFreeTrialFieldData(freeTrialFormData.domain)}
+								value={getFreeTrialFieldData(freeTrialDataFields.domain)}
 								name={t('businessDomainName')}
-								//error={''}
-								// helperText={
-								// 	<>
-								// 		<ErrorIcon />
-								// 	</>
-								// }
+								error={(freeTrialFormError && freeTrialFormError[freeTrialDataFields.domain]) || ''}
+								helperText={
+									freeTrialFormError && freeTrialFormError[freeTrialDataFields.domain] &&
+									<>
+										<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.domain] || ''}
+									</>
+								}
 								onChange={(e) => {
 									setFreeTrialFieldData(freeTrialDataFields.domain, e.target.value);
 								}}
@@ -398,15 +419,16 @@ export const FreeTrial: React.FC<any> = (props) => {
 									</Fragment>
 								}
 								placeholder={t('passwordPlaceholder')}
-								value={getFreeTrialFieldData(freeTrialFormData.password)}
+								value={getFreeTrialFieldData(freeTrialDataFields.password)}
 								type='password'
 								name={t('passwordPlaceholder')}
-								//error={''}
-								// helperText={
-								// 	<>
-								// 		<ErrorIcon />
-								// 	</>
-								// }
+								error={(freeTrialFormError && freeTrialFormError[freeTrialDataFields.password]) || ''}
+								helperText={
+									freeTrialFormError && freeTrialFormError[freeTrialDataFields.password] &&
+									<>
+										<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.password] || ''}
+									</>
+								}
 								onChange={(e) => {
 									setFreeTrialFieldData(freeTrialDataFields.password, e.target.value);
 								}}

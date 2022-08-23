@@ -67,6 +67,9 @@ import {
 	GET_WEEKLY_TREND_DETAILS,
 	GET_CONFIDENCE_ALERT,
 	FREE_TRIAL,
+	FREE_TRIAL_EMAILID,
+	FREE_TRIAL_DOMAIN,
+	FREE_TRIAL_PASSWORD,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -166,3 +169,6 @@ export const getConfidenceAlertAPI = (data) => getRequest(`${GET_CONFIDENCE_ALER
 
 //Free Trial
 export const freeTrialApi = (data) => postRequestFreeTrial(`${FREE_TRIAL}`, data, { isProfileUrl: true });
+export const freeTrialApiEmailId = (data) => postRequestFreeTrial(`${FREE_TRIAL_EMAILID}`, data, { isProfileUrl: true });
+export const freeTrialApiDomain = (data) => postRequestFreeTrial(`${FREE_TRIAL_DOMAIN}`, data, { isProfileUrl: true });
+export const freeTrialApiPassword = (data) => postRequestFreeTrial(`${FREE_TRIAL_PASSWORD}`, data, { isProfileUrl: true });

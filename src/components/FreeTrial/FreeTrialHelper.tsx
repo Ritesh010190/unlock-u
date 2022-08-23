@@ -1,4 +1,10 @@
-
+import axios from "axios";
+// import { 
+//     freeTrialApiEmailIdDetails,
+//     freeTrialApiDomainDetails,
+//     freeTrialApiPasswordDetails,
+// } from '../../action/myGoal';
+import { isValidEmail } from '../../config/utils';
 
 export const freeTrialDataFields = {
 	firstName: 'firstName',
@@ -40,17 +46,43 @@ export const FreeTrialRequiredFieldsErrorMsg: any = {
     domainExists: '',
 }
 
-export const isFieldValid = (field: string, fieldValue: any, t: any): string => {
+export const isFieldValid = async (field: string, fieldValue: any, t: any, apis: any) => {
+    console.log('fieldValue', fieldValue)
     switch (field) {
         case freeTrialDataFields.firstName:
         case freeTrialDataFields.lastName:
-        case freeTrialDataFields.emailId:
         case freeTrialDataFields.companyName:
-        case freeTrialDataFields.domain:
-        case freeTrialDataFields.password:
             if (fieldValue.trim() === '') {
                 return t(FreeTrialRequiredFieldsErrorMsg[field]);
             }
+            return '';
+        case freeTrialDataFields.domain:
+            // console.log('freeTrialDataFields.domain', freeTrialDataFields.domain)
+            if (fieldValue.trim() === '') {
+                return t(FreeTrialRequiredFieldsErrorMsg[field]);
+            } else {
+                const api = apis.domain;
+                return await api({ domain: fieldValue });
+            }
+            return '';
+        case freeTrialDataFields.emailId:
+            // console.log('freeTrialDataFields.emailId', freeTrialDataFields.emailId)
+            if (fieldValue.trim() === '') {
+				return t(FreeTrialRequiredFieldsErrorMsg[field]);
+			} else {
+                const api = apis.email;
+                return await api({ emailId: fieldValue });
+            }
+			return '';
+        case freeTrialDataFields.password:
+            // console.log('freeTrialDataFields.password', freeTrialDataFields.password)
+            if (fieldValue.trim() === '') {
+                return t(FreeTrialRequiredFieldsErrorMsg[field]);
+            } else {
+                const api = apis.password;
+                return await api({ password: fieldValue });
+            }
+            return '';
         default:
             return '';
     }

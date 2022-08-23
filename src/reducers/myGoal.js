@@ -35,6 +35,12 @@ const INITIAL_STATE = {
 	checkInStatus: '',
 	freeTrialData: {},
 	freeTrialStatus: '',
+	freeTrialEmailIdData: {},
+	freeTrialEmailIdStatus: '',
+	freeTrialDomainData: {},
+	freeTrialDomainStatus: '',
+	freeTrialPasswordData: {},
+	freeTrialPasswordStatus: '',
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -417,6 +423,69 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				...state,
 				freeTrialData: {},
 				freeTrialStatus: 'failed',
+			};
+		};
+		case actionTypes.FREE_TRIAL_EMAILID_PENDING: {
+			return {
+				...state,
+				freeTrialEmailIdData: {},
+				freeTrialEmailIdStatus: 'pending',
+			};
+		};
+		case actionTypes.FREE_TRIAL_EMAILID_SUCCESS: {
+			return {
+				...state,
+				freeTrialEmailIdData: action.payload.messageList.emailId,
+				freeTrialEmailIdStatus: 'success',
+			};
+		};
+		case actionTypes.FREE_TRIAL_EMAILID_FAILED: {
+			return {
+				...state,
+				freeTrialEmailIdData: {},
+				freeTrialEmailIdStatus: 'failed',
+			};
+		};
+		case actionTypes.FREE_TRIAL_DOMAIN_PENDING: {
+			return {
+				...state,
+				freeTrialDomainData: {},
+				freeTrialDomainStatus: 'pending',
+			};
+		};
+		case actionTypes.FREE_TRIAL_DOMAIN_SUCCESS: {
+			return {
+				...state,
+				freeTrialDomainData: action.payload.messageList.emailId,
+				freeTrialDomainStatus: 'success',
+			};
+		};
+		case actionTypes.FREE_TRIAL_DOMAIN_FAILED: {
+			return {
+				...state,
+				freeTrialDomainData: {},
+				freeTrialDomainStatus: 'failed',
+			};
+		};
+		case actionTypes.FREE_TRIAL_PASSWORD_PENDING: {
+			return {
+				...state,
+				freeTrialPasswordData: {},
+				freeTrialPasswordStatus: 'pending',
+			};
+		};
+		case actionTypes.FREE_TRIAL_PASSWORD_SUCCESS: {
+			return {
+				...state,
+				freeTrialPasswordData: action.payload.messageList.emailId,
+				freeTrialPasswordStatus: 'success',
+			};
+		};
+		case actionTypes.FREE_TRIAL_PASSWORD_FAILED: {
+			return {
+				...state,
+				freeTrialPasswordData: {},
+				freeTrialPasswordStatus: 'failed',
 			};
 		};
 		default:

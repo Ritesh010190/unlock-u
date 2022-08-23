@@ -264,3 +264,6 @@ export const GET_CONFIDENCE_ALERT = `${OkrManagement}/Confidence/Alert`;
 
 //Free Trial
 export const FREE_TRIAL = `${OkrTrialEnv}/bookdemo`;
+export const FREE_TRIAL_EMAILID = `${OkrTrialEnv}/check-emailid`;
+export const FREE_TRIAL_DOMAIN = `${OkrTrialEnv}/check-domain`;
+export const FREE_TRIAL_PASSWORD = `${OkrTrialEnv}/check-password`;
