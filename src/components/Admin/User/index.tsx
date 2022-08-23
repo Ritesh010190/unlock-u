@@ -1032,13 +1032,13 @@ export const User: React.FC<any> = (props) => {
 											aria-owns={openPopper ? 'mouse-over-popover' : undefined}
 											aria-haspopup='true'
 											onMouseOver={(e: any) => handleTeamOpen(e, user?.employeeId)}
-											onMouseLeave={handleTeamClose}
+											//onMouseLeave={handleTeamClose}
 										>
 											<Box className='team-row'>
 												{user?.employeeTeamResponses.length > 0 &&
 													user?.employeeTeamResponses.map((team: any, index: number) => (
 														<Fragment>
-															{index <= 1 && teamDisplayLogic(team, user?.employeeTeamResponses.length === 1 ? 14 : 6)}
+															{index <= 1 && teamDisplayLogic(team, user?.employeeTeamResponses.length === 1 ? 14 : 5)}
 														</Fragment>
 													))}
 											</Box>
@@ -1046,7 +1046,7 @@ export const User: React.FC<any> = (props) => {
 											<Box className='team-row'>
 												{user?.employeeTeamResponses.length >= 3 &&
 													user?.employeeTeamResponses.map((team: any, index: number) => (
-														<Fragment>{index === 2 && teamDisplayLogic(team, 6)}</Fragment>
+														<Fragment>{index === 2 && teamDisplayLogic(team, 5)}</Fragment>
 													))}
 												{user?.employeeTeamResponses.length > 3 && (
 													<Box className='user-team-item'>
