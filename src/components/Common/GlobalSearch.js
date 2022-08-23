@@ -34,6 +34,7 @@ const GlobalSearch = (props) => {
 	const [loading, setLoading] = useState(false);
 	const [searchTyped, setSearchTyped] = useState(true);
 	const [searchClass, setSearchClass] = useState(false);
+	const [searchResult, setSearchResult] = useState([]);
 	const [initial, setInitial] = useState({
 		isLoading: false,
 		options: [],
@@ -114,8 +115,10 @@ const GlobalSearch = (props) => {
 		setSearchTyped(false);
 		if (list) {
 			const options = list;
+			setSearchResult(options);
 			return { options, totalCount: paggingInfo?.totalRecords || 0 };
 		} else {
+			setSearchResult([]);
 			return { options: [], totalCount: 0 };
 		}
 	};
@@ -304,6 +307,18 @@ const GlobalSearch = (props) => {
 		}
 	};
 
+	const handleEnterClick = (e) => {
+		if (e.keyCode === 13 && searchResult.length && module === 'global') {
+			// Execute the search on enter click.
+			setLocalStorageItem('currentUser', JSON.stringify(searchResult[0]));
+			props.resetOkr();
+			props.updatePrevRoute(props.currentRoute);
+			history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+			ref.current.clear();
+		}
+	};
+
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<Box className={searchClass ? 'search-menu-active' : ''}>
@@ -376,6 +391,7 @@ const GlobalSearch = (props) => {
 						);
 					}}
 					useCache={false}
+					onKeyDown={handleEnterClick}
 				/>
 			</Box>
 		</ClickAwayListener>
