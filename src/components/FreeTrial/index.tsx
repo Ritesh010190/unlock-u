@@ -14,9 +14,10 @@ import { freeTrialDataFields, defaultFreeTrialData, prepareApiPayload } from './
 import Logo from '../../images/okr-logo.svg';
 
 interface SimpleModalProps {
-	handleClose?: any;
+	onCloseModal?: any;
 	open?: any;
 	param?: any;
+	handleClose?: any;
 }
 
 interface FreeTrialProps {
@@ -24,7 +25,7 @@ interface FreeTrialProps {
 }
 
 export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
-	const { handleClose, open } = props;
+	const { onCloseModal, open, handleClose } = props;
 	const { t } = useTranslation();
 	const [credentials, setCredentials] = useState({ staticUserName: 'FreeTrialUser', staticPassword: 'Admin@123' });
 	const [param, setParam] = useState({ userName: '', password: '' });
@@ -38,7 +39,7 @@ export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
 		} 
 	}
 
-	const handleCompareCredentials = () => {
+	const handleCompareCredentials = (event: any) => {
 		if (param.userName === credentials.staticUserName && param.password === credentials.staticPassword) {
 			handleClose();
 		}
@@ -114,7 +115,7 @@ export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
 					className={'btn-primary'}
 					id={'user-submit'}
 					text={t('submit')}
-					handleClick={handleCompareCredentials}
+					handleClick={(event) => handleCompareCredentials(event)}
 				/>
 			</Box>
 			{/* <button onClick={handleClose}>Submit</button> */}
@@ -124,10 +125,11 @@ export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
 	return (
 		<Modal
 			open={open}
-			onClose={handleClose}
+			onClose={onCloseModal}
 			aria-labelledby='simple-modal-title'
 			aria-describedby='simple-modal-description'
 			className='free-auth-popup'
+			// disableEscapeKeyDown
 		>
 			<div className='free-auth-popup-inner'>{body}</div>
 		</Modal>
@@ -143,14 +145,23 @@ export const FreeTrial: React.FC<any> = (props) => {
 	const [loader, setLoader] = useState(false);
 	const { t } = useTranslation();
 	const [open, setOpen] = useState(false);
+
 	const handleOpen = () => {
 		setOpen(true);
 	  };
-	
-	  const handleClose = () => {
-		setOpen(false);
-	  };
 
+	  const handleClose = () => {
+		  setOpen(false);
+	  };
+	
+	  const onCloseModal = (event: any, reason: any) => {
+		console.log('again1', reason)
+		if (reason && reason === "backdropClick") {
+			console.log('again2')
+			return
+		};
+		handleClose();
+	}
 
 	useEffect(() => {
 		handleOpen();
@@ -187,7 +198,7 @@ export const FreeTrial: React.FC<any> = (props) => {
 
 	return (
 		<>
-			{open && <SimpleModal handleClose={handleClose} open={open} />}
+			{open && <SimpleModal onCloseModal={onCloseModal} open={open} handleClose={handleClose} />}
 			<Box className='free-trial-create-form'>
 				<div className='logo-img'>
 					<img src={Logo} alt={t('HeaderLogo')} />

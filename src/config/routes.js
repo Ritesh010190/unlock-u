@@ -406,7 +406,7 @@ export default function AppRoutes(props) {
 
 	return (
 		<Switch>
-			<Route path='/secretlogin' exact component={SignInComponent} />
+			<Route path='/secretlogin' exact component={SignInComponent} />   
 			<Route path='/sso-login' exact component={SsoLogin} />
 			<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
 			<Route path='/reset-password' exact component={ResetPasswordComponent} />
