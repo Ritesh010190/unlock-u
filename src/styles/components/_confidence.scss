@@ -122,7 +122,7 @@
 /**contributor list popover css start here**/
 .confidence-list-popper {
 	background: $color-white;
-	@include box-shadow(2px 0px 10px rgba($color-primary1, 0.12));
+	@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
 	@include border-radius(6px);
 	z-index: 99;
 	max-width: 297px;

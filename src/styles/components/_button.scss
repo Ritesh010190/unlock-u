@@ -620,4 +620,23 @@ body {
 			}
 		}
 	}
+
+	.btn-count {
+		background: $color-primary1;
+		color: $color-white;
+		width: auto;
+		min-width: 18px;
+		min-height: 18px;
+		height: 18px;
+		padding: 0 2px;
+		font-size: $font-size-subtitle2;
+		font-weight: $font-weight-bold;
+		line-height: $line-height5;
+		@include border-radius(100px);
+
+		position: relative;
+		&:hover {
+			background: $color-primary1;
+		}
+	}
 }
