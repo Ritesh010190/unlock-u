@@ -1270,11 +1270,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			) : type === 'okr' ? (
-				<Box className='obj-progress-new'>
-					<Typography variant='h2'>
-						{okr.score}
-						<sup>%</sup>
-					</Typography>
+				<Box className='obj-progress'>
+					<Typography>{okr.score}%</Typography>
 					<Slider
 						aria-label={t('MyGoalProgressSlider')}
 						style={{ color }}
@@ -1284,23 +1281,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						step={10}
 						disabled
 					/>
+					{okr.goalProgressTime && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
+						<Typography variant='h6'>Updated {getTime(okr.goalProgressTime)}</Typography>
+					)}
 				</Box>
-			) : // <Box className='obj-progress'>
-			// 	<Typography>{okr.score}%</Typography>
-			// 	<Slider
-			// 		aria-label={t('MyGoalProgressSlider')}
-			// 		style={{ color }}
-			// 		value={okr.score}
-			// 		valueLabelDisplay='off'
-			// 		marks={false}
-			// 		step={10}
-			// 		disabled
-			// 	/>
-			// 	{okr.goalProgressTime && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
-			// 		<Typography variant='h6'>Updated {getTime(okr.goalProgressTime)}</Typography>
-			// 	)}
-			// </Box>
-			currentUser ||
+			) : currentUser ||
 			  createKr ||
 			  props.readOnlyView === true ||
 			  props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
