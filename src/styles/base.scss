@@ -33,6 +33,7 @@
 @import './components/weightSelection';
 @import './components/confidence';
 @import './components/weeklyTrends';
+@import './components/popper';
 
 //pages
 @import './layout/drawer';
@@ -758,6 +759,23 @@ body {
 			padding: 0;
 			@include justify-content(flex-end);
 			@include animation(fade-in 2.1s);
+		}
+	}
+	&.relogin-dialog {
+		.MuiDialog-paper {
+			.MuiDialogContent-root {
+				max-width: 100%;
+				@include flex;
+				@include align-items(center);
+				flex-direction: column;
+				text-align: center;
+			}
+			.MuiDialogActions-root {
+				@include justify-content(center);
+				button {
+					margin: 0;
+				}
+			}
 		}
 	}
 }
