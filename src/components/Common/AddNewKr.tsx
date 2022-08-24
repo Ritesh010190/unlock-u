@@ -68,7 +68,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 	}, [newKeyList]);
 
 	const updateDueDays = (startDt: any, endDt: any) => {
-		const diffInDays = getDueDays(startDt, endDt);
+		const diffInDays = getDueDays(startDt, endDt, props.userSelectedCycle);
 		return diffInDays;
 	};
 
