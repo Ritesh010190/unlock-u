@@ -762,11 +762,15 @@ export const checkForSpace = (value) => {
 	return value.match(/\s/g);
 };
 
-export const isConversationDisabled = (type, okr, kr) => {
-	return (
-		(type === 1 && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) ||
-		(type === 2 && kr?.goalStatusId === Enums.GOAL_STATUS_DRAFT)
-	);
+export const isConversationDisabled = (type, okr, kr, currentUser = 0) => {
+	if (currentUser) {
+		return false;
+	} else {
+		return (
+			(type === 1 && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) ||
+			(type === 2 && kr?.goalStatusId === Enums.GOAL_STATUS_DRAFT)
+		);
+	}
 };
 
 export const isConversationUnread = (type, okr, kr) => {

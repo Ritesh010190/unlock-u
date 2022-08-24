@@ -266,6 +266,7 @@
 	}
 	&.select-search-team-dropdown {
 		.react-select__control {
+			max-height: 96px;
 			.react-select__value-container {
 				.react-select__multi-value {
 					.react-select__multi-value__label {

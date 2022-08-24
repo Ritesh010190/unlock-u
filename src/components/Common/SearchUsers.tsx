@@ -354,7 +354,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const handleEnterClick = (e: any) => {
-		if (e.keyCode === 13 && resultResponse.length) {
+		if (e.keyCode === 13 && resultResponse.length === 1) {
 			_handleOnChange([resultResponse[0]]);
 		}
 	};
@@ -422,8 +422,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 													option.firstName ? (
 														<span>
 															{t('leaderLabelText')}&nbsp;-&nbsp;
-															<span 
-																className='organization-leader-name' 
+															<span
+																className='organization-leader-name'
 																// onClick={leaderClicked}
 															>
 																{option.firstName} {option.lastName}
