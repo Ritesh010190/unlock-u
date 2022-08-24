@@ -769,6 +769,9 @@ body {
 				@include align-items(center);
 				flex-direction: column;
 				text-align: center;
+				svg {
+					margin-left: 1em;
+				}
 			}
 			.MuiDialogActions-root {
 				@include justify-content(center);
