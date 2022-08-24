@@ -25,6 +25,7 @@ const INITIAL_STATE = {
 	userSelectedCycle: {},
 	isUserAdded: false,
 	teamCycleDetails: [],
+	isSessionExpire: false,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -99,6 +100,11 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				teamCycleDetails: action.payload,
+			};
+		case actionTypes.IDLE_STATE_SESSION_EXPIRE:
+			return {
+				...state,
+				isSessionExpire: action.payload || false,
 			};
 		default:
 			return { ...state };
