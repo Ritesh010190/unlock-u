@@ -1032,7 +1032,7 @@ export const User: React.FC<any> = (props) => {
 											aria-owns={openPopper ? 'mouse-over-popover' : undefined}
 											aria-haspopup='true'
 											onMouseOver={(e: any) => handleTeamOpen(e, user?.employeeId)}
-											//onMouseLeave={handleTeamClose}
+											onMouseLeave={handleTeamClose}
 										>
 											<Box className='team-row'>
 												{user?.employeeTeamResponses.length > 0 &&
