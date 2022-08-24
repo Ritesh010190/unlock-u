@@ -52,7 +52,9 @@ import TermsOfUse from '../components/TermsOfUse';
 import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
+import FreeTrial from '../containers/Guest/FreeTrial';
 // import { GApageView } from './utils';
+
 export default function AppRoutes(props) {
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -400,10 +402,11 @@ export default function AppRoutes(props) {
 	const LogoutComponent = () => <Logout {...props} />;
 	const InternalServerErrorComponent = () => <InternalServerError {...props} />;
 	const UnderMaintainenceComponent = () => <UnderMaintainence {...props} />;
+	const FreeTrialComponent = () => <FreeTrial {...props} />;
 
 	return (
 		<Switch>
-			<Route path='/secretlogin' exact component={SignInComponent} />
+			<Route path='/secretlogin' exact component={SignInComponent} />   
 			<Route path='/sso-login' exact component={SsoLogin} />
 			<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
 			<Route path='/reset-password' exact component={ResetPasswordComponent} />
@@ -414,6 +417,7 @@ export default function AppRoutes(props) {
 			<Route path={'/logout'} exact component={LogoutComponent} />
 			<Route path={'/500'} exact component={InternalServerErrorComponent} />
 			<Route path={'/under-maintenance'} exact component={UnderMaintainenceComponent} />
+			<Route path={'/free-trial'} exact component={FreeTrialComponent} />
 
 			<RenderRoute>
 				<PrivateRoute path={ADMIN} exact component={Admin} />

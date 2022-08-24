@@ -794,3 +794,54 @@
 		}
 	}
 }
+/**free trial start form css start here**/
+.free-trial-create-form {
+	padding: 1.25em 3.75em 2.5em;
+	max-width: 980px;
+	margin: 0 auto;
+	.logo-img {
+		max-width: 160px;
+		margin: 0 auto 1.875em;
+		img {
+			max-width: 100%;
+		}
+	}
+	form {
+		background: $color-white;
+		padding: 2.5em 0;
+		@include border-radius(6px);
+		width: 100%;
+	}
+	.form-submit {
+		padding: 0 3.75em;
+		button {
+			margin: 1em 0 0;
+		}
+	}
+}
+/**free trial auth popup css start here**/
+.free-auth-popup {
+	@include flex;
+	@include align-items(center);
+	@include justify-content(center);
+	z-index: 9999 !important;
+	.free-auth-popup-inner {
+		position: absolute;
+		width: 30em;
+		padding: 30px;
+		background: $color-white;
+		@include border-radius(6px);
+		.drawer-form-fields {
+			.drawer-input-field {
+				padding-left: 0px;
+				padding-right: 0px;
+				&.form-submit {
+					padding-bottom: 0px;
+					button {
+						margin-left: 0px;
+					}
+				}
+			}
+		}
+	}
+}
