@@ -17,6 +17,7 @@ import {
 	freeTrialDataRequiredFields, 
 	isFieldValid, 
 } from './FreeTrialHelper';
+import { FreeTrialCredentials } from '../../config/constant';
 import Logo from '../../images/okr-logo.svg';
 
 interface SimpleModalProps {
@@ -46,8 +47,9 @@ export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
 	}
 
 	const handleCompareCredentials = (event: any) => {
-		if (param.userName === credentials.staticUserName && param.password === credentials.staticPassword) {
-			handleClose();
+		if (param.userName === FreeTrialCredentials.userName && 
+			param.password === FreeTrialCredentials.password) {
+				handleClose();
 		}
 	}
 	
