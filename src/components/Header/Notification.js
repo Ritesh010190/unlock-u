@@ -223,8 +223,8 @@ export default function Notification(props) {
 		setNotificationData([]);
 		setAlertData([]);
 		if (
-			props?.userUnreadNotificationResult.notificationCount === 0 &&
-			props?.userUnreadNotificationResult.alertCount > 0
+			props?.userUnreadNotificationResult?.notificationCount === 0 &&
+			props?.userUnreadNotificationResult?.alertCount > 0
 		) {
 			setValue(1);
 			setAllAlertRead(false);
@@ -868,8 +868,8 @@ export default function Notification(props) {
 	const getNotificationTab = (tab, text) => {
 		const count =
 			tab === 0
-				? parseInt(props?.userUnreadNotificationResult.notificationCount)
-				: parseInt(props?.userUnreadNotificationResult.alertCount);
+				? parseInt(props?.userUnreadNotificationResult?.notificationCount)
+				: parseInt(props?.userUnreadNotificationResult?.alertCount);
 		return count ? (
 			<Badge color='secondary' variant='dot' invisible={count === 0}>
 				{text}
@@ -1002,8 +1002,8 @@ export default function Notification(props) {
 			<Tooltip title={t('notificationLabel')} arrow>
 				<IconButton
 					className={
-						parseInt(props?.userUnreadNotificationResult.notificationCount) +
-							parseInt(props?.userUnreadNotificationResult.alertCount) >
+						parseInt(props?.userUnreadNotificationResult?.notificationCount) +
+							parseInt(props?.userUnreadNotificationResult?.alertCount) >
 							0
 							? 'notification-btn notification-btn-alert'
 							: 'notification-btn'
@@ -1019,8 +1019,8 @@ export default function Notification(props) {
 						overlap='rectangular'
 						invisible={
 							!props.notificationHighLight &&
-							parseInt(props?.userUnreadNotificationResult.notificationCount) +
-							parseInt(props?.userUnreadNotificationResult.alertCount) ===
+							parseInt(props?.userUnreadNotificationResult?.notificationCount) +
+							parseInt(props?.userUnreadNotificationResult?.alertCount) ===
 							0
 						}
 					>
@@ -1076,9 +1076,9 @@ export default function Notification(props) {
 					{loader && <LinearLoader data={props.listNotificationSuccess} />}
 					<NotificationTabPanel value={value} index={0} id='notification-tab-content'>
 						<List autoFocusItem={openNotification} id='menu-list-grow'>
-							{props?.userUnreadNotificationResult.notificationCount ? (
+							{props?.userUnreadNotificationResult?.notificationCount ? (
 								<Typography className='unread-message-count'>
-									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.notificationCount })}
+									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult?.notificationCount })}
 								</Typography>
 							) : (
 								<></>
@@ -1278,9 +1278,9 @@ export default function Notification(props) {
 					</NotificationTabPanel>
 					<NotificationTabPanel value={value} index={1} id='alert-tab-content'>
 						<List id='menu-list-grow'>
-							{props?.userUnreadNotificationResult.alertCount ? (
+							{props?.userUnreadNotificationResult?.alertCount ? (
 								<Typography className='unread-message-count'>
-									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.alertCount })}
+									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult?.alertCount })}
 								</Typography>
 							) : (
 								<></>

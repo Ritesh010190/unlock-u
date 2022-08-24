@@ -34,9 +34,17 @@ let localStorageMock = (function () {
 Object.defineProperty(window, 'localStorage', { value: localStorageMock });
 configure({ adapter: new Adapter() });
 
+const crypto = require('crypto');
+
+Object.defineProperty(global.self, 'crypto', {
+	value: {
+		getRandomValues: (arr) => crypto.randomBytes(arr.length),
+	},
+});
+
 global.document.createRange = () => ({
-	setStart: () => {},
-	setEnd: () => {},
+	setStart: () => { },
+	setEnd: () => { },
 	commonAncestorContainer: {
 		nodeName: 'BODY',
 		ownerDocument: document,
