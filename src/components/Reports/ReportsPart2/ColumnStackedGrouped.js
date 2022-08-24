@@ -333,8 +333,12 @@ export const ColumnStackedGrouped = (props) => {
 						textTransform: 'uppercase',
 					},
 					formatter: (detail) => {
-						console.log(detail);
-						return detail.value === 0 ? `${detail.value} %` : `${detail.value}0 %`;
+						// console.log(detail);
+						return detail && detail.value === 0
+							? `${detail.value} %`
+							: detail && detail.value
+							? `${detail.value}0 %`
+							: '';
 					},
 				},
 				min: 0,
