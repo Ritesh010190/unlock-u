@@ -11,7 +11,7 @@ export const userDataFields = {
 	designation: 'designation',
 	reportingTo: 'reportingTo',
 	roleId: 'roleId',
-	teamId: 'teamRequests',
+	teamId: 'teamId',
 };
 
 export interface UserDataProps {
@@ -22,7 +22,7 @@ export interface UserDataProps {
 	designation: string;
 	reportingTo: number;
 	roleId: number;
-	teamRequests: any[];
+	teamId: any[];
 	employeeId?: number;
 }
 
@@ -35,10 +35,10 @@ export const defaultUserData: UserDataProps = {
 	designation: '',
 	reportingTo: 0,
 	roleId: 0,
-	teamRequests: [],
+	teamId: [],
 };
 export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
-export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamRequests'];
+export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId'];
 export const userDataRequiredFieldsErrorMsg: any = {
 	firstName: 'firstNameRequired',
 	firstNameInvalid: 'firstNameInvalid',
@@ -47,7 +47,7 @@ export const userDataRequiredFieldsErrorMsg: any = {
 	emailIdInvalid: 'emailInvalid',
 	emailId: 'emailRequired',
 	designation: 'designationRequired',
-	teamRequests: 'organizationRequired',
+	teamId: 'organizationRequired',
 };
 
 /**
@@ -86,7 +86,7 @@ export const isFieldValid = (field: string, fieldValue: any, t: any): string => 
 	}
 };
 
-export const prepareApiPayload = (payload: any, editUserDetails: any): UserDataProps => {
+export const prepareApiPayload = (payload: any): UserDataProps => {
 	let createUserPayload: UserDataProps = Object.assign({}, defaultUserData);
 	createUserPayload.firstName = payload.firstName;
 	createUserPayload.lastName = payload.lastName;
@@ -100,13 +100,9 @@ export const prepareApiPayload = (payload: any, editUserDetails: any): UserDataP
 	if (payload.reportingTo && payload.reportingTo.length > 0) {
 		createUserPayload.reportingTo = payload.reportingTo[0].value;
 	}
-	if (payload.teamRequests && payload.teamRequests.length > 0) {
-
-		createUserPayload.teamRequests = payload.teamRequests.map((teamData: any) => {
-			return {
-				isActive: true,
-				teamId: teamData.teamId
-			};
+	if (payload.teamId && payload.teamId.length > 0) {
+		createUserPayload.teamId = payload.teamId.map((teamData: any) => {
+			return teamData.value;
 		});
 	}
 	return createUserPayload;
@@ -115,7 +111,7 @@ export const prepareApiPayload = (payload: any, editUserDetails: any): UserDataP
 export const prepareAddAnotherFormData = (formData: any) => {
 	let formDefaultData = Object.assign({}, defaultUserData);
 	formDefaultData.designation = formData.designation;
-	formDefaultData.teamRequests = formData.teamRequests;
+	formDefaultData.teamId = formData.teamId;
 	formDefaultData.roleId = formData.roleId;
 	return formDefaultData;
 };
@@ -139,8 +135,7 @@ export const prepareEditUserFormData = (userData: any) => {
 	} else {
 		formDefaultData.reportingTo = 0;
 	}
-	formDefaultData.teamRequests = userData.employeeTeamResponses.map((employeeTeam: any) => {
-
+	formDefaultData.teamId = userData.employeeTeamResponses.map((employeeTeam: any) => {
 		return {
 			label: employeeTeam.teamName,
 			value: employeeTeam.teamId,
