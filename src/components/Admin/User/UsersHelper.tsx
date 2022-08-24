@@ -22,7 +22,7 @@ export interface UserDataProps {
 	designation: string;
 	reportingTo: number;
 	roleId: number;
-	teamId: any[];
+	teamId: number[];
 	employeeId?: number;
 }
 
