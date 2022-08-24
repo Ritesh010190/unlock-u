@@ -37,7 +37,7 @@ export default function AlertDialog(props) {
 
 	return (
 		<Dialog
-			className='default-dialog'
+			className={`default-dialog ${module === 'relogin' ? 'relogin-dialog' : ''}`}
 			open={modalOpen}
 			keepMounted
 			transitionDuration={DrawerTransitionSetting}
