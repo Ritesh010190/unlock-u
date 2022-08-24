@@ -27,14 +27,9 @@ interface SimpleModalProps {
 	handleClose?: any;
 }
 
-interface FreeTrialProps {
-	
-}
-
 export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
 	const { onCloseModal, open, handleClose } = props;
 	const { t } = useTranslation();
-	const [credentials, setCredentials] = useState({ staticUserName: 'FreeTrialUser', staticPassword: 'Admin@123' });
 	const [param, setParam] = useState({ userName: '', password: '' });
   
 	const handleCredentials = (parame: any, e: any) => {
@@ -169,7 +164,6 @@ export const FreeTrial: React.FC<any> = (props) => {
 	
 	  const onCloseModal = (event: any, reason: any) => {
 		if (reason && reason === "backdropClick") {
-			console.log('again2')
 			return
 		};
 		handleClose();

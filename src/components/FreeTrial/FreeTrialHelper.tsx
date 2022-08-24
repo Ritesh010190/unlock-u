@@ -39,7 +39,6 @@ export const FreeTrialRequiredFieldsErrorMsg: any = {
 }
 
 export const isFieldValid = async (field: string, fieldValue: any, t: any, apis: any) => {
-    console.log('fieldValue', fieldValue)
     switch (field) {
         case freeTrialDataFields.firstName:
         case freeTrialDataFields.lastName:
@@ -49,7 +48,6 @@ export const isFieldValid = async (field: string, fieldValue: any, t: any, apis:
             }
             return '';
         case freeTrialDataFields.domain:
-            // console.log('freeTrialDataFields.domain', freeTrialDataFields.domain)
             if (fieldValue.trim() === '') {
                 return t(FreeTrialRequiredFieldsErrorMsg[field]);
             } else {
@@ -58,7 +56,6 @@ export const isFieldValid = async (field: string, fieldValue: any, t: any, apis:
             }
             return '';
         case freeTrialDataFields.emailId:
-            // console.log('freeTrialDataFields.emailId', freeTrialDataFields.emailId)
             if (fieldValue.trim() === '') {
 				return t(FreeTrialRequiredFieldsErrorMsg[field]);
 			} else {
