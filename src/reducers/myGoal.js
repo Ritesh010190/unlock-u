@@ -268,7 +268,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 		case actionTypes.RESET_OKR: {
 			return {
 				...INITIAL_STATE,
-				okrMasterData: state.okrMasterData
+				okrMasterData: state.okrMasterData,
 			};
 		}
 		case actionTypes.ARCHIVE_OKR_PENDING: {
@@ -410,84 +410,84 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				freeTrialData: {},
 				freeTrialStatus: 'pending',
 			};
-		};
+		}
 		case actionTypes.FREE_TRIAL_SUCCESS: {
 			return {
 				...state,
 				freeTrialData: action.payload.messageList,
 				freeTrialStatus: 'success',
 			};
-		};
+		}
 		case actionTypes.FREE_TRIAL_FAILED: {
 			return {
 				...state,
 				freeTrialData: {},
 				freeTrialStatus: 'failed',
 			};
-		};
+		}
 		case actionTypes.FREE_TRIAL_EMAILID_PENDING: {
 			return {
 				...state,
 				freeTrialEmailIdData: {},
 				freeTrialEmailIdStatus: 'pending',
 			};
-		};
+		}
 		case actionTypes.FREE_TRIAL_EMAILID_SUCCESS: {
 			return {
 				...state,
 				freeTrialEmailIdData: action.payload.messageList.emailId,
 				freeTrialEmailIdStatus: 'success',
 			};
-		};
+		}
 		case actionTypes.FREE_TRIAL_EMAILID_FAILED: {
 			return {
 				...state,
 				freeTrialEmailIdData: {},
 				freeTrialEmailIdStatus: 'failed',
 			};
-		};
+		}
 		case actionTypes.FREE_TRIAL_DOMAIN_PENDING: {
 			return {
 				...state,
 				freeTrialDomainData: {},
 				freeTrialDomainStatus: 'pending',
 			};
-		};
+		}
 		case actionTypes.FREE_TRIAL_DOMAIN_SUCCESS: {
 			return {
 				...state,
 				freeTrialDomainData: action.payload.messageList.emailId,
 				freeTrialDomainStatus: 'success',
 			};
-		};
+		}
 		case actionTypes.FREE_TRIAL_DOMAIN_FAILED: {
 			return {
 				...state,
 				freeTrialDomainData: {},
 				freeTrialDomainStatus: 'failed',
 			};
-		};
+		}
 		case actionTypes.FREE_TRIAL_PASSWORD_PENDING: {
 			return {
 				...state,
 				freeTrialPasswordData: {},
 				freeTrialPasswordStatus: 'pending',
 			};
-		};
+		}
 		case actionTypes.FREE_TRIAL_PASSWORD_SUCCESS: {
 			return {
 				...state,
 				freeTrialPasswordData: action.payload.messageList.emailId,
 				freeTrialPasswordStatus: 'success',
 			};
-		};
+		}
 		case actionTypes.FREE_TRIAL_PASSWORD_FAILED: {
 			return {
 				...state,
 				freeTrialPasswordData: {},
 				freeTrialPasswordStatus: 'failed',
 			};
-		};
+		}
 		default:
 			return state;
 	}

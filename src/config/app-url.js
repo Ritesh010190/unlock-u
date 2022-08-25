@@ -20,7 +20,7 @@ export const PEOPLEMAPS = '/people-maps';
 export const PRIVACY_POLICY = '/privacy-policy';
 export const TERMS_OF_USE = '/terms-of-use';
 export const ADMIN_ROUTES = ['admin', 'forbidden'];
-export const UNAUTHORIZED = '/unauthorized'
+export const UNAUTHORIZED = '/unauthorized';
 export const USER_ROUTES = [
 	'admin',
 	'unlock-me',
