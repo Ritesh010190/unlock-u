@@ -204,7 +204,11 @@ export const FreeTrial: React.FC<any> = (props) => {
 	};
 
 	const validateFreeTrialFieldData = async (field: string, value: any) => {
-		let fieldError = await isFieldValid(field, value, t, { password: freeTrialApiPasswordDetails, domain: freeTrialApiDomainDetails, email: freeTrialApiEmailIdDetails });
+		let fieldError = await isFieldValid(field, value, t, { 
+			password: freeTrialApiPasswordDetails, 
+			domain: freeTrialApiDomainDetails, 
+			email: freeTrialApiEmailIdDetails 
+		});
 		setFreeTrialFormError({ ...freeTrialFormError, [field]: fieldError || '' });
 	}
 
@@ -239,7 +243,6 @@ export const FreeTrial: React.FC<any> = (props) => {
 				<div className='logo-img'>
 					<img src={Logo} alt={t('HeaderLogo')} />
 				</div>
-				{console.log('freeTrialFormError', freeTrialFormError, freeTrialFormData)}
 				<form 
 					className='drawer-form-fields' 
 					noValidate 
