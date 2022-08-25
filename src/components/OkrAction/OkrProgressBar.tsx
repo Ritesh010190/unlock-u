@@ -532,7 +532,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<Typography variant='subtitle2'>$2,500,000</Typography>
 							</Box>
 							<Box className='popup-progress-rail'>
-								<Slider aria-label={t('MyGoalProgressSlider')} style={{ color }} value={okr.score} />
+								<Slider
+									aria-label={t('MyGoalProgressSlider')}
+									style={{ color }}
+									// value={okr.currentValue || okr.krCurrentValue}
+									value={progressValue}
+									min={0}
+									max={100}
+									valueLabelDisplay='off'
+									marks={false}
+									step={10}
+									onChangeCommitted={handleSliderChange}
+									onChange={(e, val) => setProgressValue(val)}
+								/>
 							</Box>
 						</Box>
 					</Box>
