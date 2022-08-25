@@ -161,6 +161,12 @@ export const Tasks: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleTaskOnEnter = (e: any, task: any) => {
+		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
+			handleTaskUpdate(task);
+		}
+	};
+
 	const handleTaskChange = (e: any, index: number) => {
 		const tasksCopy = [...allTasks];
 		const { value } = e.target;
@@ -297,13 +303,11 @@ export const Tasks: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					</>
-				)  : isPastCycle ?
-				(<Box className='task-help-text'>
-					<Typography className='helper-text'>
-						{t('tasksNotPermitted')}
-					</Typography>
-				</Box>)
-			: null}
+				) : isPastCycle ? (
+					<Box className='task-help-text'>
+						<Typography className='helper-text'>{t('tasksNotPermitted')}</Typography>
+					</Box>
+				) : null}
 
 				<Box className='count-head'>
 					<Typography variant='body2'>
@@ -351,6 +355,7 @@ export const Tasks: React.FC<any> = (props) => {
 														rows={2}
 														inputProps={{ maxLength: 150 }}
 														onBlur={(e) => handleBlurTask(e, index)}
+														onKeyDown={(e) => handleTaskOnEnter(e, task)}
 													/>
 												) : (
 													<Box>
@@ -376,7 +381,9 @@ export const Tasks: React.FC<any> = (props) => {
 															}}
 														/>
 													</Box>
-												) : isPastCycle ? <></> : null}
+												) : isPastCycle ? (
+													<></>
+												) : null}
 											</>
 										)}
 									</Box>
@@ -400,9 +407,9 @@ export const Tasks: React.FC<any> = (props) => {
 										className='delete-btn'
 										icon={<DeleteIcon />}
 									/>
-								) : isPastCycle ? <></> : null
-							
-							}
+								) : isPastCycle ? (
+									<></>
+								) : null}
 							</ListItem>
 						))}
 					</List>
