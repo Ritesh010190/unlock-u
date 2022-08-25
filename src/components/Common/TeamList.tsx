@@ -5,7 +5,7 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../con
 
 export const TeamList: React.FC<any> = (props) => {
 	const { userList, user } = props;
-	const userFullName = user.firstName + user.lastName;
+	const userFullName = `${user.firstName} ${user.lastName}`;
 	return (
 		<List className='team-chip-hover popper-inner' component='div' disablePadding>
 			{userList &&
