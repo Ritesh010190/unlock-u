@@ -1349,16 +1349,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									appDrawerInfo={props.appDrawerInfo}
 								/>
 								<Box onClick={handleUserClickOnCard}>
-									{findKrStatusPending(okr) && (
-										<OkrPopperMenu
-											okr={okr}
-											type={1}
-											t={t}
-											currentUser={currentUser}
-											handleDeleteOkr={handleDeleteOkr}
-											{...props}
-											isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
-										/>
+									{currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+										<></>
+									) : (
+										findKrStatusPending(okr) && (
+											<OkrPopperMenu
+												okr={okr}
+												type={1}
+												t={t}
+												currentUser={currentUser}
+												handleDeleteOkr={handleDeleteOkr}
+												{...props}
+												isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+											/>
+										)
 									)}
 								</Box>
 							</ListItem>
@@ -1490,16 +1494,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																							{parseInt(selectedCycleDetails?.organisationCycleId) >
 																							parseInt(isCurrentCycle?.organisationCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1
+																										? 'days'
+																										: 'day'
 																								} term`}</>
 																							) : parseInt(selectedCycleDetails?.organisationCycleId) >
 																							  parseInt(currentCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1
+																										? 'days'
+																										: 'day'
 																								} term`}</>
 																							) : (
 																								<>{`Due in ${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1
+																										? 'days'
+																										: 'day'
 																								}`}</>
 																							)}
 																						</Typography>
@@ -1524,16 +1534,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																							{parseInt(selectedCycleDetails?.organisationCycleId) >
 																							parseInt(isCurrentCycle?.organisationCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1
+																										? 'days'
+																										: 'day'
 																								} term`}</>
 																							) : parseInt(selectedCycleDetails?.organisationCycleId) >
 																							  parseInt(currentCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1
+																										? 'days'
+																										: 'day'
 																								} term`}</>
 																							) : (
 																								<>{`Due in ${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1
+																										? 'days'
+																										: 'day'
 																								}`}</>
 																							)}
 																						</Typography>
@@ -1850,6 +1866,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															{...props}
 															currentUser={currentUser}
 														/>
+													) : currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+														<></>
 													) : (
 														<OkrPopperMenu
 															okr={okr}
