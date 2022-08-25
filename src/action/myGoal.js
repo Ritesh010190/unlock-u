@@ -979,15 +979,18 @@ const freeTrialApiFailure = (error) => ({
 })
 export const freeTrialApiDetails = (data) => (dispatch) => {
 	dispatch(freeTrialApiPending());
-	freeTrialApi(data)
+	return freeTrialApi(data)
 		.then((response) => {
 			if (response?.status === 200) {
 				dispatch(freeTrialApiSuccess(response?.data));
+				return response;
 			} else {
-				dispatch(freeTrialApiFailure(response?.messageList[0]));
+				dispatch(freeTrialApiFailure(response?.response?.data?.messageList.emailId));
+				return response.response.data.messageList.emailId;
 			}
 		})
 		.catch((error) => {
+			console.log(error, 'error')
 			dispatch(freeTrialApiFailure(error));
 		})
 }
