@@ -414,7 +414,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 		case actionTypes.FREE_TRIAL_SUCCESS: {
 			return {
 				...state,
-				freeTrialData: action.payload.messageList.emailId,
+				freeTrialData: action.payload.messageList,
 				freeTrialStatus: 'success',
 			};
 		};

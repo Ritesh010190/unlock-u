@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, TextField, InputAdornment, Modal } from '@material-ui/core';
+import { Box, TextField, InputAdornment, Modal, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import {
 	BusinessName,
@@ -153,6 +153,7 @@ export const FreeTrial: React.FC<any> = (props) => {
 	const [loader, setLoader] = useState(false);
 	const { t } = useTranslation();
 	const [open, setOpen] = useState(false);
+	const [success, setSuccess] = useState('');
 
 	const handleOpen = () => {
 		setOpen(true);
@@ -222,6 +223,7 @@ export const FreeTrial: React.FC<any> = (props) => {
 			setLoader(false);
 			if (response?.status === 200) {
 				setLoader(false);
+				setSuccess(response?.data?.messageList.emailId);
 				setFreeTrialFormError({});
 			} else {
 				if (response?.messageList) {
@@ -235,7 +237,7 @@ export const FreeTrial: React.FC<any> = (props) => {
 			}
 		}
 	}
-
+	
 	return (
 		<>
 			{open && <SimpleModal onCloseModal={onCloseModal} open={open} handleClose={handleClose} />}
@@ -445,6 +447,12 @@ export const FreeTrial: React.FC<any> = (props) => {
 								text={(t('startFreeTrialBtn'))} 
 								handleClick={handleSaveClick}
 							/>
+						</Box>
+						
+						<Box className='drawer-input-field'>
+							<Typography className='free-trial-msg' variant='body2'>
+								{success}
+							</Typography>
 						</Box>
 					</Box>
 				</form>
