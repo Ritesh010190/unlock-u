@@ -936,14 +936,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const updateDueDays = (startDt: any, endDt: any, rangeSelectionType: String) => {
 		if (rangeSelectionType === 'range') {
-			const diffInDays = getDueDays(startDt, endDt);
+			const diffInDays = getDueDays(startDt, endDt, props.userSelectedCycle);
 			setDueDaysDiff(diffInDays);
 		}
 	};
 
 	const updateDueDaysKr = (startDt: any, endDt: any, rangeSelectionType: String) => {
 		if (rangeSelectionType === 'range') {
-			const diffInDays = getDueDays(startDt, endDt);
+			const diffInDays = getDueDays(startDt, endDt, props.userSelectedCycle);
 			return diffInDays;
 		}
 	};
@@ -1325,6 +1325,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											modalCfrData={modalCfrData}
 											type={1}
 											okr={okr}
+											currentUser={currentUser}
 											{...props}
 										/>
 									</Box>
@@ -1348,16 +1349,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									appDrawerInfo={props.appDrawerInfo}
 								/>
 								<Box onClick={handleUserClickOnCard}>
-									{findKrStatusPending(okr) && (
-										<OkrPopperMenu
-											okr={okr}
-											type={1}
-											t={t}
-											currentUser={currentUser}
-											handleDeleteOkr={handleDeleteOkr}
-											{...props}
-											isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
-										/>
+									{currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+										<></>
+									) : (
+										findKrStatusPending(okr) && (
+											<OkrPopperMenu
+												okr={okr}
+												type={1}
+												t={t}
+												currentUser={currentUser}
+												handleDeleteOkr={handleDeleteOkr}
+												{...props}
+												isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+											/>
+										)
 									)}
 								</Box>
 							</ListItem>
@@ -1489,16 +1494,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																							{parseInt(selectedCycleDetails?.organisationCycleId) >
 																							parseInt(isCurrentCycle?.organisationCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1
+																										? 'days'
+																										: 'day'
 																								} term`}</>
 																							) : parseInt(selectedCycleDetails?.organisationCycleId) >
 																							  parseInt(currentCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1
+																										? 'days'
+																										: 'day'
 																								} term`}</>
 																							) : (
 																								<>{`Due in ${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1
+																										? 'days'
+																										: 'day'
 																								}`}</>
 																							)}
 																						</Typography>
@@ -1523,16 +1534,22 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																							{parseInt(selectedCycleDetails?.organisationCycleId) >
 																							parseInt(isCurrentCycle?.organisationCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1
+																										? 'days'
+																										: 'day'
 																								} term`}</>
 																							) : parseInt(selectedCycleDetails?.organisationCycleId) >
 																							  parseInt(currentCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1
+																										? 'days'
+																										: 'day'
 																								} term`}</>
 																							) : (
 																								<>{`Due in ${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1
+																										? 'days'
+																										: 'day'
 																								}`}</>
 																							)}
 																						</Typography>
@@ -1544,7 +1561,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																)}
 															</Box>
 														</Box>
-														{(currentUser || kr.isCollaborator) && !kr.isContributor && !isLocked ? (
+														{okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+														(currentUser || kr.isCollaborator) &&
+														!kr.isContributor &&
+														!isLocked ? (
 															<Fragment>
 																<OKRButton
 																	className='alignment-btn'
@@ -1846,6 +1866,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															{...props}
 															currentUser={currentUser}
 														/>
+													) : currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+														<></>
 													) : (
 														<OkrPopperMenu
 															okr={okr}
