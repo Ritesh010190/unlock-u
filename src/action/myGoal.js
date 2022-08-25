@@ -1040,8 +1040,8 @@ export const freeTrialApiDomainDetails = (data) => (dispatch) => {
 				dispatch(freeTrialApiDomainSuccess(response?.data));
 				return '';
 			} else {
-				dispatch(freeTrialApiDomainFailure(response?.response?.data?.messageList.domain));
-				return response.response.data.messageList.domain;
+				dispatch(freeTrialApiDomainFailure(response?.response?.data?.messageList?.domainName));
+				return response.response.data.messageList.domainName;
 			}
 		})
 		.catch((error) => {
@@ -1069,7 +1069,6 @@ export const freeTrialApiPasswordDetails = (data) => (dispatch) => {
 				dispatch(freeTrialApiPasswordSuccess(response?.data));
 				return '';
 			} else {
-				console.log(response?.response?.data, 'response.response')
 				dispatch(freeTrialApiPasswordFailure(response?.response?.data?.messageList?.password));
 				return response.response.data.messageList.password;
 			}
