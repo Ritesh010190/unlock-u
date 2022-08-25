@@ -4,12 +4,10 @@ import '../../styles/pages/error-pages/errors.scss';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
 import { ADMIN } from '../../config/app-url';
-import { getLocalStorageItem } from '../../services/StorageService'
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function UnauthorizedAccess(props) {
-	const {
-		getEmployeePermission,
-	} = props;
+	const { getEmployeePermission } = props;
 	const [open, setOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const { t } = useTranslation();
@@ -17,15 +15,15 @@ export default function UnauthorizedAccess(props) {
 
 	const handlePermission = () => {
 		// getEmployeePermission(undefined, history);
-		history.goBack()
+		history.goBack();
 		// history.push(ADMIN);
-	}
+	};
 
 	const openJiraIssueCollector = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
 		handleToggle(2);
-		
+
 		document.getElementById('atlwdg-trigger').click();
 	};
 
@@ -41,7 +39,7 @@ export default function UnauthorizedAccess(props) {
 		script2.src =
 			'https://servicedesk.compunnel.com/s/ba53967f66ec0096b89bb4fd64ec1120-T/8bkccv/814001/1b2186679a631144916156ab6aec18b5/4.0.3/_/download/batch/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector.js?locale=en-US&collectorId=7dfe95aa';
 		script2.async = true;
-		
+
 		document.head.append(script);
 		document.head.append(script2);
 
@@ -55,7 +53,7 @@ export default function UnauthorizedAccess(props) {
 				customfield_11308: window.location.hostname,
 			},
 		};
-	}, [])
+	}, []);
 
 	const handleToggle = (flag) => {
 		if (flag === 1) {
@@ -70,16 +68,15 @@ export default function UnauthorizedAccess(props) {
 			<Box className='not-found-area'>
 				<Box className='inner-area-wrapper'>
 					<Box className='inner'>
-						<Typography variant='h1'>{userDetail.firstName ? userDetail.firstName : 'Hey'}, we have a problem!</Typography>
-						
+						<Typography variant='h1'>
+							{userDetail.firstName ? userDetail.firstName : 'Hey'}, we have a problem!
+						</Typography>
+
 						<Typography>{t('UnauthorizedAccess')}</Typography>
 						<Box className='btn-group'>
 							<Link onClick={(e) => openJiraIssueCollector(e)}>Give us Feedback</Link>
-							<Button 
-								className='btn-primary'
-								onClick={handlePermission}
-							>
-									Back to Home
+							<Button className='btn-primary' onClick={handlePermission}>
+								Back to Home
 							</Button>
 						</Box>
 					</Box>

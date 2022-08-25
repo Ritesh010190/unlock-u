@@ -41,7 +41,7 @@ axios.interceptors.response.use(
 				refreshToken(originalRequest, 'resp', resolve, reject);
 			});
 		} else if (error.response.status === 400) {
-			return error
+			return error;
 		} else {
 			reloadApplication();
 		}
@@ -217,7 +217,7 @@ const getCryptoToken = () => {
 		padding: CryptoJS.pad.Pkcs7,
 	});
 	return encryptedToken;
-}
+};
 
 export const requestFreeTrial = (path, data, method, axiosConfig) => {
 	let headers = {};
@@ -226,7 +226,7 @@ export const requestFreeTrial = (path, data, method, axiosConfig) => {
 		token: getCryptoToken(),
 	};
 	return initiateAxiosCall(method, path, headers, data, axiosConfig);
-}
+};
 
 export const postRequestFreeTrial = (path, data, axiosConfig) => requestFreeTrial(path, data, 'POST', axiosConfig);
 
