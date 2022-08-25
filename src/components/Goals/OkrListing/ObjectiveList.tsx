@@ -936,14 +936,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const updateDueDays = (startDt: any, endDt: any, rangeSelectionType: String) => {
 		if (rangeSelectionType === 'range') {
-			const diffInDays = getDueDays(startDt, endDt);
+			const diffInDays = getDueDays(startDt, endDt, props.userSelectedCycle);
 			setDueDaysDiff(diffInDays);
 		}
 	};
 
 	const updateDueDaysKr = (startDt: any, endDt: any, rangeSelectionType: String) => {
 		if (rangeSelectionType === 'range') {
-			const diffInDays = getDueDays(startDt, endDt);
+			const diffInDays = getDueDays(startDt, endDt, props.userSelectedCycle);
 			return diffInDays;
 		}
 	};
@@ -1490,16 +1490,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																							{parseInt(selectedCycleDetails?.organisationCycleId) >
 																							parseInt(isCurrentCycle?.organisationCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
 																								} term`}</>
 																							) : parseInt(selectedCycleDetails?.organisationCycleId) >
 																							  parseInt(currentCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
 																								} term`}</>
 																							) : (
 																								<>{`Due in ${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
 																								}`}</>
 																							)}
 																						</Typography>
@@ -1524,16 +1524,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																							{parseInt(selectedCycleDetails?.organisationCycleId) >
 																							parseInt(isCurrentCycle?.organisationCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
 																								} term`}</>
 																							) : parseInt(selectedCycleDetails?.organisationCycleId) >
 																							  parseInt(currentCycleId) ? (
 																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
 																								} term`}</>
 																							) : (
 																								<>{`Due in ${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
+																									getDueDays(kr?.startDate, kr.dueDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
 																								}`}</>
 																							)}
 																						</Typography>
