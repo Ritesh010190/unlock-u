@@ -916,7 +916,7 @@ export const getSelectedCycle = (cycleId, orgCycleList) => {
 
 export const getDueDays = (startDt, endDt, selectedCycleDetails) => {
 	let startDateValue = moment(startDt);
-	if(selectedCycleDetails.cycleStatus === Enums.CURRENT_CYCLE_ID){
+	if (selectedCycleDetails.cycleStatus === Enums.CURRENT_CYCLE_ID) {
 		startDateValue = moment(new Date());
 	}
 	const endDateValue = moment(endDt);
@@ -955,7 +955,7 @@ export const confidenceIcon = (value) => {
 		case 3:
 			return <HappyEmoji />;
 		default:
-			return <NotSetEmoji />
+			return <NotSetEmoji />;
 	}
 };
 

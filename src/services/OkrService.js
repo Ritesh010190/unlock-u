@@ -169,6 +169,8 @@ export const getConfidenceAlertAPI = (data) => getRequest(`${GET_CONFIDENCE_ALER
 
 //Free Trial
 export const freeTrialApi = (data) => postRequestFreeTrial(`${FREE_TRIAL}`, data, { isProfileUrl: true });
-export const freeTrialApiEmailId = (data) => postRequestFreeTrial(`${FREE_TRIAL_EMAILID}`, data, { isProfileUrl: true });
+export const freeTrialApiEmailId = (data) =>
+	postRequestFreeTrial(`${FREE_TRIAL_EMAILID}`, data, { isProfileUrl: true });
 export const freeTrialApiDomain = (data) => postRequestFreeTrial(`${FREE_TRIAL_DOMAIN}`, data, { isProfileUrl: true });
-export const freeTrialApiPassword = (data) => postRequestFreeTrial(`${FREE_TRIAL_PASSWORD}`, data, { isProfileUrl: true });
+export const freeTrialApiPassword = (data) =>
+	postRequestFreeTrial(`${FREE_TRIAL_PASSWORD}`, data, { isProfileUrl: true });

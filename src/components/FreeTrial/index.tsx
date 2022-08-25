@@ -10,12 +10,12 @@ import {
 	ErrorIcon,
 } from '../../config/svg/formElementIcons';
 import { OKRButton } from '../Common/OKRButton';
-import { 
-	freeTrialDataFields, 
-	defaultFreeTrialData, 
-	prepareApiPayload, 
-	freeTrialDataRequiredFields, 
-	isFieldValid, 
+import {
+	freeTrialDataFields,
+	defaultFreeTrialData,
+	prepareApiPayload,
+	freeTrialDataRequiredFields,
+	isFieldValid,
 } from './FreeTrialHelper';
 import { FreeTrialCredentials } from '../../config/constant';
 import Logo from '../../images/okr-logo.svg';
@@ -31,23 +31,21 @@ export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
 	const { onCloseModal, open, handleClose } = props;
 	const { t } = useTranslation();
 	const [param, setParam] = useState({ userName: '', password: '' });
-  
+
 	const handleCredentials = (parame: any, e: any) => {
 		if (parame === 'userName') {
 			setParam({ ...param, userName: e.target.value });
-		} 
-		else if (parame === 'password') {
+		} else if (parame === 'password') {
 			setParam({ ...param, password: e.target.value });
-		} 
-	}
+		}
+	};
 
 	const handleCompareCredentials = (event: any) => {
-		if (param.userName === FreeTrialCredentials.userName && 
-			param.password === FreeTrialCredentials.password) {
-				handleClose();
+		if (param.userName === FreeTrialCredentials.userName && param.password === FreeTrialCredentials.password) {
+			handleClose();
 		}
-	}
-	
+	};
+
 	const body = (
 		<form className='drawer-form-fields' noValidate autoComplete='off'>
 			<Box className='drawer-input-field'>
@@ -124,7 +122,7 @@ export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
 			{/* <button onClick={handleClose}>Submit</button> */}
 		</form>
 	);
-				
+
 	return (
 		<Modal
 			open={open}
@@ -157,26 +155,26 @@ export const FreeTrial: React.FC<any> = (props) => {
 
 	const handleOpen = () => {
 		setOpen(true);
-	  };
+	};
 
-	  const handleClose = () => {
-		  setOpen(false);
-	  };
-	
-	  const onCloseModal = (event: any, reason: any) => {
-		if (reason && reason === "backdropClick") {
-			return
-		};
+	const handleClose = () => {
+		setOpen(false);
+	};
+
+	const onCloseModal = (event: any, reason: any) => {
+		if (reason && reason === 'backdropClick') {
+			return;
+		}
 		handleClose();
-	}
+	};
 
 	useEffect(() => {
 		handleOpen();
 	}, []);
-	
+
 	const getFreeTrialFieldData = (field: string) => {
 		return freeTrialFormData[field];
-	}
+	};
 
 	const validateUserForm = async () => {
 		let isValid = true;
@@ -184,7 +182,11 @@ export const FreeTrial: React.FC<any> = (props) => {
 		let requireFields = freeTrialDataRequiredFields;
 		for (let i = 0; i < requireFields.length; i++) {
 			const fieldName = requireFields[i];
-			let fieldError = await isFieldValid(fieldName, freeTrialFormData[fieldName], t, {password: freeTrialApiPasswordDetails, domain: freeTrialApiDomainDetails, email: freeTrialApiEmailIdDetails});
+			let fieldError = await isFieldValid(fieldName, freeTrialFormData[fieldName], t, {
+				password: freeTrialApiPasswordDetails,
+				domain: freeTrialApiDomainDetails,
+				email: freeTrialApiEmailIdDetails,
+			});
 			if (fieldError !== '') {
 				errorList[fieldName] = fieldError;
 			}
@@ -192,8 +194,8 @@ export const FreeTrial: React.FC<any> = (props) => {
 		}
 		setFreeTrialFormError(errorList);
 		return isValid;
-	}
-	
+	};
+
 	const setFreeTrialFieldData = (field: string, value: any) => {
 		setFreeTrialFormData({ ...freeTrialFormData, [field]: value });
 		setFreeTrialFormError({ ...freeTrialFormError, [field]: '' });
@@ -205,17 +207,17 @@ export const FreeTrial: React.FC<any> = (props) => {
 	};
 
 	const validateFreeTrialFieldData = async (field: string, value: any) => {
-		let fieldError = await isFieldValid(field, value, t, { 
-			password: freeTrialApiPasswordDetails, 
-			domain: freeTrialApiDomainDetails, 
-			email: freeTrialApiEmailIdDetails 
+		let fieldError = await isFieldValid(field, value, t, {
+			password: freeTrialApiPasswordDetails,
+			domain: freeTrialApiDomainDetails,
+			email: freeTrialApiEmailIdDetails,
 		});
 		setFreeTrialFormError({ ...freeTrialFormError, [field]: fieldError || '' });
-	}
+	};
 
 	const handleSaveClick = async (event: React.ChangeEvent<HTMLInputElement>) => {
 		event.preventDefault();
-		if (await validateUserForm() === true) {
+		if ((await validateUserForm()) === true) {
 			setLoader(true);
 			event.preventDefault();
 			let createFreeTrialPayload: any = prepareApiPayload(freeTrialFormData);
@@ -228,7 +230,6 @@ export const FreeTrial: React.FC<any> = (props) => {
 			} else {
 				if (response?.messageList) {
 					if (response?.messageList.message) {
-						
 					} else {
 						setFreeTrialFormError(response?.messageList);
 					}
@@ -236,8 +237,8 @@ export const FreeTrial: React.FC<any> = (props) => {
 				setLoader(false);
 			}
 		}
-	}
-	
+	};
+
 	return (
 		<>
 			{open && <SimpleModal onCloseModal={onCloseModal} open={open} handleClose={handleClose} />}
@@ -245,11 +246,7 @@ export const FreeTrial: React.FC<any> = (props) => {
 				<div className='logo-img'>
 					<img src={Logo} alt={t('HeaderLogo')} />
 				</div>
-				<form 
-					className='drawer-form-fields' 
-					noValidate 
-					autoComplete='off'
-				>
+				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					<Box className='drawer-form-fields-group'>
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<TextField
@@ -267,10 +264,12 @@ export const FreeTrial: React.FC<any> = (props) => {
 								name={t('firstNameLabel')}
 								error={(freeTrialFormError && freeTrialFormError[freeTrialDataFields.firstName]) || ''}
 								helperText={
-									freeTrialFormError && freeTrialFormError[freeTrialDataFields.firstName] &&
-									<>
-										<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.firstName] || ''}
-									</>
+									freeTrialFormError &&
+									freeTrialFormError[freeTrialDataFields.firstName] && (
+										<>
+											<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.firstName] || ''}
+										</>
+									)
 								}
 								onChange={(e) => {
 									setFreeTrialFieldData(freeTrialDataFields.firstName, e.target.value);
@@ -298,10 +297,12 @@ export const FreeTrial: React.FC<any> = (props) => {
 								}}
 								error={(freeTrialFormError && freeTrialFormError[freeTrialDataFields.lastName]) || ''}
 								helperText={
-									freeTrialFormError && freeTrialFormError[freeTrialDataFields.lastName] &&
-									<>
-										<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.lastName] || ''}
-									</>
+									freeTrialFormError &&
+									freeTrialFormError[freeTrialDataFields.lastName] && (
+										<>
+											<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.lastName] || ''}
+										</>
+									)
 								}
 								InputLabelProps={{
 									shrink: true,
@@ -324,10 +325,12 @@ export const FreeTrial: React.FC<any> = (props) => {
 								placeholder={t('emailAddressPlaceholder')}
 								error={(freeTrialFormError && freeTrialFormError[freeTrialDataFields.emailId]) || ''}
 								helperText={
-									freeTrialFormError && freeTrialFormError[freeTrialDataFields.emailId] &&
-									<>
-										<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.emailId] || ''}
-									</>
+									freeTrialFormError &&
+									freeTrialFormError[freeTrialDataFields.emailId] && (
+										<>
+											<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.emailId] || ''}
+										</>
+									)
 								}
 								value={getFreeTrialFieldData(freeTrialDataFields.emailId)}
 								name={t('businessEmail')}
@@ -357,10 +360,12 @@ export const FreeTrial: React.FC<any> = (props) => {
 								name={t('businessName')}
 								error={(freeTrialFormError && freeTrialFormError[freeTrialDataFields.companyName]) || ''}
 								helperText={
-									freeTrialFormError && freeTrialFormError[freeTrialDataFields.companyName] &&
-									<>
-										<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.companyName] || ''}
-									</>
+									freeTrialFormError &&
+									freeTrialFormError[freeTrialDataFields.companyName] && (
+										<>
+											<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.companyName] || ''}
+										</>
+									)
 								}
 								onChange={(e) => {
 									setFreeTrialFieldData(freeTrialDataFields.companyName, e.target.value);
@@ -388,10 +393,12 @@ export const FreeTrial: React.FC<any> = (props) => {
 								name={t('businessDomainName')}
 								error={(freeTrialFormError && freeTrialFormError[freeTrialDataFields.domain]) || ''}
 								helperText={
-									freeTrialFormError && freeTrialFormError[freeTrialDataFields.domain] &&
-									<>
-										<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.domain] || ''}
-									</>
+									freeTrialFormError &&
+									freeTrialFormError[freeTrialDataFields.domain] && (
+										<>
+											<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.domain] || ''}
+										</>
+									)
 								}
 								onChange={(e) => {
 									setFreeTrialFieldData(freeTrialDataFields.domain, e.target.value);
@@ -424,10 +431,12 @@ export const FreeTrial: React.FC<any> = (props) => {
 								name={t('passwordPlaceholder')}
 								error={(freeTrialFormError && freeTrialFormError[freeTrialDataFields.password]) || ''}
 								helperText={
-									freeTrialFormError && freeTrialFormError[freeTrialDataFields.password] &&
-									<>
-										<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.password] || ''}
-									</>
+									freeTrialFormError &&
+									freeTrialFormError[freeTrialDataFields.password] && (
+										<>
+											<ErrorIcon /> {freeTrialFormError[freeTrialDataFields.password] || ''}
+										</>
+									)
 								}
 								onChange={(e) => {
 									setFreeTrialFieldData(freeTrialDataFields.password, e.target.value);
@@ -440,15 +449,15 @@ export const FreeTrial: React.FC<any> = (props) => {
 						</Box>
 
 						<Box className='form-submit'>
-							<OKRButton 
+							<OKRButton
 								disabled={false}
-								className={'btn-primary'} 
-								id={'start-free-trail'} 
-								text={(t('startFreeTrialBtn'))} 
+								className={'btn-primary'}
+								id={'start-free-trail'}
+								text={t('startFreeTrialBtn')}
 								handleClick={handleSaveClick}
 							/>
 						</Box>
-						
+
 						<Box className='drawer-input-field'>
 							<Typography className='free-trial-msg' variant='body2'>
 								{success}
@@ -459,4 +468,4 @@ export const FreeTrial: React.FC<any> = (props) => {
 			</Box>
 		</>
 	);
-}
+};
