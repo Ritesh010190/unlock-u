@@ -2,10 +2,10 @@ import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import { bindActionCreators } from 'redux';
 import { FreeTrial } from '../../../components/FreeTrial';
-import { 
-	freeTrialApiDetails, 
+import {
+	freeTrialApiDetails,
 	freeTrialApiEmailIdDetails,
-	freeTrialApiDomainDetails, 
+	freeTrialApiDomainDetails,
 	freeTrialApiPasswordDetails,
 } from '../../../action/myGoal';
 
