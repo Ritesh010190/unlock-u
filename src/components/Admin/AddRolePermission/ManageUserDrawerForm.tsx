@@ -170,7 +170,9 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 																handleClick={(e) => handleDeleteUser(e, index)}
 																icon={teamDetails?.teamHeadId === item?.employeeId ? <DisableIcon /> : <CrossIcon />}
 																disabled={roleData?.roleId === USER_ROLE_ID}
-																className={'btn-cross'}
+																className={
+																	teamDetails?.teamHeadId === item?.employeeId ? 'btn-cross btn-disable' : 'btn-cross'
+																}
 																title={teamDetails?.teamHeadId === item?.employeeId ? t('disableUserDeleteMsg') : ''}
 															/>
 														) : (
