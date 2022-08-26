@@ -49,7 +49,7 @@ export const Notes: React.FC<any> = (props) => {
 	const [listData, setListData] = useState<any[]>([]);
 	const [disableBtn, setDisableBtn] = useState<boolean>(false);
 	const [listPending, setListPending] = useState<boolean>(true);
-	
+
 	React.useEffect(() => {
 		setListPending(true);
 		getNotes();
@@ -259,7 +259,7 @@ export const Notes: React.FC<any> = (props) => {
 			});
 		}
 	};
-	
+
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
@@ -289,13 +289,11 @@ export const Notes: React.FC<any> = (props) => {
 						setIsTaskEdited={setIsTaskEdited}
 						setShowDialog={setShowDialog}
 					/>
-				)  : isPastCycle ?
-				(<Box className='task-help-text'>
-					<Typography className='helper-text'>
-						{t('notesNotPermitted')}
-					</Typography>
-				</Box>)
-			: null}
+				) : isPastCycle ? (
+					<Box className='task-help-text'>
+						<Typography className='helper-text'>{t('notesNotPermitted')}</Typography>
+					</Box>
+				) : null}
 				<Box className='count-head'>
 					<Typography variant='body2'>
 						{notesCount} {t('notesCountLabel')}

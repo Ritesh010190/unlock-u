@@ -47,16 +47,13 @@ export const QuesAns: React.FC<any> = (props) => {
 								disabled={isEdit}
 								id={'edit-res-btn'}
 							></OKRButton>
-							
+
 							{/* {console.log('checkInData', checkInData[0])} */}
-							{checkInData[0]?.isAfterCycleCutoff && 
-								<Typography 
-									className='text-style'
-									variant='body2'
-								>
+							{checkInData[0]?.isAfterCycleCutoff && (
+								<Typography className='text-style' variant='body2'>
 									Last updated on {moment(checkInData[0]?.checkInSubmitDate).format('MM/DD/YYYY')}
 								</Typography>
-							}
+							)}
 						</Box>
 					)}
 				</Box>
