@@ -5,8 +5,18 @@
 		@include justify-content(center);
 		position: static !important;
 	}
+	&.radial-high-chart {
+		.radial-chart-area {
+			width: 320px;
+			margin: 0 auto;
+			.highcharts-container {
+				position: static !important;
+			}
+		}
+	}
 	.radial-chart-area {
 		position: relative;
+
 		.radial-chart-ct-image {
 			width: 69px;
 			height: 69px;

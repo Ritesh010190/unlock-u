@@ -7,6 +7,7 @@ import HighchartsReact from 'highcharts-react-official';
 import highchartsMore from 'highcharts/highcharts-more';
 import solidGauge from 'highcharts/modules/solid-gauge';
 import { getUserName } from '../../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 highchartsMore(Highcharts);
 solidGauge(Highcharts);
@@ -32,22 +33,25 @@ const CustomLabel = () => {
 };
 
 export const ActivityGaugeChart = (props) => {
+	const { t } = useTranslation();
 	const columnWithGroupedChartData = {
 		chart: {
 			type: 'solidgauge',
 			height: '100%',
+			//width: '312',
 		},
 		credits: {
 			enabled: false,
 		},
-		title: {
-			// align: 'center',
-			// widthAdjust: -100,
-			text: renderToString(<CustomLabel />),
-			useHTML: true,
-			x: 0,
-			y: 310,
-		},
+		title: null,
+		// title: {
+		// 	// align: 'center',
+		// 	// widthAdjust: -100,
+		// 	// text: renderToString(<CustomLabel />),
+		// 	// useHTML: true,
+		// 	// x: 0,
+		// 	// y: 210,
+		// },
 		tooltip: {
 			borderWidth: 0,
 			shadow: false,
@@ -61,8 +65,9 @@ export const ActivityGaugeChart = (props) => {
 				fontSize: '12px',
 				zIndex: '1',
 			},
+
 			// valueSuffix: '%',
-			pointFormat: '{series.name}<br><span style="font-size:2em; font-weight: bold">{point.y} %</span>', //  color: {point.color};
+			pointFormat: '<span >{point.y} %</span>', //  color: {point.color};
 			positioner: function (labelWidth, labelHeight, point) {
 				// this.chart
 				let pos = {
@@ -73,17 +78,17 @@ export const ActivityGaugeChart = (props) => {
 				if (this.chart.hoverPoint.series.name === 'Move') {
 					pos = {
 						x: this.chart.hoverPoint.shapeArgs.r + 30,
-						y: 30,
+						y: 0,
 					};
 				} else if (this.chart.hoverPoint.series.name === 'Exercise') {
 					pos = {
 						x: this.chart.hoverPoint.shapeArgs.r + 60,
-						y: labelWidth / 2 + 30,
+						y: labelWidth / 2 + 25,
 					};
 				} else if (this.chart.hoverPoint.series.name === 'Stand') {
 					pos = {
 						x: this.chart.hoverPoint.shapeArgs.r + 90,
-						y: this.chart.hoverPoint.shapeArgs.r - 35,
+						y: this.chart.hoverPoint.shapeArgs.r - 5,
 					};
 				}
 				// console.log('labelWidth ===> ', pos);
@@ -96,23 +101,25 @@ export const ActivityGaugeChart = (props) => {
 			background: [
 				{
 					// Track for Move
-					outerRadius: '110%',
-					innerRadius: '100%',
-					backgroundColor: Highcharts.color(Highcharts.getOptions().colors[0]).setOpacity(0.3).get(),
+					outerRadius: '96%',
+					innerRadius: '80%',
+					backgroundColor: '#F4F1F8',
+					opacity: 0,
+					//backgroundColor: Highcharts.color(Highcharts.getOptions().colors[0]).setOpacity(0.3).get(),
 					borderWidth: 0,
 				},
 				{
 					// Track for Exercise
-					outerRadius: '90%',
-					innerRadius: '80%',
-					backgroundColor: Highcharts.color(Highcharts.getOptions().colors[1]).setOpacity(0.3).get(),
+					outerRadius: '76%',
+					innerRadius: '60%',
+					backgroundColor: '#F4F1F8',
 					borderWidth: 0,
 				},
 				{
 					// Track for Stand
-					outerRadius: '70%',
-					innerRadius: '60%',
-					backgroundColor: Highcharts.color(Highcharts.getOptions().colors[2]).setOpacity(0.3).get(),
+					outerRadius: '56%',
+					innerRadius: '40%',
+					backgroundColor: '#F4F1F8',
 					borderWidth: 0,
 				},
 				// {
@@ -149,9 +156,9 @@ export const ActivityGaugeChart = (props) => {
 				name: 'Move',
 				data: [
 					{
-						color: Highcharts.getOptions().colors[0],
-						radius: '110%',
-						innerRadius: '100%',
+						color: '#FA989D',
+						radius: '96%',
+						innerRadius: '80%',
 						y: 75,
 					},
 				],
@@ -160,10 +167,10 @@ export const ActivityGaugeChart = (props) => {
 				name: 'Exercise',
 				data: [
 					{
-						color: Highcharts.getOptions().colors[1],
-						radius: '90%',
-						innerRadius: '80%',
-						y: 65,
+						color: '#8FC3F6',
+						radius: '76%',
+						innerRadius: '60%',
+						y: 60,
 					},
 				],
 			},
@@ -171,9 +178,9 @@ export const ActivityGaugeChart = (props) => {
 				name: 'Stand',
 				data: [
 					{
-						color: Highcharts.getOptions().colors[2],
-						radius: '70%',
-						innerRadius: '60%',
+						color: '#6C5BFA',
+						radius: '56%',
+						innerRadius: '40%',
 						y: 85,
 					},
 				],
@@ -327,12 +334,24 @@ export const ActivityGaugeChart = (props) => {
 
 	return (
 		<>
-			<Box className='weekly-trends-chart-bottom'>
-				<Typography variant='h4'>Activity Gauge Chart</Typography>
-				<Box display={'flex'} justifyContent={'space-between'}>
-					<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
-					<HighchartsReact highcharts={Highcharts} options={spLineChartData} />
+			<Box className='report-col col-one-third'>
+				<Typography variant='h4'>{t('overallPerformanceLabel')}</Typography>
+				<Box className='radial-chart radial-high-chart'>
+					<Box className='radial-chart-area'>
+						<Box className='radial-chart-ct-image'>
+							<Avatar className={'avatar-type1'} src={''}>
+								BM
+							</Avatar>
+						</Box>
+						<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
+					</Box>
 				</Box>
+			</Box>
+			<Box className='report-col col-two-thirds'>
+				<Typography variant='h4' className='title-center'>
+					{t('fourWeekReportLabel')}
+				</Typography>
+				<HighchartsReact highcharts={Highcharts} options={spLineChartData} />
 			</Box>
 		</>
 	);
