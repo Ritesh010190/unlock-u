@@ -14,7 +14,6 @@ import {
 	Typography,
 	withStyles,
 	Tooltip,
-	TextareaAutosize,
 } from '@material-ui/core';
 import '../Goals/OkrListing/style.scss';
 import {
@@ -31,7 +30,6 @@ import _ from 'lodash';
 import CircularProgress from './CircularProgress';
 import { NumberFormatComponent } from '../Common/NumberFormat';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { AddIconSvg } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../config/svg/Action';
 import SfEditor from '../Admin/CommonComponent/SfEditor/SfEditor';
@@ -113,6 +111,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (fieldProgress.goalKeyId > 0) {
+			// progressValue, setProgressValue
+			setProgressValue(Number(progressValue));
 			updateProgress(
 				fieldProgress.goalKeyId,
 				fieldProgress.assignmentTypeId,
@@ -128,7 +128,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		e.preventDefault();
 		e.stopPropagation();
 		setAnchorEl(anchorEl ? null : e.currentTarget);
-		setOpenProgressDetail(anchorEl ? false : true);
+		if (props.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID) {
+			setOpenProgressDetail(anchorEl ? false : true);
+		}
 
 		if (type === 'kr' || type === 'okr') {
 			setProgressValue(okr.currentValue || okr.krCurrentValue);
@@ -829,7 +831,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				)}
 				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 					<Typography variant='h6'>{t('progRestricted')}</Typography>
-				) : showTime ? (
+				) : showTime || isScoreLocked ? (
 					<Typography className='kr-progress-action' variant='h6'>
 						Updated {getTime(okr.keyProgressTime)}
 					</Typography>
