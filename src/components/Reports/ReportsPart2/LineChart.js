@@ -32,6 +32,7 @@ export const LineChart = (props) => {
 			tickWidth: 0,
 			gridLineWidth: 0,
 			categories: ['Mar 14', 'Mar 21', 'Mar 28', 'Apr 4'],
+			crosshairs: true,
 		},
 		yAxis: {
 			title: {
@@ -59,6 +60,8 @@ export const LineChart = (props) => {
 			tickInterval: 1,
 		},
 		tooltip: {
+			crosshairs: true,
+			shared: true,
 			useHTML: true,
 			backgroundColor: '#292929',
 			borderColor: 'none',
@@ -77,6 +80,9 @@ export const LineChart = (props) => {
 				marker: {
 					enabled: true,
 				},
+				stickyTracking: false,
+			},
+			areaspline: {
 				stickyTracking: false,
 			},
 		},

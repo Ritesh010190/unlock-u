@@ -264,6 +264,7 @@ export const ActivityGaugeChart = (props) => {
 					lineColor: '#666666',
 					lineWidth: 1,
 				},
+				stickyTracking: false,
 			},
 		},
 		series: [

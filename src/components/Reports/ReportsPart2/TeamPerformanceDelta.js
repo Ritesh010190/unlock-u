@@ -171,6 +171,7 @@ export const TeamPerformanceDelta = (props) => {
 					style: {},
 					format: '<span style="color: #fff;background-color: transparent;">{point.y}0%</span>',
 				},
+				stickyTracking: false,
 			},
 			series: {
 				marker: {
@@ -435,8 +436,8 @@ export const TeamPerformanceDelta = (props) => {
 			},
 			{
 				type: 'scatter',
-				name: 'Observations',
-				data: [5, 7, 8],
+				name: 'Compression',
+				data: [4.5, 4.5, 6.5],
 				marker: {
 					radius: 15,
 					symbol: 'square',
@@ -445,49 +446,55 @@ export const TeamPerformanceDelta = (props) => {
 					// width: 40,
 					// height: 20,
 				},
-			},
-			{
-				name: 'Lower Overall Progress',
-				type: 'spline',
-				data: [4, 4, 4],
-				marker: {
-					enabled: false,
-					symbol: 'circle',
-				},
-				states: {
-					hover: {
-						lineWidth: 0,
-					},
-				},
-				enableMouseTracking: false,
 				tooltip: {
 					useHTML: true,
 					headerShape: 'square',
-					headerFormat: '<span style="text-align: center"><b>{series.name}</b></span>',
-					pointFormat: ` - <span>{point.y}0 %</span>`,
+					headerFormat: '<span style="text-align: center"><b>{series.name}</b></span><br/>',
+					pointFormat: `<span>{point.y}%</span>`,
 				},
 			},
-			{
-				name: 'Higher Overall Progress',
-				type: 'spline',
-				data: [6, 6, 6],
-				marker: {
-					enabled: false,
-					symbol: 'circle',
-				},
-				states: {
-					hover: {
-						lineWidth: 0,
-					},
-				},
-				enableMouseTracking: false,
-				tooltip: {
-					useHTML: true,
-					headerShape: 'square',
-					headerFormat: '<span style="text-align: center"><b>{series.name}</b></span>',
-					pointFormat: ` - <span>{point.y}0 %</span>`,
-				},
-			},
+			// {
+			// 	name: 'Lower Overall Progress',
+			// 	type: 'spline',
+			// 	data: [4, 4, 4],
+			// 	marker: {
+			// 		enabled: false,
+			// 		symbol: 'circle',
+			// 	},
+			// 	states: {
+			// 		hover: {
+			// 			lineWidth: 0,
+			// 		},
+			// 	},
+			// 	enableMouseTracking: false,
+			// 	tooltip: {
+			// 		useHTML: true,
+			// 		headerShape: 'square',
+			// 		headerFormat: '<span style="text-align: center"><b>{series.name}</b></span>',
+			// 		pointFormat: ` - <span>{point.y}0 %</span>`,
+			// 	},
+			// },
+			// {
+			// 	name: 'Higher Overall Progress',
+			// 	type: 'spline',
+			// 	data: [6, 6, 6],
+			// 	marker: {
+			// 		enabled: false,
+			// 		symbol: 'circle',
+			// 	},
+			// 	states: {
+			// 		hover: {
+			// 			lineWidth: 0,
+			// 		},
+			// 	},
+			// 	enableMouseTracking: false,
+			// 	tooltip: {
+			// 		useHTML: true,
+			// 		headerShape: 'square',
+			// 		headerFormat: '<span style="text-align: center"><b>{series.name}</b></span>',
+			// 		pointFormat: ` - <span>{point.y}0 %</span>`,
+			// 	},
+			// },
 		],
 	};
 
