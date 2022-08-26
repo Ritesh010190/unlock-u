@@ -272,7 +272,7 @@ export const ColumnStackedGrouped = (props) => {
 				animate: true,
 				overflow: 'justify',
 				formatter: (ctx) => {
-					return renderToString(
+					return renderToStaticMarkup(
 						<CustomLabel name={ctx.value} flag={ctx.value} ctx={ctx} employeeDetails={employeeDetails} />
 					);
 				},
