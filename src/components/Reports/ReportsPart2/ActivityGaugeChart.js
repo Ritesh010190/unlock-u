@@ -214,6 +214,7 @@ export const ActivityGaugeChart = (props) => {
 			accessibility: {
 				description: '',
 			},
+			crosshair: true,
 		},
 		yAxis: {
 			title: {
@@ -231,8 +232,8 @@ export const ActivityGaugeChart = (props) => {
 			tickInterval: 20,
 		},
 		tooltip: {
-			// crosshairs: true,
-			// shared: true,
+			crosshairs: true,
+			shared: true,
 			useHTML: true,
 			backgroundColor: '#292929',
 			borderColor: 'none',

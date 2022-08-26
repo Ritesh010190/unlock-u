@@ -81,7 +81,7 @@ export const LineChart = (props) => {
 			},
 		},
 		legend: {
-			enabled: false,
+			enabled: true,
 			itemStyle: {
 				color: '#292929',
 				fontWeight: 'normal',
@@ -124,6 +124,13 @@ export const LineChart = (props) => {
 				},
 				color: staticChartColors[0],
 				data: [2, 3, 1, 4],
+				fillColor: {
+					linearGradient: [0, 0, 0, 300],
+					stops: [
+						[0, Highcharts.color(staticChartColors[0]).setOpacity(0.3).get('rgba')],
+						[1, Highcharts.color(staticChartColors[0]).setOpacity(0).get('rgba')],
+					],
+				},
 			},
 			{
 				name: 'My Team Members',
@@ -133,6 +140,13 @@ export const LineChart = (props) => {
 				},
 				color: staticChartColors[1],
 				data: [1, 2, 4, 5],
+				fillColor: {
+					linearGradient: [0, 0, 0, 300],
+					stops: [
+						[0, Highcharts.color(staticChartColors[1]).setOpacity(0.3).get('rgba')],
+						[1, Highcharts.color(staticChartColors[1]).setOpacity(0).get('rgba')],
+					],
+				},
 			},
 			{
 				name: 'Org. Members',
@@ -142,6 +156,13 @@ export const LineChart = (props) => {
 				},
 				color: staticChartColors[2],
 				data: [3, 2, 1, 0],
+				fillColor: {
+					linearGradient: [0, 0, 0, 300],
+					stops: [
+						[0, Highcharts.color(staticChartColors[2]).setOpacity(0.3).get('rgba')],
+						[1, Highcharts.color(staticChartColors[2]).setOpacity(0).get('rgba')],
+					],
+				},
 			},
 		],
 	};
