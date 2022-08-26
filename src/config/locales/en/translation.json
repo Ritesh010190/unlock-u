@@ -995,5 +995,6 @@
 	"startFreeTrialBtn": "Start Free Trial",
 	"userName": "User Name",
 	"reloginLabel": "Re-login",
-	"reloginMessage": "System was left idle for a very long time, please re-login!"
+	"reloginMessage": "System was left idle for a very long time, please re-login!",
+	"disableUserDeleteMsg": "Team Leader of this team cannot be removed from member list"
 }
