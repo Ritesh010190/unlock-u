@@ -1,13 +1,14 @@
 import React from 'react';
-import { renderToStaticMarkup, renderToString } from 'react-dom/server';
-import { Avatar, Box, Tooltip, Typography } from '@material-ui/core';
+// import { renderToStaticMarkup, renderToString } from 'react-dom/server';
+import { Avatar, Box, Typography } from '@material-ui/core';
 
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import highchartsMore from 'highcharts/highcharts-more';
 import solidGauge from 'highcharts/modules/solid-gauge';
-import { getUserName } from '../../../config/utils';
+// import { getUserName } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
+import { LineChart } from './LineChart';
 
 highchartsMore(Highcharts);
 solidGauge(Highcharts);
@@ -15,22 +16,22 @@ solidGauge(Highcharts);
 // src={
 // 	'https://unlockokrblobcdnqa.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/e892a454-8a5c-4334-8ec0-e6b12aae119b.jpg'
 // }
-const CustomLabel = () => {
-	return (
-		<Avatar
-			className={'avatar-type1'}
-			src={
-				'https://unlockokrblobcdnqa.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/e892a454-8a5c-4334-8ec0-e6b12aae119b.jpg'
-			}
-		>
-			{getUserName({
-				firstName: 'Navin',
-				lastName: 'Pratap',
-				fullName: `Navin Pratap`,
-			})}
-		</Avatar>
-	);
-};
+// const CustomLabel = () => {
+// 	return (
+// 		<Avatar
+// 			className={'avatar-type1'}
+// 			src={
+// 				'https://unlockokrblobcdnqa.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/e892a454-8a5c-4334-8ec0-e6b12aae119b.jpg'
+// 			}
+// 		>
+// 			{getUserName({
+// 				firstName: 'Navin',
+// 				lastName: 'Pratap',
+// 				fullName: `Navin Pratap`,
+// 			})}
+// 		</Avatar>
+// 	);
+// };
 
 export const ActivityGaugeChart = (props) => {
 	const { t } = useTranslation();
@@ -203,136 +204,136 @@ export const ActivityGaugeChart = (props) => {
 			// },
 		],
 	};
-	const spLineChartData = {
-		chart: {
-			type: 'spline',
-		},
-		credits: {
-			enabled: false,
-		},
-		title: {
-			text: '',
-		},
-		subtitle: {
-			text: '',
-		},
-		xAxis: {
-			categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-			accessibility: {
-				description: '',
-			},
-			crosshair: true,
-		},
-		yAxis: {
-			title: {
-				text: '',
-			},
-			labels: {
-				format: '{value} %',
-				// formatter: function () {
-				// 	return this.value + '%';
-				// },
-			},
-			min: 0,
-			max: 100,
-			minTickInterval: 20,
-			tickInterval: 20,
-		},
-		tooltip: {
-			crosshairs: true,
-			shared: true,
-			useHTML: true,
-			backgroundColor: '#292929',
-			borderColor: 'none',
-			style: {
-				color: '#fff',
-				fontWeight: 'bold',
-				fontFamily: 'Lato',
-				fontSize: '12px',
-				zIndex: '1',
-			},
-			headerShape: 'square',
-			headerFormat: '<span style="text-align: center"><b>{series.name}</b></span><br/>',
-			pointFormat: `<span style="color:{point.color}">\u25CF</span>
-									<span> {point.x}</span> - 
-									<span> Team - {point.y}</span> 
-									Total: 100<br/>
-									<hr/>
-									<span>Average</span>
-									3 Teams - 20 Members`,
-		},
-		legend: {
-			enabled: false,
-		},
-		plotOptions: {
-			spline: {
-				marker: {
-					radius: 4,
-					lineColor: '#666666',
-					lineWidth: 1,
-				},
-				stickyTracking: false,
-			},
-		},
-		series: [
-			{
-				name: 'Spline-1',
-				marker: {
-					symbol: 'circle',
-				},
-				data: [
-					5.2,
-					5.7,
-					8.7,
-					13.9,
-					18.2,
-					21.4,
-					25.0,
-					{
-						y: 26.4,
-						// marker: {
-						// 	symbol: 'url(https://www.highcharts.com/samples/graphics/sun.png)',
-						// },
-						// accessibility: {
-						// 	description: 'Sunny symbol, this is the warmest point in the chart.',
-						// },
-					},
-					22.8,
-					17.5,
-					12.1,
-					7.6,
-				],
-			},
-			{
-				name: 'Spline-2',
-				marker: {
-					symbol: 'circle',
-				},
-				data: [
-					{
-						y: 1.5,
-						// marker: {
-						// 	symbol: 'url(https://www.highcharts.com/samples/graphics/snow.png)',
-						// },
-						// accessibility: {
-						// 	description: 'Snowy symbol, this is the coldest point in the chart.',
-						// },
-					},
-					1.6,
-					3.3,
-					5.9,
-					10.5,
-					13.5,
-					14.5,
-					14.4,
-					11.5,
-					8.7,
-					4.7,
-					2.6,
-				],
-			},
-		],
-	};
+	// const spLineChartData = {
+	// 	chart: {
+	// 		type: 'spline',
+	// 	},
+	// 	credits: {
+	// 		enabled: false,
+	// 	},
+	// 	title: {
+	// 		text: '',
+	// 	},
+	// 	subtitle: {
+	// 		text: '',
+	// 	},
+	// 	xAxis: {
+	// 		categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+	// 		accessibility: {
+	// 			description: '',
+	// 		},
+	// 		crosshair: true,
+	// 	},
+	// 	yAxis: {
+	// 		title: {
+	// 			text: '',
+	// 		},
+	// 		labels: {
+	// 			format: '{value} %',
+	// 			// formatter: function () {
+	// 			// 	return this.value + '%';
+	// 			// },
+	// 		},
+	// 		min: 0,
+	// 		max: 100,
+	// 		minTickInterval: 20,
+	// 		tickInterval: 20,
+	// 	},
+	// 	tooltip: {
+	// 		crosshairs: true,
+	// 		shared: true,
+	// 		useHTML: true,
+	// 		backgroundColor: '#292929',
+	// 		borderColor: 'none',
+	// 		style: {
+	// 			color: '#fff',
+	// 			fontWeight: 'bold',
+	// 			fontFamily: 'Lato',
+	// 			fontSize: '12px',
+	// 			zIndex: '1',
+	// 		},
+	// 		headerShape: 'square',
+	// 		headerFormat: '<span style="text-align: center"><b>{series.name}</b></span><br/>',
+	// 		pointFormat: `<span style="color:{point.color}">\u25CF</span>
+	// 								<span> {point.x}</span> -
+	// 								<span> Team - {point.y}</span>
+	// 								Total: 100<br/>
+	// 								<hr/>
+	// 								<span>Average</span>
+	// 								3 Teams - 20 Members`,
+	// 	},
+	// 	legend: {
+	// 		enabled: false,
+	// 	},
+	// 	plotOptions: {
+	// 		spline: {
+	// 			marker: {
+	// 				radius: 4,
+	// 				lineColor: '#666666',
+	// 				lineWidth: 1,
+	// 			},
+	// 			stickyTracking: false,
+	// 		},
+	// 	},
+	// 	series: [
+	// 		{
+	// 			name: 'Spline-1',
+	// 			marker: {
+	// 				symbol: 'circle',
+	// 			},
+	// 			data: [
+	// 				5.2,
+	// 				5.7,
+	// 				8.7,
+	// 				13.9,
+	// 				18.2,
+	// 				21.4,
+	// 				25.0,
+	// 				{
+	// 					y: 26.4,
+	// 					// marker: {
+	// 					// 	symbol: 'url(https://www.highcharts.com/samples/graphics/sun.png)',
+	// 					// },
+	// 					// accessibility: {
+	// 					// 	description: 'Sunny symbol, this is the warmest point in the chart.',
+	// 					// },
+	// 				},
+	// 				22.8,
+	// 				17.5,
+	// 				12.1,
+	// 				7.6,
+	// 			],
+	// 		},
+	// 		{
+	// 			name: 'Spline-2',
+	// 			marker: {
+	// 				symbol: 'circle',
+	// 			},
+	// 			data: [
+	// 				{
+	// 					y: 1.5,
+	// 					// marker: {
+	// 					// 	symbol: 'url(https://www.highcharts.com/samples/graphics/snow.png)',
+	// 					// },
+	// 					// accessibility: {
+	// 					// 	description: 'Snowy symbol, this is the coldest point in the chart.',
+	// 					// },
+	// 				},
+	// 				1.6,
+	// 				3.3,
+	// 				5.9,
+	// 				10.5,
+	// 				13.5,
+	// 				14.5,
+	// 				14.4,
+	// 				11.5,
+	// 				8.7,
+	// 				4.7,
+	// 				2.6,
+	// 			],
+	// 		},
+	// 	],
+	// };
 
 	return (
 		<>
@@ -353,7 +354,7 @@ export const ActivityGaugeChart = (props) => {
 				<Typography variant='h4' className='title-center'>
 					{t('fourWeekReportLabel')}
 				</Typography>
-				<HighchartsReact highcharts={Highcharts} options={spLineChartData} />
+				<LineChart />
 			</Box>
 		</>
 	);
