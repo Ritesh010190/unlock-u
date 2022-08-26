@@ -976,20 +976,23 @@ const freeTrialApiSuccess = (payload) => ({
 const freeTrialApiFailure = (error) => ({
 	type: actionTypes.FREE_TRIAL_FAILED,
 	error,
-})
+});
 export const freeTrialApiDetails = (data) => (dispatch) => {
 	dispatch(freeTrialApiPending());
-	freeTrialApi(data)
+	return freeTrialApi(data)
 		.then((response) => {
 			if (response?.status === 200) {
 				dispatch(freeTrialApiSuccess(response?.data));
+				return response;
 			} else {
-				dispatch(freeTrialApiFailure(response?.messageList[0]));
+				dispatch(freeTrialApiFailure(response?.response?.data?.messageList.emailId));
+				return response.response.data.messageList.emailId;
 			}
 		})
 		.catch((error) => {
+			console.log(error, 'error')
 			dispatch(freeTrialApiFailure(error));
-		})
+		});
 }
 //Free Trial Email Env Trial
 const freeTrialApiEmailIdPending = () => ({
@@ -1002,7 +1005,7 @@ const freeTrialApiEmailIdSuccess = (payload) => ({
 const freeTrialApiEmailIdFailure = (error) => ({
 	type: actionTypes.FREE_TRIAL_EMAILID_FAILED,
 	error,
-})
+});
 export const freeTrialApiEmailIdDetails = (data) => (dispatch) => {
 	dispatch(freeTrialApiEmailIdPending());
 	return freeTrialApiEmailId(data)
@@ -1018,7 +1021,7 @@ export const freeTrialApiEmailIdDetails = (data) => (dispatch) => {
 		.catch((error) => {
 			console.log(error, 'error')
 			dispatch(freeTrialApiEmailIdFailure(error));
-		})
+		});
 }
 //Free Trial Domain Env Trial
 const freeTrialApiDomainPending = () => ({
@@ -1031,7 +1034,7 @@ const freeTrialApiDomainSuccess = (payload) => ({
 const freeTrialApiDomainFailure = (error) => ({
 	type: actionTypes.FREE_TRIAL_DOMAIN_FAILED,
 	error,
-})
+});
 export const freeTrialApiDomainDetails = (data) => (dispatch) => {
 	dispatch(freeTrialApiDomainPending());
 	return freeTrialApiDomain(data)
@@ -1040,14 +1043,14 @@ export const freeTrialApiDomainDetails = (data) => (dispatch) => {
 				dispatch(freeTrialApiDomainSuccess(response?.data));
 				return '';
 			} else {
-				dispatch(freeTrialApiDomainFailure(response?.response?.data?.messageList.domain));
-				return response.response.data.messageList.domain;
+				dispatch(freeTrialApiDomainFailure(response?.response?.data?.messageList?.domainName));
+				return response.response.data.messageList.domainName;
 			}
 		})
 		.catch((error) => {
 			console.log(error, 'error')
 			dispatch(freeTrialApiDomainFailure(error));
-		})
+		});
 }
 //Free Trial Password Env Trial
 const freeTrialApiPasswordPending = () => ({
@@ -1060,7 +1063,7 @@ const freeTrialApiPasswordSuccess = (payload) => ({
 const freeTrialApiPasswordFailure = (error) => ({
 	type: actionTypes.FREE_TRIAL_PASSWORD_FAILED,
 	error,
-})
+});
 export const freeTrialApiPasswordDetails = (data) => (dispatch) => {
 	dispatch(freeTrialApiPasswordPending());
 	return freeTrialApiPassword(data)
@@ -1069,7 +1072,6 @@ export const freeTrialApiPasswordDetails = (data) => (dispatch) => {
 				dispatch(freeTrialApiPasswordSuccess(response?.data));
 				return '';
 			} else {
-				console.log(response?.response?.data, 'response.response')
 				dispatch(freeTrialApiPasswordFailure(response?.response?.data?.messageList?.password));
 				return response.response.data.messageList.password;
 			}
@@ -1077,5 +1079,5 @@ export const freeTrialApiPasswordDetails = (data) => (dispatch) => {
 		.catch((error) => {
 			console.log(error, 'error')
 			dispatch(freeTrialApiPasswordFailure(error));
-		})
+		});
 }

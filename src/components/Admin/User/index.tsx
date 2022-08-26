@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
 	Typography,
 	List,
@@ -507,6 +507,48 @@ export const User: React.FC<any> = (props) => {
 		setAnchorTeamEl(null);
 		setCurrentUser(0);
 	};
+
+	const teamDisplayLogic = (team: any, charLength: any) => {
+		return (
+			<Box className='user-team-item'>
+				{team.isTeamLeader && (
+					<IconButton className='leader-icon'>
+						<LeaderIcon />
+					</IconButton>
+				)}
+				<Chip
+					className='user-team-chip'
+					style={{
+						backgroundColor: getRandomBackgroundColor(team?.backGroundColorCode),
+						color: getRandomColor(team?.colorCode),
+					}}
+					avatar={
+						team?.imagePath ? (
+							<Avatar className='avatar-default' alt={team?.teamName} src={team?.imagePath} />
+						) : (
+							<Avatar
+								style={{
+									backgroundColor: getRandomBackgroundColor(team?.backGroundColorCode),
+									color: getRandomColor(team?.colorCode),
+								}}
+								src={team?.imagePath}
+							>
+								{getUserName({
+									firstName: '',
+									lastName: '',
+									fullName: team?.teamName,
+								})}
+							</Avatar>
+						)
+					}
+					label={
+						team?.teamName.length > charLength ? <>{team?.teamName.substring(0, charLength)}...</> : team?.teamName
+					}
+				/>
+			</Box>
+		);
+	};
+
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -984,52 +1026,33 @@ export const User: React.FC<any> = (props) => {
 									</ListItem>
 									<ListItem className='user-col5'>
 										<Box
-											className='user-team-col'
+											className={
+												user?.employeeTeamResponses.length > 1 ? 'user-team-col user-team-multi-col' : 'user-team-col'
+											}
 											aria-owns={openPopper ? 'mouse-over-popover' : undefined}
 											aria-haspopup='true'
 											onMouseOver={(e: any) => handleTeamOpen(e, user?.employeeId)}
 											onMouseLeave={handleTeamClose}
 										>
-											<Box className='user-team-item'>
-												<IconButton className='leader-icon'>
-													<LeaderIcon />
-												</IconButton>
-												<Chip
-													className='user-team-chip'
-													style={{
-														backgroundColor: getRandomBackgroundColor(user?.employeeTeamResponses?.backGroundColorCode),
-														color: getRandomColor(user?.employeeTeamResponses?.colorCode),
-													}}
-													avatar={
-														user?.employeeTeamResponses?.imagePath ? (
-															<Avatar
-																className='avatar-default'
-																alt={user?.employeeTeamResponses?.teamName}
-																src={user?.employeeTeamResponses?.imagePath}
-															/>
-														) : (
-															<Avatar
-																style={{
-																	backgroundColor: getRandomBackgroundColor(
-																		user?.employeeTeamResponses?.backGroundColorCode
-																	),
-																	color: getRandomColor(user?.employeeTeamResponses?.colorCode),
-																}}
-																src={user?.employeeTeamResponses?.imagePath}
-															>
-																{getUserName({
-																	firstName: '',
-																	lastName: '',
-																	fullName: user?.employeeTeamResponses?.teamName,
-																})}
-															</Avatar>
-														)
-													}
-													label={user?.employeeTeamResponses?.teamName}
-												/>
+											<Box className='team-row'>
+												{user?.employeeTeamResponses.length > 0 &&
+													user?.employeeTeamResponses.map((team: any, index: number) => (
+														<Fragment>
+															{index <= 1 && teamDisplayLogic(team, user?.employeeTeamResponses.length === 1 ? 14 : 5)}
+														</Fragment>
+													))}
 											</Box>
-											<Box className='user-team-item'>
-												<OKRButton className='btn-count' text={'+2'} />
+
+											<Box className='team-row'>
+												{user?.employeeTeamResponses.length >= 3 &&
+													user?.employeeTeamResponses.map((team: any, index: number) => (
+														<Fragment>{index === 2 && teamDisplayLogic(team, 5)}</Fragment>
+													))}
+												{user?.employeeTeamResponses.length > 3 && (
+													<Box className='user-team-item'>
+														<OKRButton className='btn-count' text={`+${user?.employeeTeamResponses.length - 3}`} />
+													</Box>
+												)}
 											</Box>
 											<Popper
 												key={user?.employeeCode}
@@ -1038,9 +1061,10 @@ export const User: React.FC<any> = (props) => {
 												transition
 												className={`popper-wrap`}
 												placement='bottom-start'
+												//container={anchorTeamEl}
 											>
 												<ClickAwayListener onClickAway={handleClose}>
-													<TeamList />
+													<TeamList userList={user?.employeeTeamResponses} user={user} />
 												</ClickAwayListener>
 											</Popper>
 										</Box>

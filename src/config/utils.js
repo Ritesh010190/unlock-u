@@ -762,11 +762,15 @@ export const checkForSpace = (value) => {
 	return value.match(/\s/g);
 };
 
-export const isConversationDisabled = (type, okr, kr) => {
-	return (
-		(type === 1 && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) ||
-		(type === 2 && kr?.goalStatusId === Enums.GOAL_STATUS_DRAFT)
-	);
+export const isConversationDisabled = (type, okr, kr, currentUser = 0) => {
+	if (currentUser) {
+		return false;
+	} else {
+		return (
+			(type === 1 && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) ||
+			(type === 2 && kr?.goalStatusId === Enums.GOAL_STATUS_DRAFT)
+		);
+	}
 };
 
 export const isConversationUnread = (type, okr, kr) => {
@@ -910,8 +914,11 @@ export const getSelectedCycle = (cycleId, orgCycleList) => {
 	return saveCycleObject;
 };
 
-export const getDueDays = (startDt, endDt) => {
-	const startDateValue = moment(startDt);
+export const getDueDays = (startDt, endDt, selectedCycleDetails) => {
+	let startDateValue = moment(startDt);
+	if (selectedCycleDetails.cycleStatus === Enums.CURRENT_CYCLE_ID) {
+		startDateValue = moment(new Date());
+	}
 	const endDateValue = moment(endDt);
 	const diffInDays = endDateValue.diff(startDateValue, 'days');
 	return diffInDays + 1; // Added + 1 for - OP-9853
@@ -948,7 +955,7 @@ export const confidenceIcon = (value) => {
 		case 3:
 			return <HappyEmoji />;
 		default:
-			return <NotSetEmoji />
+			return <NotSetEmoji />;
 	}
 };
 
