@@ -2,11 +2,12 @@ import React from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { ActivityGaugeChart } from './ActivityGaugeChart';
 import { GaugeSeries } from './GaugeSeries';
-import { LineChart } from './LineChart';
+// import { LineChart } from './LineChart';
 import { ColumnComparison } from './ColumnComparison';
 import { ColumnStackedGrouped } from './ColumnStackedGrouped';
 import { HeaderTooltip } from '../HeaderTooltip';
 import { useTranslation } from 'react-i18next';
+import { TeamPerformanceDelta } from './TeamPerformanceDelta';
 
 export const ReportsPart2 = (props) => {
 	// console.log(props);
@@ -26,6 +27,7 @@ export const ReportsPart2 = (props) => {
 			<GaugeSeries />
 			{/* <LineChart /> */}
 			<ColumnComparison />
+			<TeamPerformanceDelta />
 			<ColumnStackedGrouped />
 		</Box>
 	);

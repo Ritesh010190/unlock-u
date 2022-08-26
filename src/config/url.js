@@ -1,6 +1,7 @@
 export const BaseUrl = process.env.REACT_APP_API_BASEURL;
 export const BaseBlobUrl = process.env.REACT_APP_BLOB_BASEURL;
 
+export const TrialEnvApiUrl = 'https://unlockokr-apim-trial.azure-api.net';
 /** notification */
 export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification/api/v2/OkrNotifications`;
 
@@ -60,3 +61,6 @@ export const okrConversation = `${BaseUrl}/conversation`;
 
 /** Checkins */
 export const okrCheckins = `${BaseUrl}/checkin`;
+
+// Trial Env Api
+export const OkrTrialEnv = `${TrialEnvApiUrl}/okrtrial`;
