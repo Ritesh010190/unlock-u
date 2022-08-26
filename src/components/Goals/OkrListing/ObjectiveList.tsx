@@ -1943,7 +1943,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							<></>
 						)}
 					</Collapse>
-					{okr.expand && (
+					{okr.expand && !currentUser && (
 						<Box className='drafted-okr-actions' onClick={handleUserClickOnCard}>
 							{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked ? (
 								<Fragment>
