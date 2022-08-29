@@ -405,6 +405,9 @@ body {
 		min-width: 14.71em;
 		width: 15.71em;
 		ul {
+			max-height: 248px;
+			overflow: auto;
+			@include custom-scrollbar;
 			li {
 				padding: 0.61em 0.714em !important;
 				svg {
@@ -412,6 +415,13 @@ body {
 				}
 				.MuiTypography-h5 {
 					font-weight: $font-weight-regular;
+				}
+				.team-filter-txt {
+					p {
+						max-width: 92%;
+						overflow: hidden;
+						text-overflow: ellipsis;
+					}
 				}
 			}
 		}
