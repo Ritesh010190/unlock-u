@@ -37,6 +37,5 @@ export default function LinearLoader(props) {
 		<div className={classes.root}>
 			<LinearProgress value={progress} />
 		</div>
-		
 	);
 }

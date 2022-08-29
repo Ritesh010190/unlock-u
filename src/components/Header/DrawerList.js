@@ -79,7 +79,7 @@ export default function DrawerList(props) {
 		e.preventDefault();
 		e.stopPropagation();
 		props.handleToggle(2);
-		
+
 		document.getElementById('atlwdg-trigger').click();
 	};
 
@@ -95,7 +95,7 @@ export default function DrawerList(props) {
 		script2.src =
 			'https://servicedesk.compunnel.com/s/ba53967f66ec0096b89bb4fd64ec1120-T/8bkccv/814001/1b2186679a631144916156ab6aec18b5/4.0.3/_/download/batch/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector.js?locale=en-US&collectorId=7dfe95aa';
 		script2.async = true;
-		
+
 		document.head.append(script);
 		document.head.append(script2);
 
@@ -109,7 +109,7 @@ export default function DrawerList(props) {
 				customfield_11308: window.location.hostname,
 			},
 		};
-	}, [])
+	}, []);
 
 	const openAboutUs = (e, value) => {
 		e.preventDefault();
