@@ -685,10 +685,10 @@ export const OkrCard: React.FC<any> = (props) => {
 															</ListItemAvatar>
 															<ListItemText
 																primary={
-																	<Typography variant='h5'>
-																		{team.teamName && team.teamName.length > 18 ? (
+																	<Typography variant='h5' className='team-filter-txt'>
+																		{team.teamName && team.teamName.length > 12 ? (
 																			<Tooltip arrow title={team?.teamName} aria-label='Teams'>
-																				<Typography>{team?.teamName.substring(0, 17)}...</Typography>
+																				<Typography>{team?.teamName.substring(0, 12)}...</Typography>
 																			</Tooltip>
 																		) : (
 																			<Typography>{team.teamName}</Typography>
