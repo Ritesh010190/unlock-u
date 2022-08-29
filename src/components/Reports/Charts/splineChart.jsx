@@ -151,8 +151,8 @@ export class Line extends SampleBase {
 															? this.props.checkedTeam[0].backGroundColorCode
 															: this.props.color2
 														: this.props.teamReportEngagement
-															? this.props.color3
-															: this.props.color2,
+														? this.props.color3
+														: this.props.color2,
 												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 											}}
 											fill={
@@ -161,8 +161,8 @@ export class Line extends SampleBase {
 														? this.props.checkedTeam[0].backGroundColorCode
 														: this.props.color2
 													: this.props.teamReportEngagement
-														? this.props.color3
-														: this.props.color2
+													? this.props.color3
+													: this.props.color2
 											}
 										></SeriesDirective>
 									) : (
@@ -201,8 +201,8 @@ export class Line extends SampleBase {
 															? this.props.checkedTeam[0].backGroundColorCode
 															: this.props.color2
 														: this.props.teamReportEngagement
-															? this.props.color3
-															: this.props.color2,
+														? this.props.color3
+														: this.props.color2,
 												border: { width: 2, color: 'rgba(255, 255, 255, 0.6)' },
 											}}
 											fill={
@@ -211,8 +211,8 @@ export class Line extends SampleBase {
 														? this.props.checkedTeam[0].backGroundColorCode
 														: this.props.color2
 													: this.props.teamReportEngagement
-														? this.props.color3
-														: this.props.color2
+													? this.props.color3
+													: this.props.color2
 											}
 										></SeriesDirective>
 									) : (
@@ -347,8 +347,8 @@ export class Line extends SampleBase {
 																? this.props.checkedTeam[0].backGroundColorCode
 																: this.props.color1
 															: this.props.teamReportEngagement
-																? this.props.color1
-																: this.props.color1,
+															? this.props.color1
+															: this.props.color1,
 												}}
 											></Typography>
 											<Typography variant='body2'>{this.props.labels[0]}</Typography>
@@ -365,8 +365,8 @@ export class Line extends SampleBase {
 																? this.props.checkedTeam[0].backGroundColorCode
 																: this.props.color2
 															: this.props.teamReportEngagement
-																? this.props.color3
-																: this.props.color2,
+															? this.props.color3
+															: this.props.color2,
 												}}
 											></Typography>
 											<Typography variant='body2'>{this.props.labels[1]}</Typography>

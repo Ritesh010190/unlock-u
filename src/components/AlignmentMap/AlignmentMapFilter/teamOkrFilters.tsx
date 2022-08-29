@@ -110,15 +110,15 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box className='teams-filter-btns'>
-				{
-					organisations.length > 1 &&
-					(organisations.slice(0, 2).map((item: any) => (
+				{organisations.length > 1 &&
+					organisations.slice(0, 2).map((item: any) => (
 						<Fragment key={item.teamName}>
 							<OKRButton
-								className={`team-btn filterBtn ${teamOkrFilterData && teamOkrFilterData.length && teamOkrFilterData[0].teamId === item.teamId
+								className={`team-btn filterBtn ${
+									teamOkrFilterData && teamOkrFilterData.length && teamOkrFilterData[0].teamId === item.teamId
 										? 'active'
 										: ''
-									}`}
+								}`}
 								text={item.teamName}
 								handleClick={(e) => handleFilterClick(e, item)}
 								style={{
@@ -129,8 +129,7 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 								id={`team-name-${item?.teamId}`}
 							/>
 						</Fragment>
-					)))
-				}
+					))}
 			</Box>
 
 			{organisations && organisations?.length > 2 && (

@@ -499,7 +499,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) { }
+	} catch (e) {}
 };
 
 const getMonths = (start, end) =>
@@ -953,7 +953,7 @@ export const confidenceIcon = (value) => {
 		case 3:
 			return <HappyEmoji />;
 		default:
-			return <NotSetEmoji />
+			return <NotSetEmoji />;
 	}
 };
 

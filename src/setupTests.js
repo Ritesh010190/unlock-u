@@ -43,8 +43,8 @@ Object.defineProperty(global.self, 'crypto', {
 });
 
 global.document.createRange = () => ({
-	setStart: () => { },
-	setEnd: () => { },
+	setStart: () => {},
+	setEnd: () => {},
 	commonAncestorContainer: {
 		nodeName: 'BODY',
 		ownerDocument: document,

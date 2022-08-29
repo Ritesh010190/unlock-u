@@ -309,9 +309,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 							<Box className='drawer-field-row'>
 								<AssignmentSelection
 									{...props}
-									keyData={
-										krContributorDetailDashboard
-									}
+									keyData={krContributorDetailDashboard}
 									kr={
 										objectiveKRDetails && objectiveKRDetails.krDetails
 											? objectiveKRDetails.krDetails

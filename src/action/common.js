@@ -60,7 +60,6 @@ export const getCycleDetails = (id) => {
 	};
 };
 
-
 export const getPreviousCycleDetails = (id) => {
 	return () => {
 		return getPreviousCycleDetailsApi(id);

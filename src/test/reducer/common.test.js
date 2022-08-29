@@ -93,8 +93,4 @@ describe('common reducer', () => {
 			globalSearchPage: 2,
 		});
 	});
-
-
-
-
 });

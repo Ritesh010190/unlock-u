@@ -447,9 +447,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							<Box className={`drawer-input-field drawer-input-field-col2`}>
 								<Box
 									className={`team-field-col2 ${
-										formError[userDataFields.teamId]
-											? 'select-error helperText-bottom '
-											: ''
+										formError[userDataFields.teamId] ? 'select-error helperText-bottom ' : ''
 									}`}
 								>
 									<FormLabel>
@@ -512,11 +510,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							</Box>
 							<Box className={`drawer-input-field drawer-field-col1-bigsize`}>
 								<Box
-									className={`field-col1  ${
-										formError[userDataFields.roleId]
-											? 'select-error helperText-bottom '
-											: ''
-									}`}
+									className={`field-col1  ${formError[userDataFields.roleId] ? 'select-error helperText-bottom ' : ''}`}
 								>
 									<MultiSelect
 										key={'rolesIdDropdown'}

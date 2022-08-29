@@ -297,13 +297,11 @@ export const Tasks: React.FC<any> = (props) => {
 							</Typography>
 						</Box>
 					</>
-				)  : isPastCycle ?
-				(<Box className='task-help-text'>
-					<Typography className='helper-text'>
-						{t('tasksNotPermitted')}
-					</Typography>
-				</Box>)
-			: null}
+				) : isPastCycle ? (
+					<Box className='task-help-text'>
+						<Typography className='helper-text'>{t('tasksNotPermitted')}</Typography>
+					</Box>
+				) : null}
 
 				<Box className='count-head'>
 					<Typography variant='body2'>
@@ -376,7 +374,9 @@ export const Tasks: React.FC<any> = (props) => {
 															}}
 														/>
 													</Box>
-												) : isPastCycle ? <></> : null}
+												) : isPastCycle ? (
+													<></>
+												) : null}
 											</>
 										)}
 									</Box>
@@ -400,9 +400,9 @@ export const Tasks: React.FC<any> = (props) => {
 										className='delete-btn'
 										icon={<DeleteIcon />}
 									/>
-								) : isPastCycle ? <></> : null
-							
-							}
+								) : isPastCycle ? (
+									<></>
+								) : null}
 							</ListItem>
 						))}
 					</List>
