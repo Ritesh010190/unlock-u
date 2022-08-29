@@ -550,7 +550,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<TextField
 								placeholder={'0'}
 								value={progressValue}
-								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET, inputType: 'numberFieldProgress' }}
 								onChange={(e: any) => {
 									handleFieldChange(e.target.value);
 								}}
@@ -587,7 +587,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<TextField
 								placeholder={'0'}
 								value={progressValue}
-								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET, inputType: 'numberFieldProgress' }}
 								onChange={(e: any) => handleFieldChange(e.target.value)}
 								InputProps={{
 									inputComponent: NumberFormatComponent,
