@@ -21,30 +21,28 @@ steps:
     versionSpec: '10.x'
   displayName: 'Install Node.js'
  
-#- script: 
-    #npm install
-  #displayName: 'npm install'
-  #workingDirectory: .
+- script: 
+    npm install
+  displayName: 'npm install'
+  workingDirectory: .
 
 - task: Bash@3
   displayName: 'Install Sonar Tools and Start Scanner'
   inputs:
     targetType: 'inline'
     script: |
-      # Install Sonar Tools and Start Scanner
-      java --version
-      curl --insecure -OL https://repo1.maven.org/maven2/org/sonarsource/scanner/cli/sonar-scanner-cli/2.8/sonar-scanner-cli-2.8.zip
-      unzip sonar-scanner-cli-2.8.zip
-      chmod +x sonar-scanner-2.8/bin/sonar-scanner
-      sonar-scanner-2.8/bin/sonar-scanner -Dsonar.exclusions=sonar-scanner-2.8.zip,sonar-scanner-2.8/**/*,vendor/**/* -Dsonar.login="acc7f98a49336e1a70e4e472d559e1199cf6021b" -Dsonar.projectKey=okr-frontend-dev-test -Dsonar.projectName=okr-frontend-dev-test -Dsonar.projectVersion=1.0 -Dsonar.sources=.  -Dsonar.host.url=https://ci-builds.compunnel.com/sonar -Dsonar.sourceEncoding=UTF-8 -Dsonar.analysis.mode=publish
-      echo "https://ci-builds.compunnel.com/sonar/dashboard/index/okr-frontend-dev-test"'
+      # Write your commands here
+      export SONAR_SCANNER_VERSION=4.4.0.2170
+            export SONAR_SCANNER_HOME=$HOME/.sonar/sonar-scanner-$SONAR_SCANNER_VERSION-linux
+            curl --create-dirs -sSLo $HOME/.sonar/sonar-scanner.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-$SONAR_SCANNER_VERSION-linux.zip
+            unzip -o $HOME/.sonar/sonar-scanner.zip -d $HOME/.sonar/
+            export PATH=$SONAR_SCANNER_HOME/bin:$PATH
+            export SONAR_SCANNER_OPTS="-server"
+            export PROJECT_KEY=okr-frontend-dev-test
+            export PROJECT_KEY=okr-frontend-dev-test
+            export SONAR_TOKEN=acc7f98a49336e1a70e4e472d559e1199cf6021b
+            sonar-scanner -Dsonar.projectName=$PROJECT_KEY  -Dsonar.projectKey=$PROJECT_KEY -Dsonar.sources=. -Dsonar.host.url=https://ci-builds.compunnel.com/sonar -Dsonar.sourceEncoding=UTF-8 -Dsonar.analysis.mode=publish
 
-#- task: CmdLine@2
-  #displayName: 'Collect Sonar results and Upload'
-  #inputs:
-    #script: |
-      #echo Run Sonar End
-      #npm run sonar-scanner end /d:sonar.login="93b5c0fc414ec27ae0a9ece16ac59bf105ed41aa"
 
 - script: 
     set "REACT_APP_STAGE=$(stage)" && npm install -g env-cmd && npm run build:dev
