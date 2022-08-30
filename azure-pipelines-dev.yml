@@ -32,9 +32,9 @@ steps:
     script: |
       # Install Sonar Tools and Start Scanner
       curl --insecure -OL https://sonarsource.bintray.com/Distribution/sonar-scanner-cli/sonar-scanner-2.8.zip
-      unzip sonar-scanner-2.8.zip
-      chmod +x sonar-scanner-2.8/bin/sonar-scanner
-      sonar-scanner-2.8/bin/sonar-scanner -Dsonar.exclusions=sonar-scanner-2.8.zip,sonar-scanner-2.8/**/*,vendor/**/* -Dsonar.login="acc7f98a49336e1a70e4e472d559e1199cf6021b" -Dsonar.projectKey=okr-frontend-dev-test -Dsonar.projectName=okr-frontend-dev-test -Dsonar.projectVersion=1.0 -Dsonar.sources=.  -Dsonar.host.url=https://ci-builds.compunnel.com/sonar -Dsonar.sourceEncoding=UTF-8 -Dsonar.analysis.mode=publish
+      unzip ~./sonar-scanner-2.8.zip
+      chmod +x ~./sonar-scanner-2.8/bin/sonar-scanner
+      ~./sonar-scanner-2.8/bin/sonar-scanner -Dsonar.exclusions=sonar-scanner-2.8.zip,sonar-scanner-2.8/**/*,vendor/**/* -Dsonar.login="acc7f98a49336e1a70e4e472d559e1199cf6021b" -Dsonar.projectKey=okr-frontend-dev-test -Dsonar.projectName=okr-frontend-dev-test -Dsonar.projectVersion=1.0 -Dsonar.sources=.  -Dsonar.host.url=https://ci-builds.compunnel.com/sonar -Dsonar.sourceEncoding=UTF-8 -Dsonar.analysis.mode=publish
       echo "https://ci-builds.compunnel.com/sonar/dashboard/index/okr-frontend-dev-test"'
 
 #- task: CmdLine@2
