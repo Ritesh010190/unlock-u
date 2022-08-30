@@ -289,12 +289,12 @@ export const getEmployeePermission = (data, history) => {
 			.then((response) => {
 				if (response?.data?.status === 200) {
 					if ((response?.entity === {} || null) && (response?.entity?.employeePermissions === [] || null)) {
-						history && history.push(UNAUTHORIZED)
+						history && history.push(UNAUTHORIZED);
 					} else {
 						dispatch(getPermissionCompleted(response.data));
 					}
 				} else {
-					history && history.push(UNAUTHORIZED)
+					history && history.push(UNAUTHORIZED);
 				}
 			})
 			.catch((error) => {
