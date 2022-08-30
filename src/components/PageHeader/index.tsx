@@ -1,24 +1,14 @@
 import React, { useState, Fragment, useEffect } from 'react';
-import { Box, Button, Tooltip, Typography } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
-import { LockIcon, OrgChartIcon } from '../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { CreateAlignOkr } from '../OkrAction/CreateAlignOkr';
-import AlertDialog from '../Common/Dialog';
-import PersonalFeedbackMenu from '../PersonalFeedback';
 import { PeopleHeader } from './PeopleHeader';
-import { PersonalFeedbackAction } from '../PersonalFeedback/PersonalFeedbackAction';
 import './style.scss';
-import { OnBoardingPopup } from '../Common/OnBoardingPopup';
-import { HOME } from '../../config/app-url';
-import { checkPermission } from '../../config/rolePermission';
-import { createOkrs } from '../Admin/AdminConstant';
 import { getUserDetails } from '../../config/utils';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { showAddGoalForm, listOkrResult, t, currentCycleId, listOkrSuccess, currentRoute, getPermissionResult } =
+	const { listOkrResult } =
 		props;
 
 	// const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);

@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import noRecordFound from '../../../images/search-placeholder.svg';
-import { Avatar, Box, Typography, Tooltip, ListItemAvatar, ListItemText } from '@material-ui/core';
+import { Avatar, Box, Typography, Tooltip } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import { EditTreeIcon } from '../../../config/svg/CommonSvg';
 import { ClickAwayListener } from '@material-ui/core';
@@ -24,9 +24,7 @@ export const TeamsOkr: React.FC<any> = (props) => {
 		callTreeNodes,
 		setDeletedNodes,
 		teamDetails,
-		setCallOut,
 		anchorElCallouts,
-		setAnchorElCallouts,
 		otherTeams,
 	} = props;
 

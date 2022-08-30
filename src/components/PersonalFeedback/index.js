@@ -2,7 +2,6 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import {
-	Button,
 	MenuList,
 	MenuItem,
 	ListItemIcon,

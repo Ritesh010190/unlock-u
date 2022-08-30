@@ -1,6 +1,5 @@
 import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import { InputBase, Tabs, Tab, ClickAwayListener, Box, Typography, Avatar, Tooltip } from '@material-ui/core';
-import noRecordFound from '../../images/search-placeholder.svg';
 import { SearchIcon, LinkDeleteIcon, SearchBlueIcon, LinkTeamIcon } from '../../config/svg/CommonSvg';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import _ from 'lodash';
