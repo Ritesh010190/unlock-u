@@ -43,7 +43,7 @@ steps:
       sonar-scanner -Dsonar.projectName=$PROJECT_KEY  -Dsonar.projectKey=$PROJECT_KEY -Dsonar.sources=. -Dsonar.host.url=https://ci-builds.compunnel.com/sonar -Dsonar.sourceEncoding=UTF-8 -Dsonar.analysis.mode=publish
       echo "https://ci-builds.compunnel.com -Dsonar.php.coverage.reportPaths="$(Pipeline.Workspace)/clover.xml"   
       echo "https://ci-builds.compunnel.com/sonar/dashboard/index/$PROJECT_KEY"
-	  
+
 - script: 
     set "REACT_APP_STAGE=$(stage)" && npm install -g env-cmd && npm run build:dev
   displayName: 'npm build'
