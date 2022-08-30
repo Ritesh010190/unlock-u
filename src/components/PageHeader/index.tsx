@@ -18,15 +18,8 @@ import { getUserDetails } from '../../config/utils';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const {
-		showAddGoalForm,
-		listOkrResult,
-		t,
-		currentCycleId,
-		listOkrSuccess,
-		currentRoute,
-		getPermissionResult,
-	} = props;
+	const { showAddGoalForm, listOkrResult, t, currentCycleId, listOkrSuccess, currentRoute, getPermissionResult } =
+		props;
 
 	// const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
