@@ -15,7 +15,7 @@ import TeamLoadDistribution from './TeamLoadDistribution';
 import { Enums } from '../../config/enums';
 import { ReportsPart2 } from './ReportsPart2';
 const Reports = (props: any) => {
-	const [tabSelected, setTabSelected] = useState<Number>(3);
+	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(3);
 	const { t } = useTranslation();
 	const handleTabChange = (event: any, newValue: Number) => {

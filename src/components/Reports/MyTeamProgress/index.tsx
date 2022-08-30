@@ -9,6 +9,9 @@ import { getUserDetails } from '../../../config/utils';
 import { HeaderTooltip } from '../HeaderTooltip';
 import _ from 'lodash';
 import moment from 'moment';
+import { ReportsGaugeChart } from '../HighchartReports/ReportsGaugeChart';
+import { ReportsLineChart } from '../HighchartReports/ReportsLineChart';
+import { CHART_COLOR } from '../../../config/constant';
 
 const MyTeamsProgress: React.FC<any> = (props: any) => {
 	const {
@@ -318,7 +321,16 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('MMMM D, YYYY') })}
 						</span>
 					</Typography>
-					<RadialChart
+					<ReportsGaugeChart
+						isOrgReport={false}
+						teams={teams}
+						loginUser={loginUser}
+						checkedTeam={checkedTeam}
+						overAllProgress={overAllProgress}
+						colors={CHART_COLOR}
+						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
+					/>
+					{/* <RadialChart
 						{...props}
 						t={t}
 						overAllProgress={overAllProgress}
@@ -329,13 +341,26 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						teams={teams}
 						checkedTeam={checkedTeam}
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
-					/>
+					/> */}
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4' className='title-center'>
 						{t('fourWeekReportLabel')}
 					</Typography>
-					<Line
+					<ReportsLineChart
+						t={t}
+						dataLoaded={dataLoaded}
+						overAllProgress={overAllProgress}
+						reportsData={reportsData}
+						showLegend={true}
+						maxValueRecord={maxValueRecord}
+						colors={CHART_COLOR}
+						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
+						checkedTeam={checkedTeam}
+						xAxisText={'Weeks'}
+						yAxisText={'Progress'}
+					/>
+					{/* <Line
 						{...props}
 						t={t}
 						dataLoaded={dataLoaded}
@@ -348,7 +373,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						maxValueRecord={maxValueRecord}
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
 						checkedTeam={checkedTeam}
-					/>
+					/> */}
 				</Box>
 			</Box>
 		</>

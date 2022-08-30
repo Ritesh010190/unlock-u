@@ -12,6 +12,8 @@ import {
 	ObjIcon,
 } from '../../../config/svg/CommonSvgIcon';
 import ProgressChart from './ProgressChart';
+import { ReportsGaugeChart } from '../HighchartReports/ReportsGaugeChart';
+import { Enums } from '../../../config/enums';
 
 const HeatChartTooltip: React.FC<any> = (props: any) => {
 	const { open, anchorEl, setOpen, setAnchorEl, cellData, getProgressClass } = props;
@@ -38,7 +40,18 @@ const HeatChartTooltip: React.FC<any> = (props: any) => {
 							<OKRButton icon={<KababIcon />} className='kabab-icon'></OKRButton>
 						</Box> */}
 					</Box>
-					<ProgressChart
+					<ReportsGaugeChart
+						isOrgReport={true}
+						progress={cellData?.teamProgress}
+						memberCount={cellData?.memberCount}
+						okrCount={cellData?.okrCount}
+						krCount={cellData?.krCount}
+						opacity={0.1}
+						radialCount={Enums.ONE}
+						colors={['#ffffff']}
+						labels={['Performance']}
+					/>
+					{/* <ProgressChart
 						progress={cellData?.teamProgress}
 						memberCount={cellData?.memberCount}
 						okrCount={cellData?.okrCount}
@@ -46,7 +59,7 @@ const HeatChartTooltip: React.FC<any> = (props: any) => {
 						progressColor={'#ffffff'}
 						opacity={0.1}
 						t={t}
-					/>
+					/> */}
 				</Box>
 			</ClickAwayListener>
 		</Popper>

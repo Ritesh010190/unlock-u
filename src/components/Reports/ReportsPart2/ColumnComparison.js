@@ -2,8 +2,11 @@ import React from 'react';
 import * as ReactDOMServer from 'react-dom/server';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
+import borderRadius from 'highcharts-border-radius';
 import { Box, Typography } from '@material-ui/core';
 import { LineChart } from './LineChart';
+
+// borderRadius(Highcharts);
 
 const CustomLabel = ({ name, flag, ctx, employeeDetails }) => {
 	// console.log(name, flag, ctx, employeeDetails);
@@ -142,6 +145,10 @@ export const ColumnComparison = (props) => {
 					enabled: true,
 					format: '{point.y}',
 				},
+			},
+			column: {
+				borderRadiusTopLeft: 5,
+				borderRadiusTopRight: 5,
 			},
 		},
 

@@ -12,6 +12,9 @@ import _ from 'lodash';
 import { getUserDetails } from '../../../config/utils';
 import TeamEngagementReport from './TeamEngagementReport';
 import moment from 'moment';
+import { ReportsGaugeChart } from '../HighchartReports/ReportsGaugeChart';
+import { TEAMS_CHART_COLOR } from '../../../config/constant';
+import { ReportsLineChart } from '../HighchartReports/ReportsLineChart';
 
 const TeamReports = (props: any) => {
 	const {
@@ -335,7 +338,17 @@ const TeamReports = (props: any) => {
 							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('MMMM D, YYYY') })}
 						</span>
 					</Typography>
-					<RadialChart
+					<ReportsGaugeChart
+						{...props}
+						t={t}
+						isOrgReport={false}
+						teamOkrProgress={true}
+						checkedTeam={checkedTeam}
+						overAllProgress={overAllProgress}
+						colors={TEAMS_CHART_COLOR}
+						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
+					/>
+					{/* <RadialChart
 						isTeamReport={true}
 						{...props}
 						t={t}
@@ -346,13 +359,28 @@ const TeamReports = (props: any) => {
 						color3={'#45E7BA'}
 						overAllProgress={overAllProgress}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
-					/>
+					/> */}
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4' className='title-center'>
 						{t('fourWeekReportLabel')}
 					</Typography>
-					<Line
+					<ReportsLineChart
+						{...props}
+						t={t}
+						dataLoaded={dataLoaded}
+						overAllProgress={overAllProgress}
+						reportsData={reportsData}
+						showLegend={true}
+						maxValueRecord={maxValueRecord}
+						colors={TEAMS_CHART_COLOR}
+						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
+						isTeamReport={true}
+						checkedTeam={checkedTeam}
+						xAxisText={'Weeks'}
+						yAxisText={'Progress'}
+					/>
+					{/* <Line
 						{...props}
 						t={t}
 						dataLoaded={dataLoaded}
@@ -366,7 +394,7 @@ const TeamReports = (props: any) => {
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
 						isTeamReport={true}
 						checkedTeam={checkedTeam}
-					/>
+					/> */}
 				</Box>
 			</Box>
 

@@ -1,0 +1,177 @@
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import * as Highcharts from 'highcharts';
+import borderRadius from 'highcharts-border-radius';
+import HighchartsReact from 'highcharts-react-official';
+import { Box, Typography } from '@material-ui/core';
+
+// borderRadius(Highcharts);
+
+export const ReportsColumnChart = (props) => {
+	const { progress, engagementDataOverall, labels, colors, titleText, xAxisText, yAxisText } = props;
+	const { t } = useTranslation();
+	const columnWithGroupedChartData = {
+		chart: {
+			type: 'column',
+		},
+		title: {
+			align: 'left',
+			text: titleText || null,
+		},
+		subtitle: {
+			align: 'left',
+			text: '',
+		},
+		credits: {
+			enabled: false,
+		},
+		accessibility: {
+			announceNewData: {
+				enabled: true,
+			},
+		},
+		xAxis: {
+			type: xAxisText || null,
+			labels: {
+				useHTML: true,
+				align: 'center',
+				formatter: (detail) => {
+					return '';
+				},
+			},
+		},
+		yAxis: {
+			title: {
+				text: yAxisText || null,
+				style: {
+					color: '#738FB5',
+					fontSize: '10px',
+					fontWeight: '700',
+					textTransform: 'uppercase',
+				},
+			},
+			labels: {
+				useHTML: true,
+				// format: '{value}',
+				style: {
+					color: '#738FB5',
+					fontSize: '10px',
+					fontWeight: '700',
+					textTransform: 'uppercase',
+				},
+			},
+			min: 0,
+			max: progress < 50 ? progress + 50 : progress + 100,
+			minTickInterval: Math.round(progress / 3),
+			tickInterval: Math.round(progress / 3),
+		},
+		legend: {
+			enabled: true,
+			itemStyle: {
+				color: '#292929',
+				fontWeight: 'normal',
+				textOverflow: 'undefined',
+				width: '120px',
+				fontFamily: 'Lato',
+				fontSize: '14px',
+			},
+		},
+		plotOptions: {
+			series: {
+				borderWidth: 0,
+				dataLabels: {
+					enabled: true,
+					format: '{point.y}',
+				},
+			},
+			column: {
+				borderRadiusTopLeft: 5,
+				borderRadiusTopRight: 5,
+			},
+		},
+
+		tooltip: {
+			headerFormat: '<span style="font-size:11px">Details</span><br>',
+			pointFormat: '<span style="color:{point.color}">{point.xLabel}</span>: <b>{point.y}</b><br/>',
+		},
+
+		series: [],
+		// 	{
+		// 		name: labels[0],
+		// 		// colorByPoint: true,
+		// 		color: colors[0],
+		// 		className: 'round-on-top',
+		// 		data: [
+		// 			{
+		// 				name: labels[0],
+		// 				y: 50,
+		// 				drilldown: null,
+		// 			},
+		// 		],
+		// 	},
+		// 	{
+		// 		name: labels[1],
+		// 		// colorByPoint: true,
+		// 		color: colors[1],
+		// 		className: 'round-on-top',
+		// 		data: [
+		// 			{
+		// 				name: labels[1],
+		// 				y: 65,
+		// 			},
+		// 		],
+		// 	},
+		// 	{
+		// 		name: labels[2],
+		// 		// colorByPoint: true,
+		// 		color: colors[2],
+		// 		className: 'round-on-top',
+		// 		data: [
+		// 			{
+		// 				name: labels[2],
+		// 				y: 90,
+		// 			},
+		// 		],
+		// 	},
+		// ],
+	};
+	const [chartDetails, setChartDetails] = useState(null);
+
+	useEffect(() => {
+		if (engagementDataOverall && engagementDataOverall.length) {
+			const updatedSeries = [];
+			engagementDataOverall.forEach((item, index) => {
+				const { color, month, sales } = item;
+				updatedSeries.push({
+					name: labels[index],
+					color: color || colors[index],
+					// className: 'round-on-top',
+					data: [
+						{
+							name: labels[index],
+							xLabel: month,
+							y: sales ? parseInt(sales) : sales,
+						},
+					],
+				});
+			});
+			columnWithGroupedChartData.series = updatedSeries;
+			setChartDetails(columnWithGroupedChartData);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [engagementDataOverall]);
+
+	return (
+		<>
+			{chartDetails ? (
+				<HighchartsReact highcharts={Highcharts} options={chartDetails} />
+			) : (
+				<Box className='org-loading'>
+					<Box textAlign='center'>
+						<Typography>{t('loading')}</Typography>
+					</Box>
+				</Box>
+			)}
+		</>
+	);
+};

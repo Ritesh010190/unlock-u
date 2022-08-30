@@ -1,0 +1,269 @@
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import * as Highcharts from 'highcharts';
+import HighchartsReact from 'highcharts-react-official';
+import { Box, Typography } from '@material-ui/core';
+import { getMonthDate } from '../../../config/utils';
+
+export const ReportsLineChart = (props) => {
+	const {
+		reportsData,
+		showLegend,
+		maxValueRecord,
+		labels,
+		checkedTeam,
+		isEngagement = false,
+		teamReportEngagement = false,
+		isTeamReport,
+		// ========
+		colors,
+		titleText,
+		xAxisText,
+		yAxisText,
+	} = props;
+	const { t } = useTranslation();
+	const columnWithGroupedChartData = {
+		chart: {
+			type: 'areaspline',
+		},
+		credits: {
+			enabled: false,
+		},
+		title: {
+			align: 'left',
+			text: titleText || null,
+		},
+		subtitle: {
+			text: '',
+		},
+		xAxis: {
+			title: {
+				text: xAxisText || null,
+				style: {
+					color: '#738FB5',
+					fontSize: '10px',
+					fontWeight: '700',
+					textTransform: 'uppercase',
+				},
+			},
+			tickWidth: 0,
+			gridLineWidth: 0,
+			categories: [],
+			crosshairs: true,
+		},
+		yAxis: {
+			title: {
+				text: yAxisText || null,
+				style: {
+					color: '#738FB5',
+					fontSize: '10px',
+					fontWeight: '700',
+					textTransform: 'uppercase',
+				},
+			},
+			labels: {
+				useHTML: true,
+				format: '{value}',
+				style: {
+					color: '#738FB5',
+					fontSize: '10px',
+					fontWeight: '700',
+					textTransform: 'uppercase',
+				},
+			},
+			min: 0,
+			max: isEngagement
+				? maxValueRecord.progress < 50
+					? maxValueRecord.progress + 50
+					: maxValueRecord.progress + 100
+				: maxValueRecord.progress + 30,
+			minTickInterval: (Math.ceil(maxValueRecord.progress / 100) * 100) / 5,
+			tickInterval: (Math.ceil(maxValueRecord.progress / 100) * 100) / 5,
+		},
+		tooltip: {
+			crosshairs: true,
+			shared: true,
+			useHTML: true,
+			backgroundColor: '#292929',
+			borderColor: 'none',
+			headerFormat: '<span style="font-size:11px">Details</span><br>',
+			pointFormat: '<span style="color:{point.color}">{series.name}</span>: <b>{point.y}</b><br/>',
+			style: {
+				color: '#fff',
+				fontWeight: 'bold',
+				fontFamily: 'Lato',
+				fontSize: '12px',
+				zIndex: '1',
+			},
+		},
+		plotOptions: {
+			series: {
+				marker: {
+					enabled: true,
+				},
+				stickyTracking: false,
+			},
+			areaspline: {
+				stickyTracking: false,
+			},
+		},
+		legend: {
+			enabled: showLegend || false,
+			itemStyle: {
+				color: '#292929',
+				fontWeight: 'normal',
+				textOverflow: 'undefined',
+				width: '120px',
+				fontFamily: 'Lato',
+				fontSize: '14px',
+			},
+		},
+		responsive: {
+			rules: [
+				{
+					condition: {
+						maxWidth: 400,
+					},
+					chartOptions: {
+						plotOptions: {
+							series: {
+								marker: {
+									radius: 2.5,
+								},
+							},
+							pointStart: 0,
+						},
+						legend: {
+							layout: 'vertical',
+							align: 'center',
+							verticalAlign: 'bottom',
+						},
+					},
+				},
+			],
+		},
+		series: [],
+	};
+	const [chartDetails, setChartDetails] = useState(null);
+
+	useEffect(() => {
+		if (reportsData && reportsData.myProgressDetails) {
+			const lineChartData = reportsData;
+			delete lineChartData.myProgressOverall;
+			const objKeys = Object.keys(lineChartData);
+			const categoriesData = [];
+			const seriesOneData = [];
+			const seriesTwoData = [];
+			const seriesThreeData = [];
+			const orgColor = teamReportEngagement ? colors[1] : colors[2];
+			const teamColor = !isTeamReport
+				? checkedTeam && checkedTeam.length > 0
+					? checkedTeam[0].backGroundColorCode
+						? checkedTeam[0].backGroundColorCode
+						: colors[1]
+					: teamReportEngagement
+					? colors[2]
+					: colors[1]
+				: colors[1];
+			const myColor = !isTeamReport
+				? colors[0]
+				: checkedTeam && checkedTeam.length > 0
+				? checkedTeam[0].backGroundColorCode
+					? checkedTeam[0].backGroundColorCode
+					: colors[0]
+				: colors[0];
+
+			objKeys &&
+				objKeys.length &&
+				objKeys.forEach((item) => {
+					const rec = lineChartData[item];
+					rec &&
+						rec.length &&
+						rec.forEach((data) => {
+							const { date, progress } = data;
+							const xCategoryData = date ? getMonthDate(date) : '';
+
+							if (item === 'myProgressDetails') {
+								seriesOneData.push(progress ? parseInt(progress) : 0);
+								categoriesData.push(xCategoryData);
+							}
+
+							if (item === 'myTeamMemberProgressDetails') {
+								seriesTwoData.push(progress ? parseInt(progress) : 0);
+							}
+
+							if (item === 'myOrgMemberProgressDetails') {
+								seriesThreeData.push(progress ? parseInt(progress) : 0);
+							}
+						});
+				});
+			columnWithGroupedChartData.xAxis.categories = categoriesData.reverse();
+			columnWithGroupedChartData.series = [
+				{
+					name: labels[0], // Me
+					marker: {
+						enabled: true,
+						symbol: 'circle',
+					},
+					color: myColor,
+					data: seriesOneData.reverse(),
+					fillColor: {
+						linearGradient: [0, 0, 0, 300],
+						stops: [
+							[0, Highcharts.color(myColor).setOpacity(0.3).get('rgba')],
+							[1, Highcharts.color(myColor).setOpacity(0).get('rgba')],
+						],
+					},
+				},
+				{
+					name: labels[1], // My Team
+					marker: {
+						enabled: true,
+						symbol: 'circle',
+					},
+					color: teamColor,
+					data: seriesTwoData.reverse(),
+					fillColor: {
+						linearGradient: [0, 0, 0, 300],
+						stops: [
+							[0, Highcharts.color(teamColor).setOpacity(0.3).get('rgba')],
+							[1, Highcharts.color(teamColor).setOpacity(0).get('rgba')],
+						],
+					},
+				},
+				{
+					name: labels[2], // 'Org Mem'
+					marker: {
+						enabled: true,
+						symbol: 'circle',
+					},
+					color: orgColor,
+					data: seriesThreeData.reverse(),
+					fillColor: {
+						linearGradient: [0, 0, 0, 300],
+						stops: [
+							[0, Highcharts.color(orgColor).setOpacity(0.3).get('rgba')],
+							[1, Highcharts.color(orgColor).setOpacity(0).get('rgba')],
+						],
+					},
+				},
+			];
+			setChartDetails(columnWithGroupedChartData);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [reportsData]);
+
+	return (
+		<>
+			{chartDetails ? (
+				<HighchartsReact highcharts={Highcharts} options={chartDetails} />
+			) : (
+				<Box className='org-loading'>
+					<Box textAlign='center'>
+						<Typography>{t('loading')}</Typography>
+					</Box>
+				</Box>
+			)}
+		</>
+	);
+};
