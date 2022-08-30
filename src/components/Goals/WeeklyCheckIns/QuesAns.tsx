@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Box, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
@@ -19,7 +19,6 @@ export const QuesAns: React.FC<any> = (props) => {
 		canCheckInEdit,
 		viewToShow,
 		editCheckIn,
-		currentDate,
 		isEdit,
 		// showQuestionHeading,
 		selectedUser,

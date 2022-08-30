@@ -5,8 +5,7 @@ import { useTranslation } from 'react-i18next';
 import HeatChartTooltip from './HeatChartTooltip';
 
 const HeatChart: React.FC<any> = (props: any) => {
-	const { isOnHoverVisible = true, heatData } = props;
-	const { t } = useTranslation();
+	const { heatData } = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [cellData, setCellData] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);

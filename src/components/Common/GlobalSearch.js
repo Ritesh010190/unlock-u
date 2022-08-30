@@ -309,7 +309,7 @@ const GlobalSearch = (props) => {
 
 	const handleEnterClick = (e) => {
 		if (e.keyCode === 13 && searchResult.length === 1) {
-			if(module === 'global'){
+			if (module === 'global') {
 				// Execute the search on enter click.
 				setLocalStorageItem('currentUser', JSON.stringify(searchResult[0]));
 				props.resetOkr();
@@ -317,7 +317,7 @@ const GlobalSearch = (props) => {
 				history.push(USER_VIEW);
 				props.updateRoute(USER_VIEW);
 				ref.current.clear();
-			} else if(module === 'myGoal') {
+			} else if (module === 'myGoal') {
 				props.onSelectedUser(searchResult);
 				ref.current.clear();
 			}
