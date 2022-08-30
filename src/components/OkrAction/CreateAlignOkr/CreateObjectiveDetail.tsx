@@ -427,16 +427,37 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												bottomChildComponent={
 													parseInt(selectedCycleDetails?.organisationCycleId) >
 													parseInt(props.userSelectedCycle?.organisationCycleId) ? (
-														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle)} ${
-															getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
+														<>{`${getDueDays(
+															objectiveDetail.startDate,
+															objectiveDetail.endDate,
+															props.userSelectedCycle
+														)} ${
+															getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle) >
+															1
+																? 'days'
+																: 'day'
 														} term`}</>
 													) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle)} ${
-															getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
+														<>{`${getDueDays(
+															objectiveDetail.startDate,
+															objectiveDetail.endDate,
+															props.userSelectedCycle
+														)} ${
+															getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle) >
+															1
+																? 'days'
+																: 'day'
 														} term`}</>
 													) : (
-														<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle)} ${
-															getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
+														<>{`Due in ${getDueDays(
+															objectiveDetail.startDate,
+															objectiveDetail.endDate,
+															props.userSelectedCycle
+														)} ${
+															getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle) >
+															1
+																? 'days'
+																: 'day'
 														}`}</>
 													)
 												}
