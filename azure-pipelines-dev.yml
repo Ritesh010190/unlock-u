@@ -21,12 +21,13 @@ steps:
     versionSpec: '10.x'
   displayName: 'Install Node.js'
  
-#- script: 
-    #npm install
-  #displayName: 'npm install'
-  #workingDirectory: .
+- script: 
+    npm install
+  displayName: 'npm install'
+  workingDirectory: .
 
 - task: Bash@3
+  displayName: 'Install Sonar Tools and Start Scanner'
   inputs:
     targetType: 'inline'
     script: |
