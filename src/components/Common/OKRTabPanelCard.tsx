@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { Box, Avatar, Typography, Grow, Tooltip } from '@material-ui/core';
+import { Box, Avatar, Typography, Grow, Tooltip, Popper, Paper, ClickAwayListener, MenuItem, ListItemText, ListItemAvatar, MenuList } from '@material-ui/core';
 import { LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
@@ -9,6 +9,8 @@ import { HOME, USER_VIEW, PEOPLEMAPS, ALIGNMENTMAPS } from '../../config/app-url
 import { setLocalStorageItem } from '../../services/StorageService';
 import { ContributorsListPopover } from './ContributorsListPopover';
 import { AlignmentOkrListPopover } from './AlignmentOkrListPopover';
+import { OKRButton } from './OKRButton';
+import ProgressLabel from './ProgressLabel';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const { data, t, panelUsed, alignmentmapTab, cardId } = props;
@@ -19,6 +21,8 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const [okranchorEl, setOkrAnchorEl] = useState<any>(null);
 	const [okropen, okrsetOpen] = useState<boolean>(false);
 	const [scaleValue, setScaleValue] = React.useState<any>(1);
+	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
+	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
 	/**
 	 * Method to redirect user to people view when click on card
 	 * @param e eventObject
@@ -74,6 +78,14 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const handleClose = () => {
 		okrsetOpen(false);
 		setOkrAnchorEl(null);
+	};
+	const handleOpenTeam = (event: any) => {
+		setAnchorElTeam(event.currentTarget);
+		setOpenTeamMenu(true);
+	};
+	const handleCloseTeam = (event: any) => {
+		setAnchorElTeam(null);
+		setOpenTeamMenu(false);
 	};
 	return (
 		<Fragment>
@@ -299,6 +311,57 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 									>
 										<Typography variant='body2'>{directData?.teamScore}%</Typography>
 									</Box>
+								</Box>
+								<Box
+									className='direct-report-team-cont'
+									aria-owns={openTeamMenu ? 'mouse-over-popover' : undefined}
+									aria-haspopup='true'
+									onMouseOver={handleOpenTeam}
+									onMouseLeave={handleCloseTeam}
+								>
+									<OKRButton className={'btn-count'} text={'+3'} />
+									<Popper
+										className='popper-menu-list team-filter-list-menu'
+										transition
+										open={openTeamMenu}
+										anchorEl={anchorElTeam}
+										placement='bottom-start'
+									>
+										<Paper>
+											<ClickAwayListener onClickAway={handleCloseTeam}>
+												<MenuList id='direct-report-team-list'>
+													<MenuItem key={directData?.organizationName} id={`team-name-${directData?.organizationName}`}>
+														<ListItemAvatar>
+															<Avatar
+																className='team-avatar-small'
+																style={{
+																	backgroundColor: getRandomBackgroundColor(directData?.backGroundColorCode),
+																	color: getRandomColor(directData?.colorCode),
+																}}
+																//src={team?.imagePath}
+															>
+																{getUserName({ firstName: '', lastName: '', fullName: directData?.organizationName })}
+															</Avatar>
+														</ListItemAvatar>
+														<ListItemText
+															primary={
+																<Typography variant='h5' className='team-filter-txt'>
+																	{directData?.organizationName && directData?.organizationName.length > 12 ? (
+																		<Tooltip arrow title={directData?.organizationName} aria-label='Teams'>
+																			<Typography>{directData?.organizationName.substring(0, 12)}...</Typography>
+																		</Tooltip>
+																	) : (
+																		<Typography>{directData?.organizationName}</Typography>
+																	)}
+																</Typography>
+															}
+														/>
+														<ProgressLabel percentage={directData} />
+													</MenuItem>
+												</MenuList>
+											</ClickAwayListener>
+										</Paper>
+									</Popper>
 								</Box>
 							</Box>
 							<Box className='user-count-txt'>
