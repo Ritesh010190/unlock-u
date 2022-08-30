@@ -387,13 +387,12 @@ export const CreateUserForm: React.FC<any> = (props) => {
 											handleDesignationThrottled(e);
 											setUserFieldData(userDataFields.designation, e.target.value);
 										}}
-										error={(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+										error={formError[userDataFields.designation] || ''}
 										helperText={
-											formError[userDataFields.designation] &&
 											formError[userDataFields.designation] && (
 												<>
 													<ErrorIcon />
-													{(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+													{formError[userDataFields.designation] || ''}
 												</>
 											)
 										}
@@ -438,8 +437,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										labelTemplate={'avatarLabel'}
 										selectClassName={'select-search-dropdown select-search-icon'}
 										selectClassNamePrefix={'react-select'}
-										error={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
-										helperText={(formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]) || ''}
+										error={formError[userDataFields.reportingTo] || ''}
+										helperText={formError[userDataFields.reportingTo] || ''}
 									/>
 								</Box>
 							)}
@@ -448,9 +447,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							<Box className={`drawer-input-field drawer-input-field-col2`}>
 								<Box
 									className={`team-field-col2 ${
-										formError[userDataFields.teamId] && formError[userDataFields.teamId]
-											? 'select-error helperText-bottom '
-											: ''
+										formError[userDataFields.teamId] ? 'select-error helperText-bottom ' : ''
 									}`}
 								>
 									<FormLabel>
@@ -492,13 +489,12 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										labelTemplate={'teamAvatarLabel'}
 										selectClassName={'select-search-dropdown select-search-team-dropdown select-search-icon'}
 										selectClassNamePrefix={'react-select'}
-										error={(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+										error={formError[userDataFields.teamId] || ''}
 										helperText={
-											formError[userDataFields.teamId] &&
 											formError[userDataFields.teamId] && (
 												<>
 													<ErrorIcon />
-													{(formError[userDataFields.teamId] && formError[userDataFields.teamId]) || ''}
+													{formError[userDataFields.teamId] || ''}
 												</>
 											)
 										}
@@ -514,11 +510,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							</Box>
 							<Box className={`drawer-input-field drawer-field-col1-bigsize`}>
 								<Box
-									className={`field-col1  ${
-										formError[userDataFields.roleId] && formError[userDataFields.roleId]
-											? 'select-error helperText-bottom '
-											: ''
-									}`}
+									className={`field-col1  ${formError[userDataFields.roleId] ? 'select-error helperText-bottom ' : ''}`}
 								>
 									<MultiSelect
 										key={'rolesIdDropdown'}
@@ -545,12 +537,11 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										selectClassName={`user-role-dropdown`}
 										selectClassNamePrefix={'user-role'}
 										disableSearch={true}
-										error={(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+										error={formError[userDataFields.roleId] || ''}
 										helperText={
-											formError[userDataFields.roleId] &&
 											formError[userDataFields.roleId] && (
 												<>
-													<ErrorIcon /> {(formError[userDataFields.roleId] && formError[userDataFields.roleId]) || ''}
+													<ErrorIcon /> {formError[userDataFields.roleId] || ''}
 												</>
 											)
 										}
