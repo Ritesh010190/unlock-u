@@ -308,19 +308,14 @@ const GlobalSearch = (props) => {
 	};
 
 	const handleEnterClick = (e) => {
-		if (e.keyCode === 13 && searchResult.length === 1) {
-			if(module === 'global'){
-				// Execute the search on enter click.
-				setLocalStorageItem('currentUser', JSON.stringify(searchResult[0]));
-				props.resetOkr();
-				props.updatePrevRoute(props.currentRoute);
-				history.push(USER_VIEW);
-				props.updateRoute(USER_VIEW);
-				ref.current.clear();
-			} else if(module === 'myGoal') {
-				props.onSelectedUser(searchResult);
-				ref.current.clear();
-			}
+		if (e.keyCode === 13 && searchResult.length === 1 && module === 'global') {
+			// Execute the search on enter click.
+			setLocalStorageItem('currentUser', JSON.stringify(searchResult[0]));
+			props.resetOkr();
+			props.updatePrevRoute(props.currentRoute);
+			history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+			ref.current.clear();
 		}
 	};
 

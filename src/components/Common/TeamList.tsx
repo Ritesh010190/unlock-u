@@ -4,7 +4,8 @@ import { TeamUserIcon, UserReportingToIcon } from '../../config/svg/CommonSvgIco
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 
 export const TeamList: React.FC<any> = (props) => {
-	const { userList } = props;
+	const { userList, user } = props;
+	const userFullName = user.firstName + user.lastName;
 	return (
 		<List className='team-chip-hover popper-inner' component='div' disablePadding>
 			{userList &&
@@ -40,16 +41,18 @@ export const TeamList: React.FC<any> = (props) => {
 									<Typography variant='subtitle2'>
 										<TeamUserIcon /> {team?.memberCount}
 									</Typography>
-									<Typography variant='subtitle2'>
-										<UserReportingToIcon />
-										{team?.leaderName.length > 15 ? (
-											<Tooltip arrow title={team?.leaderName}>
-												<span>{team?.leaderName.substring(0, 15)}...</span>
-											</Tooltip>
-										) : (
-											<Fragment>{team?.leaderName}</Fragment>
-										)}
-									</Typography>
+									{team.isTeamLeader && (
+										<Typography variant='subtitle2'>
+											<UserReportingToIcon />
+											{userFullName.length > 25 ? (
+												<Tooltip arrow title={userFullName}>
+													<span>{userFullName.substring(0, 25)}...</span>
+												</Tooltip>
+											) : (
+												<Fragment>{userFullName}</Fragment>
+											)}
+										</Typography>
+									)}
 								</Box>
 							</Box>
 						</ListItemText>

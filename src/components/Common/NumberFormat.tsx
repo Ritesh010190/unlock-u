@@ -14,7 +14,7 @@ export const NumberFormatComponent = (props: any) => {
 		<NumberFormat
 			{...other}
 			getInputRef={inputRef}
-			decimalScale={props?.inputType === 'numberFieldProgress' ? 2 : 0}
+			decimalScale={2}
 			onValueChange={(values) => {
 				onChange({
 					target: {

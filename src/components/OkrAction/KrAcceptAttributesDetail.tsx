@@ -195,7 +195,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const updateDueDays = (startDt: any, endDt: any) => {
-		const diffInDays = getDueDays(startDt, endDt, props.userSelectedCycle);
+		const diffInDays = getDueDays(startDt, endDt);
 		setDueDaysDiff(diffInDays);
 	};
 	const dateChangeHandler = (range: any, start: any, end: any, selectionType: any) => {
@@ -286,7 +286,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 								if (selectionType === 'range') {
 									const startDt = moment(start);
 									const endDt = moment(end);
-									const daysDiff = getDueDays(startDt, endDt, props.userSelectedCycle);
+									const daysDiff = getDueDays(startDt, endDt);
 									setDueDaysDiff(daysDiff);
 								}
 								setSelectedDateRange(range);

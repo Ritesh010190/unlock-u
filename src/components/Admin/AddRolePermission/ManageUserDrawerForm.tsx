@@ -7,14 +7,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { editExistingRole } from '../AdminConstant';
 import { NoRecord } from '../CommonComponent/NoRecord';
 import '../../../styles/pages/admin/manageUserDrawer.scss';
-import {
-	AddIconSvg,
-	CrossIcon,
-	SortingIcon,
-	SearchIcon,
-	StarIcon,
-	DisableIcon,
-} from '../../../config/svg/CommonSvgIcon';
+import { AddIconSvg, CrossIcon, SortingIcon, SearchIcon, StarIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const ManageUserDrawerForm: React.FC<any> = (props) => {
 	const {
@@ -29,7 +22,6 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 		loadMoreUser,
 		currentRole,
 		pageIndex,
-		teamDetails,
 	} = props;
 	const { t } = props;
 	return (
@@ -168,12 +160,9 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
 															<OKRButton
 																handleClick={(e) => handleDeleteUser(e, index)}
-																icon={teamDetails?.teamHeadId === item?.employeeId ? <DisableIcon /> : <CrossIcon />}
+																icon={<CrossIcon />}
 																disabled={roleData?.roleId === USER_ROLE_ID}
-																className={
-																	teamDetails?.teamHeadId === item?.employeeId ? 'btn-cross btn-disable' : 'btn-cross'
-																}
-																title={teamDetails?.teamHeadId === item?.employeeId ? t('disableUserDeleteMsg') : ''}
+																className={'btn-cross'}
 															/>
 														) : (
 															<></>
