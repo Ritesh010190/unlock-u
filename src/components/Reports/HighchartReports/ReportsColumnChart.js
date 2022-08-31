@@ -5,7 +5,7 @@ import borderRadius from 'highcharts-border-radius';
 import HighchartsReact from 'highcharts-react-official';
 import { Box, Typography } from '@material-ui/core';
 
-// borderRadius(Highcharts);
+borderRadius(Highcharts);
 
 export const ReportsColumnChart = (props) => {
 	const { progress, engagementDataOverall, labels, colors, titleText, xAxisText, yAxisText } = props;
@@ -67,7 +67,11 @@ export const ReportsColumnChart = (props) => {
 		},
 		legend: {
 			enabled: true,
+			itemDistance: 13,
 			padding: 2,
+			symbolHeight: 8,
+			symbolWidth: 8,
+			symbolRadius: 6,
 			itemStyle: {
 				color: '#292929',
 				fontWeight: 'bold',
@@ -86,8 +90,8 @@ export const ReportsColumnChart = (props) => {
 				},
 			},
 			column: {
-				borderRadiusTopLeft: 15,
-				borderRadiusTopRight: 15,
+				borderRadiusTopLeft: 5,
+				borderRadiusTopRight: 5,
 			},
 		},
 

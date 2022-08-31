@@ -109,13 +109,18 @@ export const ReportsLineChart = (props) => {
 		},
 		legend: {
 			enabled: showLegend || false,
+			itemDistance: 13,
+			padding: 2,
+			symbolHeight: 8,
+			symbolWidth: 8,
+			symbolRadius: 6,
 			itemStyle: {
 				color: '#292929',
-				fontWeight: 'normal',
-				textOverflow: 'undefined',
-				width: '120px',
+				fontWeight: 'bold',
+				// textOverflow: 'undefined',
+				// width: '110',
 				fontFamily: 'Lato',
-				fontSize: '14px',
+				fontSize: '12px',
 			},
 		},
 		responsive: {
