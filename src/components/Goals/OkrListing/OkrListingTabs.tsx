@@ -63,22 +63,18 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 								t('archive')
 							) : (
 								<Box className='btn-text-wrap'>
-									{props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? (
+									{(props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert) ?
 										<Tooltip
 											placement='top'
 											arrow
 											classes={{ popper: 'tooltip-alert' }}
 											title={
-												props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
+												props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ?
 													<List>
 														<ListItem>{t('receivedNewRequest')}</ListItem>
 														<ListItem>{t('updateConfidence')}</ListItem>
-													</List>
-												) : props.confidenceAlertData?.isNewOkrAlert ? (
-													t('receivedNewRequest')
-												) : (
-													t('updateConfidence')
-												)
+													</List> : props.confidenceAlertData?.isNewOkrAlert ? t('receivedNewRequest')
+														: t('updateConfidence')
 											}
 										>
 											<Badge
@@ -86,10 +82,8 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 												overlap='rectangular'
 												badgeContent={<AlertInfoIcon />}
 											></Badge>
-										</Tooltip>
-									) : (
-										''
-									)}
+										</Tooltip> : ''
+									}
 									{t('myOkrsLabel')}
 								</Box>
 							)}

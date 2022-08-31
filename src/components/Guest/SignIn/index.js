@@ -32,7 +32,7 @@ const ProfileContent = (props) => {
 		const userToken = jwtDecode(getLocalStorageItem('tokenId'));
 		try {
 			document.getElementById('loading-typo').remove();
-		} catch {}
+		} catch { }
 		try {
 			props
 				.tenantAction({
@@ -122,7 +122,8 @@ export default function Login(props) {
 		const isAzureLogout = getLocalStorageItem('isAzureLogout');
 		clearLocalStorage();
 		sessionStorage.clear();
-		window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
+		window.location.href = isAzureLogout === "false" ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
+
 	};
 
 	//AAD login
@@ -171,7 +172,7 @@ export default function Login(props) {
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
 		// console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
 		if (id !== '') {
-			setLocalStorageItem('isAzureLogout', 'false');
+			setLocalStorageItem('isAzureLogout', "false");
 			callLoginPostAPI(id).then((response) => {
 				if (response.status === 401) {
 					clearLocalStorage();
