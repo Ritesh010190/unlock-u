@@ -22,7 +22,6 @@ export const GoalOkrFilter: React.FC<any> = (props) => {
 	const { t } = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const anchorRef = useRef(null);
 	const [viewName, setviewName] = useState('okrView');
 
 	const handleToggleFilter = (event: any) => {

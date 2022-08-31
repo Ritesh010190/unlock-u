@@ -20,15 +20,8 @@ import { USER_ROLE_ID } from '../../../../config/users';
 import { getUserDetails } from '../../../../config/utils';
 
 export const CreateUser: React.FC<any> = (props) => {
-	const {
-		openCreateUserDrawer,
-		handleMenuClick,
-		addUsers,
-		updateStatus,
-		isEditForm,
-		editUserDetails,
-		editUsers,
-	} = props;
+	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus, isEditForm, editUserDetails, editUsers } =
+		props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
