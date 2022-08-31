@@ -17,6 +17,8 @@ import {
 	okrNote,
 	okrConversation,
 	okrCheckins,
+	OkrTrial,
+	OkrTrialEnv,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -259,3 +261,9 @@ export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;
 export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;
 export const GET_WEEKLY_TREND_DETAILS = `${OkrManagement}/Report/AuditWeeklyTrend`;
 export const GET_CONFIDENCE_ALERT = `${OkrManagement}/Confidence/Alert`;
+
+//Free Trial
+export const FREE_TRIAL = `${OkrTrialEnv}/bookdemo`;
+export const FREE_TRIAL_EMAILID = `${OkrTrialEnv}/check-emailid`;
+export const FREE_TRIAL_DOMAIN = `${OkrTrialEnv}/check-domain`;
+export const FREE_TRIAL_PASSWORD = `${OkrTrialEnv}/check-password`;

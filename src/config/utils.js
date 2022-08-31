@@ -763,14 +763,7 @@ export const checkForSpace = (value) => {
 };
 
 export const isConversationDisabled = (type, okr, kr, currentUser = 0) => {
-	if (currentUser) {
-		return false;
-	} else {
-		return (
-			(type === 1 && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) ||
-			(type === 2 && kr?.goalStatusId === Enums.GOAL_STATUS_DRAFT)
-		);
-	}
+	return false;
 };
 
 export const isConversationUnread = (type, okr, kr) => {
@@ -836,6 +829,7 @@ export const nextOKRObjectToEdit = {
 	type: null,
 };
 
+/* istanbul ignore next */
 export const signalRConnection = (topicName) => {
 	const userDetail = localStorage.getItem('userDetail');
 	const userDetails = JSON.parse(userDetail || '{}');
@@ -914,8 +908,11 @@ export const getSelectedCycle = (cycleId, orgCycleList) => {
 	return saveCycleObject;
 };
 
-export const getDueDays = (startDt, endDt) => {
-	const startDateValue = moment(startDt);
+export const getDueDays = (startDt, endDt, selectedCycleDetails) => {
+	let startDateValue = moment(startDt);
+	if (selectedCycleDetails.cycleStatus === Enums.CURRENT_CYCLE_ID) {
+		startDateValue = moment(new Date());
+	}
 	const endDateValue = moment(endDt);
 	const diffInDays = endDateValue.diff(startDateValue, 'days');
 	return diffInDays + 1; // Added + 1 for - OP-9853

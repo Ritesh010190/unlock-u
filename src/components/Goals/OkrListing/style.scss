@@ -347,7 +347,7 @@
 					transform: translateY(-50%);
 				}
 				.card-toggle {
-					.btn-blue-chip{
+					.btn-blue-chip {
 						@include border-radius(100px);
 					}
 				}
@@ -402,7 +402,7 @@
 						}
 						.card-toggle {
 							padding-left: 2.5625em;
-							&.listing-add-kr{
+							&.listing-add-kr {
 								padding: 0;
 							}
 						}
@@ -669,7 +669,7 @@
 					color: #798902;
 					@include border-radius(12px);
 					border: 1.4px solid $color-white;
-					.MuiChip-label{
+					.MuiChip-label {
 						padding-left: 7px;
 						padding-right: 7px;
 						font-size: $font-size-subtitle2;
@@ -2176,7 +2176,7 @@ body .MuiPopover-root {
 		}
 	}
 }
-.overlayForRedirection{
+.overlayForRedirection {
 	position: fixed;
 	top: 4px;
 	left: 0;

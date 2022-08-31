@@ -325,7 +325,7 @@ export const OkrCard: React.FC<any> = (props) => {
 
 					//Keep an original copy for filter
 					let originalTeamGoalList = clone(response?.data.entity);
-					const confidenceOkr = getLocalStorageItem('confidenceOkr')
+					const confidenceOkr = getLocalStorageItem('confidenceOkr');
 					originalTeamGoalList.myGoalOkrResponses.map((item: any) => {
 						let { okrProgress } = getOkrProgressDetails({
 							value: item.score,
@@ -685,10 +685,10 @@ export const OkrCard: React.FC<any> = (props) => {
 															</ListItemAvatar>
 															<ListItemText
 																primary={
-																	<Typography variant='h5'>
-																		{team.teamName && team.teamName.length > 18 ? (
+																	<Typography variant='h5' className='team-filter-txt'>
+																		{team.teamName && team.teamName.length > 12 ? (
 																			<Tooltip arrow title={team?.teamName} aria-label='Teams'>
-																				<Typography>{team?.teamName.substring(0, 17)}...</Typography>
+																				<Typography>{team?.teamName.substring(0, 12)}...</Typography>
 																			</Tooltip>
 																		) : (
 																			<Typography>{team.teamName}</Typography>
