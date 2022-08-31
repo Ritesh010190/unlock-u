@@ -73,7 +73,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 		} else {
 			setResetTeamsListingData(false);
 		}
-		updateData({ currentGoalId, contributors: contributorData, selectedTeams });
+		updateData({ currentGoalId, 'contributors': contributorData, selectedTeams });
 	}, [currentGoalId, contributors, selectedTeams]);
 
 	return (
@@ -100,7 +100,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 				</Box>
 			)}
 			{checkPermission(getPermissionResult?.employeePermissions, assignOkr) &&
-			(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) ? (
+				(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) ? (
 				<AssignContributors
 					updatePage={props.updatePage}
 					getOwnerTeamsData={props.getOwnerTeamsData}
@@ -122,20 +122,20 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					selectedMetricDetail={selectedMetric}
 					objectiveStartDate={okr?.startDate}
 					objectiveEndDate={okr?.endDate}
-					updateKeyAttrDetail={() => {}}
-					updateMetricDetails={() => {}} // addtarget
-					setIsContributorUpdated={() => {}}
+					updateKeyAttrDetail={() => { }}
+					updateMetricDetails={() => { }} // addtarget
+					setIsContributorUpdated={() => { }}
 					deleteContributor={props.deleteContributor}
 					isNoUnitOrBoolean={selectedMetric && (selectedMetric.metricId === 4 || selectedMetric.metricId === 5)}
 					isBoolean={selectedMetric && selectedMetric.metricId === 4}
-					isStartValueUpdated={() => {}}
-					isTargetValueUpdated={() => {}}
+					isStartValueUpdated={() => { }}
+					isTargetValueUpdated={() => { }}
 					showAttributeDrawer={true}
 					contributorDetails={contributors}
 					setContributorDetails={setContributors}
-					setCallOut={() => {}}
-					setAnchorElCallouts={() => {}}
-					updateCalloutPanel={() => {}}
+					setCallOut={() => { }}
+					setAnchorElCallouts={() => { }}
+					updateCalloutPanel={() => { }}
 					getPermissionResult={getPermissionResult}
 					resetTeamListData={resetTeamsListingData}
 					userSelectedCycle={props.userSelectedCycle}

@@ -325,7 +325,7 @@ export const OkrCard: React.FC<any> = (props) => {
 
 					//Keep an original copy for filter
 					let originalTeamGoalList = clone(response?.data.entity);
-					const confidenceOkr = getLocalStorageItem('confidenceOkr');
+					const confidenceOkr = getLocalStorageItem('confidenceOkr')
 					originalTeamGoalList.myGoalOkrResponses.map((item: any) => {
 						let { okrProgress } = getOkrProgressDetails({
 							value: item.score,

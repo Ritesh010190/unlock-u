@@ -829,7 +829,6 @@ export const nextOKRObjectToEdit = {
 	type: null,
 };
 
-/* istanbul ignore next */
 export const signalRConnection = (topicName) => {
 	const userDetail = localStorage.getItem('userDetail');
 	const userDetails = JSON.parse(userDetail || '{}');
