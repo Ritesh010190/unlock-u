@@ -110,15 +110,15 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box className='teams-filter-btns'>
-				{organisations.length > 1 &&
-					organisations.slice(0, 2).map((item: any) => (
+				{
+					organisations.length > 1 &&
+					(organisations.slice(0, 2).map((item: any) => (
 						<Fragment key={item.teamName}>
 							<OKRButton
-								className={`team-btn filterBtn ${
-									teamOkrFilterData && teamOkrFilterData.length && teamOkrFilterData[0].teamId === item.teamId
+								className={`team-btn filterBtn ${teamOkrFilterData && teamOkrFilterData.length && teamOkrFilterData[0].teamId === item.teamId
 										? 'active'
 										: ''
-								}`}
+									}`}
 								text={item.teamName}
 								handleClick={(e) => handleFilterClick(e, item)}
 								style={{
@@ -129,7 +129,8 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 								id={`team-name-${item?.teamId}`}
 							/>
 						</Fragment>
-					))}
+					)))
+				}
 			</Box>
 
 			{organisations && organisations?.length > 2 && (
@@ -173,10 +174,10 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 													{/* <ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} /> */}
 													<ListItemText
 														primary={
-															<Typography variant='h5' className='team-filter-txt'>
-																{team.teamName && team.teamName.length > 12 ? (
+															<Typography variant='h5'>
+																{team.teamName && team.teamName.length > 18 ? (
 																	<Tooltip arrow title={team?.teamName} aria-label='Teams'>
-																		<Typography>{team?.teamName.substring(0, 12)}...</Typography>
+																		<Typography>{team?.teamName.substring(0, 17)}...</Typography>
 																	</Tooltip>
 																) : (
 																	<Typography>{team.teamName}</Typography>

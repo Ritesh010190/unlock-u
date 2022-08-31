@@ -432,8 +432,3 @@ export const getPlaceHolderText = (key, isFirstTimeUser) => {
 		}
 	}
 };
-
-export const FreeTrialCredentials = {
-	userName: 'FreeTrialUser',
-	password: 'Admin@123',
-};

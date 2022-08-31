@@ -216,11 +216,6 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												className='search-area objective-search no-border'
 												autoFocus={true}
 												onChange={(e) => handleInputThrottled(e.target.value)}
-												onKeyDown={(e:any)=> {
-													if (e.keyCode === 13 && initial?.options?.length === 1) {
-														onSelectedUser(initial.options[0])
-													}
-												}}
 												value={searchValue}
 												id='search-emp'
 											/>

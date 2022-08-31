@@ -161,12 +161,6 @@ export const Tasks: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleTaskOnEnter = (e: any, task: any) => {
-		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
-			handleTaskUpdate(task);
-		}
-	};
-
 	const handleTaskChange = (e: any, index: number) => {
 		const tasksCopy = [...allTasks];
 		const { value } = e.target;
@@ -355,7 +349,6 @@ export const Tasks: React.FC<any> = (props) => {
 														rows={2}
 														inputProps={{ maxLength: 150 }}
 														onBlur={(e) => handleBlurTask(e, index)}
-														onKeyDown={(e) => handleTaskOnEnter(e, task)}
 													/>
 												) : (
 													<Box>
