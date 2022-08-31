@@ -52,9 +52,9 @@ export const ReportsGaugeChart = (props) => {
 			: radialCount === Enums.ONE
 			? [
 					{
-						outerRadius: '56%',
-						innerRadius: '40%',
-						backgroundColor: '#F4F1F8',
+						outerRadius: '96%',
+						innerRadius: '70%',
+						backgroundColor: 'rgba(244, 241, 248, 0.5)',
 						opacity: opacity,
 						borderWidth: 0,
 					},
@@ -125,8 +125,8 @@ export const ReportsGaugeChart = (props) => {
 						data: [
 							{
 								color: colors[0],
-								radius: '56%',
-								innerRadius: '40%',
+								radius: '96%',
+								innerRadius: '70%',
 								y: progress || 0,
 							},
 						],
@@ -184,6 +184,7 @@ export const ReportsGaugeChart = (props) => {
 		chart: {
 			type: 'solidgauge',
 			height: '100%',
+			backgroundColor: 'transparent',
 		},
 		credits: {
 			enabled: false,
@@ -195,6 +196,7 @@ export const ReportsGaugeChart = (props) => {
 			useHTML: true,
 			backgroundColor: '#292929',
 			borderColor: 'none',
+			padding: 0,
 			style: {
 				color: '#fff',
 				fontWeight: 'bold',
@@ -261,7 +263,7 @@ export const ReportsGaugeChart = (props) => {
 
 	return (
 		<>
-			<Box className='radial-chart radial-high-chart'>
+			<Box className={`radial-chart radial-high-chart ${isOrgReport ? 'org-report' : ''}`}>
 				<Box className='radial-chart-area'>
 					{!isOrgReport ? (
 						<Box className='radial-chart-ct-image'>

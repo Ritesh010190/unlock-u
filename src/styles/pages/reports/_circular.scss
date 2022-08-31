@@ -13,6 +13,12 @@
 				position: static !important;
 			}
 		}
+		&.org-report {
+			.radial-chart-area {
+				width: 195px;
+				margin: 0 auto;
+			}
+		}
 	}
 	.radial-chart-area {
 		position: relative;

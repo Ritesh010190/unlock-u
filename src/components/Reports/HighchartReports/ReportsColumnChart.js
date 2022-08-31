@@ -67,13 +67,14 @@ export const ReportsColumnChart = (props) => {
 		},
 		legend: {
 			enabled: true,
+			padding: 2,
 			itemStyle: {
 				color: '#292929',
-				fontWeight: 'normal',
-				textOverflow: 'undefined',
-				width: '120px',
+				fontWeight: 'bold',
+				// textOverflow: 'undefined',
+				// width: '110',
 				fontFamily: 'Lato',
-				fontSize: '14px',
+				fontSize: '12px',
 			},
 		},
 		plotOptions: {
@@ -85,14 +86,27 @@ export const ReportsColumnChart = (props) => {
 				},
 			},
 			column: {
-				borderRadiusTopLeft: 5,
-				borderRadiusTopRight: 5,
+				borderRadiusTopLeft: 15,
+				borderRadiusTopRight: 15,
 			},
 		},
 
 		tooltip: {
+			borderWidth: 0,
+			shadow: false,
+			useHTML: true,
+			backgroundColor: '#292929',
+			borderColor: 'none',
+			padding: 0,
+			style: {
+				color: '#fff',
+				fontWeight: 'bold',
+				fontFamily: 'Lato',
+				fontSize: '12px',
+				zIndex: '1',
+			},
 			headerFormat: '<span style="font-size:11px">Details</span><br>',
-			pointFormat: '<span style="color:{point.color}">{point.xLabel}</span>: <b>{point.y}</b><br/>',
+			pointFormat: '<span ">{point.xLabel}</span>: <b>{point.y}</b><br/>',
 		},
 
 		series: [],
