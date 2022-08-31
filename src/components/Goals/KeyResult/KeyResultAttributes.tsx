@@ -3,14 +3,10 @@ import React, { useState, useEffect, Fragment, useCallback, useRef } from 'react
 import {
 	Avatar,
 	Box,
-	Button,
 	ClickAwayListener,
-	Collapse,
 	FormLabel,
 	Grow,
 	InputAdornment,
-	ListItemAvatar,
-	ListItemText,
 	MenuItem,
 	MenuList,
 	Paper,
@@ -20,14 +16,12 @@ import {
 } from '@material-ui/core';
 import moment from 'moment';
 import { OKRDrawer } from '../../Common/OKRDrawer';
-import DatePicker from '../../Common/DatePicker';
 import {
 	formatDate,
 	getDateRange,
 	getDueDays,
 	getRandomBackgroundColor,
 	getRandomColor,
-	getReadTimer,
 	getUserDetails,
 	getUserName,
 } from '../../../config/utils';
@@ -44,8 +38,7 @@ import {
 	NumbersIcon,
 } from '../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../Common/Dialog';
-import { OKRCKEditor } from '../../Common/OKRCKEditor';
-import { AddIconSvg, AspirationalIcon, DashIcon, CommittedIcon, EditIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, AspirationalIcon, CommittedIcon, EditIcon } from '../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../Common/assignment/AssignContributors';
@@ -84,7 +77,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		activeOnboardingPanel,
 		getPermissionResult,
 		apiCallComplete,
-		setApiCallComplete,
 	} = props;
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);

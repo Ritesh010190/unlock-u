@@ -23,7 +23,6 @@ import {
 	getUserName,
 	isCollaboratorOkr,
 	getDueDays,
-	getDateRange,
 	getSelectedCycle,
 	getMonthDateYear,
 } from '../../../config/utils';

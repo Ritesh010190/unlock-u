@@ -140,12 +140,8 @@ export const SimpleModal: React.FC<SimpleModalProps> = (props) => {
 let timerId: NodeJS.Timeout;
 
 export const FreeTrial: React.FC<any> = (props) => {
-	const {
-		freeTrialApiDetails,
-		freeTrialApiEmailIdDetails,
-		freeTrialApiDomainDetails,
-		freeTrialApiPasswordDetails,
-	} = props;
+	const { freeTrialApiDetails, freeTrialApiEmailIdDetails, freeTrialApiDomainDetails, freeTrialApiPasswordDetails } =
+		props;
 	const [freeTrialFormData, setFreeTrialFormData] = useState<any>(defaultFreeTrialData);
 	const [freeTrialFormError, setFreeTrialFormError] = useState<any>({});
 	const [loader, setLoader] = useState(false);
