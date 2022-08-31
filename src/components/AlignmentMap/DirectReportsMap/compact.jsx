@@ -163,7 +163,7 @@ export default class DirectReportsMapCompact extends SampleBase {
 				filteredData = dynamicNodes.filter(
 					(item) =>
 						item.employeeId === this.props.userDetail.employeeId ||
-						item.organisationId === this.props.organisationFilterData[0].organisationId
+						item.teamId === this.props.organisationFilterData[0].teamId
 				);
 				// this.createLayout(filteredData);
 			}
