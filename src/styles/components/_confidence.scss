@@ -54,10 +54,12 @@
 		@include flex;
 		align-items: center;
 		cursor: pointer;
+
 		.confi-text {
 			opacity: 0;
 			@include transition-default;
 			color: $color-primary1;
+
 			&.disabled-text {
 				color: rgba($color-primary2, 0.4) !important;
 			}
@@ -76,6 +78,19 @@
 	.confi-action-btn {
 		//padding-left: 20px;
 		position: relative;
+		.confi-label {
+			width: 30px;
+			position: relative;
+			.confi-text {
+				position: absolute;
+				left: 35px;
+				top: auto;
+				min-width: 48px;
+			}
+			svg {
+				margin-right: 0px;
+			}
+		}
 		.confidence-alert {
 			position: absolute;
 			left: -20px;

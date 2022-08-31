@@ -344,7 +344,7 @@ export default function TenureNavigation(props) {
 	}, [props.currentCycleId]);
 
 	const setStepperDetail = (data) => {
-		const cycleDetails = data.cycleDetails.find((item) => item.isCurrentYear);
+		const cycleDetails = data.cycleDetails?.find((item) => item.isCurrentYear);
 		if (cycleDetails) {
 			const { organisationCycleId } = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
 			let updatedDetail = [];
@@ -418,9 +418,9 @@ export default function TenureNavigation(props) {
 	}, [cycleDetails, stepper]);
 
 	useEffect(() => {
-		if (cycleDetailsAction.id && stepper.length && !cycleChanged) {
+		if (cycleDetailsAction?.id && stepper.length && !cycleChanged) {
 			setCycleChanged(true);
-			redirectTo(cycleDetailsAction.id, cycleDetailsAction.quarterData, cycleDetailsAction.year);
+			redirectTo(cycleDetailsAction.id, cycleDetailsAction?.quarterData, cycleDetailsAction?.year);
 			let cycleObj = {
 				cycleChangedStatus: true,
 			};

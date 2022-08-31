@@ -175,11 +175,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 							<Box className={`drawer-input-field drawer-input-field-col2 ${isMenuOpen ? 'label-active' : ''}`}>
-								<Box
-									className={`field-col2 ${
-										formError['parentId'] && formError['parentId'] ? 'select-error helperText-bottom ' : ''
-									}`}
-								>
+								<Box className={`field-col2 ${formError['parentId'] ? 'select-error helperText-bottom ' : ''}`}>
 									<FormLabel>
 										<TeamsIcon />
 										{t('parentTeamLabel')}
@@ -218,7 +214,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 														formError['parentId'] && (
 															<>
 																<ErrorIcon />
-																{(formError['parentId'] && formError['parentId']) || ''}
+																{formError['parentId'] || ''}
 															</>
 														)
 													}

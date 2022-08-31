@@ -6,14 +6,14 @@ import clone from 'clone';
 import deepEqual from 'deep-equal';
 import { v4 as uuid } from 'uuid';
 
-import PeopleView from '../../People_old/PeopleView';
-import PeopleMenu from '../../People_old/PeopleMenu';
+// import PeopleView from '../../People_old/PeopleView';
+// import PeopleMenu from '../../People_old/PeopleMenu';
 
 import NodeWrapper from './NodeWrapper';
 import Node from '../Node';
 import Link from '../Link';
 import './style.css';
-import MainHead from '../../People_old/MainHead';
+// import MainHead from '../../People_old/MainHead';
 class Tree extends React.Component {
 	state = {
 		// eslint-disable-next-line react/no-unused-state
