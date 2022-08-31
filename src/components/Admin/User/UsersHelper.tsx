@@ -144,7 +144,7 @@ export const prepareEditUserFormData = (userData: any) => {
 			count: employeeTeam.employeeCount,
 			colorCode: employeeTeam.colorCode,
 			backGroundColorCode: employeeTeam.backGroundColorCode,
-		};
+		}
 	});
 	formDefaultData.roleId = [
 		{

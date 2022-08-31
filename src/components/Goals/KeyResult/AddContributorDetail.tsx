@@ -248,7 +248,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	}, [krContributorDetail.startDate, krContributorDetail.dueDate]);
 
 	const updateDueDays = (startDt: any, endDt: any) => {
-		const diffInDays = getDueDays(startDt, endDt, props.userSelectedCycle);
+		const diffInDays = getDueDays(startDt, endDt,props.userSelectedCycle );
 		setDueDaysDiff(diffInDays);
 	};
 	const dateChangeHandler = (range: any, start: any, end: any, selectionType: any) => {

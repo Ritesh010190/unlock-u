@@ -990,10 +990,10 @@ export const freeTrialApiDetails = (data) => (dispatch) => {
 			}
 		})
 		.catch((error) => {
-			console.log(error, 'error');
+			console.log(error, 'error')
 			dispatch(freeTrialApiFailure(error));
 		});
-};
+}
 //Free Trial Email Env Trial
 const freeTrialApiEmailIdPending = () => ({
 	type: actionTypes.FREE_TRIAL_EMAILID_PENDING,
@@ -1019,10 +1019,10 @@ export const freeTrialApiEmailIdDetails = (data) => (dispatch) => {
 			}
 		})
 		.catch((error) => {
-			console.log(error, 'error');
+			console.log(error, 'error')
 			dispatch(freeTrialApiEmailIdFailure(error));
 		});
-};
+}
 //Free Trial Domain Env Trial
 const freeTrialApiDomainPending = () => ({
 	type: actionTypes.FREE_TRIAL_DOMAIN_PENDING,
@@ -1048,10 +1048,10 @@ export const freeTrialApiDomainDetails = (data) => (dispatch) => {
 			}
 		})
 		.catch((error) => {
-			console.log(error, 'error');
+			console.log(error, 'error')
 			dispatch(freeTrialApiDomainFailure(error));
 		});
-};
+}
 //Free Trial Password Env Trial
 const freeTrialApiPasswordPending = () => ({
 	type: actionTypes.FREE_TRIAL_PASSWORD_PENDING,
@@ -1077,7 +1077,7 @@ export const freeTrialApiPasswordDetails = (data) => (dispatch) => {
 			}
 		})
 		.catch((error) => {
-			console.log(error, 'error');
+			console.log(error, 'error')
 			dispatch(freeTrialApiPasswordFailure(error));
 		});
-};
+}

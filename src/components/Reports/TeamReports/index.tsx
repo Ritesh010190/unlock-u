@@ -1,7 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useEffect } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import React, { useState, useEffect, useRef } from 'react';
+import { Box, Typography, Button, Menu, MenuItem, IconButton, makeStyles, Tooltip, Icon } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
+import { CombinationChart } from '../Charts/CombinationChart';
 import { HeaderTooltip } from '../HeaderTooltip';
 import ReportFilter from '../Filters';
 import RadialChart from '../Charts/RadialChart';
@@ -14,6 +15,12 @@ import moment from 'moment';
 
 const TeamReports = (props: any) => {
 	const {
+		showLoader,
+		getAvgOkrReport,
+		getMostWeeklyKrReport,
+		getWeeklyKrGrowthReport,
+		getLeastRiskOkrReport,
+		getTeamPerformance,
 		getLeadingTeamsDetails,
 		leadingTeams,
 		getTeamOkrProgressDetails,
@@ -35,6 +42,7 @@ const TeamReports = (props: any) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
+	const loginUser = getUserDetails();
 	const [reportsData, setReportsData] = React.useState<any>({});
 	const [checkedTeam, setCheckedTeam] = React.useState<any>([]);
 	const [dataLoaded, setDataLoaded] = React.useState<boolean>(false);
