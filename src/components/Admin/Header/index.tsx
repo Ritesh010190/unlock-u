@@ -148,7 +148,7 @@ export const Header: React.FC<any> = (props) => {
 						onEscapeKeyDown={handleDrawerClose}
 						onBackdropClick={handleDrawerClose}
 					>
-						<DrawerList {...props} handleToggle={handleToggle} />
+						<DrawerList {...props} handleToggle={handleToggle}  />
 					</Drawer>
 				</Fragment>
 			)}
