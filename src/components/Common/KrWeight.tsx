@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, FormControlLabel, FormLabel, Radio, RadioGroup, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, FormLabel, Radio, RadioGroup, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 
 export const KrWeight: React.FC<any> = (props) => {
@@ -13,27 +13,33 @@ export const KrWeight: React.FC<any> = (props) => {
 				viewOnly ? t('weightLabel') : t('selectWeight')
 			}`}</FormLabel>
 			<Typography className='short-des-text'>{t('weightDes')}</Typography>
-			<RadioGroup
-				row
-				className='weight-group'
-				aria-labelledby='weight-selection'
-				name='weight-selection'
-				value={keyAttribute.weightId}
-				onChange={handleWeightChange}
+			<Tooltip
+				arrow
+				title={viewOnly ? 'Weight can be updated only by the owner of the OKR' : ''}
+				classes={{ popper: 'tooltip-layout4' }}
 			>
-				{weights &&
-					weights.length > 0 &&
-					weights.map((item: any, index: number) => (
-						<FormControlLabel
-							key={item.weightId}
-							disabled={viewOnly}
-							id={item.weightId}
-							value={item.weightId}
-							control={<Radio />}
-							label={item.weightValue}
-						/>
-					))}
-			</RadioGroup>
+				<RadioGroup
+					row
+					className='weight-group'
+					aria-labelledby='weight-selection'
+					name='weight-selection'
+					value={keyAttribute.weightId}
+					onChange={handleWeightChange}
+				>
+					{weights &&
+						weights.length > 0 &&
+						weights.map((item: any, index: number) => (
+							<FormControlLabel
+								key={item.weightId}
+								disabled={viewOnly}
+								id={item.weightId}
+								value={item.weightId}
+								control={<Radio />}
+								label={item.weightValue}
+							/>
+						))}
+				</RadioGroup>
+			</Tooltip>
 		</Box>
 	);
 };

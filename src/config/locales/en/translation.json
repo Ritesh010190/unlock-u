@@ -292,7 +292,7 @@
 	"deleteConfirmationWithKr": "Are you sure you want to delete the Key Result with contributor?",
 	"deletedMessage": "{{message}} deleted successfully",
 	"deletedMessageFail": "Problem while deleting {{message}}",
-	"dueDate": "Due Date",
+	"dueDate": "End Date",
 	"timeLine": "Timeline",
 	"progress": "Progress",
 	"percentScore": "% Score",
@@ -995,5 +995,6 @@
 	"startFreeTrialBtn": "Start Free Trial",
 	"userName": "User Name",
 	"reloginLabel": "Re-login",
-	"reloginMessage": "System was left idle for a very long time, please re-login!"
+	"reloginMessage": "System was left idle for a very long time, please re-login!",
+	"disableUserDeleteMsg": "Team Leader of this team cannot be removed from member list"
 }

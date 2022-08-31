@@ -12,7 +12,8 @@ import { getUserDetails } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 
 export const KrDeclineAttributes: React.FC<any> = (props) => {
-	const { open, okr, loader, kr, KRType, setFeedback, setModalProps, setOpenDrawer, setLoader, fetchOkr, isAlignment } = props;
+	const { open, okr, loader, kr, KRType, setFeedback, setModalProps, setOpenDrawer, setLoader, fetchOkr, isAlignment } =
+		props;
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 	const [orphanKRData, setOrphanKRData] = useState<any>(keyData);
 	const [declineMessage, setDeclineMessage] = useState<any>(null);
@@ -133,7 +134,9 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 				showApiMsgs(response?.data?.messageList?.Result, 'success');
 				fetchOkr();
 				if (isAlignment) {
-					const endpoint = `empId=${loggedInUserDetail && loggedInUserDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+					const endpoint = `empId=${
+						loggedInUserDetail && loggedInUserDetail.employeeId
+					}&cycle=${cycleId}&year=${selectedYear}`;
 					props.getAlignmentList(endpoint);
 				}
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {

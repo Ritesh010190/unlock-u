@@ -23,7 +23,7 @@ import {
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
 import Feedback from '../Feedback';
-import { getCurrentUserDetails, getFullName, getTeamFilterQueryString, getUserDetails } from '../../config/utils';
+import { getCurrentUserDetails, getTeamFilterQueryString, getUserDetails } from '../../config/utils';
 import {
 	AskFeedbackIcon,
 	GiveFeedbackIcon,
@@ -434,7 +434,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					: contributorDetail.goalTypeId
 					? contributorDetail.goalTypeId
 					: 2,
-				confidenceId:contributorDetail.confidenceId,
+				confidenceId: contributorDetail.confidenceId,
 			};
 			if (contributorDetail?.GoalTypeId === 1) {
 				krDetails.IsSelf = false;

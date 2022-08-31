@@ -52,7 +52,8 @@ export default class SfEditor extends React.Component {
 	}
 	shouldComponentUpdate(newProps, newState) {
 		return (
-			(this.props.value !== newProps.value && (newProps.value != '' || this.props.skipBlankCheck)) || this.props.isDisabled !== newProps.isDisabled
+			(this.props.value !== newProps.value && (newProps.value != '' || this.props.skipBlankCheck)) ||
+			this.props.isDisabled !== newProps.isDisabled
 		);
 	}
 	onCreate() {
@@ -248,7 +249,7 @@ export default class SfEditor extends React.Component {
 				<div className='control-section e-rte-custom-tbar-section' id='rteCustomTool'>
 					<div className='rte-control-section' ref={this.rteSectionRef} id='rteSection'>
 						<RichTextEditorComponent
-							id={this.props.editorId ? this.props.editorId :'EmotionIconstRTE'}
+							id={this.props.editorId ? this.props.editorId : 'EmotionIconstRTE'}
 							enabled={!this.props.isDisabled}
 							ref={(scope) => {
 								this.rteObj = scope;

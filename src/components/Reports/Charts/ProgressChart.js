@@ -1,6 +1,5 @@
-import { render } from 'react-dom';
 import * as React from 'react';
-import { Box, List, ListItem, Typography, Avatar } from '@material-ui/core';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
 import {
 	GaugeTooltip,
 	CircularGaugeComponent,

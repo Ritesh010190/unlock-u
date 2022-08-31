@@ -1,5 +1,5 @@
-import React, { Fragment, useState, useEffect } from 'react';
-import { Box, Typography, Link } from '@material-ui/core';
+import React, { Fragment } from 'react';
+import { Box } from '@material-ui/core';
 
 export const UnderMaintainence: React.FC<any> = (props) => {
 	return (

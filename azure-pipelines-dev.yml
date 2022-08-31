@@ -26,22 +26,23 @@ steps:
   displayName: 'npm install'
   workingDirectory: .
 
-- task: CmdLine@2
+- task: Bash@3
   displayName: 'Install Sonar Tools and Start Scanner'
   inputs:
+    targetType: 'inline'
     script: |
-      echo Installing sonarScanner tool
-      npm i sonar-scanner --save-dev
+      # Write your commands here
+      export SONAR_SCANNER_VERSION=4.4.0.2170
+            export SONAR_SCANNER_HOME=$HOME/.sonar/sonar-scanner-$SONAR_SCANNER_VERSION-linux
+            curl --create-dirs -sSLo $HOME/.sonar/sonar-scanner.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-$SONAR_SCANNER_VERSION-linux.zip
+            unzip -o $HOME/.sonar/sonar-scanner.zip -d $HOME/.sonar/
+            export PATH=$SONAR_SCANNER_HOME/bin:$PATH
+            export SONAR_SCANNER_OPTS="-server"
+            export PROJECT_KEY=okr-frontend-dev-test
+            export PROJECT_KEY=okr-frontend-dev-test
+            export SONAR_TOKEN=acc7f98a49336e1a70e4e472d559e1199cf6021b
+            sonar-scanner -Dsonar.projectName=$PROJECT_KEY  -Dsonar.projectKey=$PROJECT_KEY -Dsonar.sources=. -Dsonar.host.url=https://ci-builds.compunnel.com/sonar -Dsonar.sourceEncoding=UTF-8 -Dsonar.analysis.mode=publish
 
-      echo Start Scanner
-      #npm run sonar  -Dsonar.host.url="https://ci-builds.compunnel.com/sonar" -Dsonar.projectKey="ork-frontend-dev" -Dsonar.sources="." -Dsonar.projectName="ork-frontend-dev" -Dsonar.login="acc7f98a49336e1a70e4e472d559e1199cf6021b"
-      #npm run sonar end /d:sonar.login="93b5c0fc414ec27ae0a9ece16ac59bf105ed41aa"
-#- task: CmdLine@2
-  #displayName: 'Collect Sonar results and Upload'
-  #inputs:
-    #script: |
-      #echo Run Sonar End
-      #npm run sonar-scanner end /d:sonar.login="93b5c0fc414ec27ae0a9ece16ac59bf105ed41aa"
 
 - script: 
     set "REACT_APP_STAGE=$(stage)" && npm install -g env-cmd && npm run build:dev

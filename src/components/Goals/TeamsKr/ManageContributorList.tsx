@@ -4,7 +4,6 @@ import { AddEditContributorDetail } from './AddEditContributorDetail';
 import { KrContributorList } from '../KeyResult/KrContributorList';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import _ from 'lodash';
-import { removeLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 
 export const ManageContributorList: React.FC<any> = (props) => {
@@ -12,7 +11,6 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		open,
 		setOpen,
 		t,
-		objectiveDetail,
 		keyData,
 		keyAttribute,
 		contributorDetails,
