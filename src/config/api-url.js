@@ -17,6 +17,7 @@ import {
 	okrNote,
 	okrConversation,
 	okrCheckins,
+	OkrTrial,
 	OkrTrialEnv,
 } from './url';
 

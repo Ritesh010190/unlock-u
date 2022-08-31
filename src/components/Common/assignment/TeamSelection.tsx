@@ -7,8 +7,16 @@ import { Enums } from '../../../config/enums';
 import { TeamsOkr } from '../../Goals/TeamsOkr/TeamsOkr';
 
 export const TeamSelection: React.FC<any> = (props) => {
-	const { kr, okr, currentGoalId, setCurrentGoalId, contributors, setContributors, selectedTeams, setSelectedTeams } =
-		props;
+	const {
+		kr,
+		okr,
+		currentGoalId,
+		setCurrentGoalId,
+		contributors,
+		setContributors,
+		selectedTeams,
+		setSelectedTeams,
+	} = props;
 	const { t } = useTranslation();
 	const loggedInUserDetail = getUserDetails();
 	const goalTypes: any = [

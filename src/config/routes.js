@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import { Route, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
 import SignIn from '../containers/Guest/SignIn';
@@ -61,6 +61,7 @@ export default function AppRoutes(props) {
 	const [loginAs, setLoginAs] = useState(
 		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
 	);
+	const location = useLocation();
 	// useEffect(() => {
 	// 	GApageView(window.location.pathname + window.location.search);
 	// }, [location.pathname]);

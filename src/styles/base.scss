@@ -773,8 +773,6 @@ body {
 	}
 	&.relogin-dialog {
 		.MuiDialog-paper {
-			min-width: 450px;
-			max-width: 450px;
 			.MuiDialogContent-root {
 				max-width: 100%;
 				@include flex;

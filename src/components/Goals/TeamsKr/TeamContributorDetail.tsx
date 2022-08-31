@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { Box, TextField, ButtonGroup, Button } from '@material-ui/core';
+import { Box, FormLabel, TextField, ButtonGroup, Button } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 import '../style.scss';
@@ -11,6 +11,7 @@ import { ErrorIcon } from '../../../config/svg/formElementIcons';
 export const TeamContributorDetail: React.FC<any> = (props) => {
 	const {
 		keyData,
+		onHandleCancelClick,
 		onSaveContributorDetailClick,
 		selectedContributorDetails,
 		okrMasterData,

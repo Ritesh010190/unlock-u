@@ -1,7 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React from 'react';
-import { Box, Typography, Popper, ClickAwayListener } from '@material-ui/core';
+import React, { useState, useEffect, useRef } from 'react';
+import { Box, Typography, Tooltip, Icon, List, ListItem, Popper, ClickAwayListener } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
+import { OKRButton } from '../../Common/OKRButton';
+import {
+	KababIcon,
+	FavoriteIcon,
+	FavoriteFillIcon,
+	IndividualIcon,
+	KrsIcon,
+	ObjIcon,
+} from '../../../config/svg/CommonSvgIcon';
 import ProgressChart from './ProgressChart';
 
 const HeatChartTooltip: React.FC<any> = (props: any) => {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { createBrowserHistory } from 'history';
-import { mount } from 'enzyme';
+import { mount, shallow } from 'enzyme';
 import App from '../../src/App';
 import { Router } from 'react-router-dom';
 import { Provider } from 'react-redux';

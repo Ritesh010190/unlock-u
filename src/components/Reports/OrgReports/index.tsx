@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import React, { useState, useEffect, useRef } from 'react';
+import { Box, Typography, Tooltip, Icon } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/reports/orgreport.scss';
 import HeatChart from '../Charts/HeatChart';

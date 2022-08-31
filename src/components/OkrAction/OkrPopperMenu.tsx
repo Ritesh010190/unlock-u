@@ -23,7 +23,7 @@ import {
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
 import Feedback from '../Feedback';
-import { getCurrentUserDetails, getTeamFilterQueryString, getUserDetails } from '../../config/utils';
+import { getCurrentUserDetails, getFullName, getTeamFilterQueryString, getUserDetails } from '../../config/utils';
 import {
 	AskFeedbackIcon,
 	GiveFeedbackIcon,

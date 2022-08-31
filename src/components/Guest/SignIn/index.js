@@ -105,6 +105,7 @@ export default function Login(props) {
 		loadingMessage: t('loading'),
 	};
 	const [formData, setFormData] = useState(staticData);
+	let multipleApiCallsStop = false;
 	const { instance } = useMsal();
 	const { enqueueSnackbar } = useSnackbar();
 	// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
