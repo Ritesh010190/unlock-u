@@ -15,7 +15,7 @@ export const KrWeight: React.FC<any> = (props) => {
 			<Typography className='short-des-text'>{t('weightDes')}</Typography>
 			<Tooltip
 				arrow
-				title={viewOnly ? 'Weight can be updated only by the owner of the OKR' : ''}
+				title={viewOnly ? 'Weights can be updated only by the owner of the OKR' : ''}
 				classes={{ popper: 'tooltip-layout4' }}
 			>
 				<RadioGroup
