@@ -969,3 +969,7 @@ export const confidenceIconId = (value) => {
 export const getPercentage = (startValue, endValue) => {
 	return Math.round((startValue / endValue) * 100);
 };
+
+export const getValueFromPercentage = (targetVal, percentage) => {
+	return Math.round((targetVal * percentage) / 100);
+};

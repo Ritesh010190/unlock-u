@@ -25,6 +25,7 @@ import {
 	getUserDetails,
 	formatNumberWithCommas,
 	getPercentage,
+	getValueFromPercentage,
 } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
@@ -65,9 +66,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [openProgressDetail, setOpenProgressDetail] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [showTime, setShowTime] = useState<boolean>(true);
-	const [progressValue, setProgressValue] = useState<number | number[]>(scoreValue);
+	const [progressValue, setProgressValue] = useState<any>(scoreValue);
+	const [progressPercentageValue, setProgressPercentageValue] = useState<number>();
 	//let { currentYear } = getQuarterStartEnd();
 	const [openComment, setOpenComment] = useState<boolean>(false);
+
 	useEffect(() => {
 		if (props.isAnyDrawerOpened) {
 			if (anchorEl === null) {
@@ -112,17 +115,17 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	}, [showEditLoader]);
 
 	useEffect(() => {
-		if (fieldProgress.goalKeyId > 0) {
-			// progressValue, setProgressValue
-			setProgressValue(Number(progressValue));
-			updateProgress(
-				fieldProgress.goalKeyId,
-				fieldProgress.assignmentTypeId,
-				fieldProgress.newValue,
-				fieldProgress.currentYear,
-				parentOkr
-			);
-		}
+		// if (fieldProgress.goalKeyId > 0) {
+		// 	// progressValue, setProgressValue
+		// 	setProgressValue(Number(progressValue));
+		// 	updateProgress(
+		// 		fieldProgress.goalKeyId,
+		// 		fieldProgress.assignmentTypeId,
+		// 		fieldProgress.newValue,
+		// 		fieldProgress.currentYear,
+		// 		parentOkr
+		// 	);
+		// }
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [fieldProgress.newValue]);
 
@@ -194,12 +197,15 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 
 	const handleSliderChange = (event: any, newValue: number | number[]) => {
+		debugger;
 		let assignmentTypeId = okr.assignmentTypeId;
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
+		let score = getValueFromPercentage(okr.targetValue, newValue);
+		setProgressPercentageValue(score);
 		setProgressValue(newValue);
-		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear, parentOkr);
+		// updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear, parentOkr);
 	};
 
 	const handleSwitchChange = (event: any) => {
@@ -213,6 +219,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 
 	const handleFieldChange = (newValue: any) => {
+		debugger;
 		let assignmentTypeId = okr.assignmentTypeId;
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
@@ -220,7 +227,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		const regexp = /^[0-9\\.b]+$/;
 		if (newValue === '' || regexp.test(newValue)) {
 			// newValue = parseInt(!Boolean(newValue) ? 0 : newValue);
-			setProgressValue(newValue);
+			// setProgressValue(newValue);
+			setProgressPercentageValue(newValue);
 			if (regexp.test(newValue)) {
 				delayedQuery({
 					goalKeyId: okr.goalKeyId || okr.krId,
@@ -515,7 +523,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						{t('myProgressLabel')}
 					</Typography>
 					<Box className='popup-progress-box'>
-						<Typography variant='h6'>{progressValue}%</Typography>
+						<Typography variant='h6'>{Math.round(progressValue || 0)}%</Typography>
 						<Box className='popup-progress-track'>
 							<Box className='popup-progress-value'>
 								<Typography variant='subtitle2'>{abbreviateNumber(okr.startValue)}</Typography>
@@ -527,13 +535,16 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									style={{ color }}
 									// value={okr.currentValue || okr.krCurrentValue}
 									value={progressValue}
-									min={okr.startValue}
+									min={0}
 									max={100}
 									valueLabelDisplay='off'
 									marks={false}
 									step={10}
 									onChangeCommitted={handleSliderChange}
-									onChange={(e, val) => setProgressValue(val)}
+									onChange={(e, val) => {
+										setProgressValue(val);
+										// handleSliderChange(e, val);
+									}}
 								/>
 							</Box>
 						</Box>
@@ -541,10 +552,26 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Box className='progress-input-area'>
 						<Box className='progress-link-icon'></Box>
 						<Box className='progress-input-box'>
-							<TextField value={progressValue} onChange={handleProgressChange} />
+							<TextField
+								placeholder={'0'}
+								value={progressPercentageValue}
+								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET, inputType: 'numberFieldProgress' }}
+								onChange={(e: any) => {
+									handleFieldChange(e.target.value);
+								}}
+								name='currency'
+								InputProps={{
+									inputComponent: NumberFormatComponent,
+									startAdornment: (
+										<InputAdornment position='start'>
+											{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+										</InputAdornment>
+									),
+								}}
+							/>
 						</Box>
 					</Box>
-					<Typography variant='h5' className='popper-progress-title'>
+					{/* <Typography variant='h5' className='popper-progress-title'>
 						{t('updateProgressLabel')}
 					</Typography>
 					{okr.metricId === 1 ? (
@@ -705,7 +732,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						</Fragment>
 					) : (
 						<></>
-					)}
+					)} */}
 					<OKRButton
 						className='btn-link-type1'
 						handleClick={handleComment}
@@ -770,6 +797,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
 		setProgressValue(value);
+		let val = getValueFromPercentage(okr.targetValue, value);
+		setProgressPercentageValue(val);
 		// delayedQuery({
 		// 	goalKeyId: okr.goalKeyId || okr.krId,
 		// 	assignmentTypeId: assignmentTypeId,
