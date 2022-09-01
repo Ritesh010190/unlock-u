@@ -167,7 +167,9 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 														{props.view === 'editTeam' &&
 														checkPermission(getPermissionResult?.employeePermissions, editExistingRole) ? (
 															<OKRButton
-																handleClick={(e) => handleDeleteUser(e, index)}
+																handleClick={(e) => {
+																	teamDetails?.teamHeadId !== item?.employeeId && handleDeleteUser(e, index);
+																}}
 																icon={teamDetails?.teamHeadId === item?.employeeId ? <DisableIcon /> : <CrossIcon />}
 																disabled={roleData?.roleId === USER_ROLE_ID}
 																className={
