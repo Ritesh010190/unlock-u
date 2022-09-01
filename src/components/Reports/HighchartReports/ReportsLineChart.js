@@ -16,6 +16,7 @@ export const ReportsLineChart = (props) => {
 		teamReportEngagement = false,
 		isTeamReport,
 		// ========
+		toolTipPostfix = '',
 		colors,
 		titleText,
 		xAxisText,
@@ -87,7 +88,9 @@ export const ReportsLineChart = (props) => {
 			backgroundColor: '#292929',
 			borderColor: 'none',
 			headerFormat: '<span style="font-size:11px">Details</span><br>',
-			pointFormat: '<span style="color:{point.color}">{series.name}</span>: <b>{point.y}</b><br/>',
+			pointFormat: `<span style="color:{point.color}">\u25CF</span>
+							<span style="color:{point.color}">{point.xLabel}</span>&nbsp;:&nbsp;
+							<b>{point.y}${toolTipPostfix || ''}</b><br/>`,
 			style: {
 				color: '#fff',
 				fontWeight: 'bold',
@@ -189,16 +192,25 @@ export const ReportsLineChart = (props) => {
 							const xCategoryData = date ? getMonthDate(date) : '';
 
 							if (item === 'myProgressDetails') {
-								seriesOneData.push(progress ? parseInt(progress) : 0);
+								seriesOneData.push({
+									y: progress ? parseInt(progress) : 0,
+									xLabel: xCategoryData,
+								});
 								categoriesData.push(xCategoryData);
 							}
 
 							if (item === 'myTeamMemberProgressDetails') {
-								seriesTwoData.push(progress ? parseInt(progress) : 0);
+								seriesTwoData.push({
+									y: progress ? parseInt(progress) : 0,
+									xLabel: xCategoryData,
+								});
 							}
 
 							if (item === 'myOrgMemberProgressDetails') {
-								seriesThreeData.push(progress ? parseInt(progress) : 0);
+								seriesThreeData.push({
+									y: progress ? parseInt(progress) : 0,
+									xLabel: xCategoryData,
+								});
 							}
 						});
 				});

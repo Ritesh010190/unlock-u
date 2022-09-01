@@ -357,6 +357,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						colors={CHART_COLOR}
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
 						checkedTeam={checkedTeam}
+						toolTipPostfix={'%'}
 						xAxisText={'Weeks'}
 						yAxisText={'Progress'}
 					/>

@@ -109,8 +109,9 @@ export const ReportsColumnChart = (props) => {
 				fontSize: '12px',
 				zIndex: '1',
 			},
-			headerFormat: '<span style="font-size:11px">Details</span><br>',
-			pointFormat: '<span ">{point.xLabel}</span>: <b>{point.y}</b><br/>',
+			headerFormat: '', //'<span style="font-size:11px">Details</span><br>',
+			pointFormat: `<span style="color:{point.color}">\u25CF</span> 
+							<span">{point.xLabel}</span>: <b>{point.y}</b><br/>`,
 		},
 
 		series: [],
