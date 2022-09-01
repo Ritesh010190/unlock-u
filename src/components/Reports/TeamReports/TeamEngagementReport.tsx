@@ -13,8 +13,6 @@ import { useEffect } from 'react';
 
 const TeamEngagementReport: React.FC<any> = (props: any) => {
 	const {
-		getTeamProgressDetails,
-		okrNatures,
 		getLeadingTeamsDetails,
 		leadingTeams,
 		headTitle,
@@ -234,7 +232,6 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 		const { checked } = e.target;
 		let natures = [...nature];
 		let allTeams = [...teams];
-		let numOfFilters = 0;
 		if (filterType === 'natureOfOkr') {
 			let updateNature = natures.map((item: any) => {
 				if (item.okrNatureId === filterId) {

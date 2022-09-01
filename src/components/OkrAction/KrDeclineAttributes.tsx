@@ -12,19 +12,8 @@ import { getUserDetails } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 
 export const KrDeclineAttributes: React.FC<any> = (props) => {
-	const {
-		open,
-		okr,
-		loader,
-		kr,
-		KRType,
-		setFeedback,
-		setModalProps,
-		setOpenDrawer,
-		setLoader,
-		fetchOkr,
-		isAlignment,
-	} = props;
+	const { open, okr, loader, kr, KRType, setFeedback, setModalProps, setOpenDrawer, setLoader, fetchOkr, isAlignment } =
+		props;
 	const keyData = KRType === 'WithParent' ? clone(kr) : clone(okr);
 	const [orphanKRData, setOrphanKRData] = useState<any>(keyData);
 	const [declineMessage, setDeclineMessage] = useState<any>(null);
