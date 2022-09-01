@@ -329,6 +329,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						overAllProgress={overAllProgress}
 						colors={CHART_COLOR}
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
+						chartHight={'244'}
 					/>
 					{/* <RadialChart
 						{...props}

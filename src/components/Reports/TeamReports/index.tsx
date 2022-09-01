@@ -339,6 +339,7 @@ const TeamReports = (props: any) => {
 						overAllProgress={overAllProgress}
 						colors={TEAMS_CHART_COLOR}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
+						chartHight={'244'}
 					/>
 					{/* <RadialChart
 						isTeamReport={true}

@@ -26,6 +26,7 @@ export const ReportsLineChart = (props) => {
 	const columnWithGroupedChartData = {
 		chart: {
 			type: 'areaspline',
+			height: '315',
 		},
 		credits: {
 			enabled: false,

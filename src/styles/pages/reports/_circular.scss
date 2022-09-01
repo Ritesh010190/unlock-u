@@ -7,8 +7,8 @@
 	}
 	&.radial-high-chart {
 		.radial-chart-area {
-			width: 320px;
 			margin: 0 auto;
+			width: 320px;
 			.highcharts-container {
 				position: static !important;
 			}
@@ -50,7 +50,7 @@
 }
 /**radial legend**/
 .radial-legend {
-	margin-top: 0.75em;
+	margin-top: 24px;
 	ul {
 		@include flex;
 		@include justify-content(center);

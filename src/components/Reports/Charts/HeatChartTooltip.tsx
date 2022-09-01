@@ -41,6 +41,7 @@ const HeatChartTooltip: React.FC<any> = (props: any) => {
 						radialCount={Enums.ONE}
 						colors={['#ffffff']}
 						labels={['Performance']}
+						chartHight={'140'}
 					/>
 					{/* <ProgressChart
 						progress={cellData?.teamProgress}

@@ -64,6 +64,7 @@ const OrgReports: React.FC<any> = (props: any) => {
 								radialCount={Enums.ONE}
 								colors={['#E3E0AF']}
 								labels={['Performance']}
+								chartHight={'140'}
 							/>
 							{/* <ProgressChart
 								progress={orgData?.entity?.teamProgress}

@@ -30,6 +30,7 @@ export const ReportsGaugeChart = (props) => {
 		okrCount,
 		krCount,
 		opacity,
+		chartHight,
 	} = props;
 	const { myOrgMemberProgress, myTeamMemberProgress, myProgress } = overAllProgress || {};
 	const { t } = useTranslation();
@@ -183,8 +184,10 @@ export const ReportsGaugeChart = (props) => {
 	const columnWithGroupedChartData = {
 		chart: {
 			type: 'solidgauge',
-			height: '100%',
+			height: chartHight || '100%',
 			backgroundColor: 'transparent',
+			spacingTop: '0',
+			spacingBottom: '0',
 		},
 		credits: {
 			enabled: false,
@@ -236,6 +239,7 @@ export const ReportsGaugeChart = (props) => {
 		pane: {
 			startAngle: 0,
 			endAngle: 360,
+			size: '102%',
 			background: paneBackground && paneBackground.length ? [...paneBackground] : [],
 		},
 		yAxis: {
