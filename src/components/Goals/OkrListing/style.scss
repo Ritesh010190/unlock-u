@@ -1034,13 +1034,13 @@
 
 .popper-progress-bar {
 	z-index: 9990;
-	padding: 0.625em 0.625em 1.25em;
-	border-radius: 0.375em;
-	box-shadow: 0px 0.625em 1.875em rgba($color-primary2, 0.2);
+	@include border-radius(0.375em);
+	box-shadow: 2px 0 10px rgba($color-primary2, 0.12);
 	background-color: $color-white;
-	min-width: 280px;
-	max-width: 280px;
+	min-width: 310px;
+	max-width: 310px;
 	min-height: 102px;
+	overflow: hidden;
 	&:before {
 		content: '';
 		width: 0px;
@@ -1075,8 +1075,7 @@
 		border-radius: 0px;
 	}
 	.popper-progress-title {
-		margin-bottom: 20px;
-		font-size: 14px;
+		font-weight: $font-weight-regular;
 	}
 	.percentage-score-title.MuiTypography-body1 {
 		color: $color-primary1;
@@ -1299,7 +1298,7 @@
 	.progress-note-box {
 		position: relative;
 		margin-bottom: 1em;
-		margin-top: 1.5em;
+		margin-top: 0.5em;
 		.MuiTextField-root {
 			width: 100%;
 		}
@@ -1395,9 +1394,114 @@
 					}
 					.e-content {
 						padding: 8px !important;
-						max-height: 100px;
+						min-height: 64px;
+						max-height: 64px;
 						@include custom-scrollbar;
 					}
+				}
+			}
+		}
+	}
+	.popup-progress-top {
+		padding: 20px;
+		background: $color-bg-form;
+		.popup-progress-box {
+			@include flex;
+			@include align-items(end);
+			> .MuiTypography-h6 {
+				width: 42px;
+				color: $color-threshold;
+			}
+			.popup-progress-track {
+				width: calc(100% - 42px);
+				button {
+					padding: 0;
+					border: none;
+					background: transparent;
+					width: 100%;
+					text-align: left;
+				}
+				.MuiSlider-root {
+					padding: 0;
+					height: 6px;
+					display: block;
+					margin: 0.25em 0;
+					.MuiSlider-rail {
+						height: 6px;
+						opacity: 1;
+						background: $color-not-started;
+						@include border-radius(6px);
+					}
+					.MuiSlider-track {
+						height: 6px;
+						@include border-radius(6px);
+						//background: $color-text-info; // commented for color coding slider
+					}
+					.Mui-disabled {
+						display: none;
+					}
+					.MuiSlider-thumb {
+						// width: 14px;
+						// height: 14px;
+						// margin-top: -7px;
+						// margin-left: -5px;
+						// top: 50%;
+						// background: $color-white;
+						// border: 1px solid $color-input-field;
+						// opacity: 0.9;
+						width: 32px;
+						height: 23px;
+						margin-left: -12px;
+						margin-top: -12px;
+						top: 50%;
+						border: 4px solid $color-white;
+						box-shadow: 0px 0px 10px rgba($color-primary2, 0.2);
+						@include border-radius(20px);
+						background-color: $color-primary1;
+						background-image: url(../../../images/drag-bubble.svg);
+						background-repeat: no-repeat;
+						background-position: center;
+					}
+				}
+
+				.MuiSlider-mark {
+					height: 6px;
+					top: 4px;
+					width: 1px;
+					background-color: rgba($color-input-field, 0.5);
+					&.MuiSlider-markActive {
+						background-color: rgba($color-input-field, 0.5);
+						opacity: 1;
+					}
+				}
+				.popup-progress-value {
+					@include flex;
+					@include justify-content(space-between);
+				}
+			}
+		}
+		.progress-input-area {
+			margin-bottom: 1.5em;
+			@include flex;
+			.progress-link-icon {
+				width: 42px;
+				height: 38px;
+				background: url(../../../images/progress-value-connector.svg) 12px 2px no-repeat;
+			}
+			.progress-input-box {
+				margin-top: 12px;
+				width: calc(100% - 42px);
+				.MuiInputBase-root {
+					background: $color-white;
+				}
+			}
+		}
+		.btn-link-type1 {
+			svg {
+				width: 10px;
+				height: 10px;
+				path {
+					stroke: $color-primary1;
 				}
 			}
 		}

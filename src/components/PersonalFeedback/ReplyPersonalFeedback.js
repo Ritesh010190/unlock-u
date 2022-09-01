@@ -305,7 +305,7 @@ export const ReplyPersonalFeedback = (props) => {
 
 						<ListItem>
 							<Box className='feedback-message'>
-								<Typography>{t('ReplyPersonalFeedbackComment')}</Typography>
+								<Typography>{t('commentLabel')}</Typography>
 								<Typography>{data.sharedRemark}</Typography>
 							</Box>
 						</ListItem>
