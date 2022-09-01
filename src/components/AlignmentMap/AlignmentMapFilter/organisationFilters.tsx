@@ -47,7 +47,7 @@ const OrganisationFilters: React.FC<any> = (props) => {
 					}
 				});
 			});
-			filters = uniqBy(filters, 'organisationId');
+			filters = uniqBy(newFilters, 'organisationId');
 			setOrganisations(allTeams);
 		}
 	}, [directReportResult]);
