@@ -32,6 +32,7 @@ export const ReportsGaugeChart = (props) => {
 		opacity,
 		chartHight,
 	} = props;
+
 	const { myOrgMemberProgress, myTeamMemberProgress, myProgress } = overAllProgress || {};
 	const { t } = useTranslation();
 	const paneBackground =
@@ -86,6 +87,7 @@ export const ReportsGaugeChart = (props) => {
 			? [
 					{
 						name: labels[1],
+						custom: 1,
 						data: [
 							{
 								color: isTeamReport
@@ -98,11 +100,13 @@ export const ReportsGaugeChart = (props) => {
 								radius: '76%',
 								innerRadius: '60%',
 								y: myTeamMemberProgress || 0,
+								xLabel: labels[1],
 							},
 						],
 					},
 					{
 						name: labels[0],
+						custom: 0,
 						data: [
 							{
 								color: isTeamReport
@@ -115,6 +119,7 @@ export const ReportsGaugeChart = (props) => {
 								radius: '56%',
 								innerRadius: '40%',
 								y: myProgress || 0,
+								xLabel: labels[0],
 							},
 						],
 					},
@@ -123,12 +128,14 @@ export const ReportsGaugeChart = (props) => {
 			? [
 					{
 						name: labels[0],
+						custom: 0,
 						data: [
 							{
 								color: colors[0],
 								radius: '96%',
 								innerRadius: '70%',
 								y: progress || 0,
+								xLabel: labels[0],
 							},
 						],
 					},
@@ -136,17 +143,20 @@ export const ReportsGaugeChart = (props) => {
 			: [
 					{
 						name: labels[2],
+						custom: 2,
 						data: [
 							{
 								color: colors[2],
 								radius: '96%',
 								innerRadius: '80%',
 								y: myOrgMemberProgress || 0,
+								xLabel: labels[2],
 							},
 						],
 					},
 					{
 						name: labels[1],
+						custom: 1,
 						data: [
 							{
 								color: isTeamReport
@@ -159,11 +169,13 @@ export const ReportsGaugeChart = (props) => {
 								radius: '76%',
 								innerRadius: '60%',
 								y: myTeamMemberProgress || 0,
+								xLabel: labels[1],
 							},
 						],
 					},
 					{
 						name: labels[0],
+						custom: 0,
 						data: [
 							{
 								color: isTeamReport
@@ -176,6 +188,7 @@ export const ReportsGaugeChart = (props) => {
 								radius: '56%',
 								innerRadius: '40%',
 								y: myProgress || 0,
+								xLabel: labels[0],
 							},
 						],
 					},
@@ -208,29 +221,43 @@ export const ReportsGaugeChart = (props) => {
 				zIndex: '1',
 			},
 			// valueSuffix: '%',
-			pointFormat: '<span >{point.y} %</span>', //  color: {point.color};
+			pointFormat: '<span>{point.xLabel}</span>:&nbsp;<span>{point.y} %</span>', //  color: {point.color};
 			positioner: function (labelWidth, labelHeight, point) {
-				// this.chart
+				const { name, options } = this?.chart?.hoverPoint?.series || {};
+				const { custom } = options || {};
+				const { r } = this?.chart?.hoverPoint?.shapeArgs || {};
+				// console.log(name, custom, r, options);
+				// console.log(this.chart);
 				let pos = {
 					x: (this.chart.chartWidth - labelWidth) / 2,
 					y: this.chart.plotHeight / 2 + 15,
 				};
 
-				if (this.chart.hoverPoint.series.name === 'Move') {
+				if (custom === 2) {
+					//if (name === 'Org. Members' || name === 'Most Progressed Team') {
 					pos = {
-						x: this.chart.hoverPoint.shapeArgs.r + 30,
+						x: r ? Math.round(r + 30) : pos.x,
 						y: 0,
 					};
-				} else if (this.chart.hoverPoint.series.name === 'Exercise') {
+				} else if (custom === 1) {
+					// (name === 'My Team(s) Members' || name === 'All Teams in Org.') {
 					pos = {
-						x: this.chart.hoverPoint.shapeArgs.r + 60,
-						y: labelWidth / 2 + 25,
+						x: r ? Math.round(r + 55) : pos.x,
+						y: Math.round(labelWidth / 2 - 50),
 					};
-				} else if (this.chart.hoverPoint.series.name === 'Stand') {
-					pos = {
-						x: this.chart.hoverPoint.shapeArgs.r + 90,
-						y: this.chart.hoverPoint.shapeArgs.r - 5,
-					};
+				} else if (custom === 0) {
+					// (name === 'Me' || name === 'My Team(s)' || name === 'Performance') {
+					if (name === 'Performance') {
+						pos = {
+							x: r ? Math.round(r + 19) : pos.x,
+							y: r ? Math.round(r - 80) : pos.y,
+						};
+					} else {
+						pos = {
+							x: r ? Math.round(r + 80) : pos.x,
+							y: r ? Math.round(r - 25) : pos.y,
+						};
+					}
 				}
 				// console.log('labelWidth ===> ', pos);
 				return pos;
