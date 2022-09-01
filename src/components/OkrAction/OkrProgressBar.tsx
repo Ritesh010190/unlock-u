@@ -33,7 +33,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../config/svg/Action';
 import SfEditor from '../Admin/CommonComponent/SfEditor/SfEditor';
-import { toolbarProgressSettings, toolbarTaggingSettings } from '../Admin/CommonComponent/SfEditor/SfEditorEnum';
+import { toolbarProgressSettings } from '../Admin/CommonComponent/SfEditor/SfEditorEnum';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const {
@@ -50,8 +50,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		showArchiveList,
 		isScoreLocked = false,
 		enqueueSnackbar,
-		progressUpdated,
-		setProgressUpdated,
 	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
 	let scoreValue = okr.objectiveType === 1 ? okr.krScore : okr.score;

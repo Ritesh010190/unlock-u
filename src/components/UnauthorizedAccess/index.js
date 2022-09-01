@@ -3,11 +3,9 @@ import { Typography, Button, Link, Box } from '@material-ui/core';
 import '../../styles/pages/error-pages/errors.scss';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
-import { ADMIN } from '../../config/app-url';
 import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function UnauthorizedAccess(props) {
-	const { getEmployeePermission } = props;
 	const [open, setOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const { t } = useTranslation();

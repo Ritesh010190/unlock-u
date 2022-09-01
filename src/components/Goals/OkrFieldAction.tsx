@@ -1,13 +1,11 @@
 import { Box } from '@material-ui/core';
-import React, { useEffect, useState } from 'react';
-import { Enums } from '../../config/enums';
+import React, { useState } from 'react';
 import { checkPermission } from '../../config/rolePermission';
 import { EditIcon, NotesIcon, TasksIcon } from '../../config/svg/CommonSvg';
 import { SettingsIcon } from '../../config/svg/MyGoalSvg';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { removeLocalStorageItem } from '../../services/StorageService';
 import { editOkrs } from '../Admin/AdminConstant';
 import { OKRButton } from '../Common/OKRButton';
-import { OKRDrawer } from '../Common/OKRDrawer';
 import './style.scss';
 
 export const OkrFieldActions: React.FC<any> = (props) => {
