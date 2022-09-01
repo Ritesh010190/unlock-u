@@ -2,7 +2,7 @@
 .weight-selection {
 	.weight-group {
 		margin-top: 8px;
-		max-width: 226px;
+		max-width: 250px;
 		label {
 			margin: 0px;
 			.MuiButtonBase-root {
@@ -19,11 +19,6 @@
 							color: $color-primary1;
 						}
 					}
-				}
-			}
-			&:last-child {
-				.MuiFormControlLabel-label {
-					margin-right: 0px !important;
 				}
 			}
 			.MuiFormControlLabel-label {
