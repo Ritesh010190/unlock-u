@@ -593,10 +593,8 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 									</Box>
 
 									<Box className='cycleProgress'>
-										<Box
-											className={`quaterCycle ${
-												props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 'disable'
-											}`}
+										<Box 
+											className={`quaterCycle ${props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 'disable'}`}
 											// className='quaterCycle'
 										>
 											<Box className='date-settings alignment-date-settings'>
