@@ -24,6 +24,7 @@ import {
 	getTime,
 	getUserDetails,
 	formatNumberWithCommas,
+	getPercentage,
 } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
@@ -514,11 +515,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						{t('myProgressLabel')}
 					</Typography>
 					<Box className='popup-progress-box'>
-						<Typography variant='h6'>{okr.score}%</Typography>
+						<Typography variant='h6'>{progressValue}%</Typography>
 						<Box className='popup-progress-track'>
 							<Box className='popup-progress-value'>
-								<Typography variant='subtitle2'>$0</Typography>
-								<Typography variant='subtitle2'>$2,500,000</Typography>
+								<Typography variant='subtitle2'>{abbreviateNumber(okr.startValue)}</Typography>
+								<Typography variant='subtitle2'>{abbreviateNumber(okr.targetValue)}</Typography>
 							</Box>
 							<Box className='popup-progress-rail'>
 								<Slider
@@ -526,7 +527,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									style={{ color }}
 									// value={okr.currentValue || okr.krCurrentValue}
 									value={progressValue}
-									min={0}
+									min={okr.startValue}
 									max={100}
 									valueLabelDisplay='off'
 									marks={false}

@@ -499,7 +499,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -964,4 +964,8 @@ export const confidenceIconId = (value) => {
 		default:
 			return 'conf-notset';
 	}
+};
+
+export const getPercentage = (startValue, endValue) => {
+	return Math.round((startValue / endValue) * 100);
 };
