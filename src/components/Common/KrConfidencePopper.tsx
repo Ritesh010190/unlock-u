@@ -9,19 +9,7 @@ import { useSnackbar } from 'notistack';
 import { setLocalStorageItem } from '../../services/StorageService';
 
 export const KrConfidencePopper: React.FC<any> = (props) => {
-	const {
-		kr,
-		okr,
-		type,
-		currentUser,
-		krIndex,
-		handleOpenWeeklyTrend,
-		confidenceValue = 0,
-		canUpdateConfidence,
-		updateKrData,
-		showWeekelyTrend = true,
-		hidePopover,
-	} = props;
+	const { kr, okr, type, currentUser, krIndex, handleOpenWeeklyTrend, confidenceValue = 0, canUpdateConfidence, updateKrData, showWeekelyTrend = true, hidePopover } = props;
 	const { t } = useTranslation();
 	const keyData = type === 1 ? okr : kr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
@@ -42,8 +30,8 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 			setIsApiCalled(true);
 			props.showLoader(true);
 			const responseConfidence = await props.updateConfidenceData({
-				goalKeyId: id,
-				confidenceId: value,
+				"goalKeyId": id,
+				"confidenceId": value
 			});
 			const messages = responseConfidence?.data?.messageList?.result;
 			if (responseConfidence.data.status === Enums.STATUS_SUCCESS) {
@@ -64,17 +52,15 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 				props.currentUser || props.isTeamView || props.isPastCycle ? 'people-confi-btn' : ''
 			}`}
 		>
-			{keyData?.isConfidenceAlert && (
-				<Tooltip
-					arrow={true}
-					title={`${type === 1 ? t('updateConfidence') : t('confidenceAlert')}`}
-					classes={{ popper: `tooltip-alert  ${type === 1 ? '' : 'tooltip-layout2'}` }}
-				>
-					<Typography className={`confidence-alert ${type === 1 ? 'alert-okr' : ''}`}>
-						<AlertInfoIcon />
-					</Typography>
-				</Tooltip>
-			)}
+			{ keyData?.isConfidenceAlert && <Tooltip
+				arrow={true}
+				title={`${type === 1 ? t('updateConfidence') : t('confidenceAlert')}`}
+				classes={{ popper: `tooltip-alert  ${type === 1 ? '' : 'tooltip-layout2'}` }}
+			>
+				<Typography className={`confidence-alert ${type === 1 ? 'alert-okr' : ''}`}>
+					<AlertInfoIcon />
+				</Typography>
+			</Tooltip>}
 			{type === 2 && (
 				<Box
 					aria-owns={open ? 'mouse-over-popover' : undefined}
@@ -86,16 +72,10 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 					<Tooltip arrow={true} title={''} classes={{ popper: 'tooltip-layout6' }}>
 						<Typography component='h6' variant='h6' id={`list-confi-${id}`} className='confi-label'>
 							{confidenceIcon(confidenceValue)}
-							<Typography
-								component='span'
-								variant='h6'
-								className={`confi-text ${
-									(props.currentUser || props.isTeamView || props.isPastCycle) && !confidenceValue
-										? 'disabled-text'
-										: ''
-								}`}
-							>
+							<Typography component='span' variant='h6' className={`confi-text ${(props.currentUser || props.isTeamView || props.isPastCycle) && !confidenceValue ? 'disabled-text' : ''}`}>
+
 								{props.okrMasterData.confidenceMapping && props.okrMasterData.confidenceMapping[confidenceValue].name}
+
 							</Typography>
 						</Typography>
 					</Tooltip>
@@ -106,13 +86,7 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 						anchorEl={anchorEl}
 						transition
 						container={anchorEl}
-						className={`confidence-list-popper ${confidenceIconId(confidenceValue)} ${
-							!showWeekelyTrend
-								? 'confidence-no-trend'
-								: props.currentUser || props.isTeamView || props.isPastCycle
-								? 'confidence-people-popper'
-								: ''
-						}`}
+						className={`confidence-list-popper ${confidenceIconId(confidenceValue)} ${!showWeekelyTrend ? 'confidence-no-trend' : props.currentUser || props.isTeamView || props.isPastCycle ? 'confidence-people-popper' : ''}`}
 						placement='top-start'
 					>
 						<ClickAwayListener onClickAway={handleClose}>
@@ -125,9 +99,10 @@ export const KrConfidencePopper: React.FC<any> = (props) => {
 										handleClose();
 										handleConfidenceUpdate(confidenceValue);
 									} else {
-										updateKrData && updateKrData(confidenceValue);
+										updateKrData && updateKrData(confidenceValue)
 										handleClose();
 									}
+
 								}}
 								showWeekelyTrend={showWeekelyTrend}
 								showOnlySelected={props.currentUser || props.isTeamView || props.isPastCycle}

@@ -38,7 +38,15 @@ export const toolbarTaggingSettings = {
 };
 
 export const toolbarNoSimleySettings = {
-	items: ['Bold', 'Italic', 'Underline', 'StrikeThrough', 'NumberFormatList', 'BulletFormatList', 'CreateLink'],
+	items: [
+		'Bold',
+		'Italic',
+		'Underline',
+		'StrikeThrough',
+		'NumberFormatList',
+		'BulletFormatList',
+		'CreateLink',
+	],
 };
 export const smileys: { [key: string]: string }[] = [
 	{ content: '&#128512;', title: 'Grinning face' },
