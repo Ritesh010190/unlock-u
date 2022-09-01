@@ -64,7 +64,7 @@ export const ReportsLineChart = (props) => {
 			},
 			labels: {
 				useHTML: true,
-				format: '{value}',
+				format: `{value}${toolTipPostfix || ''}`,
 				style: {
 					color: '#738FB5',
 					fontSize: '10px',
@@ -87,7 +87,8 @@ export const ReportsLineChart = (props) => {
 			useHTML: true,
 			backgroundColor: '#292929',
 			borderColor: 'none',
-			headerFormat: '<span style="font-size:11px">Details</span><br>',
+			padding: 0,
+			headerFormat: '', //'<span style="font-size:11px">Details</span><br>',
 			pointFormat: `<span style="color:{point.color}">\u25CF</span>
 							<span style="color:{point.color}">{point.xLabel}</span>&nbsp;:&nbsp;
 							<b>{point.y}${toolTipPostfix || ''}</b><br/>`,
