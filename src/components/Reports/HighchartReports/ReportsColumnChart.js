@@ -13,7 +13,7 @@ export const ReportsColumnChart = (props) => {
 	const columnWithGroupedChartData = {
 		chart: {
 			type: 'column',
-			height: '286',
+			height: '320',
 		},
 		title: {
 			align: 'left',
@@ -40,6 +40,7 @@ export const ReportsColumnChart = (props) => {
 					return '';
 				},
 			},
+			tickWidth: 0,
 		},
 		yAxis: {
 			title: {
@@ -56,7 +57,7 @@ export const ReportsColumnChart = (props) => {
 				// format: '{value}',
 				style: {
 					color: '#738FB5',
-					fontSize: '10px',
+					fontSize: '12px',
 					fontWeight: '700',
 					textTransform: 'uppercase',
 				},
@@ -68,16 +69,17 @@ export const ReportsColumnChart = (props) => {
 		},
 		legend: {
 			enabled: true,
-			itemDistance: 13,
+			itemDistance: 14,
 			padding: 2,
+			margin: 0,
+			itemMarginTop: 65,
+			itemMarginBottom: 0,
 			symbolHeight: 8,
 			symbolWidth: 8,
 			symbolRadius: 6,
 			itemStyle: {
 				color: '#292929',
 				fontWeight: 'bold',
-				// textOverflow: 'undefined',
-				// width: '110',
 				fontFamily: 'Lato',
 				fontSize: '12px',
 			},
@@ -88,11 +90,17 @@ export const ReportsColumnChart = (props) => {
 				dataLabels: {
 					enabled: true,
 					format: '{point.y}',
+					style: {
+						color: '#292929',
+						fontSize: '10px',
+						fontWeight: '700',
+						fontFamily: 'Lato',
+					},
 				},
 			},
 			column: {
-				borderRadiusTopLeft: 5,
-				borderRadiusTopRight: 5,
+				borderRadiusTopLeft: 6,
+				borderRadiusTopRight: 6,
 			},
 		},
 
