@@ -371,6 +371,7 @@ const TeamReports = (props: any) => {
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
 						isTeamReport={true}
 						checkedTeam={checkedTeam}
+						toolTipPostfix={'%'}
 						xAxisText={'Weeks'}
 						yAxisText={'Progress'}
 					/>
