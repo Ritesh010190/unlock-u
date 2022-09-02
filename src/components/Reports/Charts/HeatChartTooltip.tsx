@@ -42,6 +42,7 @@ const HeatChartTooltip: React.FC<any> = (props: any) => {
 						colors={['#ffffff']}
 						labels={['Performance']}
 						chartHight={'140'}
+						paneBackgroundColor={'rgba(244, 241, 248, 0.2)'}
 					/>
 					{/* <ProgressChart
 						progress={cellData?.teamProgress}

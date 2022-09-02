@@ -65,6 +65,7 @@ const OrgReports: React.FC<any> = (props: any) => {
 								colors={['#E3E0AF']}
 								labels={['Performance']}
 								chartHight={'140'}
+								paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
 							/>
 							{/* <ProgressChart
 								progress={orgData?.entity?.teamProgress}

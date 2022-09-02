@@ -31,6 +31,7 @@ export const ReportsGaugeChart = (props) => {
 		krCount,
 		opacity,
 		chartHight,
+		paneBackgroundColor,
 	} = props;
 
 	const { myOrgMemberProgress, myTeamMemberProgress, myProgress } = overAllProgress || {};
@@ -41,13 +42,13 @@ export const ReportsGaugeChart = (props) => {
 					{
 						outerRadius: '76%',
 						innerRadius: '60%',
-						backgroundColor: '#F4F1F8',
+						backgroundColor: paneBackgroundColor,
 						borderWidth: 0,
 					},
 					{
 						outerRadius: '56%',
 						innerRadius: '40%',
-						backgroundColor: '#F4F1F8',
+						backgroundColor: paneBackgroundColor,
 						borderWidth: 0,
 					},
 			  ]
@@ -56,7 +57,7 @@ export const ReportsGaugeChart = (props) => {
 					{
 						outerRadius: '96%',
 						innerRadius: '70%',
-						backgroundColor: 'rgba(244, 241, 248, 0.5)',
+						backgroundColor: paneBackgroundColor,
 						opacity: opacity,
 						borderWidth: 0,
 					},
@@ -65,20 +66,22 @@ export const ReportsGaugeChart = (props) => {
 					{
 						outerRadius: '96%',
 						innerRadius: '80%',
-						backgroundColor: '#F4F1F8',
-						opacity: 0,
+						backgroundColor: paneBackgroundColor,
+						opacity: opacity,
 						borderWidth: 0,
 					},
 					{
 						outerRadius: '76%',
 						innerRadius: '60%',
-						backgroundColor: '#F4F1F8',
+						backgroundColor: paneBackgroundColor,
+						opacity: opacity,
 						borderWidth: 0,
 					},
 					{
 						outerRadius: '56%',
 						innerRadius: '40%',
-						backgroundColor: '#F4F1F8',
+						backgroundColor: paneBackgroundColor,
+						opacity: opacity,
 						borderWidth: 0,
 					},
 			  ];

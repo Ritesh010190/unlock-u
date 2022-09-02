@@ -98,12 +98,13 @@ export const ReportsLineChart = (props) => {
 		tooltip: {
 			crosshairs: true,
 			shared: true,
+			shadow: false,
 			useHTML: true,
 			backgroundColor: '#292929',
 			borderColor: 'none',
 			padding: 0,
 			headerFormat: '', //'<span style="font-size:11px">Details</span><br>',
-			pointFormat: `<span style="color:{point.color}">\u25CF</span>
+			pointFormat: `<span style="font-size:20px;line-height:12px;color:{point.color}">\u25CF</span>
 							<span style="color:{point.color}">{point.xLabel}</span>&nbsp;:&nbsp;
 							<b>{point.y}${toolTipPostfix || ''}</b><br/>`,
 			style: {
@@ -243,7 +244,7 @@ export const ReportsLineChart = (props) => {
 					fillColor: {
 						linearGradient: [0, 0, 0, 300],
 						stops: [
-							[0, Highcharts.color(myColor).setOpacity(0.3).get('rgba')],
+							[0, Highcharts.color(myColor).setOpacity(0.4).get('rgba')],
 							[1, Highcharts.color(myColor).setOpacity(0).get('rgba')],
 						],
 					},
@@ -259,7 +260,7 @@ export const ReportsLineChart = (props) => {
 					fillColor: {
 						linearGradient: [0, 0, 0, 300],
 						stops: [
-							[0, Highcharts.color(teamColor).setOpacity(0.3).get('rgba')],
+							[0, Highcharts.color(teamColor).setOpacity(0.4).get('rgba')],
 							[1, Highcharts.color(teamColor).setOpacity(0).get('rgba')],
 						],
 					},
@@ -275,7 +276,7 @@ export const ReportsLineChart = (props) => {
 					fillColor: {
 						linearGradient: [0, 0, 0, 300],
 						stops: [
-							[0, Highcharts.color(orgColor).setOpacity(0.3).get('rgba')],
+							[0, Highcharts.color(orgColor).setOpacity(0.35).get('rgba')],
 							[1, Highcharts.color(orgColor).setOpacity(0).get('rgba')],
 						],
 					},
