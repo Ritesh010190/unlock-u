@@ -104,12 +104,12 @@ export const ReportsLineChart = (props) => {
 			borderColor: 'none',
 			padding: 0,
 			headerFormat: '', //'<span style="font-size:11px">Details</span><br>',
-			pointFormat: `<span style="font-size:20px;line-height:12px;color:{point.color}">\u25CF</span>
-							<span style="color:{point.color}">{point.xLabel}</span>&nbsp;:&nbsp;
-							<b>{point.y}${toolTipPostfix || ''}</b><br/>`,
+			pointFormat: `<div style='position:relative;padding-left:15px'><span style="font-size:20px;color:{point.color};position:absolute;top:-7px;left:0px;">\u25CF</span>
+							<span >{point.xLabel}</span>&nbsp;:&nbsp;
+							<b>{point.y}${toolTipPostfix || ''}</b><br/></div>`,
 			style: {
 				color: '#fff',
-				fontWeight: 'bold',
+				fontWeight: 'normal',
 				fontFamily: 'Lato',
 				fontSize: '12px',
 				zIndex: '1',

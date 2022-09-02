@@ -49,6 +49,7 @@ export const ReportsColumnChart = (props) => {
 					color: '#738FB5',
 					fontSize: '10px',
 					fontWeight: '700',
+					fontFamily: 'Lato',
 					textTransform: 'uppercase',
 				},
 			},
@@ -59,6 +60,7 @@ export const ReportsColumnChart = (props) => {
 					color: '#738FB5',
 					fontSize: '12px',
 					fontWeight: '700',
+					fontFamily: 'Lato',
 					textTransform: 'uppercase',
 				},
 			},
@@ -113,14 +115,14 @@ export const ReportsColumnChart = (props) => {
 			padding: 0,
 			style: {
 				color: '#fff',
-				fontWeight: 'bold',
+				fontWeight: 'normal',
 				fontFamily: 'Lato',
 				fontSize: '12px',
 				zIndex: '1',
 			},
 			headerFormat: '', //'<span style="font-size:11px">Details</span><br>',
-			pointFormat: `<span style="font-size:20px;line-height:12px;color:{point.color}">\u25CF</span> 
-							<span >{point.xLabel}</span>: <b>{point.y}</b><br/>`,
+			pointFormat: `<div style='position:relative;padding-left:15px'><span style="font-size:20px;color:{point.color};position:absolute;top:-7px;left:0px;">\u25CF</span> 
+							<span >{point.xLabel}</span>&nbsp;:&nbsp<b>{point.y}</b><br/></div>`,
 		},
 
 		series: [],
