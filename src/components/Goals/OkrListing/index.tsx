@@ -2033,7 +2033,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{props.userSelectedCycle?.label && isFutureCycle === true && !currentUser && (
+			{props.userSelectedCycle.label && isFutureCycle === true && !currentUser && (
 				<>
 					<Box className='back-to-main cycle-back'>
 						<Typography variant='body2'>
