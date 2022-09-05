@@ -240,25 +240,25 @@ export const ReportsGaugeChart = (props) => {
 					//if (name === 'Org. Members' || name === 'Most Progressed Team') {
 					pos = {
 						x: r ? Math.round(r + 30) : pos.x,
-						y: 0,
+						y: -30,
 					};
 				} else if (custom === 1) {
 					// (name === 'My Team(s) Members' || name === 'All Teams in Org.') {
 					pos = {
 						x: r ? Math.round(r + 55) : pos.x,
-						y: Math.round(labelWidth / 2 - 50),
+						y: Math.round(labelWidth / 2 - 80),
 					};
 				} else if (custom === 0) {
 					// (name === 'Me' || name === 'My Team(s)' || name === 'Performance') {
 					if (name === 'Performance') {
 						pos = {
 							x: r ? Math.round(r + 19) : pos.x,
-							y: r ? Math.round(r - 80) : pos.y,
+							y: r ? Math.round(r - 100) : pos.y,
 						};
 					} else {
 						pos = {
 							x: r ? Math.round(r + 80) : pos.x,
-							y: r ? Math.round(r - 25) : pos.y,
+							y: r ? Math.round(r - 55) : pos.y,
 						};
 					}
 				}
