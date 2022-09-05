@@ -169,7 +169,11 @@ export default class DirectReportsMapUltra extends SampleBase {
 				filteredData = dynamicNodes.filter(
 					(item) =>
 						item.employeeId === this.props.userDetail.employeeId ||
-						item.organisationId === this.props.organisationFilterData[0].organisationId
+						item.directReportsTeamResponse.filter(
+							(team) => team.teamId === this.props.organisationFilterData[0].organisationId
+						).length
+					//  === this.props.organisationFilterData[0].organisationId
+					// item.organisationId === this.props.organisationFilterData[0].organisationId
 				);
 				// this.createLayout(filteredData);
 				// console.log('dynamicNodes', connectors2, filteredData);
