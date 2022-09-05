@@ -207,7 +207,7 @@ export default function Feedback(props) {
 			handlePeopleRequestOneOnOne(
 				'',
 				props.type,
-				props.objId,
+				props.type ? props.krId : props.objId,
 				props.objective,
 				props.currentUser || props.sourceDetails
 			);
