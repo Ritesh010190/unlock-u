@@ -3,11 +3,8 @@ import { Box, Chip, Collapse, List, ListItem, Typography, Tooltip } from '@mater
 import { LinkIcon } from '../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../Common/OKRButton';
-import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
-import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import { OkrPopperMenu } from '../../OkrAction/OkrPopperMenu';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
-import _ from 'lodash';
 import { useTranslation } from 'react-i18next';
 import { OkrListingHead } from '../OkrListing/OkrListHead';
 

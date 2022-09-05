@@ -33,7 +33,6 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotificationImage from '../../images/notification.svg';
 import { Enums } from '../../config/enums';
 import LinearLoader from '../Common/Loader';
-const signalR = require('@microsoft/signalr');
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (
@@ -79,8 +78,8 @@ export default function Notification(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
-	const [notSameCycleId, setNotSameCycleId] = useState(false);
-	const [isCancel, setIsCancel] = useState(false);
+	const [notSameCycleId, setNotSameCycleId] = useState(false)
+	const [isCancel, setIsCancel] = useState(false)
 	const [cycleYear, setCycleYear] = useState(null);
 	const [quarterSymbol, setQuarterSymbol] = useState(null);
 
@@ -223,8 +222,8 @@ export default function Notification(props) {
 		setNotificationData([]);
 		setAlertData([]);
 		if (
-			props?.userUnreadNotificationResult?.notificationCount === 0 &&
-			props?.userUnreadNotificationResult?.alertCount > 0
+			props?.userUnreadNotificationResult.notificationCount === 0 &&
+			props?.userUnreadNotificationResult.alertCount > 0
 		) {
 			setValue(1);
 			setAllAlertRead(false);
@@ -259,7 +258,7 @@ export default function Notification(props) {
 	const deleteNotification = (event, id) => {
 		event.preventDefault();
 		setNotificationId(id);
-		setNotSameCycleId(false);
+		setNotSameCycleId(false)
 		setModalOpen(true);
 	};
 
@@ -322,7 +321,7 @@ export default function Notification(props) {
 		// 	setIsCancel(true)
 		// 	setNotSameCycleId(true)
 		// 	setModalOpen(true)
-		// } else
+		// } else 
 
 		if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) !== parseInt(cycleId)) {
 			setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
@@ -400,7 +399,7 @@ export default function Notification(props) {
 		// 	setIsCancel(true);
 		// 	setNotSameCycleId(true);
 		// 	setModalOpen(true);
-		// } else
+		// } else 
 
 		if (item?.url.toLowerCase().includes('conversations') && parseInt(conversationsCycleId) !== parseInt(cycleId)) {
 			if (employeeId === userDetail.employeeId) {
@@ -846,7 +845,7 @@ export default function Notification(props) {
 					}
 				}
 			}
-		} catch (err) {}
+		} catch (err) { }
 	};
 
 	const [allAlertRead, setAllAlertRead] = useState(false);
@@ -861,15 +860,15 @@ export default function Notification(props) {
 					setAllAlertRead(true);
 				}
 			}
-		} catch (err) {}
+		} catch (err) { }
 	};
 
 	/** render notification tab */
 	const getNotificationTab = (tab, text) => {
 		const count =
 			tab === 0
-				? parseInt(props?.userUnreadNotificationResult?.notificationCount)
-				: parseInt(props?.userUnreadNotificationResult?.alertCount);
+				? parseInt(props?.userUnreadNotificationResult.notificationCount)
+				: parseInt(props?.userUnreadNotificationResult.alertCount);
 		return count ? (
 			<Badge color='secondary' variant='dot' invisible={count === 0}>
 				{text}
@@ -949,9 +948,8 @@ export default function Notification(props) {
 			personalFeedbackAcceptReject(requestData)
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
-						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${
-							status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
-						} successfully`;
+						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
+							} successfully`;
 						enqueueSnackbar(customMessage, {
 							variant: 'success',
 							autoHideDuration: 5000,
@@ -1003,9 +1001,9 @@ export default function Notification(props) {
 			<Tooltip title={t('notificationLabel')} arrow>
 				<IconButton
 					className={
-						parseInt(props?.userUnreadNotificationResult?.notificationCount) +
-							parseInt(props?.userUnreadNotificationResult?.alertCount) >
-						0
+						parseInt(props?.userUnreadNotificationResult.notificationCount) +
+							parseInt(props?.userUnreadNotificationResult.alertCount) >
+							0
 							? 'notification-btn notification-btn-alert'
 							: 'notification-btn'
 					}
@@ -1020,9 +1018,9 @@ export default function Notification(props) {
 						overlap='rectangular'
 						invisible={
 							!props.notificationHighLight &&
-							parseInt(props?.userUnreadNotificationResult?.notificationCount) +
-								parseInt(props?.userUnreadNotificationResult?.alertCount) ===
-								0
+							parseInt(props?.userUnreadNotificationResult.notificationCount) +
+							parseInt(props?.userUnreadNotificationResult.alertCount) ===
+							0
 						}
 					>
 						<NotificationIcon />
@@ -1077,9 +1075,9 @@ export default function Notification(props) {
 					{loader && <LinearLoader data={props.listNotificationSuccess} />}
 					<NotificationTabPanel value={value} index={0} id='notification-tab-content'>
 						<List autoFocusItem={openNotification} id='menu-list-grow'>
-							{props?.userUnreadNotificationResult?.notificationCount ? (
+							{props?.userUnreadNotificationResult.notificationCount ? (
 								<Typography className='unread-message-count'>
-									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult?.notificationCount })}
+									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.notificationCount })}
 								</Typography>
 							) : (
 								<></>
@@ -1279,9 +1277,9 @@ export default function Notification(props) {
 					</NotificationTabPanel>
 					<NotificationTabPanel value={value} index={1} id='alert-tab-content'>
 						<List id='menu-list-grow'>
-							{props?.userUnreadNotificationResult?.alertCount ? (
+							{props?.userUnreadNotificationResult.alertCount ? (
 								<Typography className='unread-message-count'>
-									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult?.alertCount })}
+									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.alertCount })}
 								</Typography>
 							) : (
 								<></>
@@ -1365,7 +1363,7 @@ export default function Notification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
-					setFeedback={() => {}}
+					setFeedback={() => { }}
 					feedbackOnData={feedbackData}
 				/>
 			)}

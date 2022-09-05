@@ -9,15 +9,8 @@ import AlignmentImage from '../../../images/alignment-bg.svg';
 import noRecordFound from '../../../images/search-placeholder.svg';
 
 export const DirectReportsTabs: React.FC<any> = (props) => {
-	const {
-		tabValue,
-		userDetail,
-		directReportResultStatus,
-		directReportResult,
-		tabFilter,
-		t,
-		alignmentFilterData,
-	} = props;
+	const { tabValue, userDetail, directReportResultStatus, directReportResult, tabFilter, t, alignmentFilterData } =
+		props;
 	return (
 		<Box className='alignment-direct-reports-tab'>
 			{directReportResultStatus === 'success' && directReportResult && directReportResult.length === 1 ? (

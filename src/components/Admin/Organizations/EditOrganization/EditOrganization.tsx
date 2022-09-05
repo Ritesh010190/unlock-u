@@ -175,7 +175,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (parentOrganisation && parentOrganisation.teamId) {
 			setOrganisationDetails(parentOrganisation);
-			setOrgOriginalData(parentOrganisation);
+			setOrgOriginalData(parentOrganisation)
 			let updateList = [];
 			updateList =
 				parentOrganisation.assignedUsers.length > 0
@@ -279,13 +279,10 @@ export const EditOrganization: React.FC<any> = (props) => {
 					showApiMsgs(t('orgUpdatedSuccess'), 'success');
 					props.handleOrgUpdate();
 					handleClose();
-					if (
-						response.data?.entity?.teamHeadId === 0 &&
-						orgOriginalData.teamHeadId != response.data?.entity?.teamHeadId
-					) {
-						setTimeout(() => {
-							showApiMsgs(t('unlockValetAddMsg'), 'success');
-						}, 1000);
+					if (response.data?.entity?.teamHeadId === 0 && orgOriginalData.teamHeadId != response.data?.entity?.teamHeadId) {
+							setTimeout(() => {
+								showApiMsgs(t('unlockValetAddMsg'), 'success');
+							}, 1000);
 					}
 				} else {
 					const responseAPI = response.data.messageList;
@@ -502,7 +499,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		let isValidForm = true;
 		if (organisationDetails.teamName === '') {
 			isValidForm = false;
-		}
+		} 
 		return isValidForm;
 	};
 

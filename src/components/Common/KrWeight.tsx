@@ -13,22 +13,22 @@ export const KrWeight: React.FC<any> = (props) => {
 				viewOnly ? t('weightLabel') : t('selectWeight')
 			}`}</FormLabel>
 			<Typography className='short-des-text'>{t('weightDes')}</Typography>
-			<Tooltip
-				arrow
-				title={viewOnly ? 'Weights can be updated only by the owner of the OKR' : ''}
-				classes={{ popper: 'tooltip-layout4' }}
+			<RadioGroup
+				row
+				className='weight-group'
+				aria-labelledby='weight-selection'
+				name='weight-selection'
+				value={keyAttribute.weightId}
+				onChange={handleWeightChange}
 			>
-				<RadioGroup
-					row
-					className='weight-group'
-					aria-labelledby='weight-selection'
-					name='weight-selection'
-					value={keyAttribute.weightId}
-					onChange={handleWeightChange}
-				>
-					{weights &&
-						weights.length > 0 &&
-						weights.map((item: any, index: number) => (
+				{weights &&
+					weights.length > 0 &&
+					weights.map((item: any, index: number) => (
+						<Tooltip
+							arrow
+							title={viewOnly ? 'Weight can be updated only by the owner of the OKR' : ''}
+							classes={{ popper: 'tooltip-layout4' }}
+						>
 							<FormControlLabel
 								key={item.weightId}
 								disabled={viewOnly}
@@ -37,9 +37,9 @@ export const KrWeight: React.FC<any> = (props) => {
 								control={<Radio />}
 								label={item.weightValue}
 							/>
-						))}
-				</RadioGroup>
-			</Tooltip>
+						</Tooltip>
+					))}
+			</RadioGroup>
 		</Box>
 	);
 };

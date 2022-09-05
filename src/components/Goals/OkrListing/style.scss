@@ -215,7 +215,6 @@
 				.kr-progress {
 					width: 100%;
 					max-width: calc(100% - 39px);
-					padding-top: 2em;
 					&.not-accepted-progress,
 					&.orphan-kr-progress {
 						padding: 0;
@@ -365,6 +364,13 @@
 						.action-message {
 							opacity: 0;
 							@include transition(all ease-in-out 0.6s);
+						}
+					}
+				}
+				ul {
+					li {
+						&.okr-col4 {
+							align-items: unset;
 						}
 					}
 				}
@@ -1331,7 +1337,7 @@
 				}
 			}
 		}
-		.add-cfr-actions {
+		.progress-popup-actions {
 			position: absolute;
 			right: 0;
 			top: 100%;
@@ -1347,7 +1353,7 @@
 						fill: $color-white;
 					}
 				}
-				&.add-cfr-cancel {
+				&.progress-cancel {
 					margin-right: 2px;
 					color: rgba($color-input-field, 0.5);
 					svg {
@@ -1366,7 +1372,7 @@
 						}
 					}
 				}
-				&.add-cfr-save {
+				&.progress-save {
 					//border-radius: 0px 4px 4px 4px;
 					background: $color-primary1;
 					&.btn-disabled {
@@ -1404,7 +1410,7 @@
 	}
 	.popup-progress-top {
 		padding: 20px;
-		background: $color-bg-form;
+		background: $color-white;
 		.popup-progress-box {
 			@include flex;
 			@include align-items(end);
@@ -1451,7 +1457,7 @@
 						// opacity: 0.9;
 						width: 32px;
 						height: 23px;
-						margin-left: -12px;
+						margin-left: -16px;
 						margin-top: -12px;
 						top: 50%;
 						border: 4px solid $color-white;

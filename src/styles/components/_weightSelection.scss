@@ -4,7 +4,7 @@
 		margin-top: 8px;
 		max-width: 250px;
 		label {
-			margin: 0px;
+			margin: 0 0.625em 0 0;
 			.MuiButtonBase-root {
 				display: none;
 				&.Mui-checked {
@@ -30,7 +30,7 @@
 				min-width: 38px;
 				min-height: 23px;
 				padding: 0 0.625em;
-				margin: 0 0.625em 0 0;
+				margin: 0 0 0 0;
 				text-align: center;
 				background-color: $color-white;
 				&.Mui-disabled {

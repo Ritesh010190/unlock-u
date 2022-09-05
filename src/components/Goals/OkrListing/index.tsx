@@ -45,7 +45,6 @@ import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg
 import { OKRButton } from '../../Common/OKRButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { CycleDropdown } from '../../Common/CycleDropdown';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -72,7 +71,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		showArchiveList,
 		showHideArchiveList,
 		setArchiveMyGoalList,
-		scrollTo,
 		setHighlightGoalId,
 		addAlignmentFilter,
 		listOkrResult,
@@ -2035,7 +2033,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				/>
 			)}
 
-			{props.userSelectedCycle?.label && isFutureCycle === true && !currentUser && (
+			{props.userSelectedCycle.label && isFutureCycle === true && !currentUser && (
 				<>
 					<Box className='back-to-main cycle-back'>
 						<Typography variant='body2'>

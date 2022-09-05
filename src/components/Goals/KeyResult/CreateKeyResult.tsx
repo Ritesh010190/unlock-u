@@ -618,16 +618,22 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																parseInt(selectedCycleDetails?.organisationCycleId) >
 																parseInt(props.userSelectedCycle?.organisationCycleId) ? (
 																	<>{`${getDueDays(keyData.startDate, keyData.dueDate, selectedCycleDetails)} ${
-																		getDueDays(keyData.startDate, keyData.dueDate, selectedCycleDetails) > 1 ? 'days' : 'day'
+																		getDueDays(keyData.startDate, keyData.dueDate, selectedCycleDetails) > 1
+																			? 'days'
+																			: 'day'
 																	} term`}</>
 																) : parseInt(selectedCycleDetails?.organisationCycleId) >
 																  parseInt(props.currentCycleId) ? (
 																	<>{`${getDueDays(keyData.startDate, keyData.dueDate, selectedCycleDetails)} ${
-																		getDueDays(keyData.startDate, keyData.dueDate, selectedCycleDetails) > 1 ? 'days' : 'day'
+																		getDueDays(keyData.startDate, keyData.dueDate, selectedCycleDetails) > 1
+																			? 'days'
+																			: 'day'
 																	} term`}</>
 																) : (
 																	<>{`Due in ${getDueDays(keyData.startDate, keyData.dueDate, selectedCycleDetails)} ${
-																		getDueDays(keyData.startDate, keyData.dueDate, selectedCycleDetails) > 1 ? 'days' : 'day'
+																		getDueDays(keyData.startDate, keyData.dueDate, selectedCycleDetails) > 1
+																			? 'days'
+																			: 'day'
 																	}`}</>
 																)
 															}

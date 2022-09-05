@@ -4,12 +4,8 @@
 import * as React from 'react';
 import { HeatMapComponent, Legend, Tooltip } from '@syncfusion/ej2-react-heatmap';
 import { Inject } from '@syncfusion/ej2-react-heatmap';
-import { Adaptor, ITooltipEventArgs } from '@syncfusion/ej2-react-heatmap';
+import { Adaptor } from '@syncfusion/ej2-react-heatmap';
 import { SampleBase } from './sample-base';
-const SAMPLE_CSS = `
-     .control-fluid {
-         padding: 0px !important;
-     }`;
 /**
  * Area sample
  */
