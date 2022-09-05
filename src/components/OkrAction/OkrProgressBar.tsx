@@ -540,10 +540,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									valueLabelDisplay='off'
 									marks={false}
 									step={10}
-									onChangeCommitted={handleSliderChange}
+									// onChangeCommitted={handleSliderChange}
 									onChange={(e, val) => {
 										setProgressValue(val);
-										// handleSliderChange(e, val);
+										handleSliderChange(e, val);
 									}}
 								/>
 							</Box>
