@@ -387,13 +387,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								setSelectedDateRange(range);
 								dateChangeHandler(range, start, end, selectionType);
 							}}
-							bottomChildComponent={
-								props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-									<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
-								) : (
-									<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
-								)
-							}
+							bottomChildComponent={<></>}
 							allCycleDetails={[]}
 							dueDaysDiff={dueDaysDiff}
 							setDueDaysDiff={setDueDaysDiff}
@@ -403,21 +397,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							numberOfCalendars={Enums.TWO}
 							selectedDateRange={selectedDateRange}
 							setSelectedDateRange={setSelectedDateRange}
+							showBottomText={true}
+							selectedCycleDetails={props.userSelectedCycle}
 						/>
-						<Box className='cycle-and-remaining-days'>
-							<Typography variant='h6'>
-								{`${t('cycle')} ${
-									props.userSelectedCycle ? `${props.userSelectedCycle?.symbol}, ${props.userSelectedCycle?.year}` : ''
-								}`}
-							</Typography>
-							<Typography variant='body2'>
-								{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-									<>{`${dueDaysDiff} days term`}</>
-								) : (
-									<>{`Due in ${dueDaysDiff} days`}</>
-								)}
-							</Typography>
-						</Box>
 					</Box>
 					{!hideKrConfidence && (
 						<Box className='drawer-input-field drawer-date-field helperText-bottom'>

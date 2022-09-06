@@ -6,7 +6,7 @@ import { SettingsIcon } from '../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { UserAvatarGroup } from './UserAvatarGroup';
 import SkeletonAvatar from './SkeletonAvatar';
-import { getDueDays, getMonthDate, getMonthDateYear } from '../../config/utils';
+import { getDueDaysText, getMonthDate, getMonthDateYear } from '../../config/utils';
 import { OkrProgressBar } from '../OkrAction/OkrProgressBar';
 import { Enums } from '../../config/enums';
 import { KrConfidencePopper } from './KrConfidencePopper';
@@ -50,12 +50,8 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		const updatedList =
 			newKeyList && newKeyList.length > 0
 				? newKeyList.map((item: any) => {
-						const startDateValue = new Date(item.startDate); // getMinDate
-						const endDateValue = new Date(item.dueDate);
-						const dueDaysCount = updateDueDays(startDateValue, endDateValue);
 						return {
 							...item,
-							dueDaysDiff: dueDaysCount,
 							dateRange: item?.dateRange || null,
 						};
 				  })
@@ -66,11 +62,6 @@ const AddNewKr: React.FC<any> = (props: any) => {
 		}, 2000);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [newKeyList]);
-
-	const updateDueDays = (startDt: any, endDt: any) => {
-		const diffInDays = getDueDays(startDt, endDt, props.userSelectedCycle);
-		return diffInDays;
-	};
 
 	return (
 		<>
@@ -144,11 +135,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																						{`${getMonthDateYear(item.startDate)} - ${getMonthDateYear(item.dueDate)}`}
 																					</Typography>
 																					<Typography variant='h6'>
-																						{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
-																							<>{`Due in ${item.dueDaysDiff} days`}</>
-																						) : (
-																							<>{`${item.dueDaysDiff} days term`}</>
-																						)}
+																					{getDueDaysText(item.startDate, item.dueDate, selectedCycleDetails)}
 																					</Typography>
 																				</>
 																			}
@@ -167,11 +154,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																						{`${getMonthDateYear(item.startDate)} - ${getMonthDateYear(item.dueDate)}`}
 																					</Typography>
 																					<Typography variant='h6'>
-																						{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
-																							<>{`Due in ${item.dueDaysDiff} days`}</>
-																						) : (
-																							<>{`${item.dueDaysDiff} days term`}</>
-																						)}
+																					{getDueDaysText(item.startDate, item.dueDate, selectedCycleDetails)}
 																					</Typography>
 																				</>
 																			}
