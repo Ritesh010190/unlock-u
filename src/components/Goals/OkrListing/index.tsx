@@ -2270,6 +2270,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					openFeedbackType={feedback.reqType}
 					objective={feedback.okr}
 					objId={feedback.goalId}
+					krId={feedback.krId}
 					setFeedback={setFeedback}
 					userDetail={userDetail}
 					currentUser={feedback.sourceContributor}
