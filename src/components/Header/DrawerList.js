@@ -79,7 +79,7 @@ export default function DrawerList(props) {
 		e.preventDefault();
 		e.stopPropagation();
 		props.handleToggle(2);
-		
+
 		document.getElementById('atlwdg-trigger').click();
 	};
 
@@ -95,7 +95,7 @@ export default function DrawerList(props) {
 		script2.src =
 			'https://servicedesk.compunnel.com/s/ba53967f66ec0096b89bb4fd64ec1120-T/8bkccv/814001/1b2186679a631144916156ab6aec18b5/4.0.3/_/download/batch/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector.js?locale=en-US&collectorId=7dfe95aa';
 		script2.async = true;
-		
+
 		document.head.append(script);
 		document.head.append(script2);
 
@@ -109,7 +109,7 @@ export default function DrawerList(props) {
 				customfield_11308: window.location.hostname,
 			},
 		};
-	}, [])
+	}, []);
 
 	const openAboutUs = (e, value) => {
 		e.preventDefault();
@@ -161,16 +161,30 @@ export default function DrawerList(props) {
 					<img src={Logo} alt={t('HeaderDrawerListLogo')} />
 				</div>
 			</Box>
-			<MenuList className='drawer-link-list'>
-				<MenuItem className='settings-link' id='about-link'>
-					<Link onClick={(e) => openAboutUs(e, true)}>
-						<UnlockOkrIcon />
-						<Typography>{t('aboutUnlockOKR')}</Typography>
-					</Link>
-				</MenuItem>
+			<Box className='drawer-link-list'>
+				<MenuList>
+					<MenuItem id='okr-exm-link'>
+						<Link>
+							<UnlockOkrIcon />
+							<Typography>{t('okrExamples')}</Typography>
+						</Link>
+					</MenuItem>
+					<MenuItem id='faq-link'>
+						<Link>
+							<UnlockOkrIcon />
+							<Typography>{t('faqs')}</Typography>
+						</Link>
+					</MenuItem>
+					<MenuItem id='glossary-link'>
+						<Link>
+							<UnlockOkrIcon />
+							<Typography>{t('glossary')}</Typography>
+						</Link>
+					</MenuItem>
+				</MenuList>
 				{/* {userDetail && userDetail.roleId && userDetail.roleId === 1 && <DownloadReports {...props} />} */}
 				<DownloadReports {...props} />
-			</MenuList>
+			</Box>
 			<MenuList className='drawer-bottom-links'>
 				{/* {isGuidedTourShow === 'true' && (
 					<MenuItem
@@ -191,6 +205,12 @@ export default function DrawerList(props) {
 						</Link>
 					</MenuItem>
 				)} */}
+				<MenuItem className='settings-link' id='about-link'>
+					<Link onClick={(e) => openAboutUs(e, true)}>
+						<UnlockOkrIcon />
+						<Typography>{t('aboutUnlockOKR')}</Typography>
+					</Link>
+				</MenuItem>
 				<MenuItem id='improvements-link'>
 					<Link onClick={(e) => openJiraIssueCollector(e)}>
 						<OpinionIcon />

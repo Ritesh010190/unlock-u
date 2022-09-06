@@ -108,6 +108,32 @@ body {
 						right: 0.5em;
 					}
 				}
+				.download-report-head {
+					padding: 0 2.5em;
+					position: relative;
+					span {
+						position: relative;
+						background: $color-white;
+						font-size: $font-size-h6;
+						line-height: $line-height5;
+						font-weight: $font-weight-bold;
+						color: $color-secondary1;
+						padding-right: 0.625em;
+					}
+					&::before {
+						content: '';
+						width: calc(100% - 5em);
+						height: 1.4px;
+						background: rgba($color-primary2, 0.5);
+						position: absolute;
+						left: 2.5em;
+						top: 8.5px;
+					}
+				}
+				.download-report-menu {
+					max-height: 165px;
+					@include custom-scrollbar;
+				}
 			}
 			.drawer-bottom-links {
 				width: 100%;
