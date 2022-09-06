@@ -12,7 +12,7 @@
 			@include flex;
 			@include align-items(flex-end);
 			.MuiTypography-h2 {
-				margin-right: 10px;
+				width: 43px;
 				color: $color-threshold;
 				sup {
 					font-size: $font-size-h6;
@@ -29,6 +29,7 @@
 		}
 		.MuiSlider-root {
 			padding: 0;
+			width: calc(100% - 43px);
 			height: 22px;
 			display: block;
 			margin: 0.125em 0;
@@ -62,7 +63,7 @@
 			@include flex;
 			@include align-items(flex-end);
 			.MuiTypography-h2 {
-				margin-right: 10px;
+				width: 43px;
 				color: $color-threshold;
 				sup {
 					font-size: $font-size-h6;
@@ -79,6 +80,7 @@
 		}
 		.MuiSlider-root {
 			padding: 0;
+			width: calc(100% - 43px);
 			height: 16px;
 			display: block;
 			margin: 0.25em 0;

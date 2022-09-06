@@ -758,27 +758,26 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							value={notesContent}
 							isDisabled={!showNotes}
 						/>
-
-						<Box className='progress-popup-actions'>
-							<OKRButton
-								className='progress-cancel'
-								id={'progress-cancel'}
-								icon={<CancelIcon />}
-								handleClick={(e) => {
-									handleCloseProgressPopper(e);
-								}}
-							/>
-							<OKRButton
-								className={`progress-save ${!notesContent ? 'btn-disabled' : ''}`}
-								id={'progress-save'}
-								icon={<TickIcon />}
-								disabled={!notesContent}
-								handleClick={(e: any) => {
-									handleSaveNotes(e);
-								}}
-							/>
-						</Box>
 					</Box>
+				</Box>
+				<Box className='progress-popup-actions'>
+					<OKRButton
+						className='progress-cancel'
+						id={'progress-cancel'}
+						icon={<CancelIcon />}
+						handleClick={(e) => {
+							handleCloseProgressPopper(e);
+						}}
+					/>
+					<OKRButton
+						className={`progress-save ${!notesContent ? 'btn-disabled' : ''}`}
+						id={'progress-save'}
+						icon={<TickIcon />}
+						disabled={!notesContent}
+						handleClick={(e: any) => {
+							handleSaveNotes(e);
+						}}
+					/>
 				</Box>
 			</Paper>
 		);
