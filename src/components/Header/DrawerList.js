@@ -12,6 +12,8 @@ import { getQuarterStartEnd } from '../../config/utils';
 import { CallOutTooltip } from '../../components/OkrAction/CallOutTooltip';
 import DownloadReports from '../Admin/Header/DownloadReports';
 import { LeftArrow } from '../../config/svg/ArrowSvg';
+import { GlossaryIcon, FaqIcon, OKRExamIcon } from '../../config/svg/CommonSvg';
+import { OKRButton } from '../Common/OKRButton';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -165,19 +167,19 @@ export default function DrawerList(props) {
 				<MenuList>
 					<MenuItem id='okr-exm-link'>
 						<Link>
-							<UnlockOkrIcon />
+							<OKRExamIcon />
 							<Typography>{t('okrExamples')}</Typography>
 						</Link>
 					</MenuItem>
 					<MenuItem id='faq-link'>
 						<Link>
-							<UnlockOkrIcon />
+							<FaqIcon />
 							<Typography>{t('faqs')}</Typography>
 						</Link>
 					</MenuItem>
 					<MenuItem id='glossary-link'>
 						<Link>
-							<UnlockOkrIcon />
+							<GlossaryIcon />
 							<Typography>{t('glossary')}</Typography>
 						</Link>
 					</MenuItem>
@@ -185,7 +187,7 @@ export default function DrawerList(props) {
 				{/* {userDetail && userDetail.roleId && userDetail.roleId === 1 && <DownloadReports {...props} />} */}
 				<DownloadReports {...props} />
 			</Box>
-			<MenuList className='drawer-bottom-links'>
+			<Box className='drawer-bottom-links'>
 				{/* {isGuidedTourShow === 'true' && (
 					<MenuItem
 						disabled={
@@ -205,19 +207,30 @@ export default function DrawerList(props) {
 						</Link>
 					</MenuItem>
 				)} */}
-				<MenuItem className='settings-link' id='about-link'>
-					<Link onClick={(e) => openAboutUs(e, true)}>
-						<UnlockOkrIcon />
-						<Typography>{t('aboutUnlockOKR')}</Typography>
-					</Link>
-				</MenuItem>
-				<MenuItem id='improvements-link'>
-					<Link onClick={(e) => openJiraIssueCollector(e)}>
-						<OpinionIcon />
-						<Typography>{t('shareOpinion')}</Typography>
-					</Link>
-				</MenuItem>
-			</MenuList>
+				<MenuList className='academy-link'>
+					<MenuItem id='academy-link'>
+						<Link>
+							<Typography>{t('Learn about OKRs!')}</Typography>
+							<Typography>{t('Unlock:Academy')}</Typography>
+							<OKRButton className='academy-btn'></OKRButton>
+						</Link>
+					</MenuItem>
+				</MenuList>
+				<MenuList className='bottom-link-info'>
+					<MenuItem className='settings-link' id='about-link'>
+						<Link onClick={(e) => openAboutUs(e, true)}>
+							<UnlockOkrIcon />
+							<Typography>{t('aboutUnlockOKR')}</Typography>
+						</Link>
+					</MenuItem>
+					<MenuItem id='improvements-link'>
+						<Link onClick={(e) => openJiraIssueCollector(e)}>
+							<OpinionIcon />
+							<Typography>{t('productFeedback')}</Typography>
+						</Link>
+					</MenuItem>
+				</MenuList>
+			</Box>
 			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
 			<CallOutTooltip
 				open={callOut.open}
