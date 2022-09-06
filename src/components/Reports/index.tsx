@@ -11,11 +11,11 @@ import TeamReports from './TeamReports';
 import MyEngagementReport from './MyEngagementReport';
 import NoReports from './NoReports';
 import { Enums } from '../../config/enums';
-import { ReportsPart2 } from './ReportsPart2';
+// import { ReportsPart2 } from './ReportsPart2';
 
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
-	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(3);
+	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(0);
 	const { t } = useTranslation();
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
@@ -62,9 +62,9 @@ const Reports = (props: any) => {
 							<ReportTabPanel value={tabSelected} index={2}>
 								<OrgReports {...props} />
 							</ReportTabPanel>
-							<ReportTabPanel value={tabSelected} index={3}>
+							{/* <ReportTabPanel value={tabSelected} index={3}>
 								<ReportsPart2 {...props} />
-							</ReportTabPanel>
+							</ReportTabPanel> */}
 						</Box>
 					</Box>
 				</Fragment>
