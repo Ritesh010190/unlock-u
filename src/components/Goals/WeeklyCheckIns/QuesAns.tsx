@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
@@ -10,6 +11,7 @@ import { Enums } from '../../../config/enums';
 import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
 import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import moment from 'moment';
+import AlertDialog from '../../Common/Dialog';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -23,13 +25,47 @@ export const QuesAns: React.FC<any> = (props) => {
 		// showQuestionHeading,
 		selectedUser,
 		selectedDate,
-		setIsDataSaving,
+		setIsDataSaving
 	} = props;
 	const { t } = useTranslation();
+	const ref = useRef<any>(null);
+	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
+
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+	}, [isFormEdited]);
+	const handleClickOutside = (event: any) => {
+		if (ref.current && !ref.current?.contains(event.target) && isFormEdited) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if(dialogDiv.length === 0 || (!dialogDiv[0].contains(event.target))){
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({ open: true, event: event })
+			}
+		} else {
+		}
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+		}else {
+			await setIsFormEdited(false);
+			const { target } = modalProps.event;
+    		const clonedNativeEvent = document.createEvent('HTMLEvents');
+			clonedNativeEvent.initEvent('click', true, false);
+			target.dispatchEvent(clonedNativeEvent);
+		}
+		setModalProps({ open: false, event: {} });
+	};
+
 
 	return (
 		<>
-			<Box className='ques-ans-area'>
+			<div className='ques-ans-area' ref={ref}>
 				<Box className='ques-ans-head'>
 					{/* {showQuestionHeading() ? (
 						<Typography variant='h3'>{t('checkinsHeading')}</Typography>
@@ -109,7 +145,10 @@ export const QuesAns: React.FC<any> = (props) => {
 												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
 												value={item.checkInDetails}
 												skipBlankCheck={true}
-												handleEditorChange={(value: string) => handleQuestionChange(value, item, index)}
+												handleEditorChange={(value: string) => {
+													setIsFormEdited(true)
+													handleQuestionChange(value, item, index)
+												}}
 												id={`question-${index}`}
 												editorId={`question-${index}`}
 												toolbarSettings={toolbarNoSimleySettings}
@@ -148,7 +187,15 @@ export const QuesAns: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				)}
-			</Box>
+			{modalProps.open && (
+				<AlertDialog
+					module='checkinUnsaved'
+					message={t('checkinUnsavedMessage')}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+			</div>
 		</>
 	);
 };
