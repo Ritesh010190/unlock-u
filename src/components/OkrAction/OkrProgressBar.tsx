@@ -801,13 +801,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								}}
 							/>
 							<OKRButton
-								className={'progress-save'}
+								className={`progress-save ${!notesContent ? 'btn-disabled' : ''}`}
 								id={'progress-save'}
 								icon={<TickIcon />}
-								// disabled={!notesContent}
+								disabled={!notesContent}
 								handleClick={(e: any) => {
-									notesContent && handleSaveNotes(e);
-									saveProgress();
+									handleSaveNotes(e);
 								}}
 							/>
 						</Box>

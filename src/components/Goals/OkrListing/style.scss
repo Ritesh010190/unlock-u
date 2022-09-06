@@ -1046,7 +1046,6 @@
 	min-width: 310px;
 	max-width: 310px;
 	min-height: 102px;
-	overflow: hidden;
 	&:before {
 		content: '';
 		width: 0px;
@@ -1069,7 +1068,7 @@
 			height: 0px;
 			border-left: 10px solid transparent;
 			border-right: 10px solid transparent;
-			border-top: 10px solid $color-white;
+			border-top: 10px solid $color-bg-teamstag;
 			position: absolute;
 			bottom: -10px;
 			left: 50%;
@@ -1078,7 +1077,7 @@
 	}
 	.MuiPaper-elevation1 {
 		box-shadow: none;
-		border-radius: 0px;
+		@include border-radius(0.375em);
 	}
 	.popper-progress-title {
 		font-weight: $font-weight-regular;
@@ -1303,7 +1302,6 @@
 	}
 	.progress-note-box {
 		position: relative;
-		margin-bottom: 1em;
 		margin-top: 0.5em;
 		.MuiTextField-root {
 			width: 100%;
@@ -1337,51 +1335,7 @@
 				}
 			}
 		}
-		.progress-popup-actions {
-			position: absolute;
-			right: 0;
-			top: 100%;
-			button {
-				padding: 0.2em;
-				min-width: auto;
-				border-radius: 0px 0px 4px 4px;
-				vertical-align: top;
-				svg {
-					width: 0.875em;
-					height: 0.875em;
-					path {
-						fill: $color-white;
-					}
-				}
-				&.progress-cancel {
-					margin-right: 2px;
-					color: rgba($color-input-field, 0.5);
-					svg {
-						path {
-							fill: rgba($color-input-field, 0.5);
-							stroke: rgba($color-input-field, 0.5);
-						}
-					}
-					&:hover {
-						background-color: transparent;
-						svg {
-							path {
-								fill: $color-primary2;
-								stroke: $color-primary2;
-							}
-						}
-					}
-				}
-				&.progress-save {
-					//border-radius: 0px 4px 4px 4px;
-					background: $color-primary1;
-					&.btn-disabled {
-						background: rgba($color-input-field, 0.5);
-						cursor: default;
-					}
-				}
-			}
-		}
+
 		#rteSection.rte-control-section {
 			.e-toolbar-wrapper {
 				display: none;
@@ -1411,6 +1365,7 @@
 	.popup-progress-top {
 		padding: 20px;
 		background: $color-white;
+		@include border-radius(0.375em 0.375em 0 0);
 		.popup-progress-box {
 			@include flex;
 			@include align-items(end);
@@ -1508,6 +1463,48 @@
 				height: 10px;
 				path {
 					stroke: $color-primary1;
+				}
+			}
+		}
+	}
+	.progress-popup-actions {
+		padding: 10px 20px;
+		@include flex;
+		@include justify-content(flex-end);
+		background-color: $color-bg-teamstag;
+		border-top: 1.5px solid $color-hover;
+		border-radius: 0 0 0.375em 0.375em;
+		button {
+			width: 35px;
+			height: 20px;
+			padding: 0.2em;
+			@include border-radius(20px);
+			vertical-align: top;
+			svg {
+				width: 0.875em;
+				height: 0.875em;
+				path {
+					fill: $color-white;
+				}
+			}
+			&.progress-cancel {
+				margin-right: 2px;
+				color: $color-primary1;
+				svg {
+					path {
+						fill: $color-primary1;
+						stroke: $color-primary1;
+					}
+				}
+				&:hover {
+					background-color: transparent;
+				}
+			}
+			&.progress-save {
+				background: $color-primary1;
+				&.btn-disabled {
+					background: rgba($color-input-field, 0.5);
+					cursor: default;
 				}
 			}
 		}

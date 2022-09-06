@@ -996,5 +996,8 @@
 	"userName": "User Name",
 	"reloginLabel": "Re-login",
 	"reloginMessage": "System was left idle for a very long time, please re-login!",
-	"disableUserDeleteMsg": "Team Leader of this team cannot be removed from member list"
+	"disableUserDeleteMsg": "Team Leader of this team cannot be removed from member list",
+	"checkinUnsavedMessage":"You've unsaved items and they may be lost if you move away without saving.",
+	"leave":"Leave",
+	"stay":"Stay"
 }
