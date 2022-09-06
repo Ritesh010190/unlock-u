@@ -185,6 +185,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				kr: openDrawer.kr,
 				goalType: props.KRType === 'WithParent' ? 'kr' : 'okr',
 				goalId: props.KRType === 'WithParent' ? openDrawer.okr.goalObjectiveId : openDrawer.kr.goalKeyId,
+				krId: openDrawer.kr?.goalKeyId,
 				sourceContributor: sourceData,
 				declineMessage: '',
 			});
