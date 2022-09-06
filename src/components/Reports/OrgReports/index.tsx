@@ -8,6 +8,8 @@ import ProgressChart from '../Charts/ProgressChart';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { HeaderTooltip } from '../HeaderTooltip';
 import { useSnackbar } from 'notistack';
+import { ReportsGaugeChart } from '../HighchartReports/ReportsGaugeChart';
+import { Enums } from '../../../config/enums';
 
 const OrgReports: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -52,7 +54,20 @@ const OrgReports: React.FC<any> = (props: any) => {
 					<Box className='report-col col-one-third'>
 						<Box className='org-radial-report'>
 							<Typography variant='h4'>{t('teamsAvgProgressLabel')}</Typography>
-							<ProgressChart
+							<ReportsGaugeChart
+								isOrgReport={true}
+								progress={orgData?.entity?.teamProgress}
+								memberCount={orgData?.entity?.memberCount}
+								okrCount={orgData?.entity?.okrCount}
+								krCount={orgData?.entity?.krCount}
+								opacity={0.5}
+								radialCount={Enums.ONE}
+								colors={['#E3E0AF']}
+								labels={['Performance']}
+								chartHight={'140'}
+								paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
+							/>
+							{/* <ProgressChart
 								progress={orgData?.entity?.teamProgress}
 								memberCount={orgData?.entity?.memberCount}
 								okrCount={orgData?.entity?.okrCount}
@@ -60,7 +75,7 @@ const OrgReports: React.FC<any> = (props: any) => {
 								progressColor={'#E3E0AF'}
 								opacity={0.5}
 								t={t}
-							/>
+							/> */}
 						</Box>
 					</Box>
 					<Box className='report-col col-two-thirds'>
