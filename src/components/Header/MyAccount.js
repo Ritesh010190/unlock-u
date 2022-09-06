@@ -22,6 +22,7 @@ import PersonalFeedbackMenu from '../PersonalFeedback';
 import { PersonalFeedbackIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { AZURE_LOGOUTURI } from '../../config/constant';
+import { ProfileInfoDrawer } from '../Common/ProfileInfoDrawer';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -41,7 +42,9 @@ export default function MyAccount(props) {
 	const handleToggle = () => {
 		setOpen((prev) => !prev);
 	};
-
+	const handleOpen = () => {
+		setOpen(true);
+	};
 	const handleClose = (event) => {
 		if (anchorRef.current && anchorRef.current.contains(event.target)) {
 			return;
@@ -58,8 +61,7 @@ export default function MyAccount(props) {
 		const isAzureLogout = getLocalStorageItem('isAzureLogout');
 		clearLocalStorage();
 		sessionStorage.clear();
-		window.location.href=isAzureLogout==="false"? window.location.origin +'/logout':AZURE_LOGOUTURI;
-		
+		window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
 	};
 
 	const resetPFData = () => {
@@ -75,7 +77,7 @@ export default function MyAccount(props) {
 					type='button'
 					ref={anchorRef}
 					aria-controls={open ? 'menu-list-grow' : undefined}
-					onClick={handleToggle}
+					onClick={handleOpen}
 					id='profile-btn'
 				>
 					{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
@@ -87,7 +89,9 @@ export default function MyAccount(props) {
 					)}
 				</IconButton>
 			</Tooltip>
-			<Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
+			<ProfileInfoDrawer {...props} open={open} handleClose={handleClose} />
+
+			{/* <Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
 				{({ TransitionProps, placement }) => (
 					<Grow
 						{...TransitionProps}
@@ -118,7 +122,7 @@ export default function MyAccount(props) {
 						</Paper>
 					</Grow>
 				)}
-			</Popper>
+			</Popper> */}
 			{feedbackRedirection && Boolean(showPersonalFeedback) && (
 				<PersonalFeedbackMenu
 					{...props}

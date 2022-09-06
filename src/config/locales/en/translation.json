@@ -996,5 +996,9 @@
 	"userName": "User Name",
 	"reloginLabel": "Re-login",
 	"reloginMessage": "System was left idle for a very long time, please re-login!",
-	"disableUserDeleteMsg": "Team Leader of this team cannot be removed from member list"
+	"disableUserDeleteMsg": "Team Leader of this team cannot be removed from member list",
+	"switchUser":"Switch User",
+	"switchback":"Switch Back",
+	"accountSettings":"Account Settings",
+	"myProfile":"My Profile"
 }
