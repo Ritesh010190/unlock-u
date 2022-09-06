@@ -448,6 +448,7 @@
 		}
 		&.kr-listing-content {
 			.my-obj-listing-inner {
+				cursor: default;
 				ul {
 					background-color: $color-bg-tag;
 					@include border-radius(6px);

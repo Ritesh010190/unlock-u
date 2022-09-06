@@ -13,6 +13,9 @@
 			@include align-items(flex-end);
 			.MuiTypography-h2 {
 				width: 43px;
+				margin-right: 10px;
+				@include flex;
+				@include justify-content(flex-end);
 				color: $color-threshold;
 				sup {
 					font-size: $font-size-h6;
@@ -29,7 +32,7 @@
 		}
 		.MuiSlider-root {
 			padding: 0;
-			width: calc(100% - 43px);
+			width: calc(100% - 53px);
 			height: 22px;
 			display: block;
 			margin: 0.125em 0;
@@ -57,6 +60,9 @@
 				opacity: 0.5;
 			}
 		}
+		.MuiTypography-h6 {
+			margin-left: 53px;
+		}
 	}
 	.kr-progress {
 		.kr-progress-slider {
@@ -64,6 +70,9 @@
 			@include align-items(flex-end);
 			.MuiTypography-h2 {
 				width: 43px;
+				margin-right: 10px;
+				@include flex;
+				@include justify-content(flex-end);
 				color: $color-threshold;
 				sup {
 					font-size: $font-size-h6;
@@ -80,7 +89,7 @@
 		}
 		.MuiSlider-root {
 			padding: 0;
-			width: calc(100% - 43px);
+			width: calc(100% - 53px);
 			height: 16px;
 			display: block;
 			margin: 0.25em 0;
@@ -197,7 +206,7 @@
 			}
 		}
 		.kr-settings-value {
-			margin-left: 43px;
+			margin-left: 53px;
 			@include flex;
 			@include justify-content(space-between);
 			svg {
@@ -213,7 +222,7 @@
 			}
 		}
 		.kr-progress-action {
-			cursor: pointer;
+			margin-left: 53px;
 		}
 		&.no-cursor {
 			.MuiSlider-root {
