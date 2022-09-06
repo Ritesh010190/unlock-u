@@ -362,9 +362,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		},
 		checked: {},
 	}))(Switch);
+
 	const handleComment = () => {
 		setOpenComment((prev) => !prev);
 	};
+
 	const getActionableAlignmentMapPB = () => {
 		return (
 			<Paper>
@@ -552,68 +554,50 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const getActionableProgressBar = () => {
 		return (
 			<Fragment>
-				<Paper>
-					<Box className='popup-progress-top'>
-						<Typography variant='h5' className='popper-progress-title'>
-							{t('myProgressLabel')}
-						</Typography>
-						<Box className='popup-progress-box'>
-							<Typography variant='h6'>{progressValue}%</Typography>
-							<Box className='popup-progress-track'>
-								<Box className='popup-progress-value'>
-									<Typography variant='subtitle2'>
-										{okr.metricId !== 1 && '$'}
-										{abbreviateNumber(okr.startValue)}
-									</Typography>
-									<Typography variant='subtitle2'>
-										{okr.metricId !== 1 && '$'}
-										{abbreviateNumber(okr.targetValue)}
-									</Typography>
-									{/* <Typography variant='subtitle2'>0</Typography>
-										<Typography variant='subtitle2'>100</Typography> */}
-								</Box>
-								<Box className='popup-progress-rail'>
-									<Slider
-										aria-label={t('MyGoalProgressSlider')}
-										style={{ color }}
-										// value={okr.currentValue || okr.krCurrentValue}
-										value={progressValue}
-										min={0}
-										max={100}
-										valueLabelDisplay='off'
-										marks={false}
-										step={10}
-										// onChangeCommitted={handleSliderChange}
-										onChange={(e, val) => {
-											setProgressValue(val);
-											handleSliderChange(e, val);
+				{okr.targetValue === 0 && okr.importedId === 0 ? (
+					<Paper>
+						<Box className='popup-progress-top'>
+							<Typography variant='h5' className='popper-progress-title'>
+								{t('myProgressLabel')}
+							</Typography>
+							<Box className='progress-input-area'>
+								<Typography variant='h6'>{progressValue || 0}%</Typography>
+								<Box className='progress-input-box'>
+									<TextField
+										placeholder={okr.metricId === 1 ? '100.00' : okr.metricId === 1 ? '1,000.00' : '1,000.00'}
+										value={scoreInNumber}
+										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET, inputType: 'numberFieldProgress' }}
+										onChange={(e: any) => {
+											handleFieldChange(e.target.value);
+										}}
+										name='currency'
+										InputProps={{
+											inputComponent: NumberFormatComponent,
+											startAdornment: (
+												<InputAdornment position='start'>
+													{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+												</InputAdornment>
+											),
 										}}
 									/>
 								</Box>
+								{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
+									<Box className='progress-save-loader'>
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									</Box>
+								)}
 							</Box>
-						</Box>
-						<Box className='progress-input-area'>
-							<Box className='progress-link-icon'></Box>
-							<Box className='progress-input-box'>
-								<TextField
-									placeholder={okr.metricId === 1 ? '100.00' : okr.metricId === 1 ? '1,000.00' : '1,000.00'}
-									value={scoreInNumber}
-									inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET, inputType: 'numberFieldProgress' }}
-									onChange={(e: any) => {
-										handleFieldChange(e.target.value);
-									}}
-									name='currency'
-									InputProps={{
-										inputComponent: NumberFormatComponent,
-										startAdornment: (
-											<InputAdornment position='start'>
-												{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
-											</InputAdornment>
-										),
-									}}
-								/>
-							</Box>
-							{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
+							<OKRButton
+								className='btn-link-type1'
+								handleClick={handleComment}
+								text={t('commentLabel')}
+								//icon={openComment ? <DashIcon /> : <AddIconSvg />}
+							/>
+							{coversationLoader && (
 								<Box className='progress-save-loader'>
 									<Box className='spinner'>
 										<Box className='bounce1'></Box>
@@ -622,11 +606,119 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							)}
+
+							<Box className='progress-note-box'>
+								<SfEditor
+									{...props}
+									key={okr.krId}
+									enableTagging={true}
+									toolbarSettings={toolbarProgressSettings}
+									placeholder={t('progressNotePlaceholdarText')}
+									handleEditorChange={(value: string) => {
+										setNotesContent(value);
+									}}
+									value={notesContent}
+									// isDisabled={!showNotes}
+								/>
+							</Box>
 						</Box>
-						{/* <Typography variant='h5' className='popper-progress-title'>
+						<Box className='progress-popup-actions'>
+							<OKRButton
+								className='progress-cancel'
+								id={'progress-cancel'}
+								icon={<CancelIcon />}
+								handleClick={(e) => {
+									handleCloseProgressPopper(e);
+								}}
+							/>
+							<OKRButton
+								className={`progress-save`}
+								id={'progress-save'}
+								icon={<TickIcon />}
+								// disabled={!notesContent}
+								handleClick={(e: any) => {
+									notesContent && handleSaveNotes(e);
+									saveProgress();
+								}}
+							/>
+						</Box>
+					</Paper>
+				) : (
+					<Paper>
+						<Box className='popup-progress-top'>
+							<Typography variant='h5' className='popper-progress-title'>
+								{t('myProgressLabel')}
+							</Typography>
+							<Box className='popup-progress-box'>
+								<Typography variant='h6'>{progressValue}%</Typography>
+								<Box className='popup-progress-track'>
+									<Box className='popup-progress-value'>
+										<Typography variant='subtitle2'>
+											{okr.metricId !== 1 && '$'}
+											{abbreviateNumber(okr.startValue)}
+										</Typography>
+										<Typography variant='subtitle2'>
+											{okr.metricId !== 1 && '$'}
+											{abbreviateNumber(okr.targetValue)}
+										</Typography>
+										{/* <Typography variant='subtitle2'>0</Typography>
+										<Typography variant='subtitle2'>100</Typography> */}
+									</Box>
+									<Box className='popup-progress-rail'>
+										<Slider
+											aria-label={t('MyGoalProgressSlider')}
+											style={{ color }}
+											// value={okr.currentValue || okr.krCurrentValue}
+											value={progressValue}
+											min={0}
+											max={100}
+											valueLabelDisplay='off'
+											marks={false}
+											step={10}
+											// onChangeCommitted={handleSliderChange}
+											onChange={(e, val) => {
+												setProgressValue(val);
+												handleSliderChange(e, val);
+											}}
+										/>
+									</Box>
+								</Box>
+							</Box>
+							<Box className='progress-input-area'>
+								<Box className='progress-link-icon'></Box>
+								<Box className='progress-input-box'>
+									<TextField
+										placeholder={okr.metricId === 1 ? '100.00' : okr.metricId === 1 ? '1,000.00' : '1,000.00'}
+										value={scoreInNumber}
+										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET, inputType: 'numberFieldProgress' }}
+										onChange={(e: any) => {
+											handleFieldChange(e.target.value);
+										}}
+										name='currency'
+										InputProps={{
+											inputComponent: NumberFormatComponent,
+											startAdornment: (
+												<InputAdornment position='start'>
+													{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+												</InputAdornment>
+											),
+										}}
+									/>
+								</Box>
+								{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
+									<Box className='progress-save-loader'>
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									</Box>
+								)}
+							</Box>
+							{/* <Typography variant='h5' className='popper-progress-title'>
 								{t('updateProgressLabel')}
 							</Typography> */}
-						{/* {okr.metricId === 1 ? (
+							{/* {okr.metricId === 1 ? (
 								//=== Percentage
 								<Fragment>
 									<Box className='currency-updated-field'>
@@ -785,58 +877,59 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							) : (
 								<></>
 							)} */}
-						<OKRButton
-							className='btn-link-type1'
-							handleClick={handleComment}
-							text={t('commentLabel')}
-							//icon={openComment ? <DashIcon /> : <AddIconSvg />}
-						/>
-						{coversationLoader && (
-							<Box className='progress-save-loader'>
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
+							<OKRButton
+								className='btn-link-type1'
+								handleClick={handleComment}
+								text={t('commentLabel')}
+								//icon={openComment ? <DashIcon /> : <AddIconSvg />}
+							/>
+							{coversationLoader && (
+								<Box className='progress-save-loader'>
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
 								</Box>
-							</Box>
-						)}
+							)}
 
-						<Box className='progress-note-box'>
-							<SfEditor
-								{...props}
-								key={okr.krId}
-								enableTagging={true}
-								toolbarSettings={toolbarProgressSettings}
-								placeholder={t('progressNotePlaceholdarText')}
-								handleEditorChange={(value: string) => {
-									setNotesContent(value);
+							<Box className='progress-note-box'>
+								<SfEditor
+									{...props}
+									key={okr.krId}
+									enableTagging={true}
+									toolbarSettings={toolbarProgressSettings}
+									placeholder={t('progressNotePlaceholdarText')}
+									handleEditorChange={(value: string) => {
+										setNotesContent(value);
+									}}
+									value={notesContent}
+									// isDisabled={!showNotes}
+								/>
+							</Box>
+						</Box>
+						<Box className='progress-popup-actions'>
+							<OKRButton
+								className='progress-cancel'
+								id={'progress-cancel'}
+								icon={<CancelIcon />}
+								handleClick={(e) => {
+									handleCloseProgressPopper(e);
 								}}
-								value={notesContent}
-								// isDisabled={!showNotes}
+							/>
+							<OKRButton
+								className={`progress-save`}
+								id={'progress-save'}
+								icon={<TickIcon />}
+								// disabled={!notesContent}
+								handleClick={(e: any) => {
+									notesContent && handleSaveNotes(e);
+									saveProgress();
+								}}
 							/>
 						</Box>
-					</Box>
-					<Box className='progress-popup-actions'>
-						<OKRButton
-							className='progress-cancel'
-							id={'progress-cancel'}
-							icon={<CancelIcon />}
-							handleClick={(e) => {
-								handleCloseProgressPopper(e);
-							}}
-						/>
-						<OKRButton
-							className={`progress-save`}
-							id={'progress-save'}
-							icon={<TickIcon />}
-							// disabled={!notesContent}
-							handleClick={(e: any) => {
-								notesContent && handleSaveNotes(e);
-								saveProgress();
-							}}
-						/>
-					</Box>
-				</Paper>
+					</Paper>
+				)}
 			</Fragment>
 		);
 	};
