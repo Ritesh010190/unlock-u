@@ -221,6 +221,7 @@ export const ReportsGaugeChart = (props) => {
 				fontWeight: 'bold',
 				fontFamily: 'Lato',
 				fontSize: '12px',
+				lineHeight: '15px',
 				zIndex: '1',
 			},
 			// valueSuffix: '%',
