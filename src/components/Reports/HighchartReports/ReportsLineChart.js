@@ -49,6 +49,7 @@ export const ReportsLineChart = (props) => {
 				},
 			},
 			labels: {
+				useHTML: true,
 				align: 'center',
 				style: {
 					color: '#738FB5',
@@ -124,6 +125,16 @@ export const ReportsLineChart = (props) => {
 			},
 			areaspline: {
 				stickyTracking: false,
+				dataLabels: {
+					enabled: false,
+					format: '{point.y}' + toolTipPostfix,
+					style: {
+						color: '#292929',
+						fontSize: '10px',
+						fontWeight: '700',
+						fontFamily: 'Lato',
+					},
+				},
 			},
 		},
 		legend: {
