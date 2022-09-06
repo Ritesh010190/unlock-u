@@ -24,21 +24,31 @@ const OrganisationFilters: React.FC<any> = (props) => {
 	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
 	const [organisations, setOrganisations] = useState<any[]>([]);
 	const userDetail: any = getUserDetails();
-
 	useEffect(() => {
 		if (directReportResult && directReportResult.length) {
 			const copy = JSON.parse(JSON.stringify(directReportResult));
 			// copy.shift();
-			let filters = copy
-				.filter((item: any) => item.employeeId !== userDetail.employeeId)
-				.map((item: any) => ({
-					organisationId: item.organisationId,
-					organisationName: item.organizationName,
-					backGroundColorCode: item.backGroundColorCode,
-					colorCode: item.colorCode,
-				}));
-			filters = uniqBy(filters, 'organisationId');
-			setOrganisations(filters);
+			let flags: any = {};
+			let allTeams: any = [];
+			let filters = copy.filter((item: any) => item.employeeId !== userDetail.employeeId);
+			let newFilters = filters.map((item: any) => {
+				item.directReportsTeamResponse.filter((team: any) => {
+					if (flags[team?.teamName]) {
+						return false;
+					} else {
+						allTeams.push({
+							organisationId: team.teamId,
+							organisationName: team.teamName,
+							backGroundColorCode: team.backGroundColorCode,
+							colorCode: team.colorCode,
+						});
+						flags[team?.teamName] = true;
+						return true;
+					}
+				});
+			});
+			filters = uniqBy(newFilters, 'organisationId');
+			setOrganisations(allTeams);
 		}
 	}, [directReportResult]);
 

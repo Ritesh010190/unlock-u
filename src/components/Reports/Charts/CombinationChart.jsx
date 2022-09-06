@@ -1,5 +1,4 @@
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
 import { Box, List, ListItem, Typography } from '@material-ui/core';
 import {
 	Category,

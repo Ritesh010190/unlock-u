@@ -33,7 +33,6 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotificationImage from '../../images/notification.svg';
 import { Enums } from '../../config/enums';
 import LinearLoader from '../Common/Loader';
-const signalR = require('@microsoft/signalr');
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (

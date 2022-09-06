@@ -33,15 +33,8 @@ import { Enums } from '../../../config/enums';
 import { NoSearchRecord } from '../CommonComponent/NoSearchRecord';
 
 export const UserTeamSearchFilter: React.FC<any> = (props) => {
-	const {
-		allOrganisations,
-		sortingColumn,
-		sortOrder,
-		setSortOrder,
-		setSelectedTeams,
-		setSortingColumn,
-		setPageIndex,
-	} = props;
+	const { allOrganisations, sortingColumn, sortOrder, setSortOrder, setSelectedTeams, setSortingColumn, setPageIndex } =
+		props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [noRecord, setNoRecord] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);

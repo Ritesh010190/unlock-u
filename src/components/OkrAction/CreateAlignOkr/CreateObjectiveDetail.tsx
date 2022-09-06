@@ -1,14 +1,12 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
-import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
-import DatePicker from '../../Common/DatePicker';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
-import { getDueDays, getUserDetails } from '../../../config/utils';
-import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
+import { getDueDays, getDueDaysText, getUserDetails } from '../../../config/utils';
+import { DeleteIcon } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
@@ -21,20 +19,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		addNewKR,
 		deleteAddedKR,
 		updateFormDetail,
-		openCalender,
 		handleSaveObjective,
 		showAddGoal,
 		durationCycleDetail,
-		handleKeyboardButtonClick,
-		quarterSymbol,
 		handleDrawerOpen,
-		handleEndOfMonthDateSelection,
 		handleCloseCreateGoal,
 		objectiveDetail,
 		handleObjectiveNameChange,
 		handleDateChange,
 		currentCycleEndDate,
-		year,
 		resetKeyAttributeById,
 		formSubmit,
 		goalFormError,
@@ -424,22 +417,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 														// handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
 													}
 												}}
-												bottomChildComponent={
-													parseInt(selectedCycleDetails?.organisationCycleId) >
-													parseInt(props.userSelectedCycle?.organisationCycleId) ? (
-														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle)} ${
-															getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
-														} term`}</>
-													) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle)} ${
-															getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
-														} term`}</>
-													) : (
-														<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle)} ${
-															getDueDays(objectiveDetail.startDate, objectiveDetail.endDate, props.userSelectedCycle) > 1 ? 'days' : 'day'
-														}`}</>
-													)
-												}
+												bottomChildComponent={getDueDaysText(objectiveDetail?.startDate, objectiveDetail.endDate, selectedCycleDetails)}
 												allCycleDetails={allCycleDetails}
 												selectedCycleDetails={selectedCycleDetails}
 												setSelectedCycleDetails={setSelectedCycleDetails}
@@ -454,6 +432,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												setSelectedDateRange={setSelectedDateRange}
 												isCreationFlow={true}
 												KRDateRangeDetail={OKRDateRangeDetail || null}
+		
 											/>
 											{/* <DatePicker
 												className='calender-popup'
