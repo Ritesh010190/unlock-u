@@ -207,7 +207,7 @@ export default function DrawerList(props) {
 						</Link>
 					</MenuItem>
 				)} */}
-				<MenuList className='academy-link'>
+				{/* <MenuList className='academy-link'>
 					<MenuItem id='academy-link'>
 						<Link>
 							<Box>
@@ -217,7 +217,7 @@ export default function DrawerList(props) {
 							<OKRButton className='academy-btn' icon={<NewTabIcon />}></OKRButton>
 						</Link>
 					</MenuItem>
-				</MenuList>
+				</MenuList> */}
 				<MenuList className='bottom-link-info'>
 					<MenuItem id='about-link'>
 						<Link onClick={(e) => openAboutUs(e, true)}>
