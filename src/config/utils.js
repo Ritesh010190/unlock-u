@@ -926,7 +926,7 @@ export const getDueDaysText = (startDt, endDt, selectedCycleDetails) => {
 	if (selectedCycleDetails?.cycleStatus !== Enums.CURRENT_CYCLE_ID) {
 		dayText = daysdiff + ' ' + dayText + ' term';
 	} else if (daysdiff < 0) {
-		dayText = 'Overdue by ' + Math.abs(daysdiff) + ' ' + dayText;
+		dayText = 'Overdue by ' + (Math.abs(daysdiff) + 1) + ' ' + dayText;
 	} else {
 		dayText = 'Due in ' + daysdiff + ' ' + dayText;
 	}
