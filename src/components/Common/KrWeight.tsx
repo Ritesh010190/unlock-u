@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, FormControlLabel, FormLabel, Radio, RadioGroup, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, FormLabel, Radio, RadioGroup, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 
 export const KrWeight: React.FC<any> = (props) => {
@@ -24,14 +24,20 @@ export const KrWeight: React.FC<any> = (props) => {
 				{weights &&
 					weights.length > 0 &&
 					weights.map((item: any, index: number) => (
-						<FormControlLabel
-							key={item.weightId}
-							disabled={viewOnly}
-							id={item.weightId}
-							value={item.weightId}
-							control={<Radio />}
-							label={item.weightValue}
-						/>
+						<Tooltip
+							arrow
+							title={viewOnly ? 'Weight can be updated only by the owner of the OKR' : ''}
+							classes={{ popper: 'tooltip-layout4' }}
+						>
+							<FormControlLabel
+								key={item.weightId}
+								disabled={viewOnly}
+								id={item.weightId}
+								value={item.weightId}
+								control={<Radio />}
+								label={item.weightValue}
+							/>
+						</Tooltip>
 					))}
 			</RadioGroup>
 		</Box>
