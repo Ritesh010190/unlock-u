@@ -69,7 +69,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [progressPercentageValue, setProgressPercentageValue] = useState<number>();
 	//let { currentYear } = getQuarterStartEnd();
 	const [openComment, setOpenComment] = useState<boolean>(false);
-	const [scoreInNumber, setScoreInNumber] = useState<number>(0);
+	const [scoreInNumber, setScoreInNumber] = useState<any>(0);
+	const [isProgressUpdated, setIsProgressUpdated] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (props.isAnyDrawerOpened) {
@@ -210,11 +211,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
-		let score: any = getValueFromPercentage(okr.targetValue, newValue, okr.startValue);
+		let score: any = getValueFromPercentage(okr.targetValue, newValue, okr.startValue, okr.currentValue);
 		let percentage = getPercentageOfKr(okr.startValue, score, okr.targetValue);
 		setScoreInNumber(score);
 		setProgressPercentageValue(percentage);
 		setProgressValue(newValue);
+		setIsProgressUpdated(true);
 		// updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear, parentOkr);
 	};
 
@@ -286,7 +288,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
-		updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, scoreInNumber, currentYear, parentOkr);
+		if (parseFloat(okr.currentValue) !== parseFloat(scoreInNumber)) {
+			updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, scoreInNumber || 0, currentYear, parentOkr);
+		}
+		setAnchorEl(null);
+		setOpenProgressDetail(false);
 	};
 
 	const handleSaveNotes = async (e: any) => {
@@ -561,6 +567,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		}
 	};
 
+	const checkDisable = () => {
+		if (!notesContent && !isProgressUpdated) {
+			return true;
+		}
+		return false;
+	};
+
 	const getActionableProgressBar = () => {
 		return (
 			<Fragment>
@@ -590,7 +603,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									<TextField
 										placeholder={okr.metricId === 1 ? '100.00' : okr.metricId === 1 ? '1,000.00' : '1,000.00'}
 										value={scoreInNumber}
-										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET, inputType: 'numberFieldProgress' }}
+										inputProps={{
+											maxLength: Enums.MAX_LENGTH_CURRENT_TARGET,
+											inputType: okr.metricId === 1 ? '' : 'numberFieldProgress',
+										}}
 										onChange={(e: any) => {
 											handleFieldChange(e.target.value);
 										}}
@@ -654,12 +670,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								handleClick={(e) => {
 									handleCloseProgressPopper(e);
 								}}
+								// disabled={checkDisable()}
 							/>
 							<OKRButton
-								className={`progress-save`}
+								className={`progress-save ${checkDisable() && 'btn-disabled'}`}
 								id={'progress-save'}
 								icon={<TickIcon />}
-								// disabled={!notesContent}
+								disabled={checkDisable()}
 								handleClick={(e: any) => {
 									notesContent && handleSaveNotes(e);
 									saveProgress();
@@ -706,6 +723,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 												setProgressValue(val);
 												handleSliderChange(e, val);
 											}}
+											className={progressValue < 1 ? 'showBlue' : ''}
 										/>
 									</Box>
 								</Box>
@@ -716,7 +734,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									<TextField
 										placeholder={okr.metricId === 1 ? '100.00' : okr.metricId === 1 ? '1,000.00' : '1,000.00'}
 										value={scoreInNumber}
-										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET, inputType: 'numberFieldProgress' }}
+										inputProps={{
+											maxLength: Enums.MAX_LENGTH_CURRENT_TARGET,
+											inputType: okr.metricId === 1 ? '' : 'numberFieldProgress',
+										}}
 										onChange={(e: any) => {
 											handleFieldChange(e.target.value);
 										}}
@@ -942,12 +963,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								handleClick={(e) => {
 									handleCloseProgressPopper(e);
 								}}
+								// disabled={checkDisable()}
 							/>
 							<OKRButton
-								className={`progress-save`}
+								className={`progress-save ${checkDisable() && 'btn-disabled'}`}
 								id={'progress-save'}
 								icon={<TickIcon />}
-								// disabled={!notesContent}
+								disabled={checkDisable()}
 								handleClick={(e: any) => {
 									notesContent && handleSaveNotes(e);
 									saveProgress();
@@ -967,7 +989,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
 		setProgressValue(value);
-		let val: any = getValueFromPercentage(okr.targetValue, value, okr.startValue);
+		let val: any = getValueFromPercentage(okr.targetValue, value, okr.startValue, okr.currentValue);
 		setProgressPercentageValue(val);
 		// delayedQuery({
 		// 	goalKeyId: okr.goalKeyId || okr.krId,
