@@ -1133,7 +1133,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																			{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
 																		</Typography>
 																		<Typography variant='h6'>
-																		{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
+																			{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
 																		</Typography>
 																	</>
 																}
@@ -1154,7 +1154,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																			{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
 																		</Typography>
 																		<Typography variant='h6'>
-																		{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
+																			{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
 																		</Typography>
 																	</>
 																}
@@ -1460,8 +1460,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																							{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(kr.dueDate)}`}
 																						</Typography>
 																						<Typography variant='h6'>
-																						{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
-
+																							{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
 																						</Typography>
 																					</>
 																				}
@@ -1472,6 +1471,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	<Box className='timeline-field'>
 																		<Box className='calendar-btn'>
 																			<OKRButton
+																				tooltipClassName='tooltip-layout3'
 																				disabled
 																				text={`${getMonthDate(kr.dueDate)} (${okr?.dueCycle})`}
 																				buttonType={'disableButtonTooltip'}
@@ -1481,7 +1481,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																							{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(kr.dueDate)}`}
 																						</Typography>
 																						<Typography variant='h6'>
-																						{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
+																							{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
 																						</Typography>
 																					</>
 																				}
