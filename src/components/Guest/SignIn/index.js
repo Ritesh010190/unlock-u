@@ -221,9 +221,7 @@ export default function Login(props) {
 			if (!isAuthenticated) {
 				handleLogin('redirect');
 			} else {
-				// setTimeout(() => {
 				// 	props.history.push(HOME);
-				// }, 7000);
 			}
 		}
 
@@ -301,9 +299,6 @@ export default function Login(props) {
 				props.getOnboarding();
 			}
 			//window.location.reload();
-			// setTimeout(() => {
-			// 	props.history.push(HOME);
-			// }, 3000);
 		} else if (props.signInStatus === 400) {
 			const responseAPI = props.messageList;
 			const keys = Object.keys(responseAPI);
