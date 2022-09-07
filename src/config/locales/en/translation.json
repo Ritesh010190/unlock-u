@@ -999,5 +999,13 @@
 	"disableUserDeleteMsg": "Team Leader of this team cannot be removed from member list",
 	"checkinUnsavedMessage":"You've unsaved items and they may be lost if you move away without saving.",
 	"leave":"Leave",
-	"stay":"Stay"
+	"stay":"Stay",
+	"okrExamples":"OKR Examples",
+	"faqs":"FAQs",
+	"glossary":"Glossary",
+	"downloadReport":"Download Reports",
+	"productFeedback":"Product Feedback",
+	"quarterReport":"Quarter Report",
+	"progressReport":"Progress Report",
+	"statusReport":"Status Report"
 }
