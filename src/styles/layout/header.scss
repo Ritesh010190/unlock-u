@@ -20,61 +20,73 @@ body {
 			}
 			.logo-img {
 				img {
-					max-width: 118px;
+					max-width: 107px;
 				}
 			}
 		}
 		.MuiDrawer-paper {
-			//padding-top: $header-height;
-			width: 280px;
-			box-shadow: 1px 4px 12px rgba(174, 174, 174, 0.2);
+			width: 303px;
+			@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
 			@include flex;
 			@include justify-content(space-between);
 			@include custom-scrollbar;
-			.drawer-link-list {
-				padding: 1.5em 0;
-				flex: 1 1;
+			ul {
+				padding: 0px;
 				li {
 					padding: 0;
-					font-size: $font-size-base;
+					font-size: $font-size-h5;
 					a {
-						padding: 0.85em 1em 0.85em 2em;
+						padding: 0.57em 1em 0.57em 2.85em;
 						color: $color-primary2;
 						width: $full-width;
 						@include flex;
 						@include align-items(center);
-
 						svg {
-							margin-right: 1em;
-							width: 18px;
-							height: 18px;
+							margin-right: 1.25em;
+							width: 14px;
+							height: 14px;
+							min-width: 14px;
 						}
 						& > * {
 							@include transition-default;
 						}
-					}
-					&.settings-link {
-						border-top: 1px solid rgba($color-input-field, 0.5);
-						border-bottom: 1px solid rgba($color-input-field, 0.5);
+						p {
+							font-size: $font-size-h5;
+							line-height: $line-height4;
+						}
 					}
 					&:hover {
 						background: $color-hover;
 						text-decoration: none;
 					}
+				}
+			}
+			.drawer-link-list {
+				padding: 0;
+				flex: 1 1;
+				max-height: calc(100% - 150px); //calc(100% - 244px);
+				overflow: auto;
+				@include custom-scrollbar;
+				li {
 					&.reports-download {
-						padding: 0.85em 1em 0.85em 2em;
+						padding: 0.57em 1em 0.57em 2.85em;
 						button {
 							background: transparent;
 							border: 0;
 							font-weight: $font-weight-regular;
 						}
 						svg {
-							width: 18px;
-							height: 18px;
-							margin-right: 1em;
+							width: 14px;
+							min-width: 14px;
+							height: 14px;
+							margin-right: 1.25em;
 						}
 						.MuiTypography-button {
 							min-width: 140px;
+							font-size: $font-size-h5;
+							line-height: $line-height4;
+							max-width: 172px;
+							white-space: normal;
 						}
 						.MuiFormControl-root {
 							.MuiFormControlLabel-root {
@@ -108,45 +120,99 @@ body {
 						right: 0.5em;
 					}
 				}
+				.download-report-head {
+					padding: 0 1em 0 40px;
+					position: relative;
+					margin-top: 12px;
+					margin-bottom: 7px;
+					span {
+						position: relative;
+						background: $color-white;
+						font-size: $font-size-h6;
+						line-height: $line-height5;
+						font-weight: $font-weight-bold;
+						color: $color-secondary1;
+						padding-right: 15px;
+					}
+					&::before {
+						content: '';
+						width: calc(100% - 80px);
+						height: 1.4px;
+						background: $color-hover;
+						position: absolute;
+						left: 40px;
+						top: 8.5px;
+					}
+				}
+				.download-report-menu {
+					padding: 0px;
+				}
 			}
 			.drawer-bottom-links {
 				width: 100%;
-				li {
+				padding: 0;
+				.bottom-link-info {
+					background: $color-bg-form;
 					padding: 0;
-					font-size: $font-size-base;
-					a {
-						padding: 0.85em 1em 0.85em 2em;
-						color: $color-primary2;
-						width: $full-width;
-						@include flex;
-						@include align-items(center);
-
-						svg {
-							margin-right: 1em;
-							width: 18px;
-							height: 18px;
-						}
-						& > * {
-							@include transition-default;
-						}
-					}
-					&:hover {
-						background: $color-hover;
-					}
-					&.disable-link {
-						a {
-							cursor: default;
-							.MuiTypography-body1 {
-								color: $color-input-field;
-							}
-							svg {
-								path {
-									fill: $color-input-field;
+					margin-bottom: 2px;
+					li {
+						&.disable-link {
+							a {
+								cursor: default;
+								.MuiTypography-body1 {
+									color: $color-input-field;
+								}
+								svg {
+									path {
+										fill: $color-input-field;
+									}
 								}
 							}
+							&:hover {
+								background-color: $color-hover;
+							}
 						}
-						&:hover {
-							background-color: $color-hover;
+					}
+				}
+				.academy-link {
+					margin-bottom: 20px;
+					padding: 0;
+					li {
+						padding: 0px 2.85em;
+						background: none !important;
+						a {
+							background: $color-threshold;
+							height: 73px;
+							@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
+							@include border-radius(6px);
+							color: $color-white;
+							padding: 15px 20px;
+							h4 {
+								color: $color-white;
+								font-weight: $font-weight-bold;
+							}
+							.MuiTypography-body2 {
+								font-size: $font-size-h6;
+								line-height: $line-height4;
+								font-weight: normal;
+								color: $color-white;
+							}
+							.academy-btn {
+								width: 40px;
+								min-width: 40px;
+								height: 40px;
+								@include border-radius(100px);
+								@include box-shadow(5px 8px 24px rgba($color-primary1, 0.5));
+								background: $color-primary1;
+								text-align: center;
+								margin-left: 21px;
+								svg {
+									margin: 0px;
+									path {
+										fill: $color-white;
+									}
+								}
+							}
 						}
 					}
 				}

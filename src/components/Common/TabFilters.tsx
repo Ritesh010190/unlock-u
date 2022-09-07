@@ -17,6 +17,7 @@ import { Fragment } from 'react';
 import { OKRButton } from './OKRButton';
 import { DownFilledArrow } from '../../config/svg/ArrowSvg';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 export interface TabsFilterProps {
 	filters: any;
@@ -26,6 +27,7 @@ export interface TabsFilterProps {
 
 const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 	const { filters, handleFilterClick, showAll } = props;
+	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = React.useState<HTMLElement | null>(null);
 	const [openTeamMenu, setOpenTeamMenu] = React.useState<boolean>(false);
 
@@ -88,10 +90,10 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 			{filters && filters?.length > 2 && (
 				<Fragment>
 					<Box className='teams-filter-dropdown'>
-						<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
+						<OKRButton title={t('moreTeams')} icon={<DownFilledArrow />} handleClick={handleToggle} />
 					</Box>
 					<Popper
-						className='popper-menu-list team-list-menu directReportMenu'
+						className='popper-menu-list team-filter-list-menu direct-filter-menu'
 						open={openTeamMenu}
 						anchorEl={anchorEl}
 						placement='bottom-start'
@@ -112,9 +114,10 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 												>
 													<ListItemAvatar>
 														{team?.imagePath ? (
-															<Avatar alt={`${team.teamName}`} src={team?.imagePath} />
+															<Avatar className='team-avatar-small' alt={`${team.teamName}`} src={team?.imagePath} />
 														) : (
 															<Avatar
+																className='team-avatar-small'
 																style={{
 																	backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
 																	color: getRandomColor(team.colorCode),
@@ -124,7 +127,19 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 															</Avatar>
 														)}
 													</ListItemAvatar>
-													<ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} />
+													<ListItemText
+														primary={
+															<>
+																{team.teamName && team.teamName.length > 18 ? (
+																	<Tooltip arrow title={team?.teamName} aria-label='Teams'>
+																		<Typography>{team?.teamName.substring(0, 18)}...</Typography>
+																	</Tooltip>
+																) : (
+																	<Typography>{team.teamName}</Typography>
+																)}
+															</>
+														}
+													/>
 												</MenuItem>
 											))}
 										</MenuList>
