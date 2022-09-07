@@ -386,6 +386,7 @@ body {
 	&.directReportMenu {
 		z-index: 9;
 		min-width: 14.625em;
+
 		ul li svg {
 			margin-right: 0em;
 		}
@@ -398,6 +399,11 @@ body {
 		}
 		&.directReportMenu {
 			min-width: 14.625em;
+			ul {
+				max-height: 248px;
+				overflow: auto;
+				@include custom-scrollbar;
+			}
 		}
 	}
 	/**team filter list dropdown menu**/
