@@ -1639,21 +1639,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								) => {
 									dateChangeHandler(range, start, end, selectionType, isCycleChanged, selectedQuarterData);
 								}}
-								bottomChildComponent={
-									parseInt(selectedCycleDetails?.organisationCycleId) >
-									parseInt(isCurrentCycle?.organisationCycleId) ? (
-										<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
-									) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-										<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
-									) : (
-										<>
-											{t('daysDueDiff', {
-												days: dueDaysDiff,
-												day: dueDaysDiff > 1 ? 'days' : 'day',
-											})}
-										</>
-									)
-								}
+								bottomChildComponent={<></>}
 								allCycleDetails={allCycleDetails}
 								selectedCycleDetails={selectedCycleDetails}
 								setSelectedCycleDetails={setSelectedCycleDetails}
@@ -1670,24 +1656,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								resToUseInCalendar={resToUseInCalendar}
 								editModee={editModee}
 								setEditModee={setEditModee}
+								showBottomText={true}
 							/>
-							<Box className='cycle-and-remaining-days'>
-								<Typography variant='h6'>
-									{`${t('cycle')} ${
-										selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
-									}`}
-								</Typography>
-								<Typography variant='body2'>
-									{parseInt(selectedCycleDetails?.organisationCycleId) >
-									parseInt(isCurrentCycle?.organisationCycleId) ? (
-										`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`
-									) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-										<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
-									) : (
-										`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`
-									)}
-								</Typography>
-							</Box>
 						</Box>
 						{!goalsAttribute.isPrivate && (
 							<Box className='drawer-input-field link-objective pos-rel'>

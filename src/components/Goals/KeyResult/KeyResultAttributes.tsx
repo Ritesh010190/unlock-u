@@ -965,13 +965,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										setSelectedDateRange(range);
 										dateChangeHandler(range, start, end, selectionType);
 									}}
-									bottomChildComponent={
-										okrCycleDetail.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-											<>{`${dueDaysDiff} days term`}</>
-										) : (
-											<>{`Due in ${dueDaysDiff} days`}</>
-										)
-									}
+									bottomChildComponent={<></>}
 									allCycleDetails={cycleDetail}
 									dueDaysDiff={dueDaysDiff}
 									setDueDaysDiff={setDueDaysDiff}
@@ -983,19 +977,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									selectedDateRange={selectedDateRange}
 									setSelectedDateRange={setSelectedDateRange}
 									selectedCycleDetails={okrCycleDetail}
+									showBottomText={true}
+
 								/>
-								<Box className='cycle-and-remaining-days'>
-									<Typography variant='h6'>
-										{`${t('cycle')} ${okrCycleDetail ? `${okrCycleDetail?.symbol}, ${okrCycleDetail?.year}` : ''}`}
-									</Typography>
-									<Typography variant='body2'>
-										{okrCycleDetail.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-											<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
-										) : (
-											<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
-										)}
-									</Typography>
-								</Box>
 							</Box>
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 								<KrConfidence
