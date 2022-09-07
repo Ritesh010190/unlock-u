@@ -26,6 +26,7 @@ import {
 	getDateRange,
 	getSelectedCycle,
 	getMonthDateYear,
+	getDueDaysText,
 } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
@@ -117,7 +118,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [currentTab, setCurrentTab] = useState<string>('');
 	const [isCfrUpdated, setIsCfrUpdated] = useState<boolean>(false);
 	const [modalCfrData, setModalCfrData] = useState<any>({ type: 1, okr: {}, kr: {} });
-	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const [openWeeklyTrendDrawer, setOpenWeeklyTrendDrawer] = useState<any>({ open: false });
 
 	useEffect(() => {
@@ -934,20 +934,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		return okr.teamId === Enums.ZERO && okr?.employeeId === userDetail?.employeeId;
 	};
 
-	const updateDueDays = (startDt: any, endDt: any, rangeSelectionType: String) => {
-		if (rangeSelectionType === 'range') {
-			const diffInDays = getDueDays(startDt, endDt);
-			setDueDaysDiff(diffInDays);
-		}
-	};
-
-	const updateDueDaysKr = (startDt: any, endDt: any, rangeSelectionType: String) => {
-		if (rangeSelectionType === 'range') {
-			const diffInDays = getDueDays(startDt, endDt);
-			return diffInDays;
-		}
-	};
-
 	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
 	const cycleId = getLocalStorageItem('cycleId') && parseInt(getLocalStorageItem('cycleId') || '0');
 	const [isCurrentCycle, setIsCurrentCycle] = useState<any>(props.cycleIdDetails);
@@ -959,10 +945,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		getCurrentCycle();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [allCycleDetails, okr]);
-
-	useEffect(() => {
-		updateDueDays(okr?.startDate, okr.dueDate, 'range');
-	}, [okr]);
 
 	const getCurrentCycle = () => {
 		if (allCycleDetails && allCycleDetails.cycleDetails && allCycleDetails.cycleDetails.length) {
@@ -1151,11 +1133,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																			{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
 																		</Typography>
 																		<Typography variant='h6'>
-																			{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
-																				<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
-																			) : (
-																				<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
-																			)}
+																			{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
 																		</Typography>
 																	</>
 																}
@@ -1176,11 +1154,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																			{`${getMonthDateYear(okr.startDate)} - ${getMonthDateYear(okr.dueDate)}`}
 																		</Typography>
 																		<Typography variant='h6'>
-																			{selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID ? (
-																				<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
-																			) : (
-																				<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
-																			)}
+																			{getDueDaysText(okr.startDate, okr.dueDate, selectedCycleDetails)}
 																		</Typography>
 																	</>
 																}
@@ -1486,21 +1460,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																							{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(kr.dueDate)}`}
 																						</Typography>
 																						<Typography variant='h6'>
-																							{parseInt(selectedCycleDetails?.organisationCycleId) >
-																							parseInt(isCurrentCycle?.organisationCycleId) ? (
-																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
-																								} term`}</>
-																							) : parseInt(selectedCycleDetails?.organisationCycleId) >
-																							  parseInt(currentCycleId) ? (
-																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
-																								} term`}</>
-																							) : (
-																								<>{`Due in ${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
-																								}`}</>
-																							)}
+																							{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
 																						</Typography>
 																					</>
 																				}
@@ -1511,6 +1471,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	<Box className='timeline-field'>
 																		<Box className='calendar-btn'>
 																			<OKRButton
+																				tooltipClassName='tooltip-layout3'
 																				disabled
 																				text={`${getMonthDate(kr.dueDate)} (${okr?.dueCycle})`}
 																				buttonType={'disableButtonTooltip'}
@@ -1520,21 +1481,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																							{`${getMonthDateYear(kr.startDate)} - ${getMonthDateYear(kr.dueDate)}`}
 																						</Typography>
 																						<Typography variant='h6'>
-																							{parseInt(selectedCycleDetails?.organisationCycleId) >
-																							parseInt(isCurrentCycle?.organisationCycleId) ? (
-																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
-																								} term`}</>
-																							) : parseInt(selectedCycleDetails?.organisationCycleId) >
-																							  parseInt(currentCycleId) ? (
-																								<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
-																								} term`}</>
-																							) : (
-																								<>{`Due in ${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} ${
-																									getDueDays(kr?.startDate, kr.dueDate) > 1 ? 'days' : 'day'
-																								}`}</>
-																							)}
+																							{getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
 																						</Typography>
 																					</>
 																				}

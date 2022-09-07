@@ -910,11 +910,27 @@ export const getSelectedCycle = (cycleId, orgCycleList) => {
 	return saveCycleObject;
 };
 
-export const getDueDays = (startDt, endDt) => {
-	const startDateValue = moment(startDt);
+export const getDueDays = (startDt, endDt, checkCurrentDate) => {
+	let startDateValue = moment(startDt);
+	if (checkCurrentDate) {
+		startDateValue = moment(moment(new Date()).format('MM/DD/YYYY'));
+	}
 	const endDateValue = moment(endDt);
 	const diffInDays = endDateValue.diff(startDateValue, 'days');
 	return diffInDays + 1; // Added + 1 for - OP-9853
+};
+
+export const getDueDaysText = (startDt, endDt, selectedCycleDetails) => {
+	const daysdiff = getDueDays(startDt, endDt, selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID);
+	let dayText = daysdiff > 1 ? 'days' : 'day'
+	if (selectedCycleDetails?.cycleStatus !== Enums.CURRENT_CYCLE_ID) {
+		dayText = daysdiff + ' ' + dayText + ' term';
+	} else if (daysdiff < 0) {
+		dayText = 'Overdue by ' + (Math.abs(daysdiff) + 1) + ' ' + dayText;
+	} else {
+		dayText = 'Due in ' + daysdiff + ' ' + dayText;
+	}
+	return dayText
 };
 
 /**

@@ -12,6 +12,7 @@ import {
 	getDateRange,
 	getDifferenceBetweenDates,
 	getDueDays,
+	getDueDaysText,
 	getUserDetails,
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
@@ -614,23 +615,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																	setSelectedDateRange(range);
 																}
 															}}
-															bottomChildComponent={
-																parseInt(selectedCycleDetails?.organisationCycleId) >
-																parseInt(props.userSelectedCycle?.organisationCycleId) ? (
-																	<>{`${getDueDays(keyData.startDate, keyData.dueDate)} ${
-																		getDueDays(keyData.startDate, keyData.dueDate) > 1 ? 'days' : 'day'
-																	} term`}</>
-																) : parseInt(selectedCycleDetails?.organisationCycleId) >
-																  parseInt(props.currentCycleId) ? (
-																	<>{`${getDueDays(keyData.startDate, keyData.dueDate)} ${
-																		getDueDays(keyData.startDate, keyData.dueDate) > 1 ? 'days' : 'day'
-																	} term`}</>
-																) : (
-																	<>{`Due in ${getDueDays(keyData.startDate, keyData.dueDate)} ${
-																		getDueDays(keyData.startDate, keyData.dueDate) > 1 ? 'days' : 'day'
-																	}`}</>
-																)
-															}
+															bottomChildComponent={getDueDaysText(keyData?.startDate, keyData.dueDate, selectedCycleDetails)}
 															allCycleDetails={allCycleDetails}
 															selectedCycleDetails={selectedCycleDetails}
 															setSelectedCycleDetails={setSelectedCycleDetails}

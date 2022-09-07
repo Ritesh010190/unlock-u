@@ -4,7 +4,7 @@ import DateRangePicker from 'react-daterange-picker';
 import { CycleDropdown } from './CycleDropdown';
 import 'react-daterange-picker/dist/css/react-calendar.css';
 import moment from 'moment';
-import { formatDate, getEndDateForEveryMonthForQuarter, getMonthDate, getMonthDateYear } from '../../config/utils';
+import { formatDate, getDueDaysText, getMonthDate, getMonthDateYear } from '../../config/utils';
 import { OKRPopover } from './OKRPopover';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { Enums } from '../../config/enums';
@@ -81,6 +81,7 @@ export default function ReactDateRangePicker(props) {
 		resToUseInCalendar,
 		editModee,
 		setEditModee,
+		showBottomText,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -314,23 +315,23 @@ export default function ReactDateRangePicker(props) {
 								props.isCreationFlow
 									? t('blankSelection')
 									: selectionType === 'range'
-										? selectedDateRange && selectedDateRange.start && selectedDateRange.end
-											? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
-											: ''
-										: selectedDateRange
-											? `${getMonthDateYear(selectedDateRange)}`
-											: ''
+									? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+										? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+										: ''
+									: selectedDateRange
+									? `${getMonthDateYear(selectedDateRange)}`
+									: ''
 							}
 							text={
 								selectionType === 'range'
 									? selectedDateRange
-										? props.dateLabel ? `${getMonthDate(selectedDateRange.end)} (${props.dateLabel})` :
-											`${getMonthDate(selectedDateRange.end)} (${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year
-											})`
+										? `${getMonthDate(selectedDateRange.end)} (${selectedCycleDetails?.symbol}, ${
+												selectedCycleDetails?.year
+										  })`
 										: ''
 									: selectedDateRange
-										? `${getMonthDate(selectedDateRange)} (${selectedCycleDetails?.symbol},${selectedCycleDetails?.year})`
-										: ''
+									? `${getMonthDate(selectedDateRange)} (${selectedCycleDetails?.symbol},${selectedCycleDetails?.year})`
+									: ''
 							}
 							icon={<CalendarIcon />}
 							handleClick={(e) => {
@@ -404,7 +405,11 @@ export default function ReactDateRangePicker(props) {
 							onSelect={handleSelect}
 						/>
 						<Box className='calender-footer-bar'>
-							<Typography>{bottomChildComponent}</Typography>
+							<Typography>
+								{showBottomText
+									? getDueDaysText(startDateValue, endDateValue, selectedCycleDetails)
+									: bottomChildComponent}
+							</Typography>
 							{selectionType === 'range' ? (
 								<Typography>{`${t('dateRangeBottomRightText')}: ${
 									selectionType === 'range'
@@ -419,6 +424,16 @@ export default function ReactDateRangePicker(props) {
 						</Box>
 					</Box>
 				</OKRPopover>
+			)}
+			{showBottomText && (
+				<Box className='cycle-and-remaining-days'>
+					<Typography variant='h6'>
+						{`${t('cycle')} ${
+							selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
+						}`}
+					</Typography>
+					<Typography variant='body2'>{getDueDaysText(startDateValue, endDateValue, selectedCycleDetails)}</Typography>
+				</Box>
 			)}
 			{modalProps?.open && (
 				<AlertDialog
