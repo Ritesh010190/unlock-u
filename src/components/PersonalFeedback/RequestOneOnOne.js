@@ -191,7 +191,7 @@ const RequestOneOnOne = (props) => {
 	return (
 		<form className='okr-form-fields drawer-search-field' noValidate autoComplete='off'>
 			<FormControl
-				className={`drawer-field-bottom ${
+				className={`drawer-field-bottom helperText-bottom ${
 					Boolean(goal) && goal.contributors && goal.contributors.length === 0 && formData.submit ? 'error-search' : ''
 				}`}
 				variant='outlined'

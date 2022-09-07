@@ -22,6 +22,8 @@ import { CancelIcon } from '../../../config/svg/Action';
 import { FilterIcon } from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
+import { BottomArrowIcon, NewFilterIcon } from '../../../config/svg/CommonSvgIcon';
+import { DownArrowIcon, TopArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
 
 export const AlignmentMapFilter: React.FC<any> = (props) => {
 	const {
@@ -34,6 +36,8 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 		viewPage,
 		addDirectReportSortBy,
 		directReportResultStatus,
+		dashboardListing,
+		tabValue,
 	} = props;
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -230,14 +234,29 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<OKRButton
-				icon={<FilterIcon />}
-				title={t('filterLabel')}
-				className='btn-circle-white'
-				handleClick={handleToggleFilter}
-				id='map-filter-btn'
-			/>
-			<Box className='filter-chip'>
+			{dashboardListing && tabValue !== 2 ? (
+				<OKRButton
+					className={`list-filter-btn ${openFilter ? 'active' : ''}`}
+					icon={<NewFilterIcon />}
+					text={
+						<span className='filter-txt'>
+							{t('filterLabel')}
+							{openFilter ? <UpArrowIcon /> : <DownArrowIcon />}
+						</span>
+					}
+					handleClick={handleToggleFilter}
+					id='dashboard-filter-btn'
+				/>
+			) : (
+				<OKRButton
+					icon={<FilterIcon />}
+					title={t('filterLabel')}
+					className='btn-circle-white'
+					handleClick={handleToggleFilter}
+					id='map-filter-btn'
+				/>
+			)}
+			<Box className={`filter-chip ${dashboardListing ? 'dashboard-filter-chip' : ''}`}>
 				<List>
 					{filter &&
 						alignmentFilterData &&
@@ -272,11 +291,11 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 				</List>
 			</Box>
 			<Popper
-				className='okr-filter alignmentmap-filter-list'
+				className={`okr-filter alignmentmap-filter-list ${dashboardListing ? 'dashboard-filter-list' : ''}`}
 				open={openFilter}
 				anchorEl={anchorEl}
 				id='filtersPopper'
-				placement='bottom-start'
+				placement={dashboardListing ? 'bottom-end' : 'bottom-start'}
 			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>

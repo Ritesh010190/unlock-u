@@ -13,30 +13,20 @@ import {
 	ListItem,
 	Menu,
 	Avatar,
-	ButtonGroup,
 } from '@material-ui/core';
-import DatePicker from '../Common/DatePicker';
 import { OKRButton } from '../Common/OKRButton';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
-import {
-	formatDate,
-	getCurrencyIcon,
-	getDueDays,
-	getFullName,
-	getMonthDate,
-	getRandomBackgroundColor,
-	getRandomColor,
-	getUserName,
-} from '../../config/utils';
+import { formatDate, getCurrencyIcon, getDueDays, getFullName, getMonthDate, getUserName } from '../../config/utils';
 import { UserAvatarGroup } from '../Common/UserAvatarGroup';
 import { Enums } from '../../config/enums';
 import { NumberFormatComponent } from '../Common/NumberFormat';
 import { AssignmentSelection } from '../Common/assignment/AssignmentSelection';
 import { UserAvatar } from '../Common/UserAvatar';
-import { ErrorIcon } from '../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { KrWeight } from '../Common/KrWeight';
+import { KrConfidence } from '../Common/KrConfidence';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -272,6 +262,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
+					<Box className='drawer-input-field helperText-bottom'>
+						<KrWeight keyAttribute={kr} {...props} viewOnly={true} />
+					</Box>
 					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 						<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 						<ReactDateRangePicker
@@ -324,12 +317,26 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							</Typography>
 							<Typography variant='body2'>
 								{selectedCycleDetails?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
-									<>{`${dueDaysDiff} days term`}</>
+									<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 								) : (
-									<>{`Due in ${dueDaysDiff} days`}</>
+									<>{`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`}</>
 								)}
 							</Typography>
 						</Box>
+					</Box>
+					<Box className='drawer-input-field drawer-date-field helperText-bottom'>
+						<KrConfidence
+							{...props}
+							confidenceLabel={true}
+							handleConfidenceClick={(confidenceValue: number) => {
+								setOrphanKRData({
+									...orphanKRData,
+									confidenceId: confidenceValue,
+								});
+							}}
+							confidenceValue={orphanKRData.confidenceId}
+							showWeekelyTrend={false}
+						/>
 					</Box>
 					<Box className='drawer-input-field kr-measure-unit'>
 						<FormLabel component='legend'>How will you measure progress?</FormLabel>
@@ -472,22 +479,6 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							</List>
 						</Box>
 					)}
-					{/* <Box className='kr-field-row'>
-						<TextField
-							className='kr-text-field'
-							value={orphanKRData?.krAssigneeMessage}
-							onChange={(event: any) => {
-								const { value } = event.target;
-								setOrphanKRData({ ...orphanKRData, krAssigneeMessage: value });
-								setIsAcceptKRFormUpdated(true);
-							}}
-							multiline
-							rows={2}
-							label='Message'
-							InputProps={{ 'aria-label': 'Message', disableUnderline: true }}
-							fullWidth
-						/>
-					</Box> */}
 					{KRType === 'Standalone' ? (
 						<Box className='kr-field-row add-objective-dropdown'>
 							<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>

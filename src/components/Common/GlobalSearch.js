@@ -99,7 +99,7 @@ const GlobalSearch = (props) => {
 		} else {
 			resp = await props.searchEmployee(query, page, 6);
 		}
-		const { entityList, paggingInfo } = resp.data;
+		const { entityList, paggingInfo } = resp?.data || {};
 		let list = entityList;
 		if (props.module === 'feedback' || props.module === 'myGoal' || props.module === 'global') {
 			list = entityList && entityList.filter((item) => item.employeeId !== userDetail.employeeId);
@@ -114,7 +114,7 @@ const GlobalSearch = (props) => {
 		setSearchTyped(false);
 		if (list) {
 			const options = list;
-			return { options, totalCount: paggingInfo.totalRecords };
+			return { options, totalCount: paggingInfo?.totalRecords || 0 };
 		} else {
 			return { options: [], totalCount: 0 };
 		}
@@ -275,6 +275,7 @@ const GlobalSearch = (props) => {
 		if (backUrl) {
 			setLocalStorageItem('backUrl', backUrl);
 			removeLocalStorageItem('globalBackUrl');
+			removeLocalStorageItem('backUrlAlignmentMaps');
 		}
 
 		try {

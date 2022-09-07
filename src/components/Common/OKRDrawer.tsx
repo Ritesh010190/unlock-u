@@ -134,7 +134,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			}
 		}
 	}, [open]);
-	
+
 	return (
 		<Drawer
 			className={drawerClassName || 'main-drawer-panel main-drawer-titlepanel'}

@@ -104,7 +104,7 @@
 			.e-toolbar-items,
 			.e-hscroll-content {
 				@include justify-content(flex-end);
-				flex-direction: column;
+				@include flex-direction(column);
 				@include align-items(flex-end);
 				display: flex !important;
 				background: none;
@@ -430,7 +430,7 @@
 			&.active-color {
 				//content: '';
 				position: absolute;
-				display: flex;
+				@include flex;
 				height: 2em;
 				width: 2.25em;
 				background: $color-white;
@@ -594,7 +594,7 @@
 	.objective-section {
 		padding: 0.3125em 0px 0 0.625em;
 		@include flex;
-		flex-direction: column;
+		@include flex-direction(column);
 		@include justify-content(space-between);
 	}
 	.cardHeader {
@@ -606,7 +606,7 @@
 		.cardHeader-col1 {
 			@include flex;
 			@include align-items(flex-start);
-			flex-direction: column;
+			@include flex-direction(column);
 			padding-right: 1.3em;
 			.cardFlag {
 				min-width: 1.3125em;
@@ -712,7 +712,7 @@
 
 		.quaterCycle {
 			@include flex;
-			flex-direction: column;
+			@include flex-direction(column);
 			margin-right: 1.125em;
 		}
 	}
@@ -733,7 +733,7 @@
 .alignment-tab-panel {
 	.kr-list {
 		@include flex;
-		flex-direction: column;
+		@include flex-direction(column);
 		margin-top: 1em;
 		.kr-item {
 			margin-top: 5px;
@@ -849,7 +849,7 @@
 	border-radius: 100%;
 	border: 1.4px solid $color-primary1;
 	background: $color-white !important;
-	display: flex;
+	@include flex;
 	@include align-items(center);
 	@include justify-content(center);
 	padding: 0px;

@@ -375,6 +375,27 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				taskStatus: 'failed',
 			};
 		}
+		case actionTypes.CONFIDENCE_ALERT_PENDING: {
+			return {
+				...state,
+				confidenceAlertData: {},
+				confidenceAlertStatus: 'pending',
+			};
+		}
+		case actionTypes.CONFIDENCE_ALERT_SUCCESS: {
+			return {
+				...state,
+				confidenceAlertData: action.payload.entity,
+				confidenceAlertStatus: 'success',
+			};
+		}
+		case actionTypes.CONFIDENCE_ALERT_FAILED: {
+			return {
+				...state,
+				confidenceAlertData: {},
+				confidenceAlertStatus: 'failed',
+			};
+		}
 		default:
 			return state;
 	}

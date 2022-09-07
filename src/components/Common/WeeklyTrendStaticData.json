@@ -1,0 +1,771 @@
+{
+	"APIResp": {
+		"entity": {
+			"auditReportDetails": [
+				{
+					"date": "2022-08-03T00:00:00",
+					"myConfidence": 33,
+					"myProgress": 40,
+					"averageConfidence": 66,
+					"averageProgress": 50
+				},
+				{
+					"date": "2022-08-04T00:00:00",
+					"myConfidence": 0,
+					"myProgress": 45,
+					"averageConfidence": 100,
+					"averageProgress": 80
+				},
+				{
+					"date": "2022-08-05T00:00:00",
+					"myConfidence": 0,
+					"myProgress": 30,
+					"averageConfidence": 100,
+					"averageProgress": 85
+				},
+				{
+					"date": "2022-08-06T00:00:00",
+					"myConfidence": 0,
+					"myProgress": 60,
+					"averageConfidence": 66,
+					"averageProgress": 100
+				},
+				{
+					"date": "2022-08-07T00:00:00",
+					"myConfidence": 0,
+					"myProgress": 80,
+					"averageConfidence": 66,
+					"averageProgress": 100
+				}
+			],
+			"weeklyTrendContributors": [
+				{
+					"employeeId": 1499,
+					"firstName": "Navin",
+					"lastName": "Sengar",
+					"fullName": "Navin Sengar",
+					"imagePath": null,
+					"progress": 100,
+					"confidenceId": 3,
+					"isOwner": 1
+				},
+				{
+					"employeeId": 2541,
+					"firstName": "Aashish",
+					"lastName": "Juyal",
+					"fullName": "Aashish Juyal",
+					"imagePath": null,
+					"progress": 0,
+					"confidenceId": 0,
+					"isOwner": 0
+				},
+				{
+					"employeeId": 2522,
+					"firstName": "Alok",
+					"lastName": "Parhi",
+					"fullName": "Alok Parhi",
+					"imagePath": "https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/6136d2eb-2afc-4122-96f4-9a751ae03a77.png",
+					"progress": 40,
+					"confidenceId": 2,
+					"isOwner": 0
+				},
+				{
+					"employeeId": 2248,
+					"firstName": "Dharmender",
+					"lastName": "Chauhan",
+					"fullName": "Dharmender Chauhan",
+					"imagePath": null,
+					"progress": 40,
+					"confidenceId": 3,
+					"isOwner": 0
+				},
+				{
+					"employeeId": 2244,
+					"firstName": "NitinPrakashJha",
+					"lastName": "RanaSingShekhawat",
+					"fullName": "NitinPrakashJha RanaSingShekhawat",
+					"imagePath": null,
+					"progress": 40,
+					"confidenceId": 3,
+					"isOwner": 0
+				}
+			]
+		},
+		"entityList": null,
+		"messageList": {},
+		"messageType": "Success",
+		"isSuccess": true,
+		"status": 200
+	},
+	"1W": {
+		"categoriesData": ["May 2 2022", "May 3 2022", "May 4 2022", "May 5 2022", "May 6 2022"],
+		"chartData": [
+			{
+				"name": "My Confidence",
+				"lineWidth": 1,
+				"color": "#6CF",
+				"marker": {
+					"enabled": true,
+					"symbol": "circle"
+				},
+				"tooltip": {
+					"useHTML": true,
+					"headerShape": "square",
+					"headerFormat": "<span style=\"text-align: center\"><b>{series.name}</b></span>",
+					"pointFormat": "<span> on {point.xLabel} is {point.type} with {point.y}%</span>"
+				},
+				"yAxis": 1,
+				"data": [
+					{
+						"y": 0,
+						"xLabel": "May 2 2022",
+						"type": "Not Set"
+					},
+					{
+						"y": 20,
+						"xLabel": "May 9 2022",
+						"type": "Low"
+					},
+					{
+						"y": 40,
+						"xLabel": "May 16 2022",
+						"type": "Low"
+					},
+					{
+						"y": 89,
+						"xLabel": "May 22 2022",
+						"type": "High"
+					},
+					{
+						"y": 90,
+						"xLabel": "May 30 2022",
+						"type": "High"
+					}
+				]
+			},
+			{
+				"name": "My Progress",
+				"lineWidth": 1,
+				"color": "#39F",
+				"marker": {
+					"enabled": true,
+					"symbol": "circle"
+				},
+				"tooltip": {
+					"headerFormat": "<b>{series.name}</b><br>",
+					"pointFormat": "{point.xLabel} - {point.y:.2f} %"
+				},
+				"data": [
+					{
+						"y": 0,
+						"xLabel": "May 2 2022",
+						"type": ""
+					},
+					{
+						"y": 45,
+						"xLabel": "May 9 2022",
+						"type": ""
+					},
+					{
+						"y": 75,
+						"xLabel": "May 16 2022",
+						"type": ""
+					},
+					{
+						"y": 85,
+						"xLabel": "May 22 2022",
+						"type": ""
+					},
+					{
+						"y": 88,
+						"xLabel": "May 30 2022",
+						"type": ""
+					}
+				]
+			},
+			{
+				"name": "Avg. Team Confidence",
+				"lineWidth": 1,
+				"color": "#06C",
+				"marker": {
+					"enabled": true,
+					"symbol": "circle"
+				},
+				"tooltip": {
+					"useHTML": true,
+					"headerFormat": "<b>{series.name}</b><br>",
+					"pointFormat": "{point.xLabel} - {point.type} - {point.y}%"
+				},
+				"yAxis": 1,
+				"data": [
+					{
+						"y": 0,
+						"xLabel": "May 2 2022",
+						"type": "Not Set"
+					},
+					{
+						"y": 35,
+						"xLabel": "May 9 2022",
+						"type": "Medium"
+					},
+					{
+						"y": 80,
+						"xLabel": "May 16 2022",
+						"type": "High"
+					},
+					{
+						"y": 90,
+						"xLabel": "May 22 2022",
+						"type": "High"
+					},
+					{
+						"y": 92,
+						"xLabel": "May 30 2022",
+						"type": "High"
+					}
+				]
+			},
+			{
+				"name": "Avg. Team Progress",
+				"lineWidth": 1,
+				"color": "#036",
+				"marker": {
+					"enabled": true,
+					"symbol": "circle"
+				},
+				"tooltip": {
+					"headerFormat": "<b>{series.name}</b><br>",
+					"pointFormat": "{point.xLabel} - {point.y:.2f} %"
+				},
+				"data": [
+					{
+						"y": 0,
+						"xLabel": "May 2 2022",
+						"type": ""
+					},
+					{
+						"y": 30,
+						"xLabel": "May 9 2022",
+						"type": ""
+					},
+					{
+						"y": 90,
+						"xLabel": "May 16 2022",
+						"type": ""
+					},
+					{
+						"y": 95,
+						"xLabel": "May 22 2022",
+						"type": ""
+					},
+					{
+						"y": 100,
+						"xLabel": "May 30 2022",
+						"type": ""
+					}
+				]
+			}
+		]
+	},
+	"1M": {
+		"categoriesData": [
+			"Week 1<br/>May 2 2022",
+			"Week 2<br/>May 9 2022",
+			"Week 3<br/>May 16 2022",
+			"Week 4<br/>May 22 2022",
+			"Week 5<br/>May 30 2022",
+			""
+		],
+		"chartData": [
+			{
+				"name": "My Confidence",
+				"lineWidth": 1,
+				"color": "#6CF",
+				"marker": {
+					"enabled": true,
+					"symbol": "circle"
+				},
+				"tooltip": {
+					"useHTML": true,
+					"headerShape": "square",
+					"headerFormat": "<span style=\"text-align: center\"><b>{series.name}</b></span>",
+					"pointFormat": "<span> on {point.xLabel} is {point.type} with {point.y}%</span>"
+				},
+				"yAxis": 1,
+				"data": [
+					{
+						"y": 0,
+						"xLabel": "May 2 2022",
+						"type": "Not Set"
+					},
+					{
+						"y": 20,
+						"xLabel": "May 9 2022",
+						"type": "Low"
+					},
+					{
+						"y": 40,
+						"xLabel": "May 16 2022",
+						"type": "Low"
+					},
+					{
+						"y": 89,
+						"xLabel": "May 22 2022",
+						"type": "High"
+					},
+					{
+						"y": 90,
+						"xLabel": "May 30 2022",
+						"type": "High"
+					}
+				]
+			},
+			{
+				"name": "My Progress",
+				"lineWidth": 1,
+				"color": "#39F",
+				"marker": {
+					"enabled": true,
+					"symbol": "circle"
+				},
+				"tooltip": {
+					"headerFormat": "<b>{series.name}</b><br>",
+					"pointFormat": "{point.xLabel} - {point.y:.2f} %"
+				},
+				"data": [
+					{
+						"y": 0,
+						"xLabel": "May 2 2022",
+						"type": ""
+					},
+					{
+						"y": 45,
+						"xLabel": "May 9 2022",
+						"type": ""
+					},
+					{
+						"y": 75,
+						"xLabel": "May 16 2022",
+						"type": ""
+					},
+					{
+						"y": 85,
+						"xLabel": "May 22 2022",
+						"type": ""
+					},
+					{
+						"y": 88,
+						"xLabel": "May 30 2022",
+						"type": ""
+					}
+				]
+			},
+			{
+				"name": "Avg. Team Confidence",
+				"lineWidth": 1,
+				"color": "#06C",
+				"marker": {
+					"enabled": true,
+					"symbol": "circle"
+				},
+				"tooltip": {
+					"useHTML": true,
+					"headerFormat": "<b>{series.name}</b><br>",
+					"pointFormat": "{point.xLabel} - {point.type} - {point.y}%"
+				},
+				"yAxis": 1,
+				"data": [
+					{
+						"y": 0,
+						"xLabel": "May 2 2022",
+						"type": "Not Set"
+					},
+					{
+						"y": 35,
+						"xLabel": "May 9 2022",
+						"type": "Medium"
+					},
+					{
+						"y": 80,
+						"xLabel": "May 16 2022",
+						"type": "High"
+					},
+					{
+						"y": 90,
+						"xLabel": "May 22 2022",
+						"type": "High"
+					},
+					{
+						"y": 92,
+						"xLabel": "May 30 2022",
+						"type": "High"
+					}
+				]
+			},
+			{
+				"name": "Avg. Team Progress",
+				"lineWidth": 1,
+				"color": "#036",
+				"marker": {
+					"enabled": true,
+					"symbol": "circle"
+				},
+				"tooltip": {
+					"headerFormat": "<b>{series.name}</b><br>",
+					"pointFormat": "{point.xLabel} - {point.y:.2f} %"
+				},
+				"data": [
+					{
+						"y": 0,
+						"xLabel": "May 2 2022",
+						"type": ""
+					},
+					{
+						"y": 30,
+						"xLabel": "May 9 2022",
+						"type": ""
+					},
+					{
+						"y": 90,
+						"xLabel": "May 16 2022",
+						"type": ""
+					},
+					{
+						"y": 95,
+						"xLabel": "May 22 2022",
+						"type": ""
+					},
+					{
+						"y": 98,
+						"xLabel": "May 30 2022",
+						"type": ""
+					}
+				]
+			}
+		]
+	},
+	"3M": {
+		"categoriesData": [
+			"Week 1<br/>May 2 2022",
+			"Week 2<br/>May 9 2022",
+			"Week 3<br/>May 16 2022",
+			"Week 4<br/>May 22 2022",
+			"Week 5<br/>May 30 2022",
+			"Week 6<br/>May 2 2022",
+			"Week 7<br/>May 9 2022",
+			"Week 8<br/>May 16 2022",
+			"Week 9<br/>May 22 2022",
+			"Week 10<br/>May 30 2022",
+			"Week 11<br/>May 2 2022",
+			"Week 12<br/>May 9 2022",
+			""
+		],
+		"chartData": [
+			{
+				"name": "My Confidence",
+				"lineWidth": 1,
+				"color": "#6CF",
+				"marker": {
+					"enabled": true,
+					"symbol": "circle"
+				},
+				"tooltip": {
+					"useHTML": true,
+					"headerShape": "square",
+					"headerFormat": "<span style=\"text-align: center\"><b>{series.name}</b></span>",
+					"pointFormat": "<span> on {point.xLabel} is {point.type} with {point.y}%</span>"
+				},
+				"yAxis": 1,
+				"data": [
+					{
+						"y": 0,
+						"xLabel": "May 2 2022",
+						"type": "Not Set"
+					},
+					{
+						"y": 20,
+						"xLabel": "May 9 2022",
+						"type": "Low"
+					},
+					{
+						"y": 30,
+						"xLabel": "May 16 2022",
+						"type": "Low"
+					},
+					{
+						"y": 38,
+						"xLabel": "May 22 2022",
+						"type": "Low"
+					},
+					{
+						"y": 45,
+						"xLabel": "May 30 2022",
+						"type": "Low"
+					},
+					{
+						"y": 50,
+						"xLabel": "May 2 2022",
+						"type": "Medium"
+					},
+					{
+						"y": 60,
+						"xLabel": "May 9 2022",
+						"type": "Medium"
+					},
+					{
+						"y": 65,
+						"xLabel": "May 16 2022",
+						"type": "Medium"
+					},
+					{
+						"y": 70,
+						"xLabel": "May 22 2022",
+						"type": "High"
+					},
+					{
+						"y": 80,
+						"xLabel": "May 30 2022",
+						"type": "High"
+					},
+					{
+						"y": 90,
+						"xLabel": "May 22 2022",
+						"type": "High"
+					},
+					{
+						"y": 95,
+						"xLabel": "May 30 2022",
+						"type": "High"
+					}
+				]
+			},
+			{
+				"name": "My Progress",
+				"lineWidth": 1,
+				"color": "#39F",
+				"marker": {
+					"enabled": true,
+					"symbol": "circle"
+				},
+				"tooltip": {
+					"headerFormat": "<b>{series.name}</b><br>",
+					"pointFormat": "{point.xLabel} - {point.y:.2f} %"
+				},
+				"data": [
+					{
+						"y": 0,
+						"xLabel": "Week 1 - May 2 2022",
+						"type": ""
+					},
+					{
+						"y": 20,
+						"xLabel": "Week 2 - May 9 2022",
+						"type": ""
+					},
+					{
+						"y": 30,
+						"xLabel": "Week 3 - May 16 2022",
+						"type": ""
+					},
+					{
+						"y": 40,
+						"xLabel": "Week 4 - May 22 2022",
+						"type": ""
+					},
+					{
+						"y": 45,
+						"xLabel": "Week 5 - May 30 2022",
+						"type": ""
+					},
+					{
+						"y": 55,
+						"xLabel": "Week 6 - May 9 2022",
+						"type": ""
+					},
+					{
+						"y": 60,
+						"xLabel": "Week 7 - May 16 2022",
+						"type": ""
+					},
+					{
+						"y": 65,
+						"xLabel": "Week 8 - May 22 2022",
+						"type": ""
+					},
+					{
+						"y": 70,
+						"xLabel": "Week 9 - May 30 2022",
+						"type": ""
+					},
+					{
+						"y": 80,
+						"xLabel": "Week 10 - May 9 2022",
+						"type": ""
+					},
+					{
+						"y": 90,
+						"xLabel": "Week 11 - May 16 2022",
+						"type": ""
+					},
+					{
+						"y": 100,
+						"xLabel": "Week 12 - May 22 2022",
+						"type": ""
+					}
+				]
+			},
+			{
+				"name": "Avg. Team Confidence",
+				"lineWidth": 1,
+				"color": "#06C",
+				"marker": {
+					"enabled": true,
+					"symbol": "circle"
+				},
+				"tooltip": {
+					"useHTML": true,
+					"headerFormat": "<b>{series.name}</b><br>",
+					"pointFormat": "{point.xLabel} - {point.type} - {point.y}%"
+				},
+				"yAxis": 1,
+				"data": [
+					{
+						"y": 0,
+						"xLabel": "May 2 2022",
+						"type": "Not Set"
+					},
+					{
+						"y": 25,
+						"xLabel": "May 9 2022",
+						"type": "Low"
+					},
+					{
+						"y": 35,
+						"xLabel": "May 16 2022",
+						"type": "Low"
+					},
+					{
+						"y": 40,
+						"xLabel": "May 22 2022",
+						"type": "Low"
+					},
+					{
+						"y": 50,
+						"xLabel": "May 30 2022",
+						"type": "Medium"
+					},
+					{
+						"y": 55,
+						"xLabel": "May 2 2022",
+						"type": "Medium"
+					},
+					{
+						"y": 67,
+						"xLabel": "May 9 2022",
+						"type": "Medium"
+					},
+					{
+						"y": 73,
+						"xLabel": "May 16 2022",
+						"type": "Medium"
+					},
+					{
+						"y": 78,
+						"xLabel": "May 22 2022",
+						"type": "High"
+					},
+					{
+						"y": 85,
+						"xLabel": "May 30 2022",
+						"type": "High"
+					},
+					{
+						"y": 93,
+						"xLabel": "May 22 2022",
+						"type": "High"
+					},
+					{
+						"y": 98,
+						"xLabel": "May 30 2022",
+						"type": "High"
+					}
+				]
+			},
+			{
+				"name": "Avg. Team Progress",
+				"lineWidth": 1,
+				"color": "#036",
+				"marker": {
+					"enabled": true,
+					"symbol": "circle"
+				},
+				"tooltip": {
+					"headerFormat": "<b>{series.name}</b><br>",
+					"pointFormat": "{point.xLabel} - {point.y:.2f} %"
+				},
+				"data": [
+					{
+						"y": 0,
+						"xLabel": "Week 1 - May 2 2022",
+						"type": ""
+					},
+					{
+						"y": 15,
+						"xLabel": "Week 2 - May 9 2022",
+						"type": ""
+					},
+					{
+						"y": 25,
+						"xLabel": "Week 3 - May 16 2022",
+						"type": ""
+					},
+					{
+						"y": 35,
+						"xLabel": "Week 4 - May 22 2022",
+						"type": ""
+					},
+					{
+						"y": 40,
+						"xLabel": "Week 5 - May 30 2022",
+						"type": ""
+					},
+					{
+						"y": 58,
+						"xLabel": "Week 6 - May 9 2022",
+						"type": ""
+					},
+					{
+						"y": 60,
+						"xLabel": "Week 7 - May 16 2022",
+						"type": ""
+					},
+					{
+						"y": 68,
+						"xLabel": "Week 8 - May 22 2022",
+						"type": ""
+					},
+					{
+						"y": 75,
+						"xLabel": "Week 9 - May 30 2022",
+						"type": ""
+					},
+					{
+						"y": 85,
+						"xLabel": "Week 10 - May 9 2022",
+						"type": ""
+					},
+					{
+						"y": 94,
+						"xLabel": "Week 11 - May 16 2022",
+						"type": ""
+					},
+					{
+						"y": 100,
+						"xLabel": "Week 12 - May 22 2022",
+						"type": ""
+					}
+				]
+			}
+		]
+	}
+}

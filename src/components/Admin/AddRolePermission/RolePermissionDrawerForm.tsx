@@ -104,7 +104,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 									{collape ? <DashIcon /> : <AddIconSvg />}
 									{t('descriptionLabel')}
 								</Button>
-								<Collapse in={collape}>
+								<Collapse in={collape} className='desc-wrap-field'>
 									<Box className='drawer-desc-field editior-pane'>
 										<SfEditor
 											isDisabled={

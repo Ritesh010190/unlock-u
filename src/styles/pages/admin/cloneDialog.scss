@@ -21,7 +21,7 @@
 			min-height: 156px;
 			.clone-checkbox {
 				@include flex;
-				flex-direction: column;
+				@include flex-direction(column);
 				padding-top: 1em;
 				.MuiFormControlLabel-label {
 					font-weight: $font-weight-bold;

@@ -42,7 +42,7 @@
 	}
 	.close-icon-right {
 		padding: 0.6em 0.6em 0;
-		display: flex;
+		@include flex;
 		@include justify-content(flex-end);
 	}
 }

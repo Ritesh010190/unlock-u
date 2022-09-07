@@ -29,7 +29,7 @@
 				box-shadow: none;
 			}
 			.user-col3 {
-				flex-direction: column;
+				@include flex-direction(column);
 			}
 			.contributor-expand-collapse-view {
 				.user-info {
@@ -43,7 +43,7 @@
 					@include transition-default;
 					opacity: 0;
 					@include flex;
-					flex-direction: column;
+					@include flex-direction(column);
 					button {
 						padding: 0;
 						width: auto;
@@ -78,7 +78,7 @@
 /**drawer okr info list **/
 .okr-info-list {
 	form {
-		padding: 1.25em;
+		padding: 0 1.25em;
 		.field-row {
 			padding-bottom: 1.875em;
 		}

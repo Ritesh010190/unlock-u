@@ -63,6 +63,9 @@ import {
 	CHECKINDATES,
 	CHECKINDATA,
 	DIRECT_REPORTEES,
+	UPDATE_CONFIDENCE,
+	GET_WEEKLY_TREND_DETAILS,
+	GET_CONFIDENCE_ALERT,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -154,3 +157,9 @@ export const checkInDates = (data) => getRequest(`${CHECKINDATES}?${data}`, data
 export const checkInData = (data) => getRequest(`${CHECKINDATA}?${data}`, data);
 export const getReportingEmployeeDataAPI = (data) => getRequest(`${DIRECT_REPORTEES}/${data}`, data);
 export const postCheckInAPI = (data) => postRequest(`${CHECKINDATA}`, data);
+
+//Confidence
+export const updateConfidenceApi = (data) => putRequest(`${UPDATE_CONFIDENCE}`, data);
+export const getWeeklyTrendDetailsAPI = (data) => getRequest(`${GET_WEEKLY_TREND_DETAILS}?${data}`, data);
+export const getConfidenceAlertAPI = (data) => getRequest(`${GET_CONFIDENCE_ALERT}?${data}`, data);
+
