@@ -8,7 +8,7 @@ import {
 } from '../../../services/StorageService';
 import '../../../styles/pages/login/login.scss';
 import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL } from '../../../config/app-url';
-import { loginRequest } from '../../../config/azureAuthConfig';
+import { loginRequestForSignIn } from '../../../config/azureAuthConfig';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
@@ -32,7 +32,7 @@ const ProfileContent = (props) => {
 		const userToken = jwtDecode(getLocalStorageItem('tokenId'));
 		try {
 			document.getElementById('loading-typo').remove();
-		} catch { }
+		} catch {}
 		try {
 			props
 				.tenantAction({
@@ -45,7 +45,7 @@ const ProfileContent = (props) => {
 						props.setFormData({ ...props.formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
 						setTimeout(() => {
 							props.azureSignInAction({});
-						}, 3000);
+						}, 2000);
 					} else {
 						if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
 							props.setFormData({ ...props.formData, loadingMessage: resp.data.messageList.record });
@@ -76,7 +76,7 @@ const ProfileContent = (props) => {
 			// Silently acquires an access token which is then attached to a request for MS Graph data
 			instance
 				.acquireTokenSilent({
-					...loginRequest,
+					...loginRequestForSignIn,
 					account: accounts[0],
 				})
 				.then((response) => {
@@ -85,7 +85,7 @@ const ProfileContent = (props) => {
 				.catch((e) => {
 					instance
 						.acquireTokenRedirect({
-							...loginRequest,
+							...loginRequestForSignIn,
 							account: accounts[0],
 						})
 						.then((response) => {
@@ -121,15 +121,14 @@ export default function Login(props) {
 		const isAzureLogout = getLocalStorageItem('isAzureLogout');
 		clearLocalStorage();
 		sessionStorage.clear();
-		window.location.href = isAzureLogout === "false" ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
-
+		window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
 	};
 
 	//AAD login
 	const handleLogin = (loginType) => {
 		if (loginType === 'popup') {
 			instance
-				.loginPopup(loginRequest)
+				.loginPopup(loginRequestForSignIn)
 				.then((res) => {
 					setLocalStorageItem('signInStatus', 200);
 					setLocalStorageItem('tokenId', JSON.stringify(res.idToken));
@@ -150,9 +149,9 @@ export default function Login(props) {
 					if (!accounts || !isAuthenticated) {
 						let queryString = props.location.search.split('?emailId=');
 						let id = queryString[1] ? queryString[1] : '';
-						loginRequest.loginHint = id;
+						loginRequestForSignIn.loginHint = id;
 						// redirect anonymous user to login page
-						instance.loginRedirect(loginRequest).catch((error) => {
+						instance.loginRedirect(loginRequestForSignIn).catch((error) => {
 							console.log(error);
 						});
 					}
@@ -167,11 +166,10 @@ export default function Login(props) {
 	useEffect(() => {
 		let queryString = props.location.search.split('?code=');
 		let id = queryString[1] ? queryString[1] : '';
-
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
 		// console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
 		if (id !== '') {
-			setLocalStorageItem('isAzureLogout', "false");
+			setLocalStorageItem('isAzureLogout', 'false');
 			callLoginPostAPI(id).then((response) => {
 				if (response.status === 401) {
 					clearLocalStorage();
@@ -223,7 +221,9 @@ export default function Login(props) {
 			if (!isAuthenticated) {
 				handleLogin('redirect');
 			} else {
-				props.history.push(HOME);
+				// setTimeout(() => {
+				// 	props.history.push(HOME);
+				// }, 7000);
 			}
 		}
 
@@ -301,6 +301,9 @@ export default function Login(props) {
 				props.getOnboarding();
 			}
 			//window.location.reload();
+			// setTimeout(() => {
+			// 	props.history.push(HOME);
+			// }, 3000);
 		} else if (props.signInStatus === 400) {
 			const responseAPI = props.messageList;
 			const keys = Object.keys(responseAPI);
@@ -310,6 +313,7 @@ export default function Login(props) {
 		props.updateStatus();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.signInStatus]);
+
 	const handleAuthText = () => {
 		return document.getElementById('loading-first') ? (
 			''
@@ -319,11 +323,13 @@ export default function Login(props) {
 			</Typography>
 		);
 	};
+
 	return (
 		<section className='sign-in-area'>
 			{handleAuthText()}
 			<AuthenticatedTemplate>
 				<ProfileContent
+					{...props}
 					tenantAction={props.tenantAction}
 					azureSignInAction={props.azureSignInAction}
 					formData={formData}
