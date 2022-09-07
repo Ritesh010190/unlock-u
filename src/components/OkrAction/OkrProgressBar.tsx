@@ -90,7 +90,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (anchorEl !== null && type !== 'krAlignmentMap') {
 			let scoreFromPercentage: any = getValueFromPercentage(okr.targetValue, scoreValue, okr.startValue);
-			setScoreInNumber(scoreFromPercentage);
+			setScoreInNumber(okr?.currentValue);
 			setProgressValue(scoreValue);
 			// setProgressPercentageValue(0);
 		}
@@ -235,7 +235,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		}
 		const regexp = /^[0-9\\.b]+$/;
 		if (newValue === '' || regexp.test(newValue)) {
-			newValue = parseInt(!Boolean(newValue) ? '' : newValue);
+			newValue = !Boolean(newValue) ? '' : newValue;
 			// setProgressValue(newValue);
 			setProgressPercentageValue(newValue);
 
@@ -247,7 +247,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				// setScoreInNumber(scoreFromPercentage);
 				let score = getPercentageOfKr(okr.startValue, newValue, okr.targetValue);
 				let percentage = getPercentageOfKr(okr.startValue, score, okr.targetValue);
-				setProgressValue(score);
+				setProgressValue(score < 0 ? 0 : score);
 			} else {
 				setProgressValue(newValue);
 				if (regexp.test(newValue)) {
@@ -551,10 +551,20 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		);
 	};
 
+	const getMetricSymbol = (metricType: any) => {
+		if (metricType === 2) {
+			return <Fragment>$</Fragment>;
+		} else if (metricType === 1) {
+			return <Fragment>%</Fragment>;
+		} else if (metricType === 3) {
+			return <Fragment>#</Fragment>;
+		}
+	};
+
 	const getActionableProgressBar = () => {
 		return (
 			<Fragment>
-				{okr.targetValue === 0 && okr.importedId === 0 ? (
+				{okr.importedId === 0 ? (
 					<Paper>
 						<Box className='popup-progress-top'>
 							<Typography variant='h5' className='popper-progress-title'>
@@ -563,6 +573,20 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<Box className='progress-input-area'>
 								<Typography variant='h6'>{progressValue || 0}%</Typography>
 								<Box className='progress-input-box'>
+									<Box className='popup-progress-value'>
+										<Typography variant='subtitle2'>
+											{/* {okr.metricId === 2 ? '$' : okr.metricId === 1 ? '%' : okr.metricId === 3 ? '#' : '%'} */}
+											{getMetricSymbol(okr.metricId)}
+											{abbreviateNumber(okr.startValue)}
+										</Typography>
+										<Typography variant='subtitle2'>
+											{getMetricSymbol(okr.metricId)}
+											{/* {okr.metricId === 2 ? '$' : okr.metricId === 1 ? '%' : okr.metricId === 3 ? '#' : '%'} */}
+											{abbreviateNumber(okr.targetValue)}
+										</Typography>
+										{/* <Typography variant='subtitle2'>0</Typography>
+										<Typography variant='subtitle2'>100</Typography> */}
+									</Box>
 									<TextField
 										placeholder={okr.metricId === 1 ? '100.00' : okr.metricId === 1 ? '1,000.00' : '1,000.00'}
 										value={scoreInNumber}
@@ -654,11 +678,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<Box className='popup-progress-track'>
 									<Box className='popup-progress-value'>
 										<Typography variant='subtitle2'>
-											{okr.metricId !== 1 && '$'}
+											{/* {okr.metricId === 2 ? '$' : okr.metricId === 1 ? '%' : okr.metricId === 3 ? '#' : '%'} */}
+											{getMetricSymbol(okr.metricId)}
 											{abbreviateNumber(okr.startValue)}
 										</Typography>
 										<Typography variant='subtitle2'>
-											{okr.metricId !== 1 && '$'}
+											{getMetricSymbol(okr.metricId)}
+											{/* {okr.metricId === 2 ? '$' : okr.metricId === 1 ? '%' : okr.metricId === 3 ? '#' : '%'} */}
 											{abbreviateNumber(okr.targetValue)}
 										</Typography>
 										{/* <Typography variant='subtitle2'>0</Typography>
