@@ -11,6 +11,8 @@ import '../../../styles/pages/about/about.scss';
 import Logo from '../../../images/okr-logo.svg';
 import { getQuarterStartEnd, getReadTimer } from '../../../config/utils';
 import { LeftArrow } from '../../../config/svg/ArrowSvg';
+import { GlossaryIcon, FaqIcon, OKRExamIcon, NewTabIcon } from '../../../config/svg/CommonSvg';
+import { OKRButton } from '../../Common/OKRButton';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -72,7 +74,7 @@ export default function DrawerList(props) {
 		e.preventDefault();
 		e.stopPropagation();
 		props.handleToggle(2);
-		
+
 		document.getElementById('atlwdg-trigger').click();
 	};
 
@@ -88,7 +90,7 @@ export default function DrawerList(props) {
 		script2.src =
 			'https://servicedesk.compunnel.com/s/ba53967f66ec0096b89bb4fd64ec1120-T/8bkccv/814001/1b2186679a631144916156ab6aec18b5/4.0.3/_/download/batch/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector.js?locale=en-US&collectorId=7dfe95aa';
 		script2.async = true;
-		
+
 		document.head.append(script);
 		document.head.append(script2);
 
@@ -102,7 +104,7 @@ export default function DrawerList(props) {
 				customfield_11308: window.location.hostname,
 			},
 		};
-	}, [])
+	}, []);
 
 	const openAboutUs = (e, value) => {
 		e.preventDefault();
@@ -127,23 +129,58 @@ export default function DrawerList(props) {
 					<img src={Logo} alt={t('HeaderDrawerListLogo')} />
 				</div>
 			</Box>
-			<MenuList className='drawer-link-list'>
-				<MenuItem className='settings-link' id='about-link'>
-					<Link onClick={(e) => openAboutUs(e, true)}>
-						<UnlockOkrIcon />
-						<Typography>{t('aboutUnlockOKR')}</Typography>
-					</Link>
-				</MenuItem>
+			<Box className='drawer-link-list'>
+				<MenuList>
+					<MenuItem id='okr-exm-link'>
+						<a href='https://unlockokr.com/okr-examples/' target='_blank' rel='noreferrer noopener'>
+							<OKRExamIcon />
+							<Typography>{t('okrExamples')}</Typography>
+						</a>
+					</MenuItem>
+					<MenuItem id='faq-link'>
+						<a href='https://unlockokr.com/faq/' target='_blank' rel='noreferrer noopener'>
+							<FaqIcon />
+							<Typography>{t('faqs')}</Typography>
+						</a>
+					</MenuItem>
+					<MenuItem id='glossary-link'>
+						<a href='https://unlockokr.com/glossary/' target='_blank' rel='noreferrer noopener'>
+							<GlossaryIcon />
+							<Typography>{t('glossary')}</Typography>
+						</a>
+					</MenuItem>
+				</MenuList>
+
 				{/* {userDetail && userDetail.roleId && userDetail.roleId === 1 && <DownloadReports {...props} />} */}
-			</MenuList>
-			<MenuList className='drawer-bottom-links'>
-				<MenuItem id='improvements-link'>
-					<Link onClick={(e) => openJiraIssueCollector(e)}>
-						<OpinionIcon />
-						<Typography>{t('shareOpinion')}</Typography>
-					</Link>
-				</MenuItem>
-			</MenuList>
+			</Box>
+			<Box className='drawer-bottom-links'>
+				<MenuList className='academy-link'>
+					<MenuItem id='academy-link'>
+						<Link>
+							<Box>
+								<Typography variant='body2'>{t('Learn about OKRs!')}</Typography>
+								<Typography variant='h4'>{t('Unlock:Academy')}</Typography>
+							</Box>
+							<OKRButton className='academy-btn' icon={<NewTabIcon />}></OKRButton>
+						</Link>
+					</MenuItem>
+				</MenuList>
+				<MenuList className='bottom-link-info'>
+					<MenuItem id='about-link'>
+						<Link onClick={(e) => openAboutUs(e, true)}>
+							<UnlockOkrIcon />
+							<Typography>{t('aboutUnlockOKR')}</Typography>
+						</Link>
+					</MenuItem>
+
+					<MenuItem id='improvements-link'>
+						<Link onClick={(e) => openJiraIssueCollector(e)}>
+							<OpinionIcon />
+							<Typography>{t('productFeedback')}</Typography>
+						</Link>
+					</MenuItem>
+				</MenuList>
+			</Box>
 			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
 		</Fragment>
 	);

@@ -12,7 +12,7 @@ import { getQuarterStartEnd } from '../../config/utils';
 import { CallOutTooltip } from '../../components/OkrAction/CallOutTooltip';
 import DownloadReports from '../Admin/Header/DownloadReports';
 import { LeftArrow } from '../../config/svg/ArrowSvg';
-import { GlossaryIcon, FaqIcon, OKRExamIcon } from '../../config/svg/CommonSvg';
+import { GlossaryIcon, FaqIcon, OKRExamIcon, NewTabIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
 
 function SimpleDialog(props) {
@@ -166,22 +166,22 @@ export default function DrawerList(props) {
 			<Box className='drawer-link-list'>
 				<MenuList>
 					<MenuItem id='okr-exm-link'>
-						<Link>
+						<a href='https://unlockokr.com/okr-examples/' target='_blank' rel='noreferrer noopener'>
 							<OKRExamIcon />
 							<Typography>{t('okrExamples')}</Typography>
-						</Link>
+						</a>
 					</MenuItem>
 					<MenuItem id='faq-link'>
-						<Link>
+						<a href='https://unlockokr.com/faq/' target='_blank' rel='noreferrer noopener'>
 							<FaqIcon />
 							<Typography>{t('faqs')}</Typography>
-						</Link>
+						</a>
 					</MenuItem>
 					<MenuItem id='glossary-link'>
-						<Link>
+						<a href='https://unlockokr.com/glossary/' target='_blank' rel='noreferrer noopener'>
 							<GlossaryIcon />
 							<Typography>{t('glossary')}</Typography>
-						</Link>
+						</a>
 					</MenuItem>
 				</MenuList>
 				{/* {userDetail && userDetail.roleId && userDetail.roleId === 1 && <DownloadReports {...props} />} */}
@@ -210,14 +210,16 @@ export default function DrawerList(props) {
 				<MenuList className='academy-link'>
 					<MenuItem id='academy-link'>
 						<Link>
-							<Typography>{t('Learn about OKRs!')}</Typography>
-							<Typography>{t('Unlock:Academy')}</Typography>
-							<OKRButton className='academy-btn'></OKRButton>
+							<Box>
+								<Typography variant='body2'>{t('Learn about OKRs!')}</Typography>
+								<Typography variant='h4'>{t('Unlock:Academy')}</Typography>
+							</Box>
+							<OKRButton className='academy-btn' icon={<NewTabIcon />}></OKRButton>
 						</Link>
 					</MenuItem>
 				</MenuList>
 				<MenuList className='bottom-link-info'>
-					<MenuItem className='settings-link' id='about-link'>
+					<MenuItem id='about-link'>
 						<Link onClick={(e) => openAboutUs(e, true)}>
 							<UnlockOkrIcon />
 							<Typography>{t('aboutUnlockOKR')}</Typography>

@@ -1003,6 +1003,9 @@
 	"okrExamples":"OKR Examples",
 	"faqs":"FAQs",
 	"glossary":"Glossary",
-	"downloadReport":"Download Report",
-	"productFeedback":"Product Feedback"
+	"downloadReport":"Download Reports",
+	"productFeedback":"Product Feedback",
+	"quarterReport":"Quarter Report",
+	"progressReport":"Progress Report",
+	"statusReport":"Status Report"
 }

@@ -84,7 +84,7 @@ export default function DownloadReports(props) {
 									<Box className='bounce3'></Box>
 								</Box>
 							)}
-							<Typography variant='button'>Status Report</Typography>
+							<Typography variant='button'>{t('statusReport')}</Typography>
 							<CSVLink
 								data={statusReportData}
 								headers={[
@@ -110,7 +110,7 @@ export default function DownloadReports(props) {
 									<Box className='bounce3'></Box>
 								</Box>
 							)}
-							<Typography variant='button'>Quarter Report</Typography>
+							<Typography variant='button'>{t('quarterReport')}</Typography>
 							<CSVLink
 								data={quarterReportData}
 								headers={[
@@ -143,7 +143,7 @@ export default function DownloadReports(props) {
 									<Box className='bounce3'></Box>
 								</Box>
 							)}
-							<Typography variant='button'>Progress Report</Typography>
+							<Typography variant='button'>{t('progressReport')}</Typography>
 							<CSVLink
 								data={progressReportData}
 								headers={[
