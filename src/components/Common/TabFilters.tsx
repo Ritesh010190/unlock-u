@@ -91,7 +91,7 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 						<OKRButton icon={<DownFilledArrow />} handleClick={handleToggle} />
 					</Box>
 					<Popper
-						className='popper-menu-list team-list-menu directReportMenu'
+						className='popper-menu-list team-filter-list-menu direct-filter-menu'
 						open={openTeamMenu}
 						anchorEl={anchorEl}
 						placement='bottom-start'
@@ -112,9 +112,10 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 												>
 													<ListItemAvatar>
 														{team?.imagePath ? (
-															<Avatar alt={`${team.teamName}`} src={team?.imagePath} />
+															<Avatar className='team-avatar-small' alt={`${team.teamName}`} src={team?.imagePath} />
 														) : (
 															<Avatar
+																className='team-avatar-small'
 																style={{
 																	backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
 																	color: getRandomColor(team.colorCode),
@@ -124,7 +125,19 @@ const TabsFilter: React.SFC<TabsFilterProps> = (props) => {
 															</Avatar>
 														)}
 													</ListItemAvatar>
-													<ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} />
+													<ListItemText
+														primary={
+															<>
+																{team.teamName && team.teamName.length > 18 ? (
+																	<Tooltip arrow title={team?.teamName} aria-label='Teams'>
+																		<Typography>{team?.teamName.substring(0, 18)}...</Typography>
+																	</Tooltip>
+																) : (
+																	<Typography>{team.teamName}</Typography>
+																)}
+															</>
+														}
+													/>
 												</MenuItem>
 											))}
 										</MenuList>

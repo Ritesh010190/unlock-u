@@ -431,6 +431,17 @@ body {
 				}
 			}
 		}
+		&.direct-filter-menu {
+			ul {
+				li {
+					p {
+						max-width: 92%;
+						overflow: hidden;
+						text-overflow: ellipsis;
+					}
+				}
+			}
+		}
 	}
 	.MuiPaper-elevation1 {
 		@include panel-shadow;
