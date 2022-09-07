@@ -329,7 +329,7 @@ export default function Feedback(props) {
 		if (type === 1) {
 			const data = {
 				requestId: feedbackDetail.id,
-				requestType: type === 2 ? type : feedbackDetail.typeId,
+				requestType: props.feedbackObj?.isKrButtonClicked ? type : type === 2 ? type : feedbackDetail.typeId,
 				requestedTo,
 				requestedFrom: userDetail.employeeId,
 				onetoOneRemark: feedbackDetail.message ? feedbackDetail.message : t('thankyouFeedback'),

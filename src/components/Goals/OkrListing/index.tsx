@@ -2277,6 +2277,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					currentUser={feedback.sourceContributor}
 					sourceDetails={feedback.sourceContributor}
 					resetDecline={resetDecline}
+					feedbackObj={feedback}
 					{...{ ...props, type: feedback.goalType }}
 				/>
 			)}
