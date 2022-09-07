@@ -913,7 +913,7 @@ export const getSelectedCycle = (cycleId, orgCycleList) => {
 export const getDueDays = (startDt, endDt, checkCurrentDate) => {
 	let startDateValue = moment(startDt);
 	if (checkCurrentDate) {
-		startDateValue = moment(new Date());
+		startDateValue = moment(moment(new Date()).format('MM/DD/YYYY'));
 	}
 	const endDateValue = moment(endDt);
 	const diffInDays = endDateValue.diff(startDateValue, 'days');
