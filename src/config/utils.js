@@ -982,7 +982,7 @@ export const getPercentage = (startValue, endValue) => {
 };
 
 export const getValueFromPercentage = (targetVal, percentage, startValue) => {
-	return Math.round((targetVal * percentage) / 100).toFixed(2);
+	return ((targetVal * percentage) / 100).toFixed(2);
 };
 
 export const getPercentageOfKr = (startValue, currentValue, targetValue) => {

@@ -212,7 +212,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		}
 		let score: any = getValueFromPercentage(okr.targetValue, newValue, okr.startValue);
 		let percentage = getPercentageOfKr(okr.startValue, score, okr.targetValue);
-		setScoreInNumber(Number(score));
+		setScoreInNumber(score);
 		setProgressPercentageValue(percentage);
 		setProgressValue(newValue);
 		// updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear, parentOkr);
