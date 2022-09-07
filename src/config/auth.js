@@ -43,7 +43,7 @@ axios.interceptors.response.use(
 		} else if (error.response.status === 400) {
 			return error;
 		} else {
-			reloadApplication();
+			// reloadApplication();
 		}
 	}
 );
