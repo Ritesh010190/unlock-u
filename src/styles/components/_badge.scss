@@ -33,6 +33,19 @@
 			}
 		}
 	}
+	&.okr-badge-icon {
+		position: absolute;
+		right: -10px;
+		top: -7px;
+		padding: 0px;
+		.MuiBadge-badge {
+			position: static;
+			transform: none;
+			width: 16px;
+			height: 16px;
+			padding: 0;
+		}
+	}
 }
 /**alignment map card badge css**/
 .alignment-card {

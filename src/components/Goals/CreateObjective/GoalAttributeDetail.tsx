@@ -1,6 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Box, FormLabel, Typography, TextField, ButtonGroup, Avatar, Tooltip } from '@material-ui/core';
-import DatePicker from '../../Common/DatePicker';
 import {
 	AspirationalIcon,
 	IndividualIcon,
@@ -12,7 +11,6 @@ import {
 import { Enums } from '../../../config/enums';
 import {
 	getDueDays,
-	getMinDate,
 	getRandomBackgroundColor,
 	getRandomColor,
 	getUserDetails,
@@ -62,24 +60,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	} = props;
 
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
-	const isPrivate = getLocalStorageItem('isPrivate');
-	const [objDesc, setObjDesc] = useState<boolean>(false);
 	const [showTeamsOkr, setShowTeamsOkr] = useState<boolean>(false);
 	const [currentGoalId, setCurrentGoalId] = useState<number>(0);
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
-	const [selectedValues, setSelectedValues] = React.useState<string[]>([]);
 	const [treeNodesData, setTreeNodesData] = React.useState<any[] | null>(null);
-	const [completeOrgData, setCompleteOrgData] = React.useState<any>([]);
 	const loggedInUserDetail = getUserDetails();
 	const [showChips, setShowChips] = useState<boolean>(false);
 	const [teamsLoading, setTeamsLoading] = useState<boolean>(true);
 	const [apiCalled, setApiCalled] = useState<boolean>(false);
 	const [dataUpdated, setDataUpdated] = useState<boolean>(false);
-	const [totalCount, setTotalCount] = useState<number>(0);
-	const [linkOwnerLoading, setLinkOwnerLoading] = useState<boolean>(false);
-	const [linkObjectiveData, setLinkObjectiveData] = useState<any[]>([]);
-	const [showTeamsUsersOnly, setshowTeamsUsersOnly] = useState<boolean>(false);
 	const [isReset, setIsReset] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>(null);
 
@@ -177,7 +167,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const nextCallout = (currentCalloutIndex: Number) => {
 		if (currentCalloutIndex === 0) {
-			setObjDesc(true);
 			setTimeout(() => {
 				//Callout for OKR Title Field
 				setAnchorElCallouts(inputRefOkrDescription.current);
@@ -518,16 +507,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			goalsAttribute.linkedObjectiveId = objectiveDetail.linkedObjectiveId;
 		}
 
-		/*if (objectiveDetail.owner && !goalsAttribute.owner) {
-			goalsAttribute.owner = objectiveDetail.owner;
-			goalsAttribute.ownerDesignation = objectiveDetail.ownerDesignation;
-			goalsAttribute.ownerEmailId = objectiveDetail.ownerEmailId;
-			goalsAttribute.ownerFirstName = objectiveDetail.ownerFirstName;
-			goalsAttribute.ownerLastName = objectiveDetail.ownerLastName;
-			goalsAttribute.ownerImagePath = objectiveDetail.ownerImagePath;
-			goalsAttribute.ownerEmployeeCode = objectiveDetail.ownerEmployeeCode;
-		}*/
-
 		if (
 			objectiveDetail.isCoach !== undefined &&
 			goalsAttribute.isCoach === undefined &&
@@ -633,16 +612,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			  });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [objectiveDetail]);
-
-	const handleDescChange = () => {
-		setObjDesc((prev) => !prev);
-	};
-
-	useEffect(() => {
-		if (isNewOkr) {
-			setObjDesc(true);
-		}
-	}, [isNewOkr]);
 
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
 		if (
@@ -839,7 +808,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			let teamObj = prepareTeamNodeData(orgData, orgData.parentName);
 			completeOrgData.push(teamObj);
 		}
-		setTotalCount(completeOrgData.length);
 		let selVal: string[] = [];
 		selectedTeams.forEach((selectedT: any) => {
 			completeOrgData.forEach((orgData: any) => {
@@ -850,8 +818,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			});
 		});
 		setTreeNodesData(completeOrgData);
-		setCompleteOrgData(completeOrgData);
-		setSelectedValues(selVal);
 	};
 
 	const setDeletedNodes = (nodes: any) => {
@@ -911,8 +877,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const onHandleLinkOwnerClick = async () => {
-		setshowTeamsUsersOnly(false);
-		setLinkOwnerLoading(true);
 		let tId = goalsAttribute?.teamId;
 		const apiRes = await props.getLinkOwnerData(`teamId=${tId}`);
 		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
@@ -941,9 +905,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				};
 				apiRes?.data?.entity?.teamEmployees.unshift(userData);
 			}
-			setLinkObjectiveData(apiRes.data.entity.teamEmployees);
-			setshowTeamsUsersOnly(true);
-			setLinkOwnerLoading(false);
 		}
 	};
 	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
@@ -1469,10 +1430,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													) : (
 														<></>
 													)}
-													{goalsAttribute.goalTypeId === 1 && (selectedTeams === null || selectedTeams.length === 0) ? (
+													{!showTeamsOkr &&
+													goalsAttribute.goalTypeId === 1 &&
+													(selectedTeams === null || selectedTeams.length === 0) ? (
 														<span className='error-field'>
 															<ErrorIcon />
-															Please select a team
+															{t('selectTeam')}
 														</span>
 													) : (
 														<></>
@@ -1548,7 +1511,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 														(selectedTeams === null || selectedTeams.length === 0) ? (
 															<span className='error-field'>
 																<ErrorIcon />
-																Please select a team
+																{t('selectTeam')}
 															</span>
 														) : (
 															<></>
@@ -1652,175 +1615,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 									</Box>
 								)}
 						</Box>
-						{/* <Box
-							style={{ display: 'none' }}
-							className='drawer-input-field drawer-date-field helperText-bottom'
-							{...({ ref: inputRefOkrDate } as any)}
-						>
-							<DatePicker
-								currentCycleEndDate={currentCycleEndDate}
-								durationCycleDetail={durationCycleDetail}
-								value={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
-								handleDateChange={(date: any) => {
-									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-										setModalProps({
-											open: true,
-											type: 'updateDateForKR',
-											message:
-												goalDetail?.contributors?.length > 1
-													? t('updateObjectiveAttribute')
-													: t('updateObjAttrNoContributor'),
-											module: 'user',
-											event: null,
-											data: { metricId: '', date: date, type: 'startDate' },
-										});
-									} else if (!Boolean(goalsAttribute?.goalObjectiveId)) {
-										setModalProps({
-											open: true,
-											type: 'updateDateForKR',
-											message: hasContributor(objectiveDetail)
-												? t('updateObjectiveAttribute')
-												: t('updateObjAttrNoContributor'),
-											module: 'user',
-											event: null,
-											data: { metricId: '', date: date, type: 'startDate' },
-										});
-									} else {
-										updateGoalStartDate(date, false);
-									}
-								}}
-								name={'startDate'}
-								showLabel={false}
-								minDate={
-									isNewOkr && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
-										? objectiveDetail.startDate
-										: getMinDate(
-												goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
-													? goalsAttribute.parentStartDate
-													: goalsAttribute.startDate
-													? goalsAttribute.startDate
-													: objectiveDetail.startDate
-										  )
-								}
-								maxDate={
-									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
-										? goalsAttribute.parentDueDate
-										: objectiveDetail.endDate
-										? objectiveDetail.endDate
-										: new Date(currentCycleEndDate)
-								}
-								error={(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.error) || ''}
-								helperText={
-									(goalAttrDateError.type === 'dueDate' && goalAttrDateError?.helperText && (
-										<>
-											<ErrorIcon />
-											{goalAttrDateError?.helperText}
-										</>
-									)) ||
-									''
-								}
-								format='MMM d, yyyy'
-								handleKeyboardButtonClick={() => {}}
-								disableToolbar={false}
-								handleEndOfMonthDateSelection={(detail: any) => {
-									setIsSaveDisabled(false);
-									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-										updateGoalStartDate(detail, true);
-									} else {
-										updateGoalStartDate(detail, false);
-									}
-								}}
-								type={!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? 'goal' : ''}
-							/>
-							<DatePicker
-								currentCycleEndDate={currentCycleEndDate}
-								durationCycleDetail={durationCycleDetail}
-								value={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
-								handleDateChange={(date: any) => {
-									setIsSaveDisabled(false);
-									if (
-										goalDetail &&
-										goalDetail.showAttributeDrawer &&
-										goalDetail.actionType === 'editGoal' &&
-										shouldDateChangePopup(goalsAttribute, date)
-									) {
-										//updateGoalDueDate(date, true);
-										setModalProps({
-											open: true,
-											type: 'updateDateForKR',
-											message:
-												goalDetail?.contributors?.length > 1
-													? t('updateObjectiveAttribute')
-													: t('updateObjAttrNoContributor'),
-											module: 'user',
-											event: null,
-											data: { metricId: '', date: date, type: 'dueDate' },
-										});
-									} else if (
-										!Boolean(goalsAttribute?.goalObjectiveId) &&
-										shouldDateChangePopup(objectiveDetail, date)
-									) {
-										setModalProps({
-											open: true,
-											type: 'updateDateForKR',
-											message: hasContributor(objectiveDetail)
-												? t('updateObjectiveAttribute')
-												: t('updateObjAttrNoContributor'),
-											module: 'user',
-											event: null,
-											data: { metricId: '', date: date, type: 'dueDate' },
-										});
-									} else {
-										updateGoalDueDate(date, false);
-									}
-								}}
-								name={'dueDate'}
-								showLabel={true}
-								minDate={
-									isNewOkr && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
-										? objectiveDetail.startDate
-										: getMinDate(
-												goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
-													? goalsAttribute.parentStartDate
-													: goalsAttribute.startDate
-													? goalsAttribute.startDate
-													: objectiveDetail.startDate
-										  ) > new Date()
-										? getMinDate(
-												goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
-													? goalsAttribute.parentStartDate
-													: goalsAttribute.startDate
-													? goalsAttribute.startDate
-													: objectiveDetail.startDate
-										  )
-										: new Date()
-								}
-								maxDate={
-									goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
-										? goalsAttribute.parentDueDate
-										: objectiveDetail.endDate
-										? objectiveDetail.endDate
-										: new Date(currentCycleEndDate)
-								}
-								error={''}
-								helperText={''}
-								format='MMM d, yyyy'
-								handleKeyboardButtonClick={() => {}}
-								disableToolbar={false}
-								handleEndOfMonthDateSelection={(detail: any) => {
-									if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
-										updateGoalDueDate(detail.endOfMonthDate, true);
-									} else {
-										updateGoalDueDate(detail.endOfMonthDate, false);
-									}
-								}}
-								type={
-									!getLocalStorageItem('showCallouts') || anchorElCallouts === null || anchorElCallouts === null
-										? 'goal'
-										: ''
-								}
-							/>
-						</Box> */}
 						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 							<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
 							<ReactDateRangePicker
@@ -1835,32 +1629,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										: selectedCycleDetails?.startDate
 								}
 								maximumDate={selectedCycleDetails?.endDate}
-								// minimumDate={
-								// 	isNewOkr && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
-								// 		? objectiveDetail.startDate
-								// 		: getMinDate(
-								// 				goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
-								// 					? goalsAttribute.parentStartDate
-								// 					: goalsAttribute.startDate
-								// 					? goalsAttribute.startDate
-								// 					: objectiveDetail.startDate
-								// 		  ) > new Date()
-								// 		? getMinDate(
-								// 				goalsAttribute?.importedId > 0 && goalsAttribute.parentStartDate
-								// 					? goalsAttribute.parentStartDate
-								// 					: goalsAttribute.startDate
-								// 					? goalsAttribute.startDate
-								// 					: objectiveDetail.startDate
-								// 		  )
-								// 		: new Date()
-								// }
-								// maximumDate={
-								// 	goalsAttribute?.importedId > 0 && goalsAttribute.parentDueDate
-								// 		? goalsAttribute.parentDueDate
-								// 		: objectiveDetail.endDate
-								// 		? objectiveDetail.endDate
-								// 		: new Date(currentCycleEndDate)
-								// }
 								handleDateSelection={(
 									range: any,
 									start: any,
@@ -1874,13 +1642,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								bottomChildComponent={
 									parseInt(selectedCycleDetails?.organisationCycleId) >
 									parseInt(isCurrentCycle?.organisationCycleId) ? (
-										<>{`${dueDaysDiff} days term`}</>
+										<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 									) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-										<>{`${dueDaysDiff} days term`}</>
+										<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 									) : (
 										<>
 											{t('daysDueDiff', {
 												days: dueDaysDiff,
+												day: dueDaysDiff > 1 ? 'days' : 'day',
 											})}
 										</>
 									)
@@ -1911,11 +1680,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								<Typography variant='body2'>
 									{parseInt(selectedCycleDetails?.organisationCycleId) >
 									parseInt(isCurrentCycle?.organisationCycleId) ? (
-										`${dueDaysDiff} days term`
+										`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`
 									) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-										<>{`${dueDaysDiff} days term`}</>
+										<>{`${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'} term`}</>
 									) : (
-										`Due in ${dueDaysDiff} days`
+										`Due in ${dueDaysDiff} ${dueDaysDiff > 1 ? 'days' : 'day'}`
 									)}
 								</Typography>
 							</Box>

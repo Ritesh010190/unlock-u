@@ -62,7 +62,7 @@ body.admin-body-class {
 				}
 			}
 			.MuiChip-deleteIcon {
-				display: flex;
+				@include flex;
 				@include align-items(center);
 				@include justify-content(center);
 				margin: 0 0 0 7px;

@@ -57,6 +57,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 						goalTypeId: okr.goalTypeId,
 						objectiveDescription: objectiveData?.objectiveDescription,
 						objectiveCycleId: objectiveData?.objectiveCycleId,
+						confidenceId:0,
 				  }
 				: {};
 		setOrphanKRData({ ...keyData, ...myObj });
@@ -234,6 +235,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 					: 2,
 				keyNotes: orphanKRData?.keyNotes,
 				objectiveDescription: orphanKRData?.objectiveDescription,
+				confidenceId: orphanKRData?.confidenceId,
 			};
 			if (orphanKRData?.GoalTypeId === 1) {
 				apiRequest.IsSelf = false;

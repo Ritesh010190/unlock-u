@@ -503,7 +503,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				targetValue: isParent === true ? contributorDetail.targetValue : selectedTeam.targetValue,
 				krAssignerMessage: contributorDetail.krAssignerMessage,
 				imagePath: selectedTeam.imagePath,
-				goalStatusId: 2,
+				goalStatusId:  actionType === 'editKR' ? (okr.goalStatusId || 2) : 2,
 				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 				year: props.userSelectedCycle?.year,
 				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID,
@@ -567,7 +567,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				startValue: selectedTeam.startValue,
 				targetValue: selectedTeam.targetValue,
 				imagePath: selectedTeam.imagePath,
-				goalStatusId: 2,
+				goalStatusId: actionType === 'editKR' ? (okr.goalStatusId || 2) : 2,
 				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 				year: props.userSelectedCycle?.year,
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
@@ -812,9 +812,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				<Box>
 					{contributorDetails && contributorDetails.length > 0 ? (
 						<OKRButton
-							className={`manage-contri-btn ${
-								addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
-							}`}
+							className={`btn-link-type1 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
 							disabled={hideDefaultButton}
 							icon={<EditIcon />}
 							text={t('manageContributor')}
@@ -823,7 +821,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						/>
 					) : (
 						<OKRButton
-							className={`manage-contri-btn disabled ${
+							className={`btn-link-type1 disabled ${
 								addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
 							}`}
 							disabled={hideDefaultButton}
