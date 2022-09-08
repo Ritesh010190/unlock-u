@@ -6,7 +6,7 @@ import DatePicker from '../../Common/DatePicker';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
-import { getUserDetails, GAevent } from '../../../config/utils';
+import { GAevent } from '../../../config/utils';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { getDueDays, getDueDaysText, getUserDetails } from '../../../config/utils';
 import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
