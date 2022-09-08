@@ -71,6 +71,7 @@ import {
 	FREE_TRIAL_EMAILID,
 	FREE_TRIAL_DOMAIN,
 	FREE_TRIAL_PASSWORD,
+	PEOPLEVIEW_PERSONAL_FEEDBACK,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -134,6 +135,7 @@ export const changeOwnerDataApi = (data) => putRequest(`${OWNER_CHANGE_DATA}/${d
 export const updateProgressApi = (data) => putRequest(`${UPDATE_PROGRESS}`, data);
 export const recentContributorAPI = (data) => getRequest(`${RECENT_CONTRIBUTION_LIST}?${data}`, data);
 export const virtualAlignmentAPI = (data) => getRequest(`${VIRTUAL_ALIGNMENT}?${data}`, data);
+export const peopleViewFeedbackAPI = (data) => getRequest(`${PEOPLEVIEW_PERSONAL_FEEDBACK}?${data}`, data);
 
 // Archve details
 
