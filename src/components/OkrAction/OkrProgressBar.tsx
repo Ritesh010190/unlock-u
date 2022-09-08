@@ -762,7 +762,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 												setProgressValue(val);
 												handleSliderChange(e, val);
 											}}
-											className={progressValue < 1 ? 'showBlue' : ''}
+											className={progressValue < 1 ? 'show-blue-slider' : ''}
 										/>
 									</Box>
 								</Box>
