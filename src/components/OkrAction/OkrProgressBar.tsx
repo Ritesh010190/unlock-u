@@ -134,9 +134,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	// }, [showEditLoader]);
 
 	useEffect(() => {
-		if (showEditLoader.id > 0) {
-			setShowNotes(true);
-			handleClose('');
+		if (showEditLoader.id === 0) {
+			setTimeout(() => {
+				setShowNotes(true);
+				handleClose('');
+			}, 1000);
 		}
 	}, [showEditLoader]);
 
@@ -184,8 +186,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			event.stopPropagation();
 		}
 		// setProgressValue(0);
-		setAnchorEl(null);
 		setOpenProgressDetail(false);
+		setAnchorEl(null);
 	};
 
 	const handleCloseProgressPopper = (event: any) => {
@@ -762,7 +764,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 												setProgressValue(val);
 												handleSliderChange(e, val);
 											}}
-											className={progressValue < 1 ? 'show-blue-slider' : ''}
+											className={okr.score < 1 ? 'show-blue-slider' : ''}
 										/>
 									</Box>
 								</Box>
