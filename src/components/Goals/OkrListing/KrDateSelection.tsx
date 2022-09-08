@@ -1,7 +1,7 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { Enums } from '../../../config/enums';
-import { getDateRange } from '../../../config/utils';
+import { getDateRange, getDueDaysText } from '../../../config/utils';
 
 export const KrDateSelectorComponent: React.FC<any> = (props) => {
 	const {
@@ -52,15 +52,7 @@ export const KrDateSelectorComponent: React.FC<any> = (props) => {
 					}
 				}
 			}}
-			bottomChildComponent={
-				parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(isCurrentCycle?.organisationCycleId) ? (
-					<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} days term`}</>
-				) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-					<>{`${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} days term`}</>
-				) : (
-					<>{`Due in ${updateDueDaysKr(kr?.startDate, kr.dueDate, 'range')} days`}</>
-				)
-			}
+			bottomChildComponent={getDueDaysText(kr?.startDate, kr.dueDate, selectedCycleDetails)}
 			allCycleDetails={allCycleDetails}
 			selectedCycleDetails={selectedCycleDetails}
 			// isCurrentCycle={isCurrentCycle}
@@ -75,6 +67,7 @@ export const KrDateSelectorComponent: React.FC<any> = (props) => {
 			// resToUseInCalendar={resToUseInCalendar}
 			// editModee={editModee}
 			// setEditModee={setEditModee}
+			dateLabel={props.dateLabel}
 		/>
 	);
 };

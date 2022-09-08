@@ -1,7 +1,7 @@
 @import '../../../styles/sass-utils/variables';
 
 .chart-description-wrapper {
-	display: flex;
+	@include flex;
 	@include justify-content(center);
 	margin-top: 10px;
 

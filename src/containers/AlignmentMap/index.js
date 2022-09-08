@@ -57,6 +57,7 @@ import {
 	updateProgress,
 	unlockRequest,
 	getDashboardProgress,
+	getWeeklyTrendDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -204,6 +205,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateCalloutPanel,
 			getDashboardProgress,
 			updateCurrentCycleId,
+			getWeeklyTrendDetails,
 		},
 		dispatch
 	);

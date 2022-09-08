@@ -17,10 +17,10 @@ import { setLocalStorageItem } from '../../services/StorageService';
 import { DownFilledArrow } from '../../config/svg/ArrowSvg';
 import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 import AlertDialog from '../Common/Dialog';
-import { NudgeTeamIcon, ViewPeopleOkrIcon } from '../../config/svg/CommonSvg';
+import { AlignmentMapIcon, NudgeTeamIcon, ViewPeopleOkrIcon } from '../../config/svg/CommonSvg';
 import { Enums } from '../../config/enums';
 import { getCurrentUserDetails } from '../../config/utils';
-import { ALIGNMENTMAPS, USER_VIEW } from '../../config/app-url';
+import { ALIGNMENTMAPS, PEOPLEMAPS, USER_VIEW } from '../../config/app-url';
 
 export const PersonalFeedbackAction: React.FC<any> = (props) => {
 	const { loggedInUser, feedbackRedirection, showPersonalFeedback, resetPFData, setFeedbackData } = props;
@@ -243,6 +243,30 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 													</MenuItem>
 												),
 											]}
+											{!props.peopleAlignmentMap && (
+												<MenuItem
+													id='ppl-alignmentMaps'
+													onClick={(e) => {
+														e.preventDefault();
+														e.stopPropagation();
+														setLocalStorageItem(
+															'backUrlAlignmentMaps',
+															JSON.stringify({
+																url: USER_VIEW,
+																tabToOpen: 'peopleView',
+																isPeopleView: true,
+															})
+														);
+														props.history.push(PEOPLEMAPS);
+														props.updateRoute(PEOPLEMAPS);
+													}}
+												>
+													<ListItemIcon>
+														<AlignmentMapIcon />
+													</ListItemIcon>
+													<ListItemText primary={t('viewAlignmentMaps')} />
+												</MenuItem>
+											)}
 											<MenuItem id='ppl-ask-pf-btn' onClick={(e) => openDrawer(e, 'askPersonalFeedback')}>
 												<ListItemIcon>
 													<AskFeedbackIcon />

@@ -1,7 +1,7 @@
 @import '../../sass-utils/variables';
 .teams-chips {
 	margin-top: 0.25em;
-	display: flex;
+	@include flex;
 	.MuiChip-root {
 		height: 20px;
 		border-radius: 3px;

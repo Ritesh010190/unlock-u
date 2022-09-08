@@ -494,7 +494,7 @@ const GivePersonalFeedback = (props) => {
 				{Boolean(selectedRating) || hover !== -1 ? (
 					<Typography variant='body2'>{labels[hover !== -1 ? hover : parseInt(selectedRating)]}</Typography>
 				) : (
-					<> </>
+					<></>
 				)}
 				{Boolean(formData) && formData.submit && !selectedValue ? (
 					<Typography className='error-field' variant='caption' color='error'>
@@ -521,7 +521,7 @@ const GivePersonalFeedback = (props) => {
 						{label}
 					</Typography>
 				</Box>
-				<Box className='growth-ratings-slider'>
+				<Box className='growth-ratings-slider helperText-bottom'>
 					<Slider
 						defaultValue={0}
 						name={`${name}`}
@@ -537,7 +537,7 @@ const GivePersonalFeedback = (props) => {
 						disabled={disable}
 					/>
 					{Boolean(formData) && formData.submit && !selectedValue ? (
-						<Typography variant='caption' color='error'>
+						<Typography variant='caption' color='error' className='error-field'>
 							{/* {`${t('giveForPleaseSelect')} ${label}.`} */}
 							{t('giveForPleaseSelect')}
 						</Typography>
@@ -631,7 +631,7 @@ const GivePersonalFeedback = (props) => {
 											}
 										/>
 									</ListItem>
-									<List className='comments-sub-list'>
+									<List className='comments-sub-list comments-sub-given-list'>
 										<ListItem>
 											<ListItemText primary={`${feedbackData.askByRequestRemark}`} />
 										</ListItem>
@@ -754,7 +754,7 @@ const GivePersonalFeedback = (props) => {
 						<form className='okr-form-fields personal-feedback-form' noValidate autoComplete='off'>
 							{loggedInUser && !Boolean(currentUser) && !Boolean(feedbackData) ? (
 								<Box
-									className={` drawer-field-bottom ${
+									className={` drawer-field-bottom helperText-bottom ${
 										Boolean(formData) && formData.raisedForId === 0 && formData.submit ? 'error-search' : ''
 									} `}
 								>

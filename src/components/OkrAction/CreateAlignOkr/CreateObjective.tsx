@@ -342,6 +342,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					element.keyDescription = keyAttribute.keyDescription ? keyAttribute.keyDescription : element.keyDescription;
 					element.krMsg = keyAttribute.krMsg ? keyAttribute.krMsg : element.krMsg;
 					element.isNewKey = false;
+					element.weightId = keyAttribute.weightId;
+					element.confidenceId = keyAttribute.confidenceId;
 				}
 				if (resetContribtor === true) {
 					element.contributors = [];
@@ -542,6 +544,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 							) {
 								props.redirectToCycleId(goalsAttribute.objectiveCycleId);
 							} else {
+								data?.goalObjectiveId && setLocalStorageItem('updatedGoalObjId', data?.goalObjectiveId);
 								fetchOkr();
 							}
 						} else if (response && response.data && response.data.status === 400) {

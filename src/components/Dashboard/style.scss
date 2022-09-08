@@ -12,7 +12,7 @@
 	}
 	.progress-main-card {
 		@include flex;
-		flex-direction: column;
+		@include flex-direction(column);
 		@include justify-content(space-between);
 		min-width: 400px;
 		max-width: 400px;
@@ -197,7 +197,7 @@
 	}
 	.progress-card {
 		@include flex;
-		flex-direction: column;
+		@include flex-direction(column);
 		@include justify-content(space-between);
 		padding: 0.875em 1.25em;
 		max-width: 190px;
@@ -218,7 +218,7 @@
 			margin-right: 0;
 		}
 		.progress-card-bottom {
-			flex-direction: column;
+			@include flex-direction(column);
 			align-items: unset;
 			padding-bottom: 3px;
 			.okrs-count {

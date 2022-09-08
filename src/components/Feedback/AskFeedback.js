@@ -535,7 +535,10 @@ export default function AskFeedback(props) {
 									<form className='okr-form-fields' noValidate autoComplete='off'>
 										{isAskFeedback || requestOneOnOne ? (
 											<Fragment>
-												<FormControl className='drawer-search-field helperText-bottom' variant='outlined'>
+												<FormControl
+													className='drawer-search-field helperText-bottom drawer-field-bottom'
+													variant='outlined'
+												>
 													<InputLabel htmlFor='ask-feedback-from'>
 														{isAskFeedback ? t('askFeedbackFromWho') : t('withWhomOnetoOne')}
 													</InputLabel>
@@ -563,42 +566,44 @@ export default function AskFeedback(props) {
 															/>
 														)
 													)}
-													<Box className='contributors-chip '>
-														<List>
-															{formData &&
-																formData.selectedUser &&
-																formData.selectedUser.length > 0 &&
-																formData.selectedUser.map((item) => (
-																	<ListItem
-																		key={`assign_contributor_${item.employeeId}`}
-																		className={`${
-																			requestOneOnOne && defaultId === item.employeeId ? 'no-background' : ''
-																		}`}
-																	>
-																		{item.imagePath ? (
-																			<Avatar alt={`${item.firstName} ${item.lastName}`} src={item.imagePath} />
-																		) : (
-																			<Avatar
-																				style={{
-																					backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																					color: getRandomColor(item?.colorCode),
-																				}}
-																			>
-																				{getUserName(item)}
-																			</Avatar>
-																		)}
-																		<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
-																		{requestOneOnOne && defaultId === item.employeeId ? (
-																			''
-																		) : (
-																			<Button className='cancel-btn' onClick={() => removeUser(item)}>
-																				<CancelIcon />
-																			</Button>
-																		)}
-																	</ListItem>
-																))}
-														</List>
-													</Box>
+													{formData && formData.selectedUser && formData.selectedUser.length > 0 && (
+														<Box className='contributors-chip '>
+															<List>
+																{formData &&
+																	formData.selectedUser &&
+																	formData.selectedUser.length > 0 &&
+																	formData.selectedUser.map((item) => (
+																		<ListItem
+																			key={`assign_contributor_${item.employeeId}`}
+																			className={`${
+																				requestOneOnOne && defaultId === item.employeeId ? 'no-background' : ''
+																			}`}
+																		>
+																			{item.imagePath ? (
+																				<Avatar alt={`${item.firstName} ${item.lastName}`} src={item.imagePath} />
+																			) : (
+																				<Avatar
+																					style={{
+																						backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																						color: getRandomColor(item?.colorCode),
+																					}}
+																				>
+																					{getUserName(item)}
+																				</Avatar>
+																			)}
+																			<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
+																			{requestOneOnOne && defaultId === item.employeeId ? (
+																				''
+																			) : (
+																				<Button className='cancel-btn' onClick={() => removeUser(item)}>
+																					<CancelIcon />
+																				</Button>
+																			)}
+																		</ListItem>
+																	))}
+															</List>
+														</Box>
+													)}
 													{formData.selectedUser.length === 0 && formData.submit ? (
 														<Typography variant='caption' color='error' className='error-field'>
 															<ErrorIcon />

@@ -8,7 +8,7 @@ import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import { getUserDetails, GAevent } from '../../../config/utils';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
-import { getDueDays } from '../../../config/utils';
+import { getDueDays, getDueDaysText, getUserDetails } from '../../../config/utils';
 import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -426,16 +426,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 														// handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
 													}
 												}}
-												bottomChildComponent={
-													parseInt(selectedCycleDetails?.organisationCycleId) >
-													parseInt(props.userSelectedCycle?.organisationCycleId) ? (
-														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
-													) : parseInt(selectedCycleDetails?.organisationCycleId) > parseInt(currentCycleId) ? (
-														<>{`${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days term`}</>
-													) : (
-														<>{`Due in ${getDueDays(objectiveDetail.startDate, objectiveDetail.endDate)} days`}</>
-													)
-												}
+												bottomChildComponent={getDueDaysText(
+													objectiveDetail?.startDate,
+													objectiveDetail.endDate,
+													selectedCycleDetails
+												)}
 												allCycleDetails={allCycleDetails}
 												selectedCycleDetails={selectedCycleDetails}
 												setSelectedCycleDetails={setSelectedCycleDetails}
@@ -641,6 +636,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							handleClick={(e: any) => {
 								handleSaveObjective(e, 3);
 							}}
+							disabled={isAutoSaving}
 						/>
 						<Typography>{t('orLabel')}</Typography>
 						<OKRButton
