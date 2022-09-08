@@ -9,6 +9,7 @@ import {
 	MenuList,
 	Paper,
 	Popper,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
@@ -99,7 +100,12 @@ const OrganisationFilters: React.FC<any> = (props) => {
 									? 'active'
 									: ''
 							}`}
-							text={item.organisationName}
+							text={
+								item.organisationName && item.organisationName.length > 12
+									? item.organisationName.substring(0, 12) + '...'
+									: item.organisationName
+							}
+							title={item.organisationName && item.organisationName.length > 12 ? item.organisationName : ''}
 							handleClick={(e) => handleFilterClick(e, item)}
 							style={{
 								backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
@@ -116,7 +122,7 @@ const OrganisationFilters: React.FC<any> = (props) => {
 						<OKRButton title={t('moreTeams')} icon={<DownFilledArrow />} handleClick={handleToggle} />
 					</Box>
 					<Popper
-						className='popper-menu-list team-filter-list-menu'
+						className='popper-menu-list team-filter-list-menu direct-filter-menu'
 						open={openTeamMenu}
 						anchorEl={anchorEl}
 						placement='bottom-start'
@@ -147,7 +153,19 @@ const OrganisationFilters: React.FC<any> = (props) => {
 															{getUserName({ firstName: '', lastName: '', fullName: team.organisationName })}
 														</Avatar>
 													</ListItemAvatar>
-													<ListItemText primary={<Typography variant='h5'>{team.organisationName}</Typography>} />
+													<ListItemText
+														primary={
+															<>
+																{team.organisationName && team.organisationName.length > 18 ? (
+																	<Tooltip arrow title={team?.organisationName} aria-label='Teams'>
+																		<Typography>{team?.organisationName.substring(0, 18)}...</Typography>
+																	</Tooltip>
+																) : (
+																	<Typography>{team.organisationName}</Typography>
+																)}
+															</>
+														}
+													/>
 												</MenuItem>
 											))}
 										</MenuList>
