@@ -9,7 +9,7 @@ import ReactGA from 'react-ga';
 import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUpdated } from '../action/signalR';
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
-
+import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
 const signalR = require('@microsoft/signalr');
 
 export const userIdentity = () => {
@@ -910,11 +910,27 @@ export const getSelectedCycle = (cycleId, orgCycleList) => {
 	return saveCycleObject;
 };
 
-export const getDueDays = (startDt, endDt) => {
-	const startDateValue = moment(startDt);
+export const getDueDays = (startDt, endDt, checkCurrentDate) => {
+	let startDateValue = moment(startDt);
+	if (checkCurrentDate) {
+		startDateValue = moment(moment(new Date()).format('MM/DD/YYYY'));
+	}
 	const endDateValue = moment(endDt);
 	const diffInDays = endDateValue.diff(startDateValue, 'days');
 	return diffInDays + 1; // Added + 1 for - OP-9853
+};
+
+export const getDueDaysText = (startDt, endDt, selectedCycleDetails) => {
+	const daysdiff = getDueDays(startDt, endDt, selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID);
+	let dayText = daysdiff > 1 ? 'days' : 'day'
+	if (selectedCycleDetails?.cycleStatus !== Enums.CURRENT_CYCLE_ID) {
+		dayText = daysdiff + ' ' + dayText + ' term';
+	} else if (daysdiff < 0) {
+		dayText = 'Overdue by ' + (Math.abs(daysdiff) + 1) + ' ' + dayText;
+	} else {
+		dayText = 'Due in ' + daysdiff + ' ' + dayText;
+	}
+	return dayText
 };
 
 /**
@@ -937,4 +953,30 @@ export const sleep = (ms) => {
 	return new Promise((resolve) => {
 		setTimeout(resolve, ms);
 	});
+};
+
+export const confidenceIcon = (value) => {
+	switch (value) {
+		case 1:
+			return <SadEmoji />;
+		case 2:
+			return <NuetralEmoji />;
+		case 3:
+			return <HappyEmoji />;
+		default:
+			return <NotSetEmoji />
+	}
+};
+
+export const confidenceIconId = (value) => {
+	switch (value) {
+		case 1:
+			return 'conf-low';
+		case 2:
+			return 'conf-medium';
+		case 3:
+			return 'conf-high';
+		default:
+			return 'conf-notset';
+	}
 };

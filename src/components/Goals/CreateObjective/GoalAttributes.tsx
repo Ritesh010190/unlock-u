@@ -58,7 +58,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 			? objectiveDetail.isCoach
 			: false
 	);
-	const loggedInUserDetail = getUserDetails();
 	const resetContributor = () => {
 		props.updateFormDetail && props.updateFormDetail(keyData, '', '', true, parentKeyAttribute, true);
 	};
@@ -172,20 +171,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		setGaolAttrDateError({});
 
 		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
-			// const datesDifferenceInDaysStart = moment(new Date(item.startDate || new Date())).isBefore(
-			// 	new Date(formatDate(start) || new Date()),
-			// 	'days'
-			// );
-			// const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
-			// 	new Date(formatDate(date) || new Date()),
-			// 	'days'
-			// );
-			// return {
-			// 	...item,
-			// 	isTyped: false,
-			// 	startDate: datesDifferenceInDaysStart ? formatDate(start) : item.startDate,
-			// 	dueDate: datesDifferenceInDays ? formatDate(date) : item.dueDate,
-			// };
 			return {
 				...item,
 				isTyped: false,

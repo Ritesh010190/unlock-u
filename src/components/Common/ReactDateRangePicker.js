@@ -4,7 +4,7 @@ import DateRangePicker from 'react-daterange-picker';
 import { CycleDropdown } from './CycleDropdown';
 import 'react-daterange-picker/dist/css/react-calendar.css';
 import moment from 'moment';
-import { formatDate, getEndDateForEveryMonthForQuarter, getMonthDate, getMonthDateYear } from '../../config/utils';
+import { formatDate, getDueDaysText, getMonthDate, getMonthDateYear } from '../../config/utils';
 import { OKRPopover } from './OKRPopover';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { Enums } from '../../config/enums';
@@ -12,6 +12,7 @@ import AlertDialog from './Dialog';
 import { OKRButton } from './OKRButton';
 import { CalendarIcon } from '../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
+import { ForwardArrow } from '../../config/svg/ArrowSvg';
 
 // Not in use for now == below commented code is used for End Of month buttons
 /*const ToolbarComponent = ({ durationCycleDetailForRange, onChange, maximumDate }) => {
@@ -80,6 +81,7 @@ export default function ReactDateRangePicker(props) {
 		resToUseInCalendar,
 		editModee,
 		setEditModee,
+		showBottomText,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -265,7 +267,30 @@ export default function ReactDateRangePicker(props) {
 
 	return (
 		<>
-			{isDateRangeTextFieldVisible && (
+			{type === 'WeeklyTrend' && (
+				<Box className='timeline-field wt-timeline-field'>
+					<Box className='calendar-btn'>
+						<OKRButton
+							className='wt-date-btn'
+							title={selectedDateRange && selectedDateRange.start ? `${getMonthDateYear(selectedDateRange.start)}` : ''}
+							text={selectedDateRange && selectedDateRange.start ? `${getMonthDateYear(selectedDateRange.start)}` : ''}
+							handleClick={(e) => {
+								handleCalenderToggle(e);
+							}}
+						/>
+						<ForwardArrow />
+						<OKRButton
+							className='wt-date-btn'
+							title={selectedDateRange && selectedDateRange.end ? `${getMonthDateYear(selectedDateRange.end)}` : ''}
+							text={selectedDateRange && selectedDateRange.end ? `${getMonthDateYear(selectedDateRange.end)}` : ''}
+							handleClick={(e) => {
+								handleCalenderToggle(e);
+							}}
+						/>
+					</Box>
+				</Box>
+			)}
+			{type !== 'WeeklyTrend' && isDateRangeTextFieldVisible && (
 				<input
 					type='text'
 					className='form-control'
@@ -282,7 +307,7 @@ export default function ReactDateRangePicker(props) {
 					onClick={handleCalenderToggle}
 				/>
 			)}
-			{isOnlyDueDateVisible && (
+			{type !== 'WeeklyTrend' && isOnlyDueDateVisible && (
 				<Box className='timeline-field'>
 					<Box className='calendar-btn'>
 						<OKRButton
@@ -380,7 +405,11 @@ export default function ReactDateRangePicker(props) {
 							onSelect={handleSelect}
 						/>
 						<Box className='calender-footer-bar'>
-							<Typography>{bottomChildComponent}</Typography>
+							<Typography>
+								{showBottomText
+									? getDueDaysText(startDateValue, endDateValue, selectedCycleDetails)
+									: bottomChildComponent}
+							</Typography>
 							{selectionType === 'range' ? (
 								<Typography>{`${t('dateRangeBottomRightText')}: ${
 									selectionType === 'range'
@@ -395,6 +424,16 @@ export default function ReactDateRangePicker(props) {
 						</Box>
 					</Box>
 				</OKRPopover>
+			)}
+			{showBottomText && (
+				<Box className='cycle-and-remaining-days'>
+					<Typography variant='h6'>
+						{`${t('cycle')} ${
+							selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
+						}`}
+					</Typography>
+					<Typography variant='body2'>{getDueDaysText(startDateValue, endDateValue, selectedCycleDetails)}</Typography>
+				</Box>
 			)}
 			{modalProps?.open && (
 				<AlertDialog

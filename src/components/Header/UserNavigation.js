@@ -1,9 +1,8 @@
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Link } from '@material-ui/core';
-import { HOME, INSIGHT, ALIGNMENTMAPS, ADMIN, REPORTS } from '../../config/app-url';
+import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS } from '../../config/app-url';
 import { adminTabPermission } from '../../config/rolePermission';
-import { Enums } from '../../config/enums';
 
 export default function UserNavigation(props) {
 	const { currentRoute, updateRoute, location, resetOkr } = props;
@@ -52,7 +51,7 @@ export default function UserNavigation(props) {
 				}}
 			>
 				<Link>{t('insights')}</Link>
-			</MenuItem> */}
+			</MenuItem>*/}
 			<MenuItem
 				id='reports'
 				className={currentRoute === REPORTS ? 'active' : ''}

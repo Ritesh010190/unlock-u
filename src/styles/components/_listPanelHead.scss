@@ -70,3 +70,115 @@
 		color: $color-secondary1;
 	}
 }
+.okr-listing-head{
+	@include flex;
+	@include justify-content(space-between);
+	@include align-items(center);
+	padding-bottom: 10px;
+	padding-top: 1.875em;
+	.list-filter-btn {
+		padding: 0.375em 0.5em 0.375em 1em;
+		font-size: $font-size-h5;
+		background: $color-bg-filterbtn;
+		border: 1.4px solid $color-border-tile;
+		@include border-radius(43px);
+		svg {
+			margin-right: 10px;
+		}
+		&:hover,
+		&.active {
+			background: $color-white;
+			@include default-shadow;
+		}
+		.filter-txt{
+			@include flex;
+			@include align-items(center);
+			svg{
+				margin-left: 10px
+			}
+		}
+	}
+	// .expand-all {
+	// 	@include flex;
+	// 	@include align-items(center);
+	// 	margin-left: -2.25em;
+	// 	svg {
+	// 		width: 14px;
+	// 		height: 14px;
+	// 	}
+	// 	button{
+	// 		margin-right: 5px;
+	// 		padding: 8px;
+	// 		@include border-radius(30px);
+	// 	}
+	// 	.expand-txt {
+	// 		opacity: 0;
+	// 		font-size: 0px;
+	// 		text-transform: capitalize;
+	// 	}
+	// 	.expand-all-inner {
+	// 		@include flex;
+	// 		@include align-items(center);
+	// 		padding: 5px 1.0625em 5px 0.625em;
+	// 		@include border-radius(1em);
+	// 		cursor: pointer;
+	// 		@include transition-default;
+	// 		&.collapse-active {
+	// 			svg {
+	// 				@include transform(rotate(90deg));
+	// 			}
+	// 		}
+	// 	}
+	// 	&:hover {
+	// 		.expand-all-inner {
+	// 			background: $color-white;
+	// 			.expand-txt {
+	// 				opacity: 1;
+	// 				font-size: 12px;
+	// 			}
+	// 		}
+	// 		svg {
+	// 			@include transition-rotate;
+	// 		}
+	// 	}
+	// }
+	.expand-all {
+		@include flex;
+		@include align-items(center);
+		svg {
+			max-width: 13px;
+		}
+		.expand-txt {
+			opacity: 0;
+			font-size: 0px;
+			text-transform: capitalize;
+		}
+		.expand-all-inner {
+			width: 30px;
+			height: 30px;
+			margin-right: 0.25em;
+			@include flex;
+			@include align-items(center);
+			padding: 0;
+			@include border-radius(1em);
+			cursor: pointer;
+			@include transition-default;
+			background-color: transparent;
+			border: 1.4px solid transparent;
+			&.collapse-active {
+				background: $color-white;
+				border: 1.4px solid $color-border-tile;
+				svg {
+					@include transform(rotate(90deg));
+				}
+			}
+			&:hover{
+				background: $color-white;
+				border: 1.4px solid $color-border-tile;
+				svg {
+					@include transition-rotate;
+				}
+			}
+		}
+	}
+}

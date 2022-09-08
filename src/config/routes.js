@@ -45,6 +45,7 @@ import UnauthorizedAccess from '../containers/Guest/UnauthorizedAccess';
 import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
 import { InternalServerError } from '../components/InternalServerError';
+import { UnderMaintainence } from '../components/UnderMaintainence';
 import { toLower } from 'lodash';
 import { getParameterByName, GAevent, GApageView } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
@@ -449,6 +450,7 @@ export default function AppRoutes(props) {
 	const TermsOfUseComponent = () => <TermsOfUse {...props} />;
 	const LogoutComponent = () => <Logout {...props} />;
 	const InternalServerErrorComponent = () => <InternalServerError {...props} />;
+	const UnderMaintainenceComponent = () => <UnderMaintainence {...props} />;
 
 	return (
 		<Switch>
@@ -462,6 +464,7 @@ export default function AppRoutes(props) {
 			<Route path={TERMS_OF_USE} exact component={TermsOfUseComponent} />
 			<Route path={'/logout'} exact component={LogoutComponent} />
 			<Route path={'/500'} exact component={InternalServerErrorComponent} />
+			<Route path={'/under-maintenance'} exact component={UnderMaintainenceComponent} />
 
 			<RenderRoute>
 				<PrivateRoute path={ADMIN} exact component={Admin} />

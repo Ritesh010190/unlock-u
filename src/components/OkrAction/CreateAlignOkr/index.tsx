@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Paper,
@@ -39,8 +39,6 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 
 	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
 	const currentUser = getCurrentUserDetails();
-	const currentYear = getLocalStorageItem('currentYear') || null;
-	const year: any = getLocalStorageItem('year') || null;
 	const anchorRef = useRef<HTMLButtonElement>(null);
 
 	const onHandleAddUserClick = (event: any) => {
@@ -103,22 +101,6 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				}, 500);
 			}
 		}
-
-		// if (element) {
-		// 	let eleHeight = element!.offsetHeight;
-		// 	let topPos = element!.offsetTop;
-		// 	let finalPos = topPos + eleHeight;
-		// 	//topPos = topPos ? topPos - 50 : 0;
-
-		// 	setTimeout(function () {
-		// 		window.scroll({ top: 328, left: 0, behavior: 'smooth' });
-		// 	}, 500);
-		// } else {
-		// 	let finalPos = 90;
-		// 	setTimeout(function () {
-		// 		window.scroll({ top: finalPos, left: 0, behavior: 'smooth' });
-		// 	}, 500);
-		// }
 	};
 
 	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
