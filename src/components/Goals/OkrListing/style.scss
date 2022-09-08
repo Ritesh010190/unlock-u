@@ -1447,7 +1447,7 @@
 			margin-bottom: 1.5em;
 			@include flex;
 			&.owner-progress-input-area {
-				margin-bottom: 0;
+				margin-bottom: 5px;
 			}
 			.progress-link-icon {
 				width: 42px;
@@ -1472,6 +1472,10 @@
 				margin-right: 10px;
 				width: 30px;
 			}
+		}
+		.progress-owner-notes {
+			margin-bottom: 10px;
+			margin-left: 40px;
 		}
 		.btn-link-type1 {
 			svg {

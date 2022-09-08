@@ -119,7 +119,10 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 										? 'active'
 										: ''
 									}`}
-								text={item.teamName}
+								text={
+									item.teamName && item.teamName.length > 12 ? item.teamName.substring(0, 12) + '...' : item.teamName
+								}
+								title={item.teamName && item.teamName.length > 12 ? item.teamName : ''}
 								handleClick={(e) => handleFilterClick(e, item)}
 								style={{
 									backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
