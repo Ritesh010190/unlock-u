@@ -11,7 +11,7 @@ import {
 	resetNotification,
 	personalFeedbackAcceptReject,
 } from '../../action/notification';
-import { fetchProgressReport, fetchStatusReport, fetchQuarterReport, getGoalsDetails } from '../../action/myGoal';
+import { fetchProgressReport, fetchFeedbackReport, fetchStatusReport, fetchQuarterReport, getGoalsDetails } from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
 import { logoutAction } from '../../action/signin';
 import {
@@ -135,6 +135,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateProfilePic,
 			checkAlignStatus,
 			fetchProgressReport,
+			fetchFeedbackReport,
 			fetchStatusReport,
 			fetchQuarterReport,
 			getGoalsDetails,
