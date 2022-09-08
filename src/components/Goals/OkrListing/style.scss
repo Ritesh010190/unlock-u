@@ -1425,6 +1425,11 @@
 						background-repeat: no-repeat;
 						background-position: center;
 					}
+					&.show-blue-slider {
+						.MuiSlider-track {
+							background-color: $color-primary1;
+						}
+					}
 				}
 
 				.MuiSlider-mark {
@@ -2336,5 +2341,4 @@ body .MuiPopover-root {
 	top: 0;
 	width: 100%;
 	height: 100%;
-	background-color: rgba($color-primary2, 0.2);
 }
