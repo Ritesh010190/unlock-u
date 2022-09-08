@@ -594,25 +594,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Paper>
 						<Box className='popup-progress-top'>
 							<Typography variant='h5' className='popper-progress-title'>
-								{t('myProgressLabel')}
+								{`${t('myProgressLabel')} (${t('noTargetAssignedLabel')})`}
 							</Typography>
-							<Box className='progress-input-area'>
-								<Typography variant='h6'>{progressValue || 0}%</Typography>
+							<Box className='progress-input-area owner-progress-input-area'>
+								<Box className='progress-owner-percent'>
+									<Typography variant='h6'>{progressValue || 0}%</Typography>
+								</Box>
 								<Box className='progress-input-box'>
-									<Box className='popup-progress-value'>
-										<Typography variant='subtitle2'>
-											{/* {okr.metricId === 2 ? '$' : okr.metricId === 1 ? '%' : okr.metricId === 3 ? '#' : '%'} */}
-											{getMetricSymbol(okr.metricId)}
-											{abbreviateNumber(okr.startValue)}
-										</Typography>
-										<Typography variant='subtitle2'>
-											{getMetricSymbol(okr.metricId)}
-											{/* {okr.metricId === 2 ? '$' : okr.metricId === 1 ? '%' : okr.metricId === 3 ? '#' : '%'} */}
-											{abbreviateNumber(okr.targetValue)}
-										</Typography>
-										{/* <Typography variant='subtitle2'>0</Typography>
-									<Typography variant='subtitle2'>100</Typography> */}
-									</Box>
 									<TextField
 										placeholder={okr.metricId === 1 ? '100.00' : okr.metricId === 1 ? '1,000.00' : '1,000.00'}
 										value={scoreInNumber}
@@ -640,6 +628,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								)}
+							</Box>
+							<Box className='progress-owner-notes'>
+								<Typography variant='h6'>{t('ownerProgressNotes')}</Typography>
 							</Box>
 							<OKRButton
 								className='btn-link-type1'

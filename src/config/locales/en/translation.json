@@ -999,5 +999,7 @@
 	"disableUserDeleteMsg": "Team Leader of this team cannot be removed from member list",
 	"checkinUnsavedMessage":"You've unsaved items and they may be lost if you move away without saving.",
 	"leave":"Leave",
-	"stay":"Stay"
+	"stay":"Stay",
+	"noTargetAssignedLabel":"No Target Assigned",
+	"ownerProgressNotes": "You can still contribute to the overall progress."
 }

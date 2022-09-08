@@ -1446,6 +1446,9 @@
 		.progress-input-area {
 			margin-bottom: 1.5em;
 			@include flex;
+			&.owner-progress-input-area {
+				margin-bottom: 0;
+			}
 			.progress-link-icon {
 				width: 42px;
 				height: 38px;
@@ -1457,6 +1460,17 @@
 				.MuiInputBase-root {
 					background: $color-white;
 				}
+				.MuiInputAdornment-root {
+					margin-right: 0;
+				}
+			}
+			.progress-owner-percent {
+				@include flex;
+				@include align-items(center);
+				@include justify-content(flex-end);
+				margin-top: 12px;
+				margin-right: 10px;
+				width: 30px;
 			}
 		}
 		.btn-link-type1 {
