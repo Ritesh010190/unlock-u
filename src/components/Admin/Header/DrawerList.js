@@ -12,7 +12,7 @@ import Logo from '../../../images/okr-logo.svg';
 import { getQuarterStartEnd, getReadTimer } from '../../../config/utils';
 import { LeftArrow } from '../../../config/svg/ArrowSvg';
 import { GlossaryIcon, FaqIcon, OKRExamIcon, NewTabIcon } from '../../../config/svg/CommonSvg';
-import { OKRButton } from '../../Common/OKRButton';
+import DownloadReports from '../../Admin/Header/DownloadReports';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -152,6 +152,7 @@ export default function DrawerList(props) {
 				</MenuList>
 
 				{/* {userDetail && userDetail.roleId && userDetail.roleId === 1 && <DownloadReports {...props} />} */}
+				<DownloadReports {...props} />
 			</Box>
 			<Box className='drawer-bottom-links'>
 				{/* <MenuList className='academy-link'>
