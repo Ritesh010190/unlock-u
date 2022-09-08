@@ -81,6 +81,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					...props.appDrawerInfo,
 					isProgressPopperOpened: false,
 				});
+				setIsProgressUpdated(false);
 			} else {
 				props.isAnyDrawerOpened({
 					...props.appDrawerInfo,
@@ -91,22 +92,24 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	}, [anchorEl]);
 
 	useEffect(() => {
-		if (anchorEl !== null) {
+		if (anchorEl === null) {
+			setProgressEdited(false);
+		} else {
 			if (notesContent || isProgressUpdated) {
 				setProgressEdited(true);
-			} else {
-				setProgressEdited(false);
 			}
 		}
-	}, [notesContent, isProgressUpdated]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [notesContent, isProgressUpdated, anchorEl]);
 
 	useEffect(() => {
 		if (anchorEl !== null && type !== 'krAlignmentMap') {
-			let scoreFromPercentage: any = getValueFromPercentage(okr.targetValue, scoreValue, okr.startValue);
-			setScoreInNumber(scoreFromPercentage);
+			// let scoreFromPercentage: any = getValueFromPercentage(okr.targetValue, scoreValue, okr.startValue);
+			setScoreInNumber(okr?.currentValue);
 			setProgressValue(scoreValue);
 			// setProgressPercentageValue(0);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [anchorEl]);
 
 	let currentYear = getLocalStorageItem('currentYear');
@@ -133,6 +136,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (showEditLoader.id > 0) {
 			setShowNotes(true);
+			handleClose('');
 		}
 	}, [showEditLoader]);
 
@@ -191,11 +195,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			event.preventDefault();
 			event.stopPropagation();
 		}
-		if (currentId !== 'tribute-container') {
-			setAnchorEl(null);
-			setOpenProgressDetail(false);
-			setNotesContent('');
-		}
+		// if (currentId !== 'tribute-container') {
+		setAnchorEl(null);
+		setOpenProgressDetail(false);
+		setNotesContent('');
+		setIsProgressUpdated(false);
+		// }
 		setProgressEdited(false);
 		// setShowNotes(false);
 	};
@@ -229,6 +234,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		setScoreInNumber(score);
 		setProgressPercentageValue(percentage);
 		setProgressValue(newValue);
+		// setProgressEdited(false);
 		setIsProgressUpdated(true);
 		// updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear, parentOkr);
 	};
@@ -250,11 +256,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		}
 		const regexp = /^[0-9\\.b]+$/;
 		if (newValue === '' || regexp.test(newValue)) {
-			newValue = parseInt(!Boolean(newValue) ? '' : newValue);
+			newValue = !Boolean(newValue) ? '' : newValue;
 			// setProgressValue(newValue);
 			setProgressPercentageValue(newValue);
-			setIsProgressUpdated(true);
 			if (type !== 'krAlignmentMap') {
+				setIsProgressUpdated(true);
 				setScoreInNumber(newValue);
 				// let score = getPercentageOfKr(okr.startValue, newValue, okr.targetValue);
 				// setProgressValue(score);
@@ -262,7 +268,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				// setScoreInNumber(scoreFromPercentage);
 				let score = getPercentageOfKr(okr.startValue, newValue, okr.targetValue);
 				let percentage = getPercentageOfKr(okr.startValue, score, okr.targetValue);
-				setProgressValue(score);
+				setProgressValue(score < 0 ? 0 : score);
 			} else {
 				setProgressValue(newValue);
 				if (regexp.test(newValue)) {
@@ -302,9 +308,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (parseFloat(okr.currentValue) !== parseFloat(scoreInNumber)) {
 			updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, scoreInNumber || 0, currentYear, parentOkr);
 		}
-		setAnchorEl(null);
-		setOpenProgressDetail(false);
-		setProgressEdited(false);
+		// setAnchorEl(null);
+		// setOpenProgressDetail(false);
+		// setProgressEdited(false);
 	};
 
 	const handleSaveNotes = async (e: any) => {
@@ -338,7 +344,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				setNotesContent('');
 				showCoversationLoader(false);
 				setShowNotes(false);
-				setProgressEdited(false);
+				// setProgressEdited(false);
 			} else {
 				const responseAPI = response.data.messageList;
 				const keys = Object.keys(responseAPI);
@@ -390,7 +396,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		return (
 			<Paper>
 				<Typography variant='h5' className='popper-progress-title'>
-					{t('updateProgressLabel --- 1')}
+					{t('updateProgressLabel')}
 				</Typography>
 				{okr.metricId === 1 ? (
 					//=== Percentage
@@ -621,14 +627,34 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											handleFieldChange(e.target.value);
 										}}
 										name='currency'
-										InputProps={{
-											inputComponent: NumberFormatComponent,
-											startAdornment: (
-												<InputAdornment position='start'>
-													{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
-												</InputAdornment>
-											),
-										}}
+										{...(okr.metricId === 1
+											? {
+													InputProps: {
+														startAdornment: (
+															<InputAdornment position='start'>
+																{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+															</InputAdornment>
+														),
+													},
+											  }
+											: {
+													InputProps: {
+														inputComponent: NumberFormatComponent,
+														startAdornment: (
+															<InputAdornment position='start'>
+																{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+															</InputAdornment>
+														),
+													},
+											  })}
+										// InputProps={{
+										// 	inputComponent: NumberFormatComponent,
+										// 	startAdornment: (
+										// 		<InputAdornment position='start'>
+										// 			{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+										// 		</InputAdornment>
+										// 	),
+										// }}
 									/>
 								</Box>
 								{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
@@ -738,26 +764,49 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<Box className='progress-input-area'>
 								<Box className='progress-link-icon'></Box>
 								<Box className='progress-input-box'>
-									<TextField
-										placeholder={okr.metricId === 1 ? '100.00' : okr.metricId === 1 ? '1,000.00' : '1,000.00'}
-										value={scoreInNumber}
-										inputProps={{
-											maxLength: Enums.MAX_LENGTH_CURRENT_TARGET,
-											inputType: okr.metricId === 1 ? '' : 'numberFieldProgress',
-										}}
-										onChange={(e: any) => {
-											handleFieldChange(e.target.value);
-										}}
-										name='currency'
-										InputProps={{
-											inputComponent: NumberFormatComponent,
-											startAdornment: (
-												<InputAdornment position='start'>
-													{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
-												</InputAdornment>
-											),
-										}}
-									/>
+									{okr.metricId === 1 ? (
+										<TextField
+											placeholder={okr.metricId === 1 ? '100.00' : okr.metricId === 1 ? '1,000.00' : '1,000.00'}
+											value={scoreInNumber}
+											inputProps={{
+												maxLength: Enums.MAX_LENGTH_CURRENT_TARGET,
+												inputType: 'numberFieldProgress',
+											}}
+											onChange={(e: any) => {
+												handleFieldChange(e.target.value);
+											}}
+											name='percentage'
+											InputProps={{
+												inputComponent: NumberFormatComponent,
+												startAdornment: (
+													<InputAdornment position='start'>
+														{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+													</InputAdornment>
+												),
+											}}
+										/>
+									) : (
+										<TextField
+											placeholder={okr.metricId === 1 ? '100.00' : okr.metricId === 1 ? '1,000.00' : '1,000.00'}
+											value={scoreInNumber}
+											inputProps={{
+												maxLength: Enums.MAX_LENGTH_CURRENT_TARGET,
+												inputType: 'numberFieldProgress',
+											}}
+											onChange={(e: any) => {
+												handleFieldChange(e.target.value);
+											}}
+											name='currency'
+											InputProps={{
+												inputComponent: NumberFormatComponent,
+												startAdornment: (
+													<InputAdornment position='start'>
+														{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+													</InputAdornment>
+												),
+											}}
+										/>
+									)}
 								</Box>
 								{showEditLoader && okr.goalKeyId === showEditLoader.id && showEditLoader.status === 'pending' && (
 									<Box className='progress-save-loader'>
@@ -1445,10 +1494,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const scaleStyle = {
 		transform: `scale(${scaleValue})`,
 	};
-
+	console.log(progressEdited, type);
 	return (
 		<Fragment>
-			{progressEdited && <Box className='progress-blanket'></Box>}
+			{progressEdited && type !== 'krAlignmentMap' && <Box className='progress-blanket'></Box>}
 			{type === 'krAlignmentMap' ? (
 				<Fragment>
 					{okr?.objectiveType === 2 && okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
