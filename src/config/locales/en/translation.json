@@ -1000,5 +1000,16 @@
 	"switchUser":"Switch User",
 	"switchback":"Switch Back",
 	"accountSettings":"Account Settings",
-	"myProfile":"My Profile"
+	"myProfile":"My Profile",
+	"checkinUnsavedMessage":"You've unsaved items and they may be lost if you move away without saving.",
+	"leave":"Leave",
+	"stay":"Stay",
+	"okrExamples":"OKR Examples",
+	"faqs":"FAQs",
+	"glossary":"Glossary",
+	"downloadReport":"Download Reports",
+	"productFeedback":"Product Feedback",
+	"quarterReport":"Quarter Report",
+	"progressReport":"Progress Report",
+	"statusReport":"Status Report"
 }
