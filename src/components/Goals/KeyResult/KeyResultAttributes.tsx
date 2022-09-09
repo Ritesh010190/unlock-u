@@ -975,7 +975,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									selectedCycleDetails={okrCycleDetail}
 									showBottomText={true}
 								/>
-								
 							</Box>
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 								<KrConfidence
@@ -1226,6 +1225,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													shrink: true,
 												}}
 												inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+												name={selectedMetricDetail?.selectedMetric?.name !== 'Percentage' ? 'currency' : ''}
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
