@@ -482,6 +482,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											InputLabelProps={{
 												shrink: true,
 											}}
+											name={selectedMetric.name !== 'Percentage' ? 'currency' : ''}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
 												...(selectedMetric.name !== 'Percentage' && {
@@ -538,6 +539,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 												shrink: true,
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+											name={selectedMetric.name !== 'Percentage' ? 'currency' : ''}
 											InputProps={{
 												...(selectedMetric.name !== 'Percentage' && {
 													inputComponent: NumberFormatComponent,
