@@ -180,6 +180,10 @@ body {
 					li {
 						padding: 0px 2.85em;
 						background: none !important;
+						cursor: default;
+						.MuiTouchRipple-root {
+							display: none;
+						}
 						a {
 							background: $color-threshold;
 							height: 70px;
