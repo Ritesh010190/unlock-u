@@ -94,11 +94,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (anchorEl === null) {
 			setProgressEdited(false);
-		} else {
-			if (notesContent || isProgressUpdated) {
-				setProgressEdited(true);
-			}
 		}
+		// } else {
+		// 	if (notesContent || isProgressUpdated) {
+		// 		setProgressEdited(true);
+		// 	}
+		// }
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [notesContent, isProgressUpdated, anchorEl]);
 
@@ -188,7 +189,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		setOpenProgressDetail(false);
 	};
 
-	const handleCloseProgressPopper = (event: any) => {
+	const handleCloseProgressPopper = (event: any, type: number) => {
 		let currentId;
 		if (event) {
 			currentId = event.target?.lastChild?.className || null;
@@ -196,12 +197,17 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			event.stopPropagation();
 		}
 		// if (currentId !== 'tribute-container') {
-		setAnchorEl(null);
-		setOpenProgressDetail(false);
-		setNotesContent('');
-		setIsProgressUpdated(false);
 		// }
-		setProgressEdited(false);
+		if (type !== 1 && (notesContent || isProgressUpdated)) {
+			setIsProgressUpdated(true);
+			setProgressEdited(true);
+		} else {
+			setAnchorEl(null);
+			setOpenProgressDetail(false);
+			setNotesContent('');
+			setIsProgressUpdated(false);
+			setProgressEdited(false);
+		}
 		// setShowNotes(false);
 	};
 
@@ -391,7 +397,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const handleComment = () => {
 		setOpenComment((prev) => !prev);
 	};
-
+	const handleBlanketClicked = () => {
+		setProgressEdited(true);
+	};
 	const getActionableAlignmentMapPB = () => {
 		return (
 			<Paper>
@@ -701,7 +709,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								id={'progress-cancel'}
 								icon={<CancelIcon />}
 								handleClick={(e) => {
-									handleCloseProgressPopper(e);
+									handleCloseProgressPopper(e, 1);
 								}}
 							/>
 							<OKRButton
@@ -1033,7 +1041,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								id={'progress-cancel'}
 								icon={<CancelIcon />}
 								handleClick={(e) => {
-									handleCloseProgressPopper(e);
+									handleCloseProgressPopper(e, 1);
 								}}
 								// disabled={checkDisable()}
 							/>
@@ -1549,7 +1557,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			{progressEdited && type !== 'krAlignmentMap' && <Box className='progress-blanket'></Box>}
+			{isProgressUpdated && type !== 'krAlignmentMap' && (
+				<Box className='progress-blanket' onClick={handleBlanketClicked}></Box>
+			)}
 			{type === 'krAlignmentMap' ? (
 				<Fragment>
 					{okr?.objectiveType === 2 && okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
@@ -1863,7 +1873,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							>
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
-										<ClickAwayListener onClickAway={handleCloseProgressPopper}>
+										<ClickAwayListener onClickAway={(e) => handleCloseProgressPopper(e, 0)}>
 											{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
 										</ClickAwayListener>
 									</Grow>
