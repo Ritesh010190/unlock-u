@@ -1314,6 +1314,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					currentUser={{ employeeId: drawer.employeeId, firstName: drawer.okrData.firstName }}
 					showPersonalFeedback={false}
 					setFeedbackData={() => {}}
+					isPeoplePage={true}
 				/>
 			)}
 
