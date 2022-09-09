@@ -9,7 +9,7 @@ import noRecordFound from '../../images/search-placeholder.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 
 const ViewPersonalFeedback = (props) => {
-	const { viewPersonalFeedback, setLoader, userDetail, currentUser, setFormDataUpdated, loader, feedbackData, peopleViewFeedback } = props;
+	const { viewPersonalFeedback, setLoader, userDetail, currentUser, setFormDataUpdated, loader, feedbackData, peopleViewFeedback, isPeoplePage } = props;
 	const { t } = useTranslation();
 	const [viewPFList, setViewPFList] = useState([]);
 	const [sortFeedback, setSortFeedback] = useState(true);
@@ -217,6 +217,7 @@ const ViewPersonalFeedback = (props) => {
 											search: searchFeedback,
 										})
 									}
+									isPeoplePage={isPeoplePage}
 								/>
 							) : (
 								<Box

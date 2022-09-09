@@ -69,6 +69,7 @@ import {
 	getWeeklyTrendDetails,
 	getConfidenceAlertDetails,
 	peopleViewFeedback,
+	fetchFeedbackReport,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -364,6 +365,7 @@ const mapDispatchToProps = (dispatch) =>
 			getWeeklyTrendDetails,
 			getConfidenceAlertDetails,
 			peopleViewFeedback,
+			fetchFeedbackReport,
 		},
 		dispatch
 	);
