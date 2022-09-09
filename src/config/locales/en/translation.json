@@ -1009,5 +1009,6 @@
 	"progressReport":"Progress Report",
 	"statusReport":"Status Report",
 	"directPersonalFeedbackReport":"My Direct Reportees Personal Feedback Report",
-	"orgPersonalFeedbackReport":"Org. Personal Feedback Report"
+	"orgPersonalFeedbackReport":"Org. Personal Feedback Report",
+	"peoplePersonalFeedback": "{{name}}'s Personal Feedback"
 }

@@ -61,6 +61,9 @@ import {
 	updateConfidenceData,
 	getWeeklyTrendDetails,
 	getConfidenceAlertDetails,
+	peopleViewFeedback,
+	
+	fetchFeedbackReport,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -84,6 +87,7 @@ import {
 	resetFeedback,
 	requestOneToOneFeedback,
 	commentFeedback,
+
 } from '../../action/feedback';
 import {
 	requestOneToOnePersonalFeedback,
@@ -95,6 +99,7 @@ import {
 	cancelRequestPersonalFeedback,
 	requestAgainPersonalFeedback,
 	viewPersonalFeedback,
+
 } from '../../action/personalFeedback';
 import { fetchNotification } from '../../action/notification';
 import {
@@ -308,6 +313,8 @@ const mapDispatchToProps = (dispatch) =>
 			updateConfidenceData,
 			getWeeklyTrendDetails,
 			getConfidenceAlertDetails,
+			peopleViewFeedback,
+			fetchFeedbackReport,
 		},
 		dispatch
 	);
