@@ -70,6 +70,14 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 					requestOneOnOne: false,
 				});
 				break;
+				case 'peopleViewFeedback':
+				setDrawer({
+					viewPersonalFeedback: true,
+					askPersonalFeedback: false,
+					givePersonalFeedback: false,
+					requestOneOnOne: false,
+				});
+				break;
 			case 'requestOneOnOne':
 				setDrawer({
 					viewPersonalFeedback: false,
@@ -279,12 +287,14 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('giveFeedbackPF')} />
 											</MenuItem>
-											<MenuItem id='ppl-req-one-btn' onClick={(e) => openDrawer(e, 'requestOneOnOne')}>
+											{(currentUser && props.listOkrResult?.isReportingTo) && (
+											<MenuItem id='ppl-req-one-btn' onClick={(e) => openDrawer(e, 'peopleViewFeedback')}>
 												<ListItemIcon>
 													<RequestOneOnOneIcon />
 												</ListItemIcon>
-												<ListItemText primary={t('requestOnetoOne')} />
-											</MenuItem>
+												<ListItemText primary={t('viewFeedbackPF')} />
+											</MenuItem>)}
+
 										</MenuList>
 									</ClickAwayListener>
 								</Paper>
@@ -303,6 +313,7 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 					feedbackData={props.feedbackData}
 					showPersonalFeedback={showPersonalFeedback}
 					setFeedbackData={setFeedbackData}
+	                currentUser={currentUser}
 				/>
 			)}
 			{drawer.askPersonalFeedback && (
