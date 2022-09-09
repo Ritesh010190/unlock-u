@@ -138,6 +138,7 @@ export const UPDATE_DUE_DATE = `${OkrManagement}/MyGoals/UpdateDueDate`;
 export const AVG_OKR_REPORT = `${OkrManagement}/Report/AvgOkrReport`;
 export const WEEKLY_KR_REPORT = `${OkrManagement}/Report/WeeklyKrReports`;
 export const MOST_FEEDBACK_REPORT = `${FEEDBACK_BASE_URL}/Feedback/MostFeedbackReport`;
+export const PERSONAL_FEEDBACK_REPORT = `${FEEDBACK_BASE_URL}/export`;
 export const WEEKLY_KR_GROWTH_REPORT = `${OkrManagement}/Report/KrUpdateGrowthCycle`;
 export const LEAST_RISK_OKR_REPORT = `${OkrManagement}/Report/MostLeastOkrRisk`;
 export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResultRisk`;

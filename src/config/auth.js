@@ -101,6 +101,29 @@ const toDate = (eObj) => {
 	return currentDate;
 };
 
+export const downloadXLSFile = async (path, data, method, axiosConfig) => {
+	// Its important to set the 'Content-Type': 'blob' and responseType:'arraybuffer'.
+	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
+	const tenantId = getLocalStorageItem('TenantId');
+
+	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+	const token = jwtDecode(myToken || tokenId);
+	let tokenExpTime = token && token?.exp ? toDate(token.exp) : 0; // get current date
+	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 5, 0, 0); //set token exp time to 5 min before
+	axiosConfig = {...axiosConfig, responseType: 'arraybuffer'}
+	const headers = {
+		'Content-Type': 'blob',
+		OriginHost: originHost,
+		TenantId: tenantId,
+		UserIdentity: userIdentity(),
+		CurrentCycle: currentCycle(),
+		'Access-Control-Allow-Origin': '*',
+		'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
+	};
+
+	return initiateAxiosCall(method, path, headers, data, axiosConfig);
+}
+
 export const request = async (path, data, method, axiosConfig) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	const loginRequired = getLocalStorageItem('signInStatus');

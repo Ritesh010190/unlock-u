@@ -499,7 +499,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -975,4 +975,17 @@ export const confidenceIconId = (value) => {
 		default:
 			return 'conf-notset';
 	}
+};
+
+export const getPercentage = (startValue, endValue) => {
+	return Math.round((startValue / endValue) * 100);
+};
+
+export const getValueFromPercentage = (targetVal, percentage, startValue, currentValue) => {
+	return (((targetVal - startValue) * percentage) / 100 + startValue).toFixed(2);
+};
+
+export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
+	let percentage = Math.round(((currentValue - startValue) / (targetValue - startValue)) * 100);
+	return percentage > 100 ? 100 : percentage;
 };

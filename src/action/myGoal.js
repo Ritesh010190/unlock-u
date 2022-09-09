@@ -16,6 +16,7 @@ import {
 	fetchQuarterReportAPI,
 	fetchStatusReportAPI,
 	fetchProgressReportAPI,
+	fetchFeedbackReportAPI,
 	getGoalsDetailsAPI,
 	updateSequenceAPI,
 	getOkrMasterDataApi,
@@ -462,6 +463,12 @@ export const fetchQuarterReport = (data) => {
 export const fetchProgressReport = (data) => {
 	return () => {
 		return fetchProgressReportAPI(data);
+	};
+};
+
+export const fetchFeedbackReport = (data) => {
+	return () => {
+		return fetchFeedbackReportAPI(data);
 	};
 };
 

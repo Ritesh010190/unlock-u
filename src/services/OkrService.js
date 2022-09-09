@@ -1,4 +1,4 @@
-import { getRequest, postRequest, deleteRequest, putRequest, postRequestFreeTrial } from '../config/auth';
+import { getRequest, postRequest, deleteRequest, putRequest, postRequestFreeTrial, downloadXLSFile } from '../config/auth';
 import {
 	OKR_LISTING,
 	ADD_GOALS,
@@ -18,6 +18,7 @@ import {
 	QUARTER_REPORT,
 	STATUS_REPORT,
 	PROGRESS_REPORT,
+	PERSONAL_FEEDBACK_REPORT,
 	GET_OWNER_TEAMS,
 	MY_GOAL_DETAIL,
 	ALIGNMENT_GRAPH_DETAIL,
@@ -109,6 +110,7 @@ export const downloadPdfAPI = (data) => postRequest(`${DOWNLOAD_GOAL_PDF}?${data
 export const fetchQuarterReportAPI = (data) => getRequest(`${QUARTER_REPORT}?${data}`, data);
 export const fetchStatusReportAPI = (data) => getRequest(`${STATUS_REPORT}?${data}`, data);
 export const fetchProgressReportAPI = (data) => getRequest(`${PROGRESS_REPORT}?${data}`, data);
+export const fetchFeedbackReportAPI = (data) => downloadXLSFile(`${PERSONAL_FEEDBACK_REPORT}?${data}`, data);
 export const updateSequenceAPI = (data) => putRequest(`${UPDATE_OKR_SEQUENCE}`, data);
 
 /** okr master data API */
