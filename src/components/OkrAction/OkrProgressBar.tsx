@@ -595,7 +595,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 	const getActionableProgressBar = () => {
 		return (
-			<Fragment>
+			<Box>
 				{okr.importedId === 0 ? (
 					<Paper>
 						<Box className='popup-progress-top'>
@@ -1050,7 +1050,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						</Box>
 					</Paper>
 				)}
-			</Fragment>
+			</Box>
 		);
 	};
 
