@@ -417,7 +417,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 														// handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
 													}
 												}}
-												bottomChildComponent={getDueDaysText(objectiveDetail?.startDate, objectiveDetail.endDate, selectedCycleDetails)}
+												bottomChildComponent={getDueDaysText(
+													objectiveDetail?.startDate,
+													objectiveDetail.endDate,
+													selectedCycleDetails
+												)}
 												allCycleDetails={allCycleDetails}
 												selectedCycleDetails={selectedCycleDetails}
 												setSelectedCycleDetails={setSelectedCycleDetails}
@@ -432,7 +436,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												setSelectedDateRange={setSelectedDateRange}
 												isCreationFlow={true}
 												KRDateRangeDetail={OKRDateRangeDetail || null}
-		
 											/>
 											{/* <DatePicker
 												className='calender-popup'
@@ -473,8 +476,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								</Box>
 								<Box className='okr-col4'>
 									<Box className='obj-progress'>
-										<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
-										<Typography variant='h6'>{t('notSubmitted')}</Typography>
+										<Box className='obj-progress-slider'>
+											<Typography variant='h2'>
+												0<sup>%</sup>
+											</Typography>
+											<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
+										</Box>
+										{/* <Typography variant='h6'>{t('notSubmitted')}</Typography> */}
 									</Box>
 								</Box>
 							</Fragment>
