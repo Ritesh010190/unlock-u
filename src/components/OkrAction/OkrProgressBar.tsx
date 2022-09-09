@@ -600,7 +600,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Paper>
 						<Box className='popup-progress-top'>
 							<Typography variant='h5' className='popper-progress-title'>
-								{`${t('myProgressLabel')} (${t('noTargetAssignedLabel')})`}
+								{t('myProgressLabel')}
 							</Typography>
 							<Box className='progress-input-area owner-progress-input-area'>
 								<Box className='progress-owner-percent'>
@@ -754,9 +754,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											value={progressValue}
 											min={0}
 											max={100}
-											valueLabelDisplay='off'
-											marks={false}
-											step={10}
+											//valueLabelDisplay='off'
+											//marks={false}
+											//step={10}
 											// onChangeCommitted={handleSliderChange}
 											onChange={(e, val) => {
 												setProgressValue(val);
@@ -1220,7 +1220,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const getNonActionableProgressBar = () => {
 		return (
 			<Paper>
-				<Box className='progress-non-actionable'>
+				<Box className='popup-progress-top progress-non-actionable'>
 					<Typography variant='body1' className='non-action-text'>
 						{t('wantsContribution', {
 							name: okr.ownerFirstName
