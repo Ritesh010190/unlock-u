@@ -64,7 +64,7 @@ body {
 			.drawer-link-list {
 				padding: 0;
 				flex: 1 1;
-				max-height: calc(100% - 150px); //calc(100% - 244px);
+				max-height: calc(100% - 232px);
 				overflow: auto;
 				@include custom-scrollbar;
 				li {
@@ -123,8 +123,8 @@ body {
 				.download-report-head {
 					padding: 0 1em 0 40px;
 					position: relative;
-					margin-top: 12px;
-					margin-bottom: 7px;
+					margin-top: 8px;
+					margin-bottom: 5px;
 					span {
 						position: relative;
 						background: $color-white;
@@ -175,14 +175,14 @@ body {
 					}
 				}
 				.academy-link {
-					margin-bottom: 20px;
+					margin-bottom: 16px;
 					padding: 0;
 					li {
 						padding: 0px 2.85em;
 						background: none !important;
 						a {
 							background: $color-threshold;
-							height: 73px;
+							height: 70px;
 							@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
 							@include border-radius(6px);
 							color: $color-white;

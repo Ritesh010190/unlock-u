@@ -499,7 +499,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) { }
+	} catch (e) {}
 };
 
 const getMonths = (start, end) =>
@@ -918,7 +918,7 @@ export const getDueDays = (startDt, endDt, checkCurrentDate) => {
 };
 export const getDueDaysText = (startDt, endDt, selectedCycleDetails) => {
 	const daysdiff = getDueDays(startDt, endDt, selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID);
-	let dayText = daysdiff > 1 ? 'days' : 'day'
+	let dayText = daysdiff > 1 ? 'days' : 'day';
 	if (selectedCycleDetails?.cycleStatus !== Enums.CURRENT_CYCLE_ID) {
 		dayText = daysdiff + ' ' + dayText + ' term';
 	} else if (daysdiff < 0) {
@@ -926,7 +926,7 @@ export const getDueDaysText = (startDt, endDt, selectedCycleDetails) => {
 	} else {
 		dayText = 'Due in ' + daysdiff + ' ' + dayText;
 	}
-	return dayText
+	return dayText;
 };
 
 /**
@@ -988,4 +988,7 @@ export const getValueFromPercentage = (targetVal, percentage, startValue, curren
 export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 	let percentage = Math.round(((currentValue - startValue) / (targetValue - startValue)) * 100);
 	return percentage > 100 ? 100 : percentage;
+};
+export const openPost = (url, params) => {
+	window.open(url + params.payload, '_blank');
 };

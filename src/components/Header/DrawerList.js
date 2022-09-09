@@ -1,19 +1,22 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import CryptoJS from 'crypto-js';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Typography, Box, IconButton } from '@material-ui/core';
+import jwtDecode from 'jwt-decode';
 import { UnlockOkrIcon, OpinionIcon } from '../../config/svg/DrawerSvg';
 import { CloseIcon } from '../../config/svg/GlobalSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
 import Dialog from '@material-ui/core/Dialog';
 import '../../styles/pages/about/about.scss';
 import Logo from '../../images/okr-logo.svg';
-import { getQuarterStartEnd } from '../../config/utils';
+import { getQuarterStartEnd, openPost } from '../../config/utils';
 import { CallOutTooltip } from '../../components/OkrAction/CallOutTooltip';
 import DownloadReports from '../Admin/Header/DownloadReports';
 import { LeftArrow } from '../../config/svg/ArrowSvg';
 import { GlossaryIcon, FaqIcon, OKRExamIcon, NewTabIcon } from '../../config/svg/CommonSvg';
 import { OKRButton } from '../Common/OKRButton';
+import { LEARNING } from '../../config/constant';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -71,6 +74,8 @@ export default function DrawerList(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [aboutUsOpen, setAboutUsOpen] = useState(false);
 	const { t } = useTranslation();
+	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
+
 	const handleMenuClick = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -145,7 +150,16 @@ export default function DrawerList(props) {
 	// 	}
 	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
 	// }, [props.currentRoute, props.listOkrSuccess, props.dashboardCurrentTab]);
-
+	const handleNavigateToLearning = () => {
+		const unique_name = jwtDecode(getLocalStorageItem('accessTokenId'))?.unique_name || '';
+		const static_token = 'poiuytrewq0987654321';
+		const body = `${unique_name}${static_token}`;
+		const hash = CryptoJS.MD5(body);
+		const payloadToSend = `?access_token=${accessTokenId}&securitykey(${hash})`;
+		const params = [];
+		params['payload'] = payloadToSend;
+		openPost(LEARNING, params);
+	};
 	return (
 		<Fragment>
 			<Box className='drawer-nav-head'>
@@ -207,9 +221,9 @@ export default function DrawerList(props) {
 						</Link>
 					</MenuItem>
 				)} */}
-				{/* <MenuList className='academy-link'>
+				<MenuList className='academy-link'>
 					<MenuItem id='academy-link'>
-						<Link>
+						<Link onClick={handleNavigateToLearning}>
 							<Box>
 								<Typography variant='body2'>{t('Learn about OKRs!')}</Typography>
 								<Typography variant='h4'>{t('Unlock:Academy')}</Typography>
@@ -217,7 +231,7 @@ export default function DrawerList(props) {
 							<OKRButton className='academy-btn' icon={<NewTabIcon />}></OKRButton>
 						</Link>
 					</MenuItem>
-				</MenuList> */}
+				</MenuList>
 				<MenuList className='bottom-link-info'>
 					<MenuItem id='about-link'>
 						<Link onClick={(e) => openAboutUs(e, true)}>
