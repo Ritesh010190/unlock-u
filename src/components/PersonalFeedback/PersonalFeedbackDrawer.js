@@ -13,7 +13,7 @@ import { DrawerTransitionSetting } from '../../config/utils';
 import { OKRButton } from '../Common/OKRButton';
 
 const PersonalFeedbackDrawer = (props) => {
-	const { type, openDrawer, loggedInUser, currentUser, showPersonalFeedback, setFeedbackData } = props;
+	const { type, openDrawer, loggedInUser, currentUser, showPersonalFeedback, setFeedbackData, isPeoplePage } = props;
 	const { t } = useTranslation();
 	const givenListRef = useRef(null);
 	const [modalWarningOpen, setWarningModalOpen] = useState(false);
@@ -187,6 +187,7 @@ const PersonalFeedbackDrawer = (props) => {
 										currentUser={currentUser}
 										feedbackData={props.feedbackData}
 										setIsDownloadDisabled={setIsDownloadDisabled}
+										isPeoplePage={isPeoplePage}
 									/>
 								)}
 								{type === 'askPersonalFeedback' && (
