@@ -184,13 +184,16 @@ body {
 						.MuiTouchRipple-root {
 							display: none;
 						}
-						a {
+						.academy-link-wrap {
 							background: $color-threshold;
 							height: 70px;
 							@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
 							@include border-radius(6px);
 							color: $color-white;
 							padding: 15px 20px;
+							@include flex;
+							width: 100%;
+							cursor: pointer;
 							h4 {
 								color: $color-white;
 								font-weight: $font-weight-bold;
@@ -212,6 +215,9 @@ body {
 								margin-left: 21px;
 								svg {
 									margin: 0px;
+									width: 14px;
+									height: 14px;
+									min-width: 14px;
 									path {
 										fill: $color-white;
 									}

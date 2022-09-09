@@ -172,13 +172,13 @@ export default function DrawerList(props) {
 			<Box className='drawer-bottom-links'>
 				<MenuList className='academy-link'>
 					<MenuItem id='academy-link'>
-						<Link onClick={handleNavigateToLearning}>
+						<Box className='academy-link-wrap' onClick={handleNavigateToLearning}>
 							<Box>
 								<Typography variant='body2'>{t('Learn about OKRs!')}</Typography>
 								<Typography variant='h4'>{t('Unlock:Academy')}</Typography>
 							</Box>
 							<OKRButton className='academy-btn' icon={<NewTabIcon />}></OKRButton>
-						</Link>
+						</Box>
 					</MenuItem>
 				</MenuList>
 				<MenuList className='bottom-link-info'>
