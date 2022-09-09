@@ -740,7 +740,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</MenuItem>,
 												<MenuItem
 													key={`giveDirectReport`}
-													id={`give-direct-report`}
+													id={`view-direct-report`}
 													onClick={(e) => {
 														e.preventDefault();
 														e.stopPropagation();
@@ -748,7 +748,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													}}
 												>
 													<ListItemIcon>
-														<GiveFeedbackIcon />
+													<ViewFeedback />
 													</ListItemIcon>
 													<ListItemText primary={t('viewFeedbackPF')} />
 												</MenuItem>,
