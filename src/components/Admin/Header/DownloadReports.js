@@ -20,6 +20,7 @@ export default function DownloadReports(props) {
 	const statusRef = useRef();
 
 	const [progressLoader, setProgressLoader] = useState(false);
+	const [feedbackLoader, setFeedbackLoader] = useState(0);
 	const [quarterLoader, setQuarterLoader] = useState(false);
 	const [statusLoader, setStatusLoader] = useState(false);
 	const [statusReportData, setStatusReportData] = useState([]);
@@ -65,6 +66,25 @@ export default function DownloadReports(props) {
 		}
 	};
 
+	const feedbackReport = async (type) => {
+		if (!feedbackLoader) {
+			setFeedbackLoader(type);
+			await props
+				.fetchFeedbackReport(`empId=0&type=` + type)
+				.then((r) => {
+					const url = window.URL.createObjectURL(new Blob([r.data]));
+					const link = document.createElement('a')
+					link.href = url
+					link.setAttribute('download', 'Feedback.xlsx')
+					document.body.appendChild(link)
+					link.click()
+					document.body.removeChild(link)
+					setFeedbackLoader(0);
+				})
+				.catch((e) => console.log(e));
+		}
+	};
+	
 	return (
 		<Fragment>
 			{roleId !== 1 && !directReports ? (
@@ -161,6 +181,33 @@ export default function DownloadReports(props) {
 								target='_blank'
 							/>
 						</MenuItem>
+						{userDetail.roleId === 1 ? (
+							<MenuItem className='reports-download' onClick={() => { feedbackReport(1) }}>
+								<DownloadReportIcon />
+								{feedbackLoader === 1 && (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								)}
+								<Typography variant='button'>{t('directPersonalFeedbackReport')}</Typography>
+
+							</MenuItem>) : (<></>)
+						}
+						{userDetail.directReports ? (
+							<MenuItem className='reports-download' onClick={() => { feedbackReport(2) }}>
+								<DownloadReportIcon />
+								{feedbackLoader === 2 && (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								)}
+								<Typography variant='button'>{t('orgPersonalFeedbackReport')}</Typography>
+							</MenuItem>
+						) : (<></>)}
 					</MenuList>
 				</>
 			)}
