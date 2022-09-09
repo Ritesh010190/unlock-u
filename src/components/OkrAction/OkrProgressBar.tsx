@@ -135,10 +135,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (showEditLoader.id === 0) {
-			setTimeout(() => {
-				setShowNotes(true);
-				handleClose('');
-			}, 1000);
+			setAnchorEl(null);
+			setOpenProgressDetail(false);
 		}
 	}, [showEditLoader]);
 
@@ -186,8 +184,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			event.stopPropagation();
 		}
 		// setProgressValue(0);
-		setOpenProgressDetail(false);
 		setAnchorEl(null);
+		setOpenProgressDetail(false);
 	};
 
 	const handleCloseProgressPopper = (event: any) => {
@@ -756,9 +754,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 											value={progressValue}
 											min={0}
 											max={100}
-											valueLabelDisplay='off'
-											marks={false}
-											step={10}
+											// valueLabelDisplay='off'
+											// marks={false}
+											// step={10}
 											// onChangeCommitted={handleSliderChange}
 											onChange={(e, val) => {
 												setProgressValue(val);
@@ -788,7 +786,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 												inputComponent: NumberFormatComponent,
 												startAdornment: (
 													<InputAdornment position='start'>
-														{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+														{okr.metricId === 1
+															? '%'
+															: okr.metricId === 2
+															? getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))
+															: '#'}
+														{/* {getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))} */}
 													</InputAdornment>
 												),
 											}}
@@ -809,7 +812,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 												inputComponent: NumberFormatComponent,
 												startAdornment: (
 													<InputAdornment position='start'>
-														{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+														{okr.metricId === 1
+															? '%'
+															: okr.metricId === 2
+															? getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))
+															: '#'}
+														{/* {getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))} */}
 													</InputAdornment>
 												),
 											}}
@@ -1538,7 +1546,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const scaleStyle = {
 		transform: `scale(${scaleValue})`,
 	};
-	console.log(progressEdited, type);
+
 	return (
 		<Fragment>
 			{progressEdited && type !== 'krAlignmentMap' && <Box className='progress-blanket'></Box>}
