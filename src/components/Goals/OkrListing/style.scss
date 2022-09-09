@@ -1551,19 +1551,7 @@
 		}
 	}
 	&.progress-popper-unsaved {
-		content: '';
-		position: absolute;
-		z-index: -1;
-		width: 100%;
-		height: 100%;
-		left: 0;
-		top: 0;
-		right: 0;
-		bottom: 0;
-		opacity: 0;
-		@include border-radius(6px);
-		@include box-shadow(2px 0 10px rgba($color-text-info, 0.5));
-		//transition: opacity 0.3s ease-in-out;
+		border: 1.4px solid $color-text-info;
 	}
 }
 .welcome-wrap-content {
