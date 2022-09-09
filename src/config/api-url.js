@@ -181,6 +181,7 @@ export const PERSONAL_FEEDBACK_ACCEPT_REJECT = `${FEEDBACK_BASE_URL}/Personalize
 export const GET_LINK_OBJECTIVE_DATA = `${OkrManagement}/MyGoals/LinkObjectiveDetail`;
 export const OWNER_CHANGE_DATA = `${OkrManagement}/MyGoals/ChangeOwner`;
 export const VIRTUAL_ALIGNMENT = `${OkrManagement}/Dashboard/VirtualAlignment`;
+export const PEOPLEVIEW_PERSONAL_FEEDBACK = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PeopleViewPersonalFeedback`;
 
 /** Tenant */
 export const TENANT_DATA = `${Tenant}/Tenant`;

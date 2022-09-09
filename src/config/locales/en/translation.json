@@ -1011,5 +1011,6 @@
 	"noTargetAssignedLabel": "No Target Assigned",
 	"ownerProgressNotes": "You can still contribute to the overall progress.",
 	"directPersonalFeedbackReport": "My Direct Reportees Personal Feedback Report",
-	"orgPersonalFeedbackReport": "Org. Personal Feedback Report"
+	"orgPersonalFeedbackReport": "Org. Personal Feedback Report",
+	"peoplePersonalFeedback": "{{name}}'s Personal Feedback"
 }
