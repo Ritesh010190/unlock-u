@@ -76,7 +76,6 @@ const ViewPersonalFeedback = (props) => {
 				.then((response) => {
 					if (response && response.data && response.data.status === 200) {
 						setViewPFList(response.data.entityList);
-						console.log(response.data.entityList);
 						props.setIsDownloadDisabled(response.data.entityList.length > 0)
 						setLoader(false);
 
