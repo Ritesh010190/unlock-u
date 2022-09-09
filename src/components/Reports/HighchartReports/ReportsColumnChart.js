@@ -99,6 +99,8 @@ export const ReportsColumnChart = (props) => {
 						fontFamily: 'Lato',
 					},
 				},
+				groupPadding: 0,
+				pointWidth: 40,
 			},
 			column: {
 				borderRadiusTopLeft: 6,
