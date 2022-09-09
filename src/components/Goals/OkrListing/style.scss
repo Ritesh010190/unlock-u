@@ -389,7 +389,7 @@
 								}
 							}
 							&:hover {
-								box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
+								@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
 							}
 						}
 						&:hover {
@@ -1047,7 +1047,6 @@
 	min-width: 310px;
 	max-width: 310px;
 	min-height: 102px;
-	border: 1.4px solid transparent;
 	&:before {
 		content: '';
 		width: 0px;
@@ -1343,7 +1342,8 @@
 				display: none;
 			}
 			.e-richtexteditor.e-rte-tb-expand {
-				@include border-radius(6px 6px 0px 6px);
+				@include border-radius(6px);
+				@include transition(0.25s);
 				.e-rte-content {
 					border: 0px;
 					@include border-radius(6px);
@@ -1360,6 +1360,10 @@
 						max-height: 64px;
 						@include custom-scrollbar;
 					}
+				}
+				&.e-focused {
+					border: 1.4px solid $color-primary1;
+					@include box-shadow(0px 0px 5px rgba($color-primary1, 0.5));
 				}
 			}
 		}
@@ -1418,7 +1422,7 @@
 						margin-top: -12px;
 						top: 50%;
 						border: 4px solid $color-white;
-						box-shadow: 0px 0px 10px rgba($color-primary2, 0.2);
+						@include box-shadow(0px 0px 10px rgba($color-primary2, 0.2));
 						@include border-radius(20px);
 						background-color: $color-primary1;
 						background-image: url(../../../images/drag-bubble.svg);
@@ -1547,7 +1551,19 @@
 		}
 	}
 	&.progress-popper-unsaved {
-		border: 1.4px solid $color-text-info;
+		content: '';
+		position: absolute;
+		z-index: -1;
+		width: 100%;
+		height: 100%;
+		left: 0;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		opacity: 0;
+		@include border-radius(6px);
+		@include box-shadow(2px 0 10px rgba($color-text-info, 0.5));
+		//transition: opacity 0.3s ease-in-out;
 	}
 }
 .welcome-wrap-content {
@@ -1642,8 +1658,8 @@
 .okr-description-popup {
 	z-index: 9999;
 	background: $color-white;
-	box-shadow: 0px 10px 30px rgba($color-primary2, 0.2);
-	border-radius: 0.375em;
+	@include box-shadow(0px 10px 30px rgba($color-primary2, 0.2));
+	@include border-radius(0.375em);
 	padding: 0.625em;
 	margin-top: 10px;
 	margin-left: -55px;
@@ -2023,9 +2039,9 @@
 }
 .assigned-list {
 	.MuiPaper-rounded {
-		box-shadow: 0px 0px 30px rgba($color-primary2, 0.1);
+		@include box-shadow(0px 0px 30px rgba($color-primary2, 0.1));
 		opacity: 0.1;
-		border-radius: 6px;
+		@include border-radius(6px);
 		margin-right: -1em;
 	}
 }
@@ -2042,7 +2058,7 @@ span.text-name {
 
 .plus-more-icon {
 	background: #e3e5e5;
-	border-radius: 3px;
+	@include border-radius(3px);
 	padding: 2px 4px 2px 4px;
 	font-size: 12px;
 	vertical-align: bottom;
@@ -2186,8 +2202,8 @@ span.text-name {
 		padding: 1em 1.25em 1.25em;
 		margin-top: 1em;
 		min-height: 102px;
-		border-radius: 0.375em;
-		box-shadow: 0px 0.625em 1.875em rgba($color-primary2, 0.2);
+		@include border-radius(0.375em);
+		@include box-shadow(0px 0.625em 1.875em rgba($color-primary2, 0.2));
 		background-color: $color-white;
 		overflow: unset;
 		&:before {
@@ -2335,7 +2351,7 @@ body .MuiPopover-root {
 	pointer-events: none;
 }
 .progress-blanket {
-	z-index: 9;
+	z-index: 9999;
 	position: fixed;
 	left: 0;
 	top: 0;
