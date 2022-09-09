@@ -131,12 +131,18 @@
 				.obj-progress {
 					max-width: calc(100% - 53px);
 					.obj-progress-slider {
-						.MuiTypography-h2 {
+						.progress-timestamp-info {
 							width: 43px;
 							margin-right: 10px;
 							@include flex;
 							@include justify-content(flex-end);
+						}
+						.MuiTypography-h2 {
 							color: $color-threshold;
+							sup {
+								font-size: $font-size-h6;
+								vertical-align: super;
+							}
 						}
 					}
 				}
@@ -144,12 +150,18 @@
 					width: 100%;
 					max-width: calc(100% - 53px);
 					.kr-progress-slider {
-						.MuiTypography-h2 {
+						.progress-timestamp-info {
 							width: 43px;
 							margin-right: 10px;
 							@include flex;
 							@include justify-content(flex-end);
+						}
+						.MuiTypography-h2 {
 							color: $color-threshold;
+							sup {
+								font-size: $font-size-h6;
+								vertical-align: super;
+							}
 						}
 					}
 				}

@@ -11,11 +11,13 @@
 		.obj-progress-slider {
 			@include flex;
 			@include align-items(flex-end);
-			.MuiTypography-h2 {
+			.progress-timestamp-info {
 				width: 43px;
 				margin-right: 10px;
 				@include flex;
 				@include justify-content(flex-end);
+			}
+			.MuiTypography-h2 {
 				color: $color-threshold;
 				sup {
 					font-size: $font-size-h6;
@@ -68,11 +70,13 @@
 		.kr-progress-slider {
 			@include flex;
 			@include align-items(flex-end);
-			.MuiTypography-h2 {
+			.progress-timestamp-info {
 				width: 43px;
 				margin-right: 10px;
 				@include flex;
 				@include justify-content(flex-end);
+			}
+			.MuiTypography-h2 {
 				color: $color-threshold;
 				sup {
 					font-size: $font-size-h6;
@@ -92,7 +96,7 @@
 			width: calc(100% - 53px);
 			height: 16px;
 			display: block;
-			margin: 0.25em 0;
+			margin: 3px 0;
 			.MuiSlider-rail {
 				height: 16px;
 				opacity: 1;
@@ -223,7 +227,7 @@
 			}
 		}
 		.kr-progress-action {
-			margin-left: 53px;
+			margin-left: 50px;
 		}
 		&.no-cursor {
 			.MuiSlider-root {
