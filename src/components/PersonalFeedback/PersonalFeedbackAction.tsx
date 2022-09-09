@@ -314,6 +314,7 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 					showPersonalFeedback={showPersonalFeedback}
 					setFeedbackData={setFeedbackData}
 	                currentUser={currentUser}
+						 
 				/>
 			)}
 			{drawer.askPersonalFeedback && (
