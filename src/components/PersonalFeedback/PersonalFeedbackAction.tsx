@@ -12,7 +12,7 @@ import {
 	ClickAwayListener,
 	ListItemText,
 } from '@material-ui/core';
-import { GiveFeedbackIcon, AskFeedbackIcon, RequestOneOnOneIcon } from './../../config/svg/PersonalFeedbackSvg';
+import { GiveFeedbackIcon, AskFeedbackIcon, RequestOneOnOneIcon, ViewFeedback } from './../../config/svg/PersonalFeedbackSvg';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { DownFilledArrow } from '../../config/svg/ArrowSvg';
 import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
@@ -290,11 +290,11 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 											{(currentUser && props.listOkrResult?.isReportingTo) && (
 											<MenuItem id='ppl-req-one-btn' onClick={(e) => openDrawer(e, 'peopleViewFeedback')}>
 												<ListItemIcon>
-													<RequestOneOnOneIcon />
+												<ViewFeedback />
 												</ListItemIcon>
 												<ListItemText primary={t('viewFeedbackPF')} />
 											</MenuItem>)}
-
+											
 										</MenuList>
 									</ClickAwayListener>
 								</Paper>
