@@ -6,7 +6,7 @@ import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { getDueDays, getDueDaysText, getUserDetails } from '../../../config/utils';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { CallOutTooltip } from '../CallOutTooltip';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
