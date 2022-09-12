@@ -256,6 +256,13 @@
 						}
 					}
 				}
+				.people-progress {
+					.MuiSlider-root {
+						.MuiSlider-thumb {
+							opacity: 0;
+						}
+					}
+				}
 			}
 		}
 	}
