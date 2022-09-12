@@ -662,9 +662,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																0<sup>%</sup>
 															</Typography>
 														</Box>
-														<Typography variant='h2'>
-															0<sup>%</sup>
-														</Typography>
 														<Slider
 															aria-label={t('MyGoalProgressSlider')}
 															valueLabelDisplay='off'

@@ -404,3 +404,9 @@
 		transform: rotateZ(360deg);
 	}
 }
+
+@keyframes mymove {
+	50% {
+		@include box-shadow(2px 0 10px rgba($color-text-info, 0.5));
+	}
+}

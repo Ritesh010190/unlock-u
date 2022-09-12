@@ -1551,7 +1551,7 @@
 		}
 	}
 	&.progress-popper-unsaved {
-		border: 1.4px solid $color-text-info;
+		animation: mymove 1s 4;
 	}
 }
 .welcome-wrap-content {
