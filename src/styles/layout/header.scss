@@ -64,7 +64,7 @@ body {
 			.drawer-link-list {
 				padding: 0;
 				flex: 1 1;
-				max-height: calc(100% - 232px);
+				max-height: calc(100% - 238px);
 				overflow: auto;
 				@include custom-scrollbar;
 				li {
@@ -175,7 +175,7 @@ body {
 					}
 				}
 				.academy-link {
-					margin-bottom: 16px;
+					margin-bottom: 20px;
 					padding: 0;
 					li {
 						padding: 0px 2.85em;
