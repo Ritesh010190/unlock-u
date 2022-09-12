@@ -325,8 +325,8 @@ export default function ReactDateRangePicker(props) {
 							text={
 								selectionType === 'range'
 									? selectedDateRange
-									? `${getMonthDate(selectedDateRange.end)} (${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year
-
+										? `${getMonthDate(selectedDateRange.end)} (${selectedCycleDetails?.symbol}, ${
+												selectedCycleDetails?.year
 										  })`
 										: ''
 									: selectedDateRange
@@ -405,12 +405,14 @@ export default function ReactDateRangePicker(props) {
 							onSelect={handleSelect}
 						/>
 						<Box className='calender-footer-bar'>
-						<Typography>{showBottomText ?
-								getDueDaysText(startDateValue, endDateValue, selectedCycleDetails)
-								:
-								bottomChildComponent}</Typography>
+							<Typography>
+								{showBottomText
+									? getDueDaysText(startDateValue, endDateValue, selectedCycleDetails)
+									: bottomChildComponent}
+							</Typography>
 							{selectionType === 'range' ? (
-						<Typography>{`${t('dateRangeBottomRightText')}: ${selectionType === 'range'
+								<Typography>{`${t('dateRangeBottomRightText')}: ${
+									selectionType === 'range'
 										? selectedDateRange && selectedDateRange.start && selectedDateRange.end
 											? getMonthDateYear(selectedDateRange.start) + ' - ' + getMonthDateYear(selectedDateRange.end)
 											: ''
@@ -423,17 +425,16 @@ export default function ReactDateRangePicker(props) {
 					</Box>
 				</OKRPopover>
 			)}
-			{showBottomText &&
+			{showBottomText && (
 				<Box className='cycle-and-remaining-days'>
 					<Typography variant='h6'>
-						{`${t('cycle')} ${selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
-							}`}
+						{`${t('cycle')} ${
+							selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
+						}`}
 					</Typography>
-					<Typography variant='body2'>
-						{getDueDaysText(startDateValue, endDateValue, selectedCycleDetails)}
-					</Typography>
+					<Typography variant='body2'>{getDueDaysText(startDateValue, endDateValue, selectedCycleDetails)}</Typography>
 				</Box>
-			}
+			)}
 			{modalProps?.open && (
 				<AlertDialog
 					// module={modalProps?.type === 'dateRangeCycleChange'}

@@ -12,8 +12,8 @@ import {
 	getDateRange,
 	getDifferenceBetweenDates,
 	getDueDays,
-	getUserDetails,
 	getDueDaysText,
+	getUserDetails,
 } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import AlertDialog from '../../Common/Dialog';
