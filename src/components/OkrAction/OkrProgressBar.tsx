@@ -166,6 +166,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		setAnchorEl(anchorEl ? null : e.currentTarget);
 		if (props.userSelectedCycle?.cycleStatus !== Enums.PAST_CYCLE_ID) {
 			setOpenProgressDetail(anchorEl ? false : true);
+		} else if (props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && !isScoreLocked) {
+			setOpenProgressDetail(anchorEl ? false : true);
 		}
 
 		if (type === 'kr' || type === 'okr') {
