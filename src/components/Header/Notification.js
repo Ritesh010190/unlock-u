@@ -355,6 +355,8 @@ export default function Notification(props) {
 				if (resp.data.entityList) {
 					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 				}
+				props.resetOkr();
+				handleNotificationClose();
 				setLocalStorageItem(
 					'notesHighlight',
 					JSON.stringify({
@@ -470,6 +472,7 @@ export default function Notification(props) {
 					if (resp.data.entityList) {
 						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 					}
+					handleNotificationClose();
 					props.resetOkr();
 					setLocalStorageItem(
 						'conversationHighlight',
