@@ -950,27 +950,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			setSelectedContributorDetails(contributorObject);
 		}
 	};
-	const updateConfidence = (okr: any, index: number, value: number) => {
-		const updatedList = myGoalList.map((item: any) => {
-			if (item.goalObjectiveId === okr.goalObjectiveId) {
-				item.myGoalsDetails[index].confidenceId = value;
-				item.myGoalsDetails[index].isConfidenceAlert = false;
-				let okrConfidence = false;
-				item.myGoalsDetails.forEach((krItem: any, krIndex: number) => {
-					if (krIndex !== index && krItem.isConfidenceAlert) {
-						okrConfidence = true;
-					}
-				});
-				item.isConfidenceAlert = okrConfidence;
-			}
-			return item;
-		});
-		setMyGoalList(updatedList);
-		if (cycleId) {
-			const data = `cycle=${cycleId}`;
-			props.getConfidenceAlertDetails(data);
-		}
-	};
 
 	const updateConfidence = (okr: any, index: number, value: number) => {
 		const updatedList = myGoalList.map((item: any) => {
