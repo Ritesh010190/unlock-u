@@ -990,3 +990,6 @@ export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 	let percentage = Math.round(((currentValue - startValue) / (targetValue - startValue)) * 100);
 	return percentage > 100 ? 100 : percentage;
 };
+export const openPost = (url, params) => {
+	window.open(url + params.payload, '_blank');
+};
