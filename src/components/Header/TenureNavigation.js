@@ -48,8 +48,10 @@ const TenureStepper = (props) => {
 	}, [stepper]);
 
 	useEffect(() => {
-		if (stepper[activeStep].organisationCycleId < currentCycleId) {
+		if (stepper[activeStep].cycleStatus === 1) {
 			props.setPastCycles(true);
+		} else {
+			props.setPastCycles(false);
 		}
 		setSelectedCycle(stepper[activeStep]);
 		props.getUserSelectedCycle(stepper[activeStep]);
