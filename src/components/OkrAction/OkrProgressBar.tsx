@@ -631,7 +631,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 												inputComponent: NumberFormatComponent,
 												startAdornment: (
 													<InputAdornment position='start'>
-														{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+														{okr.metricId === 1
+															? '%'
+															: okr.metricId === 2
+															? getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))
+															: '#'}
+														{/* {getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))} */}
 													</InputAdornment>
 												),
 											}}
@@ -652,7 +657,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 												inputComponent: NumberFormatComponent,
 												startAdornment: (
 													<InputAdornment position='start'>
-														{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+														{okr.metricId === 1
+															? '%'
+															: okr.metricId === 2
+															? getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))
+															: '#'}
+														{/* {getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))} */}
 													</InputAdornment>
 												),
 											}}
@@ -1362,7 +1372,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				: okr.keyProgressTime;
 		return (
 			<Box
-				className={`kr-progress ${props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? 'no-cursor' : ''}`}
+				className={`kr-progress people-progress ${
+					props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? 'no-cursor' : ''
+				}`}
 				id={`kr-progress-${okr?.goalKeyId || okr?.krId}`}
 			>
 				{okr.metricId === 1 ? (
