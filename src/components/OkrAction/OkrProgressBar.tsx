@@ -112,7 +112,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			setProgressValue(scoreValue);
 
 			let percentage: any = getPercentageOfKr(okr?.startValue, okr?.currentValue, okr?.targetValue);
-			setProgressValuePercentage(Number(percentage));
+			setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [anchorEl]);
@@ -243,9 +243,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		let percentage: any = getPercentageOfKr(okr.startValue, score, okr.targetValue);
 		setScoreInNumber(score);
 		setProgressPercentageValue(percentage);
-		setProgressValuePercentage(Number(percentage));
-		// setProgressEdited(false);
+		setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 		setIsProgressUpdated(true);
+		// setProgressEdited(false);
 		// updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear, parentOkr);
 	};
 
@@ -278,7 +278,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				// setScoreInNumber(scoreFromPercentage);
 				let score = getPercentageOfKr(okr.startValue, newValue, okr.targetValue);
 				let percentage: any = getPercentageOfKr(okr.startValue, newValue, okr.targetValue);
-				setProgressValuePercentage(Number(percentage));
+				setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 				setProgressValue(score < 0 ? 0 : score);
 			} else {
 				setProgressValue(newValue);
