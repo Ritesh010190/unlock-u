@@ -506,7 +506,14 @@ export const getOkrMasterData = () => {
 						};
 					});
 					response.data.entity.confidenceMapping = confidenceMapping;
-
+					let metrics = [];
+					// remove no unit and boolean metrics
+					response.data.entity.metricMasters.forEach((element) => {
+						if (element.metricId !== 4 && element.metricId !== 5) {
+							metrics.push(element);
+						}
+					});
+					response.data.entity.metricMasters = metrics;
 					dispatch(getOkrMasterCompleted(response.data));
 				} else {
 					dispatch(getOkrMasterFailed(response));
