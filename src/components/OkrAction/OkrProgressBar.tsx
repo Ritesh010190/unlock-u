@@ -631,7 +631,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 												inputComponent: NumberFormatComponent,
 												startAdornment: (
 													<InputAdornment position='start'>
-														{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+														{okr.metricId === 1
+															? '%'
+															: okr.metricId === 2
+															? getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))
+															: '#'}
+														{/* {getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))} */}
 													</InputAdornment>
 												),
 											}}
@@ -652,7 +657,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 												inputComponent: NumberFormatComponent,
 												startAdornment: (
 													<InputAdornment position='start'>
-														{getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))}
+														{okr.metricId === 1
+															? '%'
+															: okr.metricId === 2
+															? getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))
+															: '#'}
+														{/* {getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))} */}
 													</InputAdornment>
 												),
 											}}
