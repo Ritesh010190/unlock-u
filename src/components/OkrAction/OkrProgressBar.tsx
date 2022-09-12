@@ -112,7 +112,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			setProgressValue(scoreValue);
 
 			let percentage: any = getPercentageOfKr(okr?.startValue, okr?.currentValue, okr?.targetValue);
-			setProgressValuePercentage(Number(percentage));
+			setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [anchorEl]);
@@ -245,9 +245,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		let percentage: any = getPercentageOfKr(okr.startValue, score, okr.targetValue);
 		setScoreInNumber(score);
 		setProgressPercentageValue(percentage);
-		setProgressValuePercentage(Number(percentage));
-		// setProgressEdited(false);
+		setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 		setIsProgressUpdated(true);
+		// setProgressEdited(false);
 		// updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, newValue, currentYear, parentOkr);
 	};
 
@@ -280,7 +280,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				// setScoreInNumber(scoreFromPercentage);
 				let score = getPercentageOfKr(okr.startValue, newValue, okr.targetValue);
 				let percentage: any = getPercentageOfKr(okr.startValue, newValue, okr.targetValue);
-				setProgressValuePercentage(Number(percentage));
+				setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 				setProgressValue(score < 0 ? 0 : score);
 			} else {
 				setProgressValue(newValue);
@@ -1100,7 +1100,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const getActionableProgressScore = () => {
 		return (
 			<Box
-				className={`kr-progress ${props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? 'no-cursor' : ''}`}
+				className={`kr-progress not-accepted-progress ${
+					props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 'future-progress'
+				} ${props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && 'past-progress'}`}
 				onClick={handleToggle}
 				// onMouseEnter={() => setShowTime(false)}
 				// onMouseLeave={() => setShowTime(true)}
@@ -1380,8 +1382,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		return (
 			<Box
 				className={`kr-progress people-progress ${
-					props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? 'no-cursor' : ''
-				}`}
+					props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 'future-progress no-cursor'
+				} ${props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && 'past-progress'}`}
 				id={`kr-progress-${okr?.goalKeyId || okr?.krId}`}
 			>
 				{okr.metricId === 1 ? (
@@ -1667,12 +1669,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<ClickAwayListener onClickAway={handleClose}>
 									<Box className='popper-inner' style={scaleStyle}>
 										{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked
-											? getNonActionableProgressBar()
+											? ''
 											: tabValue === 0 ||
 											  (okr.teamId && okr.owner === userDetail.employeeId) ||
 											  (!okr.teamId && okr.employeeId === userDetail.employeeId)
 											? getActionableAlignmentMapPB()
-											: getNonActionableProgressBar()}
+											: ''}
 									</Box>
 								</ClickAwayListener>
 							</Grow>
@@ -1680,7 +1682,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					</Popper>
 				</Fragment>
 			) : (okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.newKr) && !props.createKr ? (
-				<Box className='kr-progress orphan-kr-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+				<Box className={`kr-progress orphan-kr-progress`} onMouseEnter={handleToggle} onMouseLeave={handleClose}>
 					{getKrSettingValue()}
 					<Box className='kr-progress-slider'>
 						<Box className='progress-timestamp-info'>
@@ -1751,7 +1753,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				<Fragment>
 					{okr.krStatusId === Enums.KR_STATUS_PENDING ? (
 						<Fragment>
-							<Box className='kr-progress orphan-kr-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+							<Box
+								className={`kr-progress orphan-kr-progress ${
+									props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 'future-progress'
+								} ${props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && 'past-progress'}`}
+								onMouseEnter={handleToggle}
+								onMouseLeave={handleClose}
+							>
 								{getKrSettingValue()}
 								{/* <Typography>{t('notYetAccepted')}</Typography> */}
 								<Box className='kr-progress-slider'>
@@ -1781,9 +1789,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
 										<ClickAwayListener onClickAway={handleClose}>
-											{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked
-												? getNonActionableProgressBar()
-												: getActionableProgressBar()}
+											{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked ? '' : getActionableProgressBar()}
 										</ClickAwayListener>
 									</Grow>
 								)}
@@ -1796,9 +1802,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
 										<ClickAwayListener onClickAway={handleClose}>
-											{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked
-												? getNonActionableProgressBar()
-												: getActionableProgressBar()}
+											{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked ? '' : getActionableProgressBar()}
 										</ClickAwayListener>
 									</Grow>
 								)}
@@ -1809,7 +1813,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			) : okr.assignmentTypeId === 2 && okr.krStatusId === Enums.KR_STATUS_PENDING ? (
 				//Assign Kr with Parent
 				<Fragment>
-					<Box className='kr-progress not-accepted-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+					<Box
+						className={`kr-progress not-accepted-progress ${
+							props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 'future-progress'
+						} ${props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && 'past-progress'}`}
+						onMouseEnter={handleToggle}
+						onMouseLeave={handleClose}
+					>
 						{getKrSettingValue()}
 						{/* <Typography>{t('notYetAccepted')}</Typography> */}
 						<Box className='kr-progress-slider'>
@@ -1832,7 +1842,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<Popper
 						style={{ pointerEvents: 'none' }}
 						className='popper-progress-bar'
-						open={openProgressDetail}
+						//open={openProgressDetail}
+						open={false}
 						anchorEl={anchorEl}
 						placement='bottom'
 					>
@@ -1859,14 +1870,18 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
 										<ClickAwayListener onClickAway={handleClose}>
-											{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
+											{isScoreLocked ? '' : getActionableProgressBar()}
 										</ClickAwayListener>
 									</Grow>
 								)}
 							</Popper>
 						</Fragment>
 					) : (
-						<Box className='kr-progress'>
+						<Box
+							className={`kr-progress ${
+								props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 'future-progress'
+							} ${props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && 'past-progress'}`}
+						>
 							<Box className='kr-progress-slider'>
 								<Box className='progress-timestamp-info'>
 									<Typography variant='h2'>
@@ -1895,7 +1910,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			) : (
 				<Fragment>
 					{showArchiveList ? (
-						<Box className='kr-progress not-accepted-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
+						<Box
+							className={`kr-progress not-accepted-progress ${
+								props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 'future-progress'
+							} ${props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && 'past-progress'}`}
+							onMouseEnter={handleToggle}
+							onMouseLeave={handleClose}
+						>
 							{getKrSettingValue()}
 							<Box className='kr-progress-slider'>
 								<Box className='progress-timestamp-info'>
@@ -1927,7 +1948,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
 										<ClickAwayListener onClickAway={(e) => handleCloseProgressPopper(e, 0)}>
-											{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
+											{isScoreLocked ? '' : getActionableProgressBar()}
 										</ClickAwayListener>
 									</Grow>
 								)}
