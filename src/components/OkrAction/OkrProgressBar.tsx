@@ -411,7 +411,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			progressUnsavedRef.current.classList.add('progress-popper-unsaved');
 		}
 		setTimeout(() => {
-			console.log(progressUnsavedRef);
 			if (progressUnsavedRef && progressUnsavedRef?.current) {
 				progressUnsavedRef.current.classList.remove('progress-popper-unsaved');
 			}
