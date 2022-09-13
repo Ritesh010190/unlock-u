@@ -139,6 +139,7 @@ export const prepareEditUserFormData = (userData: any) => {
 		return {
 			label: employeeTeam.teamName,
 			value: employeeTeam.teamId,
+			isNotDeletable: employeeTeam.isTeamLeader,
 			imagePath: employeeTeam.imagePath,
 			secondaryText: employeeTeam.organisationHead,
 			count: employeeTeam.employeeCount,

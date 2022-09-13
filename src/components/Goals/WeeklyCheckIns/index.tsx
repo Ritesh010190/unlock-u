@@ -17,6 +17,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [checkInDates, setCheckInDates] = React.useState<any>([]);
+	const [defaultCheckInData, setDefaultCheckInData] = React.useState<any>([]);
 	const [checkInData, setCheckInData] = useState<any>([]);
 	const [isFirstLoad, setIsFirstLoad] = useState<boolean>(true);
 
@@ -106,6 +107,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					employeeId: selectedUser.employeeId,
 				};
 			});
+			setDefaultCheckInData(data)
 			setCheckInData(updateResponse);
 			props.showLoader(false);
 			setIsDataLoaded(true);
@@ -301,6 +303,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 								isDataSaving={isDataSaving}
 								selectedDate={selectedDate}
 								setIsDataSaving={setIsDataSaving}
+								defaultCheckInData={defaultCheckInData}
 							/>
 						) : (
 							<Box className='loading-center'>
