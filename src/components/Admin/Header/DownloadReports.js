@@ -183,7 +183,7 @@ export default function DownloadReports(props) {
 								target='_blank'
 							/>
 						</MenuItem>
-						{userDetail.roleId === 1 ? (
+						{userDetail.directReports ? (
 							<MenuItem className='reports-download' onClick={() => { feedbackReport(1) }}>
 								<DownloadReportIcon />
 								{feedbackLoader === 1 && (
@@ -197,7 +197,7 @@ export default function DownloadReports(props) {
 
 							</MenuItem>) : (<></>)
 						}
-						{userDetail.directReports ? (
+						{userDetail.roleId === 1 ? (
 							<MenuItem className='reports-download' onClick={() => { feedbackReport(2) }}>
 								<DownloadReportIcon />
 								{feedbackLoader === 2 && (
