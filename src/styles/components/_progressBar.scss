@@ -65,6 +65,7 @@
 		}
 		.MuiTypography-h6 {
 			margin-left: 53px;
+			white-space: no-wrap;
 		}
 	}
 	.kr-progress {
@@ -229,7 +230,8 @@
 			}
 		}
 		.kr-progress-action {
-			margin-left: 50px;
+			margin-left: 53px;
+			white-space: no-wrap;
 		}
 		&.no-cursor {
 			.MuiSlider-root {

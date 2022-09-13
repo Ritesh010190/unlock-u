@@ -407,6 +407,6 @@
 
 @keyframes mymove {
 	50% {
-		@include box-shadow(2px 0 10px rgba($color-text-info, 0.5));
+		@include box-shadow(0 0 12px rgba($color-text-info, 0.5));
 	}
 }
