@@ -81,7 +81,9 @@ const PersonalFeedbackDrawer = (props) => {
 					const url = window.URL.createObjectURL(new Blob([r.data]));
 					const link = document.createElement('a')
 					link.href = url
-					link.setAttribute('download', 'Feedback.xlsx')
+					var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+					var matches = filenameRegex.exec(r.headers['content-disposition']);
+					link.setAttribute('download', matches && matches.length> 0 ? matches[1] : 'Feedback.xlsx')
 					document.body.appendChild(link)
 					link.click()
 					document.body.removeChild(link)

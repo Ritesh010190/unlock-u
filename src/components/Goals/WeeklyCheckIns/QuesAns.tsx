@@ -25,7 +25,8 @@ export const QuesAns: React.FC<any> = (props) => {
 		// showQuestionHeading,
 		selectedUser,
 		selectedDate,
-		setIsDataSaving
+		setIsDataSaving,
+		defaultCheckInData,
 	} = props;
 	const { t } = useTranslation();
 	const ref = useRef<any>(null);
@@ -38,10 +39,26 @@ export const QuesAns: React.FC<any> = (props) => {
 			document.removeEventListener('click', handleClickOutside, true);
 		};
 	}, [isFormEdited]);
+
+	const isDataChanged = () => {
+		let isChanged = false;
+		defaultCheckInData.forEach((element: any, index: number) => {
+			if (element?.checkInDetails !== checkInData[index].checkInDetails) {
+				if (
+					(!checkInData[index].checkInDetails || checkInData[index].checkInDetails?.trim() === '' || checkInData[index].checkInDetails?.trim() === '<p></p>' ||
+						checkInData[index].checkInDetails?.trim() === '<p><br></p>') && element.checkInDetails === '') {
+					
+				} else{
+					isChanged = true;
+				}
+			}
+		});
+		return isChanged;
+	}
 	const handleClickOutside = (event: any) => {
-		if (ref.current && !ref.current?.contains(event.target) && isFormEdited) {
+		if (ref.current && !ref.current?.contains(event.target) && isFormEdited && isDataChanged()) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if(dialogDiv.length === 0 || (!dialogDiv[0].contains(event.target))){
+			if (dialogDiv.length === 0 || (!dialogDiv[0].contains(event.target))) {
 				event.preventDefault();
 				event.stopPropagation();
 				setModalProps({ open: true, event: event })
@@ -52,10 +69,10 @@ export const QuesAns: React.FC<any> = (props) => {
 	const handleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-		}else {
+		} else {
 			await setIsFormEdited(false);
 			const { target } = modalProps.event;
-    		const clonedNativeEvent = document.createEvent('HTMLEvents');
+			const clonedNativeEvent = document.createEvent('HTMLEvents');
 			clonedNativeEvent.initEvent('click', true, false);
 			target.dispatchEvent(clonedNativeEvent);
 		}
@@ -187,14 +204,14 @@ export const QuesAns: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				)}
-			{modalProps.open && (
-				<AlertDialog
-					module='checkinUnsaved'
-					message={t('checkinUnsavedMessage')}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
-			)}
+				{modalProps.open && (
+					<AlertDialog
+						module='checkinUnsaved'
+						message={t('checkinUnsavedMessage')}
+						handleCloseModal={handleCloseModal}
+						modalOpen={modalProps.open}
+					/>
+				)}
 			</div>
 		</>
 	);
