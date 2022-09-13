@@ -109,7 +109,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		getAlignmentData();
-	}, [alignmentFilterData, saveActionType]);
+	}, [alignmentFilterData, saveActionType, props.userSelectedCycle]);
 
 	const getAlignmentData = () => {
 		if (!currentUser && userDetail && userDetail.employeeId && cycleId !== 0) {
