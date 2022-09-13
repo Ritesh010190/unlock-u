@@ -78,8 +78,8 @@ export default function Notification(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
-	const [notSameCycleId, setNotSameCycleId] = useState(false)
-	const [isCancel, setIsCancel] = useState(false)
+	const [notSameCycleId, setNotSameCycleId] = useState(false);
+	const [isCancel, setIsCancel] = useState(false);
 	const [cycleYear, setCycleYear] = useState(null);
 	const [quarterSymbol, setQuarterSymbol] = useState(null);
 
@@ -258,7 +258,7 @@ export default function Notification(props) {
 	const deleteNotification = (event, id) => {
 		event.preventDefault();
 		setNotificationId(id);
-		setNotSameCycleId(false)
+		setNotSameCycleId(false);
 		setModalOpen(true);
 	};
 
@@ -321,7 +321,7 @@ export default function Notification(props) {
 		// 	setIsCancel(true)
 		// 	setNotSameCycleId(true)
 		// 	setModalOpen(true)
-		// } else 
+		// } else
 
 		if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) !== parseInt(cycleId)) {
 			setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
@@ -401,7 +401,7 @@ export default function Notification(props) {
 		// 	setIsCancel(true);
 		// 	setNotSameCycleId(true);
 		// 	setModalOpen(true);
-		// } else 
+		// } else
 
 		if (item?.url.toLowerCase().includes('conversations') && parseInt(conversationsCycleId) !== parseInt(cycleId)) {
 			if (employeeId === userDetail.employeeId) {
@@ -848,7 +848,7 @@ export default function Notification(props) {
 					}
 				}
 			}
-		} catch (err) { }
+		} catch (err) {}
 	};
 
 	const [allAlertRead, setAllAlertRead] = useState(false);
@@ -863,7 +863,7 @@ export default function Notification(props) {
 					setAllAlertRead(true);
 				}
 			}
-		} catch (err) { }
+		} catch (err) {}
 	};
 
 	/** render notification tab */
@@ -951,13 +951,18 @@ export default function Notification(props) {
 			personalFeedbackAcceptReject(requestData)
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
-						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
-							} successfully`;
+						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${
+							status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
+						} successfully`;
 						enqueueSnackbar(customMessage, {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
 						readNotifications('', notification);
+						setTimeout(() => {
+							// Added notification API call for OP-10771
+							fetchNotifications(0);
+						}, 500);
 					} else {
 						const responseAPI = Boolean(response) && response.data && response.data.messageList;
 						const keys = Boolean(responseAPI) && Object.keys(responseAPI);
@@ -1006,7 +1011,7 @@ export default function Notification(props) {
 					className={
 						parseInt(props?.userUnreadNotificationResult.notificationCount) +
 							parseInt(props?.userUnreadNotificationResult.alertCount) >
-							0
+						0
 							? 'notification-btn notification-btn-alert'
 							: 'notification-btn'
 					}
@@ -1022,8 +1027,8 @@ export default function Notification(props) {
 						invisible={
 							!props.notificationHighLight &&
 							parseInt(props?.userUnreadNotificationResult.notificationCount) +
-							parseInt(props?.userUnreadNotificationResult.alertCount) ===
-							0
+								parseInt(props?.userUnreadNotificationResult.alertCount) ===
+								0
 						}
 					>
 						<NotificationIcon />
@@ -1366,7 +1371,7 @@ export default function Notification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
-					setFeedback={() => { }}
+					setFeedback={() => {}}
 					feedbackOnData={feedbackData}
 				/>
 			)}
