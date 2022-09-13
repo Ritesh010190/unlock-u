@@ -313,6 +313,22 @@
 				margin-bottom: 0;
 			}
 		}
+		.delete-icon-select {
+			margin-left: 0.3125em;
+			width: 24px;
+			height: 24px;
+			text-align: center;
+			cursor: default;
+			padding-left: 4px;
+			padding-right: 4px;
+			@include justify-content(center);
+			svg {
+				height: 10px;
+				path {
+					fill: $color-text-info;
+				}
+			}
+		}
 	}
 	&.select-search-icon {
 		.react-select__control {
