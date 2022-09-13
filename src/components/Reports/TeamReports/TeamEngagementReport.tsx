@@ -218,9 +218,9 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 			setMaxValueRecord(maxVal || {});
 			setDataLoaded(true);
 			setReportsData({
-				myOrgMemberProgressDetails: prepareChartData(res.teamOrgMemberEngagementDetails),
+				myOrgMemberProgressDetails: prepareChartData(res.teamMemberEngagementDetails),
 				myProgressDetails: prepareChartData(res.teamEngagementProgressDetails),
-				myTeamMemberProgressDetails: prepareChartData(res.teamMemberEngagementDetails),
+				myTeamMemberProgressDetails: prepareChartData(res.teamOrgMemberEngagementDetails),
 			});
 		} else {
 			enqueueSnackbar(t('internalServerError'), {
