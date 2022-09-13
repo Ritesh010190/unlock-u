@@ -1,11 +1,12 @@
 import * as React from 'react';
 import { useCallback } from 'react';
-import Select, { StylesConfig } from 'react-select';
+import Select, { components, StylesConfig } from 'react-select';
 import _ from 'lodash';
 import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
 import { LeaderIcon, TeamCountIcon } from '../../../config/svg/formElementIcons';
-import { StarIcon } from '../../../config/svg/CommonSvgIcon';
+import { DisableIconSmall, StarIcon } from '../../../config/svg/CommonSvgIcon';
+import { useTranslation } from 'react-i18next';
 
 export const MultiSelect: React.FC<any> = (props) => {
 	const {
@@ -31,6 +32,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		id,
 		disabled,
 	} = props;
+	const { t } = useTranslation();
 
 	const formatOptionLabel = (props: any, context: any) => {
 		const {
@@ -74,14 +76,14 @@ export const MultiSelect: React.FC<any> = (props) => {
 								</Typography>
 							</Tooltip>
 						) : (
-							<Typography
-								variant='h4'
-								style={{
-									color: getRandomColor(colorCode),
-								}}
-							>
-								{label}
-							</Typography>
+								<Typography
+									variant='h4'
+									style={{
+										color: getRandomColor(colorCode),
+									}}
+								>
+									{label}
+								</Typography>
 						)}
 					</Box>
 				</Box>
@@ -179,7 +181,10 @@ export const MultiSelect: React.FC<any> = (props) => {
 		}
 	};
 
-	const updateSelection = (selectedVal: any) => {
+	const updateSelection = (selectedVal: any, actionMeta: any) => {
+		if (actionMeta.action === 'remove-value' && actionMeta.removedValue?.isNotDeletable) {
+			return false;
+		}
 		if (isSingleSelection === true) {
 			if (selectedOptions && selectedOptions.length > 0) {
 				onSelectOption(selectedVal.filter((value: any) => value.value !== selectedOptions[0].value));
@@ -218,9 +223,26 @@ export const MultiSelect: React.FC<any> = (props) => {
 			},
 		}),
 	};
+	const MultiValueRemove = (props1: any) => {
+		const isNotDeletable = props1?.data?.isNotDeletable;
+		return (
+			isNotDeletable ?
+				(<Tooltip arrow title={t('disableUserDeleteMsg')} className='delete-icon'>
+					<span {...props1} styles={{
+						color: getRandomColor(props1?.data?.colorCode)
+					}}>
+						<DisableIconSmall />					
+					</span>
+				</Tooltip>)
+				:
+				(<components.MultiValueRemove {...props1}>
+				</components.MultiValueRemove>)
+		);
+	};
 	return (
 		<Box className={`width-100 `}>
 			<Select
+				components={{ MultiValueRemove }}
 				key={key}
 				styles={labelTemplate === 'teamAvatarLabel' ? colourStyles : undefined}
 				id={id || ''}
@@ -253,7 +275,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				inputId={`${id || 'input-id'}`}
 				instanceId={`${id || 'input-placeholder'}`}
 
-				//menuIsOpen={true}
+			//menuIsOpen={true}
 			/>
 			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}
 		</Box>

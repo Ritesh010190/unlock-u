@@ -313,6 +313,25 @@
 				margin-bottom: 0;
 			}
 		}
+		.delete-icon {
+			margin-left: 0.3125em;
+			width: 24px;
+			height: 24px;
+			text-align: center;
+			-webkit-box-justify-content: center;
+			-ms-flex-justify-content: center;
+			justify-content: center;
+			cursor: default;
+		}
+		
+		.delete-icon svg {
+			height: 11px;
+			display: inline-block;
+			fill: currentColor;
+			line-height: 1;
+			stroke: currentColor;
+			stroke-width: 0;
+		}
 	}
 	&.select-search-icon {
 		.react-select__control {
