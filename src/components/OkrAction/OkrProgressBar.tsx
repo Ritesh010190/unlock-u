@@ -695,9 +695,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									</Box>
 								)}
 							</Box>
-							<Box className='progress-owner-notes'>
+							{/* <Box className='progress-owner-notes'>
 								<Typography variant='h6'>{t('ownerProgressNotes')}</Typography>
-							</Box>
+							</Box> */}
 							<OKRButton
 								className='btn-link-type1'
 								handleClick={handleComment}
@@ -1709,7 +1709,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							disabled
 						/>
 					</Box>
-					{/* <Slider aria-label={t('MyGoalProgressSlider')} value={0} valueLabelDisplay='off' marks={false} disabled /> */}
 				</Box>
 			) : okr.goalStatusId === Enums.GOAL_STATUS_DRAFT || showArchiveList || props.createKr ? (
 				<Box className='kr-progress orphan-kr-progress' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
