@@ -1668,7 +1668,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 					<Popper
 						className='popper-progress-bar alignment-popper-progress-bar'
-						open={openProgressDetail}
+						open={okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked ? false : openProgressDetail}
 						anchorEl={anchorEl || null}
 						placement='bottom'
 						//transition
@@ -1791,7 +1791,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							<Popper
 								style={{ pointerEvents: 'none' }}
 								className='popper-progress-bar'
-								open={openProgressDetail}
+								open={okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked ? false : openProgressDetail}
 								anchorEl={anchorEl}
 								placement='bottom'
 							>
@@ -1874,7 +1874,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							{getActionableProgressScore()}
 							<Popper
 								// className='popper-progress-bar'
-								open={openProgressDetail}
+								open={isScoreLocked ? false : openProgressDetail}
 								anchorEl={anchorEl}
 								placement='bottom'
 								transition
@@ -1953,7 +1953,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						<Fragment>
 							{getActionableProgressScore()}
 							<Popper
-								open={openProgressDetail}
+								open={isScoreLocked ? false : openProgressDetail}
 								anchorEl={anchorEl}
 								placement='bottom'
 								transition
