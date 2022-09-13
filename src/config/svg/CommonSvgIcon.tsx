@@ -250,6 +250,23 @@ export const CrossIcon = () => (
 	</svg>
 );
 
+export const DisableIconSmall = () => (
+	<svg width='14' height='14' viewBox='0 0 30 30' fill='#FD0505' xmlns='http://www.w3.org/2000/svg'>
+		<path
+			fillRule='evenodd'
+			clipRule='evenodd'
+			d='M15 27C21.6274 27 27 21.6274 27 15C27 8.37258 21.6274 3 15 3C8.37258 3 3 8.37258 3 15C3 21.6274 8.37258 27 15 27ZM15 30C23.2843 30 30 23.2843 30 15C30 6.71573 23.2843 0 15 0C6.71573 0 0 6.71573 0 15C0 23.2843 6.71573 30 15 30Z'
+			fill='#292929'
+		/>
+		<path
+			fillRule='evenodd'
+			clipRule='evenodd'
+			d='M24.2793 3.54583C24.923 4.06731 25.022 5.01188 24.5006 5.65558L7.83031 26.2329C7.30883 26.8766 6.36426 26.9757 5.72056 26.4542C5.07686 25.9327 4.97778 24.9881 5.49926 24.3444L22.1695 3.76713C22.691 3.12343 23.6356 3.02435 24.2793 3.54583Z'
+			fill='#292929'
+		/>
+	</svg>
+);
+
 export const DisableIcon = () => (
 	<svg width='30' height='30' viewBox='0 0 30 30' fill='#FF0000' xmlns='http://www.w3.org/2000/svg'>
 		<path
