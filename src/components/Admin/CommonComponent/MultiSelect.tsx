@@ -225,18 +225,19 @@ export const MultiSelect: React.FC<any> = (props) => {
 	};
 	const MultiValueRemove = (props1: any) => {
 		const isNotDeletable = props1?.data?.isNotDeletable;
-		return (
-			isNotDeletable ?
-				(<Tooltip arrow title={t('disableUserDeleteMsg')} className='delete-icon'>
-					<span {...props1} styles={{
-						color: getRandomColor(props1?.data?.colorCode)
-					}}>
-						<DisableIconSmall />					
-					</span>
-				</Tooltip>)
-				:
-				(<components.MultiValueRemove {...props1}>
-				</components.MultiValueRemove>)
+		return isNotDeletable ? (
+			<Tooltip arrow title={`${t('disableUserDeleteMsg')}`} className='delete-icon-select'>
+				<span
+					{...props1}
+					styles={{
+						color: getRandomColor(props1?.data?.colorCode),
+					}}
+				>
+					<DisableIconSmall />
+				</span>
+			</Tooltip>
+		) : (
+			<components.MultiValueRemove {...props1}></components.MultiValueRemove>
 		);
 	};
 	return (
