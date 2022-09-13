@@ -84,7 +84,10 @@ export const getTime = (time = new Date()) => {
 	let date = new Date(time);
 	let now = moment.now();
 	if (moment(now).diff(date, 'seconds') < 40) {
-		return 'Few seconds ago';
+		return 'seconds ago';
+	}
+	if (moment(now).diff(date, 'minutes') < 50) {
+		return 'minutes ago';
 	}
 	return moment(date).add(44, 'seconds').fromNow().replace('a few', 'Few ').replace('a ', '1 ');
 };

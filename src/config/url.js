@@ -42,7 +42,7 @@ export const AdminRoles = `${BaseUrl}/okrauth`;
 export const BulkCsvTemplateUrl = `${BaseBlobUrl}/common/BulkUploadEmployeeTemplate.csv`;
 
 /**Bulk Emails CSV Template url */
-export const BulkEmailCsvTemplateUrl = `${BaseBlobUrl}/common/BulkEmailUpdate.csv`;
+export const BulkEmailCsvTemplateUrl = `${BaseBlobUrl}/common/BulkEmailUpdateTemplate.csv`;
 
 /** team management  */
 export const OkrTeamManagement = `${BaseUrl}/team`;

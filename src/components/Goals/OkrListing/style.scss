@@ -1449,6 +1449,7 @@
 				.popup-progress-value {
 					@include flex;
 					@include justify-content(space-between);
+					margin-bottom: 5px;
 					.MuiTypography-subtitle2 {
 						@include flex;
 						@include align-items(center);
@@ -1551,7 +1552,7 @@
 		}
 	}
 	&.progress-popper-unsaved {
-		animation: mymove 1s 4;
+		animation: mymove 1s infinite;
 	}
 }
 .welcome-wrap-content {
