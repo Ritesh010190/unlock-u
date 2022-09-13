@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useCallback, useEffect } from 'react';
+import React, { Fragment, useState, useCallback, useEffect, useRef } from 'react';
 import {
 	Box,
 	ClickAwayListener,
@@ -74,7 +74,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [progressEdited, setProgressEdited] = useState<boolean>(false);
 	const [isProgressUpdated, setIsProgressUpdated] = useState<boolean>(false);
 	const [notesContent, setNotesContent] = React.useState<string>('');
-
+	const progressUnsavedRef = useRef<any>(null);
 	useEffect(() => {
 		if (props.isAnyDrawerOpened) {
 			if (anchorEl === null) {
@@ -404,6 +404,15 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 	const handleBlanketClicked = () => {
 		setProgressEdited(true);
+		if (progressUnsavedRef && progressUnsavedRef?.current) {
+			progressUnsavedRef.current.classList.add('progress-popper-unsaved');
+		}
+		setTimeout(() => {
+			console.log(progressUnsavedRef);
+			if (progressUnsavedRef && progressUnsavedRef?.current) {
+				progressUnsavedRef.current.classList.remove('progress-popper-unsaved');
+			}
+		}, 2000);
 	};
 	const getActionableAlignmentMapPB = () => {
 		return (
@@ -1667,12 +1676,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<ClickAwayListener onClickAway={handleClose}>
 									<Box className='popper-inner' style={scaleStyle}>
 										{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked
-											? ''
+											? getNonActionableProgressBar()
 											: tabValue === 0 ||
 											  (okr.teamId && okr.owner === userDetail.employeeId) ||
 											  (!okr.teamId && okr.employeeId === userDetail.employeeId)
 											? getActionableAlignmentMapPB()
-											: ''}
+											: getNonActionableProgressBar()}
 									</Box>
 								</ClickAwayListener>
 							</Grow>
@@ -1787,7 +1796,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
 										<ClickAwayListener onClickAway={handleClose}>
-											{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked ? '' : getActionableProgressBar()}
+											{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked
+												? getNonActionableProgressBar()
+												: getActionableProgressBar()}
 										</ClickAwayListener>
 									</Grow>
 								)}
@@ -1800,7 +1811,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
 										<ClickAwayListener onClickAway={handleClose}>
-											{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked ? '' : getActionableProgressBar()}
+											{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked
+												? getNonActionableProgressBar()
+												: getActionableProgressBar()}
 										</ClickAwayListener>
 									</Grow>
 								)}
@@ -1863,12 +1876,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								anchorEl={anchorEl}
 								placement='bottom'
 								transition
+								ref={progressUnsavedRef}
 								className={`popper-progress-bar ${progressEdited ? 'progress-popper-unsaved' : ''}`}
 							>
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
 										<ClickAwayListener onClickAway={handleClose}>
-											{isScoreLocked ? '' : getActionableProgressBar()}
+											{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
 										</ClickAwayListener>
 									</Grow>
 								)}
@@ -1941,12 +1955,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								anchorEl={anchorEl}
 								placement='bottom'
 								transition
+								ref={progressUnsavedRef}
 								className={`popper-progress-bar ${progressEdited ? 'progress-popper-unsaved' : ''}`}
 							>
 								{({ TransitionProps }) => (
 									<Grow {...TransitionProps}>
 										<ClickAwayListener onClickAway={(e) => handleCloseProgressPopper(e, 0)}>
-											{isScoreLocked ? '' : getActionableProgressBar()}
+											{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
 										</ClickAwayListener>
 									</Grow>
 								)}
