@@ -112,7 +112,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			setProgressValue(scoreValue);
 			let percentage: any;
 			if (okr.importedId === 0) {
-				percentage = getPercentageOfKr(okr?.startValue, okr?.myScore, okr?.targetValue);
+				percentage = getPercentageOfKr(okr?.startValue, okr?.currentValue, okr?.targetValue);
 			} else {
 				percentage = getPercentageOfKr(okr?.startValue, okr?.currentValue, okr?.targetValue);
 			}
