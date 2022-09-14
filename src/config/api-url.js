@@ -17,6 +17,7 @@ import {
 	okrNote,
 	okrConversation,
 	okrCheckins,
+	OkrTrialEnv,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -137,6 +138,7 @@ export const UPDATE_DUE_DATE = `${OkrManagement}/MyGoals/UpdateDueDate`;
 export const AVG_OKR_REPORT = `${OkrManagement}/Report/AvgOkrReport`;
 export const WEEKLY_KR_REPORT = `${OkrManagement}/Report/WeeklyKrReports`;
 export const MOST_FEEDBACK_REPORT = `${FEEDBACK_BASE_URL}/Feedback/MostFeedbackReport`;
+export const PERSONAL_FEEDBACK_REPORT = `${FEEDBACK_BASE_URL}/export`;
 export const WEEKLY_KR_GROWTH_REPORT = `${OkrManagement}/Report/KrUpdateGrowthCycle`;
 export const LEAST_RISK_OKR_REPORT = `${OkrManagement}/Report/MostLeastOkrRisk`;
 export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResultRisk`;
@@ -179,6 +181,7 @@ export const PERSONAL_FEEDBACK_ACCEPT_REJECT = `${FEEDBACK_BASE_URL}/Personalize
 export const GET_LINK_OBJECTIVE_DATA = `${OkrManagement}/MyGoals/LinkObjectiveDetail`;
 export const OWNER_CHANGE_DATA = `${OkrManagement}/MyGoals/ChangeOwner`;
 export const VIRTUAL_ALIGNMENT = `${OkrManagement}/Dashboard/VirtualAlignment`;
+export const PEOPLEVIEW_PERSONAL_FEEDBACK = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PeopleViewPersonalFeedback`;
 
 /** Tenant */
 export const TENANT_DATA = `${Tenant}/Tenant`;
@@ -260,3 +263,8 @@ export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;
 export const GET_WEEKLY_TREND_DETAILS = `${OkrManagement}/Report/AuditWeeklyTrend`;
 export const GET_CONFIDENCE_ALERT = `${OkrManagement}/Confidence/Alert`;
 
+//Free Trial
+export const FREE_TRIAL = `${OkrTrialEnv}/bookdemo`;
+export const FREE_TRIAL_EMAILID = `${OkrTrialEnv}/check-emailid`;
+export const FREE_TRIAL_DOMAIN = `${OkrTrialEnv}/check-domain`;
+export const FREE_TRIAL_PASSWORD = `${OkrTrialEnv}/check-password`;
