@@ -110,8 +110,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			setScoreInNumber(okr?.currentValue);
 			setProgressValue(scoreValue);
 			setProgressValue(scoreValue);
-
-			let percentage: any = getPercentageOfKr(okr?.startValue, okr?.currentValue, okr?.targetValue);
+			let percentage: any;
+			if (okr.importedId === 0) {
+				percentage = getPercentageOfKr(okr?.startValue, okr?.myScore, okr?.targetValue);
+			} else {
+				percentage = getPercentageOfKr(okr?.startValue, okr?.currentValue, okr?.targetValue);
+			}
 			setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
