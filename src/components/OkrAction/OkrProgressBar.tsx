@@ -56,7 +56,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		enqueueSnackbar,
 	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
-	let scoreValue = okr.objectiveType === 1 ? okr.krScore : okr.score;
+	let scoreValue = okr.objectiveType === 1 ? okr.krScore : okr.myScore;
 	let userDetail = getUserDetails();
 	const { color } = getOkrProgressDetails({
 		value: okr.score || okr.krScore,
