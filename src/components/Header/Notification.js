@@ -18,7 +18,7 @@ import {
 	Tooltip,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
-import { DeleteIcon, NotificationAlertIcon } from '../../config/svg/CommonSvg';
+import { DeleteIcon, KebabIcon, NotificationAlertIcon } from '../../config/svg/CommonSvg';
 import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
 import { getQuarterStartEnd, getSelectedCycle, getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
@@ -33,6 +33,7 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotificationImage from '../../images/notification.svg';
 import { Enums } from '../../config/enums';
 import LinearLoader from '../Common/Loader';
+import { OKRButton } from '../Common/OKRButton';
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (
@@ -82,6 +83,8 @@ export default function Notification(props) {
 	const [isCancel, setIsCancel] = useState(false);
 	const [cycleYear, setCycleYear] = useState(null);
 	const [quarterSymbol, setQuarterSymbol] = useState(null);
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [openNotificationMenu, setOpenNotificationMenu] = useState(false);
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
@@ -1004,6 +1007,13 @@ export default function Notification(props) {
 		}
 	};
 
+	const handleToggle = (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setAnchorEl(e.currentTarget);
+		setOpenNotificationMenu((prev) => !prev);
+	};
+
 	return (
 		<Box className='notification-area' id='notification-area'>
 			<Tooltip title={t('notificationLabel')} arrow>
@@ -1073,32 +1083,39 @@ export default function Notification(props) {
 				</IconButton>
 
 				<Box className='notification-tabs-area' id='notification-tabs-area'>
-					<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
-						<Tab
-							label={getNotificationTab(0, 'Notifications')}
-							{...a11yProps(0)}
-							onClick={(e) => {
-								setNotificationData([]);
-								setAlertData([]);
-								setShowLoadMore(false);
-								fetchNotifications(0);
-							}}
-							id='notification-tab'
-						/>
-						<Tab
-							label={getNotificationTab(1, 'Alerts')}
-							{...a11yProps(1)}
-							onClick={(e) => {
-								setNotificationData([]);
-								setAlertData([]);
-								setAllAlertRead(false);
-								setShowLoadMore(false);
-								fetchAlerts(0);
-								readAlerts(e);
-							}}
-							id='alert-tab'
-						/>
-					</Tabs>
+					<Box className='notification-tabs'>
+						<Box className='notification-tabs-left'>
+							<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
+								<Tab
+									label={getNotificationTab(0, 'Notifications')}
+									{...a11yProps(0)}
+									onClick={(e) => {
+										setNotificationData([]);
+										setAlertData([]);
+										setShowLoadMore(false);
+										fetchNotifications(0);
+									}}
+									id='notification-tab'
+								/>
+								<Tab
+									label={getNotificationTab(1, 'Alerts')}
+									{...a11yProps(1)}
+									onClick={(e) => {
+										setNotificationData([]);
+										setAlertData([]);
+										setAllAlertRead(false);
+										setShowLoadMore(false);
+										fetchAlerts(0);
+										readAlerts(e);
+									}}
+									id='alert-tab'
+								/>
+							</Tabs>
+						</Box>
+						<Box className='notification-tabs-right'>
+							<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+						</Box>
+					</Box>
 					{loader && <LinearLoader data={props.listNotificationSuccess} />}
 					<NotificationTabPanel value={value} index={0} id='notification-tab-content'>
 						<List autoFocusItem={openNotification} id='menu-list-grow'>

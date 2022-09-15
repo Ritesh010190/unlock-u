@@ -271,11 +271,11 @@ body {
 		@include justify-content(flex-end);
 		min-width: 30%;
 		.notification-area {
-			margin: 0 1em;
 			.notification-btn {
-				width: 40px;
-				height: 40px;
+				width: 16px;
+				height: 16px;
 				font-size: 1em;
+				padding: 0;
 				object {
 					display: none;
 				}
@@ -292,6 +292,12 @@ body {
 					svg {
 						display: none;
 					}
+				}
+				&:hover {
+					background: transparent;
+				}
+				.MuiTouchRipple-root {
+					display: none;
 				}
 			}
 			.chat-bubble {
@@ -321,6 +327,9 @@ body {
 		z-index: 9999;
 		width: 100%;
 	}
+}
+.tenure-navigation {
+	margin: 0 20px;
 }
 .tenure-stepper {
 	position: relative;
@@ -429,13 +438,25 @@ body {
 	.MuiDrawer-paper {
 		overflow: inherit;
 		width: 386px;
+		@include panel-shadow;
 		.notification-tabs-area {
+			.notification-tabs {
+				@include flex;
+				@include justify-content(space-between);
+				@include align-items(center);
+				border-bottom: 1.4px solid rgba($color-input-field, 0.5);
+				.notification-tabs-left {
+					width: calc(100% - 40px);
+				}
+				.notification-tabs-right {
+					width: 40px;
+				}
+			}
 			.MuiTabs-root {
-				min-height: 63px;
-				border-bottom: 1px solid rgba($color-input-field, 0.5);
+				min-height: 60px;
 				.MuiTab-root {
 					min-width: 100px;
-					min-height: 63px;
+					min-height: 60px;
 					text-transform: inherit;
 					color: $color-primary2;
 					opacity: 1;
