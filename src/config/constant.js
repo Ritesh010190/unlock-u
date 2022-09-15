@@ -440,3 +440,4 @@ export const FreeTrialCredentials = {
 	userName: 'FreeTrialUser',
 	password: 'Admin@123',
 };
+export const LEARNING = 'https://academy.unlockokr.com/login/login.php';

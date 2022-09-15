@@ -34,14 +34,14 @@ export const ReportsLineChart = (props) => {
 			const seriesOneData = [];
 			const seriesTwoData = [];
 			const seriesThreeData = [];
-			const orgColor = teamReportEngagement ? colors[1] : colors[2];
+			const orgColor = colors[2]; // teamReportEngagement ? colors[1] : colors[2];
 			const teamColor = !isTeamReport
 				? checkedTeam && checkedTeam.length > 0
 					? checkedTeam[0].backGroundColorCode
 						? checkedTeam[0].backGroundColorCode
 						: colors[1]
 					: teamReportEngagement
-					? colors[2]
+					? colors[1]
 					: colors[1]
 				: colors[1];
 			const myColor = !isTeamReport

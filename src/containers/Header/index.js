@@ -13,6 +13,7 @@ import {
 } from '../../action/notification';
 import {
 	fetchProgressReport,
+	fetchFeedbackReport,
 	fetchStatusReport,
 	fetchQuarterReport,
 	getGoalsDetails,
@@ -176,6 +177,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateProfilePic,
 			checkAlignStatus,
 			fetchProgressReport,
+			fetchFeedbackReport,
 			fetchStatusReport,
 			fetchQuarterReport,
 			getGoalsDetails,

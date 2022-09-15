@@ -95,6 +95,7 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				userSelectedCycle: action.payload,
+				currentCycleId: action.payload,
 			};
 		case actionTypes.TEAM_CYCLE_DETAILS:
 			return {

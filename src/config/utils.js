@@ -84,7 +84,10 @@ export const getTime = (time = new Date()) => {
 	let date = new Date(time);
 	let now = moment.now();
 	if (moment(now).diff(date, 'seconds') < 40) {
-		return 'Few seconds ago';
+		return 'seconds ago';
+	}
+	if (moment(now).diff(date, 'minutes') < 50) {
+		return 'minutes ago';
 	}
 	return moment(date).add(44, 'seconds').fromNow().replace('a few', 'Few ').replace('a ', '1 ');
 };
@@ -910,23 +913,24 @@ export const getSelectedCycle = (cycleId, orgCycleList) => {
 export const getDueDays = (startDt, endDt, checkCurrentDate) => {
 	let startDateValue = moment(startDt);
 	if (checkCurrentDate) {
-		startDateValue = moment(new Date());
+		startDateValue = moment(moment(new Date()).format('MM/DD/YYYY'));
 	}
 	const endDateValue = moment(endDt);
 	const diffInDays = endDateValue.diff(startDateValue, 'days');
 	return diffInDays + 1; // Added + 1 for - OP-9853
 };
+
 export const getDueDaysText = (startDt, endDt, selectedCycleDetails) => {
 	const daysdiff = getDueDays(startDt, endDt, selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID);
-	let dayText = daysdiff > 1 ? 'days' : 'day'
+	let dayText = daysdiff > 1 ? 'days' : 'day';
 	if (selectedCycleDetails?.cycleStatus !== Enums.CURRENT_CYCLE_ID) {
 		dayText = daysdiff + ' ' + dayText + ' term';
 	} else if (daysdiff < 0) {
-		dayText = 'Overdue by ' + Math.abs(daysdiff) + ' ' + dayText;
+		dayText = 'Overdue by ' + (Math.abs(daysdiff) + 1) + ' ' + dayText;
 	} else {
 		dayText = 'Due in ' + daysdiff + ' ' + dayText;
 	}
-	return dayText
+	return dayText;
 };
 
 /**
@@ -975,4 +979,20 @@ export const confidenceIconId = (value) => {
 		default:
 			return 'conf-notset';
 	}
+};
+
+export const getPercentage = (startValue, endValue) => {
+	return Math.round((startValue / endValue) * 100);
+};
+
+export const getValueFromPercentage = (targetVal, percentage, startValue, currentValue) => {
+	return (((targetVal - startValue) * percentage) / 100 + startValue).toFixed(2);
+};
+
+export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
+	let percentage = (((currentValue - startValue) / (targetValue - startValue)) * 100).toFixed(2);
+	return percentage > 100 ? 100 : percentage;
+};
+export const openPost = (url, params) => {
+	window.open(url + params.payload, '_blank');
 };

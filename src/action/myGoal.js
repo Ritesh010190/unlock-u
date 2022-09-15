@@ -16,6 +16,7 @@ import {
 	fetchQuarterReportAPI,
 	fetchStatusReportAPI,
 	fetchProgressReportAPI,
+	fetchFeedbackReportAPI,
 	getGoalsDetailsAPI,
 	updateSequenceAPI,
 	getOkrMasterDataApi,
@@ -67,6 +68,7 @@ import {
 	freeTrialApiEmailId,
 	freeTrialApiDomain,
 	freeTrialApiPassword,
+	peopleViewFeedbackAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -465,6 +467,12 @@ export const fetchProgressReport = (data) => {
 	};
 };
 
+export const fetchFeedbackReport = (data) => {
+	return () => {
+		return fetchFeedbackReportAPI(data);
+	};
+};
+
 export const updateSequence = (data) => {
 	return () => {
 		return updateSequenceAPI(data);
@@ -498,7 +506,14 @@ export const getOkrMasterData = () => {
 						};
 					});
 					response.data.entity.confidenceMapping = confidenceMapping;
-
+					let metrics = [];
+					// remove no unit and boolean metrics
+					response.data.entity.metricMasters.forEach((element) => {
+						if (element.metricId !== 4 && element.metricId !== 5) {
+							metrics.push(element);
+						}
+					});
+					response.data.entity.metricMasters = metrics;
 					dispatch(getOkrMasterCompleted(response.data));
 				} else {
 					dispatch(getOkrMasterFailed(response));
@@ -648,6 +663,12 @@ export const updateProgress = (data) => {
 export const virtualAlignment = (data) => {
 	return () => {
 		return virtualAlignmentAPI(data);
+	};
+};
+
+export const peopleViewFeedback = (data) => {
+	return () => {
+		return peopleViewFeedbackAPI(data);
 	};
 };
 
