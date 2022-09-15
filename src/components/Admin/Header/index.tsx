@@ -7,7 +7,7 @@ import { LeftArrow } from '../../../config/svg/ArrowSvg';
 import DrawerList from './DrawerList';
 import AdminNavigation from './AdminNavigation';
 import MyAccount from './MyAccount';
-import AdminNotification from './AdminNotification';
+// import AdminNotification from './AdminNotification';
 import LinearLoader from '../../Common/Loader';
 import { AppBar, Toolbar, IconButton, Drawer, Box, Typography, Tooltip } from '@material-ui/core';
 import {
@@ -129,7 +129,7 @@ export const Header: React.FC<any> = (props) => {
 							<Box className='header-right'>
 								<ClientLogo className='client-logo' />
 
-								<AdminNotification {...props} />
+								{/* <AdminNotification {...props} /> */}
 
 								<MyAccount
 									{...props}
@@ -148,7 +148,7 @@ export const Header: React.FC<any> = (props) => {
 						onEscapeKeyDown={handleDrawerClose}
 						onBackdropClick={handleDrawerClose}
 					>
-						<DrawerList {...props} handleToggle={handleToggle}  />
+						<DrawerList {...props} handleToggle={handleToggle} />
 					</Drawer>
 				</Fragment>
 			)}

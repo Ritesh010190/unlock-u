@@ -1019,21 +1019,40 @@ export default function Notification(props) {
 					onClick={handleNotificationOpen}
 					id='notification-btn'
 				>
-					<Badge
-						variant={props.notificationHighLight ? 'standard' : 'dot'}
-						className='chat-bubble'
-						color='secondary'
-						overlap='rectangular'
-						invisible={
-							!props.notificationHighLight &&
-							parseInt(props?.userUnreadNotificationResult.notificationCount) +
-								parseInt(props?.userUnreadNotificationResult.alertCount) ===
-								0
-						}
-					>
-						<NotificationIcon />
-						<AnimatedIcon className='' width='16' type='image/svg+xml' alt='UserImage' imagePath={NotificationImage} />
-					</Badge>
+					{props.notificationHighLight ? (
+						<Badge
+							variant={'dot'}
+							className='chat-bubble'
+							color='secondary'
+							overlap='rectangular'
+							invisible={
+								!props.notificationHighLight &&
+								parseInt(props?.userUnreadNotificationResult.notificationCount) +
+									parseInt(props?.userUnreadNotificationResult.alertCount) ===
+									0
+							}
+						>
+							<NotificationIcon />
+							<AnimatedIcon
+								className=''
+								width='16'
+								type='image/svg+xml'
+								alt='UserImage'
+								imagePath={NotificationImage}
+							/>
+						</Badge>
+					) : (
+						<>
+							<NotificationIcon />
+							<AnimatedIcon
+								className=''
+								width='16'
+								type='image/svg+xml'
+								alt='UserImage'
+								imagePath={NotificationImage}
+							/>
+						</>
+					)}
 				</IconButton>
 			</Tooltip>
 			<Drawer
