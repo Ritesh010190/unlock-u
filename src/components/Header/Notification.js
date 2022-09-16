@@ -1205,7 +1205,7 @@ export default function Notification(props) {
 														component='p'
 														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
 													/>
-													<Typography id={`created-on-${item.id}`} variant='body2'>
+													<Typography id={`created-on-${item.id}`} variant='h6'>
 														{getTime(item.createdOn)}
 													</Typography>
 													<Box className='notification-actions'>
@@ -1252,7 +1252,7 @@ export default function Notification(props) {
 															{t('decline')}
 														</Button>
 													</Box>
-													<Typography variant='body2' id={`created-on-${item.id}`}>
+													<Typography variant='h6' id={`created-on-${item.id}`}>
 														{getTime(item.createdOn)}
 													</Typography>
 												</ListItemText>
@@ -1270,7 +1270,7 @@ export default function Notification(props) {
 															</Button>
 														</Box>
 													)}
-													<Typography variant='body2' id={`created-on-${item.id}`}>
+													<Typography variant='h6' id={`created-on-${item.id}`}>
 														{getTime(item.createdOn)}
 													</Typography>
 												</ListItemText>
@@ -1288,7 +1288,7 @@ export default function Notification(props) {
 															</Button>
 														</Box>
 													)}
-													<Typography variant='body2' id={`created-on-${item.id}`}>
+													<Typography variant='h6' id={`created-on-${item.id}`}>
 														{getTime(item.createdOn)}
 													</Typography>
 												</ListItemText>
@@ -1299,7 +1299,7 @@ export default function Notification(props) {
 														component='p'
 														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
 													/>
-													<Typography variant='body2' id={`created-on-${item.id}`}>
+													<Typography variant='h6' id={`created-on-${item.id}`}>
 														{getTime(item.createdOn)}
 													</Typography>
 													<Box className='notification-actions'>
@@ -1328,7 +1328,7 @@ export default function Notification(props) {
 															</Button>
 														</Box>
 													)}
-													<Typography variant='body2' id={`created-on-${item.id}`}>
+													<Typography variant='h6' id={`created-on-${item.id}`}>
 														{getTime(item.createdOn)}
 													</Typography>
 												</ListItemText>
@@ -1376,13 +1376,16 @@ export default function Notification(props) {
 							</List>
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={1} id='unread-tab-content'>
-							{props?.userUnreadNotificationResult.alertCount ? (
+							<Typography className='unread-message-count'>
+								{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.alertCount })}
+							</Typography>
+							{/* {props?.userUnreadNotificationResult.notificationCount ? (
 								<Typography className='unread-message-count'>
 									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.alertCount })}
 								</Typography>
 							) : (
 								<></>
-							)}
+							)} */}
 							<List id='menu-list-grow'>
 								<ListItem>Unread</ListItem>
 							</List>
@@ -1437,7 +1440,9 @@ export default function Notification(props) {
 							</List> */}
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={2} id='unread-tab-content'>
-							Actionable
+							<Typography className='unread-message-count'>
+								{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.alertCount })}
+							</Typography>
 						</NotificationTabPanel>
 					</Box>
 				</Box>

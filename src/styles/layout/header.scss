@@ -505,7 +505,7 @@ body {
 				overflow-y: auto;
 				max-height: calc(100vh - 60px);
 				@include custom-scrollbar;
-				&.notification-actions {
+				.notification-actions {
 					margin: 0.5em 0 0.25em;
 					button {
 						&:first-child {
@@ -516,16 +516,16 @@ body {
 				}
 
 				.unread-message-count {
-					padding: 30px 3.5em 20px 1.75em;
+					padding: 30px 50px 20px 35px;
 				}
 				ul {
 					padding: 0;
 					li {
-						padding: 1em 3.5em 0.875em 1.75em;
+						padding: 1em 65px 0.875em 35px;
 						@include transition-default;
 						@include align-items(flex-start);
 						&:hover {
-							box-shadow: 5px 1px 26px rgba(107, 107, 107, 0.25);
+							@include box-shadow(0px 0px 30px rgba($color-primary2, 0.1));
 							@include border-radius(6px);
 							.notification-delete {
 								right: 0;
@@ -537,12 +537,12 @@ body {
 						.notification-delete {
 							position: absolute;
 							background: $color-primary1;
-							right: -3.25em;
+							right: -50px;
 							top: 0;
 							@include flex;
 							@include align-items(center);
 							height: 100%;
-							width: 3.25em;
+							width: 50px;
 							@include justify-content(center);
 							transition: all ease-in-out 0.5s;
 						}
