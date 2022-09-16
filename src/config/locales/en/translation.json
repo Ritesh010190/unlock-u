@@ -1013,5 +1013,7 @@
 	"ownerProgressNotes": "You can still contribute to the overall progress.",
 	"directPersonalFeedbackReport": "Direct Reports' Feedback Report",
 	"orgPersonalFeedbackReport": "Feedback Report",
-	"peoplePersonalFeedback": "{{name}}'s Personal Feedback"
+	"peoplePersonalFeedback": "{{name}}'s Personal Feedback",
+    "markAllReadLevel":"Mark all as Read",
+    "deleteAllLevel":"Delete All"
 }

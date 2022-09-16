@@ -441,38 +441,59 @@ body {
 		@include panel-shadow;
 		.notification-tabs-area {
 			.notification-tabs {
+				position: relative;
 				@include flex;
 				@include justify-content(space-between);
 				@include align-items(center);
-				border-bottom: 1.4px solid rgba($color-input-field, 0.5);
+				&:after {
+					content: '';
+					position: absolute;
+					bottom: 0;
+					left: 0;
+					width: 100%;
+					height: 1.4px;
+					background: rgba($color-input-field, 0.5);
+				}
 				.notification-tabs-left {
+					padding-left: 15px;
 					width: calc(100% - 40px);
 				}
 				.notification-tabs-right {
 					width: 40px;
+					.kebab-icon {
+						color: $color-primary1;
+						svg {
+							path {
+								fill: $color-primary1;
+							}
+						}
+					}
 				}
 			}
 			.MuiTabs-root {
 				min-height: 60px;
 				.MuiTab-root {
-					min-width: 100px;
+					padding-left: 0;
+					padding-right: 0;
+					min-width: 30px;
 					min-height: 60px;
 					text-transform: inherit;
-					color: $color-primary2;
+					color: $color-secondary1;
 					opacity: 1;
-					font-size: 1em;
-					margin-left: 1.75em;
+					font-size: $font-size-h5;
+					font-weight: $font-weight-bold;
+					margin-left: 20px;
 					&.Mui-selected {
 						color: $color-primary1;
 					}
 				}
 				.MuiTabs-indicator {
-					height: 3px;
+					z-index: 1;
+					height: 1.4px;
 					background-color: $color-primary1;
 				}
 			}
-			.MuiBox-root {
-				padding: 0;
+			.notification-tabs-panel {
 				&.notification-actions {
 					margin: 0.5em 0 0.25em;
 					button {
@@ -542,11 +563,27 @@ body {
 			}
 		}
 	}
-	.MuiBackdrop-root {
-		//background: rgba($color-primary2, 0.5);
-	}
 	#menu-list-grow {
 		@include custom-scrollbar;
+	}
+}
+.popper-menu-list {
+	&.notification-menu-list {
+		margin-right: 1em;
+		min-width: 203px;
+		z-index: 9999;
+		@include border-radius(6px);
+		.MuiPaper-elevation1 {
+			ul {
+				li {
+					font-size: $font-size-h5;
+					svg {
+						width: $font-size-h5;
+						height: $font-size-h5;
+					}
+				}
+			}
+		}
 	}
 }
 .my-account {

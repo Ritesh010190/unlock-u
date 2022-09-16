@@ -16,6 +16,12 @@ import {
 	Button,
 	Collapse,
 	Tooltip,
+	Popper,
+	Grow,
+	Paper,
+	ClickAwayListener,
+	MenuList,
+	MenuItem,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { DeleteIcon, KebabIcon, NotificationAlertIcon } from '../../config/svg/CommonSvg';
@@ -34,6 +40,7 @@ import NotificationImage from '../../images/notification.svg';
 import { Enums } from '../../config/enums';
 import LinearLoader from '../Common/Loader';
 import { OKRButton } from '../Common/OKRButton';
+import { MarkReadIcon } from '../../config/svg/DrawerSvg';
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (
@@ -44,7 +51,7 @@ function NotificationTabPanel(props) {
 			aria-labelledby={`notification-tab-${index}`}
 			{...other}
 		>
-			{value === index && <Box p={3}>{children}</Box>}
+			{value === index && <Box>{children}</Box>}
 		</Box>
 	);
 }
@@ -1007,11 +1014,17 @@ export default function Notification(props) {
 		}
 	};
 
-	const handleToggle = (e) => {
+	const handleNotificationMenuToggle = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
 		setAnchorEl(e.currentTarget);
 		setOpenNotificationMenu((prev) => !prev);
+	};
+	const handleNotificationMenuClose = (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setAnchorEl(null);
+		setOpenNotificationMenu(false);
 	};
 
 	return (
@@ -1087,7 +1100,7 @@ export default function Notification(props) {
 						<Box className='notification-tabs-left'>
 							<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
 								<Tab
-									label={getNotificationTab(0, 'Notifications')}
+									label={getNotificationTab(0, 'All')}
 									{...a11yProps(0)}
 									onClick={(e) => {
 										setNotificationData([]);
@@ -1095,10 +1108,10 @@ export default function Notification(props) {
 										setShowLoadMore(false);
 										fetchNotifications(0);
 									}}
-									id='notification-tab'
+									id='all-tab'
 								/>
 								<Tab
-									label={getNotificationTab(1, 'Alerts')}
+									label={getNotificationTab(1, 'Unread')}
 									{...a11yProps(1)}
 									onClick={(e) => {
 										setNotificationData([]);
@@ -1108,17 +1121,55 @@ export default function Notification(props) {
 										fetchAlerts(0);
 										readAlerts(e);
 									}}
-									id='alert-tab'
+									id='unread-tab'
+								/>
+								<Tab
+									label={getNotificationTab(1, 'Actionable')}
+									{...a11yProps(2)}
+									onClick={(e) => {
+										setNotificationData([]);
+										setAlertData([]);
+										setAllAlertRead(false);
+										setShowLoadMore(false);
+										fetchAlerts(0);
+										readAlerts(e);
+									}}
+									id='actionable-tab'
 								/>
 							</Tabs>
 						</Box>
 						<Box className='notification-tabs-right'>
-							<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+							<OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleNotificationMenuToggle} />
+							<Popper
+								className='popper-menu-list notification-menu-list'
+								open={openNotificationMenu}
+								anchorEl={anchorEl}
+								placement='bottom-start'
+								transition
+							>
+								{({ TransitionProps }) => (
+									<Grow {...TransitionProps}>
+										<Paper>
+											<ClickAwayListener onClickAway={handleNotificationMenuClose}>
+												<MenuList id='notification-menu-list-grow'>
+													<MenuItem>
+														<MarkReadIcon />
+														{t('markAllReadLevel')}
+													</MenuItem>
+													<MenuItem>
+														<DeleteIcon /> {t('deleteAllLevel')}
+													</MenuItem>
+												</MenuList>
+											</ClickAwayListener>
+										</Paper>
+									</Grow>
+								)}
+							</Popper>
 						</Box>
 					</Box>
 					{loader && <LinearLoader data={props.listNotificationSuccess} />}
-					<NotificationTabPanel value={value} index={0} id='notification-tab-content'>
-						<List autoFocusItem={openNotification} id='menu-list-grow'>
+					<Box className='notification-tabs-panel'>
+						<NotificationTabPanel value={value} index={0} id='notification-tab-content'>
 							{props?.userUnreadNotificationResult.notificationCount ? (
 								<Typography className='unread-message-count'>
 									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.notificationCount })}
@@ -1126,256 +1177,257 @@ export default function Notification(props) {
 							) : (
 								<></>
 							)}
-
-							{notificationData && notificationData.length > 0 ? (
-								notificationData.map((item) => (
-									<ListItem
-										key={`notification${item.id}`}
-										id={`notification-${item.id}`}
-										style={{ cursor: 'pointer' }}
-										className={!item.isRead ? 'unread-message' : ''}
-									>
-										{item.imagePath ? (
-											<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3' src={item.imagePath} />
-										) : (
-											<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3'>
-												{getUserName(item)}
-											</Avatar>
-										)}
-										{checkRequestOneOnOneType(item) ? (
-											<ListItemText onClick={(e) => readNotifications(e, item)}>
-												<Typography
-													id={`notification-msg-${item.id}`}
-													component='p'
-													dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
-												/>
-												<Typography id={`created-on-${item.id}`} variant='body2'>
-													{getTime(item.createdOn)}
-												</Typography>
-												<Box className='notification-actions'>
-													<Button
-														className='btn-primary'
-														id={`accept-btn-${item.id}`}
-														color='primary'
-														onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 1)}
-													>
-														{t('acceptLabel')}
-													</Button>
-													<Button
-														className='btn-link'
-														id={`decline-btn-${item.id}`}
-														color='primary'
-														onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 0)}
-													>
-														{t('decline')}
-													</Button>
-												</Box>
-											</ListItemText>
-										) : checkKrAssignment(item) && !isLocked ? (
-											<ListItemText onClick={(e) => readNotifications(e, item)}>
-												<Typography
-													id={`notification-msg-${item.id}`}
-													component='p'
-													dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
-												/>
-												<Box className='notification-actions'>
-													<Button
-														className='btn-primary'
-														id={`accept-btn-${item.id}`}
-														color='primary'
-														onClick={() => requestKrAssignment(item, 'accept')}
-													>
-														{t('acceptLabel')}
-													</Button>
-													<Button
-														className='btn-link'
-														id={`decline-btn-${item.id}`}
-														color='primary'
-														onClick={() => requestKrAssignment(item, 'decline')}
-													>
-														{t('decline')}
-													</Button>
-												</Box>
-												<Typography variant='body2' id={`created-on-${item.id}`}>
-													{getTime(item.createdOn)}
-												</Typography>
-											</ListItemText>
-										) : handleNotesDifferentCycle(item) ? (
-											<ListItemText onClick={(e) => handleNotesDifferentCycleItem(e, item)}>
-												<Typography
-													id={`notification-msg-${item.id}`}
-													component='p'
-													dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
-												/>
-												{item.url.includes('ChangeLeader') && (
-													<Box className='notification-actions'>
-														<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
-															{t('viewOkr')}
-														</Button>
-													</Box>
-												)}
-												<Typography variant='body2' id={`created-on-${item.id}`}>
-													{getTime(item.createdOn)}
-												</Typography>
-											</ListItemText>
-										) : handleConversationsDifferentCycle(item) ? (
-											<ListItemText onClick={(e) => handleConversationsDifferentCycleItem(e, item)}>
-												<Typography
-													id={`notification-msg-${item.id}`}
-													component='p'
-													dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
-												/>
-												{item.url.includes('ChangeLeader') && (
-													<Box className='notification-actions'>
-														<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
-															{t('viewOkr')}
-														</Button>
-													</Box>
-												)}
-												<Typography variant='body2' id={`created-on-${item.id}`}>
-													{getTime(item.createdOn)}
-												</Typography>
-											</ListItemText>
-										) : checkRequestOneOnOneIfAccpetedOrDeclined(item) ? (
-											<ListItemText onClick={(e) => readNotifications(e, item)}>
-												<Typography
-													id={`notification-msg-${item.id}`}
-													component='p'
-													dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
-												/>
-												<Typography variant='body2' id={`created-on-${item.id}`}>
-													{getTime(item.createdOn)}
-												</Typography>
-												<Box className='notification-actions'>
-													{item.notificationTypeId === 6 ? (
-														<Button className='btn-primary' id={`accept-btn-${item.id}`} color='primary' disabled>
-															{t('NotificationAccepted')}
-														</Button>
-													) : (
-														<Button className='btn-primary' id={`decline-btn-${item.id}`} color='primary' disabled>
-															{t('NotificationRejected')}
-														</Button>
-													)}
-												</Box>
-											</ListItemText>
-										) : (
-											<ListItemText onClick={(e) => readNotifications(e, item)}>
-												<Typography
-													id={`notification-msg-${item.id}`}
-													component='p'
-													dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
-												/>
-												{item.url.includes('ChangeLeader') && (
-													<Box className='notification-actions'>
-														<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
-															{t('viewOkr')}
-														</Button>
-													</Box>
-												)}
-												<Typography variant='body2' id={`created-on-${item.id}`}>
-													{getTime(item.createdOn)}
-												</Typography>
-											</ListItemText>
-										)}
-										<Box
-											id={`notification-delete-${item.id}`}
-											className='notification-delete'
-											role='button'
-											onClick={(e) => deleteNotification(e, item.id)}
+							<List autoFocusItem={openNotification} id='menu-list-grow'>
+								{notificationData && notificationData.length > 0 ? (
+									notificationData.map((item) => (
+										<ListItem
+											key={`notification${item.id}`}
+											id={`notification-${item.id}`}
+											style={{ cursor: 'pointer' }}
+											className={!item.isRead ? 'unread-message' : ''}
 										>
-											<DeleteIcon />
-										</Box>
-									</ListItem>
-								))
-							) : loader ? (
-								<></>
-							) : (
-								<ListItem className='no-notification'>
-									<ListItemText>
-										<Typography component='p'>{t('noNotification')}</Typography>
-									</ListItemText>
-								</ListItem>
-							)}
-
-							{notificationData && showLoadMore && (
-								<ListItem className='load-more-link'>
-									<ListItemText
-										onClick={(e) => {
-											fetchNotifications(pageIndex || 0);
-										}}
-										id='notification-load-more'
-									>
-										{loader ? (
-											<Box className='spinner'>
-												<Box className='bounce1'></Box>
-												<Box className='bounce2'></Box>
-												<Box className='bounce3'></Box>
+											{item.imagePath ? (
+												<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3' src={item.imagePath} />
+											) : (
+												<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3'>
+													{getUserName(item)}
+												</Avatar>
+											)}
+											{checkRequestOneOnOneType(item) ? (
+												<ListItemText onClick={(e) => readNotifications(e, item)}>
+													<Typography
+														id={`notification-msg-${item.id}`}
+														component='p'
+														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+													/>
+													<Typography id={`created-on-${item.id}`} variant='body2'>
+														{getTime(item.createdOn)}
+													</Typography>
+													<Box className='notification-actions'>
+														<Button
+															className='btn-primary'
+															id={`accept-btn-${item.id}`}
+															color='primary'
+															onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 1)}
+														>
+															{t('acceptLabel')}
+														</Button>
+														<Button
+															className='btn-link'
+															id={`decline-btn-${item.id}`}
+															color='primary'
+															onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 0)}
+														>
+															{t('decline')}
+														</Button>
+													</Box>
+												</ListItemText>
+											) : checkKrAssignment(item) && !isLocked ? (
+												<ListItemText onClick={(e) => readNotifications(e, item)}>
+													<Typography
+														id={`notification-msg-${item.id}`}
+														component='p'
+														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+													/>
+													<Box className='notification-actions'>
+														<Button
+															className='btn-primary'
+															id={`accept-btn-${item.id}`}
+															color='primary'
+															onClick={() => requestKrAssignment(item, 'accept')}
+														>
+															{t('acceptLabel')}
+														</Button>
+														<Button
+															className='btn-link'
+															id={`decline-btn-${item.id}`}
+															color='primary'
+															onClick={() => requestKrAssignment(item, 'decline')}
+														>
+															{t('decline')}
+														</Button>
+													</Box>
+													<Typography variant='body2' id={`created-on-${item.id}`}>
+														{getTime(item.createdOn)}
+													</Typography>
+												</ListItemText>
+											) : handleNotesDifferentCycle(item) ? (
+												<ListItemText onClick={(e) => handleNotesDifferentCycleItem(e, item)}>
+													<Typography
+														id={`notification-msg-${item.id}`}
+														component='p'
+														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+													/>
+													{item.url.includes('ChangeLeader') && (
+														<Box className='notification-actions'>
+															<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+																{t('viewOkr')}
+															</Button>
+														</Box>
+													)}
+													<Typography variant='body2' id={`created-on-${item.id}`}>
+														{getTime(item.createdOn)}
+													</Typography>
+												</ListItemText>
+											) : handleConversationsDifferentCycle(item) ? (
+												<ListItemText onClick={(e) => handleConversationsDifferentCycleItem(e, item)}>
+													<Typography
+														id={`notification-msg-${item.id}`}
+														component='p'
+														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+													/>
+													{item.url.includes('ChangeLeader') && (
+														<Box className='notification-actions'>
+															<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+																{t('viewOkr')}
+															</Button>
+														</Box>
+													)}
+													<Typography variant='body2' id={`created-on-${item.id}`}>
+														{getTime(item.createdOn)}
+													</Typography>
+												</ListItemText>
+											) : checkRequestOneOnOneIfAccpetedOrDeclined(item) ? (
+												<ListItemText onClick={(e) => readNotifications(e, item)}>
+													<Typography
+														id={`notification-msg-${item.id}`}
+														component='p'
+														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+													/>
+													<Typography variant='body2' id={`created-on-${item.id}`}>
+														{getTime(item.createdOn)}
+													</Typography>
+													<Box className='notification-actions'>
+														{item.notificationTypeId === 6 ? (
+															<Button className='btn-primary' id={`accept-btn-${item.id}`} color='primary' disabled>
+																{t('NotificationAccepted')}
+															</Button>
+														) : (
+															<Button className='btn-primary' id={`decline-btn-${item.id}`} color='primary' disabled>
+																{t('NotificationRejected')}
+															</Button>
+														)}
+													</Box>
+												</ListItemText>
+											) : (
+												<ListItemText onClick={(e) => readNotifications(e, item)}>
+													<Typography
+														id={`notification-msg-${item.id}`}
+														component='p'
+														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+													/>
+													{item.url.includes('ChangeLeader') && (
+														<Box className='notification-actions'>
+															<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+																{t('viewOkr')}
+															</Button>
+														</Box>
+													)}
+													<Typography variant='body2' id={`created-on-${item.id}`}>
+														{getTime(item.createdOn)}
+													</Typography>
+												</ListItemText>
+											)}
+											<Box
+												id={`notification-delete-${item.id}`}
+												className='notification-delete'
+												role='button'
+												onClick={(e) => deleteNotification(e, item.id)}
+											>
+												<DeleteIcon />
 											</Box>
-										) : (
-											t('Load More')
-										)}
-									</ListItemText>
-								</ListItem>
-							)}
-						</List>
-					</NotificationTabPanel>
-					<NotificationTabPanel value={value} index={1} id='alert-tab-content'>
-						<List id='menu-list-grow'>
-							{props?.userUnreadNotificationResult.alertCount ? (
-								<Typography className='unread-message-count'>
-									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.alertCount })}
-								</Typography>
-							) : (
-								<></>
-							)}
-							{alertData && alertData.length > 0 ? (
-								alertData.map((item) => (
-									<ListItem
-										key={`alert${item.id}`}
-										id={`alert${item.id}`}
-										className={!item.isRead && !allAlertRead ? 'unread-message' : ''}
-									>
-										<Avatar id={`alert-icon-${item.id}`}>
-											<NotificationAlertIcon />
-										</Avatar>
+										</ListItem>
+									))
+								) : loader ? (
+									<></>
+								) : (
+									<ListItem className='no-notification'>
+										<ListItemText>
+											<Typography component='p'>{t('noNotification')}</Typography>
+										</ListItemText>
+									</ListItem>
+								)}
+
+								{notificationData && showLoadMore && (
+									<ListItem className='load-more-link'>
 										<ListItemText
-											id={`alert-msg-${item.id}`}
-											primary={<span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />}
-										/>
+											onClick={(e) => {
+												fetchNotifications(pageIndex || 0);
+											}}
+											id='notification-load-more'
+										>
+											{loader ? (
+												<Box className='spinner'>
+													<Box className='bounce1'></Box>
+													<Box className='bounce2'></Box>
+													<Box className='bounce3'></Box>
+												</Box>
+											) : (
+												t('Load More')
+											)}
+										</ListItemText>
 									</ListItem>
-								))
-							) : loader ? (
-								<></>
-							) : (
-								<ListItem className='no-notification'>
-									<ListItemText>
-										<Typography component='p'>{t('noAlerts')}</Typography>
-									</ListItemText>
-								</ListItem>
-							)}
+								)}
+							</List>
+						</NotificationTabPanel>
+						<NotificationTabPanel value={value} index={1} id='alert-tab-content'>
+							<List id='menu-list-grow'>
+								{props?.userUnreadNotificationResult.alertCount ? (
+									<Typography className='unread-message-count'>
+										{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.alertCount })}
+									</Typography>
+								) : (
+									<></>
+								)}
+								{alertData && alertData.length > 0 ? (
+									alertData.map((item) => (
+										<ListItem
+											key={`alert${item.id}`}
+											id={`alert${item.id}`}
+											className={!item.isRead && !allAlertRead ? 'unread-message' : ''}
+										>
+											<Avatar id={`alert-icon-${item.id}`}>
+												<NotificationAlertIcon />
+											</Avatar>
+											<ListItemText
+												id={`alert-msg-${item.id}`}
+												primary={<span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />}
+											/>
+										</ListItem>
+									))
+								) : loader ? (
+									<></>
+								) : (
+									<ListItem className='no-notification'>
+										<ListItemText>
+											<Typography component='p'>{t('noAlerts')}</Typography>
+										</ListItemText>
+									</ListItem>
+								)}
 
-							{alertData && showLoadMore && (
-								<ListItem className='load-more-link'>
-									<ListItemText
-										onClick={(e) => {
-											fetchAlerts(pageIndex || 0);
-										}}
-										id='alert-load-more'
-									>
-										{loader ? (
-											<Box className='spinner'>
-												<Box className='bounce1'></Box>
-												<Box className='bounce2'></Box>
-												<Box className='bounce3'></Box>
-											</Box>
-										) : (
-											t('Load More')
-										)}
-									</ListItemText>{' '}
-								</ListItem>
-							)}
-						</List>
-					</NotificationTabPanel>
+								{alertData && showLoadMore && (
+									<ListItem className='load-more-link'>
+										<ListItemText
+											onClick={(e) => {
+												fetchAlerts(pageIndex || 0);
+											}}
+											id='alert-load-more'
+										>
+											{loader ? (
+												<Box className='spinner'>
+													<Box className='bounce1'></Box>
+													<Box className='bounce2'></Box>
+													<Box className='bounce3'></Box>
+												</Box>
+											) : (
+												t('Load More')
+											)}
+										</ListItemText>{' '}
+									</ListItem>
+								)}
+							</List>
+						</NotificationTabPanel>
+					</Box>
 				</Box>
 
 				{modalOpen && !notSameCycleId && (
