@@ -41,7 +41,7 @@ import { checkPermission } from '../../../config/rolePermission';
 import { createOkrs } from '../../Admin/AdminConstant';
 import { WeeklyCheckIns } from '../WeeklyCheckIns';
 import OrganisationChart from '../OrganisationChart';
-import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
@@ -1194,6 +1194,28 @@ export const OkrListing: React.FC<any> = (props) => {
 													<Box className='card-right'>
 														<OKRButton
 															title={t('contributeToColleague')}
+															className='add-btn-white'
+															id='contri-to-collegue'
+															icon={<AddIconSvg />}
+														/>
+													</Box>
+												</Box>
+												<Box
+													className={`create-align-card import-okr-card ${addContributorAnchorEl1 ? 'active' : ''}`}
+													// onClick={(e) => {
+													// 	onHandleAddUserClick(e);
+													// }}
+												>
+													<Box className='card-left'>
+														<ImportOkrsIcon />
+														<Box>
+															<Typography variant='h2'>{t('importOkrsLevel')}</Typography>
+															<Typography>{t('startImportOKRMsg')}</Typography>
+														</Box>
+													</Box>
+													<Box className='card-right'>
+														<OKRButton
+															title={t('importOkrsLevel')}
 															className='add-btn-white'
 															id='contri-to-collegue'
 															icon={<AddIconSvg />}
