@@ -1015,5 +1015,7 @@
 	"orgPersonalFeedbackReport": "Feedback Report",
 	"peoplePersonalFeedback": "{{name}}'s Personal Feedback",
     "markAllReadLevel":"Mark all as Read",
-    "deleteAllLevel":"Delete All"
+    "deleteAllLevel":"Delete All",
+	"unreadLabel":"Unread",
+	"actionableLabel":"Actionable"
 }

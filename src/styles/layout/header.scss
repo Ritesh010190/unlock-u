@@ -440,6 +440,12 @@ body {
 		width: 386px;
 		@include panel-shadow;
 		.notification-tabs-area {
+			.loader-area {
+				width: 100%;
+				position: absolute;
+				left: 0px;
+				top: 60px;
+			}
 			.notification-tabs {
 				position: relative;
 				@include flex;
@@ -494,6 +500,10 @@ body {
 				}
 			}
 			.notification-tabs-panel {
+				overflow-x: hidden;
+				overflow-y: auto;
+				max-height: calc(100vh - 60px);
+				@include custom-scrollbar;
 				&.notification-actions {
 					margin: 0.5em 0 0.25em;
 					button {
@@ -503,14 +513,12 @@ body {
 						}
 					}
 				}
+
 				.unread-message-count {
-					padding: 0.25em 3.5em 0.875em 1.75em;
+					padding: 30px 3.5em 20px 1.75em;
 				}
 				ul {
-					padding: 1em 0;
-					overflow-x: hidden;
-					overflow-y: auto;
-					max-height: calc(100vh - 80px);
+					padding: 0;
 					li {
 						padding: 1em 3.5em 0.875em 1.75em;
 						@include transition-default;

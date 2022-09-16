@@ -1100,7 +1100,7 @@ export default function Notification(props) {
 						<Box className='notification-tabs-left'>
 							<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
 								<Tab
-									label={getNotificationTab(0, 'All')}
+									label={t('AllTabLabel')} //getNotificationTab(0, 'All')
 									{...a11yProps(0)}
 									onClick={(e) => {
 										setNotificationData([]);
@@ -1111,7 +1111,7 @@ export default function Notification(props) {
 									id='all-tab'
 								/>
 								<Tab
-									label={getNotificationTab(1, 'Unread')}
+									label={t('unreadLabel')} // getNotificationTab(1, 'Unread')
 									{...a11yProps(1)}
 									onClick={(e) => {
 										setNotificationData([]);
@@ -1124,7 +1124,7 @@ export default function Notification(props) {
 									id='unread-tab'
 								/>
 								<Tab
-									label={getNotificationTab(1, 'Actionable')}
+									label={t('actionableLabel')} //getNotificationTab(1, 'Actionable')
 									{...a11yProps(2)}
 									onClick={(e) => {
 										setNotificationData([]);
@@ -1166,8 +1166,13 @@ export default function Notification(props) {
 								)}
 							</Popper>
 						</Box>
+						{loader && (
+							<Box className='loader-area'>
+								<LinearLoader data={props.listNotificationSuccess} />
+							</Box>
+						)}
 					</Box>
-					{loader && <LinearLoader data={props.listNotificationSuccess} />}
+
 					<Box className='notification-tabs-panel'>
 						<NotificationTabPanel value={value} index={0} id='notification-tab-content'>
 							{props?.userUnreadNotificationResult.notificationCount ? (
@@ -1370,15 +1375,19 @@ export default function Notification(props) {
 								)}
 							</List>
 						</NotificationTabPanel>
-						<NotificationTabPanel value={value} index={1} id='alert-tab-content'>
+						<NotificationTabPanel value={value} index={1} id='unread-tab-content'>
+							{props?.userUnreadNotificationResult.alertCount ? (
+								<Typography className='unread-message-count'>
+									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.alertCount })}
+								</Typography>
+							) : (
+								<></>
+							)}
 							<List id='menu-list-grow'>
-								{props?.userUnreadNotificationResult.alertCount ? (
-									<Typography className='unread-message-count'>
-										{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.alertCount })}
-									</Typography>
-								) : (
-									<></>
-								)}
+								<ListItem>Unread</ListItem>
+							</List>
+							{/* <List id='menu-list-grow'>
+								
 								{alertData && alertData.length > 0 ? (
 									alertData.map((item) => (
 										<ListItem
@@ -1425,7 +1434,10 @@ export default function Notification(props) {
 										</ListItemText>{' '}
 									</ListItem>
 								)}
-							</List>
+							</List> */}
+						</NotificationTabPanel>
+						<NotificationTabPanel value={value} index={2} id='unread-tab-content'>
+							Actionable
 						</NotificationTabPanel>
 					</Box>
 				</Box>
