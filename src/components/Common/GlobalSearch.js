@@ -130,6 +130,13 @@ const GlobalSearch = (props) => {
 		return firstName ? firstName.slice(2) : '';
 	};
 
+	const getTeamNameInitials = ({ fullName }) => {
+		if (fullName) {
+			const name = fullName.trim().replace(/\s\s+/g, ' ').split(' ');
+			return `${name[0].charAt(0).toUpperCase()}${name[1] ? name[1].charAt(0).toUpperCase() : ''}`;
+		}
+	};
+
 	const NoRecordFound = ({ text }) => {
 		return (
 			<div className='search-no-record'>
@@ -208,7 +215,7 @@ const GlobalSearch = (props) => {
 	const _handleOnChange = (selected) => {
 		props.updatePage(1);
 
-		if (props.module === 'feedback' || props.module === 'myGoal') {
+		if (props.module === 'feedback' || props.module === 'myGoal' || props.module === 'profile') {
 			if (!selected.find((item) => item.employeeId === userDetail.employeeId)) {
 				props.onSelectedUser(selected);
 				setSearchClass(false);
@@ -387,9 +394,24 @@ const GlobalSearch = (props) => {
 														</Typography>
 													)}
 
-													<Avatar className='team-avatar-smaller' src={''}>
-														{'NS'}
-													</Avatar>
+													{/* <Avatar className='team-avatar-smaller' src={''}>
+														{option.organisationName}
+													</Avatar> */}
+													<Tooltip title={option.organisationName} arrow>
+														<Avatar
+															className='team-avatar-smaller'
+															style={{
+																backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
+																color: getRandomColor(option.colorCode),
+															}}
+														>
+															{getTeamNameInitials({
+																firstName: '',
+																lastName: '',
+																fullName: option.organisationName,
+															})}
+														</Avatar>
+													</Tooltip>
 												</Box>
 											) : (
 												<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>

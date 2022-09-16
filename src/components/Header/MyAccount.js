@@ -46,7 +46,7 @@ export default function MyAccount(props) {
 		setOpen(true);
 	};
 	const handleClose = (event) => {
-		if (anchorRef.current && anchorRef.current.contains(event.target)) {
+		if (event && anchorRef.current && anchorRef.current.contains(event.target)) {
 			return;
 		}
 		setOpen(false);
@@ -89,7 +89,13 @@ export default function MyAccount(props) {
 					)}
 				</IconButton>
 			</Tooltip>
-			<ProfileInfoDrawer {...props} open={open} handleClose={handleClose} />
+			<ProfileInfoDrawer
+				{...props}
+				open={open}
+				handleClose={handleClose}
+				profileOpen={profileOpen}
+				setProfileOpen={setProfileOpen}
+			/>
 
 			{/* <Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
 				{({ TransitionProps, placement }) => (
@@ -131,7 +137,7 @@ export default function MyAccount(props) {
 					showPersonalFeedback={showPersonalFeedback}
 					userDetail={userDetail}
 					resetPFData={resetPFData}
-					setFeedbackData={() => {}}
+					setFeedbackData={() => { }}
 				/>
 			)}
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}

@@ -1,30 +1,114 @@
-import { Avatar, Box, Drawer, Link, List, ListItem, Typography } from '@material-ui/core';
+import { Avatar, Box, ClickAwayListener, Drawer, List, ListItem, Typography } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ProfileIcon, SwitchUserIcon, UserProfileIcon } from '../../config/svg/CommonSvg';
+import { SwitchUserIcon, UserProfileIcon } from '../../config/svg/CommonSvg';
 import { LogoutIcon } from '../../config/svg/ProfileSvg';
-import { getUserName } from '../../config/utils';
+import { getUserName, getUserDetails } from '../../config/utils';
 import GlobalSearch from './GlobalSearch';
 import LinearLoader from './Loader';
+import { AZURE_LOGOUTURI } from '../../config/constant';
+import {
+	clearLocalStorage,
+	getLocalStorageItem,
+	removeLocalStorageItem,
+	setLocalStorageItem,
+} from '../../services/StorageService';
+import { checkPermission } from '../../config/rolePermission';
+import { impersonateUser } from '../Admin/AdminConstant';
+import { useSnackbar } from 'notistack';
+import { HOME, ORGANIZATIONS } from '../../config/app-url';
+import { useHistory } from 'react-router-dom';
 
 export const ProfileInfoDrawer: React.FC<any> = (props) => {
-	const { open, handleClose } = props;
+	const { open, handleClose, setProfileOpen, getPermissionResult } = props;
 	const { t } = useTranslation();
 	const [loader, setLoader] = useState(false);
-	const [profileDetail, setProfileDetail] = useState<any>({});
-	console.log(props);
+	const [showGlobalSearch, setShowGlobalSearch] = useState<boolean>(false);
+	const userDetail = getUserDetails();
+	const { enqueueSnackbar } = useSnackbar();
+	const history = useHistory();
+
 	useEffect(() => {
-		if (open) {
-			setLoader(true);
-			props.getProfile('').then((response: any) => {
-				if (response && response.data && response.data.entity) {
-					setProfileDetail(response.data.entity);
-					setLoader(false);
-				}
+		if (!open) {
+			setShowGlobalSearch(false);
+			setLoader(false);
+		}
+	}, [open]);
+
+	const logoutUser = () => {
+		const isAzureLogout = getLocalStorageItem('isAzureLogout');
+		clearLocalStorage();
+		sessionStorage.clear();
+		window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
+	};
+
+	const onSelectedUser = (selectedUser: any) => {
+		setLoader(true);
+		handleImpersonateCall(selectedUser[0]);
+	};
+
+	const handleImpersonateCall = async (user: any) => {
+		let data = {
+			isImpersonate: true,
+			impersonateUser: user.emailId,
+			impersonatedByUser: userDetail.emailId,
+			impersonatedById: userDetail.employeeId,
+			impersonatedByUserName: `${userDetail?.firstName} ${userDetail?.lastName}`,
+		};
+
+		let response = await props.impersonateUser(data);
+		if (response.data.status === 200) {
+			debugger;
+			setLocalStorageItem('userDetail', JSON.stringify(response.data.entity));
+			removeLocalStorageItem('currentUser');
+			handleClose();
+			props.resetOkr();
+			props.getEmployeePermission(undefined, history);
+			if (getLocalStorageItem('LoginAs') === 'user') {
+				history.push(HOME);
+			} else {
+				history.push(ORGANIZATIONS);
+			}
+			// window.location.reload();
+		} else {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, {
+				variant: 'error',
+				autoHideDuration: 5000,
 			});
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [open]);
+	};
+
+	const handleSwitchBack = async () => {
+		// let data: any = {
+		// 	isImpersonate: false,
+		// 	impersonateUser: userDetail?.impersonatedBy,
+		// 	impersonatedByUser: userDetail?.impersonatedBy,
+		// 	impersonatedById: userDetail?.impersonatedById,
+		// 	impersonatedByUserName: userDetail.impersonatedByUserName,
+		// };
+		// setLoader(true);
+		// let response = await props.impersonateUser(data);
+		// if (response.data && response.data.status === 200) {
+		// 	setLocalStorageItem('userDetail', JSON.stringify(response.data.entity));
+		// 	removeLocalStorageItem('currentUser');
+		// 	handleClose();
+		// 	props.resetOkr();
+		// 	props.getEmployeePermission(undefined, history);
+		// 	if (getLocalStorageItem('LoginAs') === 'user') {
+		// 		history.push(HOME);
+		// 	} else {
+		// 		history.push(ORGANIZATIONS);
+		// 	}
+		// 	// window.location.reload();
+		// }
+	};
+
+	const handleClickAway = () => {
+		setShowGlobalSearch(false);
+	};
 
 	return (
 		<Drawer
@@ -40,33 +124,25 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 					<Box className='user-info-wrap'>
 						<Avatar
 							id='profile-avatar'
-							src={profileDetail.imagePath ? profileDetail.imagePath : ''}
+							src={userDetail.imagePath ? userDetail.imagePath : ''}
 							className='user-setting-avatar'
-							alt={`${profileDetail.firstName} ${profileDetail.lastName}`}
+							alt={`${userDetail.firstName} ${userDetail.lastName}`}
 						>
-							{profileDetail.imagePath
+							{userDetail.imagePath
 								? ''
 								: getUserName({
-										firstName: profileDetail?.firstName,
-										lastName: profileDetail?.lastName,
+										firstName: userDetail?.firstName,
+										lastName: userDetail?.lastName,
 										fullName: null,
 								  })}
 						</Avatar>
 						<Typography>
-							{profileDetail?.firstName} {profileDetail?.lastName}
+							{userDetail?.firstName} {userDetail?.lastName}
 						</Typography>
-						<Typography variant='h6'>{profileDetail?.designation}</Typography>
+						{userDetail?.designation && <Typography variant='h6'>{userDetail?.designation}</Typography>}
 						<Typography variant='subtitle2' className='user-role-chip'>
-							{profileDetail?.role}
+							{userDetail?.roleName}
 						</Typography>
-						{/* <Avatar id='profile-avatar' src={''} className='user-setting-avatar' alt={``}>
-							NS
-						</Avatar>
-						<Typography>Natalie Smith</Typography>
-						<Typography variant='h6'>Executive Vice President</Typography>
-						<Typography variant='subtitle2' className='user-role-chip'>
-							Coach
-						</Typography> */}
 					</Box>
 				</Box>
 				<Box className='user-account-setting'>
@@ -74,31 +150,59 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 						{t('accountSettings')}
 					</Typography>
 					<List>
+						{checkPermission(getPermissionResult?.employeePermissions, impersonateUser) &&
+						!userDetail?.isImpersonatedUser ? (
+							<>
+								<ClickAwayListener onClickAway={handleClickAway}>
+									<ListItem>
+										<Box className='link-txt' onClick={() => setShowGlobalSearch(!showGlobalSearch)}>
+											<SwitchUserIcon />
+											<Typography>{t('switchUser')}</Typography>
+										</Box>
+										{showGlobalSearch && (
+											<GlobalSearch
+												{...props}
+												module={'profile'}
+												customClass={'user-quick-search-type2'}
+												placeHolderText={t('searchPeopleText')}
+												customId={'profile-user-src'}
+												onSelectedUser={onSelectedUser}
+											/>
+										)}
+									</ListItem>
+								</ClickAwayListener>
+							</>
+						) : (
+							<></>
+						)}
+						{userDetail?.isImpersonatedUser && (
+							<ListItem>
+								<Box className='link-txt' onClick={handleSwitchBack}>
+									<SwitchUserIcon />
+									<Typography>{t('switchBack')}</Typography>
+								</Box>
+							</ListItem>
+						)}
 						<ListItem>
-							<Box className='link-txt'>
-								<SwitchUserIcon />
-								<Typography>{t('switchUser')}</Typography>
-							</Box>
-							<GlobalSearch
-								{...props}
-								module={'profile'}
-								customClass={'user-quick-search-type2'}
-								placeHolderText={t('searchPeopleText')}
-								customId={'profile-user-src'}
-							/>
-						</ListItem>
-						<ListItem>
-							<Box className='link-txt'>
+							<Box
+								className='link-txt'
+								onClick={(e) => {
+									handleClose(e);
+									setProfileOpen(true);
+								}}
+							>
 								<UserProfileIcon />
 								<Typography>{t('myProfile')}</Typography>
 							</Box>
 						</ListItem>
-						<ListItem>
-							<Box className='link-txt'>
-								<LogoutIcon />
-								<Typography>{t('logout')}</Typography>
-							</Box>
-						</ListItem>
+						{!userDetail?.isImpersonatedUser && (
+							<ListItem>
+								<Box className='link-txt' onClick={logoutUser}>
+									<LogoutIcon />
+									<Typography>{t('logout')}</Typography>
+								</Box>
+							</ListItem>
+						)}
 					</List>
 				</Box>
 			</Box>
