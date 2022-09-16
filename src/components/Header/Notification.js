@@ -999,6 +999,7 @@ export default function Notification(props) {
 		setAnchorEl(e.currentTarget);
 		setOpenNotificationMenu((prev) => !prev);
 	};
+
 	const handleNotificationMenuClose = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
