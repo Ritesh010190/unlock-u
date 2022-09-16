@@ -30,7 +30,7 @@ export interface CreateAlignOkrProps {
 	listOkrResult?: any;
 }
 export const CreateAlignOkr: React.FC<any> = (props) => {
-	const { showAddGoalForm } = props;
+	const { showAddGoalForm, handleOpenImportDrawer, openImportDrawer, handleImportDrawerClose } = props;
 	const { t } = useTranslation();
 
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
@@ -38,7 +38,6 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
-	const [openImportDrawer, setOpenImportDrawer] = useState<any>(false);
 	const [loader, setLoader] = useState(false);
 
 	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
@@ -105,12 +104,6 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 		GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
 		setAnchorEl(null);
 		setOpen(false);
-	};
-	const handleOpenImportDrawer = (event: any) => {
-		setOpenImportDrawer(true);
-	};
-	const handleDrawerClose = (event: any) => {
-		setOpenImportDrawer(false);
 	};
 	return (
 		<React.Fragment>
@@ -209,9 +202,9 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 					</Box>
 				}
 				moreButton={false}
-				handleDrawerClose={(event) => handleDrawerClose(event)}
-				handleSaveClick={(event) => handleDrawerClose(event)}
-				handleCancelClick={(event) => handleDrawerClose(event)}
+				handleDrawerClose={(event) => handleImportDrawerClose(event)}
+				handleSaveClick={(event) => handleImportDrawerClose(event)}
+				handleCancelClick={(event) => handleImportDrawerClose(event)}
 			/>
 		</React.Fragment>
 	);

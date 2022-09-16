@@ -153,6 +153,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
 	//For Pop-ups if cycle change using cycle selector inside calendar (Editing Future and current Cycle OKRs OP-7349) (not during creating)
 	const [editModee, setEditModee] = useState(false);
+	const [openImportDrawer, setOpenImportDrawer] = useState<any>(false);
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -991,7 +992,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		setAddContributorOpen(false);
 		setAddContributorOpen1(true);
 	};
-
+	const handleOpenImportDrawer = (event: any) => {
+		setOpenImportDrawer(true);
+	};
+	const handleImportDrawerClose = (event: any) => {
+		setOpenImportDrawer(false);
+	};
 	const getListing = () => {
 		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
 		return (
@@ -1202,9 +1208,9 @@ export const OkrListing: React.FC<any> = (props) => {
 												</Box>
 												<Box
 													className={`create-align-card import-okr-card ${addContributorAnchorEl1 ? 'active' : ''}`}
-													// onClick={(e) => {
-													// 	onHandleAddUserClick(e);
-													// }}
+													onClick={(e) => {
+														handleOpenImportDrawer(e);
+													}}
 												>
 													<Box className='card-left'>
 														<ImportOkrsIcon />
@@ -2112,7 +2118,14 @@ export const OkrListing: React.FC<any> = (props) => {
 
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 							{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
-								<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
+								<CreateAlignOkr
+									{...props}
+									handleOpenImportDrawer={handleOpenImportDrawer}
+									handleImportDrawerClose={handleImportDrawerClose}
+									openImportDrawer={openImportDrawer}
+									showAddGoalForm={showAddGoalFormAndUpdateList}
+									panelOpenFrom={HOME}
+								/>
 							) : (
 								<></>
 							)}
