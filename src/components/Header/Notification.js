@@ -24,7 +24,7 @@ import {
 	MenuItem,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
-import { DeleteIcon, KebabIcon, NotificationAlertIcon } from '../../config/svg/CommonSvg';
+import { DeleteIcon, KebabIcon } from '../../config/svg/CommonSvg';
 import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
 import { getQuarterStartEnd, getSelectedCycle, getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
@@ -87,17 +87,24 @@ export default function Notification(props) {
 	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const [notSameCycleId, setNotSameCycleId] = useState(false);
-	const [isCancel, setIsCancel] = useState(false);
+	// const [isCancel, setIsCancel] = useState(false);
 	const [cycleYear, setCycleYear] = useState(null);
 	const [quarterSymbol, setQuarterSymbol] = useState(null);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [openNotificationMenu, setOpenNotificationMenu] = useState(false);
+	const [pageIndex, setPageIndex] = useState(0);
+	const pageSize = 10;
+	const [notificationData, setNotificationData] = useState([]);
+	// const [alertData, setAlertData] = useState([]);
+	const [loader, setLoader] = useState(false);
+	const [showLoadMore, setShowLoadMore] = useState(false);
+	// const [allAlertRead, setAllAlertRead] = useState(false);
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
 		const data = `EmployeeId=${userDetail.employeeId}`;
 		props.userUnreadNotification(data);
-		setAllAlertRead(false);
+		// setAllAlertRead(false);
 		redirectToUrl();
 		return () => {
 			setModalOpen(false);
@@ -117,13 +124,6 @@ export default function Notification(props) {
 			resetNotification();
 		}
 	}, [deleteNotificationSuccess]);
-
-	const [pageIndex, setPageIndex] = useState(0);
-	const pageSize = 10;
-	const [notificationData, setNotificationData] = useState([]);
-	const [alertData, setAlertData] = useState([]);
-	const [loader, setLoader] = useState(false);
-	const [showLoadMore, setShowLoadMore] = useState(false);
 
 	const redirectToCycle = (cycleId, redirect = '') => {
 		const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
@@ -152,10 +152,12 @@ export default function Notification(props) {
 	};
 
 	/** fetch notifications */
-	const fetchNotifications = async (pgIndex) => {
+	const fetchNotifications = async (pgIndex, tabType) => {
 		if (userDetail && userDetail.employeeId) {
 			setLoader(true);
 			setPageIndex(pgIndex + 1);
+			const queryParams = `NotificationTabID=${tabType + 1}&pageIndex=${pgIndex}&pageSize=${pageSize}`;
+			console.log('queryParams', queryParams);
 			const response = await props.fetchNotification(
 				`EmployeeId=${userDetail.employeeId}&NotificationType=1&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
 			);
@@ -183,32 +185,32 @@ export default function Notification(props) {
 	};
 
 	/** fetch alerts */
-	const fetchAlerts = async (pgIndex) => {
-		if (userDetail && userDetail.employeeId) {
-			setLoader(true);
-			setPageIndex(pgIndex + 1);
-			const response = await props.fetchNotification(
-				`EmployeeId=${userDetail.employeeId}&NotificationType=2&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
-			);
-			if (response.data.status === Enums.STATUS_SUCCESS) {
-				if (
-					response?.data?.entity.totalPages > 1 &&
-					response?.data?.entity.totalPages > response?.data?.entity.pageIndex
-				) {
-					setShowLoadMore(true);
-				} else {
-					setShowLoadMore(false);
-				}
+	// const fetchAlerts = async (pgIndex) => {
+	// 	if (userDetail && userDetail.employeeId) {
+	// 		setLoader(true);
+	// 		setPageIndex(pgIndex + 1);
+	// 		const response = await props.fetchNotification(
+	// 			`EmployeeId=${userDetail.employeeId}&NotificationType=2&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
+	// 		);
+	// 		if (response.data.status === Enums.STATUS_SUCCESS) {
+	// 			if (
+	// 				response?.data?.entity.totalPages > 1 &&
+	// 				response?.data?.entity.totalPages > response?.data?.entity.pageIndex
+	// 			) {
+	// 				setShowLoadMore(true);
+	// 			} else {
+	// 				setShowLoadMore(false);
+	// 			}
 
-				if (pgIndex === 0) {
-					setAlertData(response?.data?.entity.records);
-				} else {
-					setAlertData([...alertData, ...response?.data?.entity.records]);
-				}
-			}
-			setLoader(false);
-		}
-	};
+	// 			if (pgIndex === 0) {
+	// 				setAlertData(response?.data?.entity.records);
+	// 			} else {
+	// 				setAlertData([...alertData, ...response?.data?.entity.records]);
+	// 			}
+	// 		}
+	// 		setLoader(false);
+	// 	}
+	// };
 
 	/** redirect from the notification*/
 	const redirectToUrl = () => {
@@ -230,20 +232,20 @@ export default function Notification(props) {
 	const handleNotificationOpen = () => {
 		props.showNotification(false);
 		setNotificationData([]);
-		setAlertData([]);
-		if (
-			props?.userUnreadNotificationResult.notificationCount === 0 &&
-			props?.userUnreadNotificationResult.alertCount > 0
-		) {
-			setValue(1);
-			setAllAlertRead(false);
-			setShowLoadMore(false);
-			fetchAlerts(0);
-		} else {
-			setValue(0);
-			setShowLoadMore(false);
-			fetchNotifications(0);
-		}
+		// setAlertData([]);
+		// if (
+		// 	props?.userUnreadNotificationResult.notificationCount === 0 &&
+		// 	props?.userUnreadNotificationResult.alertCount > 0
+		// ) {
+		// 	setValue(1);
+		// 	setAllAlertRead(false);
+		// 	setShowLoadMore(false);
+		// 	fetchAlerts(0);
+		// } else {
+		setValue(0);
+		setShowLoadMore(false);
+		fetchNotifications(0, 0);
+		// }
 		setNotificationId(0);
 		setFeedbackRedirection(false);
 		setFeedbackData({});
@@ -390,28 +392,6 @@ export default function Notification(props) {
 		const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
 		const conversationsCycleId = itemArray[5] ? parseInt(itemArray[5]) : 0;
 		handleReadNotification(item);
-		// if (
-		// 	item?.url.toLowerCase().includes('conversations') &&
-		// 	parseInt(conversationsCycleId) < parseInt(currentCycleId)
-		// ) {
-		// 	const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
-		// 	let quarter = null;
-		// 	const cycle = cycleDetails.cycleDetails.find(item => {
-		// 		const q = item.quarterDetails.find(it => it.organisationCycleId === conversationsCycleId);
-		// 		if (q) {
-		// 			quarter = q;
-		// 			return true;
-		// 		}
-		// 		return false;
-		// 	});
-		// 	if (cycle && quarter) {
-		// 		setCycleYear(cycle.year);
-		// 		setQuarterSymbol(quarter.symbol);
-		// 	}
-		// 	setIsCancel(true);
-		// 	setNotSameCycleId(true);
-		// 	setModalOpen(true);
-		// } else
 
 		if (item?.url.toLowerCase().includes('conversations') && parseInt(conversationsCycleId) !== parseInt(cycleId)) {
 			if (employeeId === userDetail.employeeId) {
@@ -861,35 +841,34 @@ export default function Notification(props) {
 		} catch (err) {}
 	};
 
-	const [allAlertRead, setAllAlertRead] = useState(false);
-	const readAlerts = async (e) => {
-		e.preventDefault();
-		try {
-			if (userDetail && userDetail.employeeId) {
-				const data = `employeeId=${userDetail.employeeId}`;
-				const resp = await props.readAlerts(data);
-				if (resp) {
-					props.userUnreadNotification(data);
-					setAllAlertRead(true);
-				}
-			}
-		} catch (err) {}
-	};
+	// const readAlerts = async (e) => {
+	// 	e.preventDefault();
+	// 	try {
+	// 		if (userDetail && userDetail.employeeId) {
+	// 			const data = `employeeId=${userDetail.employeeId}`;
+	// 			const resp = await props.readAlerts(data);
+	// 			if (resp) {
+	// 				props.userUnreadNotification(data);
+	// 				// setAllAlertRead(true);
+	// 			}
+	// 		}
+	// 	} catch (err) {}
+	// };
 
 	/** render notification tab */
-	const getNotificationTab = (tab, text) => {
-		const count =
-			tab === 0
-				? parseInt(props?.userUnreadNotificationResult.notificationCount)
-				: parseInt(props?.userUnreadNotificationResult.alertCount);
-		return count ? (
-			<Badge color='secondary' variant='dot' invisible={count === 0}>
-				{text}
-			</Badge>
-		) : (
-			text
-		);
-	};
+	// const getNotificationTab = (tab, text) => {
+	// 	const count =
+	// 		tab === 0
+	// 			? parseInt(props?.userUnreadNotificationResult.notificationCount)
+	// 			: parseInt(props?.userUnreadNotificationResult.alertCount);
+	// 	return count ? (
+	// 		<Badge color='secondary' variant='dot' invisible={count === 0}>
+	// 			{text}
+	// 		</Badge>
+	// 	) : (
+	// 		text
+	// 	);
+	// };
 
 	const checkKrAssignment = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
@@ -971,7 +950,7 @@ export default function Notification(props) {
 						readNotifications('', notification);
 						setTimeout(() => {
 							// Added notification API call for OP-10771
-							fetchNotifications(0);
+							fetchNotifications(0, value);
 						}, 500);
 					} else {
 						const responseAPI = Boolean(response) && response.data && response.data.messageList;
@@ -1025,6 +1004,201 @@ export default function Notification(props) {
 		e.stopPropagation();
 		setAnchorEl(null);
 		setOpenNotificationMenu(false);
+	};
+
+	/**
+	 * @function  handleHeaderMenuClick
+	 * @param {Object} e | Component Click event
+	 * @param {Number} actionType | It will have 1 or 2, 1 === Mark All Read & 2 === Delete All
+	 */
+	const handleHeaderMenuClick = (e, actionType) => {
+		e.preventDefault();
+		e.stopPropagation();
+		/* NotificationTabID { All = 1, Unread = 2, Actionable = 3 } */
+		const NotificationTabID = value + 1;
+		if (actionType === 1) {
+			// Mark All Read
+			console.log(actionType, NotificationTabID, notificationData);
+		} else if (actionType === 2) {
+			// Delete All
+			console.log(actionType, NotificationTabID, notificationData);
+		}
+	};
+
+	const GetNotificationList = ({ tabType, listData }) => {
+		return (
+			<>
+				{listData && listData.length ? (
+					listData.map((item) => (
+						<ListItem
+							key={`notification${item.id}`}
+							id={`notification-${item.id}`}
+							style={{ cursor: 'pointer' }}
+							className={!item.isRead ? 'unread-message' : ''}
+						>
+							{item.imagePath ? (
+								<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3' src={item.imagePath} />
+							) : (
+								<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3'>
+									{getUserName(item)}
+								</Avatar>
+							)}
+							{checkRequestOneOnOneType(item) ? (
+								<ListItemText onClick={(e) => readNotifications(e, item)}>
+									<Typography
+										id={`notification-msg-${item.id}`}
+										component='p'
+										dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+									/>
+									<Typography id={`created-on-${item.id}`} variant='body2'>
+										{getTime(item.createdOn)}
+									</Typography>
+									<Box className='notification-actions'>
+										<Button
+											className='btn-primary'
+											id={`accept-btn-${item.id}`}
+											color='primary'
+											onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 1)}
+										>
+											{t('acceptLabel')}
+										</Button>
+										<Button
+											className='btn-link'
+											id={`decline-btn-${item.id}`}
+											color='primary'
+											onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 0)}
+										>
+											{t('decline')}
+										</Button>
+									</Box>
+								</ListItemText>
+							) : checkKrAssignment(item) && !isLocked ? (
+								<ListItemText onClick={(e) => readNotifications(e, item)}>
+									<Typography
+										id={`notification-msg-${item.id}`}
+										component='p'
+										dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+									/>
+									<Box className='notification-actions'>
+										<Button
+											className='btn-primary'
+											id={`accept-btn-${item.id}`}
+											color='primary'
+											onClick={() => requestKrAssignment(item, 'accept')}
+										>
+											{t('acceptLabel')}
+										</Button>
+										<Button
+											className='btn-link'
+											id={`decline-btn-${item.id}`}
+											color='primary'
+											onClick={() => requestKrAssignment(item, 'decline')}
+										>
+											{t('decline')}
+										</Button>
+									</Box>
+									<Typography variant='body2' id={`created-on-${item.id}`}>
+										{getTime(item.createdOn)}
+									</Typography>
+								</ListItemText>
+							) : handleNotesDifferentCycle(item) ? (
+								<ListItemText onClick={(e) => handleNotesDifferentCycleItem(e, item)}>
+									<Typography
+										id={`notification-msg-${item.id}`}
+										component='p'
+										dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+									/>
+									{item.url.includes('ChangeLeader') && (
+										<Box className='notification-actions'>
+											<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+												{t('viewOkr')}
+											</Button>
+										</Box>
+									)}
+									<Typography variant='body2' id={`created-on-${item.id}`}>
+										{getTime(item.createdOn)}
+									</Typography>
+								</ListItemText>
+							) : handleConversationsDifferentCycle(item) ? (
+								<ListItemText onClick={(e) => handleConversationsDifferentCycleItem(e, item)}>
+									<Typography
+										id={`notification-msg-${item.id}`}
+										component='p'
+										dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+									/>
+									{item.url.includes('ChangeLeader') && (
+										<Box className='notification-actions'>
+											<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+												{t('viewOkr')}
+											</Button>
+										</Box>
+									)}
+									<Typography variant='body2' id={`created-on-${item.id}`}>
+										{getTime(item.createdOn)}
+									</Typography>
+								</ListItemText>
+							) : checkRequestOneOnOneIfAccpetedOrDeclined(item) ? (
+								<ListItemText onClick={(e) => readNotifications(e, item)}>
+									<Typography
+										id={`notification-msg-${item.id}`}
+										component='p'
+										dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+									/>
+									<Typography variant='body2' id={`created-on-${item.id}`}>
+										{getTime(item.createdOn)}
+									</Typography>
+									<Box className='notification-actions'>
+										{item.notificationTypeId === 6 ? (
+											<Button className='btn-primary' id={`accept-btn-${item.id}`} color='primary' disabled>
+												{t('NotificationAccepted')}
+											</Button>
+										) : (
+											<Button className='btn-primary' id={`decline-btn-${item.id}`} color='primary' disabled>
+												{t('NotificationRejected')}
+											</Button>
+										)}
+									</Box>
+								</ListItemText>
+							) : (
+								<ListItemText onClick={(e) => readNotifications(e, item)}>
+									<Typography
+										id={`notification-msg-${item.id}`}
+										component='p'
+										dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+									/>
+									{item.url.includes('ChangeLeader') && (
+										<Box className='notification-actions'>
+											<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+												{t('viewOkr')}
+											</Button>
+										</Box>
+									)}
+									<Typography variant='body2' id={`created-on-${item.id}`}>
+										{getTime(item.createdOn)}
+									</Typography>
+								</ListItemText>
+							)}
+							<Box
+								id={`notification-delete-${item.id}`}
+								className='notification-delete'
+								role='button'
+								onClick={(e) => deleteNotification(e, item.id)}
+							>
+								<DeleteIcon />
+							</Box>
+						</ListItem>
+					))
+				) : loader ? (
+					<></>
+				) : (
+					<ListItem className='no-notification'>
+						<ListItemText>
+							<Typography component='p'>{t('noNotification')}</Typography>
+						</ListItemText>
+					</ListItem>
+				)}
+			</>
+		);
 	};
 
 	return (
@@ -1104,9 +1278,9 @@ export default function Notification(props) {
 									{...a11yProps(0)}
 									onClick={(e) => {
 										setNotificationData([]);
-										setAlertData([]);
+										// setAlertData([]);
 										setShowLoadMore(false);
-										fetchNotifications(0);
+										fetchNotifications(0, 0);
 									}}
 									id='all-tab'
 								/>
@@ -1115,11 +1289,12 @@ export default function Notification(props) {
 									{...a11yProps(1)}
 									onClick={(e) => {
 										setNotificationData([]);
-										setAlertData([]);
-										setAllAlertRead(false);
+										// setAlertData([]);
+										// setAllAlertRead(false);
 										setShowLoadMore(false);
-										fetchAlerts(0);
-										readAlerts(e);
+										// fetchAlerts(0);
+										fetchNotifications(0, 1);
+										// readAlerts(e);
 									}}
 									id='unread-tab'
 								/>
@@ -1128,11 +1303,12 @@ export default function Notification(props) {
 									{...a11yProps(2)}
 									onClick={(e) => {
 										setNotificationData([]);
-										setAlertData([]);
-										setAllAlertRead(false);
+										// setAlertData([]);
+										// setAllAlertRead(false);
 										setShowLoadMore(false);
-										fetchAlerts(0);
-										readAlerts(e);
+										// fetchAlerts(0);
+										fetchNotifications(0, 2);
+										// readAlerts(e);
 									}}
 									id='actionable-tab'
 								/>
@@ -1152,11 +1328,11 @@ export default function Notification(props) {
 										<Paper>
 											<ClickAwayListener onClickAway={handleNotificationMenuClose}>
 												<MenuList id='notification-menu-list-grow'>
-													<MenuItem>
+													<MenuItem onClick={(e) => handleHeaderMenuClick(e, 1)}>
 														<MarkReadIcon />
 														{t('markAllReadLevel')}
 													</MenuItem>
-													<MenuItem>
+													<MenuItem onClick={(e) => handleHeaderMenuClick(e, 2)}>
 														<DeleteIcon /> {t('deleteAllLevel')}
 													</MenuItem>
 												</MenuList>
@@ -1183,181 +1359,13 @@ export default function Notification(props) {
 								<></>
 							)}
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
-								{notificationData && notificationData.length > 0 ? (
-									notificationData.map((item) => (
-										<ListItem
-											key={`notification${item.id}`}
-											id={`notification-${item.id}`}
-											style={{ cursor: 'pointer' }}
-											className={!item.isRead ? 'unread-message' : ''}
-										>
-											{item.imagePath ? (
-												<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3' src={item.imagePath} />
-											) : (
-												<Avatar id={`notification-avatar-${item.id}`} className='avatar-type3'>
-													{getUserName(item)}
-												</Avatar>
-											)}
-											{checkRequestOneOnOneType(item) ? (
-												<ListItemText onClick={(e) => readNotifications(e, item)}>
-													<Typography
-														id={`notification-msg-${item.id}`}
-														component='p'
-														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
-													/>
-													<Typography id={`created-on-${item.id}`} variant='body2'>
-														{getTime(item.createdOn)}
-													</Typography>
-													<Box className='notification-actions'>
-														<Button
-															className='btn-primary'
-															id={`accept-btn-${item.id}`}
-															color='primary'
-															onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 1)}
-														>
-															{t('acceptLabel')}
-														</Button>
-														<Button
-															className='btn-link'
-															id={`decline-btn-${item.id}`}
-															color='primary'
-															onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 0)}
-														>
-															{t('decline')}
-														</Button>
-													</Box>
-												</ListItemText>
-											) : checkKrAssignment(item) && !isLocked ? (
-												<ListItemText onClick={(e) => readNotifications(e, item)}>
-													<Typography
-														id={`notification-msg-${item.id}`}
-														component='p'
-														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
-													/>
-													<Box className='notification-actions'>
-														<Button
-															className='btn-primary'
-															id={`accept-btn-${item.id}`}
-															color='primary'
-															onClick={() => requestKrAssignment(item, 'accept')}
-														>
-															{t('acceptLabel')}
-														</Button>
-														<Button
-															className='btn-link'
-															id={`decline-btn-${item.id}`}
-															color='primary'
-															onClick={() => requestKrAssignment(item, 'decline')}
-														>
-															{t('decline')}
-														</Button>
-													</Box>
-													<Typography variant='body2' id={`created-on-${item.id}`}>
-														{getTime(item.createdOn)}
-													</Typography>
-												</ListItemText>
-											) : handleNotesDifferentCycle(item) ? (
-												<ListItemText onClick={(e) => handleNotesDifferentCycleItem(e, item)}>
-													<Typography
-														id={`notification-msg-${item.id}`}
-														component='p'
-														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
-													/>
-													{item.url.includes('ChangeLeader') && (
-														<Box className='notification-actions'>
-															<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
-																{t('viewOkr')}
-															</Button>
-														</Box>
-													)}
-													<Typography variant='body2' id={`created-on-${item.id}`}>
-														{getTime(item.createdOn)}
-													</Typography>
-												</ListItemText>
-											) : handleConversationsDifferentCycle(item) ? (
-												<ListItemText onClick={(e) => handleConversationsDifferentCycleItem(e, item)}>
-													<Typography
-														id={`notification-msg-${item.id}`}
-														component='p'
-														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
-													/>
-													{item.url.includes('ChangeLeader') && (
-														<Box className='notification-actions'>
-															<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
-																{t('viewOkr')}
-															</Button>
-														</Box>
-													)}
-													<Typography variant='body2' id={`created-on-${item.id}`}>
-														{getTime(item.createdOn)}
-													</Typography>
-												</ListItemText>
-											) : checkRequestOneOnOneIfAccpetedOrDeclined(item) ? (
-												<ListItemText onClick={(e) => readNotifications(e, item)}>
-													<Typography
-														id={`notification-msg-${item.id}`}
-														component='p'
-														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
-													/>
-													<Typography variant='body2' id={`created-on-${item.id}`}>
-														{getTime(item.createdOn)}
-													</Typography>
-													<Box className='notification-actions'>
-														{item.notificationTypeId === 6 ? (
-															<Button className='btn-primary' id={`accept-btn-${item.id}`} color='primary' disabled>
-																{t('NotificationAccepted')}
-															</Button>
-														) : (
-															<Button className='btn-primary' id={`decline-btn-${item.id}`} color='primary' disabled>
-																{t('NotificationRejected')}
-															</Button>
-														)}
-													</Box>
-												</ListItemText>
-											) : (
-												<ListItemText onClick={(e) => readNotifications(e, item)}>
-													<Typography
-														id={`notification-msg-${item.id}`}
-														component='p'
-														dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
-													/>
-													{item.url.includes('ChangeLeader') && (
-														<Box className='notification-actions'>
-															<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
-																{t('viewOkr')}
-															</Button>
-														</Box>
-													)}
-													<Typography variant='body2' id={`created-on-${item.id}`}>
-														{getTime(item.createdOn)}
-													</Typography>
-												</ListItemText>
-											)}
-											<Box
-												id={`notification-delete-${item.id}`}
-												className='notification-delete'
-												role='button'
-												onClick={(e) => deleteNotification(e, item.id)}
-											>
-												<DeleteIcon />
-											</Box>
-										</ListItem>
-									))
-								) : loader ? (
-									<></>
-								) : (
-									<ListItem className='no-notification'>
-										<ListItemText>
-											<Typography component='p'>{t('noNotification')}</Typography>
-										</ListItemText>
-									</ListItem>
-								)}
+								<GetNotificationList tabType={0} listData={notificationData} />
 
 								{notificationData && showLoadMore && (
 									<ListItem className='load-more-link'>
 										<ListItemText
 											onClick={(e) => {
-												fetchNotifications(pageIndex || 0);
+												fetchNotifications(pageIndex || 0, 0);
 											}}
 											id='notification-load-more'
 										>
@@ -1376,51 +1384,22 @@ export default function Notification(props) {
 							</List>
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={1} id='unread-tab-content'>
-							{props?.userUnreadNotificationResult.alertCount ? (
+							{props?.userUnreadNotificationResult.notificationCount ? (
 								<Typography className='unread-message-count'>
-									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.alertCount })}
+									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.notificationCount })}
 								</Typography>
 							) : (
 								<></>
 							)}
-							<List id='menu-list-grow'>
-								<ListItem>Unread</ListItem>
-							</List>
-							{/* <List id='menu-list-grow'>
-								
-								{alertData && alertData.length > 0 ? (
-									alertData.map((item) => (
-										<ListItem
-											key={`alert${item.id}`}
-											id={`alert${item.id}`}
-											className={!item.isRead && !allAlertRead ? 'unread-message' : ''}
-										>
-											<Avatar id={`alert-icon-${item.id}`}>
-												<NotificationAlertIcon />
-											</Avatar>
-											<ListItemText
-												id={`alert-msg-${item.id}`}
-												primary={<span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />}
-											/>
-										</ListItem>
-									))
-								) : loader ? (
-									<></>
-								) : (
-									<ListItem className='no-notification'>
-										<ListItemText>
-											<Typography component='p'>{t('noAlerts')}</Typography>
-										</ListItemText>
-									</ListItem>
-								)}
-
-								{alertData && showLoadMore && (
+							<List autoFocusItem={openNotification} id='menu-list-grow'>
+								<GetNotificationList tabType={1} listData={notificationData} />
+								{notificationData && showLoadMore && (
 									<ListItem className='load-more-link'>
 										<ListItemText
 											onClick={(e) => {
-												fetchAlerts(pageIndex || 0);
+												fetchNotifications(pageIndex || 0, 1);
 											}}
-											id='alert-load-more'
+											id='notification-load-more'
 										>
 											{loader ? (
 												<Box className='spinner'>
@@ -1431,13 +1410,42 @@ export default function Notification(props) {
 											) : (
 												t('Load More')
 											)}
-										</ListItemText>{' '}
+										</ListItemText>
 									</ListItem>
 								)}
-							</List> */}
+							</List>
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={2} id='unread-tab-content'>
-							Actionable
+							{props?.userUnreadNotificationResult.notificationCount ? (
+								<Typography className='unread-message-count'>
+									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.notificationCount })}
+								</Typography>
+							) : (
+								<></>
+							)}
+							<List autoFocusItem={openNotification} id='menu-list-grow'>
+								<GetNotificationList tabType={2} listData={notificationData} />
+								{notificationData && showLoadMore && (
+									<ListItem className='load-more-link'>
+										<ListItemText
+											onClick={(e) => {
+												fetchNotifications(pageIndex || 0, 2);
+											}}
+											id='notification-load-more'
+										>
+											{loader ? (
+												<Box className='spinner'>
+													<Box className='bounce1'></Box>
+													<Box className='bounce2'></Box>
+													<Box className='bounce3'></Box>
+												</Box>
+											) : (
+												t('Load More')
+											)}
+										</ListItemText>
+									</ListItem>
+								)}
+							</List>
 						</NotificationTabPanel>
 					</Box>
 				</Box>
@@ -1455,7 +1463,7 @@ export default function Notification(props) {
 						message={t('notSameCycle', { notSameCycle: `${quarterSymbol}, ${cycleYear}` })}
 						handleCloseModal={handleCloseModal}
 						modalOpen={modalOpen}
-						isCancel={isCancel}
+						isCancel={false}
 					/>
 				)}
 			</Drawer>
