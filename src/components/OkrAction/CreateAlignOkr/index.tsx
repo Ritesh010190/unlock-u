@@ -13,12 +13,14 @@ import {
 	Box,
 } from '@material-ui/core';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
-import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getCurrentUserDetails, isCurrentCycle, GAevent } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
+import { OKRDrawer } from '../../Common/OKRDrawer';
+import { ImportOKR } from '../../Goals/ImportOkrs';
 
 export interface CreateAlignOkrProps {
 	showAddGoalForm?: (hideShowFlag: Boolean) => void;
@@ -36,6 +38,8 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [openImportDrawer, setOpenImportDrawer] = useState<any>(false);
+	const [loader, setLoader] = useState(false);
 
 	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
 	const currentUser = getCurrentUserDetails();
@@ -102,7 +106,12 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
-
+	const handleOpenImportDrawer = (event: any) => {
+		setOpenImportDrawer(true);
+	};
+	const handleDrawerClose = (event: any) => {
+		setOpenImportDrawer(false);
+	};
 	return (
 		<React.Fragment>
 			{!isLocked &&
@@ -151,6 +160,17 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 										<AlignObjectiveIcon />
 										<ListItemText primary={t('contributeToColleague')} />
 									</ListItem>
+									<ListItem
+										className='import-okr'
+										id='import-okr'
+										onClick={(e) => {
+											handleOpenImportDrawer(e);
+											closePopup();
+										}}
+									>
+										<ImportOkrsIcon />
+										<ListItemText primary={t('importOkrsLevel')} />
+									</ListItem>
 								</List>
 							</ClickAwayListener>
 						</Paper>
@@ -174,6 +194,24 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				handleSearchUserInputChange={handleSearchUserInputChange}
 				isTeamSearch={true}
 				customId={'align-okr-src-field'}
+			/>
+			<OKRDrawer
+				open={openImportDrawer}
+				loader={loader}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				drawerClassName={'main-drawer-panel main-drawer-titlepanel '}
+				headerTitle={t('importOkrsLevel')}
+				children={
+					<Box className='drawer-inner-content'>
+						<Box className='drawer-content-panel'>
+							<ImportOKR />
+						</Box>
+					</Box>
+				}
+				moreButton={false}
+				handleDrawerClose={(event) => handleDrawerClose(event)}
+				handleSaveClick={(event) => handleDrawerClose(event)}
+				handleCancelClick={(event) => handleDrawerClose(event)}
 			/>
 		</React.Fragment>
 	);
