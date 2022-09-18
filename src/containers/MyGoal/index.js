@@ -62,8 +62,8 @@ import {
 	getWeeklyTrendDetails,
 	getConfidenceAlertDetails,
 	peopleViewFeedback,
-	
 	fetchFeedbackReport,
+	getOkrImport,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -193,6 +193,7 @@ const mapStateToProps = (state) => {
 		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
 		userSelectedCycle: state.commonReducer.userSelectedCycle,
 		confidenceAlertData: state.okrReducer.confidenceAlertData,
+		okrImportData: state.okrReducer.okrImportData,
 	};
 };
 
@@ -315,6 +316,7 @@ const mapDispatchToProps = (dispatch) =>
 			getConfidenceAlertDetails,
 			peopleViewFeedback,
 			fetchFeedbackReport,
+			getOkrImport,
 		},
 		dispatch
 	);

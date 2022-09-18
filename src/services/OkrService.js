@@ -72,6 +72,7 @@ import {
 	FREE_TRIAL_DOMAIN,
 	FREE_TRIAL_PASSWORD,
 	PEOPLEVIEW_PERSONAL_FEEDBACK,
+	OKR_IMPORT,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -178,3 +179,5 @@ export const freeTrialApiEmailId = (data) =>
 export const freeTrialApiDomain = (data) => postRequestFreeTrial(`${FREE_TRIAL_DOMAIN}`, data, { isProfileUrl: true });
 export const freeTrialApiPassword = (data) =>
 	postRequestFreeTrial(`${FREE_TRIAL_PASSWORD}`, data, { isProfileUrl: true });
+
+export const getOkrImportApi = (data) => getRequest(`${OKR_IMPORT}`);

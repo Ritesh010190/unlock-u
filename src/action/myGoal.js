@@ -69,6 +69,7 @@ import {
 	freeTrialApiDomain,
 	freeTrialApiPassword,
 	peopleViewFeedbackAPI,
+	getOkrImportApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1100,5 +1101,34 @@ export const freeTrialApiPasswordDetails = (data) => (dispatch) => {
 		.catch((error) => {
 			console.log(error, 'error');
 			dispatch(freeTrialApiPasswordFailure(error));
+		});
+};
+
+
+//Import Okrs
+const getOkrImportPending = () => ({
+	type: actionTypes.OKR_IMPORT_PENDING,
+});
+const getOkrImportSuccess = (payload) => ({
+	type: actionTypes.OKR_IMPORT_SUCCESS,
+	payload,
+});
+const getOkrImportFailure = (error) => ({
+	type: actionTypes.OKR_IMPORT_FAILED,
+	error,
+});
+export const getOkrImport = (data) => (dispatch) => {
+	dispatch(getOkrImportPending());
+	return getOkrImportApi(data)
+		.then((response) => {
+			if (response.status === 200) {
+				dispatch(getOkrImportSuccess(response.data));
+			} else {
+				dispatch(getOkrImportFailure('error'));
+			}
+		})
+		.catch((error) => {
+			console.log(error, 'error');
+			dispatch(getOkrImportFailure(error));
 		});
 };

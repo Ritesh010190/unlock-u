@@ -197,7 +197,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				children={
 					<Box className='drawer-inner-content'>
 						<Box className='drawer-content-panel'>
-							<ImportOKR />
+							<ImportOKR  {...props}/>
 						</Box>
 					</Box>
 				}

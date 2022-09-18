@@ -23,7 +23,7 @@ export const ImportOKR: React.FC<any> = (props) => {
 					<PeopleSearch t={t} />
 				</ImportOkrTabPanel>
 				<ImportOkrTabPanel value={tabSelected} index={2} className='okr-library-tab'>
-					<OkrLibrary t={t} />
+					<OkrLibrary {...props} t={t} />
 				</ImportOkrTabPanel>
 			</Box>
 		</>

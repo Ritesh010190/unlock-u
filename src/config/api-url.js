@@ -123,6 +123,9 @@ export const DASHBOARD_PROGRESS = `${OkrManagement}/Dashboard/AllOkrProgressCard
 export const TEAMSOKR_PROGRESS = `${OkrManagement}/Dashboard/TeamOkrProgressCard`;
 export const TEAM_VIEW_LIST = `${OkrManagement}/Dashboard/TeamView`;
 
+/** Import api */
+export const OKR_IMPORT = `${OkrManagement}/Import`;
+
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/OkrView`;
 export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObjectiveAlignment`;
