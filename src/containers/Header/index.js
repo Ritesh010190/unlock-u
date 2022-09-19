@@ -3,9 +3,7 @@ import { bindActionCreators } from 'redux';
 import {
 	userUnreadNotification,
 	adminUnreadNotification,
-	fetchNotification,
 	fetchNotificationForAdmin,
-	readAlerts,
 	deleteNotification,
 	readSingleNotification,
 	resetNotification,
@@ -145,7 +143,6 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			searchEmployee,
 			globalSearchAPIWithTeam,
-			fetchNotification,
 			fetchNotificationForAdmin,
 			deleteNotification,
 			searchCompleted,
@@ -154,7 +151,6 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoute,
 			showLoader,
 			readSingleNotification,
-			readAlerts,
 			resetNotification,
 			updatePage,
 			getObjectiveList,

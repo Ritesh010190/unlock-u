@@ -89,7 +89,6 @@ import {
 	requestAgainPersonalFeedback,
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
-import { fetchNotification } from '../../action/notification';
 import {
 	getOnboarding,
 	updateOnboarding,
@@ -255,7 +254,6 @@ const mapDispatchToProps = (dispatch) =>
 			changeOwnerData,
 			addAlignmentFilter,
 			getRecentContributordDetail,
-			fetchNotification,
 			getOnboarding,
 			updateOnboarding,
 			updateOnboardingCount,

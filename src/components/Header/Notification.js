@@ -168,10 +168,6 @@ export default function Notification(props) {
 			setPageIndex(pgIndex + 1);
 			const queryParams = `NotificationTabId=${tabType + 1}&PageIndex=${pgIndex + 1}&PageSize=${pageSize}`;
 			console.log('queryParams', queryParams);
-			// const currentQueryParams = `EmployeeId=${userDetail.employeeId}&NotificationType=1&pageIndex=${
-			// 	pgIndex + 1
-			// }&pageSize=${pageSize}`;
-			// const response = await props.fetchNotification(currentQueryParams);
 			dispatch(fetchNotificationForTabs(queryParams));
 		}
 	};
@@ -198,34 +194,6 @@ export default function Notification(props) {
 		}, 1000);
 	};
 
-	/** fetch alerts */
-	// const fetchAlerts = async (pgIndex) => {
-	// 	if (userDetail && userDetail.employeeId) {
-	// 		setLoader(true);
-	// 		setPageIndex(pgIndex + 1);
-	// 		const response = await props.fetchNotification(
-	// 			`EmployeeId=${userDetail.employeeId}&NotificationType=2&pageIndex=${pgIndex + 1}&pageSize=${pageSize}`
-	// 		);
-	// 		if (response.data.status === Enums.STATUS_SUCCESS) {
-	// 			if (
-	// 				response?.data?.entity.totalPages > 1 &&
-	// 				response?.data?.entity.totalPages > response?.data?.entity.pageIndex
-	// 			) {
-	// 				setShowLoadMore(true);
-	// 			} else {
-	// 				setShowLoadMore(false);
-	// 			}
-
-	// 			if (pgIndex === 0) {
-	// 				setAlertData(response?.data?.entity.records);
-	// 			} else {
-	// 				setAlertData([...alertData, ...response?.data?.entity.records]);
-	// 			}
-	// 		}
-	// 		setLoader(false);
-	// 	}
-	// };
-
 	/** redirect from the notification*/
 	const redirectToUrl = () => {
 		let redirectUrl = getLocalStorageItem('redirectUrl');
@@ -246,16 +214,6 @@ export default function Notification(props) {
 	const handleNotificationOpen = () => {
 		props.showNotification(false);
 		setNotificationData([]);
-		// setAlertData([]);
-		// if (
-		// 	props?.userUnreadNotificationResult.notificationCount === 0 &&
-		// 	props?.userUnreadNotificationResult.alertCount > 0
-		// ) {
-		// 	setValue(1);
-		// 	setAllAlertRead(false);
-		// 	setShowLoadMore(false);
-		// 	fetchAlerts(0);
-		// } else {
 		setValue(0);
 		setShowLoadMore(false);
 		fetchNotifications(0, 0);
@@ -356,25 +314,6 @@ export default function Notification(props) {
 		const notesCycleId = itemArray[4] ? parseInt(itemArray[4]) : 0;
 		let employeeId = null;
 		handleReadNotification(item);
-		// if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) < parseInt(currentCycleId)) {
-		// 	const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
-		// 	let quarter = null;
-		// 	const cycle = cycleDetails.cycleDetails.find(item => {
-		// 		const q = item.quarterDetails.find(it => it.organisationCycleId === notesCycleId);
-		// 		if (q) {
-		// 			quarter = q;
-		// 			return true;
-		// 		}
-		// 		return false;
-		// 	});
-		// 	if (cycle && quarter) {
-		// 		setCycleYear(cycle.year);
-		// 		setQuarterSymbol(quarter.symbol);
-		// 	}
-		// 	setIsCancel(true)
-		// 	setNotSameCycleId(true)
-		// 	setModalOpen({ open: true, message: null, type: null, data: null })
-		// } else
 
 		if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) !== parseInt(cycleId)) {
 			setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
@@ -862,35 +801,6 @@ export default function Notification(props) {
 		} catch (err) {}
 	};
 
-	// const readAlerts = async (e) => {
-	// 	e.preventDefault();
-	// 	try {
-	// 		if (userDetail && userDetail.employeeId) {
-	// 			const data = `employeeId=${userDetail.employeeId}`;
-	// 			const resp = await props.readAlerts(data);
-	// 			if (resp) {
-	// 				props.userUnreadNotification(data);
-	// 				// setAllAlertRead(true);
-	// 			}
-	// 		}
-	// 	} catch (err) {}
-	// };
-
-	/** render notification tab */
-	// const getNotificationTab = (tab, text) => {
-	// 	const count =
-	// 		tab === 0
-	// 			? parseInt(props?.userUnreadNotificationResult.notificationCount)
-	// 			: parseInt(props?.userUnreadNotificationResult.alertCount);
-	// 	return count ? (
-	// 		<Badge color='secondary' variant='dot' invisible={count === 0}>
-	// 			{text}
-	// 		</Badge>
-	// 	) : (
-	// 		text
-	// 	);
-	// };
-
 	const checkKrAssignment = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
 		if (itemArray && itemArray.length > 1) {
@@ -1370,12 +1280,8 @@ export default function Notification(props) {
 									{...a11yProps(1)}
 									onClick={(e) => {
 										setNotificationData([]);
-										// setAlertData([]);
-										// setAllAlertRead(false);
 										setShowLoadMore(false);
-										// fetchAlerts(0);
 										fetchNotifications(0, 1);
-										// readAlerts(e);
 									}}
 									id='unread-tab'
 								/>
@@ -1384,12 +1290,8 @@ export default function Notification(props) {
 									{...a11yProps(2)}
 									onClick={(e) => {
 										setNotificationData([]);
-										// setAlertData([]);
-										// setAllAlertRead(false);
 										setShowLoadMore(false);
-										// fetchAlerts(0);
 										fetchNotifications(0, 2);
-										// readAlerts(e);
 									}}
 									id='actionable-tab'
 								/>

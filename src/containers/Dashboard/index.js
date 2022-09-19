@@ -124,7 +124,6 @@ import {
 	requestAgainPersonalFeedback,
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
-import { fetchNotification } from '../../action/notification';
 import { getUserDetails, getLicenseDetails } from '../../action/users';
 
 import {
@@ -305,7 +304,6 @@ const mapDispatchToProps = (dispatch) =>
 			changeOwnerData,
 			addAlignmentFilter,
 			getRecentContributordDetail,
-			fetchNotification,
 			virtualAlignment,
 			showGuidedTour,
 			getGuidedTourData,

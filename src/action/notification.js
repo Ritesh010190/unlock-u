@@ -2,7 +2,6 @@ import * as actionTypes from './actionTypes';
 import {
 	userUnreadNotificationAPI,
 	adminUnreadNotificationAPI,
-	fetchNotificationAPI,
 	fetchNotificationForAdminAPI,
 	readAlertsAPI,
 	deleteNotificationAPI,
@@ -85,7 +84,7 @@ export const fetchNotification = (data) => {
 	// 		});
 	// };
 	return () => {
-		return fetchNotificationAPI(data);
+		return; // fetchNotificationAPI(data);
 	};
 };
 
