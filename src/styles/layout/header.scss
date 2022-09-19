@@ -507,6 +507,7 @@ body {
 				overflow-x: hidden;
 				overflow-y: auto;
 				max-height: calc(100vh - 60px);
+				min-height: calc(100vh - 60px);
 				@include custom-scrollbar;
 				.notification-actions {
 					margin: 0.5em 0 0.25em;
@@ -694,7 +695,7 @@ body {
 	.no-notification-msg {
 		text-align: center;
 		padding: 50px;
-		height: 85vh;
+		height: calc(100vh - 90px);
 		width: 100%;
 		@include flex;
 		@include align-items(center);
