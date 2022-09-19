@@ -8,3 +8,4 @@ export const fetchNotificationForAdminAPI = (data) => getRequest(`${NOTIFICATION
 export const readSingleNotificationAPI = (data) => putRequest(`${NOTIFICATION}/${data}`, data);
 export const deleteNotificationAPI = (data) => deleteRequest(`${NOTIFICATION}/${data}`, data);
 export const readAlertsAPI = (data) => getRequest(`${READ_ALERTS}?${data}`, data);
+export const fetchNotificationForTabsAPI = (data) => getRequest(`${NOTIFICATION_LISTING}?${data}&appId=3&appId=5`, '');

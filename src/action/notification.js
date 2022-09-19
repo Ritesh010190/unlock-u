@@ -7,6 +7,7 @@ import {
 	readAlertsAPI,
 	deleteNotificationAPI,
 	readSingleNotificationAPI,
+	fetchNotificationForTabsAPI,
 } from '../services/NotificationService';
 import { personalFeedbackAcceptRejectAPI } from '../services/FeedbackService';
 
@@ -162,5 +163,19 @@ export const resetNotification = () => ({
 export const personalFeedbackAcceptReject = (data) => {
 	return () => {
 		return personalFeedbackAcceptRejectAPI(data);
+	};
+};
+
+const updateNotificationTabData = (payload) => ({
+	type: actionTypes.UPDATE_NOTIFICATION_TAB_DATA,
+	payload,
+});
+
+export const fetchNotificationForTabs = (data) => {
+	return async (dispatch) => {
+		const response = await fetchNotificationForTabsAPI(data);
+		if (response && response.data && response.data.status === 200) {
+			dispatch(updateNotificationTabData(response));
+		}
 	};
 };
