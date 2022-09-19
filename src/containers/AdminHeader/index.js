@@ -13,7 +13,7 @@ import {
 } from '../../action/notification';
 import { fetchProgressReport, fetchFeedbackReport, fetchStatusReport, fetchQuarterReport, getGoalsDetails } from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
-import { logoutAction } from '../../action/signin';
+import { logoutAction, impersonateUser } from '../../action/signin';
 import {
 	updateRoute,
 	showLoader,
@@ -161,6 +161,7 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeePermission,
 			getRoles,
 			isFederationUser,
+			impersonateUser,
 		},
 		dispatch
 	);

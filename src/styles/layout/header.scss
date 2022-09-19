@@ -670,3 +670,93 @@ body {
 		}
 	}
 }
+
+/**profile info right drawer css start here**/
+.profile-setting-drawer {
+	z-index: 9990 !important;
+	.MuiDrawer-paper {
+		width: 300px;
+		@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
+		@include custom-scrollbar;
+		.user-account-info {
+			text-align: center;
+			padding: 1.25em 1.25em 0.9375em;
+			.user-info-wrap {
+				padding-bottom: 1.25em;
+				border-bottom: 1.4px solid $color-hover;
+			}
+			.user-setting-avatar {
+				margin: 0 auto 0.625em;
+			}
+			.user-role-chip {
+				margin-top: 0.625em;
+				background: #f0f0f0;
+				padding: 0 7px;
+				@include border-radius(100px);
+				@include inline-flex;
+				color: $color-primary2;
+			}
+		}
+		.user-account-setting {
+			.account-head {
+				padding-left: 1.25em;
+				padding-bottom: 0.5em;
+			}
+			ul {
+				padding: 0px;
+				> li {
+					padding: 0.625em 1.25em;
+					display: block;
+					cursor: pointer;
+					> .link-txt {
+						color: #292929;
+						width: 100%;
+						display: flex;
+						align-items: center;
+						p {
+							font-size: $font-size-h5;
+							line-height: $line-height4;
+						}
+						svg {
+							width: 14px;
+							height: 14px;
+							margin-right: 1.25em;
+						}
+					}
+					&:hover {
+						background: $color-hover;
+					}
+					.user-quick-search-type2 {
+						min-width: 257px;
+						margin-top: 2px;
+						.rbt-input-main {
+							min-width: 257px;
+						}
+						.rbt-menu#async-pagination {
+							min-width: 257px !important;
+							max-height: 250px !important;
+							a {
+								.search-no-record {
+									h2 {
+										font-size: $font-size-base;
+										line-height: $line-height3;
+										white-space: nowrap;
+									}
+									h6 {
+										font-size: $font-size-subtitle2;
+									}
+								}
+							}
+							.des-with-team {
+								@include flex;
+								.team-avatar-smaller {
+									margin-left: 10px;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
