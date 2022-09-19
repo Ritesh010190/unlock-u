@@ -112,7 +112,10 @@
 	"inactiveLabel": "Inactive",
 	"searchPeople": "Search",
 	"requestAccount": "Don't have an account? Request an UnlockOKR ID",
-	"notificationDeleteMessage": "Are you sure you want to delete this notification?",
+	"notificationDeleteMessage": "You will not be able to retrieve this record. Are you sure you want to delete this notification?",
+	"notificationAllDeleteMessage":"This will delete All the Notifications and you will not be able to retrieve these records. Are you sure you want to delete?",	
+	"notificationUnreadDeleteMessage":"This will delete All the Notifications from the 'Unread' Section and you will not be able to retrieve these records. Are you sure you want to delete?",
+	"notificationActionDeleteMessage":"This will delete All the Notifications from the 'Actionable & Tagged' Section and you will not be able to retrieve these records. Are you sure you want to delete?",
 	"requestOnToOneMsg": "Are you sure you want to request a 1:1?",
 	"requestOneOnOneText": "Thank you for your feedback. Can I request a 1:1 with you?",
 	"addUserLabel": "Add Users",
@@ -212,7 +215,7 @@
 	"noNotification": "No new notification(s)",
 	"noAlerts": "No new alert(s)",
 	"noMessage" :"You have 0 messages!",
-	"unreadMessages": "You have {{unreadCount}} unread messages",
+	"unreadMessages": "{{unreadCount}} unread messages",
 	"notStardedCycle": "Your organization cycle duration hasn't started",
 	"objectives": "Objective(s)",
 	"objective": "Objective",
@@ -1018,5 +1021,6 @@
     "markAllReadLevel":"Mark all as Read",
     "deleteAllLevel":"Delete All",
 	"unreadLabel":"Unread",
-	"actionableLabel":"Actionable"
+	"actionableLabel":"Actionable & Tagged",
+	"markAsReadLevel":"Mark as Read"
 }

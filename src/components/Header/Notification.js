@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import {
 	Badge,
@@ -278,11 +278,12 @@ export default function Notification(props) {
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		e.stopPropagation();
-		if (type === 1) {
+		if (type === 2) {
 			props.deleteNotification(notificationId);
 			const element = document.getElementById(`notification-${notificationId}`);
+
 			if (element) {
-				element.parentNode.removeChild(element);
+				//element.parentNode.removeChild(element);
 			}
 			setModalOpen(false);
 		}
@@ -1024,6 +1025,7 @@ export default function Notification(props) {
 		} else if (actionType === 2) {
 			// Delete All
 			console.log(actionType, NotificationTabID, notificationData);
+			setModalOpen(true);
 		}
 	};
 
@@ -1181,17 +1183,21 @@ export default function Notification(props) {
 								</ListItemText>
 							)}
 							<Box className='notification-action-btn' id={`notification-action-${item.id}`}>
-								<IconButton id={`mark-read-${item.id}`} className='action-btn' role='button'>
-									<MarkReadIcon />
-								</IconButton>
-								<IconButton
-									id={`notification-delete-${item.id}`}
-									className='action-btn'
-									role='button'
-									onClick={(e) => deleteNotification(e, item.id)}
-								>
-									<DeleteIcon />
-								</IconButton>
+								<Tooltip arrow title={`${t('markAsReadLevel')}`}>
+									<IconButton id={`mark-read-${item.id}`} className='action-btn' role='button'>
+										<MarkReadIcon />
+									</IconButton>
+								</Tooltip>
+								<Tooltip arrow title={`${t('delete')}`}>
+									<IconButton
+										id={`notification-delete-${item.id}`}
+										className='action-btn'
+										role='button'
+										onClick={(e) => deleteNotification(e, item.id)}
+									>
+										<DeleteIcon />
+									</IconButton>
+								</Tooltip>
 							</Box>
 						</ListItem>
 					))
@@ -1200,8 +1206,10 @@ export default function Notification(props) {
 				) : (
 					<ListItem className='no-notification'>
 						<Box className='no-notification-msg'>
-							<Typography component='p'>{t('noMessage')}</Typography>
-							<img src={NoNotificationImage} alt={'notification-msg'} />
+							<Box className='no-msg'>
+								<Typography component='p'>{t('noMessage')}</Typography>
+								<img src={NoNotificationImage} alt={'notification-msg'} />
+							</Box>
 						</Box>
 					</ListItem>
 				)}
@@ -1460,7 +1468,8 @@ export default function Notification(props) {
 
 				{modalOpen && !notSameCycleId && (
 					<AlertDialog
-						message={t('notificationDeleteMessage')}
+						module='deleteMyObjective'
+						message={t('notificationDeleteMessage')} //notificationAllDeleteMessage ,notificationUnreadDeleteMessage,notificationActionDeleteMessage
 						handleCloseModal={handleCloseModal}
 						modalOpen={modalOpen}
 					/>

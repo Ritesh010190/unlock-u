@@ -435,6 +435,9 @@ body {
 }
 .notification-drawer {
 	z-index: 9991 !important;
+	.drawer-close-btn {
+		z-index: 99;
+	}
 	.MuiDrawer-paper {
 		overflow: inherit;
 		width: 860px;
@@ -529,6 +532,12 @@ body {
 							@include border-radius(6px);
 							.notification-action-btn {
 								right: 0;
+							}
+						}
+						.MuiTypography-h6 {
+							margin-top: 5px;
+							&:first-letter {
+								text-transform: capitalize;
 							}
 						}
 						.MuiAvatar-root {
@@ -685,7 +694,11 @@ body {
 	.no-notification-msg {
 		text-align: center;
 		padding: 50px;
+		height: 85vh;
 		width: 100%;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(center);
 		img {
 			margin-top: 70px;
 		}
