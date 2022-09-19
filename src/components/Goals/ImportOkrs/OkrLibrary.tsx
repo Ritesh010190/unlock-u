@@ -6,44 +6,87 @@ import { CheckedIcon } from '../../../config/svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
 export const OkrLibrary: React.FC<any> = (props) => {
 	const { t } = props;
-	const optionsList = [
-		{ value: 'allokrs', label: 'All OKRs' },
-		{ value: 'ceookrs', label: 'CEO OKRs' },
-		{ value: 'marketingokrs', label: 'Marketing OKRs' },
-		{ value: 'salesokrs', label: 'Sales OKRs' },
-	];
-	const [open, setOpen] = useState({ departmentOpen: false, id: 0 });
-	const [openKr, setOpenKr] = useState(false);
+	const [optionsList, setOptionsList] = useState<any[]>([]);
+	const [filteredList, setFilteredList] = useState<any[]>([]);
+	const [dropdownSelection, setDropdownSelection] = useState({ value: '-1', label: t('allokrs') });
+
+	const [expandedList, setExpandedList] = useState<any[]>([]);
+	const [expandedKrList, setExpandedKrList] = useState<any[]>([]);
+
 	const handleManageDepartment = (e: any, departmentId: number) => {
-		// setOpen((prev) => !prev);
-		setOpen({ departmentOpen: departmentId === open.id ? !open.departmentOpen : true, id: departmentId });
+		let list = Object.assign([], expandedList);
+		const elementIndex = list.indexOf(departmentId);
+		if (elementIndex !== -1) {
+			list.splice(elementIndex, 1);
+		} else {
+			list.push(departmentId);
+		}
+		setExpandedList(list);
 	};
-	const handleExpandKeyResult = (e: any) => {
-		setOpenKr(true);
+	const handleExpandKeyResult = (okrId: any) => {
+		let list = Object.assign([], expandedKrList);
+		const elementIndex = list.indexOf(okrId);
+		if (elementIndex !== -1) {
+			list.splice(elementIndex, 1);
+		} else {
+			list.push(okrId);
+		}
+		setExpandedKrList(list);
 	};
 	useEffect(() => {
 		props.getOkrImport();
+		props.getOkrImportCategory();
 	}, []);
 
+	useEffect(() => {
+		if (props.okrImportCategoryDataStatus === 'success') {
+			let options: any = [{ value: '-1', label: t('allokrs') }];
+			props.okrImportCategoryData?.forEach((cateogry: any) => {
+				options.push({ value: cateogry.importLibraryCategoryId, label: cateogry.categoryName })
+			});
+			setOptionsList(options);
+		}
+	}, [props.okrImportCategoryDataStatus]);
+
+	useEffect(() => {
+		if (props.okrImportDataStatus === 'success') {
+			const list: any = Object.assign([], props.okrImportData?.importLibraryCategoryResponse);
+			setFilteredList(list);
+		}
+	}, [props.okrImportDataStatus]);
+
+
+	const handleChange = (e: any) => {
+		const { value } = e;
+		setDropdownSelection(e);
+		let filteredData: any = props.okrImportData?.importLibraryCategoryResponse;
+		if (value !== '-1') {
+			filteredData = props.okrImportData?.importLibraryCategoryResponse?.filter((cateogry: any) => cateogry.importLibraryCategoryId === value);
+		}
+		setFilteredList(filteredData);
+	};
 	return (
 		<>
-			{console.log(props.okrImportData)}
 			<Box className='drawer-form-fields'>
 				<Box className='drawer-form-fields-group'>
 					<Box className='drawer-input-field drawer-field-col1-bigsize'>
 						<Box className='field-col1'>
 							<Box className={`width-100 `}>
-								<Select options={optionsList} className='user-role-dropdown' classNamePrefix='user-role' />
+								<Select
+									value={dropdownSelection}
+									options={optionsList}
+									onChange={(e) => handleChange(e)}
+									className='user-role-dropdown'
+									classNamePrefix='user-role' />
 							</Box>
 						</Box>
 					</Box>
 					<Box className='drawer-input-field'>
 						<Box className='department-collapsible'>
-							{props.okrImportData?.importLibraryCategoryResponse?.map((libraryData: any) => (
+							{filteredList.map((libraryData: any) => (
 								<Box
-									className={`department-collapsible-body ${
-										open.departmentOpen && open.id === libraryData.importLibraryCategoryId ? 'expand-row' : ''
-									}`}
+									className={`department-collapsible-body ${expandedList.indexOf(libraryData.importLibraryCategoryId) !== -1 ? 'expand-row' : ''
+										}`}
 								>
 									<Box className='department-collapsible-head'>
 										<Box className='department-collapsible-head-content'>
@@ -60,7 +103,7 @@ export const OkrLibrary: React.FC<any> = (props) => {
 									</Box>
 									<Collapse
 										className='department-collapsible-content'
-										in={open.departmentOpen}
+										in={expandedList.indexOf(libraryData.importLibraryCategoryId) !== -1}
 										timeout='auto'
 										unmountOnExit
 									>
@@ -80,12 +123,12 @@ export const OkrLibrary: React.FC<any> = (props) => {
 														<OKRButton
 															className={libraryOkrData.expand ? 'btn-blue-chip expand' : 'btn-blue-chip collapse'}
 															icon={<RightArrowIcon />}
-															text={`1 Key Results`}
-															handleClick={(e) => handleExpandKeyResult(e)}
+															text={`${libraryOkrData.importLibrarykrResponse.length} Key Results`}
+															handleClick={(e) => handleExpandKeyResult(libraryOkrData.importLibraryOkrId)}
 														/>
 														<Collapse
 															className='department-kr-collapsible-content'
-															in={openKr}
+															in={expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1}
 															timeout='auto'
 															unmountOnExit
 														>
@@ -105,34 +148,7 @@ export const OkrLibrary: React.FC<any> = (props) => {
 							))}
 						</Box>
 					</Box>
-					{/* <ul>
-					{props.okrImportData?.importLibraryCategoryResponse?.map((libraryData: any) => (
-						<li>
-							<Typography>{libraryData.name}</Typography>
-							<ul>
-								{libraryData.importLibrarySubcategoryResponse.map((librarySubData: any) => (
-									<li>
-										<Typography>{librarySubData.name}</Typography>
-										<ul>
-											{librarySubData.importLibraryOkrResponse.map((libraryOkrData: any) => (
-												<li>
-													<Typography>{libraryOkrData.okrName}</Typography>
-													<ul>
-														{libraryOkrData.importLibrarykrResponse.map((libraryKrData: any) => (
-															<li>
-																<Typography>{libraryKrData.krName}</Typography>
-															</li>
-														))}
-													</ul>
-												</li>
-											))}
-										</ul>
-									</li>
-								))}
-							</ul>
-						</li>
-					))}
-				</ul> */}
+					{ }
 				</Box>
 			</Box>
 		</>

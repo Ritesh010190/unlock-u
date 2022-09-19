@@ -70,6 +70,7 @@ import {
 	freeTrialApiPassword,
 	peopleViewFeedbackAPI,
 	getOkrImportApi,
+	getOkrImportCategoryApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1130,5 +1131,32 @@ export const getOkrImport = (data) => (dispatch) => {
 		.catch((error) => {
 			console.log(error, 'error');
 			dispatch(getOkrImportFailure(error));
+		});
+};
+
+const getOkrImportCategoryPending = () => ({
+	type: actionTypes.OKR_IMPORT_CATEGORY_PENDING,
+});
+const getOkrImportCategorySuccess = (payload) => ({
+	type: actionTypes.OKR_IMPORT_CATEGORY_SUCCESS,
+	payload,
+});
+const getOkrImportCategoryFailure = (error) => ({
+	type: actionTypes.OKR_IMPORT_CATEGORY_FAILED,
+	error,
+});
+export const getOkrImportCategory = (data) => (dispatch) => {
+	dispatch(getOkrImportCategoryPending());
+	return getOkrImportCategoryApi(data)
+		.then((response) => {
+			if (response.status === 200) {
+				dispatch(getOkrImportCategorySuccess(response.data));
+			} else {
+				dispatch(getOkrImportCategoryFailure('error'));
+			}
+		})
+		.catch((error) => {
+			console.log(error, 'error');
+			dispatch(getOkrImportCategoryFailure(error));
 		});
 };
