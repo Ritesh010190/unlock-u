@@ -15,7 +15,7 @@ export const ImportOKR: React.FC<any> = (props) => {
 	return (
 		<>
 			<ImportOkrTabs t={t} tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
-			<Box className='import-okr-tabpanel'>
+			<Box className='drawer-tabs-panel import-okr-tabpanel'>
 				<ImportOkrTabPanel value={tabSelected} index={0} className='my-okrs-tab'>
 					<MyOkrs t={t} />
 				</ImportOkrTabPanel>

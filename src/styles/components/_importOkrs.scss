@@ -1,0 +1,42 @@
+.department-collapsible {
+	.department-collapsible-body {
+		.department-collapsible-head {
+			.department-collapsible-head-content {
+				.rotating-arrow {
+					padding: 1em 0.5em;
+					@include flex;
+					cursor: pointer;
+					border-bottom: 1.4px solid rgba($color-primary2, 0.12);
+				}
+			}
+		}
+		.department-collapsible-content {
+			.department-content {
+				display: block;
+				.department-title {
+					position: relative;
+					margin-top: 8px;
+					margin-bottom: 5px;
+					span {
+						position: relative;
+						background: $color-white;
+						font-size: $font-size-h6;
+						line-height: $line-height5;
+						font-weight: $font-weight-bold;
+						color: $color-secondary1;
+						padding-right: 15px;
+					}
+					&::before {
+						content: '';
+						width: calc(100% - 80px);
+						height: 1.4px;
+						background: $color-hover;
+						position: absolute;
+						left: 40px;
+						top: 8.5px;
+					}
+				}
+			}
+		}
+	}
+}
