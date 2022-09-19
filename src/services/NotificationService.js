@@ -1,5 +1,11 @@
 import { getRequest, deleteRequest, putRequest } from '../config/auth';
-import { READ_ALERTS, NOTIFICATION, NOTIFICATION_LISTING, UNREAD_NOTIFICATION } from '../config/api-url';
+import {
+	READ_ALERTS,
+	NOTIFICATION,
+	NOTIFICATION_LISTING,
+	UNREAD_NOTIFICATION,
+	NOTIFICATION_ALL_LISTING,
+} from '../config/api-url';
 
 export const userUnreadNotificationAPI = (data) => getRequest(`${UNREAD_NOTIFICATION}?${data}&AppId=3`, '');
 export const adminUnreadNotificationAPI = (data) => getRequest(`${UNREAD_NOTIFICATION}?${data}&appId=4`, '');
@@ -8,4 +14,4 @@ export const fetchNotificationForAdminAPI = (data) => getRequest(`${NOTIFICATION
 export const readSingleNotificationAPI = (data) => putRequest(`${NOTIFICATION}/${data}`, data);
 export const deleteNotificationAPI = (data) => deleteRequest(`${NOTIFICATION}/${data}`, data);
 export const readAlertsAPI = (data) => getRequest(`${READ_ALERTS}?${data}`, data);
-export const fetchNotificationForTabsAPI = (data) => getRequest(`${NOTIFICATION_LISTING}?${data}&appId=3&appId=5`, '');
+export const fetchNotificationForTabsAPI = (data) => getRequest(`${NOTIFICATION_ALL_LISTING}?${data}`, '');

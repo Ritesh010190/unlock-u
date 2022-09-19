@@ -166,13 +166,13 @@ export default function Notification(props) {
 		if (userDetail && userDetail.employeeId) {
 			setLoader(true);
 			setPageIndex(pgIndex + 1);
-			const queryParams = `NotificationTabID=${tabType + 1}&pageIndex=${pgIndex}&pageSize=${pageSize}`;
+			const queryParams = `NotificationTabId=${tabType + 1}&PageIndex=${pgIndex + 1}&PageSize=${pageSize}`;
 			console.log('queryParams', queryParams);
-			const currentQueryParams = `EmployeeId=${userDetail.employeeId}&NotificationType=1&pageIndex=${
-				pgIndex + 1
-			}&pageSize=${pageSize}`;
+			// const currentQueryParams = `EmployeeId=${userDetail.employeeId}&NotificationType=1&pageIndex=${
+			// 	pgIndex + 1
+			// }&pageSize=${pageSize}`;
 			// const response = await props.fetchNotification(currentQueryParams);
-			dispatch(fetchNotificationForTabs(currentQueryParams));
+			dispatch(fetchNotificationForTabs(queryParams));
 		}
 	};
 	const getNotificationTabData = (response, pgIndex) => {
@@ -322,8 +322,8 @@ export default function Notification(props) {
 				const updatedData = notificationData.filter((item) => item.id !== id);
 				setNotificationData([...updatedData]);
 			} else if (modalOpen.type === t('deleteAllLevel')) {
-				const { NotificationTabID, records, tab } = modalOpen.data || {};
-				console.log(NotificationTabID, records, tab);
+				const { notificationTabId, records, tab } = modalOpen.data || {};
+				console.log(notificationTabId, records, tab);
 			}
 		}
 		setQuarterSymbol(null);
@@ -568,16 +568,7 @@ export default function Notification(props) {
 	};
 
 	const handleReadNotification = (item) => {
-		props.readSingleNotification(item.id).then((resp) => {
-			if (resp) {
-				const element = document.getElementById(`notification${item.id}`);
-				if (element) {
-					element.classList.remove('unread-message');
-				}
-			}
-			const data = `EmployeeId=${userDetail.employeeId}`;
-			props.userUnreadNotification(data);
-		});
+		callReadNotificationAPI(item);
 	};
 
 	/** read single notification */
@@ -1045,26 +1036,26 @@ export default function Notification(props) {
 	const handleHeaderMenuClick = (e, actionType) => {
 		e.preventDefault();
 		e.stopPropagation();
-		/* NotificationTabID { All = 1, Unread = 2, Actionable = 3 } */
-		const NotificationTabID = value + 1;
+		/* notificationTabId { All = 1, Unread = 2, Actionable = 3 } */
+		const notificationTabId = value + 1;
 		if (actionType === 1) {
 			// Mark All Read
-			// console.log(actionType, NotificationTabID, notificationData);
-			readNotificationAPICall('All', notificationData, NotificationTabID);
+			// console.log(actionType, notificationTabId, notificationData);
+			readNotificationAPICall('All', notificationData, notificationTabId);
 		} else if (actionType === 2) {
 			// Delete All
 			let message = t('notificationDeleteMessage');
 			const data = {
 				records: notificationData,
-				NotificationTabID,
+				notificationTabId,
 			};
-			if (NotificationTabID === 1) {
+			if (notificationTabId === 1) {
 				message = t('notificationAllDeleteMessage');
 				data.tab = 'All';
-			} else if (NotificationTabID === 2) {
+			} else if (notificationTabId === 2) {
 				message = t('notificationUnreadDeleteMessage');
 				data.tab = 'Unread';
-			} else if (NotificationTabID === 3) {
+			} else if (notificationTabId === 3) {
 				message = t('notificationActionDeleteMessage');
 				data.tab = 'Actionable';
 			}

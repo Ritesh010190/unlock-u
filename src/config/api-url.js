@@ -24,6 +24,7 @@ export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
 export const UNREAD_NOTIFICATION = `${NOTIFICATION_BASE_URL}/IsUnreadNotification`;
 export const NOTIFICATION_LISTING = `${NOTIFICATION_BASE_URL}/NotificationsAsync`;
 export const READ_ALERTS = `${NOTIFICATION_BASE_URL}/ReadAlerts`;
+export const NOTIFICATION_ALL_LISTING = `${NOTIFICATION_BASE_URL}/AllNotifications`;
 
 /** ------UserManagement------- */
 export const AZURE_SIGN_IN = `${OkrUserManagement}/Identity/userByToken`;
