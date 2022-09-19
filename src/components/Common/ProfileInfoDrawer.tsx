@@ -16,7 +16,7 @@ import {
 import { checkPermission } from '../../config/rolePermission';
 import { impersonateUser } from '../Admin/AdminConstant';
 import { useSnackbar } from 'notistack';
-import { HOME, ORGANIZATIONS } from '../../config/app-url';
+import { HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 
 export const ProfileInfoDrawer: React.FC<any> = (props) => {
@@ -55,21 +55,17 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			impersonatedById: userDetail.employeeId,
 			impersonatedByUserName: `${userDetail?.firstName} ${userDetail?.lastName}`,
 		};
-
+		setLocalStorageItem('LoginAs', 'user');
 		let response = await props.impersonateUser(data);
 		if (response.data.status === 200) {
-			debugger;
 			setLocalStorageItem('userDetail', JSON.stringify(response.data.entity));
+			setLocalStorageItem('currentRoute', HOME);
 			removeLocalStorageItem('currentUser');
-			handleClose();
-			props.resetOkr();
 			props.getEmployeePermission(undefined, history);
-			if (getLocalStorageItem('LoginAs') === 'user') {
-				history.push(HOME);
-			} else {
-				history.push(ORGANIZATIONS);
-			}
-			// window.location.reload();
+			props.resetOkr();
+			history.push(HOME);
+			props.updateRoute(HOME);
+			handleClose();
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
@@ -82,28 +78,26 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	};
 
 	const handleSwitchBack = async () => {
-		// let data: any = {
-		// 	isImpersonate: false,
-		// 	impersonateUser: userDetail?.impersonatedBy,
-		// 	impersonatedByUser: userDetail?.impersonatedBy,
-		// 	impersonatedById: userDetail?.impersonatedById,
-		// 	impersonatedByUserName: userDetail.impersonatedByUserName,
-		// };
-		// setLoader(true);
-		// let response = await props.impersonateUser(data);
-		// if (response.data && response.data.status === 200) {
-		// 	setLocalStorageItem('userDetail', JSON.stringify(response.data.entity));
-		// 	removeLocalStorageItem('currentUser');
-		// 	handleClose();
-		// 	props.resetOkr();
-		// 	props.getEmployeePermission(undefined, history);
-		// 	if (getLocalStorageItem('LoginAs') === 'user') {
-		// 		history.push(HOME);
-		// 	} else {
-		// 		history.push(ORGANIZATIONS);
-		// 	}
-		// 	// window.location.reload();
-		// }
+		let data: any = {
+			isImpersonate: false,
+			impersonateUser: userDetail?.impersonatedBy,
+			impersonatedByUser: userDetail?.impersonatedBy,
+			impersonatedById: userDetail?.impersonatedById,
+			impersonatedByUserName: userDetail.impersonatedByUserName,
+		};
+		setLoader(true);
+		let response = await props.impersonateUser(data);
+		if (response.data && response.data.status === 200) {
+			setLocalStorageItem('userDetail', JSON.stringify(response.data.entity));
+			removeLocalStorageItem('currentUser');
+			props.getEmployeePermission(undefined, history);
+			handleClose();
+			props.resetOkr();
+			setLocalStorageItem('currentRoute', HOME);
+			history.push(HOME);
+			props.updateRoute(HOME);
+			// window.location.reload();
+		}
 	};
 
 	const handleClickAway = () => {
@@ -176,28 +170,27 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 							<></>
 						)}
 						{userDetail?.isImpersonatedUser && (
-							<ListItem>
-								<Box className='link-txt' onClick={handleSwitchBack}>
+							<ListItem onClick={handleSwitchBack}>
+								<Box className='link-txt'>
 									<SwitchUserIcon />
 									<Typography>{t('switchBack')}</Typography>
 								</Box>
 							</ListItem>
 						)}
-						<ListItem>
-							<Box
-								className='link-txt'
-								onClick={(e) => {
-									handleClose(e);
-									setProfileOpen(true);
-								}}
-							>
+						<ListItem
+							onClick={(e) => {
+								handleClose(e);
+								setProfileOpen(true);
+							}}
+						>
+							<Box className='link-txt'>
 								<UserProfileIcon />
 								<Typography>{t('myProfile')}</Typography>
 							</Box>
 						</ListItem>
 						{!userDetail?.isImpersonatedUser && (
-							<ListItem>
-								<Box className='link-txt' onClick={logoutUser}>
+							<ListItem onClick={logoutUser}>
+								<Box className='link-txt'>
 									<LogoutIcon />
 									<Typography>{t('logout')}</Typography>
 								</Box>
