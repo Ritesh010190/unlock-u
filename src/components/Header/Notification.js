@@ -72,27 +72,29 @@ function a11yProps(index) {
 }
 
 export default function Notification(props) {
+	const { deleteNotificationSuccess, resetNotification, personalFeedbackAcceptReject } = props;
 	const history = useHistory();
+	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
+	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
+	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	/**
+	 * Used hooks to dispatch action and et data from redux state
+	 */
 	const dispatch = useDispatch();
 	const { notificationTabData } = useSelector((state) => state.notificationReducer);
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+
 	const [openNotification, setOpenNotification] = useState(false);
 	const [value, setValue] = useState(0);
 	const [modalOpen, setModalOpen] = useState({ open: false, message: null, type: null, data: null });
-	// const [notificationId, setNotificationId] = useState(0);
 	const [feedbackRedirection, setFeedbackRedirection] = useState(false);
 	const [feedbackData, setFeedbackData] = useState();
 	const [feedbackType, setFeedbackType] = useState(0);
 	const [notificationBy, setNotificationBy] = useState(0);
 	const [pfRedirection, setPFRedirection] = useState(false);
 	const [showPersonalFeedback, setShowPersonalFeedback] = useState('');
-	const { t } = useTranslation();
-	const { deleteNotificationSuccess, resetNotification, personalFeedbackAcceptReject } = props;
-	const { enqueueSnackbar } = useSnackbar();
-	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
-	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const [notSameCycleId, setNotSameCycleId] = useState(false);
-	// const [isCancel, setIsCancel] = useState(false);
 	const [cycleYear, setCycleYear] = useState(null);
 	const [quarterSymbol, setQuarterSymbol] = useState(null);
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -100,10 +102,8 @@ export default function Notification(props) {
 	const [pageIndex, setPageIndex] = useState(0);
 	const pageSize = 10;
 	const [notificationData, setNotificationData] = useState([]);
-	// const [alertData, setAlertData] = useState([]);
 	const [loader, setLoader] = useState(false);
 	const [showLoadMore, setShowLoadMore] = useState(false);
-	// const [allAlertRead, setAllAlertRead] = useState(false);
 
 	useEffect(() => {
 		if (notificationTabData) {
