@@ -1183,12 +1183,12 @@ export default function Notification(props) {
 								</ListItemText>
 							)}
 							<Box className='notification-action-btn' id={`notification-action-${item.id}`}>
-								<Tooltip arrow title={`${t('markAsReadLevel')}`}>
+								<Tooltip arrow title={`${t('markAsReadLevel')}`} placement='bottom-end'>
 									<IconButton id={`mark-read-${item.id}`} className='action-btn' role='button'>
 										<MarkReadIcon />
 									</IconButton>
 								</Tooltip>
-								<Tooltip arrow title={`${t('delete')}`}>
+								<Tooltip arrow title={`${t('delete')}`} placement='bottom-end'>
 									<IconButton
 										id={`notification-delete-${item.id}`}
 										className='action-btn'
