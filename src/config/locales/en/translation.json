@@ -1017,5 +1017,10 @@
 	"importOkrsLevel":"Import OKRs",
 	"peopleSearchLevel":"People Search",
 	"okrLibraryLevel":"OKR Library",
-	"startImportOKRMsg": "Start by Importing your Own or Others' Objectives."
+	"startImportOKRMsg": "Start by Importing your Own or Others' Objectives.",
+	"switchUser": "Switch User",
+	"switchback": "Switch Back",
+	"accountSettings": "Account Settings",
+	"myProfile": "My Profile",
+	"switchBack": "Switch Back"
 }

@@ -29,6 +29,10 @@ export const userIdentity = () => {
 			OrganisationId: userDetail.organisationId,
 			LastLoginDateTime: userDetail.lastLoginTime,
 			RolePermissions: permission ? JSON.parse(permission) : '',
+			isImpersonatedUser: userDetail.isImpersonatedUser,
+			impersonatedBy: userDetail.impersonatedBy,
+			impersonatedById: userDetail.impersonatedById,
+			impersonatedByUserName: userDetail.impersonatedByUserName,
 		};
 		var stringifyJson = JSON.stringify(userModel);
 		var encryptData = getEncryptString(stringifyJson);
@@ -502,7 +506,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
