@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Box, Checkbox, Collapse, List, ListItem, Typography } from '@material-ui/core';
 import Select, { components, StylesConfig } from 'react-select';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CheckedIcon } from '../../../config/svg/formElementIcons';
+import { OKRButton } from '../../Common/OKRButton';
 export const OkrLibrary: React.FC<any> = (props) => {
 	const { t } = props;
 	const optionsList = [
@@ -11,10 +12,14 @@ export const OkrLibrary: React.FC<any> = (props) => {
 		{ value: 'marketingokrs', label: 'Marketing OKRs' },
 		{ value: 'salesokrs', label: 'Sales OKRs' },
 	];
-	const [open, setOpen] = React.useState({ departmentOpen: false, id: 0 });
+	const [open, setOpen] = useState({ departmentOpen: false, id: 0 });
+	const [openKr, setOpenKr] = useState(false);
 	const handleManageDepartment = (e: any, departmentId: number) => {
 		// setOpen((prev) => !prev);
 		setOpen({ departmentOpen: departmentId === open.id ? !open.departmentOpen : true, id: departmentId });
+	};
+	const handleExpandKeyResult = (e: any) => {
+		setOpenKr(true);
 	};
 	useEffect(() => {
 		props.getOkrImport();
@@ -59,23 +64,42 @@ export const OkrLibrary: React.FC<any> = (props) => {
 										timeout='auto'
 										unmountOnExit
 									>
-										<List>
-											{libraryData.importLibrarySubcategoryResponse.map((librarySubData: any) => (
-												<ListItem className='department-content'>
-													<Typography variant='h6' className='department-title'>
+										{libraryData.importLibrarySubcategoryResponse.map((librarySubData: any) => (
+											<Box className='department-content'>
+												<Box className='department-title'>
+													<Typography variant='h6'>
 														<Typography component={'span'}>{librarySubData.name}</Typography>
 													</Typography>
-													<List>
-														{librarySubData.importLibraryOkrResponse.map((libraryOkrData: any) => (
-															<ListItem className='department-okr-list'>
-																<Checkbox checkedIcon={<CheckedIcon />} aria-label='OKR Checkbox' />
-																<Typography>{libraryOkrData.okrName}</Typography>
-															</ListItem>
-														))}
-													</List>
-												</ListItem>
-											))}
-										</List>
+												</Box>
+												{librarySubData.importLibraryOkrResponse.map((libraryOkrData: any) => (
+													<Box className='department-obj-list'>
+														<Box className='department-obj-name'>
+															<Checkbox checkedIcon={<CheckedIcon />} aria-label='OKR Checkbox' />
+															<Typography>{libraryOkrData.okrName}</Typography>
+														</Box>
+														<OKRButton
+															className={libraryOkrData.expand ? 'btn-blue-chip expand' : 'btn-blue-chip collapse'}
+															icon={<RightArrowIcon />}
+															text={`1 Key Results`}
+															handleClick={(e) => handleExpandKeyResult(e)}
+														/>
+														<Collapse
+															className='department-kr-collapsible-content'
+															in={openKr}
+															timeout='auto'
+															unmountOnExit
+														>
+															{libraryOkrData.importLibrarykrResponse.map((libraryKrData: any) => (
+																<Box className='department-kr-list'>
+																	<Checkbox checkedIcon={<CheckedIcon />} aria-label='OKR Checkbox' />
+																	<Typography>{libraryKrData.krName}</Typography>
+																</Box>
+															))}
+														</Collapse>
+													</Box>
+												))}
+											</Box>
+										))}
 									</Collapse>
 								</Box>
 							))}

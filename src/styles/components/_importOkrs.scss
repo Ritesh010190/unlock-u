@@ -36,6 +36,16 @@
 						top: 8.5px;
 					}
 				}
+				.department-obj-list {
+					.department-obj-name {
+						@include flex;
+						@include align-items(center);
+					}
+					.department-kr-list {
+						@include flex;
+						@include align-items(center);
+					}
+				}
 			}
 		}
 	}
