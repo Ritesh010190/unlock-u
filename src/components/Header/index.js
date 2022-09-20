@@ -126,6 +126,10 @@ export default function Header(props) {
 		window.location = LOGIN_INITIATOR_URL;
 	}
 
+	// useEffect(() => {
+	// 	setProfileOpen(false);
+	// }, [userDetail]);
+
 	useEffect(() => {
 		if (guideTourVisible) {
 			setOpen(false);

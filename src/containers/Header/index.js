@@ -19,7 +19,7 @@ import {
 	getNoteById,
 } from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
-import { logoutAction } from '../../action/signin';
+import { logoutAction, impersonateUser } from '../../action/signin';
 import {
 	updateRoute,
 	showLoader,
@@ -207,6 +207,7 @@ const mapDispatchToProps = (dispatch) =>
 			getConversationById,
 			getNoteById,
 			teamCycleDetails,
+			impersonateUser,
 		},
 		dispatch
 	);

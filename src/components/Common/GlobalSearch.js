@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, ClickAwayListener, Button, Box } from '@material-ui/core';
+import { Avatar, Typography, ClickAwayListener, Button, Box, Tooltip } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
@@ -130,6 +130,13 @@ const GlobalSearch = (props) => {
 		return firstName ? firstName.slice(2) : '';
 	};
 
+	const getTeamNameInitials = ({ fullName }) => {
+		if (fullName) {
+			const name = fullName.trim().replace(/\s\s+/g, ' ').split(' ');
+			return `${name[0].charAt(0).toUpperCase()}${name[1] ? name[1].charAt(0).toUpperCase() : ''}`;
+		}
+	};
+
 	const NoRecordFound = ({ text }) => {
 		return (
 			<div className='search-no-record'>
@@ -208,7 +215,7 @@ const GlobalSearch = (props) => {
 	const _handleOnChange = (selected) => {
 		props.updatePage(1);
 
-		if (props.module === 'feedback' || props.module === 'myGoal') {
+		if (props.module === 'feedback' || props.module === 'myGoal' || props.module === 'profile') {
 			if (!selected.find((item) => item.employeeId === userDetail.employeeId)) {
 				props.onSelectedUser(selected);
 				setSearchClass(false);
@@ -217,7 +224,7 @@ const GlobalSearch = (props) => {
 			if (props.module === 'myGoal') {
 				try {
 					ref.current.blur();
-				} catch (err) { }
+				} catch (err) {}
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -241,7 +248,7 @@ const GlobalSearch = (props) => {
 					page: 1,
 					selected: [],
 				});
-			} catch (err) { }
+			} catch (err) {}
 		}
 	};
 
@@ -263,7 +270,7 @@ const GlobalSearch = (props) => {
 					selected: [],
 				});
 			}
-		} catch (err) { }
+		} catch (err) {}
 	};
 
 	const changeRoute = (e, type, option) => {
@@ -290,7 +297,7 @@ const GlobalSearch = (props) => {
 				page: 1,
 				selected: [],
 			});
-		} catch (err) { }
+		} catch (err) {}
 		if (type === 1) {
 			props.resetAlignment();
 			props.resetOkr();
@@ -373,9 +380,44 @@ const GlobalSearch = (props) => {
 											<Typography variant='h4' key={option.employeeId} id={`src-user-name-${option.employeeId}`}>
 												<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
 											</Typography>
-											<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
-												{option.designation}
-											</Typography>
+											{module === 'profile' ? (
+												<Box className='des-with-team'>
+													{option.designation && option.designation.length > 22 ? (
+														<Tooltip arrow title={option.designation}>
+															<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+																{option.designation.substring(0, 22)}...
+															</Typography>
+														</Tooltip>
+													) : (
+														<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+															{option.designation}
+														</Typography>
+													)}
+
+													{/* <Avatar className='team-avatar-smaller' src={''}>
+														{option.organisationName}
+													</Avatar> */}
+													<Tooltip title={option.organisationName} arrow>
+														<Avatar
+															className='team-avatar-smaller'
+															style={{
+																backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
+																color: getRandomColor(option.colorCode),
+															}}
+														>
+															{getTeamNameInitials({
+																firstName: '',
+																lastName: '',
+																fullName: option.organisationName,
+															})}
+														</Avatar>
+													</Tooltip>
+												</Box>
+											) : (
+												<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+													{option.designation}
+												</Typography>
+											)}
 										</Box>
 
 										{module === 'global' && (

@@ -49,6 +49,7 @@ export const DELETE_USER = `${OkrUserManagement}/users`;
 export const CHANGE_ROLE = `${OkrAuth}/employeeRole/assignRole`;
 export const CHANGE_REPORTING = `${OkrUserManagement}/users/Reporting`;
 export const GET_USER_DETAILS = `${OkrUserManagement}/users`;
+export const IMPERSONATE_USER = `${OkrUserManagement}/Identity/ImpersonateUserByToken`;
 
 export const GET_ALL_USERS = `${UserManagement}/User/GetAllusers`;
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;

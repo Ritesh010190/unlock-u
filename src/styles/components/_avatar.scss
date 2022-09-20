@@ -47,10 +47,27 @@ body {
 				}
 			}
 		}
+		&.team-avatar-smaller {
+			width: 24px;
+			height: 20px;
+			@include border-radius(100px);
+			font-size: $font-size-subtitle2;
+			line-height: $line-height3;
+
+			img {
+				@include border-radius(100px);
+			}
+		}
 		&.profile-avatar-style {
 			width: 100px;
 			height: 100px;
 			font-size: 2em;
+		}
+		&.user-setting-avatar {
+			width: 136px;
+			height: 136px;
+			font-size: 2em;
+			border: 6px solid $color-bg-teamstag;
 		}
 		&.avatar-type1 {
 			width: 69px;
