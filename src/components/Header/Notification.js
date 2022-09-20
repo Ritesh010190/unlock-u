@@ -167,7 +167,6 @@ export default function Notification(props) {
 			setLoader(true);
 			setPageIndex(pgIndex + 1);
 			const queryParams = `NotificationTabId=${tabType + 1}&PageIndex=${pgIndex + 1}&PageSize=${pageSize}`;
-			console.log('queryParams', queryParams);
 			dispatch(fetchNotificationForTabs(queryParams));
 		}
 	};
@@ -257,9 +256,13 @@ export default function Notification(props) {
 
 	const markAsReadNotification = (event, item) => {
 		event.preventDefault();
-		// setNotificationId(id);
 		setNotSameCycleId(false);
-		readNotificationAPICall('Single', item, value + 1);
+		if (item?.isRead) {
+			// need to call Mark as Unread API
+		} else if (!item.isRead) {
+			// need call Mark as Read API
+			readNotificationAPICall('Single', item, value + 1);
+		}
 	};
 
 	const handleCloseModal = (e, type) => {
@@ -1155,7 +1158,7 @@ export default function Notification(props) {
 						</ListItemText>
 					)}
 					<Box className='notification-action-btn' id={`notification-action-${item.id}`}>
-						<Tooltip arrow title={`${t('markAsReadLevel')}`}>
+						<Tooltip arrow title={!item.isRead ? `${t('markAsReadLevel')}` : `${t('markAsUnReadLevel')}`}>
 							<IconButton
 								id={`mark-read-${item.id}`}
 								className='action-btn'
@@ -1270,7 +1273,6 @@ export default function Notification(props) {
 									{...a11yProps(0)}
 									onClick={(e) => {
 										setNotificationData([]);
-										// setAlertData([]);
 										setShowLoadMore(false);
 										fetchNotifications(0, 0);
 									}}
@@ -1326,10 +1328,12 @@ export default function Notification(props) {
 								)}
 							</Popper>
 						</Box>
-						{loader && (
+						{loader ? (
 							<Box className='loader-area'>
 								<LinearLoader data={props.listNotificationSuccess} />
 							</Box>
+						) : (
+							<></>
 						)}
 					</Box>
 
@@ -1345,7 +1349,7 @@ export default function Notification(props) {
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
 								<GetNotificationList tabType={0} listData={notificationData} />
 
-								{notificationData && notificationData.length && showLoadMore && (
+								{notificationData && notificationData.length && showLoadMore ? (
 									<ListItem className='load-more-link'>
 										<ListItemText
 											onClick={(e) => {
@@ -1364,6 +1368,8 @@ export default function Notification(props) {
 											)}
 										</ListItemText>
 									</ListItem>
+								) : (
+									<></>
 								)}
 							</List>
 						</NotificationTabPanel>
@@ -1377,7 +1383,7 @@ export default function Notification(props) {
 							)}
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
 								<GetNotificationList tabType={1} listData={notificationData} />
-								{notificationData && notificationData.length && showLoadMore && (
+								{notificationData && notificationData.length && showLoadMore ? (
 									<ListItem className='load-more-link'>
 										<ListItemText
 											onClick={(e) => {
@@ -1396,6 +1402,8 @@ export default function Notification(props) {
 											)}
 										</ListItemText>
 									</ListItem>
+								) : (
+									<></>
 								)}
 							</List>
 						</NotificationTabPanel>
@@ -1409,7 +1417,7 @@ export default function Notification(props) {
 							)}
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
 								<GetNotificationList tabType={2} listData={notificationData} />
-								{notificationData && notificationData.length && showLoadMore && (
+								{notificationData && notificationData.length && showLoadMore ? (
 									<ListItem className='load-more-link'>
 										<ListItemText
 											onClick={(e) => {
@@ -1428,6 +1436,8 @@ export default function Notification(props) {
 											)}
 										</ListItemText>
 									</ListItem>
+								) : (
+									<></>
 								)}
 							</List>
 						</NotificationTabPanel>

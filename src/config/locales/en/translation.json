@@ -1022,5 +1022,6 @@
     "deleteAllLevel":"Delete All",
 	"unreadLabel":"Unread",
 	"actionableLabel":"Actionable & Tagged",
-	"markAsReadLevel":"Mark as Read"
+	"markAsReadLevel":"Mark as Read",
+	"markAsUnReadLevel":"Mark as Unread"
 }
