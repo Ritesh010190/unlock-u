@@ -848,9 +848,10 @@ export const signalRConnection = (topicName) => {
 		.build();
 	// connection.connectionId
 	connection.on(topicName, (data) => {
+		const userDetailObject = JSON.parse(localStorage.getItem('userDetail'));
 		console.log('topicName', topicName, data);
 		const isCurrentUser = data.find((employeeId) => {
-			if (employeeId === userDetails.employeeId) {
+			if (employeeId === userDetailObject.employeeId) {
 				return true;
 			}
 			return false;
