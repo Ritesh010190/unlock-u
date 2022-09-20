@@ -65,6 +65,7 @@ import {
 	fetchFeedbackReport,
 	getOkrImport,
 	getOkrImportCategory,
+	postOkrImport,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -322,6 +323,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchFeedbackReport,
 			getOkrImport,
 			getOkrImportCategory,
+			postOkrImport,
 		},
 		dispatch
 	);

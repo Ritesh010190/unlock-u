@@ -5,7 +5,7 @@ import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CheckedIcon } from '../../../config/svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
 export const OkrLibrary: React.FC<any> = (props) => {
-	const { t } = props;
+	const { t, okrKrSelectionData, setOkrKrSelectionData } = props;
 	const [optionsList, setOptionsList] = useState<any[]>([]);
 	const [filteredList, setFilteredList] = useState<any[]>([]);
 	const [dropdownSelection, setDropdownSelection] = useState({ value: '-1', label: t('allokrs') });
@@ -65,6 +65,51 @@ export const OkrLibrary: React.FC<any> = (props) => {
 		}
 		setFilteredList(filteredData);
 	};
+
+	const parentSelected = (item: any, e: any) => {
+		const okrKey = item.importLibraryOkrId;
+		let isChecked: boolean = e.target.checked;
+		let okrKrSelectionL: any[] = Object.assign({}, okrKrSelectionData);
+		if (isChecked === true) {
+			okrKrSelectionL[okrKey] = {
+				okrName: item.okrName,
+				krList: {}
+			};
+			item.importLibrarykrResponse.forEach((child: any) => {
+				okrKrSelectionL[okrKey].krList[child.importLibraryKrId] = child.krName;
+			});
+		} else {
+			if (okrKrSelectionL[okrKey] !== undefined) {
+				delete okrKrSelectionL[okrKey];
+			}
+		}
+		setOkrKrSelectionData(okrKrSelectionL);
+	};
+
+	const childSelected = (krData: any, okrData: any, e: any) => {
+		const krKey = krData.importLibraryKrId;
+		const okrKey = okrData.importLibraryOkrId;
+		let isChecked: boolean = e.target.checked;
+		let okrKrSelectionL: any[] = Object.assign({}, okrKrSelectionData);
+		if (isChecked === true) {
+			if (okrKrSelectionL[okrKey] === undefined) {
+				okrKrSelectionL[okrKey] = {
+					okrName: okrData.okrName,
+					krList: {}
+				};
+			}
+			okrKrSelectionL[okrKey].krList[krKey] = krData.krName;
+		} else {
+			if (okrKrSelectionL[okrKey] && okrKrSelectionL[okrKey].krList[krKey]) {
+				delete okrKrSelectionL[okrKey].krList[krKey];
+				if (Object.keys(okrKrSelectionL[okrKey].krList).length === 0) {
+					delete okrKrSelectionL[okrKey];
+				}
+			}
+		}
+		setOkrKrSelectionData(okrKrSelectionL);
+	};
+
 	return (
 		<>
 			<Box className='drawer-form-fields'>
@@ -85,13 +130,12 @@ export const OkrLibrary: React.FC<any> = (props) => {
 						<Box className='department-collapsible'>
 							{filteredList.map((libraryData: any) => (
 								<Box
-									className={`department-collapsible-body ${expandedList.indexOf(libraryData.importLibraryCategoryId) !== -1 ? 'expand-row' : ''
-										}`}
+									className={`department-collapsible-body ${expandedList.indexOf(libraryData.importLibraryCategoryId) !== -1 ? 'expand-row' : ''}`}
 								>
 									<Box className='department-collapsible-head'>
 										<Box className='department-collapsible-head-content'>
 											<Box
-												className='rotating-arrow'
+												className={`rotating-arrow ${expandedList.indexOf(libraryData.importLibraryCategoryId) !== -1 ? 'expand' : 'collapse'}`}
 												onClick={(e) => handleManageDepartment(e, libraryData.importLibraryCategoryId)}
 											>
 												<RightArrowIcon />
@@ -117,11 +161,26 @@ export const OkrLibrary: React.FC<any> = (props) => {
 												{librarySubData.importLibraryOkrResponse.map((libraryOkrData: any) => (
 													<Box className='department-obj-list'>
 														<Box className='department-obj-name'>
-															<Checkbox checkedIcon={<CheckedIcon />} aria-label='OKR Checkbox' />
+															<Checkbox
+																checkedIcon={<CheckedIcon />}
+																aria-label='OKR Checkbox'
+																onChange={(e) => {
+																	parentSelected(libraryOkrData, e);
+																}}
+																checked={okrKrSelectionData[libraryOkrData.importLibraryOkrId] !== undefined}
+																indeterminate={
+																	okrKrSelectionData &&
+																		okrKrSelectionData[libraryOkrData.importLibraryOkrId] &&
+																		okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList?.length !== 0 &&
+																		Object.keys(okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList).length !== libraryOkrData.importLibrarykrResponse.length
+																		? true
+																		: false
+																}
+															/>
 															<Typography>{libraryOkrData.okrName}</Typography>
 														</Box>
 														<OKRButton
-															className={libraryOkrData.expand ? 'btn-blue-chip expand' : 'btn-blue-chip collapse'}
+															className={`btn-blue-chip ${expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1 ? 'expand' : 'collapse'}`}
 															icon={<RightArrowIcon />}
 															text={`${libraryOkrData.importLibrarykrResponse.length} Key Results`}
 															handleClick={(e) => handleExpandKeyResult(libraryOkrData.importLibraryOkrId)}
@@ -134,7 +193,18 @@ export const OkrLibrary: React.FC<any> = (props) => {
 														>
 															{libraryOkrData.importLibrarykrResponse.map((libraryKrData: any) => (
 																<Box className='department-kr-list'>
-																	<Checkbox checkedIcon={<CheckedIcon />} aria-label='OKR Checkbox' />
+																	<Checkbox
+																		checkedIcon={<CheckedIcon />}
+																		aria-label='OKR Checkbox'
+																		onChange={(e) => {
+																			childSelected(libraryKrData, libraryOkrData, e);
+																		}}
+																		checked={
+																			okrKrSelectionData[libraryOkrData.importLibraryOkrId] &&
+																			okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList &&
+																			okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList[libraryKrData.importLibraryKrId] !== undefined
+																		}
+																	/>
 																	<Typography>{libraryKrData.krName}</Typography>
 																</Box>
 															))}

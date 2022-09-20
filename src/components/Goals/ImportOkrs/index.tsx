@@ -8,9 +8,11 @@ import { PeopleSearch } from './PeopleSearch';
 
 export const ImportOKR: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-	const [tabSelected, setTabSelected] = React.useState<Number>();
+	const { setOkrKrSelectionData, tabSelected, setTabSelected } = props;
+
 	const handleTabChange = (event: any, newValue: any) => {
 		setTabSelected(newValue);
+		setOkrKrSelectionData({});
 	};
 	return (
 		<>
