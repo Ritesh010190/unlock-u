@@ -1197,11 +1197,12 @@ export default function Notification(props) {
 			<Tooltip title={t('notificationLabel')} arrow>
 				<IconButton
 					className={
-						parseInt(props?.userUnreadNotificationResult.notificationCount) +
-							parseInt(props?.userUnreadNotificationResult.alertCount) >
-						0
-							? 'notification-btn notification-btn-alert'
-							: 'notification-btn'
+						'notification-btn'
+						// parseInt(props?.userUnreadNotificationResult.notificationCount) +
+						// 	parseInt(props?.userUnreadNotificationResult.alertCount) >
+						// 0
+						// 	? 'notification-btn notification-btn-alert'
+						// 	: 'notification-btn'
 					}
 					aria-label='open notification'
 					onClick={handleNotificationOpen}
@@ -1220,7 +1221,7 @@ export default function Notification(props) {
 									0
 							}
 						>
-							<NotificationIcon />
+							{/* <NotificationIcon /> */}
 							<AnimatedIcon
 								className=''
 								width='16'
@@ -1232,13 +1233,13 @@ export default function Notification(props) {
 					) : (
 						<>
 							<NotificationIcon />
-							<AnimatedIcon
+							{/* <AnimatedIcon
 								className=''
 								width='16'
 								type='image/svg+xml'
 								alt='UserImage'
 								imagePath={NotificationImage}
-							/>
+							/> */}
 						</>
 					)}
 				</IconButton>

@@ -271,13 +271,18 @@ body {
 		@include justify-content(flex-end);
 		min-width: 30%;
 		.notification-area {
+			@include flex;
+			@include align-items(center);
 			.notification-btn {
 				width: 16px;
 				height: 16px;
 				font-size: 1em;
 				padding: 0;
 				object {
-					display: none;
+					//display: none;
+					display: block;
+					position: relative;
+					z-index: -9;
 				}
 				&.notification-btn-alert {
 					/*animation: pulse_animation;
