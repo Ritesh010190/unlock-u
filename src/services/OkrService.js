@@ -183,3 +183,4 @@ export const freeTrialApiPassword = (data) =>
 
 export const getOkrImportApi = (data) => getRequest(`${OKR_IMPORT}`);
 export const getOkrImportCategoryApi = (data) => getRequest(`${OKR_CATEGORY_IMPORT}`);
+export const postOkrImportApi = (data) => postRequest(`${OKR_IMPORT}`, data);

@@ -21,6 +21,7 @@ import { getCurrentUserDetails, isCurrentCycle, GAevent } from '../../../config/
 import { Enums } from '../../../config/enums';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { ImportOKR } from '../../Goals/ImportOkrs';
+import { ImportOkrsDrawer } from '../../Goals/ImportOkrs/ImportOkrsDrawer';
 
 export interface CreateAlignOkrProps {
 	showAddGoalForm?: (hideShowFlag: Boolean) => void;
@@ -188,23 +189,11 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				isTeamSearch={true}
 				customId={'align-okr-src-field'}
 			/>
-			<OKRDrawer
+			<ImportOkrsDrawer
+				{...props}
 				open={openImportDrawer}
 				loader={loader}
-				transitionDuration={{ enter: 500, exit: 1000 }}
-				drawerClassName={'main-drawer-panel main-drawer-titlepanel '}
-				headerTitle={t('importOkrsLevel')}
-				children={
-					<Box className='drawer-inner-content'>
-						<Box className='drawer-content-panel'>
-							<ImportOKR  {...props}/>
-						</Box>
-					</Box>
-				}
-				moreButton={false}
-				handleDrawerClose={(event) => handleImportDrawerClose(event)}
-				handleSaveClick={(event) => handleImportDrawerClose(event)}
-				handleCancelClick={(event) => handleImportDrawerClose(event)}
+				handleImportDrawerClose={(event: any, type: string) => handleImportDrawerClose(event, type)}
 			/>
 		</React.Fragment>
 	);
