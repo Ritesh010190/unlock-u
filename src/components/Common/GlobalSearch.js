@@ -102,7 +102,7 @@ const GlobalSearch = (props) => {
 		}
 		const { entityList, paggingInfo } = resp?.data || {};
 		let list = entityList;
-		if (props.module === 'feedback' || props.module === 'myGoal' || props.module === 'global') {
+		if (props.module === 'feedback' || props.module === 'myGoal' || props.module === 'global' || props.module === 'profile') {
 			list = entityList && entityList.filter((item) => item.employeeId !== userDetail.employeeId);
 			//removing selected employees from the list
 			if (list && list.length > 0 && props.formData) {
@@ -344,6 +344,7 @@ const GlobalSearch = (props) => {
 					delay={100}
 					minLength={3}
 					maxResults={5}
+					autoFocus={module === 'profile' ? true : false}
 					isLoading={loading}
 					onPaginate={_handlePagination}
 					onChange={_handleOnChange}
@@ -382,36 +383,17 @@ const GlobalSearch = (props) => {
 											</Typography>
 											{module === 'profile' ? (
 												<Box className='des-with-team'>
-													{option.designation && option.designation.length > 22 ? (
-														<Tooltip arrow title={option.designation}>
+													{option.emailId && option.emailId.length > 22 ? (
+														<Tooltip arrow title={option.emailId}>
 															<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
-																{option.designation.substring(0, 22)}...
+																{option.emailId.substring(0, 22)}...
 															</Typography>
 														</Tooltip>
 													) : (
 														<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
-															{option.designation}
+															{option.emailId}
 														</Typography>
 													)}
-
-													{/* <Avatar className='team-avatar-smaller' src={''}>
-														{option.organisationName}
-													</Avatar> */}
-													<Tooltip title={option.organisationName} arrow>
-														<Avatar
-															className='team-avatar-smaller'
-															style={{
-																backgroundColor: getRandomBackgroundColor(option.backGroundColorCode),
-																color: getRandomColor(option.colorCode),
-															}}
-														>
-															{getTeamNameInitials({
-																firstName: '',
-																lastName: '',
-																fullName: option.organisationName,
-															})}
-														</Avatar>
-													</Tooltip>
 												</Box>
 											) : (
 												<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>

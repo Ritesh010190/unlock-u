@@ -581,7 +581,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	};
 
 	const handleBackBtn = () => {
-		props.updateCurrentCycleId(props.cycleIdDetails);
+		props.resetOkr();
+		let cycleObj = JSON.parse(JSON.stringify(props.cycleIdDetails));
+		props.updateCurrentCycleId(cycleObj);
 	};
 
 	return (

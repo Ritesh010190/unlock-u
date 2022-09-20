@@ -126,9 +126,9 @@ export default function Header(props) {
 		window.location = LOGIN_INITIATOR_URL;
 	}
 
-	// useEffect(() => {
-	// 	setProfileOpen(false);
-	// }, [userDetail]);
+	useEffect(() => {
+		setProfileOpen(false);
+	}, [userDetail]);
 
 	useEffect(() => {
 		if (guideTourVisible) {
@@ -208,7 +208,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -229,7 +229,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -291,8 +291,8 @@ export default function Header(props) {
 						anchor='left'
 						open={open}
 						onClose={handleDrawerClose}
-						// onEscapeKeyDown={handleDrawerClose}
-						// onBackdropClick={handleDrawerClose}
+					// onEscapeKeyDown={handleDrawerClose}
+					// onBackdropClick={handleDrawerClose}
 					>
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>

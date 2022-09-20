@@ -208,3 +208,8 @@ export const showIdleStatePopup = (payload) => ({
 	type: actionTypes.IDLE_STATE_SESSION_EXPIRE,
 	payload,
 });
+
+export const isImpersonated = (payload) => ({
+	type: actionTypes.IS_PERSONATED_USER,
+	payload,
+});

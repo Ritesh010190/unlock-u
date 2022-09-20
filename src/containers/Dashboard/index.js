@@ -108,6 +108,7 @@ import {
 	updateCurrentCycleId,
 	currentCycleIdObject,
 	getCycleDetails,
+	isImpersonated,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -234,6 +235,7 @@ const mapStateToProps = (state) => {
 		okrImportDataStatus: state.okrReducer.okrImportDataStatus,
 		okrImportCategoryData: state.okrReducer.okrImportCategoryData,
 		okrImportCategoryDataStatus: state.okrReducer.okrImportCategoryDataStatus,
+		userImpersonated: state.commonReducer.userImpersonated,
 	};
 };
 
@@ -376,6 +378,7 @@ const mapDispatchToProps = (dispatch) =>
 			getOkrImport,
 			getOkrImportCategory,
 			postOkrImport,
+			isImpersonated,
 		},
 		dispatch
 	);

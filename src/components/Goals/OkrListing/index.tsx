@@ -1932,6 +1932,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabValue]);
 
+	useEffect(() => {
+		if (props.userImpersonated?.redirection && tabValue !== 0) {
+			setTabValue(0);
+			props.isImpersonated({});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [props.userImpersonated]);
+
 	const handleTabChange = (event: any, newValue: Number) => {
 		setLastProgressUpdate({});
 		removeLocalStorageItem('lastSavedGoal');
@@ -2020,8 +2028,11 @@ export const OkrListing: React.FC<any> = (props) => {
 	}, [openAddContributorDrawer]);
 
 	const handleBackBtn = () => {
-		props.updateCurrentCycleId(props.cycleIdDetails);
+		props.resetOkr();
+		let cycleObj = JSON.parse(JSON.stringify(props.cycleIdDetails));
+		props.updateCurrentCycleId(cycleObj);
 	};
+
 	const scrollToTop = (e: any) => {
 		if (props.isFutureCycle === true) {
 			setTimeout(function () {
