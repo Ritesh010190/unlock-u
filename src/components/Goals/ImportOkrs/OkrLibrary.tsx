@@ -63,6 +63,9 @@ export const OkrLibrary: React.FC<any> = (props) => {
 			filteredData = props.okrImportData?.importLibraryCategoryResponse?.filter(
 				(cateogry: any) => cateogry.importLibraryCategoryId === value
 			);
+			handleManageDepartment({},value)
+		}else {
+			setExpandedList([]);
 		}
 		setFilteredList(filteredData);
 	};
