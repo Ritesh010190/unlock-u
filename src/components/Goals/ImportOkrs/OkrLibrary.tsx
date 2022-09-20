@@ -42,7 +42,7 @@ export const OkrLibrary: React.FC<any> = (props) => {
 		if (props.okrImportCategoryDataStatus === 'success') {
 			let options: any = [{ value: '-1', label: t('allokrs') }];
 			props.okrImportCategoryData?.forEach((cateogry: any) => {
-				options.push({ value: cateogry.importLibraryCategoryId, label: cateogry.categoryName })
+				options.push({ value: cateogry.importLibraryCategoryId, label: cateogry.categoryName });
 			});
 			setOptionsList(options);
 		}
@@ -55,13 +55,14 @@ export const OkrLibrary: React.FC<any> = (props) => {
 		}
 	}, [props.okrImportDataStatus]);
 
-
 	const handleChange = (e: any) => {
 		const { value } = e;
 		setDropdownSelection(e);
 		let filteredData: any = props.okrImportData?.importLibraryCategoryResponse;
 		if (value !== '-1') {
-			filteredData = props.okrImportData?.importLibraryCategoryResponse?.filter((cateogry: any) => cateogry.importLibraryCategoryId === value);
+			filteredData = props.okrImportData?.importLibraryCategoryResponse?.filter(
+				(cateogry: any) => cateogry.importLibraryCategoryId === value
+			);
 		}
 		setFilteredList(filteredData);
 	};
@@ -77,7 +78,8 @@ export const OkrLibrary: React.FC<any> = (props) => {
 									options={optionsList}
 									onChange={(e) => handleChange(e)}
 									className='user-role-dropdown'
-									classNamePrefix='user-role' />
+									classNamePrefix='user-role'
+								/>
 							</Box>
 						</Box>
 					</Box>
@@ -85,8 +87,9 @@ export const OkrLibrary: React.FC<any> = (props) => {
 						<Box className='department-collapsible'>
 							{filteredList.map((libraryData: any) => (
 								<Box
-									className={`department-collapsible-body ${expandedList.indexOf(libraryData.importLibraryCategoryId) !== -1 ? 'expand-row' : ''
-										}`}
+									className={`department-collapsible-body ${
+										expandedList.indexOf(libraryData.importLibraryCategoryId) !== -1 ? 'expand-row' : ''
+									}`}
 								>
 									<Box className='department-collapsible-head'>
 										<Box className='department-collapsible-head-content'>
@@ -148,7 +151,7 @@ export const OkrLibrary: React.FC<any> = (props) => {
 							))}
 						</Box>
 					</Box>
-					{ }
+					{}
 				</Box>
 			</Box>
 		</>
