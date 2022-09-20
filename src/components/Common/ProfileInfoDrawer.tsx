@@ -61,11 +61,17 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			setLocalStorageItem('userDetail', JSON.stringify(response.data.entity));
 			setLocalStorageItem('currentRoute', HOME);
 			removeLocalStorageItem('currentUser');
+			removeLocalStorageItem('globalBackUrl');
 			props.getEmployeePermission(undefined, history);
 			props.resetOkr();
 			history.push(HOME);
 			props.updateRoute(HOME);
 			handleClose();
+			props.isImpersonated({
+				redirection: true,
+				tab: 0,
+				userDetails: response.data.entity,
+			});
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
@@ -90,13 +96,18 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 		if (response.data && response.data.status === 200) {
 			setLocalStorageItem('userDetail', JSON.stringify(response.data.entity));
 			removeLocalStorageItem('currentUser');
+			removeLocalStorageItem('globalBackUrl');
 			props.getEmployeePermission(undefined, history);
 			handleClose();
 			props.resetOkr();
 			setLocalStorageItem('currentRoute', HOME);
 			history.push(HOME);
 			props.updateRoute(HOME);
-			// window.location.reload();
+			props.isImpersonated({
+				redirection: true,
+				tab: 0,
+				userDetails: response.data.entity,
+			});
 		}
 	};
 
@@ -148,21 +159,31 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 						!userDetail?.isImpersonatedUser ? (
 							<>
 								<ClickAwayListener onClickAway={handleClickAway}>
-									<ListItem>
-										<Box className='link-txt' onClick={() => setShowGlobalSearch(!showGlobalSearch)}>
+									<ListItem
+										onClick={(e) => setShowGlobalSearch(!showGlobalSearch)}
+										className={showGlobalSearch ? 'activeMenu' : ''}
+									>
+										<Box className='link-txt'>
 											<SwitchUserIcon />
 											<Typography>{t('switchUser')}</Typography>
 										</Box>
-										{showGlobalSearch && (
-											<GlobalSearch
-												{...props}
-												module={'profile'}
-												customClass={'user-quick-search-type2'}
-												placeHolderText={t('searchPeopleText')}
-												customId={'profile-user-src'}
-												onSelectedUser={onSelectedUser}
-											/>
-										)}
+										<Box
+											onClick={(e) => {
+												e.preventDefault();
+												e.stopPropagation();
+											}}
+										>
+											{showGlobalSearch && (
+												<GlobalSearch
+													{...props}
+													module={'profile'}
+													customClass={'user-quick-search-type2'}
+													placeHolderText={t('searchPeopleText')}
+													customId={'profile-user-src'}
+													onSelectedUser={onSelectedUser}
+												/>
+											)}
+										</Box>
 									</ListItem>
 								</ClickAwayListener>
 							</>

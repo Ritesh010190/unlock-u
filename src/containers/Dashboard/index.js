@@ -72,6 +72,7 @@ import {
 	fetchFeedbackReport,
 	getOkrImport,
 	getOkrImportCategory,
+	postOkrImport,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -107,6 +108,7 @@ import {
 	updateCurrentCycleId,
 	currentCycleIdObject,
 	getCycleDetails,
+	isImpersonated,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -233,6 +235,7 @@ const mapStateToProps = (state) => {
 		okrImportDataStatus: state.okrReducer.okrImportDataStatus,
 		okrImportCategoryData: state.okrReducer.okrImportCategoryData,
 		okrImportCategoryDataStatus: state.okrReducer.okrImportCategoryDataStatus,
+		userImpersonated: state.commonReducer.userImpersonated,
 	};
 };
 
@@ -374,6 +377,8 @@ const mapDispatchToProps = (dispatch) =>
 			fetchFeedbackReport,
 			getOkrImport,
 			getOkrImportCategory,
+			postOkrImport,
+			isImpersonated,
 		},
 		dispatch
 	);

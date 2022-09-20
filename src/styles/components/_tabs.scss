@@ -128,7 +128,6 @@
 		display: none;
 	}
 	.MuiTab-root {
-		@include btn;
 		background-color: transparent;
 		border: 1px solid rgba($color-input-field, 0.5) !important;
 		color: $color-primary2;
@@ -137,6 +136,8 @@
 		@include transition-default;
 		min-width: 190px;
 		min-height: 36px;
+		height: 36px;
+		line-height: 36px;
 		opacity: 1;
 		.MuiTab-wrapper {
 			flex-direction: inherit;

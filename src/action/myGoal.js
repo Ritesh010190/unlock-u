@@ -71,6 +71,7 @@ import {
 	peopleViewFeedbackAPI,
 	getOkrImportApi,
 	getOkrImportCategoryApi,
+	postOkrImportApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1159,4 +1160,10 @@ export const getOkrImportCategory = (data) => (dispatch) => {
 			console.log(error, 'error');
 			dispatch(getOkrImportCategoryFailure(error));
 		});
+};
+
+export const postOkrImport = (data) => {
+	return () => {
+		return postOkrImportApi(data);
+	};
 };
