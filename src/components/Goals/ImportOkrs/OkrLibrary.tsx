@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Box, Checkbox, Collapse, List, ListItem, Typography } from '@material-ui/core';
 import Select, { components, StylesConfig } from 'react-select';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { CheckedIcon } from '../../../config/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
 export const OkrLibrary: React.FC<any> = (props) => {
 	const { t } = props;
@@ -70,15 +70,15 @@ export const OkrLibrary: React.FC<any> = (props) => {
 		<>
 			<Box className='drawer-form-fields'>
 				<Box className='drawer-form-fields-group'>
-					<Box className='drawer-input-field drawer-field-col1-bigsize'>
+					<Box className='drawer-input-field'>
 						<Box className='field-col1'>
 							<Box className={`width-100 `}>
 								<Select
 									value={dropdownSelection}
 									options={optionsList}
 									onChange={(e) => handleChange(e)}
-									className='user-role-dropdown'
-									classNamePrefix='user-role'
+									className='okr-select-dropdown'
+									classNamePrefix='okr-select'
 								/>
 							</Box>
 						</Box>
@@ -98,9 +98,9 @@ export const OkrLibrary: React.FC<any> = (props) => {
 												onClick={(e) => handleManageDepartment(e, libraryData.importLibraryCategoryId)}
 											>
 												<RightArrowIcon />
-												<Box>
-													<Typography variant='body1'>{libraryData.name}</Typography>
-												</Box>
+												<Typography variant='body1'>
+													<strong>{libraryData.name}</strong>
+												</Typography>
 											</Box>
 										</Box>
 									</Box>
@@ -120,11 +120,17 @@ export const OkrLibrary: React.FC<any> = (props) => {
 												{librarySubData.importLibraryOkrResponse.map((libraryOkrData: any) => (
 													<Box className='department-obj-list'>
 														<Box className='department-obj-name'>
-															<Checkbox checkedIcon={<CheckedIcon />} aria-label='OKR Checkbox' />
+															<Checkbox
+																checkedIcon={<CheckedIcon />}
+																aria-label='OKR Checkbox'
+																indeterminate={libraryOkrData.isActive === null}
+																indeterminateIcon={<UnCheckedIcon />}
+																icon={<BorderCheckboxIcon />}
+															/>
 															<Typography>{libraryOkrData.okrName}</Typography>
 														</Box>
 														<OKRButton
-															className={libraryOkrData.expand ? 'btn-blue-chip expand' : 'btn-blue-chip collapse'}
+															className={`btn-blue-chip ${libraryOkrData.expand ? ' expand' : 'collapse'}`}
 															icon={<RightArrowIcon />}
 															text={`${libraryOkrData.importLibrarykrResponse.length} Key Results`}
 															handleClick={(e) => handleExpandKeyResult(libraryOkrData.importLibraryOkrId)}
@@ -137,8 +143,16 @@ export const OkrLibrary: React.FC<any> = (props) => {
 														>
 															{libraryOkrData.importLibrarykrResponse.map((libraryKrData: any) => (
 																<Box className='department-kr-list'>
-																	<Checkbox checkedIcon={<CheckedIcon />} aria-label='OKR Checkbox' />
-																	<Typography>{libraryKrData.krName}</Typography>
+																	<Checkbox
+																		checkedIcon={<CheckedIcon />}
+																		aria-label='KR Checkbox'
+																		indeterminate={libraryKrData.isActive === null}
+																		indeterminateIcon={<UnCheckedIcon />}
+																		icon={<BorderCheckboxIcon />}
+																	/>
+																	<Box className='kr-list-content'>
+																		<Typography>{libraryKrData.krName}</Typography>
+																	</Box>
 																</Box>
 															))}
 														</Collapse>
