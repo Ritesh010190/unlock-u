@@ -859,3 +859,13 @@
 	color: $color-text-info !important;
 	margin-top: 30px !important;
 }
+
+/**Import my okr css**/
+.src-okr-head {
+	@include flex;
+	align-items: center;
+	.search-action-field {
+		width: 78%;
+		margin-right: 15px;
+	}
+}
