@@ -71,6 +71,7 @@ import {
 	peopleViewFeedback,
 	fetchFeedbackReport,
 	getOkrImport,
+	getOkrImportCategory,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -229,6 +230,9 @@ const mapStateToProps = (state) => {
 		teamCycleDetails: state.commonReducer.teamCycleDetails,
 		confidenceAlertData: state.okrReducer.confidenceAlertData,
 		okrImportData: state.okrReducer.okrImportData,
+		okrImportDataStatus: state.okrReducer.okrImportDataStatus,
+		okrImportCategoryData: state.okrReducer.okrImportCategoryData,
+		okrImportCategoryDataStatus: state.okrReducer.okrImportCategoryDataStatus,
 	};
 };
 
@@ -369,6 +373,7 @@ const mapDispatchToProps = (dispatch) =>
 			peopleViewFeedback,
 			fetchFeedbackReport,
 			getOkrImport,
+			getOkrImportCategory,
 		},
 		dispatch
 	);
