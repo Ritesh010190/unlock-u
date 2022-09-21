@@ -115,15 +115,6 @@
 .okr-oval-tabs {
 	padding: 1.25em 3.75em;
 	margin: 0px;
-	&::after {
-		content: '';
-		border-bottom: 1px solid rgba($color-primary2, 0.2);
-		width: 100%;
-		height: 1px;
-		position: absolute;
-		left: 0;
-		bottom: 0;
-	}
 	.MuiTabs-indicator {
 		display: none;
 	}
@@ -166,9 +157,6 @@
 			margin-right: 0.5em;
 		}
 	}
-}
-.import-okr-tabpanel {
-	padding: 0 3.75em;
 }
 @media screen and (max-width: 1300px) {
 	.page-subheader-home {
