@@ -169,7 +169,7 @@ export const OkrLibrary: React.FC<any> = (props) => {
 														</Typography>
 													</Box>
 													{librarySubData.importLibraryOkrResponse.map((libraryOkrData: any) => (
-														<Box className='import-obj-list'>
+														<Box className='import-okr-list'>
 															<Box className='import-obj-row'>
 																<Box className='import-obj-col'>
 																	<Checkbox
