@@ -71,7 +71,10 @@ export default function MyAccount(props) {
 
 	return (
 		<Box className='user-tab'>
-			<Tooltip title={t('meLabel')} arrow>
+			<Tooltip
+				title={userDetail?.isImpersonatedUser ? `${userDetail.firstName} ${userDetail.lastName}` : t('meLabel')}
+				arrow
+			>
 				<IconButton
 					className='profile-btn'
 					type='button'
