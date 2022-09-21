@@ -46,38 +46,6 @@
 						top: 8.5px;
 					}
 				}
-				.department-obj-list {
-					padding: 15px 5px 15px 16px;
-					margin-bottom: 10px;
-					@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
-					@include border-radius(6px);
-					&:last-child {
-						margin-bottom: 20px;
-					}
-					.department-obj-name {
-						padding-right: 15px;
-						@include flex;
-						@include align-items(center);
-						.MuiTypography-body1 {
-							flex: 1;
-						}
-					}
-					.btn-blue-chip {
-						margin-left: 35px;
-						border-radius: 20px;
-					}
-					.department-kr-list {
-						margin: 10px 0;
-						@include flex;
-						@include align-items(center);
-						.kr-list-content {
-							flex: 1;
-							padding: 15px;
-							@include border-radius(6px);
-							background: $color-hover;
-						}
-					}
-				}
 			}
 		}
 		&.expand-row {
@@ -87,6 +55,40 @@
 					@include transform(rotate(90deg));
 				}
 			}
+		}
+	}
+}
+.import-obj-list {
+	padding: 15px 5px 15px 16px;
+	margin-bottom: 10px;
+	@include box-shadow(0px 0px 5px rgba($color-primary2, 0.1));
+	@include border-radius(6px);
+	&:last-child {
+		margin-bottom: 20px;
+	}
+	.import-obj-col {
+		padding-right: 15px;
+		@include flex;
+		.MuiTypography-body1 {
+			margin-top: 6px;
+			flex: 1;
+		}
+	}
+	.import-okr-actions {
+		margin-left: 35px;
+		.btn-blue-chip {
+			border-radius: 20px;
+		}
+	}
+	.import-kr-list {
+		margin: 10px 0;
+		@include flex;
+		@include align-items(center);
+		.import-kr-content {
+			flex: 1;
+			padding: 15px;
+			@include border-radius(6px);
+			background: $color-hover;
 		}
 	}
 }

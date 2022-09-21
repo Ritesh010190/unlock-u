@@ -169,41 +169,46 @@ export const OkrLibrary: React.FC<any> = (props) => {
 														</Typography>
 													</Box>
 													{librarySubData.importLibraryOkrResponse.map((libraryOkrData: any) => (
-														<Box className='department-obj-list'>
-															<Box className='department-obj-name'>
-																<Checkbox
-																	checkedIcon={<CheckedIcon />}
-																	aria-label='OKR Checkbox'
-																	indeterminateIcon={<UnCheckedIcon />}
-																	icon={<BorderCheckboxIcon />}
-																	onChange={(e) => {
-																		parentSelected(libraryOkrData, e);
-																	}}
-																	checked={
-																		okrKrSelectionData[libraryOkrData.importLibraryOkrId] !== undefined ? true : false
-																	}
-																	indeterminate={
-																		okrKrSelectionData &&
-																		okrKrSelectionData[libraryOkrData.importLibraryOkrId] &&
-																		okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList?.length !== 0 &&
-																		Object.keys(okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList).length !==
-																			libraryOkrData.importLibrarykrResponse.length
-																			? true
-																			: false
-																	}
-																/>
-																<Typography>{libraryOkrData.okrName}</Typography>
+														<Box className='import-obj-list'>
+															<Box className='import-obj-row'>
+																<Box className='import-obj-col'>
+																	<Checkbox
+																		checkedIcon={<CheckedIcon />}
+																		aria-label='OKR Checkbox'
+																		indeterminateIcon={<UnCheckedIcon />}
+																		icon={<BorderCheckboxIcon />}
+																		onChange={(e) => {
+																			parentSelected(libraryOkrData, e);
+																		}}
+																		checked={
+																			okrKrSelectionData[libraryOkrData.importLibraryOkrId] !== undefined ? true : false
+																		}
+																		indeterminate={
+																			okrKrSelectionData &&
+																			okrKrSelectionData[libraryOkrData.importLibraryOkrId] &&
+																			okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList?.length !== 0 &&
+																			Object.keys(okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList)
+																				.length !== libraryOkrData.importLibrarykrResponse.length
+																				? true
+																				: false
+																		}
+																	/>
+																	<Typography>{libraryOkrData.okrName}</Typography>
+																</Box>
+																<Box className='import-obj-progress-col'></Box>
 															</Box>
-															<OKRButton
-																className={`btn-blue-chip ${
-																	expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1
-																		? 'expand'
-																		: 'collapse'
-																}`}
-																icon={<RightArrowIcon />}
-																text={`${libraryOkrData.importLibrarykrResponse.length} Key Results`}
-																handleClick={(e) => handleExpandKeyResult(libraryOkrData.importLibraryOkrId)}
-															/>
+															<Box className='import-okr-actions'>
+																<OKRButton
+																	className={`btn-blue-chip ${
+																		expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1
+																			? 'expand'
+																			: 'collapse'
+																	}`}
+																	icon={<RightArrowIcon />}
+																	text={`${libraryOkrData.importLibrarykrResponse.length} Key Results`}
+																	handleClick={(e) => handleExpandKeyResult(libraryOkrData.importLibraryOkrId)}
+																/>
+															</Box>
 															<Collapse
 																className='department-kr-collapsible-content'
 																in={expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1}
@@ -211,7 +216,7 @@ export const OkrLibrary: React.FC<any> = (props) => {
 																unmountOnExit
 															>
 																{libraryOkrData.importLibrarykrResponse.map((libraryKrData: any) => (
-																	<Box className='department-kr-list'>
+																	<Box className='import-kr-list'>
 																		<Checkbox
 																			checkedIcon={<CheckedIcon />}
 																			aria-label='KR Checkbox'
@@ -229,8 +234,13 @@ export const OkrLibrary: React.FC<any> = (props) => {
 																					: false
 																			}
 																		/>
-																		<Box className='kr-list-content'>
-																			<Typography>{libraryKrData.krName}</Typography>
+																		<Box className='import-kr-content'>
+																			<Box className='import-kr-row'>
+																				<Box className='import-kr-col'>
+																					<Typography>{libraryKrData.krName}</Typography>
+																				</Box>
+																				<Box className='import-kr-progress-col'></Box>
+																			</Box>
 																		</Box>
 																	</Box>
 																))}
