@@ -155,12 +155,14 @@ export default function Notification(props) {
 				const updatedData = notificationData.filter((item) => item.id !== id);
 				setNotificationData([...updatedData]);
 			}
-			enqueueSnackbar(messageText, {
-				variant,
-				autoHideDuration: 5000,
-				transitionDuration: { enter: 500, exit: 500 },
-				TransitionComponent: Collapse,
-			});
+			if (isBulkDelete) {
+				enqueueSnackbar(messageText, {
+					variant,
+					autoHideDuration: 5000,
+					transitionDuration: { enter: 500, exit: 500 },
+					TransitionComponent: Collapse,
+				});
+			}
 			resetNotification();
 			setIsBulkDelete(false);
 			setLoader(false);
