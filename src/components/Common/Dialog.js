@@ -27,7 +27,7 @@ export default function AlertDialog(props) {
 		} else if (module === 'relogin') {
 			return type === 1 ? '' : t('reloginLabel');
 		} else if (module === 'checkinUnsaved') {
-			return type === 1 ? t('leave') : t('stay');
+			return type === 1 ? t('stay') : t('leave');
 		} else {
 			return type === 1 ? t('cancelBtn') : t('yesLabel');
 		}
