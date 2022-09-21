@@ -12,19 +12,19 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 		open: false,
 		data: null,
 		message: '',
-		type:'',
+		type: '',
 	});
 
 	const handleImportDrawerAction = (event: any, type: string) => {
 		if (tabSelected === 2 && Object.keys(okrKrSelectionData).length > 0) {
-			if(type === 'cancel') {
+			if (type === 'cancel') {
 				setModalProps({
 					...modalProps,
 					open: true,
 					message: t('unSavedItemAlert'),
 					type: 'import',
 				});
-			} else{
+			} else {
 				handleImportDrawerClose(okrKrSelectionData, type);
 			}
 		} else {
@@ -44,40 +44,43 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 		});
 	};
 
-	return <>
-		<OKRDrawer
-			open={openImportDrawer}
-			loader={loader}
-			transitionDuration={{ enter: 500, exit: 1000 }}
-			drawerClassName={'main-drawer-panel main-drawer-titlepanel '}
-			headerTitle={t('importOkrsLevel')}
-			children={
-				<Box className='drawer-inner-content'>
-					<Box className='drawer-content-panel'>
-						<ImportOKR
-							{...props}
-							okrKrSelectionData={okrKrSelectionData}
-							setOkrKrSelectionData={setOkrKrSelectionData}
-							tabSelected={tabSelected}
-							setTabSelected={setTabSelected}
-						/>
+	return (
+		<>
+			<OKRDrawer
+				open={openImportDrawer}
+				loader={loader}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				drawerClassName={'main-drawer-panel main-drawer-titlepanel '}
+				headerTitle={t('importOkrsLevel')}
+				children={
+					<Box className='drawer-inner-content'>
+						<Box className='drawer-content-panel'>
+							<ImportOKR
+								{...props}
+								okrKrSelectionData={okrKrSelectionData}
+								setOkrKrSelectionData={setOkrKrSelectionData}
+								tabSelected={tabSelected}
+								setTabSelected={setTabSelected}
+							/>
+						</Box>
 					</Box>
-				</Box>
-			}
-			isSaveButtonDisabled={tabSelected === 2 && Object.keys(okrKrSelectionData).length === 0}
-			moreButton={false}
-			handleDrawerClose={(event) => handleImportDrawerAction(event, 'cancel')}
-			handleSaveClick={(event) => handleImportDrawerAction(event, 'save')}
-			handleCancelClick={(event) => handleImportDrawerAction(event, 'cancel')}
-		/>
-
-		{modalProps.open && (
-			<AlertDialog
-				module='information'
-				message={modalProps.message}
-				handleCloseModal={handleCloseModal}
-				modalOpen={modalProps.open}
+				}
+				isSaveButtonDisabled={tabSelected === 2 && Object.keys(okrKrSelectionData).length === 0}
+				moreButton={false}
+				saveButtonText={t('importBtnLevel')}
+				handleDrawerClose={(event) => handleImportDrawerAction(event, 'cancel')}
+				handleSaveClick={(event) => handleImportDrawerAction(event, 'save')}
+				handleCancelClick={(event) => handleImportDrawerAction(event, 'cancel')}
 			/>
-		)}
-	</>
+
+			{modalProps.open && (
+				<AlertDialog
+					module='information'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</>
+	);
 };

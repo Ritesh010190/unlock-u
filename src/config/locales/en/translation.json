@@ -1023,5 +1023,6 @@
 	"accountSettings": "Account Settings",
 	"myProfile": "My Profile",
 	"switchBack": "Switch Back",
-	"allokrs": "All OKRs"
+	"allokrs": "All OKRs",
+	"importBtnLevel": "Import"
 }
