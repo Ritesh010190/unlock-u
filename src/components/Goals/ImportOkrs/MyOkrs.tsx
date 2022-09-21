@@ -35,7 +35,33 @@ export const MyOkrs: React.FC<any> = (props) => {
 									//parentSelected(libraryOkrData, e);
 								}}
 							/>
-							<Typography>{'okrName'}</Typography>
+							<Box className='import-okr-col'>
+								<Box className='import-okr-col1'>
+									<Typography>{'okrName'}</Typography>
+								</Box>
+								<Box className='import-okr-col2'>
+									<Box className='kr-progress-static'>
+										<Box className='kr-settings-value'>
+											<Typography variant='h6'>{'0'}%</Typography>
+											<Typography variant='h6'>{'69'}%</Typography>
+										</Box>
+										<Box className='kr-progress-slider'>
+											<Box className='progress-timestamp-info'>
+												<Typography variant='h2'>
+													0<sup>%</sup>
+												</Typography>
+											</Box>
+											<Slider
+												aria-label={t('MyGoalProgressSlider')}
+												value={10}
+												valueLabelDisplay='off'
+												marks={false}
+												disabled
+											/>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
 						</Box>
 						<OKRButton
 							className={`btn-blue-chip `}
@@ -64,21 +90,6 @@ export const MyOkrs: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						</Collapse>
-					</Box>
-				</Box>
-
-				<Box className='kr-progress-static'>
-					<Box className='kr-settings-value'>
-						<Typography variant='h6'>{'0'}%</Typography>
-						<Typography variant='h6'>{'69'}%</Typography>
-					</Box>
-					<Box className='kr-progress-slider'>
-						<Box className='progress-timestamp-info'>
-							<Typography variant='h2'>
-								0<sup>%</sup>
-							</Typography>
-						</Box>
-						<Slider aria-label={t('MyGoalProgressSlider')} value={10} valueLabelDisplay='off' marks={false} disabled />
 					</Box>
 				</Box>
 			</Box>
