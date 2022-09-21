@@ -77,11 +77,8 @@ export default function Notification(props) {
 		resetNotification,
 		personalFeedbackAcceptReject,
 		readSingleNotification,
-		// userUnreadNotificationResult,
 		listOkrResult,
-		// userUnreadNotification,
 	} = props;
-	// const { notificationCount } = userUnreadNotificationResult || {};
 	const history = useHistory();
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
