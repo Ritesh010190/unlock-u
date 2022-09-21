@@ -41,6 +41,10 @@ const INITIAL_STATE = {
 	freeTrialDomainStatus: '',
 	freeTrialPasswordData: {},
 	freeTrialPasswordStatus: '',
+	okrImportData: {},
+	okrImportDataStatus: '',
+	okrImportCategoryData: {},
+	okrImportCategoryDataStatus: '',
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -486,6 +490,48 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				...state,
 				freeTrialPasswordData: {},
 				freeTrialPasswordStatus: 'failed',
+			};
+		}
+		case actionTypes.OKR_IMPORT_PENDING: {
+			return {
+				...state,
+				okrImportData: {},
+				okrImportDataStatus: 'pending',
+			};
+		}
+		case actionTypes.OKR_IMPORT_SUCCESS: {
+			return {
+				...state,
+				okrImportData: action.payload.entity,
+				okrImportDataStatus: 'success',
+			};
+		}
+		case actionTypes.OKR_IMPORT_FAILED: {
+			return {
+				...state,
+				okrImportData: {},
+				okrImportDataStatus: 'failed',
+			};
+		}
+		case actionTypes.OKR_IMPORT_CATEGORY_PENDING: {
+			return {
+				...state,
+				okrImportCategoryData: {},
+				okrImportCategoryDataStatus: 'pending',
+			};
+		}
+		case actionTypes.OKR_IMPORT_CATEGORY_SUCCESS: {
+			return {
+				...state,
+				okrImportCategoryData: action.payload.entityList,
+				okrImportCategoryDataStatus: 'success',
+			};
+		}
+		case actionTypes.OKR_IMPORT_CATEGORY_FAILED: {
+			return {
+				...state,
+				okrImportCategoryData: {},
+				okrImportCategoryDataStatus: 'failed',
 			};
 		}
 		default:

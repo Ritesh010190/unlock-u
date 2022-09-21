@@ -1014,9 +1014,15 @@
 	"directPersonalFeedbackReport": "Direct Reports' Feedback Report",
 	"orgPersonalFeedbackReport": "Feedback Report",
 	"peoplePersonalFeedback": "{{name}}'s Personal Feedback",
+	"importOkrsLevel":"Import OKRs",
+	"peopleSearchLevel":"People Search",
+	"okrLibraryLevel":"OKR Library",
+	"startImportOKRMsg": "Start by Importing your Own or Others' Objectives.",
 	"switchUser": "Switch User",
 	"switchback": "Switch Back",
 	"accountSettings": "Account Settings",
 	"myProfile": "My Profile",
-	"switchBack": "Switch Back"
+	"switchBack": "Switch Back",
+	"allokrs": "All OKRs",
+	"importBtnLevel": "Import"
 }
