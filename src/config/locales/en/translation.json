@@ -1027,5 +1027,6 @@
 	"switchBack": "Switch Back",
 	"allokrs": "All OKRs",
 	"searchOkrs":"Search OKRs",
-	"lastTwoCycles":"Last 2 Cycles"
+	"lastTwoCycles":"Last 2 Cycles",
+	"importBtnLevel": "Import"
 }

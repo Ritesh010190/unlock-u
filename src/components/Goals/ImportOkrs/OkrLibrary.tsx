@@ -169,7 +169,11 @@ export const OkrLibrary: React.FC<any> = (props) => {
 														</Typography>
 													</Box>
 													{librarySubData.importLibraryOkrResponse.map((libraryOkrData: any) => (
-														<Box className='import-okr-list'>
+														<Box
+															className={`import-okr-list ${
+																expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1 ? 'expanded-okr' : ''
+															}`}
+														>
 															<Box className='import-obj-row'>
 																<Box className='import-obj-col'>
 																	<Checkbox
