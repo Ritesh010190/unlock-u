@@ -121,21 +121,15 @@ export default function Notification(props) {
 			getNotificationTabData(notificationTabData, pageIndex - 1);
 		}
 	}, [notificationTabData]);
+
 	/** call fetch notification at initial loading */
 	useEffect(() => {
-		// const data = `EmployeeId=${userDetail.employeeId}`;
-		// userUnreadNotification(data);
-		// setAllAlertRead(false);
 		redirectToUrl();
 		return () => {
 			setModalOpen({ open: false, message: null, type: null, data: null });
 			resetNotification();
 		};
 	}, []);
-
-	// useEffect(() => {
-	// 	notificationCount && setUnReadMessageCount(notificationCount);
-	// }, [notificationCount]);
 
 	/** delete notification tracking to show snackbar */
 	useEffect(() => {
@@ -180,9 +174,6 @@ export default function Notification(props) {
 
 	const redirectToCycle = (cycleId, redirect = '') => {
 		const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
-		// if (isPeopleView === 'peopleView') {
-		// 	history.push(USER_VIEW);
-		// }
 		if (props.teamCycleDetails1?.length) {
 			let cycleObj = getSelectedCycle(cycleId, props.teamCycleDetails1);
 			if (cycleObj?.quarter) {
@@ -258,8 +249,6 @@ export default function Notification(props) {
 		setValue(0);
 		setShowLoadMore(false);
 		fetchNotifications(0, 0);
-		// }
-		// setNotificationId(0);
 		setFeedbackRedirection(false);
 		setFeedbackData({});
 		setFeedbackType(0);
@@ -282,7 +271,6 @@ export default function Notification(props) {
 	/** deleting notification */
 	const deleteNotification = (event, id) => {
 		event.preventDefault();
-		// setNotificationId(id);
 		setNotSameCycleId(false);
 		const data = {
 			records: notificationData,
@@ -299,13 +287,8 @@ export default function Notification(props) {
 	const markAsReadNotification = (event, item) => {
 		event.preventDefault();
 		setNotSameCycleId(false);
-		// if (item?.isRead) {
-		// 	// need to call Mark as Unread API
-		// } else if (!item.isRead) {
-		// need call Mark as Read API
-		// need to call Mark as Unread API
+		// need call Mark as Read/Unread API
 		readNotificationAPICall('Single', item, getNotificationTabId());
-		// }
 	};
 
 	const handleCloseModal = (e, type) => {
@@ -374,7 +357,6 @@ export default function Notification(props) {
 			props.resetOkr();
 			history.push(USER_VIEW);
 			removeLocalStorageItem('currentUser');
-			// redirectToCycle(notesCycleId);
 			const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
 			const resp = await props.getUserById(data);
 			if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
@@ -712,8 +694,6 @@ export default function Notification(props) {
 					props.updateRoute(HOME);
 				}
 			} else if (item.url && item.url.includes('KRAcceptDecline')) {
-				// const krCycle = itemArray[5] ? parseInt(itemArray[5]) : 0;
-				// redirectToCycle(krCycle);
 				removeLocalStorageItem('currentUser');
 				const itemArray = item.url && item.url.split('/');
 				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0; // this is objective id
@@ -728,7 +708,6 @@ export default function Notification(props) {
 				// handles redirection click from email
 				setLocalStorageItem('unlockUser', true);
 				removeLocalStorageItem('redirectUrl');
-				// history.push(HOME);
 				window.history.replaceState(null, '', 'unlock-me'); //added this because page is getting refreshed twice
 			} else if (item.url && item.url.includes('ChangeLeader')) {
 				handleNotificationClose();
@@ -742,7 +721,6 @@ export default function Notification(props) {
 				setLocalStorageItem('goalType', goalType);
 				setLocalStorageItem('highlightGoal', id);
 				setLocalStorageItem('highlightGoalKey', id);
-				// props.resetOkr();
 				handleNotificationClose();
 				history.push(HOME);
 				props.updateRoute(HOME);
@@ -756,8 +734,6 @@ export default function Notification(props) {
 				if (employeeId === userDetail.employeeId) {
 					//if request one to one Done on other's OKR
 					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
-					// props.resetOkr();
-					// history.push(HOME);
 					setLocalStorageItem(
 						'conversationHighlight',
 						JSON.stringify({
@@ -769,16 +745,10 @@ export default function Notification(props) {
 					);
 					removeLocalStorageItem('isPeopleViewRedirectionInProgress');
 					handleNotificationClose();
-					// if (item.cycleId !== currentCycleId) {
-					// 	// setTimeout(() => {
-					// 	redirectToCycle(parseInt(item.cycleId), 'home');
-					// 	// }, 0);
-					// }
 				} else {
 					//if request one to one Done on self OKR
 					const data = `empId=${employeeId}`;
 					const resp = await props.getUserById(data);
-					// setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 						if (resp.data.entityList) {
 							setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
@@ -803,17 +773,13 @@ export default function Notification(props) {
 				const goalType = itemArray[2] ? parseInt(itemArray[2]) : 0;
 				const goalId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 				const employeeId = itemArray[4] ? parseInt(itemArray[4]) : 0;
-				// history.push(USER_VIEW);
-				// removeLocalStorageItem('currentUser');
 				props.resetOkr();
 				const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
 				const resp = await props.getUserById(data);
-				// setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 					if (resp.data.entityList) {
 						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
 					}
-					// props.resetOkr();
 					setLocalStorageItem(
 						'notesHighlight',
 						JSON.stringify({
@@ -960,7 +926,6 @@ export default function Notification(props) {
 			const itemArray = notification.url && notification.url.split('/');
 			const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
 			const okrId = itemArray[3] ? parseInt(itemArray[3]) : 0;
-			const orgCycleId = itemArray[5] ? parseInt(itemArray[5]) : 0;
 			if (krId > 0) {
 				handleNotificationClose();
 				removeLocalStorageItem('currentUser');
@@ -1093,7 +1058,6 @@ export default function Notification(props) {
 							  })
 							: [];
 					setNotificationData([...updatedData]);
-					// fetchNotifications(0, 0);
 				}
 				setLoader(false);
 			}
@@ -1293,14 +1257,7 @@ export default function Notification(props) {
 		<Box className='notification-area' id='notification-area'>
 			<Tooltip title={t('notificationLabel')} arrow>
 				<IconButton
-					className={
-						'notification-btn'
-						// parseInt(unReadMessageCount) +
-						// 	parseInt(props?.userUnreadNotificationResult.alertCount) >
-						// 0
-						// 	? 'notification-btn notification-btn-alert'
-						// 	: 'notification-btn'
-					}
+					className={'notification-btn'}
 					aria-label='open notification'
 					onClick={handleNotificationOpen}
 					id='notification-btn'
@@ -1328,25 +1285,11 @@ export default function Notification(props) {
 					) : (
 						<>
 							<NotificationIcon />
-							{/* <AnimatedIcon
-								className=''
-								width='16'
-								type='image/svg+xml'
-								alt='UserImage'
-								imagePath={NotificationImage}
-							/> */}
 						</>
 					)}
 				</IconButton>
 			</Tooltip>
-			<Drawer
-				className='notification-drawer'
-				anchor='right'
-				open={openNotification}
-				// onEscapeKeyDown={handleNotificationClose}
-				// onBackdropClick={handleNotificationClose}
-				onClose={handleNotificationClose}
-			>
+			<Drawer className='notification-drawer' anchor='right' open={openNotification} onClose={handleNotificationClose}>
 				<IconButton
 					className='drawer-close-btn'
 					id='drawer-close-btn'
@@ -1361,7 +1304,7 @@ export default function Notification(props) {
 						<Box className='notification-tabs-left'>
 							<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
 								<Tab
-									label={t('AllTabLabel')} //getNotificationTab(0, 'All')
+									label={t('AllTabLabel')}
 									{...a11yProps(0)}
 									onClick={(e) => {
 										setNotificationData([]);
@@ -1371,7 +1314,7 @@ export default function Notification(props) {
 									id='all-tab'
 								/>
 								<Tab
-									label={t('unreadLabel')} // getNotificationTab(1, 'Unread')
+									label={t('unreadLabel')}
 									{...a11yProps(1)}
 									onClick={(e) => {
 										setNotificationData([]);
@@ -1381,7 +1324,7 @@ export default function Notification(props) {
 									id='unread-tab'
 								/>
 								<Tab
-									label={t('actionableLabel')} //getNotificationTab(1, 'Actionable')
+									label={t('actionableLabel')}
 									{...a11yProps(2)}
 									onClick={(e) => {
 										setNotificationData([]);
