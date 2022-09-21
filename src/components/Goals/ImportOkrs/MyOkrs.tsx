@@ -24,7 +24,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 						</Typography>
 					</Box>
 
-					<Box className='import-obj-list import-myokr-list'>
+					<Box className='import-okr-list import-myokr-list'>
 						<Box className='okr-status-info'>
 							<Chip className='draft-chip' label={t('draft')} />
 							<Box className='okr-nature-type-tag'>
