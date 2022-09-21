@@ -102,8 +102,14 @@ const GlobalSearch = (props) => {
 		}
 		const { entityList, paggingInfo } = resp?.data || {};
 		let list = entityList;
-		if (props.module === 'feedback' || props.module === 'myGoal' || props.module === 'global' || props.module === 'profile') {
-			list = entityList && entityList.filter((item) => item.employeeId !== userDetail.employeeId);
+		let loggedInUserDetail = JSON.parse(getLocalStorageItem('userDetail'));
+		if (
+			props.module === 'feedback' ||
+			props.module === 'myGoal' ||
+			props.module === 'global' ||
+			props.module === 'profile'
+		) {
+			list = entityList && entityList.filter((item) => item.employeeId !== loggedInUserDetail.employeeId);
 			//removing selected employees from the list
 			if (list && list.length > 0 && props.formData) {
 				list = list.filter(

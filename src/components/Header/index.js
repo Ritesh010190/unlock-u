@@ -127,10 +127,6 @@ export default function Header(props) {
 	}
 
 	useEffect(() => {
-		setProfileOpen(false);
-	}, [userDetail]);
-
-	useEffect(() => {
 		if (guideTourVisible) {
 			setOpen(false);
 		} else if (!guideTourVisible && props.isClosedByUser) {
