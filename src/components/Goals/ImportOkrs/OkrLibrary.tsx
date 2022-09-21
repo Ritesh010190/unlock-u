@@ -127,6 +127,8 @@ export const OkrLibrary: React.FC<any> = (props) => {
 									onChange={(e) => handleChange(e)}
 									className='okr-select-dropdown'
 									classNamePrefix='okr-select'
+									isClearable={false}
+									isSearchable={false}
 								/>
 							</Box>
 						</Box>
