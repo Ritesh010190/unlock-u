@@ -2,8 +2,6 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import {
 	userUnreadNotification,
-	adminUnreadNotification,
-	fetchNotificationForAdmin,
 	deleteNotification,
 	readSingleNotification,
 	resetNotification,
@@ -145,7 +143,6 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			searchEmployee,
 			globalSearchAPIWithTeam,
-			fetchNotificationForAdmin,
 			deleteNotification,
 			searchCompleted,
 			searchFailed,
@@ -197,7 +194,6 @@ const mapDispatchToProps = (dispatch) =>
 			changeCycleId,
 			getGuidedTourActivity,
 			userUnreadNotification,
-			adminUnreadNotification,
 			getEmployeePermission,
 			isFederationUser,
 			showNotification,

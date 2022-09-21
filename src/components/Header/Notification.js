@@ -1063,12 +1063,14 @@ export default function Notification(props) {
 						variant = 'error';
 						messageContent = isBulkDelete && errorMsg;
 					}
-					enqueueSnackbar(messageContent, {
-						variant,
-						autoHideDuration: 5000,
-						transitionDuration: { enter: 500, exit: 500 },
-						TransitionComponent: Collapse,
-					});
+					if (type === 'All') {
+						enqueueSnackbar(messageContent, {
+							variant,
+							autoHideDuration: 5000,
+							transitionDuration: { enter: 500, exit: 500 },
+							TransitionComponent: Collapse,
+						});
+					}
 				}
 
 				if (type !== 'All') {

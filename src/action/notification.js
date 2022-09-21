@@ -1,9 +1,6 @@
 import * as actionTypes from './actionTypes';
 import {
 	userUnreadNotificationAPI,
-	adminUnreadNotificationAPI,
-	fetchNotificationForAdminAPI,
-	readAlertsAPI,
 	fetchNotificationForTabsAPI,
 	deleteMultiNotificationAPI,
 	readNotificationAPI,
@@ -32,92 +29,6 @@ export const userUnreadNotification = (data) => {
 			.catch((error) => {
 				dispatch(userUnreadNotificationFailed(error));
 			});
-	};
-};
-
-const adminUnreadNotificationPending = () => ({
-	type: actionTypes.ADMIN_UNREAD_NOTIFICATION_PENDING,
-});
-const adminUnreadNotificationCompleted = (payload) => ({
-	type: actionTypes.ADMIN_UNREAD_NOTIFICATION_SUCCESS,
-	payload,
-});
-const adminUnreadNotificationFailed = (error) => ({
-	type: actionTypes.ADMIN_UNREAD_NOTIFICATION_FAILED,
-	error,
-});
-
-export const adminUnreadNotification = (data) => {
-	return (dispatch) => {
-		dispatch(adminUnreadNotificationPending());
-		return adminUnreadNotificationAPI(data)
-			.then((response) => {
-				dispatch(adminUnreadNotificationCompleted(response.data));
-			})
-			.catch((error) => {
-				dispatch(adminUnreadNotificationFailed(error));
-			});
-	};
-};
-
-const fetchNotificationPending = () => ({
-	type: actionTypes.FETCH_NOTIFICATION_PENDING,
-});
-const fetchNotificationCompleted = (payload) => ({
-	type: actionTypes.FETCH_NOTIFICATION_SUCCESS,
-	payload,
-});
-const fetchNotificationFailed = (error) => ({
-	type: actionTypes.FETCH_NOTIFICATION_FAILED,
-	error,
-});
-
-export const fetchNotification = (data) => {
-	// return (dispatch) => {
-	// 	dispatch(fetchNotificationPending());
-	// 	return fetchNotificationAPI(data)
-	// 		.then((response) => {
-	// 			dispatch(fetchNotificationCompleted(response.data));
-	// 		})
-	// 		.catch((error) => {
-	// 			dispatch(fetchNotificationFailed(error));
-	// 		});
-	// };
-	return () => {
-		return; // fetchNotificationAPI(data);
-	};
-};
-
-const fetchNotificationForAdminPending = () => ({
-	type: actionTypes.FETCH_NOTIFICATION_ADMIN_PENDING,
-});
-const fetchNotificationForAdminCompleted = (payload) => ({
-	type: actionTypes.FETCH_NOTIFICATION_ADMIN_SUCCESS,
-	payload,
-});
-const fetchNotificationForAdminFailed = (error) => ({
-	type: actionTypes.FETCH_NOTIFICATION_ADMIN_FAILED,
-	error,
-});
-export const fetchNotificationForAdmin = (data) => {
-	// return (dispatch) => {
-	// 	dispatch(fetchNotificationForAdminPending());
-	// 	return fetchNotificationForAdminAPI(data)
-	// 		.then((response) => {
-	// 			dispatch(fetchNotificationForAdminCompleted(response.data));
-	// 		})
-	// 		.catch((error) => {
-	// 			dispatch(fetchNotificationForAdminFailed(error));
-	// 		});
-	// };
-	return () => {
-		return fetchNotificationForAdminAPI(data);
-	};
-};
-
-export const readAlerts = (data) => {
-	return () => {
-		return readAlertsAPI(data);
 	};
 };
 
