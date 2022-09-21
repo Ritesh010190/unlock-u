@@ -1,9 +1,9 @@
 import React from 'react';
-import { Box, Checkbox, Collapse, Slider, Typography } from '@material-ui/core';
+import { Box, Checkbox, Chip, Collapse, Slider, Typography } from '@material-ui/core';
 import { SearchField } from '../../Common/SearchField';
 import { CycleDropdownQuickLinks } from '../../Common/CycleDropdownQuickLinks';
 import { OKRButton } from '../../Common/OKRButton';
-import { RightArrowIcon } from '../../../config/svg/GlobalSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const MyOkrs: React.FC<any> = (props) => {
@@ -20,73 +20,119 @@ export const MyOkrs: React.FC<any> = (props) => {
 				<Box className='department-content'>
 					<Box className='department-title'>
 						<Typography variant='h6'>
-							<Typography component={'span'}>{'Q3,2022'}</Typography>
+							<Typography component={'span'}>{'Q3, 2022'}</Typography>
 						</Typography>
 					</Box>
 
-					<Box className='department-obj-list'>
-						<Box className='department-obj-name'>
-							<Checkbox
-								checkedIcon={<CheckedIcon />}
-								aria-label='OKR Checkbox'
-								indeterminateIcon={<UnCheckedIcon />}
-								icon={<BorderCheckboxIcon />}
-								onChange={(e) => {
-									//parentSelected(libraryOkrData, e);
-								}}
-							/>
-							<Box className='import-okr-col'>
-								<Box className='import-okr-col1'>
-									<Typography>{'okrName'}</Typography>
-								</Box>
-								<Box className='import-okr-col2'>
-									<Box className='kr-progress-static'>
-										<Box className='kr-settings-value'>
-											<Typography variant='h6'>{'0'}%</Typography>
-											<Typography variant='h6'>{'69'}%</Typography>
+					<Box className='import-obj-list import-myokr-list'>
+						<Box className='okr-status-info'>
+							<Chip className='draft-chip' label={t('draft')} />
+							<Box className='okr-nature-type-tag'>
+								<Typography variant='subtitle2' className='operational'>
+									Aspirational
+								</Typography>
+							</Box>
+						</Box>
+						<Box className='import-obj-row'>
+							<Box className='import-obj-col'>
+								<Checkbox
+									checkedIcon={<CheckedIcon />}
+									aria-label='OKR Checkbox'
+									indeterminateIcon={<UnCheckedIcon />}
+									icon={<BorderCheckboxIcon />}
+									// onChange={(e) => {
+									// 	parentSelected(libraryOkrData, e);
+									// }}
+									// checked={okrKrSelectionData[libraryOkrData.importLibraryOkrId] !== undefined ? true : false}
+									// indeterminate={
+									// 	okrKrSelectionData &&
+									// 	okrKrSelectionData[libraryOkrData.importLibraryOkrId] &&
+									// 	okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList?.length !== 0 &&
+									// 	Object.keys(okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList).length !==
+									// 		libraryOkrData.importLibrarykrResponse.length
+									// 		? true
+									// 		: false
+									// }
+								/>
+								<Typography>
+									{'Establish a plan to improve accounts payble processes and spurs margin growth'}
+								</Typography>
+							</Box>
+							<Box className='import-obj-progress-col'>
+								<Box className='kr-progress-static'>
+									<Box className='kr-progress-slider'>
+										<Box className='progress-timestamp-info'>
+											<Typography variant='h2'>
+												0<sup>%</sup>
+											</Typography>
 										</Box>
-										<Box className='kr-progress-slider'>
-											<Box className='progress-timestamp-info'>
-												<Typography variant='h2'>
-													0<sup>%</sup>
-												</Typography>
-											</Box>
-											<Slider
-												aria-label={t('MyGoalProgressSlider')}
-												value={10}
-												valueLabelDisplay='off'
-												marks={false}
-												disabled
-											/>
-										</Box>
+										<Slider
+											aria-label={t('MyGoalProgressSlider')}
+											value={10}
+											valueLabelDisplay='off'
+											marks={false}
+											disabled
+										/>
 									</Box>
 								</Box>
 							</Box>
 						</Box>
-						<OKRButton
-							className={`btn-blue-chip `}
-							icon={<RightArrowIcon />}
-							text={`Key Results`}
-							//handleClick={(e) => handleExpandKeyResult(libraryOkrData.importLibraryOkrId)}
-						/>
-						<Collapse
-							className='department-kr-collapsible-content'
-							//in={expandedKrList.indexOf(libraryOkrData.importLibraryOkrId) !== -1}
-							timeout='auto'
-							unmountOnExit
-						>
-							<Box className='department-kr-list'>
+						<Box className='import-okr-actions'>
+							<OKRButton
+								className={`btn-blue-chip `}
+								icon={<RightArrowIcon />}
+								text={`Key Results`}
+								//handleClick={(e) => handleExpandKeyResult(libraryOkrData.importLibraryOkrId)}
+							/>
+						</Box>
+						<Collapse className='department-kr-collapsible-content' in={true} timeout='auto' unmountOnExit>
+							<Box className='import-kr-list'>
 								<Checkbox
 									checkedIcon={<CheckedIcon />}
 									aria-label='KR Checkbox'
 									icon={<BorderCheckboxIcon />}
-									onChange={(e) => {
-										//childSelected(libraryKrData, libraryOkrData, e);
-									}}
-									checked={undefined}
+									// onChange={(e) => {
+									// 	childSelected(libraryKrData, libraryOkrData, e);
+									// }}
+									// checked={
+									// 	okrKrSelectionData[libraryOkrData.importLibraryOkrId] &&
+									// 	okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList &&
+									// 	okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList[libraryKrData.importLibraryKrId] !==
+									// 		undefined
+									// 		? true
+									// 		: false
+									// }
 								/>
-								<Box className='kr-list-content'>
-									<Typography>{'Kr Name'}</Typography>
+								<Box className='import-kr-content'>
+									<Box className='import-kr-row'>
+										<Box className='import-kr-col'>
+											<Typography>
+												{'Introduce OKRs and train 100% of employees on benefits, rhythm, expecta...'}
+											</Typography>
+										</Box>
+										<Box className='import-kr-progress-col'>
+											<Box className='kr-progress-static'>
+												<Box className='kr-settings-value'>
+													<Typography variant='h6'>{'0'}%</Typography>
+													<Typography variant='h6'>{'69'}%</Typography>
+												</Box>
+												<Box className='kr-progress-slider'>
+													<Box className='progress-timestamp-info'>
+														<Typography variant='h2'>
+															0<sup>%</sup>
+														</Typography>
+													</Box>
+													<Slider
+														aria-label={t('MyGoalProgressSlider')}
+														value={10}
+														valueLabelDisplay='off'
+														marks={false}
+														disabled
+													/>
+												</Box>
+											</Box>
+										</Box>
+									</Box>
 								</Box>
 							</Box>
 						</Collapse>

@@ -871,6 +871,8 @@
 }
 /**kr progress static css start here**/
 .kr-progress-static {
+	max-width: 205px;
+	width: 100%;
 	.kr-settings-value {
 		margin-left: 53px;
 		@include flex;
