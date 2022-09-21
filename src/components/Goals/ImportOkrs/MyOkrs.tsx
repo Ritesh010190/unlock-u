@@ -1,10 +1,11 @@
 import React from 'react';
-import { Box, Checkbox, Chip, Collapse, Slider, Typography } from '@material-ui/core';
+import { Box, Checkbox, Chip, Collapse, Slider, Tooltip, Typography } from '@material-ui/core';
 import { SearchField } from '../../Common/SearchField';
 import { CycleDropdownQuickLinks } from '../../Common/CycleDropdownQuickLinks';
 import { OKRButton } from '../../Common/OKRButton';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
+import { NoRecord } from '../../Admin/CommonComponent/NoRecord';
 
 export const MyOkrs: React.FC<any> = (props) => {
 	const { t } = props;
@@ -17,13 +18,14 @@ export const MyOkrs: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className='drawer-input-field'>
+				{/* repeat  row */}
 				<Box className='department-content'>
 					<Box className='department-title'>
 						<Typography variant='h6'>
 							<Typography component={'span'}>{'Q3, 2022'}</Typography>
 						</Typography>
 					</Box>
-
+					{/* repeat OKR row */}
 					<Box className='import-okr-list import-myokr-list'>
 						<Box className='okr-status-info'>
 							<Chip className='draft-chip' label={t('draft')} />
@@ -54,12 +56,12 @@ export const MyOkrs: React.FC<any> = (props) => {
 									// 		: false
 									// }
 								/>
-								<Typography>
+								<Typography variant='h4'>
 									{'Establish a plan to improve accounts payble processes and spurs margin growth'}
 								</Typography>
 							</Box>
 							<Box className='import-obj-progress-col'>
-								<Box className='kr-progress-static'>
+								<Box className='import-progress '>
 									<Box className='kr-progress-slider'>
 										<Box className='progress-timestamp-info'>
 											<Typography variant='h2'>
@@ -84,8 +86,23 @@ export const MyOkrs: React.FC<any> = (props) => {
 								text={`Key Results`}
 								//handleClick={(e) => handleExpandKeyResult(libraryOkrData.importLibraryOkrId)}
 							/>
+							<Box className='teams-info-chip'>
+								<Tooltip title={'Unlock'} arrow>
+									<Chip
+										className='team-avatar-smaller'
+										style={
+											{
+												// backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
+												// color: getRandomColor(okr?.colorCode),
+											}
+										}
+										label={'UW'}
+									/>
+								</Tooltip>
+							</Box>
 						</Box>
 						<Collapse className='department-kr-collapsible-content' in={true} timeout='auto' unmountOnExit>
+							{/* repeat kr row */}
 							<Box className='import-kr-list'>
 								<Checkbox
 									checkedIcon={<CheckedIcon />}
@@ -111,7 +128,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 											</Typography>
 										</Box>
 										<Box className='import-kr-progress-col'>
-											<Box className='kr-progress-static'>
+											<Box className='import-progress import-kr-progress'>
 												<Box className='kr-settings-value'>
 													<Typography variant='h6'>{'0'}%</Typography>
 													<Typography variant='h6'>{'69'}%</Typography>
@@ -133,11 +150,38 @@ export const MyOkrs: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									</Box>
+									<Box className='import-kr-actions'>
+										<OKRButton
+											title={t('weightHover')}
+											className='btn-oval-shape'
+											text={`1x`}
+											buttonType={'disableButtonTooltip'}
+											wrapClassName='btn-weight'
+											disabled={true}
+										/>
+										<Box className='teams-info-chip'>
+											<Tooltip title={'Unlock'} arrow>
+												<Chip
+													className='team-avatar-smaller'
+													style={
+														{
+															// backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
+															// color: getRandomColor(okr?.colorCode),
+														}
+													}
+													label={'UW'}
+												/>
+											</Tooltip>
+										</Box>
+									</Box>
 								</Box>
 							</Box>
 						</Collapse>
 					</Box>
 				</Box>
+
+				{/* No Found OKR through search box*/}
+				
 			</Box>
 		</Box>
 	);
