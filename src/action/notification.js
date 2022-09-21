@@ -4,9 +4,9 @@ import {
 	adminUnreadNotificationAPI,
 	fetchNotificationForAdminAPI,
 	readAlertsAPI,
-	deleteNotificationAPI,
-	readSingleNotificationAPI,
 	fetchNotificationForTabsAPI,
+	deleteMultiNotificationAPI,
+	readNotificationAPI,
 } from '../services/NotificationService';
 import { personalFeedbackAcceptRejectAPI } from '../services/FeedbackService';
 
@@ -121,9 +121,9 @@ export const readAlerts = (data) => {
 	};
 };
 
-export const readSingleNotification = (data) => {
+export const readSingleNotification = (data, requestBody) => {
 	return () => {
-		return readSingleNotificationAPI(data);
+		return readNotificationAPI(data, requestBody);
 	};
 };
 
@@ -138,10 +138,10 @@ const deleteNotificationFailed = (error) => ({
 	type: actionTypes.DELETE_NOTIFICATION_FAILED,
 	error,
 });
-export const deleteNotification = (data) => {
+export const deleteNotification = (data, requestBody) => {
 	return (dispatch) => {
 		dispatch(deleteNotificationPending());
-		return deleteNotificationAPI(data)
+		return deleteMultiNotificationAPI(data, requestBody)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(deleteNotificationCompleted(response.data));

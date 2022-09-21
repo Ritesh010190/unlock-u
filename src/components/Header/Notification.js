@@ -72,18 +72,27 @@ function a11yProps(index) {
 }
 
 export default function Notification(props) {
-	const { deleteNotificationSuccess, resetNotification, personalFeedbackAcceptReject } = props;
+	const {
+		deleteNotificationSuccess,
+		resetNotification,
+		personalFeedbackAcceptReject,
+		readSingleNotification,
+		// userUnreadNotificationResult,
+		listOkrResult,
+		// userUnreadNotification,
+	} = props;
+	// const { notificationCount } = userUnreadNotificationResult || {};
 	const history = useHistory();
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const isLocked = props.listOkrResult && props.listOkrResult.isLocked;
+	const isLocked = listOkrResult && listOkrResult.isLocked;
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	/**
 	 * Used hooks to dispatch action and et data from redux state
 	 */
 	const dispatch = useDispatch();
-	const { notificationTabData } = useSelector((state) => state.notificationReducer);
+	const { notificationTabData, deleteNotificationResponse } = useSelector((state) => state.notificationReducer);
 
 	const [openNotification, setOpenNotification] = useState(false);
 	const [value, setValue] = useState(0);
@@ -104,6 +113,8 @@ export default function Notification(props) {
 	const [notificationData, setNotificationData] = useState([]);
 	const [loader, setLoader] = useState(false);
 	const [showLoadMore, setShowLoadMore] = useState(false);
+	const [isBulkDelete, setIsBulkDelete] = useState(false);
+	const [unReadMessageCount, setUnReadMessageCount] = useState(null);
 
 	useEffect(() => {
 		if (notificationTabData) {
@@ -112,8 +123,8 @@ export default function Notification(props) {
 	}, [notificationTabData]);
 	/** call fetch notification at initial loading */
 	useEffect(() => {
-		const data = `EmployeeId=${userDetail.employeeId}`;
-		props.userUnreadNotification(data);
+		// const data = `EmployeeId=${userDetail.employeeId}`;
+		// userUnreadNotification(data);
 		// setAllAlertRead(false);
 		redirectToUrl();
 		return () => {
@@ -122,18 +133,50 @@ export default function Notification(props) {
 		};
 	}, []);
 
+	// useEffect(() => {
+	// 	notificationCount && setUnReadMessageCount(notificationCount);
+	// }, [notificationCount]);
+
 	/** delete notification tracking to show snackbar */
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
-			enqueueSnackbar(t('deleteNotification'), {
-				variant: 'success',
+			let messageText = t('deleteNotification');
+			let variant = 'success';
+			if (deleteNotificationResponse) {
+				const { entity, messageList } = deleteNotificationResponse;
+				if (entity) {
+					const { allUnreadCount, message } = entity;
+					messageText = isBulkDelete ? message || '' : messageText;
+					allUnreadCount && setUnReadMessageCount(allUnreadCount || 0);
+				} else {
+					const errorMsg = messageList ? Object.values(messageList).join('') : messageText;
+					variant = 'error';
+					messageText = isBulkDelete && errorMsg;
+				}
+			}
+			if (isBulkDelete) {
+				setNotificationData([]);
+			} else {
+				const { id } = modalOpen.data || {};
+				const updatedData = notificationData.filter((item) => item.id !== id);
+				setNotificationData([...updatedData]);
+			}
+			enqueueSnackbar(messageText, {
+				variant,
 				autoHideDuration: 5000,
 				transitionDuration: { enter: 500, exit: 500 },
 				TransitionComponent: Collapse,
 			});
 			resetNotification();
+			setIsBulkDelete(false);
+			setLoader(false);
+			setModalOpen({ open: false, message: null, type: null, data: null });
 		}
 	}, [deleteNotificationSuccess]);
+
+	const getNotificationTabId = () => {
+		return value + 1;
+	};
 
 	const redirectToCycle = (cycleId, redirect = '') => {
 		const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
@@ -172,19 +215,18 @@ export default function Notification(props) {
 	};
 	const getNotificationTabData = (response, pgIndex) => {
 		if (response?.data?.status === Enums.STATUS_SUCCESS) {
-			if (
-				response?.data?.entity.totalPages > 1 &&
-				response?.data?.entity.totalPages > response?.data?.entity.pageIndex
-			) {
+			const { totalPages, pageIndex, results } = response?.data?.entity || {};
+			const { allUnreadCount, notificationTabResponses } = results || {};
+			if (totalPages > 1 && totalPages > pageIndex) {
 				setShowLoadMore(true);
 			} else {
 				setShowLoadMore(false);
 			}
-
+			allUnreadCount && setUnReadMessageCount(allUnreadCount || 0);
 			if (pgIndex === 0) {
-				setNotificationData(response?.data?.entity.records);
+				setNotificationData(notificationTabResponses);
 			} else {
-				setNotificationData([...notificationData, ...response?.data?.entity.records]);
+				setNotificationData([...notificationData, ...notificationTabResponses]);
 			}
 		}
 		setLoader(false);
@@ -257,40 +299,49 @@ export default function Notification(props) {
 	const markAsReadNotification = (event, item) => {
 		event.preventDefault();
 		setNotSameCycleId(false);
-		if (item?.isRead) {
-			// need to call Mark as Unread API
-		} else if (!item.isRead) {
-			// need call Mark as Read API
-			readNotificationAPICall('Single', item, value + 1);
-		}
+		// if (item?.isRead) {
+		// 	// need to call Mark as Unread API
+		// } else if (!item.isRead) {
+		// need call Mark as Read API
+		// need to call Mark as Unread API
+		readNotificationAPICall('Single', item, getNotificationTabId());
+		// }
 	};
 
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		e.stopPropagation();
 		if (type === 2) {
-			console.log(modalOpen);
+			setLoader(true);
 			if (modalOpen.type === 'Single Delete') {
-				const { id, records } = modalOpen.data || {};
-				console.log(id, records);
+				setIsBulkDelete(false);
+				const { id } = modalOpen.data || {};
 				// All Call to delete single record
-				// props.deleteNotification(id);
-
-				// const element = document.getElementById(`notification-${notificationId}`);
-				// if (element) {
-				// 	element.parentNode.removeChild(element);
-				// }
-				const updatedData = notificationData.filter((item) => item.id !== id);
-				setNotificationData([...updatedData]);
+				const queryParam = `notificationTabId=${getNotificationTabId()}`;
+				props.deleteNotification(queryParam, [id]);
 			} else if (modalOpen.type === t('deleteAllLevel')) {
-				const { notificationTabId, records, tab } = modalOpen.data || {};
-				console.log(notificationTabId, records, tab);
+				const { notificationTabId, records } = modalOpen.data || {};
+				if (records && records.length) {
+					setIsBulkDelete(true);
+					const ids = []; // notificationTabId === 1 ? [] : records.map((item) => item.id);
+					const queryParam = `notificationTabId=${notificationTabId}`;
+					props.deleteNotification(queryParam, [...ids]);
+				} else {
+					const message = t('NoRecord');
+					enqueueSnackbar(message || '', {
+						variant: 'success',
+						autoHideDuration: 5000,
+						transitionDuration: { enter: 500, exit: 500 },
+						TransitionComponent: Collapse,
+					});
+				}
 			}
+			setModalOpen({ ...modalOpen, open: false });
+		} else {
+			setModalOpen({ open: false, message: null, type: null, data: null });
 		}
 		setQuarterSymbol(null);
 		setCycleYear(null);
-		setModalOpen({ open: false, message: null, type: null, data: null });
-		// setNotificationId(0);
 	};
 
 	const resetNotificationData = () => {
@@ -950,10 +1001,9 @@ export default function Notification(props) {
 		e.preventDefault();
 		e.stopPropagation();
 		/* notificationTabId { All = 1, Unread = 2, Actionable = 3 } */
-		const notificationTabId = value + 1;
+		const notificationTabId = getNotificationTabId();
 		if (actionType === 1) {
 			// Mark All Read
-			// console.log(actionType, notificationTabId, notificationData);
 			readNotificationAPICall('All', notificationData, notificationTabId);
 		} else if (actionType === 2) {
 			// Delete All
@@ -976,34 +1026,76 @@ export default function Notification(props) {
 		}
 	};
 	const readNotificationAPICall = (type, data, notificationTabId) => {
-		console.log('Read Notification ==>', type, data, notificationTabId);
 		if (type === 'Single') {
 			// Make APi call for Single Notification Read
 			callReadNotificationAPI(data);
 		} else if (type === 'All') {
 			// Make APi call for All Notification Read
+			const isRead = true;
+			const queryParams = `notificationTabId=${notificationTabId}&isRead=${isRead}`;
+			readNotificationAPIHandler(queryParams, [], type, isRead);
 		}
 	};
 
 	const callReadNotificationAPI = (item) => {
 		if (item && Boolean(item.id)) {
-			props.readSingleNotification(item.id).then((resp) => {
-				if (resp) {
+			const isRead = !item.isRead;
+			const notificationTabId = getNotificationTabId();
+			const queryParams = `notificationTabId=${notificationTabId}&isRead=${isRead}`;
+			readNotificationAPIHandler(queryParams, [item.id], 'Single', isRead);
+		}
+	};
+
+	const readNotificationAPIHandler = (queryParams, ids, type, isRead) => {
+		setLoader(true);
+		readSingleNotification(queryParams, ids).then((resp) => {
+			if (resp) {
+				if (resp && resp?.data && resp?.data?.status === 200) {
+					let messageContent = isRead ? t('readNotification') : t('unReadNotification');
+					let variant = 'success';
+					const { entity, messageList } = resp?.data;
+					if (entity) {
+						const { allUnreadCount, message } = entity;
+						allUnreadCount && setUnReadMessageCount(allUnreadCount || 0);
+						messageContent = type === 'All' ? message : messageContent;
+					} else if (type === 'All' && isRead) {
+						const errorMsg = messageList ? Object.values(messageList).join('') : messageContent;
+						variant = 'error';
+						messageContent = isBulkDelete && errorMsg;
+					}
+					enqueueSnackbar(messageContent, {
+						variant,
+						autoHideDuration: 5000,
+						transitionDuration: { enter: 500, exit: 500 },
+						TransitionComponent: Collapse,
+					});
+				}
+
+				if (type !== 'All') {
 					const updatedData =
 						notificationData && notificationData.length
 							? [...notificationData].map((rec) => {
-									if (rec.id === item.id) {
-										rec.isRead = true;
+									if (rec.id === ids[0]) {
+										rec.isRead = isRead;
 									}
 									return rec;
 							  })
 							: [];
 					setNotificationData([...updatedData]);
+				} else {
+					const updatedData =
+						notificationData && notificationData.length
+							? [...notificationData].map((rec) => {
+									rec.isRead = isRead;
+									return rec;
+							  })
+							: [];
+					setNotificationData([...updatedData]);
+					// fetchNotifications(0, 0);
 				}
-				const data = `EmployeeId=${userDetail.employeeId}`;
-				props.userUnreadNotification(data);
-			});
-		}
+				setLoader(false);
+			}
+		});
 	};
 
 	const GetNotificationList = ({ tabType, listData }) => {
@@ -1201,7 +1293,7 @@ export default function Notification(props) {
 				<IconButton
 					className={
 						'notification-btn'
-						// parseInt(props?.userUnreadNotificationResult.notificationCount) +
+						// parseInt(unReadMessageCount) +
 						// 	parseInt(props?.userUnreadNotificationResult.alertCount) >
 						// 0
 						// 	? 'notification-btn notification-btn-alert'
@@ -1219,9 +1311,7 @@ export default function Notification(props) {
 							overlap='rectangular'
 							invisible={
 								!props.notificationHighLight &&
-								parseInt(props?.userUnreadNotificationResult.notificationCount) +
-									parseInt(props?.userUnreadNotificationResult.alertCount) ===
-									0
+								parseInt(unReadMessageCount) + parseInt(props?.userUnreadNotificationResult.alertCount) === 0
 							}
 						>
 							{/* <NotificationIcon /> */}
@@ -1339,9 +1429,9 @@ export default function Notification(props) {
 
 					<Box className='notification-tabs-panel'>
 						<NotificationTabPanel value={value} index={0} id='notification-tab-content'>
-							{notificationData && notificationData.length && props?.userUnreadNotificationResult.notificationCount ? (
+							{notificationData && notificationData.length && unReadMessageCount ? (
 								<Typography className='unread-message-count'>
-									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.notificationCount })}
+									{t('unreadMessages', { unreadCount: unReadMessageCount })}
 								</Typography>
 							) : (
 								<></>
@@ -1374,9 +1464,9 @@ export default function Notification(props) {
 							</List>
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={1} id='unread-tab-content'>
-							{notificationData && notificationData.length && props?.userUnreadNotificationResult.notificationCount ? (
+							{notificationData && notificationData.length && unReadMessageCount ? (
 								<Typography className='unread-message-count'>
-									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.notificationCount })}
+									{t('unreadMessages', { unreadCount: unReadMessageCount })}
 								</Typography>
 							) : (
 								<></>
@@ -1408,9 +1498,9 @@ export default function Notification(props) {
 							</List>
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={2} id='unread-tab-content'>
-							{notificationData && notificationData.length && props?.userUnreadNotificationResult.notificationCount ? (
+							{notificationData && notificationData.length && unReadMessageCount ? (
 								<Typography className='unread-message-count'>
-									{t('unreadMessages', { unreadCount: props?.userUnreadNotificationResult.notificationCount })}
+									{t('unreadMessages', { unreadCount: unReadMessageCount })}
 								</Typography>
 							) : (
 								<></>

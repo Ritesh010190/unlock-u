@@ -212,6 +212,8 @@
 	"feedbackRequest": "Feedback has been requested successfully",
 	"feedbackRequestError": "Error while requesting feedback",
 	"deleteNotification": "Notification Deleted Successfully",
+	"readNotification": "Notification Read Successfully",
+	"unReadNotification": "Notification Unread Successfully",
 	"noNotification": "No new notification(s)",
 	"noAlerts": "No new alert(s)",
 	"noMessage" :"You have 0 messages!",
