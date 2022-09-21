@@ -37,6 +37,8 @@ import {
 	currentCycleIdObject,
 	getUserSelectedCycle,
 	teamCycleDetails,
+	currentDashboardTab,
+	isImpersonated,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -208,6 +210,8 @@ const mapDispatchToProps = (dispatch) =>
 			getNoteById,
 			teamCycleDetails,
 			impersonateUser,
+			currentDashboardTab,
+			isImpersonated,
 		},
 		dispatch
 	);

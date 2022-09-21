@@ -105,6 +105,7 @@ import {
 	updateCurrentCycleId,
 	currentCycleIdObject,
 	getCycleDetails,
+	isImpersonated,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -226,6 +227,7 @@ const mapStateToProps = (state) => {
 		userSelectedCycle: state.commonReducer.userSelectedCycle,
 		teamCycleDetails: state.commonReducer.teamCycleDetails,
 		confidenceAlertData: state.okrReducer.confidenceAlertData,
+		userImpersonated: state.commonReducer.userImpersonated,
 	};
 };
 
@@ -364,6 +366,7 @@ const mapDispatchToProps = (dispatch) =>
 			getConfidenceAlertDetails,
 			peopleViewFeedback,
 			fetchFeedbackReport,
+			isImpersonated,
 		},
 		dispatch
 	);

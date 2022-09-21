@@ -836,6 +836,9 @@ body {
 							margin-right: 1.25em;
 						}
 					}
+					&.activeMenu{
+						background: $color-hover;
+					}
 					&:hover {
 						background: $color-hover;
 					}
