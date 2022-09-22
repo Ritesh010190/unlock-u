@@ -13,6 +13,8 @@ const INITIAL_STATE = {
 	listNotificationForAdminResult: [],
 	readNotificationSuccess: false,
 	deleteNotificationSuccess: false,
+	notificationTabData: null,
+	deleteNotificationResponse: null,
 };
 
 export default function notificationReducer(state = INITIAL_STATE, action) {
@@ -312,22 +314,31 @@ export default function notificationReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				deleteNotificationSuccess: false,
+				deleteNotificationResponse: null,
 			};
 		case actionTypes.DELETE_NOTIFICATION_SUCCESS:
 			return {
 				...state,
 				deleteNotificationSuccess: true,
+				deleteNotificationResponse: action.payload,
 			};
 		case actionTypes.DELETE_NOTIFICATION_FAILED:
 			return {
 				...state,
 				deleteNotificationSuccess: false,
+				deleteNotificationResponse: null,
 			};
 		case actionTypes.RESET_NOTIFICATION:
 			return {
 				...state,
 				deleteNotificationSuccess: false,
 				readNotificationSuccess: false,
+				deleteNotificationResponse: null,
+			};
+		case actionTypes.UPDATE_NOTIFICATION_TAB_DATA:
+			return {
+				...state,
+				notificationTabData: action.payload,
 			};
 		default:
 			return state;
