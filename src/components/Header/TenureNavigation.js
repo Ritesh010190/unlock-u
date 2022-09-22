@@ -55,7 +55,7 @@ const TenureStepper = (props) => {
 		} else {
 			props.setPastCycles(false);
 		}
-		props.resetOkr();
+		// props.resetOkr();
 		setSelectedCycle(stepper[activeStep]);
 		props.getUserSelectedCycle(stepper[activeStep]);
 	}, [activeStep]);
@@ -446,6 +446,7 @@ export default function
 	};
 
 	const redirectTo = (id, quarterData, year) => {
+		props.resetOkr();
 		handleDrawerClose();
 		setExpanded(false);
 		updateStepper(id, quarterData, year);
