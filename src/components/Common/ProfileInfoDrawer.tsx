@@ -181,6 +181,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 													placeHolderText={t('searchPeopleText')}
 													customId={'profile-user-src'}
 													onSelectedUser={onSelectedUser}
+													fetchCycleUsers={true}
 												/>
 											)}
 										</Box>
