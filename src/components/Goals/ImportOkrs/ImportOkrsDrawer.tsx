@@ -51,7 +51,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				loader={loader}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				drawerClassName={'main-drawer-panel main-drawer-titlepanel '}
-				headerTitle={t('importOkrsLevel')}
+				headerTitle={t('importObjLevel')}
 				children={
 					<Box className='drawer-inner-content'>
 						<Box className='drawer-content-panel'>
