@@ -308,6 +308,7 @@ export default function Notification(props) {
 					const queryParam = `notificationTabId=${notificationTabId}`;
 					props.deleteNotification(queryParam, [...ids]);
 				} else {
+					setLoader(false);
 					const message = t('NoRecord');
 					enqueueSnackbar(message || '', {
 						variant: 'success',
@@ -969,23 +970,35 @@ export default function Notification(props) {
 			// Mark All Read
 			readNotificationAPICall('All', notificationData, notificationTabId);
 		} else if (actionType === 2) {
-			// Delete All
-			let message = t('notificationDeleteMessage');
-			const data = {
-				records: notificationData,
-				notificationTabId,
-			};
-			if (notificationTabId === 1) {
-				message = t('notificationAllDeleteMessage');
-				data.tab = 'All';
-			} else if (notificationTabId === 2) {
-				message = t('notificationUnreadDeleteMessage');
-				data.tab = 'Unread';
-			} else if (notificationTabId === 3) {
-				message = t('notificationActionDeleteMessage');
-				data.tab = 'Actionable';
+			// Make APi call for All Notification Read
+			if (notificationData && notificationData.length > 0) {
+				// Delete All
+				let message = t('notificationDeleteMessage');
+				const data = {
+					records: notificationData,
+					notificationTabId,
+				};
+				if (notificationTabId === 1) {
+					message = t('notificationAllDeleteMessage');
+					data.tab = 'All';
+				} else if (notificationTabId === 2) {
+					message = t('notificationUnreadDeleteMessage');
+					data.tab = 'Unread';
+				} else if (notificationTabId === 3) {
+					message = t('notificationActionDeleteMessage');
+					data.tab = 'Actionable';
+				}
+				setModalOpen({ open: true, message: message, type: t('deleteAllLevel'), data });
+			} else {
+				setLoader(false);
+				const message = t('NoRecord');
+				enqueueSnackbar(message || '', {
+					variant: 'success',
+					autoHideDuration: 5000,
+					transitionDuration: { enter: 500, exit: 500 },
+					// TransitionComponent: Collapse,
+				});
 			}
-			setModalOpen({ open: true, message: message, type: t('deleteAllLevel'), data });
 		}
 	};
 	const readNotificationAPICall = (type, data, notificationTabId) => {
@@ -1372,9 +1385,9 @@ export default function Notification(props) {
 
 					<Box className='notification-tabs-panel'>
 						<NotificationTabPanel value={value} index={0} id='notification-tab-content'>
-							{notificationData && notificationData.length && unReadMessageCount ? (
+							{notificationData && notificationData.length ? (
 								<Typography className='unread-message-count'>
-									{t('unreadMessages', { unreadCount: unReadMessageCount })}
+									{t('unreadMessages', { unreadCount: unReadMessageCount || 0 })}
 								</Typography>
 							) : (
 								<></>
@@ -1407,9 +1420,9 @@ export default function Notification(props) {
 							</List>
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={1} id='unread-tab-content'>
-							{notificationData && notificationData.length && unReadMessageCount ? (
+							{notificationData && notificationData.length ? (
 								<Typography className='unread-message-count'>
-									{t('unreadMessages', { unreadCount: unReadMessageCount })}
+									{t('unreadMessages', { unreadCount: unReadMessageCount || 0 })}
 								</Typography>
 							) : (
 								<></>
@@ -1441,9 +1454,9 @@ export default function Notification(props) {
 							</List>
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={2} id='unread-tab-content'>
-							{notificationData && notificationData.length && unReadMessageCount ? (
+							{notificationData && notificationData.length ? (
 								<Typography className='unread-message-count'>
-									{t('unreadMessages', { unreadCount: unReadMessageCount })}
+									{t('unreadMessages', { unreadCount: unReadMessageCount || 0 })}
 								</Typography>
 							) : (
 								<></>
