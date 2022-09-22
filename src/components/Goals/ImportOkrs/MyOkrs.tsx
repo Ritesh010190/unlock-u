@@ -30,6 +30,8 @@ export const MyOkrs: React.FC<any> = (props) => {
 							<Typography component={'span'}>{'Q3, 2022'}</Typography>
 						</Typography>
 					</Box>
+					{/* <Box className='no-record-txt'> <Typography>{t('NoRecord')}</Typography></Box> */}
+					
 					{/* repeat OKR row */}
 					<Box className={`import-okr-list import-myokr-list ${expandedKrList ? 'expanded-okr' : ''}`}>
 						<Box className='okr-status-info'>
@@ -268,6 +270,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 							<Typography component={'span'}>{'Q4, 2022'}</Typography>
 						</Typography>
 					</Box>
+					{/* <Box className='no-record-txt'> <Typography>{t('NoRecord')}</Typography></Box> */}
 					{/* repeat OKR row */}
 					<Box className={`import-okr-list import-myokr-list ${expandedKrList ? 'expanded-okr' : ''}`}>
 						<Box className='okr-status-info'>
