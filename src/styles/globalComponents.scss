@@ -892,9 +892,9 @@
 		@include align-items(end);
 		.progress-timestamp-info {
 			width: 43px;
-			margin-right: 10px;
 			@include flex;
 			@include justify-content(flex-end);
+			margin: 3px 10px 3px 0;
 			h2 {
 				color: $color-threshold;
 				sup {
@@ -938,6 +938,11 @@
 			.MuiSlider-track {
 				height: 16px;
 				@include border-radius(16px);
+			}
+		}
+		.kr-progress-slider {
+			.progress-timestamp-info {
+				margin: 0 10px 0 0;
 			}
 		}
 	}

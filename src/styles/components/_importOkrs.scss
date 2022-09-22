@@ -142,6 +142,8 @@
 		.import-kr-col {
 			width: 60%;
 			margin-right: 20px;
+			padding-right: 0px;
+			max-width: 427px;
 		}
 		.import-obj-progress-col,
 		.import-kr-progress-col {
@@ -152,7 +154,8 @@
 	}
 	.import-kr-row {
 		.import-kr-col {
-			width: 56.53%;
+			width: 58.78%;
+			max-width: 385px;
 		}
 	}
 	.okr-status-info {
