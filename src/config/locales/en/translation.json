@@ -1021,6 +1021,7 @@
 	"orgPersonalFeedbackReport": "Feedback Report",
 	"peoplePersonalFeedback": "{{name}}'s Personal Feedback",
 	"importOkrsLevel":"Import OKRs",
+	"importObjLevel":"Import Objectives",
 	"peopleSearchLevel":"People Search",
 	"okrLibraryLevel":"OKR Library",
 	"startImportOKRMsg": "Start by Importing your Own or Others' Objectives.",
