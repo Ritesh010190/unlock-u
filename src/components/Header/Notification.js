@@ -15,7 +15,6 @@ import {
 	ListItem,
 	Avatar,
 	Button,
-	Collapse,
 	Tooltip,
 	Popper,
 	Grow,
@@ -157,7 +156,7 @@ export default function Notification(props) {
 					variant,
 					autoHideDuration: 5000,
 					transitionDuration: { enter: 500, exit: 500 },
-					TransitionComponent: Collapse,
+					// TransitionComponent: Collapse,
 				});
 			}
 			resetNotification();
@@ -314,7 +313,7 @@ export default function Notification(props) {
 						variant: 'success',
 						autoHideDuration: 5000,
 						transitionDuration: { enter: 500, exit: 500 },
-						TransitionComponent: Collapse,
+						// TransitionComponent: Collapse,
 					});
 				}
 			}
@@ -1032,7 +1031,7 @@ export default function Notification(props) {
 							variant,
 							autoHideDuration: 5000,
 							transitionDuration: { enter: 500, exit: 500 },
-							TransitionComponent: Collapse,
+							// TransitionComponent: Collapse,
 						});
 					}
 				}
