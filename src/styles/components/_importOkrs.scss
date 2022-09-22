@@ -146,6 +146,8 @@
 		.import-obj-progress-col,
 		.import-kr-progress-col {
 			width: 30%;
+			@include flex;
+			@include justify-content(flex-end);
 		}
 	}
 	.import-kr-row {

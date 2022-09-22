@@ -181,6 +181,83 @@ export const MyOkrs: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 							</Box>
+							<Box className='import-kr-list'>
+								<Checkbox
+									checkedIcon={<CheckedIcon />}
+									aria-label='KR Checkbox'
+									icon={<BorderCheckboxIcon />}
+									// onChange={(e) => {
+									// 	childSelected(libraryKrData, libraryOkrData, e);
+									// }}
+									// checked={
+									// 	okrKrSelectionData[libraryOkrData.importLibraryOkrId] &&
+									// 	okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList &&
+									// 	okrKrSelectionData[libraryOkrData.importLibraryOkrId].krList[libraryKrData.importLibraryKrId] !==
+									// 		undefined
+									// 		? true
+									// 		: false
+									// }
+								/>
+								<Box className='import-kr-content'>
+									<Box className='import-kr-row'>
+										<Box className='import-kr-col'>
+											<Typography>
+												{'Introduce OKRs and train 100% of employees on benefits, rhythm, expecta...'}
+											</Typography>
+										</Box>
+										<Box className='import-kr-progress-col'>
+											<Box className='import-progress import-kr-progress'>
+												<Box className='kr-settings-value'>
+													<Tooltip arrow title={`0`}>
+														<Typography variant='h6'>#{'0'}</Typography>
+													</Tooltip>
+													<Tooltip arrow title={`69`}>
+														<Typography variant='h6'>#{'69'}</Typography>
+													</Tooltip>
+												</Box>
+												<Box className='kr-progress-slider'>
+													<Box className='progress-timestamp-info'>
+														<Typography variant='h2'>
+															0<sup>%</sup>
+														</Typography>
+													</Box>
+													<Slider
+														aria-label={t('MyGoalProgressSlider')}
+														value={10}
+														valueLabelDisplay='off'
+														marks={false}
+														disabled
+													/>
+												</Box>
+											</Box>
+										</Box>
+									</Box>
+									<Box className='import-kr-actions'>
+										<OKRButton
+											title={t('weightHover')}
+											className='btn-oval-shape'
+											text={`1x`}
+											buttonType={'disableButtonTooltip'}
+											wrapClassName='btn-weight'
+											disabled={true}
+										/>
+										<Box className='teams-info-chip'>
+											<Tooltip title={'Unlock'} arrow>
+												<Chip
+													className='team-avatar-smaller'
+													style={
+														{
+															// backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
+															// color: getRandomColor(okr?.colorCode),
+														}
+													}
+													label={'UW'}
+												/>
+											</Tooltip>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
 						</Collapse>
 					</Box>
 				</Box>

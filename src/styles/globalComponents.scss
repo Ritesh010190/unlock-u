@@ -873,6 +873,7 @@
 .import-progress {
 	max-width: 205px;
 	width: 100%;
+	margin-right: 15px;
 	.kr-settings-value {
 		margin-left: 53px;
 		@include flex;
@@ -906,6 +907,7 @@
 		.MuiSlider-root {
 			padding: 0;
 			width: calc(100% - 53px);
+			min-width: 152px;
 			height: 22px;
 			display: block;
 			margin: 3px 0;
@@ -919,9 +921,13 @@
 				height: 22px;
 				@include border-radius(22px);
 			}
+			.Mui-disabled {
+				display: none;
+			}
 		}
 	}
 	&.import-kr-progress {
+		margin-right: 0px;
 		.MuiSlider-root {
 			height: 16px;
 			margin: 3px 0;
