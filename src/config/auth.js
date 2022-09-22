@@ -1,7 +1,6 @@
 import axios from 'axios';
 import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 // import store from '../store/configureStore';
-// import { userUnreadNotification, adminUnreadNotification } from '../action/notification';
 import jwtDecode from 'jwt-decode';
 import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
