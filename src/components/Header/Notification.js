@@ -15,7 +15,6 @@ import {
 	ListItem,
 	Avatar,
 	Button,
-	Collapse,
 	Tooltip,
 	Popper,
 	Grow,
@@ -111,7 +110,7 @@ export default function Notification(props) {
 	const [loader, setLoader] = useState(false);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [isBulkDelete, setIsBulkDelete] = useState(false);
-	const [unReadMessageCount, setUnReadMessageCount] = useState(null);
+	const [unReadMessageCount, setUnReadMessageCount] = useState(0);
 
 	useEffect(() => {
 		if (notificationTabData) {
@@ -138,7 +137,7 @@ export default function Notification(props) {
 				if (entity) {
 					const { allUnreadCount, message } = entity;
 					messageText = isBulkDelete ? message || '' : messageText;
-					allUnreadCount && setUnReadMessageCount(allUnreadCount || 0);
+					setUnReadMessageCount(allUnreadCount || 0);
 				} else {
 					const errorMsg = messageList ? Object.values(messageList).join('') : messageText;
 					variant = 'error';
@@ -157,7 +156,7 @@ export default function Notification(props) {
 					variant,
 					autoHideDuration: 5000,
 					transitionDuration: { enter: 500, exit: 500 },
-					TransitionComponent: Collapse,
+					// TransitionComponent: Collapse,
 				});
 			}
 			resetNotification();
@@ -212,7 +211,7 @@ export default function Notification(props) {
 			} else {
 				setShowLoadMore(false);
 			}
-			allUnreadCount && setUnReadMessageCount(allUnreadCount || 0);
+			setUnReadMessageCount(allUnreadCount || 0);
 			if (pgIndex === 0) {
 				setNotificationData(notificationTabResponses);
 			} else {
@@ -314,7 +313,7 @@ export default function Notification(props) {
 						variant: 'success',
 						autoHideDuration: 5000,
 						transitionDuration: { enter: 500, exit: 500 },
-						TransitionComponent: Collapse,
+						// TransitionComponent: Collapse,
 					});
 				}
 			}
@@ -1020,7 +1019,7 @@ export default function Notification(props) {
 					const { entity, messageList } = resp?.data;
 					if (entity) {
 						const { allUnreadCount, message } = entity;
-						allUnreadCount && setUnReadMessageCount(allUnreadCount || 0);
+						setUnReadMessageCount(allUnreadCount || 0);
 						messageContent = type === 'All' ? message : messageContent;
 					} else if (type === 'All' && isRead) {
 						const errorMsg = messageList ? Object.values(messageList).join('') : messageContent;
@@ -1032,7 +1031,7 @@ export default function Notification(props) {
 							variant,
 							autoHideDuration: 5000,
 							transitionDuration: { enter: 500, exit: 500 },
-							TransitionComponent: Collapse,
+							// TransitionComponent: Collapse,
 						});
 					}
 				}
