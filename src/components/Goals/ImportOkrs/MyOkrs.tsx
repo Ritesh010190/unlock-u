@@ -6,6 +6,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { NoRecord } from '../../Admin/CommonComponent/NoRecord';
+import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 
 export const MyOkrs: React.FC<any> = (props) => {
 	const { t } = props;
@@ -181,7 +182,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 				</Box>
 
 				{/* No Found OKR through search box*/}
-				
+				<NoSearchRecord/>
 			</Box>
 		</Box>
 	);
