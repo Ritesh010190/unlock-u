@@ -446,7 +446,7 @@ body {
 		}
 	}
 	.MuiPaper-elevation1 {
-		@include panel-shadow;
+		@include box-shadow(2px 0 10px rgba($color-primary2, 0.12));
 		border-radius: 6px;
 		ul {
 			padding: 0;

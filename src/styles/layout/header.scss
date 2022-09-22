@@ -271,13 +271,18 @@ body {
 		@include justify-content(flex-end);
 		min-width: 30%;
 		.notification-area {
-			margin: 0 1em;
+			@include flex;
+			@include align-items(center);
 			.notification-btn {
-				width: 40px;
-				height: 40px;
+				width: 16px;
+				height: 16px;
 				font-size: 1em;
+				padding: 0;
 				object {
-					display: none;
+					//display: none;
+					display: block;
+					position: relative;
+					z-index: -9;
 				}
 				&.notification-btn-alert {
 					/*animation: pulse_animation;
@@ -292,6 +297,12 @@ body {
 					svg {
 						display: none;
 					}
+				}
+				&:hover {
+					background: transparent;
+				}
+				.MuiTouchRipple-root {
+					display: none;
 				}
 			}
 			.chat-bubble {
@@ -321,6 +332,9 @@ body {
 		z-index: 9999;
 		width: 100%;
 	}
+}
+.tenure-navigation {
+	margin: 0 20px;
 }
 .tenure-stepper {
 	position: relative;
@@ -426,33 +440,81 @@ body {
 }
 .notification-drawer {
 	z-index: 9991 !important;
+	.drawer-close-btn {
+		z-index: 99;
+	}
 	.MuiDrawer-paper {
 		overflow: inherit;
-		width: 386px;
+		width: 860px;
+		@include panel-shadow;
 		.notification-tabs-area {
+			.loader-area {
+				width: 100%;
+				position: absolute;
+				left: 0px;
+				top: 60px;
+				z-index: 9;
+			}
+			.notification-tabs {
+				position: relative;
+				@include flex;
+				@include justify-content(space-between);
+				@include align-items(center);
+				&:after {
+					content: '';
+					position: absolute;
+					bottom: 0;
+					left: 0;
+					width: 100%;
+					height: 1.4px;
+					background: rgba($color-input-field, 0.5);
+				}
+				.notification-tabs-left {
+					padding-left: 15px;
+					width: calc(100% - 40px);
+				}
+				.notification-tabs-right {
+					width: 40px;
+					.kebab-icon {
+						color: $color-primary1;
+						svg {
+							path {
+								fill: $color-primary1;
+							}
+						}
+					}
+				}
+			}
 			.MuiTabs-root {
-				min-height: 63px;
-				border-bottom: 1px solid rgba($color-input-field, 0.5);
+				min-height: 60px;
 				.MuiTab-root {
-					min-width: 100px;
-					min-height: 63px;
+					padding-left: 0;
+					padding-right: 0;
+					min-width: 30px;
+					min-height: 60px;
 					text-transform: inherit;
-					color: $color-primary2;
+					color: $color-secondary1;
 					opacity: 1;
-					font-size: 1em;
-					margin-left: 1.75em;
+					font-size: $font-size-h5;
+					font-weight: $font-weight-bold;
+					margin-left: 20px;
 					&.Mui-selected {
 						color: $color-primary1;
 					}
 				}
 				.MuiTabs-indicator {
-					height: 3px;
+					z-index: 1;
+					height: 1.4px;
 					background-color: $color-primary1;
 				}
 			}
-			.MuiBox-root {
-				padding: 0;
-				&.notification-actions {
+			.notification-tabs-panel {
+				overflow-x: hidden;
+				overflow-y: auto;
+				max-height: calc(100vh - 60px);
+				min-height: calc(100vh - 60px);
+				@include custom-scrollbar;
+				.notification-actions {
 					margin: 0.5em 0 0.25em;
 					button {
 						&:first-child {
@@ -461,39 +523,62 @@ body {
 						}
 					}
 				}
+
 				.unread-message-count {
-					padding: 0.25em 3.5em 0.875em 1.75em;
+					padding: 30px 50px 20px 35px;
 				}
 				ul {
-					padding: 1em 0;
-					overflow-x: hidden;
-					overflow-y: auto;
-					max-height: calc(100vh - 80px);
+					padding: 0;
 					li {
-						padding: 1em 3.5em 0.875em 1.75em;
+						padding: 1em 65px 0.875em 35px;
 						@include transition-default;
 						@include align-items(flex-start);
 						&:hover {
-							box-shadow: 5px 1px 26px rgba(107, 107, 107, 0.25);
+							@include box-shadow(0px 0px 30px rgba($color-primary2, 0.1));
 							@include border-radius(6px);
-							.notification-delete {
+							.notification-action-btn {
 								right: 0;
+							}
+						}
+						.MuiTypography-h6 {
+							margin-top: 5px;
+							&:first-letter {
+								text-transform: capitalize;
 							}
 						}
 						.MuiAvatar-root {
 							margin-right: 0.75em;
 						}
-						.notification-delete {
+						.notification-action-btn {
 							position: absolute;
 							background: $color-primary1;
-							right: -3.25em;
+							right: -50px;
 							top: 0;
 							@include flex;
 							@include align-items(center);
+							@include flex-direction(column);
 							height: 100%;
-							width: 3.25em;
+							width: 50px;
 							@include justify-content(center);
-							transition: all ease-in-out 0.5s;
+							@include transition(all ease-in-out 0.5s);
+							padding: 5px 0;
+							cursor: default;
+							.action-btn {
+								width: 22px;
+								height: 22px;
+								margin-bottom: 6px;
+								svg {
+									width: 14px;
+									height: 14px;
+									min-width: 14px;
+									path {
+										fill: $color-white;
+									}
+								}
+								&:last-child {
+									margin-bottom: 0px;
+								}
+							}
 						}
 						&.unread-message {
 							.MuiTypography-body1 {
@@ -521,11 +606,27 @@ body {
 			}
 		}
 	}
-	.MuiBackdrop-root {
-		//background: rgba($color-primary2, 0.5);
-	}
 	#menu-list-grow {
 		@include custom-scrollbar;
+	}
+}
+.popper-menu-list {
+	&.notification-menu-list {
+		margin-right: 1em;
+		min-width: 203px;
+		z-index: 9999;
+		@include border-radius(6px);
+		.MuiPaper-elevation1 {
+			ul {
+				li {
+					font-size: $font-size-h5;
+					svg {
+						width: $font-size-h5;
+						height: $font-size-h5;
+					}
+				}
+			}
+		}
 	}
 }
 .my-account {
@@ -595,6 +696,18 @@ body {
 	&:hover {
 		box-shadow: none !important;
 		border-radius: 0 !important;
+	}
+	.no-notification-msg {
+		text-align: center;
+		padding: 50px;
+		height: calc(100vh - 90px);
+		width: 100%;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(center);
+		img {
+			margin-top: 70px;
+		}
 	}
 }
 .deleteIcon {
