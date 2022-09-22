@@ -108,8 +108,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (anchorEl !== null && type !== 'krAlignmentMap') {
 			// let scoreFromPercentage: any = getValueFromPercentage(okr.targetValue, scoreValue, okr.startValue);
 			setScoreInNumber(okr?.currentValue);
-			setProgressValue(scoreValue);
-			setProgressValue(scoreValue);
+
 			let percentage: any;
 			if (okr.importedId === 0) {
 				percentage = getPercentageOfKr(okr?.startValue, okr?.currentValue, okr?.targetValue);
@@ -117,6 +116,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				percentage = getPercentageOfKr(okr?.startValue, okr?.currentValue, okr?.targetValue);
 			}
 			setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
+			setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [anchorEl]);
