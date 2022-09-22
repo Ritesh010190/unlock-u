@@ -107,7 +107,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (anchorEl !== null && type !== 'krAlignmentMap') {
 			// let scoreFromPercentage: any = getValueFromPercentage(okr.targetValue, scoreValue, okr.startValue);
-			setScoreInNumber(okr?.currentValue);
+			if (okr?.isScored) {
+				setScoreInNumber(okr?.currentValue);
+			} else {
+				setScoreInNumber('');
+			}
 
 			let percentage: any;
 			if (okr.importedId === 0) {
@@ -323,7 +327,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
-		if (parseFloat(okr.currentValue) !== parseFloat(scoreInNumber)) {
+		if (parseFloat(okr.currentValue) !== parseFloat(scoreInNumber) || !okr?.isScored) {
 			updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, scoreInNumber || 0, currentYear, parentOkr);
 		}
 		// setAnchorEl(null);
