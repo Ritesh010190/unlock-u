@@ -526,6 +526,8 @@ body {
 
 				.unread-message-count {
 					padding: 30px 50px 20px 35px;
+					font-size: $font-size-h5;
+					line-height: $line-height3;
 				}
 				ul {
 					padding: 0;
@@ -836,7 +838,7 @@ body {
 							margin-right: 1.25em;
 						}
 					}
-					&.activeMenu{
+					&.activeMenu {
 						background: $color-hover;
 					}
 					&:hover {
