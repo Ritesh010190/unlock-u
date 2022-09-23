@@ -826,7 +826,7 @@ export default function Notification(props) {
 			const type = itemArray[4] ? parseInt(itemArray[4]) : 0; //=== 0 = action already been taken yet
 			let flag = false;
 			if (notification.url && notification.url.toLowerCase().includes('krassignment')) {
-				if (type > 0) {
+				if (type > 0 && notification.notificationTypeId === Enums.TWENTY_FIVE) {
 					flag = true;
 				} else {
 					flag = false;
@@ -839,13 +839,19 @@ export default function Notification(props) {
 		return false;
 	};
 
-	const checkRequestOneOnOneIfAccpetedOrDeclined = (notification) => {
+	const checkRequestOneOnOneIfAcceptedOrDeclined = (notification) => {
 		const itemArray = notification.url && notification.url.split('/');
 		if (itemArray && itemArray.length > 1) {
 			const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
 			let flag = false;
 			if (notification.url && notification.url.includes('PersonalFeedback')) {
 				if (type === 3 && (notification.notificationTypeId === 6 || notification.notificationTypeId === 5)) {
+					flag = true;
+				} else {
+					flag = false;
+				}
+			} else if (notification.url && notification.url.toLowerCase().includes('krassignment')) {
+				if (notification.notificationTypeId !== Enums.TWENTY_FIVE) {
 					flag = true;
 				} else {
 					flag = false;
@@ -1185,20 +1191,32 @@ export default function Notification(props) {
 								{getTime(item.createdOn)}
 							</Typography>
 						</ListItemText>
-					) : checkRequestOneOnOneIfAccpetedOrDeclined(item) ? (
+					) : checkRequestOneOnOneIfAcceptedOrDeclined(item) ? (
 						<ListItemText onClick={(e) => readNotifications(e, item)}>
 							<Typography
 								id={`notification-msg-${item.id}`}
 								component='p'
 								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
 							/>
-							<Typography variant='h6' id={`created-on-${item.id}`}>
-								{getTime(item.createdOn)}
-							</Typography>
+							{item?.url && !item?.url.toLowerCase().includes('krassignment') ? (
+								<Typography variant='h6' id={`created-on-${item.id}`}>
+									{getTime(item.createdOn)}
+								</Typography>
+							) : (
+								<></>
+							)}
 							<Box className='notification-actions'>
 								{item.notificationTypeId === 6 ? (
 									<Button className='btn-primary' id={`accept-btn-${item.id}`} color='primary' disabled>
 										{t('NotificationAccepted')}
+									</Button>
+								) : item.notificationTypeId === 7 && item.url && item.url.toLowerCase().includes('krassignment') ? (
+									<Button className='btn-primary' id={`decline-btn-${item.id}`} color='primary' disabled>
+										{t('NotificationDeclined')}
+									</Button>
+								) : item.notificationTypeId === 8 && item.url && item.url.toLowerCase().includes('krassignment') ? (
+									<Button className='btn-primary' id={`decline-btn-${item.id}`} color='primary' disabled>
+										{t('NotificationRejectedDeleted')}
 									</Button>
 								) : (
 									<Button className='btn-primary' id={`decline-btn-${item.id}`} color='primary' disabled>
