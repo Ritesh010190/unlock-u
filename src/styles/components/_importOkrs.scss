@@ -60,6 +60,10 @@
 			top: 8.5px;
 		}
 	}
+	.no-record-txt {
+		text-align: center;
+		padding: 50px 0;
+	}
 }
 .import-okr-list {
 	padding: 15px 5px 0 16px;
@@ -130,5 +134,84 @@
 	}
 	&.expanded-okr {
 		@include box-shadow(0px 0px 20px rgba($color-primary2, 0.1));
+	}
+}
+.import-myokr-list {
+	.import-obj-row,
+	.import-kr-row {
+		@include flex;
+		@include justify-content(space-between);
+
+		.import-obj-col,
+		.import-kr-col {
+			width: 60%;
+			margin-right: 20px;
+			padding-right: 0px;
+			max-width: 427px;
+		}
+		.import-obj-progress-col,
+		.import-kr-progress-col {
+			width: 30%;
+			@include flex;
+			@include justify-content(flex-end);
+		}
+	}
+	.import-kr-row {
+		.import-kr-col {
+			width: 58.78%;
+			max-width: 385px;
+		}
+	}
+	.okr-status-info {
+		@include flex;
+		@include align-items(center);
+		padding-left: 26px;
+		margin-top: -7px;
+		margin-bottom: 2px;
+		.draft-chip {
+			margin-right: 7px;
+			height: auto;
+			padding: 0px;
+			background: $color-okr-highlighter;
+			border: 1px solid $color-border-info;
+			.MuiChip-label {
+				font-size: $font-size-subtitle2 !important;
+				font-weight: $font-weight-bold;
+				color: $color-tags;
+				line-height: $line-height5;
+				text-transform: uppercase;
+				padding: 0 5px;
+			}
+		}
+	}
+	.import-okr-actions,
+	.import-kr-actions {
+		@include flex;
+		@include align-items(center);
+	}
+	.import-kr-actions {
+		padding-top: 8px;
+	}
+	.teams-info-chip {
+		@include flex;
+		@include align-items(center);
+		margin-left: 15px;
+		.team-avatar-smaller {
+			height: 20px;
+			@include border-radius(100px);
+			font-size: $font-size-subtitle2;
+			line-height: $line-height3;
+			background: $color-bg-info;
+			color: $color-tags;
+			text-transform: uppercase;
+			border: 1.4px solid $color-bg-teamstag;
+			margin-right: 8px;
+			img {
+				@include border-radius(100px);
+			}
+			.MuiChip-label {
+				padding: 0px 7px;
+			}
+		}
 	}
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import { Box } from '@material-ui/core';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { ImportOKR } from '.';
 import AlertDialog from '../../Common/Dialog';
