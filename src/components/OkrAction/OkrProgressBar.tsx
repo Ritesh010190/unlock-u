@@ -1755,9 +1755,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							disabled
 						/>
 					</Box>
-					{okr.goalProgressTime && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
-						<Typography variant='h6'>Updated {getTime(okr.goalProgressTime)}</Typography>
-					)}
+					{okr.goalProgressTime &&
+						props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID &&
+						okr.isAnyNonPendingOkr && <Typography variant='h6'>Updated {getTime(okr.goalProgressTime)}</Typography>}
 				</Box>
 			) : currentUser ||
 			  createKr ||
