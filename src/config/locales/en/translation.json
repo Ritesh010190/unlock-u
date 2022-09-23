@@ -401,6 +401,8 @@
 	"NotificationRequestOneOnOneCustomMessage": "Request 1:1 has been",
 	"NotificationAccepted": "Accepted",
 	"NotificationRejected": "Rejected",
+	"NotificationDeclined": "Declined",
+	"NotificationRejectedDeleted": "Request does not exist",
 	"HeaderDrawerListLogo": "Logo",
 	"HeaderMainAriaLabel": "Open Drawer",
 	"HeaderTenureNavigation": "Tenure list",
@@ -1041,5 +1043,6 @@
 	"unreadLabel":"Unread",
 	"actionableLabel":"Actionable & Tagged",
 	"markAsReadLevel":"Mark as Read",
-	"markAsUnReadLevel":"Mark as Unread"
+	"markAsUnReadLevel":"Mark as Unread",
+	"unSavedAlert": "You have unsaved items. Any unsaved changes will be lost. Do you wish to proceed?"
 }

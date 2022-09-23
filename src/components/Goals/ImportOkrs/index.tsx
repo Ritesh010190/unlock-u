@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box } from '@material-ui/core';
 import { ImportOkrTabs, ImportOkrTabPanel } from './ImportOkrTabs';
@@ -8,11 +8,22 @@ import { PeopleSearch } from './PeopleSearch';
 
 export const ImportOKR: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-	const { setOkrKrSelectionData, tabSelected, setTabSelected } = props;
+	const { okrKrSelectionData, tabSelected, setTabSelected, setModalProps, modalProps } = props;
 
 	const handleTabChange = (event: any, newValue: any) => {
-		setTabSelected(newValue);
-		setOkrKrSelectionData({});
+		if (Object.keys(okrKrSelectionData).length > 0) {
+			setModalProps({
+				...modalProps,
+				open: true,
+				message: t('unSavedAlert'),
+				type: 'import',
+				openType: 'tab',
+				tabToOpen: newValue,
+			});
+			setTabSelected(tabSelected);
+		} else {
+			setTabSelected(newValue);
+		}
 	};
 	return (
 		<>
