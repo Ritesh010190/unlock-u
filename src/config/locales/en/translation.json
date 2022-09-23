@@ -401,6 +401,8 @@
 	"NotificationRequestOneOnOneCustomMessage": "Request 1:1 has been",
 	"NotificationAccepted": "Accepted",
 	"NotificationRejected": "Rejected",
+	"NotificationDeclined": "Declined",
+	"NotificationRejectedDeleted": "Request does not exist",
 	"HeaderDrawerListLogo": "Logo",
 	"HeaderMainAriaLabel": "Open Drawer",
 	"HeaderTenureNavigation": "Tenure list",
