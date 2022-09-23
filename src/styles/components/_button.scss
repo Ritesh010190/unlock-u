@@ -612,7 +612,7 @@ body {
 		}
 		&.Mui-disabled {
 			border-color: $color-secondary1;
-			color: $color-secondary1;
+			color: $color-secondary1 !important;
 			//cursor: text;
 			.MuiButton-label {
 				//cursor: text;
