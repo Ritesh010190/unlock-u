@@ -69,7 +69,6 @@ export const QuesAns: React.FC<any> = (props) => {
 	const handleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-		} else {
 			await setIsFormEdited(false);
 			const { target } = modalProps.event;
 			const clonedNativeEvent = document.createEvent('HTMLEvents');
