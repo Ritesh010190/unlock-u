@@ -14,6 +14,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 		message: '',
 		type: '',
 		openType: '',
+		tabToOpen: '',
 	});
 	const [titleValue, setTitleValue] = useState<any>({ krCount: 0, OkrCount: 0 });
 	const handleImportDrawerAction = (event: any, type: string) => {
@@ -22,7 +23,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				setModalProps({
 					...modalProps,
 					open: true,
-					message: t('unSavedItemAlert'),
+					message: t('unSavedAlert'),
 					type: 'import',
 				});
 			} else {
@@ -36,14 +37,16 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 	const handleCloseModal = (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
+			setOkrKrSelectionData({});
 			if (modalProps.openType !== 'tab') {
-				setOkrKrSelectionData({});
 				handleImportDrawerClose({}, 'cancel');
 			}
+			setTabSelected(parseInt(modalProps.tabToOpen));
 		}
 		setModalProps({
 			...modalProps,
 			open: false,
+			openType: '',
 		});
 	};
 
@@ -73,7 +76,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 					<>
 						{t('importObjLevel')}
 						{(titleValue.okrCount > 0 || titleValue.krCount > 0) && (
-							<span>{`(Selected ${titleValue.okrCount} Objectives and ${titleValue.krCount} Key Results)`}</span>
+							<span className='import-okr-count'>{`(Selected ${titleValue.okrCount} Objectives and ${titleValue.krCount} Key Results)`}</span>
 						)}
 					</>
 				}
@@ -102,7 +105,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 
 			{modalProps.open && (
 				<AlertDialog
-					module='information'
+					module='changePassword'
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}

@@ -1043,5 +1043,6 @@
 	"unreadLabel":"Unread",
 	"actionableLabel":"Actionable & Tagged",
 	"markAsReadLevel":"Mark as Read",
-	"markAsUnReadLevel":"Mark as Unread"
+	"markAsUnReadLevel":"Mark as Unread",
+	"unSavedAlert": "You have unsaved items. Any unsaved changes will be lost. Do you wish to proceed?"
 }

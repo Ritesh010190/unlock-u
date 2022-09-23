@@ -5,22 +5,20 @@ import { ImportOkrTabs, ImportOkrTabPanel } from './ImportOkrTabs';
 import { OkrLibrary } from './OkrLibrary';
 import { MyOkrs } from './MyOkrs';
 import { PeopleSearch } from './PeopleSearch';
-import AlertDialog from '../../Common/Dialog';
 
 export const ImportOKR: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-	const { setOkrKrSelectionData, okrKrSelectionData, tabSelected, setTabSelected, setModalProps, modalProps } = props;
+	const { okrKrSelectionData, tabSelected, setTabSelected, setModalProps, modalProps } = props;
 
 	const handleTabChange = (event: any, newValue: any) => {
-		//setTabSelected(newValue);
-		//setOkrKrSelectionData({});
 		if (Object.keys(okrKrSelectionData).length > 0) {
 			setModalProps({
 				...modalProps,
 				open: true,
-				message: t('unSavedItemAlert'),
+				message: t('unSavedAlert'),
 				type: 'import',
 				openType: 'tab',
+				tabToOpen: newValue,
 			});
 			setTabSelected(tabSelected);
 		} else {
