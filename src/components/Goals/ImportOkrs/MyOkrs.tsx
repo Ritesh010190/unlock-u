@@ -7,6 +7,7 @@ import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { NoRecord } from '../../Admin/CommonComponent/NoRecord';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
+import { getUserDetails } from '../../../config/utils';
 
 export const MyOkrs: React.FC<any> = (props) => {
 	console.log(props.teamCycleDetails)
@@ -16,7 +17,9 @@ export const MyOkrs: React.FC<any> = (props) => {
 		setExpandedKrList(!expandedKrList);
 	};
 	const [isCurrentCycleImport, setIsCurrentCycleImport] = useState<string>('');
-	const [isPreviousCycleImport, setIsPreviousCycleImport] = useState<string>('');
+	const [isPreviousCycleImport, setIsPreviousCycleImport] = useState<any[]>([]);
+	const userDetail: any = getUserDetails();
+	const [filteredList, setFilteredList] = useState<any[]>([]);
 
 	useEffect(() => {
 			let myOkrImportDropdown: any = [];
@@ -32,9 +35,28 @@ export const MyOkrs: React.FC<any> = (props) => {
 					!dataFound && myOkrImportDropdown.push(cycleOkrData.organisationCycleId);
 				})
 			});
-			setIsPreviousCycleImport(lastTwoPreviousYear.toString());
+			setIsPreviousCycleImport(lastTwoPreviousYear);
+			fetchMyOkrData(lastTwoPreviousYear,'',10, 0);
 		
-	}, [props.okrImportCategoryDataStatus]);
+	}, []);
+
+	useEffect(() => {
+		if (props.myOkrImportDataStatus === 'success') {
+			const list: any = Object.assign([], props.myOkrImportData?.results);
+			setFilteredList(list);
+		}
+	}, [props.myOkrImportDataStatus]);
+
+	const fetchMyOkrData = (cycleId:any[], searchText:string, pageSize:number, pageIndex:number) => {
+		const payload:any = {
+			employeeId: userDetail.employeeId,
+			cycleId: cycleId,
+			search: searchText,
+			pageSize: pageSize,
+			pageIndex: pageIndex
+		  }
+		  props.postMyOkrImport(payload);
+	};
 	
 	return (
 
@@ -56,6 +78,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 					{/* <Box className='no-record-txt'> <Typography>{t('NoRecord')}</Typography></Box> */}
 
 					{/* repeat OKR row */}
+					{filteredList.map((myOkrData: any) => (
 					<Box className={`import-okr-list import-myokr-list ${expandedKrList ? 'expanded-okr' : ''}`}>
 						<Box className='okr-status-info'>
 							<Chip className='draft-chip' label={t('draft')} />
@@ -87,7 +110,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 									// }
 								/>
 								<Typography variant='h4'>
-									{'Establish a plan to improve accounts payble processes and spurs margin growth'}
+									{myOkrData.objectiveName}
 								</Typography>
 							</Box>
 							<Box className='import-obj-progress-col'>
@@ -285,6 +308,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 							</Box>
 						</Collapse>
 					</Box>
+					))}
 				</Box>
 				{/* repeat  row */}
 				<Box className='department-content'>

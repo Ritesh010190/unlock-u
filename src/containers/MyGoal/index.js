@@ -199,6 +199,9 @@ const mapStateToProps = (state) => {
 		okrImportDataStatus: state.okrReducer.okrImportDataStatus,
 		okrImportCategoryData: state.okrReducer.okrImportCategoryData,
 		okrImportCategoryDataStatus: state.okrReducer.okrImportCategoryDataStatus,
+		myOkrImportData: state.okrReducer.myOkrImportData,
+		myOkrImportDataStatus: state.okrReducer.myOkrImportDataStatus,
+
 	};
 };
 
