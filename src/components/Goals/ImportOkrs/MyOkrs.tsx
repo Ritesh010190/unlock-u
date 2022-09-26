@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Checkbox, Chip, Collapse, Slider, Tooltip, Typography } from '@material-ui/core';
 import { SearchField } from '../../Common/SearchField';
 import { CycleDropdownQuickLinks } from '../../Common/CycleDropdownQuickLinks';
@@ -9,12 +9,35 @@ import { NoRecord } from '../../Admin/CommonComponent/NoRecord';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 
 export const MyOkrs: React.FC<any> = (props) => {
+	console.log(props.teamCycleDetails)
 	const { t } = props;
 	const [expandedKrList, setExpandedKrList] = useState(false);
 	const handleExpandKeyResult = (e: any) => {
 		setExpandedKrList(!expandedKrList);
 	};
+	const [isCurrentCycleImport, setIsCurrentCycleImport] = useState<string>('');
+	const [isPreviousCycleImport, setIsPreviousCycleImport] = useState<string>('');
+
+	useEffect(() => {
+			let myOkrImportDropdown: any = [];
+			let lastTwoPreviousYear:any =[];
+			let dataFound = false;
+			props.teamCycleDetails?.forEach((cycleData: any) => {
+				cycleData.quarterDetails?.forEach((cycleOkrData: any) => {
+					if(cycleOkrData.isCurrentQuarter === true){
+						lastTwoPreviousYear =  myOkrImportDropdown.slice(-2);
+						dataFound = true;
+						setIsCurrentCycleImport(cycleOkrData.organisationCycleId)
+					}
+					!dataFound && myOkrImportDropdown.push(cycleOkrData.organisationCycleId);
+				})
+			});
+			setIsPreviousCycleImport(lastTwoPreviousYear.toString());
+		
+	}, [props.okrImportCategoryDataStatus]);
+	
 	return (
+
 		<Box className='drawer-form-fields'>
 			<Box className='drawer-input-field'>
 				<Box className='src-okr-head'>

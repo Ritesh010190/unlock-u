@@ -72,6 +72,7 @@ import {
 	getOkrImportApi,
 	getOkrImportCategoryApi,
 	postOkrImportApi,
+	postMyOkrImportApi
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1165,5 +1166,11 @@ export const getOkrImportCategory = (data) => (dispatch) => {
 export const postOkrImport = (data) => {
 	return () => {
 		return postOkrImportApi(data);
+	};
+};
+
+export const postMyOkrImport = (data) => {
+	return () => {
+		return postMyOkrImportApi(data);
 	};
 };
