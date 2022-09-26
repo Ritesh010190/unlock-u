@@ -1,8 +1,6 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Box, Collapse, Slider, TextField, Typography } from '@material-ui/core';
-import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
-import DatePicker from '../../Common/DatePicker';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
@@ -21,20 +19,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		addNewKR,
 		deleteAddedKR,
 		updateFormDetail,
-		openCalender,
 		handleSaveObjective,
 		showAddGoal,
 		durationCycleDetail,
-		handleKeyboardButtonClick,
-		quarterSymbol,
 		handleDrawerOpen,
-		handleEndOfMonthDateSelection,
 		handleCloseCreateGoal,
 		objectiveDetail,
 		handleObjectiveNameChange,
 		handleDateChange,
 		currentCycleEndDate,
-		year,
 		resetKeyAttributeById,
 		formSubmit,
 		goalFormError,
@@ -424,7 +417,11 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 														// handleDateChange(end, '', start, selectedQuarterData || selectedCycleDetails);
 													}
 												}}
-												bottomChildComponent={getDueDaysText(objectiveDetail?.startDate, objectiveDetail.endDate, selectedCycleDetails)}
+												bottomChildComponent={getDueDaysText(
+													objectiveDetail?.startDate,
+													objectiveDetail.endDate,
+													selectedCycleDetails
+												)}
 												allCycleDetails={allCycleDetails}
 												selectedCycleDetails={selectedCycleDetails}
 												setSelectedCycleDetails={setSelectedCycleDetails}
@@ -479,8 +476,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								</Box>
 								<Box className='okr-col4'>
 									<Box className='obj-progress'>
-										<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
-										<Typography variant='h6'>{t('notSubmitted')}</Typography>
+										<Box className='obj-progress-slider'>
+											<Box className='progress-timestamp-info'>
+												<Typography variant='h2'>
+													0<sup>%</sup>
+												</Typography>
+											</Box>
+											<Slider aria-label={t('MyGoalProgressSlider')} valueLabelDisplay='off' marks={false} disabled />
+										</Box>
+										{/* <Typography variant='h6'>{t('notSubmitted')}</Typography> */}
 									</Box>
 								</Box>
 							</Fragment>

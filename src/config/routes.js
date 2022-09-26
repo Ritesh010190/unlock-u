@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useEffect } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Route, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
 import SignIn from '../containers/Guest/SignIn';
@@ -52,14 +52,15 @@ import TermsOfUse from '../components/TermsOfUse';
 import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
+import FreeTrial from '../containers/Guest/FreeTrial';
 // import { GApageView } from './utils';
+
 export default function AppRoutes(props) {
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [loginAs, setLoginAs] = useState(
 		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
 	);
-	const location = useLocation();
 	// useEffect(() => {
 	// 	GApageView(window.location.pathname + window.location.search);
 	// }, [location.pathname]);
@@ -400,6 +401,7 @@ export default function AppRoutes(props) {
 	const LogoutComponent = () => <Logout {...props} />;
 	const InternalServerErrorComponent = () => <InternalServerError {...props} />;
 	const UnderMaintainenceComponent = () => <UnderMaintainence {...props} />;
+	const FreeTrialComponent = () => <FreeTrial {...props} />;
 
 	return (
 		<Switch>
@@ -414,6 +416,7 @@ export default function AppRoutes(props) {
 			<Route path={'/logout'} exact component={LogoutComponent} />
 			<Route path={'/500'} exact component={InternalServerErrorComponent} />
 			<Route path={'/under-maintenance'} exact component={UnderMaintainenceComponent} />
+			<Route path={'/free-trial'} exact component={FreeTrialComponent} />
 
 			<RenderRoute>
 				<PrivateRoute path={ADMIN} exact component={Admin} />

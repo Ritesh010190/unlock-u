@@ -2,7 +2,6 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import {
-	Button,
 	MenuList,
 	MenuItem,
 	ListItemIcon,
@@ -28,14 +27,8 @@ import { feedbackModule, OneToOneModule } from '../Admin/AdminConstant';
 import { OKRButton } from '../Common/OKRButton';
 
 const PersonalFeedbackMenu = (props) => {
-	const {
-		loggedInUser,
-		feedbackRedirection,
-		showPersonalFeedback,
-		resetPFData,
-		setFeedbackData,
-		getPermissionResult,
-	} = props;
+	const { loggedInUser, feedbackRedirection, showPersonalFeedback, resetPFData, setFeedbackData, getPermissionResult } =
+		props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	// const transitionFrom = loggedInUser ? 'bottom-end' : 'bottom-start';
