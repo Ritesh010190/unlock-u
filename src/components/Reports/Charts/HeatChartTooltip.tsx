@@ -1,17 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect, useRef } from 'react';
-import { Box, Typography, Tooltip, Icon, List, ListItem, Popper, ClickAwayListener } from '@material-ui/core';
+import React from 'react';
+import { Box, Typography, Popper, ClickAwayListener } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { OKRButton } from '../../Common/OKRButton';
-import {
-	KababIcon,
-	FavoriteIcon,
-	FavoriteFillIcon,
-	IndividualIcon,
-	KrsIcon,
-	ObjIcon,
-} from '../../../config/svg/CommonSvgIcon';
 import ProgressChart from './ProgressChart';
+import { ReportsGaugeChart } from '../HighchartReports/ReportsGaugeChart';
+import { Enums } from '../../../config/enums';
 
 const HeatChartTooltip: React.FC<any> = (props: any) => {
 	const { open, anchorEl, setOpen, setAnchorEl, cellData, getProgressClass } = props;
@@ -38,7 +31,20 @@ const HeatChartTooltip: React.FC<any> = (props: any) => {
 							<OKRButton icon={<KababIcon />} className='kabab-icon'></OKRButton>
 						</Box> */}
 					</Box>
-					<ProgressChart
+					<ReportsGaugeChart
+						isOrgReport={true}
+						progress={cellData?.teamProgress}
+						memberCount={cellData?.memberCount}
+						okrCount={cellData?.okrCount}
+						krCount={cellData?.krCount}
+						opacity={0.1}
+						radialCount={Enums.ONE}
+						colors={['#ffffff']}
+						labels={['Performance']}
+						chartHight={'140'}
+						paneBackgroundColor={'rgba(244, 241, 248, 0.2)'}
+					/>
+					{/* <ProgressChart
 						progress={cellData?.teamProgress}
 						memberCount={cellData?.memberCount}
 						okrCount={cellData?.okrCount}
@@ -46,7 +52,7 @@ const HeatChartTooltip: React.FC<any> = (props: any) => {
 						progressColor={'#ffffff'}
 						opacity={0.1}
 						t={t}
-					/>
+					/> */}
 				</Box>
 			</ClickAwayListener>
 		</Popper>

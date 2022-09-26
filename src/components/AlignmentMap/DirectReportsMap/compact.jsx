@@ -163,7 +163,11 @@ export default class DirectReportsMapCompact extends SampleBase {
 				filteredData = dynamicNodes.filter(
 					(item) =>
 						item.employeeId === this.props.userDetail.employeeId ||
-						item.organisationId === this.props.organisationFilterData[0].organisationId
+						item.directReportsTeamResponse.filter(
+							(team) => team.teamId === this.props.organisationFilterData[0].organisationId
+						).length
+					//  === this.props.organisationFilterData[0].organisationId
+					// item.organisationId === this.props.organisationFilterData[0].organisationId
 				);
 				// this.createLayout(filteredData);
 			}
@@ -221,11 +225,11 @@ export default class DirectReportsMapCompact extends SampleBase {
 									connectors={connectors2}
 									getConnectorDefaults={getConnectorDefaults}
 									getNodeDefaults={(node) => getNodeDefaults(node, this.props.organisationFilterData, filteredData)}
-									// scrollSettings={{
-									// 	// canAutoScroll: true,
-									// 	scrollLimit: 'Infinity',
-									// 	// horizontalOffset: 0,
-									// }}
+									scrollSettings={{
+										// canAutoScroll: true,
+										scrollLimit: 'Infinity',
+										// horizontalOffset: 0,
+									}}
 								>
 									<Inject services={[LineRouting]} />
 								</DiagramComponent>

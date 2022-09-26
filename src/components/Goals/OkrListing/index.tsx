@@ -46,7 +46,6 @@ import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg
 import { OKRButton } from '../../Common/OKRButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { CycleDropdown } from '../../Common/CycleDropdown';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -73,7 +72,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		showArchiveList,
 		showHideArchiveList,
 		setArchiveMyGoalList,
-		scrollTo,
 		setHighlightGoalId,
 		addAlignmentFilter,
 		listOkrResult,
@@ -637,6 +635,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
 						item.currentValue = value;
+						// item.isScored = true;
 						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = newScore;
@@ -661,6 +660,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						if (keys.goalKeyId === goalKeyId) {
 							goalData = item;
 							keys.currentValue = value;
+							// keys.isScored = true;
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = newScore;
@@ -2275,6 +2275,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					openFeedbackType={feedback.reqType}
 					objective={feedback.okr}
 					objId={feedback.goalId}
+					krId={feedback.krId}
 					setFeedback={setFeedback}
 					userDetail={userDetail}
 					currentUser={feedback.sourceContributor}

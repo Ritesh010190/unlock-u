@@ -40,6 +40,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 	const [defaultId, setDefaultId] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [searchTyped, setSearchTyped] = useState(false);
+	const [resultResponse, setResultResponse] = useState<any>([]);
 	const [initial, setInitial] = useState<any>({
 		isLoading: false,
 		options: [],
@@ -140,6 +141,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		}
 		setLoading(false);
 		setSearchTyped(false);
+		setResultResponse(list);
 		if (list) {
 			const options = list;
 			return { options, totalCount: paggingInfo?.totalRecords };
@@ -346,8 +348,15 @@ export const SearchUsers: React.FC<any> = (props) => {
 	const getLabelKey = (option: any) => {
 		return option.searchType === 2 ? `${option.organisationName}` : `${option.firstName} ${option.lastName}`;
 	};
+
 	const leaderClicked = () => {
 		setIsLeaderClicked(true);
+	};
+
+	const handleEnterClick = (e: any) => {
+		if (e.keyCode === 13 && resultResponse.length === 1) {
+			_handleOnChange([resultResponse[0]]);
+		}
 	};
 
 	return (
@@ -413,8 +422,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 													option.firstName ? (
 														<span>
 															{t('leaderLabelText')}&nbsp;-&nbsp;
-															<span 
-																className='organization-leader-name' 
+															<span
+																className='organization-leader-name'
 																// onClick={leaderClicked}
 															>
 																{option.firstName} {option.lastName}
@@ -447,6 +456,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 						);
 					}}
 					useCache={false}
+					onKeyDown={handleEnterClick}
 				/>
 			</Box>
 		</ClickAwayListener>

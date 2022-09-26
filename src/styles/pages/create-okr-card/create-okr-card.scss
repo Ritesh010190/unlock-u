@@ -128,14 +128,42 @@
 				@include flex;
 				@include justify-content(space-between);
 				@include align-items(center);
-				padding-right: 1.5em;
 				.obj-progress {
-					max-width: calc(100% - 16px);
+					max-width: calc(100% - 53px);
+					.obj-progress-slider {
+						.progress-timestamp-info {
+							width: 43px;
+							margin-right: 10px;
+							@include flex;
+							@include justify-content(flex-end);
+						}
+						.MuiTypography-h2 {
+							color: $color-threshold;
+							sup {
+								font-size: $font-size-h6;
+								vertical-align: super;
+							}
+						}
+					}
 				}
 				.kr-progress {
 					width: 100%;
-					max-width: calc(100% - 40px);
-					padding-top: 2em;
+					max-width: calc(100% - 53px);
+					.kr-progress-slider {
+						.progress-timestamp-info {
+							width: 43px;
+							margin-right: 10px;
+							@include flex;
+							@include justify-content(flex-end);
+						}
+						.MuiTypography-h2 {
+							color: $color-threshold;
+							sup {
+								font-size: $font-size-h6;
+								vertical-align: super;
+							}
+						}
+					}
 				}
 			}
 			.add-kr {

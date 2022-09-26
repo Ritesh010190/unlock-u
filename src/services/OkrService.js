@@ -1,4 +1,4 @@
-import { getRequest, postRequest, deleteRequest, putRequest } from '../config/auth';
+import { getRequest, postRequest, deleteRequest, putRequest, postRequestFreeTrial, downloadXLSFile } from '../config/auth';
 import {
 	OKR_LISTING,
 	ADD_GOALS,
@@ -18,6 +18,7 @@ import {
 	QUARTER_REPORT,
 	STATUS_REPORT,
 	PROGRESS_REPORT,
+	PERSONAL_FEEDBACK_REPORT,
 	GET_OWNER_TEAMS,
 	MY_GOAL_DETAIL,
 	ALIGNMENT_GRAPH_DETAIL,
@@ -66,6 +67,11 @@ import {
 	UPDATE_CONFIDENCE,
 	GET_WEEKLY_TREND_DETAILS,
 	GET_CONFIDENCE_ALERT,
+	FREE_TRIAL,
+	FREE_TRIAL_EMAILID,
+	FREE_TRIAL_DOMAIN,
+	FREE_TRIAL_PASSWORD,
+	PEOPLEVIEW_PERSONAL_FEEDBACK,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -105,6 +111,7 @@ export const downloadPdfAPI = (data) => postRequest(`${DOWNLOAD_GOAL_PDF}?${data
 export const fetchQuarterReportAPI = (data) => getRequest(`${QUARTER_REPORT}?${data}`, data);
 export const fetchStatusReportAPI = (data) => getRequest(`${STATUS_REPORT}?${data}`, data);
 export const fetchProgressReportAPI = (data) => getRequest(`${PROGRESS_REPORT}?${data}`, data);
+export const fetchFeedbackReportAPI = (data) => downloadXLSFile(`${PERSONAL_FEEDBACK_REPORT}?${data}`, data);
 export const updateSequenceAPI = (data) => putRequest(`${UPDATE_OKR_SEQUENCE}`, data);
 
 /** okr master data API */
@@ -128,6 +135,7 @@ export const changeOwnerDataApi = (data) => putRequest(`${OWNER_CHANGE_DATA}/${d
 export const updateProgressApi = (data) => putRequest(`${UPDATE_PROGRESS}`, data);
 export const recentContributorAPI = (data) => getRequest(`${RECENT_CONTRIBUTION_LIST}?${data}`, data);
 export const virtualAlignmentAPI = (data) => getRequest(`${VIRTUAL_ALIGNMENT}?${data}`, data);
+export const peopleViewFeedbackAPI = (data) => getRequest(`${PEOPLEVIEW_PERSONAL_FEEDBACK}?${data}`, data);
 
 // Archve details
 
@@ -163,3 +171,10 @@ export const updateConfidenceApi = (data) => putRequest(`${UPDATE_CONFIDENCE}`, 
 export const getWeeklyTrendDetailsAPI = (data) => getRequest(`${GET_WEEKLY_TREND_DETAILS}?${data}`, data);
 export const getConfidenceAlertAPI = (data) => getRequest(`${GET_CONFIDENCE_ALERT}?${data}`, data);
 
+//Free Trial
+export const freeTrialApi = (data) => postRequestFreeTrial(`${FREE_TRIAL}`, data, { isProfileUrl: true });
+export const freeTrialApiEmailId = (data) =>
+	postRequestFreeTrial(`${FREE_TRIAL_EMAILID}`, data, { isProfileUrl: true });
+export const freeTrialApiDomain = (data) => postRequestFreeTrial(`${FREE_TRIAL_DOMAIN}`, data, { isProfileUrl: true });
+export const freeTrialApiPassword = (data) =>
+	postRequestFreeTrial(`${FREE_TRIAL_PASSWORD}`, data, { isProfileUrl: true });
