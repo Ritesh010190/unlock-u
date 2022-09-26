@@ -17,18 +17,23 @@ import {
 	getRandomBackgroundColor,
 	getRandomColor,
 	formatDate,
+	getMonthDate,
 	abbreviateNumber,
 	getCurrentQuarterAndYear,
 } from '../../../config/utils';
 import { AddIconSvg, EditIcon, ExternalContributorIcon } from '../../../config/svg/CommonSvg';
+import _ from 'lodash';
+import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
+import DatePicker from '../../Common/DatePicker';
 import { Enums } from '../../../config/enums';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import moment from 'moment';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import KeyboardBackspaceIcon from '@material-ui/icons/KeyboardBackspace';
+import { AvatarGroup } from '@material-ui/lab';
 import { OKRButton } from '../../Common/OKRButton';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import '../../../styles/pages/drawer/assignTargetPanel.scss';
@@ -46,6 +51,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		handleNext,
 		handleCancel,
 		targetValue,
+		dueCycle,
 		setCallOut,
 		anchorElCallouts,
 		setAnchorElCallouts,
@@ -65,9 +71,10 @@ export const ContributorList: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [prevValue, setPrevValue] = useState<any>({});
 	const [hasError, setHasError] = useState<boolean>(false);
-	const { year } = getCurrentQuarterAndYear();
+	const { year, quarterSymbol } = getCurrentQuarterAndYear();
 	const [subModalProps, setSubModalProps] = useState<any>(null);
 	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
+	const selectedYear = getLocalStorageItem('year') || year;
 
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {

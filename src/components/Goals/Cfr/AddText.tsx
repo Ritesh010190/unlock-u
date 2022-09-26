@@ -35,7 +35,6 @@ export const AddText: React.FC<any> = (props) => {
 		isTaskEdited,
 		setShowDialog,
 		setIsTaskEdited,
-		handleEnterClick,
 	} = props;
 	const { t } = useTranslation();
 	const [errorText, setErrorText] = useState<any>('');
@@ -91,7 +90,6 @@ export const AddText: React.FC<any> = (props) => {
 							}
 						}}
 						inputProps={{ maxLength: maxLength }}
-						onKeyDown={handleEnterClick}
 					/>
 				</>
 			)}

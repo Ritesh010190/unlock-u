@@ -615,11 +615,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 																	setSelectedDateRange(range);
 																}
 															}}
-															bottomChildComponent={getDueDaysText(
-																keyData?.startDate,
-																keyData.dueDate,
-																selectedCycleDetails
-															)}
+															bottomChildComponent={getDueDaysText(keyData?.startDate, keyData.dueDate, selectedCycleDetails)}
 															allCycleDetails={allCycleDetails}
 															selectedCycleDetails={selectedCycleDetails}
 															setSelectedCycleDetails={setSelectedCycleDetails}
@@ -655,21 +651,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													// appDrawerInfo={props.appDrawerInfo}
 												/>
 											) : (
-												<Box className='kr-progress'>
-													<Box className='kr-progress-slider'>
-														<Box className='progress-timestamp-info'>
-															<Typography variant='h2'>
-																0<sup>%</sup>
-															</Typography>
-														</Box>
-														<Slider
-															aria-label={t('MyGoalProgressSlider')}
-															valueLabelDisplay='off'
-															marks={false}
-															disabled
-														/>
-														{/* <Typography variant='h6'>{t('noMetricSelected')}</Typography> */}
-													</Box>
+												<Box className='obj-progress'>
+													<Slider
+														aria-label={t('MyGoalProgressSlider')}
+														valueLabelDisplay='off'
+														marks={false}
+														disabled
+													/>
+													<Typography variant='h6'>{t('noMetricSelected')}</Typography>
 												</Box>
 											)}
 										</Box>

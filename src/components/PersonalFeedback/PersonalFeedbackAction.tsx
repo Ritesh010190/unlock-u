@@ -12,7 +12,7 @@ import {
 	ClickAwayListener,
 	ListItemText,
 } from '@material-ui/core';
-import { GiveFeedbackIcon, AskFeedbackIcon, RequestOneOnOneIcon, ViewFeedback } from './../../config/svg/PersonalFeedbackSvg';
+import { GiveFeedbackIcon, AskFeedbackIcon, RequestOneOnOneIcon } from './../../config/svg/PersonalFeedbackSvg';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { DownFilledArrow } from '../../config/svg/ArrowSvg';
 import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
@@ -67,14 +67,6 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 					viewPersonalFeedback: false,
 					askPersonalFeedback: false,
 					givePersonalFeedback: true,
-					requestOneOnOne: false,
-				});
-				break;
-				case 'peopleViewFeedback':
-				setDrawer({
-					viewPersonalFeedback: true,
-					askPersonalFeedback: false,
-					givePersonalFeedback: false,
 					requestOneOnOne: false,
 				});
 				break;
@@ -287,14 +279,12 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 												</ListItemIcon>
 												<ListItemText primary={t('giveFeedbackPF')} />
 											</MenuItem>
-											{(currentUser && props.listOkrResult?.isReportingTo) && (
-											<MenuItem id='ppl-req-one-btn' onClick={(e) => openDrawer(e, 'peopleViewFeedback')}>
+											<MenuItem id='ppl-req-one-btn' onClick={(e) => openDrawer(e, 'requestOneOnOne')}>
 												<ListItemIcon>
-												<ViewFeedback />
+													<RequestOneOnOneIcon />
 												</ListItemIcon>
-												<ListItemText primary={t('viewFeedbackPF')} />
-											</MenuItem>)}
-											
+												<ListItemText primary={t('requestOnetoOne')} />
+											</MenuItem>
 										</MenuList>
 									</ClickAwayListener>
 								</Paper>
@@ -313,8 +303,6 @@ export const PersonalFeedbackAction: React.FC<any> = (props) => {
 					feedbackData={props.feedbackData}
 					showPersonalFeedback={showPersonalFeedback}
 					setFeedbackData={setFeedbackData}
-	                currentUser={currentUser}
-						 
 				/>
 			)}
 			{drawer.askPersonalFeedback && (

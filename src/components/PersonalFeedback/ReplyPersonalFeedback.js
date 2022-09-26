@@ -34,7 +34,6 @@ export const ReplyPersonalFeedback = (props) => {
 		fetchGiveFeedback,
 		setLoader,
 		loader,
-		isPeoplePage,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -306,7 +305,7 @@ export const ReplyPersonalFeedback = (props) => {
 
 						<ListItem>
 							<Box className='feedback-message'>
-								<Typography>{t('commentLabel')}</Typography>
+								<Typography>{t('ReplyPersonalFeedbackComment')}</Typography>
 								<Typography>{data.sharedRemark}</Typography>
 							</Box>
 						</ListItem>
@@ -406,29 +405,23 @@ export const ReplyPersonalFeedback = (props) => {
 						) : (
 							<ListItem className='okr-form-action-wrap'>
 								<Box className='okr-form-action'>
-									{
-									!isPeoplePage && 
-										<Button
-											id={`view-pf-requestbtn-${data.feedbackDetailId}`}
-											className='request-btn'
-											color='primary'
-											onClick={handleRequestOneOnOne}
-										>
-											{t('requestOnetoOne')}
-										</Button>
-									}
-									{
-										(!isPeoplePage || isPeoplePage && data.isFeedbackEditable) && 
-										<Button
-											className='submitBtn btn-primary '
-											type='submit'
-											color='primary'
-											onClick={handleReplyToFeedback}
-											id={`view-pf-replybtn-${data.feedbackDetailId}`}
-										>
-											{t('reply')}
-										</Button>
-									}
+									<Button
+										id={`view-pf-requestbtn-${data.feedbackDetailId}`}
+										className='request-btn'
+										color='primary'
+										onClick={handleRequestOneOnOne}
+									>
+										{t('requestOnetoOne')}
+									</Button>
+									<Button
+										className='submitBtn btn-primary '
+										type='submit'
+										color='primary'
+										onClick={handleReplyToFeedback}
+										id={`view-pf-replybtn-${data.feedbackDetailId}`}
+									>
+										{t('reply')}
+									</Button>
 								</Box>
 							</ListItem>
 						)}

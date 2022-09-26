@@ -106,8 +106,8 @@
 				&.user-col5 {
 					.user-team-chip {
 						position: relative;
-						//max-width: 12em;
-						padding: 0 8px 0 38px;
+						max-width: 12em;
+						padding: 0 10px 0 40px;
 						@include border-radius(12px);
 						font-size: $font-size-h6;
 						min-height: 22px;
@@ -128,45 +128,7 @@
 							}
 						}
 						.MuiChip-label {
-							font-size: $font-size-h6;
 							line-height: $line-height2;
-						}
-					}
-					.user-team-col {
-						margin: -10px 0 0 -5px;
-						position: relative;
-						max-width: 354px;
-						display: flex;
-						flex-direction: column;
-						.team-row {
-							display: inline-flex;
-							@include align-items(center);
-							flex-wrap: wrap;
-							//width: 100%;
-						}
-						.user-team-item {
-							@include flex;
-							@include align-items(center);
-							margin: 10px 0 0 5px;
-							.leader-icon {
-								width: 20px;
-								height: 20px;
-								padding: 0px;
-								background: $color-secondary2;
-								position: relative;
-								margin-right: -3px;
-								z-index: 9;
-								cursor: default;
-								svg {
-									width: 12px;
-									height: 12px;
-								}
-							}
-						}
-						&.user-team-multi-col {
-							.user-team-chip {
-								//max-width: 7.5em;
-							}
 						}
 					}
 				}
@@ -237,10 +199,10 @@
 					width: 10%;
 				}
 				&.user-col4 {
-					width: 17%;
+					width: 19%;
 				}
 				&.user-col5 {
-					width: 21%;
+					width: 20%;
 				}
 				&.user-col6 {
 					width: 12%;
@@ -366,7 +328,7 @@
 	width: 360px;
 	margin-top: 0.5em;
 	margin-left: -1em;
-	z-index: 99;
+	z-index: 9;
 	position: absolute;
 	left: -3em;
 	top: 2em;

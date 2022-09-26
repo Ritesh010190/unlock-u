@@ -84,10 +84,7 @@ export const getTime = (time = new Date()) => {
 	let date = new Date(time);
 	let now = moment.now();
 	if (moment(now).diff(date, 'seconds') < 40) {
-		return 'seconds ago';
-	}
-	if (moment(now).diff(date, 'minutes') < 50) {
-		return 'minutes ago';
+		return 'Few seconds ago';
 	}
 	return moment(date).add(44, 'seconds').fromNow().replace('a few', 'Few ').replace('a ', '1 ');
 };
@@ -765,8 +762,11 @@ export const checkForSpace = (value) => {
 	return value.match(/\s/g);
 };
 
-export const isConversationDisabled = (type, okr, kr, currentUser = 0) => {
-	return false;
+export const isConversationDisabled = (type, okr, kr) => {
+	return (
+		(type === 1 && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT) ||
+		(type === 2 && kr?.goalStatusId === Enums.GOAL_STATUS_DRAFT)
+	);
 };
 
 export const isConversationUnread = (type, okr, kr) => {
@@ -922,7 +922,7 @@ export const getDueDays = (startDt, endDt, checkCurrentDate) => {
 
 export const getDueDaysText = (startDt, endDt, selectedCycleDetails) => {
 	const daysdiff = getDueDays(startDt, endDt, selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID);
-	let dayText = daysdiff > 1 ? 'days' : 'day';
+	let dayText = daysdiff > 1 ? 'days' : 'day'
 	if (selectedCycleDetails?.cycleStatus !== Enums.CURRENT_CYCLE_ID) {
 		dayText = daysdiff + ' ' + dayText + ' term';
 	} else if (daysdiff < 0) {
@@ -930,7 +930,7 @@ export const getDueDaysText = (startDt, endDt, selectedCycleDetails) => {
 	} else {
 		dayText = 'Due in ' + daysdiff + ' ' + dayText;
 	}
-	return dayText;
+	return dayText
 };
 
 /**
@@ -964,7 +964,7 @@ export const confidenceIcon = (value) => {
 		case 3:
 			return <HappyEmoji />;
 		default:
-			return <NotSetEmoji />;
+			return <NotSetEmoji />
 	}
 };
 
@@ -979,20 +979,4 @@ export const confidenceIconId = (value) => {
 		default:
 			return 'conf-notset';
 	}
-};
-
-export const getPercentage = (startValue, endValue) => {
-	return Math.round((startValue / endValue) * 100);
-};
-
-export const getValueFromPercentage = (targetVal, percentage, startValue, currentValue) => {
-	return (((targetVal - startValue) * percentage) / 100 + startValue).toFixed(2);
-};
-
-export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
-	let percentage = (((currentValue - startValue) / (targetValue - startValue)) * 100).toFixed(2);
-	return percentage > 100 ? 100 : percentage;
-};
-export const openPost = (url, params) => {
-	window.open(url + params.payload, '_blank');
 };

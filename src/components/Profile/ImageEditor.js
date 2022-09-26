@@ -231,9 +231,9 @@ export const ImageEditor = (props) => {
 							disableHiDPIScaling={false}
 							// crossOrigin={'anonymous'}
 							className={image ? 'image-section-white-bg' : 'image-section'}
-							onImageReady={(event) => (event)}
-							onLoadSuccess={(imgInfo) => (imgInfo)}
-							onLoadFailure={(event) => (event)}
+							onImageReady={(event) => (event, 'onImageReady')}
+							onLoadSuccess={(imgInfo) => (imgInfo, 'imgInfo')}
+							onLoadFailure={(event) => (event, 'failure')}
 						/>
 					</Box>
 				</Box>

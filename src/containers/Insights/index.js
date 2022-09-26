@@ -23,7 +23,7 @@ import Reports from '../../components/Insights';
 import { updatePage, updateRoute, showLoader, updatePrevRoute } from '../../action/common';
 import { resetAlignment } from '../../action/alignment';
 import { resetFeedback, requestOneToOneFeedback } from '../../action/feedback';
-import { getOkrMasterData } from '../../action/myGoal';
+import { resetOkr, getOkrMasterData } from '../../action/myGoal';
 
 const mapStateToProps = (state) => {
 	return {

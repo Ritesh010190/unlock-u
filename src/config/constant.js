@@ -2,9 +2,6 @@
 import React from 'react';
 import { DefaultIcon, HayHandIcon } from './svg/CommonSvg';
 
-export const CHART_COLOR = ['#6C5BFA', '#8FC3F6', '#FA989D'];
-export const TEAMS_CHART_COLOR = ['#8FC3F6', '#FA989D', '#45E7BA'];
-
 export const APP_ID = 3;
 export const REQUEST_TYPE_OKR = 1;
 export const REQUEST_TYPE_KR = 2;
@@ -435,9 +432,3 @@ export const getPlaceHolderText = (key, isFirstTimeUser) => {
 		}
 	}
 };
-
-export const FreeTrialCredentials = {
-	userName: 'FreeTrialUser',
-	password: 'Admin@123',
-};
-export const LEARNING = 'https://academy.unlockokr.com/login/login.php';
