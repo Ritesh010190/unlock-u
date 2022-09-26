@@ -45,27 +45,30 @@ const TenureStepper = (props) => {
 
 	useEffect(() => {
 		setActiveStep(stepper.findIndex((item) => item.active));
+	}, [stepper]);
+
+	useEffect(() => {
 		if (stepper[activeStep].organisationCycleId < currentCycleId) {
 			props.setPastCycles(true);
+		} else {
+			props.setPastCycles(false);
 		}
 		setSelectedCycle(stepper[activeStep]);
 		props.getUserSelectedCycle(stepper[activeStep]);
-	}, [stepper]);
+	}, [activeStep]);
 
 	return (
 		<Box
-			className={`tenure-stepper ${
-				stepper[activeStep].organisationCycleId !== currentCycleId ? 'not-current-cycle' : ''
-			}`}
+			className={`tenure-stepper ${stepper[activeStep].organisationCycleId !== currentCycleId ? 'not-current-cycle' : ''
+				}`}
 		>
 			<OKRButton
-				title={`${
-					props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
-						? t('futureCycle')
-						: props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID
+				title={`${props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+					? t('futureCycle')
+					: props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID
 						? t('pastCycle')
 						: t('currentCycle')
-				}`}
+					}`}
 				text={stepper[activeStep] ? stepper[activeStep].label : ''}
 				variant='contained'
 				className='tenure-stepper-text'

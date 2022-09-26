@@ -1,13 +1,15 @@
 import React, { useRef, useState } from 'react';
-import { Box, MenuItem, Typography } from '@material-ui/core';
+import { Box, MenuItem, Typography, MenuList } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { DownloadIcon } from '../../../config/svg/CommonSvg';
+import { DownloadReportIcon } from '../../../config/svg/CommonSvg';
 import { CSVLink } from 'react-csv';
 import { Fragment } from 'react';
 
 export default function DownloadReports(props) {
 	let { currentYear } = getQuarterStartEnd();
+	const { t } = useTranslation();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -18,6 +20,7 @@ export default function DownloadReports(props) {
 	const statusRef = useRef();
 
 	const [progressLoader, setProgressLoader] = useState(false);
+	const [feedbackLoader, setFeedbackLoader] = useState(0);
 	const [quarterLoader, setQuarterLoader] = useState(false);
 	const [statusLoader, setStatusLoader] = useState(false);
 	const [statusReportData, setStatusReportData] = useState([]);
@@ -63,99 +66,152 @@ export default function DownloadReports(props) {
 		}
 	};
 
+	const feedbackReport = async (type) => {
+		if (!feedbackLoader) {
+			setFeedbackLoader(type);
+			await props
+				.fetchFeedbackReport(`empId=0&type=` + type)
+				.then((r) => {
+					const url = window.URL.createObjectURL(new Blob([r.data]));
+					const link = document.createElement('a');
+					link.href = url;
+					var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+					var matches = filenameRegex.exec(r.headers['content-disposition']);
+					link.setAttribute('download', matches && matches.length > 0 ? matches[1] : 'Feedback.xlsx')
+					document.body.appendChild(link)
+					link.click()
+					document.body.removeChild(link)
+					setFeedbackLoader(0);
+				})
+				.catch((e) => console.log(e));
+		}
+	};
+
 	return (
 		<Fragment>
 			{roleId !== 1 && !directReports ? (
 				<></>
 			) : (
-				<Fragment>
-					<MenuItem className='reports-download' onClick={statusReport}>
-						<DownloadIcon />
-						{statusLoader && (
-							<Box className='spinner'>
-								<Box className='bounce1'></Box>
-								<Box className='bounce2'></Box>
-								<Box className='bounce3'></Box>
-							</Box>
-						)}
-						<Typography variant='button'>Status Report</Typography>
-						<CSVLink
-							data={statusReportData}
-							headers={[
-								{ key: 'employeeCode', label: 'Employee ID' },
-								{ key: 'firstName', label: 'Employee First Name' },
-								{ key: 'lastName', label: 'Employee Last Name' },
-								{ key: 'emailId', label: 'Mail Id' },
-								{ key: 'status', label: 'Status' },
-							]}
-							filename='statusReports.csv'
-							style={{ display: 'none' }}
-							ref={statusRef}
-							target='_blank'
-						/>
-					</MenuItem>
+				<>
+					<Typography variant='h6' className='download-report-head'>
+						<Typography component={'span'}>{t('downloadReport')}</Typography>
+					</Typography>
+					<MenuList className='download-report-menu'>
+						<MenuItem className='reports-download' onClick={statusReport}>
+							<DownloadReportIcon />
+							{statusLoader && (
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
+							)}
+							<Typography variant='button'>{t('statusReport')}</Typography>
+							<CSVLink
+								data={statusReportData}
+								headers={[
+									{ key: 'employeeCode', label: 'Employee ID' },
+									{ key: 'firstName', label: 'Employee First Name' },
+									{ key: 'lastName', label: 'Employee Last Name' },
+									{ key: 'emailId', label: 'Mail Id' },
+									{ key: 'status', label: 'Status' },
+								]}
+								filename='Engagement_Report.csv'
+								style={{ display: 'none' }}
+								ref={statusRef}
+								target='_blank'
+							/>
+						</MenuItem>
 
-					<MenuItem className='reports-download' onClick={quarterReport}>
-						<DownloadIcon />
-						{quarterLoader && (
-							<Box className='spinner'>
-								<Box className='bounce1'></Box>
-								<Box className='bounce2'></Box>
-								<Box className='bounce3'></Box>
-							</Box>
-						)}
-						<Typography variant='button'>Quarter Report</Typography>
-						<CSVLink
-							data={quarterReportData}
-							headers={[
-								{ key: 'employeeId', label: 'Employee ID' },
-								{ key: 'firstName', label: 'Employee First Name' },
-								{ key: 'lastName', label: 'Employee Last Name' },
-								{ key: 'emailId', label: 'Email ID' },
-								{ key: 'reportingToFirstName', label: 'Reporting To First Name' },
-								{ key: 'reportingToLastName', label: 'Reporting To Last Name' },
-								{ key: 'objectiveName', label: 'Objective Name' },
-								{ key: 'objectiveScore', label: 'Objective Score' },
-								{ key: 'keyDescription', label: 'Key Description' },
-								{ key: 'keyStartDate', label: 'Key Start Date' },
-								{ key: 'keyDueDate', label: 'Key Due Date' },
-								{ key: 'keyScore', label: 'Key Score' },
-							]}
-							filename='quarterReports.csv'
-							style={{ display: 'none' }}
-							ref={quarterRef}
-							target='_blank'
-						/>
-					</MenuItem>
+						<MenuItem className='reports-download' onClick={quarterReport}>
+							<DownloadReportIcon />
+							{quarterLoader && (
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
+							)}
+							<Typography variant='button'>{t('quarterReport')}</Typography>
+							<CSVLink
+								data={quarterReportData}
+								headers={[
+									{ key: 'employeeId', label: 'Employee ID' },
+									{ key: 'firstName', label: 'Employee First Name' },
+									{ key: 'lastName', label: 'Employee Last Name' },
+									{ key: 'emailId', label: 'Email ID' },
+									{ key: 'reportingToFirstName', label: 'Reporting To First Name' },
+									{ key: 'reportingToLastName', label: 'Reporting To Last Name' },
+									{ key: 'objectiveName', label: 'Objective Name' },
+									{ key: 'objectiveScore', label: 'Objective Score' },
+									{ key: 'keyDescription', label: 'Key Description' },
+									{ key: 'keyStartDate', label: 'Key Start Date' },
+									{ key: 'keyDueDate', label: 'Key Due Date' },
+									{ key: 'keyScore', label: 'Key Score' },
+								]}
+								filename='Org_Progress_Report.csv'
+								style={{ display: 'none' }}
+								ref={quarterRef}
+								target='_blank'
+							/>
+						</MenuItem>
 
-					<MenuItem className='reports-download' onClick={progressReport}>
-						<DownloadIcon />
-						{progressLoader && (
-							<Box className='spinner'>
-								<Box className='bounce1'></Box>
-								<Box className='bounce2'></Box>
-								<Box className='bounce3'></Box>
-							</Box>
-						)}
-						<Typography variant='button'>Progress Report</Typography>
-						<CSVLink
-							data={progressReportData}
-							headers={[
-								{ key: 'employeeID', label: 'Employee ID' },
-								{ key: 'firstName', label: 'Employee First Name' },
-								{ key: 'lastName', label: 'Employee Last Name' },
-								{ key: 'emailId', label: 'Email ID' },
-								{ key: 'objectiveCount', label: 'Objective Count' },
-								{ key: 'krCount', label: 'KR Count' },
-								{ key: 'progressScore', label: 'Progress Score' },
-							]}
-							filename='progressReports.csv'
-							style={{ display: 'none' }}
-							ref={progressRef}
-							target='_blank'
-						/>
-					</MenuItem>
-				</Fragment>
+						<MenuItem className='reports-download' onClick={progressReport}>
+							<DownloadReportIcon />
+							{progressLoader && (
+								<Box className='spinner'>
+									<Box className='bounce1'></Box>
+									<Box className='bounce2'></Box>
+									<Box className='bounce3'></Box>
+								</Box>
+							)}
+							<Typography variant='button'>{t('progressReport')}</Typography>
+							<CSVLink
+								data={progressReportData}
+								headers={[
+									{ key: 'employeeID', label: 'Employee ID' },
+									{ key: 'firstName', label: 'Employee First Name' },
+									{ key: 'lastName', label: 'Employee Last Name' },
+									{ key: 'emailId', label: 'Email ID' },
+									{ key: 'objectiveCount', label: 'Objective Count' },
+									{ key: 'krCount', label: 'KR Count' },
+									{ key: 'progressScore', label: 'Progress Score' },
+								]}
+								filename='Status_Overview.csv'
+								style={{ display: 'none' }}
+								ref={progressRef}
+								target='_blank'
+							/>
+						</MenuItem>
+						{userDetail.directReports ? (
+							<MenuItem className='reports-download' onClick={() => { feedbackReport(1) }}>
+								<DownloadReportIcon />
+								{feedbackLoader === 1 && (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								)}
+								<Typography variant='button'>{t('directPersonalFeedbackReport')}</Typography>
+
+							</MenuItem>) : (<></>)
+						}
+						{userDetail.roleId === 1 ? (
+							<MenuItem className='reports-download' onClick={() => { feedbackReport(2) }}>
+								<DownloadReportIcon />
+								{feedbackLoader === 2 && (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								)}
+								<Typography variant='button'>{t('orgPersonalFeedbackReport')}</Typography>
+							</MenuItem>
+						) : (<></>)}
+					</MenuList>
+				</>
 			)}
 		</Fragment>
 	);

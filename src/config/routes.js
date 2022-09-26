@@ -53,6 +53,7 @@ import TermsOfUse from '../components/TermsOfUse';
 import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
+import FreeTrial from '../containers/Guest/FreeTrial';
 // import { GApageView } from './utils';
 import Footer from '../containers/Footer';
 
@@ -64,7 +65,7 @@ export default function AppRoutes(props) {
 	);
 	const location = useLocation();
 	useEffect(() => {
-		process.env.REACT_APP_ENV === "trial" && GApageView(window.location.pathname + window.location.search);
+		process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
 	}, [location.pathname]);
 	useEffect(() => {
 		window.addEventListener('productfruits_card_custom_btn_click', (e) => {
@@ -92,8 +93,11 @@ export default function AppRoutes(props) {
 					window.productFruits.api.tours.advanceToNextStep(2500);
 				}
 			});
-		}
+		};
 	}, []);
+	// useEffect(() => {
+	// 	GApageView(window.location.pathname + window.location.search);
+	// }, [location.pathname]);
 	const switchUser = (e, type, url) => {
 		e.preventDefault();
 		removeLocalStorageItem('currentUser');
@@ -103,9 +107,10 @@ export default function AppRoutes(props) {
 			setLocalStorageItem('LoginAs', 'admin');
 			setLoginAs('admin');
 			if (url === ALIGNMENTMAPS) {
-				process.env.REACT_APP_ENV === "trial" && GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
+				process.env.REACT_APP_ENV === 'trial' &&
+					GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
 			} else if (url === REPORTS) {
-				process.env.REACT_APP_ENV === "trial" && GAevent('Reports', 'Clicked Reports Section', 'Reports');
+				process.env.REACT_APP_ENV === 'trial' && GAevent('Reports', 'Clicked Reports Section', 'Reports');
 			}
 			history.push(url);
 			store.dispatch(updateRoute(url));
@@ -113,9 +118,10 @@ export default function AppRoutes(props) {
 			setLocalStorageItem('LoginAs', 'user');
 			setLoginAs('user');
 			if (url === ALIGNMENTMAPS) {
-				process.env.REACT_APP_ENV === "trial" && GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
+				process.env.REACT_APP_ENV === 'trial' &&
+					GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
 			} else if (url === REPORTS) {
-				process.env.REACT_APP_ENV === "trial" && GAevent('Reports', 'Clicked Reports Section', 'Reports');
+				process.env.REACT_APP_ENV === 'trial' && GAevent('Reports', 'Clicked Reports Section', 'Reports');
 			}
 			store.dispatch(updateRoute(url));
 			history.push(url);
@@ -451,6 +457,7 @@ export default function AppRoutes(props) {
 	const LogoutComponent = () => <Logout {...props} />;
 	const InternalServerErrorComponent = () => <InternalServerError {...props} />;
 	const UnderMaintainenceComponent = () => <UnderMaintainence {...props} />;
+	const FreeTrialComponent = () => <FreeTrial {...props} />;
 
 	return (
 		<Switch>
@@ -465,6 +472,7 @@ export default function AppRoutes(props) {
 			<Route path={'/logout'} exact component={LogoutComponent} />
 			<Route path={'/500'} exact component={InternalServerErrorComponent} />
 			<Route path={'/under-maintenance'} exact component={UnderMaintainenceComponent} />
+			<Route path={'/free-trial'} exact component={FreeTrialComponent} />
 
 			<RenderRoute>
 				<PrivateRoute path={ADMIN} exact component={Admin} />
