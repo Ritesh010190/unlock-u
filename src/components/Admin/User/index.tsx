@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
 	Typography,
 	List,
@@ -15,6 +15,9 @@ import {
 	ListItemText,
 	TextField,
 	InputAdornment,
+	IconButton,
+	Popper,
+	ClickAwayListener,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import {
@@ -29,7 +32,7 @@ import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { deleteUsers, editUsers } from '../AdminConstant';
 import { NoAdminRecords } from '../CommonComponent/NoAdminRecords';
-import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
+import { BorderCheckboxIcon, CheckedIcon, LeaderIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { OKRButton } from '../../Common/OKRButton';
 import {
 	UnLockIcon,
@@ -54,6 +57,8 @@ import { CreateUser } from './CreateUser/CreateUser';
 import { UserSearchListPopover } from '../CommonComponent/UserSearchListPopover';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import UserImage from '../../../images/my-user-bg.svg';
+import { OKRPopper } from '../../Common/OKRPopper';
+import { TeamList } from '../../Common/TeamList';
 
 export const User: React.FC<any> = (props) => {
 	const {
@@ -88,6 +93,9 @@ export const User: React.FC<any> = (props) => {
 
 	const [editUserDetails, setEditUserDetail] = useState<any>({});
 	const [isUserEdited, setIsUserEdited] = useState(false);
+	const [anchorTeamEl, setAnchorTeamEl] = useState<HTMLElement | null>(null);
+	const [openPopper, setOpenPopper] = useState<boolean>(false);
+	const [currentUser, setCurrentUser] = useState<any>(0);
 
 	useEffect(() => {
 		if (props.listUsersPending && (!props.listUsersResult || props.listUsersResult.length === 0)) {
@@ -487,8 +495,60 @@ export const User: React.FC<any> = (props) => {
 		setOpenManageUserPermDrawer(!openManageUserPermDrawer);
 		setSelectedUser(user);
 	};
-	
+
 	/***** ========== Search List User Popover End =========== *****/
+	const handleTeamOpen = (event: any, employeeId: any) => {
+		setAnchorTeamEl(event.currentTarget);
+		setOpenPopper(true);
+		setCurrentUser(employeeId);
+	};
+	const handleTeamClose = () => {
+		setOpenPopper(false);
+		setAnchorTeamEl(null);
+		setCurrentUser(0);
+	};
+
+	const teamDisplayLogic = (team: any, charLength: any) => {
+		return (
+			<Box className='user-team-item'>
+				{team.isTeamLeader && (
+					<IconButton className='leader-icon'>
+						<LeaderIcon />
+					</IconButton>
+				)}
+				<Chip
+					className='user-team-chip'
+					style={{
+						backgroundColor: getRandomBackgroundColor(team?.backGroundColorCode),
+						color: getRandomColor(team?.colorCode),
+					}}
+					avatar={
+						team?.imagePath ? (
+							<Avatar className='avatar-default' alt={team?.teamName} src={team?.imagePath} />
+						) : (
+							<Avatar
+								style={{
+									backgroundColor: getRandomBackgroundColor(team?.backGroundColorCode),
+									color: getRandomColor(team?.colorCode),
+								}}
+								src={team?.imagePath}
+							>
+								{getUserName({
+									firstName: '',
+									lastName: '',
+									fullName: team?.teamName,
+								})}
+							</Avatar>
+						)
+					}
+					label={
+						team?.teamName.length > charLength ? <>{team?.teamName.substring(0, charLength)}...</> : team?.teamName
+					}
+				/>
+			</Box>
+		);
+	};
+
 	return (
 		<Box className='admin-tabpanel-inner'>
 			<Box className='admin-tabpanel-head'>
@@ -755,7 +815,7 @@ export const User: React.FC<any> = (props) => {
 					)}
 				</>
 			)}
-			
+
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 				<Box className='user-listing-area'>
 					{userList &&
@@ -834,50 +894,49 @@ export const User: React.FC<any> = (props) => {
 										</Box>
 										<Box className='user-actions'>
 											{
-											// checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
-											// 	<>
-											// 		{user && user.lockStatus === -1 && (
-											// 			//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-											// 			<OKRButton
-											// 				title={getTranslationText('userAlreadyUnlocked')}
-											// 				className='unlock-purple-btn'
-											// 				icon={<UnLockIcon />}
-											// 				id={`unlock-icon-${user?.employeeId}`}
-											// 			/>
-											// 		)}
-											// 		{user && user.lockStatus === 0 && (
-											// 			//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-											// 			<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
-											// 				<OKRButton
-											// 					handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
-											// 					icon={<LockIcon />}
-											// 					id={`lock-icon-${user?.employeeId}`}
-											// 				/>
-											// 			</Tooltip>
-											// 		)}
-											// 		{user && user.lockStatus === 1 && (
-											// 			//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-
-											// 			<OKRButton
-											// 				title={getTranslationText('userUnclokedLabel')}
-											// 				handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
-											// 				icon={<LockIcon />}
-											// 				id={`lock-icon-${user?.employeeId}`}
-											// 			/>
-											// 		)}
-											// 		{/* lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON */}
-											// 		{user && user.lockStatus === 2 && (
-											// 			<OKRButton
-											// 				title={getTranslationText('userAlreadyUnlocked')}
-											// 				className='unlock-purple-btn'
-											// 				icon={<UnLockIcon />}
-											// 				id={`unlock-icon-${user?.employeeId}`}
-											// 			/>
-											// 		)}
-											// 	</>
-											// ) : (
-											// 	<></>
-											// )
+												// checkPermission(getPermissionResult?.employeePermissions, editUsers) ? (
+												// 	<>
+												// 		{user && user.lockStatus === -1 && (
+												// 			//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
+												// 			<OKRButton
+												// 				title={getTranslationText('userAlreadyUnlocked')}
+												// 				className='unlock-purple-btn'
+												// 				icon={<UnLockIcon />}
+												// 				id={`unlock-icon-${user?.employeeId}`}
+												// 			/>
+												// 		)}
+												// 		{user && user.lockStatus === 0 && (
+												// 			//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
+												// 			<Tooltip title={getTranslationText('userUnclokedLabel')} arrow>
+												// 				<OKRButton
+												// 					handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
+												// 					icon={<LockIcon />}
+												// 					id={`lock-icon-${user?.employeeId}`}
+												// 				/>
+												// 			</Tooltip>
+												// 		)}
+												// 		{user && user.lockStatus === 1 && (
+												// 			//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
+												// 			<OKRButton
+												// 				title={getTranslationText('userUnclokedLabel')}
+												// 				handleClick={(e) => handleMenuClick(e, 'unlockOkr', user)}
+												// 				icon={<LockIcon />}
+												// 				id={`lock-icon-${user?.employeeId}`}
+												// 			/>
+												// 		)}
+												// 		{/* lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON */}
+												// 		{user && user.lockStatus === 2 && (
+												// 			<OKRButton
+												// 				title={getTranslationText('userAlreadyUnlocked')}
+												// 				className='unlock-purple-btn'
+												// 				icon={<UnLockIcon />}
+												// 				id={`unlock-icon-${user?.employeeId}`}
+												// 			/>
+												// 		)}
+												// 	</>
+												// ) : (
+												// 	<></>
+												// )
 											}
 
 											{checkPermission(getPermissionResult.employeePermissions, editUsers) ? (
@@ -966,39 +1025,49 @@ export const User: React.FC<any> = (props) => {
 										</Box>
 									</ListItem>
 									<ListItem className='user-col5'>
-										<Chip
-											className='user-team-chip'
-											style={{
-												backgroundColor: getRandomBackgroundColor(user?.employeeTeamResponses?.backGroundColorCode),
-												color: getRandomColor(user?.employeeTeamResponses?.colorCode),
-											}}
-											avatar={
-												user?.employeeTeamResponses?.imagePath ? (
-													<Avatar
-														className='avatar-default'
-														alt={user?.employeeTeamResponses?.teamName}
-														src={user?.employeeTeamResponses?.imagePath}
-													/>
-												) : (
-													<Avatar
-														style={{
-															backgroundColor: getRandomBackgroundColor(
-																user?.employeeTeamResponses?.backGroundColorCode
-															),
-															color: getRandomColor(user?.employeeTeamResponses?.colorCode),
-														}}
-														src={user?.employeeTeamResponses?.imagePath}
-													>
-														{getUserName({
-															firstName: '',
-															lastName: '',
-															fullName: user?.employeeTeamResponses?.teamName,
-														})}
-													</Avatar>
-												)
+										<Box
+											className={
+												user?.employeeTeamResponses.length > 1 ? 'user-team-col user-team-multi-col' : 'user-team-col'
 											}
-											label={user?.employeeTeamResponses?.teamName}
-										/>
+											aria-owns={openPopper ? 'mouse-over-popover' : undefined}
+											aria-haspopup='true'
+											onMouseOver={(e: any) => handleTeamOpen(e, user?.employeeId)}
+											onMouseLeave={handleTeamClose}
+										>
+											<Box className='team-row'>
+												{user?.employeeTeamResponses.length > 0 &&
+													user?.employeeTeamResponses.map((team: any, index: number) => (
+														<Fragment>
+															{index <= 1 && teamDisplayLogic(team, user?.employeeTeamResponses.length === 1 ? 14 : 5)}
+														</Fragment>
+													))}
+											</Box>
+
+											<Box className='team-row'>
+												{user?.employeeTeamResponses.length >= 3 &&
+													user?.employeeTeamResponses.map((team: any, index: number) => (
+														<Fragment>{index === 2 && teamDisplayLogic(team, 5)}</Fragment>
+													))}
+												{user?.employeeTeamResponses.length > 3 && (
+													<Box className='user-team-item'>
+														<OKRButton className='btn-count' text={`+${user?.employeeTeamResponses.length - 3}`} />
+													</Box>
+												)}
+											</Box>
+											<Popper
+												key={user?.employeeCode}
+												open={openPopper && user?.employeeId === currentUser}
+												anchorEl={anchorTeamEl}
+												transition
+												className={`popper-wrap`}
+												placement='bottom-start'
+												//container={anchorTeamEl}
+											>
+												<ClickAwayListener onClickAway={handleClose}>
+													<TeamList userList={user?.employeeTeamResponses} user={user} />
+												</ClickAwayListener>
+											</Popper>
+										</Box>
 									</ListItem>
 									{/* Out of scope for 2.9.12 */}
 									{/* <ListItem className='user-col6'>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
-import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tab, Tabs, Typography } from '@material-ui/core';
+import { Avatar, Box, ListItem, ListItemAvatar, ListItemText, Tab, Tabs } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
 import { BottomArrowIcon, ReportsIcon, TeamReportsIcon, OrgIcon, OrgReportsIcon } from '../../config/svg/CommonSvgIcon';
@@ -93,6 +93,7 @@ export const HeaderTabs: React.FC<any> = (props) => {
 				{(loggedInUserDetail.roleId === 1 || loggedInUserDetail.roleId === 2) && (
 					<Tab icon={<OrgReportsIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
 				)}
+				{/* <Tab icon={<ReportsIcon />} label={'Reports Part 2'} value={3} {...a11yProps(3)} /> */}
 			</Tabs>
 			<PopperMenu
 				anchorEl={anchorEl}

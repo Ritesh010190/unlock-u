@@ -14,7 +14,7 @@ import {
 	MenuItem,
 } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
-import { DeleteIcon, EditIcon, ExternalContributorIcon, KebabIcon, SortIcon } from '../../../config/svg/CommonSvg';
+import { DeleteIcon, EditIcon, ExternalContributorIcon, SortIcon } from '../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../Common/UserAvatarGroup';
 import {
 	abbreviateNumber,
@@ -28,7 +28,6 @@ import {
 } from '../../../config/utils';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
-import { OKRPopper } from '../../Common/OKRPopper';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import '../../../styles/pages/drawer/contributorsListPanel.scss';
 
@@ -45,7 +44,6 @@ export const KrContributorList: React.FC<any> = (props) => {
 		onDeleteContributor,
 		onEditContributor,
 		goalTypeId,
-		dueCycle,
 		sortContributorsList,
 		sortingColumn,
 		sortOrder,

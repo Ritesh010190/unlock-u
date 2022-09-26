@@ -119,7 +119,10 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 										? 'active'
 										: ''
 									}`}
-								text={item.teamName}
+								text={
+									item.teamName && item.teamName.length > 12 ? item.teamName.substring(0, 12) + '...' : item.teamName
+								}
+								title={item.teamName && item.teamName.length > 12 ? item.teamName : ''}
 								handleClick={(e) => handleFilterClick(e, item)}
 								style={{
 									backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
@@ -174,10 +177,10 @@ const TeamOkrFilters: React.FC<any> = (props) => {
 													{/* <ListItemText primary={<Typography variant='h5'>{team.teamName}</Typography>} /> */}
 													<ListItemText
 														primary={
-															<Typography variant='h5'>
-																{team.teamName && team.teamName.length > 18 ? (
+															<Typography variant='h5' className='team-filter-txt'>
+																{team.teamName && team.teamName.length > 12 ? (
 																	<Tooltip arrow title={team?.teamName} aria-label='Teams'>
-																		<Typography>{team?.teamName.substring(0, 17)}...</Typography>
+																		<Typography>{team?.teamName.substring(0, 12)}...</Typography>
 																	</Tooltip>
 																) : (
 																	<Typography>{team.teamName}</Typography>
