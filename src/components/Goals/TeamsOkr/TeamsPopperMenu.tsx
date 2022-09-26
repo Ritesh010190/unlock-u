@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import {
 	ClickAwayListener,
 	Grow,
@@ -13,11 +13,12 @@ import { KebabIcon, NudgeTeamIcon, ViewOkrIcon } from '../../../config/svg/Commo
 import { OKRButton } from '../../Common/OKRButton';
 import Feedback from '../../Feedback';
 import { getUserDetails } from '../../../config/utils';
+import { AskFeedbackIcon, GiveFeedbackIcon } from '../../../config/svg/PersonalFeedbackSvg';
 import { checkPermission } from '../../../config/rolePermission';
 import { feedbackModule } from '../../Admin/AdminConstant';
 
 export const TeamsPopperMenu: React.FC<any> = (props) => {
-	const { t, currentUser, handleMenuAction, team, type, getPermissionResult } = props;
+	const { t, currentUser, handleMenuAction, team, type, isTeamsDashboard, getPermissionResult } = props;
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [feedback, setFeedback] = useState<any>({ type: 0, open: false });

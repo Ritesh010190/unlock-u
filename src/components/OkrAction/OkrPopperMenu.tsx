@@ -23,7 +23,7 @@ import {
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
 import Feedback from '../Feedback';
-import { getCurrentUserDetails, getTeamFilterQueryString, getUserDetails } from '../../config/utils';
+import { getCurrentUserDetails, getFullName, getTeamFilterQueryString, getUserDetails } from '../../config/utils';
 import {
 	AskFeedbackIcon,
 	GiveFeedbackIcon,
@@ -108,12 +108,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpenMenu(false);
 		setDrawer({
-			viewPersonalFeedback: false,
 			askPersonalFeedback: false,
 			givePersonalFeedback: false,
 			requestOneOnOne: false,
 			employeeId: 0,
-			okrData: {},
 		});
 	};
 
@@ -171,67 +169,47 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		});
 	};
 
-	const [drawer, setDrawer] = useState<any>({
-		viewPersonalFeedback: false,
+	const [drawer, setDrawer] = useState({
 		askPersonalFeedback: false,
 		givePersonalFeedback: false,
 		requestOneOnOne: false,
 		employeeId: 0,
-		okrData: {}
 	});
 
-	const openDrawer = (e: any, type: any, employeeId: number, okrData?:any) => {
+	const openDrawer = (e: any, type: any, employeeId: number) => {
 		handleClose(e);
 		switch (type) {
 			case 'askPersonalFeedback':
 				setDrawer({
-					viewPersonalFeedback: false,
 					askPersonalFeedback: true,
 					givePersonalFeedback: false,
 					requestOneOnOne: false,
 					employeeId: employeeId,
-					okrData: {},
 				});
 				break;
 			case 'givePersonalFeedback':
 				setDrawer({
-					viewPersonalFeedback: false,
 					askPersonalFeedback: false,
 					givePersonalFeedback: true,
 					requestOneOnOne: false,
 					employeeId: employeeId,
-					okrData: {},
-				});
-				break;
-			case 'viewPersonalFeedback':
-				setDrawer({
-					viewPersonalFeedback: true,
-					askPersonalFeedback: false,
-					givePersonalFeedback: false,
-					requestOneOnOne: false,
-					employeeId: employeeId,
-					okrData: okrData,
 				});
 				break;
 			case 'requestOneOnOnePF':
 				setDrawer({
-					viewPersonalFeedback: false,
 					askPersonalFeedback: false,
 					givePersonalFeedback: false,
 					requestOneOnOne: true,
 					employeeId: employeeId,
-					okrData: {},
 				});
 				setModalOpen(true);
 				break;
 			default:
 				setDrawer({
-					viewPersonalFeedback: false,
 					askPersonalFeedback: false,
 					givePersonalFeedback: false,
 					requestOneOnOne: false,
 					employeeId: employeeId,
-					okrData: {},
 				});
 				handleClose(e);
 				break;
@@ -737,20 +715,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 														<GiveFeedbackIcon />
 													</ListItemIcon>
 													<ListItemText primary={t('giveFeedbackPF')} />
-												</MenuItem>,
-												<MenuItem
-													key={`giveDirectReport`}
-													id={`view-direct-report`}
-													onClick={(e) => {
-														e.preventDefault();
-														e.stopPropagation();
-														openDrawer(e, 'viewPersonalFeedback', okr.employeeId, okr);
-													}}
-												>
-													<ListItemIcon>
-													<ViewFeedback />
-													</ListItemIcon>
-													<ListItemText primary={t('viewFeedbackPF')} />
 												</MenuItem>,
 											]
 										) : (
@@ -1300,21 +1264,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					objectiveDetail={okr}
 					setCallOut={() => {}}
 					setAnchorElCallouts={() => {}}
-				/>
-			)}
-
-			{drawer.viewPersonalFeedback && (
-				<PersonalFeedbackDrawer
-					{...props}
-					type={'viewPersonalFeedback'}
-					openDrawer={openDrawer}
-					setDrawer={setDrawer}
-					open={drawer.viewPersonalFeedback}
-					loggedInUser={false}
-					currentUser={{ employeeId: drawer.employeeId, firstName: drawer.okrData.firstName }}
-					showPersonalFeedback={false}
-					setFeedbackData={() => {}}
-					isPeoplePage={true}
 				/>
 			)}
 

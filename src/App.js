@@ -1,5 +1,4 @@
 import React, { useEffect, Fragment } from 'react';
-import { useSelector } from 'react-redux';
 import { Typography, Box } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ThemeProvider, createTheme } from '@material-ui/core/styles';
@@ -12,43 +11,24 @@ import { msalConfig } from './config/azureAuthConfig';
 import { GAinitialize, GApageView } from './config/utils';
 import './styles/base.scss';
 import Footer from './containers/Footer';
-import AlertDialog from './components/Common/Dialog';
-import { clearLocalStorage } from './services/StorageService';
 /**
  * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
  * We recommend initializing this outside of your root component to ensure it is not re-initialized on re-renders
  */
 
 const msalInstance = new PublicClientApplication(msalConfig);
-process.env.REACT_APP_ENV === 'trial' && GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
+process.env.REACT_APP_ENV === "trial" && GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
 const App = (props) => {
 	useEffect(() => {
-		process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
-		//console.log = console.warn = console.error = () => {};
+		process.env.REACT_APP_ENV === "trial" && GApageView(window.location.pathname + window.location.search);
+		//console.log = console.warn = console.error = () => {}; 
 	}, []);
-	const isSessionExpire = useSelector((state) => state?.commonReducer?.isSessionExpire);
-	// useEffect(() => {
-	// 	GApageView(window.location.pathname + window.location.search);
-	// 	//console.log = console.warn = console.error = () => {};
-	// }, []);
 	const theme = createTheme({
 		typography: {
 			fontFamily: ['Lato', 'sans-serif'].join(','),
 		},
 	});
 	const { t } = useTranslation();
-	const handleCloseModal = (e, _type) => {
-		e.preventDefault();
-		e.stopPropagation();
-		reloadApplication();
-	};
-
-	const reloadApplication = () => {
-		clearLocalStorage();
-		sessionStorage.clear();
-		window.location.href = window.location.origin;
-	};
-
 	return (
 		<Fragment>
 			<MsalProvider instance={msalInstance}>
@@ -77,14 +57,6 @@ const App = (props) => {
 					</div>
 				</ThemeProvider>
 			</MsalProvider>
-			{isSessionExpire && (
-				<AlertDialog
-					module='relogin'
-					message={t('reloginMessage')}
-					handleCloseModal={handleCloseModal}
-					modalOpen={isSessionExpire}
-				/>
-			)}
 		</Fragment>
 	);
 };

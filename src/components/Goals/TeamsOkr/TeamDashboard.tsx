@@ -26,6 +26,7 @@ export const TeamsDashboard: React.FC<any> = (props) => {
 		teamsOKR,
 		handleCardClick,
 		cardDashboard,
+		teamsOKRData,
 	} = props;
 
 	const userDetail = getUserDetails();

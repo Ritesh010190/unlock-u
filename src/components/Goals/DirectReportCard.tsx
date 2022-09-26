@@ -91,19 +91,14 @@ export const DirectReportCard: React.FC<any> = (props) => {
 	 */
 	const createFilters = (data: any) => {
 		let flags: any = {};
-		let allTeams: any = [];
-		let newFilters = data.map((item: any) => {
-			item?.directReportsTeamResponse.filter((team: any) => {
-				if (flags[team?.teamName]) {
-					return false;
-				} else {
-					allTeams.push(team);
-					flags[team?.teamName] = true;
-					return true;
-				}
-			});
+		let newFilters = data.filter((item: any) => {
+			if (flags[item?.organizationName]) {
+				return false;
+			}
+			flags[item?.organizationName] = true;
+			return true;
 		});
-		return allTeams;
+		return newFilters;
 	};
 
 	/**
@@ -166,16 +161,10 @@ export const DirectReportCard: React.FC<any> = (props) => {
 			return;
 		}
 		let filterdata = [...filters];
-		// let filteredCardsData = copyOriginalData.filter((list: any) => list.organisationId === item.organisationId);
-		let filteredCardsData = copyOriginalData.filter((list: any) => {
-			if (list.directReportsTeamResponse.filter((team: any) => team.teamId === item.teamId).length) {
-				return list;
-			}
-		});
-
+		let filteredCardsData = copyOriginalData.filter((list: any) => list.organisationId === item.organisationId);
 		filterdata.map((item: any) => (item.isActive = false));
 		filterdata.map((orgs: any) => {
-			if (orgs.teamId === orgId) {
+			if (orgs.organisationId === orgId) {
 				orgs.isActive = true;
 				setCurrentFilter(orgs);
 			}

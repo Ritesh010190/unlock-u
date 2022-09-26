@@ -4,27 +4,9 @@
 	.obj-progress {
 		width: 100%;
 		max-width: calc(100% - 40px);
-		min-height: 45px;
+		min-height: 60px;
 		> .kr-progress {
 			max-width: 100% !important;
-		}
-		.obj-progress-slider {
-			@include flex;
-			@include align-items(flex-end);
-			.progress-timestamp-info {
-				width: 43px;
-				margin-right: 10px;
-				@include flex;
-				@include justify-content(flex-end);
-			}
-			.MuiTypography-h2 {
-				color: $color-threshold;
-				sup {
-					font-size: $font-size-h6;
-					line-height: $font-size-h6;
-					vertical-align: super;
-				}
-			}
 		}
 		button {
 			padding: 0;
@@ -35,19 +17,18 @@
 		}
 		.MuiSlider-root {
 			padding: 0;
-			width: calc(100% - 53px);
-			height: 22px;
+			height: 15px;
 			display: block;
-			margin: 0.125em 0;
+			margin: 0.25em 0;
 			.MuiSlider-rail {
-				height: 22px;
+				height: 15px;
 				opacity: 1;
 				background: $color-not-started;
-				@include border-radius(22px);
+				@include border-radius(15px);
 			}
 			.MuiSlider-track {
-				height: 22px;
-				@include border-radius(22px);
+				height: 15px;
+				@include border-radius(15px);
 			}
 			.Mui-disabled {
 				display: none;
@@ -63,30 +44,8 @@
 				opacity: 0.5;
 			}
 		}
-		.MuiTypography-h6 {
-			margin-left: 53px;
-			white-space: no-wrap;
-		}
 	}
 	.kr-progress {
-		.kr-progress-slider {
-			@include flex;
-			@include align-items(flex-end);
-			.progress-timestamp-info {
-				width: 43px;
-				margin-right: 10px;
-				@include flex;
-				@include justify-content(flex-end);
-			}
-			.MuiTypography-h2 {
-				color: $color-threshold;
-				sup {
-					font-size: $font-size-h6;
-					line-height: $font-size-h6;
-					vertical-align: super;
-				}
-			}
-		}
 		button {
 			padding: 0;
 			border: none;
@@ -96,29 +55,26 @@
 		}
 		.MuiSlider-root {
 			padding: 0;
-			width: calc(100% - 53px);
-			height: 16px;
+			height: 6px;
 			display: block;
-			margin: 3px 0;
+			margin: 0.25em 0;
 			.MuiSlider-rail {
-				height: 16px;
+				height: 6px;
 				opacity: 1;
 				background: $color-not-started;
-				@include border-radius(16px);
+				@include border-radius(15px);
 			}
 			.MuiSlider-track {
-				height: 16px;
-				@include border-radius(16px);
+				height: 6px;
+				@include border-radius(15px);
 			}
 			.Mui-disabled {
 				display: none;
 			}
 			.MuiSlider-thumb {
-				opacity: 0;
-				margin-top: 2px;
-				margin-left: -14px;
-				@include transition(default);
-				background: rgba($color-white, 0.5);
+				width: 0;
+				height: 0;
+				margin-top: 0;
 				&[aria-valuenow~='0'] {
 					margin-left: 0px;
 				}
@@ -213,7 +169,6 @@
 			}
 		}
 		.kr-settings-value {
-			margin-left: 53px;
 			@include flex;
 			@include justify-content(space-between);
 			svg {
@@ -221,7 +176,6 @@
 				height: 10px;
 				path {
 					fill: $color-secondary1;
-					stroke: $color-secondary1;
 				}
 			}
 			h6 {
@@ -230,8 +184,7 @@
 			}
 		}
 		.kr-progress-action {
-			margin-left: 53px;
-			white-space: no-wrap;
+			cursor: pointer;
 		}
 		&.no-cursor {
 			.MuiSlider-root {
@@ -246,28 +199,6 @@
 				.MuiSlider-rail,
 				.MuiSlider-track {
 					height: 6px;
-				}
-			}
-		}
-	}
-	.kr-listing-content {
-		.my-obj-listing-inner {
-			&:hover {
-				.kr-progress {
-					.MuiSlider-root {
-						.MuiSlider-thumb {
-							opacity: 1;
-						}
-					}
-				}
-				.future-progress,
-				.past-progress,
-				.people-progress {
-					.MuiSlider-root {
-						.MuiSlider-thumb {
-							opacity: 0;
-						}
-					}
 				}
 			}
 		}

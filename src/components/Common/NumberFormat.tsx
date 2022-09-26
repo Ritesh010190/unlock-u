@@ -2,7 +2,7 @@ import React from 'react';
 import NumberFormat from 'react-number-format';
 
 export const NumberFormatComponent = (props: any) => {
-	const { inputRef, onChange, name, ...other } = props;
+	const { inputRef, onChange, ...other } = props;
 	const handleValue = (values: any, value: any) => {
 		if (value === '0' || value === '') {
 			return value;
@@ -14,7 +14,7 @@ export const NumberFormatComponent = (props: any) => {
 		<NumberFormat
 			{...other}
 			getInputRef={inputRef}
-			decimalScale={props?.inputType === 'numberFieldProgress' ? 2 : 0}
+			decimalScale={0}
 			onValueChange={(values) => {
 				onChange({
 					target: {
@@ -23,7 +23,7 @@ export const NumberFormatComponent = (props: any) => {
 					},
 				});
 			}}
-			thousandSeparator={name === 'currency' ? true : false}
+			thousandSeparator
 			isNumericString
 			allowNegative={false}
 			allowLeadingZeros={true}

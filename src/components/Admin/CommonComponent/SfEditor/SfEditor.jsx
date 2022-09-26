@@ -179,7 +179,7 @@ export default class SfEditor extends React.Component {
 						...data,
 						key: data.employeeId,
 						name: data.firstName + ' ' + data.lastName,
-						value: data.firstName + ' ' + data.lastName,
+						value: data.firstName + data.lastName,
 					};
 				});
 				cb(entityList);

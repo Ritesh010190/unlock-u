@@ -60,10 +60,6 @@ export const loginRequest = {
 	scopes: ['openid', 'profile', 'offline_access', process.env.REACT_APP_AZURE_SCOPE],
 };
 
-export const loginRequestForSignIn = {
-	scopes: [process.env.REACT_APP_AZURE_SCOPE],
-};
-
 /**
  * Add here the scopes to request when obtaining an access token for MS Graph API. For more information, see:
  * https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-browser/docs/resources-and-scopes.md

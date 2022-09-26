@@ -22,7 +22,7 @@ export interface UserDataProps {
 	designation: string;
 	reportingTo: number;
 	roleId: number;
-	teamId: number[];
+	teamId: number;
 	employeeId?: number;
 }
 
@@ -35,7 +35,7 @@ export const defaultUserData: UserDataProps = {
 	designation: '',
 	reportingTo: 0,
 	roleId: 0,
-	teamId: [],
+	teamId: 0,
 };
 export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
 export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId'];
@@ -63,7 +63,7 @@ export const isFieldValid = (field: string, fieldValue: any, t: any): string => 
 		case userDataFields.lastName:
 			if (fieldValue.trim() === '') {
 				return t(userDataRequiredFieldsErrorMsg[field]);
-			}
+			} 
 			// else if (checkForSpace(fieldValue)) {
 			// 	return t(userDataRequiredFieldsErrorMsg[field + 'Invalid']);
 			// }
@@ -101,9 +101,7 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 		createUserPayload.reportingTo = payload.reportingTo[0].value;
 	}
 	if (payload.teamId && payload.teamId.length > 0) {
-		createUserPayload.teamId = payload.teamId.map((teamData: any) => {
-			return teamData.value;
-		});
+		createUserPayload.teamId = payload.teamId[0].value;
 	}
 	return createUserPayload;
 };
@@ -135,18 +133,17 @@ export const prepareEditUserFormData = (userData: any) => {
 	} else {
 		formDefaultData.reportingTo = 0;
 	}
-	formDefaultData.teamId = userData.employeeTeamResponses.map((employeeTeam: any) => {
-		return {
-			label: employeeTeam.teamName,
-			value: employeeTeam.teamId,
-			isNotDeletable: employeeTeam.isTeamLeader,
-			imagePath: employeeTeam.imagePath,
-			secondaryText: employeeTeam.organisationHead,
-			count: employeeTeam.employeeCount,
-			colorCode: employeeTeam.colorCode,
-			backGroundColorCode: employeeTeam.backGroundColorCode,
-		};
-	});
+	formDefaultData.teamId = [
+		{
+			label: userData.employeeTeamResponses.teamName,
+			value: userData.employeeTeamResponses.teamId,
+			imagePath: userData.employeeTeamResponses.imagePath,
+			secondaryText: userData.employeeTeamResponses.organisationHead,
+			count: userData.employeeTeamResponses.employeeCount,
+			colorCode: userData.employeeTeamResponses.colorCode,
+			backGroundColorCode: userData.employeeTeamResponses.backGroundColorCode,
+		},
+	];
 	formDefaultData.roleId = [
 		{
 			label: userData.roleName,

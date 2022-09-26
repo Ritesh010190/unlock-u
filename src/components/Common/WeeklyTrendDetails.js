@@ -395,7 +395,7 @@ export const WeeklyTrendDetails = (props) => {
 														if (selectionType === 'range') {
 															const startDt = moment(start);
 															const endDt = moment(end);
-															const daysDiff = getDueDays(startDt, endDt, props.userSelectedCycle);
+															const daysDiff = getDueDays(startDt, endDt);
 															setDueDaysDiff(daysDiff);
 														}
 														setSelectedDateRange(range);

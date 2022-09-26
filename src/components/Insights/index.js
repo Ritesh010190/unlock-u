@@ -1,17 +1,19 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, useRef } from 'react';
-import { Box, Typography, IconButton, makeStyles, Tooltip, Icon } from '@material-ui/core';
+import { Box, Typography, Button, Menu, MenuItem, IconButton, makeStyles, Tooltip, Icon } from '@material-ui/core';
 import Header from './Header';
 import OkrProgressChart from './OkrProgressChart/index';
 import WeeklyKRChart from './WeeklyKRChart/index';
+import WeeklyKRGrowthChart from './WeeklyKRGrowthChart/index';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
+import ExpandMoreOutlinedIcon from '@material-ui/icons/ExpandMoreOutlined';
 import { FullScreen, ExitFullScreen } from '../../config/svg/ActionSvg';
 import { TipsIcon } from '../../config/svg/CommonSvg';
 import OKRChart from './OKRChart';
 import '../../styles/pages/insight/insight.scss';
 import { useTranslation } from 'react-i18next';
-
+import ReactGA from 'react-ga';
 const useStyle = makeStyles((theme) => ({
 	fullScreen: {
 		width: '100%',
@@ -28,6 +30,7 @@ const Reports = (props) => {
 		getMostWeeklyKrReport,
 		getWeeklyKrGrowthReport,
 		getLeastRiskOkrReport,
+		getTeamPerformance,
 	} = props;
 	const classes = useStyle();
 	const [anchorEl, setAnchorEl] = useState(null);

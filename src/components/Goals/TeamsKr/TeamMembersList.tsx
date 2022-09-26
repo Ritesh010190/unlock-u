@@ -1,4 +1,5 @@
 import React, { Fragment, useState, useEffect, useRef } from 'react';
+import noRecordFound from '../../../images/search-placeholder.svg';
 import {
 	Avatar,
 	Box,
@@ -164,7 +165,6 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			isParent: false,
 			parentID: childData.organisationId,
 			teamId: childData.organisationId,
-			userTeamId: childData.organisationId,
 			startDate: keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate,
 			dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
 			isExternal: true,
