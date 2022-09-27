@@ -23,7 +23,6 @@ import {
 	getUserName,
 	isCollaboratorOkr,
 	getDueDays,
-	getDateRange,
 	getSelectedCycle,
 	getMonthDateYear,
 	getDueDaysText,
@@ -1299,6 +1298,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											modalCfrData={modalCfrData}
 											type={1}
 											okr={okr}
+											currentUser={currentUser}
 											{...props}
 										/>
 									</Box>
@@ -1322,16 +1322,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									appDrawerInfo={props.appDrawerInfo}
 								/>
 								<Box onClick={handleUserClickOnCard}>
-									{findKrStatusPending(okr) && (
-										<OkrPopperMenu
-											okr={okr}
-											type={1}
-											t={t}
-											currentUser={currentUser}
-											handleDeleteOkr={handleDeleteOkr}
-											{...props}
-											isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
-										/>
+									{currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+										<></>
+									) : (
+										findKrStatusPending(okr) && (
+											<OkrPopperMenu
+												okr={okr}
+												type={1}
+												t={t}
+												currentUser={currentUser}
+												handleDeleteOkr={handleDeleteOkr}
+												{...props}
+												isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+											/>
+										)
 									)}
 								</Box>
 							</ListItem>
@@ -1491,7 +1495,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																)}
 															</Box>
 														</Box>
-														{(currentUser || kr.isCollaborator) && !kr.isContributor && !isLocked ? (
+														{okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+														(currentUser || kr.isCollaborator) &&
+														!kr.isContributor &&
+														!isLocked ? (
 															<Fragment>
 																<OKRButton
 																	className='alignment-btn'
@@ -1793,6 +1800,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															{...props}
 															currentUser={currentUser}
 														/>
+													) : currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+														<></>
 													) : (
 														<OkrPopperMenu
 															okr={okr}
@@ -1867,7 +1876,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							<></>
 						)}
 					</Collapse>
-					{okr.expand && (
+					{okr.expand && !currentUser && (
 						<Box className='drafted-okr-actions' onClick={handleUserClickOnCard}>
 							{!showArchiveList && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT && !isLocked ? (
 								<Fragment>

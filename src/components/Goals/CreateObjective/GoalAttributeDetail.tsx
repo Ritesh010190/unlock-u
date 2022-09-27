@@ -1294,7 +1294,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 
 	const updateDueDays = (startDt: any, endDt: any, rangeSelectionType: String) => {
 		if (rangeSelectionType === 'range') {
-			const diffInDays = getDueDays(startDt, endDt);
+			const diffInDays = getDueDays(
+				startDt,
+				endDt,
+				selectedCycleDetails ? selectedCycleDetails : props.userSelectedCycle
+			);
 			setDueDaysDiff(diffInDays);
 		}
 	};

@@ -38,6 +38,14 @@
 					.MuiListItem-gutters {
 						.btn-cross {
 							right: -5px;
+							&.btn-disable {
+								svg {
+									path {
+										fill: $color-text-info;
+										stroke: $color-text-info;
+									}
+								}
+							}
 						}
 					}
 				}

@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { AlignObjective } from '../MyGoal_old/AlignObjective';
 import { ImportObjective } from '../MyGoal_old/ImportObjective';
 import { getLocalStorageItem } from '../../services/StorageService';

@@ -109,7 +109,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 						<></>
 					) : (
 						<Box className='people-header-right'>
-							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} listOkrResult={listOkrResult}/>
 						</Box>
 					)}
 				</Box>

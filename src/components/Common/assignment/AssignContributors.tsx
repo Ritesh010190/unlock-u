@@ -252,6 +252,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			imagePath: childData.imagePath,
 			organisationId: orgData.organisationId,
 			isExternal: true,
+			teamId: childData.teamId,
 			isAlreadyAligned: childData.isAlreadyAligned,
 		};
 	};
@@ -318,6 +319,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				imagePath: '',
 			});
 		}
+		
 		let ownerId = 0;
 		if (actionType === 'editKR' && okr?.goalTypeId) {
 			ownerId = okr.owner;
@@ -392,6 +394,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamName: orgData.organisationName,
 						teambackGroundColorCode: orgData.backGroundColorCode,
 						teamcolorCode: orgData.colorCode,
+						userTeamId: orgData.organisationId === 'external' ? childData.teamId : orgData.organisationId,
 						isAlreadyAligned: childData.isAlreadyAligned,
 						startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
 						targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
@@ -506,7 +509,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				goalStatusId:  actionType === 'editKR' ? (okr.goalStatusId || 2) : 2,
 				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 				year: props.userSelectedCycle?.year,
-				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID,
+				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID === 'external' ? selectedTeam.userTeamId : selectedTeam.parentID,
 				teamName: selectedTeam.teamName,
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
 				colorCode: selectedTeam.teamcolorCode,
