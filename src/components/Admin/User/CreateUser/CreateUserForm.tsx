@@ -447,7 +447,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						{(isGuidedTourShow === 'true' || isEditForm === true) && (
 							<Box className={`drawer-input-field drawer-input-field-col2`}>
 								<Box
-									className={`field-col2 ${
+									className={`team-field-col2 ${
 										formError[userDataFields.teamId] && formError[userDataFields.teamId]
 											? 'select-error helperText-bottom '
 											: ''
@@ -476,7 +476,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										noOptionsMessage={<NoSearchRecord />}
 										showNoOptions={emptyRecords.team === true}
 										fetchAsyncData={false}
-										isSingleSelection={true}
+										isSingleSelection={false}
 										performSearch={(searchText: string) => {
 											if (searchText.length > 3) {
 												setEmptyRecords({ ...emptyRecords, team: true });
