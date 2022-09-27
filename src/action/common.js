@@ -60,7 +60,6 @@ export const getCycleDetails = (id) => {
 	};
 };
 
-
 export const getPreviousCycleDetails = (id) => {
 	return () => {
 		return getPreviousCycleDetailsApi(id);
@@ -202,5 +201,10 @@ export const getUserSelectedCycle = (payload) => ({
 
 export const teamCycleDetails = (payload) => ({
 	type: actionTypes.TEAM_CYCLE_DETAILS,
+	payload,
+});
+
+export const showIdleStatePopup = (payload) => ({
+	type: actionTypes.IDLE_STATE_SESSION_EXPIRE,
 	payload,
 });

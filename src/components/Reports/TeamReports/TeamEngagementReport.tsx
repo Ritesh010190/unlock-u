@@ -10,11 +10,12 @@ import moment from 'moment';
 import { useSnackbar } from 'notistack';
 import _ from 'lodash';
 import { useEffect } from 'react';
+import { ReportsLineChart } from '../HighchartReports/ReportsLineChart';
+import { TEAMS_CHART_COLOR } from '../../../config/constant';
+import { ReportsColumnChart } from '../HighchartReports/ReportsColumnChart';
 
 const TeamEngagementReport: React.FC<any> = (props: any) => {
 	const {
-		getTeamProgressDetails,
-		okrNatures,
 		getLeadingTeamsDetails,
 		leadingTeams,
 		headTitle,
@@ -217,9 +218,9 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 			setMaxValueRecord(maxVal || {});
 			setDataLoaded(true);
 			setReportsData({
-				myOrgMemberProgressDetails: prepareChartData(res.teamOrgMemberEngagementDetails),
+				myOrgMemberProgressDetails: prepareChartData(res.teamMemberEngagementDetails),
 				myProgressDetails: prepareChartData(res.teamEngagementProgressDetails),
-				myTeamMemberProgressDetails: prepareChartData(res.teamMemberEngagementDetails),
+				myTeamMemberProgressDetails: prepareChartData(res.teamOrgMemberEngagementDetails),
 			});
 		} else {
 			enqueueSnackbar(t('internalServerError'), {
@@ -234,7 +235,6 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 		const { checked } = e.target;
 		let natures = [...nature];
 		let allTeams = [...teams];
-		let numOfFilters = 0;
 		if (filterType === 'natureOfOkr') {
 			let updateNature = natures.map((item: any) => {
 				if (item.okrNatureId === filterId) {
@@ -336,7 +336,17 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 						{t('overallPerformanceLabel')}
 						<span>{t('overAllCurrentDate', { currentDate: moment(new Date()).format('MMMM D, YYYY') })}</span>
 					</Typography>
-					<CombinationChart
+					<ReportsColumnChart
+						{...props}
+						t={t}
+						progress={maxOverAllProgress}
+						engagementDataOverall={engagementData?.teamEngagementProgressOverall}
+						engagementData={engagementData}
+						colors={TEAMS_CHART_COLOR}
+						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostEngaggedTeamLabel')]}
+						yAxisText={'Engagement Count'}
+					/>
+					{/* <CombinationChart
 						progress={maxOverAllProgress}
 						engagementDataOverall={engagementData?.teamEngagementProgressOverall}
 						{...props}
@@ -345,13 +355,26 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 						color2={color2}
 						color3={color3}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostEngaggedTeamLabel')]}
-					/>
+					/> */}
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4' className='title-center'>
 						{t('fourWeekReportLabel')}
 					</Typography>
-					<Line
+					<ReportsLineChart
+						{...props}
+						t={t}
+						colors={TEAMS_CHART_COLOR}
+						showLegend={true}
+						dataLoaded={dataLoaded}
+						maxValueRecord={maxValueRecord}
+						reportsData={reportsData}
+						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostEngaggedTeamLabel')]}
+						teamReportEngagement={true}
+						xAxisText={'Weeks'}
+						yAxisText={'Progress'}
+					/>
+					{/* <Line
 						{...props}
 						t={t}
 						color1={color1}
@@ -363,7 +386,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 						reportsData={reportsData}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostEngaggedTeamLabel')]}
 						teamReportEngagement={true}
-					/>
+					/> */}
 				</Box>
 			</Box>
 		</>

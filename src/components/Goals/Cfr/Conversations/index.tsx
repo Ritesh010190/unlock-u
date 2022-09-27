@@ -58,7 +58,7 @@ export const Conversations: React.FC<any> = (props) => {
 	const [listData, setListData] = useState<any[]>([]);
 	const [disableBtn, setDisableBtn] = useState<boolean>(false);
 	const [listPending, setListPending] = useState<boolean>(true);
-	
+
 	React.useEffect(() => {
 		setListPending(true);
 		getConversation();
@@ -339,7 +339,7 @@ export const Conversations: React.FC<any> = (props) => {
 	return (
 		<>
 			<Box className='cfr-tab-inner-head'>
-				{!isPastCycle ?
+				{!isPastCycle ? (
 					<AddText
 						{...props}
 						tabSelected={tabSelected}
@@ -368,13 +368,12 @@ export const Conversations: React.FC<any> = (props) => {
 						isTaskEdited={isTaskEdited}
 						setIsTaskEdited={setIsTaskEdited}
 						setShowDialog={setShowDialog}
-					/> :
+					/>
+				) : (
 					<Box className='task-help-text'>
-						<Typography className='helper-text'>
-							{t('conversationsNotPermitted')}
-						</Typography>
+						<Typography className='helper-text'>{t('conversationsNotPermitted')}</Typography>
 					</Box>
-				}
+				)}
 				<Box className='count-head'>
 					<Typography variant='body2'>
 						{conversationCount} {t('commentsLabel')}

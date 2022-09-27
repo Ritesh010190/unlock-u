@@ -10,6 +10,9 @@ import moment from 'moment';
 import { useSnackbar } from 'notistack';
 import _ from 'lodash';
 import { useEffect } from 'react';
+import { ReportsLineChart } from '../HighchartReports/ReportsLineChart';
+import { CHART_COLOR } from '../../../config/constant';
+import { ReportsColumnChart } from '../HighchartReports/ReportsColumnChart';
 
 const MyEngagementReport: React.FC<any> = (props: any) => {
 	const {
@@ -299,7 +302,17 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						{t('overallPerformanceLabel')}
 						<span>{t('overAllCurrentDate', { currentDate: moment(new Date()).format('MMMM D, YYYY') })}</span>
 					</Typography>
-					<CombinationChart
+					<ReportsColumnChart
+						{...props}
+						t={t}
+						progress={maxOverAllProgress}
+						engagementDataOverall={engagementData?.myEngagementProgressOverall}
+						engagementData={engagementData}
+						colors={CHART_COLOR}
+						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
+						yAxisText={'Engagement Count'}
+					/>
+					{/* <CombinationChart
 						progress={maxOverAllProgress}
 						engagementDataOverall={engagementData?.myEngagementProgressOverall}
 						engagementData={engagementData}
@@ -309,13 +322,24 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						color2={color2}
 						color3={color3}
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
-					/>
+					/> */}
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4' className='title-center'>
 						{t('fourWeekReportLabel')}
 					</Typography>
-					<Line
+					<ReportsLineChart
+						{...props}
+						showLegend={true}
+						dataLoaded={dataLoaded}
+						maxValueRecord={maxValueRecord}
+						reportsData={reportsData}
+						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
+						colors={CHART_COLOR}
+						xAxisText={'Weeks'}
+						yAxisText={'Progress'}
+					/>
+					{/* <Line
 						{...props}
 						t={t}
 						color1={color1}
@@ -326,7 +350,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						maxValueRecord={maxValueRecord}
 						reportsData={reportsData}
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
-					/>
+					/> */}
 				</Box>
 			</Box>
 		</>

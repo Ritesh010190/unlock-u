@@ -2,6 +2,7 @@ import React, { Fragment, useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Drawer, IconButton, MenuItem, Select, Tab, Tabs, Typography, Box } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { DownloadIcon } from '../../config/svg/CommonSvgIcon';
 import LinearLoader from '../Common/Loader';
 import ViewPersonalFeedback from './ViewPersonalFeedback';
 import RequestPersonalFeedback from './RequestPersonalFeedback';
@@ -9,15 +10,18 @@ import GivePersonalFeedback from './GivePersonalFeedback';
 import RequestOneOnOne from './RequestOneOnOne';
 import AlertDialog from '../Common/Dialog';
 import { DrawerTransitionSetting } from '../../config/utils';
+import { OKRButton } from '../Common/OKRButton';
 
 const PersonalFeedbackDrawer = (props) => {
-	const { type, openDrawer, loggedInUser, currentUser, showPersonalFeedback, setFeedbackData } = props;
+	const { type, openDrawer, loggedInUser, currentUser, showPersonalFeedback, setFeedbackData, isPeoplePage } = props;
 	const { t } = useTranslation();
 	const givenListRef = useRef(null);
 	const [modalWarningOpen, setWarningModalOpen] = useState(false);
 	const [formDataUpdated, setFormDataUpdated] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const [tabValue, setTabValue] = useState(0);
+	const [peopleFeedbackLoader, setPeopleFeedbackLoader] = useState(false);
+	const [isDownloadDisabled, setIsDownloadDisabled] = useState(false);
 
 	useEffect(() => {
 		if ((type === 'givePersonalFeedback' || type === 'askPersonalFeedback') && tabValue !== 0) {
@@ -68,6 +72,26 @@ const PersonalFeedbackDrawer = (props) => {
 			setFeedbackData(null);
 		}
 	};
+	const feedbackReport = async () => {
+		if (!peopleFeedbackLoader) {
+			setPeopleFeedbackLoader(true);
+			await props
+				.fetchFeedbackReport(`empId=${currentUser.employeeId}&type=3`)
+				.then((r) => {
+					const url = window.URL.createObjectURL(new Blob([r.data]));
+					const link = document.createElement('a')
+					link.href = url
+					var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+					var matches = filenameRegex.exec(r.headers['content-disposition']);
+					link.setAttribute('download', matches && matches.length> 0 ? matches[1] : 'Feedback.xlsx')
+					document.body.appendChild(link)
+					link.click()
+					document.body.removeChild(link)
+					setPeopleFeedbackLoader(false);
+				})
+				.catch((e) => console.log(e));
+		}
+	};
 
 	return (
 		<Fragment>
@@ -85,7 +109,12 @@ const PersonalFeedbackDrawer = (props) => {
 				</IconButton>
 				<Box className='drawer-area'>
 					<Box className='drawer-head drawer-head-tabs'>
-						{type === 'viewPersonalFeedback' && <Typography variant='h3'>{t('viewFeedbackPF')}</Typography>}
+						{type === 'viewPersonalFeedback' && <Typography variant='h3'>{
+							!currentUser ?
+								t('viewFeedbackPF') : t('peoplePersonalFeedback', {
+									name: currentUser.firstName
+								})
+						}</Typography>}
 						{type === 'givePersonalFeedback' &&
 							(loggedInUser && !Boolean(props.feedbackData) ? (
 								<Tabs
@@ -136,6 +165,9 @@ const PersonalFeedbackDrawer = (props) => {
 								</MenuItem>
 							</Select>
 						)}
+						{(currentUser && isDownloadDisabled) && 
+							<OKRButton className='btn-circle-blue' icon={<DownloadIcon />} title={'Download'} handleClick={() => { feedbackReport() }} ></OKRButton>
+						}
 					</Box>
 					{loader && (
 						<Box className='loader-wrap'>
@@ -156,6 +188,8 @@ const PersonalFeedbackDrawer = (props) => {
 										loggedInUser={loggedInUser}
 										currentUser={currentUser}
 										feedbackData={props.feedbackData}
+										setIsDownloadDisabled={setIsDownloadDisabled}
+										isPeoplePage={isPeoplePage}
 									/>
 								)}
 								{type === 'askPersonalFeedback' && (

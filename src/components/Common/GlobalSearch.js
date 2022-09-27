@@ -34,6 +34,7 @@ const GlobalSearch = (props) => {
 	const [loading, setLoading] = useState(false);
 	const [searchTyped, setSearchTyped] = useState(true);
 	const [searchClass, setSearchClass] = useState(false);
+	const [searchResult, setSearchResult] = useState([]);
 	const [initial, setInitial] = useState({
 		isLoading: false,
 		options: [],
@@ -114,8 +115,10 @@ const GlobalSearch = (props) => {
 		setSearchTyped(false);
 		if (list) {
 			const options = list;
+			setSearchResult(options);
 			return { options, totalCount: paggingInfo?.totalRecords || 0 };
 		} else {
+			setSearchResult([]);
 			return { options: [], totalCount: 0 };
 		}
 	};
@@ -214,7 +217,7 @@ const GlobalSearch = (props) => {
 			if (props.module === 'myGoal') {
 				try {
 					ref.current.blur();
-				} catch (err) {}
+				} catch (err) { }
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -238,7 +241,7 @@ const GlobalSearch = (props) => {
 					page: 1,
 					selected: [],
 				});
-			} catch (err) {}
+			} catch (err) { }
 		}
 	};
 
@@ -260,7 +263,7 @@ const GlobalSearch = (props) => {
 					selected: [],
 				});
 			}
-		} catch (err) {}
+		} catch (err) { }
 	};
 
 	const changeRoute = (e, type, option) => {
@@ -287,7 +290,7 @@ const GlobalSearch = (props) => {
 				page: 1,
 				selected: [],
 			});
-		} catch (err) {}
+		} catch (err) { }
 		if (type === 1) {
 			props.resetAlignment();
 			props.resetOkr();
@@ -301,6 +304,23 @@ const GlobalSearch = (props) => {
 			history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
 			ref.current.clear();
+		}
+	};
+
+	const handleEnterClick = (e) => {
+		if (e.keyCode === 13 && searchResult.length === 1) {
+			if (module === 'global') {
+				// Execute the search on enter click.
+				setLocalStorageItem('currentUser', JSON.stringify(searchResult[0]));
+				props.resetOkr();
+				props.updatePrevRoute(props.currentRoute);
+				history.push(USER_VIEW);
+				props.updateRoute(USER_VIEW);
+				ref.current.clear();
+			} else if (module === 'myGoal') {
+				props.onSelectedUser(searchResult);
+				ref.current.clear();
+			}
 		}
 	};
 
@@ -376,6 +396,7 @@ const GlobalSearch = (props) => {
 						);
 					}}
 					useCache={false}
+					onKeyDown={handleEnterClick}
 				/>
 			</Box>
 		</ClickAwayListener>
