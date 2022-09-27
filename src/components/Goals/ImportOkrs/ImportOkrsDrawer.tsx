@@ -3,11 +3,14 @@ import { Box } from '@material-ui/core';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { ImportOKR } from '.';
 import AlertDialog from '../../Common/Dialog';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import { getUserDetails } from '../../../config/utils';
 
 export const ImportOkrsDrawer: React.FC<any> = (props) => {
 	const { t, openImportDrawer, loader, handleImportDrawerClose } = props;
 	const [okrKrSelectionData, setOkrKrSelectionData] = useState<any>({});
 	const [tabSelected, setTabSelected] = React.useState<Number>(2);
+	const [importButtonDisabled, setImportButtonDisabled] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState({
 		open: false,
 		data: null,
@@ -17,6 +20,8 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 		tabToOpen: '',
 	});
 	const [titleValue, setTitleValue] = useState<any>({ krCount: 0, OkrCount: 0 });
+	const userDetail: any = getUserDetails();
+
 	const handleImportDrawerAction = (event: any, type: string) => {
 		if (tabSelected === 2 && Object.keys(okrKrSelectionData).length > 0) {
 			if (type === 'cancel') {
@@ -27,10 +32,56 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 					type: 'import',
 				});
 			} else {
-				handleImportDrawerClose(okrKrSelectionData, type);
+				handleImportLibraryDrawerClose(okrKrSelectionData, type);
 			}
 		} else {
-			handleImportDrawerClose({}, 'cancel');
+			handleImportLibraryDrawerClose({}, 'cancel');
+		}
+	};
+
+	const handleImportLibraryDrawerClose = async (data: any, type: string) => {
+		if (type === 'cancel') {
+			props.setOpenImportDrawer(false);
+		} else {
+			setImportButtonDisabled(true);
+			let importOkrData: any[] = [];
+			const selectedYear = getLocalStorageItem('year') || props.year;
+			Object.keys(data).forEach((okrKey: any) => {
+				let importKrData: any = {
+					employeeId: userDetail.employeeId,
+					year: selectedYear,
+					objectiveName: data[okrKey].okrName,
+					objectiveCycleId: props.cycleId,
+					goalNatureId: 0,
+					importKeyResults: []
+				}
+				Object.keys(data[okrKey].krList).forEach((krKey: any) => {
+					importKrData.importKeyResults.push({
+						keyDescription: data[okrKey].krList[krKey],
+						metricId: 0,
+						currencyId: 0,
+						currencyCode: ""
+					})
+				});
+				importOkrData.push(importKrData);
+			});
+			const response = await props.postOkrImport(importOkrData);
+			setImportButtonDisabled(false);
+			if (Boolean(response) && response.data.status === 200) {
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				props.showApiMsgs(`${messages} `, 'success');
+				props.setOpenImportDrawer(false);
+				props.fetchOkr();
+
+			} else {
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				props.showApiMsgs(`${messages} `, 'error');
+				props.setLoader(false);
+			}
 		}
 	};
 
@@ -39,9 +90,11 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 		if (type === 1) {
 			setOkrKrSelectionData({});
 			if (modalProps.openType !== 'tab') {
-				handleImportDrawerClose({}, 'cancel');
+				handleImportLibraryDrawerClose({}, 'cancel');
 			}
-			setTabSelected(parseInt(modalProps.tabToOpen));
+			if (modalProps.openType === 'tab') {
+			  setTabSelected(parseInt(modalProps.tabToOpen));
+			}
 		}
 		setModalProps({
 			...modalProps,
@@ -95,7 +148,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				}
-				isSaveButtonDisabled={tabSelected === 2 && Object.keys(okrKrSelectionData).length === 0}
+				isSaveButtonDisabled={tabSelected === 2 && (Object.keys(okrKrSelectionData).length === 0 || importButtonDisabled)}
 				moreButton={false}
 				saveButtonText={t('importBtnLevel')}
 				handleDrawerClose={(event) => handleImportDrawerAction(event, 'cancel')}

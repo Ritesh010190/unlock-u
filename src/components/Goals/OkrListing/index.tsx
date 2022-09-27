@@ -997,48 +997,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleOpenImportDrawer = (event: any) => {
 		setOpenImportDrawer(true);
 	};
-	const handleImportDrawerClose = async (data: any, type: string) => {
-		if (type === 'cancel') {
-			setOpenImportDrawer(false);
-		} else {
-			let importOkrData: any[] = [];
-			const selectedYear = getLocalStorageItem('year') || year;
-			Object.keys(data).forEach((okrKey: any) => {
-				let importKrData: any = {
-					employeeId: userDetail.employeeId,
-					year: selectedYear,
-					objectiveName: data[okrKey].okrName,
-					objectiveCycleId: cycleId,
-					goalNatureId: 0,
-					importKeyResults: []
-				}
-				Object.keys(data[okrKey].krList).forEach((krKey: any) => {
-					importKrData.importKeyResults.push({
-						keyDescription: data[okrKey].krList[krKey],
-						metricId: 0,
-						currencyId: 0,
-						currencyCode: ""
-					})
-				});
-				importOkrData.push(importKrData);
-			});
-			const response = await props.postOkrImport(importOkrData);
-			if (Boolean(response) && response.data.status === 200) {
-				const responseAPI = response.data.messageList;
-				const keys = Object.keys(responseAPI);
-				const messages = keys.map((item) => responseAPI[item]);
-				showApiMsgs(`${messages} `, 'success');
-				setOpenImportDrawer(false);
-				props.fetchOkr();
-			} else {
-				const responseAPI = response.data.messageList;
-				const keys = Object.keys(responseAPI);
-				const messages = keys.map((item) => responseAPI[item]);
-				showApiMsgs(`${messages} `, 'error');
-				setLoader(false);
-			}
-		}
-	};
+	
 	const getListing = () => {
 		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
 		return (
@@ -2170,8 +2129,12 @@ export const OkrListing: React.FC<any> = (props) => {
 							{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
 								<CreateAlignOkr
 									{...props}
+									setOpenImportDrawer={setOpenImportDrawer}
+									year={year}
+									cycleId={cycleId}
+									showApiMsgs={showApiMsgs}
+									setLoader={setLoader}
 									handleOpenImportDrawer={handleOpenImportDrawer}
-									handleImportDrawerClose={handleImportDrawerClose}
 									openImportDrawer={openImportDrawer}
 									showAddGoalForm={showAddGoalFormAndUpdateList}
 									panelOpenFrom={HOME}
