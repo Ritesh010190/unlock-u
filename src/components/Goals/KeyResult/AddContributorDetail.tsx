@@ -248,7 +248,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	}, [krContributorDetail.startDate, krContributorDetail.dueDate]);
 
 	const updateDueDays = (startDt: any, endDt: any) => {
-		const diffInDays = getDueDays(startDt, endDt, props.userSelectedCycle);
+		const diffInDays = getDueDays(startDt, endDt);
 		setDueDaysDiff(diffInDays);
 	};
 	const dateChangeHandler = (range: any, start: any, end: any, selectionType: any) => {
@@ -381,7 +381,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								if (selectionType === 'range') {
 									const startDt = moment(start);
 									const endDt = moment(end);
-									const daysDiff = getDueDays(startDt, endDt, props.userSelectedCycle);
+									const daysDiff = getDueDays(startDt, endDt);
 									setDueDaysDiff(daysDiff);
 								}
 								setSelectedDateRange(range);
@@ -482,7 +482,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 											InputLabelProps={{
 												shrink: true,
 											}}
-											name={selectedMetric.name !== 'Percentage' ? 'currency' : ''}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 											InputProps={{
 												...(selectedMetric.name !== 'Percentage' && {
@@ -539,7 +538,6 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 												shrink: true,
 											}}
 											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-											name={selectedMetric.name !== 'Percentage' ? 'currency' : ''}
 											InputProps={{
 												...(selectedMetric.name !== 'Percentage' && {
 													inputComponent: NumberFormatComponent,

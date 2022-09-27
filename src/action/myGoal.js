@@ -16,7 +16,6 @@ import {
 	fetchQuarterReportAPI,
 	fetchStatusReportAPI,
 	fetchProgressReportAPI,
-	fetchFeedbackReportAPI,
 	getGoalsDetailsAPI,
 	updateSequenceAPI,
 	getOkrMasterDataApi,
@@ -64,11 +63,6 @@ import {
 	updateConfidenceApi,
 	getWeeklyTrendDetailsAPI,
 	getConfidenceAlertAPI,
-	freeTrialApi,
-	freeTrialApiEmailId,
-	freeTrialApiDomain,
-	freeTrialApiPassword,
-	peopleViewFeedbackAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -467,12 +461,6 @@ export const fetchProgressReport = (data) => {
 	};
 };
 
-export const fetchFeedbackReport = (data) => {
-	return () => {
-		return fetchFeedbackReportAPI(data);
-	};
-};
-
 export const updateSequence = (data) => {
 	return () => {
 		return updateSequenceAPI(data);
@@ -506,14 +494,7 @@ export const getOkrMasterData = () => {
 						};
 					});
 					response.data.entity.confidenceMapping = confidenceMapping;
-					let metrics = [];
-					// remove no unit and boolean metrics
-					response.data.entity.metricMasters.forEach((element) => {
-						if (element.metricId !== 4 && element.metricId !== 5) {
-							metrics.push(element);
-						}
-					});
-					response.data.entity.metricMasters = metrics;
+
 					dispatch(getOkrMasterCompleted(response.data));
 				} else {
 					dispatch(getOkrMasterFailed(response));
@@ -663,12 +644,6 @@ export const updateProgress = (data) => {
 export const virtualAlignment = (data) => {
 	return () => {
 		return virtualAlignmentAPI(data);
-	};
-};
-
-export const peopleViewFeedback = (data) => {
-	return () => {
-		return peopleViewFeedbackAPI(data);
 	};
 };
 
@@ -985,120 +960,4 @@ export const getConfidenceAlertDetails = (data) => {
 				dispatch(fetchConfidenceAlertFailed(error));
 			});
 	};
-};
-//Free Trial Env Trial
-const freeTrialApiPending = () => ({
-	type: actionTypes.FREE_TRIAL_PENDING,
-});
-const freeTrialApiSuccess = (payload) => ({
-	type: actionTypes.FREE_TRIAL_SUCCESS,
-	payload,
-});
-const freeTrialApiFailure = (error) => ({
-	type: actionTypes.FREE_TRIAL_FAILED,
-	error,
-});
-export const freeTrialApiDetails = (data) => (dispatch) => {
-	dispatch(freeTrialApiPending());
-	return freeTrialApi(data)
-		.then((response) => {
-			if (response?.status === 200) {
-				dispatch(freeTrialApiSuccess(response?.data));
-				return response;
-			} else {
-				dispatch(freeTrialApiFailure(response?.response?.data?.messageList.emailId));
-				return response.response.data.messageList.emailId;
-			}
-		})
-		.catch((error) => {
-			console.log(error, 'error');
-			dispatch(freeTrialApiFailure(error));
-		});
-};
-//Free Trial Email Env Trial
-const freeTrialApiEmailIdPending = () => ({
-	type: actionTypes.FREE_TRIAL_EMAILID_PENDING,
-});
-const freeTrialApiEmailIdSuccess = (payload) => ({
-	type: actionTypes.FREE_TRIAL_EMAILID_SUCCESS,
-	payload,
-});
-const freeTrialApiEmailIdFailure = (error) => ({
-	type: actionTypes.FREE_TRIAL_EMAILID_FAILED,
-	error,
-});
-export const freeTrialApiEmailIdDetails = (data) => (dispatch) => {
-	dispatch(freeTrialApiEmailIdPending());
-	return freeTrialApiEmailId(data)
-		.then((response) => {
-			if (response?.status === 200) {
-				dispatch(freeTrialApiEmailIdSuccess(response?.data));
-				return '';
-			} else {
-				dispatch(freeTrialApiEmailIdFailure(response?.response?.data?.messageList.emailId));
-				return response.response.data.messageList.emailId;
-			}
-		})
-		.catch((error) => {
-			console.log(error, 'error');
-			dispatch(freeTrialApiEmailIdFailure(error));
-		});
-};
-//Free Trial Domain Env Trial
-const freeTrialApiDomainPending = () => ({
-	type: actionTypes.FREE_TRIAL_DOMAIN_PENDING,
-});
-const freeTrialApiDomainSuccess = (payload) => ({
-	type: actionTypes.FREE_TRIAL_DOMAIN_SUCCESS,
-	payload,
-});
-const freeTrialApiDomainFailure = (error) => ({
-	type: actionTypes.FREE_TRIAL_DOMAIN_FAILED,
-	error,
-});
-export const freeTrialApiDomainDetails = (data) => (dispatch) => {
-	dispatch(freeTrialApiDomainPending());
-	return freeTrialApiDomain(data)
-		.then((response) => {
-			if (response?.status === 200) {
-				dispatch(freeTrialApiDomainSuccess(response?.data));
-				return '';
-			} else {
-				dispatch(freeTrialApiDomainFailure(response?.response?.data?.messageList?.domainName));
-				return response.response.data.messageList.domainName;
-			}
-		})
-		.catch((error) => {
-			console.log(error, 'error');
-			dispatch(freeTrialApiDomainFailure(error));
-		});
-};
-//Free Trial Password Env Trial
-const freeTrialApiPasswordPending = () => ({
-	type: actionTypes.FREE_TRIAL_PASSWORD_PENDING,
-});
-const freeTrialApiPasswordSuccess = (payload) => ({
-	type: actionTypes.FREE_TRIAL_PASSWORD_SUCCESS,
-	payload,
-});
-const freeTrialApiPasswordFailure = (error) => ({
-	type: actionTypes.FREE_TRIAL_PASSWORD_FAILED,
-	error,
-});
-export const freeTrialApiPasswordDetails = (data) => (dispatch) => {
-	dispatch(freeTrialApiPasswordPending());
-	return freeTrialApiPassword(data)
-		.then((response) => {
-			if (response?.status === 200) {
-				dispatch(freeTrialApiPasswordSuccess(response?.data));
-				return '';
-			} else {
-				dispatch(freeTrialApiPasswordFailure(response?.response?.data?.messageList?.password));
-				return response.response.data.messageList.password;
-			}
-		})
-		.catch((error) => {
-			console.log(error, 'error');
-			dispatch(freeTrialApiPasswordFailure(error));
-		});
 };

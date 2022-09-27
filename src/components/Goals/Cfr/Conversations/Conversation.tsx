@@ -7,7 +7,7 @@ import { isConversationDisabled, isConversationUnread } from '../../../../config
 import { useTranslation } from 'react-i18next';
 
 export const Conversation: React.FC<any> = (props) => {
-	const { handleCfrOpen, kr, okr, type, selectTab, currentUser } = props;
+	const { handleCfrOpen, kr, okr, type, selectTab } = props;
 	const { t } = useTranslation();
 	const handleOpen = (event: any) => {
 		handleCfrOpen(event, type, kr, okr, selectTab);
@@ -20,7 +20,7 @@ export const Conversation: React.FC<any> = (props) => {
 				handleClick={(e) => handleOpen(e)}
 				className={`conversation-btn`}
 				id={`conv-btn-${id}`}
-				disabled={isConversationDisabled(type, okr, kr, currentUser)}
+				disabled={isConversationDisabled(type, okr, kr)}
 				icon={
 					<Badge
 						variant='dot'

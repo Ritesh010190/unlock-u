@@ -1,7 +1,6 @@
 export const BaseUrl = process.env.REACT_APP_API_BASEURL;
 export const BaseBlobUrl = process.env.REACT_APP_BLOB_BASEURL;
 
-export const TrialEnvApiUrl = 'https://unlockokr-apim-trial.azure-api.net';
 /** notification */
 export const NOTIFICATION_BASE_URL = `${BaseUrl}/notification/api/v2/OkrNotifications`;
 
@@ -42,7 +41,7 @@ export const AdminRoles = `${BaseUrl}/okrauth`;
 export const BulkCsvTemplateUrl = `${BaseBlobUrl}/common/BulkUploadEmployeeTemplate.csv`;
 
 /**Bulk Emails CSV Template url */
-export const BulkEmailCsvTemplateUrl = `${BaseBlobUrl}/common/BulkEmailUpdateTemplate.csv`;
+export const BulkEmailCsvTemplateUrl = `${BaseBlobUrl}/common/BulkEmailUpdate.csv`;
 
 /** team management  */
 export const OkrTeamManagement = `${BaseUrl}/team`;
@@ -61,6 +60,3 @@ export const okrConversation = `${BaseUrl}/conversation`;
 
 /** Checkins */
 export const okrCheckins = `${BaseUrl}/checkin`;
-
-// Trial Env Api
-export const OkrTrialEnv = `${TrialEnvApiUrl}/okrtrial`;

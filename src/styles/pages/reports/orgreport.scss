@@ -8,7 +8,7 @@
 	position: sticky;
 	top: 4.5em;
 	.MuiTypography-h4 {
-		margin-bottom: 14px !important;
+		margin-bottom: 5px !important;
 	}
 	.radial-chart-area {
 		.radial-chart-ct-image {
@@ -17,7 +17,7 @@
 	}
 }
 .org-okr-count {
-	margin-top: 2em;
+	margin-top: 1.375em;
 	@include flex;
 	@include justify-content(center);
 	ul {
@@ -170,7 +170,6 @@
 		.tooltip-head {
 			@include flex;
 			@include justify-content(space-between);
-			margin-bottom: 10px;
 			.MuiTypography-body1 {
 				font-weight: $font-weight-bold;
 				margin-bottom: 5px;

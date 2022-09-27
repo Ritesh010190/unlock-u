@@ -1,6 +1,5 @@
 import * as React from 'react';
-import { useState, useEffect, useRef } from 'react';
-import { Box, List, ListItem, Typography } from '@material-ui/core';
+import { Box, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
@@ -11,7 +10,6 @@ import { Enums } from '../../../config/enums';
 import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
 import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import moment from 'moment';
-import AlertDialog from '../../Common/Dialog';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -21,67 +19,18 @@ export const QuesAns: React.FC<any> = (props) => {
 		canCheckInEdit,
 		viewToShow,
 		editCheckIn,
+		currentDate,
 		isEdit,
 		// showQuestionHeading,
 		selectedUser,
 		selectedDate,
 		setIsDataSaving,
-		defaultCheckInData,
 	} = props;
 	const { t } = useTranslation();
-	const ref = useRef<any>(null);
-	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
-	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
-
-	useEffect(() => {
-		document.addEventListener('click', handleClickOutside, true);
-		return () => {
-			document.removeEventListener('click', handleClickOutside, true);
-		};
-	}, [isFormEdited]);
-
-	const isDataChanged = () => {
-		let isChanged = false;
-		defaultCheckInData.forEach((element: any, index: number) => {
-			if (element?.checkInDetails !== checkInData[index].checkInDetails) {
-				if (
-					(!checkInData[index].checkInDetails || checkInData[index].checkInDetails?.trim() === '' || checkInData[index].checkInDetails?.trim() === '<p></p>' ||
-						checkInData[index].checkInDetails?.trim() === '<p><br></p>') && element.checkInDetails === '') {
-					
-				} else{
-					isChanged = true;
-				}
-			}
-		});
-		return isChanged;
-	}
-	const handleClickOutside = (event: any) => {
-		if (ref.current && !ref.current?.contains(event.target) && isFormEdited && isDataChanged()) {
-			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if (dialogDiv.length === 0 || (!dialogDiv[0].contains(event.target))) {
-				event.preventDefault();
-				event.stopPropagation();
-				setModalProps({ open: true, event: event })
-			}
-		} else {
-		}
-	};
-	const handleCloseModal = async (e: any, type: any) => {
-		e.preventDefault();
-		if (type === 1) {
-			await setIsFormEdited(false);
-			const { target } = modalProps.event;
-			const clonedNativeEvent = document.createEvent('HTMLEvents');
-			clonedNativeEvent.initEvent('click', true, false);
-			target.dispatchEvent(clonedNativeEvent);
-		}
-		setModalProps({ open: false, event: {} });
-	};
-
 
 	return (
 		<>
-			<div className='ques-ans-area' ref={ref}>
+			<Box className='ques-ans-area'>
 				<Box className='ques-ans-head'>
 					{/* {showQuestionHeading() ? (
 						<Typography variant='h3'>{t('checkinsHeading')}</Typography>
@@ -98,13 +47,16 @@ export const QuesAns: React.FC<any> = (props) => {
 								disabled={isEdit}
 								id={'edit-res-btn'}
 							></OKRButton>
-
+							
 							{/* {console.log('checkInData', checkInData[0])} */}
-							{checkInData[0]?.isAfterCycleCutoff && (
-								<Typography className='text-style' variant='body2'>
+							{checkInData[0]?.isAfterCycleCutoff && 
+								<Typography 
+									className='text-style'
+									variant='body2'
+								>
 									Last updated on {moment(checkInData[0]?.checkInSubmitDate).format('MM/DD/YYYY')}
 								</Typography>
-							)}
+							}
 						</Box>
 					)}
 				</Box>
@@ -161,10 +113,7 @@ export const QuesAns: React.FC<any> = (props) => {
 												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
 												value={item.checkInDetails}
 												skipBlankCheck={true}
-												handleEditorChange={(value: string) => {
-													setIsFormEdited(true)
-													handleQuestionChange(value, item, index)
-												}}
+												handleEditorChange={(value: string) => handleQuestionChange(value, item, index)}
 												id={`question-${index}`}
 												editorId={`question-${index}`}
 												toolbarSettings={toolbarNoSimleySettings}
@@ -203,15 +152,7 @@ export const QuesAns: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				)}
-				{modalProps.open && (
-					<AlertDialog
-						module='checkinUnsaved'
-						message={t('checkinUnsavedMessage')}
-						handleCloseModal={handleCloseModal}
-						modalOpen={modalProps.open}
-					/>
-				)}
-			</div>
+			</Box>
 		</>
 	);
 };

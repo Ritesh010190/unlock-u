@@ -3,10 +3,14 @@ import React, { useState, useEffect, Fragment, useCallback, useRef } from 'react
 import {
 	Avatar,
 	Box,
+	Button,
 	ClickAwayListener,
+	Collapse,
 	FormLabel,
 	Grow,
 	InputAdornment,
+	ListItemAvatar,
+	ListItemText,
 	MenuItem,
 	MenuList,
 	Paper,
@@ -16,12 +20,14 @@ import {
 } from '@material-ui/core';
 import moment from 'moment';
 import { OKRDrawer } from '../../Common/OKRDrawer';
+import DatePicker from '../../Common/DatePicker';
 import {
 	formatDate,
 	getDateRange,
 	getDueDays,
 	getRandomBackgroundColor,
 	getRandomColor,
+	getReadTimer,
 	getUserDetails,
 	getUserName,
 	GAevent,
@@ -39,7 +45,8 @@ import {
 	NumbersIcon,
 } from '../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../Common/Dialog';
-import { AddIconSvg, AspirationalIcon, CommittedIcon, EditIcon } from '../../../config/svg/CommonSvg';
+import { OKRCKEditor } from '../../Common/OKRCKEditor';
+import { AddIconSvg, AspirationalIcon, DashIcon, CommittedIcon, EditIcon } from '../../../config/svg/CommonSvg';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 import { AssignContributors } from '../../Common/assignment/AssignContributors';
@@ -78,6 +85,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		activeOnboardingPanel,
 		getPermissionResult,
 		apiCallComplete,
+		setApiCallComplete,
 	} = props;
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -805,11 +813,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	}, [goalDetail?.okr?.startDate, goalDetail?.okr?.dueDate]);
 
 	const updateDueDays = (startDt: any, endDt: any) => {
-		const diffInDays = getDueDays(
-			startDt,
-			endDt,
-			Object.keys(okrCycleDetail).length !== 0 ? okrCycleDetail : props.userSelectedCycle
-		);
+		const diffInDays = getDueDays(startDt, endDt);
 		setDueDaysDiff(diffInDays);
 	};
 
@@ -980,6 +984,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									setSelectedDateRange={setSelectedDateRange}
 									selectedCycleDetails={okrCycleDetail}
 									showBottomText={true}
+
 								/>
 							</Box>
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
@@ -999,11 +1004,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										updateKeyAttrDetail('confidenceId', confidenceValue);
 									}}
 									confidenceValue={keyAttribute.confidenceId}
-									showWeekelyTrend={
-										goalDetail.actionType === 'editKR' &&
-										goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
-										!props.isFutureCycle
-									}
+									showWeekelyTrend={goalDetail.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT && !props.isFutureCycle }
 								/>
 							</Box>
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
@@ -1231,7 +1232,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													shrink: true,
 												}}
 												inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-												name={selectedMetricDetail?.selectedMetric?.name !== 'Percentage' ? 'currency' : ''}
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {

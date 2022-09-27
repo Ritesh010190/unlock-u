@@ -558,7 +558,7 @@ export const Goals: React.FC<any> = (props) => {
 		const filteredArray = originalGoalList.filter((item: any) => {
 			const scoreArray = filterCondition.score;
 			const checkedProgress = scoreArray?.filter((it: any) => it.checked);
-			if (checkedProgress && checkedProgress.length > 0) {
+			if (checkedProgress.length > 0) {
 				const scoreObject = checkedProgress.find((scoreItem: any) => item.okrProgress === scoreItem.code);
 				if (typeof scoreObject === 'undefined') {
 					return false;

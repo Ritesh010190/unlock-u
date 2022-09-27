@@ -1,18 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import {
-	Box,
-	Avatar,
-	Typography,
-	Grow,
-	Tooltip,
-	Popper,
-	Paper,
-	ClickAwayListener,
-	MenuItem,
-	ListItemText,
-	ListItemAvatar,
-	MenuList,
-} from '@material-ui/core';
+import { Box, Avatar, Typography, Grow, Tooltip } from '@material-ui/core';
 import { LinkIcon, ProfileIcon } from '../../config/svg/CommonSvg';
 import { ProgressUpArrow } from '../../config/svg/ArrowSvg';
 import CircularProgress from '../OkrAction/CircularProgress';
@@ -22,8 +9,6 @@ import { HOME, USER_VIEW, PEOPLEMAPS, ALIGNMENTMAPS } from '../../config/app-url
 import { setLocalStorageItem } from '../../services/StorageService';
 import { ContributorsListPopover } from './ContributorsListPopover';
 import { AlignmentOkrListPopover } from './AlignmentOkrListPopover';
-import { OKRButton } from './OKRButton';
-import ProgressLabel from './ProgressLabel';
 
 export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const { data, t, panelUsed, alignmentmapTab, cardId } = props;
@@ -34,8 +19,6 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 	const [okranchorEl, setOkrAnchorEl] = useState<any>(null);
 	const [okropen, okrsetOpen] = useState<boolean>(false);
 	const [scaleValue, setScaleValue] = React.useState<any>(1);
-	const [openTeamMenu, setOpenTeamMenu] = useState<boolean>(false);
-	const [anchorElTeam, setAnchorElTeam] = useState<HTMLElement | null>(null);
 	/**
 	 * Method to redirect user to people view when click on card
 	 * @param e eventObject
@@ -92,15 +75,6 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 		okrsetOpen(false);
 		setOkrAnchorEl(null);
 	};
-	const handleOpenTeam = (event: any) => {
-		setAnchorElTeam(event.currentTarget);
-		setOpenTeamMenu(true);
-	};
-	const handleCloseTeam = (event: any) => {
-		setAnchorElTeam(null);
-		setOpenTeamMenu(false);
-	};
-
 	return (
 		<Fragment>
 			<Grow in={true} style={{ transformOrigin: '0 0 0' }} {...(true ? { timeout: 1500 } : {})}>
@@ -290,117 +264,42 @@ export const OKRTabPanelCard: React.FC<any> = (props) => {
 						<Box className='direct-reports-bottom'>
 							<Box className='teams-tags'>
 								<Box className='team-tag recruitment-tag'>
-									{directData?.directReportsTeamResponse.length > 0 &&
-										directData?.directReportsTeamResponse.map((item: any, index: number) => (
-											<Fragment>
-												{index === 0 && (
-													<Fragment>
-														<Box
-															className='team-tag-text chandu'
-															style={{
-																backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																color: getRandomColor(item?.colorCode),
-															}}
-														>
-															{item.teamName.length > 10 ? (
-																<Tooltip title={item.teamName} aria-label='Organization Name' arrow>
-																	<Typography
-																		variant='body2'
-																		style={{
-																			color: getRandomColor(item?.colorCode),
-																		}}
-																	>
-																		{item.teamName.substring(0, 10)}...
-																	</Typography>
-																</Tooltip>
-															) : (
-																<Typography
-																	variant='body2'
-																	style={{
-																		color: getRandomColor(item?.colorCode),
-																	}}
-																>
-																	{item?.teamName}
-																</Typography>
-															)}
-														</Box>
-														<Box
-															className='team-progress'
-															style={{
-																background: item?.teamColorCode ? `#${item?.teamColorCode}` : '#bdbdbd',
-															}}
-														>
-															<Typography variant='body2'>{item?.teamScore}%</Typography>
-														</Box>
-													</Fragment>
-												)}
-											</Fragment>
-										))}
-								</Box>
-								{directData?.directReportsTeamResponse.length > 1 && (
 									<Box
-										className='direct-report-team-cont'
-										aria-owns={openTeamMenu ? 'mouse-over-popover' : undefined}
-										aria-haspopup='true'
-										onMouseOver={handleOpenTeam}
-										onMouseLeave={handleCloseTeam}
+										className='team-tag-text'
+										style={{
+											backgroundColor: getRandomBackgroundColor(directData?.backGroundColorCode),
+											color: getRandomColor(directData?.colorCode),
+										}}
 									>
-										<OKRButton className={'btn-count'} text={`+${directData?.directReportsTeamResponse.length - 1}`} />
-										<Popper
-											className='popper-menu-list team-filter-list-menu'
-											transition
-											open={openTeamMenu}
-											anchorEl={anchorElTeam}
-											placement='bottom-start'
-										>
-											<Paper>
-												<ClickAwayListener onClickAway={handleCloseTeam}>
-													<MenuList id='direct-report-team-list'>
-														{directData?.directReportsTeamResponse.length > 0 &&
-															directData?.directReportsTeamResponse.map((item: any, index: number) => (
-																<>
-																	{index > 0 && (
-																		<MenuItem key={item?.teamId} id={`team-name-${directData?.organizationName}`}>
-																			<ListItemAvatar>
-																				<Avatar
-																					className='team-avatar-small'
-																					style={{
-																						backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																						color: getRandomColor(item?.colorCode),
-																					}}
-																					//src={team?.imagePath}
-																				>
-																					{getUserName({
-																						firstName: '',
-																						lastName: '',
-																						fullName: item?.teamName,
-																					})}
-																				</Avatar>
-																			</ListItemAvatar>
-																			<ListItemText
-																				primary={
-																					<Typography variant='h5' className='team-filter-txt'>
-																						{item?.teamName && item?.teamName.length > 12 ? (
-																							<Tooltip arrow title={item?.teamName} aria-label='Teams'>
-																								<Typography>{item?.teamName.substring(0, 12)}...</Typography>
-																							</Tooltip>
-																						) : (
-																							<Typography>{item?.teamName}</Typography>
-																						)}
-																					</Typography>
-																				}
-																			/>
-																			<ProgressLabel percentage={item} />
-																		</MenuItem>
-																	)}
-																</>
-															))}
-													</MenuList>
-												</ClickAwayListener>
-											</Paper>
-										</Popper>
+										{directData?.organizationName && directData?.organizationName.length > 10 ? (
+											<Tooltip title={directData?.organizationName} aria-label='Organization Name' arrow>
+												<Typography
+													variant='body2'
+													style={{
+														color: getRandomColor(directData?.colorCode),
+													}}
+												>
+													{directData?.organizationName.substring(0, 10)}...
+												</Typography>
+											</Tooltip>
+										) : (
+											<Typography
+												variant='body2'
+												style={{
+													color: getRandomColor(directData?.colorCode),
+												}}
+											>
+												{directData?.organizationName}
+											</Typography>
+										)}
 									</Box>
-								)}
+									<Box
+										className='team-progress'
+										style={{ background: directData?.teamColorCode ? `#${directData?.teamColorCode}` : '#bdbdbd' }}
+									>
+										<Typography variant='body2'>{directData?.teamScore}%</Typography>
+									</Box>
+								</Box>
 							</Box>
 							<Box className='user-count-txt'>
 								<Tooltip title={t('contributorsLabel')} arrow>

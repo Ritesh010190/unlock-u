@@ -1,3 +1,4 @@
+import { render } from 'react-dom';
 // import './index.css';
 /**
  * Dynamic gauge
@@ -19,6 +20,7 @@ import {
 	AnnotationsDirective,
 } from '@syncfusion/ej2-react-circulargauge';
 import { SampleBase } from '../sample-base';
+let sliderValue = 60;
 // const SAMPLE_CSS = `
 // .panel {
 //     width: 105% !important;

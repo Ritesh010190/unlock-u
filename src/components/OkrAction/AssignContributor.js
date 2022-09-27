@@ -27,7 +27,6 @@ export default function AssignContributor(props) {
 				defaultFocus={defaultFocus}
 				customClass={'user-quick-search-type2'}
 				customId={'assign-contri-src'}
-				fetchCycleUsers={true}
 			/>
 
 			<Box className='contributors-chip'>

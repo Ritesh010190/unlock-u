@@ -187,9 +187,7 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 				)}
 				<Box className='note-text' id='uploaded-file-details'>
 					<Typography variant='body1' className='short-des-text'>
-						<strong>{t('RoleEditNote')}:</strong> <br />
-						{t('bulkUploadEmailNotify')} <br />
-						{t('bulkUploadEmailNotifyTwo')} <br />
+						<strong>{t('RoleEditNote')}:</strong> {t('bulkUploadEmailNotify')} <br />
 						{t('bulkUploadNotificationText')}
 					</Typography>
 				</Box>

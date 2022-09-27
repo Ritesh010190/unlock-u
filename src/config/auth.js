@@ -7,9 +7,6 @@ import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { DefaultOrigin } from '../config/constant';
 import { userIdentity, currentCycle } from '../config/utils';
-import CryptoJS from 'crypto-js';
-import store from '../store/configureStore';
-import { showIdleStatePopup } from '../action/common';
 
 const msalInstance = new PublicClientApplication(msalConfig);
 let myToken = '';
@@ -40,10 +37,8 @@ axios.interceptors.response.use(
 			return new Promise(function (resolve, reject) {
 				refreshToken(originalRequest, 'resp', resolve, reject);
 			});
-		} else if (error.response.status === 400) {
-			return error;
 		} else {
-			// reloadApplication();
+			reloadApplication();
 		}
 	}
 );
@@ -101,29 +96,6 @@ const toDate = (eObj) => {
 	return currentDate;
 };
 
-export const downloadXLSFile = async (path, data, method, axiosConfig) => {
-	// Its important to set the 'Content-Type': 'blob' and responseType:'arraybuffer'.
-	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
-	const tenantId = getLocalStorageItem('TenantId');
-
-	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
-	const token = jwtDecode(myToken || tokenId);
-	let tokenExpTime = token && token?.exp ? toDate(token.exp) : 0; // get current date
-	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 5, 0, 0); //set token exp time to 5 min before
-	axiosConfig = {...axiosConfig, responseType: 'arraybuffer'}
-	const headers = {
-		'Content-Type': 'blob',
-		OriginHost: originHost,
-		TenantId: tenantId,
-		UserIdentity: userIdentity(),
-		CurrentCycle: currentCycle(),
-		'Access-Control-Allow-Origin': '*',
-		'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
-	};
-
-	return initiateAxiosCall(method, path, headers, data, axiosConfig);
-}
-
 export const request = async (path, data, method, axiosConfig) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
 	const loginRequired = getLocalStorageItem('signInStatus');
@@ -158,36 +130,31 @@ export const request = async (path, data, method, axiosConfig) => {
 		};
 	}
 
-	// console.log('request ==> tokenExpTime ==> ', tokenExpTime, toDate(Date.now()));
+	console.log('request ==> tokenExpTime ==> ', tokenExpTime, toDate(Date.now()));
 	if (loginRequired && userDetail) {
 		if (!Boolean(token) || tokenExpTime <= toDate(Date.now())) {
-			try {
-				const response = await refreshTokenPreRequest();
-				if (response) {
-					const idToken = response.idToken ? response.idToken : null;
-					const accessToken = response.accessToken ? response.accessToken : null;
-					const token = idToken ? jwtDecode(idToken) : null;
-					if (!Boolean(token)) {
-						reloadApplication();
-					} else {
-						const tokenExpTime = token.exp ? toDate(token.exp) : null;
-						if (tokenExpTime && tokenExpTime <= toDate(Date.now())) {
-							reloadApplication();
-						} else if (idToken && accessToken) {
-							myToken = idToken;
-							setLocalStorageItem('tokenId', JSON.stringify(idToken));
-							setLocalStorageItem('accessTokenId', JSON.stringify(accessToken));
-							return initiateAxiosCall(method, path, headers, data, axiosConfig);
-						} else {
-							reloadApplication();
-						}
-					}
-				} else {
+			const response = await refreshTokenPreRequest();
+			if (response) {
+				const idToken = response.idToken ? response.idToken : null;
+				const accessToken = response.accessToken ? response.accessToken : null;
+				const token = idToken ? jwtDecode(idToken) : null;
+				if (!Boolean(token)) {
 					reloadApplication();
+				} else {
+					const tokenExpTime = token.exp ? toDate(token.exp) : null;
+					if (tokenExpTime && tokenExpTime <= toDate(Date.now())) {
+						reloadApplication();
+					} else if (idToken && accessToken) {
+						myToken = idToken;
+						setLocalStorageItem('tokenId', JSON.stringify(idToken));
+						setLocalStorageItem('accessTokenId', JSON.stringify(accessToken));
+						return initiateAxiosCall(method, path, headers, data, axiosConfig);
+					} else {
+						reloadApplication();
+					}
 				}
-			} catch (error) {
-				console.debug(error);
-				store.dispatch(showIdleStatePopup(true));
+			} else {
+				reloadApplication();
 			}
 		} else {
 			return initiateAxiosCall(method, path, headers, data, axiosConfig);
@@ -229,29 +196,6 @@ const requestImage = (path, data, method, axiosConfig) => {
 		...(axiosConfig || {}),
 	});
 };
-
-const getCryptoToken = () => {
-	let key = CryptoJS.enc.Utf8.parse('aB8978GGjkio02K4');
-	let iv = CryptoJS.enc.Utf8.parse('huI5K8o90Lhn4Jel');
-	let encryptedToken = CryptoJS.AES.encrypt(CryptoJS.enc.Utf8.parse(new Date().toUTCString()), key, {
-		keySize: 128 / 8,
-		iv: iv,
-		mode: CryptoJS.mode.CBC,
-		padding: CryptoJS.pad.Pkcs7,
-	});
-	return encryptedToken;
-};
-
-export const requestFreeTrial = (path, data, method, axiosConfig) => {
-	let headers = {};
-	headers = {
-		'Ocp-Apim-Subscription-Key': '00bcb85ed6ee444eb0abeed43f1b75fe',
-		token: getCryptoToken(),
-	};
-	return initiateAxiosCall(method, path, headers, data, axiosConfig);
-};
-
-export const postRequestFreeTrial = (path, data, axiosConfig) => requestFreeTrial(path, data, 'POST', axiosConfig);
 
 export const getRequest = (path, data, axiosConfig) => request(path, data, 'GET', axiosConfig);
 export const getRequestImage = (path, data, axiosConfig) => requestImage(path, data, 'GET', axiosConfig);
