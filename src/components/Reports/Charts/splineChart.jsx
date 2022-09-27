@@ -57,6 +57,7 @@ export class Line extends SampleBase {
 									title: 'PROGRESS',
 									labelFormat: `${this.props.isEngagement ? '{value}' : '{value}%'}`,
 									lineStyle: { width: 0 },
+									minimum: 0,
 									maximum: this.props.isEngagement
 										? this.props.maxValueRecord.progress < 50
 											? this.props.maxValueRecord.progress + 50

@@ -1,8 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect, useRef } from 'react';
-import { Box, Typography, Button, Menu, MenuItem, IconButton, makeStyles, Tooltip, Icon } from '@material-ui/core';
+import React, { useEffect } from 'react';
+import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CombinationChart } from '../Charts/CombinationChart';
 import { HeaderTooltip } from '../HeaderTooltip';
 import ReportFilter from '../Filters';
 import RadialChart from '../Charts/RadialChart';
@@ -12,15 +11,12 @@ import _ from 'lodash';
 import { getUserDetails } from '../../../config/utils';
 import TeamEngagementReport from './TeamEngagementReport';
 import moment from 'moment';
+import { ReportsGaugeChart } from '../HighchartReports/ReportsGaugeChart';
+import { TEAMS_CHART_COLOR } from '../../../config/constant';
+import { ReportsLineChart } from '../HighchartReports/ReportsLineChart';
 
 const TeamReports = (props: any) => {
 	const {
-		showLoader,
-		getAvgOkrReport,
-		getMostWeeklyKrReport,
-		getWeeklyKrGrowthReport,
-		getLeastRiskOkrReport,
-		getTeamPerformance,
 		getLeadingTeamsDetails,
 		leadingTeams,
 		getTeamOkrProgressDetails,
@@ -42,7 +38,6 @@ const TeamReports = (props: any) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
-	const loginUser = getUserDetails();
 	const [reportsData, setReportsData] = React.useState<any>({});
 	const [checkedTeam, setCheckedTeam] = React.useState<any>([]);
 	const [dataLoaded, setDataLoaded] = React.useState<boolean>(false);
@@ -335,7 +330,19 @@ const TeamReports = (props: any) => {
 							{t('overAllCurrentDate', { currentDate: moment(overAllProgress?.progressDate).format('MMMM D, YYYY') })}
 						</span>
 					</Typography>
-					<RadialChart
+					<ReportsGaugeChart
+						{...props}
+						t={t}
+						isOrgReport={false}
+						teamOkrProgress={true}
+						checkedTeam={checkedTeam}
+						overAllProgress={overAllProgress}
+						colors={TEAMS_CHART_COLOR}
+						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
+						chartHight={'244'}
+						paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
+					/>
+					{/* <RadialChart
 						isTeamReport={true}
 						{...props}
 						t={t}
@@ -346,13 +353,29 @@ const TeamReports = (props: any) => {
 						color3={'#45E7BA'}
 						overAllProgress={overAllProgress}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
-					/>
+					/> */}
 				</Box>
 				<Box className='report-col col-two-thirds'>
 					<Typography variant='h4' className='title-center'>
 						{t('fourWeekReportLabel')}
 					</Typography>
-					<Line
+					<ReportsLineChart
+						{...props}
+						t={t}
+						dataLoaded={dataLoaded}
+						overAllProgress={overAllProgress}
+						reportsData={reportsData}
+						showLegend={true}
+						maxValueRecord={maxValueRecord}
+						colors={TEAMS_CHART_COLOR}
+						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
+						isTeamReport={true}
+						checkedTeam={checkedTeam}
+						toolTipPostfix={'%'}
+						xAxisText={'Weeks'}
+						yAxisText={'Progress'}
+					/>
+					{/* <Line
 						{...props}
 						t={t}
 						dataLoaded={dataLoaded}
@@ -366,7 +389,7 @@ const TeamReports = (props: any) => {
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostProgressedTeamLabel')]}
 						isTeamReport={true}
 						checkedTeam={checkedTeam}
-					/>
+					/> */}
 				</Box>
 			</Box>
 
