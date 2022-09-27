@@ -36,6 +36,8 @@ export const OkrLibrary: React.FC<any> = (props) => {
 	useEffect(() => {
 		props.getOkrImport();
 		props.getOkrImportCategory();
+		setOkrKrSelectionData({})
+
 	}, []);
 
 	useEffect(() => {
