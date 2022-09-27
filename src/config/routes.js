@@ -63,10 +63,10 @@ export default function AppRoutes(props) {
 	const [loginAs, setLoginAs] = useState(
 		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
 	);
-	const location = useLocation();
-	useEffect(() => {
-		process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
-	}, [location.pathname]);
+	//	const location = useLocation();
+	// useEffect(() => {
+	// 	process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
+	// }, [location.pathname]);
 	useEffect(() => {
 		window.addEventListener('productfruits_card_custom_btn_click', (e) => {
 			if (e.detail.id == 'my-button-1') {
