@@ -7,7 +7,7 @@ import AlertDialog from '../../Common/Dialog';
 export const ImportOkrsDrawer: React.FC<any> = (props) => {
 	const { t, openImportDrawer, loader, handleImportDrawerClose } = props;
 	const [okrKrSelectionData, setOkrKrSelectionData] = useState<any>({});
-	const [tabSelected, setTabSelected] = React.useState<Number>();
+	const [tabSelected, setTabSelected] = React.useState<Number>(2);
 	const [modalProps, setModalProps] = useState({
 		open: false,
 		data: null,
