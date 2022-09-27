@@ -1,4 +1,5 @@
 import React, { Fragment, useState, useCallback, useEffect } from 'react';
+import noRecordFound from '../../../images/search-placeholder.svg';
 import {
 	Avatar,
 	Box,
@@ -13,6 +14,7 @@ import {
 	List,
 	TextField,
 	InputAdornment,
+	ListItemAvatar,
 } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor, formatDate } from '../../../config/utils';
 import { ExpandArrowIcon } from '../../../config/svg/CommonSvg';

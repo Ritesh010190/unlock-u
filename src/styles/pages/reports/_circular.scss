@@ -5,24 +5,8 @@
 		@include justify-content(center);
 		position: static !important;
 	}
-	&.radial-high-chart {
-		.radial-chart-area {
-			margin: 0 auto;
-			width: 320px;
-			.highcharts-container {
-				position: static !important;
-			}
-		}
-		&.org-report {
-			.radial-chart-area {
-				width: 195px;
-				margin: 0 auto;
-			}
-		}
-	}
 	.radial-chart-area {
 		position: relative;
-
 		.radial-chart-ct-image {
 			width: 69px;
 			height: 69px;
@@ -50,7 +34,7 @@
 }
 /**radial legend**/
 .radial-legend {
-	margin-top: 20px;
+	margin-top: 0.75em;
 	ul {
 		@include flex;
 		@include justify-content(center);

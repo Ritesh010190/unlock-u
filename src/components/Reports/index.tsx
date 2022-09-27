@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, useRef, Fragment } from 'react';
 import { Box } from '@material-ui/core';
 import { Header } from './Header';
 import { ReportTabPanel } from './HeaderTabs';
@@ -9,6 +9,7 @@ import MyTeamsProgress from './MyTeamProgress';
 import OrgReports from './OrgReports';
 import TeamReports from './TeamReports';
 import MyEngagementReport from './MyEngagementReport';
+import { getLocalStorageItem } from '../../services/StorageService';
 import NoReports from './NoReports';
 import TeamLoadDistribution from './TeamLoadDistribution';
 import { GAevent } from '../../config/utils';
@@ -70,9 +71,6 @@ const Reports = (props: any) => {
 							<ReportTabPanel value={tabSelected} index={2}>
 								<OrgReports {...props} />
 							</ReportTabPanel>
-							{/* <ReportTabPanel value={tabSelected} index={3}>
-								<ReportsPart2 {...props} />
-							</ReportTabPanel> */}
 						</Box>
 					</Box>
 				</Fragment>

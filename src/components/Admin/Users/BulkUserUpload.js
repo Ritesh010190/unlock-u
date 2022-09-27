@@ -263,8 +263,7 @@ export const BulkUserUpload = (props) => {
 								</Button>
 							</div>
 							<Typography className='note-content'>
-								<span className='bold'>{t('RoleEditNote')}:</span> <br />
-								{t('bulkUploadEmailNotify')}
+								<span className='bold'>{t('RoleEditNote')}:</span> {t('bulkUploadEmailNotify')}
 							</Typography>
 						</div>
 					</div>

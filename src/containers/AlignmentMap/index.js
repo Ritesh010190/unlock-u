@@ -58,8 +58,6 @@ import {
 	unlockRequest,
 	getDashboardProgress,
 	getWeeklyTrendDetails,
-	peopleViewFeedback,
-	fetchFeedbackReport,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -208,8 +206,6 @@ const mapDispatchToProps = (dispatch) =>
 			getDashboardProgress,
 			updateCurrentCycleId,
 			getWeeklyTrendDetails,
-			peopleViewFeedback,
-			fetchFeedbackReport,
 		},
 		dispatch
 	);
