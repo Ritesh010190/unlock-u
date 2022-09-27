@@ -86,7 +86,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 		e.preventDefault();
 		if (type === 1) {
 			setOkrKrSelectionData({});
-			handleImportDrawerClose({}, 'cancel');
+			handleImportLibraryDrawerClose({}, 'cancel');
 		}
 		setModalProps({
 			...modalProps,
