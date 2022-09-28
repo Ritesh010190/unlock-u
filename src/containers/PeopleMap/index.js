@@ -61,7 +61,6 @@ import {
 	requestOneToOneFeedback,
 	commentFeedback,
 } from '../../action/feedback';
-import { fetchNotification } from '../../action/notification';
 import {
 	getOnboarding,
 	updateOnboarding,
@@ -170,7 +169,6 @@ const mapDispatchToProps = (dispatch) =>
 			addOrganisationFilter,
 			fetchObjectiveList,
 			becomeContributor,
-			fetchNotification,
 			setAlignmentMapAction,
 			unlockRequest,
 			getOnboarding,

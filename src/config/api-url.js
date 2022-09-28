@@ -22,8 +22,9 @@ import {
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
 export const UNREAD_NOTIFICATION = `${NOTIFICATION_BASE_URL}/IsUnreadNotification`;
-export const NOTIFICATION_LISTING = `${NOTIFICATION_BASE_URL}/NotificationsAsync`;
-export const READ_ALERTS = `${NOTIFICATION_BASE_URL}/ReadAlerts`;
+// export const NOTIFICATION_LISTING = `${NOTIFICATION_BASE_URL}/NotificationsAsync`;
+// export const READ_ALERTS = `${NOTIFICATION_BASE_URL}/ReadAlerts`;
+export const NOTIFICATION_ALL_LISTING = `${NOTIFICATION_BASE_URL}/AllNotifications`;
 
 /** ------UserManagement------- */
 export const AZURE_SIGN_IN = `${OkrUserManagement}/Identity/userByToken`;
@@ -48,6 +49,7 @@ export const DELETE_USER = `${OkrUserManagement}/users`;
 export const CHANGE_ROLE = `${OkrAuth}/employeeRole/assignRole`;
 export const CHANGE_REPORTING = `${OkrUserManagement}/users/Reporting`;
 export const GET_USER_DETAILS = `${OkrUserManagement}/users`;
+export const IMPERSONATE_USER = `${OkrUserManagement}/Identity/ImpersonateUserByToken`;
 
 export const GET_ALL_USERS = `${UserManagement}/User/GetAllusers`;
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
@@ -123,6 +125,9 @@ export const DASHBOARD_PROGRESS = `${OkrManagement}/Dashboard/AllOkrProgressCard
 export const TEAMSOKR_PROGRESS = `${OkrManagement}/Dashboard/TeamOkrProgressCard`;
 export const TEAM_VIEW_LIST = `${OkrManagement}/Dashboard/TeamView`;
 
+/** Import api */
+export const OKR_IMPORT = `${OkrManagement}/Import`;
+export const OKR_CATEGORY_IMPORT = `${OkrManagement}/Import/ImportCategory`;
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/OkrView`;
 export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObjectiveAlignment`;

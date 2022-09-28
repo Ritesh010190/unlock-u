@@ -74,10 +74,10 @@ export const QuesAns: React.FC<any> = (props) => {
 			const clonedNativeEvent = document.createEvent('HTMLEvents');
 			clonedNativeEvent.initEvent('click', true, false);
 			target.dispatchEvent(clonedNativeEvent);
+		} else {
 		}
 		setModalProps({ open: false, event: {} });
 	};
-
 
 	return (
 		<>
