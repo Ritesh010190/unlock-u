@@ -69,6 +69,9 @@ import {
 	freeTrialApiDomain,
 	freeTrialApiPassword,
 	peopleViewFeedbackAPI,
+	getOkrImportApi,
+	getOkrImportCategoryApi,
+	postOkrImportApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1101,4 +1104,66 @@ export const freeTrialApiPasswordDetails = (data) => (dispatch) => {
 			console.log(error, 'error');
 			dispatch(freeTrialApiPasswordFailure(error));
 		});
+};
+
+
+//Import Okrs
+const getOkrImportPending = () => ({
+	type: actionTypes.OKR_IMPORT_PENDING,
+});
+const getOkrImportSuccess = (payload) => ({
+	type: actionTypes.OKR_IMPORT_SUCCESS,
+	payload,
+});
+const getOkrImportFailure = (error) => ({
+	type: actionTypes.OKR_IMPORT_FAILED,
+	error,
+});
+export const getOkrImport = (data) => (dispatch) => {
+	dispatch(getOkrImportPending());
+	return getOkrImportApi(data)
+		.then((response) => {
+			if (response.status === 200) {
+				dispatch(getOkrImportSuccess(response.data));
+			} else {
+				dispatch(getOkrImportFailure('error'));
+			}
+		})
+		.catch((error) => {
+			console.log(error, 'error');
+			dispatch(getOkrImportFailure(error));
+		});
+};
+
+const getOkrImportCategoryPending = () => ({
+	type: actionTypes.OKR_IMPORT_CATEGORY_PENDING,
+});
+const getOkrImportCategorySuccess = (payload) => ({
+	type: actionTypes.OKR_IMPORT_CATEGORY_SUCCESS,
+	payload,
+});
+const getOkrImportCategoryFailure = (error) => ({
+	type: actionTypes.OKR_IMPORT_CATEGORY_FAILED,
+	error,
+});
+export const getOkrImportCategory = (data) => (dispatch) => {
+	dispatch(getOkrImportCategoryPending());
+	return getOkrImportCategoryApi(data)
+		.then((response) => {
+			if (response.status === 200) {
+				dispatch(getOkrImportCategorySuccess(response.data));
+			} else {
+				dispatch(getOkrImportCategoryFailure('error'));
+			}
+		})
+		.catch((error) => {
+			console.log(error, 'error');
+			dispatch(getOkrImportCategoryFailure(error));
+		});
+};
+
+export const postOkrImport = (data) => {
+	return () => {
+		return postOkrImportApi(data);
+	};
 };

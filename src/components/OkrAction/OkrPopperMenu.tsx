@@ -177,10 +177,10 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		givePersonalFeedback: false,
 		requestOneOnOne: false,
 		employeeId: 0,
-		okrData: {}
+		okrData: {},
 	});
 
-	const openDrawer = (e: any, type: any, employeeId: number, okrData?:any) => {
+	const openDrawer = (e: any, type: any, employeeId: number, okrData?: any) => {
 		handleClose(e);
 		switch (type) {
 			case 'askPersonalFeedback':
@@ -456,7 +456,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					: contributorDetail.goalTypeId
 					? contributorDetail.goalTypeId
 					: 2,
-				confidenceId:contributorDetail.confidenceId,
+				confidenceId: contributorDetail.confidenceId,
 			};
 			if (contributorDetail?.GoalTypeId === 1) {
 				krDetails.IsSelf = false;
@@ -533,7 +533,6 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 					/>
 				)
 			) : currentUser && userDetail.employeeId !== currentUser.employeeId ? (
-				checkPermission(getPermissionResult.employeePermissions, feedbackModule) ||
 				checkPermission(getPermissionResult.employeePermissions, OneToOneModule) ? (
 					<OKRButton
 						title={t('moreOptions')}
@@ -748,7 +747,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													}}
 												>
 													<ListItemIcon>
-													<ViewFeedback />
+														<ViewFeedback />
 													</ListItemIcon>
 													<ListItemText primary={t('viewFeedbackPF')} />
 												</MenuItem>,

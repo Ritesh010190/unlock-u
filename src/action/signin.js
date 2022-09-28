@@ -1,4 +1,4 @@
-import { signInAPI, logoutAPI, azureSignInAPI, tenantAPI, orgCurrentCycleAPI } from '../services/SigninService';
+import { signInAPI, logoutAPI, azureSignInAPI, tenantAPI, orgCurrentCycleAPI, impersonateUserAPI } from '../services/SigninService';
 import * as actionTypes from './actionTypes';
 import { showLoader } from './common';
 import { useSnackbar } from 'notistack';
@@ -83,3 +83,9 @@ export const currentCycleStatus = (payload) => ({
 	type: actionTypes.CURRENT_CYCLE_DATA,
 	payload,
 });
+
+export const impersonateUser = (data) => {
+	return () => {
+		return impersonateUserAPI(data);
+	};
+};

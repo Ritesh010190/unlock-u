@@ -70,6 +70,9 @@ import {
 	getConfidenceAlertDetails,
 	peopleViewFeedback,
 	fetchFeedbackReport,
+	getOkrImport,
+	getOkrImportCategory,
+	postOkrImport,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -105,6 +108,7 @@ import {
 	updateCurrentCycleId,
 	currentCycleIdObject,
 	getCycleDetails,
+	isImpersonated,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -124,7 +128,6 @@ import {
 	requestAgainPersonalFeedback,
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
-import { fetchNotification } from '../../action/notification';
 import { getUserDetails, getLicenseDetails } from '../../action/users';
 
 import {
@@ -227,6 +230,11 @@ const mapStateToProps = (state) => {
 		userSelectedCycle: state.commonReducer.userSelectedCycle,
 		teamCycleDetails: state.commonReducer.teamCycleDetails,
 		confidenceAlertData: state.okrReducer.confidenceAlertData,
+		okrImportData: state.okrReducer.okrImportData,
+		okrImportDataStatus: state.okrReducer.okrImportDataStatus,
+		okrImportCategoryData: state.okrReducer.okrImportCategoryData,
+		okrImportCategoryDataStatus: state.okrReducer.okrImportCategoryDataStatus,
+		userImpersonated: state.commonReducer.userImpersonated,
 	};
 };
 
@@ -305,7 +313,6 @@ const mapDispatchToProps = (dispatch) =>
 			changeOwnerData,
 			addAlignmentFilter,
 			getRecentContributordDetail,
-			fetchNotification,
 			virtualAlignment,
 			showGuidedTour,
 			getGuidedTourData,
@@ -366,6 +373,10 @@ const mapDispatchToProps = (dispatch) =>
 			getConfidenceAlertDetails,
 			peopleViewFeedback,
 			fetchFeedbackReport,
+			getOkrImport,
+			getOkrImportCategory,
+			postOkrImport,
+			isImpersonated,
 		},
 		dispatch
 	);

@@ -5,7 +5,6 @@ import { withRouter } from 'react-router-dom';
 import { getPeopleViewList, resetPeople } from '../../action/people';
 import People from '../../components/People';
 import { updatePage, updateRoute, updatePrevRoute } from '../../action/common';
-import { fetchNotification } from '../../action/notification';
 import {
 	getOnboarding,
 	updateOnboarding,
@@ -40,7 +39,6 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoute,
 			updatePrevRoute,
 			resetPeople,
-			fetchNotification,
 			getOnboarding,
 			updateOnboarding,
 			updateOnboardingCount,

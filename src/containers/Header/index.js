@@ -2,10 +2,6 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import {
 	userUnreadNotification,
-	adminUnreadNotification,
-	fetchNotification,
-	fetchNotificationForAdmin,
-	readAlerts,
 	deleteNotification,
 	readSingleNotification,
 	resetNotification,
@@ -21,7 +17,7 @@ import {
 	getNoteById,
 } from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
-import { logoutAction } from '../../action/signin';
+import { logoutAction, impersonateUser } from '../../action/signin';
 import {
 	updateRoute,
 	showLoader,
@@ -39,6 +35,8 @@ import {
 	currentCycleIdObject,
 	getUserSelectedCycle,
 	teamCycleDetails,
+	currentDashboardTab,
+	isImpersonated,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -145,8 +143,6 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			searchEmployee,
 			globalSearchAPIWithTeam,
-			fetchNotification,
-			fetchNotificationForAdmin,
 			deleteNotification,
 			searchCompleted,
 			searchFailed,
@@ -154,7 +150,6 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoute,
 			showLoader,
 			readSingleNotification,
-			readAlerts,
 			resetNotification,
 			updatePage,
 			getObjectiveList,
@@ -199,7 +194,6 @@ const mapDispatchToProps = (dispatch) =>
 			changeCycleId,
 			getGuidedTourActivity,
 			userUnreadNotification,
-			adminUnreadNotification,
 			getEmployeePermission,
 			isFederationUser,
 			showNotification,
@@ -211,6 +205,9 @@ const mapDispatchToProps = (dispatch) =>
 			getConversationById,
 			getNoteById,
 			teamCycleDetails,
+			impersonateUser,
+			currentDashboardTab,
+			isImpersonated,
 		},
 		dispatch
 	);

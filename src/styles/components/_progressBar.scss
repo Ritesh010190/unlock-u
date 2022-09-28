@@ -39,6 +39,8 @@
 			height: 22px;
 			display: block;
 			margin: 0.125em 0;
+			@include border-radius(22px);
+			overflow: hidden;
 			.MuiSlider-rail {
 				height: 22px;
 				opacity: 1;
@@ -100,6 +102,8 @@
 			height: 16px;
 			display: block;
 			margin: 3px 0;
+			@include border-radius(16px);
+			overflow: hidden;
 			.MuiSlider-rail {
 				height: 16px;
 				opacity: 1;
