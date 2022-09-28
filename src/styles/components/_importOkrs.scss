@@ -215,3 +215,14 @@
 		}
 	}
 }
+/**import people search css start here**/
+.import-src-people {
+	margin-bottom: 15px;
+	.searched-people {
+		@include flex;
+		@include align-items(center);
+		.user-info {
+			margin-right: 15px;
+		}
+	}
+}

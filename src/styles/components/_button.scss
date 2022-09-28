@@ -665,4 +665,18 @@ body {
 			background-color: $color-hover;
 		}
 	}
+	.editIcon {
+		width: 24px;
+		height: 24px;
+		margin-left: 5px !important;
+		padding: 0px !important;
+		@include border-radius(100%);
+		svg {
+			width: 14px;
+			height: 14px;
+			path {
+				fill: $color-primary1;
+			}
+		}
+	}
 }

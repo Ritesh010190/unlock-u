@@ -32,9 +32,9 @@ export const ImportOKR: React.FC<any> = (props) => {
 				<ImportOkrTabPanel value={tabSelected} index={0} className='my-okrs-tab'>
 					<MyOkrs t={t} />
 				</ImportOkrTabPanel>
-				{/* <ImportOkrTabPanel value={tabSelected} index={1} className='people-search-tab'>
-					<PeopleSearch t={t} />
-				</ImportOkrTabPanel> */}
+				<ImportOkrTabPanel value={tabSelected} index={1} className='people-search-tab'>
+					<PeopleSearch t={t} {...props} />
+				</ImportOkrTabPanel>
 				<ImportOkrTabPanel value={tabSelected} index={2} className='okr-library-tab'>
 					<OkrLibrary {...props} t={t} />
 				</ImportOkrTabPanel>
