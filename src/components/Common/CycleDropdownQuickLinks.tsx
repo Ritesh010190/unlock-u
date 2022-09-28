@@ -18,11 +18,13 @@ import { BackArrow, RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { CycleIcon } from '../../config/svg/CommonSvg';
 
 export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
+	const { handleCycleClick, futureCyclesList, pastCyclesList } = props
 	const { t } = useTranslation();
 	const [expanded, setExpanded] = useState<Boolean>(false);
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [pastCycles, setPastCycles] = useState(false);
 	const [futureCycles, setFutureCycles] = useState(false);
+	const [cycleList, setCycleList] = useState<any[]>([]);
 
 	const handleChange = (panel: any) => (event: any, isExpanded: any) => {
 		setExpanded(isExpanded ? panel : false);
@@ -34,10 +36,12 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 		setOpen(false);
 	};
 	const handlePastCycles = () => {
+		setCycleList(pastCyclesList)
 		setPastCycles(!pastCycles);
 	};
 	const handleFutureCycles = () => {
 		setFutureCycles(!futureCycles);
+		setCycleList(futureCyclesList)
 	};
 	return (
 		<Box className='cycle-dropdown'>
@@ -54,10 +58,16 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 						{!pastCycles && !futureCycles && (
 							<Box className='cycle-quick-links'>
 								<List>
-									<ListItem id='last-two-cycle' className='active'>
+									<ListItem id='last-two-cycle' className='active' onClick={() => {
+										handleClickAway();
+										handleCycleClick(1)
+									}}>
 										<ListItemText primary={t('lastTwoCycles')} />
 									</ListItem>
-									<ListItem id='current-cycle-link'>
+									<ListItem id='current-cycle-link' onClick={() => {
+										handleClickAway();
+										handleCycleClick(2)
+									}}>
 										<ListItemText primary={t('currentCycle')} />
 									</ListItem>
 									<ListItem id='past-cycle-link' onClick={handlePastCycles}>
@@ -79,71 +89,35 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 										{pastCycles ? t('yourPastOKRsCycles') : t('yourFutureOKRsCycles')}
 									</Typography>
 								</Box>
-								<ExpansionPanel key={`cycle-panel-`} onChange={handleChange('panel1')} id={`cycle-panel-`}>
-									<ExpansionPanelSummary
-										expandIcon={<RightArrowIcon />}
-										aria-controls='panel1a-content'
-										id='cycle-panel-header'
-									>
-										<Typography>
-											Year 2022 <CycleIcon />
-										</Typography>
-									</ExpansionPanelSummary>
-									<ExpansionPanelDetails>
-										<List component='nav' aria-label={t('HeaderTenureNavigation')}>
-											<ListItem button key={`cycle-list-item`} id={`cycle-list-item`}>
-												<ListItemText
-													// className={'active'}
-													primary={`Q2, 2022`}
-													secondary={<CycleIcon />}
-												/>
-											</ListItem>
-											<ListItem button key={`cycle-list-item`} id={`cycle-list-item`}>
-												<ListItemText
-													// className={'active'}
-													primary={`Q2, 2022`}
-												/>
-											</ListItem>
-											<ListItem button key={`cycle-list-item`} id={`cycle-list-item`}>
-												<ListItemText
-													// className={'active'}
-													primary={`Q2, 2022`}
-												/>
-											</ListItem>
-										</List>
-									</ExpansionPanelDetails>
-								</ExpansionPanel>
-								<ExpansionPanel key={`cycle-panel-`} onChange={handleChange('panel1')} id={`cycle-panel-`}>
-									<ExpansionPanelSummary
-										expandIcon={<RightArrowIcon />}
-										aria-controls='panel1a-content'
-										id='cycle-panel-header'
-									>
-										<Typography>Year 2022</Typography>
-									</ExpansionPanelSummary>
-									<ExpansionPanelDetails>
-										<List component='nav' aria-label={t('HeaderTenureNavigation')}>
-											<ListItem button key={`cycle-list-item`} id={`cycle-list-item`}>
-												<ListItemText
-													// className={'active'}
-													primary={`Q2, 2022`}
-												/>
-											</ListItem>
-											<ListItem button key={`cycle-list-item`} id={`cycle-list-item`}>
-												<ListItemText
-													// className={'active'}
-													primary={`Q2, 2022`}
-												/>
-											</ListItem>
-											<ListItem button key={`cycle-list-item`} id={`cycle-list-item`}>
-												<ListItemText
-													// className={'active'}
-													primary={`Q2, 2022`}
-												/>
-											</ListItem>
-										</List>
-									</ExpansionPanelDetails>
-								</ExpansionPanel>
+								{cycleList.map((cycleYears: any) => (
+									<ExpansionPanel key={`cycle-panel-`} onChange={handleChange('panel1')} id={`cycle-panel-`}>
+										<ExpansionPanelSummary
+											expandIcon={<RightArrowIcon />}
+											aria-controls='panel1a-content'
+											id='cycle-panel-header'
+										>
+											<Typography>
+												Year {cycleYears.year} {cycleYears.isOkrAvailable && <CycleIcon />}
+											</Typography>
+										</ExpansionPanelSummary>
+										<ExpansionPanelDetails>
+											<List component='nav' aria-label={t('HeaderTenureNavigation')}>
+												{cycleYears.quarterDetails.map((QuaterDetails: any) => (
+													<ListItem button key={`cycle-list-item`} id={`cycle-list-item`}  onClick={() => {
+														handleClickAway();
+														handleCycleClick(3, QuaterDetails.organisationCycleId)
+													}}>
+														<ListItemText
+															// className={'active'}
+															primary={`${QuaterDetails.symbol}, ${cycleYears.year}`}
+															secondary={QuaterDetails.isOkrAvailable && <CycleIcon />}
+														/>
+													</ListItem>
+												))}
+											</List>
+										</ExpansionPanelDetails>
+									</ExpansionPanel>
+								))}
 							</Box>
 						)}
 					</Box>
