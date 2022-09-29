@@ -208,7 +208,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		if (uploadFileData.filePath) {
 			const formData = new FormData();
 			formData.append('formFile', uploadFileData.filePath);
-			formData.append('isInviteUser', isInviteUser ? 'true' : 'false');
+			formData.append('isEmailSend', isInviteUser ? 'true' : 'false');
 			const response = await props.uploadUser(formData);
 			if (Boolean(response) && response.data && response.data) {
 				setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });

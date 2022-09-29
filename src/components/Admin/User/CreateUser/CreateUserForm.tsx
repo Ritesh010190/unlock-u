@@ -566,14 +566,14 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									control={
 										<Switch
 											name='inviteUser'
-											checked={getUserFieldData(userDataFields.isInviteUser)}
-											onChange={(e) => setUserFieldData(userDataFields.isInviteUser, e.target.checked)}
+											checked={getUserFieldData(userDataFields.isEmailSend)}
+											onChange={(e) => setUserFieldData(userDataFields.isEmailSend, e.target.checked)}
 										/>
 									}
 									label={t('inviteUser')}
 								/>
 								<Box>
-									{getUserFieldData(userDataFields.isInviteUser) ? t('enableInviteLabel') : t('disableInviteLabel')}
+									{getUserFieldData(userDataFields.isEmailSend) ? t('enableInviteLabel') : t('disableInviteLabel')}
 								</Box>
 							</Typography>
 						</Box>
