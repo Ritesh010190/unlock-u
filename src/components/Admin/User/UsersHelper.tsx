@@ -38,7 +38,7 @@ export const defaultUserData: UserDataProps = {
 	reportingTo: 0,
 	roleId: 0,
 	teamId: [],
-	isInviteUser: null,
+	isInviteUser: false,
 };
 export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
 export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId'];

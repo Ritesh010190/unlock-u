@@ -1044,5 +1044,6 @@
 	"disableInviteLabel": "Note: By disabling this a user will be created in the system without receiving an invitation email",
 	"enableInviteLabel": "Note: By enabling this, the user will receive an invitation email on user creation",
 	"inviteUserKebabLabel": "Invite User",
-	"inviteAgainKebabLabel": "Invite Again"
+	"inviteAgainKebabLabel": "Invite Again",
+	"impersonatingUser": "You are impersonating {{name}}"
 }

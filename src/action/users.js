@@ -266,3 +266,7 @@ export const inviteUser = (data) => {
 		return inviteUsersAPI(data);
 	};
 };
+
+export const updateImpersonateToastStatus = () => ({
+	type: actionTypes.IMPERSONATE_TOAST_STATUS,
+});
