@@ -12,7 +12,7 @@ export const userDataFields = {
 	reportingTo: 'reportingTo',
 	roleId: 'roleId',
 	teamId: 'teamId',
-	inviteUser: 'inviteUser',
+	isInviteUser: 'isInviteUser',
 };
 
 export interface UserDataProps {
@@ -25,7 +25,7 @@ export interface UserDataProps {
 	roleId: number;
 	teamId: number[];
 	employeeId?: number;
-	inviteUser?: boolean;
+	isInviteUser?: any;
 }
 
 /** users section default values */
@@ -38,7 +38,7 @@ export const defaultUserData: UserDataProps = {
 	reportingTo: 0,
 	roleId: 0,
 	teamId: [],
-	inviteUser: false,
+	isInviteUser: null,
 };
 export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
 export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId'];
@@ -97,6 +97,7 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 	createUserPayload.employeeCode = payload.employeeCode;
 	createUserPayload.designation = payload.designation;
 	createUserPayload.roleId = payload.roleId;
+	createUserPayload.isInviteUser = payload.isInviteUser;
 	if (payload.roleId && payload.roleId.length > 0) {
 		createUserPayload.roleId = payload.roleId[0].value;
 	}

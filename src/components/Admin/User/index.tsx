@@ -272,6 +272,24 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleInviteUser = async (e: any, user: any) => {
+		e.preventDefault();
+		if (user) {
+			let response = await props.inviteUser({ employeeId: user.employeeId });
+			if (response.data.status === 200) {
+				enqueueSnackbar('User unlocked successfully', { variant: 'success', autoHideDuration: 3000 });
+				setCheckedAll(false);
+				setCheckedUser([]);
+				resetListing();
+			} else {
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
+			}
+		}
+	};
+
 	const handleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -980,7 +998,7 @@ export const User: React.FC<any> = (props) => {
 														<ListItem
 															id={`mng-permission-${user?.employeeId}`}
 															onClick={(e) => {
-																handleManagePermission(e, user);
+																handleInviteUser(e, user);
 																setPopperMenuClicked(!popperMenuClicked);
 															}}
 														>

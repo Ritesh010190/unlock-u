@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Box, Button, Link, List, ListItem, Typography } from '@material-ui/core';
+import { Box, Button, FormControlLabel, Link, List, ListItem, Switch, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import UploadIcon from '../../../../images/upload-img-new.svg';
 import { DeleteIcon, DownloadIcon } from '../../../../config/svg/CommonSvgIcon';
@@ -19,6 +19,8 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 		formError,
 		setValidationInProgress,
 		setLoader,
+		isInviteUser,
+		setIsInviteUser,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -185,6 +187,17 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				)}
+				<Box className='note-text'>
+					<Typography className='short-des-text'>
+						<FormControlLabel
+							control={
+								<Switch name='inviteUser' checked={isInviteUser} onChange={(e) => setIsInviteUser(e.target.checked)} />
+							}
+							label={t('inviteUser')}
+						/>
+						<Box>{isInviteUser ? t('enableInviteLabel') : t('disableInviteLabel')}</Box>
+					</Typography>
+				</Box>
 				<Box className='note-text' id='uploaded-file-details'>
 					<Typography variant='body1' className='short-des-text'>
 						<strong>{t('RoleEditNote')}:</strong> <br />

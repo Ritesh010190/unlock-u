@@ -23,6 +23,7 @@ import {
 	validateBulkEmailsUploadAPI,
 	uploadEmailsAPI,
 	getUserDetailsApi,
+	inviteUsersAPI,
 } from '../services/UsersService';
 import { showLoader } from './common';
 
@@ -257,5 +258,11 @@ export const validateBulkEmailsUpload = (data) => {
 export const getUserDetails = (data) => {
 	return () => {
 		return getUserDetailsApi(data);
+	};
+};
+
+export const inviteUser = (data) => {
+	return () => {
+		return inviteUsersAPI(data);
 	};
 };
