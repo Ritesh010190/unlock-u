@@ -170,7 +170,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 													<Box className='kr-progress-slider'>
 														<Box className='progress-timestamp-info'>
 															<Typography variant='h2'>
-																{myOkrData.score} <sup>%</sup>
+																{myOkrData.score}<sup>%</sup>
 															</Typography>
 														</Box>
 														<Slider
