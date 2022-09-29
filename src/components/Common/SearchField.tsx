@@ -11,9 +11,9 @@ export const SearchField: React.FC<any> = (props) => {
 	const [searchValue, setSearchValue] = useState<string>('');
 	
 	const _handleSearch = async (query: any, currentCycleSelection: any) => {
-		if (query.trim() !== '') {
-			setSearchValue(query);
-			performSearch(query, currentCycleSelection);
+		if (query.trim().length >= 3 || query.trim() === '') {
+			setSearchValue(query.trim());
+			performSearch(query.trim(), currentCycleSelection);
 		}
 	};
 	const delayedQuery = useCallback(

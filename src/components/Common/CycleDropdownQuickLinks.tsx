@@ -18,7 +18,7 @@ import { BackArrow, RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { CycleIcon } from '../../config/svg/CommonSvg';
 
 export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
-	const { handleCycleClick, futureCyclesList, pastCyclesList } = props
+	const { handleCycleClick, futureCyclesList, pastCyclesList, selectedCycleLabel } = props
 	const { t } = useTranslation();
 	const [expanded, setExpanded] = useState<Boolean>(false);
 	const [open, setOpen] = React.useState<Boolean>(false);
@@ -34,6 +34,8 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 	};
 	const handleClickAway = () => {
 		setOpen(false);
+		setPastCycles(false);
+		setFutureCycles(false);
 	};
 	const handlePastCycles = () => {
 		setCycleList(pastCyclesList)
@@ -46,7 +48,7 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 	return (
 		<Box className='cycle-dropdown'>
 			<OKRButton
-				text={`${t('lastTwoCycles')} `}
+				text={`${selectedCycleLabel !== '' ? selectedCycleLabel : t('lastTwoCycles')} `}
 				className={`cycle-dropdown-btn  ${open ? 'open' : ''}`}
 				id='cycle-dropdown-btn'
 				icon={<DownFilledArrow />}
@@ -58,15 +60,15 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 						{!pastCycles && !futureCycles && (
 							<Box className='cycle-quick-links'>
 								<List>
-									<ListItem id='last-two-cycle' className='active' onClick={() => {
+									<ListItem id='last-two-cycle' /*className='active'*/ onClick={() => {
 										handleClickAway();
-										handleCycleClick(1)
+										handleCycleClick(1,0,t('lastTwoCycles'))
 									}}>
 										<ListItemText primary={t('lastTwoCycles')} />
 									</ListItem>
 									<ListItem id='current-cycle-link' onClick={() => {
 										handleClickAway();
-										handleCycleClick(2)
+										handleCycleClick(2,0,t('currentCycle'))
 									}}>
 										<ListItemText primary={t('currentCycle')} />
 									</ListItem>
@@ -105,7 +107,7 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 												{cycleYears.quarterDetails.map((QuaterDetails: any) => (
 													<ListItem button key={`cycle-list-item`} id={`cycle-list-item`}  onClick={() => {
 														handleClickAway();
-														handleCycleClick(3, QuaterDetails.organisationCycleId)
+														handleCycleClick(3, QuaterDetails.organisationCycleId, `${QuaterDetails.symbol}, ${cycleYears.year}`)
 													}}>
 														<ListItemText
 															// className={'active'}
