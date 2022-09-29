@@ -217,7 +217,7 @@
 }
 /**import people search css start here**/
 .import-src-people {
-	margin-bottom: 15px;
+	padding-bottom: 15px !important;
 	.searched-people {
 		@include flex;
 		@include align-items(center);
