@@ -873,11 +873,11 @@
 }
 /**kr progress static css start here**/
 .import-progress {
-	max-width: 205px;
+	max-width: 214px;
 	width: 100%;
 	margin-right: 15px;
 	.kr-settings-value {
-		margin-left: 53px;
+		margin-left: 60px;
 		@include flex;
 		@include justify-content(space-between);
 		h6 {
@@ -893,7 +893,7 @@
 		@include flex;
 		@include align-items(end);
 		.progress-timestamp-info {
-			width: 43px;
+			width: 53px;
 			@include flex;
 			@include justify-content(flex-end);
 			margin: 3px 10px 3px 0;

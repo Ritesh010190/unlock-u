@@ -9,7 +9,7 @@ import { getUserDetails } from '../../../config/utils';
 export const ImportOkrsDrawer: React.FC<any> = (props) => {
 	const { t, openImportDrawer, loader, handleImportDrawerClose } = props;
 	const [okrKrSelectionData, setOkrKrSelectionData] = useState<any>({});
-	const [tabSelected, setTabSelected] = React.useState<Number>(2);
+	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [importButtonDisabled, setImportButtonDisabled] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState({
 		open: false,
