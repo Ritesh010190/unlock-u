@@ -10,46 +10,82 @@ import NofoundImg from '../../../images/no-found-conversation.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { EditIcon } from '../../../config/svg/CommonSvgIcon';
 import GlobalSearch from '../../Common/GlobalSearch';
+import { getUserName } from '../../../config/utils';
 
 export const PeopleSearch: React.FC<any> = (props) => {
 	const { t } = props;
+	const [selectedPeople, setSelectedPeople] = useState<any>({});
 	const [expandedKrList, setExpandedKrList] = useState(false);
 	const handleExpandKeyResult = (e: any) => {
 		setExpandedKrList(!expandedKrList);
 	};
-	
+	const onSelectedUser = (selectedUser: any) => {
+		//setLoader(true);
+		//handleImpersonateCall(selectedUser[0]);
+		console.log('dddd', selectedUser[0]);
+		setSelectedPeople(selectedUser[0]);
+	};
+	const handlePeopleEdit = () =>{
+		setSelectedPeople({});
+	}
+	console.log('sss', selectedPeople);
 	return (
 		<Box className='drawer-form-fields'>
 			<Box className='drawer-input-field'>
 				<Box className='import-src-people'>
-					<GlobalSearch
-						{...props}
-						module={'profile'}
-						customClass={'user-quick-search-type2'}
-						placeHolderText={t('searchPeopleText')}
-						customId={'import-user-src'}
-						fetchCycleUsers={true}
-						//onSelectedUser={onSelectedUser}
-					/>
-					<Box className='searched-people'>
-						<Box className='user-info'>
-							<Box className='user-img'>
-								<Avatar className='avatar-default' alt={`Search User`}>
-									HF
-								</Avatar>
+					{Object.keys(selectedPeople).length > 0 ? (
+						<Box className='searched-people'>
+							<Box className='user-info'>
+								<Box className='user-img'>
+									{selectedPeople && selectedPeople?.imagePath ? (
+										<Avatar
+											className='avatar-default'
+											alt={`${selectedPeople?.firstName} ${selectedPeople?.lastName}`}
+											src={selectedPeople?.imagePath}
+										/>
+									) : (
+										<Avatar className='avatar-default'>
+											{getUserName({
+												firstName: selectedPeople?.firstName,
+												lastName: selectedPeople?.lastName,
+												fullName: selectedPeople?.fullname,
+											})}
+										</Avatar>
+									)}
+								</Box>
+								<Box className='user-info-details'>
+									<Typography variant='h4'>
+										{selectedPeople?.firstName} {selectedPeople?.lastName}
+									</Typography>
+									<Typography variant='subtitle2'>{selectedPeople?.designation}</Typography>
+								</Box>
 							</Box>
-							<Box className='user-info-details'>
-								<Typography variant='h4'>{`Hannah Feldmann`}</Typography>
-								<Typography variant='subtitle2'>{'Job Title'}</Typography>
-							</Box>
+							<OKRButton
+								handleClick={handlePeopleEdit}
+								className='editIcon'
+								icon={<EditIcon />}
+								title={t('editLabel')}
+								tooltipPlacement={'top'}
+							/>
 						</Box>
-						<OKRButton className='editIcon' icon={<EditIcon />} title={t('editLabel')} tooltipPlacement={'top'} />
+					) : (
+						<GlobalSearch
+							{...props}
+							module={'profile'}
+							customClass={'user-quick-search-type2'}
+							placeHolderText={t('searchPeopleText')}
+							customId={'import-user-src'}
+							fetchCycleUsers={true}
+							onSelectedUser={onSelectedUser}
+						/>
+					)}
+				</Box>
+				{Object.keys(selectedPeople).length > 0 && (
+					<Box className='src-okr-head'>
+						<SearchField />
+						<CycleDropdownQuickLinks />
 					</Box>
-				</Box>
-				<Box className='src-okr-head'>
-					<SearchField />
-					<CycleDropdownQuickLinks />
-				</Box>
+				)}
 			</Box>
 			<Box className='drawer-input-field'>
 				{/* repeat  row */}
