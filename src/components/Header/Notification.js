@@ -903,7 +903,7 @@ export default function Notification(props) {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
-						readNotifications('', notification);
+						// readNotifications('', notification);
 						setTimeout(() => {
 							// Added notification API call for OP-10771
 							fetchNotifications(0, value);
