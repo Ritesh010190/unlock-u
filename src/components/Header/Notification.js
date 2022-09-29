@@ -1104,9 +1104,6 @@ export default function Notification(props) {
 								component='p'
 								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
 							/>
-							<Typography id={`created-on-${item.id}`} variant='h6'>
-								{getTime(item.createdOn)}
-							</Typography>
 							<Box className='notification-actions'>
 								<Button
 									className='btn-primary'
@@ -1125,6 +1122,9 @@ export default function Notification(props) {
 									{t('decline')}
 								</Button>
 							</Box>
+							<Typography id={`created-on-${item.id}`} variant='h6'>
+								{getTime(item.createdOn)}
+							</Typography>
 						</ListItemText>
 					) : checkKrAssignment(item) && !isLocked ? (
 						<ListItemText onClick={(e) => readNotifications(e, item)}>
@@ -1198,13 +1198,6 @@ export default function Notification(props) {
 								component='p'
 								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
 							/>
-							{item?.url && !item?.url.toLowerCase().includes('krassignment') ? (
-								<Typography variant='h6' id={`created-on-${item.id}`}>
-									{getTime(item.createdOn)}
-								</Typography>
-							) : (
-								<></>
-							)}
 							<Box className='notification-actions'>
 								{item.notificationTypeId === 6 ? (
 									<Button className='btn-primary' id={`accept-btn-${item.id}`} color='primary' disabled>
@@ -1224,6 +1217,9 @@ export default function Notification(props) {
 									</Button>
 								)}
 							</Box>
+							<Typography variant='h6' id={`created-on-${item.id}`}>
+								{getTime(item.createdOn)}
+							</Typography>
 						</ListItemText>
 					) : (
 						<ListItemText onClick={(e) => readNotifications(e, item)}>
