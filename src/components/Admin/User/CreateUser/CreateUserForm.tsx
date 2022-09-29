@@ -1,4 +1,4 @@
-import { Box, TextField, Typography, FormLabel, InputAdornment } from '@material-ui/core';
+import { Box, TextField, Typography, FormLabel, InputAdornment, Switch } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -559,10 +559,20 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					)}
-					<Box className='note-text'>
-						<Typography className='short-des-text'>
-							<strong>{t('note')}</strong> {t('emailNotify')}
-						</Typography>
+					<Box>
+						<Switch
+							name='inviteUser'
+							checked={getUserFieldData(userDataFields.inviteUser)}
+							onChange={(e) => setUserFieldData(userDataFields.inviteUser, e.target.checked)}
+						/>
+						<Box className='note-text'>
+							<Typography className='short-des-text'>
+								<strong>{t('inviteUser')}</strong>
+								<Box>
+									{getUserFieldData(userDataFields.inviteUser) ? t('enableInviteLabel') : t('disableInviteLabel')}
+								</Box>
+							</Typography>
+						</Box>
 					</Box>
 				</>
 			</form>

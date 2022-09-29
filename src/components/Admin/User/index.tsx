@@ -977,6 +977,22 @@ export const User: React.FC<any> = (props) => {
 														) : (
 															<></>
 														)}
+														<ListItem
+															id={`mng-permission-${user?.employeeId}`}
+															onClick={(e) => {
+																handleManagePermission(e, user);
+																setPopperMenuClicked(!popperMenuClicked);
+															}}
+														>
+															<ListItemAvatar>
+																<EditUserIcon />
+															</ListItemAvatar>
+															{user?.isInvited ? (
+																<ListItemText primary={t('inviteAgainKebabLabel')} />
+															) : (
+																<ListItemText primary={t('inviteUserKebabLabel')} />
+															)}
+														</ListItem>
 														{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
 															<ListItem
 																id={`delete-user-${user?.employeeId}`}

@@ -12,6 +12,7 @@ export const userDataFields = {
 	reportingTo: 'reportingTo',
 	roleId: 'roleId',
 	teamId: 'teamId',
+	inviteUser: 'inviteUser',
 };
 
 export interface UserDataProps {
@@ -24,6 +25,7 @@ export interface UserDataProps {
 	roleId: number;
 	teamId: number[];
 	employeeId?: number;
+	inviteUser?: boolean;
 }
 
 /** users section default values */
@@ -36,6 +38,7 @@ export const defaultUserData: UserDataProps = {
 	reportingTo: 0,
 	roleId: 0,
 	teamId: [],
+	inviteUser: false,
 };
 export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
 export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId'];
