@@ -18,7 +18,7 @@ import { BackArrow, RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { CycleIcon } from '../../config/svg/CommonSvg';
 
 export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
-	const { handleCycleClick, futureCyclesList, pastCyclesList, selectedCycleLabel } = props
+	const { handleCycleClick, futureCyclesList, pastCyclesList, selectedCycleLabel, searchText } = props
 	const { t } = useTranslation();
 	const [expanded, setExpanded] = useState<Boolean>(false);
 	const [open, setOpen] = React.useState<Boolean>(false);
@@ -30,7 +30,9 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 		setExpanded(isExpanded ? panel : false);
 	};
 	const handleClick = () => {
-		setOpen((prev: Boolean) => !prev);
+		if(!searchText) {
+			setOpen((prev: Boolean) => !prev);
+		}
 	};
 	const handleClickAway = () => {
 		setOpen(false);
@@ -51,7 +53,7 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 				text={`${selectedCycleLabel !== '' ? selectedCycleLabel : t('lastTwoCycles')} `}
 				className={`cycle-dropdown-btn  ${open ? 'open' : ''}`}
 				id='cycle-dropdown-btn'
-				icon={<DownFilledArrow />}
+				icon={!searchText && <DownFilledArrow />}
 				handleClick={handleClick}
 			/>
 			{open && (

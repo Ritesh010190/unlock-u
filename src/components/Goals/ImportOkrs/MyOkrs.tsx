@@ -138,7 +138,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 	}
 
 	const performSearch = (searchString: string, currentCycleS: any) => {
-		if (!searchText) {
+		if (!searchText || !searchString) {
 			setListPending(true);
 		}
 		fetchMyOkrData(!searchString ? currentCycleS : [], searchString, 10, 1);
@@ -203,7 +203,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 						pastCyclesList={pastCycles}
 						handleCycleClick={handleCycleClick}
 						selectedCycleLabel={selectedCycleLabel}
-
+						searchText={searchText}
 					/>
 				</Box>
 			</Box>
