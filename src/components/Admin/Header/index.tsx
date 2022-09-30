@@ -118,9 +118,7 @@ export const Header: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		console.log(props);
 		if (userDetail?.isImpersonatedUser && !alreadyShown && props.isImpersonateToastShowed === false) {
-			console.log(props.isImpersonateToastShowed);
 			setOpenDialog(true);
 			setAlreadyShown(true);
 			props.updateImpersonateToastStatus(true);

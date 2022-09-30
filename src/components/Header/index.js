@@ -133,9 +133,7 @@ export default function Header(props) {
 	}
 
 	useEffect(() => {
-		console.log(props);
 		if (!currentUser && userDetail?.isImpersonatedUser && props.isImpersonateToastShowed === false) {
-			console.log(props.isImpersonateToastShowed);
 			setOpenDialog(true);
 			setAlreadyShown(true);
 			props.updateImpersonateToastStatus(true);
@@ -144,7 +142,7 @@ export default function Header(props) {
 			}, 3000);
 		}
 		return () => clearTimeout();
-	}, [userDetail, props.isImpersonateToastShowed]);
+	}, [userDetail]);
 
 	useEffect(() => {
 		if (guideTourVisible) {
