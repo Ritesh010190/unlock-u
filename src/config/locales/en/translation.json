@@ -888,6 +888,7 @@
 	"checkInsLabel": "Check-ins",
 	"weeklyCheckInsHead": "Weekly Check-ins",
 	"checkinVisibilitySetting": "Check-in visibility setting",
+	"myCheckinsVisibility": "My Check-ins Visibility",
 	"daysRemaining": "{{totalDays}} Days Remaining",
 	"tasksHelpText": "A maximum of 150 characters is allowed",
 	"noNotesPeopleOkrMessage": "No Notes has been recorded on the OKR",
@@ -1040,5 +1041,6 @@
 	"unreadLabel":"Unread",
 	"actionableLabel":"Actionable & Tagged",
 	"markAsReadLevel":"Mark as Read",
-	"markAsUnReadLevel":"Mark as Unread"
+	"markAsUnReadLevel":"Mark as Unread",
+	"visibleToRmsAllowLevel":"Allow individuals to make their check-ins visible to all"
 }

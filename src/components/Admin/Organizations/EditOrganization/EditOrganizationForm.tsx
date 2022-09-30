@@ -9,6 +9,7 @@ import {
 	TextField,
 	InputAdornment,
 	Switch,
+	FormControlLabel,
 } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -511,9 +512,9 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 								<Box className='drawer-form-fields-group'>
-									<Box className='drawer-input-field drawer-input-field-col2'>
+									<Box className='drawer-input-field admin-checkin-fields'>
 										<Box>
-											<FormLabel className='label-disabled'>
+											<FormLabel>
 												<CheckInsIcon />
 												{t('checkinVisibilitySetting')}
 											</FormLabel>
@@ -540,6 +541,19 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
 												selectClassNamePrefix={'dropdown-default'}
 												disableSearch={true}
+											/>
+										</Box>
+										<Box className='allow-user-action'>
+											<FormControlLabel
+												control={
+													<Switch
+														name='visibleToRmsAllowLevel'
+														//checked={isInviteUser}
+														//onChange={(e) => setIsInviteUser(e.target.checked)}
+													/>
+												}
+												label={t('visibleToRmsAllowLevel')}
+												labelPlacement='start'
 											/>
 										</Box>
 									</Box>
