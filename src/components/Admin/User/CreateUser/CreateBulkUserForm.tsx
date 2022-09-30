@@ -187,16 +187,18 @@ export const CreateBulkUserForm: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				)}
-				<Box className='note-text'>
-					<Typography className='short-des-text'>
+				<Box className='note-text invite-user-text'>
+					<Box className='invite-user-action'>
 						<FormControlLabel
 							control={
 								<Switch name='inviteUser' checked={isInviteUser} onChange={(e) => setIsInviteUser(e.target.checked)} />
 							}
 							label={t('inviteUser')}
 						/>
-						<Box>{isInviteUser ? t('enableInviteLabel') : t('disableInviteLabel')}</Box>
-					</Typography>
+						<Typography className='short-des-text'>
+							{isInviteUser ? t('enableInviteLabel') : t('disableInviteLabel')}
+						</Typography>
+					</Box>
 				</Box>
 				<Box className='note-text' id='uploaded-file-details'>
 					<Typography variant='body1' className='short-des-text'>

@@ -121,6 +121,23 @@
 				color: $color-secondary1;
 			}
 		}
+		&.invite-user-text {
+			.invite-user-action {
+				.MuiFormControlLabel-label {
+					font-weight: $font-weight-bold;
+					font-style: normal;
+				}
+				.MuiFormControlLabel-root {
+					margin-left: 0;
+					.MuiSwitch-root {
+						margin-right: 8px;
+					}
+				}
+				.short-des-text {
+					margin-left: 32px;
+				}
+			}
+		}
 	}
 }
 .uploading-bar {

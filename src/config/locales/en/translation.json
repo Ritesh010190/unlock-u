@@ -1041,8 +1041,8 @@
 	"markAsReadLevel": "Mark as Read",
 	"markAsUnReadLevel": "Mark as Unread",
 	"inviteUser": "Invite user to Unlock:OKR now?",
-	"disableInviteLabel": "Note: By disabling this a user will be created in the system without receiving an invitation email",
-	"enableInviteLabel": "Note: By enabling this, the user will receive an invitation email on user creation",
+	"disableInviteLabel": "By disabling this a user will be created in the system without receiving an invitation email",
+	"enableInviteLabel": "By enabling this, the user will receive an invitation email on user creation",
 	"inviteUserKebabLabel": "Invite User",
 	"inviteAgainKebabLabel": "Invite Again",
 	"impersonatingUser": "You are impersonating {{name}}"

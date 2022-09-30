@@ -560,8 +560,8 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						</Box>
 					)}
 					{!isEditForm && (
-						<Box className='note-text'>
-							<Typography className='short-des-text'>
+						<Box className='note-text invite-user-text'>
+							<Box className='invite-user-action'>
 								<FormControlLabel
 									control={
 										<Switch
@@ -572,10 +572,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									}
 									label={t('inviteUser')}
 								/>
-								<Box>
+								<Typography className='short-des-text'>
 									{getUserFieldData(userDataFields.isEmailSend) ? t('enableInviteLabel') : t('disableInviteLabel')}
-								</Box>
-							</Typography>
+								</Typography>
+							</Box>
 						</Box>
 					)}
 				</>
