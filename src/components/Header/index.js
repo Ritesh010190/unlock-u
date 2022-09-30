@@ -134,7 +134,7 @@ export default function Header(props) {
 
 	useEffect(() => {
 		console.log(props);
-		if (!currentUser && userDetail?.isImpersonatedUser && !alreadyShown && props.isImpersonateToastShowed === false) {
+		if (!currentUser && userDetail?.isImpersonatedUser && props.isImpersonateToastShowed === false) {
 			console.log(props.isImpersonateToastShowed);
 			setOpenDialog(true);
 			setAlreadyShown(true);
