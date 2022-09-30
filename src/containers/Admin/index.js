@@ -72,6 +72,7 @@ import {
 	refetchUserDetails,
 	validateBulkFileUpload,
 	validateBulkEmailsUpload,
+	inviteUser,
 } from '../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -239,6 +240,7 @@ const mapDispatchToProps = (dispatch) =>
 			assignedEmployeeTeam,
 			validateBulkFileUpload,
 			validateBulkEmailsUpload,
+			inviteUser,
 		},
 		dispatch
 	);

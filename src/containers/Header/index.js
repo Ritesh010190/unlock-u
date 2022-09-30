@@ -59,6 +59,7 @@ import {
 	deleteProfilePic,
 	getProfile,
 	updateProfilePic,
+	updateImpersonateToastStatus,
 } from '../../action/users';
 
 import {
@@ -135,6 +136,7 @@ const mapStateToProps = (state) => {
 		userSelectedCycle: state.commonReducer.userSelectedCycle,
 		teamCycleData: state.commonReducer.teamCycleDetails,
 		teamCycleDetails1: state.commonReducer.teamCycleDetails,
+		isImpersonateToastShowed: state.usersReducer.isImpersonateToastShowed,
 	};
 };
 
@@ -208,6 +210,7 @@ const mapDispatchToProps = (dispatch) =>
 			impersonateUser,
 			currentDashboardTab,
 			isImpersonated,
+			updateImpersonateToastStatus,
 		},
 		dispatch
 	);

@@ -70,6 +70,7 @@ export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
 export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
 export const VALIDATE_BULK_USER = `${OkrUserManagement}/users/bulkValidate`;
 export const VALIDATE_BULK_EMAILS = `${OkrUserManagement}/users/bulkEditEmailsValidate`;
+export const INVITE_USER = `${OkrUserManagement}/users/inviteUser`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;
@@ -128,6 +129,8 @@ export const TEAM_VIEW_LIST = `${OkrManagement}/Dashboard/TeamView`;
 /** Import api */
 export const OKR_IMPORT = `${OkrManagement}/Import`;
 export const OKR_CATEGORY_IMPORT = `${OkrManagement}/Import/ImportCategory`;
+export const MY_OKR_IMPORT = `${OkrManagement}/Import/ImportOkr`;
+
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/OkrView`;
 export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObjectiveAlignment`;

@@ -23,6 +23,7 @@ import {
 	validateBulkEmailsUploadAPI,
 	uploadEmailsAPI,
 	getUserDetailsApi,
+	inviteUsersAPI,
 } from '../services/UsersService';
 import { showLoader } from './common';
 
@@ -259,3 +260,13 @@ export const getUserDetails = (data) => {
 		return getUserDetailsApi(data);
 	};
 };
+
+export const inviteUser = (data) => {
+	return () => {
+		return inviteUsersAPI(data);
+	};
+};
+
+export const updateImpersonateToastStatus = () => ({
+	type: actionTypes.IMPERSONATE_TOAST_STATUS,
+});
