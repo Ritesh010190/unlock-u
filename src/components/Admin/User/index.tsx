@@ -1005,7 +1005,7 @@ export const User: React.FC<any> = (props) => {
 															<ListItemAvatar>
 																<EditUserIcon />
 															</ListItemAvatar>
-															{user?.isInvited ? (
+															{user?.isAlreadyInvited ? (
 																<ListItemText primary={t('inviteAgainKebabLabel')} />
 															) : (
 																<ListItemText primary={t('inviteUserKebabLabel')} />
