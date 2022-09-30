@@ -243,7 +243,7 @@
 		margin-right: 15px;
 	}
 	.cycle-dropdown-btn {
-		min-width: 100px;
+		min-width: 142px;
 	}
 }
 /**kr progress static css start here**/
@@ -261,6 +261,10 @@
 			svg {
 				width: 10px;
 				height: 10px;
+				path {
+					fill: $color-secondary1;
+					stroke: $color-secondary1;
+				}
 			}
 		}
 	}
