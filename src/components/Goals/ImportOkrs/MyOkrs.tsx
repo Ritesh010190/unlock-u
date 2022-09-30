@@ -7,7 +7,7 @@ import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { NoRecord } from '../../Admin/CommonComponent/NoRecord';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
-import { getRandomBackgroundColor, getRandomColor, getUserDetails } from '../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 
 export const MyOkrs: React.FC<any> = (props) => {
@@ -96,7 +96,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 		setFutureCycles(future);
 		setPastCycles(past);
 		setIsPreviousCycleImport(lastTwoPreviousYear);
-		fetchMyOkrData(lastTwoPreviousYear, '', 10, 1);
+		fetchMyOkrData(lastTwoPreviousYear, '', 15, 1);
 		let natureD: any = {};
 		props.okrMasterData?.okrNature.forEach((item: any, index: number) => {
 			natureD[item.okrNatureId] = item.name;
@@ -124,13 +124,13 @@ export const MyOkrs: React.FC<any> = (props) => {
 	const handleCycleClick = (type: number, cycleId = 0, cycleLabel: string) => {
 		if (type === 2) {
 			setListPending(true);
-			fetchMyOkrData([isCurrentCycleImport], '', 10, 1);
+			fetchMyOkrData([isCurrentCycleImport], '', 15, 1);
 		} else if (type === 1) {
 			setListPending(true);
-			fetchMyOkrData(isPreviousCycleImport, '', 10, 1);
+			fetchMyOkrData(isPreviousCycleImport, '', 15, 1);
 		} else if (type === 3) {
 			setListPending(true);
-			fetchMyOkrData([cycleId], '', 10, 1);
+			fetchMyOkrData([cycleId], '', 15, 1);
 		}
 		setSelectedCycleLabel(cycleLabel);
 	};
@@ -139,7 +139,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 		if (!searchText || !searchString) {
 			setListPending(true);
 		}
-		fetchMyOkrData(!searchString ? currentCycleS : [], searchString, 10, 1);
+		fetchMyOkrData(!searchString ? currentCycleS : [], searchString, 15, 1);
 		setShowLoadMore(true);
 	};
 	const parentSelected = (item: any, e: any) => {
@@ -190,14 +190,14 @@ export const MyOkrs: React.FC<any> = (props) => {
 			<Box className='drawer-input-field'>
 				<Box className='src-okr-head'>
 					<SearchField {...props} currentCycleSelection={currentCycleSelection} performSearch={performSearch} />
-					<CycleDropdownQuickLinks
+				{!searchText &&	<CycleDropdownQuickLinks
 						{...props}
 						futureCyclesList={futureCycles}
 						pastCyclesList={pastCycles}
 						handleCycleClick={handleCycleClick}
 						selectedCycleLabel={selectedCycleLabel}
 						searchText={searchText}
-					/>
+					/>}
 				</Box>
 			</Box>
 			<Box className='drawer-input-field'>
@@ -262,7 +262,11 @@ export const MyOkrs: React.FC<any> = (props) => {
 																		backgroundColor: getRandomBackgroundColor(myOkrData?.backGroundColorCode),
 																		color: getRandomColor(myOkrData?.colorCode),
 																	}}
-																	label={myOkrData.teamName}
+																	label={getUserName({
+																		firstName: '',
+																		lastName: '',
+																		fullName: myOkrData.teamName || '',
+																	})}
 																/>
 															</Tooltip>
 														</Box>
@@ -334,7 +338,11 @@ export const MyOkrs: React.FC<any> = (props) => {
 																						backgroundColor: getRandomBackgroundColor(myKrData?.backGroundColorCode),
 																						color: getRandomColor(myKrData?.colorCode),
 																					}}
-																					label={myKrData.teamName}
+																					label={getUserName({
+																						firstName: '',
+																						lastName: '',
+																						fullName: myKrData.teamName || '',
+																					})}
 																				/>
 																			</Tooltip>
 																		</Box>
@@ -384,7 +392,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 						<ListItem className='load-more'>
 							<OKRButton
 								handleClick={(e) => {
-									fetchMyOkrData([], searchText, 10, pageIndex + 1 || 1);
+									fetchMyOkrData([], searchText, 15, pageIndex + 1 || 1);
 								}}
 								className={`load-more-btn`}
 								text={t('loadMore')}

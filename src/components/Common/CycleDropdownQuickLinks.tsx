@@ -30,9 +30,9 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 		setExpanded(isExpanded ? panel : false);
 	};
 	const handleClick = () => {
-		if(!searchText) {
+		
 			setOpen((prev: Boolean) => !prev);
-		}
+	
 	};
 	const handleClickAway = () => {
 		setOpen(false);
@@ -53,9 +53,8 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 				text={`${selectedCycleLabel !== '' ? selectedCycleLabel : t('lastTwoCycles')} `}
 				className={`cycle-dropdown-btn  ${open ? 'open' : ''}`}
 				id='cycle-dropdown-btn'
-				icon={!searchText && <DownFilledArrow />}
+				icon={<DownFilledArrow />}
 				handleClick={handleClick}
-				disabled={searchText}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
