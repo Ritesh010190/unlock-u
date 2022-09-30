@@ -86,7 +86,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 				}
 				yearCycleData.quarterDetails.push(cycleOkrData);
 				!dataFound && myOkrImportDropdown.push(cycleOkrData.organisationCycleId);
-			})
+			});
 			if (!dataFound) {
 				past.push(yearCycleData);
 			} else {
@@ -102,9 +102,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 			natureD[item.okrNatureId] = item.name;
 		});
 		setGoalNatureData(natureD);
-
 	}, []);
-
 
 	const fetchMyOkrData = (cycleId: any[], searchString: string, pageSize: number, pageIdx: number) => {
 		const payload: any = {
@@ -112,15 +110,15 @@ export const MyOkrs: React.FC<any> = (props) => {
 			cycleId: cycleId,
 			search: searchString,
 			pageSize: pageSize,
-			pageIndex: pageIdx
-		}
+			pageIndex: pageIdx,
+		};
 		if (!searchString) {
-			setOkrKrSelectionData([]); 
-			setCurrentCycleSelection(cycleId); 
+			setOkrKrSelectionData([]);
+			setCurrentCycleSelection(cycleId);
 		}
 		props.postMyOkrImport(payload);
-		setSearchText(searchString)
-		setPageIndex(pageIdx)
+		setSearchText(searchString);
+		setPageIndex(pageIdx);
 	};
 
 	const handleCycleClick = (type: number, cycleId = 0, cycleLabel: string) => {
@@ -134,16 +132,16 @@ export const MyOkrs: React.FC<any> = (props) => {
 			setListPending(true);
 			fetchMyOkrData([cycleId], '', 10, 1);
 		}
-		setSelectedCycleLabel(cycleLabel)
-	}
+		setSelectedCycleLabel(cycleLabel);
+	};
 
 	const performSearch = (searchString: string, currentCycleS: any) => {
 		if (!searchText || !searchString) {
 			setListPending(true);
 		}
 		fetchMyOkrData(!searchString ? currentCycleS : [], searchString, 10, 1);
-		setShowLoadMore(true)
-	}
+		setShowLoadMore(true);
+	};
 	const parentSelected = (item: any, e: any) => {
 		const okrKey = item.goalObjectiveId;
 		let isChecked: boolean = e.target.checked;
@@ -188,15 +186,10 @@ export const MyOkrs: React.FC<any> = (props) => {
 		setOkrKrSelectionData(okrKrSelectionL);
 	};
 	return (
-
 		<Box className='drawer-form-fields'>
 			<Box className='drawer-input-field'>
 				<Box className='src-okr-head'>
-					<SearchField
-						{...props}
-						currentCycleSelection={currentCycleSelection}
-						performSearch={performSearch}
-					/>
+					<SearchField {...props} currentCycleSelection={currentCycleSelection} performSearch={performSearch} />
 					<CycleDropdownQuickLinks
 						{...props}
 						futureCyclesList={futureCycles}
@@ -209,7 +202,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 			</Box>
 			<Box className='drawer-input-field'>
 				{!listPending ? (
-					filteredList.length > 0 ?
+					filteredList.length > 0 ? (
 						filteredList.map((myCycleData: any) => (
 							<Box className='department-content'>
 								<Box className='department-title'>
@@ -237,69 +230,68 @@ export const MyOkrs: React.FC<any> = (props) => {
 													onChange={(e) => {
 														parentSelected(myOkrData, e);
 													}}
-													checked={
-														okrKrSelectionData[myOkrData.goalObjectiveId] !== undefined ? true : false
-													}
+													checked={okrKrSelectionData[myOkrData.goalObjectiveId] !== undefined ? true : false}
 													indeterminate={
 														okrKrSelectionData &&
-															okrKrSelectionData[myOkrData.goalObjectiveId] &&
-															okrKrSelectionData[myOkrData.goalObjectiveId].krList?.length !== 0 &&
-															Object.keys(okrKrSelectionData[myOkrData.goalObjectiveId].krList)
-																.length !== myOkrData.importKrResponses.length
+														okrKrSelectionData[myOkrData.goalObjectiveId] &&
+														okrKrSelectionData[myOkrData.goalObjectiveId].krList?.length !== 0 &&
+														Object.keys(okrKrSelectionData[myOkrData.goalObjectiveId].krList).length !==
+															myOkrData.importKrResponses.length
 															? true
 															: false
 													}
 												/>
-												<Typography variant='h4'>
-													{myOkrData.objectiveName}
-												</Typography>
+												<Typography variant='h4'>{myOkrData.objectiveName}</Typography>
 											</Box>
 											<Box className='import-obj-progress-col'>
 												<Box className='import-progress '>
-													<Box className='kr-progress-slider'>
-														<OkrProgressBar
-															{...props}
-															parentOkr={[]}
-															okr={myOkrData}
-															type={'okr'}
-															t={t}
-															showArchiveList={false}
-															updateProgress={() => { }}
-															showEditLoader={false}
-															currentUser={{}}
-															okrMasterData={props.okrMasterData}
-															isScoreLocked={true}
-															enqueueSnackbar={() => { }}
-														/>
-													</Box>
+													<OkrProgressBar
+														{...props}
+														parentOkr={[]}
+														okr={myOkrData}
+														type={'okr'}
+														t={t}
+														showArchiveList={false}
+														updateProgress={() => {}}
+														showEditLoader={false}
+														currentUser={{}}
+														okrMasterData={props.okrMasterData}
+														isScoreLocked={true}
+														enqueueSnackbar={() => {}}
+													/>
 												</Box>
 											</Box>
 										</Box>
 										<Box className='import-okr-actions'>
 											<OKRButton
-												className={`btn-blue-chip ${expandedKrList.indexOf(myOkrData.goalObjectiveId) !== -1 ? 'expand' : 'collapse'}`}
+												className={`btn-blue-chip ${
+													expandedKrList.indexOf(myOkrData.goalObjectiveId) !== -1 ? 'expand' : 'collapse'
+												}`}
 												icon={<RightArrowIcon />}
 												text={`${myOkrData.importKrResponses.length} Key Results`}
 												handleClick={(e) => handleExpandKeyResult(e, myOkrData)}
 											/>
-											{myOkrData.teamName &&
+											{myOkrData.teamName && (
 												<Box className='teams-info-chip'>
 													<Tooltip title={myOkrData.teamName} arrow>
 														<Chip
 															className='team-avatar-smaller'
-															style={
-																{
-																	backgroundColor: getRandomBackgroundColor(myOkrData?.backGroundColorCode),
-																	color: getRandomColor(myOkrData?.colorCode),
-																}
-															}
+															style={{
+																backgroundColor: getRandomBackgroundColor(myOkrData?.backGroundColorCode),
+																color: getRandomColor(myOkrData?.colorCode),
+															}}
 															label={myOkrData.teamName}
 														/>
 													</Tooltip>
 												</Box>
-											}
+											)}
 										</Box>
-										<Collapse className='department-kr-collapsible-content' in={expandedKrList.indexOf(myOkrData.goalObjectiveId) !== -1} timeout='auto' unmountOnExit>
+										<Collapse
+											className='department-kr-collapsible-content'
+											in={expandedKrList.indexOf(myOkrData.goalObjectiveId) !== -1}
+											timeout='auto'
+											unmountOnExit
+										>
 											{myOkrData.importKrResponses.map((myKrData: any) => (
 												<Box className='import-kr-list'>
 													<Checkbox
@@ -311,8 +303,8 @@ export const MyOkrs: React.FC<any> = (props) => {
 														}}
 														checked={
 															okrKrSelectionData[myOkrData.goalObjectiveId] &&
-																okrKrSelectionData[myOkrData.goalObjectiveId].krList &&
-																okrKrSelectionData[myOkrData.goalObjectiveId].krList[myKrData.goalkeyId] !== undefined
+															okrKrSelectionData[myOkrData.goalObjectiveId].krList &&
+															okrKrSelectionData[myOkrData.goalObjectiveId].krList[myKrData.goalkeyId] !== undefined
 																? true
 																: false
 														}
@@ -320,9 +312,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 													<Box className='import-kr-content'>
 														<Box className='import-kr-row'>
 															<Box className='import-kr-col'>
-																<Typography>
-																	{myKrData.keyDescription}
-																</Typography>
+																<Typography>{myKrData.keyDescription}</Typography>
 															</Box>
 															<Box className='import-kr-progress-col'>
 																<Box className='import-progress import-kr-progress'>
@@ -332,14 +322,14 @@ export const MyOkrs: React.FC<any> = (props) => {
 																		okr={myKrData}
 																		type={'kr'}
 																		t={t}
-																		updateProgress={() => { }}
+																		updateProgress={() => {}}
 																		showEditLoader={false}
 																		currentUser={{}}
 																		okrMasterData={props.okrMasterData}
 																		teamsOkr={false}
 																		showArchiveList={false}
 																		isScoreLocked={true}
-																		enqueueSnackbar={() => { }}
+																		enqueueSnackbar={() => {}}
 																	/>
 																</Box>
 															</Box>
@@ -353,51 +343,52 @@ export const MyOkrs: React.FC<any> = (props) => {
 																wrapClassName='btn-weight'
 																disabled={true}
 															/>
-															{myKrData.teamName &&
+															{myKrData.teamName && (
 																<Box className='teams-info-chip'>
 																	<Tooltip title={myKrData.teamName} arrow>
 																		<Chip
 																			className='team-avatar-smaller'
-																			style={
-																				{
-																					backgroundColor: getRandomBackgroundColor(myKrData?.backGroundColorCode),
-																					color: getRandomColor(myKrData?.colorCode),
-																				}
-																			}
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(myKrData?.backGroundColorCode),
+																				color: getRandomColor(myKrData?.colorCode),
+																			}}
 																			label={myKrData.teamName}
 																		/>
 																	</Tooltip>
-																</Box>}
+																</Box>
+															)}
 														</Box>
 													</Box>
 												</Box>
-											))
-											}
+											))}
 										</Collapse>
 									</Box>
 								))}
 							</Box>
-						)) :
+						))
+					) : (
 						<NoSearchRecord />
+					)
 				) : (
 					<Box className='loading-center'>
 						<Typography>{t('loading')}</Typography>
 					</Box>
-				)
-				}
+				)}
 			</Box>
-			{(!listPending && showLoadMore && filteredList.length > 0) && (
-				<List className='load-more-ul' disablePadding>
-					<ListItem className='load-more'>
-						<OKRButton
-							handleClick={(e) => {
-								fetchMyOkrData([], searchText, 10, pageIndex + 1 || 1);
-							}}
-							className={`load-more-btn`}
-							text={t('loadMore')}
-						/>
-					</ListItem>
-				</List>
+			{!listPending && showLoadMore && filteredList.length > 0 && (
+				<Box className='drawer-input-field'>
+					<List className='load-more-ul' disablePadding>
+						<ListItem className='load-more'>
+							<OKRButton
+								handleClick={(e) => {
+									fetchMyOkrData([], searchText, 10, pageIndex + 1 || 1);
+								}}
+								className={`load-more-btn`}
+								text={t('loadMore')}
+							/>
+						</ListItem>
+					</List>
+				</Box>
 			)}
 		</Box>
 	);
