@@ -55,6 +55,7 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 				id='cycle-dropdown-btn'
 				icon={!searchText && <DownFilledArrow />}
 				handleClick={handleClick}
+				disabled={searchText}
 			/>
 			{open && (
 				<ClickAwayListener onClickAway={handleClickAway}>
