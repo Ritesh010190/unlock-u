@@ -15,6 +15,7 @@ const INITIAL_STATE = {
 	editUsersStatus: '',
 	licenseDetailsStatus: '',
 	licenseDetails: {},
+	isImpersonateToastShowed: false,
 };
 
 export default function usersReducer(state = INITIAL_STATE, action) {
@@ -162,6 +163,12 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				listUsersSuccess: false,
 				listUsersResult: [],
 				listUsersError: '',
+			};
+		}
+		case actionTypes.IMPERSONATE_TOAST_STATUS: {
+			return {
+				...state,
+				isImpersonateToastShowed: action.payload,
 			};
 		}
 		default:
