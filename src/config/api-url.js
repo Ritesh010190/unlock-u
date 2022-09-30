@@ -18,6 +18,7 @@ import {
 	okrConversation,
 	okrCheckins,
 	OkrTrialEnv,
+	versionDetails,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -273,3 +274,6 @@ export const FREE_TRIAL = `${OkrTrialEnv}/bookdemo`;
 export const FREE_TRIAL_EMAILID = `${OkrTrialEnv}/check-emailid`;
 export const FREE_TRIAL_DOMAIN = `${OkrTrialEnv}/check-domain`;
 export const FREE_TRIAL_PASSWORD = `${OkrTrialEnv}/check-password`;
+
+// About Us
+export const GET_VERSION_DETAILS = `${versionDetails}/Copyright`;
