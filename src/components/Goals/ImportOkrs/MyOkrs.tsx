@@ -222,26 +222,52 @@ export const MyOkrs: React.FC<any> = (props) => {
 										</Box>
 										<Box className='import-obj-row'>
 											<Box className='import-obj-col'>
-												<Checkbox
-													checkedIcon={<CheckedIcon />}
-													aria-label='OKR Checkbox'
-													indeterminateIcon={<UnCheckedIcon />}
-													icon={<BorderCheckboxIcon />}
-													onChange={(e) => {
-														parentSelected(myOkrData, e);
-													}}
-													checked={okrKrSelectionData[myOkrData.goalObjectiveId] !== undefined ? true : false}
-													indeterminate={
-														okrKrSelectionData &&
-														okrKrSelectionData[myOkrData.goalObjectiveId] &&
-														okrKrSelectionData[myOkrData.goalObjectiveId].krList?.length !== 0 &&
-														Object.keys(okrKrSelectionData[myOkrData.goalObjectiveId].krList).length !==
-															myOkrData.importKrResponses.length
-															? true
-															: false
-													}
-												/>
-												<Typography variant='h4'>{myOkrData.objectiveName}</Typography>
+												<Box className='import-obj-title'>
+													<Checkbox
+														checkedIcon={<CheckedIcon />}
+														aria-label='OKR Checkbox'
+														indeterminateIcon={<UnCheckedIcon />}
+														icon={<BorderCheckboxIcon />}
+														onChange={(e) => {
+															parentSelected(myOkrData, e);
+														}}
+														checked={okrKrSelectionData[myOkrData.goalObjectiveId] !== undefined ? true : false}
+														indeterminate={
+															okrKrSelectionData &&
+															okrKrSelectionData[myOkrData.goalObjectiveId] &&
+															okrKrSelectionData[myOkrData.goalObjectiveId].krList?.length !== 0 &&
+															Object.keys(okrKrSelectionData[myOkrData.goalObjectiveId].krList).length !==
+																myOkrData.importKrResponses.length
+																? true
+																: false
+														}
+													/>
+													<Typography variant='h4'>{myOkrData.objectiveName}</Typography>
+												</Box>
+												<Box className='import-okr-actions'>
+													<OKRButton
+														className={`btn-blue-chip ${
+															expandedKrList.indexOf(myOkrData.goalObjectiveId) !== -1 ? 'expand' : 'collapse'
+														}`}
+														icon={<RightArrowIcon />}
+														text={`${myOkrData.importKrResponses.length} Key Results`}
+														handleClick={(e) => handleExpandKeyResult(e, myOkrData)}
+													/>
+													{myOkrData.teamName && (
+														<Box className='teams-info-chip'>
+															<Tooltip title={myOkrData.teamName} arrow>
+																<Chip
+																	className='team-avatar-smaller'
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(myOkrData?.backGroundColorCode),
+																		color: getRandomColor(myOkrData?.colorCode),
+																	}}
+																	label={myOkrData.teamName}
+																/>
+															</Tooltip>
+														</Box>
+													)}
+												</Box>
 											</Box>
 											<Box className='import-obj-progress-col'>
 												<Box className='import-progress '>
@@ -262,30 +288,7 @@ export const MyOkrs: React.FC<any> = (props) => {
 												</Box>
 											</Box>
 										</Box>
-										<Box className='import-okr-actions'>
-											<OKRButton
-												className={`btn-blue-chip ${
-													expandedKrList.indexOf(myOkrData.goalObjectiveId) !== -1 ? 'expand' : 'collapse'
-												}`}
-												icon={<RightArrowIcon />}
-												text={`${myOkrData.importKrResponses.length} Key Results`}
-												handleClick={(e) => handleExpandKeyResult(e, myOkrData)}
-											/>
-											{myOkrData.teamName && (
-												<Box className='teams-info-chip'>
-													<Tooltip title={myOkrData.teamName} arrow>
-														<Chip
-															className='team-avatar-smaller'
-															style={{
-																backgroundColor: getRandomBackgroundColor(myOkrData?.backGroundColorCode),
-																color: getRandomColor(myOkrData?.colorCode),
-															}}
-															label={myOkrData.teamName}
-														/>
-													</Tooltip>
-												</Box>
-											)}
-										</Box>
+
 										<Collapse
 											className='department-kr-collapsible-content'
 											in={expandedKrList.indexOf(myOkrData.goalObjectiveId) !== -1}
@@ -313,6 +316,30 @@ export const MyOkrs: React.FC<any> = (props) => {
 														<Box className='import-kr-row'>
 															<Box className='import-kr-col'>
 																<Typography>{myKrData.keyDescription}</Typography>
+																<Box className='import-kr-actions'>
+																	<OKRButton
+																		title={t('weightHover')}
+																		className='btn-oval-shape'
+																		text={`${myKrData.krWeight}x`}
+																		buttonType={'disableButtonTooltip'}
+																		wrapClassName='btn-weight'
+																		disabled={true}
+																	/>
+																	{myKrData.teamName && (
+																		<Box className='teams-info-chip'>
+																			<Tooltip title={myKrData.teamName} arrow>
+																				<Chip
+																					className='team-avatar-smaller'
+																					style={{
+																						backgroundColor: getRandomBackgroundColor(myKrData?.backGroundColorCode),
+																						color: getRandomColor(myKrData?.colorCode),
+																					}}
+																					label={myKrData.teamName}
+																				/>
+																			</Tooltip>
+																		</Box>
+																	)}
+																</Box>
 															</Box>
 															<Box className='import-kr-progress-col'>
 																<Box className='import-progress import-kr-progress'>
@@ -333,30 +360,6 @@ export const MyOkrs: React.FC<any> = (props) => {
 																	/>
 																</Box>
 															</Box>
-														</Box>
-														<Box className='import-kr-actions'>
-															<OKRButton
-																title={t('weightHover')}
-																className='btn-oval-shape'
-																text={`${myKrData.krWeight}x`}
-																buttonType={'disableButtonTooltip'}
-																wrapClassName='btn-weight'
-																disabled={true}
-															/>
-															{myKrData.teamName && (
-																<Box className='teams-info-chip'>
-																	<Tooltip title={myKrData.teamName} arrow>
-																		<Chip
-																			className='team-avatar-smaller'
-																			style={{
-																				backgroundColor: getRandomBackgroundColor(myKrData?.backGroundColorCode),
-																				color: getRandomColor(myKrData?.colorCode),
-																			}}
-																			label={myKrData.teamName}
-																		/>
-																	</Tooltip>
-																</Box>
-															)}
 														</Box>
 													</Box>
 												</Box>

@@ -143,7 +143,13 @@
 	.import-kr-row {
 		@include flex;
 		@include justify-content(space-between);
-
+		.import-obj-title {
+			@include flex;
+			@include align-items(flex-start);
+		}
+		.import-obj-col {
+			flex-direction: column;
+		}
 		.import-obj-col,
 		.import-kr-col {
 			width: 60%;
