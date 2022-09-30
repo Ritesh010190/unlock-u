@@ -26,6 +26,7 @@ import { DatePickerField } from '../../CommonComponent/DatePickerField';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 import { Enums } from '../../../../config/enums';
 import { EmailTriggerIcon } from '../../../../config/svg/formElementIcons';
+import { CheckInsIcon } from '../../../../config/svg/MyGoalSvg';
 
 export const EditOrganizationForm: React.FC<any> = (props) => {
 	const {
@@ -68,6 +69,10 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 	const handleClick = () => {
 		setInlineEdit(true);
 	};
+	const checkinVisibilityValue = [
+		{ value: 'visibleToAll', label: 'Visible to All' },
+		{ value: 'visibleToReportingManager', label: 'Visible to Reporting manager' },
+	];
 	useEffect(() => {
 		if (!listOrgResult || listOrgResult.length === 0) {
 			fetchOrganizationsList();
@@ -502,6 +507,40 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												}
 											/>
 											<Typography className='short-des-text'>{t('ExecutionPeriodDes')}</Typography>
+										</Box>
+									</Box>
+								</Box>
+								<Box className='drawer-form-fields-group'>
+									<Box className='drawer-input-field drawer-input-field-col2'>
+										<Box>
+											<FormLabel className='label-disabled'>
+												<CheckInsIcon />
+												{t('checkinVisibilitySetting')}
+											</FormLabel>
+											<MultiSelect
+												key={'checkinVisibilityDropdown'}
+												id='checkin-visibility-dropdown'
+												selectedOptions={selectedCycle}
+												optionsList={checkinVisibilityValue}
+												onSelectOption={(value: any) => {
+													onCycleSelect(value);
+												}}
+												customFilter={(option: any, searchText: any) => {
+													if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+														return true;
+													}
+												}}
+												noOptionsMessage={<NoSearchRecord />}
+												fetchAsyncData={false}
+												isSingleSelection={false}
+												performSearch={() => {}}
+												closeMenuOnSelect={true}
+												labelTemplate={'onlyLabel'}
+												isMulti={false}
+												selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
+												selectClassNamePrefix={'dropdown-default'}
+												disableSearch={true}
+											/>
 										</Box>
 									</Box>
 								</Box>

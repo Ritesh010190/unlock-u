@@ -665,6 +665,10 @@ body {
 			opacity: 0.6;
 		}
 	}
+	&.checkin-visibility-dropdown {
+		width: 356px;
+		z-index: 9;
+	}
 }
 
 /**datepicker css start here**/
