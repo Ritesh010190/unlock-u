@@ -275,9 +275,13 @@ export const User: React.FC<any> = (props) => {
 	const handleInviteUser = async (e: any, user: any) => {
 		e.preventDefault();
 		if (user) {
-			let response = await props.inviteUser({ employeeId: user.employeeId });
+			let response = await props.inviteUser({
+				employeeId: user.employeeId,
+				emailId: user.emailId,
+				employeeCode: user.employeeCode,
+			});
 			if (response.data.status === 200) {
-				enqueueSnackbar('User unlocked successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('User invited successfully', { variant: 'success', autoHideDuration: 3000 });
 				setCheckedAll(false);
 				setCheckedUser([]);
 				resetListing();
@@ -1005,7 +1009,7 @@ export const User: React.FC<any> = (props) => {
 															<ListItemAvatar>
 																<EditUserIcon />
 															</ListItemAvatar>
-															{user?.isAlreadyInvited ? (
+															{user?.isInviteEmailSend ? (
 																<ListItemText primary={t('inviteAgainKebabLabel')} />
 															) : (
 																<ListItemText primary={t('inviteUserKebabLabel')} />
