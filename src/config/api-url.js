@@ -70,6 +70,7 @@ export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
 export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
 export const VALIDATE_BULK_USER = `${OkrUserManagement}/users/bulkValidate`;
 export const VALIDATE_BULK_EMAILS = `${OkrUserManagement}/users/bulkEditEmailsValidate`;
+export const INVITE_USER = `${OkrUserManagement}/users/inviteUser`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;
