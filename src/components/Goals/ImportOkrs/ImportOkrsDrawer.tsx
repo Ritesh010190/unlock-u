@@ -23,7 +23,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 
 	const handleImportDrawerAction = (event: any, type: string) => {
-		if (tabSelected === 2 && Object.keys(okrKrSelectionData).length > 0) {
+		if ((tabSelected === 2 || tabSelected === 0) && Object.keys(okrKrSelectionData).length > 0) {
 			if (type === 'cancel') {
 				setModalProps({
 					...modalProps,
@@ -148,7 +148,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				}
-				isSaveButtonDisabled={tabSelected === 2 && (Object.keys(okrKrSelectionData).length === 0 || importButtonDisabled)}
+				isSaveButtonDisabled={(tabSelected === 2 || tabSelected === 0) && (Object.keys(okrKrSelectionData).length === 0 || importButtonDisabled)}
 				moreButton={false}
 				saveButtonText={t('importBtnLevel')}
 				handleDrawerClose={(event) => handleImportDrawerAction(event, 'cancel')}
