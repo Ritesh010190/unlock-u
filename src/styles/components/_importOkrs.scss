@@ -60,6 +60,10 @@
 			top: 8.5px;
 		}
 	}
+	.no-record-txt {
+		text-align: center;
+		padding: 50px 0;
+	}
 }
 .import-okr-list {
 	padding: 15px 5px 0 16px;
@@ -130,5 +134,205 @@
 	}
 	&.expanded-okr {
 		@include box-shadow(0px 0px 20px rgba($color-primary2, 0.1));
+	}
+}
+
+/**myokr list**/
+.import-myokr-list {
+	.import-obj-row,
+	.import-kr-row {
+		@include flex;
+		@include justify-content(space-between);
+		.import-obj-title {
+			@include flex;
+			@include align-items(flex-start);
+		}
+		.import-obj-col {
+			flex-direction: column;
+		}
+		.import-obj-col,
+		.import-kr-col {
+			width: 60%;
+			margin-right: 20px;
+			padding-right: 0px;
+			max-width: 427px;
+		}
+		.import-obj-progress-col,
+		.import-kr-progress-col {
+			width: 32%;
+			@include flex;
+			@include justify-content(flex-end);
+		}
+	}
+	.import-kr-row {
+		.import-kr-col {
+			width: 58.78%;
+			max-width: 385px;
+		}
+	}
+	.okr-status-info {
+		@include flex;
+		@include align-items(center);
+		padding-left: 26px;
+		margin-top: -7px;
+		margin-bottom: 2px;
+		.draft-chip {
+			margin-right: 7px;
+			height: auto;
+			padding: 0px;
+			background: $color-okr-highlighter;
+			border: 1px solid $color-border-info;
+			.MuiChip-label {
+				font-size: $font-size-subtitle2 !important;
+				font-weight: $font-weight-bold;
+				color: $color-tags;
+				line-height: $line-height5;
+				text-transform: uppercase;
+				padding: 0 5px;
+			}
+		}
+	}
+	.import-okr-actions,
+	.import-kr-actions {
+		@include flex;
+		@include align-items(center);
+	}
+	.import-kr-actions {
+		padding-top: 8px;
+	}
+	.teams-info-chip {
+		@include flex;
+		@include align-items(center);
+		margin-left: 15px;
+		.team-avatar-smaller {
+			height: 20px;
+			@include border-radius(100px);
+			font-size: $font-size-subtitle2;
+			line-height: $line-height3;
+			background: $color-bg-info;
+			color: $color-tags;
+			text-transform: uppercase;
+			border: 1.4px solid $color-bg-teamstag;
+			margin-right: 8px;
+			img {
+				@include border-radius(100px);
+			}
+			.MuiChip-label {
+				padding: 0px 7px;
+			}
+		}
+	}
+}
+/**import people search css start here**/
+.import-src-people {
+	padding-bottom: 15px !important;
+	.searched-people {
+		@include flex;
+		@include align-items(center);
+		.user-info {
+			margin-right: 15px;
+		}
+	}
+}
+/**Import my okr css**/
+.src-okr-head {
+	@include flex;
+	align-items: center;
+	.search-action-field {
+		width: 78%;
+		margin-right: 15px;
+	}
+	.cycle-dropdown-btn {
+		min-width: 142px;
+	}
+}
+/**kr progress static css start here**/
+.import-progress {
+	max-width: 212px;
+	width: 100%;
+	margin-right: 15px;
+	.kr-settings-value {
+		margin-left: 60px;
+		@include flex;
+		@include justify-content(space-between);
+		h6 {
+			@include flex;
+			@include align-items(center);
+			svg {
+				width: 10px;
+				height: 10px;
+				path {
+					fill: $color-secondary1;
+					stroke: $color-secondary1;
+				}
+			}
+		}
+	}
+	.obj-progress-slider,
+	.kr-progress-slider {
+		@include flex;
+		@include align-items(end);
+		.MuiSlider-thumb {
+			display: none;
+		}
+		.progress-timestamp-info {
+			width: 53px;
+			@include flex;
+			@include justify-content(flex-end);
+			margin: 3px 10px 3px 0;
+			h2 {
+				color: $color-threshold;
+				sup {
+					font-size: $font-size-h6;
+					line-height: 12px;
+					vertical-align: super;
+				}
+			}
+		}
+		.MuiSlider-root {
+			padding: 0;
+			width: calc(100% - 53px);
+			min-width: 152px;
+			height: 22px;
+			display: block;
+			margin: 3px 0;
+			@include border-radius(22px);
+			overflow: hidden;
+			.MuiSlider-rail {
+				height: 22px;
+				opacity: 1;
+				background: $color-not-started;
+				@include border-radius(22px);
+			}
+			.MuiSlider-track {
+				height: 22px;
+				@include border-radius(22px);
+			}
+			.Mui-disabled {
+				display: none;
+			}
+		}
+	}
+	&.import-kr-progress {
+		margin-right: 0px;
+		.MuiSlider-root {
+			height: 16px;
+			margin: 3px 0;
+			@include border-radius(16px);
+			overflow: hidden;
+			.MuiSlider-rail {
+				height: 16px;
+				@include border-radius(16px);
+			}
+			.MuiSlider-track {
+				height: 16px;
+				@include border-radius(16px);
+			}
+		}
+		.kr-progress-slider {
+			.progress-timestamp-info {
+				margin: 0 10px 0 0;
+			}
+		}
 	}
 }
