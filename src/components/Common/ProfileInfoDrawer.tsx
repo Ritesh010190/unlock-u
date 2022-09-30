@@ -83,7 +83,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleSwitchBack = async () => {
+	const handleSwitchBack = async (e: any) => {
 		let data: any = {
 			isImpersonate: false,
 			impersonateUser: userDetail?.impersonatedBy,
@@ -103,6 +103,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			setLocalStorageItem('currentRoute', HOME);
 			history.push(HOME);
 			props.updateRoute(HOME);
+			props.switchUser(e, 'user', HOME);
 			props.isImpersonated({
 				redirection: true,
 				tab: 0,
@@ -192,7 +193,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 							<></>
 						)}
 						{userDetail?.isImpersonatedUser && (
-							<ListItem onClick={handleSwitchBack}>
+							<ListItem onClick={(e) => handleSwitchBack(e)}>
 								<Box className='link-txt'>
 									<SwitchUserIcon />
 									<Typography>{t('switchBack')}</Typography>
