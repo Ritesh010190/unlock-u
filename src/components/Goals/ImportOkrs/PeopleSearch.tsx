@@ -199,7 +199,7 @@ export const PeopleSearch: React.FC<any> = (props) => {
 	const handlePeopleEdit = () => {
 		setSelectedPeople({});
 	};
-	console.log('dddd', selectedPeople.employeeId);
+	
 	return (
 		<Box className='drawer-form-fields'>
 			{Object.keys(selectedPeople).length > 0 ? (
@@ -227,7 +227,7 @@ export const PeopleSearch: React.FC<any> = (props) => {
 								<Typography variant='h4'>
 									{selectedPeople?.firstName} {selectedPeople?.lastName}
 								</Typography>
-								<Typography variant='subtitle2'>{selectedPeople?.designation}</Typography>
+								<Typography variant='h6'>{selectedPeople?.emailId}</Typography>
 							</Box>
 						</Box>
 						<OKRButton
@@ -243,7 +243,7 @@ export const PeopleSearch: React.FC<any> = (props) => {
 				<Box className='drawer-input-field '>
 					<GlobalSearch
 						{...props}
-						module={'myGoal'}
+						module={'peopleSearch'}
 						customClass={'user-quick-search-type2'}
 						placeHolderText={t('srcUser')}
 						customId={'import-user-src'}

@@ -42,6 +42,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 	const handleImportLibraryDrawerClose = async (data: any, type: string) => {
 		if (type === 'cancel') {
 			props.setOpenImportDrawer(false);
+			setTabSelected(0);
 		} else {
 			setImportButtonDisabled(true);
 			let importOkrData: any[] = [];
