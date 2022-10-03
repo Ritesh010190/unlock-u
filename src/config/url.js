@@ -64,3 +64,6 @@ export const okrCheckins = `${BaseUrl}/checkin`;
 
 // Trial Env Api
 export const OkrTrialEnv = `${TrialEnvApiUrl}/okrtrial`;
+
+// Get about us details
+export const versionDetails = `${UserManagement}/Master`;
