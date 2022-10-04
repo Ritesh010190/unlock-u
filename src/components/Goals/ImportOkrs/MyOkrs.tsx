@@ -9,6 +9,7 @@ import { NoRecord } from '../../Admin/CommonComponent/NoRecord';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const MyOkrs: React.FC<any> = (props) => {
 	const { t, okrKrSelectionData, setOkrKrSelectionData } = props;
@@ -36,7 +37,8 @@ export const MyOkrs: React.FC<any> = (props) => {
 	const [selectedCycleLabel, setSelectedCycleLabel] = useState<string>('');
 	const [filteredList, setFilteredList] = useState<any[]>([]);
 	const [listPending, setListPending] = useState<boolean>(true);
-
+	let cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	
 	useEffect(() => {
 		if (props.myOkrImportDataStatus === 'success') {
 			const list: any = Object.assign([], props.myOkrImportData?.records);
@@ -74,9 +76,9 @@ export const MyOkrs: React.FC<any> = (props) => {
 		let past: any[] = [];
 		let future: any[] = [];
 		setListPending(true);
-		props.teamCycleDetails?.forEach((cycleData: any) => {
+		cycleDetails?.cycleDetails?.forEach((cycleData: any) => {
 			let yearCycleData = { ...cycleData, quarterDetails: [] };
-			cycleData.quarterDetails?.forEach((cycleOkrData: any) => {
+			cycleData.quarterDetails.reverse()?.forEach((cycleOkrData: any) => {
 				if (cycleOkrData.isCurrentQuarter === true) {
 					lastTwoPreviousYear = myOkrImportDropdown.slice(-2);
 					dataFound = true;
