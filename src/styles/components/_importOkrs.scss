@@ -320,6 +320,7 @@
 			margin: 3px 0;
 			@include border-radius(16px);
 			overflow: hidden;
+			cursor: default;
 			.MuiSlider-rail {
 				height: 16px;
 				@include border-radius(16px);
