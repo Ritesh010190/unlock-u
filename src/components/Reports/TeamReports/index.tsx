@@ -4,11 +4,8 @@ import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { HeaderTooltip } from '../HeaderTooltip';
 import ReportFilter from '../Filters';
-import RadialChart from '../Charts/RadialChart';
-import { Line } from '../Charts/splineChart';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import _ from 'lodash';
-import { getUserDetails } from '../../../config/utils';
 import TeamEngagementReport from './TeamEngagementReport';
 import moment from 'moment';
 import { ReportsGaugeChart } from '../HighchartReports/ReportsGaugeChart';
@@ -16,13 +13,7 @@ import { TEAMS_CHART_COLOR } from '../../../config/constant';
 import { ReportsLineChart } from '../HighchartReports/ReportsLineChart';
 
 const TeamReports = (props: any) => {
-	const {
-		getLeadingTeamsDetails,
-		leadingTeams,
-		getTeamOkrProgressDetails,
-		tabSelectedTeam,
-	} = props;
-
+	const { getLeadingTeamsDetails, leadingTeams, getTeamOkrProgressDetails, tabSelectedTeam } = props;
 	const { t } = useTranslation();
 	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
 	const [anchorEl, setAnchorEl] = React.useState<boolean>(false);
@@ -179,7 +170,7 @@ const TeamReports = (props: any) => {
 		let data = {};
 		let currentTeamList = [];
 		let teamList = [];
-		if (tabSelectedTeam && tabSelectedTeam != 'All' && tabSelectedTeam !== 0) {
+		if (tabSelectedTeam && tabSelectedTeam !== 'All' && tabSelectedTeam !== 0) {
 			teamList.push(tabSelectedTeam);
 		}
 		let selectedTeams = [...teams];

@@ -4,6 +4,7 @@ import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { Box, Typography } from '@material-ui/core';
 import { getMonthDate } from '../../../config/utils';
+import moment from 'moment';
 
 export const ReportsLineChart = (props) => {
 	const {
@@ -64,7 +65,11 @@ export const ReportsLineChart = (props) => {
 
 							if (item === 'myProgressDetails') {
 								seriesOneData.push({
-									y: progress ? parseInt(progress) : 0,
+									y: !moment(new Date()).isAfter(new Date(date || new Date()))
+										? null
+										: progress
+										? parseInt(progress)
+										: 0,
 									xLabel: xCategoryData,
 								});
 								categoriesData.push(xCategoryData);
@@ -72,14 +77,22 @@ export const ReportsLineChart = (props) => {
 
 							if (item === 'myTeamMemberProgressDetails') {
 								seriesTwoData.push({
-									y: progress ? parseInt(progress) : 0,
+									y: !moment(new Date()).isAfter(new Date(date || new Date()))
+										? null
+										: progress
+										? parseInt(progress)
+										: 0,
 									xLabel: xCategoryData,
 								});
 							}
 
 							if (item === 'myOrgMemberProgressDetails') {
 								seriesThreeData.push({
-									y: progress ? parseInt(progress) : 0,
+									y: !moment(new Date()).isAfter(new Date(date || new Date()))
+										? null
+										: progress
+										? parseInt(progress)
+										: 0,
 									xLabel: xCategoryData,
 								});
 							}
