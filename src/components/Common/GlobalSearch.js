@@ -356,7 +356,7 @@ const GlobalSearch = (props) => {
 					delay={100}
 					minLength={3}
 					maxResults={5}
-					autoFocus={module === 'profile' || 'peopleSearch' ? true : false}
+					autoFocus={module === 'profile' ? true : false}
 					isLoading={loading}
 					onPaginate={_handlePagination}
 					onChange={_handleOnChange}
