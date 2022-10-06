@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Avatar, Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import NofoundImg from '../../../images/no-found-conversation.svg';

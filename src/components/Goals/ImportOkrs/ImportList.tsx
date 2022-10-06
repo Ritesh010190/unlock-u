@@ -33,6 +33,7 @@ export const ImportList: React.FC<any> = (props) => {
 	const [futureCycles, setFutureCycles] = useState<any[]>([]);
 	const [goalNatureData, setGoalNatureData] = useState<any>({});
 	const [currentCycleSelection, setCurrentCycleSelection] = useState<any[]>([]);
+	const [currentCycleSelectionData, setCurrentCycleSelectionData] = useState<any>({ type: 0, cycleId: [], cycleLabel: '' });
 	const [selectedCycleLabel, setSelectedCycleLabel] = useState<string>('');
 	const [filteredList, setFilteredList] = useState<any[]>([]);
 	const [listPending, setListPending] = useState<boolean>(true);
@@ -98,7 +99,7 @@ export const ImportList: React.FC<any> = (props) => {
 		setFutureCycles(future);
 		setPastCycles(past);
 		setIsPreviousCycleImport(lastTwoPreviousYear);
-		callFetchOkr(lastTwoPreviousYear, '', 15, 1,);
+		callFetchOkr(lastTwoPreviousYear, '', 15, 1, currentCycleSelectionData.cycleLabel);
 		let natureD: any = {};
 		props.okrMasterData?.okrNature.forEach((item: any, index: number) => {
 			natureD[item.okrNatureId] = item.name;
@@ -109,24 +110,24 @@ export const ImportList: React.FC<any> = (props) => {
 	const handleCycleClick = (type: number, cycleId = 0, cycleLabel: string) => {
 		if (type === 2) {
 			setListPending(true);
-			callFetchOkr([isCurrentCycleImport], '', 15, 1,);
+			callFetchOkr([isCurrentCycleImport], '', 15, 1, cycleLabel, type);
 		} else if (type === 1) {
 			setListPending(true);
-			callFetchOkr(isPreviousCycleImport, '', 15, 1,);
+			callFetchOkr(isPreviousCycleImport, '', 15, 1, cycleLabel, type);
 		} else if (type === 3 || type === 4) {
 			setListPending(true);
-			callFetchOkr([cycleId], '', 15, 1,);
+			callFetchOkr([cycleId], '', 15, 1, cycleLabel, type);
 		}
 		setCycleSelection(type);
 		setSelectedCycleLabel(cycleLabel);
 	};
 
-	const performSearch = (searchString: string, currentCycleS: any) => {
+	const performSearch = (searchString: string, currentCycleS: any, clearSearch: boolean) => {
 		if (!searchText || !searchString) {
 			setListPending(true);
 		}
-		callFetchOkr(!searchString ? currentCycleS : [], searchString, 15, 1);
-		setShowLoadMore(true);
+		callFetchOkr(!searchString ? currentCycleS : [], searchString, 15, 1, currentCycleSelectionData.cycleLabel, currentCycleSelectionData.type);
+		setShowLoadMore(!clearSearch);
 	};
 	const parentSelected = (item: any, e: any) => {
 		const okrKey = item.goalObjectiveId;
@@ -171,9 +172,14 @@ export const ImportList: React.FC<any> = (props) => {
 		}
 		setOkrKrSelectionData(okrKrSelectionL);
 	};
-	const callFetchOkr = (cycleId: any, searchString: string, pageSize: number, pageIdx: number) => {
+	const callFetchOkr = (cycleId: any, searchString: string, pageSize: number, pageIdx: number, cycleLabel: string = '', type = 1) => {
 		if (!searchString) {
 			setCurrentCycleSelection(cycleId);
+			setCurrentCycleSelectionData({
+				type,
+				cycleId: cycleId,
+				cycleLabel
+			});
 		}
 		setSearchText(searchString);
 		setPageIndex(pageIdx);
@@ -192,6 +198,7 @@ export const ImportList: React.FC<any> = (props) => {
 						cycleSelection={cycleSelection}
 						selectedCycleLabel={selectedCycleLabel}
 						searchText={searchText}
+						currentCycleSelectionData={currentCycleSelectionData}
 					/>}
 				</Box>
 			</Box>
@@ -386,7 +393,7 @@ export const ImportList: React.FC<any> = (props) => {
 						<ListItem className='load-more'>
 							<OKRButton
 								handleClick={(e) => {
-									callFetchOkr([], searchText, 15, pageIndex + 1 || 1);
+									callFetchOkr([], searchText, 15, pageIndex + 1 || 1, currentCycleSelectionData.cycleLabel, currentCycleSelectionData.type);
 								}}
 								className={`load-more-btn`}
 								text={t('loadMore')}
