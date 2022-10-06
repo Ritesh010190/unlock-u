@@ -289,6 +289,7 @@ export const ImportList: React.FC<any> = (props) => {
 														okrMasterData={props.okrMasterData}
 														isScoreLocked={true}
 														enqueueSnackbar={() => { }}
+														hideProgressText={true}
 													/>
 												</Box>
 											</Box>
@@ -366,6 +367,7 @@ export const ImportList: React.FC<any> = (props) => {
 																		showArchiveList={false}
 																		isScoreLocked={true}
 																		enqueueSnackbar={() => { }}
+																		hideProgressText={true}
 																	/>
 																</Box>
 															</Box>
