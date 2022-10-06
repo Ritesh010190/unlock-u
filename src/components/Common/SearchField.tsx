@@ -5,15 +5,14 @@ import { useTranslation } from 'react-i18next';
 import _ from 'lodash';
 
 export const SearchField: React.FC<any> = (props) => {
-	const {performSearch, currentCycleSelection} = props;
+	const { performSearch, currentCycleSelection } = props;
 	const { t } = useTranslation();
-	const [searchOkr, setSearchOkr] = useState('');
 	const [searchValue, setSearchValue] = useState<string>('');
-	
+
 	const _handleSearch = async (query: any, currentCycleSelection: any) => {
 		if (query.trim().length >= 3 || query.trim() === '') {
 			setSearchValue(query.trim());
-			performSearch(query.trim(), currentCycleSelection);
+			performSearch(query.trim(), currentCycleSelection, false);
 		}
 	};
 	const delayedQuery = useCallback(
@@ -46,7 +45,7 @@ export const SearchField: React.FC<any> = (props) => {
 									position='start'
 									onClick={(e) => {
 										setSearchValue('');
-										performSearch('', currentCycleSelection);
+										performSearch('', currentCycleSelection, true);
 									}}
 									className='delete-icon'
 								>
