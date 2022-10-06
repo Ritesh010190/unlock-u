@@ -97,7 +97,7 @@ export const ImportList: React.FC<any> = (props) => {
 			}
 		});
 		setFutureCycles(future);
-		setPastCycles(past);
+		setPastCycles(past.reverse());
 		setIsPreviousCycleImport(lastTwoPreviousYear);
 		callFetchOkr(lastTwoPreviousYear, '', 15, 1, currentCycleSelectionData.cycleLabel);
 		let natureD: any = {};
