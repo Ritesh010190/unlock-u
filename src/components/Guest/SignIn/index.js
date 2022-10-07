@@ -45,7 +45,9 @@ const ProfileContent = (props) => {
 					if (resp.data.status === 200) {
 						props.setFormData({ ...props.formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
 						setTimeout(() => {
-							let imperonateData = JSON.parse(getLocalStorageItem('impersonateUserDetail'));
+							let imperonateData = getLocalStorageItem('impersonateUserDetail')
+								? JSON.parse(getLocalStorageItem('impersonateUserDetail'))
+								: {};
 							if (imperonateData.isImpersonate) {
 								let imperonateDataObj = {
 									isImpersonate: true,
@@ -183,8 +185,8 @@ export default function Login(props) {
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
 		// console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
 		const isImpersonateDetail = getDecryptString(id);
-		const isImpersonateDetailObj = JSON.parse(isImpersonateDetail);
-		setLocalStorageItem('impersonateUserDetail', getDecryptString(id));
+		const isImpersonateDetailObj = isImpersonateDetail ? JSON.parse(isImpersonateDetail) : '';
+		setLocalStorageItem('impersonateUserDetail', isImpersonateDetail);
 		if (id !== '' && isImpersonateDetailObj && !isImpersonateDetailObj.isImpersonate) {
 			setLocalStorageItem('isAzureLogout', 'false');
 			callLoginPostAPI(id).then((response) => {
