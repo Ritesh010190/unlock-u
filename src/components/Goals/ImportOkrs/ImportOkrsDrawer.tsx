@@ -7,7 +7,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { getUserDetails } from '../../../config/utils';
 
 export const ImportOkrsDrawer: React.FC<any> = (props) => {
-	const { t, openImportDrawer, loader, handleImportDrawerClose } = props;
+	const { t, openImportDrawer, loader, handleImportDrawerClose, setTabValue } = props;
 	const [okrKrSelectionData, setOkrKrSelectionData] = useState<any>({});
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [importButtonDisabled, setImportButtonDisabled] = useState<boolean>(false);
@@ -75,7 +75,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				props.showApiMsgs(`${messages} `, 'success');
 				props.setOpenImportDrawer(false);
 				props.fetchOkr();
-
+				setTabValue(0);
 			} else {
 				const responseAPI = response.data.messageList;
 				const keys = Object.keys(responseAPI);
