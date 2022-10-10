@@ -53,13 +53,13 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 					year: selectedYear,
 					objectiveName: data[okrKey].okrName,
 					objectiveCycleId: props.cycleId,
-					goalNatureId: 0,
+					goalNatureId:  data[okrKey].goalNatureId,
 					importKeyResults: []
 				}
 				Object.keys(data[okrKey].krList).forEach((krKey: any) => {
 					importKrData.importKeyResults.push({
-						keyDescription: data[okrKey].krList[krKey],
-						metricId: 0,
+						keyDescription: data[okrKey].krList[krKey].krName,
+						metricId: data[okrKey].krList[krKey].krMetric,
 						currencyId: 0,
 						currencyCode: ""
 					})
