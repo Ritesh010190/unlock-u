@@ -160,9 +160,13 @@ export const ImportList: React.FC<any> = (props) => {
 			okrKrSelectionL[okrKey] = {
 				okrName: item.objectiveName,
 				krList: {},
+				goalNatureId:item.goalNatureId
 			};
 			item.importKrResponses.forEach((child: any) => {
-				okrKrSelectionL[okrKey].krList[child.goalkeyId] = child.keyDescription;
+				okrKrSelectionL[okrKey].krList[child.goalkeyId] = {
+					krName:child.keyDescription,
+					krMetric:child.metricId
+				};
 			});
 		} else {
 			if (okrKrSelectionL[okrKey] !== undefined) {
@@ -182,9 +186,13 @@ export const ImportList: React.FC<any> = (props) => {
 				okrKrSelectionL[okrKey] = {
 					okrName: okrData.objectiveName,
 					krList: {},
+					goalNatureId:okrData.goalNatureId
 				};
 			}
-			okrKrSelectionL[okrKey].krList[krKey] = krData.keyDescription;
+			okrKrSelectionL[okrKey].krList[krKey] =  {
+				krName:krData.keyDescription,
+				krMetric:krData.metricId
+			}
 		} else {
 			if (okrKrSelectionL[okrKey] && okrKrSelectionL[okrKey].krList[krKey]) {
 				delete okrKrSelectionL[okrKey].krList[krKey];
