@@ -54,6 +54,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		showArchiveList,
 		isScoreLocked = false,
 		enqueueSnackbar,
+		hideProgressText,
 	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
 	let scoreValue = okr.objectiveType === 1 ? okr.krScore : okr.myScore;
@@ -1266,7 +1267,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
-				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !hideProgressText ? (
 					<Typography variant='h6'>{t('progRestricted')}</Typography>
 				) : showTime || isScoreLocked ? (
 					<Typography className='kr-progress-action' variant='h6'>
@@ -1294,7 +1295,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								: '',
 						})}
 					</Typography>
-					{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && (
+					{(props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !hideProgressText) && (
 						<Typography variant='h6' className='addOn'>
 							{t('progRestricted')}
 						</Typography>
@@ -1545,7 +1546,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					<></>
 				)}
 
-				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !hideProgressText? (
 					<Typography className='kr-progress-action' variant='h6'>
 						{t('progRestricted')}
 					</Typography>
@@ -1654,7 +1655,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					  props.readOnlyView === true ||
 					  props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 						<Box id={`kr-prg-${okr?.krUniqueId}`}>
-							{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+							{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !hideProgressText ? (
 								<Tooltip arrow title={t('progRestricted')}>
 									<Typography className='kr-percentage' style={{ color: color }}>
 										{okr?.krScore}%

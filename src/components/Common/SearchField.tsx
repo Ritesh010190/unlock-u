@@ -5,13 +5,12 @@ import { useTranslation } from 'react-i18next';
 import _ from 'lodash';
 
 export const SearchField: React.FC<any> = (props) => {
-	const { performSearch, currentCycleSelection } = props;
+	const { performSearch, currentCycleSelection, checkSelection, clearSelection, searchText, setSearchText } = props;
 	const { t } = useTranslation();
-	const [searchValue, setSearchValue] = useState<string>('');
 
 	const _handleSearch = async (query: any, currentCycleSelection: any) => {
 		if (query.trim().length >= 3 || query.trim() === '') {
-			setSearchValue(query.trim());
+			setSearchText(query.trim());
 			performSearch(query.trim(), currentCycleSelection, false);
 		}
 	};
@@ -20,7 +19,7 @@ export const SearchField: React.FC<any> = (props) => {
 		[]
 	);
 	const handleInputThrottled = (value: any, currentCycleSelection: any) => {
-		setSearchValue(value);
+		setSearchText(value);
 		delayedQuery(value, currentCycleSelection);
 	};
 	return (
@@ -31,7 +30,8 @@ export const SearchField: React.FC<any> = (props) => {
 				placeholder={t('searchOkrs')}
 				fullWidth
 				onChange={(e) => handleInputThrottled(e.target.value, currentCycleSelection)}
-				value={searchValue}
+				value={searchText}
+				onClick={(e) => checkSelection(e, currentCycleSelection)}
 				InputProps={{
 					startAdornment: (
 						<InputAdornment position='start' className='src-icon'>
@@ -40,12 +40,11 @@ export const SearchField: React.FC<any> = (props) => {
 					),
 					endAdornment: (
 						<>
-							{Boolean(searchValue) && searchValue.trim() && (
+							{Boolean(searchText) && searchText.trim() && (
 								<InputAdornment
 									position='start'
 									onClick={(e) => {
-										setSearchValue('');
-										performSearch('', currentCycleSelection, true);
+										clearSelection(e, currentCycleSelection);
 									}}
 									className='delete-icon'
 								>

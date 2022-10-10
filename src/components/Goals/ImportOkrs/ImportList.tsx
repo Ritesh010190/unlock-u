@@ -10,6 +10,7 @@ import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { getRandomBackgroundColor, getRandomColor, getUserDetails, getUserName } from '../../../config/utils';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import AlertDialog from '../../Common/Dialog';
 
 export const ImportList: React.FC<any> = (props) => {
 	const { t, okrKrSelectionData, setOkrKrSelectionData, fetchMyOkrData } = props;
@@ -24,6 +25,15 @@ export const ImportList: React.FC<any> = (props) => {
 		}
 		setExpandedKrList(list);
 	};
+	const [modalPropsAlert, setModalPropsAlert] = useState({
+		open: false,
+		data: null,
+		message: '',
+		type: 0,
+		value: '',
+		cycleLabel: '',
+		cycle: '',
+	});
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [pageIndex, setPageIndex] = useState(1);
 	const [searchText, setSearchText] = useState('');
@@ -97,7 +107,7 @@ export const ImportList: React.FC<any> = (props) => {
 			}
 		});
 		setFutureCycles(future);
-		setPastCycles(past);
+		setPastCycles(past.reverse());
 		setIsPreviousCycleImport(lastTwoPreviousYear);
 		callFetchOkr(lastTwoPreviousYear, '', 15, 1, currentCycleSelectionData.cycleLabel);
 		let natureD: any = {};
@@ -108,16 +118,29 @@ export const ImportList: React.FC<any> = (props) => {
 	}, []);
 
 	const handleCycleClick = (type: number, cycleId = 0, cycleLabel: string) => {
-		if (type === 2) {
-			setListPending(true);
-			callFetchOkr([isCurrentCycleImport], '', 15, 1, cycleLabel, type);
-		} else if (type === 1) {
-			setListPending(true);
-			callFetchOkr(isPreviousCycleImport, '', 15, 1, cycleLabel, type);
+		let cycleData: any = [isCurrentCycleImport];
+		if (type === 1) {
+			cycleData = isPreviousCycleImport;
 		} else if (type === 3 || type === 4) {
-			setListPending(true);
-			callFetchOkr([cycleId], '', 15, 1, cycleLabel, type);
+			cycleData = [cycleId];
 		}
+		if (Object.keys(okrKrSelectionData).length > 0) {
+			setModalPropsAlert({
+				...modalPropsAlert,
+				open: true,
+				message: t('unSavedAlert'),
+				type: type,
+				value: cycleData,
+				cycleLabel: cycleLabel,
+			});
+		} else {
+			handleCycleChange(type, cycleData, cycleLabel);
+		}
+	};
+
+	const handleCycleChange = (type: number, cycleData: any, cycleLabel: string) => {
+		setListPending(true);
+		callFetchOkr(cycleData, '', 15, 1, cycleLabel, type);
 		setCycleSelection(type);
 		setSelectedCycleLabel(cycleLabel);
 	};
@@ -185,11 +208,68 @@ export const ImportList: React.FC<any> = (props) => {
 		setPageIndex(pageIdx);
 		fetchMyOkrData(cycleId, searchString, pageSize, pageIdx);
 	}
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if(modalPropsAlert.type <= 4) {
+				handleCycleChange(modalPropsAlert.type, modalPropsAlert.value, modalPropsAlert.cycleLabel);
+			} else if(modalPropsAlert.type === 6) {
+				performSearch('', modalPropsAlert.cycle, true);
+			}
+			setOkrKrSelectionData([]);
+		}
+		setModalPropsAlert({
+			...modalPropsAlert,
+			open: false,
+			message: '',
+			type: 0,
+			value: '',
+			cycleLabel: '',
+			cycle: ''
+		});
+	};
+	const checkSelection = (e:any, currentCycleSelection: any) => {
+		if (Object.keys(okrKrSelectionData).length > 0) {
+			setModalPropsAlert({
+				...modalPropsAlert,
+				open: true,
+				message: t('unSavedAlert'),
+				type: 5,
+				value: currentCycleSelection,
+				cycleLabel: currentCycleSelectionData.cycleLabel,
+			});
+		}
+	}
+	const clearSelection = (e:any, currentCycleSelection: any) => {
+		if (Object.keys(okrKrSelectionData).length > 0) {
+			e.preventDefault();
+			e.stopPropagation();
+			setModalPropsAlert({
+				...modalPropsAlert,
+				open: true,
+				message: t('unSavedAlert'),
+				type: 6,
+				value: '',
+				cycleLabel: currentCycleSelectionData.cycleLabel,
+				cycle: currentCycleSelection
+			});
+		} else{
+			performSearch('', currentCycleSelection, true);
+		}
+	}
 	return (
 		<Box className='drawer-form-fields'>
 			<Box className='drawer-input-field'>
 				<Box className='src-okr-head'>
-					<SearchField {...props} currentCycleSelection={currentCycleSelection} performSearch={performSearch} />
+					<SearchField 
+						{...props} 
+						checkSelection={checkSelection}
+						clearSelection={clearSelection} 
+						currentCycleSelection={currentCycleSelection} 
+						performSearch={performSearch}
+						searchText={searchText}
+						setSearchText={setSearchText} 
+					/>
 					{!searchText && <CycleDropdownQuickLinks
 						{...props}
 						futureCyclesList={futureCycles}
@@ -289,6 +369,7 @@ export const ImportList: React.FC<any> = (props) => {
 														okrMasterData={props.okrMasterData}
 														isScoreLocked={true}
 														enqueueSnackbar={() => { }}
+														hideProgressText={true}
 													/>
 												</Box>
 											</Box>
@@ -366,6 +447,7 @@ export const ImportList: React.FC<any> = (props) => {
 																		showArchiveList={false}
 																		isScoreLocked={true}
 																		enqueueSnackbar={() => { }}
+																		hideProgressText={true}
 																	/>
 																</Box>
 															</Box>
@@ -401,6 +483,14 @@ export const ImportList: React.FC<any> = (props) => {
 						</ListItem>
 					</List>
 				</Box>
+			)}
+			{modalPropsAlert.open && (
+				<AlertDialog
+					module='changePassword'
+					message={modalPropsAlert.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalPropsAlert.open}
+				/>
 			)}
 		</Box>
 	);
