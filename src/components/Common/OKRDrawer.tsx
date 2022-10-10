@@ -18,7 +18,7 @@ interface OKRDrawerProps {
 	drawerClassName?: string;
 	open?: boolean;
 	transitionDuration?: TransitionDurationProps;
-	headerTitle?: String;
+	headerTitle?: any;
 	children?: React.ReactNode;
 	moreButton?: React.ReactNode;
 	hideDefaultButton?: Boolean;

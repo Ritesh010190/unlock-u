@@ -72,6 +72,7 @@ import {
 	getOkrImportApi,
 	getOkrImportCategoryApi,
 	postOkrImportApi,
+	postMyOkrImportApi
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1166,4 +1167,34 @@ export const postOkrImport = (data) => {
 	return () => {
 		return postOkrImportApi(data);
 	};
+};
+
+//MyOkrImport
+const getMyOkrImportPending = () => ({
+	type: actionTypes.MY_OKR_IMPORT_PENDING,
+});
+const getMyOkrImportSuccess = (payload) => ({
+	type: actionTypes.MY_OKR_IMPORT_SUCCESS,
+	payload,
+});
+const getMyOkrImportFailure = (error) => ({
+	type: actionTypes.MY_OKR_IMPORT_FAILED,
+	error,
+});
+
+export const postMyOkrImport = (data) => (dispatch) => {
+	dispatch(getMyOkrImportPending());
+	return postMyOkrImportApi(data)
+		.then((response) => {
+			if (response.status === 200) {
+				dispatch(getMyOkrImportSuccess(response.data));
+			} else {
+				dispatch(getMyOkrImportFailure('error'));
+			}
+		})
+		.catch((error) => {
+			console.log(error, 'error');
+			dispatch(getMyOkrImportFailure(error));
+		});
+	
 };
