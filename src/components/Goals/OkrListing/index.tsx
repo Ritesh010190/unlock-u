@@ -2141,6 +2141,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									openImportDrawer={openImportDrawer}
 									showAddGoalForm={showAddGoalFormAndUpdateList}
 									panelOpenFrom={HOME}
+									setTabValue={setTabValue}
 								/>
 							) : (
 								<></>

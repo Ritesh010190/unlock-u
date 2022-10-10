@@ -33,6 +33,9 @@ export const CycleDropdownQuickLinks: React.FC<any> = (props) => {
 		} else if (currentCycleSelectionData?.type === 4) {
 			setFutureCycles(true);
 			setCycleList(futureCyclesList);
+		} else {
+			setPastCycles(false);
+			setFutureCycles(false);
 		}
 	}, [currentCycleSelectionData, open]);
 
