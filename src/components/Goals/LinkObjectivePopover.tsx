@@ -71,6 +71,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 			});
 			setHideList(true);
 			setsearchValue('');
+			setCurrentPage(1);
 		}
 	};
 
@@ -305,7 +306,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 												handleClick={() => {
 													setCurrentPage(currentPage + 1);
 												}}
-												text={'Load More...'}
+												text={'Display additional results...'}
 											></OKRButton>
 										</Box>
 									)}
