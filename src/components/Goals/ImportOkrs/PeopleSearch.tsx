@@ -12,6 +12,16 @@ export const PeopleSearch: React.FC<any> = (props) => {
 	const { t, okrKrSelectionData, setOkrKrSelectionData } = props;
 	const [selectedPeople, setSelectedPeople] = useState<any>({});
 
+	const [modalPropsAlert, setModalPropsAlert] = useState({
+		open: false,
+		data: null,
+		message: '',
+		type: 0,
+		value: '',
+		cycleLabel: '',
+		cycle: '',
+	});
+
 	const fetchMyOkrData = (cycleId: any[], searchString: string, pageSize: number, pageIdx: number) => {
 		const payload: any = {
 			employeeId: selectedPeople.employeeId,
@@ -31,6 +41,19 @@ export const PeopleSearch: React.FC<any> = (props) => {
 		setSelectedPeople(selectedUser[0]);
 	};
 	const handlePeopleEdit = () => {
+		if (Object.keys(okrKrSelectionData).length > 0) {
+			setModalPropsAlert({
+				...modalPropsAlert,
+				open: true,
+				message: t('unSavedAlert'),
+				type: 8,
+				value: ''
+			});
+		} else {
+			clearPeopleSearch();
+		}
+	};
+	const clearPeopleSearch = () => {
 		setSelectedPeople({});
 		setOkrKrSelectionData([]);
 	};
@@ -92,6 +115,9 @@ export const PeopleSearch: React.FC<any> = (props) => {
 				<>
 					<ImportList
 						{...props}
+						modalPropsAlert={modalPropsAlert}
+						setModalPropsAlert={setModalPropsAlert}
+						clearPeopleSearch={clearPeopleSearch}
 						t={t}
 						fetchMyOkrData={fetchMyOkrData}
 						okrKrSelectionData={okrKrSelectionData}
