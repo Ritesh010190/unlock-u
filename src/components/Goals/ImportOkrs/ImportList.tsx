@@ -13,7 +13,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 
 export const ImportList: React.FC<any> = (props) => {
-	const { t, okrKrSelectionData, setOkrKrSelectionData, fetchMyOkrData } = props;
+	const { t, okrKrSelectionData, setOkrKrSelectionData, fetchMyOkrData, modalPropsAlert, setModalPropsAlert, clearPeopleSearch } = props;
 	const [expandedKrList, setExpandedKrList] = useState<number[]>([]);
 	const handleExpandKeyResult = (e: any, okr: any) => {
 		let list = Object.assign([], expandedKrList);
@@ -25,15 +25,6 @@ export const ImportList: React.FC<any> = (props) => {
 		}
 		setExpandedKrList(list);
 	};
-	const [modalPropsAlert, setModalPropsAlert] = useState({
-		open: false,
-		data: null,
-		message: '',
-		type: 0,
-		value: '',
-		cycleLabel: '',
-		cycle: '',
-	});
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [pageIndex, setPageIndex] = useState(1);
 	const [searchText, setSearchText] = useState('');
@@ -96,14 +87,17 @@ export const ImportList: React.FC<any> = (props) => {
 					setIsCurrentCycleImport(cycleOkrData.organisationCycleId);
 					past.push({ ...yearCycleData });
 					yearCycleData.quarterDetails = [];
+				} else {
+					yearCycleData.quarterDetails.push(cycleOkrData);
+					!dataFound && myOkrImportDropdown.push(cycleOkrData.organisationCycleId);
 				}
-				yearCycleData.quarterDetails.push(cycleOkrData);
-				!dataFound && myOkrImportDropdown.push(cycleOkrData.organisationCycleId);
 			});
 			if (!dataFound) {
 				past.push(yearCycleData);
 			} else {
-				future.push(yearCycleData);
+				if(yearCycleData.quarterDetails.length>0){
+					future.push(yearCycleData);
+				}
 			}
 		});
 		setFutureCycles(future);
@@ -221,8 +215,10 @@ export const ImportList: React.FC<any> = (props) => {
 		if (type === 1) {
 			if(modalPropsAlert.type <= 4) {
 				handleCycleChange(modalPropsAlert.type, modalPropsAlert.value, modalPropsAlert.cycleLabel);
-			} else if(modalPropsAlert.type === 6) {
+			} else if (modalPropsAlert.type === 6) {
 				performSearch('', modalPropsAlert.cycle, true);
+			} else if (modalPropsAlert.type === 8){
+				clearPeopleSearch();
 			}
 			setOkrKrSelectionData([]);
 		}
@@ -248,6 +244,10 @@ export const ImportList: React.FC<any> = (props) => {
 			});
 		}
 	}
+	const getCycleList = (empId:number) => {
+		props.teamCycleDetails(cycleDetails.cycleDetails);
+	}
+	
 	const clearSelection = (e:any, currentCycleSelection: any) => {
 		if (Object.keys(okrKrSelectionData).length > 0) {
 			e.preventDefault();
