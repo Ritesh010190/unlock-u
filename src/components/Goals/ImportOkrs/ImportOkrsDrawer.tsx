@@ -60,8 +60,8 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 					importKrData.importKeyResults.push({
 						keyDescription: data[okrKey].krList[krKey].krName,
 						metricId: data[okrKey].krList[krKey].krMetric,
-						currencyId: 0,
-						currencyCode: ""
+						currencyId: data[okrKey].krList[krKey].krCurrencyId,
+						currencyCode: data[okrKey].krList[krKey].krCurrencyCode
 					})
 				});
 				importOkrData.push(importKrData);
