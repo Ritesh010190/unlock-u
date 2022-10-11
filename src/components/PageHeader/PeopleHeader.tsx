@@ -77,7 +77,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 
 								<List className='view-profile-des'>
 									<ListItem>{listOkrResult.designation}</ListItem>
-									<ListItem>{listOkrResult.department}</ListItem>
+									{/* <ListItem>{listOkrResult.department}</ListItem> */}
 								</List>
 							</Box>
 							<List className='view-profiles-okrs'>
@@ -109,7 +109,12 @@ export const PeopleHeader: React.FC<any> = (props) => {
 						<></>
 					) : (
 						<Box className='people-header-right'>
-							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} listOkrResult={listOkrResult}/>
+							<PersonalFeedbackAction
+								{...props}
+								loggedInUser={!currentUser}
+								userDetail={userDetail}
+								listOkrResult={listOkrResult}
+							/>
 						</Box>
 					)}
 				</Box>

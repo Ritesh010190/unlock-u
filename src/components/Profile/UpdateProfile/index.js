@@ -142,10 +142,9 @@ export default function UpdateProfile(props) {
 									<Typography className='title' variant='h4'>
 										{`${firstName} ${lastName}`}
 									</Typography>
-									<Typography
-										className='user-role-subtitle no-sentence-case'
-										variant='h6'
-									>{`${designation} | ${department}`}</Typography>
+									<Typography className='user-role-subtitle no-sentence-case' variant='h6'>
+										{`${designation}`}
+									</Typography>
 									<Box className='chip-wrapper'>
 										<Chip label={`${score}${t('percentScore')}`} />
 										<Chip label={`${objectives} ${t('okrsLabel')}`} />
