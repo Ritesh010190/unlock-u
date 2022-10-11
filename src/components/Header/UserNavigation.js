@@ -52,15 +52,17 @@ export default function UserNavigation(props) {
 			>
 				<Link>{t('insights')}</Link>
 			</MenuItem> */}
-			<MenuItem
-				id='reports'
-				className={currentRoute === REPORTS ? 'active' : ''}
-				onClick={(e) => {
-					props.switchUser(e, 'user', REPORTS);
-				}}
-			>
-				<Link>{t('reports')}</Link>
-			</MenuItem>
+			{!props?.userDetail?.isSystemUser && (
+				<MenuItem
+					id='reports'
+					className={currentRoute === REPORTS ? 'active' : ''}
+					onClick={(e) => {
+						props.switchUser(e, 'user', REPORTS);
+					}}
+				>
+					<Link>{t('reports')}</Link>
+				</MenuItem>
+			)}
 
 			{adminTabPermission(employeePermissions) ? (
 				<MenuItem

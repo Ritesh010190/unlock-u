@@ -286,7 +286,7 @@ export default function Header(props) {
 								<PrimarySearch {...props} />
 							</Box>
 							<nav className='main-nav' aria-label='Main'>
-								<UserNavigation {...props} />
+								<UserNavigation {...props} userDetail={userDetail} />
 							</nav>
 							<Box className='header-right'>
 								<ClientLogo className='client-logo' />

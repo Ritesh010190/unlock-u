@@ -157,7 +157,7 @@ export const Header: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 							<nav className='main-nav' aria-label='Main'>
-								<AdminNavigation {...props} />
+								<AdminNavigation {...props} userDetail={userDetail} />
 							</nav>
 							<Box className='header-right'>
 								<ClientLogo className='client-logo' />
