@@ -99,11 +99,12 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 	};
 	const isFilterSelected = () => {
 		let filters: boolean = false;
-		Object.keys(cardDashboard).forEach((element: any) => {
-			if (cardDashboard[element] === true) {
-				filters = true;
-			}
-		});
+		cardDashboard &&
+			Object.keys(cardDashboard).forEach((element: any) => {
+				if (cardDashboard[element] === true) {
+					filters = true;
+				}
+			});
 		return filters;
 	};
 	return (
