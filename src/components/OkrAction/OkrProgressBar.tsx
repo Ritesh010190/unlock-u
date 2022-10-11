@@ -1543,7 +1543,22 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						</Box>
 					</Fragment>
 				) : (
-					<></>
+					<Fragment>
+						{getKrSettingValue()}
+						<Box className='kr-progress-slider'>
+							<Box className='progress-timestamp-info'>
+								<Typography variant='h2'>
+									{okr.score}
+									<sup>%</sup>
+								</Typography>
+							</Box>
+							<Slider
+								aria-label={t('MyGoalProgressSlider')}
+								style={{ color }}
+								value={okr.score}
+							/>
+						</Box>
+					</Fragment>
 				)}
 
 				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !hideProgressText? (

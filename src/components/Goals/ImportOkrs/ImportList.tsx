@@ -159,7 +159,9 @@ export const ImportList: React.FC<any> = (props) => {
 			item.importKrResponses.forEach((child: any) => {
 				okrKrSelectionL[okrKey].krList[child.goalkeyId] = {
 					krName:child.keyDescription,
-					krMetric:child.metricId
+					krMetric:child.metricId,
+					krCurrencyId:child.currencyId,
+					krCurrencyCode:child.currencyCode
 				};
 			});
 		} else {
@@ -185,7 +187,9 @@ export const ImportList: React.FC<any> = (props) => {
 			}
 			okrKrSelectionL[okrKey].krList[krKey] =  {
 				krName:krData.keyDescription,
-				krMetric:krData.metricId
+				krMetric:krData.metricId,
+				krCurrencyId:krData.currencyId,
+				krCurrencyCode:krData.currencyCode
 			}
 		} else {
 			if (okrKrSelectionL[okrKey] && okrKrSelectionL[okrKey].krList[krKey]) {
