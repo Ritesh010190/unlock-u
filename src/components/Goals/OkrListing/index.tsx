@@ -1009,7 +1009,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					  props.listOkrResult.myGoalOkrResponses &&
 					  props.listOkrResult.myGoalOkrResponses.length > 0
 					? getListHeader()
-					: (showAddGoal && Object.keys(cardDashboard).length > 0) ||
+					: (showAddGoal && cardDashboard && Object.keys(cardDashboard).length > 0) ||
 					  (props.alignmentFilterData && props.alignmentFilterData.length > 0)
 					? getListHeader()
 					: ''}
@@ -1141,14 +1141,14 @@ export const OkrListing: React.FC<any> = (props) => {
 							) : (
 								<Box
 									className={`pad-container ${
-										Object.keys(cardDashboard).length > 0 ||
+										(cardDashboard && Object.keys(cardDashboard).length > 0) ||
 										(props.alignmentFilterData && props.alignmentFilterData.length > 0)
 											? 'no-okr-area'
 											: 'no-records-area'
 									}`}
 								>
 									<Box className='no-record-message'>
-										{Object.keys(cardDashboard).length > 0 ||
+										{(cardDashboard && Object.keys(cardDashboard).length > 0) ||
 										(props.alignmentFilterData && props.alignmentFilterData.length > 0) ? (
 											<>
 												<Typography variant='h2' component='h2'>
@@ -2162,7 +2162,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						props.listOkrResult.myGoalOkrResponses.length > 0) ||
 						(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0))) ||
 					showProgressCard ||
-					Object.keys(cardDashboard).length > 0 ||
+					(cardDashboard && Object.keys(cardDashboard).length > 0) ||
 					(props.alignmentFilterData && props.alignmentFilterData.length > 0)) && (
 					<Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />
 				)}

@@ -64,7 +64,7 @@ export const Dashboard: React.FC<any> = (props) => {
 
 		return (
 			<Box
-				className={cardDashboard[cardType] ? 'progress-card active' : 'progress-card'}
+				className={cardDashboard && cardDashboard[cardType] ? 'progress-card active' : 'progress-card'}
 				id={cardId}
 				onClick={(e) => handleCardClick(e, cardType)}
 			>
