@@ -84,7 +84,9 @@ export const OkrLibrary: React.FC<any> = (props) => {
 			item.importLibrarykrResponse.forEach((child: any) => {
 				okrKrSelectionL[okrKey].krList[child.importLibraryKrId] = {
 					krName:child.krName,
-					krMetric:child.metricId
+					krMetric:child.metricId,
+					krCurrencyId:child.currencyId,
+				    krCurrencyCode:child.currencyCode
 				};
 			});
 		} else {
@@ -109,7 +111,9 @@ export const OkrLibrary: React.FC<any> = (props) => {
 			}
 			okrKrSelectionL[okrKey].krList[krKey] ={
 				krName:krData.krName,
-				krMetric:krData.metricId
+				krMetric:krData.metricId,
+				krCurrencyId:krData.currencyId,
+				krCurrencyCode:krData.currencyCode
 			};
 		} else {
 			if (okrKrSelectionL[okrKey] && okrKrSelectionL[okrKey].krList[krKey]) {
