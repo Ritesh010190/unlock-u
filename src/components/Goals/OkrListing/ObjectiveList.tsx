@@ -1495,10 +1495,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																)}
 															</Box>
 														</Box>
-														{okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
-														(currentUser || kr.isCollaborator) &&
-														!kr.isContributor &&
-														!isLocked ? (
+														{userDetail?.isSystemUser ? (
+															<></>
+														) : okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+														  (currentUser || kr.isCollaborator) &&
+														  !kr.isContributor &&
+														  !isLocked ? (
 															<Fragment>
 																<OKRButton
 																	className='alignment-btn'
