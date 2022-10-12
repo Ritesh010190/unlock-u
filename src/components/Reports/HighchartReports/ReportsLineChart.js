@@ -4,6 +4,7 @@ import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { Box, Typography } from '@material-ui/core';
 import { getMonthDate } from '../../../config/utils';
+import moment from 'moment';
 
 export const ReportsLineChart = (props) => {
 	const {
@@ -30,27 +31,14 @@ export const ReportsLineChart = (props) => {
 			const lineChartData = reportsData;
 			delete lineChartData.myProgressOverall;
 			const objKeys = Object.keys(lineChartData);
+			const backGroundColorCode = checkedTeam && checkedTeam.length > 0 ? checkedTeam[0]?.backGroundColorCode : '';
 			let categoriesData = [];
 			const seriesOneData = [];
 			const seriesTwoData = [];
 			const seriesThreeData = [];
 			const orgColor = colors[2]; // teamReportEngagement ? colors[1] : colors[2];
-			const teamColor = !isTeamReport
-				? checkedTeam && checkedTeam.length > 0
-					? checkedTeam[0].backGroundColorCode
-						? checkedTeam[0].backGroundColorCode
-						: colors[1]
-					: teamReportEngagement
-					? colors[1]
-					: colors[1]
-				: colors[1];
-			const myColor = !isTeamReport
-				? colors[0]
-				: checkedTeam && checkedTeam.length > 0
-				? checkedTeam[0].backGroundColorCode
-					? checkedTeam[0].backGroundColorCode
-					: colors[0]
-				: colors[0];
+			const teamColor = isTeamReport ? colors[1] : backGroundColorCode || colors[1];
+			const myColor = isTeamReport ? backGroundColorCode || colors[0] : colors[0];
 
 			objKeys &&
 				objKeys.length &&
@@ -64,7 +52,11 @@ export const ReportsLineChart = (props) => {
 
 							if (item === 'myProgressDetails') {
 								seriesOneData.push({
-									y: progress ? parseInt(progress) : 0,
+									y: !moment(new Date()).isAfter(new Date(date || new Date()))
+										? null
+										: progress
+										? parseInt(progress)
+										: 0,
 									xLabel: xCategoryData,
 								});
 								categoriesData.push(xCategoryData);
@@ -72,14 +64,22 @@ export const ReportsLineChart = (props) => {
 
 							if (item === 'myTeamMemberProgressDetails') {
 								seriesTwoData.push({
-									y: progress ? parseInt(progress) : 0,
+									y: !moment(new Date()).isAfter(new Date(date || new Date()))
+										? null
+										: progress
+										? parseInt(progress)
+										: 0,
 									xLabel: xCategoryData,
 								});
 							}
 
 							if (item === 'myOrgMemberProgressDetails') {
 								seriesThreeData.push({
-									y: progress ? parseInt(progress) : 0,
+									y: !moment(new Date()).isAfter(new Date(date || new Date()))
+										? null
+										: progress
+										? parseInt(progress)
+										: 0,
 									xLabel: xCategoryData,
 								});
 							}

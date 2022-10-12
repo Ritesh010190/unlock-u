@@ -505,6 +505,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 	const scaleStyle = {
 		transform: `scale(${scaleValue})`,
 	};
+
 	return (
 		<Fragment key={props.key}>
 			{alignmentMap && okr.isMyOkr && okr.employeeId && userDetail.employeeId === okr.employeeId ? (
@@ -839,6 +840,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 												</MenuItem>
 											),
 											goalType === 'kr' &&
+												!userDetail?.isSystemUser &&
 												!kr.isVirtualLink &&
 												!kr.isParentVirtualLink &&
 												// (kr.teamName === '' || kr.isCollaborator) &&  // discussed with Pragya

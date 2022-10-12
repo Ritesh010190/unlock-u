@@ -6,6 +6,7 @@ import {
 	GUIDED_TOUR,
 	GUIDED_TOUR_ANY_ACTIVITY,
 	IS_FEDERATION_USER,
+	GET_VERSION_DETAILS,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}`, data);
@@ -18,3 +19,6 @@ export const getGuidedTourDataApi = (data) => getRequest(`${GUIDED_TOUR}`, data)
 export const getGuidedTourActivityDataApi = (data) => getRequest(`${GUIDED_TOUR_ANY_ACTIVITY}`);
 
 export const isFederationUserApi = (emailId) => getRequest(`${IS_FEDERATION_USER}?emailId=${emailId}`);
+
+// GET version details API
+export const getVersionDetailsAPI = () => getRequest(`${GET_VERSION_DETAILS}`);

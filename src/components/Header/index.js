@@ -34,8 +34,10 @@ import {
 import { HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
-import { signalRConnection } from '../../config/utils';
+import { getCurrentUserDetails, signalRConnection } from '../../config/utils';
 import { Enums } from '../../config/enums';
+import { OKRButton } from '../Common/OKRButton';
+import { CancelIcon } from '../../config/svg/Action';
 
 export default function Header(props) {
 	const {
@@ -54,7 +56,11 @@ export default function Header(props) {
 	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [open, setOpen] = useState(false);
+	const [impersonateUserToastOpen, setImpersonateUserToastOpen] = useState(false);
+	const [alreadyShown, setAlreadyShown] = useState(false);
+	const [openDialog, setOpenDialog] = useState(false);
 	const { t } = useTranslation();
+	const currentUser = getCurrentUserDetails();
 
 	//SignalR implement
 	useEffect(() => {
@@ -125,6 +131,18 @@ export default function Header(props) {
 		}
 		window.location = LOGIN_INITIATOR_URL;
 	}
+
+	useEffect(() => {
+		if (!currentUser && userDetail?.isImpersonatedUser && props.isImpersonateToastShowed === false) {
+			setOpenDialog(true);
+			setAlreadyShown(true);
+			props.updateImpersonateToastStatus(true);
+			setTimeout(() => {
+				setOpenDialog(false);
+			}, 3000);
+		}
+		return () => clearTimeout();
+	}, [userDetail]);
 
 	useEffect(() => {
 		if (guideTourVisible) {
@@ -234,6 +252,11 @@ export default function Header(props) {
 		props.showRefreshSnackBar(false);
 	};
 
+	const handleDialogClose = () => {
+		setAlreadyShown(true);
+		setOpenDialog(false);
+	};
+
 	return (
 		<Fragment>
 			{userDetail && (
@@ -263,7 +286,7 @@ export default function Header(props) {
 								<PrimarySearch {...props} />
 							</Box>
 							<nav className='main-nav' aria-label='Main'>
-								<UserNavigation {...props} />
+								<UserNavigation {...props} userDetail={userDetail} />
 							</nav>
 							<Box className='header-right'>
 								<ClientLogo className='client-logo' />
@@ -295,8 +318,8 @@ export default function Header(props) {
 
 			{props.showRefreshOptionSnackBar && props.currentRoute === '/unlock-me' && props.okrType === 'goal' && (
 				<Dialog
-					className='search-dialog signalR'
-					open={true}
+					className='search-dialog'
+					open={openDialog}
 					onClose={closeSignalRUpdateDialog}
 					aria-labelledby='responsive-dialog-title'
 					TransitionComponent={Slide}
@@ -309,6 +332,27 @@ export default function Header(props) {
 								{t('refreshUpdate')}
 							</Typography>
 							{/* <OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} /> */}
+						</DialogContentText>
+					</DialogContent>
+				</Dialog>
+			)}
+
+			{userDetail?.isImpersonatedUser && (
+				<Dialog
+					className='search-dialog'
+					open={openDialog}
+					onClose={handleDialogClose}
+					aria-labelledby='responsive-dialog-title'
+					TransitionComponent={Slide}
+					transitionDuration={{ enter: 500, exit: 800 }}
+					BackdropProps={{ invisible: true }}
+				>
+					<DialogContent>
+						<DialogContentText>
+							<Typography variant='h4' className='signalR'>
+								{t('impersonatingUser', { name: `${userDetail?.firstName} ${userDetail?.lastName}` })}
+							</Typography>
+							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
 						</DialogContentText>
 					</DialogContent>
 				</Dialog>

@@ -22,6 +22,7 @@ import {
 	changeCycleId,
 	getGuidedTourActivity,
 	isFederationUser,
+	isImpersonated,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -43,6 +44,7 @@ import {
 	deleteProfilePic,
 	getProfile,
 	updateProfilePic,
+	updateImpersonateToastStatus,
 } from '../../action/users';
 
 import {
@@ -91,6 +93,7 @@ const mapStateToProps = (state) => {
 
 		isFederationUserSuccess: state.commonReducer.isFederationUserSuccess,
 		isFederationUserResult: state.commonReducer.isFederationUserResult,
+		isImpersonateToastShowed: state.usersReducer.isImpersonateToastShowed,
 	};
 };
 
@@ -154,6 +157,8 @@ const mapDispatchToProps = (dispatch) =>
 			getRoles,
 			isFederationUser,
 			impersonateUser,
+			updateImpersonateToastStatus,
+			isImpersonated,
 		},
 		dispatch
 	);
