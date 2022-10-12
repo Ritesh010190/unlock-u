@@ -107,7 +107,8 @@ const GlobalSearch = (props) => {
 			props.module === 'feedback' ||
 			props.module === 'myGoal' ||
 			props.module === 'global' ||
-			props.module === 'profile'
+			props.module === 'profile' ||
+			props.module === 'peopleSearch'
 		) {
 			list = entityList && entityList.filter((item) => item.employeeId !== loggedInUserDetail.employeeId);
 			//removing selected employees from the list
@@ -221,7 +222,12 @@ const GlobalSearch = (props) => {
 	const _handleOnChange = (selected) => {
 		props.updatePage(1);
 
-		if (props.module === 'feedback' || props.module === 'myGoal' || props.module === 'profile') {
+		if (
+			props.module === 'feedback' ||
+			props.module === 'myGoal' ||
+			props.module === 'profile' ||
+			props.module === 'peopleSearch'
+		) {
 			if (!selected.find((item) => item.employeeId === userDetail.employeeId)) {
 				props.onSelectedUser(selected);
 				setSearchClass(false);
@@ -350,7 +356,7 @@ const GlobalSearch = (props) => {
 					delay={100}
 					minLength={3}
 					maxResults={5}
-					autoFocus={module === 'profile' ? true : false}
+					autoFocus={module === 'profile' || module === 'peopleSearch' ? true : false}
 					isLoading={loading}
 					onPaginate={_handlePagination}
 					onChange={_handleOnChange}
@@ -401,6 +407,10 @@ const GlobalSearch = (props) => {
 														</Typography>
 													)}
 												</Box>
+											) : module === 'peopleSearch' ? (
+												<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+													{option.emailId}
+												</Typography>
 											) : (
 												<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
 													{option.designation}

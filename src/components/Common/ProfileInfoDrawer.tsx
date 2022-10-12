@@ -72,6 +72,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 				tab: 0,
 				userDetails: response.data.entity,
 			});
+			props.updateImpersonateToastStatus(false);
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);

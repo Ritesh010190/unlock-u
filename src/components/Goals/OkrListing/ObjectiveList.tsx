@@ -886,12 +886,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const checkMandatoryFieldforKR = (krData: any) => {
-		if (krData?.metricId === Enums.ONE || krData?.metricId === Enums.TWO || krData?.metricId === Enums.THREE) {
+		if (krData?.metricId === Enums.ONE || krData?.metricId === Enums.THREE) {
 			krData.startValue = !krData.startValue ? 0 : krData.startValue;
 			krData.targetValue = !krData.targetValue ? 0 : krData.targetValue;
 			if (krData.startValue === krData.targetValue) {
-				return true;
+				return false;
 			}
+		} else if (krData?.metricId === Enums.TWO && !krData?.currencyId) {
+			return false;
 		}
 		return Boolean(krData) && krData.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && krData.metricId;
 	};
@@ -1495,10 +1497,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																)}
 															</Box>
 														</Box>
-														{okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
-														(currentUser || kr.isCollaborator) &&
-														!kr.isContributor &&
-														!isLocked ? (
+														{userDetail?.isSystemUser ? (
+															<></>
+														) : okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
+														  (currentUser || kr.isCollaborator) &&
+														  !kr.isContributor &&
+														  !isLocked ? (
 															<Fragment>
 																<OKRButton
 																	className='alignment-btn'
