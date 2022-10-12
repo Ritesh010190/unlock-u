@@ -16,6 +16,7 @@ import { Enums } from '../../config/enums';
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(0);
+	const [cycleChanged, setCycleChanged] = useState<boolean>(true);
 	const { t } = useTranslation();
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
@@ -28,46 +29,60 @@ const Reports = (props: any) => {
 		};
 	}, []);
 
+	useEffect(() => {
+		if (props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID) {
+			setCycleChanged(false);
+			setTimeout(() => {
+				setCycleChanged(true);
+				setTabSelected(0);
+			}, 100);
+		}
+	}, [props.userSelectedCycle]);
+
 	return (
 		<>
 			{isReportDataAvailable && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
-				<Fragment>
-					<Header
-						tabSelected={tabSelected}
-						setTabSelectedTeam={setTabSelectedTeam}
-						handleTabChange={handleTabChange}
-						{...props}
-					/>
-					<Box className='page-content-wrapper'>
-						<Box className='okr-reports-area'>
-							<ReportTabPanel value={tabSelected} index={0}>
-								<MyTeamsProgress {...props} setIsReportDataAvailable={setIsReportDataAvailable} />
-								<MyEngagementReport
-									{...props}
-									headTitle={t('myEngagementReportLabel')}
-									headTitleTooltip={t('engagementProgressReportTooltipText')}
-									color1={'#6C5BFA'}
-									color2={'#8FC3F6'}
-									color3={'#FA989D'}
-									isEngagement={true}
-								/>
-							</ReportTabPanel>
-							<ReportTabPanel value={tabSelected} index={1}>
-								<TeamReports
-									{...props}
-									tabSelectedTeam={tabSelectedTeam}
-									setIsReportDataAvailable={setIsReportDataAvailable}
-								/>
-							</ReportTabPanel>
-							<ReportTabPanel value={tabSelected} index={2}>
-								<OrgReports {...props} />
-							</ReportTabPanel>
-							{/* <ReportTabPanel value={tabSelected} index={3}>
-								<ReportsPart2 {...props} />
-							</ReportTabPanel> */}
-						</Box>
-					</Box>
-				</Fragment>
+				<>
+					{cycleChanged && (
+						<Fragment>
+							<Header
+								tabSelected={tabSelected}
+								setTabSelectedTeam={setTabSelectedTeam}
+								handleTabChange={handleTabChange}
+								{...props}
+							/>
+							<Box className='page-content-wrapper'>
+								<Box className='okr-reports-area'>
+									<ReportTabPanel value={tabSelected} index={0}>
+										<MyTeamsProgress {...props} setIsReportDataAvailable={setIsReportDataAvailable} />
+										<MyEngagementReport
+											{...props}
+											headTitle={t('myEngagementReportLabel')}
+											headTitleTooltip={t('engagementProgressReportTooltipText')}
+											color1={'#6C5BFA'}
+											color2={'#8FC3F6'}
+											color3={'#FA989D'}
+											isEngagement={true}
+										/>
+									</ReportTabPanel>
+									<ReportTabPanel value={tabSelected} index={1}>
+										<TeamReports
+											{...props}
+											tabSelectedTeam={tabSelectedTeam}
+											setIsReportDataAvailable={setIsReportDataAvailable}
+										/>
+									</ReportTabPanel>
+									<ReportTabPanel value={tabSelected} index={2}>
+										<OrgReports {...props} />
+									</ReportTabPanel>
+									{/* <ReportTabPanel value={tabSelected} index={3}>
+										<ReportsPart2 {...props} />
+									</ReportTabPanel> */}
+								</Box>
+							</Box>
+						</Fragment>
+					)}
+				</>
 			) : (
 				<NoReports t={t} />
 			)}
