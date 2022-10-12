@@ -93,7 +93,7 @@ export const ReportsGaugeChart = (props) => {
 						custom: 1,
 						data: [
 							{
-								color: isTeamReport
+								color: !isTeamReport
 									? colors[1]
 									: checkedTeam && checkedTeam.length > 0
 									? checkedTeam[0].backGroundColorCode
@@ -112,7 +112,7 @@ export const ReportsGaugeChart = (props) => {
 						custom: 0,
 						data: [
 							{
-								color: isTeamReport
+								color: !isTeamReport
 									? checkedTeam && checkedTeam.length > 0
 										? checkedTeam[0].backGroundColorCode
 											? checkedTeam[0].backGroundColorCode
@@ -162,7 +162,7 @@ export const ReportsGaugeChart = (props) => {
 						custom: 1,
 						data: [
 							{
-								color: isTeamReport
+								color: !isTeamReport
 									? colors[1]
 									: checkedTeam && checkedTeam.length > 0
 									? checkedTeam[0].backGroundColorCode
@@ -181,7 +181,7 @@ export const ReportsGaugeChart = (props) => {
 						custom: 0,
 						data: [
 							{
-								color: isTeamReport
+								color: !isTeamReport
 									? checkedTeam && checkedTeam.length > 0
 										? checkedTeam[0].backGroundColorCode
 											? checkedTeam[0].backGroundColorCode
@@ -344,8 +344,7 @@ export const ReportsGaugeChart = (props) => {
 										<Typography
 											className='legend-color'
 											style={{
-												background:
-													checkedTeam && checkedTeam.length > 0 ? checkedTeam[0].backGroundColorCode : colors[0],
+												background: colors[0],
 											}}
 										></Typography>
 										<Typography>{overAllProgress.myProgress}%</Typography>
@@ -355,7 +354,10 @@ export const ReportsGaugeChart = (props) => {
 										<Typography
 											className='legend-color'
 											style={{
-												background: colors[1],
+												background:
+													checkedTeam && checkedTeam.length > 0 && checkedTeam[0].backGroundColorCode
+														? checkedTeam[0].backGroundColorCode
+														: colors[1],
 											}}
 										></Typography>
 										<Typography>{overAllProgress.myTeamMemberProgress}%</Typography>
@@ -373,7 +375,8 @@ export const ReportsGaugeChart = (props) => {
 										<Typography
 											className='legend-color'
 											style={{
-												background: colors[0],
+												background:
+													checkedTeam && checkedTeam.length > 0 ? checkedTeam[0].backGroundColorCode : colors[0],
 											}}
 										></Typography>
 										<Typography>{overAllProgress.myProgress}%</Typography>
@@ -383,10 +386,7 @@ export const ReportsGaugeChart = (props) => {
 										<Typography
 											className='legend-color'
 											style={{
-												background:
-													checkedTeam && checkedTeam.length > 0 && checkedTeam[0].backGroundColorCode
-														? checkedTeam[0].backGroundColorCode
-														: colors[1],
+												background: colors[1],
 											}}
 										></Typography>
 										<Typography>{overAllProgress.myTeamMemberProgress}%</Typography>
