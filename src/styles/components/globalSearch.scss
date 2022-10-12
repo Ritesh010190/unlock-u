@@ -90,3 +90,7 @@
 .rbt-loader {
 	display: none !important;
 }
+
+.rbt-menu > .dropdown-item.active {
+	background-color: #ccc;
+}

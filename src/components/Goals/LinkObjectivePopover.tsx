@@ -46,7 +46,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (isLinkObjectiveInitiated === false && linkObjectiveOpen === true) {
 			setIsLinkObjectiveInitiated(true);
-			fetchUserObjectiveList(null);
+			fetchUserObjectiveList(loggedInUserDetail);
 		}
 	}, [linkObjectiveOpen]);
 
