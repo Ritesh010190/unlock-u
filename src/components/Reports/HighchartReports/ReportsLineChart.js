@@ -31,27 +31,14 @@ export const ReportsLineChart = (props) => {
 			const lineChartData = reportsData;
 			delete lineChartData.myProgressOverall;
 			const objKeys = Object.keys(lineChartData);
+			const backGroundColorCode = checkedTeam && checkedTeam.length > 0 ? checkedTeam[0]?.backGroundColorCode : '';
 			let categoriesData = [];
 			const seriesOneData = [];
 			const seriesTwoData = [];
 			const seriesThreeData = [];
 			const orgColor = colors[2]; // teamReportEngagement ? colors[1] : colors[2];
-			const teamColor = !isTeamReport
-				? checkedTeam && checkedTeam.length > 0
-					? checkedTeam[0].backGroundColorCode
-						? checkedTeam[0].backGroundColorCode
-						: colors[1]
-					: teamReportEngagement
-					? colors[1]
-					: colors[1]
-				: colors[1];
-			const myColor = !isTeamReport
-				? colors[0]
-				: checkedTeam && checkedTeam.length > 0
-				? checkedTeam[0].backGroundColorCode
-					? checkedTeam[0].backGroundColorCode
-					: colors[0]
-				: colors[0];
+			const teamColor = !isTeamReport ? colors[1] : backGroundColorCode || colors[1];
+			const myColor = !isTeamReport ? backGroundColorCode || colors[0] : colors[0];
 
 			objKeys &&
 				objKeys.length &&
