@@ -1126,7 +1126,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									<Typography variant='h2'>{t('NoRecord')}</Typography>
 									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
 								</Box>
-							) : currentRoute === '/team-view' && listOkrResult.myGoalOkrResponses.length === 0 ? (
+							) : window?.location?.href?.includes('/team-view') && listOkrResult.myGoalOkrResponses.length === 0 ? (
 								<Box textAlign='center' className='pad-container'>
 									<AnimatedIcon
 										className=''
