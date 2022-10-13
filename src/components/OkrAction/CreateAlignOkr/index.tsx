@@ -31,7 +31,7 @@ export interface CreateAlignOkrProps {
 	listOkrResult?: any;
 }
 export const CreateAlignOkr: React.FC<any> = (props) => {
-	const { showAddGoalForm, handleOpenImportDrawer, openImportDrawer, handleImportDrawerClose } = props;
+	const { showAddGoalForm, handleOpenImportDrawer, openImportDrawer, handleImportDrawerClose, setTabValue } = props;
 	const { t } = useTranslation();
 
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
@@ -198,7 +198,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				cycleId={props.cycleId}
 				showApiMsgs={props.showApiMsgs}
 				setLoader={props.setLoader}
-
+				setTabValue={setTabValue}
 				handleImportDrawerClose={(event: any, type: string) => handleImportDrawerClose(event, type)}
 			/>
 		</React.Fragment>

@@ -272,6 +272,28 @@ export const User: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleInviteUser = async (e: any, user: any) => {
+		e.preventDefault();
+		if (user) {
+			let response = await props.inviteUser({
+				employeeId: user.employeeId,
+				emailId: user.emailId,
+				employeeCode: user.employeeCode,
+			});
+			if (response.data.status === 200) {
+				enqueueSnackbar('User invited successfully', { variant: 'success', autoHideDuration: 3000 });
+				setCheckedAll(false);
+				setCheckedUser([]);
+				resetListing();
+			} else {
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
+			}
+		}
+	};
+
 	const handleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -977,6 +999,22 @@ export const User: React.FC<any> = (props) => {
 														) : (
 															<></>
 														)}
+														<ListItem
+															id={`mng-permission-${user?.employeeId}`}
+															onClick={(e) => {
+																handleInviteUser(e, user);
+																setPopperMenuClicked(!popperMenuClicked);
+															}}
+														>
+															<ListItemAvatar>
+																<EditUserIcon />
+															</ListItemAvatar>
+															{user?.isInviteEmailSend ? (
+																<ListItemText primary={t('inviteAgainKebabLabel')} />
+															) : (
+																<ListItemText primary={t('inviteUserKebabLabel')} />
+															)}
+														</ListItem>
 														{checkPermission(getPermissionResult?.employeePermissions, deleteUsers) ? (
 															<ListItem
 																id={`delete-user-${user?.employeeId}`}

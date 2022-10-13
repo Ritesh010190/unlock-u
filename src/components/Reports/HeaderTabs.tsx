@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
 import { BottomArrowIcon, ReportsIcon, TeamReportsIcon, OrgIcon, OrgReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getUserName, getUserDetails, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 
 export const ReportTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -41,7 +41,7 @@ export const HeaderTabs: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
-	const loggedInUserDetail = getUserDetails();
+	// const loggedInUserDetail = getUserDetails();
 
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -65,34 +65,35 @@ export const HeaderTabs: React.FC<any> = (props) => {
 		if (tabSelected !== 1) {
 			setTabSelectedTeam(0);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabSelected]);
 
 	return (
 		<>
 			<Tabs className='okr-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
 				<Tab icon={<ReportsIcon />} label={t('myReportsLabel')} value={0} {...a11yProps(0)} />
-				{loggedInUserDetail.isTeamLeader !== false && (
-					<Tab
-						aria-haspopup='true'
-						icon={<TeamReportsIcon />}
-						label={
-							<>
-								{t('teamReportsLabel')}
-								{leadingTeams.length > 1 && (
-									<span className='arrowIcon' onClick={handleClick}>
-										<BottomArrowIcon />
-									</span>
-								)}
-							</>
-						}
-						value={1}
-						className={open && leadingTeams.length > 1 ? 'menu-open' : ''}
-						{...a11yProps(1)}
-					/>
-				)}
-				{(loggedInUserDetail.roleId === 1 || loggedInUserDetail.roleId === 2) && (
-					<Tab icon={<OrgReportsIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
-				)}
+				{/* {loggedInUserDetail.isTeamLeader !== false && ( */}
+				<Tab
+					aria-haspopup='true'
+					icon={<TeamReportsIcon />}
+					label={
+						<>
+							{t('teamReportsLabel')}
+							{leadingTeams.length > 1 && (
+								<span className='arrowIcon' onClick={handleClick}>
+									<BottomArrowIcon />
+								</span>
+							)}
+						</>
+					}
+					value={1}
+					className={open && leadingTeams.length > 1 ? 'menu-open' : ''}
+					{...a11yProps(1)}
+				/>
+				{/* )} */}
+				{/* {(loggedInUserDetail.roleId === 1 || loggedInUserDetail.roleId === 2) && ( */}
+				<Tab icon={<OrgReportsIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
+				{/* )} */}
 				{/* <Tab icon={<ReportsIcon />} label={'Reports Part 2'} value={3} {...a11yProps(3)} /> */}
 			</Tabs>
 			<PopperMenu

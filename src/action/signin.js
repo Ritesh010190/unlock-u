@@ -89,3 +89,21 @@ export const impersonateUser = (data) => {
 		return impersonateUserAPI(data);
 	};
 };
+
+export const azureSignInActionImpersonate = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		return (
+			impersonateUserAPI(data)
+				//return signInAPI(data)
+				.then((response) => {
+					dispatch(signInCompleted(response.data));
+					dispatch(showLoader(false));
+				})
+				.catch((error) => {
+					dispatch(signInFailed(error));
+					dispatch(showLoader(false));
+				})
+		);
+	};
+};
