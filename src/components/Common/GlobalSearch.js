@@ -250,6 +250,13 @@ const GlobalSearch = (props) => {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
 			setSearchClass(false);
+		} else if (props.module === 'global') {
+			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+			props.resetOkr();
+			props.updatePrevRoute(props.currentRoute);
+			history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+			ref.current.clear();
 		} else {
 			try {
 				ref.current.clear();
