@@ -54,6 +54,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		emailPlanningPeriodError,
 		emailExecutionPeriodError,
 		handleOrganisationToggleChange,
+		onCheckinSettingChange,
 	} = props;
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
@@ -506,7 +507,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 								{/* CheckIn Visibility */}
-								<Box className='drawer-form-fields-group'>
+								<Box className='drawer-form-fields-group' style={{ zIndex: 99 }}>
 									<Box className='drawer-input-field drawer-input-field-col2'>
 										<Box className='field-col2 helperText-bottom'>
 											<FormLabel className='label-disabled'>
@@ -515,12 +516,11 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 											</FormLabel>
 											<MultiSelect
 												key={'checkInVisibility'}
-												id='roles-id-dropdown'
-												disabled={true}
-												selectedOptions={selectedCycle}
-												optionsList={props.checkinMasterData}
+												id='checkInVisibility'
+												selectedOptions={props.selectedCheckinVisiblityOption}
+												optionsList={props.checkinVisiblityList}
 												onSelectOption={(value: any) => {
-													onCycleSelect(value);
+													onCheckinSettingChange(value);
 												}}
 												customFilter={(option: any, searchText: any) => {
 													if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
@@ -544,14 +544,11 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 
 										<Box className='field-col2 helperText-bottom'>
 											<Fragment>
-												<Box>
-													<EmailTriggerIcon />
-													{t('allowCheckin')}
-												</Box>
+												<Box>{t('allowCheckin')}</Box>
 												<Switch
-													id='isEmailExecutionPeriod'
-													name='isEmailExecutionPeriod'
-													checked={Boolean(organisationDetails?.isEmailExecutionPeriod)}
+													id='isChangeCheckInVisibilty'
+													name='isChangeCheckInVisibilty'
+													checked={Boolean(organisationDetails?.isChangeCheckInVisibilty)}
 													onChange={handleOrganisationToggleChange}
 													inputProps={{ 'aria-label': 'controlled' }}
 												/>

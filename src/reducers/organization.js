@@ -173,7 +173,7 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 		case actionTypes.FECTH_CHECK_IN_MASTERDATA_SUCCESS: {
 			return {
 				...state,
-				checkinMasterData: action.payload.entity,
+				checkinMasterData: action.payload.entityList,
 			};
 		}
 		case actionTypes.FECTH_CHECK_IN_MASTERDATA_FAILED: {
