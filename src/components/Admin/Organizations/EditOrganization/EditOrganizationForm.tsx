@@ -505,6 +505,60 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								</Box>
+
+								<Box className='drawer-form-fields-group'>
+									<Box className='drawer-input-field drawer-input-field-col2'>
+										<Box className='field-col2 helperText-bottom'>
+											<FormLabel className='label-disabled'>
+												<CalendarIcon />
+												{t('checkInVisibility')}
+											</FormLabel>
+											<MultiSelect
+												key={'rolesIdDropdown'}
+												id='roles-id-dropdown'
+												selectedOptions={selectedCycle}
+												optionsList={cycleList}
+												onSelectOption={(value: any) => {
+													onCycleSelect(value);
+												}}
+												customFilter={(option: any, searchText: any) => {
+													if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+														return true;
+													}
+												}}
+												placeHolder={t('timeFramePlaceholdar')}
+												noOptionsMessage={<NoSearchRecord />}
+												//showNoOptions={emptyRecords.roleId === true}
+												fetchAsyncData={false}
+												isSingleSelection={false}
+												performSearch={() => {}}
+												closeMenuOnSelect={true}
+												labelTemplate={'onlyLabel'}
+												isMulti={false}
+												selectClassName={`dropdown-default-wrapper`}
+												selectClassNamePrefix={'dropdown-default'}
+												disableSearch={true}
+											/>
+										</Box>
+
+										<Box className='field-col2 helperText-bottom'>
+											<Fragment>
+												<Box>
+													<EmailTriggerIcon />
+													{t('allowCheckin')}
+												</Box>
+												<Switch
+													id='isEmailExecutionPeriod'
+													name='isEmailExecutionPeriod'
+													checked={Boolean(organisationDetails?.isEmailExecutionPeriod)}
+													onChange={handleOrganisationToggleChange}
+													inputProps={{ 'aria-label': 'controlled' }}
+												/>
+											</Fragment>
+										</Box>
+									</Box>
+								</Box>
+
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field'>
 										<UserAvatarGroup

@@ -27,6 +27,7 @@ import {
 	updateTeam,
 	deleteTeam,
 	assignedEmployeeTeam,
+	getCheckinData,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -155,6 +156,7 @@ const mapStateToProps = (state) => {
 		cycleMasterData: state.organizationReducer.cycleMasterData,
 		parentOrganisation: state.organizationReducer.parentOrganisation,
 		currentRoute: state.commonReducer.currentRoute,
+		checkinMasterData: state.organizationReducer.checkinMasterData,
 	};
 };
 
@@ -241,6 +243,7 @@ const mapDispatchToProps = (dispatch) =>
 			validateBulkFileUpload,
 			validateBulkEmailsUpload,
 			inviteUser,
+			getCheckinData,
 		},
 		dispatch
 	);

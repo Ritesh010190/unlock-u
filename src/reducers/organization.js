@@ -16,6 +16,7 @@ const INITIAL_STATE = {
 	organisations: [],
 	cycleMasterData: [],
 	parentOrganisation: {},
+	checkinMasterData: [],
 };
 
 export default function organizationReducer(state = INITIAL_STATE, action) {
@@ -163,7 +164,24 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				listOrgSuccess: false,
 				listOrgResult: [],
 			};
-
+		case actionTypes.FECTH_CHECK_IN_MASTERDATA_PENDING: {
+			return {
+				...state,
+				checkinMasterData: [],
+			};
+		}
+		case actionTypes.FECTH_CHECK_IN_MASTERDATA_SUCCESS: {
+			return {
+				...state,
+				checkinMasterData: action.payload.entity,
+			};
+		}
+		case actionTypes.FECTH_CHECK_IN_MASTERDATA_FAILED: {
+			return {
+				...state,
+				checkinMasterData: action.error,
+			};
+		}
 		default:
 			return state;
 	}

@@ -19,6 +19,7 @@ import {
 	deleteTeamAPI,
 	assignedEmployeeTeamAPI,
 	getOrgViewApi,
+	getCheckinMasterDataAPI,
 } from '../services/OrgService';
 
 export const fetchOrgPending = () => ({
@@ -217,6 +218,33 @@ export const getCyclesData = (data) => {
 			})
 			.catch((error) => {
 				dispatch(getCycleDetailsFailed(error));
+			});
+	};
+};
+
+const getCheckinMasterDataPending = () => ({
+	type: actionTypes.FECTH_CHECK_IN_MASTERDATA_PENDING,
+});
+
+const getCheckinMasterDataCompleted = (payload) => ({
+	type: actionTypes.FECTH_CHECK_IN_MASTERDATA_SUCCESS,
+	payload,
+});
+
+const getCheckinMasterDataFailed = (error) => ({
+	type: actionTypes.FECTH_CHECK_IN_MASTERDATA_FAILED,
+	error,
+});
+
+export const getCheckinData = (data) => {
+	return (dispatch) => {
+		dispatch(getCheckinMasterDataPending());
+		return getCheckinMasterDataAPI(data)
+			.then((response) => {
+				dispatch(getCheckinMasterDataCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(getCheckinMasterDataFailed(error));
 			});
 	};
 };
