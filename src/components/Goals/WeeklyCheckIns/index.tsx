@@ -1,7 +1,8 @@
-import { Avatar, Box, Link, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Avatar, Box, Link, Typography } from '@material-ui/core';
+import Select from 'react-select';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../Common/GlobalSearch';
@@ -107,7 +108,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					employeeId: selectedUser.employeeId,
 				};
 			});
-			setDefaultCheckInData(data)
+			setDefaultCheckInData(data);
 			setCheckInData(updateResponse);
 			props.showLoader(false);
 			setIsDataLoaded(true);
@@ -238,14 +239,32 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsDataSaving(false);
 		setIsEdit((prev) => !prev);
 	}, [isEdit]);
+	const checkinVisibilityValue = [
+		{ value: 'visibleToReportingManager', label: 'Visible to my RM only' },
+		{ value: 'visibleToAll', label: 'Visible to All' },
+	];
 
 	return (
 		<Box className='weekly-check-ins-wrap'>
 			<Box className='check-ins-head'>
-				<Typography variant='h2'>{t('weeklyCheckInsHead')}</Typography>
-				<Typography variant='h5' className={props.checkInResult?.isAlert ? 'red' : ''}>
-					{checkInResult.remainingDays}
-				</Typography>
+				<Box className='check-ins-head-left'>
+					<Typography variant='h2'>{t('weeklyCheckInsHead')}</Typography>
+					<Typography variant='h5' className={props.checkInResult?.isAlert ? 'red' : ''}>
+						{checkInResult.remainingDays}
+					</Typography>
+				</Box>
+				<Box className='check-ins-head-right'>
+					<Typography variant='h5'>{t('myCheckinsVisibility')}</Typography>
+					<Select
+						//value={dropdownSelection}
+						options={checkinVisibilityValue}
+						//onChange={(e) => handleChange(e)}
+						className='okr-select-dropdown'
+						classNamePrefix='okr-select'
+						isClearable={false}
+						isSearchable={false}
+					/>
+				</Box>
 			</Box>
 			<Box className='check-ins-content'>
 				<Box className='col-two-third'>
