@@ -505,7 +505,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								</Box>
-
+								{/* CheckIn Visibility */}
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field drawer-input-field-col2'>
 										<Box className='field-col2 helperText-bottom'>
@@ -514,10 +514,11 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												{t('checkInVisibility')}
 											</FormLabel>
 											<MultiSelect
-												key={'rolesIdDropdown'}
+												key={'checkInVisibility'}
 												id='roles-id-dropdown'
+												disabled={true}
 												selectedOptions={selectedCycle}
-												optionsList={cycleList}
+												optionsList={props.checkinMasterData}
 												onSelectOption={(value: any) => {
 													onCycleSelect(value);
 												}}
