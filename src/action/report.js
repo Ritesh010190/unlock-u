@@ -111,7 +111,8 @@ export const getLeadingTeamsDetails = (data) => {
 	return (dispatch) => {
 		dispatch(showLoader(true));
 		dispatch(fetchLeadingTeamPending());
-		return getLeadingTeamsApi(data)
+		// return getLeadingTeamsApi(data)
+		return getMyLeadingTeamsApi(data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(fetchLeadingTeamCompleted(response.data));

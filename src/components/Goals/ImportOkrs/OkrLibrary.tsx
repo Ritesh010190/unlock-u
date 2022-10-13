@@ -82,7 +82,12 @@ export const OkrLibrary: React.FC<any> = (props) => {
 				krList: {},
 			};
 			item.importLibrarykrResponse.forEach((child: any) => {
-				okrKrSelectionL[okrKey].krList[child.importLibraryKrId] = child.krName;
+				okrKrSelectionL[okrKey].krList[child.importLibraryKrId] = {
+					krName:child.krName,
+					krMetric:child.metricId,
+					krCurrencyId:child.currencyId,
+				    krCurrencyCode:child.currencyCode
+				};
 			});
 		} else {
 			if (okrKrSelectionL[okrKey] !== undefined) {
@@ -104,7 +109,12 @@ export const OkrLibrary: React.FC<any> = (props) => {
 					krList: {},
 				};
 			}
-			okrKrSelectionL[okrKey].krList[krKey] = krData.krName;
+			okrKrSelectionL[okrKey].krList[krKey] ={
+				krName:krData.krName,
+				krMetric:krData.metricId,
+				krCurrencyId:krData.currencyId,
+				krCurrencyCode:krData.currencyCode
+			};
 		} else {
 			if (okrKrSelectionL[okrKey] && okrKrSelectionL[okrKey].krList[krKey]) {
 				delete okrKrSelectionL[okrKey].krList[krKey];

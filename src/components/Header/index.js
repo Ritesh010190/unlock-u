@@ -133,9 +133,7 @@ export default function Header(props) {
 	}
 
 	useEffect(() => {
-		console.log(props);
-		if (!currentUser && userDetail?.isImpersonatedUser && !alreadyShown && props.isImpersonateToastShowed === false) {
-			console.log(props.isImpersonateToastShowed);
+		if (!currentUser && userDetail?.isImpersonatedUser && props.isImpersonateToastShowed === false) {
 			setOpenDialog(true);
 			setAlreadyShown(true);
 			props.updateImpersonateToastStatus(true);
@@ -144,7 +142,7 @@ export default function Header(props) {
 			}, 3000);
 		}
 		return () => clearTimeout();
-	}, [userDetail, props.isImpersonateToastShowed]);
+	}, [userDetail]);
 
 	useEffect(() => {
 		if (guideTourVisible) {
@@ -288,7 +286,7 @@ export default function Header(props) {
 								<PrimarySearch {...props} />
 							</Box>
 							<nav className='main-nav' aria-label='Main'>
-								<UserNavigation {...props} />
+								<UserNavigation {...props} userDetail={userDetail} />
 							</nav>
 							<Box className='header-right'>
 								<ClientLogo className='client-logo' />

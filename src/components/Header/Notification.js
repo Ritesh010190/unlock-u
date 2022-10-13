@@ -1123,7 +1123,7 @@ export default function Notification(props) {
 								</Button>
 							</Box>
 							<Typography id={`created-on-${item.id}`} variant='h6'>
-								{getTime(item.createdOn)}
+								{getTime(item.updatedOn)}
 							</Typography>
 						</ListItemText>
 					) : checkKrAssignment(item) && !isLocked ? (
@@ -1152,7 +1152,7 @@ export default function Notification(props) {
 								</Button>
 							</Box>
 							<Typography variant='h6' id={`created-on-${item.id}`}>
-								{getTime(item.createdOn)}
+								{getTime(item.updatedOn)}
 							</Typography>
 						</ListItemText>
 					) : handleNotesDifferentCycle(item) ? (
@@ -1170,7 +1170,7 @@ export default function Notification(props) {
 								</Box>
 							)}
 							<Typography variant='h6' id={`created-on-${item.id}`}>
-								{getTime(item.createdOn)}
+								{getTime(item.updatedOn)}
 							</Typography>
 						</ListItemText>
 					) : handleConversationsDifferentCycle(item) ? (
@@ -1188,7 +1188,7 @@ export default function Notification(props) {
 								</Box>
 							)}
 							<Typography variant='h6' id={`created-on-${item.id}`}>
-								{getTime(item.createdOn)}
+								{getTime(item.updatedOn)}
 							</Typography>
 						</ListItemText>
 					) : checkRequestOneOnOneIfAcceptedOrDeclined(item) ? (
@@ -1218,7 +1218,7 @@ export default function Notification(props) {
 								)}
 							</Box>
 							<Typography variant='h6' id={`created-on-${item.id}`}>
-								{getTime(item.createdOn)}
+								{getTime(item.updatedOn)}
 							</Typography>
 						</ListItemText>
 					) : (
@@ -1236,7 +1236,7 @@ export default function Notification(props) {
 								</Box>
 							)}
 							<Typography variant='h6' id={`created-on-${item.id}`}>
-								{getTime(item.createdOn)}
+								{getTime(item.updatedOn)}
 							</Typography>
 						</ListItemText>
 					)}

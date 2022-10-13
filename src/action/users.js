@@ -267,6 +267,7 @@ export const inviteUser = (data) => {
 	};
 };
 
-export const updateImpersonateToastStatus = () => ({
+export const updateImpersonateToastStatus = (data) => ({
 	type: actionTypes.IMPERSONATE_TOAST_STATUS,
+	payload: data,
 });

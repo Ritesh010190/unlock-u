@@ -1,6 +1,7 @@
 import * as actionTypes from '../action/actionTypes';
 
 const INITIAL_STATE = {
+	isImpersonateToastShowed: false,
 	listUserPending: false,
 	listUsersSuccess: false,
 	listUsersResult: [],
@@ -15,7 +16,6 @@ const INITIAL_STATE = {
 	editUsersStatus: '',
 	licenseDetailsStatus: '',
 	licenseDetails: {},
-	isImpersonateToastShowed: false,
 };
 
 export default function usersReducer(state = INITIAL_STATE, action) {

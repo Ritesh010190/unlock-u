@@ -7,7 +7,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { getUserDetails } from '../../../config/utils';
 
 export const ImportOkrsDrawer: React.FC<any> = (props) => {
-	const { t, openImportDrawer, loader, handleImportDrawerClose } = props;
+	const { t, openImportDrawer, loader, handleImportDrawerClose, setTabValue } = props;
 	const [okrKrSelectionData, setOkrKrSelectionData] = useState<any>({});
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [importButtonDisabled, setImportButtonDisabled] = useState<boolean>(false);
@@ -23,7 +23,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 
 	const handleImportDrawerAction = (event: any, type: string) => {
-		if ((tabSelected === 2 || tabSelected === 0) && Object.keys(okrKrSelectionData).length > 0) {
+		if (Object.keys(okrKrSelectionData).length > 0) {
 			if (type === 'cancel') {
 				setModalProps({
 					...modalProps,
@@ -53,15 +53,15 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 					year: selectedYear,
 					objectiveName: data[okrKey].okrName,
 					objectiveCycleId: props.cycleId,
-					goalNatureId: 0,
+					goalNatureId:  data[okrKey].goalNatureId,
 					importKeyResults: []
 				}
 				Object.keys(data[okrKey].krList).forEach((krKey: any) => {
 					importKrData.importKeyResults.push({
-						keyDescription: data[okrKey].krList[krKey],
-						metricId: 0,
-						currencyId: 0,
-						currencyCode: ""
+						keyDescription: data[okrKey].krList[krKey].krName,
+						metricId: data[okrKey].krList[krKey].krMetric,
+						currencyId: data[okrKey].krList[krKey].krCurrencyId,
+						currencyCode: data[okrKey].krList[krKey].krCurrencyCode
 					})
 				});
 				importOkrData.push(importKrData);
@@ -75,7 +75,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				props.showApiMsgs(`${messages} `, 'success');
 				props.setOpenImportDrawer(false);
 				props.fetchOkr();
-
+				setTabValue(0);
 			} else {
 				const responseAPI = response.data.messageList;
 				const keys = Object.keys(responseAPI);
@@ -149,7 +149,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				}
-				isSaveButtonDisabled={(tabSelected === 2 || tabSelected === 0) && (Object.keys(okrKrSelectionData).length === 0 || importButtonDisabled)}
+				isSaveButtonDisabled={(Object.keys(okrKrSelectionData).length === 0 || importButtonDisabled)}
 				moreButton={false}
 				saveButtonText={t('importBtnLevel')}
 				handleDrawerClose={(event) => handleImportDrawerAction(event, 'cancel')}

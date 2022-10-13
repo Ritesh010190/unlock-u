@@ -22,6 +22,7 @@ import {
 	changeCycleId,
 	getGuidedTourActivity,
 	isFederationUser,
+	isImpersonated,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -157,6 +158,7 @@ const mapDispatchToProps = (dispatch) =>
 			isFederationUser,
 			impersonateUser,
 			updateImpersonateToastStatus,
+			isImpersonated,
 		},
 		dispatch
 	);

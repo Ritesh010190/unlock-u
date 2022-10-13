@@ -31,6 +31,8 @@ const INITIAL_STATE = {
 		tab: 0,
 		userDetails: {},
 	},
+	aboutUsDetails: null,
+	aboutUsError: null,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -115,6 +117,24 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				userImpersonated: action.payload,
+			};
+		case actionTypes.IS_VERSION_PENDING:
+			return {
+				...state,
+				aboutUsDetails: null,
+				aboutUsError: null,
+			};
+		case actionTypes.IS_VERSION_SUCCESS:
+			return {
+				...state,
+				aboutUsDetails: action.payload,
+				aboutUsError: null,
+			};
+		case actionTypes.IS_VERSION_FAILED:
+			return {
+				...state,
+				aboutUsDetails: null,
+				aboutUsError: action.payload,
 			};
 		default:
 			return { ...state };
