@@ -512,12 +512,12 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 								{/* CheckIn Visibility */}
-								<Box className='drawer-form-fields-group' style={{ zIndex: 99 }}>
+								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field drawer-input-field-col2'>
-										<Box className='field-col2 helperText-bottom'>
+										<Box>
 											<FormLabel className='label-disabled'>
-												<CalendarIcon />
-												{t('checkInVisibility')}
+												<CheckInsIcon />
+												{t('checkinVisibilitySetting')}
 											</FormLabel>
 											<MultiSelect
 												key={'checkInVisibility'}
@@ -541,7 +541,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												closeMenuOnSelect={true}
 												labelTemplate={'onlyLabel'}
 												isMulti={false}
-												selectClassName={`dropdown-default-wrapper`}
+												selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
 												selectClassNamePrefix={'dropdown-default'}
 												disableSearch={true}
 											/>
@@ -562,40 +562,6 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 
-								<Box className='drawer-form-fields-group'>
-									<Box className='drawer-input-field drawer-input-field-col2'>
-										<Box>
-											<FormLabel className='label-disabled'>
-												<CheckInsIcon />
-												{t('checkinVisibilitySetting')}
-											</FormLabel>
-											<MultiSelect
-												key={'checkinVisibilityDropdown'}
-												id='checkin-visibility-dropdown'
-												selectedOptions={selectedCycle}
-												optionsList={checkinVisibilityValue}
-												onSelectOption={(value: any) => {
-													onCycleSelect(value);
-												}}
-												customFilter={(option: any, searchText: any) => {
-													if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
-														return true;
-													}
-												}}
-												noOptionsMessage={<NoSearchRecord />}
-												fetchAsyncData={false}
-												isSingleSelection={false}
-												performSearch={() => {}}
-												closeMenuOnSelect={true}
-												labelTemplate={'onlyLabel'}
-												isMulti={false}
-												selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
-												selectClassNamePrefix={'dropdown-default'}
-												disableSearch={true}
-											/>
-										</Box>
-									</Box>
-								</Box>
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field'>
 										<UserAvatarGroup
