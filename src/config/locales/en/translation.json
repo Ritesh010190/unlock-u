@@ -887,6 +887,7 @@
 	"notesHelpText": "Your notes will be visible to everyone",
 	"checkInsLabel": "Check-ins",
 	"weeklyCheckInsHead": "Weekly Check-ins",
+	"checkinVisibilitySetting": "Check-in visibility setting",
 	"daysRemaining": "{{totalDays}} Days Remaining",
 	"tasksHelpText": "A maximum of 150 characters is allowed",
 	"noNotesPeopleOkrMessage": "No Notes has been recorded on the OKR",
