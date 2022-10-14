@@ -83,6 +83,10 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				props.showLoader(false);
 			} else if (selectedDate.checkInStatus === Enums.NOT_YET_CHECKED_IN && checkIfNotLoggedInUser()) {
 				setViewToShow('noYetChecked');
+				setModalOpen(true);
+				props.showLoader(false);
+			} else if (selectedDate.checkInStatus === Enums.CHECKED_NO_PERMISSION && checkIfNotLoggedInUser()) {
+				setViewToShow('noPermission');
 				props.showLoader(false);
 			} else {
 				props.showLoader(true);
@@ -391,7 +395,13 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			</Box>
 
 			{modalOpen && (
-				<AlertDialog module='delete' message={t('checkinRMOnly')} s={handleCloseModal} modalOpen={modalOpen} />
+				<AlertDialog
+					isCancel={true}
+					module='delete'
+					message={t('checkinRMOnly')}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalOpen}
+				/>
 			)}
 		</>
 	);

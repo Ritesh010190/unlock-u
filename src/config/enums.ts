@@ -70,6 +70,7 @@ export enum Enums {
 	NOT_YET_CHECKED_IN = 3,
 	CHECKED_IN_MISSED = 1,
 	CHECKED_IN_NO_DATA = 4,
+	CHECKED_NO_PERMISSION = 5,
 
 	/** Cycle Status */
 	FUTURE_CYCLE_ID = 3,
