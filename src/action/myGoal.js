@@ -72,7 +72,8 @@ import {
 	getOkrImportApi,
 	getOkrImportCategoryApi,
 	postOkrImportApi,
-	postMyOkrImportApi
+	postMyOkrImportApi,
+	updateCheckInVisibilityDataApi
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1196,5 +1197,11 @@ export const postMyOkrImport = (data) => (dispatch) => {
 			console.log(error, 'error');
 			dispatch(getMyOkrImportFailure(error));
 		});
-	
 };
+
+export const updateCheckInVisibilityData = (data) => {
+	return () => {
+		return updateCheckInVisibilityDataApi(data);
+	};
+};
+

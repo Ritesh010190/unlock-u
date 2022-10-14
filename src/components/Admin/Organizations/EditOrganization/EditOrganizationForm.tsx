@@ -9,6 +9,7 @@ import {
 	TextField,
 	InputAdornment,
 	Switch,
+	FormControlLabel,
 } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -513,9 +514,9 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 								</Box>
 								{/* CheckIn Visibility */}
 								<Box className='drawer-form-fields-group'>
-									<Box className='drawer-input-field drawer-input-field-col2'>
+									<Box className='drawer-input-field admin-checkin-fields'>
 										<Box>
-											<FormLabel className='label-disabled'>
+											<FormLabel>
 												<CheckInsIcon />
 												{t('checkinVisibilitySetting')}
 											</FormLabel>
@@ -546,18 +547,21 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 												disableSearch={true}
 											/>
 										</Box>
-
-										<Box className='field-col2 helperText-bottom'>
-											<Fragment>
-												<Box>{t('allowCheckin')}</Box>
-												<Switch
-													id='isChangeCheckInVisibilty'
-													name='isChangeCheckInVisibilty'
-													checked={Boolean(organisationDetails?.isChangeCheckInVisibilty)}
-													onChange={handleOrganisationToggleChange}
-													inputProps={{ 'aria-label': 'controlled' }}
-												/>
-											</Fragment>
+										<Box className='allow-user-action'>
+											<FormControlLabel
+												control={
+													<Switch
+														id='isChangeCheckInVisibilty'
+														name='isChangeCheckInVisibilty'
+														checked={Boolean(organisationDetails?.isChangeCheckInVisibilty)}
+														onChange={handleOrganisationToggleChange}
+														inputProps={{ 'aria-label': 'controlled' }}
+														disabled={organisationDetails.checkInVisibilty === 1}
+													/>
+												}
+												label={t('visibleToRmsAllowLevel')}
+												labelPlacement='start'
+											/>
 										</Box>
 									</Box>
 								</Box>

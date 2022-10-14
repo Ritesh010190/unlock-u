@@ -14,7 +14,8 @@ import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
 
 export const EditOrganization: React.FC<any> = (props) => {
-	const { openEditOrgDrawer, handleClose, getCyclesData, cycleMasterData, parentOrganisation, getCheckinData } = props;
+	const { openEditOrgDrawer, handleClose, getCyclesData, cycleMasterData, parentOrganisation, getCheckinMasterData } =
+		props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
@@ -170,7 +171,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		if (!cycleMasterData.length || !props.checkinMasterData.length) {
 			setShowLoader(true);
 			getCyclesData();
-			getCheckinData();
+			getCheckinMasterData();
 		} else {
 			setShowLoader(false);
 		}

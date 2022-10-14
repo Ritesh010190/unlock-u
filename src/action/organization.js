@@ -236,7 +236,7 @@ const getCheckinMasterDataFailed = (error) => ({
 	error,
 });
 
-export const getCheckinData = (data) => {
+export const getCheckinMasterData = (data) => {
 	return (dispatch) => {
 		dispatch(getCheckinMasterDataPending());
 		return getCheckinMasterDataAPI(data)

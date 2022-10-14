@@ -266,6 +266,7 @@ export const LIKE_CONVERSATION = `${okrConversation}/conversation/like`;
 export const CHECKINSTATUS = `${okrCheckins}/checkIn/IsCheckInSubmitted`;
 export const CHECKINDATES = `${okrCheckins}/checkIn/CheckInWeeklyDates`;
 export const CHECKINDATA = `${okrCheckins}/checkIn`;
+export const CHECKIN_VISIBILTY_UPDATE_DATA = `${okrCheckins}/checkIn`;
 export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;
 
 //confidence

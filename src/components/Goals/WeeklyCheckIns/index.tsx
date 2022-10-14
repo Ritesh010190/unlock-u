@@ -1,7 +1,8 @@
-import { Avatar, Box, Link, Typography } from '@material-ui/core';
 import * as React from 'react';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Avatar, Box, Link, Typography } from '@material-ui/core';
+import Select from 'react-select';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../Common/GlobalSearch';
@@ -11,15 +12,17 @@ import { getUserName } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
+import AlertDialog from '../../Common/Dialog';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
-	const { userDetail, checkInResult, showApiMsgs } = props;
+	const { userDetail, checkInResult, showApiMsgs, checkinMasterData, getCheckinMasterData } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [checkInDates, setCheckInDates] = React.useState<any>([]);
 	const [defaultCheckInData, setDefaultCheckInData] = React.useState<any>([]);
 	const [checkInData, setCheckInData] = useState<any>([]);
 	const [isFirstLoad, setIsFirstLoad] = useState<boolean>(true);
+	const [modalOpen, setModalOpen] = useState<boolean>(false);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue !== tabSelected) {
@@ -38,10 +41,31 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [viewToShow, setViewToShow] = useState<string>('');
 	const [isDataSaving, setIsDataSaving] = useState<boolean>(false);
 	const [isDataLoaded, setIsDataLoaded] = useState<boolean>(false);
+	const [checkinVisibility, setCheckinVisibility] = useState<any>(0);
+	const [checkinVisibilityList, setCheckinVisibilityList] = useState<any>([]);
 
 	useEffect(() => {
 		setSelectedUser(userDetail);
+		if (!checkinMasterData.length) {
+			getCheckinMasterData();
+		}
 	}, []);
+
+	useEffect(() => {
+		if (checkinMasterData.length) {
+			let checkinData = JSON.parse(JSON.stringify(checkinMasterData));
+			let data = checkinData.map((item: any) => {
+				return {
+					...item,
+					value: item.checkInVisibilityId,
+					label: item.checkInVisibilityName,
+				};
+			});
+			let selectedCheckin = data.filter((item: any) => item.checkInVisibilityId === checkInResult?.checkInVisibilty);
+			setCheckinVisibilityList(data);
+			setCheckinVisibility(selectedCheckin);
+		}
+	}, [checkinMasterData]);
 
 	useEffect(() => {
 		if (selectedUser.employeeId) {
@@ -107,7 +131,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					employeeId: selectedUser.employeeId,
 				};
 			});
-			setDefaultCheckInData(data)
+			setDefaultCheckInData(data);
 			setCheckInData(updateResponse);
 			props.showLoader(false);
 			setIsDataLoaded(true);
@@ -239,98 +263,136 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsEdit((prev) => !prev);
 	}, [isEdit]);
 
+	const handleCheckInChange = async (selected: any) => {
+		setCheckinVisibility(selected);
+		let data = `checkInVisibilty=${selected.value}`;
+		let resp = await props.updateCheckInVisibilityData(data);
+		if (resp.data.status === Enums.STATUS_SUCCESS) {
+			showApiMsgs(t('settingChangedSuccessfully'), 'success');
+		} else {
+			handleAPImessages(resp.data.messageList, 'error');
+		}
+	};
+
+	const handleCloseModal = () => {
+		setModalOpen(false);
+	};
+
 	return (
-		<Box className='weekly-check-ins-wrap'>
-			<Box className='check-ins-head'>
-				<Typography variant='h2'>{t('weeklyCheckInsHead')}</Typography>
-				<Typography variant='h5' className={props.checkInResult?.isAlert ? 'red' : ''}>
-					{checkInResult.remainingDays}
-				</Typography>
-			</Box>
-			<Box className='check-ins-content'>
-				<Box className='col-two-third'>
-					<Box className='check-ins-content-head'>
-						<Box className='user-info'>
-							<Box className='user-img'>
-								{selectedUser && selectedUser.imagePath && selectedUser.imagePath.trim() !== '' ? (
-									<Avatar className='user-avatar' key={`user-avtar`} src={selectedUser.imagePath} />
-								) : selectedUser && selectedUser.firstName ? (
-									<Avatar className='user-avatar' key={`user-avtar`}>
-										{getUserName(selectedUser)}
-									</Avatar>
-								) : (
-									<Avatar className='user-avatar' key={`user-avtar`}></Avatar>
-								)}
-							</Box>
-							<Box className='user-info-details'>
-								{checkIfNotLoggedInUser() && (
-									<Box className='back-to-main'>
-										<Typography variant='body2'>
-											<Link onClick={handleGoBack} className='back-to-main-link'>
-												<BackArrow /> {t('back')}
-											</Link>
-											{t('watchingCheckins', { name: `${selectedUser.firstName} ${selectedUser.lastName}` })}
-										</Typography>
-									</Box>
-								)}
-								<Typography variant='h4'>
-									{selectedUser.firstName} {selectedUser.lastName}
-								</Typography>
-								<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
-								<WeekRangeTabs
-									{...props}
-									tabSelected={tabSelected}
-									handleTabChange={handleTabChange}
-									checkInDates={checkInDates}
-									handleSelectDate={handleSelectDate}
-								/>
+		<>
+			<Box className='weekly-check-ins-wrap'>
+				<Box className='check-ins-head'>
+					<Box className='check-ins-head-left'>
+						<Typography variant='h2'>{t('weeklyCheckInsHead')}</Typography>
+						<Typography variant='h5' className={props.checkInResult?.isAlert ? 'red' : ''}>
+							{checkInResult.remainingDays}
+						</Typography>
+					</Box>
+					{checkInResult?.isChangeCheckInVisibilty && checkinVisibility && (
+						<Box className='check-ins-head-right'>
+							<Typography variant='h5'>{t('myCheckinsVisibility')}</Typography>
+							<Select
+								isMulti={false}
+								id='myCheckinsVisibility'
+								value={checkinVisibility}
+								options={checkinVisibilityList}
+								onChange={handleCheckInChange}
+								className='okr-select-dropdown'
+								classNamePrefix='okr-select'
+								isSearchable={false}
+							/>
+						</Box>
+					)}
+				</Box>
+				<Box className='check-ins-content'>
+					<Box className='col-two-third'>
+						<Box className='check-ins-content-head'>
+							<Box className='user-info'>
+								<Box className='user-img'>
+									{selectedUser && selectedUser.imagePath && selectedUser.imagePath.trim() !== '' ? (
+										<Avatar className='user-avatar' key={`user-avtar`} src={selectedUser.imagePath} />
+									) : selectedUser && selectedUser.firstName ? (
+										<Avatar className='user-avatar' key={`user-avtar`}>
+											{getUserName(selectedUser)}
+										</Avatar>
+									) : (
+										<Avatar className='user-avatar' key={`user-avtar`}></Avatar>
+									)}
+								</Box>
+								<Box className='user-info-details'>
+									{checkIfNotLoggedInUser() && (
+										<Box className='back-to-main'>
+											<Typography variant='body2'>
+												<Link onClick={handleGoBack} className='back-to-main-link'>
+													<BackArrow /> {t('back')}
+												</Link>
+												{t('watchingCheckins', { name: `${selectedUser.firstName} ${selectedUser.lastName}` })}
+											</Typography>
+										</Box>
+									)}
+									<Typography variant='h4'>
+										{selectedUser.firstName} {selectedUser.lastName}
+									</Typography>
+									<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
+									<WeekRangeTabs
+										{...props}
+										tabSelected={tabSelected}
+										handleTabChange={handleTabChange}
+										checkInDates={checkInDates}
+										handleSelectDate={handleSelectDate}
+									/>
+								</Box>
 							</Box>
 						</Box>
+						<WeekRangeTabPanel>
+							{isDataLoaded ? (
+								<QuesAns
+									checkInData={checkInData}
+									handleQuestionChange={handleQuestionChange}
+									handleCheckInUpdate={handleCheckInUpdate}
+									currentDate={currentDate}
+									viewToShow={viewToShow}
+									canCheckInEdit={canCheckInEdit}
+									showQuestionHeading={showQuestionHeading}
+									editCheckIn={editCheckIn}
+									isEdit={isEdit}
+									selectedUser={selectedUser}
+									isDataSaving={isDataSaving}
+									selectedDate={selectedDate}
+									setIsDataSaving={setIsDataSaving}
+									defaultCheckInData={defaultCheckInData}
+								/>
+							) : (
+								<Box className='loading-center'>
+									<Typography>{t('loading')}</Typography>
+								</Box>
+							)}
+						</WeekRangeTabPanel>
 					</Box>
-					<WeekRangeTabPanel>
-						{isDataLoaded ? (
-							<QuesAns
-								checkInData={checkInData}
-								handleQuestionChange={handleQuestionChange}
-								handleCheckInUpdate={handleCheckInUpdate}
-								currentDate={currentDate}
-								viewToShow={viewToShow}
-								canCheckInEdit={canCheckInEdit}
-								showQuestionHeading={showQuestionHeading}
-								editCheckIn={editCheckIn}
-								isEdit={isEdit}
-								selectedUser={selectedUser}
-								isDataSaving={isDataSaving}
-								selectedDate={selectedDate}
-								setIsDataSaving={setIsDataSaving}
-								defaultCheckInData={defaultCheckInData}
-							/>
-						) : (
-							<Box className='loading-center'>
-								<Typography>{t('loading')}</Typography>
-							</Box>
-						)}
-					</WeekRangeTabPanel>
-				</Box>
-				<Box className='col-one-third'>
-					<GlobalSearch
-						{...props}
-						module={'myGoal'}
-						fetchCycleUsers={true}
-						customClass={'user-quick-search-type2'}
-						placeHolderText={t('searchPeopleText')}
-						onSelectedUser={onSelectedUser}
-						customId={'weekly-checkins-src'}
-					/>
-					<MembersList
-						{...props}
-						directReporteesLoaded={directReporteesLoaded}
-						directReportees={directReportees}
-						getUserName={getUserName}
-						handleUserClick={onSelectedUser}
-					/>
+					<Box className='col-one-third'>
+						<GlobalSearch
+							{...props}
+							module={'myGoal'}
+							fetchCycleUsers={true}
+							customClass={'user-quick-search-type2'}
+							placeHolderText={t('searchPeopleText')}
+							onSelectedUser={onSelectedUser}
+							customId={'weekly-checkins-src'}
+						/>
+						<MembersList
+							{...props}
+							directReporteesLoaded={directReporteesLoaded}
+							directReportees={directReportees}
+							getUserName={getUserName}
+							handleUserClick={onSelectedUser}
+						/>
+					</Box>
 				</Box>
 			</Box>
-		</Box>
+
+			{modalOpen && (
+				<AlertDialog module='delete' message={t('checkinRMOnly')} s={handleCloseModal} modalOpen={modalOpen} />
+			)}
+		</>
 	);
 };

@@ -27,7 +27,7 @@ import {
 	updateTeam,
 	deleteTeam,
 	assignedEmployeeTeam,
-	getCheckinData,
+	getCheckinMasterData,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -243,7 +243,7 @@ const mapDispatchToProps = (dispatch) =>
 			validateBulkFileUpload,
 			validateBulkEmailsUpload,
 			inviteUser,
-			getCheckinData,
+			getCheckinMasterData,
 		},
 		dispatch
 	);

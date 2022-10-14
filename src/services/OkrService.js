@@ -75,6 +75,7 @@ import {
 	OKR_IMPORT,
 	OKR_CATEGORY_IMPORT,
 	MY_OKR_IMPORT,
+	CHECKIN_VISIBILTY_UPDATE_DATA,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -168,6 +169,7 @@ export const checkInDates = (data) => getRequest(`${CHECKINDATES}?${data}`, data
 export const checkInData = (data) => getRequest(`${CHECKINDATA}?${data}`, data);
 export const getReportingEmployeeDataAPI = (data) => getRequest(`${DIRECT_REPORTEES}/${data}`, data);
 export const postCheckInAPI = (data) => postRequest(`${CHECKINDATA}`, data);
+export const updateCheckInVisibilityDataApi = (data) => putRequest(`${CHECKIN_VISIBILTY_UPDATE_DATA}?${data}`, data);
 
 //Confidence
 export const updateConfidenceApi = (data) => putRequest(`${UPDATE_CONFIDENCE}`, data);

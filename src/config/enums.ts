@@ -75,6 +75,10 @@ export enum Enums {
 	FUTURE_CYCLE_ID = 3,
 	CURRENT_CYCLE_ID = 2,
 	PAST_CYCLE_ID = 1,
+	
+	/** Checkin visibility */
+	CHECKIN_VISIBILITY_RM = 2, // Visible to Reporting Manager
+	CHECKIN_VISIBILITY_ALL = 1, //Visible to all 
 
 	/** SignalR Topics*/
 	topicAddContributor = 'TopicAddContributor',

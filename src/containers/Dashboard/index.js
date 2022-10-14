@@ -74,6 +74,7 @@ import {
 	getOkrImportCategory,
 	postOkrImport,
 	postMyOkrImport,
+	updateCheckInVisibilityData,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -91,7 +92,13 @@ import {
 	isAnyDrawerOpened,
 	showRefreshSnackBar,
 } from '../../action/signalR';
-import { getOrgList, fetchOrganizationsList, fetchOrgFailed, fetchOrgCompleted } from '../../action/organization';
+import {
+	getOrgList,
+	fetchOrganizationsList,
+	fetchOrgFailed,
+	fetchOrgCompleted,
+	getCheckinMasterData,
+} from '../../action/organization';
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
 import {
 	updatePage,
@@ -238,6 +245,7 @@ const mapStateToProps = (state) => {
 		userImpersonated: state.commonReducer.userImpersonated,
 		myOkrImportData: state.okrReducer.myOkrImportData,
 		myOkrImportDataStatus: state.okrReducer.myOkrImportDataStatus,
+		checkinMasterData: state.organizationReducer.checkinMasterData,
 	};
 };
 
@@ -381,6 +389,8 @@ const mapDispatchToProps = (dispatch) =>
 			postOkrImport,
 			isImpersonated,
 			postMyOkrImport,
+			getCheckinMasterData,
+			updateCheckInVisibilityData,
 		},
 		dispatch
 	);
