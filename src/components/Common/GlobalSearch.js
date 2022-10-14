@@ -236,7 +236,7 @@ const GlobalSearch = (props) => {
 			if (props.module === 'myGoal') {
 				try {
 					ref.current.blur();
-				} catch (err) {}
+				} catch (err) { }
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -250,6 +250,13 @@ const GlobalSearch = (props) => {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
 			setSearchClass(false);
+		} else if (props.module === 'global') {
+			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+			props.resetOkr();
+			props.updatePrevRoute(props.currentRoute);
+			history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+			ref.current.clear();
 		} else {
 			try {
 				ref.current.clear();
@@ -260,7 +267,7 @@ const GlobalSearch = (props) => {
 					page: 1,
 					selected: [],
 				});
-			} catch (err) {}
+			} catch (err) { }
 		}
 	};
 
@@ -282,7 +289,7 @@ const GlobalSearch = (props) => {
 					selected: [],
 				});
 			}
-		} catch (err) {}
+		} catch (err) { }
 	};
 
 	const changeRoute = (e, type, option) => {
@@ -309,7 +316,7 @@ const GlobalSearch = (props) => {
 				page: 1,
 				selected: [],
 			});
-		} catch (err) {}
+		} catch (err) { }
 		if (type === 1) {
 			props.resetAlignment();
 			props.resetOkr();
