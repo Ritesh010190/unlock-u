@@ -569,6 +569,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		setOrganisationDetails({
 			...organisationDetails,
 			checkInVisibilty: value[0].value,
+			isChangeCheckInVisibilty: value[0].value === Enums.CHECKIN_VISIBILITY_ALL ? false : true,
 		});
 		setFormEdited(true);
 	};

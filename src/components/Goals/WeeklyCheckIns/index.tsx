@@ -23,6 +23,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [checkInData, setCheckInData] = useState<any>([]);
 	const [isFirstLoad, setIsFirstLoad] = useState<boolean>(true);
 	const [modalOpen, setModalOpen] = useState<boolean>(false);
+	const [isCheckinPermission, setIsCheckinPermission] = useState<boolean>(false);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue !== tabSelected) {
@@ -52,7 +53,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	}, []);
 
 	useEffect(() => {
-		if (checkinMasterData.length) {
+		if (checkinMasterData.length && checkInResult) {
 			let checkinData = JSON.parse(JSON.stringify(checkinMasterData));
 			let data = checkinData.map((item: any) => {
 				return {
@@ -65,25 +66,30 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			setCheckinVisibilityList(data);
 			setCheckinVisibility(selectedCheckin);
 		}
-	}, [checkinMasterData]);
+	}, [checkinMasterData, checkInResult]);
 
 	useEffect(() => {
 		if (selectedUser.employeeId) {
 			getCheckInDates();
-			fetchDirectReportees();
-			// if(!directReporteesLoaded){
-			// }
+			if (!directReportees.length) {
+				fetchDirectReportees();
+			}
 		}
 	}, [selectedUser]);
 
 	useEffect(() => {
 		if (selectedDate?.startDate) {
-			if (selectedDate.checkInStatus === Enums.CHECKED_IN_MISSED && checkIfNotLoggedInUser()) {
+			if (!isCheckinPermission) {
+				setCheckInData([]);
+				setTimeout(() => {
+					setModalOpen(true);
+				}, 10);
+				props.showLoader(false);
+			} else if (selectedDate.checkInStatus === Enums.CHECKED_IN_MISSED && checkIfNotLoggedInUser()) {
 				setViewToShow('missed');
 				props.showLoader(false);
 			} else if (selectedDate.checkInStatus === Enums.NOT_YET_CHECKED_IN && checkIfNotLoggedInUser()) {
 				setViewToShow('noYetChecked');
-				setModalOpen(true);
 				props.showLoader(false);
 			} else if (selectedDate.checkInStatus === Enums.CHECKED_NO_PERMISSION && checkIfNotLoggedInUser()) {
 				setViewToShow('noPermission');
@@ -150,8 +156,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		props.showLoader(true);
 		let response = await props.getCheckInWeeklyDates(empId);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			if (response.data.entityList.length) {
-				let reverseDates: any = response.data.entityList.reverse();
+			if (response.data.entity.checkInWeeklyDatesResponse.length) {
+				let reverseDates: any = response.data.entity.checkInWeeklyDatesResponse.reverse();
+				setIsCheckinPermission(response.data.entity.isCheckinDataVisible);
 				let getLastDate;
 				if (isFirstLoad) {
 					getLastDate = reverseDates.slice(-1)[0];
@@ -280,6 +287,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	const handleCloseModal = () => {
 		setModalOpen(false);
+		handleGoBack();
 	};
 
 	return (
@@ -397,7 +405,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					isCancel={true}
-					module='delete'
 					message={t('checkinRMOnly')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
