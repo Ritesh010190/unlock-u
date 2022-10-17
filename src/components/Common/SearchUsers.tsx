@@ -122,7 +122,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		let resp;
 		if (props.currentObjective?.teamId && props.currentObjective?.teamId > 0) {
 			// resp = await globalSearchAPIWithTeam(query, page, 6);
-			resp = await globalSearchAPIWithTeam(query, page, 6, 0);
+			resp = await globalSearchAPIWithTeam(query, page, 6, 1);
 			//resp = await props.searchTeamEmpAPI(query, props.currentObjective?.teamId, 1, 5);
 		} else if (isTeamSearch) {
 			resp = await globalSearchAPIWithTeam(query, page, 6, 0);
