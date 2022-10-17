@@ -38,7 +38,7 @@ const Reports = (props: any) => {
 						handleTabChange={handleTabChange}
 						{...props}
 					/>
-					<Box className='page-content-wrapper'>
+					<Box className='page-content-wrapper' key={props.userSelectedCycle?.organisationCycleId}>
 						<Box className='okr-reports-area'>
 							<ReportTabPanel value={tabSelected} index={0}>
 								<MyTeamsProgress {...props} setIsReportDataAvailable={setIsReportDataAvailable} />
