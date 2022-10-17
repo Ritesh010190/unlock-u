@@ -93,12 +93,18 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		setlinkObjectiveLoading(true);
 		let apiRes;
 		if (userData) {
-			apiRes = await props.getLinkObjectiveData(
-				'?searchEmployeeId=' +
-					userData.employeeId +
-					'&searchEmployeeCycleId=' +
-					props?.selectedCycleDetails?.organisationCycleId
-			);
+			if (isLinkObjectiveInitiated === false && linkObjectiveOpen === true) {
+				apiRes = await props.getLinkObjectiveData(
+					'?searchEmployeeCycleId=' + props?.selectedCycleDetails?.organisationCycleId
+				);
+			} else {
+				apiRes = await props.getLinkObjectiveData(
+					'?searchEmployeeId=' +
+						userData.employeeId +
+						'&searchEmployeeCycleId=' +
+						props?.selectedCycleDetails?.organisationCycleId
+				);
+			}
 		} else {
 			apiRes = await props.getLinkObjectiveData('');
 		}
