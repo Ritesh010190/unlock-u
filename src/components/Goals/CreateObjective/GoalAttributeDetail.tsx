@@ -1628,9 +1628,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								startDateValue={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 								endDateValue={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
 								minimumDate={
-									selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID
-										? new Date()
-										: selectedCycleDetails?.startDate
+									selectedCycleDetails?.startDate
 								}
 								maximumDate={selectedCycleDetails?.endDate}
 								handleDateSelection={(

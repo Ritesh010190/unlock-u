@@ -346,9 +346,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												startDateValue={objectiveDetail.startDate}
 												endDateValue={objectiveDetail.endDate}
 												minimumDate={
-													selectedCycleDetails.cycleStatus === Enums.CURRENT_CYCLE_ID
-														? new Date()
-														: selectedCycleDetails.startDate
+													selectedCycleDetails?.startDate
 												}
 												maximumDate={selectedCycleDetails.endDate}
 												isDateRangeTextFieldVisible={false}
