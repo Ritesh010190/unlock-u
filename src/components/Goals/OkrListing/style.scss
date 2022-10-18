@@ -485,6 +485,7 @@
 				}
 			}
 			&.show-highlighted {
+				scroll-margin: 60px;
 				.my-obj-listing-inner,
 				ul {
 					background-color: $color-okr-highlighter !important;

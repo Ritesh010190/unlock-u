@@ -174,6 +174,7 @@ export const REDIRECT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/MyGoalFeedbackRe
 export const CYCLE_DETAILS = `${TeamManagement}/cycles/TeamCycleDetails`;
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
 export const GET_OWNER_TEAMS = `${OkrManagement}/Dashboard/TeamDetailsById`;
+export const CHECKIN_MASTER_DATA = `${UserManagement}/Master/CheckInVisible`;
 
 /** Personal Feedback */
 export const PERSONAL_FEEDBACK_OneOnOne = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PersonalFeedbackOneOnOne`;
@@ -265,6 +266,7 @@ export const LIKE_CONVERSATION = `${okrConversation}/conversation/like`;
 export const CHECKINSTATUS = `${okrCheckins}/checkIn/IsCheckInSubmitted`;
 export const CHECKINDATES = `${okrCheckins}/checkIn/CheckInWeeklyDates`;
 export const CHECKINDATA = `${okrCheckins}/checkIn`;
+export const CHECKIN_VISIBILTY_UPDATE_DATA = `${okrCheckins}/checkIn`;
 export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;
 
 //confidence

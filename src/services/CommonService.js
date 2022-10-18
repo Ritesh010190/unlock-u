@@ -9,7 +9,7 @@ import {
 	GET_VERSION_DETAILS,
 } from '../config/api-url';
 
-export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}`, data);
+export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
 export const getPreviousCycleDetailsApi = (data) => getRequest(`${IMPORT_CYCLE_DETAILS}?${data}`, data);
 
 export const getUsersByIdAPI = (data) => getRequest(`${GET_USER_BY_ID}?${data}`, data);

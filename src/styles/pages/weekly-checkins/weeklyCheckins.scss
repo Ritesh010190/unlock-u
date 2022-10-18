@@ -6,15 +6,28 @@
 	.check-ins-head {
 		@include flex;
 		@include align-items(baseline);
-		padding: 0.8em 0.625em 1.25em;
+		@include justify-content(space-between);
+		padding: 0.8em 0.625em;
 		h5 {
 			color: $color-primary2;
 			opacity: 0.5;
 			margin-left: 0.625em;
+			&.red {
+				color: $color-text-info;
+				opacity: 1;
+			}
 		}
-		.red {
-			color: $color-text-info;
-			opacity: 1;
+		.check-ins-head-left {
+			@include flex;
+			@include align-items(baseline);
+		}
+		.check-ins-head-right {
+			@include flex;
+			@include align-items(center);
+			h5 {
+				margin-right: 10px;
+				opacity: 1;
+			}
 		}
 	}
 	/**checkin content css start here**/
