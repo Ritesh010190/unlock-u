@@ -235,9 +235,9 @@ const GlobalSearch = (props) => {
 			setInitial({ ...initial, selected });
 			if (props.module === 'myGoal') {
 				try {
-					ref.current.blur();
+					ref.current && ref.current.blur();
 				} catch (err) { }
-				ref.current.clear();
+				ref.current && ref.current.clear();
 				setInitial({
 					isLoading: false,
 					options: [],
@@ -256,10 +256,10 @@ const GlobalSearch = (props) => {
 			props.updatePrevRoute(props.currentRoute);
 			history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
-			ref.current.clear();
+			ref.current && ref.current.clear();
 		} else {
 			try {
-				ref.current.clear();
+				ref.current && ref.current.clear();
 				setInitial({
 					isLoading: false,
 					options: [],

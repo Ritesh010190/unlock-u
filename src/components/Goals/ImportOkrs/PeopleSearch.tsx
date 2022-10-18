@@ -121,6 +121,7 @@ export const PeopleSearch: React.FC<any> = (props) => {
 						t={t}
 						fetchMyOkrData={fetchMyOkrData}
 						okrKrSelectionData={okrKrSelectionData}
+						selectedUserDetail={Object.keys(selectedPeople).length > 0 && selectedPeople }
 						setOkrKrSelectionData={setOkrKrSelectionData} />
 				</>
 			) : (
