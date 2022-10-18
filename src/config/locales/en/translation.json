@@ -337,7 +337,7 @@
 	"giveForGivenTo": "To",
 	"giveForGivenBy": "From",
 	"giveForPleaseSelect": "Please rate",
-	"givePFSuccess": "Given feedback submitted successfully",
+	"givePFSuccess": "Feedback given successfully",
 	"givePFReject": "Personal feedback submission failed",
 	"askingForLabelPF": "Select people to request feedback",
 	"askingForMsgLabelPF": "Include a personalized message with your request",
@@ -887,6 +887,8 @@
 	"notesHelpText": "Your notes will be visible to everyone",
 	"checkInsLabel": "Check-ins",
 	"weeklyCheckInsHead": "Weekly Check-ins",
+	"checkinVisibilitySetting": "Check-in visibility setting",
+	"myCheckinsVisibility": "My Check-ins Visibility",
 	"daysRemaining": "{{totalDays}} Days Remaining",
 	"tasksHelpText": "A maximum of 150 characters is allowed",
 	"noNotesPeopleOkrMessage": "No Notes has been recorded on the OKR",
@@ -1050,8 +1052,13 @@
 	"actionableLabel": "Actionable & Tagged",
 	"markAsReadLevel": "Mark as Read",
 	"markAsUnReadLevel": "Mark as Unread",
+	"visibleToRmsAllowLevel": "Allow individuals to make their check-ins visible to all",
 	"unSavedAlert": "You have unsaved items. Any unsaved changes will be lost. Do you wish to proceed?",
 	"peopleOkrHead": "Find the Best OKRs by Searching for People.",
 	"peopleOkrDes": "By searching for people and importing his or her OKRs <br /> that are valuable to you",
-	"srcUser": "Search User"
+	"srcUser": "Search User",
+	"checkInVisibility": "Check-in visiblity setting",
+	"allowCheckin": "Allow users to make their check-ins visible to all?",
+	"settingChangedSuccessfully": "Setting changed successfully",
+	"checkinRMOnly": "This users check-in can be viewed by Reporting Manager only"
 }

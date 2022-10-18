@@ -361,13 +361,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	}, [highlightTeamsOkrId, props.teamsOkrProgressStatus]);
 
 	useEffect(() => {
-		if (maxObjectiveId) {
+		if (maxObjectiveId || highlightKR) {
 			const element = document.getElementsByClassName(`newly-highlighted`)[0];
+			const elementKR = document.getElementsByClassName(`show-highlighted`)[0];
+
 			if (element) {
 				element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+			} else if (elementKR) {
+				elementKR.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 			}
 		}
-	}, [maxObjectiveId]);
+	}, [maxObjectiveId, highlightKR]);
 
 	useEffect(() => {
 		const { saved } = goalDetail;

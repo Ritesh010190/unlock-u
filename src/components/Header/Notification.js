@@ -703,6 +703,17 @@ export default function Notification(props) {
 				setLocalStorageItem('goalType', objId);
 				handleNotificationClose();
 				history.push(HOME);
+			} else if (item.url && item.url.includes('WeightChange')) {
+				removeLocalStorageItem('currentUser');
+				const itemArray = item.url && item.url.split('/');
+				const objId = itemArray[1] ? parseInt(itemArray[1]) : 0; // this is objective id
+				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0; // this is kr id
+				// props.resetOkr();
+				// setLocalStorageItem('highlightGoal', krId);
+				// setLocalStorageItem('highlightGoalKey', krId);
+				// setLocalStorageItem('goalType', krId);
+				// handleNotificationClose();
+				// history.push(HOME);
 			} else if (item.url && item.url.includes('unlockaccount')) {
 				// handles redirection click from email
 				setLocalStorageItem('unlockUser', true);
@@ -817,7 +828,7 @@ export default function Notification(props) {
 					}
 				}
 			}
-		} catch (err) {}
+		} catch (err) { }
 	};
 
 	const checkKrAssignment = (notification) => {
@@ -896,9 +907,8 @@ export default function Notification(props) {
 			personalFeedbackAcceptReject(requestData)
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
-						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${
-							status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
-						} successfully`;
+						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
+							} successfully`;
 						enqueueSnackbar(customMessage, {
 							variant: 'success',
 							autoHideDuration: 5000,
@@ -1059,20 +1069,20 @@ export default function Notification(props) {
 					const updatedData =
 						notificationData && notificationData.length
 							? [...notificationData].map((rec) => {
-									if (rec.id === ids[0]) {
-										rec.isRead = isRead;
-									}
-									return rec;
-							  })
+								if (rec.id === ids[0]) {
+									rec.isRead = isRead;
+								}
+								return rec;
+							})
 							: [];
 					setNotificationData([...updatedData]);
 				} else {
 					const updatedData =
 						notificationData && notificationData.length
 							? [...notificationData].map((rec) => {
-									rec.isRead = isRead;
-									return rec;
-							  })
+								rec.isRead = isRead;
+								return rec;
+							})
 							: [];
 					setNotificationData([...updatedData]);
 				}
@@ -1534,7 +1544,7 @@ export default function Notification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
-					setFeedback={() => {}}
+					setFeedback={() => { }}
 					feedbackOnData={feedbackData}
 				/>
 			)}

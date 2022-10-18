@@ -14,7 +14,8 @@ import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
 
 export const EditOrganization: React.FC<any> = (props) => {
-	const { openEditOrgDrawer, handleClose, getCyclesData, cycleMasterData, parentOrganisation } = props;
+	const { openEditOrgDrawer, handleClose, getCyclesData, cycleMasterData, parentOrganisation, getCheckinMasterData } =
+		props;
 	const { t } = useTranslation();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
@@ -33,6 +34,9 @@ export const EditOrganization: React.FC<any> = (props) => {
 	const [isImageEditor, setIsImageEditor] = useState(false);
 	const [showLoader, setShowLoader] = useState(false);
 	const [cycleList, setCycleList] = useState([]);
+	const [checkinVisiblityList, setCheckinVisiblityList] = useState([]);
+	const [selectedCheckinVisiblityOption, setSelectedCheckinVisiblityOption] = useState<any>({});
+	const [checkinsVisible, setCheckinsVisible] = useState(false);
 	const [selectedCycle, setSelectedCycle] = useState({});
 	const [organisationDetails, setOrganisationDetails] = useState<any>({});
 	const [orgOriginalData, setOrgOriginalData] = useState<any>({});
@@ -164,18 +168,37 @@ export const EditOrganization: React.FC<any> = (props) => {
 	//=================================//
 
 	useEffect(() => {
-		if (!cycleMasterData.length) {
+		if (!cycleMasterData.length || !props.checkinMasterData.length) {
 			setShowLoader(true);
 			getCyclesData();
+			getCheckinMasterData();
 		} else {
 			setShowLoader(false);
 		}
 	}, []);
 
 	useEffect(() => {
+		if (parentOrganisation.teamId && props.checkinMasterData.length) {
+			let data = props.checkinMasterData.map((data: any) => {
+				return {
+					...data,
+					label: data.checkInVisibilityName,
+					value: data.checkInVisibilityId,
+				};
+			});
+			let selectedCheckinOption = data.filter(
+				(item: any) => item.checkInVisibilityId === parentOrganisation.checkInVisibilty
+			);
+			setCheckinVisiblityList(data);
+			setSelectedCheckinVisiblityOption(selectedCheckinOption[0]);
+		}
+	}, [props.checkinMasterData, parentOrganisation]);
+
+	useEffect(() => {
 		if (parentOrganisation && parentOrganisation.teamId) {
 			setOrganisationDetails(parentOrganisation);
-			setOrgOriginalData(parentOrganisation)
+			setOrgOriginalData(parentOrganisation);
+			setCheckinsVisible(parentOrganisation.isChangeCheckInVisibilty);
 			let updateList = [];
 			updateList =
 				parentOrganisation.assignedUsers.length > 0
@@ -271,6 +294,8 @@ export const EditOrganization: React.FC<any> = (props) => {
 					isEmailPlanningPeriod: organisationDetails.isEmailPlanningPeriod,
 					isEmailExecutionPeriod: organisationDetails.isEmailExecutionPeriod,
 					assignedUsers: usersList,
+					checkInVisibilty: organisationDetails.checkInVisibilty,
+					isChangeCheckInVisibilty: organisationDetails?.isChangeCheckInVisibilty,
 				};
 
 				const response = await props.updateParentOrganisation(orgData);
@@ -279,10 +304,13 @@ export const EditOrganization: React.FC<any> = (props) => {
 					showApiMsgs(t('orgUpdatedSuccess'), 'success');
 					props.handleOrgUpdate();
 					handleClose();
-					if (response.data?.entity?.teamHeadId === 0 && orgOriginalData.teamHeadId != response.data?.entity?.teamHeadId) {
-							setTimeout(() => {
-								showApiMsgs(t('unlockValetAddMsg'), 'success');
-							}, 1000);
+					if (
+						response.data?.entity?.teamHeadId === 0 &&
+						orgOriginalData.teamHeadId != response.data?.entity?.teamHeadId
+					) {
+						setTimeout(() => {
+							showApiMsgs(t('unlockValetAddMsg'), 'success');
+						}, 1000);
 					}
 				} else {
 					const responseAPI = response.data.messageList;
@@ -499,7 +527,7 @@ export const EditOrganization: React.FC<any> = (props) => {
 		let isValidForm = true;
 		if (organisationDetails.teamName === '') {
 			isValidForm = false;
-		} 
+		}
 		return isValidForm;
 	};
 
@@ -534,6 +562,16 @@ export const EditOrganization: React.FC<any> = (props) => {
 
 	const onCycleSelect = (value: any) => {
 		setSelectedCycle(value);
+	};
+
+	const onCheckinSettingChange = (value: any) => {
+		setSelectedCheckinVisiblityOption(value);
+		setOrganisationDetails({
+			...organisationDetails,
+			checkInVisibilty: value[0].value,
+			isChangeCheckInVisibilty: value[0].value === Enums.CHECKIN_VISIBILITY_ALL ? false : true,
+		});
+		setFormEdited(true);
 	};
 
 	const onDateChange = (date: any, value: any) => {
@@ -641,6 +679,11 @@ export const EditOrganization: React.FC<any> = (props) => {
 							emailPlanningPeriodError={emailPlanningPeriodError}
 							emailExecutionPeriodError={emailExecutionPeriodError}
 							handleOrganisationToggleChange={handleOrganisationToggleChange}
+							checkinVisiblityList={checkinVisiblityList}
+							selectedCheckinVisiblityOption={selectedCheckinVisiblityOption}
+							setCheckinsVisible={setCheckinsVisible}
+							checkinsVisible={checkinsVisible}
+							onCheckinSettingChange={onCheckinSettingChange}
 						/>
 					</Box>
 				}
