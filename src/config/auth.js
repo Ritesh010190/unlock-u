@@ -9,7 +9,7 @@ import { DefaultOrigin } from '../config/constant';
 import { userIdentity, currentCycle } from '../config/utils';
 import CryptoJS from 'crypto-js';
 import store from '../store/configureStore';
-import { showIdleStatePopup } from '../action/common';
+import { cycleDetailsUpdated, showIdleStatePopup } from '../action/common';
 
 const msalInstance = new PublicClientApplication(msalConfig);
 let myToken = '';
@@ -313,24 +313,33 @@ const getNextCycleDetails = async () => {
 	const todayDate = moment(new Date(), 'DD-MM-YYYY');
 	const endDate = moment(new Date(cycleEndDate), 'DD-MM-YYYY');
 	const dayCount = todayDate.diff(endDate, 'days');
-	console.log('Cycle ===>', cycleEndDate, dayCount);
-	if (dayCount < 30 && dayCount >= 0) {
+	console.log('Cycle ===>', dayCount);
+	if (dayCount >= 0) {
 		console.log('Cycle ===> Working...');
 		const getCycleDetailResp = await orgCurrentCycleAction();
 		if (getCycleDetailResp && getCycleDetailResp?.data?.entity) {
 			const { organisationCycleId, cycleYear } = getCycleDetailResp?.data?.entity || {};
+			// Set Current Cycle details into storage for further use
+			setLocalStorageItem('currentCycle', JSON.stringify(getCycleDetailResp.data.entity));
+			setLocalStorageItem('cycleId', JSON.stringify(organisationCycleId));
+			setLocalStorageItem('year', cycleYear);
+			setLocalStorageItem('currentYear', cycleYear);
+
 			const reqPayload = `organisationId=${organisationCycleId}`;
 			const getCycleDetailsResp = await getCycleDetails(reqPayload);
 			if (getCycleDetailsResp && getCycleDetailsResp?.data?.entity) {
-				setLocalStorageItem('currentCycle', JSON.stringify(getCycleDetailResp.data.entity));
-				setLocalStorageItem('cycleId', JSON.stringify(organisationCycleId));
-				setLocalStorageItem('year', cycleYear);
-				setLocalStorageItem('currentYear', cycleYear);
-
+				// Update all cycle details into storage
 				setLocalStorageItem('cycleDetail', JSON.stringify(getCycleDetailsResp.data.entity));
-
+				store.dispatch(cycleDetailsUpdated(true));
+				setTimeout(() => {
+					window.location.reload(true);
+				}, [2000]);
+				return true;
+			} else {
 				return true;
 			}
+		} else {
+			return true;
 		}
 	} else {
 		return true;

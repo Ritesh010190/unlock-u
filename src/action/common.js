@@ -242,3 +242,8 @@ export const getVersionDetails = () => {
 			});
 	};
 };
+
+export const cycleDetailsUpdated = (data) => ({
+	type: actionTypes.IS_CYCLE_CHANGED,
+	payload: data,
+});
