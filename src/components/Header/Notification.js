@@ -542,7 +542,7 @@ export default function Notification(props) {
 	};
 
 	const handleReadNotification = (item) => {
-		callReadNotificationAPI(item);
+		item?.isRead === false && callReadNotificationAPI(item);
 	};
 
 	/** read single notification */
@@ -551,8 +551,6 @@ export default function Notification(props) {
 			e.preventDefault();
 		}
 		try {
-			// callReadNotificationAPI(item);
-
 			if (item.url && item.url.includes('teamOkr')) {
 				removeLocalStorageItem('notificationRedirection');
 				const itemArray = item.url && item.url.split('/');
@@ -943,6 +941,7 @@ export default function Notification(props) {
 			const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
 			const okrId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 			if (krId > 0) {
+				handleReadNotification(notification);
 				handleNotificationClose();
 				removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
