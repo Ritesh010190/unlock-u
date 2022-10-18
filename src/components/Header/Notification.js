@@ -706,12 +706,18 @@ export default function Notification(props) {
 				const itemArray = item.url && item.url.split('/');
 				const objId = itemArray[1] ? parseInt(itemArray[1]) : 0; // this is objective id
 				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0; // this is kr id
+				// props.isImpersonated({
+				// 	...props.userImpersonated,
+				// 	redirection: true,
+				// 	tab: 0,
+				// });
 				// props.resetOkr();
 				// setLocalStorageItem('highlightGoal', krId);
 				// setLocalStorageItem('highlightGoalKey', krId);
 				// setLocalStorageItem('goalType', krId);
 				// handleNotificationClose();
-				// history.push(HOME);
+				// props.updateRoute(HOME);
+				history.push(HOME);
 			} else if (item.url && item.url.includes('unlockaccount')) {
 				// handles redirection click from email
 				setLocalStorageItem('unlockUser', true);
