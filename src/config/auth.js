@@ -1,14 +1,15 @@
 import axios from 'axios';
 import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
-// import store from '../store/configureStore';
 import jwtDecode from 'jwt-decode';
+import moment from 'moment';
+import { CYCLE_DETAILS, ORG_CURRENT_CYCLE } from './api-url';
 import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { DefaultOrigin } from '../config/constant';
 import { userIdentity, currentCycle } from '../config/utils';
 import CryptoJS from 'crypto-js';
 import store from '../store/configureStore';
-import { showIdleStatePopup } from '../action/common';
+import { cycleDetailsUpdated, showIdleStatePopup } from '../action/common';
 
 const msalInstance = new PublicClientApplication(msalConfig);
 let myToken = '';
@@ -109,7 +110,7 @@ export const downloadXLSFile = async (path, data, method, axiosConfig) => {
 	const token = jwtDecode(myToken || tokenId);
 	let tokenExpTime = token && token?.exp ? toDate(token.exp) : 0; // get current date
 	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 5, 0, 0); //set token exp time to 5 min before
-	axiosConfig = {...axiosConfig, responseType: 'arraybuffer'}
+	axiosConfig = { ...axiosConfig, responseType: 'arraybuffer' };
 	const headers = {
 		'Content-Type': 'blob',
 		OriginHost: originHost,
@@ -121,7 +122,7 @@ export const downloadXLSFile = async (path, data, method, axiosConfig) => {
 	};
 
 	return initiateAxiosCall(method, path, headers, data, axiosConfig);
-}
+};
 
 export const request = async (path, data, method, axiosConfig) => {
 	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
@@ -176,7 +177,10 @@ export const request = async (path, data, method, axiosConfig) => {
 							myToken = idToken;
 							setLocalStorageItem('tokenId', JSON.stringify(idToken));
 							setLocalStorageItem('accessTokenId', JSON.stringify(accessToken));
-							return initiateAxiosCall(method, path, headers, data, axiosConfig);
+							const getCycleDetailResp = await getNextCycleDetails();
+							if (getCycleDetailResp) {
+								return initiateAxiosCall(method, path, headers, data, axiosConfig);
+							}
 						} else {
 							reloadApplication();
 						}
@@ -189,10 +193,16 @@ export const request = async (path, data, method, axiosConfig) => {
 				store.dispatch(showIdleStatePopup(true));
 			}
 		} else {
+			// const getCycleDetailResp = await getNextCycleDetails();
+			// if (getCycleDetailResp) {
 			return initiateAxiosCall(method, path, headers, data, axiosConfig);
+			// }
 		}
 	} else {
+		// const getCycleDetailResp = await getNextCycleDetails();
+		// if (getCycleDetailResp) {
 		return initiateAxiosCall(method, path, headers, data, axiosConfig);
+		// }
 	}
 };
 
@@ -294,4 +304,90 @@ export const uploadFile = (url, formData) => {
 	return axios.post(url, formData, {
 		headers: headers,
 	});
+};
+
+const getNextCycleDetails = async () => {
+	const curCycle = getLocalStorageItem('currentCycle');
+	const curCycleData = curCycle ? JSON.parse(curCycle) : null;
+	const { cycleEndDate } = curCycleData || {};
+	const todayDate = moment(new Date(), 'DD-MM-YYYY');
+	const endDate = moment(new Date(cycleEndDate), 'DD-MM-YYYY');
+	const dayCount = todayDate.diff(endDate, 'days');
+	console.log('Cycle ===>', dayCount);
+	if (dayCount >= 0) {
+		console.log('Cycle ===> Working...');
+		const getCycleDetailResp = await orgCurrentCycleAction();
+		if (getCycleDetailResp && getCycleDetailResp?.data?.entity) {
+			const { organisationCycleId, cycleYear } = getCycleDetailResp?.data?.entity || {};
+			// Set Current Cycle details into storage for further use
+			setLocalStorageItem('currentCycle', JSON.stringify(getCycleDetailResp.data.entity));
+			setLocalStorageItem('cycleId', JSON.stringify(organisationCycleId));
+			setLocalStorageItem('year', cycleYear);
+			setLocalStorageItem('currentYear', cycleYear);
+
+			const reqPayload = `organisationId=${organisationCycleId}`;
+			const getCycleDetailsResp = await getCycleDetails(reqPayload);
+			if (getCycleDetailsResp && getCycleDetailsResp?.data?.entity) {
+				// Update all cycle details into storage
+				setLocalStorageItem('cycleDetail', JSON.stringify(getCycleDetailsResp.data.entity));
+				store.dispatch(cycleDetailsUpdated(true));
+				setTimeout(() => {
+					window.location.reload(true);
+				}, [2000]);
+				return true;
+			} else {
+				return true;
+			}
+		} else {
+			return true;
+		}
+	} else {
+		return true;
+	}
+};
+
+const orgCurrentCycleAction = async () => {
+	return await getRequestForCycleDetail(`${ORG_CURRENT_CYCLE}`, {});
+};
+const getCycleDetails = async (reqPayload) => {
+	return await getRequestForCycleDetail(`${CYCLE_DETAILS}`, reqPayload);
+};
+
+export const getRequestForCycleDetail = (path, data, axiosConfig) =>
+	requestForCycleDetail(path, data, 'GET', axiosConfig);
+
+export const requestForCycleDetail = async (path, data, method, axiosConfig) => {
+	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
+	const loginRequired = getLocalStorageItem('signInStatus');
+	const tenantId = getLocalStorageItem('TenantId');
+
+	let headers = {};
+	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+	const token = jwtDecode(myToken || tokenId);
+	let tokenExpTime = token && token?.exp ? toDate(token.exp) : 0; // get current date
+	tokenExpTime.setHours(tokenExpTime.getHours(), tokenExpTime.getMinutes() - 5, 0, 0); //set token exp time to 5 min before
+
+	if (loginRequired) {
+		headers = {
+			'Content-Type': 'application/json',
+			OriginHost: originHost,
+			TenantId: tenantId,
+			UserIdentity: userIdentity(),
+			CurrentCycle: currentCycle(),
+			'Access-Control-Allow-Origin': '*',
+			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
+		};
+	} else {
+		headers = {
+			'Content-Type': 'application/json',
+			OriginHost: originHost,
+			TenantId: tenantId,
+			UserIdentity: userIdentity(),
+			CurrentCycle: currentCycle(),
+			'Access-Control-Allow-Origin': '*',
+			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
+		};
+	}
+
+	return initiateAxiosCall(method, path, headers, data, axiosConfig);
 };

@@ -33,6 +33,7 @@ const INITIAL_STATE = {
 	},
 	aboutUsDetails: null,
 	aboutUsError: null,
+	isCycleChanged: false,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -135,6 +136,11 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 				...state,
 				aboutUsDetails: null,
 				aboutUsError: action.payload,
+			};
+		case actionTypes.IS_CYCLE_CHANGED:
+			return {
+				...state,
+				isCycleChanged: action.payload,
 			};
 		default:
 			return { ...state };
