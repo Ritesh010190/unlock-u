@@ -13,7 +13,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 
 export const ImportList: React.FC<any> = (props) => {
-	const { t, okrKrSelectionData, setOkrKrSelectionData, fetchMyOkrData, modalPropsAlert, setModalPropsAlert, clearPeopleSearch } = props;
+	const { t, okrKrSelectionData, setOkrKrSelectionData, fetchMyOkrData, modalPropsAlert, setModalPropsAlert, clearPeopleSearch, selectedUserDetail } = props;
 	const [expandedKrList, setExpandedKrList] = useState<number[]>([]);
 	const handleExpandKeyResult = (e: any, okr: any) => {
 		let list = Object.assign([], expandedKrList);
@@ -38,7 +38,8 @@ export const ImportList: React.FC<any> = (props) => {
 	const [selectedCycleLabel, setSelectedCycleLabel] = useState<string>('');
 	const [filteredList, setFilteredList] = useState<any[]>([]);
 	const [listPending, setListPending] = useState<boolean>(true);
-	let cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	let userCycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	const [cycleDetails, setCycleDetails] = useState<any>({});
 	const [cycleSelection, setCycleSelection] = useState<number>(1);
 
 	useEffect(() => {
@@ -72,44 +73,54 @@ export const ImportList: React.FC<any> = (props) => {
 	}, [props.myOkrImportDataStatus]);
 
 	useEffect(() => {
-		let myOkrImportDropdown: any = [];
-		let lastTwoPreviousYear: any = [];
-		let dataFound = false;
-		let past: any[] = [];
-		let future: any[] = [];
-		setListPending(true);
-		cycleDetails?.cycleDetails?.forEach((cycleData: any) => {
-			let yearCycleData = { ...cycleData, quarterDetails: [] };
-			cycleData.quarterDetails.reverse()?.forEach((cycleOkrData: any) => {
-				if (cycleOkrData.isCurrentQuarter === true) {
-					lastTwoPreviousYear = myOkrImportDropdown.slice(-2);
-					dataFound = true;
-					setIsCurrentCycleImport(cycleOkrData.organisationCycleId);
-					past.push({ ...yearCycleData });
-					yearCycleData.quarterDetails = [];
+		if (selectedUserDetail) {
+			getCycleList(selectedUserDetail);
+		} else {
+			setCycleDetails(userCycleDetails);
+		}
+	}, [selectedUserDetail]);
+
+	useEffect(() => {
+		if (cycleDetails && Object.keys(cycleDetails).length > 0) {
+			let myOkrImportDropdown: any = [];
+			let lastTwoPreviousYear: any = [];
+			let dataFound = false;
+			let past: any[] = [];
+			let future: any[] = [];
+			setListPending(true);
+			cycleDetails?.cycleDetails?.forEach((cycleData: any) => {
+				let yearCycleData = { ...cycleData, quarterDetails: [] };
+				cycleData.quarterDetails.reverse()?.forEach((cycleOkrData: any) => {
+					if (cycleOkrData.isCurrentQuarter === true) {
+						lastTwoPreviousYear = myOkrImportDropdown.slice(-2);
+						dataFound = true;
+						setIsCurrentCycleImport(cycleOkrData.organisationCycleId);
+						past.push({ ...yearCycleData });
+						yearCycleData.quarterDetails = [];
+					} else {
+						yearCycleData.quarterDetails.push(cycleOkrData);
+						!dataFound && myOkrImportDropdown.push(cycleOkrData.organisationCycleId);
+					}
+				});
+				if (!dataFound) {
+					past.push(yearCycleData);
 				} else {
-					yearCycleData.quarterDetails.push(cycleOkrData);
-					!dataFound && myOkrImportDropdown.push(cycleOkrData.organisationCycleId);
+					if (yearCycleData.quarterDetails.length > 0) {
+						future.push(yearCycleData);
+					}
 				}
 			});
-			if (!dataFound) {
-				past.push(yearCycleData);
-			} else {
-				if(yearCycleData.quarterDetails.length>0){
-					future.push(yearCycleData);
-				}
-			}
-		});
-		setFutureCycles(future);
-		setPastCycles(past.reverse());
-		setIsPreviousCycleImport(lastTwoPreviousYear);
-		callFetchOkr(lastTwoPreviousYear, '', 15, 1, currentCycleSelectionData.cycleLabel);
-		let natureD: any = {};
-		props.okrMasterData?.okrNature.forEach((item: any, index: number) => {
-			natureD[item.okrNatureId] = item.name;
-		});
-		setGoalNatureData(natureD);
-	}, []);
+			setFutureCycles(future);
+			setPastCycles(past.reverse());
+			setIsPreviousCycleImport(lastTwoPreviousYear);
+			callFetchOkr(lastTwoPreviousYear, '', 15, 1, currentCycleSelectionData.cycleLabel);
+			let natureD: any = {};
+			props.okrMasterData?.okrNature.forEach((item: any, index: number) => {
+				natureD[item.okrNatureId] = item.name;
+			});
+			setGoalNatureData(natureD);
+		}
+	}, [cycleDetails]);
 
 	const handleCycleClick = (type: number, cycleId = 0, cycleLabel: string) => {
 		let cycleData: any = [isCurrentCycleImport];
@@ -154,14 +165,14 @@ export const ImportList: React.FC<any> = (props) => {
 			okrKrSelectionL[okrKey] = {
 				okrName: item.objectiveName,
 				krList: {},
-				goalNatureId:item.goalNatureId
+				goalNatureId: item.goalNatureId
 			};
 			item.importKrResponses.forEach((child: any) => {
 				okrKrSelectionL[okrKey].krList[child.goalkeyId] = {
-					krName:child.keyDescription,
-					krMetric:child.metricId,
-					krCurrencyId:child.currencyId,
-					krCurrencyCode:child.currencyCode
+					krName: child.keyDescription,
+					krMetric: child.metricId,
+					krCurrencyId: child.currencyId,
+					krCurrencyCode: child.currencyCode
 				};
 			});
 		} else {
@@ -182,14 +193,14 @@ export const ImportList: React.FC<any> = (props) => {
 				okrKrSelectionL[okrKey] = {
 					okrName: okrData.objectiveName,
 					krList: {},
-					goalNatureId:okrData.goalNatureId
+					goalNatureId: okrData.goalNatureId
 				};
 			}
-			okrKrSelectionL[okrKey].krList[krKey] =  {
-				krName:krData.keyDescription,
-				krMetric:krData.metricId,
-				krCurrencyId:krData.currencyId,
-				krCurrencyCode:krData.currencyCode
+			okrKrSelectionL[okrKey].krList[krKey] = {
+				krName: krData.keyDescription,
+				krMetric: krData.metricId,
+				krCurrencyId: krData.currencyId,
+				krCurrencyCode: krData.currencyCode
 			}
 		} else {
 			if (okrKrSelectionL[okrKey] && okrKrSelectionL[okrKey].krList[krKey]) {
@@ -217,11 +228,11 @@ export const ImportList: React.FC<any> = (props) => {
 	const handleCloseModal = (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			if(modalPropsAlert.type <= 4) {
+			if (modalPropsAlert.type <= 4) {
 				handleCycleChange(modalPropsAlert.type, modalPropsAlert.value, modalPropsAlert.cycleLabel);
 			} else if (modalPropsAlert.type === 6) {
 				performSearch('', modalPropsAlert.cycle, true);
-			} else if (modalPropsAlert.type === 8){
+			} else if (modalPropsAlert.type === 8) {
 				clearPeopleSearch();
 			}
 			setOkrKrSelectionData([]);
@@ -236,7 +247,7 @@ export const ImportList: React.FC<any> = (props) => {
 			cycle: ''
 		});
 	};
-	const checkSelection = (e:any, currentCycleSelection: any) => {
+	const checkSelection = (e: any, currentCycleSelection: any) => {
 		if (Object.keys(okrKrSelectionData).length > 0) {
 			setModalPropsAlert({
 				...modalPropsAlert,
@@ -248,11 +259,23 @@ export const ImportList: React.FC<any> = (props) => {
 			});
 		}
 	}
-	const getCycleList = (empId:number) => {
-		props.teamCycleDetails(cycleDetails.cycleDetails);
+	const getCycleList = (userData: any) => {
+		props.getCycleDetails(`organisationId=${userData.organisationId}&empId=${userData.employeeId}`).then((resp: any) => {
+			if (resp.status === 200) {
+				try {
+					if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+						setCycleDetails(resp.data.entity);
+					}
+				} catch (err) {
+					setCycleDetails({});
+				}
+			} else {
+				setCycleDetails({});
+			}
+		});
 	}
-	
-	const clearSelection = (e:any, currentCycleSelection: any) => {
+
+	const clearSelection = (e: any, currentCycleSelection: any) => {
 		if (Object.keys(okrKrSelectionData).length > 0) {
 			e.preventDefault();
 			e.stopPropagation();
@@ -265,7 +288,7 @@ export const ImportList: React.FC<any> = (props) => {
 				cycleLabel: currentCycleSelectionData.cycleLabel,
 				cycle: currentCycleSelection
 			});
-		} else{
+		} else {
 			performSearch('', currentCycleSelection, true);
 		}
 	}
@@ -273,14 +296,14 @@ export const ImportList: React.FC<any> = (props) => {
 		<Box className='drawer-form-fields'>
 			<Box className='drawer-input-field'>
 				<Box className='src-okr-head'>
-					<SearchField 
-						{...props} 
+					<SearchField
+						{...props}
 						checkSelection={checkSelection}
-						clearSelection={clearSelection} 
-						currentCycleSelection={currentCycleSelection} 
+						clearSelection={clearSelection}
+						currentCycleSelection={currentCycleSelection}
 						performSearch={performSearch}
 						searchText={searchText}
-						setSearchText={setSearchText} 
+						setSearchText={setSearchText}
 					/>
 					{!searchText && <CycleDropdownQuickLinks
 						{...props}
