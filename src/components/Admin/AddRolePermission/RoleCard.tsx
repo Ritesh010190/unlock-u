@@ -73,10 +73,10 @@ export const RoleCard: React.FC<any> = (props) => {
 			roleId: roleDetail.roleId,
 			employeeIds: [selected[0].employeeId],
 		};
+		setAddUserOpen(false);
 		const response = await props.assignRole(data);
 		if (response && response.data.status === 200) {
 			props.showApiMsgs(t('userAdded', { roleName: roleDetail.roleName }), 'success');
-			setAddUserOpen(false);
 			setAddUserAnchorEl(null);
 			props.fetchRolePermission();
 		} else {
@@ -269,19 +269,21 @@ export const RoleCard: React.FC<any> = (props) => {
 						) : (
 							<></>
 						)}
-						<SearchUserPopover
-							{...props}
-							addContributorAnchorEl={addUserAnchorEl}
-							addContributorOpen={addUserOpen}
-							setAddContributorOpen={setAddUserOpen}
-							setAddContributorAnchorEl={setAddUserAnchorEl}
-							isCustomStyle={customStyle}
-							onSelectedUser={onSelectedUser}
-							handleSearchUserInputChange={handleSearchUserInputChange}
-							addUserInRole={true} //Flag to role only
-							popperAddClassName={'user-quick-search-popover'}
-							customId={'role-card-src-field'}
-						/>
+						{addUserOpen && (
+							<SearchUserPopover
+								{...props}
+								addContributorAnchorEl={addUserAnchorEl}
+								addContributorOpen={addUserOpen}
+								setAddContributorOpen={setAddUserOpen}
+								setAddContributorAnchorEl={setAddUserAnchorEl}
+								isCustomStyle={customStyle}
+								onSelectedUser={onSelectedUser}
+								handleSearchUserInputChange={handleSearchUserInputChange}
+								addUserInRole={true} //Flag to role only
+								popperAddClassName={'user-quick-search-popover'}
+								customId={'role-card-src-field'}
+							/>
+						)}
 					</Box>
 				</Box>
 				<Box className='role-status'>

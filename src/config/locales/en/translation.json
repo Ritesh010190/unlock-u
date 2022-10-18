@@ -1060,5 +1060,5 @@
 	"checkInVisibility": "Check-in visiblity setting",
 	"allowCheckin": "Allow users to make their check-ins visible to all?",
 	"settingChangedSuccessfully": "Setting changed successfully",
-	"checkinRMOnly": "This users check-in can be viewed by Reporting Manager only"
+	"checkinRMOnly": "This user's check-in can be viewed by Reporting Manager only."
 }
