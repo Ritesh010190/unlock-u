@@ -28,7 +28,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				setModalProps({
 					...modalProps,
 					open: true,
-					message: t('unSavedAlert'),
+					message: t('unSavedImportAlert'),
 					type: 'import',
 				});
 			} else {
@@ -53,16 +53,16 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 					year: selectedYear,
 					objectiveName: data[okrKey].okrName,
 					objectiveCycleId: props.cycleId,
-					goalNatureId:  data[okrKey].goalNatureId,
-					importKeyResults: []
-				}
+					goalNatureId: data[okrKey].goalNatureId,
+					importKeyResults: [],
+				};
 				Object.keys(data[okrKey].krList).forEach((krKey: any) => {
 					importKrData.importKeyResults.push({
 						keyDescription: data[okrKey].krList[krKey].krName,
 						metricId: data[okrKey].krList[krKey].krMetric,
 						currencyId: data[okrKey].krList[krKey].krCurrencyId,
-						currencyCode: data[okrKey].krList[krKey].krCurrencyCode
-					})
+						currencyCode: data[okrKey].krList[krKey].krCurrencyCode,
+					});
 				});
 				importOkrData.push(importKrData);
 			});
@@ -94,7 +94,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				handleImportLibraryDrawerClose({}, 'cancel');
 			}
 			if (modalProps.openType === 'tab') {
-			  setTabSelected(parseInt(modalProps.tabToOpen));
+				setTabSelected(parseInt(modalProps.tabToOpen));
 			}
 		}
 		setModalProps({
@@ -149,7 +149,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				}
-				isSaveButtonDisabled={(Object.keys(okrKrSelectionData).length === 0 || importButtonDisabled)}
+				isSaveButtonDisabled={Object.keys(okrKrSelectionData).length === 0 || importButtonDisabled}
 				moreButton={false}
 				saveButtonText={t('importBtnLevel')}
 				handleDrawerClose={(event) => handleImportDrawerAction(event, 'cancel')}
@@ -158,12 +158,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 			/>
 
 			{modalProps.open && (
-				<AlertDialog
-					module='changePassword'
-					message={modalProps.message}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
+				<AlertDialog message={modalProps.message} handleCloseModal={handleCloseModal} modalOpen={modalProps.open} />
 			)}
 		</>
 	);

@@ -15,7 +15,7 @@ export const ImportOKR: React.FC<any> = (props) => {
 			setModalProps({
 				...modalProps,
 				open: true,
-				message: t('unSavedAlert'),
+				message: t('unSavedImportAlert'),
 				type: 'import',
 				openType: 'tab',
 				tabToOpen: newValue,

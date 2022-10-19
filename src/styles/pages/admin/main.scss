@@ -123,23 +123,30 @@ body.admin-body-class {
 	.default-dialog {
 		z-index: 99999 !important;
 		.MuiDialog-paper {
-			@include panel-shadow;
-			@include border-radius(6px);
 			padding: 1.5em 1.25em 1.25em;
 			min-width: 432px;
 			max-width: 432px;
 			.MuiDialogContent-root {
 				padding: 0;
-				text-align: left;
-				max-width: 75%;
+				max-width: 100%;
+				@include flex;
+				@include align-items(center);
+				flex-direction: column;
+				text-align: center;
 				@include animation(fade-in 1.8s);
 				svg {
-					margin-bottom: 0.625em;
+					margin-bottom: 1em;
+					margin-left: 1em;
 				}
 				p {
 					padding-bottom: 2em;
 					margin: 0;
 				}
+			}
+			.MuiDialogActions-root {
+				padding: 0;
+				@include animation(fade-in 2.1s);
+				@include justify-content(center);
 			}
 		}
 		/** dialog box css start here**/
