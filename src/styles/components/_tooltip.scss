@@ -63,6 +63,21 @@ body {
 				}
 			}
 		}
+		&.custom-tooltip-icon {
+			.MuiTooltip-tooltip {
+				max-width: 200px;
+				margin: 0;
+			}
+			.tooltip-text {
+				@include flex;
+				@include align-items(flex-start);
+				svg {
+					height: 16px;
+					min-width: 16px;
+					margin-right: 10px;
+				}
+			}
+		}
 		&.tooltip-layout1 {
 			.MuiTooltip-tooltip {
 				max-width: 130px;
@@ -144,7 +159,6 @@ body {
 				}
 			}
 		}
-		
 	}
 
 	/**tooltip html css start here**/

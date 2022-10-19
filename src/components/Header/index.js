@@ -38,6 +38,7 @@ import { getCurrentUserDetails, signalRConnection } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
+import { HayHandIcon } from '../../config/svg/CommonSvg';
 
 export default function Header(props) {
 	const {
@@ -222,7 +223,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -243,7 +244,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -264,16 +265,29 @@ export default function Header(props) {
 					<AppBar className='app-header' onClick={checkDrawer}>
 						<Toolbar>
 							<Box className='header-left'>
-								<IconButton
-									color='inherit'
-									aria-label={t('HeaderMainAriaLabel')}
-									onClick={() => handleToggle(1)}
-									edge='start'
-									className='drawer-open'
-									id='side-nav-bar'
+								<Tooltip
+									open={false}
+									title={
+										<Box className='tooltip-text'>
+											<HayHandIcon />
+											<Typography dangerouslySetInnerHTML={{ __html: t('whatsNewTooltip') }}></Typography>
+										</Box>
+									}
+									placement='right-start'
+									arrow
+									classes={{ popper: 'custom-tooltip-icon' }}
 								>
-									{open ? <LeftArrow /> : <MenuIcon />}
-								</IconButton>
+									<IconButton
+										color='inherit'
+										aria-label={t('HeaderMainAriaLabel')}
+										onClick={() => handleToggle(1)}
+										edge='start'
+										className='drawer-open'
+										id='side-nav-bar'
+									>
+										{open ? <LeftArrow /> : <MenuIcon />}
+									</IconButton>
+								</Tooltip>
 								<Box className='app-logo'>
 									<Typography variant='h1'>
 										<Tooltip title={`${t('homeLabel')}`} arrow>
@@ -308,8 +322,8 @@ export default function Header(props) {
 						anchor='left'
 						open={open}
 						onClose={handleDrawerClose}
-					// onEscapeKeyDown={handleDrawerClose}
-					// onBackdropClick={handleDrawerClose}
+						// onEscapeKeyDown={handleDrawerClose}
+						// onBackdropClick={handleDrawerClose}
 					>
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
 					</Drawer>
