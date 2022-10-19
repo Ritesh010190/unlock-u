@@ -138,7 +138,7 @@ export const Header: React.FC<any> = (props) => {
 						<Toolbar>
 							<Box className='header-left'>
 								<Tooltip
-									open={true}
+									open={false}
 									title={
 										<Box className='tooltip-text'>
 											<HayHandIcon />

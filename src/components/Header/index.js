@@ -266,7 +266,7 @@ export default function Header(props) {
 						<Toolbar>
 							<Box className='header-left'>
 								<Tooltip
-									open={true}
+									open={false}
 									title={
 										<Box className='tooltip-text'>
 											<HayHandIcon />
