@@ -546,11 +546,12 @@ export default function Notification(props) {
 	};
 
 	/** read single notification */
-	const readNotifications = async (e, item) => {
+	const readNotifications = async (e, item, isReadNotification) => {
 		if (Boolean(e)) {
 			e.preventDefault();
 		}
 		try {
+			isReadNotification && !item.url.includes('PersonalFeedback/3') && handleReadNotification(item);
 			if (item.url && item.url.includes('teamOkr')) {
 				removeLocalStorageItem('notificationRedirection');
 				const itemArray = item.url && item.url.split('/');
@@ -1208,7 +1209,7 @@ export default function Notification(props) {
 							</Typography>
 						</ListItemText>
 					) : checkRequestOneOnOneIfAcceptedOrDeclined(item) ? (
-						<ListItemText onClick={(e) => readNotifications(e, item)}>
+						<ListItemText onClick={(e) => readNotifications(e, item, true)}>
 							<Typography
 								id={`notification-msg-${item.id}`}
 								component='p'
@@ -1238,7 +1239,7 @@ export default function Notification(props) {
 							</Typography>
 						</ListItemText>
 					) : (
-						<ListItemText onClick={(e) => readNotifications(e, item)}>
+						<ListItemText onClick={(e) => readNotifications(e, item, true)}>
 							<Typography
 								id={`notification-msg-${item.id}`}
 								component='p'
