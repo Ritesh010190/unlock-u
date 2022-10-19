@@ -65,7 +65,7 @@ body {
 		}
 		&.custom-tooltip-icon {
 			.MuiTooltip-tooltip {
-				max-width: 200px;
+				max-width: 192px;
 				margin: 0;
 			}
 			.tooltip-text {
@@ -74,7 +74,8 @@ body {
 				svg {
 					height: 16px;
 					min-width: 16px;
-					margin-right: 10px;
+					margin-right: 13px;
+					margin-top: 5px;
 				}
 			}
 		}

@@ -13,15 +13,14 @@ export const WhatsNewAlert: React.FC<any> = (props) => {
 		<Modal
 			aria-labelledby='simple-modal-title'
 			aria-describedby='simple-modal-description'
-			open={false}
+			open={true}
 			className='whats-new-popup'
 		>
-			<Box className={'new-release-popup'}>
+			<Box className={'whats-new-popup-wrap'}>
 				<Box className='popup-inner'>
 					<IconButton className='close'>
 						<LinkDeleteIcon />
 					</IconButton>
-
 					<Box className='popup-img'>
 						<WhatsNewPopupIcon />
 					</Box>
