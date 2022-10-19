@@ -908,7 +908,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			okr?.objectiveName &&
 			okr?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
 			okr?.goalNatureId &&
-			okr?.goalTypeId
+			(okr?.goalTypeId || !userDetail.isTeamLeader)
 		);
 	};
 

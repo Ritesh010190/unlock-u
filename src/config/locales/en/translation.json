@@ -1026,8 +1026,8 @@
 	"directPersonalFeedbackReport": "Direct Reports' Feedback Report",
 	"orgPersonalFeedbackReport": "Feedback Report",
 	"peoplePersonalFeedback": "{{name}}'s Personal Feedback",
-	"importOkrsLevel": "Import OKRs",
-	"importObjLevel": "Import Objectives",
+	"importOkrsLevel": "Copy OKRs",
+	"importObjLevel": "Copy Objectives",
 	"peopleSearchLevel": "People Search",
 	"okrLibraryLevel": "OKR Library",
 	"startImportOKRMsg": "Start by Importing your Own or Others' Objectives.",
@@ -1039,7 +1039,7 @@
 	"allokrs": "All OKRs",
 	"searchOkrs": "Search OKRs",
 	"lastTwoCycles": "Last 2 Cycles",
-	"importBtnLevel": "Import",
+	"importBtnLevel": "Copy",
 	"inviteUser": "Invite user to Unlock:OKR now?",
 	"disableInviteLabel": "By disabling this a user will be created in the system without receiving an invitation email.",
 	"enableInviteLabel": "By enabling this, the user will receive an invitation email on user creation.",
@@ -1063,5 +1063,6 @@
 	"checkinRMOnly": "This users check-in can be viewed by Reporting Manager only",
 	"whatsNewText":"We are excited to share new updates with you",
 	"checkItOut":"Check It Out!",
-	"whatsNewTooltip":"Hey! <br/> You can always refer here to get new updates."
+	"whatsNewTooltip":"Hey! <br/> You can always check here \"What's new!!\"",
+	"whatsNew":"What's New"
 }

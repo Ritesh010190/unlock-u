@@ -266,14 +266,14 @@ export default function Header(props) {
 						<Toolbar>
 							<Box className='header-left'>
 								<Tooltip
-									open={false}
+									open={true}
 									title={
 										<Box className='tooltip-text'>
 											<HayHandIcon />
 											<Typography dangerouslySetInnerHTML={{ __html: t('whatsNewTooltip') }}></Typography>
 										</Box>
 									}
-									placement='right-start'
+									placement='bottom-start'
 									arrow
 									classes={{ popper: 'custom-tooltip-icon' }}
 								>

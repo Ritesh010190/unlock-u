@@ -542,7 +542,7 @@ export default function Notification(props) {
 	};
 
 	const handleReadNotification = (item) => {
-		callReadNotificationAPI(item);
+		item?.isRead === false && callReadNotificationAPI(item);
 	};
 
 	/** read single notification */
@@ -551,8 +551,6 @@ export default function Notification(props) {
 			e.preventDefault();
 		}
 		try {
-			// callReadNotificationAPI(item);
-
 			if (item.url && item.url.includes('teamOkr')) {
 				removeLocalStorageItem('notificationRedirection');
 				const itemArray = item.url && item.url.split('/');
@@ -708,12 +706,18 @@ export default function Notification(props) {
 				const itemArray = item.url && item.url.split('/');
 				const objId = itemArray[1] ? parseInt(itemArray[1]) : 0; // this is objective id
 				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0; // this is kr id
+				// props.isImpersonated({
+				// 	...props.userImpersonated,
+				// 	redirection: true,
+				// 	tab: 0,
+				// });
 				// props.resetOkr();
 				// setLocalStorageItem('highlightGoal', krId);
 				// setLocalStorageItem('highlightGoalKey', krId);
 				// setLocalStorageItem('goalType', krId);
 				// handleNotificationClose();
-				// history.push(HOME);
+				// props.updateRoute(HOME);
+				history.push(HOME);
 			} else if (item.url && item.url.includes('unlockaccount')) {
 				// handles redirection click from email
 				setLocalStorageItem('unlockUser', true);
@@ -943,6 +947,7 @@ export default function Notification(props) {
 			const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
 			const okrId = itemArray[3] ? parseInt(itemArray[3]) : 0;
 			if (krId > 0) {
+				handleReadNotification(notification);
 				handleNotificationClose();
 				removeLocalStorageItem('currentUser');
 				setLocalStorageItem(
