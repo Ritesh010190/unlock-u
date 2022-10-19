@@ -880,7 +880,7 @@
 	@include transition(1s);
 	height: 203px;
 	min-height: 203px;
-	@include animation(slide-right 1.1s);
+	@include animation(slide-right 0.5s);
 	.popup-inner {
 		padding: 36px 16px 40px;
 		background-color: $color-primary1;
