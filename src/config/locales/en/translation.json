@@ -1053,7 +1053,7 @@
 	"markAsReadLevel": "Mark as Read",
 	"markAsUnReadLevel": "Mark as Unread",
 	"visibleToRmsAllowLevel": "Allow individuals to make their check-ins visible to all",
-	"unSavedImportAlert": "Selected OKRs list would be lost if you leave without importing. Do you wish to leave?",
+	"unSavedImportAlert": "Selected OKRs list would be lost if you leave without copying. Do you wish to leave?",
 	"peopleOkrHead": "Find the Best OKRs by Searching for People.",
 	"peopleOkrDes": "By searching for people and copying his or her OKRs <br /> that are valuable to you",
 	"srcUser": "Search User",
