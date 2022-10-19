@@ -45,23 +45,26 @@ export const QuesAns: React.FC<any> = (props) => {
 		defaultCheckInData.forEach((element: any, index: number) => {
 			if (element?.checkInDetails !== checkInData[index].checkInDetails) {
 				if (
-					(!checkInData[index].checkInDetails || checkInData[index].checkInDetails?.trim() === '' || checkInData[index].checkInDetails?.trim() === '<p></p>' ||
-						checkInData[index].checkInDetails?.trim() === '<p><br></p>') && element.checkInDetails === '') {
-					
-				} else{
+					(!checkInData[index].checkInDetails ||
+						checkInData[index].checkInDetails?.trim() === '' ||
+						checkInData[index].checkInDetails?.trim() === '<p></p>' ||
+						checkInData[index].checkInDetails?.trim() === '<p><br></p>') &&
+					element.checkInDetails === ''
+				) {
+				} else {
 					isChanged = true;
 				}
 			}
 		});
 		return isChanged;
-	}
+	};
 	const handleClickOutside = (event: any) => {
 		if (ref.current && !ref.current?.contains(event.target) && isFormEdited && isDataChanged()) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if (dialogDiv.length === 0 || (!dialogDiv[0].contains(event.target))) {
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();
-				setModalProps({ open: true, event: event })
+				setModalProps({ open: true, event: event });
 			}
 		} else {
 		}
@@ -162,8 +165,8 @@ export const QuesAns: React.FC<any> = (props) => {
 												value={item.checkInDetails}
 												skipBlankCheck={true}
 												handleEditorChange={(value: string) => {
-													setIsFormEdited(true)
-													handleQuestionChange(value, item, index)
+													setIsFormEdited(true);
+													handleQuestionChange(value, item, index);
 												}}
 												id={`question-${index}`}
 												editorId={`question-${index}`}
@@ -205,7 +208,6 @@ export const QuesAns: React.FC<any> = (props) => {
 				)}
 				{modalProps.open && (
 					<AlertDialog
-						module='checkinUnsaved'
 						message={t('checkinUnsavedMessage')}
 						handleCloseModal={handleCloseModal}
 						modalOpen={modalProps.open}

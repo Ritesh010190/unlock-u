@@ -50,7 +50,7 @@ export const DialogComponent: React.FC<any> = (props: any) => {
 		if (dialogFor === 'unlockUsers') {
 			return type === 1 ? t('unlockLabel') : t('cancelBtn');
 		} else if (module === 'information') {
-			return type === 1 ? t('cancelBtn') : t('yesLabel');
+			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else if (module === 'confirmation') {
 			return type === 1 ? t('delete') : t('cancelBtn');
 		}
