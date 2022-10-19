@@ -5,7 +5,7 @@ import CryptoJS from 'crypto-js';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Typography, Box, IconButton } from '@material-ui/core';
 import jwtDecode from 'jwt-decode';
-import { UnlockOkrIcon, OpinionIcon, JourneyIcon } from '../../../config/svg/DrawerSvg';
+import { UnlockOkrIcon, OpinionIcon, JourneyIcon, WhatsNewIcon } from '../../../config/svg/DrawerSvg';
 import { CloseIcon } from '../../../config/svg/GlobalSvg';
 // import DownloadReports from './DownloadReports';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -199,6 +199,12 @@ export default function DrawerList(props) {
 					</MenuItem>
 				</MenuList>
 				<MenuList className='bottom-link-info'>
+					<MenuItem id='whats-new'>
+						<Link>
+							<WhatsNewIcon />
+							<Typography>{t('whatsNew')}</Typography>
+						</Link>
+					</MenuItem>
 					<MenuItem id='about-link'>
 						<Link onClick={(e) => openAboutUs(e, true)}>
 							<UnlockOkrIcon />
