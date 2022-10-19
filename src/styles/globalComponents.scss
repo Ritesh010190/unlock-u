@@ -923,6 +923,7 @@
 			line-height: 24px;
 			&:hover {
 				background: $color-white;
+				@include box-shadow(6px 9px 26px rgba($color-white, 0.3));
 			}
 		}
 		.popup-des {
