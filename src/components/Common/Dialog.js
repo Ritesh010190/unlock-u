@@ -29,7 +29,7 @@ export default function AlertDialog(props) {
 		} else if (module === 'checkinUnsaved') {
 			return type === 1 ? t('stay') : t('leave');
 		} else {
-			return type === 1 ? t('cancelBtn') : t('yesLabel');
+			return type === 1 ? t('noLabel') : t('yesLabel');
 		}
 	};
 
