@@ -322,6 +322,7 @@ const getNextCycleDetails = async () => {
 			// Set Current Cycle details into storage for further use
 			setLocalStorageItem('currentCycle', JSON.stringify(getCycleDetailResp.data.entity));
 			setLocalStorageItem('cycleId', JSON.stringify(organisationCycleId));
+			setLocalStorageItem('currentCycleId', JSON.stringify(organisationCycleId));
 			setLocalStorageItem('year', cycleYear);
 			setLocalStorageItem('currentYear', cycleYear);
 
