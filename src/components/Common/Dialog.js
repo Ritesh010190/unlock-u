@@ -15,21 +15,17 @@ export default function AlertDialog(props) {
 		} else if (module === 'nudgeTeam') {
 			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else if (module === 'goalAttribute') {
-			return type === 1 ? t('cancelBtn') : t('acceptLabel');
+			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else if (module === 'accept') {
 			return type === 1 ? t('closeLabel') : t('okLabel');
-		} else if (module === 'deleteMyObjective') {
-			return type === 1 ? t('delete') : t('ignore');
 		} else if (module === 'deleteKR') {
 			return type === 1 ? t('delete') : t('ignore');
 		} else if (module === 'calloutOnboarding') {
 			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else if (module === 'relogin') {
 			return type === 1 ? '' : t('reloginLabel');
-		} else if (module === 'checkinUnsaved') {
-			return type === 1 ? t('stay') : t('leave');
 		} else {
-			return type === 1 ? t('cancelBtn') : t('yesLabel');
+			return type === 1 ? t('noLabel') : t('yesLabel');
 		}
 	};
 
