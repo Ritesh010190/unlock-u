@@ -195,6 +195,7 @@ export const PEOPLEVIEW_PERSONAL_FEEDBACK = `${FEEDBACK_BASE_URL}/PersonalizeFee
 
 /** Tenant */
 export const TENANT_DATA = `${Tenant}/Tenant`;
+export const USER_VERSION = `${Tenant}/UserVersion`;
 
 /**Guided Tour */
 export const GUIDED_TOUR = `${GuideTour}/GuidedTour`;

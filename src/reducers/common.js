@@ -34,6 +34,7 @@ const INITIAL_STATE = {
 	aboutUsDetails: null,
 	aboutUsError: null,
 	isCycleChanged: false,
+	userVersion: {},
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -141,6 +142,37 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				isCycleChanged: action.payload,
+			};
+		case actionTypes.USER_VERSION_STATUS_PENDING:
+			return {
+				...state,
+				userVersion: {},
+			};
+		case actionTypes.USER_VERSION_STATUS_SUCCESS:
+			return {
+				...state,
+				userVersion: action.payload.entity,
+			};
+		case actionTypes.USER_VERSION_STATUS_FAILED:
+			return {
+				...state,
+				userVersion: {},
+			};
+		case actionTypes.UPDATE_USER_VERSION_STATUS_SUCCESS:
+			return {
+				...state,
+				userVersion: {
+					isVersionVisible: false,
+					showTooltip: true,
+				},
+			};
+		case actionTypes.UPDATE_USER_VERSION:
+			return {
+				...state,
+				userVersion: {
+					isVersionVisible: false,
+					showTooltip: false,
+				},
 			};
 		default:
 			return { ...state };

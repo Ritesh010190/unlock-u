@@ -34,10 +34,13 @@ import '../../../styles/pages/admin/main.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon } from '../../../config/svg/Action';
 import { HayHandIcon } from '../../../config/svg/CommonSvg';
+import { useDispatch, useSelector } from 'react-redux';
+import { updateUserVersion } from '../../../action/common';
 
 export const Header: React.FC<any> = (props) => {
 	const { loaderStatus, listOkrSuccess } = props;
-
+	const { userVersion } = useSelector((state: any) => state?.commonReducer);
+	const dispatch = useDispatch();
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = getUserDetails();
@@ -57,6 +60,14 @@ export const Header: React.FC<any> = (props) => {
 			props.getRoles();
 		}
 	}, [history.location]);
+
+	useEffect(() => {
+		if (userVersion && userVersion?.showTooltip) {
+			setTimeout(() => {
+				dispatch(updateUserVersion());
+			}, 3000);
+		}
+	}, [userVersion]);
 
 	if (!userDetail) {
 		//==== if clearing storage then
@@ -137,18 +148,31 @@ export const Header: React.FC<any> = (props) => {
 					<AppBar className='app-header' position='fixed' onClick={checkDrawer}>
 						<Toolbar>
 							<Box className='header-left'>
-								<Tooltip
-									open={false}
-									title={
-										<Box className='tooltip-text'>
-											<HayHandIcon />
-											<Typography dangerouslySetInnerHTML={{ __html: t('whatsNewTooltip') }}></Typography>
-										</Box>
-									}
-									placement='bottom-start'
-									arrow
-									classes={{ popper: 'custom-tooltip-icon' }}
-								>
+								{userVersion?.showTooltip ? (
+									<Tooltip
+										open={true}
+										title={
+											<Box className='tooltip-text'>
+												<HayHandIcon />
+												<Typography dangerouslySetInnerHTML={{ __html: t('whatsNewTooltip') }}></Typography>
+											</Box>
+										}
+										placement='bottom-start'
+										arrow
+										classes={{ popper: 'custom-tooltip-icon' }}
+									>
+										<IconButton
+											color='inherit'
+											aria-label={t('HeaderMainAriaLabel')}
+											onClick={() => handleToggle(1)}
+											edge='start'
+											className='drawer-open'
+											id='side-nav-bar'
+										>
+											{open ? <LeftArrow /> : <MenuIcon />}
+										</IconButton>
+									</Tooltip>
+								) : (
 									<IconButton
 										color='inherit'
 										aria-label={t('HeaderMainAriaLabel')}
@@ -159,7 +183,7 @@ export const Header: React.FC<any> = (props) => {
 									>
 										{open ? <LeftArrow /> : <MenuIcon />}
 									</IconButton>
-								</Tooltip>
+								)}
 								<Box className='app-logo'>
 									<Typography variant='h1'>
 										<Tooltip title={`${t('homeLabel')}`} arrow>
