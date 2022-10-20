@@ -163,7 +163,7 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 				...state,
 				userVersion: {
 					isVersionVisible: false,
-					showTooltip: true,
+					showTooltip: action.payload.showTooltip,
 				},
 			};
 		case actionTypes.UPDATE_USER_VERSION:

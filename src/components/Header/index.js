@@ -92,7 +92,7 @@ export default function Header(props) {
 	useEffect(() => {
 		if (userVersion && userVersion?.showTooltip) {
 			setTimeout(() => {
-				dispatch(updateUserVersion());
+				dispatch(updateUserVersion(false));
 			}, 3000);
 		}
 	}, [userVersion]);

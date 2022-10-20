@@ -291,13 +291,15 @@ const userVersionUpdateFailed = (error) => ({
 	error,
 });
 
-export const updateGetUserVersion = (data) => {
+export const updateGetUserVersion = (data, showTooltip) => {
 	return (dispatch) => {
 		dispatch(userVersionUpdatePending());
 		return updateUserVersionAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
-					dispatch(userVersionUpdateCompleted(response.data));
+					let customData = response.data;
+					customData.showTooltip = showTooltip;
+					dispatch(userVersionUpdateCompleted(customData));
 				} else {
 					dispatch(userVersionUpdateFailed('error'));
 				}

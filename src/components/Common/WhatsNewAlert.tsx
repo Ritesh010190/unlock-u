@@ -45,9 +45,12 @@ export const WhatsNewAlert: React.FC<any> = (props) => {
 		return false;
 	};
 
-	const handleUpdateVersionUpdate = async () => {
+	const handleUpdateVersionUpdate = async (showTooltip: boolean) => {
+		if (!showTooltip) {
+			window.open('https://admin-dev.unlockokr.com/dashboard', '_blank');
+		}
 		setShowWhatsNew(false);
-		dispatch(updateGetUserVersion(userVersion.versionId));
+		dispatch(updateGetUserVersion(userVersion.versionId, showTooltip));
 	};
 
 	return (
@@ -59,7 +62,7 @@ export const WhatsNewAlert: React.FC<any> = (props) => {
 		>
 			<Box className={'whats-new-popup-wrap'}>
 				<Box className='popup-inner'>
-					<IconButton className='close' onClick={handleUpdateVersionUpdate}>
+					<IconButton className='close' onClick={() => handleUpdateVersionUpdate(true)}>
 						<LinkDeleteIcon />
 					</IconButton>
 					<Box className='popup-img'>
@@ -67,7 +70,11 @@ export const WhatsNewAlert: React.FC<any> = (props) => {
 					</Box>
 					<Box className='popup-des'>
 						<Typography variant='body1'>{t('whatsNewText')}</Typography>
-						<OKRButton className='button-white-bg' text={t('checkItOut')} handleClick={handleUpdateVersionUpdate} />
+						<OKRButton
+							className='button-white-bg'
+							text={t('checkItOut')}
+							handleClick={() => handleUpdateVersionUpdate(false)}
+						/>
 					</Box>
 				</Box>
 			</Box>

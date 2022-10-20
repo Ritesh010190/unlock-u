@@ -251,10 +251,10 @@ export default function DrawerList(props) {
 				</MenuList>
 				<MenuList className='bottom-link-info'>
 					<MenuItem id='whats-new'>
-						<Link>
+						<a rel='noreferrer' target='_blank' href='https://admin-dev.unlockokr.com/dashboard'>
 							<WhatsNewIcon />
 							<Typography>{t('whatsNew')}</Typography>
-						</Link>
+						</a>
 					</MenuItem>
 					<MenuItem id='about-link'>
 						<Link onClick={(e) => openAboutUs(e, true)}>
