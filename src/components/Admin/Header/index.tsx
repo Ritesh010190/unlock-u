@@ -64,7 +64,7 @@ export const Header: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (userVersion && userVersion?.showTooltip) {
 			setTimeout(() => {
-				dispatch(updateUserVersion(false));
+				dispatch(updateUserVersion());
 			}, 3000);
 		}
 	}, [userVersion]);
