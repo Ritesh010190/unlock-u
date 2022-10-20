@@ -12,6 +12,7 @@ import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
 import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import moment from 'moment';
 import AlertDialog from '../../Common/Dialog';
+import CkEditor from '../../Common/CkEditor/CkEditor';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -159,7 +160,8 @@ export const QuesAns: React.FC<any> = (props) => {
 									<Typography variant='h3'>{item.checkInPoints}</Typography>
 									<Box className='ans-box editior-pane'>
 										{canCheckInEdit() && !(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
-											<SfEditor
+											<CkEditor 
+												{...props}
 												className={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
 												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
 												value={item.checkInDetails}
