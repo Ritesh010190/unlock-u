@@ -934,15 +934,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									)}
 									endDateValue={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
 									minimumDate={
-										new Date(
-											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
-										) > new Date()
-											? new Date(
-													goalDetail.actionType === 'editKR'
+										goalDetail.actionType === 'editKR'
 														? goalDetail?.okr.startDate
-														: objectiveStartDate || new Date()
-											  )
-											: new Date()
+														: objectiveStartDate
 									}
 									maximumDate={
 										new Date(
