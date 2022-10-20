@@ -627,7 +627,7 @@
 	"noMetricContributor": "This option will be enabled once you select the Metric type",
 	"letsAssignIndContributorGuidedText": "Select contributors who can add value to this Key Result. Hit Next button to assign targets.",
 	"confirmMandatoryOkrField": "Please ensure all mandatory attributes for Objectives and Key Results have been set before submitting.",
-	"confirmMandatoryObjectiveField": "Please enter all mandatory fields in the attributes section before creating an Objective",
+	"confirmMandatoryObjectiveField": "Please ensure all mandatory attributes for Objectives and Key Results have been set before submitting.",
 	"successMessageForOkrCreation": "Objective and Key Result(s) created Successfully",
 	"successMessageForOkrDraft": "Objective saved in Draft successfully",
 	"saveAndClose": "Save & Close",
