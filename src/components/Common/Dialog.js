@@ -18,6 +18,8 @@ export default function AlertDialog(props) {
 			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else if (module === 'accept') {
 			return type === 1 ? t('closeLabel') : t('okLabel');
+		} else if (module === 'deleteMyObjective') {
+			return type === 1 ? t('yesLabel') : t('noLabel');
 		} else if (module === 'deleteKR') {
 			return type === 1 ? t('delete') : t('ignore');
 		} else if (module === 'calloutOnboarding') {
@@ -62,12 +64,27 @@ export default function AlertDialog(props) {
 			<DialogActions>
 				{!isCancel ? (
 					<Fragment>
-						<Button className='btn-link' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
-							{getButtonText(1)}
-						</Button>
-						<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
-							{getButtonText(2)}
-						</Button>
+						{module === 'deleteMyObjective' ? (
+							<>
+								<Button className='btn-link' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
+									{getButtonText(2)}
+								</Button>
+
+								<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+									{getButtonText(1)}
+								</Button>
+							</>
+						) : (
+							<>
+								<Button className='btn-link' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+									{getButtonText(1)}
+								</Button>
+
+								<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
+									{getButtonText(2)}
+								</Button>
+							</>
+						)}
 					</Fragment>
 				) : (
 					<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
