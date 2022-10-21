@@ -3,9 +3,19 @@ import { Box, FormLabel, makeStyles } from '@material-ui/core';
 import * as ClassicEditor from 'ckeditor5-custom-build';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import { getRandomBackgroundColor, getUserName, getRandomColor } from '../../../config/utils';
-const toolbarTaggingSettings = ['bold', 'italic', 'strikethrough', 'underline', 'bulletedList', 'numberedList', 'insertTable', 'link', 'uploadImage'];
+const toolbarTaggingSettings = [
+	'bold',
+	'italic',
+	'strikethrough',
+	'underline',
+	'bulletedList',
+	'numberedList',
+	'insertTable',
+	'link',
+	'uploadImage',
+];
 function MentionCustomization(editor) {
-	console.log(7)
+	console.log(7);
 	// The upcast converter will convert view <a class="mention" href="" data-user-id="">
 	// elements to the model 'mention' text attribute.
 	editor.conversion.for('upcast').elementToAttribute({
@@ -15,25 +25,25 @@ function MentionCustomization(editor) {
 			classes: 'mention',
 			attributes: {
 				href: true,
-				'data-user-id': true
-			}
+				'data-user-id': true,
+			},
 		},
 		model: {
 			key: 'mention',
-			value: viewItem => {
+			value: (viewItem) => {
 				// The mention feature expects that the mention attribute value
 				// in the model is a plain object with a set of additional attributes.
 				// In order to create a proper object use the toMentionAttribute() helper method:
 				const mentionAttribute = editor.plugins.get('Mention').toMentionAttribute(viewItem, {
 					// Add any other properties that you need.
 					link: viewItem.getAttribute('href'),
-					userId: viewItem.getAttribute('data-user-id')
+					userId: viewItem.getAttribute('data-user-id'),
 				});
 				console.log('mentionAttribute', mentionAttribute);
 				return mentionAttribute;
-			}
+			},
 		},
-		converterPriority: 'high'
+		converterPriority: 'high',
 	});
 
 	// Downcast the model 'mention' text attribute to a view <a> element.
@@ -46,18 +56,22 @@ function MentionCustomization(editor) {
 			}
 			console.log('sfaf', modelAttributeValue);
 
-			return writer.createAttributeElement('a', {
-				class: 'mention',
-				'data-mention': modelAttributeValue.id,
-				'data-user-id': modelAttributeValue.userId
-			}, {
-				// Make mention attribute to be wrapped by other attribute elements.
-				priority: 20,
-				// Prevent merging mentions together.
-				id: modelAttributeValue.uid
-			});
+			return writer.createAttributeElement(
+				'a',
+				{
+					class: 'mention',
+					'data-mention': modelAttributeValue.id,
+					'data-user-id': modelAttributeValue.userId,
+				},
+				{
+					// Make mention attribute to be wrapped by other attribute elements.
+					priority: 20,
+					// Prevent merging mentions together.
+					id: modelAttributeValue.uid,
+				}
+			);
 		},
-		converterPriority: 'high'
+		converterPriority: 'high',
 	});
 }
 
@@ -76,16 +90,25 @@ function customItemRenderer(item) {
 	} else {
 		imageHtml.style.backgroundColor = getRandomBackgroundColor(item.backGroundColorCode);
 		imageHtml.style.color = getRandomColor(item.colorCode);
-		imageHtml.textContent = getUserName(item)
+		imageHtml.textContent = getUserName(item);
 	}
 
 	itemElement.appendChild(imageHtml);
 
-	const usernameElement = document.createElement('span');
-	usernameElement.classList.add('custom-item-username');
+	const userWrap = document.createElement('div');
+	userWrap.classList.add('search-user-info');
+
+	const usernameElement = document.createElement('p');
 	usernameElement.textContent = `${item.name} `;
 
-	itemElement.appendChild(usernameElement);
+	const usernameDes = document.createElement('span');
+	usernameDes.classList.add('email-text');
+	usernameDes.textContent = `${item.emailId} `;
+
+	userWrap.appendChild(usernameElement);
+	userWrap.appendChild(usernameDes);
+
+	itemElement.appendChild(userWrap);
 	return itemElement;
 }
 /*
@@ -117,32 +140,36 @@ export default class CkEditor extends React.Component {
 	};
 
 	render() {
-		return <Box>
-			<FormLabel>{this.props.placeholder}</FormLabel>
-			{<CKEditor
-				id={this.props.id}
-				editor={ClassicEditor}
-				onError={(a) => {
-					console.trace();
-					console.log('Error', a);
-				}}
-				tool
-				config={{
-					removePlugins: ['Title','Image','EasyImage','ImageUpload','MediaEmbed','Mention' ],
-					extraPlugins: [MentionCustomization],
-					mention: {
-						feeds: [
-							{
-								marker: '@',
-								feed: this.getFeedItems,
-								itemRenderer: customItemRenderer,
-								dropdownLimit: 10,
-								minimumCharacters: 3
-							}
-						]
-					}
-				}}
-			/>}
-		</Box>
+		return (
+			<Box>
+				<FormLabel>{this.props.placeholder}</FormLabel>
+				{
+					<CKEditor
+						id={this.props.id}
+						editor={ClassicEditor}
+						onError={(a) => {
+							console.trace();
+							console.log('Error', a);
+						}}
+						tool
+						config={{
+							removePlugins: ['Title', 'Image', 'EasyImage', 'ImageUpload', 'MediaEmbed'],
+							extraPlugins: [MentionCustomization],
+							mention: {
+								feeds: [
+									{
+										marker: '@',
+										feed: this.getFeedItems,
+										itemRenderer: customItemRenderer,
+										dropdownLimit: 10,
+										minimumCharacters: 3,
+									},
+								],
+							},
+						}}
+					/>
+				}
+			</Box>
+		);
 	}
 }
