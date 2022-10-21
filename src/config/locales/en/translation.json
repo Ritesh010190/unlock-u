@@ -760,7 +760,7 @@
 	"noRecordsAdded": "No Records Added",
 	"downloadErrorReportsText": "Download Error Reports",
 	"bulkUploadDragText": "Drag & Drop template to Upload, or",
-	"bulkUploadHeading": " **to add or edit “up to 5000” users at once.",
+	"bulkUploadHeading": " **to add or edit “up to 500” users at once.",
 	"bulkUpdateHeading": "to change existing user email IDs in bulk.",
 	"userPermissionsLabel": "User Permissions",
 	"resetAllLabel": "Reset All",
