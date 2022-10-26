@@ -15,7 +15,6 @@ const toolbarTaggingSettings = [
 	'uploadImage',
 ];
 function MentionCustomization(editor) {
-	console.log(7);
 	// The upcast converter will convert view <a class="mention" href="" data-user-id="">
 	// elements to the model 'mention' text attribute.
 	editor.conversion.for('upcast').elementToAttribute({
@@ -39,7 +38,6 @@ function MentionCustomization(editor) {
 					link: viewItem.getAttribute('href'),
 					userId: viewItem.getAttribute('data-user-id'),
 				});
-				console.log('mentionAttribute', mentionAttribute);
 				return mentionAttribute;
 			},
 		},
@@ -54,7 +52,6 @@ function MentionCustomization(editor) {
 			if (!modelAttributeValue) {
 				return;
 			}
-			console.log('sfaf', modelAttributeValue);
 
 			return writer.createAttributeElement(
 				'a',
@@ -151,7 +148,12 @@ export default class CkEditor extends React.Component {
 							console.trace();
 							console.log('Error', a);
 						}}
-						tool
+						onChange={(event, editor) => {
+							const data = editor.getData();
+							//setValue(data);
+							this.props.handleEditorChange(data);
+						}}
+						data={this.props.value}
 						config={{
 							removePlugins: ['Title', 'Image', 'EasyImage', 'ImageUpload', 'MediaEmbed'],
 							extraPlugins: [MentionCustomization],
