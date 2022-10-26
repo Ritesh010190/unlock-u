@@ -13,7 +13,16 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 
 export const ImportList: React.FC<any> = (props) => {
-	const { t, okrKrSelectionData, setOkrKrSelectionData, fetchMyOkrData, modalPropsAlert, setModalPropsAlert, clearPeopleSearch } = props;
+	const {
+		t,
+		okrKrSelectionData,
+		setOkrKrSelectionData,
+		fetchMyOkrData,
+		modalPropsAlert,
+		setModalPropsAlert,
+		clearPeopleSearch,
+		selectedUserDetail,
+	} = props;
 	const [expandedKrList, setExpandedKrList] = useState<number[]>([]);
 	const handleExpandKeyResult = (e: any, okr: any) => {
 		let list = Object.assign([], expandedKrList);
@@ -34,11 +43,16 @@ export const ImportList: React.FC<any> = (props) => {
 	const [futureCycles, setFutureCycles] = useState<any[]>([]);
 	const [goalNatureData, setGoalNatureData] = useState<any>({});
 	const [currentCycleSelection, setCurrentCycleSelection] = useState<any[]>([]);
-	const [currentCycleSelectionData, setCurrentCycleSelectionData] = useState<any>({ type: 0, cycleId: [], cycleLabel: '' });
+	const [currentCycleSelectionData, setCurrentCycleSelectionData] = useState<any>({
+		type: 0,
+		cycleId: [],
+		cycleLabel: '',
+	});
 	const [selectedCycleLabel, setSelectedCycleLabel] = useState<string>('');
 	const [filteredList, setFilteredList] = useState<any[]>([]);
 	const [listPending, setListPending] = useState<boolean>(true);
-	let cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	let userCycleDetails = JSON.parse(getLocalStorageItem('cycleDetail') || '');
+	const [cycleDetails, setCycleDetails] = useState<any>({});
 	const [cycleSelection, setCycleSelection] = useState<number>(1);
 
 	useEffect(() => {
@@ -72,44 +86,54 @@ export const ImportList: React.FC<any> = (props) => {
 	}, [props.myOkrImportDataStatus]);
 
 	useEffect(() => {
-		let myOkrImportDropdown: any = [];
-		let lastTwoPreviousYear: any = [];
-		let dataFound = false;
-		let past: any[] = [];
-		let future: any[] = [];
-		setListPending(true);
-		cycleDetails?.cycleDetails?.forEach((cycleData: any) => {
-			let yearCycleData = { ...cycleData, quarterDetails: [] };
-			cycleData.quarterDetails.reverse()?.forEach((cycleOkrData: any) => {
-				if (cycleOkrData.isCurrentQuarter === true) {
-					lastTwoPreviousYear = myOkrImportDropdown.slice(-2);
-					dataFound = true;
-					setIsCurrentCycleImport(cycleOkrData.organisationCycleId);
-					past.push({ ...yearCycleData });
-					yearCycleData.quarterDetails = [];
+		if (selectedUserDetail) {
+			getCycleList(selectedUserDetail);
+		} else {
+			setCycleDetails(userCycleDetails);
+		}
+	}, [selectedUserDetail]);
+
+	useEffect(() => {
+		if (cycleDetails && Object.keys(cycleDetails).length > 0) {
+			let myOkrImportDropdown: any = [];
+			let lastTwoPreviousYear: any = [];
+			let dataFound = false;
+			let past: any[] = [];
+			let future: any[] = [];
+			setListPending(true);
+			cycleDetails?.cycleDetails?.forEach((cycleData: any) => {
+				let yearCycleData = { ...cycleData, quarterDetails: [] };
+				cycleData.quarterDetails.reverse()?.forEach((cycleOkrData: any) => {
+					if (cycleOkrData.isCurrentQuarter === true) {
+						lastTwoPreviousYear = myOkrImportDropdown.slice(-2);
+						dataFound = true;
+						setIsCurrentCycleImport(cycleOkrData.organisationCycleId);
+						past.push({ ...yearCycleData });
+						yearCycleData.quarterDetails = [];
+					} else {
+						yearCycleData.quarterDetails.push(cycleOkrData);
+						!dataFound && myOkrImportDropdown.push(cycleOkrData.organisationCycleId);
+					}
+				});
+				if (!dataFound) {
+					past.push(yearCycleData);
 				} else {
-					yearCycleData.quarterDetails.push(cycleOkrData);
-					!dataFound && myOkrImportDropdown.push(cycleOkrData.organisationCycleId);
+					if (yearCycleData.quarterDetails.length > 0) {
+						future.push(yearCycleData);
+					}
 				}
 			});
-			if (!dataFound) {
-				past.push(yearCycleData);
-			} else {
-				if(yearCycleData.quarterDetails.length>0){
-					future.push(yearCycleData);
-				}
-			}
-		});
-		setFutureCycles(future);
-		setPastCycles(past.reverse());
-		setIsPreviousCycleImport(lastTwoPreviousYear);
-		callFetchOkr(lastTwoPreviousYear, '', 15, 1, currentCycleSelectionData.cycleLabel);
-		let natureD: any = {};
-		props.okrMasterData?.okrNature.forEach((item: any, index: number) => {
-			natureD[item.okrNatureId] = item.name;
-		});
-		setGoalNatureData(natureD);
-	}, []);
+			setFutureCycles(future);
+			setPastCycles(past.reverse());
+			setIsPreviousCycleImport(lastTwoPreviousYear);
+			callFetchOkr(lastTwoPreviousYear, '', 15, 1, currentCycleSelectionData.cycleLabel);
+			let natureD: any = {};
+			props.okrMasterData?.okrNature.forEach((item: any, index: number) => {
+				natureD[item.okrNatureId] = item.name;
+			});
+			setGoalNatureData(natureD);
+		}
+	}, [cycleDetails]);
 
 	const handleCycleClick = (type: number, cycleId = 0, cycleLabel: string) => {
 		let cycleData: any = [isCurrentCycleImport];
@@ -122,7 +146,7 @@ export const ImportList: React.FC<any> = (props) => {
 			setModalPropsAlert({
 				...modalPropsAlert,
 				open: true,
-				message: t('unSavedAlert'),
+				message: t('unSavedImportAlert'),
 				type: type,
 				value: cycleData,
 				cycleLabel: cycleLabel,
@@ -143,7 +167,14 @@ export const ImportList: React.FC<any> = (props) => {
 		if (!searchText || !searchString) {
 			setListPending(true);
 		}
-		callFetchOkr(!searchString ? currentCycleS : [], searchString, 15, 1, currentCycleSelectionData.cycleLabel, currentCycleSelectionData.type);
+		callFetchOkr(
+			!searchString ? currentCycleS : [],
+			searchString,
+			15,
+			1,
+			currentCycleSelectionData.cycleLabel,
+			currentCycleSelectionData.type
+		);
 		setShowLoadMore(!clearSearch);
 	};
 	const parentSelected = (item: any, e: any) => {
@@ -154,14 +185,14 @@ export const ImportList: React.FC<any> = (props) => {
 			okrKrSelectionL[okrKey] = {
 				okrName: item.objectiveName,
 				krList: {},
-				goalNatureId:item.goalNatureId
+				goalNatureId: item.goalNatureId,
 			};
 			item.importKrResponses.forEach((child: any) => {
 				okrKrSelectionL[okrKey].krList[child.goalkeyId] = {
-					krName:child.keyDescription,
-					krMetric:child.metricId,
-					krCurrencyId:child.currencyId,
-					krCurrencyCode:child.currencyCode
+					krName: child.keyDescription,
+					krMetric: child.metricId,
+					krCurrencyId: child.currencyId,
+					krCurrencyCode: child.currencyCode,
 				};
 			});
 		} else {
@@ -182,15 +213,15 @@ export const ImportList: React.FC<any> = (props) => {
 				okrKrSelectionL[okrKey] = {
 					okrName: okrData.objectiveName,
 					krList: {},
-					goalNatureId:okrData.goalNatureId
+					goalNatureId: okrData.goalNatureId,
 				};
 			}
-			okrKrSelectionL[okrKey].krList[krKey] =  {
-				krName:krData.keyDescription,
-				krMetric:krData.metricId,
-				krCurrencyId:krData.currencyId,
-				krCurrencyCode:krData.currencyCode
-			}
+			okrKrSelectionL[okrKey].krList[krKey] = {
+				krName: krData.keyDescription,
+				krMetric: krData.metricId,
+				krCurrencyId: krData.currencyId,
+				krCurrencyCode: krData.currencyCode,
+			};
 		} else {
 			if (okrKrSelectionL[okrKey] && okrKrSelectionL[okrKey].krList[krKey]) {
 				delete okrKrSelectionL[okrKey].krList[krKey];
@@ -201,27 +232,34 @@ export const ImportList: React.FC<any> = (props) => {
 		}
 		setOkrKrSelectionData(okrKrSelectionL);
 	};
-	const callFetchOkr = (cycleId: any, searchString: string, pageSize: number, pageIdx: number, cycleLabel: string = '', type = 1) => {
+	const callFetchOkr = (
+		cycleId: any,
+		searchString: string,
+		pageSize: number,
+		pageIdx: number,
+		cycleLabel: string = '',
+		type = 1
+	) => {
 		if (!searchString) {
 			setCurrentCycleSelection(cycleId);
 			setCurrentCycleSelectionData({
 				type,
 				cycleId: cycleId,
-				cycleLabel
+				cycleLabel,
 			});
 		}
 		setSearchText(searchString);
 		setPageIndex(pageIdx);
 		fetchMyOkrData(cycleId, searchString, pageSize, pageIdx);
-	}
+	};
 	const handleCloseModal = (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			if(modalPropsAlert.type <= 4) {
+			if (modalPropsAlert.type <= 4) {
 				handleCycleChange(modalPropsAlert.type, modalPropsAlert.value, modalPropsAlert.cycleLabel);
 			} else if (modalPropsAlert.type === 6) {
 				performSearch('', modalPropsAlert.cycle, true);
-			} else if (modalPropsAlert.type === 8){
+			} else if (modalPropsAlert.type === 8) {
 				clearPeopleSearch();
 			}
 			setOkrKrSelectionData([]);
@@ -233,65 +271,81 @@ export const ImportList: React.FC<any> = (props) => {
 			type: 0,
 			value: '',
 			cycleLabel: '',
-			cycle: ''
+			cycle: '',
 		});
 	};
-	const checkSelection = (e:any, currentCycleSelection: any) => {
+	const checkSelection = (e: any, currentCycleSelection: any) => {
 		if (Object.keys(okrKrSelectionData).length > 0) {
 			setModalPropsAlert({
 				...modalPropsAlert,
 				open: true,
-				message: t('unSavedAlert'),
+				message: t('unSavedImportAlert'),
 				type: 5,
 				value: currentCycleSelection,
 				cycleLabel: currentCycleSelectionData.cycleLabel,
 			});
 		}
-	}
-	const getCycleList = (empId:number) => {
-		props.teamCycleDetails(cycleDetails.cycleDetails);
-	}
-	
-	const clearSelection = (e:any, currentCycleSelection: any) => {
+	};
+	const getCycleList = (userData: any) => {
+		props
+			.getCycleDetails(`organisationId=${userData.organisationId}&empId=${userData.employeeId}`)
+			.then((resp: any) => {
+				if (resp.status === 200) {
+					try {
+						if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+							setCycleDetails(resp.data.entity);
+						}
+					} catch (err) {
+						setCycleDetails({});
+					}
+				} else {
+					setCycleDetails({});
+				}
+			});
+	};
+
+	const clearSelection = (e: any, currentCycleSelection: any) => {
 		if (Object.keys(okrKrSelectionData).length > 0) {
 			e.preventDefault();
 			e.stopPropagation();
 			setModalPropsAlert({
 				...modalPropsAlert,
 				open: true,
-				message: t('unSavedAlert'),
+				message: t('unSavedImportAlert'),
 				type: 6,
 				value: '',
 				cycleLabel: currentCycleSelectionData.cycleLabel,
-				cycle: currentCycleSelection
+				cycle: currentCycleSelection,
 			});
-		} else{
+		} else {
 			performSearch('', currentCycleSelection, true);
 		}
-	}
+	};
 	return (
 		<Box className='drawer-form-fields'>
 			<Box className='drawer-input-field'>
 				<Box className='src-okr-head'>
-					<SearchField 
-						{...props} 
+					<SearchField
+						{...props}
 						checkSelection={checkSelection}
-						clearSelection={clearSelection} 
-						currentCycleSelection={currentCycleSelection} 
+						clearSelection={clearSelection}
+						currentCycleSelection={currentCycleSelection}
 						performSearch={performSearch}
 						searchText={searchText}
-						setSearchText={setSearchText} 
+						setSearchText={setSearchText}
 					/>
-					{!searchText && <CycleDropdownQuickLinks
-						{...props}
-						futureCyclesList={futureCycles}
-						pastCyclesList={pastCycles}
-						handleCycleClick={handleCycleClick}
-						cycleSelection={cycleSelection}
-						selectedCycleLabel={selectedCycleLabel}
-						searchText={searchText}
-						currentCycleSelectionData={currentCycleSelectionData}
-					/>}
+					{!searchText && (
+						<CycleDropdownQuickLinks
+							{...props}
+							futureCyclesList={futureCycles}
+							pastCyclesList={pastCycles}
+							handleCycleClick={handleCycleClick}
+							cycleSelection={cycleSelection}
+							selectedCycleLabel={selectedCycleLabel}
+							searchText={searchText}
+							currentCycleSelectionData={currentCycleSelectionData}
+						/>
+					)}
 				</Box>
 			</Box>
 			<Box className='drawer-input-field'>
@@ -328,9 +382,9 @@ export const ImportList: React.FC<any> = (props) => {
 														checked={okrKrSelectionData[myOkrData.goalObjectiveId] !== undefined ? true : false}
 														indeterminate={
 															okrKrSelectionData &&
-																okrKrSelectionData[myOkrData.goalObjectiveId] &&
-																okrKrSelectionData[myOkrData.goalObjectiveId].krList?.length !== 0 &&
-																Object.keys(okrKrSelectionData[myOkrData.goalObjectiveId].krList).length !==
+															okrKrSelectionData[myOkrData.goalObjectiveId] &&
+															okrKrSelectionData[myOkrData.goalObjectiveId].krList?.length !== 0 &&
+															Object.keys(okrKrSelectionData[myOkrData.goalObjectiveId].krList).length !==
 																myOkrData.importKrResponses.length
 																? true
 																: false
@@ -340,8 +394,9 @@ export const ImportList: React.FC<any> = (props) => {
 												</Box>
 												<Box className='import-okr-actions'>
 													<OKRButton
-														className={`btn-blue-chip ${expandedKrList.indexOf(myOkrData.goalObjectiveId) !== -1 ? 'expand' : 'collapse'
-															}`}
+														className={`btn-blue-chip ${
+															expandedKrList.indexOf(myOkrData.goalObjectiveId) !== -1 ? 'expand' : 'collapse'
+														}`}
 														icon={<RightArrowIcon />}
 														text={`${myOkrData.importKrResponses.length} Key Results`}
 														handleClick={(e) => handleExpandKeyResult(e, myOkrData)}
@@ -375,12 +430,12 @@ export const ImportList: React.FC<any> = (props) => {
 														type={'okr'}
 														t={t}
 														showArchiveList={false}
-														updateProgress={() => { }}
+														updateProgress={() => {}}
 														showEditLoader={false}
 														currentUser={{}}
 														okrMasterData={props.okrMasterData}
 														isScoreLocked={true}
-														enqueueSnackbar={() => { }}
+														enqueueSnackbar={() => {}}
 														hideProgressText={true}
 													/>
 												</Box>
@@ -404,8 +459,8 @@ export const ImportList: React.FC<any> = (props) => {
 														}}
 														checked={
 															okrKrSelectionData[myOkrData.goalObjectiveId] &&
-																okrKrSelectionData[myOkrData.goalObjectiveId].krList &&
-																okrKrSelectionData[myOkrData.goalObjectiveId].krList[myKrData.goalkeyId] !== undefined
+															okrKrSelectionData[myOkrData.goalObjectiveId].krList &&
+															okrKrSelectionData[myOkrData.goalObjectiveId].krList[myKrData.goalkeyId] !== undefined
 																? true
 																: false
 														}
@@ -451,14 +506,14 @@ export const ImportList: React.FC<any> = (props) => {
 																		okr={myKrData}
 																		type={'kr'}
 																		t={t}
-																		updateProgress={() => { }}
+																		updateProgress={() => {}}
 																		showEditLoader={false}
 																		currentUser={{}}
 																		okrMasterData={props.okrMasterData}
 																		teamsOkr={false}
 																		showArchiveList={false}
 																		isScoreLocked={true}
-																		enqueueSnackbar={() => { }}
+																		enqueueSnackbar={() => {}}
 																		hideProgressText={true}
 																	/>
 																</Box>
@@ -487,7 +542,14 @@ export const ImportList: React.FC<any> = (props) => {
 						<ListItem className='load-more'>
 							<OKRButton
 								handleClick={(e) => {
-									callFetchOkr([], searchText, 15, pageIndex + 1 || 1, currentCycleSelectionData.cycleLabel, currentCycleSelectionData.type);
+									callFetchOkr(
+										[],
+										searchText,
+										15,
+										pageIndex + 1 || 1,
+										currentCycleSelectionData.cycleLabel,
+										currentCycleSelectionData.type
+									);
 								}}
 								className={`load-more-btn`}
 								text={t('loadMore')}
@@ -498,7 +560,6 @@ export const ImportList: React.FC<any> = (props) => {
 			)}
 			{modalPropsAlert.open && (
 				<AlertDialog
-					module='changePassword'
 					message={modalPropsAlert.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalPropsAlert.open}

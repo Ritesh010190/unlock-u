@@ -324,6 +324,7 @@ const TeamReports = (props: any) => {
 					<ReportsGaugeChart
 						{...props}
 						t={t}
+						isTeamReport={true}
 						isOrgReport={false}
 						teamOkrProgress={true}
 						checkedTeam={checkedTeam}

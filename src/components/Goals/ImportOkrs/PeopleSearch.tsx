@@ -45,9 +45,9 @@ export const PeopleSearch: React.FC<any> = (props) => {
 			setModalPropsAlert({
 				...modalPropsAlert,
 				open: true,
-				message: t('unSavedAlert'),
+				message: t('unSavedImportAlert'),
 				type: 8,
-				value: ''
+				value: '',
 			});
 		} else {
 			clearPeopleSearch();
@@ -121,7 +121,9 @@ export const PeopleSearch: React.FC<any> = (props) => {
 						t={t}
 						fetchMyOkrData={fetchMyOkrData}
 						okrKrSelectionData={okrKrSelectionData}
-						setOkrKrSelectionData={setOkrKrSelectionData} />
+						selectedUserDetail={Object.keys(selectedPeople).length > 0 && selectedPeople}
+						setOkrKrSelectionData={setOkrKrSelectionData}
+					/>
 				</>
 			) : (
 				<Box className='search-no-record-global'>

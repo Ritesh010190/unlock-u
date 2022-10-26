@@ -28,7 +28,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 				setModalProps({
 					...modalProps,
 					open: true,
-					message: t('unSavedAlert'),
+					message: t('unSavedImportAlert'),
 					type: 'import',
 				});
 			} else {
@@ -158,12 +158,7 @@ export const ImportOkrsDrawer: React.FC<any> = (props) => {
 			/>
 
 			{modalProps.open && (
-				<AlertDialog
-					module='changePassword'
-					message={modalProps.message}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
+				<AlertDialog message={modalProps.message} handleCloseModal={handleCloseModal} modalOpen={modalProps.open} />
 			)}
 		</>
 	);

@@ -411,6 +411,25 @@ body {
 				}
 			}
 		}
+		&.admin-checkin-fields {
+			@include flex;
+			@include align-items(flex-end);
+			@include justify-content(space-between);
+			.allow-user-action {
+				min-height: 40px;
+				.MuiFormControlLabel-root {
+					margin-left: 0;
+					margin-right: 0;
+					height: 40px;
+					.MuiSwitch-root {
+						margin-left: 8px;
+					}
+				}
+				.MuiFormControlLabel-label {
+					font-size: $font-size-h5;
+				}
+			}
+		}
 		.field-col1 {
 			width: calc(50% - 15px);
 		}
@@ -682,6 +701,10 @@ body {
 		.dropdown-default__dropdown-indicator {
 			opacity: 0.6;
 		}
+	}
+	&.checkin-visibility-dropdown {
+		width: 356px;
+		z-index: 9;
 	}
 }
 

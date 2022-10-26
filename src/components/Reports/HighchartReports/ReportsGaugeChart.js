@@ -21,7 +21,7 @@ export const ReportsGaugeChart = (props) => {
 		overAllProgress = {},
 		colors = [],
 		labels = [],
-		isTeamReport,
+		isTeamReport = false,
 		teamOkrProgress,
 		radialCount = Enums.THREE,
 		// =========
@@ -32,9 +32,11 @@ export const ReportsGaugeChart = (props) => {
 		opacity,
 		chartHight,
 		paneBackgroundColor,
+		isEngagement = false,
 	} = props;
 
 	const { myOrgMemberProgress, myTeamMemberProgress, myProgress } = overAllProgress || {};
+	const backGroundColorCode = checkedTeam && checkedTeam.length > 0 ? checkedTeam[0]?.backGroundColorCode : '';
 	const { t } = useTranslation();
 	const paneBackground =
 		radialCount === Enums.TWO
@@ -89,17 +91,11 @@ export const ReportsGaugeChart = (props) => {
 		radialCount === Enums.TWO
 			? [
 					{
-						name: labels[1],
+						name: labels[1], // My Team
 						custom: 1,
 						data: [
 							{
-								color: !isTeamReport
-									? colors[1]
-									: checkedTeam && checkedTeam.length > 0
-									? checkedTeam[0].backGroundColorCode
-										? checkedTeam[0].backGroundColorCode
-										: colors[1]
-									: colors[1],
+								color: !isTeamReport ? backGroundColorCode || colors[1] : colors[1],
 								radius: '76%',
 								innerRadius: '60%',
 								y: myTeamMemberProgress || 0,
@@ -108,17 +104,11 @@ export const ReportsGaugeChart = (props) => {
 						],
 					},
 					{
-						name: labels[0],
+						name: labels[0], // Me
 						custom: 0,
 						data: [
 							{
-								color: !isTeamReport
-									? checkedTeam && checkedTeam.length > 0
-										? checkedTeam[0].backGroundColorCode
-											? checkedTeam[0].backGroundColorCode
-											: colors[0]
-										: colors[0]
-									: colors[0],
+								color: isTeamReport ? backGroundColorCode || colors[0] : colors[0],
 								radius: '56%',
 								innerRadius: '40%',
 								y: myProgress || 0,
@@ -130,7 +120,7 @@ export const ReportsGaugeChart = (props) => {
 			: radialCount === Enums.ONE
 			? [
 					{
-						name: labels[0],
+						name: labels[0], // Me
 						custom: 0,
 						data: [
 							{
@@ -145,7 +135,7 @@ export const ReportsGaugeChart = (props) => {
 			  ]
 			: [
 					{
-						name: labels[2],
+						name: labels[2], // Org Members
 						custom: 2,
 						data: [
 							{
@@ -158,17 +148,11 @@ export const ReportsGaugeChart = (props) => {
 						],
 					},
 					{
-						name: labels[1],
+						name: labels[1], // My Team
 						custom: 1,
 						data: [
 							{
-								color: !isTeamReport
-									? colors[1]
-									: checkedTeam && checkedTeam.length > 0
-									? checkedTeam[0].backGroundColorCode
-										? checkedTeam[0].backGroundColorCode
-										: colors[1]
-									: colors[1],
+								color: !isTeamReport ? backGroundColorCode || colors[1] : colors[1],
 								radius: '76%',
 								innerRadius: '60%',
 								y: myTeamMemberProgress || 0,
@@ -177,17 +161,11 @@ export const ReportsGaugeChart = (props) => {
 						],
 					},
 					{
-						name: labels[0],
+						name: labels[0], // Me
 						custom: 0,
 						data: [
 							{
-								color: !isTeamReport
-									? checkedTeam && checkedTeam.length > 0
-										? checkedTeam[0].backGroundColorCode
-											? checkedTeam[0].backGroundColorCode
-											: colors[0]
-										: colors[0]
-									: colors[0],
+								color: isTeamReport ? backGroundColorCode || colors[0] : colors[0],
 								radius: '56%',
 								innerRadius: '40%',
 								y: myProgress || 0,
@@ -344,7 +322,7 @@ export const ReportsGaugeChart = (props) => {
 										<Typography
 											className='legend-color'
 											style={{
-												background: colors[0],
+												background: backGroundColorCode || colors[0],
 											}}
 										></Typography>
 										<Typography>{overAllProgress.myProgress}%</Typography>
@@ -354,10 +332,7 @@ export const ReportsGaugeChart = (props) => {
 										<Typography
 											className='legend-color'
 											style={{
-												background:
-													checkedTeam && checkedTeam.length > 0 && checkedTeam[0].backGroundColorCode
-														? checkedTeam[0].backGroundColorCode
-														: colors[1],
+												background: colors[1],
 											}}
 										></Typography>
 										<Typography>{overAllProgress.myTeamMemberProgress}%</Typography>
@@ -375,8 +350,7 @@ export const ReportsGaugeChart = (props) => {
 										<Typography
 											className='legend-color'
 											style={{
-												background:
-													checkedTeam && checkedTeam.length > 0 ? checkedTeam[0].backGroundColorCode : colors[0],
+												background: colors[0],
 											}}
 										></Typography>
 										<Typography>{overAllProgress.myProgress}%</Typography>
@@ -386,7 +360,7 @@ export const ReportsGaugeChart = (props) => {
 										<Typography
 											className='legend-color'
 											style={{
-												background: colors[1],
+												background: !isTeamReport ? backGroundColorCode || colors[1] : colors[1],
 											}}
 										></Typography>
 										<Typography>{overAllProgress.myTeamMemberProgress}%</Typography>

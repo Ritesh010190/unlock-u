@@ -18,6 +18,7 @@ import {
 	DELETE_TEAM,
 	ASSIGNED_EMPLOYEE_TEAM,
 	ORG_CHART_VIEW,
+	CHECKIN_MASTER_DATA,
 } from '../config/api-url';
 
 export const getOrgListApi = (data) => getRequest(`${LIST_ORG}`, data);
@@ -39,3 +40,4 @@ export const addTeamAPI = (data) => postRequest(`${ADD_TEAM}`, data);
 export const updateTeamAPI = (data) => putRequest(`${ADD_TEAM}`, data);
 export const deleteTeamAPI = (data) => deleteRequest(`${DELETE_TEAM}?${data}`, data);
 export const assignedEmployeeTeamAPI = (data) => getRequest(`${ASSIGNED_EMPLOYEE_TEAM}/${data}`);
+export const getCheckinMasterDataAPI = (data) => getRequest(`${CHECKIN_MASTER_DATA}`);

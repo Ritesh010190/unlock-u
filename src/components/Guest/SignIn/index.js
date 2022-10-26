@@ -33,7 +33,7 @@ const ProfileContent = (props) => {
 		const userToken = jwtDecode(getLocalStorageItem('tokenId'));
 		try {
 			document.getElementById('loading-typo').remove();
-		} catch {}
+		} catch { }
 		try {
 			props
 				.tenantAction({
@@ -313,12 +313,12 @@ export default function Login(props) {
 
 			//== update onboarding count and call onboarding API if applicable
 			props.updateOnboardingCount({ skipCount: props.entity.skipCount, readyCount: props.entity.readyCount });
-			if (
-				!props.entity.lastLoginTime ||
-				(props.entity && parseInt(props.entity.readyCount) + parseInt(props.entity.skipCount) < 2)
-			) {
-				props.getOnboarding();
-			}
+			// if (
+			// 	!props.entity.lastLoginTime ||
+			// 	(props.entity && parseInt(props.entity.readyCount) + parseInt(props.entity.skipCount) < 2)
+			// ) {
+			// 	props.getOnboarding();
+			// }
 			//window.location.reload();
 		} else if (props.signInStatus === 400) {
 			const responseAPI = props.messageList;

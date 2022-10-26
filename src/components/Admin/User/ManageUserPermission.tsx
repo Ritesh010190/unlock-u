@@ -244,7 +244,7 @@ export const ManageUserPermission: React.FC<any> = (props) => {
 		<Fragment>
 			<MainDrawer
 				open={openManageUserPermDrawer}
-				headerTitle={t('manageUserLabel')}
+				headerTitle={t('managePermissionsLabel')}
 				loader={loader}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				children={

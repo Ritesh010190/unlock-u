@@ -14,8 +14,7 @@ export const ReportsLineChart = (props) => {
 		labels,
 		checkedTeam,
 		isEngagement = false,
-		teamReportEngagement = false,
-		isTeamReport,
+		isTeamReport = false,
 		// ========
 		toolTipPostfix = '',
 		colors,
@@ -36,8 +35,8 @@ export const ReportsLineChart = (props) => {
 			const seriesOneData = [];
 			const seriesTwoData = [];
 			const seriesThreeData = [];
-			const orgColor = colors[2]; // teamReportEngagement ? colors[1] : colors[2];
-			const teamColor = isTeamReport ? colors[1] : backGroundColorCode || colors[1];
+			const orgColor = colors[2];
+			const teamColor = !isTeamReport ? backGroundColorCode || colors[1] : colors[1];
 			const myColor = isTeamReport ? backGroundColorCode || colors[0] : colors[0];
 
 			objKeys &&
