@@ -77,7 +77,7 @@ export default function DownloadReports(props) {
 					link.href = url;
 					var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
 					var matches = filenameRegex.exec(r.headers['content-disposition']);
-					link.setAttribute('download', matches && matches.length> 0 ? matches[1] : 'Feedback.xlsx')
+					link.setAttribute('download', matches && matches.length > 0 ? matches[1] : 'Feedback.xlsx')
 					document.body.appendChild(link)
 					link.click()
 					document.body.removeChild(link)
@@ -86,7 +86,7 @@ export default function DownloadReports(props) {
 				.catch((e) => console.log(e));
 		}
 	};
-	
+
 	return (
 		<Fragment>
 			{roleId !== 1 && !directReports ? (
@@ -116,7 +116,7 @@ export default function DownloadReports(props) {
 									{ key: 'emailId', label: 'Mail Id' },
 									{ key: 'status', label: 'Status' },
 								]}
-								filename='statusReports.csv'
+								filename='Engagement_Report.csv'
 								style={{ display: 'none' }}
 								ref={statusRef}
 								target='_blank'
@@ -149,7 +149,7 @@ export default function DownloadReports(props) {
 									{ key: 'keyDueDate', label: 'Key Due Date' },
 									{ key: 'keyScore', label: 'Key Score' },
 								]}
-								filename='quarterReports.csv'
+								filename='Org_Progress_Report.csv'
 								style={{ display: 'none' }}
 								ref={quarterRef}
 								target='_blank'
@@ -177,7 +177,7 @@ export default function DownloadReports(props) {
 									{ key: 'krCount', label: 'KR Count' },
 									{ key: 'progressScore', label: 'Progress Score' },
 								]}
-								filename='progressReports.csv'
+								filename='Status_Overview.csv'
 								style={{ display: 'none' }}
 								ref={progressRef}
 								target='_blank'
