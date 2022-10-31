@@ -70,6 +70,11 @@ import {
 	getConfidenceAlertDetails,
 	peopleViewFeedback,
 	fetchFeedbackReport,
+	getOkrImport,
+	getOkrImportCategory,
+	postOkrImport,
+	postMyOkrImport,
+	updateCheckInVisibilityData,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -87,7 +92,13 @@ import {
 	isAnyDrawerOpened,
 	showRefreshSnackBar,
 } from '../../action/signalR';
-import { getOrgList, fetchOrganizationsList, fetchOrgFailed, fetchOrgCompleted } from '../../action/organization';
+import {
+	getOrgList,
+	fetchOrganizationsList,
+	fetchOrgFailed,
+	fetchOrgCompleted,
+	getCheckinMasterData,
+} from '../../action/organization';
 import { searchEmployee, globalSearchAPIWithTeam, searchTeamEmpAPI } from '../../action/search';
 import {
 	updatePage,
@@ -105,6 +116,7 @@ import {
 	updateCurrentCycleId,
 	currentCycleIdObject,
 	getCycleDetails,
+	isImpersonated,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -124,7 +136,6 @@ import {
 	requestAgainPersonalFeedback,
 	viewPersonalFeedback,
 } from '../../action/personalFeedback';
-import { fetchNotification } from '../../action/notification';
 import { getUserDetails, getLicenseDetails } from '../../action/users';
 
 import {
@@ -227,6 +238,14 @@ const mapStateToProps = (state) => {
 		userSelectedCycle: state.commonReducer.userSelectedCycle,
 		teamCycleDetails: state.commonReducer.teamCycleDetails,
 		confidenceAlertData: state.okrReducer.confidenceAlertData,
+		okrImportData: state.okrReducer.okrImportData,
+		okrImportDataStatus: state.okrReducer.okrImportDataStatus,
+		okrImportCategoryData: state.okrReducer.okrImportCategoryData,
+		okrImportCategoryDataStatus: state.okrReducer.okrImportCategoryDataStatus,
+		userImpersonated: state.commonReducer.userImpersonated,
+		myOkrImportData: state.okrReducer.myOkrImportData,
+		myOkrImportDataStatus: state.okrReducer.myOkrImportDataStatus,
+		checkinMasterData: state.organizationReducer.checkinMasterData,
 	};
 };
 
@@ -305,7 +324,6 @@ const mapDispatchToProps = (dispatch) =>
 			changeOwnerData,
 			addAlignmentFilter,
 			getRecentContributordDetail,
-			fetchNotification,
 			virtualAlignment,
 			showGuidedTour,
 			getGuidedTourData,
@@ -366,6 +384,13 @@ const mapDispatchToProps = (dispatch) =>
 			getConfidenceAlertDetails,
 			peopleViewFeedback,
 			fetchFeedbackReport,
+			getOkrImport,
+			getOkrImportCategory,
+			postOkrImport,
+			isImpersonated,
+			postMyOkrImport,
+			getCheckinMasterData,
+			updateCheckInVisibilityData,
 		},
 		dispatch
 	);

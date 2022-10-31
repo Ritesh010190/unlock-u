@@ -925,7 +925,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								</Box>
 							)}
 							<Box className='drawer-input-field drawer-date-field helperText-bottom'>
-								<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
+								<FormLabel id='kr-set-timeframe' component='legend'>
+									{t('setATimeframe')}
+								</FormLabel>
 								<ReactDateRangePicker
 									type={'KRAttribute'}
 									currentCycleEndDate={
@@ -939,17 +941,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate
 									)}
 									endDateValue={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
-									minimumDate={
-										new Date(
-											goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate || new Date()
-										) > new Date()
-											? new Date(
-													goalDetail.actionType === 'editKR'
-														? goalDetail?.okr.startDate
-														: objectiveStartDate || new Date()
-											  )
-											: new Date()
-									}
+									minimumDate={goalDetail.actionType === 'editKR' ? goalDetail?.okr.startDate : objectiveStartDate}
 									maximumDate={
 										new Date(
 											goalDetail.actionType === 'editKR' ? goalDetail?.okr.dueDate : objectiveEndDate || new Date()
@@ -1007,11 +999,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								/>
 							</Box>
 							<Box className='drawer-input-field  kr-measure-unit choose-metric-field'>
-								<FormLabel className='label-des' component='legend' ref={porgressMeasureRef}>
+								<FormLabel id='metric-label' className='label-des' component='legend' ref={porgressMeasureRef}>
 									{t('porgressMeasure')}
 								</FormLabel>
 								<Box className='choose-metric-msg'>
-									<Typography className='short-des-text'>{t('chooseMetricMessage')}</Typography>
+									<Typography id='metric-helptext' className='short-des-text'>
+										{t('chooseMetricMessage')}
+									</Typography>
 								</Box>
 								<Box className='display-flex'>
 									{metricData.map((item: any, index: number) => {

@@ -20,6 +20,7 @@ import { clearLocalStorage, getLocalStorageItem } from '../../../services/Storag
 import { getUserName } from '../../../config/utils';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { AZURE_LOGOUTURI } from '../../../config/constant';
+import { ProfileInfoDrawer } from '../../Common/ProfileInfoDrawer';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -33,7 +34,7 @@ export default function MyAccount(props) {
 	};
 
 	const handleClose = (event) => {
-		if (anchorRef.current && anchorRef.current.contains(event.target)) {
+		if (event && anchorRef.current && anchorRef.current.contains(event.target)) {
 			return;
 		}
 		setOpen(false);
@@ -44,7 +45,7 @@ export default function MyAccount(props) {
 		const isAzureLogout = getLocalStorageItem('isAzureLogout');
 		clearLocalStorage();
 		sessionStorage.clear();
-		window.location.href=isAzureLogout==="false"? window.location.origin +'/logout':AZURE_LOGOUTURI;
+		window.location.href = isAzureLogout === "false" ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
 	};
 
 	useEffect(() => {
@@ -55,7 +56,10 @@ export default function MyAccount(props) {
 
 	return (
 		<Box className='user-tab'>
-			<Tooltip title={t('meLabel')} arrow>
+			<Tooltip
+				title={userDetail?.isImpersonatedUser ? `${userDetail.firstName} ${userDetail.lastName}` : t('meLabel')}
+				arrow
+			>
 				<IconButton
 					className='profile-btn'
 					type='button'
@@ -73,7 +77,16 @@ export default function MyAccount(props) {
 					)}
 				</IconButton>
 			</Tooltip>
-			<Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
+
+			<ProfileInfoDrawer
+				{...props}
+				open={open}
+				handleClose={handleClose}
+				profileOpen={profileOpen}
+				setProfileOpen={setProfileOpen}
+			/>
+
+			{/* <Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
 				{({ TransitionProps, placement }) => (
 					<Grow
 						{...TransitionProps}
@@ -98,7 +111,7 @@ export default function MyAccount(props) {
 						</Paper>
 					</Grow>
 				)}
-			</Popper>
+			</Popper> */}
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
 		</Box>
 	);

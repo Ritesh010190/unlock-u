@@ -98,7 +98,7 @@
 			}
 		}
 		.MuiExpansionPanelSummary-root {
-			border-bottom: 1px solid rgba(215, 215, 215, 0.5);
+			border-bottom: 1px solid rgba($color-input-field, 0.2);
 			padding: 0px 26px;
 			&:hover {
 				background: $color-hover;
@@ -163,7 +163,7 @@
 		height: auto;
 		max-height: 294px;
 		background: $color-white;
-		@include box-shadow(2px 0px 10px rgba($color-primary1, 0.12));
+		@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
 		@include border-radius(8px);
 		.MuiPaper-elevation1 {
 			.MuiExpansionPanelSummary-root {
@@ -177,5 +177,35 @@
 				}
 			}
 		}
+	}
+}
+
+/**cycle dropdown quick link start here**/
+.cycle-quick-links {
+	ul {
+		padding: 0px;
+		li {
+			border-bottom: 1px solid rgba($color-input-field, 0.2);
+			padding: 0 0.9375em;
+			min-height: 40px;
+
+			cursor: pointer;
+			&:hover {
+				background: $color-hover;
+			}
+			&.active {
+				background: $color-secondary2;
+			}
+			.MuiTypography-body1 {
+				font-size: $font-size-h5;
+				line-height: $line-height4;
+			}
+		}
+	}
+}
+.cycle-sub-panel {
+	.back-to-main {
+		padding: 0.675em 0.9375em;
+		//min-height: 40px;
 	}
 }

@@ -1,5 +1,6 @@
 import React, { Fragment, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import CryptoJS from 'crypto-js';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Typography, Box, IconButton } from '@material-ui/core';
@@ -17,12 +18,28 @@ import { GlossaryIcon, FaqIcon, OKRExamIcon, NewTabIcon } from '../../../config/
 import DownloadReports from '../../Admin/Header/DownloadReports';
 import { LEARNING } from '../../../config/constant';
 import { OKRButton } from '../../Common/OKRButton';
+import { getVersionDetails } from '../../../action/common';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
+	const dispatch = useDispatch();
+	const { aboutUsDetails } = useSelector((state) => state?.commonReducer);
 	const { t } = useTranslation();
 	let { currentYear } = getQuarterStartEnd();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+
+	const [aboutUsData, setAboutUsData] = useState(null);
+
+	useEffect(() => {
+		dispatch(getVersionDetails());
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
+		if (aboutUsDetails) {
+			const { entity } = aboutUsDetails;
+			entity && setAboutUsData(entity);
+		}
+	}, [aboutUsDetails]);
 
 	return (
 		<Dialog
@@ -40,9 +57,9 @@ function SimpleDialog(props) {
 				</div>
 				<div className='inner'>
 					<div className='about-info'>
-						<Typography>{`${t('version')} ${userDetail.version}`}</Typography>
+						<Typography>{`${t('version')} ${aboutUsData ? aboutUsData?.version : userDetail?.version}`}</Typography>
 						{/* <p>Product ID: {userDetail.productID}</p> */}
-						<Typography>{`${t('license')} ${userDetail.license}`}</Typography>
+						<Typography>{`${t('license')} ${aboutUsData ? aboutUsData?.license : userDetail?.license}`}</Typography>
 						{/* <Typography>{`${t('belongsTo')} ${userDetail.belongsTo}`}</Typography> */}
 						<Typography className='about-copy-reserve'>
 							&copy; {currentYear} {t('infoproRights')}

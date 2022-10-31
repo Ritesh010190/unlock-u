@@ -112,7 +112,52 @@
 		position: relative;
 	}
 }
-
+.okr-oval-tabs {
+	padding: 1.25em 3.75em;
+	margin: 0px;
+	.MuiTabs-indicator {
+		display: none;
+	}
+	.MuiTab-root {
+		background-color: transparent;
+		border: 1px solid rgba($color-input-field, 0.5) !important;
+		color: $color-primary2;
+		@include border-radius(3em);
+		font-weight: $font-weight-regular;
+		@include transition-default;
+		min-width: 190px;
+		min-height: 36px;
+		height: 36px;
+		line-height: 36px;
+		opacity: 1;
+		.MuiTab-wrapper {
+			flex-direction: inherit;
+			> *:first-child {
+				margin-bottom: 0;
+			}
+		}
+		&.MuiTab-labelIcon {
+			padding-top: 6px;
+		}
+		&.Mui-selected {
+			background-color: $color-secondary2;
+			border-color: $color-primary1 !important;
+		}
+		&:not(:last-child) {
+			border-top-right-radius: 0;
+			border-bottom-right-radius: 0;
+		}
+		&:not(:first-child) {
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+		}
+		svg {
+			width: 16px;
+			height: 16px;
+			margin-right: 0.5em;
+		}
+	}
+}
 @media screen and (max-width: 1300px) {
 	.page-subheader-home {
 		.okr-tabs {

@@ -15,21 +15,19 @@ export default function AlertDialog(props) {
 		} else if (module === 'nudgeTeam') {
 			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else if (module === 'goalAttribute') {
-			return type === 1 ? t('cancelBtn') : t('acceptLabel');
+			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else if (module === 'accept') {
 			return type === 1 ? t('closeLabel') : t('okLabel');
 		} else if (module === 'deleteMyObjective') {
-			return type === 1 ? t('delete') : t('ignore');
+			return type === 1 ? t('yesLabel') : t('noLabel');
 		} else if (module === 'deleteKR') {
 			return type === 1 ? t('delete') : t('ignore');
 		} else if (module === 'calloutOnboarding') {
 			return type === 1 ? t('noLabel') : t('yesLabel');
 		} else if (module === 'relogin') {
 			return type === 1 ? '' : t('reloginLabel');
-		} else if (module === 'checkinUnsaved') {
-			return type === 1 ? t('stay') : t('leave');
 		} else {
-			return type === 1 ? t('cancelBtn') : t('yesLabel');
+			return type === 1 ? t('noLabel') : t('yesLabel');
 		}
 	};
 
@@ -66,12 +64,27 @@ export default function AlertDialog(props) {
 			<DialogActions>
 				{!isCancel ? (
 					<Fragment>
-						<Button className='btn-link' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
-							{getButtonText(1)}
-						</Button>
-						<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
-							{getButtonText(2)}
-						</Button>
+						{module === 'deleteMyObjective' ? (
+							<>
+								<Button className='btn-link' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
+									{getButtonText(2)}
+								</Button>
+
+								<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+									{getButtonText(1)}
+								</Button>
+							</>
+						) : (
+							<>
+								<Button className='btn-link' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+									{getButtonText(1)}
+								</Button>
+
+								<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
+									{getButtonText(2)}
+								</Button>
+							</>
+						)}
 					</Fragment>
 				) : (
 					<Button className='btn-primary' onClick={(e) => handleCloseModal(e, 2)} color='primary'>

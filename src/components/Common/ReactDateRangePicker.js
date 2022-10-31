@@ -292,6 +292,7 @@ export default function ReactDateRangePicker(props) {
 			)}
 			{type !== 'WeeklyTrend' && isDateRangeTextFieldVisible && (
 				<input
+					id='date-range-inputfield'
 					type='text'
 					className='form-control'
 					readOnly={true}
@@ -427,12 +428,14 @@ export default function ReactDateRangePicker(props) {
 			)}
 			{showBottomText && (
 				<Box className='cycle-and-remaining-days'>
-					<Typography variant='h6'>
+					<Typography id='cycle-detail' variant='h6'>
 						{`${t('cycle')} ${
 							selectedCycleDetails ? `${selectedCycleDetails?.symbol}, ${selectedCycleDetails?.year}` : ''
 						}`}
 					</Typography>
-					<Typography variant='body2'>{getDueDaysText(startDateValue, endDateValue, selectedCycleDetails)}</Typography>
+					<Typography id='due-days' variant='body2'>
+						{getDueDaysText(startDateValue, endDateValue, selectedCycleDetails)}
+					</Typography>
 				</Box>
 			)}
 			{modalProps?.open && (

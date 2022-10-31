@@ -9,6 +9,7 @@ import {
 	TextField,
 	InputAdornment,
 	Switch,
+	FormControlLabel,
 } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -26,6 +27,7 @@ import { DatePickerField } from '../../CommonComponent/DatePickerField';
 import { QuickSearchPopover } from '../../CommonComponent/QuickSearchPopover';
 import { Enums } from '../../../../config/enums';
 import { EmailTriggerIcon } from '../../../../config/svg/formElementIcons';
+import { CheckInsIcon } from '../../../../config/svg/MyGoalSvg';
 
 export const EditOrganizationForm: React.FC<any> = (props) => {
 	const {
@@ -54,6 +56,7 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 		emailPlanningPeriodError,
 		emailExecutionPeriodError,
 		handleOrganisationToggleChange,
+		onCheckinSettingChange,
 	} = props;
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
@@ -68,6 +71,10 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 	const handleClick = () => {
 		setInlineEdit(true);
 	};
+	const checkinVisibilityValue = [
+		{ value: 'visibleToAll', label: 'Visible to All' },
+		{ value: 'visibleToReportingManager', label: 'Visible to Reporting manager' },
+	];
 	useEffect(() => {
 		if (!listOrgResult || listOrgResult.length === 0) {
 			fetchOrganizationsList();
@@ -505,6 +512,60 @@ export const EditOrganizationForm: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								</Box>
+								{/* CheckIn Visibility */}
+								<Box className='drawer-form-fields-group'>
+									<Box className='drawer-input-field admin-checkin-fields'>
+										<Box>
+											<FormLabel>
+												<CheckInsIcon />
+												{t('checkinVisibilitySetting')}
+											</FormLabel>
+											<MultiSelect
+												key={'checkInVisibility'}
+												id='checkInVisibility'
+												selectedOptions={props.selectedCheckinVisiblityOption}
+												optionsList={props.checkinVisiblityList}
+												onSelectOption={(value: any) => {
+													onCheckinSettingChange(value);
+												}}
+												customFilter={(option: any, searchText: any) => {
+													if (option.label.toLowerCase().includes(searchText.toLowerCase())) {
+														return true;
+													}
+												}}
+												placeHolder={t('timeFramePlaceholdar')}
+												noOptionsMessage={<NoSearchRecord />}
+												//showNoOptions={emptyRecords.roleId === true}
+												fetchAsyncData={false}
+												isSingleSelection={false}
+												performSearch={() => {}}
+												closeMenuOnSelect={true}
+												labelTemplate={'onlyLabel'}
+												isMulti={false}
+												selectClassName={`dropdown-default-wrapper checkin-visibility-dropdown`}
+												selectClassNamePrefix={'dropdown-default'}
+												disableSearch={true}
+											/>
+										</Box>
+										<Box className='allow-user-action'>
+											<FormControlLabel
+												control={
+													<Switch
+														id='isChangeCheckInVisibilty'
+														name='isChangeCheckInVisibilty'
+														checked={Boolean(organisationDetails?.isChangeCheckInVisibilty)}
+														onChange={handleOrganisationToggleChange}
+														inputProps={{ 'aria-label': 'controlled' }}
+														disabled={organisationDetails.checkInVisibilty === 1}
+													/>
+												}
+												label={t('visibleToRmsAllowLevel')}
+												labelPlacement='start'
+											/>
+										</Box>
+									</Box>
+								</Box>
+
 								<Box className='drawer-form-fields-group'>
 									<Box className='drawer-input-field'>
 										<UserAvatarGroup

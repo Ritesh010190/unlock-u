@@ -616,7 +616,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
 		if (
 			isReset === false &&
-			//goalsAttribute.goalTypeId !== 0 &&
+			goalsAttribute.goalTypeId !== 0 &&
 			//goalsAttribute.goalStatusId !== Enums.GOAL_STATUS_DRAFT &&
 			goalsAttribute.goalTypeId !== item.goalTypeId
 		) {
@@ -1344,7 +1344,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							<Box className='drawer-input-field'>
 								<Box className='okr-assign-btn-grp helperText-bottom'>
 									<Box className='assigned-btn'>
-										<FormLabel component='legend'>{t('natureOfOkr')}</FormLabel>
+										<FormLabel id='nature-of-okr' component='legend'>
+											{t('natureOfOkr')}
+										</FormLabel>
 									</Box>
 									<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
 										{okrMasterData.okrNature.map((item: any, index: any) => (
@@ -1620,18 +1622,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								)}
 						</Box>
 						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
-							<FormLabel component='legend'>{t('setATimeframe')}</FormLabel>
+							<FormLabel id='obj-set-timeframe' component='legend'>
+								{t('setATimeframe')}
+							</FormLabel>
 							<ReactDateRangePicker
 								type={'GoalAttribute'}
 								currentCycleEndDate={currentCycleEndDate}
 								durationCycleDetail={durationCycleDetail}
 								startDateValue={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 								endDateValue={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
-								minimumDate={
-									selectedCycleDetails?.cycleStatus === Enums.CURRENT_CYCLE_ID
-										? new Date()
-										: selectedCycleDetails?.startDate
-								}
+								minimumDate={selectedCycleDetails?.startDate}
 								maximumDate={selectedCycleDetails?.endDate}
 								handleDateSelection={(
 									range: any,

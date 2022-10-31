@@ -24,3 +24,4 @@ export const addNewRole = 17;
 export const editExistingRole = 18;
 export const deleteRole = 19;
 export const allowCreateOkrsOnBehalfOfAnotherPerson = 20;
+export const impersonateUser = 21;

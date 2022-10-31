@@ -6,6 +6,7 @@ import _ from 'lodash';
 import { Enums } from '../../config/enums';
 import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { OKRButton } from '../Common/OKRButton';
 
 export const LinkObjectivePopover: React.FC<any> = (props) => {
 	const {
@@ -22,6 +23,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 	} = props;
 	const [filteredList, setfilteredList] = useState<any[]>([]);
 	const [searchValue, setsearchValue] = useState<string>('');
+	const [currentPage, setCurrentPage] = useState<number>(1);
 	const [hideList, setHideList] = useState<boolean>(true);
 	const [initial, setInitial] = useState<any>({
 		isLoading: false,
@@ -44,7 +46,7 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (isLinkObjectiveInitiated === false && linkObjectiveOpen === true) {
 			setIsLinkObjectiveInitiated(true);
-			fetchUserObjectiveList(null);
+			fetchUserObjectiveList(loggedInUserDetail);
 		}
 	}, [linkObjectiveOpen]);
 
@@ -65,9 +67,11 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 				options: [],
 				totalCount: 0,
 				selected: null,
+				page: 1,
 			});
 			setHideList(true);
 			setsearchValue('');
+			setCurrentPage(1);
 		}
 	};
 
@@ -89,12 +93,18 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		setlinkObjectiveLoading(true);
 		let apiRes;
 		if (userData) {
-			apiRes = await props.getLinkObjectiveData(
-				'?searchEmployeeId=' +
-					userData.employeeId +
-					'&searchEmployeeCycleId=' +
-					props?.selectedCycleDetails?.organisationCycleId
-			);
+			if (isLinkObjectiveInitiated === false && linkObjectiveOpen === true) {
+				apiRes = await props.getLinkObjectiveData(
+					'?searchEmployeeCycleId=' + props?.selectedCycleDetails?.organisationCycleId
+				);
+			} else {
+				apiRes = await props.getLinkObjectiveData(
+					'?searchEmployeeId=' +
+						userData.employeeId +
+						'&searchEmployeeCycleId=' +
+						props?.selectedCycleDetails?.organisationCycleId
+				);
+			}
 		} else {
 			apiRes = await props.getLinkObjectiveData('');
 		}
@@ -106,14 +116,25 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 		scrollTo();
 	};
 
+	useEffect(() => {
+		if (currentPage > 1) {
+			_handleSearch(searchValue);
+		}
+	}, [currentPage]);
+
 	const makeAndHandleRequest = async (query: any, page = 1) => {
 		setInitial({ ...initial, isLoading: true, selected: null });
-		const resp = await globalSearchAPIWithTeam(query, page, 6, 1);
+		let resp;
+		if (currentPage > 1) {
+			resp = await globalSearchAPIWithTeam(query, currentPage, 6, 1);
+		} else {
+			resp = await globalSearchAPIWithTeam(query, page, 6, 1);
+		}
 		const { entityList, paggingInfo } = resp.data;
 		let list = entityList;
 		if (list) {
 			const options = list;
-			return { options, totalCount: paggingInfo.totalRecords };
+			return { options, totalCount: paggingInfo.totalRecords, totalPages: paggingInfo.totalPages };
 		} else {
 			return { options: [], totalCount: 0 };
 		}
@@ -124,12 +145,14 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 			setsearchValue(query);
 			const resp = await makeAndHandleRequest(query.trim());
 			resp.options = resp.options.filter((user: any) => user.employeeId !== loggedInUserDetail.employeeId);
+
 			setInitial({
 				...initial,
 				isLoading: false,
-				options: resp.options,
+				options: initial.options.length ? [...initial.options, ...resp.options] : resp.options,
 				totalCount: resp.totalCount,
 				selected: null,
+				totalPages: resp.totalPages,
 			});
 			setHideList(false);
 		}
@@ -271,6 +294,8 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 															</Box>
 														</Box>
 													</Box>
+													{/* {roleData && roleData?.totalPages !== props.pageIndex && roleData?.roleId > 0 && ( */}
+													{/* )} */}
 												</Fragment>
 											);
 										})
@@ -278,6 +303,18 @@ export const LinkObjectivePopover: React.FC<any> = (props) => {
 										<NoRecordFound />
 									) : (
 										''
+									)}
+									{initial.totalPages !== currentPage && (
+										<Box className='alignCenter' display={'flex'} justifyContent={'center'}>
+											<OKRButton
+												id='load-more'
+												className='btn-link'
+												handleClick={() => {
+													setCurrentPage(currentPage + 1);
+												}}
+												text={'Display additional results...'}
+											></OKRButton>
+										</Box>
 									)}
 								</Box>
 								<Box className='linking-objective-content'>

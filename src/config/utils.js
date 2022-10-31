@@ -29,6 +29,11 @@ export const userIdentity = () => {
 			OrganisationId: userDetail.organisationId,
 			LastLoginDateTime: userDetail.lastLoginTime,
 			RolePermissions: permission ? JSON.parse(permission) : '',
+			isImpersonatedUser: userDetail.isImpersonatedUser,
+			impersonatedBy: userDetail.impersonatedBy,
+			impersonatedById: userDetail.impersonatedById,
+			impersonatedByUserName: userDetail.impersonatedByUserName,
+			isSystemUser: userDetail.isSystemUser,
 		};
 		var stringifyJson = JSON.stringify(userModel);
 		var encryptData = getEncryptString(stringifyJson);
@@ -502,7 +507,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -844,9 +849,10 @@ export const signalRConnection = (topicName) => {
 		.build();
 	// connection.connectionId
 	connection.on(topicName, (data) => {
+		const userDetailObject = JSON.parse(localStorage.getItem('userDetail'));
 		console.log('topicName', topicName, data);
 		const isCurrentUser = data.find((employeeId) => {
-			if (employeeId === userDetails.employeeId) {
+			if (employeeId === userDetailObject.employeeId) {
 				return true;
 			}
 			return false;

@@ -18,12 +18,14 @@ import {
 	okrConversation,
 	okrCheckins,
 	OkrTrialEnv,
+	versionDetails,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
 export const UNREAD_NOTIFICATION = `${NOTIFICATION_BASE_URL}/IsUnreadNotification`;
-export const NOTIFICATION_LISTING = `${NOTIFICATION_BASE_URL}/NotificationsAsync`;
-export const READ_ALERTS = `${NOTIFICATION_BASE_URL}/ReadAlerts`;
+// export const NOTIFICATION_LISTING = `${NOTIFICATION_BASE_URL}/NotificationsAsync`;
+// export const READ_ALERTS = `${NOTIFICATION_BASE_URL}/ReadAlerts`;
+export const NOTIFICATION_ALL_LISTING = `${NOTIFICATION_BASE_URL}/AllNotifications`;
 
 /** ------UserManagement------- */
 export const AZURE_SIGN_IN = `${OkrUserManagement}/Identity/userByToken`;
@@ -48,6 +50,7 @@ export const DELETE_USER = `${OkrUserManagement}/users`;
 export const CHANGE_ROLE = `${OkrAuth}/employeeRole/assignRole`;
 export const CHANGE_REPORTING = `${OkrUserManagement}/users/Reporting`;
 export const GET_USER_DETAILS = `${OkrUserManagement}/users`;
+export const IMPERSONATE_USER = `${OkrUserManagement}/Identity/ImpersonateUserByToken`;
 
 export const GET_ALL_USERS = `${UserManagement}/User/GetAllusers`;
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
@@ -68,6 +71,7 @@ export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
 export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
 export const VALIDATE_BULK_USER = `${OkrUserManagement}/users/bulkValidate`;
 export const VALIDATE_BULK_EMAILS = `${OkrUserManagement}/users/bulkEditEmailsValidate`;
+export const INVITE_USER = `${OkrUserManagement}/users/inviteUser`;
 
 export const LICENSE_DETAILS = `${OkrUserManagement}/users/licence`;
 export const LIST_ORG = `${TeamManagement}/organization`;
@@ -123,6 +127,11 @@ export const DASHBOARD_PROGRESS = `${OkrManagement}/Dashboard/AllOkrProgressCard
 export const TEAMSOKR_PROGRESS = `${OkrManagement}/Dashboard/TeamOkrProgressCard`;
 export const TEAM_VIEW_LIST = `${OkrManagement}/Dashboard/TeamView`;
 
+/** Import api */
+export const OKR_IMPORT = `${OkrManagement}/Import`;
+export const OKR_CATEGORY_IMPORT = `${OkrManagement}/Import/ImportCategory`;
+export const MY_OKR_IMPORT = `${OkrManagement}/Import/ImportOkr`;
+
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${AlignmentMap}/Alignment/OkrView`;
 export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObjectiveAlignment`;
@@ -165,6 +174,7 @@ export const REDIRECT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/MyGoalFeedbackRe
 export const CYCLE_DETAILS = `${TeamManagement}/cycles/TeamCycleDetails`;
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
 export const GET_OWNER_TEAMS = `${OkrManagement}/Dashboard/TeamDetailsById`;
+export const CHECKIN_MASTER_DATA = `${UserManagement}/Master/CheckInVisible`;
 
 /** Personal Feedback */
 export const PERSONAL_FEEDBACK_OneOnOne = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PersonalFeedbackOneOnOne`;
@@ -256,6 +266,7 @@ export const LIKE_CONVERSATION = `${okrConversation}/conversation/like`;
 export const CHECKINSTATUS = `${okrCheckins}/checkIn/IsCheckInSubmitted`;
 export const CHECKINDATES = `${okrCheckins}/checkIn/CheckInWeeklyDates`;
 export const CHECKINDATA = `${okrCheckins}/checkIn`;
+export const CHECKIN_VISIBILTY_UPDATE_DATA = `${okrCheckins}/checkIn`;
 export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;
 
 //confidence
@@ -268,3 +279,6 @@ export const FREE_TRIAL = `${OkrTrialEnv}/bookdemo`;
 export const FREE_TRIAL_EMAILID = `${OkrTrialEnv}/check-emailid`;
 export const FREE_TRIAL_DOMAIN = `${OkrTrialEnv}/check-domain`;
 export const FREE_TRIAL_PASSWORD = `${OkrTrialEnv}/check-password`;
+
+// About Us
+export const GET_VERSION_DETAILS = `${versionDetails}/Copyright`;

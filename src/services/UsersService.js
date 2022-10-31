@@ -23,6 +23,7 @@ import {
 	VALIDATE_BULK_EMAILS,
 	UPLOAD_BULK_EMAILS,
 	GET_USER_DETAILS,
+	INVITE_USER,
 } from '../config/api-url';
 
 export const getUsersListAPI = (data) => postRequest(`${LIST_USER}`, data);
@@ -40,6 +41,7 @@ export const uploadUserAPI = (data) => postRequest(`${UPLOAD_BULK_USER}`, data);
 export const uploadEmailsAPI = (data) => postRequest(`${UPLOAD_BULK_EMAILS}`, data);
 export const getDesignationAPI = (data) => getRequest(`${GET_DESIGNATION}?${data}`, data);
 export const getLicenseAPI = (data) => getRequest(`${LICENSE_DETAILS}`, data);
+export const inviteUsersAPI = (data) => postRequest(`${INVITE_USER}`, data);
 
 export const getProfileAPI = (data) => getRequest(`${GET_PROFILE}?${data}`, data);
 export const updateProfileAPI = (data) => putRequest(`${UPDATE_PROFILE}`, data);
