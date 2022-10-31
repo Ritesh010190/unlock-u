@@ -64,7 +64,8 @@ body {
 			.drawer-link-list {
 				padding: 0;
 				flex: 1 1;
-				max-height: calc(100% - 238px);
+				//max-height: calc(100% - 238px);
+				margin-bottom: 10px;
 				overflow: auto;
 				@include custom-scrollbar;
 				li {
