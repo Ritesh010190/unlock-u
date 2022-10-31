@@ -188,6 +188,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				krId: openDrawer.kr?.goalKeyId,
 				sourceContributor: sourceData,
 				declineMessage: '',
+				isKrButtonClicked: true,
 			});
 		} else if (type === 'close') {
 			if (isAcceptKRFormUpdated) {
