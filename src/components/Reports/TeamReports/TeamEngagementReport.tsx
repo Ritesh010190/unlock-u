@@ -25,6 +25,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 		color3,
 		getTeamEngagementOverallProgress,
 		tabSelectedTeam,
+		isEngagement,
 	} = props;
 	const { t } = useTranslation();
 	const [nature, setNature] = React.useState<any>([]);
@@ -345,6 +346,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 						colors={TEAMS_CHART_COLOR}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostEngaggedTeamLabel')]}
 						yAxisText={'Engagement Count'}
+						isEngagement={isEngagement}
 					/>
 					{/* <CombinationChart
 						progress={maxOverAllProgress}
@@ -370,9 +372,9 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 						maxValueRecord={maxValueRecord}
 						reportsData={reportsData}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostEngaggedTeamLabel')]}
-						teamReportEngagement={true}
 						xAxisText={'Weeks'}
 						yAxisText={'Progress'}
+						isEngagement={isEngagement}
 					/>
 					{/* <Line
 						{...props}

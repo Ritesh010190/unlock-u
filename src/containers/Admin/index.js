@@ -27,6 +27,7 @@ import {
 	updateTeam,
 	deleteTeam,
 	assignedEmployeeTeam,
+	getCheckinMasterData,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -72,6 +73,7 @@ import {
 	refetchUserDetails,
 	validateBulkFileUpload,
 	validateBulkEmailsUpload,
+	inviteUser,
 } from '../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -154,6 +156,7 @@ const mapStateToProps = (state) => {
 		cycleMasterData: state.organizationReducer.cycleMasterData,
 		parentOrganisation: state.organizationReducer.parentOrganisation,
 		currentRoute: state.commonReducer.currentRoute,
+		checkinMasterData: state.organizationReducer.checkinMasterData,
 	};
 };
 
@@ -239,6 +242,8 @@ const mapDispatchToProps = (dispatch) =>
 			assignedEmployeeTeam,
 			validateBulkFileUpload,
 			validateBulkEmailsUpload,
+			inviteUser,
+			getCheckinMasterData,
 		},
 		dispatch
 	);

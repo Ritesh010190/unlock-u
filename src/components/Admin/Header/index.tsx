@@ -7,9 +7,20 @@ import { LeftArrow } from '../../../config/svg/ArrowSvg';
 import DrawerList from './DrawerList';
 import AdminNavigation from './AdminNavigation';
 import MyAccount from './MyAccount';
-import AdminNotification from './AdminNotification';
 import LinearLoader from '../../Common/Loader';
-import { AppBar, Toolbar, IconButton, Drawer, Box, Typography, Tooltip } from '@material-ui/core';
+import {
+	AppBar,
+	Toolbar,
+	IconButton,
+	Drawer,
+	Box,
+	Typography,
+	Tooltip,
+	Dialog,
+	DialogContent,
+	DialogContentText,
+	Slide,
+} from '@material-ui/core';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -18,8 +29,10 @@ import {
 } from '../../../services/StorageService';
 import { LOGIN_INITIATOR_URL, ADMIN } from '../../../config/app-url';
 import { ClientLogo } from '../../Common/ClientLogo';
-import { getUserDetails } from '../../../config/utils';
+import { getCurrentUserDetails, getUserDetails } from '../../../config/utils';
 import '../../../styles/pages/admin/main.scss';
+import { OKRButton } from '../../Common/OKRButton';
+import { CancelIcon } from '../../../config/svg/Action';
 
 export const Header: React.FC<any> = (props) => {
 	const { loaderStatus, listOkrSuccess } = props;
@@ -29,7 +42,10 @@ export const Header: React.FC<any> = (props) => {
 	const userDetail = getUserDetails();
 	const [open, setOpen] = useState(false);
 	const { t } = useTranslation();
-
+	const [alreadyShown, setAlreadyShown] = useState(false);
+	const [openDialog, setOpenDialog] = useState(false);
+	const currentUser: any = getCurrentUserDetails();
+	const shownImpersonateToast = getLocalStorageItem('shownImpersonateToast');
 	useEffect(() => {
 		if (props.getPermissionStatus !== 'success') {
 			//==== Get employee profile related permission
@@ -96,6 +112,23 @@ export const Header: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props]);
 
+	const handleDialogClose = () => {
+		setAlreadyShown(true);
+		setOpenDialog(false);
+	};
+
+	useEffect(() => {
+		if (userDetail?.isImpersonatedUser && !alreadyShown && props.isImpersonateToastShowed === false) {
+			setOpenDialog(true);
+			setAlreadyShown(true);
+			props.updateImpersonateToastStatus(true);
+			setTimeout(() => {
+				setOpenDialog(false);
+			}, 3000);
+		}
+		return () => clearTimeout();
+	}, [userDetail]);
+
 	return (
 		<Fragment>
 			{userDetail && (
@@ -124,13 +157,10 @@ export const Header: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 							<nav className='main-nav' aria-label='Main'>
-								<AdminNavigation {...props} />
+								<AdminNavigation {...props} userDetail={userDetail} />
 							</nav>
 							<Box className='header-right'>
 								<ClientLogo className='client-logo' />
-
-								<AdminNotification {...props} />
-
 								<MyAccount
 									{...props}
 									profileOpen={profileOpen}
@@ -148,9 +178,30 @@ export const Header: React.FC<any> = (props) => {
 						onEscapeKeyDown={handleDrawerClose}
 						onBackdropClick={handleDrawerClose}
 					>
-						<DrawerList {...props} handleToggle={handleToggle}  />
+						<DrawerList {...props} handleToggle={handleToggle} />
 					</Drawer>
 				</Fragment>
+			)}
+
+			{userDetail?.isImpersonatedUser && (
+				<Dialog
+					className='search-dialog'
+					open={openDialog}
+					onClose={handleDialogClose}
+					aria-labelledby='responsive-dialog-title'
+					TransitionComponent={Slide}
+					transitionDuration={{ enter: 500, exit: 800 }}
+					BackdropProps={{ invisible: true }}
+				>
+					<DialogContent>
+						<DialogContentText>
+							<Typography variant='h4' className='signalR'>
+								{t('impersonatingUser', { name: `${userDetail?.firstName} ${userDetail?.lastName}` })}
+							</Typography>
+							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
+						</DialogContentText>
+					</DialogContent>
+				</Dialog>
 			)}
 		</Fragment>
 	);

@@ -12,7 +12,9 @@ export const KrWeight: React.FC<any> = (props) => {
 			<FormLabel id='weight-label' className='label-des'>{`${
 				viewOnly ? t('weightLabel') : t('selectWeight')
 			}`}</FormLabel>
-			<Typography className='short-des-text'>{t('weightDes')}</Typography>
+			<Typography id='weight-helptext' className='short-des-text'>
+				{t('weightDes')}
+			</Typography>
 			<RadioGroup
 				row
 				className='weight-group'
@@ -32,7 +34,7 @@ export const KrWeight: React.FC<any> = (props) => {
 							<FormControlLabel
 								key={item.weightId}
 								disabled={viewOnly}
-								id={item.weightId}
+								id={`weight-${item.weightId}`}
 								value={item.weightId}
 								control={<Radio />}
 								label={item.weightValue}

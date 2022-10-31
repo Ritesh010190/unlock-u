@@ -46,6 +46,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	} = props;
 
 	const loginUserAvatar = getUserDetails();
+	const loggedInUserDetail = getUserDetails();
 	const [modalPropsOKR, setModalPropsOKR] = useState<any>({ open: false, type: '', message: '', module: '', data: {} });
 	const [modalPropsOKRCalendar, setModalPropsOKRCalendar] = useState<any>({
 		open: false,
@@ -113,7 +114,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			Boolean(objectiveDetail) &&
 			objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
 			objectiveDetail?.goalNatureId &&
-			objectiveDetail?.goalTypeId
+			(objectiveDetail?.goalTypeId || !loggedInUserDetail.isTeamLeader)
 		);
 	};
 	const checkMandatoryFieldforKR = () => {
@@ -347,9 +348,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												startDateValue={objectiveDetail.startDate}
 												endDateValue={objectiveDetail.endDate}
 												minimumDate={
-													selectedCycleDetails.cycleStatus === Enums.CURRENT_CYCLE_ID
-														? new Date()
-														: selectedCycleDetails.startDate
+													selectedCycleDetails?.startDate
 												}
 												maximumDate={selectedCycleDetails.endDate}
 												isDateRangeTextFieldVisible={false}

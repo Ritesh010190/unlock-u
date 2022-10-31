@@ -42,7 +42,7 @@ import { checkPermission } from '../../../config/rolePermission';
 import { createOkrs } from '../../Admin/AdminConstant';
 import { WeeklyCheckIns } from '../WeeklyCheckIns';
 import OrganisationChart from '../OrganisationChart';
-import { AlignObjectiveIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
+import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
@@ -154,6 +154,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [prevCycleMsg, setPrevCycleMsg] = useState<boolean>(false);
 	//For Pop-ups if cycle change using cycle selector inside calendar (Editing Future and current Cycle OKRs OP-7349) (not during creating)
 	const [editModee, setEditModee] = useState(false);
+	const [openImportDrawer, setOpenImportDrawer] = useState<any>(false);
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -635,7 +636,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
 						item.currentValue = value;
-						// item.isScored = true;
+						item.isScored = true;
 						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = newScore;
@@ -660,7 +661,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						if (keys.goalKeyId === goalKeyId) {
 							goalData = item;
 							keys.currentValue = value;
-							// keys.isScored = true;
+							keys.isScored = true;
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = newScore;
@@ -996,6 +997,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		setAddContributorOpen(false);
 		setAddContributorOpen1(true);
 	};
+	const handleOpenImportDrawer = (event: any) => {
+		setOpenImportDrawer(true);
+	};
 
 	const getListing = () => {
 		//let okrList = showArchiveList ? myArchiveGoalList : myGoalList;
@@ -1008,7 +1012,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					  props.listOkrResult.myGoalOkrResponses &&
 					  props.listOkrResult.myGoalOkrResponses.length > 0
 					? getListHeader()
-					: (showAddGoal && Object.keys(cardDashboard).length > 0) ||
+					: (showAddGoal && cardDashboard && Object.keys(cardDashboard).length > 0) ||
 					  (props.alignmentFilterData && props.alignmentFilterData.length > 0)
 					? getListHeader()
 					: ''}
@@ -1125,7 +1129,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									<Typography variant='h2'>{t('NoRecord')}</Typography>
 									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
 								</Box>
-							) : currentRoute === '/team-view' && listOkrResult.myGoalOkrResponses.length === 0 ? (
+							) : window?.location?.href?.includes('/team-view') && listOkrResult.myGoalOkrResponses.length === 0 ? (
 								<Box textAlign='center' className='pad-container'>
 									<AnimatedIcon
 										className=''
@@ -1140,14 +1144,14 @@ export const OkrListing: React.FC<any> = (props) => {
 							) : (
 								<Box
 									className={`pad-container ${
-										Object.keys(cardDashboard).length > 0 ||
+										(cardDashboard && Object.keys(cardDashboard).length > 0) ||
 										(props.alignmentFilterData && props.alignmentFilterData.length > 0)
 											? 'no-okr-area'
 											: 'no-records-area'
 									}`}
 								>
 									<Box className='no-record-message'>
-										{Object.keys(cardDashboard).length > 0 ||
+										{(cardDashboard && Object.keys(cardDashboard).length > 0) ||
 										(props.alignmentFilterData && props.alignmentFilterData.length > 0) ? (
 											<>
 												<Typography variant='h2' component='h2'>
@@ -1199,6 +1203,28 @@ export const OkrListing: React.FC<any> = (props) => {
 													<Box className='card-right'>
 														<OKRButton
 															title={t('contributeToColleague')}
+															className='add-btn-white'
+															id='contri-to-collegue'
+															icon={<AddIconSvg />}
+														/>
+													</Box>
+												</Box>
+												<Box
+													className={`create-align-card import-okr-card ${addContributorAnchorEl1 ? 'active' : ''}`}
+													onClick={(e) => {
+														handleOpenImportDrawer(e);
+													}}
+												>
+													<Box className='card-left'>
+														<ImportOkrsIcon />
+														<Box>
+															<Typography variant='h2'>{t('importOkrsLevel')}</Typography>
+															<Typography>{t('startImportOKRMsg')}</Typography>
+														</Box>
+													</Box>
+													<Box className='card-right'>
+														<OKRButton
+															title={t('importOkrsLevel')}
 															className='add-btn-white'
 															id='contri-to-collegue'
 															icon={<AddIconSvg />}
@@ -1615,6 +1641,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					}
 					setMyGoalList(updatedOkr);
 					showApiMsgs(response?.data?.messageList?.Result, 'success');
+					fetchOkr(); // Added to reset OKR list in Dashboard for OP-11150
 				} else {
 					showApiMsgs(t('deletedMessageFail', { message: `${message}` }), 'error');
 				}
@@ -1872,6 +1899,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabValue]);
 
+	useEffect(() => {
+		if (props.userImpersonated?.redirection && tabValue !== 0) {
+			setTabValue(0);
+			props.isImpersonated({});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [props.userImpersonated]);
+
 	const handleTabChange = (event: any, newValue: Number) => {
 		setLastProgressUpdate({});
 		removeLocalStorageItem('lastSavedGoal');
@@ -1960,8 +1995,11 @@ export const OkrListing: React.FC<any> = (props) => {
 	}, [openAddContributorDrawer]);
 
 	const handleBackBtn = () => {
-		props.updateCurrentCycleId(props.cycleIdDetails);
+		props.resetOkr();
+		let cycleObj = JSON.parse(JSON.stringify(props.cycleIdDetails));
+		props.updateCurrentCycleId(cycleObj);
 	};
+
 	const scrollToTop = (e: any) => {
 		if (props.isFutureCycle === true) {
 			setTimeout(function () {
@@ -2095,7 +2133,19 @@ export const OkrListing: React.FC<any> = (props) => {
 
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 							{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
-								<CreateAlignOkr {...props} showAddGoalForm={showAddGoalFormAndUpdateList} panelOpenFrom={HOME} />
+								<CreateAlignOkr
+									{...props}
+									setOpenImportDrawer={setOpenImportDrawer}
+									year={year}
+									cycleId={cycleId}
+									showApiMsgs={showApiMsgs}
+									setLoader={setLoader}
+									handleOpenImportDrawer={handleOpenImportDrawer}
+									openImportDrawer={openImportDrawer}
+									showAddGoalForm={showAddGoalFormAndUpdateList}
+									panelOpenFrom={HOME}
+									setTabValue={setTabValue}
+								/>
 							) : (
 								<></>
 							)}
@@ -2115,7 +2165,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						props.listOkrResult.myGoalOkrResponses.length > 0) ||
 						(showArchiveList && myArchiveGoalList && myArchiveGoalList.length > 0))) ||
 					showProgressCard ||
-					Object.keys(cardDashboard).length > 0 ||
+					(cardDashboard && Object.keys(cardDashboard).length > 0) ||
 					(props.alignmentFilterData && props.alignmentFilterData.length > 0)) && (
 					<Dashboard cardDashboard={cardDashboard} handleCardClick={handleCardClick} {...props} />
 				)}

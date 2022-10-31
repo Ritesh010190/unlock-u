@@ -38,6 +38,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		fileUploaded: false,
 	});
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
+	const [isInviteUser, setIsInviteUser] = useState<boolean>(false);
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const loggedInUserDetail = getUserDetails();
 
@@ -207,6 +208,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		if (uploadFileData.filePath) {
 			const formData = new FormData();
 			formData.append('formFile', uploadFileData.filePath);
+			formData.append('isEmailSend', isInviteUser ? 'true' : 'false');
 			const response = await props.uploadUser(formData);
 			if (Boolean(response) && response.data && response.data) {
 				setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
@@ -327,6 +329,8 @@ export const CreateUser: React.FC<any> = (props) => {
 							validateBulkUsers={validateBulkUsers}
 							setValidationInProgress={setValidationInProgress}
 							setLoader={setLoader}
+							setIsInviteUser={setIsInviteUser}
+							isInviteUser={isInviteUser}
 						/>
 					</Box>
 				}
