@@ -7,6 +7,8 @@ import {
 	getGuidedTourActivityDataApi,
 	isFederationUserApi,
 	getVersionDetailsAPI,
+	getUserVersionAPI,
+	updateUserVersionAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -247,3 +249,69 @@ export const cycleDetailsUpdated = (data) => ({
 	type: actionTypes.IS_CYCLE_CHANGED,
 	payload: data,
 });
+
+const isUserVersionPending = () => ({
+	type: actionTypes.USER_VERSION_STATUS_PENDING,
+});
+const isUserVersionCompleted = (payload) => ({
+	type: actionTypes.USER_VERSION_STATUS_SUCCESS,
+	payload,
+});
+const isUserVersionFailed = (error) => ({
+	type: actionTypes.USER_VERSION_STATUS_FAILED,
+	error,
+});
+
+export const getUserVersion = () => {
+	return (dispatch) => {
+		dispatch(isUserVersionPending());
+		return getUserVersionAPI()
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(isUserVersionCompleted(response.data));
+				} else {
+					dispatch(isUserVersionFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(isUserVersionFailed(error));
+			});
+	};
+};
+
+const userVersionUpdatePending = () => ({
+	type: actionTypes.UPDATE_USER_VERSION_STATUS_PENDING,
+});
+const userVersionUpdateCompleted = (payload) => ({
+	type: actionTypes.UPDATE_USER_VERSION_STATUS_SUCCESS,
+	payload,
+});
+const userVersionUpdateFailed = (error) => ({
+	type: actionTypes.UPDATE_USER_VERSION_STATUS_FAILED,
+	error,
+});
+
+export const updateGetUserVersion = (data, showTooltip) => {
+	return (dispatch) => {
+		dispatch(userVersionUpdatePending());
+		return updateUserVersionAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					let customData = response.data;
+					customData.showTooltip = showTooltip;
+					dispatch(userVersionUpdateCompleted(customData));
+				} else {
+					dispatch(userVersionUpdateFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(userVersionUpdateFailed(error));
+			});
+	};
+};
+
+export const updateUserVersion = () => {
+	return {
+		type: actionTypes.UPDATE_USER_VERSION,
+	};
+};

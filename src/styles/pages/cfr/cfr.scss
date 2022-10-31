@@ -554,9 +554,34 @@
 	}
 
 	blockquote {
-		border-left: 5px solid $color-primary2;
+		border-left: 5px solid rgba($color-primary2, 0.2);
 		margin: 5px 0;
 		padding: 5px;
+	}
+	table {
+		font-family: $font-family-lato;
+		border-collapse: collapse;
+		width: 100%;
+	}
+
+	table td,
+	table th,
+	table {
+		border: 1px solid $color-white;
+		padding: 8px;
+		border-collapse: collapse;
+	}
+	table tr {
+		background-color: $color-hover;
+	}
+	table tr:nth-child(even) {
+		background-color: rgba($color-hover, 0.5);
+	}
+	table th {
+		padding-top: 12px;
+		padding-bottom: 12px;
+		text-align: left;
+		font-weight: $font-weight-bold;
 	}
 }
 .cfr-list {

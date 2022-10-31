@@ -373,6 +373,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									selectedDate={selectedDate}
 									setIsDataSaving={setIsDataSaving}
 									defaultCheckInData={defaultCheckInData}
+									{...props}
 								/>
 							) : (
 								<Box className='loading-center'>
