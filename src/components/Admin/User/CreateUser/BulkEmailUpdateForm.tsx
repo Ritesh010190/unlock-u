@@ -184,8 +184,10 @@ export const BulkEmailUpdateForm: React.FC<any> = (props) => {
 				<Box className='note-text' id='uploaded-file-details'>
 					<Typography variant='body1' className='short-des-text'>
 						<strong>{t('RoleEditNote')}:</strong> <br />
-						{t('bulkUpdateEmailNotify')} <br />
-						{t('bulkUpdateNotificationText')}
+						{t('bulkUpdateEmailNotify')} 
+						
+						{/* <br />
+						{t('bulkUpdateNotificationText')} */}
 					</Typography>
 				</Box>
 			</Box>

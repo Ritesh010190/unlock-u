@@ -12,6 +12,7 @@ import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
 import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import moment from 'moment';
 import AlertDialog from '../../Common/Dialog';
+import CkEditor from '../../Common/CkEditor/CkEditor';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -33,35 +34,38 @@ export const QuesAns: React.FC<any> = (props) => {
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
 
-	useEffect(() => {
-		document.addEventListener('click', handleClickOutside, true);
-		return () => {
-			document.removeEventListener('click', handleClickOutside, true);
-		};
-	}, [isFormEdited]);
+	// useEffect(() => {
+	// 	document.addEventListener('click', handleClickOutside, true);
+	// 	return () => {
+	// 		document.removeEventListener('click', handleClickOutside, true);
+	// 	};
+	// }, [isFormEdited]);
 
 	const isDataChanged = () => {
 		let isChanged = false;
 		defaultCheckInData.forEach((element: any, index: number) => {
 			if (element?.checkInDetails !== checkInData[index].checkInDetails) {
 				if (
-					(!checkInData[index].checkInDetails || checkInData[index].checkInDetails?.trim() === '' || checkInData[index].checkInDetails?.trim() === '<p></p>' ||
-						checkInData[index].checkInDetails?.trim() === '<p><br></p>') && element.checkInDetails === '') {
-					
-				} else{
+					(!checkInData[index].checkInDetails ||
+						checkInData[index].checkInDetails?.trim() === '' ||
+						checkInData[index].checkInDetails?.trim() === '<p></p>' ||
+						checkInData[index].checkInDetails?.trim() === '<p><br></p>') &&
+					element.checkInDetails === ''
+				) {
+				} else {
 					isChanged = true;
 				}
 			}
 		});
 		return isChanged;
-	}
+	};
 	const handleClickOutside = (event: any) => {
 		if (ref.current && !ref.current?.contains(event.target) && isFormEdited && isDataChanged()) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
-			if (dialogDiv.length === 0 || (!dialogDiv[0].contains(event.target))) {
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
 				event.stopPropagation();
-				setModalProps({ open: true, event: event })
+				setModalProps({ open: true, event: event });
 			}
 		} else {
 		}
@@ -147,23 +151,24 @@ export const QuesAns: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				) : (
-					<List component='ul' disablePadding className='ques-ans-list'>
+					<Box className='ques-ans-list'>
 						{checkInData &&
 							checkInData.length > 0 &&
 							checkInData.map((item: any, index: number) => (
-								<ListItem key={index}>
+								<Box className='ques-ans-list-inner' key={index}>
 									<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
 									<Typography variant='h3'>{item.checkInPoints}</Typography>
 									<Box className='ans-box editior-pane'>
 										{canCheckInEdit() && !(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
-											<SfEditor
+											<CkEditor 
+												{...props}
 												className={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
 												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
 												value={item.checkInDetails}
 												skipBlankCheck={true}
 												handleEditorChange={(value: string) => {
-													setIsFormEdited(true)
-													handleQuestionChange(value, item, index)
+													setIsFormEdited(true);
+													handleQuestionChange(value, item, index);
 												}}
 												id={`question-${index}`}
 												editorId={`question-${index}`}
@@ -176,9 +181,9 @@ export const QuesAns: React.FC<any> = (props) => {
 											></Box>
 										)}
 									</Box>
-								</ListItem>
+								</Box>
 							))}
-					</List>
+					</Box>
 				)}
 
 				{canCheckInEdit() && checkInData && checkInData.length > 0 && (
@@ -203,14 +208,13 @@ export const QuesAns: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				)}
-				{modalProps.open && (
+				{/* {modalProps.open && (
 					<AlertDialog
-						module='checkinUnsaved'
 						message={t('checkinUnsavedMessage')}
 						handleCloseModal={handleCloseModal}
 						modalOpen={modalProps.open}
 					/>
-				)}
+				)} */}
 			</div>
 		</>
 	);

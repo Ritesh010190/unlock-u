@@ -774,11 +774,15 @@ body {
 		max-width: 432px;
 		.MuiDialogContent-root {
 			padding: 0;
-			text-align: left;
-			max-width: 75%;
+			max-width: 100%;
+			@include flex;
+			@include align-items(center);
+			flex-direction: column;
+			text-align: center;
 			@include animation(fade-in 1.8s);
 			svg {
 				margin-bottom: 1em;
+				margin-left: 1em;
 			}
 			p {
 				padding-bottom: 2em;
@@ -787,8 +791,8 @@ body {
 		}
 		.MuiDialogActions-root {
 			padding: 0;
-			@include justify-content(flex-end);
 			@include animation(fade-in 2.1s);
+			@include justify-content(center);
 		}
 	}
 	&.relogin-dialog {
