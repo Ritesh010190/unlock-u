@@ -7,6 +7,7 @@ import { RolesPermissionList } from './AddRolePermission';
 import { checkPermission } from '../../config/rolePermission';
 import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
 import { User } from './User';
+import OrganizationChart from './d3OrgChart/OrganizationChart';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
@@ -90,6 +91,9 @@ export const Admin: React.FC<any> = (props: any) => {
 						handleMenuClick={handleMenuClick}
 						openAddTeamDrawer={openAddTeamDrawer}
 					/>
+				</AdminTabPanel>
+				<AdminTabPanel value={tabSelected} index={3} className='admin-org-tab'>
+					<OrganizationChart />
 				</AdminTabPanel>
 
 				{openRolePermissionDrawer && (tabSelected === 0 || tabSelected === 2) && (
