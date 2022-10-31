@@ -49,6 +49,7 @@ import OkrNature from '../../Common/OkrNature';
 import AddNewKr from '../../Common/AddNewKr';
 import { KrConfidencePopper } from '../../Common/KrConfidencePopper';
 import { WeeklyTrendDetails } from '../../Common/WeeklyTrendDetails';
+import Confetti from 'react-confetti';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -1360,6 +1361,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
 								>
+									<Box className={'confetti'}>
+										<Confetti className='canvas' numberOfPieces={300} gravity={0.17} />
+									</Box>
 									<Box className='my-obj-listing-inner'>
 										<List component='ul'>
 											<ListItem className='okr-col1 okr-drag-wrap'>
