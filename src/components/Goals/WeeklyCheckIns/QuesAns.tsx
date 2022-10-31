@@ -33,12 +33,12 @@ export const QuesAns: React.FC<any> = (props) => {
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
 
-	useEffect(() => {
-		document.addEventListener('click', handleClickOutside, true);
-		return () => {
-			document.removeEventListener('click', handleClickOutside, true);
-		};
-	}, [isFormEdited]);
+	// useEffect(() => {
+	// 	document.addEventListener('click', handleClickOutside, true);
+	// 	return () => {
+	// 		document.removeEventListener('click', handleClickOutside, true);
+	// 	};
+	// }, [isFormEdited]);
 
 	const isDataChanged = () => {
 		let isChanged = false;
@@ -150,11 +150,11 @@ export const QuesAns: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				) : (
-					<List component='ul' disablePadding className='ques-ans-list'>
+					<Box className='ques-ans-list'>
 						{checkInData &&
 							checkInData.length > 0 &&
 							checkInData.map((item: any, index: number) => (
-								<ListItem key={index}>
+								<Box className='ques-ans-list-inner' key={index}>
 									<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
 									<Typography variant='h3'>{item.checkInPoints}</Typography>
 									<Box className='ans-box editior-pane'>
@@ -179,9 +179,9 @@ export const QuesAns: React.FC<any> = (props) => {
 											></Box>
 										)}
 									</Box>
-								</ListItem>
+								</Box>
 							))}
-					</List>
+					</Box>
 				)}
 
 				{canCheckInEdit() && checkInData && checkInData.length > 0 && (
@@ -206,13 +206,13 @@ export const QuesAns: React.FC<any> = (props) => {
 						</Box>
 					</Box>
 				)}
-				{modalProps.open && (
+				{/* {modalProps.open && (
 					<AlertDialog
 						message={t('checkinUnsavedMessage')}
 						handleCloseModal={handleCloseModal}
 						modalOpen={modalProps.open}
 					/>
-				)}
+				)} */}
 			</div>
 		</>
 	);

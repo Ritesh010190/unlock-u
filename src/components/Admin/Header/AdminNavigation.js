@@ -49,7 +49,7 @@ export default function AdminNavigation(props) {
 				}}
 			>
 				<Link>{t('insights')}</Link>
-			</MenuItem> */}
+			</MenuItem>*/}
 			<MenuItem
 				className={currentRoute === ADMIN ? 'active' : ''}
 				onClick={(e) => {
