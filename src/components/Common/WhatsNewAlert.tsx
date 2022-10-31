@@ -47,7 +47,7 @@ export const WhatsNewAlert: React.FC<any> = (props) => {
 
 	const handleUpdateVersionUpdate = async (showTooltip: boolean) => {
 		if (!showTooltip) {
-			window.open('https://admin-dev.unlockokr.com/dashboard', '_blank');
+			window.open(process.env.REACT_APP_WHATS_NEW, '_blank');
 		}
 		setShowWhatsNew(false);
 		dispatch(updateGetUserVersion(userVersion.versionId, showTooltip));

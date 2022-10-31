@@ -251,7 +251,7 @@ export default function DrawerList(props) {
 				</MenuList> */}
 				<MenuList className='bottom-link-info'>
 					<MenuItem id='whats-new'>
-						<a rel='noreferrer' target='_blank' href='https://admin-dev.unlockokr.com/dashboard'>
+						<a rel='noreferrer' target='_blank' href={process.env.REACT_APP_WHATS_NEW}>
 							<WhatsNewIcon />
 							<Typography>{t('whatsNew')}</Typography>
 						</a>
