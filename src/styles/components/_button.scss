@@ -257,11 +257,11 @@ body {
 	}
 	///////  from old base.scss
 	.drawer-close-btn {
-		width: 1.75em;
-		height: 1.75em;
+		width: 28px;
+		height: 28px;
 		position: absolute;
-		left: -0.75em;
-		top: 3em;
+		left: -14px;
+		top: 46px;
 		background: $color-white;
 		z-index: 1;
 		@include box-shadow(0px 4px 30px rgba(0, 0, 0, 0.15));
@@ -612,7 +612,7 @@ body {
 		}
 		&.Mui-disabled {
 			border-color: $color-secondary1;
-			color: $color-secondary1;
+			color: $color-secondary1 !important;
 			//cursor: text;
 			.MuiButton-label {
 				//cursor: text;
@@ -663,6 +663,20 @@ body {
 		&:hover,
 		&.Mui-selected {
 			background-color: $color-hover;
+		}
+	}
+	.editIcon {
+		width: 24px;
+		height: 24px;
+		margin-left: 5px !important;
+		padding: 0px !important;
+		@include border-radius(100%);
+		svg {
+			width: 14px;
+			height: 14px;
+			path {
+				fill: $color-primary1;
+			}
 		}
 	}
 }

@@ -32,14 +32,16 @@ export default function AdminNavigation(props) {
 			>
 				<Link>{t('alignmentMaps')}</Link>
 			</MenuItem>
-			{props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && <MenuItem
-				className={currentRoute === REPORTS ? 'active' : ''}
-				onClick={(e) => {
-					props.switchUser(e, 'user', REPORTS);
-				}}
-			>
-				<Link>{t('reports')}</Link>
-			</MenuItem>}
+			{props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
+				<MenuItem
+					className={currentRoute === REPORTS ? 'active' : ''}
+					onClick={(e) => {
+						props.switchUser(e, 'user', REPORTS);
+					}}
+				>
+					<Link>{t('reports')}</Link>
+				</MenuItem>
+			)}
 			{/* <MenuItem
 				className={currentRoute === INSIGHT ? 'active' : ''}
 				onClick={(e) => {

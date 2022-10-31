@@ -77,6 +77,7 @@ export const QuesAns: React.FC<any> = (props) => {
 			const clonedNativeEvent = document.createEvent('HTMLEvents');
 			clonedNativeEvent.initEvent('click', true, false);
 			target.dispatchEvent(clonedNativeEvent);
+		} else {
 		}
 		setModalProps({ open: false, event: {} });
 	};
@@ -207,7 +208,6 @@ export const QuesAns: React.FC<any> = (props) => {
 				)}
 				{/* {modalProps.open && (
 					<AlertDialog
-						module='checkinUnsaved'
 						message={t('checkinUnsavedMessage')}
 						handleCloseModal={handleCloseModal}
 						modalOpen={modalProps.open}

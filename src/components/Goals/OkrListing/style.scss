@@ -485,6 +485,7 @@
 				}
 			}
 			&.show-highlighted {
+				scroll-margin: 60px;
 				.my-obj-listing-inner,
 				ul {
 					background-color: $color-okr-highlighter !important;
@@ -1481,9 +1482,16 @@
 				width: calc(100% - 42px);
 				.MuiInputBase-root {
 					background: $color-white;
+					.MuiTypography-body1 {
+						font-size: $font-size-h5;
+					}
 				}
 				.MuiInputAdornment-root {
 					margin-right: 4px;
+					svg {
+						width: 12px;
+						height: 12px;
+					}
 				}
 			}
 			.progress-owner-percent {

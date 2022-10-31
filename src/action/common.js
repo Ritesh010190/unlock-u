@@ -6,6 +6,7 @@ import {
 	getGuidedTourDataApi,
 	getGuidedTourActivityDataApi,
 	isFederationUserApi,
+	getVersionDetailsAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -207,4 +208,42 @@ export const teamCycleDetails = (payload) => ({
 export const showIdleStatePopup = (payload) => ({
 	type: actionTypes.IDLE_STATE_SESSION_EXPIRE,
 	payload,
+});
+
+export const isImpersonated = (payload) => ({
+	type: actionTypes.IS_PERSONATED_USER,
+	payload,
+});
+
+const isVersionPending = () => ({
+	type: actionTypes.IS_VERSION_PENDING,
+});
+const isVersionCompleted = (payload) => ({
+	type: actionTypes.IS_VERSION_SUCCESS,
+	payload,
+});
+const isVersionFailed = (error) => ({
+	type: actionTypes.IS_VERSION_FAILED,
+	error,
+});
+export const getVersionDetails = () => {
+	return (dispatch) => {
+		dispatch(isVersionPending());
+		return getVersionDetailsAPI()
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(isVersionCompleted(response.data));
+				} else {
+					dispatch(isVersionFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(isVersionFailed(error));
+			});
+	};
+};
+
+export const cycleDetailsUpdated = (data) => ({
+	type: actionTypes.IS_CYCLE_CHANGED,
+	payload: data,
 });

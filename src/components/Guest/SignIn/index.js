@@ -16,6 +16,7 @@ import { WithoutHttpDefaultOrigin, AZURE_LOGOUTURI } from '../../../config/const
 import { callLoginPostAPI } from '../../../config/graph';
 import jwtDecode from 'jwt-decode';
 import { Typography } from '@material-ui/core';
+import { getDecryptString } from '../../../config/utils';
 
 const ProfileContent = (props) => {
 	const { t } = useTranslation();
@@ -32,7 +33,7 @@ const ProfileContent = (props) => {
 		const userToken = jwtDecode(getLocalStorageItem('tokenId'));
 		try {
 			document.getElementById('loading-typo').remove();
-		} catch {}
+		} catch { }
 		try {
 			props
 				.tenantAction({
@@ -44,7 +45,22 @@ const ProfileContent = (props) => {
 					if (resp.data.status === 200) {
 						props.setFormData({ ...props.formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
 						setTimeout(() => {
-							props.azureSignInAction({});
+							let imperonateData = getLocalStorageItem('impersonateUserDetail')
+								? JSON.parse(getLocalStorageItem('impersonateUserDetail'))
+								: {};
+							if (imperonateData.isImpersonate) {
+								let imperonateDataObj = {
+									isImpersonate: true,
+									impersonateUser: imperonateData.emailId,
+									impersonatedByUser: userToken.email,
+									impersonatedById: 1,
+									impersonatedByUserName: `${accounts[0].username}`,
+									impersonatedBySupport: true,
+								};
+								props.azureSignInActionImpersonate(imperonateDataObj);
+							} else {
+								props.azureSignInAction({});
+							}
 						}, 2000);
 					} else {
 						if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
@@ -168,7 +184,10 @@ export default function Login(props) {
 		let id = queryString[1] ? queryString[1] : '';
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
 		// console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
-		if (id !== '') {
+		const isImpersonateDetail = getDecryptString(id);
+		const isImpersonateDetailObj = isImpersonateDetail ? JSON.parse(isImpersonateDetail) : '';
+		setLocalStorageItem('impersonateUserDetail', isImpersonateDetail);
+		if (id !== '' && isImpersonateDetailObj && !isImpersonateDetailObj.isImpersonate) {
 			setLocalStorageItem('isAzureLogout', 'false');
 			callLoginPostAPI(id).then((response) => {
 				if (response.status === 401) {
@@ -277,6 +296,7 @@ export default function Login(props) {
 									removeLocalStorageItem('redirectUrl');
 								}
 								props.history.push(HOME);
+								removeLocalStorageItem('impersonateUserDetail');
 							}
 						} else {
 							setLocalStorageItem('LoginAs', 'user');
@@ -286,18 +306,19 @@ export default function Login(props) {
 					} else {
 						setLocalStorageItem('LoginAs', 'user');
 						props.history.push(HOME);
+						removeLocalStorageItem('impersonateUserDetail');
 					}
 				});
 			}
 
 			//== update onboarding count and call onboarding API if applicable
 			props.updateOnboardingCount({ skipCount: props.entity.skipCount, readyCount: props.entity.readyCount });
-			if (
-				!props.entity.lastLoginTime ||
-				(props.entity && parseInt(props.entity.readyCount) + parseInt(props.entity.skipCount) < 2)
-			) {
-				props.getOnboarding();
-			}
+			// if (
+			// 	!props.entity.lastLoginTime ||
+			// 	(props.entity && parseInt(props.entity.readyCount) + parseInt(props.entity.skipCount) < 2)
+			// ) {
+			// 	props.getOnboarding();
+			// }
 			//window.location.reload();
 		} else if (props.signInStatus === 400) {
 			const responseAPI = props.messageList;

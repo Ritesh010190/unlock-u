@@ -85,8 +85,17 @@
 			padding-bottom: 1em;
 		}
 	}
+	> .dropdown-item {
+		&.active {
+			background-color: $color-hover;
+		}
+	}
 }
 
 .rbt-loader {
 	display: none !important;
+}
+
+.rbt-menu > .dropdown-item.active {
+	background-color: $color-hover;
 }

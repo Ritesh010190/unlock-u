@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, ClickAwayListener, Button, Box } from '@material-ui/core';
+import { Avatar, Typography, ClickAwayListener, Button, Box, Tooltip } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
@@ -102,8 +102,15 @@ const GlobalSearch = (props) => {
 		}
 		const { entityList, paggingInfo } = resp?.data || {};
 		let list = entityList;
-		if (props.module === 'feedback' || props.module === 'myGoal' || props.module === 'global') {
-			list = entityList && entityList.filter((item) => item.employeeId !== userDetail.employeeId);
+		let loggedInUserDetail = JSON.parse(getLocalStorageItem('userDetail'));
+		if (
+			props.module === 'feedback' ||
+			props.module === 'myGoal' ||
+			props.module === 'global' ||
+			props.module === 'profile' ||
+			props.module === 'peopleSearch'
+		) {
+			list = entityList && entityList.filter((item) => item.employeeId !== loggedInUserDetail.employeeId);
 			//removing selected employees from the list
 			if (list && list.length > 0 && props.formData) {
 				list = list.filter(
@@ -128,6 +135,13 @@ const GlobalSearch = (props) => {
 			return `${firstName.charAt(0)}${lastName.charAt(0)}`;
 		}
 		return firstName ? firstName.slice(2) : '';
+	};
+
+	const getTeamNameInitials = ({ fullName }) => {
+		if (fullName) {
+			const name = fullName.trim().replace(/\s\s+/g, ' ').split(' ');
+			return `${name[0].charAt(0).toUpperCase()}${name[1] ? name[1].charAt(0).toUpperCase() : ''}`;
+		}
 	};
 
 	const NoRecordFound = ({ text }) => {
@@ -208,7 +222,12 @@ const GlobalSearch = (props) => {
 	const _handleOnChange = (selected) => {
 		props.updatePage(1);
 
-		if (props.module === 'feedback' || props.module === 'myGoal') {
+		if (
+			props.module === 'feedback' ||
+			props.module === 'myGoal' ||
+			props.module === 'profile' ||
+			props.module === 'peopleSearch'
+		) {
 			if (!selected.find((item) => item.employeeId === userDetail.employeeId)) {
 				props.onSelectedUser(selected);
 				setSearchClass(false);
@@ -216,9 +235,9 @@ const GlobalSearch = (props) => {
 			setInitial({ ...initial, selected });
 			if (props.module === 'myGoal') {
 				try {
-					ref.current.blur();
+					ref.current && ref.current.blur();
 				} catch (err) { }
-				ref.current.clear();
+				ref.current && ref.current.clear();
 				setInitial({
 					isLoading: false,
 					options: [],
@@ -231,9 +250,16 @@ const GlobalSearch = (props) => {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
 			setSearchClass(false);
+		} else if (props.module === 'global') {
+			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+			props.resetOkr();
+			props.updatePrevRoute(props.currentRoute);
+			history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+			ref.current && ref.current.clear();
 		} else {
 			try {
-				ref.current.clear();
+				ref.current && ref.current.clear();
 				setInitial({
 					isLoading: false,
 					options: [],
@@ -337,6 +363,7 @@ const GlobalSearch = (props) => {
 					delay={100}
 					minLength={3}
 					maxResults={5}
+					autoFocus={module === 'profile' || module === 'peopleSearch' ? true : false}
 					isLoading={loading}
 					onPaginate={_handlePagination}
 					onChange={_handleOnChange}
@@ -373,9 +400,29 @@ const GlobalSearch = (props) => {
 											<Typography variant='h4' key={option.employeeId} id={`src-user-name-${option.employeeId}`}>
 												<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
 											</Typography>
-											<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
-												{option.designation}
-											</Typography>
+											{module === 'profile' ? (
+												<Box className='des-with-team'>
+													{option.emailId && option.emailId.length > 22 ? (
+														<Tooltip arrow title={option.emailId}>
+															<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+																{option.emailId.substring(0, 22)}...
+															</Typography>
+														</Tooltip>
+													) : (
+														<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+															{option.emailId}
+														</Typography>
+													)}
+												</Box>
+											) : module === 'peopleSearch' ? (
+												<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+													{option.emailId}
+												</Typography>
+											) : (
+												<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+													{option.designation}
+												</Typography>
+											)}
 										</Box>
 
 										{module === 'global' && (

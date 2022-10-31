@@ -104,6 +104,8 @@
 				padding: 0;
 				height: 15px;
 				display: block;
+				@include border-radius(15px);
+				overflow: hidden;
 				.MuiSlider-rail {
 					height: 15px;
 					opacity: 1;

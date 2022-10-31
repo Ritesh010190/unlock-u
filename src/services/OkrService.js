@@ -72,6 +72,10 @@ import {
 	FREE_TRIAL_DOMAIN,
 	FREE_TRIAL_PASSWORD,
 	PEOPLEVIEW_PERSONAL_FEEDBACK,
+	OKR_IMPORT,
+	OKR_CATEGORY_IMPORT,
+	MY_OKR_IMPORT,
+	CHECKIN_VISIBILTY_UPDATE_DATA,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -165,6 +169,7 @@ export const checkInDates = (data) => getRequest(`${CHECKINDATES}?${data}`, data
 export const checkInData = (data) => getRequest(`${CHECKINDATA}?${data}`, data);
 export const getReportingEmployeeDataAPI = (data) => getRequest(`${DIRECT_REPORTEES}/${data}`, data);
 export const postCheckInAPI = (data) => postRequest(`${CHECKINDATA}`, data);
+export const updateCheckInVisibilityDataApi = (data) => putRequest(`${CHECKIN_VISIBILTY_UPDATE_DATA}?${data}`, data);
 
 //Confidence
 export const updateConfidenceApi = (data) => putRequest(`${UPDATE_CONFIDENCE}`, data);
@@ -178,3 +183,8 @@ export const freeTrialApiEmailId = (data) =>
 export const freeTrialApiDomain = (data) => postRequestFreeTrial(`${FREE_TRIAL_DOMAIN}`, data, { isProfileUrl: true });
 export const freeTrialApiPassword = (data) =>
 	postRequestFreeTrial(`${FREE_TRIAL_PASSWORD}`, data, { isProfileUrl: true });
+
+export const getOkrImportApi = (data) => getRequest(`${OKR_IMPORT}`);
+export const getOkrImportCategoryApi = (data) => getRequest(`${OKR_CATEGORY_IMPORT}`);
+export const postOkrImportApi = (data) => postRequest(`${OKR_IMPORT}`, data);
+export const postMyOkrImportApi = (data) => postRequest(`${MY_OKR_IMPORT}`, data);

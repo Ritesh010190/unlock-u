@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -34,11 +35,13 @@ const TenureStepper = (props) => {
 	const theme = '';
 	const { t } = useTranslation();
 	const handleNext = () => {
+		props.resetOkr();
 		setActiveStep((prevActiveStep) => prevActiveStep + 1);
 		props.updateStepper(stepper[activeStep + 1]?.id, stepper[activeStep + 1], stepper[activeStep + 1]?.year);
 	};
 
 	const handleBack = () => {
+		props.resetOkr();
 		setActiveStep((prevActiveStep) => prevActiveStep - 1);
 		props.updateStepper(stepper[activeStep - 1]?.id, stepper[activeStep - 1], stepper[activeStep - 1]?.year);
 	};
@@ -53,22 +56,25 @@ const TenureStepper = (props) => {
 		} else {
 			props.setPastCycles(false);
 		}
+		// props.resetOkr();
 		setSelectedCycle(stepper[activeStep]);
 		props.getUserSelectedCycle(stepper[activeStep]);
 	}, [activeStep]);
 
 	return (
 		<Box
-			className={`tenure-stepper ${stepper[activeStep].organisationCycleId !== currentCycleId ? 'not-current-cycle' : ''
-				}`}
+			className={`tenure-stepper ${
+				stepper[activeStep].organisationCycleId !== currentCycleId ? 'not-current-cycle' : ''
+			}`}
 		>
 			<OKRButton
-				title={`${props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
-					? t('futureCycle')
-					: props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID
+				title={`${
+					props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID
+						? t('futureCycle')
+						: props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID
 						? t('pastCycle')
 						: t('currentCycle')
-					}`}
+				}`}
 				text={stepper[activeStep] ? stepper[activeStep].label : ''}
 				variant='contained'
 				className='tenure-stepper-text'
@@ -110,6 +116,7 @@ const TenureStepper = (props) => {
 export default function TenureNavigation(props) {
 	const { getCycleDetails, cycleDetailsAction } = props;
 	const { t } = useTranslation();
+	const { isCycleChanged } = useSelector((state) => state.commonReducer);
 
 	const history = useHistory();
 	const [organizationCycle, setOrganizationCycle] = useState([]);
@@ -171,23 +178,6 @@ export default function TenureNavigation(props) {
 								setOrganizationCycle(resp.data.entity);
 								setStepperDetail(resp.data.entity);
 								props.teamCycleDetails(cycleDetails.cycleDetails);
-								// if (getLocalStorageItem('LoginAs') === 'user') {
-								// 	//== redirect to Url
-								// 	//== if set else redirect to HOME
-								// //	redirectToUrl();
-								// }
-								// getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
-								// 	if (resp.data.entity) {
-								// 		let isPrivate = false;
-								// 		const privateObj = response.data.entity.objectiveDetails.find(
-								// 			(item) => item.objectiveName === 'Private'
-								// 		);
-								// 		if (privateObj) {
-								// 			isPrivate = privateObj.isActive;
-								// 		}
-								// 		setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
-								// 	}
-								// });
 							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
 								showErrorPopup();
 							}
@@ -204,7 +194,7 @@ export default function TenureNavigation(props) {
 				}
 			}
 		}
-	}, []);
+	}, [isCycleChanged]);
 
 	const redirectToUrl = async () => {
 		let redirectUrl = getLocalStorageItem('redirectUrl');
@@ -442,6 +432,7 @@ export default function TenureNavigation(props) {
 	};
 
 	const redirectTo = (id, quarterData, year) => {
+		props.resetOkr();
 		handleDrawerClose();
 		setExpanded(false);
 		updateStepper(id, quarterData, year);
@@ -491,6 +482,7 @@ export default function TenureNavigation(props) {
 							setSelectedCycle={setSelectedCycle}
 							getUserSelectedCycle={props.getUserSelectedCycle}
 							userSelectedCycle={props.userSelectedCycle}
+							resetOkr={props.resetOkr}
 						/>
 					)}
 					<Drawer

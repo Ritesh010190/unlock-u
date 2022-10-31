@@ -26,6 +26,14 @@ const INITIAL_STATE = {
 	isUserAdded: false,
 	teamCycleDetails: [],
 	isSessionExpire: false,
+	userImpersonated: {
+		redirection: true,
+		tab: 0,
+		userDetails: {},
+	},
+	aboutUsDetails: null,
+	aboutUsError: null,
+	isCycleChanged: false,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -95,7 +103,6 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				userSelectedCycle: action.payload,
-				currentCycleId: action.payload,
 			};
 		case actionTypes.TEAM_CYCLE_DETAILS:
 			return {
@@ -106,6 +113,34 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				isSessionExpire: action.payload || false,
+			};
+		case actionTypes.IS_PERSONATED_USER:
+			return {
+				...state,
+				userImpersonated: action.payload,
+			};
+		case actionTypes.IS_VERSION_PENDING:
+			return {
+				...state,
+				aboutUsDetails: null,
+				aboutUsError: null,
+			};
+		case actionTypes.IS_VERSION_SUCCESS:
+			return {
+				...state,
+				aboutUsDetails: action.payload,
+				aboutUsError: null,
+			};
+		case actionTypes.IS_VERSION_FAILED:
+			return {
+				...state,
+				aboutUsDetails: null,
+				aboutUsError: action.payload,
+			};
+		case actionTypes.IS_CYCLE_CHANGED:
+			return {
+				...state,
+				isCycleChanged: action.payload,
 			};
 		default:
 			return { ...state };

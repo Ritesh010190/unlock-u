@@ -62,8 +62,11 @@ import {
 	getWeeklyTrendDetails,
 	getConfidenceAlertDetails,
 	peopleViewFeedback,
-	
 	fetchFeedbackReport,
+	getOkrImport,
+	getOkrImportCategory,
+	postOkrImport,
+	postMyOkrImport,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -101,7 +104,6 @@ import {
 	viewPersonalFeedback,
 
 } from '../../action/personalFeedback';
-import { fetchNotification } from '../../action/notification';
 import {
 	getOnboarding,
 	updateOnboarding,
@@ -193,6 +195,13 @@ const mapStateToProps = (state) => {
 		showRefreshOptionSnackBar: state.signalRReducer.showRefreshOptionSnackBar,
 		userSelectedCycle: state.commonReducer.userSelectedCycle,
 		confidenceAlertData: state.okrReducer.confidenceAlertData,
+		okrImportData: state.okrReducer.okrImportData,
+		okrImportDataStatus: state.okrReducer.okrImportDataStatus,
+		okrImportCategoryData: state.okrReducer.okrImportCategoryData,
+		okrImportCategoryDataStatus: state.okrReducer.okrImportCategoryDataStatus,
+		myOkrImportData: state.okrReducer.myOkrImportData,
+		myOkrImportDataStatus: state.okrReducer.myOkrImportDataStatus,
+
 	};
 };
 
@@ -271,7 +280,6 @@ const mapDispatchToProps = (dispatch) =>
 			changeOwnerData,
 			addAlignmentFilter,
 			getRecentContributordDetail,
-			fetchNotification,
 			getOnboarding,
 			updateOnboarding,
 			updateOnboardingCount,
@@ -315,6 +323,10 @@ const mapDispatchToProps = (dispatch) =>
 			getConfidenceAlertDetails,
 			peopleViewFeedback,
 			fetchFeedbackReport,
+			getOkrImport,
+			getOkrImportCategory,
+			postOkrImport,
+			postMyOkrImport,
 		},
 		dispatch
 	);

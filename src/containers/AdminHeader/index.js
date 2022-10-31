@@ -2,10 +2,6 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import {
 	userUnreadNotification,
-	adminUnreadNotification,
-	fetchNotification,
-	fetchNotificationForAdmin,
-	readAlerts,
 	deleteNotification,
 	readSingleNotification,
 	resetNotification,
@@ -13,7 +9,7 @@ import {
 } from '../../action/notification';
 import { fetchProgressReport, fetchFeedbackReport, fetchStatusReport, fetchQuarterReport, getGoalsDetails } from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
-import { logoutAction } from '../../action/signin';
+import { logoutAction, impersonateUser } from '../../action/signin';
 import {
 	updateRoute,
 	showLoader,
@@ -26,6 +22,7 @@ import {
 	changeCycleId,
 	getGuidedTourActivity,
 	isFederationUser,
+	isImpersonated,
 } from '../../action/common';
 import {
 	requestOneToOnePersonalFeedback,
@@ -47,6 +44,7 @@ import {
 	deleteProfilePic,
 	getProfile,
 	updateProfilePic,
+	updateImpersonateToastStatus,
 } from '../../action/users';
 
 import {
@@ -95,6 +93,7 @@ const mapStateToProps = (state) => {
 
 		isFederationUserSuccess: state.commonReducer.isFederationUserSuccess,
 		isFederationUserResult: state.commonReducer.isFederationUserResult,
+		isImpersonateToastShowed: state.usersReducer.isImpersonateToastShowed,
 	};
 };
 
@@ -103,8 +102,6 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			searchEmployee,
 			globalSearchAPIWithTeam,
-			fetchNotification,
-			fetchNotificationForAdmin,
 			deleteNotification,
 			searchCompleted,
 			searchFailed,
@@ -112,7 +109,6 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoute,
 			showLoader,
 			readSingleNotification,
-			readAlerts,
 			resetNotification,
 			updatePage,
 			getObjectiveList,
@@ -157,10 +153,12 @@ const mapDispatchToProps = (dispatch) =>
 			changeCycleId,
 			getGuidedTourActivity,
 			userUnreadNotification,
-			adminUnreadNotification,
 			getEmployeePermission,
 			getRoles,
 			isFederationUser,
+			impersonateUser,
+			updateImpersonateToastStatus,
+			isImpersonated,
 		},
 		dispatch
 	);

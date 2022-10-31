@@ -410,3 +410,13 @@
 		@include box-shadow(0 0 12px rgba($color-text-info, 0.5));
 	}
 }
+@-webkit-keyframes mymove {
+	50% {
+		@include box-shadow(0 0 12px rgba($color-text-info, 0.5));
+	}
+}
+@-moz-keyframes mymove {
+	50% {
+		@include box-shadow(0 0 12px rgba($color-text-info, 0.5));
+	}
+}

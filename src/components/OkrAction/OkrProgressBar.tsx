@@ -54,6 +54,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		showArchiveList,
 		isScoreLocked = false,
 		enqueueSnackbar,
+		hideProgressText,
 	} = props;
 	okr.krId = okr.krId ? okr.krId : okr.objectiveId;
 	let scoreValue = okr.objectiveType === 1 ? okr.krScore : okr.myScore;
@@ -107,11 +108,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (anchorEl !== null && type !== 'krAlignmentMap') {
 			// let scoreFromPercentage: any = getValueFromPercentage(okr.targetValue, scoreValue, okr.startValue);
-			setScoreInNumber(okr?.currentValue);
-			// if (okr?.isScored) {
-			// } else {
-			// 	setScoreInNumber('');
-			// }
+			if (okr?.isScored) {
+				setScoreInNumber(okr?.currentValue);
+			} else {
+				setScoreInNumber('');
+			}
+
 			let percentage: any;
 			if (okr.importedId === 0) {
 				percentage = getPercentageOfKr(okr?.startValue, okr?.currentValue, okr?.targetValue);
@@ -326,7 +328,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
-		if (parseFloat(okr.currentValue) !== parseFloat(scoreInNumber)) {
+		if (parseFloat(okr.currentValue) !== parseFloat(scoreInNumber) || !okr?.isScored) {
 			updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, scoreInNumber || 0, currentYear, parentOkr);
 		}
 		// setAnchorEl(null);
@@ -1265,7 +1267,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
-				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !hideProgressText ? (
 					<Typography variant='h6'>{t('progRestricted')}</Typography>
 				) : showTime || isScoreLocked ? (
 					<Typography className='kr-progress-action' variant='h6'>
@@ -1293,7 +1295,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								: '',
 						})}
 					</Typography>
-					{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && (
+					{(props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !hideProgressText) && (
 						<Typography variant='h6' className='addOn'>
 							{t('progRestricted')}
 						</Typography>
@@ -1541,10 +1543,25 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 						</Box>
 					</Fragment>
 				) : (
-					<></>
+					<Fragment>
+						{getKrSettingValue()}
+						<Box className='kr-progress-slider'>
+							<Box className='progress-timestamp-info'>
+								<Typography variant='h2'>
+									{okr.score}
+									<sup>%</sup>
+								</Typography>
+							</Box>
+							<Slider
+								aria-label={t('MyGoalProgressSlider')}
+								style={{ color }}
+								value={okr.score}
+							/>
+						</Box>
+					</Fragment>
 				)}
 
-				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+				{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !hideProgressText? (
 					<Typography className='kr-progress-action' variant='h6'>
 						{t('progRestricted')}
 					</Typography>
@@ -1653,7 +1670,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					  props.readOnlyView === true ||
 					  props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
 						<Box id={`kr-prg-${okr?.krUniqueId}`}>
-							{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? (
+							{props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && !hideProgressText ? (
 								<Tooltip arrow title={t('progRestricted')}>
 									<Typography className='kr-percentage' style={{ color: color }}>
 										{okr?.krScore}%
@@ -1754,9 +1771,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							disabled
 						/>
 					</Box>
-					{okr.goalProgressTime && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
-						<Typography variant='h6'>Updated {getTime(okr.goalProgressTime)}</Typography>
-					)}
+					{okr.goalProgressTime &&
+						props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID &&
+						okr.isAnyNonPendingOkr && <Typography variant='h6'>Updated {getTime(okr.goalProgressTime)}</Typography>}
 				</Box>
 			) : currentUser ||
 			  createKr ||
