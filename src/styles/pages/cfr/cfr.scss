@@ -552,7 +552,12 @@
 			font-weight: $font-weight-regular;
 		}
 	}
-
+	ul {
+		list-style-type: circle;
+	}
+	ol {
+		list-style-type: decimal;
+	}
 	blockquote {
 		border-left: 5px solid rgba($color-primary2, 0.2);
 		margin: 5px 0;

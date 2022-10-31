@@ -339,7 +339,7 @@ const MyEngagementReport: React.FC<any> = (props: any) => {
 						labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
 						colors={CHART_COLOR}
 						xAxisText={'Weeks'}
-						yAxisText={'Progress'}
+						yAxisText={'Engagement'}
 						isEngagement={isEngagement}
 					/>
 					{/* <Line
