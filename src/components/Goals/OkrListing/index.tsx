@@ -154,6 +154,15 @@ export const OkrListing: React.FC<any> = (props) => {
 	//For Pop-ups if cycle change using cycle selector inside calendar (Editing Future and current Cycle OKRs OP-7349) (not during creating)
 	const [editModee, setEditModee] = useState(false);
 	const [openImportDrawer, setOpenImportDrawer] = useState<any>(false);
+	const [isKrAchievedKr, setIsKrAchievedKr] = useState<number>(0);
+
+	useEffect(() => {
+		if (isKrAchievedKr > 0) {
+			setTimeout(() => {
+				setIsKrAchievedKr(0);
+			}, 7000);
+		}
+	}, [isKrAchievedKr]);
 
 	useEffect(() => {
 		setTimeout(() => {
@@ -622,7 +631,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore } = respData;
+			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore, targetValue } = respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -658,7 +667,11 @@ export const OkrListing: React.FC<any> = (props) => {
 				const updatedKrList = myGoalList.map((item: any) => {
 					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
 						if (keys.goalKeyId === goalKeyId) {
+							if (score >= 100) {
+								setIsKrAchievedKr(keys.goalKeyId);
+							}
 							goalData = item;
+							keys.isKrAchieved = targetValue === currentValue || currentValue > targetValue ? true : false;
 							keys.currentValue = value;
 							keys.isScored = true;
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
@@ -1081,6 +1094,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	setMyGoalList={setMyGoalList}
 																	showApiMsgs={showApiMsgs}
 																	updateConfidence={updateConfidence}
+																	isKrAchievedKr={isKrAchievedKr}
 																/>
 															</Fragment>
 														)}

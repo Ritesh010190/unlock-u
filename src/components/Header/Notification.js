@@ -697,7 +697,8 @@ export default function Notification(props) {
 				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0; // this is objective id
 				const objId = itemArray[3] ? parseInt(itemArray[3]) : 0; // this is kr id
 				// props.resetOkr();
-				setLocalStorageItem('highlightGoal', krId);
+				// setLocalStorageItem('highlightGoal', krId);
+				setLocalStorageItem('highlightGoal', objId);
 				setLocalStorageItem('highlightGoalKey', objId);
 				setLocalStorageItem('goalType', objId);
 				handleNotificationClose();

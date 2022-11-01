@@ -2357,13 +2357,14 @@ body .MuiPopover-root {
 	height: 100%;
 }
 
-.confetti{
+.confetti {
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	position: absolute;
-	top: 0;
+	top: 2px;
+	width: 100%;
 	left: 0;
 	overflow: hidden;
-	height: 103px;
+	height: 101px;
 }

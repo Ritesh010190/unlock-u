@@ -97,6 +97,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	const [newKeyList, setNewKeyList] = useState<any>([]);
 	const [isAddClicked, setIsAddClicked] = useState<boolean>(false);
 	const [isTaskModified, setIsTaskModified] = useState<boolean>(false);
+	const [showConfetti, setShowConfetti] = useState<boolean>(false);
 	const [krModalProps, setKrModalProps] = useState<any>({
 		open: false,
 		type: '',
@@ -1361,9 +1362,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									onClick={(e) => handleUserClickOnCard(e)}
 									id={`kr-list-${kr.goalKeyId}`}
 								>
-									<Box className={'confetti'}>
-										<Confetti className='canvas' numberOfPieces={300} gravity={0.17} />
-									</Box>
+									{kr?.goalKeyId === props.isKrAchievedKr && (
+										<Box className={'confetti'}>
+											<Confetti className='canvas' numberOfPieces={200} gravity={0.17} />
+										</Box>
+									)}
 									<Box className='my-obj-listing-inner'>
 										<List component='ul'>
 											<ListItem className='okr-col1 okr-drag-wrap'>
