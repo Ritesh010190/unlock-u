@@ -613,7 +613,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			return (
 				<Box className='drawer-field-bottom ' {...({ ref: okrTeamDetailsRef } as any)}>
 					<Box className='user-info user-team-info'>
-						<Box className='user-img'>
+						<Box id={`kr-team-img-${teamData.teamId}`} className='user-img'>
 							{teamData.teamLogo ? (
 								<Avatar className='avatar-default' alt={`${teamData.teamName}`} src={teamData.teamLogo} />
 							) : (
@@ -633,8 +633,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							)}
 						</Box>
 						<Box className='user-info-details'>
-							<Typography variant='h4'>{teamData.teamName}</Typography>
-							<Typography variant='subtitle2'>
+							<Typography id={`kr-team-name-${teamData.teamId}`} variant='h4'>
+								{teamData.teamName}
+							</Typography>
+							<Typography id={`kr-team-count-${teamData.teamId}`} variant='subtitle2'>
 								{teamData.teamMembersCount !== undefined && teamData.teamMembersCount !== 0 ? (
 									<span className='secondary-text-span'>{teamData.teamMembersCount} Members</span>
 								) : (
@@ -874,7 +876,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							<Box className='drawer-input-field key-result-head'>
 								{krNatureData && krNatureData.name && (
 									<Box className='okr-nature-type-tag'>
-										<Box className='kr-nature-type'>
+										<Box id={`kr-nature-${krNatureData.okrNatureId}`} className='kr-nature-type'>
 											{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
 											<Typography>{krNatureData.name}</Typography>
 										</Box>

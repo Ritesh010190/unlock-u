@@ -1019,7 +1019,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											}}
 										>
 											{!okr.edit ? (
-												<Box className='okr-after-edit'>
+												<Box id={`obj-name-${okr?.goalObjectiveId}`} className='okr-after-edit'>
 													<ListTooltip
 														{...props}
 														type={1}
@@ -1051,7 +1051,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											id={`card-toggle-btn-${okr.goalObjectiveId}`}
 										/>
 										{okr.teamName && okr.teamName.length > 0 && !props.teamsOkr && (
-											<Box className='teams-chips'>
+											<Box id={`obj-team-chip-${okr.teamId}`} className='teams-chips'>
 												{checkIfOkrList() &&
 												findKrStatusPending(okr) &&
 												(checkOkrOwner(okr) ||
@@ -1371,7 +1371,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															}}
 														>
 															{!kr.edit ? (
-																<Box className='okr-after-edit'>
+																<Box id={`kr-name-${kr?.goalKeyId}`} className='okr-after-edit'>
 																	<ListTooltip
 																		{...props}
 																		type={2}
@@ -1396,6 +1396,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													</Box>
 													<Box className='okr-keys card-toggle'>
 														<OKRButton
+															id={`kr-weight-${kr.goalKeyId}`}
 															title={t('weightHover')}
 															className='btn-oval-shape'
 															text={`${kr.weightId}x`}
@@ -1411,7 +1412,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															}
 														/>
 														{kr.teamName && kr.teamName.length > 0 && (
-															<Box className='teams-chips'>
+															<Box id={`kr-team-chip-${kr.teamId}`} className='teams-chips'>
 																<Tooltip title={kr.teamName} arrow>
 																	<Chip
 																		style={{
