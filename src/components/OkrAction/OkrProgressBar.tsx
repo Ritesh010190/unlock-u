@@ -76,7 +76,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [progressEdited, setProgressEdited] = useState<boolean>(false);
 	const [isProgressUpdated, setIsProgressUpdated] = useState<boolean>(false);
 	const [notesContent, setNotesContent] = React.useState<string>('');
+	const [krConfidence, setKrConfidence] = React.useState<number>(okr.confidenceId);
 	const progressUnsavedRef = useRef<any>(null);
+
+	useEffect(() => {
+		setKrConfidence(okr.confidenceId);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [okr.confidenceId]);
+
 	useEffect(() => {
 		if (props.isAnyDrawerOpened) {
 			if (anchorEl === null) {
@@ -329,8 +336,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
-		if (parseFloat(okr.currentValue) !== parseFloat(scoreInNumber) || !okr?.isScored) {
-			updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, scoreInNumber || 0, currentYear, parentOkr);
+		if (parseFloat(okr.currentValue) !== parseFloat(scoreInNumber) || !okr?.isScored || krConfidence !== okr.confidenceId) {
+			updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, scoreInNumber || 0, currentYear, parentOkr, krConfidence);
 		}
 		// setAnchorEl(null);
 		// setOpenProgressDetail(false);
@@ -347,7 +354,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			goalSourceId: okr.source > 0 ? okr.source : okr.goalKeyId,
 			employeeTags: [],
 		};
-
 		if (type === 'kr') {
 			const elem = document.createElement('span');
 			elem.innerHTML = notesContent;
@@ -621,7 +627,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	};
 
 	const checkDisable = () => {
-		if (!notesContent && !isProgressUpdated) {
+		if (!notesContent && !isProgressUpdated && (!krConfidence || krConfidence === okr.confidenceId)) {
 			return true;
 		}
 		return false;
@@ -715,7 +721,11 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									{t('updateConfidence')}
 								</Typography>
 								<Box className='progress-confidence-box'>
-									<KrConfidence {...props} />
+									<KrConfidence {...props} 
+									handleConfidenceClick={(confidenceValue: number) => {
+										setKrConfidence(confidenceValue)
+									}}
+									confidenceValue={krConfidence}/>
 								</Box>
 							</Box>
 							{/* <OKRButton
