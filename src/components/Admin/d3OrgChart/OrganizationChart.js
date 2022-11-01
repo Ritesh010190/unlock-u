@@ -3,7 +3,6 @@ import React from 'react';
 import './index.css';
 // import { tree, tree1, tree2, tree3, tree4 } from './Tree';
 import avatarPersonnel from './assets/avatar-personnel.svg';
-import expandIcon from './assets/expandIcon.svg';
 import { init } from './orgChart/chart';
 import OrgChart from './orgChart/react/org-chart';
 import { Box } from '@material-ui/core';
