@@ -1,4 +1,4 @@
-import { getRequest } from '../config/auth';
+import { getRequest, postRequest, putRequest } from '../config/auth';
 import {
 	CYCLE_DETAILS,
 	IMPORT_CYCLE_DETAILS,
@@ -7,6 +7,7 @@ import {
 	GUIDED_TOUR_ANY_ACTIVITY,
 	IS_FEDERATION_USER,
 	GET_VERSION_DETAILS,
+	USER_VERSION,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -22,3 +23,7 @@ export const isFederationUserApi = (emailId) => getRequest(`${IS_FEDERATION_USER
 
 // GET version details API
 export const getVersionDetailsAPI = () => getRequest(`${GET_VERSION_DETAILS}`);
+
+//User Version
+export const getUserVersionAPI = () => getRequest(`${USER_VERSION}`);
+export const updateUserVersionAPI = (data) => postRequest(`${USER_VERSION}?versionId=${data}`);

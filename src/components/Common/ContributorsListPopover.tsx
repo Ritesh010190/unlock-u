@@ -4,6 +4,7 @@ import {
 	Box,
 	Chip,
 	ClickAwayListener,
+	IconButton,
 	ListItemAvatar,
 	ListItemText,
 	MenuItem,
@@ -22,7 +23,14 @@ import {
 	getUserDetails,
 	getUserName,
 } from '../../config/utils';
-import { EditIcon, ExternalContributorIcon, LinkIcon, VirtualLinkContributorIcon } from '../../config/svg/CommonSvg';
+import {
+	ClapAnimationIcon,
+	ClapIcon,
+	EditIcon,
+	ExternalContributorIcon,
+	LinkIcon,
+	VirtualLinkContributorIcon,
+} from '../../config/svg/CommonSvg';
 import { USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from './OKRButton';
@@ -119,19 +127,45 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 				) : (
 					<>
 						{krUpdate ? (
-							<Fragment>
-								<Typography variant='body2' style={{ color }} className={okrProgress + ' ' + currencyClass}>
-									{`${
-										props.showTarget && kr.metricId === Enums.FOUR ? t('achieved') : kr.contributorsContribution + '%'
-									}`}
-									{(props.showTarget && kr.metricId === Enums.ONE) ||
-									(props.showTarget && kr.metricId === Enums.TWO) ||
-									(props.showTarget && kr.metricId === Enums.THREE)
-										? getKrContributionValueFormated(kr.currentValue, kr.metricId, kr.currencyId)
-										: ''}
-								</Typography>
-								<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
-							</Fragment>
+							<Box className='kr-recognition'>
+								<Box className='kr-clap-icon'>
+									<Tooltip
+										title={
+											<>
+												{t('sendPraiseTooltip')} <br /> test
+											</>
+										}
+									>
+										<IconButton>
+											<ClapIcon />
+										</IconButton>
+									</Tooltip>
+									<Tooltip
+										title={
+											<>
+												{t('praiseSentTooltip')} <br /> test
+											</>
+										}
+									>
+										<IconButton>
+											<ClapAnimationIcon />
+										</IconButton>
+									</Tooltip>
+								</Box>
+								<Box className='kr-progress-col'>
+									<Typography variant='body2' style={{ color }} className={okrProgress + ' ' + currencyClass}>
+										{`${
+											props.showTarget && kr.metricId === Enums.FOUR ? t('achieved') : kr.contributorsContribution + '%'
+										}`}
+										{(props.showTarget && kr.metricId === Enums.ONE) ||
+										(props.showTarget && kr.metricId === Enums.TWO) ||
+										(props.showTarget && kr.metricId === Enums.THREE)
+											? getKrContributionValueFormated(kr.currentValue, kr.metricId, kr.currencyId)
+											: ''}
+									</Typography>
+									<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
+								</Box>
+							</Box>
 						) : kr.contributorsContribution === 0 ? (
 							<Fragment>
 								<Typography variant='body2' style={{ color }} className={props.showTarget ? 'not-achieved' : ''}>

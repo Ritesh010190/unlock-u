@@ -1228,6 +1228,26 @@ body {
 					}
 				}
 			}
+
+			.kr-recognition {
+				@include flex;
+				@include align-items(flex-start);
+				@include justify-content(flex-end);
+				.kr-clap-icon {
+					margin-right: 10px;
+					button {
+						padding: 0px !important;
+						background: none !important;
+						svg {
+							width: 16px;
+							height: 16px;
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+					}
+				}
+			}
 		}
 	}
 }
