@@ -67,7 +67,8 @@ export function init(options) {
 	config.tree = d3.layout.tree().nodeSize([nodeWidth + nodeSpacing, nodeHeight + nodeSpacing]);
 
 	// Calculate width of a node with expanded children
-	const childrenWidth = parseInt((treeData.children.length * nodeWidth) / 2);
+	// debugger;
+	const childrenWidth = treeData && treeData?.children ? parseInt((treeData.children.length * nodeWidth) / 2) : 0;
 
 	// <svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" xml:space="preserve" viewBox="0 0 193 260" enable-background=" new 0 0 193 260" height="260" width="193"
 	// Add svg root for d3
@@ -104,7 +105,7 @@ export function init(options) {
 	treeData.y0 = elemHeight / 2;
 
 	// Collapse all of the children on initial load
-	treeData.children.forEach(collapse);
+	treeData && treeData.children && treeData.children.forEach(collapse);
 
 	// Connect core variables to config so that they can be
 	// used in internal rendering functions

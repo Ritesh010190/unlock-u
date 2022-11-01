@@ -7,8 +7,12 @@ import renderLines from './renderLines';
 import exportOrgChartImage from './exportOrgChartImage';
 import exportOrgChartPdf from './exportOrgChartPdf';
 import onClick from './onClick';
-import iconLink from './components/iconLink';
+import { iconLink, profileLink } from './components/iconLink';
 import supervisorIcon from './components/supervisorIcon';
+import profileIcon from '../../assets/profileIcon.svg';
+import teamIcon from '../../assets/teamIcon.svg';
+import userIcon from '../../assets/userIcon.svg';
+import plusIcon from '../../assets/plusIcon.svg';
 
 const CHART_NODE_CLASS = 'org-chart-node';
 const PERSON_LINK_CLASS = 'org-chart-person-link';
@@ -49,7 +53,6 @@ export default function render(config) {
 	// Compute the new tree layout.
 	const nodes = tree.nodes(treeData).reverse();
 	const links = tree.links(nodes);
-
 	config.links = links;
 	config.nodes = nodes;
 
@@ -81,8 +84,8 @@ export default function render(config) {
 		.enter()
 		.insert('g')
 		.attr('class', CHART_NODE_CLASS)
-		.attr('transform', `translate(${parentNode.x0}, ${parentNode.y0})`)
-		.on('click', onClick(config));
+		.attr('transform', `translate(${parentNode.x0}, ${parentNode.y0})`);
+	// .on('click', onClick(config));
 
 	// Person Card Shadow
 	nodeEnter
@@ -121,16 +124,29 @@ export default function render(config) {
 	};
 
 	// Person's Name
+	// nodeEnter
+	// 	.append('text')
+	// 	.attr('class', PERSON_NAME_CLASS + ' unedited')
+	// 	.attr('x', namePos.x)
+	// 	.attr('y', namePos.y)
+	// 	.attr('dy', '.2em')
+	// 	.style('cursor', 'pointer')
+	// 	.style('fill', nameColor)
+	// 	.style('font-size', 14)
+	// 	.text((d) => d.person.name);
+	// // .on('click', onParentClick(config))
+
+	// Person's Name
 	nodeEnter
 		.append('text')
 		.attr('class', PERSON_NAME_CLASS + ' unedited')
-		.attr('x', namePos.x)
-		.attr('y', namePos.y)
-		.attr('dy', '.3em')
+		.attr('x', nodeWidth / 2)
+		.attr('y', avatarPos.y + 20)
+		.attr('dy', '.2em')
 		.style('cursor', 'pointer')
 		.style('fill', nameColor)
 		.style('font-size', 14)
-		.text((d) => d.person.name);
+		.text((d) => d.teamName);
 	// .on('click', onParentClick(config))
 
 	// Person's Title
@@ -138,72 +154,140 @@ export default function render(config) {
 		.append('text')
 		.attr('class', PERSON_TITLE_CLASS + ' unedited')
 		.attr('x', nodeWidth / 2)
-		.attr('y', namePos.y + nodePaddingY * 2.4)
+		.attr('y', namePos.y)
 		.attr('dy', '0.1em')
 		.style('font-size', 12)
 		.style('cursor', 'pointer')
 		.style('fill', titleColor)
-		.text((d) => d.person.title);
+		.text((d) => d.teamHeadName);
 
-	const heightForTitle = 60; // getHeightForText(d.person.title)
-
-	// Person's Reports
-	nodeEnter
-		.append('text')
-		.attr('class', PERSON_REPORTS_CLASS)
-		.attr('x', nodePaddingX + 8)
-		.attr('y', namePos.y + nodePaddingY + heightForTitle)
-		.attr('dy', '.9em')
-		.style('font-size', 14)
-		.style('font-weight', 400)
-		.style('cursor', 'pointer')
-		.style('fill', reportsColor)
-		.text(getTextForTitle);
-
-	// Person's Avatar
 	nodeEnter
 		.append('image')
-		.attr('id', (d) => `image-${d.id}`)
-		.attr('width', avatarWidth)
-		.attr('height', avatarWidth)
-		.attr('x', avatarPos.x)
-		.attr('y', avatarPos.y)
+		.attr('width', 18)
+		.attr('height', 18)
+		.attr('x', nodeWidth / 2 - 65)
+		.attr('y', namePos.y - 10)
 		.attr('stroke', borderColor)
-		.attr('s', (d) => {
-			const ss = d.person.hasImage
-				? d.person.avatar
-				: loadImage(d).then((res) => {
-						covertImageToBase64(res, function (dataUrl) {
-							d3.select(`#image-${d.id}`).attr('href', dataUrl);
-							d.person.avatar = dataUrl;
-						});
-						d.person.hasImage = true;
-						return d.person.avatar;
-				  });
-		})
-		.attr('src', (d) => d.person.avatar)
-		.attr('href', (d) => d.person.avatar)
-		.attr('clip-path', 'url(#avatarClip)');
+		.attr('href', profileIcon)
+		.attr('src', profileIcon);
+
+	nodeEnter
+		.append('text')
+		.attr('class', PERSON_TITLE_CLASS + ' unedited')
+		.attr('x', 60)
+		.attr('y', namePos.y + 30)
+		.attr('dy', '0.1em')
+		.style('font-size', 10)
+		.style('cursor', 'pointer')
+		.style('fill', titleColor)
+		.text((d) => (d.teamCount ? `${d.teamCount} Teams` : `No Teams`));
+
+	nodeEnter
+		.append('image')
+		.attr('width', 18)
+		.attr('height', 18)
+		.attr('x', 20)
+		.attr('y', namePos.y + 15)
+		.attr('stroke', borderColor)
+		.attr('href', teamIcon)
+		.attr('src', teamIcon);
+
+	nodeEnter
+		.append('text')
+		.attr('class', PERSON_TITLE_CLASS + ' unedited')
+		.attr('x', nodeWidth - 40)
+		.attr('y', namePos.y + 30)
+		.attr('dy', '0.1em')
+		.style('font-size', 10)
+		.style('cursor', 'pointer')
+		.style('fill', titleColor)
+		.text((d) => (d.employeeCount ? `${d.employeeCount} Members` : `No Members`));
+
+	nodeEnter
+		.append('image')
+		.attr('width', 18)
+		.attr('height', 18)
+		.attr('x', nodeWidth - 90)
+		.attr('y', namePos.y + 15)
+		.attr('stroke', borderColor)
+		.attr('href', userIcon)
+		.attr('src', userIcon);
+
+	const heightForTitle = 40; // getHeightForText(d.person.title)
+	// Person's Reports
+	// nodeEnter
+	// 	.append('text')
+	// 	.attr('class', PERSON_REPORTS_CLASS)
+	// 	.attr('x', nodeWidth / 2 - 5)
+	// 	.attr('y', namePos.y + nodePaddingY + heightForTitle)
+	// 	.attr('dy', '.9em')
+	// 	.style('font-size', 14)
+	// 	.style('font-weight', 400)
+	// 	.style('cursor', 'pointer')
+	// 	.style('fill', reportsColor)
+	// 	.text(getTextForTitle)
+	// 	.on('click', onClick(config));
+
+	// Person's Avatar
+	// nodeEnter
+	// 	.append('image')
+	// 	.attr('id', (d) => `image-${d.id}`)
+	// 	// .attr('width', avatarWidth)
+	// 	// .attr('height', avatarWidth)
+	// 	// .attr('x', avatarPos.x)
+	// 	// .attr('y', avatarPos.y)
+	// 	.style('background-color', 'blue')
+	// 	.attr('width', 30)
+	// 	.attr('height', 30)
+	// 	.attr('x', nodeWidth / 2 - 15)
+	// 	.attr('y', namePos.y + nodePaddingY + heightForTitle)
+	// 	.attr('stroke', borderColor)
+	// 	.attr('s', (d) => {
+	// 		const ss =
+	// 			d.hasChild && d.expandCollapseImage
+	// 				? d.expandCollapseImage
+	// 				: loadImage(d).then((res) => {
+	// 						covertImageToBase64(res, function (dataUrl) {
+	// 							d3.select(`#image-${d.id}`).attr('src', dataUrl);
+	// 							d.expandCollapseImage = dataUrl;
+	// 						});
+	// 						// d.hasImage = true;
+	// 						return d.expandCollapseImage;
+	// 				  });
+	// 	})
+	// 	.attr('src', (d) => d.expandCollapseImage)
+	// 	.style('cursor', 'pointer')
+	// 	.attr('href', (d) => d.expandCollapseImage)
+	// 	.on('click', onClick(config));
+	// // .attr('clip-path', 'url(#avatarClip)');
+
+	nodeEnter
+		.append('image')
+		.attr('width', 18)
+		.attr('height', 18)
+		.attr('x', nodeWidth / 2 - 8)
+		.attr('y', namePos.y + nodePaddingY + heightForTitle)
+		.attr('stroke', borderColor)
+		.attr('href', plusIcon)
+		.attr('src', plusIcon)
+		.style('cursor', 'pointer')
+		.on('click', onClick(config));
 
 	// Person's Link
-	const nodeLink = nodeEnter
-		.append('a')
-		.attr('class', PERSON_LINK_CLASS)
-		.attr('display', (d) => (d.person.link ? '' : 'none'))
-		.attr('xlink:href', (d) => d.person.link)
-		.on('click', (datum) => {
-			d3.event.stopPropagation();
-			// TODO: fire link click handler
-			if (onPersonLinkClick) {
-				onPersonLinkClick(datum, d3.event);
-			}
-		});
+	// const nodeLink = nodeEnter
+	// 	.append('a')
+	// 	.attr('id', (d) => `expand_collapse_${d.id}`)
+	// 	.attr('class', PERSON_LINK_CLASS)
+	// 	.attr('display', (d) => (d?.hasChild ? '' : 'none'))
+	// 	.on('click', onClick(config));
 
-	iconLink({
-		svg: nodeLink,
-		x: nodeWidth - 20,
-		y: 8,
-	});
+	// iconLink({
+	// 	svg: nodeLink,
+	// 	x: nodeWidth / 2 - 5,
+	// 	y: namePos.y + nodePaddingY + heightForTitle,
+	// 	// x: nodeWidth - 20,
+	// 	// y: 8,
+	// });
 
 	// Transition nodes to their new position.
 	const nodeUpdate = node

@@ -1,18 +1,59 @@
 import React from 'react';
 // import { BrowserRouter, Route } from 'react-router-dom';
 import './index.css';
-import { tree, tree1, tree2, tree3, tree4 } from './Tree';
+// import { tree, tree1, tree2, tree3, tree4 } from './Tree';
 import avatarPersonnel from './assets/avatar-personnel.svg';
+import expandIcon from './assets/expandIcon.svg';
 import { init } from './orgChart/chart';
 import OrgChart from './orgChart/react/org-chart';
-import { Box, Typography } from '@material-ui/core';
+import { Box } from '@material-ui/core';
+import apiData from './DummyAPIResp.json';
+
+const getNodes = (allData, currentItem) => {
+	const nodes = allData && allData.length ? allData.filter((item) => item.parentId === currentItem.teamId) : [];
+	return nodes && nodes.length ? nodes.length : 0;
+};
+
+const getLevelOneData = (currentItem) => {
+	if (currentItem) {
+		const rootNode = apiData?.entityList && apiData?.entityList.length ? [...apiData?.entityList] : [];
+		const data = rootNode && rootNode.length ? rootNode.filter((item) => item.parentId === currentItem.teamId) : [];
+		data.map((item) => {
+			const childCount = getNodes(rootNode, item);
+			item.id = Math.floor(Math.random() * 10000);
+			// item.hasChild = false;
+			item.teamCount = childCount;
+			item.hasChild = childCount ? true : false;
+			item.hasParent = true;
+			delete item.level;
+			return item;
+		});
+
+		return data;
+	} else {
+		const rootNode = apiData?.entityList && apiData?.entityList.length ? [...apiData?.entityList] : [];
+		const filteredDetails = rootNode
+			.filter((rec) => rec.level === 0)
+			.map((item) => {
+				const childCount = getNodes(rootNode, item);
+				item.id = Math.floor(Math.random() * 10000);
+				item.teamCount = childCount;
+				item.hasChild = childCount ? true : false;
+				item.hasParent = false;
+				item.children = [];
+				return item;
+			});
+
+		return filteredDetails && filteredDetails.length > 0 ? filteredDetails[0] : {};
+	}
+};
 
 export default class OrganizationChart extends React.Component {
 	constructor(props) {
 		super(props);
 
 		this.state = {
-			tree: tree,
+			tree: getLevelOneData(),
 			downloadingChart: false,
 			config: {},
 			highlightPostNumbers: [1],
@@ -20,19 +61,8 @@ export default class OrganizationChart extends React.Component {
 		// OrgChart.init = init;
 	}
 
-	getChild = (id) => {
-		switch (id) {
-			case 100:
-				return tree1;
-			case 36:
-				return tree2;
-			case 56:
-				return tree3;
-			case 25:
-				return tree4;
-			default:
-				return console.log('no children');
-		}
+	getChild = (d) => {
+		return getLevelOneData(d);
 	};
 
 	getParent = (d) => {
@@ -93,98 +123,37 @@ export default class OrganizationChart extends React.Component {
 		const downloadPdfId = 'download-pdf';
 
 		return (
-			<Box>
-				<Box display='flex' justifyContent={'center'}>
-					<Typography variant='h4'>New Org Chart!!!</Typography>
-				</Box>
-				<Box height={1200}>
-					<OrgChart
-						id={'orgChart-root'}
-						tree={tree}
-						downloadImageId={downloadImageId}
-						downloadPdfId={downloadPdfId}
-						onConfigChange={(config) => {
-							this.handleOnChangeConfig(config);
-						}}
-						loadConfig={(d) => {
-							let configuration = this.handleLoadConfig(d);
-							if (configuration) {
-								return configuration;
-							}
-						}}
-						downlowdedOrgChart={(d) => {
-							this.handleDownload();
-						}}
-						loadImage={(d) => {
-							return Promise.resolve(avatarPersonnel);
-						}}
-						loadParent={(d) => {
-							const parentData = this.getParent(d);
-							return parentData;
-						}}
-						loadChildren={(d) => {
-							const childrenData = this.getChild(d.id);
-							return childrenData;
-						}}
-					/>
-				</Box>
+			<Box height={1200}>
+				<OrgChart
+					id={'orgChart-root'}
+					tree={tree}
+					downloadImageId={downloadImageId}
+					downloadPdfId={downloadPdfId}
+					onConfigChange={(config) => {
+						this.handleOnChangeConfig(config);
+					}}
+					loadConfig={(d) => {
+						let configuration = this.handleLoadConfig(d);
+						if (configuration) {
+							return configuration;
+						}
+					}}
+					downlowdedOrgChart={(d) => {
+						this.handleDownload();
+					}}
+					loadImage={(d) => {
+						return Promise.resolve(avatarPersonnel);
+					}}
+					loadParent={(d) => {
+						const parentData = this.getParent(d);
+						return parentData;
+					}}
+					loadChildren={(d) => {
+						const childrenData = this.getChild(d);
+						return childrenData;
+					}}
+				/>
 			</Box>
 		);
-		// return (
-		// 	<BrowserRouter basename='/admin/react-org-chart'>
-		// 		<Route exact path='/'>
-		// 			<React.Fragment>
-		// 				<div className='zoom-buttons'>
-		// 					<button className='btn btn-outline-primary zoom-button' id='zoom-in'>
-		// 						+
-		// 					</button>
-		// 					<button className='btn btn-outline-primary zoom-button' id='zoom-out'>
-		// 						-
-		// 					</button>
-		// 				</div>
-		// 				<div className='download-buttons'>
-		// 					<button className='btn btn-outline-primary' id='download-image'>
-		// 						Download as image
-		// 					</button>
-		// 					<button className='btn btn-outline-primary' id='download-pdf'>
-		// 						Download as PDF
-		// 					</button>
-		// 					<a className='github-link' href='https://github.com/unicef/react-org-chart'>
-		// 						Github
-		// 					</a>
-		// 					{downloadingChart && <div>Downloading chart</div>}
-		// 				</div>
-		// 				<OrgChart
-		// 					tree={tree}
-		// 					downloadImageId={downloadImageId}
-		// 					downloadPdfId={downloadPdfId}
-		// 					onConfigChange={(config) => {
-		// 						this.handleOnChangeConfig(config);
-		// 					}}
-		// 					loadConfig={(d) => {
-		// 						let configuration = this.handleLoadConfig(d);
-		// 						if (configuration) {
-		// 							return configuration;
-		// 						}
-		// 					}}
-		// 					downlowdedOrgChart={(d) => {
-		// 						this.handleDownload();
-		// 					}}
-		// 					loadImage={(d) => {
-		// 						return Promise.resolve(avatarPersonnel);
-		// 					}}
-		// 					loadParent={(d) => {
-		// 						const parentData = this.getParent(d);
-		// 						return parentData;
-		// 					}}
-		// 					loadChildren={(d) => {
-		// 						const childrenData = this.getChild(d.id);
-		// 						return childrenData;
-		// 					}}
-		// 				/>
-		// 			</React.Fragment>
-		// 		</Route>
-		// 	</BrowserRouter>
-		// );
 	}
 }

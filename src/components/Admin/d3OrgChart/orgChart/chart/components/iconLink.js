@@ -1,3 +1,4 @@
+import profileIcon from '../../../assets/profileIcon.svg';
 /*
 <g id="external-/-24-/-dark" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
         <g>
@@ -12,18 +13,18 @@
     </g>
     */
 
-export default function iconLink({ svg, x = 5, y = 5 }) {
+export function iconLink({ svg, x = 5, y = 5 }) {
 	const container = svg.append('g').attr('stroke', 'none').attr('fill', 'none').style('cursor', 'pointer').append('g');
 
 	const icon = container
 		.append('g')
-		.attr('id', 'icon')
+		// .attr('id', 'icon')
 		.attr('fill', '#3344DD')
 		.attr('transform', `translate(${x}, ${y})`);
 
 	const arrow = icon
 		.append('g')
-		.attr('id', 'arrow')
+		// .attr('id', 'arrow')
 		.attr('transform', 'translate(7.000000, 7.000000) scale(-1, 1) translate(-7.000000, -7.000000)');
 
 	arrow
@@ -43,10 +44,34 @@ export default function iconLink({ svg, x = 5, y = 5 }) {
 
 	icon
 		.append('rect')
-		.attr('id', 'bounds')
+		// .attr('id', 'bounds')
 		.attr('x', 0)
 		.attr('y', 0)
 		.attr('width', 24)
 		.attr('height', 24)
 		.attr('fill', 'transparent');
 }
+
+export const profileLink = ({ svg, x = 5, y = 5 }) => {
+	const container = svg; //.append('g').attr('stroke', 'none').attr('fill', 'none').style('cursor', 'pointer').append('g');
+	const icon = container.append('g').attr('fill', '#3344DD').attr('transform', `translate(${x}, ${y})`);
+
+	icon
+		.append('image')
+		.attr('width', 30)
+		.attr('height', 30)
+		.attr(
+			'src',
+			'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/ProfileImage/6136d2eb-2afc-4122-96f4-9a751ae03a77.png' ||
+				profileIcon
+		);
+
+	icon
+		.append('rect')
+		// .attr('id', 'bounds')
+		.attr('x', 0)
+		.attr('y', 0)
+		.attr('width', 30)
+		.attr('height', 30)
+		.attr('fill', 'transparent');
+};

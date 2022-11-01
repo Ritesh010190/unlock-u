@@ -5,16 +5,19 @@
 // };
 
 export function getTextForTitle(datum) {
-	if (!datum.person || !datum.person.totalReports) {
+	if (!datum && !datum?.hasChild) {
 		return '';
 	}
+	// if (!datum?.person || !datum?.person?.totalReports) {
+	// 	return '';
+	// }
 
-	const {
-		person: { totalReports },
-	} = datum;
-	const pluralEnding = totalReports > 1 ? 's' : '';
-
-	return `${totalReports} supervisee${pluralEnding}`;
+	// const {
+	// 	person: { totalReports },
+	// } = datum;
+	// const pluralEnding = totalReports > 1 ? 's' : '';
+	const { hasChild, teamCount } = datum;
+	return hasChild ? `${teamCount}` : ''; // `${totalReports} supervisee${pluralEnding}`;
 }
 
 export function getTextForDepartment(datum) {
