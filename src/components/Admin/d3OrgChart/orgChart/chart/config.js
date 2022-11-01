@@ -8,7 +8,7 @@ const nodeSpacing = 12;
 const nodePaddingX = 16;
 const nodePaddingY = 16;
 const avatarWidth = 48;
-const nodeBorderRadius = 4;
+const nodeBorderRadius = 6;
 const margin = {
 	top: 20,
 	right: 20,
@@ -22,7 +22,7 @@ const lineDepthY = 120; /* Height of the line for child nodes */
 
 // Colors
 const backgroundColor = '#fff';
-const borderColor = '#c9c9c9';
+const borderColor = '#CEE3FF';
 const nameColor = '#222d38';
 const titleColor = '#617080';
 const reportsColor = '#92A0AD';
