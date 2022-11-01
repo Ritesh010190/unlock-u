@@ -44,6 +44,7 @@ import {
 	SearchIcon,
 	CrossIcon,
 	StarIcon,
+	InviteUserIcon,
 } from '../../../config/svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
@@ -1007,7 +1008,7 @@ export const User: React.FC<any> = (props) => {
 															}}
 														>
 															<ListItemAvatar>
-																<EditUserIcon />
+																<InviteUserIcon />
 															</ListItemAvatar>
 															{user?.isInviteEmailSend ? (
 																<ListItemText primary={t('inviteAgainKebabLabel')} />
