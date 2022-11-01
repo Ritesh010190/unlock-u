@@ -271,6 +271,7 @@ export default function render(config) {
 		.attr('href', plusIcon)
 		.attr('src', plusIcon)
 		.style('cursor', 'pointer')
+		.style('display', (d) => (d?.hasChild ? '' : 'none'))
 		.on('click', onClick(config));
 
 	// Person's Link
