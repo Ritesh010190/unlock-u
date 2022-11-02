@@ -725,7 +725,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									handleConfidenceClick={(confidenceValue: number) => {
 										setKrConfidence(confidenceValue)
 									}}
-									confidenceValue={krConfidence}/>
+									confidenceValue={krConfidence}
+									showConfidenceLevelLabel={true}/>
 								</Box>
 							</Box>
 							{/* <OKRButton

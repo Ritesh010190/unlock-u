@@ -13,6 +13,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 		handleConfidenceClick,
 		showWeekelyTrend,
 		showOnlySelected,
+		showConfidenceLevelLabel
 	} = props;
 	const { t } = useTranslation();
 
@@ -35,12 +36,12 @@ export const KrConfidence: React.FC<any> = (props) => {
 						(showOnlySelected && item.confidenceValue === confidenceValue) ? (
 							<ListItem component={'div'}>
 								<OKRButton
-									className={`${item.confidenceValue === confidenceValue ? 'active ' : ''}`}
+									className={`${item.confidenceValue === confidenceValue ? 'active ' : ''} ${showConfidenceLevelLabel ? 'progress-confidence' : ''}`}
 									id={confidenceIconId(item.confidenceValue)}
 									tooltipClassName={`${
 										item.confidenceValue !== 0 && 'tooltip-layout3 ' + confidenceIconId(item.confidenceValue)
 									}`}
-									text={confidenceLabel ? item.confidenceName : ''}
+									text={confidenceLabel || showConfidenceLevelLabel ? item.confidenceName : ''}
 									icon={confidenceIcon(item.confidenceValue)}
 									title={
 										<>
