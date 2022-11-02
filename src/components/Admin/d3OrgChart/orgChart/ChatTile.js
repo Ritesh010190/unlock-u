@@ -32,9 +32,9 @@ export const ChatTile = (props) => {
 				</Box>
 
 				<Box className='team-info'>
-					<Typography variant='h5' className={`team-count ${!record?.teamCount ? 'no-data' : ''}`}>
+					<Typography variant='h5' className={`team-count ${!record?.childTeamsCount ? 'no-data' : ''}`}>
 						<TeamIcon />
-						{record?.teamCount ? `${record?.teamCount} ${t('teamsLabel')}` : `${t('noTeams')}`}
+						{record?.childTeamsCount ? `${record?.childTeamsCount} ${t('teamsLabel')}` : `${t('noTeams')}`}
 					</Typography>
 					<Typography variant='h5' className={`team-member-count ${!record?.employeeCount ? 'no-data' : ''}`}>
 						<ProfileIcon />
