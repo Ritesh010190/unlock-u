@@ -1066,5 +1066,8 @@
 	"checkItOut":"Check It Out!",
 	"whatsNewTooltip":"Hey! <br/> You can always check here \"What's new!!\"",
 	"whatsNew":"What's New",
-	"orgStructure":"Org. Structure"
+	"orgStructure":"Org. Structure",
+	"noLeader":"No Leader Assigned",
+	"noTeams":"No Teams",
+	"noMembers":"No Members"
 }

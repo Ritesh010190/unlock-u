@@ -1,0 +1,61 @@
+@import '../../sass-utils/variables';
+.org-chart-card {
+	padding: 16px;
+	.team-name {
+		text-align: center;
+		width: 100%;
+		text-overflow: ellipsis;
+		overflow: hidden;
+		white-space: nowrap;
+	}
+	.team-leader-name {
+		font-weight: normal;
+		text-align: center;
+		margin-top: 10px;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(center);
+		svg {
+			width: 14px;
+			height: 14px;
+			min-width: 14px;
+			min-height: 14px;
+			margin-right: 10px;
+		}
+		.MuiTypography-h5 {
+			font-weight: normal;
+			max-width: calc(100% - 30px);
+			text-overflow: ellipsis;
+			overflow: hidden;
+			white-space: nowrap;
+		}
+	}
+	.team-info {
+		@include flex;
+		@include justify-content(space-between);
+		margin-top: 13px;
+		svg {
+			width: 14px;
+			height: 14px;
+			min-width: 14px;
+			min-height: 14px;
+			margin-right: 10px;
+		}
+		.MuiTypography-h5 {
+			font-weight: normal;
+			@include flex;
+			@include align-items(center);
+		}
+	}
+	.no-data {
+		color: rgba($color-primary2, 0.3);
+		svg {
+			path {
+				fill: rgba($color-primary2, 0.3);
+			}
+		}
+		h5 {
+			color: rgba($color-primary2, 0.3);
+		}
+	}
+}

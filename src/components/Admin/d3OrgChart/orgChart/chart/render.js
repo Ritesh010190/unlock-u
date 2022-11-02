@@ -97,11 +97,12 @@ export default function render(config) {
 		.attr('height', nodeHeight)
 		.attr('fill', backgroundColor)
 		.attr('stroke', borderColor)
+		.attr('stroke-width', '2')
 		.attr('rx', nodeBorderRadius)
 		.attr('ry', nodeBorderRadius)
 		.attr('fill-opacity', 0.05)
-		.attr('stroke-opacity', 0.025)
-		.attr('filter', 'url(#boxShadow)');
+		.attr('stroke-opacity', 1);
+	//.attr('filter', 'url(#boxShadow)');
 
 	// Person Card Container
 	nodeEnter
@@ -281,12 +282,12 @@ export default function render(config) {
 	// 	.on('click', onClick(config));
 	// // .attr('clip-path', 'url(#avatarClip)');
 */
-	const heightForTitle = 40; // getHeightForText(d.person.title)
+	const heightForTitle = 15; // getHeightForText(d.person.title)
 	nodeEnter
 		.append('image')
 		.attr('width', 18)
 		.attr('height', 18)
-		.attr('x', nodeWidth / 2 - 8)
+		.attr('x', nodeWidth / 2 - 9)
 		.attr('y', namePos.y + nodePaddingY + heightForTitle)
 		.attr('stroke', borderColor)
 		.attr('href', plusIcon)
