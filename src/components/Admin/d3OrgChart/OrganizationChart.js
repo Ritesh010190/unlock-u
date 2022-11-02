@@ -90,7 +90,7 @@ export default class OrganizationChart extends React.Component {
 			<Box height={'100vh'} className='org-chart-wrapper'>
 				<Box className='org-chart-head'>
 					<Typography variant='h2'>Organization Structure</Typography>
-					<Box className='zoom-buttons'>
+					{/* <Box className='chart-zoom-buttons'>
 						<Tooltip arrow title={this.props.t('zoomInLabel')} placement={'left-end'}>
 							<button className='zoom-button' id='zoom-in'>
 								<AddIconSvg />
@@ -106,7 +106,7 @@ export default class OrganizationChart extends React.Component {
 								<ResetTypeIcon />
 							</button>
 						</Tooltip>
-					</Box>
+					</Box> */}
 				</Box>
 
 				<OrgChart

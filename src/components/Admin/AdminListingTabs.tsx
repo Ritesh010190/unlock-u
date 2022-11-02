@@ -38,7 +38,7 @@ function a11yProps(index: number) {
 }
 
 export const AdminListingTabs: React.FC<any> = (props) => {
-	const { handleTabChange = {}, tabSelected = 0, getPermissionResult } = props;
+	const { handleTabChange = {}, tabSelected = 0, getPermissionResult,setOrgDropdownSelected,orgDropdownSelected } = props;
 	const { t } = useTranslation();
 	const divRef = React.useRef<any>();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -91,13 +91,27 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 				{...props}
 				children={
 					<>
-						<ListItem className={''} id='org-chart'>
+						<ListItem
+							className={orgDropdownSelected === 0 ? 'active' : ''}
+							id='org-chart'
+							onClick={(e) => {
+								setOrgDropdownSelected(0);
+								handleClose(e);
+							}}
+						>
 							<ListItemAvatar>
 								<OrgIcon />
 							</ListItemAvatar>
 							<ListItemText primary={t('orgStructure')} />
 						</ListItem>
-						<ListItem className={''} id='manage-org'>
+						<ListItem
+							className={orgDropdownSelected === 1 ? 'active' : ''}
+							id='manage-org'
+							onClick={(e) => {
+								setOrgDropdownSelected(1);
+								handleClose(e);
+							}}
+						>
 							<ListItemAvatar>
 								<ManageOrgIcon />
 							</ListItemAvatar>

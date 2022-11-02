@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import { AdminTabPanel } from './AdminListingTabs';
 import Organizations from './Organizations';
 import { SubHeader } from './SubHeader';
@@ -14,6 +14,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [openRolePermissionDrawer, setOpenRolePermissionDrawer] = useState<boolean>(false);
 	const [openCreateUserDrawer, setOpenCreateUserDrawer] = useState<boolean>(false);
 	const [openAddTeamDrawer, setOpenAddTeamDrawer] = useState<boolean>(false);
+	const [orgDropdownSelected, setOrgDropdownSelected] = useState<number>(0);
 
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
@@ -64,6 +65,8 @@ export const Admin: React.FC<any> = (props: any) => {
 				handleMenuClick={handleMenuClick}
 				tabSelected={tabSelected}
 				openCreateUserDrawer={openCreateUserDrawer}
+				setOrgDropdownSelected={setOrgDropdownSelected}
+				orgDropdownSelected={orgDropdownSelected}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -85,12 +88,16 @@ export const Admin: React.FC<any> = (props: any) => {
 					/>
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={2} className='admin-org-tab'>
-					<Organizations
-						{...props}
-						tabSelected={tabSelected}
-						handleMenuClick={handleMenuClick}
-						openAddTeamDrawer={openAddTeamDrawer}
-					/>
+					{orgDropdownSelected === 0 ? (
+						<Organizations
+							{...props}
+							tabSelected={tabSelected}
+							handleMenuClick={handleMenuClick}
+							openAddTeamDrawer={openAddTeamDrawer}
+						/>
+					) : (
+						<Typography>manage org</Typography>
+					)}
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={3} className='admin-org-tab'>
 					<OrgChartWrapper {...props} tabSelected={tabSelected} />

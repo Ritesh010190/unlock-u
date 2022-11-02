@@ -8,51 +8,6 @@
 		@include justify-content(space-between);
 		position: relative;
 	}
-	.zoom-buttons {
-		position: absolute;
-		top: 0px;
-		left: auto;
-		right: 60px;
-		background: $color-expanded-tiles;
-		padding: 5px;
-		@include border-radius(100px);
-		display: block;
-		width: 38px;
-		text-align: center;
-		button {
-			width: 28px;
-			height: 28px;
-			@include flex;
-			@include align-items(center);
-			@include justify-content(center);
-			@include border-radius(100%);
-			background: $color-white;
-			border: 0px;
-			margin-bottom: 10px;
-			border: 1px solid $color-border-tile;
-			padding: 0px;
-			&:last-child {
-				margin-bottom: 0px;
-			}
-			svg {
-				width: 12px;
-				height: 12px;
-				path {
-					fill: $color-primary2;
-				}
-			}
-			&:hover {
-				background: $color-expanded-tiles;
-				border-color: $color-primary1;
-			}
-			&.reset-btn {
-				svg {
-					width: 16px;
-					height: 16px;
-				}
-			}
-		}
-	}
 }
 /**org chart card css start here**/
 .org-chart-card {
@@ -112,6 +67,60 @@
 		}
 		h5 {
 			color: rgba($color-primary2, 0.3);
+		}
+	}
+}
+.org-chart-main {
+	.page-container {
+		padding-bottom: 0px !important;
+		min-height: 0px;
+	}
+}
+.chart-zoom-buttons {
+	position: absolute;
+	//top: 0px;
+	top: 100%;
+	left: auto;
+	right: 0px;
+	margin-top: 1em;
+	//right: 60px;
+	background: $color-expanded-tiles;
+	padding: 5px;
+	@include border-radius(100px);
+	display: block;
+	width: 38px;
+	text-align: center;
+	button {
+		width: 28px;
+		height: 28px;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(center);
+		@include border-radius(100%);
+		background: $color-white;
+		border: 0px;
+		margin: 0 0 10px 0 !important;
+		border: 1px solid $color-border-tile;
+		padding: 0px;
+		&:last-child {
+			margin-bottom: 0px !important;
+		}
+		svg {
+			width: 12px;
+			height: 12px;
+			path {
+				fill: $color-primary2;
+			}
+		}
+		&:hover {
+			background: $color-expanded-tiles;
+			border-color: $color-primary1;
+		}
+		&.reset-btn {
+			svg {
+				width: 16px;
+				height: 16px;
+			}
 		}
 	}
 }

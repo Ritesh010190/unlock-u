@@ -34,6 +34,16 @@ export const OrgChartWrapper = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabSelected]);
 
+	useEffect(() => {
+		if (tabSelected === 3) {
+			const myElement = document.getElementById('okr-app');
+			myElement.classList.add('org-chart-main');
+			return () => {
+				myElement.classList.remove('org-chart-main');
+			};
+		}
+	}, [tabSelected]);
+
 	const fetchOrganization = () => {
 		// setSearchClear(false);
 		getOrgList(props.isOrgChart ? true : false)
