@@ -9,6 +9,7 @@ import '../../../styles/pages/organization-chart/customTree.scss';
 import { useTranslation } from 'react-i18next';
 import RolesnPermisson from '../AddRolePermission/RolePermission';
 import { AddTeam } from '../Organizations/AddTeam/AddTeam';
+import { ManageOrganization } from './ManageOrganization';
 
 export default function Organizations(props) {
 	const treeRef = useRef(null);
@@ -96,6 +97,7 @@ export default function Organizations(props) {
 	/* ==== Add Users ==== */
 	return (
 		<Fragment>
+			<ManageOrganization />
 			<div
 				style={{
 					width: '100%',
