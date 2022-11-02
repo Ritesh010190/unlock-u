@@ -45,6 +45,8 @@ import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../conf
 import { OKRButton } from '../../Common/OKRButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { useDispatch, useSelector } from 'react-redux';
+import { updateRecognition } from '../../../action/myGoal';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -155,6 +157,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [editModee, setEditModee] = useState(false);
 	const [openImportDrawer, setOpenImportDrawer] = useState<any>(false);
 	const [isKrAchievedKr, setIsKrAchievedKr] = useState<number>(0);
+	const dispatch = useDispatch();
 
 	useEffect(() => {
 		if (isKrAchievedKr > 0) {
@@ -618,6 +621,29 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	}, [props.isProgressUpdated]);
 
+	const handlePraise = (contributor: any, kr: any) => {
+		setIsKrAchievedKr(kr.goalKeyId);
+		const updatedKrList = myGoalList.map((item: any) => {
+			item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+				if (keys.goalKeyId === kr.goalKeyId) {
+					keys.contributors &&
+						// eslint-disable-next-line array-callback-return
+						keys.contributors.map((key: any) => {
+							if (key.employeeId === contributor.employeeId) {
+								key.praiseType = 2;
+								return key;
+							}
+						});
+				}
+				return keys;
+			});
+			return item;
+		});
+		let data = `goalKeyId=${kr.goalKeyId}&employeeId=${contributor.employeeId}`;
+		dispatch(updateRecognition(data));
+		props.filterMyOkr(updatedKrList);
+	};
+
 	const updateProgress = async (
 		goalKeyId: number,
 		assignmentTypeId: number,
@@ -667,9 +693,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				const updatedKrList = myGoalList.map((item: any) => {
 					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
 						if (keys.goalKeyId === goalKeyId) {
-							if (score >= 100) {
-								setIsKrAchievedKr(keys.goalKeyId);
-							}
+							// if (score >= 100) {
+							// 	setIsKrAchievedKr(keys.goalKeyId);
+							// }
 							goalData = item;
 							keys.isKrAchieved = targetValue === currentValue || currentValue > targetValue ? true : false;
 							keys.currentValue = value;
@@ -1095,6 +1121,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	showApiMsgs={showApiMsgs}
 																	updateConfidence={updateConfidence}
 																	isKrAchievedKr={isKrAchievedKr}
+																	handlePraise={handlePraise}
 																/>
 															</Fragment>
 														)}

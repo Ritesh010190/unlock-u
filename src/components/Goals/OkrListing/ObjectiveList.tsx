@@ -1639,6 +1639,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																: []
 														}
 														kr={kr}
+														krObj={kr}
 														addButtonClassName='grey-out-section'
 														avatarClassName=''
 														isButtonVisible={
@@ -1681,6 +1682,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																: []
 														}
 														kr={kr}
+														krObj={kr}
 														addButtonClassName='grey-out-section'
 														avatarClassName=''
 														isButtonVisible={

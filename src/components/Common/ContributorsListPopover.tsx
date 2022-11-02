@@ -37,6 +37,9 @@ import { OKRButton } from './OKRButton';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { Enums } from '../../config/enums';
 import { start } from 'repl';
+import { AnimatedIcon } from './AnimatedIcon';
+import clapAnim from '../../images/clapAnim.svg';
+
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: any;
@@ -87,6 +90,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		showTeamDetails,
 		popoverNoModifiers,
 		actionLevel,
+		handlePraise,
+		krObj,
 	} = props;
 
 	const handleClose = () => {
@@ -129,28 +134,46 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 						{krUpdate ? (
 							<Box className='kr-recognition'>
 								<Box className='kr-clap-icon'>
-									<Tooltip
-										title={
-											<>
-												{t('sendPraiseTooltip')} <br /> test
-											</>
-										}
-									>
-										<IconButton>
-											<ClapIcon />
-										</IconButton>
-									</Tooltip>
-									<Tooltip
-										title={
-											<>
-												{t('praiseSentTooltip')} <br /> test
-											</>
-										}
-									>
-										<IconButton>
-											<ClapAnimationIcon />
-										</IconButton>
-									</Tooltip>
+									{userDetail.employeeId !== kr.employeeId && kr?.praiseType !== Enums.PRAISE_HIDE && (
+										<>
+											{kr?.praiseType === Enums.PRAISE_SEND ? (
+												<Tooltip
+													arrow
+													title={
+														<>
+															{t('sendPraiseTooltip')} <br /> {`${kr?.firstName} ${kr?.lastName}`}
+														</>
+													}
+												>
+													<IconButton onClick={() => handlePraise(kr, krObj)}>
+														<ClapIcon />
+													</IconButton>
+												</Tooltip>
+											) : kr?.praiseType === Enums.PRAISE_SENT ? (
+												<Tooltip
+													arrow
+													title={
+														<>
+															{t('praiseSentTooltip')} <br /> {`${kr?.firstName} ${kr?.lastName}`}
+														</>
+													}
+												>
+													<IconButton>
+														<AnimatedIcon
+															className=''
+															width='22'
+															type='image/svg+xml'
+															alt={t('globalSearchNoRecord')}
+															imagePath={clapAnim}
+														/>
+														{/* <ClapAnimationIcon /> */}
+													</IconButton>
+												</Tooltip>
+											) : (
+												<></>
+											)}
+										</>
+									)}
 								</Box>
 								<Box className='kr-progress-col'>
 									<Typography variant='body2' style={{ color }} className={okrProgress + ' ' + currencyClass}>
