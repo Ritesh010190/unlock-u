@@ -1070,5 +1070,7 @@
 	"noLeader":"No Leader Assigned",
 	"noTeams":"No Teams",
 	"noMembers":"No Members",
-	"OrganizationStructure":"Organization Structure"
+	"OrganizationStructure":"Organization Structure",
+	"zoomInLabel":"Zoom In",
+	"zoomOutLabel":"Zoom Out"
 }

@@ -66,7 +66,7 @@ export const OrgChartWrapper = (props) => {
 	return (
 		<>
 			{organizationList && organizationList.length ? (
-				<OrganizationChart {...props} tabSelected={tabSelected} organizationList={organizationList} />
+				<OrganizationChart {...props} tabSelected={tabSelected} organizationList={organizationList} t={t} />
 			) : (
 				<></>
 			)}

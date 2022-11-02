@@ -13,7 +13,7 @@
 		top: 0px;
 		left: auto;
 		right: 60px;
-		background: #d5e7fd;
+		background: $color-expanded-tiles;
 		padding: 5px;
 		@include border-radius(100px);
 		display: block;
@@ -22,11 +22,15 @@
 		button {
 			width: 28px;
 			height: 28px;
+			@include flex;
+			@include align-items(center);
+			@include justify-content(center);
 			@include border-radius(100%);
 			background: $color-white;
 			border: 0px;
 			margin-bottom: 10px;
-			border: 1px solid #cee3ff;
+			border: 1px solid $color-border-tile;
+			padding: 0px;
 			&:last-child {
 				margin-bottom: 0px;
 			}
@@ -38,8 +42,14 @@
 				}
 			}
 			&:hover {
-				background: #d5e7fd;
-				border-color: #39a3fa;
+				background: $color-expanded-tiles;
+				border-color: $color-primary1;
+			}
+			&.reset-btn {
+				svg {
+					width: 16px;
+					height: 16px;
+				}
 			}
 		}
 	}

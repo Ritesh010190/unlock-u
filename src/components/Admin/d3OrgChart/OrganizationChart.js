@@ -5,9 +5,10 @@ import './index.css';
 import avatarPersonnel from './assets/avatar-personnel.svg';
 import { init } from './orgChart/chart';
 import OrgChart from './orgChart/react/org-chart';
-import { Box, Typography } from '@material-ui/core';
+import { Box, Tooltip, Typography } from '@material-ui/core';
 import { getLevelOneData } from '../../../config/utils';
 import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvg';
+import { ResetTypeIcon } from '../../../config/svg/CommonSvgIcon';
 
 export default class OrganizationChart extends React.Component {
 	constructor(props) {
@@ -90,12 +91,21 @@ export default class OrganizationChart extends React.Component {
 				<Box className='org-chart-head'>
 					<Typography variant='h2'>Organization Structure</Typography>
 					<Box className='zoom-buttons'>
-						<button className='zoom-button' id='zoom-in'>
-							<AddIconSvg />
-						</button>
-						<button className='zoom-button' id='zoom-out'>
-							<DashIcon />
-						</button>
+						<Tooltip arrow title={this.props.t('zoomInLabel')} placement={'left-end'}>
+							<button className='zoom-button' id='zoom-in'>
+								<AddIconSvg />
+							</button>
+						</Tooltip>
+						<Tooltip arrow title={this.props.t('zoomOutLabel')} placement={'left-end'}>
+							<button className='zoom-button' id='zoom-out'>
+								<DashIcon />
+							</button>
+						</Tooltip>
+						<Tooltip arrow title={this.props.t('resetLabel')} placement={'left-end'}>
+							<button className='zoom-button reset-btn' id='zoom-extent'>
+								<ResetTypeIcon />
+							</button>
+						</Tooltip>
 					</Box>
 				</Box>
 
