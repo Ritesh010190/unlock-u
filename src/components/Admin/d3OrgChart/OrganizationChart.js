@@ -6,63 +6,26 @@ import avatarPersonnel from './assets/avatar-personnel.svg';
 import { init } from './orgChart/chart';
 import OrgChart from './orgChart/react/org-chart';
 import { Box, Typography } from '@material-ui/core';
-import apiData from './DummyAPIResp.json';
+import { getLevelOneData } from '../../../config/utils';
 import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvg';
-
-const getNodes = (allData, currentItem) => {
-	const nodes = allData && allData.length ? allData.filter((item) => item.parentId === currentItem.teamId) : [];
-	return nodes && nodes.length ? nodes.length : 0;
-};
-
-const getLevelOneData = (currentItem) => {
-	if (currentItem) {
-		const rootNode = apiData?.entityList && apiData?.entityList.length ? [...apiData?.entityList] : [];
-		const data = rootNode && rootNode.length ? rootNode.filter((item) => item.parentId === currentItem.teamId) : [];
-		data.map((item) => {
-			const childCount = getNodes(rootNode, item);
-			item.id = Math.floor(Math.random() * 10000);
-			// item.hasChild = false;
-			item.teamCount = childCount;
-			item.hasChild = childCount ? true : false;
-			item.hasParent = true;
-			delete item.level;
-			return item;
-		});
-
-		return data;
-	} else {
-		const rootNode = apiData?.entityList && apiData?.entityList.length ? [...apiData?.entityList] : [];
-		const filteredDetails = rootNode
-			.filter((rec) => rec.level === 0)
-			.map((item) => {
-				const childCount = getNodes(rootNode, item);
-				item.id = Math.floor(Math.random() * 10000);
-				item.teamCount = childCount;
-				item.hasChild = childCount ? true : false;
-				item.hasParent = false;
-				item.children = [];
-				return item;
-			});
-
-		return filteredDetails && filteredDetails.length > 0 ? filteredDetails[0] : {};
-	}
-};
 
 export default class OrganizationChart extends React.Component {
 	constructor(props) {
 		super(props);
 
 		this.state = {
-			tree: getLevelOneData(),
+			tree: getLevelOneData(props.organizationList),
 			downloadingChart: false,
 			config: {},
 			highlightPostNumbers: [1],
+			completeChartData: props.organizationList,
 		};
 		// OrgChart.init = init;
 	}
 
 	getChild = (d) => {
-		return getLevelOneData(d);
+		// return getLevelOneData(apiStaticData, d);
+		return getLevelOneData(this.state.completeChartData, d);
 	};
 
 	getParent = (d) => {

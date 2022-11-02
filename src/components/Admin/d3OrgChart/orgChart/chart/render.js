@@ -132,7 +132,7 @@ export default function render(config) {
 	};
 
 	setTimeout(() => {
-		console.log(nodes);
+		// console.log(nodes);
 		nodes.forEach(function (d) {
 			document.getElementById(`my-custom-chart_${d.id}`) &&
 				ReactDOM.render(
@@ -202,7 +202,7 @@ export default function render(config) {
 		.style('font-size', 14)
 		.style('cursor', 'pointer')
 		.style('fill', titleColor)
-		.text((d) => (d.teamCount ? `${d.teamCount} Teams` : `No Teams`));
+		.text((d) => (d.childTeamsCount ? `${d.childTeamsCount} Teams` : `No Teams`));
 
 	nodeEnter
 		.append('image')

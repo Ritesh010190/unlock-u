@@ -91,7 +91,11 @@ export function init(options) {
 		.append('g')
 		.attr(
 			'transform',
-			'translate(' + parseInt(childrenWidth + (elemWidth - childrenWidth * 2) / 2 - margin.left / 2) + ',' + 48 + ')'
+			'translate(' +
+				parseInt(childrenWidth + (elemWidth - childrenWidth * 2) / 2 - margin.left / 2 - 150) +
+				',' +
+				48 +
+				')'
 		);
 
 	// Define box shadow and avatar border radius

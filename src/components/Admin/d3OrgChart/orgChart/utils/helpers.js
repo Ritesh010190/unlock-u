@@ -16,8 +16,8 @@ export function getTextForTitle(datum) {
 	// 	person: { totalReports },
 	// } = datum;
 	// const pluralEnding = totalReports > 1 ? 's' : '';
-	const { hasChild, teamCount } = datum;
-	return hasChild ? `${teamCount}` : ''; // `${totalReports} supervisee${pluralEnding}`;
+	const { hasChild, childTeamsCount } = datum;
+	return hasChild ? `${childTeamsCount}` : ''; // `${totalReports} supervisee${pluralEnding}`;
 }
 
 export function getTextForDepartment(datum) {
