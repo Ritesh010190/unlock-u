@@ -4,6 +4,7 @@ import {
 	Box,
 	Chip,
 	ClickAwayListener,
+	IconButton,
 	ListItemAvatar,
 	ListItemText,
 	MenuItem,
@@ -22,13 +23,23 @@ import {
 	getUserDetails,
 	getUserName,
 } from '../../config/utils';
-import { EditIcon, ExternalContributorIcon, LinkIcon, VirtualLinkContributorIcon } from '../../config/svg/CommonSvg';
+import {
+	ClapAnimationIcon,
+	ClapIcon,
+	EditIcon,
+	ExternalContributorIcon,
+	LinkIcon,
+	VirtualLinkContributorIcon,
+} from '../../config/svg/CommonSvg';
 import { USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from './OKRButton';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { Enums } from '../../config/enums';
 import { start } from 'repl';
+import { AnimatedIcon } from './AnimatedIcon';
+import clapAnim from '../../images/clapAnim.svg';
+
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: any;
@@ -79,6 +90,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		showTeamDetails,
 		popoverNoModifiers,
 		actionLevel,
+		handlePraise,
+		krObj,
 	} = props;
 
 	const handleClose = () => {
@@ -119,19 +132,63 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 				) : (
 					<>
 						{krUpdate ? (
-							<Fragment>
-								<Typography variant='body2' style={{ color }} className={okrProgress + ' ' + currencyClass}>
-									{`${
-										props.showTarget && kr.metricId === Enums.FOUR ? t('achieved') : kr.contributorsContribution + '%'
-									}`}
-									{(props.showTarget && kr.metricId === Enums.ONE) ||
-									(props.showTarget && kr.metricId === Enums.TWO) ||
-									(props.showTarget && kr.metricId === Enums.THREE)
-										? getKrContributionValueFormated(kr.currentValue, kr.metricId, kr.currencyId)
-										: ''}
-								</Typography>
-								<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
-							</Fragment>
+							<Box className='kr-recognition'>
+								<Box className='kr-clap-icon'>
+									{userDetail.employeeId !== kr.employeeId && kr?.praiseType !== Enums.PRAISE_HIDE && (
+										<>
+											{kr?.praiseType === Enums.PRAISE_SEND ? (
+												<Tooltip
+													arrow
+													title={
+														<>
+															{t('sendPraiseTooltip')} <br /> {`"${kr?.firstName} ${kr?.lastName}"`}
+														</>
+													}
+												>
+													<IconButton onClick={() => handlePraise(kr, krObj)}>
+														<ClapIcon />
+													</IconButton>
+												</Tooltip>
+											) : kr?.praiseType === Enums.PRAISE_SENT ? (
+												<Tooltip
+													arrow
+													title={
+														<>
+															{t('praiseSentTooltip')} <br /> {`"${kr?.firstName} ${kr?.lastName}"`}
+														</>
+													}
+												>
+													<IconButton>
+														<AnimatedIcon
+															className=''
+															width='26'
+															type='image/svg+xml'
+															alt={t('globalSearchNoRecord')}
+															imagePath={clapAnim}
+														/>
+														{/* <ClapAnimationIcon /> */}
+													</IconButton>
+												</Tooltip>
+											) : (
+												<></>
+											)}
+										</>
+									)}
+								</Box>
+								<Box className='kr-progress-col'>
+									<Typography variant='body2' style={{ color }} className={okrProgress + ' ' + currencyClass}>
+										{`${
+											props.showTarget && kr.metricId === Enums.FOUR ? t('achieved') : kr.contributorsContribution + '%'
+										}`}
+										{(props.showTarget && kr.metricId === Enums.ONE) ||
+										(props.showTarget && kr.metricId === Enums.TWO) ||
+										(props.showTarget && kr.metricId === Enums.THREE)
+											? getKrContributionValueFormated(kr.currentValue, kr.metricId, kr.currencyId)
+											: ''}
+									</Typography>
+									<Typography variant='body2'>{getTime(kr.updatedOn)}</Typography>
+								</Box>
+							</Box>
 						) : kr.contributorsContribution === 0 ? (
 							<Fragment>
 								<Typography variant='body2' style={{ color }} className={props.showTarget ? 'not-achieved' : ''}>

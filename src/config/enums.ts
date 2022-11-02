@@ -81,6 +81,11 @@ export enum Enums {
 	CHECKIN_VISIBILITY_RM = 2, // Visible to Reporting Manager
 	CHECKIN_VISIBILITY_ALL = 1, //Visible to all 
 
+	/** Praise status code */
+	PRAISE_HIDE = 0,
+	PRAISE_SEND = 1,
+	PRAISE_SENT = 2,
+
 	/** SignalR Topics*/
 	topicAddContributor = 'TopicAddContributor',
 	topicDeleteOKR = 'TopicDeleteOKR',
