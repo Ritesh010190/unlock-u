@@ -82,6 +82,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		module: '',
 		id: 0,
 	});
+	const [isKrAchievedKr, setIsKrAchievedKr] = useState<number>(0);
 	const [currentObjective, setCurrentObjective] = useState<any>({});
 	const [selectedAssignmentTypeId, setAssignmentTypeId] = useState<any>(null);
 	const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
@@ -91,6 +92,14 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		goalKeyId: 0,
 		sourceType: 0,
 	});
+
+	useEffect(() => {
+		if (isKrAchievedKr > 0) {
+			setTimeout(() => {
+				setIsKrAchievedKr(0);
+			}, 7000);
+		}
+	}, [isKrAchievedKr]);
 
 	useEffect(() => {
 		// load teams details first if redirected from Notification
@@ -261,6 +270,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				const updatedKrList = myGoalList.map((item: any) => {
 					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
 						if (keys.goalKeyId === goalKeyId) {
+							// if (score >= 100) {
+							// 	setIsKrAchievedKr(keys.goalKeyId);
+							// }
 							goalData = item;
 							keys.currentValue = value;
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
@@ -971,7 +983,28 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			const data = `cycle=${cycleId}`;
 			props.getConfidenceAlertDetails(data);
 		}
-	}
+	};
+
+	const handlePraise = (contributor: any, kr: any) => {
+		setIsKrAchievedKr(contributor.employeeId);
+		const updatedKrList = myGoalList.map((item: any) => {
+			item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+				if (keys.goalKeyId === kr.goalKeyId) {
+					keys.contributors &&
+						// eslint-disable-next-line array-callback-return
+						keys.contributors.map((key: any) => {
+							if (key.employeeId === contributor.employeeId) {
+								key.praiseType = 2;
+								return key;
+							}
+						});
+				}
+				return keys;
+			});
+			return item;
+		});
+		props.filterMyOkr(updatedKrList);
+	};
 
 	return (
 		<Fragment>
@@ -1060,6 +1093,8 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 																currentCycleEndDate={currentCycleEndDate}
 																{...props}
 																selectedTeam={teamsOKR}
+																handlePraise={handlePraise}
+																isKrAchievedKr={isKrAchievedKr}
 															/>
 														)}
 													</Fragment>
