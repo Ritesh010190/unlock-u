@@ -73,7 +73,8 @@ import {
 	getOkrImportCategoryApi,
 	postOkrImportApi,
 	postMyOkrImportApi,
-	updateCheckInVisibilityDataApi
+	updateCheckInVisibilityDataApi,
+	postRecognitionApi
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1205,3 +1206,8 @@ export const updateCheckInVisibilityData = (data) => {
 	};
 };
 
+export const updateRecognition = (data) => {
+	return () => {
+		return postRecognitionApi(data);
+	};
+};
