@@ -36,11 +36,11 @@
 	fill: #26c6da !important;
 }
 
-.zoom-buttons {
+/* .zoom-buttons {
 	position: absolute;
 	top: 0;
 	left: 0;
-}
+} */
 
 .download-buttons {
 	position: absolute;
@@ -48,12 +48,12 @@
 	right: 0;
 }
 
-.zoom-button {
+/* .zoom-button {
 	width: 40px;
 	height: 40px;
 	display: block !important;
 	margin: 8px;
-}
+} */
 
 .btn {
 	font-size: 0.875rem;

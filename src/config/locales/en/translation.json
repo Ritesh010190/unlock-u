@@ -1069,5 +1069,6 @@
 	"orgStructure":"Org. Structure",
 	"noLeader":"No Leader Assigned",
 	"noTeams":"No Teams",
-	"noMembers":"No Members"
+	"noMembers":"No Members",
+	"OrganizationStructure":"Organization Structure"
 }

@@ -5,8 +5,9 @@ import './index.css';
 import avatarPersonnel from './assets/avatar-personnel.svg';
 import { init } from './orgChart/chart';
 import OrgChart from './orgChart/react/org-chart';
-import { Box } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import apiData from './DummyAPIResp.json';
+import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvg';
 
 const getNodes = (allData, currentItem) => {
 	const nodes = allData && allData.length ? allData.filter((item) => item.parentId === currentItem.teamId) : [];
@@ -122,7 +123,19 @@ export default class OrganizationChart extends React.Component {
 		const downloadPdfId = 'download-pdf';
 
 		return (
-			<Box height={'100vh'}>
+			<Box height={'100vh'} className='org-chart-wrapper'>
+				<Box className='org-chart-head'>
+					<Typography variant='h2'>Organization Structure</Typography>
+					<Box className='zoom-buttons'>
+						<button className='zoom-button' id='zoom-in'>
+							<AddIconSvg />
+						</button>
+						<button className='zoom-button' id='zoom-out'>
+							<DashIcon />
+						</button>
+					</Box>
+				</Box>
+
 				<OrgChart
 					id={'orgChart-root'}
 					tree={tree}
