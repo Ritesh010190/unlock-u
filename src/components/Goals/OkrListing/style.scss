@@ -1305,6 +1305,9 @@
 	.progress-note-box {
 		position: relative;
 		margin-top: 0.5em;
+		.MuiTypography-h5 {
+			margin-bottom: 10px;
+		}
 		.MuiTextField-root {
 			width: 100%;
 		}
@@ -1513,6 +1516,26 @@
 				height: 10px;
 				path {
 					stroke: $color-primary1;
+				}
+			}
+		}
+		.progress-confidence-area {
+			.progress-confidence-box {
+				.confidence-selection {
+					.MuiList-root {
+						.MuiListItem-root {
+							margin-right: 10px;
+							button {
+								min-width: 82px;
+								svg {
+									margin-right: 0;
+								}
+							}
+							&:last-child {
+								margin-right: 0;
+							}
+						}
+					}
 				}
 			}
 		}
