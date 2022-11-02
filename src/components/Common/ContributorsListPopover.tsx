@@ -141,7 +141,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													arrow
 													title={
 														<>
-															{t('sendPraiseTooltip')} <br /> {`${kr?.firstName} ${kr?.lastName}`}
+															{t('sendPraiseTooltip')} <br /> {`"${kr?.firstName} ${kr?.lastName}"`}
 														</>
 													}
 												>
@@ -154,7 +154,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													arrow
 													title={
 														<>
-															{t('praiseSentTooltip')} <br /> {`${kr?.firstName} ${kr?.lastName}`}
+															{t('praiseSentTooltip')} <br /> {`"${kr?.firstName} ${kr?.lastName}"`}
 														</>
 													}
 												>
