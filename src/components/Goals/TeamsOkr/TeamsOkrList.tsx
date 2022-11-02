@@ -986,7 +986,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	};
 
 	const handlePraise = (contributor: any, kr: any) => {
-		setIsKrAchievedKr(kr.goalKeyId);
+		setIsKrAchievedKr(contributor.employeeId);
 		const updatedKrList = myGoalList.map((item: any) => {
 			item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
 				if (keys.goalKeyId === kr.goalKeyId) {

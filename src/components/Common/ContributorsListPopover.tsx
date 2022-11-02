@@ -161,7 +161,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													<IconButton>
 														<AnimatedIcon
 															className=''
-															width='22'
+															width='26'
 															type='image/svg+xml'
 															alt={t('globalSearchNoRecord')}
 															imagePath={clapAnim}

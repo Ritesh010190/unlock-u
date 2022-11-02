@@ -622,7 +622,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	}, [props.isProgressUpdated]);
 
 	const handlePraise = (contributor: any, kr: any) => {
-		setIsKrAchievedKr(kr.goalKeyId);
+		setIsKrAchievedKr(contributor.employeeId);
 		const updatedKrList = myGoalList.map((item: any) => {
 			item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
 				if (keys.goalKeyId === kr.goalKeyId) {
