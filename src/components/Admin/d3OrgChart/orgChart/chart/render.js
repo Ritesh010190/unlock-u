@@ -1,3 +1,5 @@
+import React from 'react';
+import ReactDOM from 'react-dom';
 import d3 from 'd3';
 // import { wrapText, helpers, covertImageToBase64 } from '../utils';
 import wrapText from '../utils/wrapText';
@@ -13,6 +15,7 @@ import profileIcon from '../../assets/profileIcon.svg';
 import teamIcon from '../../assets/teamIcon.svg';
 import userIcon from '../../assets/userIcon.svg';
 import plusIcon from '../../assets/plusIcon.svg';
+import { ChatTile } from '../ChatTile';
 
 const CHART_NODE_CLASS = 'org-chart-node';
 const PERSON_LINK_CLASS = 'org-chart-person-link';
@@ -113,6 +116,10 @@ export default function render(config) {
 		.attr('ry', nodeBorderRadius)
 		.style('cursor', getCursorForNode);
 
+	// console.log('node ==> ', node, tree, nodes);
+
+	nodeEnter.append('g').attr('id', (d) => (d.id ? `my-custom-chart_${d.id}` : 'my-custom-class'));
+
 	const namePos = {
 		x: nodeWidth / 2,
 		y: nodePaddingY * 1.8 + avatarWidth,
@@ -122,6 +129,19 @@ export default function render(config) {
 		x: nodeWidth / 2 - avatarWidth / 2,
 		y: nodePaddingY / 2,
 	};
+
+	setTimeout(() => {
+		console.log(nodes);
+		nodes.forEach(function (d) {
+			document.getElementById(`my-custom-chart_${d.id}`) &&
+				ReactDOM.render(
+					<ChatTile nodeWidth={nodeWidth} nodeHeight={nodeHeight} record={d} />,
+					document.getElementById(`my-custom-chart_${d.id}`)
+				);
+		});
+	}, 10000);
+
+	// nodeEnter.append();
 
 	// Person's Name
 	// nodeEnter
@@ -135,7 +155,7 @@ export default function render(config) {
 	// 	.style('font-size', 14)
 	// 	.text((d) => d.person.name);
 	// // .on('click', onParentClick(config))
-
+	/*
 	// Person's Name
 	nodeEnter
 		.append('text')
@@ -214,7 +234,6 @@ export default function render(config) {
 		.attr('href', userIcon)
 		.attr('src', userIcon);
 
-	const heightForTitle = 40; // getHeightForText(d.person.title)
 	// Person's Reports
 	// nodeEnter
 	// 	.append('text')
@@ -261,7 +280,8 @@ export default function render(config) {
 	// 	.attr('href', (d) => d.expandCollapseImage)
 	// 	.on('click', onClick(config));
 	// // .attr('clip-path', 'url(#avatarClip)');
-
+*/
+	const heightForTitle = 40; // getHeightForText(d.person.title)
 	nodeEnter
 		.append('image')
 		.attr('width', 18)
@@ -324,9 +344,9 @@ export default function render(config) {
 		d.y0 = d.y;
 	});
 
-	var nodeLeftX = -70;
-	var nodeRightX = 70;
-	var nodeY = 200;
+	let nodeLeftX = -70;
+	let nodeRightX = 70;
+	let nodeY = 200;
 	nodes.map((d) => {
 		nodeLeftX = d.x < nodeLeftX ? d.x : nodeLeftX;
 		nodeRightX = d.x > nodeRightX ? d.x : nodeRightX;
