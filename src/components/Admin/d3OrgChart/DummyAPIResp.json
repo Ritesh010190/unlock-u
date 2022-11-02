@@ -8,7 +8,7 @@
 	"entityList": [
 		{
 			"teamId": 24,
-			"teamName": "Infopro Learning Inc.",
+			"teamName": "Infopro Learning Inc. ",
 			"description": "NULL",
 			"teamHeadId": 21,
 			"teamHeadName": "Gajendra Patwal",
@@ -18,7 +18,7 @@
 			"logoImagePath": null,
 			"colorcode": "#626262",
 			"backGroundColorCode": "#E3E5E5",
-			"employeeCount": 682,
+			"employeeCount": 68299,
 			"level": 0
 		},
 		{

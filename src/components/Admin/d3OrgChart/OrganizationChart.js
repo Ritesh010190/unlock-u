@@ -122,7 +122,7 @@ export default class OrganizationChart extends React.Component {
 		const downloadPdfId = 'download-pdf';
 
 		return (
-			<Box height={1200}>
+			<Box height={'100vh'}>
 				<OrgChart
 					id={'orgChart-root'}
 					tree={tree}

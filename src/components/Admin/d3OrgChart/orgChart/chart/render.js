@@ -146,6 +146,7 @@ export default function render(config) {
 		.style('cursor', 'pointer')
 		.style('fill', nameColor)
 		.style('font-size', 14)
+		.style('font-weight', 700)
 		.text((d) => d.teamName);
 	// .on('click', onParentClick(config))
 
@@ -156,7 +157,7 @@ export default function render(config) {
 		.attr('x', nodeWidth / 2)
 		.attr('y', namePos.y)
 		.attr('dy', '0.1em')
-		.style('font-size', 12)
+		.style('font-size', 14)
 		.style('cursor', 'pointer')
 		.style('fill', titleColor)
 		.text((d) => d.teamHeadName);
@@ -177,7 +178,7 @@ export default function render(config) {
 		.attr('x', 60)
 		.attr('y', namePos.y + 30)
 		.attr('dy', '0.1em')
-		.style('font-size', 10)
+		.style('font-size', 14)
 		.style('cursor', 'pointer')
 		.style('fill', titleColor)
 		.text((d) => (d.teamCount ? `${d.teamCount} Teams` : `No Teams`));
@@ -198,7 +199,7 @@ export default function render(config) {
 		.attr('x', nodeWidth - 40)
 		.attr('y', namePos.y + 30)
 		.attr('dy', '0.1em')
-		.style('font-size', 10)
+		.style('font-size', 14)
 		.style('cursor', 'pointer')
 		.style('fill', titleColor)
 		.text((d) => (d.employeeCount ? `${d.employeeCount} Members` : `No Members`));

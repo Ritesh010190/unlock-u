@@ -2,7 +2,7 @@ const animationDuration = 350;
 const shouldResize = true;
 
 // Nodes
-const nodeWidth = 280;
+const nodeWidth = 300;
 const nodeHeight = 140;
 const nodeSpacing = 12;
 const nodePaddingX = 16;
@@ -23,8 +23,8 @@ const lineDepthY = 120; /* Height of the line for child nodes */
 // Colors
 const backgroundColor = '#fff';
 const borderColor = '#CEE3FF';
-const nameColor = '#222d38';
-const titleColor = '#617080';
+const nameColor = '#292929';
+const titleColor = '#292929';
 const reportsColor = '#92A0AD';
 
 const config = {

@@ -31,9 +31,9 @@ export default function renderLines(config = {}) {
 			.insert('path', 'g')
 			.attr('class', 'link')
 			.attr('fill', 'none')
-			.attr('stroke', '#A9A9A9')
+			.attr('stroke', '#39A3FA')
 			.attr('stroke-opacity', 1)
-			.attr('stroke-width', 1.25)
+			.attr('stroke-width', 2)
 			.attr('d', (d) => {
 				const linePoints = [
 					{
