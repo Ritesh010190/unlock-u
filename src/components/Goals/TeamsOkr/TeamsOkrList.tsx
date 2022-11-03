@@ -988,7 +988,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	};
 
 	const handlePraise = (contributor: any, kr: any) => {
-		debugger;
 		setIsKrAchievedKr(contributor.employeeId);
 		const updatedKrList = myGoalList.map((item: any) => {
 			item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
@@ -1006,7 +1005,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			});
 			return item;
 		});
-		let data = `goalKeyId=${kr.goalKeyId}&employeeId=${contributor.employeeId}`;
+		let data = `goalKeyId=${kr.goalKeyId}&employeeId=${contributor.employeeId}&sourceId=${kr.source}`;
 		dispatch(updateRecognition(data));
 		props.filterMyOkr(updatedKrList);
 	};
