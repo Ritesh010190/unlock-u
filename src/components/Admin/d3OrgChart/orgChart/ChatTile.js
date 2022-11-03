@@ -15,8 +15,7 @@ export const ChatTile = (props) => {
 					<Tooltip arrow title={record?.teamName?.length > 35 ? record?.teamName : ''}>
 						<Typography
 							variant='h4'
-							className='team-name'
-							style={{ cursor: 'pointer' }}
+							className='team-name team-name-link'
 							onClick={(event) => handleViewOrganization(event, record)}
 						>
 							{record?.teamName?.length > 35 ? `${record?.teamName.substring(0, 35)}...` : record?.teamName}

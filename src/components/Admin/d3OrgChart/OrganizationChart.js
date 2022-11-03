@@ -61,7 +61,7 @@ export default class OrganizationChart extends React.Component {
 		const downloadPdfId = 'download-pdf';
 
 		return (
-			<Box height={'100vh'} className='org-chart-wrapper'>
+			<Box height={'100vh'} className={`org-chart-wrapper ${isOrgChart ? 'org-chart-dashboard' : ''}`}>
 				<Box className='org-chart-head'>
 					<Typography variant='h2'>Organization Structure</Typography>
 					{/* <Box className='chart-zoom-buttons'>

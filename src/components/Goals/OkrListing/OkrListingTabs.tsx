@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Badge, Box, List, ListItem, ListItemAvatar, ListItemText, Tab, Tabs, Tooltip } from '@material-ui/core';
 import { ObjectiveIcon, TeamIcon, DirectReportsIcon, CheckInsIcon, ArchiveIcon } from '../../../config/svg/MyGoalSvg';
-import { AlertInfoIcon, InfoIcon, OrgChartIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, AlertInfoIcon, DashIcon, InfoIcon, OrgChartIcon } from '../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
-import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
+import { BottomArrowIcon, ResetTypeIcon } from '../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../config/enums';
 
 export const OkrTabPanel: React.FC<any> = (props: any) => {
@@ -135,18 +135,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					/>
 				)}
 				{props.isFutureCycle !== true && (
-					<Tab
-						className='btn-circle-white'
-						label={
-							<Tooltip title={t('orgChartLabel')} arrow>
-								<span>
-									<OrgChartIcon />
-								</span>
-							</Tooltip>
-						}
-						value={4}
-						{...a11yProps(4)}
-					/>
+					<Tab className='org-tab' icon={<OrgChartIcon />} label={t('orgChartLabel')} value={4} {...a11yProps(4)} />
 				)}
 			</Tabs>
 			<PopperMenu
@@ -190,6 +179,28 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					</>
 				}
 			></PopperMenu>
+
+			{tabValue === 4 ? (
+				<Box className='chart-zoom-buttons'>
+					<Tooltip arrow title={t('zoomInLabel')} placement={'left-end'}>
+						<button className='zoom-button' id='zoom-in'>
+							<AddIconSvg />
+						</button>
+					</Tooltip>
+					<Tooltip arrow title={t('zoomOutLabel')} placement={'left-end'}>
+						<button className='zoom-button' id='zoom-out'>
+							<DashIcon />
+						</button>
+					</Tooltip>
+					<Tooltip arrow title={t('resetLabel')} placement={'left-end'}>
+						<button className='zoom-button reset-btn' id='zoom-extent'>
+							<ResetTypeIcon />
+						</button>
+					</Tooltip>
+				</Box>
+			) : (
+				<></>
+			)}
 		</>
 	);
 };
