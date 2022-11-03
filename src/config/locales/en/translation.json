@@ -1079,5 +1079,8 @@
 	"zoomInLabel":"Zoom In",
 	"zoomOutLabel":"Zoom Out",
 	"sendPraiseTooltip": "Send praise to",
-	"praiseSentTooltip": "Praise sent to"
+	"praiseSentTooltip": "Praise sent to",
+	"activeUsers":"Active Users",
+	"numberActiveUsers":"Number of Active Users",
+	"numberTeamOrg":"Number of Teams in Organization"
 }
