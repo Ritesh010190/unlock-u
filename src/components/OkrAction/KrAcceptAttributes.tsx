@@ -229,11 +229,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				TeamId: orphanKRData?.TeamId ? orphanKRData?.TeamId : 0,
 				IsSelf: true,
 				Contributors: orphanKRData?.Contributors ? orphanKRData?.Contributors : [],
-				GoalTypeId: orphanKRData?.GoalTypeId
-					? orphanKRData?.GoalTypeId
-					: orphanKRData.goalTypeId
-					? orphanKRData.goalTypeId
-					: 2,
+				GoalTypeId: 2,
 				keyNotes: orphanKRData?.keyNotes,
 				objectiveDescription: orphanKRData?.objectiveDescription,
 				confidenceId: orphanKRData?.confidenceId,

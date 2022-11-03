@@ -159,23 +159,6 @@ export const BecomeContributor: React.FC<any> = (props) => {
 				return false;
 			}
 		}
-
-		if (becomeAContributor === true && goalTypeId() === Enums.ONE && !formData.GoalTypeId) {
-			setKRAttrDateError({
-				error: t('selectionTypeError'),
-				helperText: t('selectionTypeError'),
-				type: 'assignment_error',
-			});
-			return false;
-		}
-		if (formData.GoalTypeId && formData.GoalTypeId !== 0 && formData.GoalTypeId === 1 && !formData.TeamId) {
-			setKRAttrDateError({
-				error: t('errorTeamRequired'),
-				helperText: t('errorTeamRequired'),
-				type: 'assignment_error',
-			});
-			return false;
-		}
 		return true;
 	};
 

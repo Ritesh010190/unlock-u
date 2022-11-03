@@ -451,11 +451,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				TeamId: contributorDetail?.TeamId ? contributorDetail?.TeamId : 0,
 				IsSelf: true,
 				Contributors: contributorDetail?.Contributors ? contributorDetail?.Contributors : [],
-				GoalTypeId: contributorDetail?.GoalTypeId
-					? contributorDetail?.GoalTypeId
-					: contributorDetail.goalTypeId
-					? contributorDetail.goalTypeId
-					: 2,
+				GoalTypeId: 2,
 				confidenceId: contributorDetail.confidenceId,
 			};
 			if (contributorDetail?.GoalTypeId === 1) {
