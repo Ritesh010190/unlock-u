@@ -5,6 +5,7 @@ import { SearchIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/manageOrganization.scss';
 import { getManageOrgList } from '../../../../action/organization';
 import { useDispatch, useSelector } from 'react-redux';
+import { TeamColumn } from './TeamColumn';
 
 export const ManageOrganization: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -43,6 +44,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		<Box className='manage-org-area'>
 			{/* Remove the above box when this component bind under org Tab */}
 			<Box className='admin-tabpanel-inner'>
+				<TeamColumn {...props} />
 				<Box className='admin-tabpanel-head'>
 					<Box className='admin-tabpanel-head-left'>
 						<Typography variant='h2'>Manage Organizations</Typography>

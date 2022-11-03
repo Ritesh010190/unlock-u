@@ -236,6 +236,42 @@
 			margin-top: 0.45em;
 		}
 	}
+
+	/**manage org team box css start here**/
+	.manage-org-team-box {
+		@include flex;
+		@include align-items(center);
+		margin-bottom: 25px;
+		.manage-org-team-column {
+			width: 265px;
+			background: $color-expanded-tiles;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			padding: 24px 24px 12px 24px;
+			margin-right: 20px;
+			display: block;
+			.mng-org-head {
+				@include flex;
+				@include align-items(center);
+				margin-bottom: 16px;
+				font-size: $font-size-h1;
+				line-height: $line-height1;
+				font-weight: $font-weight-black;
+				svg {
+					margin-right: 10px;
+					width: 24px;
+					height: 24px;
+				}
+			}
+			.mng-org-middle {
+				margin-bottom: 10px;
+				font-weight: normal;
+			}
+			.mng-org-bottom {
+				font-weight: normal;
+			}
+		}
+	}
 }
 /*User Teams Search Filter*/
 .org-search-filter-popover {
