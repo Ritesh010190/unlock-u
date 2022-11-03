@@ -21,9 +21,6 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								id='user-src-field'
 								placeholder={t('searchPeople')}
 								fullWidth
-								//value={searchValue}
-								//onChange={(e) => handleChange(e)}
-								//onKeyDown={(e) => searchClicked(e)}
 								InputProps={{
 									startAdornment: (
 										<InputAdornment position='start'>

@@ -97,7 +97,6 @@ export default function Organizations(props) {
 	/* ==== Add Users ==== */
 	return (
 		<Fragment>
-			<ManageOrganization />
 			<div
 				style={{
 					width: '100%',
