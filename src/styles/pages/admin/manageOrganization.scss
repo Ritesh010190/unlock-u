@@ -28,10 +28,80 @@
 		}
 		ul {
 			@include flex;
+			@include align-items(center);
 			padding: 0;
 			li {
 				padding: 0 0.75em 0 1.25em;
 				flex: auto;
+				&.org-col1,
+				&.org-col3 {
+					.org-team-chip {
+						position: relative;
+						//max-width: 12em;
+						padding: 0 8px 0 38px;
+						@include border-radius(12px);
+						font-size: $font-size-h6;
+						min-height: 22px;
+						.MuiAvatar-root {
+							position: absolute;
+							left: 0;
+							top: -1.4px;
+							margin-top: 0;
+							margin-right: 0.5em;
+							width: 34px;
+							height: 24.8px;
+							margin-left: 0;
+							@include border-radius(12px);
+							border: 1.4px solid $color-white;
+							font-size: $font-size-h6;
+							img {
+								@include border-radius(12px);
+							}
+						}
+						.MuiChip-label {
+							font-size: $font-size-h6;
+							line-height: $line-height2;
+						}
+					}
+					.org-team-col {
+						margin: -10px 0 0 -5px;
+						position: relative;
+						max-width: 354px;
+						display: flex;
+						flex-direction: column;
+						.team-row {
+							display: inline-flex;
+							@include align-items(center);
+							flex-wrap: wrap;
+							//width: 100%;
+						}
+						.org-team-item {
+							@include flex;
+							@include align-items(center);
+							margin: 10px 0 0 5px;
+						}
+					}
+				}
+				&.org-col2 {
+					.org-user-info {
+						@include flex;
+						overflow: hidden;
+						.org-user-img {
+							margin-right: 10px;
+						}
+						.org-user-info-details {
+							overflow: hidden;
+							p {
+								overflow: hidden;
+								text-overflow: ellipsis;
+							}
+						}
+						span {
+							font-size: 0.75em;
+							font-weight: $font-weight-thin;
+						}
+					}
+				}
 			}
 			&:hover {
 				li {
@@ -56,46 +126,22 @@
 		ul {
 			li {
 				&.org-col1 {
-					@include flex;
-					width: 28%;
-					padding-left: 1.5em;
-					.org-col1-left {
-						min-width: calc(100% - 90px);
-						max-width: calc(100% - 90px);
-						.org-info {
-							@include flex;
-							overflow: hidden;
-							.org-info-details {
-								overflow: hidden;
-								p {
-									overflow: hidden;
-									text-overflow: ellipsis;
-								}
-							}
-							span {
-								font-size: 0.75em;
-								font-weight: $font-weight-thin;
-							}
-						}
-					}
-					.MuiFormControlLabel-root {
-						margin-right: 0.5em;
-					}
+					width: 26%;
 				}
 				&.org-col2 {
-					width: 11%;
-				}
-				&.org-col3 {
-					width: 10%;
-				}
-				&.org-col4 {
 					width: 17%;
 				}
+				&.org-col3 {
+					width: 17%;
+				}
+				&.org-col4 {
+					width: 12%;
+				}
 				&.org-col5 {
-					width: 21%;
+					width: 14%;
 				}
 				&.org-col6 {
-					width: 12%;
+					width: 14%;
 				}
 			}
 		}

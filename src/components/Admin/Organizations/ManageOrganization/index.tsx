@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { SearchIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
+import '../../../../styles/pages/admin/manageOrganization.scss';
 
 export const ManageOrganization: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -117,16 +118,96 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								<Box className='org-team-col'>
 									<Box className='team-row'>
 										<Box className='org-team-item'>
-											<Chip className='org-team-chip' avatar={<Avatar>UO</Avatar>} label={'Unlock OKR'} />
+											<Chip className='org-team-chip' avatar={<Avatar>LM</Avatar>} label={'Leave Management System'} />
 										</Box>
 									</Box>
 								</Box>
 							</ListItem>
-							<ListItem className='org-col2'></ListItem>
-							<ListItem className='org-col3'></ListItem>
-							<ListItem className='org-col4'></ListItem>
-							<ListItem className='org-col5'></ListItem>
-							<ListItem className='org-col6'></ListItem>
+							<ListItem className='org-col2'>
+								<Box className='org-user-info'>
+									<Box className='org-user-img'>
+										<Avatar>TL</Avatar>
+									</Box>
+									<Box className='org-user-info-details'>
+										<Typography>Tobias Lindner</Typography>
+										<Typography variant='subtitle2'>Job title</Typography>
+										<Typography className='subtitle3'>email.adress@domainname.com</Typography>
+									</Box>
+								</Box>
+							</ListItem>
+							<ListItem className='org-col3'>
+								<Box className='org-team-col'>
+									<Box className='team-row'>
+										<Box className='org-team-item'>
+											<Chip className='org-team-chip' avatar={<Avatar>DS</Avatar>} label={'Design Studio'} />
+										</Box>
+									</Box>
+								</Box>
+							</ListItem>
+							<ListItem className='org-col4'>
+								<Typography variant='h4'>15</Typography>
+							</ListItem>
+							<ListItem className='org-col5'>
+								<Box className='created-on'>
+									<Typography variant='h4'>May 6, 2022</Typography>
+									<Typography variant='subtitle2'>By: Annie Bailey</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='org-col6'>
+								<Box className='last-modified'>
+									<Typography variant='h4'>Oct 5, 2022</Typography>
+									<Typography variant='subtitle2'>By: Juan Gilbert</Typography>
+								</Box>
+							</ListItem>
+						</List>
+					</Box>
+					<Box className='org-listing-content'>
+						<List component='ul'>
+							<ListItem className='org-col1'>
+								<Box className='org-team-col'>
+									<Box className='team-row'>
+										<Box className='org-team-item'>
+											<Chip className='org-team-chip' avatar={<Avatar>PI</Avatar>} label={'Product Ideations'} />
+										</Box>
+									</Box>
+								</Box>
+							</ListItem>
+							<ListItem className='org-col2'>
+								<Box className='org-user-info'>
+									<Box className='org-user-img'>
+										<Avatar>MN</Avatar>
+									</Box>
+									<Box className='org-user-info-details'>
+										<Typography>Manfred Nink</Typography>
+										<Typography variant='subtitle2'>Job title</Typography>
+										<Typography className='subtitle3'>email.adress@domainname.com</Typography>
+									</Box>
+								</Box>
+							</ListItem>
+							<ListItem className='org-col3'>
+								<Box className='org-team-col'>
+									<Box className='team-row'>
+										<Box className='org-team-item'>
+											<Chip className='org-team-chip' avatar={<Avatar>SD</Avatar>} label={'Sales & Demo Process'} />
+										</Box>
+									</Box>
+								</Box>
+							</ListItem>
+							<ListItem className='org-col4'>
+								<Typography variant='h4'>22</Typography>
+							</ListItem>
+							<ListItem className='org-col5'>
+								<Box className='created-on'>
+									<Typography variant='h4'>Feb 25, 2022</Typography>
+									<Typography variant='subtitle2'>By: Crystal Logan</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='org-col6'>
+								<Box className='last-modified'>
+									<Typography variant='h4'>Oct 5, 2022</Typography>
+									<Typography variant='subtitle2'>By: Loretta Jackson</Typography>
+								</Box>
+							</ListItem>
 						</List>
 					</Box>
 				</Box>
