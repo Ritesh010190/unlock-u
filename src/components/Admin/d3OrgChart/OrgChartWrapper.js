@@ -4,20 +4,12 @@ import { useTranslation } from 'react-i18next';
 
 // import { toTree } from '../../../config/utils';
 import OrganizationChart from './OrganizationChart';
+import { setLocalStorageItem } from '../../../services/StorageService';
+import { HOME, TEAM_VIEW } from '../../../config/app-url';
 // import apiStaticData from './DummyAPIResp.json';
 
 export const OrgChartWrapper = (props) => {
-	const {
-		getOrgList,
-		tabSelected,
-		fetchOrgFailed,
-		showLoader,
-		loaderStatus,
-		listOrgResult,
-		fetchOrgCompleted,
-		openAddTeamDrawer,
-		handleMenuClick,
-	} = props;
+	const { getOrgList, tabSelected, fetchOrgFailed, showLoader, isOrgChart } = props;
 
 	const { t } = useTranslation();
 
@@ -26,7 +18,7 @@ export const OrgChartWrapper = (props) => {
 	// const [orgData, setOrgData] = useState([]);
 
 	useEffect(() => {
-		if (tabSelected === 3) {
+		if (tabSelected === 2) {
 			showLoader(true);
 			fetchOrganization();
 			// props.getLicenseDetails();
@@ -35,7 +27,7 @@ export const OrgChartWrapper = (props) => {
 	}, [tabSelected]);
 
 	useEffect(() => {
-		if (tabSelected === 3) {
+		if (tabSelected === 2) {
 			const myElement = document.getElementById('okr-app');
 			myElement.classList.add('org-chart-main');
 			return () => {
@@ -46,7 +38,7 @@ export const OrgChartWrapper = (props) => {
 
 	const fetchOrganization = () => {
 		// setSearchClear(false);
-		getOrgList(props.isOrgChart ? true : false)
+		getOrgList(isOrgChart)
 			.then((response) => {
 				if (response.status === 200) {
 					showLoader(false);
@@ -73,6 +65,7 @@ export const OrgChartWrapper = (props) => {
 				fetchOrgFailed(error);
 			});
 	};
+
 	return (
 		<>
 			{organizationList && organizationList.length ? (

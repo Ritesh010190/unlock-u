@@ -1009,8 +1009,6 @@ const getNodes = (allData, currentItem) => {
 };
 
 export const getLevelOneData = (orgChartData, currentItem) => {
-	console.log('getLevelOneData orgChartData ==> ', orgChartData);
-	console.log('getLevelOneData currentItem ==> ', currentItem);
 	let apiData = orgChartData;
 	if (currentItem) {
 		const rootNode = apiData && apiData.length ? [...apiData] : [];

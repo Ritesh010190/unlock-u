@@ -38,7 +38,13 @@ function a11yProps(index: number) {
 }
 
 export const AdminListingTabs: React.FC<any> = (props) => {
-	const { handleTabChange = {}, tabSelected = 0, getPermissionResult,setOrgDropdownSelected,orgDropdownSelected } = props;
+	const {
+		handleTabChange = {},
+		tabSelected = 0,
+		getPermissionResult,
+		setOrgDropdownSelected,
+		orgDropdownSelected,
+	} = props;
 	const { t } = useTranslation();
 	const divRef = React.useRef<any>();
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -77,9 +83,9 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 						{...a11yProps(2)}
 					/>
 				)}
-				{checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) && (
+				{/* {checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) && (
 					<Tab icon={<OrgIcon />} label={'Org Chart POC'} value={3} {...a11yProps(3)} />
-				)}
+				)} */}
 			</Tabs>
 			<PopperMenu
 				anchorEl={anchorEl}

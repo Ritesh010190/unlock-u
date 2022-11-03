@@ -5,17 +5,30 @@ import { ProfileIcon, TeamIcon } from '../../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 
 export const ChatTile = (props) => {
-	const { nodeWidth, nodeHeight, record } = props;
+	const { nodeWidth, nodeHeight, record, handleViewOrganization, isOrgChart } = props;
 	const { t } = useTranslation();
 
 	return (
 		<foreignObject width={nodeWidth} height={nodeHeight}>
 			<Box className='org-chart-card'>
-				<Tooltip arrow title={record?.teamName?.length > 35 ? record?.teamName : ''}>
-					<Typography variant='h4' className='team-name'>
-						{record?.teamName?.length > 35 ? `${record?.teamName.substring(0, 35)}...` : record?.teamName}
-					</Typography>
-				</Tooltip>
+				{isOrgChart ? (
+					<Tooltip arrow title={record?.teamName?.length > 35 ? record?.teamName : ''}>
+						<Typography
+							variant='h4'
+							className='team-name'
+							style={{ cursor: 'pointer' }}
+							onClick={(event) => handleViewOrganization(event, record)}
+						>
+							{record?.teamName?.length > 35 ? `${record?.teamName.substring(0, 35)}...` : record?.teamName}
+						</Typography>
+					</Tooltip>
+				) : (
+					<Tooltip arrow title={record?.teamName?.length > 35 ? record?.teamName : ''}>
+						<Typography variant='h4' className='team-name'>
+							{record?.teamName?.length > 35 ? `${record?.teamName.substring(0, 35)}...` : record?.teamName}
+						</Typography>
+					</Tooltip>
+				)}
 				<Box className={`team-leader-name ${!record?.teamHeadName ? 'no-data' : ''}`}>
 					<UserReportingToIcon />
 					{record?.teamHeadName ? (
