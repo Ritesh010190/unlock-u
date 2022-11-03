@@ -1525,11 +1525,13 @@
 				.confidence-selection {
 					.MuiList-root {
 						.MuiListItem-root {
-							margin-right: 10px;
+							margin-right: 7px;
 							button {
+								padding: 5px;
 								min-width: 82px;
+								font-size: $font-size-h5;
 								svg {
-									margin-right: 0;
+									margin-right: 5px;
 								}
 							}
 							&:last-child {
