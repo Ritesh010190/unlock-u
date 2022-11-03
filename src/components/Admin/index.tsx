@@ -97,7 +97,7 @@ export const Admin: React.FC<any> = (props: any) => {
 							openAddTeamDrawer={openAddTeamDrawer}
 						/>
 					) : (
-						<ManageOrganization />
+						<ManageOrganization {...props} />
 					)}
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={3} className='admin-org-tab'>

@@ -1,11 +1,44 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { SearchIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/manageOrganization.scss';
+import { getManageOrgList } from '../../../../action/organization';
+import { useDispatch, useSelector } from 'react-redux';
 
 export const ManageOrganization: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
+	const [pageIndex, setPageIndex] = useState<number>(0);
+	const [pageSize, setPageSize] = useState<number>(10);
+	const [sortOrder, setSortOrder] = useState<string>('ASC');
+	const [sortingColumn, setSortingColumn] = useState<string>('');
+	const [searchTextArray, setSearchTextArray] = useState<any>(['']);
+	/**
+	 * Used hooks to dispatch action and et data from redux state
+	 */
+	const dispatch = useDispatch();
+	const { manageOrgSuccess, manageOrgResult, manageOrgPending } = useSelector(
+		(state: any) => state.organizationReducer
+	);
+	/**
+	 * intial state of payload
+	 */
+	 const payload = {
+		pageIndex: pageIndex,
+		pageSize: pageSize,
+		sortingText: sortingColumn,
+		order: sortOrder,
+		finder: searchTextArray,
+	};
+
+	useEffect(() => {
+		//if (props.manageOrgSuccess) {
+		//props.getManageOrgList(payload);
+		dispatch(getManageOrgList(payload));
+		//}
+	}, []);
+
+	console.log('test', manageOrgSuccess, manageOrgResult, manageOrgPending);
 	return (
 		<Box className='manage-org-area'>
 			{/* Remove the above box when this component bind under org Tab */}
