@@ -1071,6 +1071,13 @@
 	"checkItOut":"Check It Out!",
 	"whatsNewTooltip":"Hey! <br/> You can always check here \"What's new!!\"",
 	"whatsNew":"What's New",
+	"orgStructure":"Org. Structure",
+	"noLeader":"No Leader Assigned",
+	"noTeams":"No Teams",
+	"noMembers":"No Members",
+	"OrganizationStructure":"Organization Structure",
+	"zoomInLabel":"Zoom In",
+	"zoomOutLabel":"Zoom Out",
 	"sendPraiseTooltip": "Send praise to",
 	"praiseSentTooltip": "Praise sent to"
 }
