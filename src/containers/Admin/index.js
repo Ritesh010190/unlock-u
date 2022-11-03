@@ -106,10 +106,6 @@ const mapStateToProps = (state) => {
 		licenseDetailsStatus: state.usersReducer.licenseDetailsStatus,
 		fetchAllUserStatus: state.organizationReducer.fetchAllUsersSuccess,
 		allUsers: state.organizationReducer.allUsers,
-		manageOrgPending: state.organizationReducer.manageOrgPending,
-		manageOrgResult: state.organizationReducer.manageOrgResult,
-		manageOrgSuccess: state.organizationReducer.manageOrgSuccess,
-		mangeOrgError: state.organizationReducer.mangeOrgError,
 
 		//Roles Dependency
 		globalSearchPage: state.commonReducer.globalSearchPage,
@@ -249,8 +245,6 @@ const mapDispatchToProps = (dispatch) =>
 			validateBulkEmailsUpload,
 			inviteUser,
 			getCheckinMasterData,
-
-			getManageOrgList,
 		},
 		dispatch
 	);
