@@ -1067,5 +1067,6 @@
 	"whatsNewTooltip":"Hey! <br/> You can always check here \"What's new!!\"",
 	"whatsNew":"What's New",
 	"sendPraiseTooltip": "Send praise to",
-	"praiseSentTooltip": "Praise sent to"
+	"praiseSentTooltip": "Praise sent to",
+	"acceptedOkr":"Accepted",
 }

@@ -214,7 +214,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		setOpenPopper((prev) => !prev);
 	};
 	const getContributorStatus = (item: any, type: Number) => {
-		let statusName = item?.krStatusName ? item?.krStatusName : getKRStatus(parseInt(item?.krStatusId || 1));
+		let statusName = item?.krStatusName ? item?.krStatusName : t('acceptedOkr');
 		if (item.isSelfCreation === true) {
 			statusName = t('selfAligned');
 		}
@@ -357,27 +357,6 @@ export const KrContributorList: React.FC<any> = (props) => {
 											</span>
 										</Typography>
 									</ListItem>
-									<ListItem className='user-col4'>
-										<Typography
-											variant='body2'
-											className={sortingColumn === 'krStatusName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-											onClick={(e) => sortContributorsList(e, 'krStatusName')}
-										>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('acceptance')}</span> <SortIcon />
-											</span>
-										</Typography>
-										{/* <OKRButton className='kebab-icon' icon={<KebabIcon />} handleClick={handleToggle} />
-								<OKRPopper
-									{...props}
-									openPopper={openPopper}
-									setOpenPopper={setOpenPopper}
-									anchorEl={anchorEl}
-									setAnchorEl={setAnchorEl}
-									popperClassName='popper-menu-list acceptance-menu-list'
-									children={getStatusList()}
-								/> */}
-									</ListItem>
 								</List>
 							</Box>
 							<Box className='kr-contributor-list-content'>
@@ -471,16 +450,6 @@ export const KrContributorList: React.FC<any> = (props) => {
 													</ListItem>
 
 													<ListItem className='user-col4'>
-														<Typography
-															variant='body2'
-															className={
-																getContributorStatus(item, 1) === t('selfAligned')
-																	? 'self-text'
-																	: `${getContributorStatus(item, 2)}-text`
-															}
-														>
-															{getContributorStatus(item, 1)}
-														</Typography>
 														<Box className='btn-wrap'>
 															<OKRButton
 																className='edit-btn'

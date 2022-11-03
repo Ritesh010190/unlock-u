@@ -305,31 +305,6 @@ export const BecomeContributor: React.FC<any> = (props) => {
 							setAnchorElCallouts={() => {}}
 							hideKrConfidence={!becomeAContributor}
 						/>
-						{becomeAContributor && goalTypeId() === Enums.ONE && (
-							<Box className='drawer-field-row'>
-								<AssignmentSelection
-									{...props}
-									keyData={
-										krContributorDetailDashboard
-									}
-									kr={
-										objectiveKRDetails && objectiveKRDetails.krDetails
-											? objectiveKRDetails.krDetails
-											: objectiveKRDetails.okrDetails
-									}
-									okr={
-										objectiveKRDetails && objectiveKRDetails.okrDetails
-											? objectiveKRDetails.okrDetails
-											: objectiveKRDetails.krDetails
-									}
-									okrMasterData={okrMasterData}
-									durationCycleDetail={durationCycleDetail}
-									krAttrDateError={krAttrDateError}
-									updateData={updateData}
-									currentUser={props.currentUser}
-								/>
-							</Box>
-						)}
 					</Box>
 				</Box>
 				{modalProps.open && (
