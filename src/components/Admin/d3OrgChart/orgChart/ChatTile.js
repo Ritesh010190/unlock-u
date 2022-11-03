@@ -10,7 +10,7 @@ export const ChatTile = (props) => {
 
 	return (
 		<foreignObject width={nodeWidth} height={nodeHeight}>
-			<Box className='org-chart-card'>
+			<Box className={`org-chart-card ${isOrgChart && record?.isLoggedInUserTeam ? 'highlight' : ''}`}>
 				{isOrgChart ? (
 					<Tooltip arrow title={record?.teamName?.length > 35 ? record?.teamName : ''}>
 						<Typography
