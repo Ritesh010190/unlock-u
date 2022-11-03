@@ -1364,7 +1364,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								>
 									{kr?.goalKeyId === props.isKrAchievedKr && (
 										<Box className={'confetti'}>
-											<Confetti className='canvas' numberOfPieces={200} gravity={0.17} />
+											<Confetti className='canvas' numberOfPieces={100} gravity={0.0} />
 										</Box>
 									)}
 									<Box className='my-obj-listing-inner'>
