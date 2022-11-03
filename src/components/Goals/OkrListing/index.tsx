@@ -653,9 +653,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		confidenceValue = 0
 	) => {
 		const selectedYear = getLocalStorageItem('year') || year;
-		setShowEditLoader({ status: 'pending', id: goalKeyId });		
+		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data: any = { goalKeyId: goalKeyId, currentValue: value, year: selectedYear };
-		if(confidenceValue) {
+		if (confidenceValue) {
 			data.confidenceId = confidenceValue;
 		}
 		const resp = await props.updateKrProgressValue(data);
@@ -673,7 +673,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				updatedList = myGoalList.map((item: any) => {
 					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
-						if(confidenceValue) {
+						if (confidenceValue) {
 							item.confidenceId = confidenceValue;
 						}
 						item.currentValue = value;
@@ -725,7 +725,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									  })
 									: [];
 						}
-						if(confidenceValue) {
+						if (confidenceValue) {
 							keys.confidenceId = confidenceValue;
 						}
 						return keys;

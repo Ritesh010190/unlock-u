@@ -14,6 +14,8 @@ import AlertDialog from '../../Common/Dialog';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../config/svg/MyGoalSvg';
 import { BecomeContributor } from '../../Common/assignment/BecomeContributor';
+import { useDispatch, useSelector } from 'react-redux';
+import { updateRecognition } from '../../../action/myGoal';
 
 export const TeamsOkrList: React.FC<any> = (props) => {
 	const {
@@ -86,7 +88,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	const [currentObjective, setCurrentObjective] = useState<any>({});
 	const [selectedAssignmentTypeId, setAssignmentTypeId] = useState<any>(null);
 	const teamData: any = JSON.parse(getLocalStorageItem('teamId') || '{}');
-
+	const dispatch = useDispatch();
 	const [alignedStatusData, setAlignedStatusData] = useState<any>({
 		source: 0,
 		goalKeyId: 0,
@@ -256,12 +258,12 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 						item.contributors =
 							item?.contributors && item?.contributors.length > 0
 								? item.contributors.map((member: any) => {
-									if (member.employeeId === employeeId) {
-										member.contributorsContribution = score;
-										member.updatedOn = updatedOn;
-									}
-									return member;
-								})
+										if (member.employeeId === employeeId) {
+											member.contributorsContribution = score;
+											member.updatedOn = updatedOn;
+										}
+										return member;
+								  })
 								: [];
 					}
 					return item;
@@ -281,12 +283,12 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 							keys.contributors =
 								keys?.contributors && keys?.contributors.length > 0
 									? keys.contributors.map((member: any) => {
-										if (member.employeeId === employeeId) {
-											member.contributorsContribution = score;
-											member.updatedOn = updatedOn;
-										}
-										return member;
-									})
+											if (member.employeeId === employeeId) {
+												member.contributorsContribution = score;
+												member.updatedOn = updatedOn;
+											}
+											return member;
+									  })
 									: [];
 						}
 						return keys;
@@ -427,64 +429,64 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			const updatedOkr =
 				okr && okr?.contributors && okr?.myGoalsDetails
 					? {
-						...okr,
-						contributors: okr.contributors.filter(
-							(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-						),
-						myGoalsDetails:
-							okr?.myGoalsDetails.length > 0
-								? okr?.myGoalsDetails.map((item: any) => {
-									let isContributor = false;
-									if (item.contributors && item.contributors.length > 0) {
-										item.contributors.forEach((item: any) => {
-											if (item.employeeId === userDetail?.employeeId) {
-												isContributor = true;
+							...okr,
+							contributors: okr.contributors.filter(
+								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+							),
+							myGoalsDetails:
+								okr?.myGoalsDetails.length > 0
+									? okr?.myGoalsDetails.map((item: any) => {
+											let isContributor = false;
+											if (item.contributors && item.contributors.length > 0) {
+												item.contributors.forEach((item: any) => {
+													if (item.employeeId === userDetail?.employeeId) {
+														isContributor = true;
+													}
+												});
 											}
-										});
-									}
-									return {
-										...item,
-										isContributorOnly:
-											okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
-										contributors: item.contributors.filter(
-											(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
-										),
-									};
-								})
-								: [],
-					}
+											return {
+												...item,
+												isContributorOnly:
+													okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
+												contributors: item.contributors.filter(
+													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+												),
+											};
+									  })
+									: [],
+					  }
 					: okr;
 			setGoalDetail({ actionType: 'editGoal', okr: updatedOkr, showAttributeDrawer: true });
 		} else {
 			const updatedOkr =
 				okr && okr?.contributors && okr?.myGoalsDetails
 					? {
-						...okr,
-						contributors: okr.contributors.filter(
-							(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-						),
-						myGoalsDetails:
-							okr?.myGoalsDetails.length > 0
-								? okr?.myGoalsDetails.map((item: any) => {
-									let isContributor = false;
-									if (item.contributors && item.contributors.length > 0) {
-										item.contributors.forEach((item: any) => {
-											if (item.employeeId === userDetail?.employeeId) {
-												isContributor = true;
+							...okr,
+							contributors: okr.contributors.filter(
+								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+							),
+							myGoalsDetails:
+								okr?.myGoalsDetails.length > 0
+									? okr?.myGoalsDetails.map((item: any) => {
+											let isContributor = false;
+											if (item.contributors && item.contributors.length > 0) {
+												item.contributors.forEach((item: any) => {
+													if (item.employeeId === userDetail?.employeeId) {
+														isContributor = true;
+													}
+												});
 											}
-										});
-									}
-									return {
-										...item,
-										isContributorOnly:
-											okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
-										contributors: item.contributors.filter(
-											(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
-										),
-									};
-								})
-								: [],
-					}
+											return {
+												...item,
+												isContributorOnly:
+													okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
+												contributors: item.contributors.filter(
+													(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+												),
+											};
+									  })
+									: [],
+					  }
 					: okr;
 
 			let isContributor = false;
@@ -498,12 +500,12 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			const updatedKr =
 				kr && kr?.contributors && kr?.contributors.length
 					? {
-						...kr,
-						isContributorOnly: okr.owner !== userDetail?.employeeId && isContributor,
-						contributors: kr.contributors.filter(
-							(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-						),
-					}
+							...kr,
+							isContributorOnly: okr.owner !== userDetail?.employeeId && isContributor,
+							contributors: kr.contributors.filter(
+								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+							),
+					  }
 					: kr;
 			setGoalDetail({
 				actionType: key === 1 ? 'addNewKr' : 'editKR',
@@ -668,22 +670,22 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		const updatedOkr =
 			data && data?.contributors && data?.myGoalsDetails
 				? {
-					...data,
-					contributors: data.contributors.filter(
-						(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
-					),
-					myGoalsDetails:
-						data?.myGoalsDetails.length > 0
-							? data?.myGoalsDetails.map((item: any) => {
-								return {
-									...item,
-									contributors: item.contributors.filter(
-										(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
-									),
-								};
-							})
-							: [],
-				}
+						...data,
+						contributors: data.contributors.filter(
+							(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+						),
+						myGoalsDetails:
+							data?.myGoalsDetails.length > 0
+								? data?.myGoalsDetails.map((item: any) => {
+										return {
+											...item,
+											contributors: item.contributors.filter(
+												(items: any) => !items.isSource && items.employeeId !== userDetail.employeeId
+											),
+										};
+								  })
+								: [],
+				  }
 				: data;
 		updatedOkr.objectiveCycleId = currentCycleId;
 		if (saveType === 2 || saveType === 3) {
@@ -729,7 +731,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			});
 			props.updateSequence(data);
 			setMyGoalList(items);
-		} catch (e) { }
+		} catch (e) {}
 	};
 	const showErrorMsgWithObject = (response: any) => {
 		try {
@@ -742,7 +744,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 					})
 				);
 			}
-		} catch (e) { }
+		} catch (e) {}
 	};
 	/** Delete objective and kr api call */
 	const handleCloseObjectiveModal = async (event: any, type: Number) => {
@@ -864,8 +866,8 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				GoalTypeId: contributorDetail?.GoalTypeId
 					? contributorDetail?.GoalTypeId
 					: contributorDetail.goalTypeId
-						? contributorDetail.goalTypeId
-						: 2,
+					? contributorDetail.goalTypeId
+					: 2,
 				confidenceId: contributorDetail.confidenceId,
 			};
 			if (contributorDetail?.GoalTypeId === 1) {
@@ -986,6 +988,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 	};
 
 	const handlePraise = (contributor: any, kr: any) => {
+		debugger;
 		setIsKrAchievedKr(contributor.employeeId);
 		const updatedKrList = myGoalList.map((item: any) => {
 			item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
@@ -1003,6 +1006,8 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			});
 			return item;
 		});
+		let data = `goalKeyId=${kr.goalKeyId}&employeeId=${contributor.employeeId}`;
+		dispatch(updateRecognition(data));
 		props.filterMyOkr(updatedKrList);
 	};
 
