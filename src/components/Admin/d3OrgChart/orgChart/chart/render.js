@@ -16,6 +16,7 @@ import teamIcon from '../../assets/teamIcon.svg';
 import userIcon from '../../assets/userIcon.svg';
 import plusIcon from '../../assets/plusIcon.svg';
 import { ChatTile } from '../ChatTile';
+import { id } from 'date-fns/locale';
 
 const CHART_NODE_CLASS = 'org-chart-node';
 const PERSON_LINK_CLASS = 'org-chart-person-link';
@@ -131,16 +132,13 @@ export default function render(config) {
 		y: nodePaddingY / 2,
 	};
 
-	setTimeout(() => {
-		// console.log(nodes);
-		nodes.forEach(function (d) {
-			document.getElementById(`my-custom-chart_${d.id}`) &&
-				ReactDOM.render(
-					<ChatTile nodeWidth={nodeWidth} nodeHeight={nodeHeight} record={d} />,
-					document.getElementById(`my-custom-chart_${d.id}`)
-				);
-		});
-	}, 10000);
+	nodes.forEach(function (d) {
+		document.getElementById(`my-custom-chart_${d.id}`) &&
+			ReactDOM.render(
+				<ChatTile nodeWidth={nodeWidth} nodeHeight={nodeHeight} record={d} />,
+				document.getElementById(`my-custom-chart_${d.id}`)
+			);
+	});
 
 	// nodeEnter.append();
 
@@ -287,6 +285,7 @@ export default function render(config) {
 		.append('image')
 		.attr('width', 18)
 		.attr('height', 18)
+		.attr('id', (d) => 'expandImg_' + d.id)
 		.attr('x', nodeWidth / 2 - 9)
 		.attr('y', namePos.y + nodePaddingY + heightForTitle)
 		.attr('stroke', borderColor)

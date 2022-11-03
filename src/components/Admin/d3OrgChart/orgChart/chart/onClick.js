@@ -1,10 +1,13 @@
 import d3 from 'd3';
 // const { collapse } = require('../utils');
 import collapse from '../utils/collapse';
+import plusIcon from '../../assets/plusIcon.svg';
+import minusIcon from '../../assets/minusIcon.svg';
 
 // module.exports = onClick;
 
 export default function onClick(configOnClick) {
+	// console.log(configOnClick, '====>');
 	const { loadConfig } = configOnClick;
 
 	return (datum) => {
@@ -43,12 +46,23 @@ export default function onClick(configOnClick) {
 		}
 
 		if (datum.children) {
+			const el = document.querySelector('#expandImg_' + datum.id);
+			// console.log(el, '====', datum.id);
+			if (el) {
+				el.setAttribute('src', plusIcon);
+				el.setAttribute('href', plusIcon);
+			}
 			// Collapse the children
 			config.callerNode = datum;
 			config.callerMode = 0;
 			datum._children = datum.children;
 			datum.children = null;
 		} else {
+			const el = document.querySelector('#expandImg_' + datum.id);
+			if (el) {
+				el.setAttribute('src', minusIcon);
+				el.setAttribute('href', minusIcon);
+			}
 			// Expand the children
 			config.callerNode = datum;
 			config.callerMode = 1;
@@ -92,11 +106,21 @@ function handleChildrenResult(config, datum) {
 
 		if (datum.children) {
 			// Collapse the children
+			const el = document.querySelector('#expandImg_' + datum.id);
+			if (el) {
+				el.setAttribute('src', plusIcon);
+				el.setAttribute('href', plusIcon);
+			}
 			config.callerNode = datum;
 			config.callerMode = 0;
 			datum._children = datum.children;
 			datum.children = null;
 		} else {
+			const el = document.querySelector('#expandImg_' + datum.id);
+			if (el) {
+				el.setAttribute('src', minusIcon);
+				el.setAttribute('href', minusIcon);
+			}
 			// Expand the children
 			config.callerNode = null;
 			config.callerMode = 1;
