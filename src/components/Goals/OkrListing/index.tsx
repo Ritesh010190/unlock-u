@@ -693,9 +693,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				const updatedKrList = myGoalList.map((item: any) => {
 					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
 						if (keys.goalKeyId === goalKeyId) {
-							// if (score >= 100) {
-							// 	setIsKrAchievedKr(keys.goalKeyId);
-							// }
+							if (score >= 100) {
+								setIsKrAchievedKr(keys.goalKeyId);
+							}
 							goalData = item;
 							keys.isKrAchieved = targetValue === currentValue || currentValue > targetValue ? true : false;
 							keys.currentValue = value;

@@ -272,9 +272,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				const updatedKrList = myGoalList.map((item: any) => {
 					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
 						if (keys.goalKeyId === goalKeyId) {
-							// if (score >= 100) {
-							// 	setIsKrAchievedKr(keys.goalKeyId);
-							// }
+							if (score >= 100) {
+								setIsKrAchievedKr(keys.goalKeyId);
+							}
 							goalData = item;
 							keys.currentValue = value;
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
