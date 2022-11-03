@@ -779,6 +779,11 @@
 	"cadencsNotificationPlaceholdar": "Cadence for Check-in Notification",
 	"cadencsNotificationShortText": "Users will be alerted for updates based on this cadence",
 	"teamNameLabel": "Team Name",
+	"teamLeaderLabel": "Team Leader",
+	"parentTeamNameLabel": "Parent Team Name",
+	"noOfMembersLabel": "# of Members",
+	"createOnLabel": "Created On",
+	"lastModifiedLabel": "Last Modified",
 	"teamFieldValidationText": "Team Name cannot be blank",
 	"organisationFieldValidationText": "Organization Name cannot be blank",
 	"manageMembers": "Manage Members",
@@ -1065,5 +1070,7 @@
 	"whatsNewText":"We are excited to share new updates with you",
 	"checkItOut":"Check It Out!",
 	"whatsNewTooltip":"Hey! <br/> You can always check here \"What's new!!\"",
-	"whatsNew":"What's New"
+	"whatsNew":"What's New",
+	"sendPraiseTooltip": "Send praise to",
+	"praiseSentTooltip": "Praise sent to"
 }
