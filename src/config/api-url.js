@@ -283,3 +283,6 @@ export const FREE_TRIAL_PASSWORD = `${OkrTrialEnv}/check-password`;
 
 // About Us
 export const GET_VERSION_DETAILS = `${versionDetails}/Copyright`;
+
+//Praise
+export const POST_RECOGNITION = `${OkrManagement}/People/Recognition`;
