@@ -336,8 +336,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
-		if (parseFloat(okr.currentValue) !== parseFloat(scoreInNumber) || !okr?.isScored || krConfidence !== okr.confidenceId) {
-			updateProgress(okr.goalKeyId || okr.krId, assignmentTypeId, scoreInNumber || 0, currentYear, parentOkr, krConfidence);
+		if (
+			parseFloat(okr.currentValue) !== parseFloat(scoreInNumber) ||
+			!okr?.isScored ||
+			krConfidence !== okr.confidenceId
+		) {
+			updateProgress(
+				okr.goalKeyId || okr.krId,
+				assignmentTypeId,
+				scoreInNumber || 0,
+				currentYear,
+				parentOkr,
+				krConfidence
+			);
 		}
 		// setAnchorEl(null);
 		// setOpenProgressDetail(false);
@@ -721,11 +732,14 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									{t('updateConfidence')}
 								</Typography>
 								<Box className='progress-confidence-box'>
-									<KrConfidence {...props} 
-									handleConfidenceClick={(confidenceValue: number) => {
-										setKrConfidence(confidenceValue)
-									}}
-									confidenceValue={krConfidence}/>
+									<KrConfidence
+										{...props}
+										handleConfidenceClick={(confidenceValue: number) => {
+											setKrConfidence(confidenceValue);
+										}}
+										confidenceValue={krConfidence}
+										showConfidenceLevelLabel={true}
+									/>
 								</Box>
 							</Box>
 							{/* <OKRButton
