@@ -34,6 +34,13 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		order: sortOrder,
 		finder: searchTextArray,
 	};
+	/**
+	 * Fetch org list
+	 */
+	const fetchOrgList = (payload: any) => {
+		dispatch(getManageOrgList(payload));
+	};
+	const teamBox = Object.keys(organizationBox);
 
 	useEffect(() => {
 		fetchOrgList(payload);
@@ -49,19 +56,16 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		}
 	}, [manageOrgSuccess]);
 
-	/**
-	 * Fetch org list
-	 */
-	const fetchOrgList = (payload: any) => {
-		dispatch(getManageOrgList(payload));
-	};
-
-	console.log('test', manageOrgResult);
+	//console.log('test', manageOrgResult);
 	return (
 		<Box className='manage-org-area'>
 			{/* Remove the above box when this component bind under org Tab */}
 			<Box className='admin-tabpanel-inner'>
-				<TeamColumn {...props} />
+				{organizationListDetail && organizationListDetail.length && teamBox && teamBox.length ? (
+					<TeamColumn {...props} organizationBox={organizationBox} />
+				) : (
+					<></>
+				)}
 				<Box className='admin-tabpanel-head'>
 					<Box className='admin-tabpanel-head-left'>
 						<Typography variant='h2'>Manage Organizations</Typography>

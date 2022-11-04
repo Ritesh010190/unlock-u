@@ -4,12 +4,14 @@ import { List, ListItem, Typography } from '@material-ui/core';
 import { ActiveUserIcon, AddUserIcon } from '../../../../config/svg/CommonSvgIcon';
 
 export const TeamColumn: React.FC<any> = (props: any) => {
+	const { organizationBox } = props;
 	const { t } = useTranslation();
 	return (
 		<List component='div' className='manage-org-team-box'>
 			<ListItem component='div' className='manage-org-team-column'>
 				<Typography variant='h2' className='mng-org-head'>
-					<ActiveUserIcon /> 212
+					<ActiveUserIcon />
+					{organizationBox.activeUserCount}
 				</Typography>
 
 				<Typography variant='h5' className='mng-org-middle'>
@@ -22,7 +24,7 @@ export const TeamColumn: React.FC<any> = (props: any) => {
 			</ListItem>
 			<ListItem component='div' className='manage-org-team-column'>
 				<Typography variant='h2' className='mng-org-head'>
-					<AddUserIcon /> 212
+					<AddUserIcon /> {organizationBox.activeTeamCount}
 				</Typography>
 
 				<Typography variant='h5' className='mng-org-middle'>
