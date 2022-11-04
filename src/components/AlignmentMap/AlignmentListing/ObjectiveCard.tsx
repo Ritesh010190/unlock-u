@@ -457,15 +457,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 													<IndividualSmallIcon /> <Typography variant='body2'>{okr?.contributorCount}</Typography>
 												</ListItem>
 											</List>
-											{okr.okrViewKeyResults &&
-												okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
-													<Box className='action-message-wrap'>
-														<Box className='action-message'>
-															<InfoIcon />
-															<Typography variant='body2'>{t('actionRequired')}</Typography>
-														</Box>
-													</Box>
-												)}
+											
 										</Box>
 									)}
 									<Box className='card-toggle card-toggle-relaxed'>
@@ -536,15 +528,7 @@ const ObjectiveCard: React.FC<any> = (props: any) => {
 											</Fragment>
 										)}
 
-										{okr.okrViewKeyResults &&
-											okr.okrViewKeyResults.find((item: any) => item.krStatusId === Enums.KR_STATUS_PENDING) && (
-												<Box className='action-message-wrap'>
-													<Box className='action-message'>
-														<InfoIcon />
-														<Typography variant='body2'>{t('actionRequired')}</Typography>
-													</Box>
-												</Box>
-											)}
+										
 										{!isLocked &&
 											!currentUser &&
 											((okr.teamId &&

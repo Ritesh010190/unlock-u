@@ -121,15 +121,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		const krUpdate = props.showTarget ? kr.updatedOn && kr.contributorsContribution !== 0 : kr.updatedOn;
 		return (
 			<Box className='contributordetails-right'>
-				{props.showTarget && kr.krStatusId === Enums.KR_STATUS_PENDING ? (
-					<Typography variant='body2' className='pending-text'>
-						{`${kr.krStatusName}`}
-					</Typography>
-				) : props.showTarget && kr.krStatusId === Enums.KR_STATUS_DECLINED ? (
-					<Typography variant='body2' className='declined-text'>
-						{`${kr.krStatusName}`}
-					</Typography>
-				) : (
+				{(
 					<>
 						{krUpdate ? (
 							<Box className='kr-recognition'>
