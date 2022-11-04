@@ -1074,5 +1074,6 @@
 	"zoomInLabel":"Zoom In",
 	"zoomOutLabel":"Zoom Out",
 	"sendPraiseTooltip": "Send praise to",
-	"praiseSentTooltip": "Praise sent to"
+	"praiseSentTooltip": "Praise sent to",
+	"acceptedOkr": "Accepted"
 }

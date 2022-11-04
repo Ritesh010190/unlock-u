@@ -17,8 +17,6 @@ import {
 	GAmodalView,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
-import { KrDeclineAttributes } from '../../OkrAction/KrDeclineAttributes';
 import { clone } from 'lodash';
 import { AlignmentMapTeamsSecondaryTabs } from './AlignmentMapTeamsSecondaryTabs';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
@@ -808,43 +806,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					message={objectiveModalProps.message}
 					handleCloseModal={handleCloseObjectiveModal}
 					modalOpen={objectiveModalProps.open}
-				/>
-			)}
-
-			{openDrawer.open && openDrawer.type === 'accept' && (
-				<KrAcceptAttributes
-					{...props}
-					loader={loader}
-					goalList={myGoalList}
-					open={openDrawer.open}
-					okr={openDrawer.okr}
-					KRType={openDrawer?.KRType || 'Standalone'}
-					kr={openDrawer?.kr || {}}
-					isAcceptKRFormUpdated={isAcceptKRFormUpdated}
-					setIsAcceptKRFormUpdated={setIsAcceptKRFormUpdated}
-					setFeedback={setFeedback}
-					openDrawer={openDrawer}
-					setOpenDrawer={setOpenDrawer}
-					setLoader={setLoader}
-					fetchOkr={fetchOkr}
-					isAlignment={true}
-				/>
-			)}
-			{openDrawer.open && openDrawer.type === 'decline' && (
-				<KrDeclineAttributes
-					{...props}
-					loader={loader}
-					goalList={myGoalList}
-					open={openDrawer.open}
-					okr={openDrawer.okr}
-					KRType={openDrawer?.KRType || 'Standalone'}
-					kr={openDrawer?.kr || {}}
-					setFeedback={setFeedback}
-					setModalProps={setModalProps}
-					setOpenDrawer={setOpenDrawer}
-					setLoader={setLoader}
-					fetchOkr={fetchOkr}
-					isAlignment={true}
 				/>
 			)}
 			{feedback.open && (

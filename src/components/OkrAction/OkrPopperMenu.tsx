@@ -287,8 +287,8 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		lastName: '',
 		fullName: '',
 		imagePath: '',
-		krStatusId: 1,
-		krStatusName: 'Pending',
+		krStatusId: 2,
+		krStatusName: t('acceptedOkr'),
 		assignmentTypeId: 0,
 		keyResult: '',
 		score: 0,
@@ -375,7 +375,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 			goalStatusId: okrDetails?.goalStatusId || Enums.TWO,
 			goalTypeId: okrDetails?.goalTypeId,
 			krStatusId: Enums.TWO,
-			krStatusName: 'Pending',
+			krStatusName: t('acceptedOkr'),
 			assignmentTypeId: assignmentTypeId || Enums.TWO,
 			keyResult: keyDescription || '',
 			keyDescription: keyDescription || '',
@@ -451,11 +451,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 				TeamId: contributorDetail?.TeamId ? contributorDetail?.TeamId : 0,
 				IsSelf: true,
 				Contributors: contributorDetail?.Contributors ? contributorDetail?.Contributors : [],
-				GoalTypeId: contributorDetail?.GoalTypeId
-					? contributorDetail?.GoalTypeId
-					: contributorDetail.goalTypeId
-					? contributorDetail.goalTypeId
-					: 2,
+				GoalTypeId: 2,
 				confidenceId: contributorDetail.confidenceId,
 			};
 			if (contributorDetail?.GoalTypeId === 1) {
