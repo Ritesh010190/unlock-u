@@ -357,6 +357,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 											</span>
 										</Typography>
 									</ListItem>
+									<ListItem className='user-col4'></ListItem>
 								</List>
 							</Box>
 							<Box className='kr-contributor-list-content'>
