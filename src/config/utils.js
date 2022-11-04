@@ -809,28 +809,6 @@ export const isCollaboratorOkr = (objective) => {
 	return isColaborator;
 };
 
-export const contributorObject = {
-	employeeId: 0,
-	designation: '',
-	firstName: '',
-	lastName: '',
-	fullName: '',
-	imagePath: '',
-	krStatusId: 1,
-	krStatusName: 'Pending',
-	assignmentTypeId: 0,
-	keyResult: '',
-	score: 0,
-	startDate: '',
-	dueDate: '',
-	startValue: 0,
-	targetValue: 0,
-	krAssignerMessage: '',
-	metricName: '',
-	currencyName: '',
-	objectiveName: '',
-};
-
 export const nextOKRObjectToEdit = {
 	okr: null,
 	kr: null,
@@ -1009,8 +987,6 @@ const getNodes = (allData, currentItem) => {
 };
 
 export const getLevelOneData = (orgChartData, currentItem) => {
-	console.log('getLevelOneData orgChartData ==> ', orgChartData);
-	console.log('getLevelOneData currentItem ==> ', currentItem);
 	let apiData = orgChartData;
 	if (currentItem) {
 		const rootNode = apiData && apiData.length ? [...apiData] : [];

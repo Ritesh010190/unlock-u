@@ -10,11 +10,18 @@ import { AddRoleIcon, AddTeamsIcon, AddUserIcon, ResetTypeIcon } from '../../../
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 
 export const SubHeader: React.FC<any> = (props) => {
-	const { tabSelected, handleMenuClick, getPermissionResult, licenseDetails, setOrgDropdownSelected ,orgDropdownSelected} = props;
+	const {
+		tabSelected,
+		handleMenuClick,
+		getPermissionResult,
+		licenseDetails,
+		setOrgDropdownSelected,
+		orgDropdownSelected,
+	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [modalOpen, setModalOpen] = useState(false);
-	
+
 	const { t } = useTranslation();
 
 	useEffect(() => {
@@ -139,7 +146,7 @@ export const SubHeader: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-					{props.tabSelected === 3 ? (
+					{props.tabSelected === 2 ? (
 						<Box className='chart-zoom-buttons'>
 							<Tooltip arrow title={t('zoomInLabel')} placement={'left-end'}>
 								<button className='zoom-button' id='zoom-in'>

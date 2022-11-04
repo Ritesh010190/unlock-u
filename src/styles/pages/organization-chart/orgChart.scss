@@ -1,23 +1,42 @@
 @import '../../sass-utils/variables';
 
 .org-chart-wrapper {
+	padding: 0 20px;
 	.org-chart-head {
-		padding: 0 60px 3px;
+		padding: 0 40px 3px;
 		@include flex;
 		@include align-items(flex-start);
 		@include justify-content(space-between);
 		position: relative;
 	}
+	&.org-chart-dashboard {
+		padding: 0;
+		.org-chart-head {
+			padding: 1em 0 3px;
+		}
+	}
 }
 /**org chart card css start here**/
 .org-chart-card {
 	padding: 16px;
+	@include border-radius(6px);
+	&.highlight {
+		background: $color-okr-highlighter;
+	}
+
 	.team-name {
 		text-align: center;
 		width: 100%;
 		text-overflow: ellipsis;
 		overflow: hidden;
 		white-space: nowrap;
+		&.team-name-link {
+			cursor: pointer;
+			&:hover {
+				color: $color-primary1;
+				text-decoration: underline;
+			}
+		}
 	}
 	.team-leader-name {
 		font-weight: normal;
@@ -74,6 +93,9 @@
 	.page-container {
 		padding-bottom: 0px !important;
 		min-height: 0px;
+	}
+	.wrapper {
+		padding-bottom: 0px;
 	}
 }
 .chart-zoom-buttons {

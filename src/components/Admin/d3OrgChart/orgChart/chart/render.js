@@ -52,6 +52,8 @@ export default function render(config) {
 		elemWidth,
 		margin,
 		onConfigChange,
+		handleViewOrganization,
+		isOrgChart,
 	} = config;
 
 	// Compute the new tree layout.
@@ -135,7 +137,13 @@ export default function render(config) {
 	nodes.forEach(function (d) {
 		document.getElementById(`my-custom-chart_${d.id}`) &&
 			ReactDOM.render(
-				<ChatTile nodeWidth={nodeWidth} nodeHeight={nodeHeight} record={d} />,
+				<ChatTile
+					nodeWidth={nodeWidth}
+					nodeHeight={nodeHeight}
+					record={d}
+					handleViewOrganization={handleViewOrganization}
+					isOrgChart={isOrgChart}
+				/>,
 				document.getElementById(`my-custom-chart_${d.id}`)
 			);
 	});

@@ -911,7 +911,7 @@
 	"deleteConversationPrompt": "You are about to delete the message. Are you sure?",
 	"conversationDisabled": "Conversation can be initiated only after OKR is submitted",
 	"conversationDeleted": "Conversation deleted successfully.",
-	"orgChartLabel": "Org. Chart",
+	"orgChartLabel": "Org. OKRs",
 	"backToOrgMap": "Back to Org. Chart",
 	"conversationDisabledDrawer": "Conversation can be started only after OKR is created",
 	"filterEngagementTooltip": "Selecting teams will impact the 'My team members' bar and line only & Team members to compare will be fetched from the selected teams.",
@@ -1082,5 +1082,6 @@
 	"praiseSentTooltip": "Praise sent to",
 	"activeUsers":"Active Users",
 	"numberActiveUsers":"Number of Active Users",
-	"numberTeamOrg":"Number of Teams in Organization"
+	"numberTeamOrg":"Number of Teams in Organization",
+	"acceptedOkr": "Accepted"
 }

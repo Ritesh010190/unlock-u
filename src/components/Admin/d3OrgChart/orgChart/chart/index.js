@@ -126,7 +126,7 @@ export function init(options) {
 	svgroot.call(zoom);
 
 	// Define the point of origin for zoom transformations
-	zoom.translate([parseInt(childrenWidth + (elemWidth - childrenWidth * 2) / 2 - margin.left / 2), 20]);
+	zoom.translate([parseInt(childrenWidth + (elemWidth - childrenWidth * 2) / 2 - margin.left / 2 - 150), 20]);
 
 	// Zoom update
 	function zoomed() {
@@ -164,7 +164,7 @@ export function init(options) {
 			let scaleY = elemHeight / svgHeight - 0.06;
 			const chooseScale = scaleX < scaleY ? scaleX : scaleY;
 			let scale = svgWidth > elemWidth || svgHeight > elemHeight ? chooseScale : 1;
-			let translateX = nodeLeftX * scale + margin.left / 2;
+			let translateX = nodeLeftX * scale + margin.left / 2 - 150;
 
 			if (svgWidth > elemWidth || svgHeight > elemHeight) {
 				//If width is more than height
@@ -172,11 +172,11 @@ export function init(options) {
 					interpolateZoom([translateX, 48], scale);
 					//If height is more than width
 				} else if (scaleX > scaleY) {
-					translateX = elemWidth / 2 - margin.left / 2;
+					translateX = elemWidth / 2 - margin.left / 2 - 150;
 					interpolateZoom([translateX, 48], scale);
 				}
 			} else {
-				translateX = elemWidth / 2 - margin.left / 2;
+				translateX = elemWidth / 2 - margin.left / 2 - 150;
 				interpolateZoom([translateX, 48], scale);
 			}
 

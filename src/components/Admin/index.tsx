@@ -89,20 +89,21 @@ export const Admin: React.FC<any> = (props: any) => {
 					/>
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={2} className='admin-org-tab'>
+					{/* <Organizations
+						{...props}
+						tabSelected={tabSelected}
+						handleMenuClick={handleMenuClick}
+						openAddTeamDrawer={openAddTeamDrawer}
+					/> */}
 					{orgDropdownSelected === 0 ? (
-						<Organizations
-							{...props}
-							tabSelected={tabSelected}
-							handleMenuClick={handleMenuClick}
-							openAddTeamDrawer={openAddTeamDrawer}
-						/>
+						<OrgChartWrapper {...props} tabSelected={tabSelected} isOrgChart={false} />
 					) : (
 						<ManageOrganization {...props} />
 					)}
 				</AdminTabPanel>
-				<AdminTabPanel value={tabSelected} index={3} className='admin-org-tab'>
+				{/* <AdminTabPanel value={tabSelected} index={3} className='admin-org-tab'>
 					<OrgChartWrapper {...props} tabSelected={tabSelected} />
-				</AdminTabPanel>
+				</AdminTabPanel> */}
 
 				{openRolePermissionDrawer && (tabSelected === 0 || tabSelected === 2) && (
 					<RolesPermissionList
