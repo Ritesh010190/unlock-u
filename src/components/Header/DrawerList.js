@@ -171,7 +171,7 @@ export default function DrawerList(props) {
 		const static_token = 'poiuytrewq0987654321';
 		const body = `${unique_name}${static_token}`;
 		const hash = CryptoJS.MD5(body);
-		const paidServiceName = tenantData && tenantData.paidServiceName ? CryptoJS.MD5(tenantData.paidServiceName) : '';
+		const paidServiceName = tenantData && tenantData.paidServiceName ? getEncryptString(tenantData.paidServiceName) : '';
 		const payloadToSend = `?access_token=${accessTokenId}&securitykey(${hash})&subscription=${paidServiceName}`;
 		const params = [];
 		params['payload'] = payloadToSend;
