@@ -126,7 +126,7 @@ export function init(options) {
 	svgroot.call(zoom);
 
 	// Define the point of origin for zoom transformations
-	zoom.translate([parseInt(childrenWidth + (elemWidth - childrenWidth * 2) / 2 - margin.left / 2), 20]);
+	zoom.translate([parseInt(childrenWidth + (elemWidth - childrenWidth * 2) / 2 - margin.left / 2 - 150), 20]);
 
 	// Zoom update
 	function zoomed() {
