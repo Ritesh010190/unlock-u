@@ -50,6 +50,9 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const handleClick = (event: any) => {
+		if (tabSelected === 2) {
+			event.stopPropagation();
+		}
 		setAnchorEl(anchorEl ? null : divRef.current);
 		setOpen(true);
 		console.log(event, divRef.current);
