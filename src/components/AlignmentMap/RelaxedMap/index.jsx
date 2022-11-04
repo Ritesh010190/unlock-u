@@ -23,7 +23,6 @@ import { ToolbarComponent } from '@syncfusion/ej2-react-navigations';
 // import { getLocalStorageItem } from '../../../services/StorageService';
 import ObjectiveCard from '../AlignmentListing/ObjectiveCard';
 import KrResultItemCard from '../AlignmentListing/KrResultItemCard';
-import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import { DiagramLayoutHelper } from '../DiagramHelper/diagram-layout-helper';
 import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helper';
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
@@ -424,27 +423,6 @@ export default class RelaxedMap extends SampleBase {
 	}
 	diagramTemplate(node) {
 		if (node.data) {
-			if (node.data.objectiveType === 2) {
-				const [tabFilter, setTabFiter] = React.useState(this.props.tabFilter);
-				setStateList.push(setTabFiter);
-				const [nodeObj, setOkrData] = React.useState(node);
-				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
-				return (
-					<StandaloneCard
-						{...this.props}
-						data={nodeObj}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setOpenDrawer={this.props.setOpenDrawer}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						isLocked={this.props.isLocked}
-						diagramInstance={diagramInstance}
-						tabFilter={tabFilter}
-					/>
-				);
-			}
 			if (node.id.indexOf('_sourceIcon_virtual') >= 0 && node.data.isParentVirtualIcon && node.data.isMyOkr) {
 				return (
 					<IconButton className='connect-icon connect-icon-first virtual-link-button'>

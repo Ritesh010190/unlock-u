@@ -17,7 +17,6 @@ import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 import moment from 'moment';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
-import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import { DiagramJsonHelper } from './diagram-json-helper';
 import { ListTooltip } from '../../OkrAction/ListTooltip';
 import { Collapse } from '@material-ui/core';
@@ -70,19 +69,6 @@ export class DiagramTemplateHelper {
 			nodeTemplate = getContributorIconTemplate(node.data);
 		} else if (node.id.indexOf('_sourceIcon') >= 0) {
 			nodeTemplate = getSourceIconTemplate(node.data);
-		} else if (node.data && node.data.objectiveType === 2) {
-			nodeTemplate = (
-				<StandaloneCard
-					{...this.props}
-					data={node}
-					userDetail={this.props.userDetail}
-					handleDeleteOkr={this.props.handleDeleteOkr}
-					setOpenDrawer={this.props.setOpenDrawer}
-					setModalProps={this.props.setModalProps}
-					updateProgress={this.props.updateProgress}
-					showEditLoader={this.props.showEditLoader}
-				/>
-			);
 		}
 		return nodeTemplate;
 	}
@@ -144,15 +130,6 @@ export class DiagramTemplateHelper {
 					let getKRDetail =
 						Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
 					if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
-						if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
-							this.props.setOpenDrawer({
-								open: true,
-								okr: getOKRDetail.data.entity,
-								kr: getKRDetail.data.entity,
-								type: type,
-								KRType: 'WithParent',
-							});
-						} else {
 							this.props.setModalProps({
 								open: true,
 								type: 'AcceptKR',
@@ -160,7 +137,7 @@ export class DiagramTemplateHelper {
 								module: 'user',
 								isCancel: true,
 							});
-						}
+						
 					}
 				}
 			});
@@ -594,37 +571,7 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 							isScoreLocked={props.listOkrResult.isScoreLocked}
 						/>
 
-						{kr.krStatusId === Enums.KR_STATUS_PENDING ? (
-							<OkrPopperMenu
-								{...props}
-								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
-								okr={okr}
-								kr={kr}
-								type={4}
-								t={t}
-								handleDeleteOkr={handleDeleteOkr}
-								KRType={'WithParent'}
-								alignmentMap={true}
-								handleAcceptDeclineClick={handleAcceptDeclineClick}
-								currentUser={currentUser}
-								poperPlacement={'bottom-start'}
-								poperContainer={false}
-								handleKRClick={handleKRClick}
-								keyAttribute={keyAttribute}
-								setKeyAttribute={setKeyAttribute}
-								keyRes={keyRes}
-								// setKeyRes={setKeyRes}
-								dataUpdated={dataUpdated}
-								setdataUpdated={setdataUpdated}
-								goalDetail={dataUpdated}
-								setGoalDetail={setdataUpdated}
-								handleDrawerClose={handleDrawerClose}
-								keyData={dataUpdated.kr}
-								handleKebabClick={handleKebabClick}
-								loader={krLoader}
-								showKr={showKr}
-							/>
-						) : (
+						
 							<OkrPopperMenu
 								// key={kr[DiagramJsonHelper.bindProps.krId]}
 								{...props}
@@ -653,7 +600,6 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 								loader={krLoader}
 								handleKebabClick={handleKebabClick}
 							/>
-						)}
 					</Box>
 					{openObjectAttribute && (
 						<GoalAttributes

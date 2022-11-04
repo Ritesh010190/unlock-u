@@ -254,7 +254,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								)}
-								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+								{
 									!isLocked &&
 									!currentUser &&
 									okr?.goalStatusId !== Enums.THREE &&
@@ -278,13 +278,13 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								contributorDetails={
 									okr.contributors && okr.contributors.length
 										? okr.contributors.filter(
-												(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED && !item.isSource
+												(item: any) => !item.isSource
 										  )
 										: []
 								}
 								addButtonClassName='add-btn'
 								avatarClassName=''
-								isButtonVisible={!isLocked && okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false}
+								isButtonVisible={!isLocked}
 								handleAddUserClick={(event: any) => handleAddUserClick(event, null, okr)}
 								max={3}
 								loginUserAvatar={
@@ -301,7 +301,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
 								<Box className='calender-date'>
-									{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+									{
 									!isLocked &&
 									!currentUser &&
 									okr?.goalStatusId !== Enums.THREE &&
