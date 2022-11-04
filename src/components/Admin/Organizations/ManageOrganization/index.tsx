@@ -1,21 +1,35 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Typography } from '@material-ui/core';
-import { SearchIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
+import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
+import { CrossIcon, SearchIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/manageOrganization.scss';
 import { getManageOrgList } from '../../../../action/organization';
 import { useDispatch, useSelector } from 'react-redux';
 import { TeamColumn } from './TeamColumn';
+import { UserSearchListPopover } from '../../CommonComponent/UserSearchListPopover';
+import { OKRButton } from '../../../Common/OKRButton';
 
 export const ManageOrganization: React.FC<any> = (props: any) => {
+	const { isOnHoverVisible = true } = props;
 	const { t } = useTranslation();
 	const [pageIndex, setPageIndex] = useState<number>(1);
 	const [pageSize, setPageSize] = useState<number>(10);
 	const [sortOrder, setSortOrder] = useState<string>('ASC');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
-	const [searchTextArray, setSearchTextArray] = useState<any>(['']);
+	const [searchTextArray, setSearchTextArray] = useState<any>([]);
 	const [organizationListDetail, setOrganizationListDetail] = useState<any>(['']);
 	const [organizationBox, setOrganizationBox] = useState<any>({});
+	const [searchValue, setSearchValue] = useState('');
+	const [anchorElUserSearch, setAnchorElUserSearch] = useState(null);
+	const [openUserSearch, setOpenUserSearch] = useState<any>(false);
+	const handleUserOpen = (event: any) => {
+		setAnchorElUserSearch(event.currentTarget);
+		setOpenUserSearch(true);
+	};
+	const handleUserClose = () => {
+		setOpenUserSearch(false);
+		setAnchorElUserSearch(null);
+	};
 
 	/**
 	 * Used hooks to dispatch action and et data from redux state
@@ -56,6 +70,60 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		}
 	}, [manageOrgSuccess]);
 
+	const handleSearchOrg = (e: any) => {
+		setSearchValue(e.target.value);
+	};
+
+	const searchClicked = (e: any) => {
+		if (e.key === 'Enter') {
+			if (e.target.value && e.target.value.trim() !== '') {
+				handleOrgSearch(e.target.value);
+			}
+			setSearchValue('');
+		}
+	};
+
+	const handleOrgSearch = (value: any) => {
+		setPageIndex(1);
+		const updatedValue: any = [...searchTextArray, value];
+		setSearchTextArray(updatedValue);
+		let payload = {
+			pageIndex: 1,
+			pageSize: pageSize,
+			sortingText: '',
+			order: '',
+			finder: updatedValue,
+		};
+		fetchOrgList(payload);
+	};
+
+	const clearSearch = (searchText: any) => {
+		if (searchText === 'all') {
+			setPageIndex(1);
+			setSearchTextArray([]);
+			let payload = {
+				pageIndex: 1,
+				pageSize: pageSize,
+				sortingText: '',
+				order: '',
+				finder: [],
+			};
+			fetchOrgList(payload);
+		} else {
+			const newArray = searchTextArray.filter((item: any) => item !== searchText);
+			setPageIndex(1);
+			setSearchTextArray(newArray);
+			let payload = {
+				pageIndex: 1,
+				pageSize: pageSize,
+				sortingText: '',
+				order: '',
+				finder: newArray,
+			};
+			fetchOrgList(payload);
+		}
+	};
+
 	//console.log('test', manageOrgResult);
 	return (
 		<Box className='manage-org-area'>
@@ -77,6 +145,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								id='user-src-field'
 								placeholder={t('searchPeople')}
 								fullWidth
+								value={searchValue}
 								InputProps={{
 									startAdornment: (
 										<InputAdornment position='start'>
@@ -84,7 +153,77 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 										</InputAdornment>
 									),
 								}}
+								onChange={(e) => handleSearchOrg(e)}
+								onKeyDown={(e) => searchClicked(e)}
 							/>
+
+							{searchTextArray && searchTextArray.length > 0 && (
+								<Box className='user-search-chip'>
+									<List>
+										{searchTextArray.map((user: any, idx: number) => {
+											if (idx < 3)
+												return (
+													<ListItem key={`user${user}${idx}`} id={`user-chip-${user}${idx}`}>
+														{user.length > 20 ? (
+															<Tooltip title={user} arrow>
+																<Chip
+																	label={user.substring(0, 20) + '...'}
+																	onDelete={(e) => clearSearch(user)}
+																	deleteIcon={
+																		<span>
+																			<CrossIcon />
+																		</span>
+																	}
+																/>
+															</Tooltip>
+														) : (
+															<Chip
+																label={user}
+																onDelete={(e) => clearSearch(user)}
+																deleteIcon={
+																	<span>
+																		<CrossIcon />
+																	</span>
+																}
+															/>
+														)}
+													</ListItem>
+												);
+										})}
+										{searchTextArray && searchTextArray.length > 3 && (
+											<>
+												<ListItem
+													className='search-more'
+													id='src-more'
+													aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
+													aria-haspopup='true'
+													onMouseOver={isOnHoverVisible && handleUserOpen}
+													onMouseLeave={isOnHoverVisible && handleUserClose}
+												>
+													<Typography>{searchTextArray.length - 3}+</Typography>
+													<UserSearchListPopover
+														{...props}
+														open={openUserSearch}
+														setOpen={setOpenUserSearch}
+														anchorEl={anchorElUserSearch}
+														setAnchorEl={setAnchorElUserSearch}
+														searchTextArray={searchTextArray}
+														clearSearch={clearSearch}
+													/>
+												</ListItem>
+												<ListItem className='clear-all'>
+													<OKRButton
+														className='btn-link'
+														id='clear-all'
+														handleClick={() => clearSearch('all')}
+														text={'Clear All'}
+													></OKRButton>
+												</ListItem>
+											</>
+										)}
+									</List>
+								</Box>
+							)}
 						</Box>
 					</Box>
 				</Box>
