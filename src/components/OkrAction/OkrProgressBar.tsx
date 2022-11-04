@@ -1669,24 +1669,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			)}
 			{type === 'krAlignmentMap' ? (
 				<Fragment>
-					{okr?.objectiveType === 2 && okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
-						<Box className='cursor' id={`kr-prg-${okr?.krUniqueId}`}>
-							<Box className='' onMouseEnter={handleToggle} onMouseLeave={handleClose}>
-								<CircularProgress percentage={okr?.score} score={okr.score} dueDate={okr.dueDate} />
-							</Box>
-						</Box>
-					) : okr?.krStatusId === Enums.KR_STATUS_PENDING ? (
-						<Box id={`kr-prg-${okr?.krUniqueId}`}>
-							<Typography
-								className='kr-percentage cursor'
-								style={{ color: color }}
-								onMouseEnter={handleToggle}
-								onMouseLeave={handleClose}
-							>
-								{okr?.krScore}%
-							</Typography>
-						</Box>
-					) : okr?.score || okr?.score === 0 ? (
+					{  okr?.score || okr?.score === 0 ? (
 						<>
 							{okr.employeeId !== userDetail.employeeId ? (
 								<Box className='no-cursor' id={`kr-prg-${okr?.krUniqueId}`}>
@@ -1725,7 +1708,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 
 					<Popper
 						className='popper-progress-bar alignment-popper-progress-bar'
-						open={okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked ? false : openProgressDetail}
+						open={isScoreLocked ? false : openProgressDetail}
 						anchorEl={anchorEl || null}
 						placement='bottom'
 						//transition
@@ -1816,53 +1799,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			) : okr.assignmentTypeId === 1 ? (
 				//standalone Case
 				<Fragment>
-					{okr.krStatusId === Enums.KR_STATUS_PENDING ? (
-						<Fragment>
-							<Box
-								className={`kr-progress orphan-kr-progress ${
-									props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 'future-progress'
-								} ${props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && 'past-progress'}`}
-								onMouseEnter={handleToggle}
-								onMouseLeave={handleClose}
-							>
-								{getKrSettingValue()}
-								{/* <Typography>{t('notYetAccepted')}</Typography> */}
-								<Box className='kr-progress-slider'>
-									<Box className='progress-timestamp-info'>
-										<Typography variant='h2'>
-											0<sup>%</sup>
-										</Typography>
-									</Box>
-									<Slider
-										aria-label={t('MyGoalProgressSlider')}
-										style={{ color }}
-										value={okr.score}
-										valueLabelDisplay='off'
-										marks={false}
-										step={10}
-										disabled
-									/>
-								</Box>
-							</Box>
-							<Popper
-								style={{ pointerEvents: 'none' }}
-								className='popper-progress-bar'
-								open={okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked ? false : openProgressDetail}
-								anchorEl={anchorEl}
-								placement='bottom'
-							>
-								{({ TransitionProps }) => (
-									<Grow {...TransitionProps}>
-										<ClickAwayListener onClickAway={handleClose}>
-											{okr.krStatusId === Enums.KR_STATUS_PENDING || isScoreLocked
-												? getNonActionableProgressBar()
-												: getActionableProgressBar()}
-										</ClickAwayListener>
-									</Grow>
-								)}
-							</Popper>
-						</Fragment>
-					) : (
+					{ (
 						<Fragment>
 							{getActionableProgressScore()}
 							<Popper className='popper-progress-bar' open={openProgressDetail} anchorEl={anchorEl} placement='bottom'>
@@ -1878,50 +1815,6 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							</Popper>
 						</Fragment>
 					)}
-				</Fragment>
-			) : okr.assignmentTypeId === 2 && okr.krStatusId === Enums.KR_STATUS_PENDING ? (
-				//Assign Kr with Parent
-				<Fragment>
-					<Box
-						className={`kr-progress not-accepted-progress ${
-							props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 'future-progress'
-						} ${props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && 'past-progress'}`}
-						onMouseEnter={handleToggle}
-						onMouseLeave={handleClose}
-					>
-						{getKrSettingValue()}
-						{/* <Typography>{t('notYetAccepted')}</Typography> */}
-						<Box className='kr-progress-slider'>
-							<Box className='progress-timestamp-info'>
-								<Typography variant='h2'>
-									0<sup>%</sup>
-								</Typography>
-							</Box>
-							<Slider
-								aria-label={t('MyGoalProgressSlider')}
-								style={{ color }}
-								value={okr.score}
-								valueLabelDisplay='off'
-								marks={false}
-								step={10}
-								disabled
-							/>
-						</Box>
-					</Box>
-					<Popper
-						style={{ pointerEvents: 'none' }}
-						className='popper-progress-bar'
-						//open={openProgressDetail}
-						open={false}
-						anchorEl={anchorEl}
-						placement='bottom'
-					>
-						{({ TransitionProps }) => (
-							<Grow {...TransitionProps}>
-								<ClickAwayListener onClickAway={handleClose}>{getNonActionableProgressBar()}</ClickAwayListener>
-							</Grow>
-						)}
-					</Popper>
 				</Fragment>
 			) : props.teamsOkr ? (
 				<Fragment>

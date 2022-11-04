@@ -67,12 +67,7 @@ export default function AskFeedback(props) {
 	useEffect(() => {
 		if (defaultId === false && requestOneOnOne) {
 			let isPending = false;
-			if (
-				(type === 'kr' && kr?.krStatusId === Enums.KR_STATUS_PENDING) ||
-				(type === 'okr' && objective?.krStatusId === Enums.KR_STATUS_PENDING)
-			) {
-				isPending = true;
-			}
+			
 			setCheckOneOnOne(isPending);
 			if (isPending === true) {
 				let defaultVal = objective.createdBy !== objective.owner ? objective.owner : objective.createdBy;

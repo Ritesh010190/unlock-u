@@ -27,7 +27,6 @@ import { DiagramSelectionHelper } from '../DiagramHelper/diagram-selection-helpe
 import { DiagramOkrHelper } from '../DiagramHelper/diagram-okr-helper';
 import { DiagramJsonHelper } from '../DiagramHelper/diagram-json-helper';
 // import CompactStandaloneCard from '../AlignmentListing/CompactStandaloneCard';
-import StandaloneCard from '../AlignmentListing/StandaloneCard';
 import DiagramOverview from '../DiagramHelper/diagram-overview-component';
 import { DiagramHelperUtil, MapTypes } from '../DiagramHelper/diagram-helper-util';
 
@@ -398,25 +397,6 @@ export default class CompactViewOKRMap extends SampleBase {
 	}
 	diagramTemplate(node) {
 		if (node.data) {
-			if (node.data.objectiveType === 2) {
-				const [nodeObj, setOkrData] = React.useState(node);
-				this.setReactProps(node.data.diagramParentNodeId, 'setOkrData', setOkrData);
-				return (
-					<StandaloneCard
-						{...this.props}
-						data={nodeObj}
-						userDetail={this.props.userDetail}
-						handleDeleteOkr={this.props.handleDeleteOkr}
-						setOpenDrawer={this.props.setOpenDrawer}
-						setModalProps={this.props.setModalProps}
-						updateProgress={this.props.updateProgress}
-						showEditLoader={this.props.showEditLoader}
-						isLocked={this.props.isLocked}
-						diagramInstance={diagramInstance}
-						tabFilter={this.props.tabFilter}
-					/>
-				);
-			}
 			if (node.id.indexOf('contributorIcon') >= 0 && node.data.isContributorExist && !node.data.isParentOkr) {
 				return (
 					<IconButton className='connect-icon connect-icon-first'>
