@@ -1,11 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	Chip,
+	InputAdornment,
+	List,
+	ListItem,
+	TextField,
+	Tooltip,
+	Typography,
+	TablePagination,
+} from '@material-ui/core';
 import { CrossIcon, SearchIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/manageOrganization.scss';
 import { getManageOrgList } from '../../../../action/organization';
 import { useDispatch, useSelector } from 'react-redux';
 import { TeamColumn } from './TeamColumn';
+import { getMonthDateYear, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 import { UserSearchListPopover } from '../../CommonComponent/UserSearchListPopover';
 import { OKRButton } from '../../../Common/OKRButton';
 
@@ -22,6 +34,8 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	const [searchValue, setSearchValue] = useState('');
 	const [anchorElUserSearch, setAnchorElUserSearch] = useState(null);
 	const [openUserSearch, setOpenUserSearch] = useState<any>(false);
+	const [totalUser, setTotalUser] = useState(0);
+
 	const handleUserOpen = (event: any) => {
 		setAnchorElUserSearch(event.currentTarget);
 		setOpenUserSearch(true);
@@ -64,6 +78,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		if (manageOrgSuccess) {
 			setOrganizationListDetail(manageOrgResult.records.organizationListDetailResponse);
 			setOrganizationBox(manageOrgResult.records.organizationBoxResponse);
+			setTotalUser(manageOrgResult.pagingInfo && manageOrgResult.pagingInfo.totalRecords);
 		} else {
 			setOrganizationBox({});
 			setOrganizationListDetail([]);
@@ -124,6 +139,59 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const sortUserList = (e: any, column: any, team?: any) => {
+		let newSortOrder = 'desc';
+		if (team) {
+			newSortOrder = team;
+			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		} else {
+			if (column === sortingColumn) {
+				setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+				newSortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+			} else {
+				setSortOrder('desc');
+			}
+		}
+
+		let payload = {
+			pageIndex: 1,
+			pageSize: pageSize,
+			sortingText: column,
+			order: newSortOrder,
+			finder: searchTextArray,
+		};
+		fetchOrgList(payload);
+		setSortingColumn(column);
+	};
+
+	const handleChangePage = (event: any, newPage: number) => {
+		newPage = newPage + 1;
+		setPageIndex(newPage);
+		let payload = {
+			pageIndex: newPage,
+			pageSize: pageSize,
+			sortingText: sortingColumn,
+			order: sortOrder,
+			finder: searchTextArray,
+		};
+		fetchOrgList(payload);
+	};
+
+	const handleChangeRowsPerPage = async (event: any) => {
+		let pSize = event.target.value;
+		setPageSize(pSize);
+		setPageIndex(1);
+
+		let payload = {
+			pageIndex: 1,
+			pageSize: pSize,
+			sortingText: sortingColumn,
+			order: sortOrder,
+			finder: searchTextArray,
+		};
+		fetchOrgList(payload);
+	};
+
 	//console.log('test', manageOrgResult);
 	return (
 		<Box className='manage-org-area'>
@@ -139,6 +207,25 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 						<Typography variant='h2'>Manage Organizations</Typography>
 					</Box>
 					<Box className='admin-tabpanel-head-right'>
+						{totalUser ? (
+							<TablePagination
+								component='div'
+								className='user-list-pagination'
+								count={totalUser}
+								page={pageIndex > 1 ? pageIndex - 1 : 0}
+								onChangePage={handleChangePage}
+								onPageChange={handleChangePage}
+								rowsPerPage={pageSize}
+								onChangeRowsPerPage={handleChangeRowsPerPage}
+								SelectProps={{
+									MenuProps: {
+										PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+									},
+								}}
+							/>
+						) : (
+							<></>
+						)}
 						<Box className='user-search'>
 							<TextField
 								className='search-text-field'
@@ -234,8 +321,9 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								<ListItem className='org-col1'>
 									<Typography
 										variant='body2'
-										className={'sort-title asc'}
-										//onClick={(e) => sortUserList(e, 'firstName')}
+										// className={'sort-title asc'}
+										className={sortingColumn === 'teamName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										onClick={(e) => sortUserList(e, 'teamName')}
 										id={'sort-name'}
 									>
 										<span className='sortable-label'>
@@ -246,9 +334,11 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								<ListItem className='org-col2'>
 									<Typography
 										variant='body2'
-										className={'sort-title asc'}
-										//onClick={(e) => sortUserList(e, 'firstName')}
-										id={'sort-name'}
+										className={
+											sortingColumn === 'teamHeadResponse.firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'
+										}
+										onClick={(e) => sortUserList(e, 'teamHeadResponse.firstName')}
+										id={'team-leader'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('teamLeaderLabel')}</span> <SortingIcon />
@@ -258,9 +348,11 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								<ListItem className='org-col3'>
 									<Typography
 										variant='body2'
-										className={'sort-title asc'}
-										//onClick={(e) => sortUserList(e, 'firstName')}
-										id={'sort-name'}
+										className={
+											sortingColumn === 'parentTeamResponse.teamName' ? `sort-title ${sortOrder}` : 'sort-title asc'
+										}
+										onClick={(e) => sortUserList(e, 'parentTeamResponse.teamName')}
+										id={'parentTeamName'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('parentTeamNameLabel')}</span> <SortingIcon />
@@ -270,9 +362,9 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								<ListItem className='org-col4'>
 									<Typography
 										variant='body2'
-										className={'sort-title asc'}
-										//onClick={(e) => sortUserList(e, 'firstName')}
-										id={'sort-name'}
+										className={sortingColumn === 'employeeCount' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										onClick={(e) => sortUserList(e, 'employeeCount')}
+										id={'member'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('noOfMembersLabel')}</span> <SortingIcon />
@@ -282,9 +374,9 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								<ListItem className='org-col5'>
 									<Typography
 										variant='body2'
-										className={'sort-title asc'}
-										//onClick={(e) => sortUserList(e, 'firstName')}
-										id={'sort-name'}
+										className={sortingColumn === 'createdOn' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										onClick={(e) => sortUserList(e, 'createdOn')}
+										id={'createdOn'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('createOnLabel')}</span> <SortingIcon />
@@ -294,9 +386,9 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								<ListItem className='org-col6'>
 									<Typography
 										variant='body2'
-										className={'sort-title asc'}
-										//onClick={(e) => sortUserList(e, 'firstName')}
-										id={'sort-name'}
+										className={sortingColumn === 'updatedOn' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										onClick={(e) => sortUserList(e, 'updatedOn')}
+										id={'lastModified'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('lastModifiedLabel')}</span> <SortingIcon />
@@ -313,51 +405,147 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 											<Box className='org-team-col'>
 												<Box className='team-row'>
 													<Box className='org-team-item'>
-														<Chip className='org-team-chip' avatar={<Avatar>LM</Avatar>} label={item?.teamName} />
-													</Box>
-												</Box>
-											</Box>
-										</ListItem>
-										<ListItem className='org-col2'>
-											<Box className='org-user-info'>
-												<Box className='org-user-img'>
-													<Avatar>TL</Avatar>
-												</Box>
-												<Box className='org-user-info-details'>
-													<Typography>
-														{item?.teamHeadResponse?.firstName} {item?.teamHeadResponse?.lastName}
-													</Typography>
-													<Typography variant='subtitle2'>{item?.teamHeadResponse?.designation}</Typography>
-													<Typography className='subtitle3'>{item?.teamHeadResponse?.emailId}</Typography>
-												</Box>
-											</Box>
-										</ListItem>
-										<ListItem className='org-col3'>
-											<Box className='org-team-col'>
-												<Box className='team-row'>
-													<Box className='org-team-item'>
 														<Chip
+															style={{
+																backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																color: getRandomBackgroundColor(item?.colorcode),
+															}}
 															className='org-team-chip'
-															avatar={<Avatar>DS</Avatar>}
-															label={item?.parentTeamResponse?.teamName}
+															avatar={
+																item?.logoImagePath ? (
+																	<Avatar className='avatar-default' alt={item?.teamName} src={item?.logoImagePath} />
+																) : (
+																	<Avatar
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomBackgroundColor(item?.colorcode),
+																		}}
+																		src={item?.logoImagePath}
+																	>
+																		{getUserName({
+																			firstName: '',
+																			lastName: '',
+																			fullName: item?.teamName,
+																		})}
+																	</Avatar>
+																)
+															}
+															label={
+																item?.teamName?.length > 15 ? (
+																	<Tooltip title={item?.teamName} arrow>
+																		<span>{item?.teamName.substring(0, 15)}...</span>
+																	</Tooltip>
+																) : (
+																	item?.teamName
+																)
+															}
 														/>
 													</Box>
 												</Box>
 											</Box>
 										</ListItem>
+										<ListItem className='org-col2'>
+											{item?.teamHeadResponse && item?.teamHeadResponse.firstName ? (
+												<Box className='org-user-info'>
+													<Box className='org-user-img'>
+														{item &&
+														item?.teamHeadResponse?.imagePath &&
+														item?.teamHeadResponse?.imagePath.trim() !== '' ? (
+															<Avatar src={item?.teamHeadResponse?.imagePath} />
+														) : item && item?.teamHeadResponse?.firstName ? (
+															<Avatar>
+																{getUserName({
+																	firstName: '',
+																	lastName: '',
+																	fullName: item?.teamName,
+																})}
+															</Avatar>
+														) : (
+															<Avatar></Avatar>
+														)}
+													</Box>
+													<Box className='org-user-info-details'>
+														<Typography>
+															{item?.teamHeadResponse?.firstName} {item?.teamHeadResponse?.lastName}
+														</Typography>
+														<Typography variant='subtitle2'>{item?.teamHeadResponse?.designation}</Typography>
+														<Typography className='subtitle3'>{item?.teamHeadResponse?.emailId}</Typography>
+													</Box>
+												</Box>
+											) : (
+												<></>
+											)}
+										</ListItem>
+										<ListItem className='org-col3'>
+											{item?.parentTeamResponse && item?.parentTeamResponse.teamName ? (
+												<Box className='org-team-col'>
+													<Box className='team-row'>
+														<Box className='org-team-item'>
+															<Chip
+																style={{
+																	backgroundColor: getRandomBackgroundColor(
+																		item?.parentTeamResponse?.backGroundColorCode
+																	),
+																	color: getRandomBackgroundColor(item?.parentTeamResponse?.colorcode),
+																}}
+																className='org-team-chip'
+																avatar={
+																	item?.parentTeamResponse?.logoImagePath ? (
+																		<Avatar
+																			className='avatar-default'
+																			alt={item?.parentTeamResponse?.teamName}
+																			src={item?.parentTeamResponse?.logoImagePath}
+																		/>
+																	) : (
+																		<Avatar
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(
+																					item?.parentTeamResponse?.backGroundColorCode
+																				),
+																				color: getRandomBackgroundColor(item?.parentTeamResponse?.colorcode),
+																			}}
+																			src={item?.parentTeamResponse?.logoImagePath}
+																		>
+																			{getUserName({
+																				firstName: '',
+																				lastName: '',
+																				fullName: item?.parentTeamResponse?.teamName,
+																			})}
+																		</Avatar>
+																	)
+																}
+																label={
+																	item?.parentTeamResponse?.teamName?.length > 15 ? (
+																		<>
+																			<Tooltip title={item?.parentTeamResponse?.teamName} arrow>
+																				<span>{item?.parentTeamResponse?.teamName.substring(0, 15)}...</span>
+																			</Tooltip>
+																		</>
+																	) : (
+																		item?.parentTeamResponse?.teamName
+																	)
+																}
+															/>
+														</Box>
+													</Box>
+												</Box>
+											) : (
+												<></>
+											)}
+										</ListItem>
 										<ListItem className='org-col4'>
-											<Typography variant='h4'>15</Typography>
+											<Typography variant='h4'>{item?.employeeCount === 0 ? '-' : item?.employeeCount}</Typography>
 										</ListItem>
 										<ListItem className='org-col5'>
 											<Box className='created-on'>
-												<Typography variant='h4'>May 6, 2022</Typography>
-												<Typography variant='subtitle2'>By: Annie Bailey</Typography>
+												<Typography variant='h4'>{getMonthDateYear(item?.createdOn)}</Typography>
+												<Typography variant='subtitle2'>{`By: ${item?.createdByName}`}</Typography>
 											</Box>
 										</ListItem>
 										<ListItem className='org-col6'>
 											<Box className='last-modified'>
-												<Typography variant='h4'>Oct 5, 2022</Typography>
-												<Typography variant='subtitle2'>By: Juan Gilbert</Typography>
+												<Typography variant='h4'>{getMonthDateYear(item?.updatedOn)}</Typography>
+												<Typography variant='subtitle2'>{`By: ${item?.updatedByName}`}</Typography>
 											</Box>
 										</ListItem>
 									</List>
