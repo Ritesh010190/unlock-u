@@ -978,7 +978,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										handleOpenWeeklyTrend(
 											event,
 											keyAttribute,
-											props?.type || keyAttribute.krStatusId === Enums.KR_STATUS_PENDING ? 3 : 2,
+											props?.type || 2,
 											keyAttribute.confidenceId,
 											goalDetail
 										)

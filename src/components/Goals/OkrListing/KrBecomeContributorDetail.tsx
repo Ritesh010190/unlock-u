@@ -43,7 +43,6 @@ export const KrBecomeContributorDetail: React.FC<any> = (props) => {
 		goalList &&
 		clone(goalList).filter(
 			(goal: any) =>
-				(goal.krStatusId !== Enums.KR_STATUS_DECLINED || goal.krStatusId !== Enums.KR_STATUS_PENDING) &&
 				goal.goalStatusId === Enums.GOAL_STATUS_PUBLIC &&
 				goal.assignmentTypeId !== Enums.ONE &&
 				!goal.isPrivate
