@@ -12,7 +12,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import Dialog from '@material-ui/core/Dialog';
 import '../../../styles/pages/about/about.scss';
 import Logo from '../../../images/okr-logo.svg';
-import { getQuarterStartEnd, openPost } from '../../../config/utils';
+import { getEncryptString, getQuarterStartEnd, openPost } from '../../../config/utils';
 import { LeftArrow } from '../../../config/svg/ArrowSvg';
 import { GlossaryIcon, FaqIcon, OKRExamIcon, NewTabIcon } from '../../../config/svg/CommonSvg';
 import DownloadReports from '../../Admin/Header/DownloadReports';
@@ -138,7 +138,7 @@ export default function DrawerList(props) {
 		const static_token = 'poiuytrewq0987654321';
 		const body = `${unique_name}${static_token}`;
 		const hash = CryptoJS.MD5(body);
-		const paidServiceName = tenantData && tenantData.paidServiceName ? CryptoJS.MD5(tenantData.paidServiceName) : '';
+		const paidServiceName = tenantData && tenantData.paidServiceName ? getEncryptString(tenantData.paidServiceName) : '';
 		const payloadToSend = `?access_token=${accessTokenId}&securitykey(${hash})&subscription=${paidServiceName}`;
 		const params = [];
 		params['payload'] = payloadToSend;
