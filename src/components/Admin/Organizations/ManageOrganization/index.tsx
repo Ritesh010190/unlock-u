@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Chip, InputAdornment, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { SearchIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/manageOrganization.scss';
 import { getManageOrgList } from '../../../../action/organization';
 import { useDispatch, useSelector } from 'react-redux';
 import { TeamColumn } from './TeamColumn';
+import { getMonthDateYear, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 
 export const ManageOrganization: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -174,51 +175,147 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 											<Box className='org-team-col'>
 												<Box className='team-row'>
 													<Box className='org-team-item'>
-														<Chip className='org-team-chip' avatar={<Avatar>LM</Avatar>} label={item?.teamName} />
-													</Box>
-												</Box>
-											</Box>
-										</ListItem>
-										<ListItem className='org-col2'>
-											<Box className='org-user-info'>
-												<Box className='org-user-img'>
-													<Avatar>TL</Avatar>
-												</Box>
-												<Box className='org-user-info-details'>
-													<Typography>
-														{item?.teamHeadResponse?.firstName} {item?.teamHeadResponse?.lastName}
-													</Typography>
-													<Typography variant='subtitle2'>{item?.teamHeadResponse?.designation}</Typography>
-													<Typography className='subtitle3'>{item?.teamHeadResponse?.emailId}</Typography>
-												</Box>
-											</Box>
-										</ListItem>
-										<ListItem className='org-col3'>
-											<Box className='org-team-col'>
-												<Box className='team-row'>
-													<Box className='org-team-item'>
 														<Chip
+															style={{
+																backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																color: getRandomBackgroundColor(item?.colorcode),
+															}}
 															className='org-team-chip'
-															avatar={<Avatar>DS</Avatar>}
-															label={item?.parentTeamResponse?.teamName}
+															avatar={
+																item?.logoImagePath ? (
+																	<Avatar className='avatar-default' alt={item?.teamName} src={item?.logoImagePath} />
+																) : (
+																	<Avatar
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomBackgroundColor(item?.colorcode),
+																		}}
+																		src={item?.logoImagePath}
+																	>
+																		{getUserName({
+																			firstName: '',
+																			lastName: '',
+																			fullName: item?.teamName,
+																		})}
+																	</Avatar>
+																)
+															}
+															label={
+																item?.teamName?.length > 15 ? (
+																	<Tooltip title={item?.teamName} arrow>
+																		<span>{item?.teamName.substring(0, 15)}...</span>
+																	</Tooltip>
+																) : (
+																	item?.teamName
+																)
+															}
 														/>
 													</Box>
 												</Box>
 											</Box>
 										</ListItem>
+										<ListItem className='org-col2'>
+											{item?.teamHeadResponse && item?.teamHeadResponse.firstName ? (
+												<Box className='org-user-info'>
+													<Box className='org-user-img'>
+														{item &&
+														item?.teamHeadResponse?.imagePath &&
+														item?.teamHeadResponse?.imagePath.trim() !== '' ? (
+															<Avatar src={item?.teamHeadResponse?.imagePath} />
+														) : item && item?.teamHeadResponse?.firstName ? (
+															<Avatar>
+																{getUserName({
+																	firstName: '',
+																	lastName: '',
+																	fullName: item?.teamName,
+																})}
+															</Avatar>
+														) : (
+															<Avatar></Avatar>
+														)}
+													</Box>
+													<Box className='org-user-info-details'>
+														<Typography>
+															{item?.teamHeadResponse?.firstName} {item?.teamHeadResponse?.lastName}
+														</Typography>
+														<Typography variant='subtitle2'>{item?.teamHeadResponse?.designation}</Typography>
+														<Typography className='subtitle3'>{item?.teamHeadResponse?.emailId}</Typography>
+													</Box>
+												</Box>
+											) : (
+												<></>
+											)}
+										</ListItem>
+										<ListItem className='org-col3'>
+											{item?.parentTeamResponse && item?.parentTeamResponse.teamName ? (
+												<Box className='org-team-col'>
+													<Box className='team-row'>
+														<Box className='org-team-item'>
+															<Chip
+																style={{
+																	backgroundColor: getRandomBackgroundColor(
+																		item?.parentTeamResponse?.backGroundColorCode
+																	),
+																	color: getRandomBackgroundColor(item?.parentTeamResponse?.colorcode),
+																}}
+																className='org-team-chip'
+																avatar={
+																	item?.parentTeamResponse?.logoImagePath ? (
+																		<Avatar
+																			className='avatar-default'
+																			alt={item?.parentTeamResponse?.teamName}
+																			src={item?.parentTeamResponse?.logoImagePath}
+																		/>
+																	) : (
+																		<Avatar
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(
+																					item?.parentTeamResponse?.backGroundColorCode
+																				),
+																				color: getRandomBackgroundColor(item?.parentTeamResponse?.colorcode),
+																			}}
+																			src={item?.parentTeamResponse?.logoImagePath}
+																		>
+																			{getUserName({
+																				firstName: '',
+																				lastName: '',
+																				fullName: item?.parentTeamResponse?.teamName,
+																			})}
+																		</Avatar>
+																	)
+																}
+																label={
+																	item?.parentTeamResponse?.teamName?.length > 15 ? (
+																		<>
+																			<Tooltip title={item?.parentTeamResponse?.teamName} arrow>
+																				<span>{item?.parentTeamResponse?.teamName.substring(0, 15)}...</span>
+																			</Tooltip>
+																		</>
+																	) : (
+																		item?.parentTeamResponse?.teamName
+																	)
+																}
+															/>
+														</Box>
+													</Box>
+												</Box>
+											) : (
+												<></>
+											)}
+										</ListItem>
 										<ListItem className='org-col4'>
-											<Typography variant='h4'>15</Typography>
+											<Typography variant='h4'>{item?.employeeCount === 0 ? '-' : item?.employeeCount}</Typography>
 										</ListItem>
 										<ListItem className='org-col5'>
 											<Box className='created-on'>
-												<Typography variant='h4'>May 6, 2022</Typography>
-												<Typography variant='subtitle2'>By: Annie Bailey</Typography>
+												<Typography variant='h4'>{getMonthDateYear(item?.createdOn)}</Typography>
+												<Typography variant='subtitle2'>{`By: ${item?.createdByName}`}</Typography>
 											</Box>
 										</ListItem>
 										<ListItem className='org-col6'>
 											<Box className='last-modified'>
-												<Typography variant='h4'>Oct 5, 2022</Typography>
-												<Typography variant='subtitle2'>By: Juan Gilbert</Typography>
+												<Typography variant='h4'>{getMonthDateYear(item?.updatedOn)}</Typography>
+												<Typography variant='subtitle2'>{`By: ${item?.updatedByName}`}</Typography>
 											</Box>
 										</ListItem>
 									</List>
