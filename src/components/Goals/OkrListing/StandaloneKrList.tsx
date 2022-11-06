@@ -229,31 +229,6 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								) : (
 									''
 								)}
-								{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
-									<Box className='action-message-wrap'>
-										<Box className='action-message'>
-											<InfoIcon />
-											<Typography variant='body2'>{t('actionRequired')}</Typography>
-										</Box>
-
-										<Box className='orphen-action-btn'>
-											<OKRButton
-												className='btn-accept'
-												text={'Accept'}
-												handleClick={() =>
-													setOpenDrawer({ open: true, okr, kr: {}, type: 'accept', KRType: 'Standalone' })
-												}
-											/>
-											<OKRButton
-												className='btn-decline'
-												text={'Decline'}
-												handleClick={() =>
-													setOpenDrawer({ open: true, okr, kr: {}, type: 'decline', KRType: 'Standalone' })
-												}
-											/>
-										</Box>
-									</Box>
-								)}
 								{
 									!isLocked &&
 									!currentUser &&
@@ -352,7 +327,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 										okr.teamId !== Enums.ZERO &&
 										okr?.createdBy === userDetail?.employeeId) ||
-									(okr.goalTypeId !== 1 && okr.myGoalsDetails && okr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
+									(okr.goalTypeId !== 1 && okr.myGoalsDetails)) && (
 									<DeltaKrPopper {...props} recentContribution={okr.recentContributorData} kr={okr} />
 								)}
 							<OkrProgressBar
