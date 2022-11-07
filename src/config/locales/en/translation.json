@@ -1083,5 +1083,6 @@
 	"activeUsers":"Active Users",
 	"numberActiveUsers":"Number of Active Users",
 	"numberTeamOrg":"Number of Teams in Organization",
-	"acceptedOkr": "Accepted"
+	"acceptedOkr": "Accepted",
+	"manageOrgnizationsLevel": "Manage Organizations"
 }

@@ -11,11 +11,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import Dialog from '@material-ui/core/Dialog';
 import '../../styles/pages/about/about.scss';
 import Logo from '../../images/okr-logo.svg';
-<<<<<<< HEAD
-import { getDecryptString, getEncryptString, getQuarterStartEnd, openPost } from '../../config/utils';
-=======
 import { getEncryptString, getQuarterStartEnd, openPost } from '../../config/utils';
->>>>>>> c1786fa7801db5e15b11a635abd7ecd5b868a8b5
 import { CallOutTooltip } from '../../components/OkrAction/CallOutTooltip';
 import DownloadReports from '../Admin/Header/DownloadReports';
 import { LeftArrow } from '../../config/svg/ArrowSvg';

@@ -204,7 +204,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 				)}
 				<Box className='admin-tabpanel-head'>
 					<Box className='admin-tabpanel-head-left'>
-						<Typography variant='h2'>Manage Organizations</Typography>
+						<Typography variant='h2'>{t('manageOrgnizationsLevels')}</Typography>
 					</Box>
 					<Box className='admin-tabpanel-head-right'>
 						{totalUser ? (
