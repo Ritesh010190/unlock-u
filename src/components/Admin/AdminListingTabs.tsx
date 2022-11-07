@@ -55,7 +55,6 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 		}
 		setAnchorEl(anchorEl ? null : divRef.current);
 		setOpen(true);
-		console.log(event, divRef.current);
 	};
 	const handleClose = (event: any) => {
 		setAnchorEl(null);

@@ -28,7 +28,6 @@ import {
 	deleteTeam,
 	assignedEmployeeTeam,
 	getCheckinMasterData,
-	getManageOrgList,
 } from '../../action/organization';
 import {
 	addRolePermission,
