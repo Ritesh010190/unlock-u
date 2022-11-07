@@ -876,7 +876,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							<Box className='drawer-input-field key-result-head'>
 								{krNatureData && krNatureData.name && (
 									<Box className='okr-nature-type-tag'>
-										<Box id={`kr-nature-${krNatureData.okrNatureId}`} className='kr-nature-type'>
+										<Box id={`kr-nature-${krNatureData.name}`} className='kr-nature-type'>
 											{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
 											<Typography>{krNatureData.name}</Typography>
 										</Box>
@@ -975,13 +975,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									{...props}
 									confidenceLabel={true}
 									handleOpenWeeklyTrend={(event: any) =>
-										handleOpenWeeklyTrend(
-											event,
-											keyAttribute,
-											props?.type || 2,
-											keyAttribute.confidenceId,
-											goalDetail
-										)
+										handleOpenWeeklyTrend(event, keyAttribute, props?.type || 2, keyAttribute.confidenceId, goalDetail)
 									}
 									handleConfidenceClick={(confidenceValue: number) => {
 										updateKeyAttrDetail('confidenceId', confidenceValue);

@@ -12,7 +12,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import Dialog from '@material-ui/core/Dialog';
 import '../../../styles/pages/about/about.scss';
 import Logo from '../../../images/okr-logo.svg';
-import { getQuarterStartEnd, openPost } from '../../../config/utils';
+import { getEncryptString, getQuarterStartEnd, openPost } from '../../../config/utils';
 import { LeftArrow } from '../../../config/svg/ArrowSvg';
 import { GlossaryIcon, FaqIcon, OKRExamIcon, NewTabIcon } from '../../../config/svg/CommonSvg';
 import DownloadReports from '../../Admin/Header/DownloadReports';
@@ -27,7 +27,6 @@ function SimpleDialog(props) {
 	const { t } = useTranslation();
 	let { currentYear } = getQuarterStartEnd();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-
 	const [aboutUsData, setAboutUsData] = useState(null);
 
 	useEffect(() => {
@@ -86,7 +85,7 @@ export default function DrawerList(props) {
 	const [aboutUsOpen, setAboutUsOpen] = useState(false);
 	const { t } = useTranslation();
 	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
-
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData')) || {};
 	const handleMenuClick = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -139,7 +138,8 @@ export default function DrawerList(props) {
 		const static_token = 'poiuytrewq0987654321';
 		const body = `${unique_name}${static_token}`;
 		const hash = CryptoJS.MD5(body);
-		const payloadToSend = `?access_token=${accessTokenId}&securitykey(${hash})`;
+		const paidServiceName = tenantData && tenantData.paidServiceName ? getEncryptString(tenantData.paidServiceName) : '';
+		const payloadToSend = `?access_token=${accessTokenId}&securitykey(${hash})&subscription=${paidServiceName}`;
 		const params = [];
 		params['payload'] = payloadToSend;
 		openPost(LEARNING, params);
@@ -187,17 +187,19 @@ export default function DrawerList(props) {
 				<DownloadReports {...props} />
 			</Box>
 			<Box className='drawer-bottom-links'>
-				{/* <MenuList className='academy-link'>
-					<MenuItem id='academy-link'>
-						<Box className='academy-link-wrap' onClick={handleNavigateToLearning}>
-							<Box>
-								<Typography variant='body2'>{t('Learn about OKRs!')}</Typography>
-								<Typography variant='h4'>{t('Unlock:Academy')}</Typography>
+				{tenantData && tenantData.paidServiceTypeId > 0 && (
+					<MenuList className='academy-link'>
+						<MenuItem id='academy-link'>
+							<Box className='academy-link-wrap' onClick={handleNavigateToLearning}>
+								<Box>
+									<Typography variant='body2'>{t('Learn about OKRs!')}</Typography>
+									<Typography variant='h4'>{t('Unlock:Academy')}</Typography>
+								</Box>
+								<OKRButton className='academy-btn' icon={<NewTabIcon />}></OKRButton>
 							</Box>
-							<OKRButton className='academy-btn' icon={<NewTabIcon />}></OKRButton>
-						</Box>
-					</MenuItem>
-				</MenuList> */}
+						</MenuItem>
+					</MenuList>
+				)}
 				<MenuList className='bottom-link-info'>
 					<MenuItem id='whats-new'>
 						<a rel='noreferrer' target='_blank' href={process.env.REACT_APP_WHATS_NEW}>

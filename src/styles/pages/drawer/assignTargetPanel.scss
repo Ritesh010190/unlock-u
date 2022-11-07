@@ -72,10 +72,11 @@
 					.user-col3 {
 						width: 22%;
 						.set-timeline-area {
+							margin-left: 0;
 							.timeline-field {
 								.calendar-btn {
 									button {
-										.MuiButton-label{
+										.MuiButton-label {
 											min-width: 115px;
 										}
 									}
