@@ -869,8 +869,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 													okr.owner === userDetail.employeeId &&
 													okr.owner === okr.employeeId) ||
 													(okr.teamId && tabValue !== 1) ||
-													(!okr.teamId && userDetail.employeeId === okr.employeeId)) &&
-												keyData?.krStatusId !== Enums.KR_STATUS_PENDING && [
+													(!okr.teamId && userDetail.employeeId === okr.employeeId)) && [
 													checkPermission(props.getPermissionResult?.employeePermissions, editOkrs) ? (
 														<MenuItem
 															key={'key-result-attribute'}

@@ -402,7 +402,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			ownerImagePath: coachTeam[0].leaderImagePath,
 			ownerEmployeeCode: coachTeam[0].organisationHead,
 			ownerEmailId: '',
-			isCoach: true,
+			isCoach: false,
 		});
 	};
 
