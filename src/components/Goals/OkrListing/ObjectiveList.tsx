@@ -899,9 +899,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 	};
 
 	const findKrStatusPending = (okr: any) => {
-		return (
-			okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT
-		);
+		return true;
 	};
 
 	const checkOkrOwner = (okr: any) => {
