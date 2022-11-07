@@ -49,7 +49,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	 * Used hooks to dispatch action and et data from redux state
 	 */
 	const dispatch = useDispatch();
-	const { manageOrgSuccess, manageOrgResult, manageOrgPending } = useSelector(
+	const { manageOrgSuccess, manageOrgResult, manageOrgPending,manageTeamBox } = useSelector(
 		(state: any) => state.organizationReducer
 	);
 	/**
@@ -77,7 +77,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (manageOrgSuccess) {
 			setOrganizationListDetail(manageOrgResult.records.organizationListDetailResponse);
-			setOrganizationBox(manageOrgResult.records.organizationBoxResponse);
+			setOrganizationBox(manageTeamBox);
 			setTotalUser(manageOrgResult.pagingInfo && manageOrgResult.pagingInfo.totalRecords);
 		} else {
 			setOrganizationBox({});
@@ -197,7 +197,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		<Box className='manage-org-area'>
 			{/* Remove the above box when this component bind under org Tab */}
 			<Box className='admin-tabpanel-inner'>
-				{organizationListDetail && organizationListDetail.length && teamBox && teamBox.length ? (
+				{teamBox && teamBox.length ? (
 					<TeamColumn {...props} organizationBox={organizationBox} />
 				) : (
 					<></>
@@ -539,13 +539,17 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 										<ListItem className='org-col5'>
 											<Box className='created-on'>
 												<Typography variant='h4'>{getMonthDateYear(item?.createdOn)}</Typography>
-												<Typography variant='subtitle2'>{`By: ${item?.createdByName}`}</Typography>
+												<Typography variant='subtitle2'>
+													{item?.createdByName?.trim()?.length > 0 ? `By: ${item?.createdByName}` : ''}
+												</Typography>
 											</Box>
 										</ListItem>
 										<ListItem className='org-col6'>
 											<Box className='last-modified'>
 												<Typography variant='h4'>{getMonthDateYear(item?.updatedOn)}</Typography>
-												<Typography variant='subtitle2'>{`By: ${item?.updatedByName}`}</Typography>
+												<Typography variant='subtitle2'>
+													{item?.updatedByName?.trim()?.length > 0 ? `By: ${item?.updatedByName}` : ''}
+												</Typography>
 											</Box>
 										</ListItem>
 									</List>
