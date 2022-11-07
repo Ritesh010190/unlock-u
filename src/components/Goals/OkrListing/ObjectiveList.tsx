@@ -705,27 +705,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		}
 	};
 
-	const hasPendingKr = (objective: any, kr: any, addbtn = false) => {
-		let isPending = false;
-		let hasApprovedKr = false;
-		if (objective.myGoalsDetails && objective.myGoalsDetails.length > 0) {
-			objective.myGoalsDetails.forEach((objectiveKr: any) => {
-				if (objectiveKr.contributors && objectiveKr.contributors.length > 0) {
-					objectiveKr.contributors.forEach((contributor: any) => {
-						if (
-							addbtn === true &&
-							contributor.employeeId === userDetail.employeeId
-						) {
-							isPending = false;
-							hasApprovedKr = true;
-						}
-					});
-				}
-			});
-		}
-		return !isPending;
-	};
-
 	const checkCanAddKr = (objective: any, kr: any, addbtn = false) => {
 		if (objective.teamId > 0) {
 			if (
@@ -734,15 +713,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				(addbtn === false && !props.teamsOkr && isKrContributor(objective, kr)) ||
 				(addbtn === true && objective.owner === userDetail.employeeId)
 			) {
-				return hasPendingKr(objective, kr, addbtn);
+				return true;
 			}
 		} else if (
 			objective.goalTypeId === 2 &&
 			(objective.owner === userDetail.employeeId || objective.createdBy === userDetail.employeeId)
 		) {
-			return hasPendingKr(objective, kr, addbtn);
+			return true;
 		} else if (objective.goalTypeId === 2) {
-			return hasPendingKr(objective, kr, addbtn);
+			return true;
 		} else if (objective.goalTypeId === 0) {
 			return true;
 		}
@@ -921,8 +900,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 	const findKrStatusPending = (okr: any) => {
 		return (
-			okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ||
-			(okr.myGoalsDetails && okr.myGoalsDetails.find((item: any) => item.krStatusId !== Enums.KR_STATUS_PENDING))
+			okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT
 		);
 	};
 
@@ -1689,13 +1667,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																krIndex={krIndex}
 																type={
 																	
-																	okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE
+																	okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
 																		? 3
 																		: 2
 																}
 																canUpdateConfidence={
 																	!currentUser &&
-																	kr.krStatusId !== Enums.KR_STATUS_PENDING &&
 																	okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
 																	!props.isPastCycle
 																}
@@ -1745,8 +1722,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													(okr?.owner === userDetail?.employeeId ||
 														checkTeamIdAndCreatedBy(okr) ||
 														(okr.goalTypeId !== 1 &&
-															okr.myGoalsDetails &&
-															kr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
+															okr.myGoalsDetails)) && (
 														<DeltaKrPopper {...props} recentContribution={kr.recentContributorData} kr={kr} />
 													)}
 												<OkrProgressBar
