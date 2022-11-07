@@ -1742,6 +1742,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													isAnyDrawerOpened={props.isAnyDrawerOpened}
 													appDrawerInfo={props.appDrawerInfo}
 												/>
+												{!isLocked &&
+													(currentUser && okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+														<></>
+													) : (
+														<OkrPopperMenu
+															okr={okr}
+															kr={kr}
+															type={2}
+															t={t}
+															handleDeleteOkr={handleDeleteOkr}
+															{...props}
+															currentUser={currentUser}
+															isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
+														/>
+													))}
 												
 											</ListItem>
 										</List>

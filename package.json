@@ -6,6 +6,7 @@
 		"@azure/msal-browser": "^2.14.2",
 		"@azure/msal-react": "^1.0.0",
 		"@types/clone": "^2.1.0",
+		"@types/d3": "^7.0.0",
 		"@types/jest": "^26.0.20",
 		"@types/lodash": "^4.14.168",
 		"@types/react-avatar-editor": "^10.3.6",
@@ -71,6 +72,12 @@
 		"clone": "^2.1.1",
 		"crypto-js": "^4.1.1",
 		"d3": "3.5.17",
+		"d3-array": "^3.2.0",
+		"d3-flextree": "^2.1.2",
+		"d3-hierarchy": "^3.1.2",
+		"d3-selection": "^3.0.0",
+		"d3-shape": "^3.1.0",
+		"d3-zoom": "^3.0.0",
 		"date-fns": "^2.11.1",
 		"deep-equal": "^1.0.1",
 		"export-from-json": "^1.5.1",
@@ -174,7 +181,8 @@
 		}
 	},
 	"resolutions": {
-		"jspdf/file-saver": "file-saver"
+		"jspdf/file-saver": "file-saver",
+		"react-error-overlay": "6.0.9"
 	},
 	"browserslist": [
 		">0.2%",
