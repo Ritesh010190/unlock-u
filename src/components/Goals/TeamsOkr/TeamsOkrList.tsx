@@ -227,11 +227,16 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		assignmentTypeId: number,
 		value: number,
 		year: number,
-		okr?: any
+		okr?: any,
+		confidenceValue = 0,
+
 	) => {
 		const selectedYear = getLocalStorageItem('year') || year;
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
-		const data = { goalKeyId: goalKeyId, currentValue: value, year: year };
+		const data: any = { goalKeyId: goalKeyId, currentValue: value, year: year };
+		if(confidenceValue) {
+			data.confidenceId = confidenceValue;
+		}
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 			if (okr?.expand) {
@@ -251,6 +256,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				updatedList = myGoalList.map((item: any) => {
 					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
+						if(confidenceValue) {
+							item.confidenceId = confidenceValue;
+						}
 						item.currentValue = value;
 						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
@@ -290,7 +298,11 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 											return member;
 									  })
 									: [];
+									if(confidenceValue) {
+										keys.confidenceId = confidenceValue;
+									}
 						}
+					
 						return keys;
 					});
 					return item;

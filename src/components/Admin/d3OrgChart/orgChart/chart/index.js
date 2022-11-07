@@ -180,6 +180,8 @@ export function init(options) {
 				interpolateZoom([translateX, 48], scale);
 			}
 
+			config.resetOrgChart && config.resetOrgChart();
+
 			return;
 		}
 		var clicked = d3.event.target,

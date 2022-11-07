@@ -50,6 +50,11 @@ export default class OrganizationChart extends React.Component {
 		const { config } = this.state;
 		return config;
 	};
+	resetOrgChart = () => {
+		// this.setState = {
+		// 	tree: getLevelOneData(this.props.organizationList),
+		// };
+	};
 
 	render() {
 		OrgChart.init = init;
@@ -90,6 +95,9 @@ export default class OrganizationChart extends React.Component {
 					downloadPdfId={downloadPdfId}
 					isOrgChart={isOrgChart}
 					handleViewOrganization={handleViewOrganization}
+					resetOrgChart={() => {
+						this.resetOrgChart();
+					}}
 					onConfigChange={(config) => {
 						this.handleOnChangeConfig(config);
 					}}
