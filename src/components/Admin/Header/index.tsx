@@ -138,7 +138,7 @@ export const Header: React.FC<any> = (props) => {
 				setOpenDialog(false);
 			}, 3000);
 		}
-		return () => clearTimeout();
+		return () => clearTimeout(undefined);
 	}, [userDetail]);
 
 	return (

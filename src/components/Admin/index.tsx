@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import { AdminTabPanel } from './AdminListingTabs';
 import Organizations from './Organizations';
 import { SubHeader } from './SubHeader';
@@ -7,12 +7,14 @@ import { RolesPermissionList } from './AddRolePermission';
 import { checkPermission } from '../../config/rolePermission';
 import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
 import { User } from './User';
+import { OrgChartWrapper } from './d3OrgChart/OrgChartWrapper';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [openRolePermissionDrawer, setOpenRolePermissionDrawer] = useState<boolean>(false);
 	const [openCreateUserDrawer, setOpenCreateUserDrawer] = useState<boolean>(false);
 	const [openAddTeamDrawer, setOpenAddTeamDrawer] = useState<boolean>(false);
+	const [orgDropdownSelected, setOrgDropdownSelected] = useState<number>(0);
 
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
@@ -29,6 +31,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 		props.refetchUserDetails();
+		setOrgDropdownSelected(0);
 	};
 
 	useEffect(() => {
@@ -63,6 +66,8 @@ export const Admin: React.FC<any> = (props: any) => {
 				handleMenuClick={handleMenuClick}
 				tabSelected={tabSelected}
 				openCreateUserDrawer={openCreateUserDrawer}
+				setOrgDropdownSelected={setOrgDropdownSelected}
+				orgDropdownSelected={orgDropdownSelected}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -84,13 +89,22 @@ export const Admin: React.FC<any> = (props: any) => {
 					/>
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={2} className='admin-org-tab'>
-					<Organizations
+					{/* <Organizations
 						{...props}
 						tabSelected={tabSelected}
 						handleMenuClick={handleMenuClick}
 						openAddTeamDrawer={openAddTeamDrawer}
-					/>
+					/> */}
+					{orgDropdownSelected === 0 ? (
+						<OrgChartWrapper {...props} tabSelected={tabSelected} isOrgChart={false} />
+					) : (
+						// <Typography>manage org</Typography>
+						<></>
+					)}
 				</AdminTabPanel>
+				{/* <AdminTabPanel value={tabSelected} index={3} className='admin-org-tab'>
+					<OrgChartWrapper {...props} tabSelected={tabSelected} />
+				</AdminTabPanel> */}
 
 				{openRolePermissionDrawer && (tabSelected === 0 || tabSelected === 2) && (
 					<RolesPermissionList
