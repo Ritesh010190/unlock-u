@@ -299,7 +299,7 @@ export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
 		<Box className='user-info '>
-			<Box className='user-img'>
+			<Box className='user-img' id={`kr-user-img-${kr.employeeId}`}>
 				{kr && kr.imagePath ? (
 					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
@@ -319,7 +319,9 @@ export const UserInfo = (props: any) => {
 			</Box>
 			<Box className='user-info-details'>
 				<ListItemText className={`contributor-name`}>
-					<Typography variant='h4'>{kr.fullName}</Typography>
+					<Typography variant='h4' id={`kr-user-name-${kr.employeeId}`}>
+						{kr.fullName}
+					</Typography>
 					{kr.isParent && (
 						<Typography
 							variant='subtitle2'
@@ -327,13 +329,14 @@ export const UserInfo = (props: any) => {
 								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
 								color: getRandomColor(kr.parentTeamColorCode),
 							}}
+							id={`user-desg-${kr.employeeId}`}
 						>
 							{kr.secondaryText}
 						</Typography>
 					)}
 				</ListItemText>
 				{kr.isParent ? (
-					<Typography variant='subtitle2'>
+					<Typography variant='subtitle2' id={`kr-user-member-${kr.employeeId}`}>
 						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 							<span className='secondary-text-span'> | </span>
@@ -347,7 +350,7 @@ export const UserInfo = (props: any) => {
 						)}
 					</Typography>
 				) : (
-					<Typography variant='subtitle2'>
+					<Typography variant='subtitle2' id={`kr-user-sec-${kr.employeeId}`}>
 						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
 					</Typography>
 				)}

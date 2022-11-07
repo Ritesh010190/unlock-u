@@ -155,7 +155,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 							<Typography variant='h3'>
 								{headerTitle || ''}
 								{headerPostFix && (
-									<span>
+									<span id='assign-target-value'>
 										({headerPostFix.icon}
 										{headerPostFix.value})
 									</span>
