@@ -66,9 +66,9 @@
 					.org-team-col {
 						margin: -10px 0 0 -5px;
 						position: relative;
-						max-width: 354px;
-						display: flex;
-						flex-direction: column;
+						@include flex;
+						@include justify-content(space-between);
+						flex: 1;
 						.team-row {
 							display: inline-flex;
 							@include align-items(center);
@@ -76,9 +76,30 @@
 							//width: 100%;
 						}
 						.org-team-item {
-							@include flex;
-							@include align-items(center);
 							margin: 10px 0 0 5px;
+						}
+					}
+				}
+				&.org-col1 {
+					.org-actions {
+						@include flex;
+						@include align-items(center);
+						button {
+							padding: 0;
+							min-width: auto;
+							width: 24px;
+							height: 24px;
+							@include border-radius(100%);
+							margin-left: 0.5em;
+							@include transition(0.25s);
+							opacity: 0;
+							svg {
+								width: 14px;
+								height: 14px;
+								path {
+									fill: $color-primary1;
+								}
+							}
 						}
 					}
 				}
@@ -106,9 +127,8 @@
 			&:hover {
 				li {
 					&.org-col1 {
-						button {
-							&.org-edit-icon,
-							&.org-menu-btn {
+						.org-actions {
+							button {
 								opacity: 1;
 							}
 						}
@@ -429,4 +449,9 @@
 
 .disableStatus {
 	cursor: not-allowed;
+}
+
+.org-loading-txt {
+	text-align: center;
+	margin: 3em 0;
 }

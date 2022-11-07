@@ -769,6 +769,7 @@
 	"addTeamsLabel": "Add Teams",
 	"addTeamLabel": "Add Team",
 	"editTeamLabel": "Edit Team",
+	"deletTeamLabel": "Delete Team",
 	"teamDetailsLabel": "Team Details",
 	"editTitleLabel": "Edit Title",
 	"parentTeamLabel": "Parent Team",

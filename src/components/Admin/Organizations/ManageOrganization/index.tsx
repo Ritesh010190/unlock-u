@@ -12,7 +12,7 @@ import {
 	Typography,
 	TablePagination,
 } from '@material-ui/core';
-import { CrossIcon, SearchIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
+import { CrossIcon, DeleteIcon, EditIcon, SearchIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/manageOrganization.scss';
 import { getManageOrgList } from '../../../../action/organization';
 import { useDispatch, useSelector } from 'react-redux';
@@ -20,6 +20,8 @@ import { TeamColumn } from './TeamColumn';
 import { getMonthDateYear, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 import { UserSearchListPopover } from '../../CommonComponent/UserSearchListPopover';
 import { OKRButton } from '../../../Common/OKRButton';
+import { AnimatedIcon } from '../../CommonComponent/AnimatedIcon';
+import noRecordFound from '../../../../images/search-placeholder.svg';
 
 export const ManageOrganization: React.FC<any> = (props: any) => {
 	const { isOnHoverVisible = true } = props;
@@ -49,7 +51,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	 * Used hooks to dispatch action and et data from redux state
 	 */
 	const dispatch = useDispatch();
-	const { manageOrgSuccess, manageOrgResult, manageOrgPending } = useSelector(
+	const { manageOrgSuccess, manageOrgResult, manageOrgPending, manageTeamBox } = useSelector(
 		(state: any) => state.organizationReducer
 	);
 	/**
@@ -77,13 +79,15 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (manageOrgSuccess) {
 			setOrganizationListDetail(manageOrgResult.records.organizationListDetailResponse);
-			setOrganizationBox(manageOrgResult.records.organizationBoxResponse);
 			setTotalUser(manageOrgResult.pagingInfo && manageOrgResult.pagingInfo.totalRecords);
 		} else {
-			setOrganizationBox({});
 			setOrganizationListDetail([]);
 		}
 	}, [manageOrgSuccess]);
+
+	useEffect(() => {
+		setOrganizationBox(manageTeamBox);
+	}, [manageTeamBox]);
 
 	const handleSearchOrg = (e: any) => {
 		setSearchValue(e.target.value);
@@ -197,20 +201,17 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		<Box className='manage-org-area'>
 			{/* Remove the above box when this component bind under org Tab */}
 			<Box className='admin-tabpanel-inner'>
-				{organizationListDetail && organizationListDetail.length && teamBox && teamBox.length ? (
-					<TeamColumn {...props} organizationBox={organizationBox} />
-				) : (
-					<></>
-				)}
+				{teamBox && teamBox.length ? <TeamColumn {...props} organizationBox={organizationBox} /> : <></>}
 				<Box className='admin-tabpanel-head'>
 					<Box className='admin-tabpanel-head-left'>
-						<Typography variant='h2'>{t('manageOrgnizationsLevels')}</Typography>
+						<Typography variant='h2'>{t('manageOrgnizationsLevel')}</Typography>
 					</Box>
 					<Box className='admin-tabpanel-head-right'>
 						{totalUser ? (
 							<TablePagination
 								component='div'
 								className='user-list-pagination'
+								id='org-list-pagination'
 								count={totalUser}
 								page={pageIndex > 1 ? pageIndex - 1 : 0}
 								onChangePage={handleChangePage}
@@ -323,8 +324,8 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 										variant='body2'
 										// className={'sort-title asc'}
 										className={sortingColumn === 'teamName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										id={'sort-team-name'}
 										onClick={(e) => sortUserList(e, 'teamName')}
-										id={'sort-name'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('teamNameLabel')}</span> <SortingIcon />
@@ -352,7 +353,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 											sortingColumn === 'parentTeamResponse.teamName' ? `sort-title ${sortOrder}` : 'sort-title asc'
 										}
 										onClick={(e) => sortUserList(e, 'parentTeamResponse.teamName')}
-										id={'parentTeamName'}
+										id={'parent-team-name'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('parentTeamNameLabel')}</span> <SortingIcon />
@@ -364,7 +365,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 										variant='body2'
 										className={sortingColumn === 'employeeCount' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 										onClick={(e) => sortUserList(e, 'employeeCount')}
-										id={'member'}
+										id={'no-of-member'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('noOfMembersLabel')}</span> <SortingIcon />
@@ -376,7 +377,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 										variant='body2'
 										className={sortingColumn === 'createdOn' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 										onClick={(e) => sortUserList(e, 'createdOn')}
-										id={'createdOn'}
+										id={'created-on'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('createOnLabel')}</span> <SortingIcon />
@@ -388,7 +389,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 										variant='body2'
 										className={sortingColumn === 'updatedOn' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 										onClick={(e) => sortUserList(e, 'updatedOn')}
-										id={'lastModified'}
+										id={'last-modified'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('lastModifiedLabel')}</span> <SortingIcon />
@@ -398,8 +399,8 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 							</List>
 						</Box>
 						<Box className='org-listing-area'>
-							{organizationListDetail.map((item: any) => (
-								<Box className='org-listing-content' key={item?.teamId}>
+							{organizationListDetail.map((item: any, index: any) => (
+								<Box className='org-listing-content' key={item?.teamId} id={`org-list-item-${index}`}>
 									<List component='ul'>
 										<ListItem className='org-col1'>
 											<Box className='org-team-col'>
@@ -411,6 +412,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 																color: getRandomBackgroundColor(item?.colorcode),
 															}}
 															className='org-team-chip'
+															id={`org-team-chip-${index}`}
 															avatar={
 																item?.logoImagePath ? (
 																	<Avatar className='avatar-default' alt={item?.teamName} src={item?.logoImagePath} />
@@ -442,12 +444,26 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 														/>
 													</Box>
 												</Box>
+												<Box className='org-actions'>
+													<OKRButton
+														className='org-edit-btn'
+														icon={<EditIcon />}
+														title={t('editTeamLabel')}
+														id={`edit-org-btn-${item?.teamId}`}
+													/>
+													<OKRButton
+														className='org-delete-btn'
+														icon={<DeleteIcon />}
+														title={t('deletTeamLabel')}
+														id={`delete-org-btn-${item?.teamId}`}
+													/>
+												</Box>
 											</Box>
 										</ListItem>
 										<ListItem className='org-col2'>
 											{item?.teamHeadResponse && item?.teamHeadResponse.firstName ? (
 												<Box className='org-user-info'>
-													<Box className='org-user-img'>
+													<Box className='org-user-img' id={`org-user-img-${index}`}>
 														{item &&
 														item?.teamHeadResponse?.imagePath &&
 														item?.teamHeadResponse?.imagePath.trim() !== '' ? (
@@ -464,7 +480,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 															<Avatar></Avatar>
 														)}
 													</Box>
-													<Box className='org-user-info-details'>
+													<Box className='org-user-info-details' id={`org-user-info-${index}`}>
 														<Typography>
 															{item?.teamHeadResponse?.firstName} {item?.teamHeadResponse?.lastName}
 														</Typography>
@@ -489,6 +505,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 																	color: getRandomBackgroundColor(item?.parentTeamResponse?.colorcode),
 																}}
 																className='org-team-chip'
+																id={`parent-team-chip-${index}`}
 																avatar={
 																	item?.parentTeamResponse?.logoImagePath ? (
 																		<Avatar
@@ -534,18 +551,28 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 											)}
 										</ListItem>
 										<ListItem className='org-col4'>
-											<Typography variant='h4'>{item?.employeeCount === 0 ? '-' : item?.employeeCount}</Typography>
+											<Typography variant='h4' id={`employee-count-${index}`}>
+												{item?.employeeCount === 0 ? '-' : item?.employeeCount}
+											</Typography>
 										</ListItem>
 										<ListItem className='org-col5'>
 											<Box className='created-on'>
-												<Typography variant='h4'>{getMonthDateYear(item?.createdOn)}</Typography>
-												<Typography variant='subtitle2'>{`By: ${item?.createdByName}`}</Typography>
+												<Typography variant='h4' id={`created-on-${index}`}>
+													{getMonthDateYear(item?.createdOn)}
+												</Typography>
+												<Typography variant='subtitle2' id={`created-by-${index}`}>
+													{item?.createdByName?.trim()?.length > 0 ? `By: ${item?.createdByName}` : ''}
+												</Typography>
 											</Box>
 										</ListItem>
 										<ListItem className='org-col6'>
 											<Box className='last-modified'>
-												<Typography variant='h4'>{getMonthDateYear(item?.updatedOn)}</Typography>
-												<Typography variant='subtitle2'>{`By: ${item?.updatedByName}`}</Typography>
+												<Typography variant='h4' id={`updated-on-${index}`}>
+													{getMonthDateYear(item?.updatedOn)}
+												</Typography>
+												<Typography variant='subtitle2' id={`updated-by-${index}`}>
+													{item?.updatedByName?.trim()?.length > 0 ? `By: ${item?.updatedByName}` : ''}
+												</Typography>
 											</Box>
 										</ListItem>
 									</List>
@@ -555,12 +582,22 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 					</>
 				) : manageOrgPending ? (
 					<>
-						<Box className='loading-txt-center'>
+						<Box className='org-loading-txt'>
 							<Typography>{t('loading')}</Typography>
 						</Box>
 					</>
 				) : (
-					<Typography>Not Found</Typography>
+					<Box className='search-no-record-global'>
+						<Box className='no-record-message'>
+							<Typography variant='h2' component='h2'>
+								{t('findMatch')}
+							</Typography>
+							<Typography variant='h4'>
+								{t('donotBeSad')}&#x1F641;,{t('tryAgain')}
+							</Typography>
+							<AnimatedIcon className='' width='350' type='image/svg+xml' alt={'nofound'} imagePath={noRecordFound} />
+						</Box>
+					</Box>
 				)}
 			</Box>
 		</Box>
