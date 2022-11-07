@@ -98,7 +98,8 @@ export const Admin: React.FC<any> = (props: any) => {
 					{orgDropdownSelected === 0 ? (
 						<OrgChartWrapper {...props} tabSelected={tabSelected} isOrgChart={false} />
 					) : (
-						<Typography>manage org</Typography>
+						// <Typography>manage org</Typography>
+						<></>
 					)}
 				</AdminTabPanel>
 				{/* <AdminTabPanel value={tabSelected} index={3} className='admin-org-tab'>
