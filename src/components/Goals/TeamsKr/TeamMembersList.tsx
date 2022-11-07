@@ -517,7 +517,7 @@ export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
 	return (
 		<Box className='user-info '>
-			<Box className='user-img'>
+			<Box className='user-img' id={`kr-team-img-${kr.employeeId}`}>
 				{kr && kr.imagePath ? (
 					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
@@ -538,7 +538,9 @@ export const UserInfo = (props: any) => {
 			<Box className='user-info-details'>
 				<ListItemText className={`contributor-name`}>
 					<Box display='flex' alignItems='center'>
-						<Typography variant='h4'>{kr.fullName}</Typography>
+						<Typography variant='h4' id={`kr-team-name-${kr.employeeId}`}>
+							{kr.fullName}
+						</Typography>
 						{kr.isAlreadyAligned === true && (
 							<Typography className='already-aligned-tag' variant='body2'>
 								{t('alreadyAssignedLabel')}
@@ -552,13 +554,14 @@ export const UserInfo = (props: any) => {
 								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
 								color: getRandomColor(kr.parentTeamColorCode),
 							}}
+							id={`kr-parent-name-${kr.employeeId}`}
 						>
 							{kr.secondaryText}
 						</Typography>
 					)}
 				</ListItemText>
 				{kr.isParent ? (
-					<Typography variant='subtitle2'>
+					<Typography variant='subtitle2' id={`kr-team-count-${kr.employeeId}`}>
 						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 							<span className='secondary-text-span'> | </span>
@@ -572,7 +575,7 @@ export const UserInfo = (props: any) => {
 						)}
 					</Typography>
 				) : (
-					<Typography variant='subtitle2'>
+					<Typography variant='subtitle2' id={`kr-sec-text-${kr.employeeId}`}>
 						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
 					</Typography>
 				)}
