@@ -194,13 +194,13 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				manageOrgSuccess: false,
 			};
 		case actionTypes.GET_Manage_ORGANISATIONS_SUCCESS:
-			if (action.payload.entity.organizationBoxResponse.activeUserCount > 0) {
+			if (state.manageTeamBox.activeUserCount) {
 				return {
 					...state,
 					manageOrgPending: false,
 					manageOrgSuccess: true,
 					manageOrgResult: { records: action.payload.entity, pagingInfo: action.payload.paggingInfo },
-					manageTeamBox: action.payload.entity.organizationBoxResponse,
+					// manageTeamBox: action.payload.entity.organizationBoxResponse,
 				};
 			} else {
 				return {
@@ -208,6 +208,7 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 					manageOrgPending: false,
 					manageOrgSuccess: true,
 					manageOrgResult: { records: action.payload.entity, pagingInfo: action.payload.paggingInfo },
+					manageTeamBox: action.payload.entity.organizationBoxResponse,
 				};
 			}
 		case actionTypes.GET_Manage_ORGANISATIONS_FAILED:

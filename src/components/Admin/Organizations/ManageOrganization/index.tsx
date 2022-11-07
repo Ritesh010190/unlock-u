@@ -79,13 +79,15 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	useEffect(() => {
 		if (manageOrgSuccess) {
 			setOrganizationListDetail(manageOrgResult.records.organizationListDetailResponse);
-			setOrganizationBox(manageTeamBox);
 			setTotalUser(manageOrgResult.pagingInfo && manageOrgResult.pagingInfo.totalRecords);
 		} else {
-			setOrganizationBox({});
 			setOrganizationListDetail([]);
 		}
 	}, [manageOrgSuccess]);
+
+	useEffect(() => {
+		setOrganizationBox(manageTeamBox);
+	}, [manageTeamBox]);
 
 	const handleSearchOrg = (e: any) => {
 		setSearchValue(e.target.value);
@@ -324,7 +326,6 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 										className={sortingColumn === 'teamName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 										id={'sort-team-name'}
 										onClick={(e) => sortUserList(e, 'teamName')}
-										id={'team-name'}
 									>
 										<span className='sortable-label'>
 											<span className='txt-wrap'>{t('teamNameLabel')}</span> <SortingIcon />
@@ -536,11 +537,15 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 											)}
 										</ListItem>
 										<ListItem className='org-col4'>
-											<Typography variant='h4' id={`employee-count-${index}`}>{item?.employeeCount === 0 ? '-' : item?.employeeCount}</Typography>
+											<Typography variant='h4' id={`employee-count-${index}`}>
+												{item?.employeeCount === 0 ? '-' : item?.employeeCount}
+											</Typography>
 										</ListItem>
 										<ListItem className='org-col5'>
 											<Box className='created-on'>
-												<Typography variant='h4' id={`created-on-${index}`}>{getMonthDateYear(item?.createdOn)}</Typography>
+												<Typography variant='h4' id={`created-on-${index}`}>
+													{getMonthDateYear(item?.createdOn)}
+												</Typography>
 												<Typography variant='subtitle2' id={`created-by-${index}`}>
 													{item?.createdByName?.trim()?.length > 0 ? `By: ${item?.createdByName}` : ''}
 												</Typography>
@@ -548,7 +553,9 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 										</ListItem>
 										<ListItem className='org-col6'>
 											<Box className='last-modified'>
-												<Typography variant='h4' id={`updated-on-${index}`}>{getMonthDateYear(item?.updatedOn)}</Typography>
+												<Typography variant='h4' id={`updated-on-${index}`}>
+													{getMonthDateYear(item?.updatedOn)}
+												</Typography>
 												<Typography variant='subtitle2' id={`updated-by-${index}`}>
 													{item?.updatedByName?.trim()?.length > 0 ? `By: ${item?.updatedByName}` : ''}
 												</Typography>
