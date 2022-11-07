@@ -8,7 +8,7 @@ export const TeamColumn: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	return (
 		<List component='div' className='manage-org-team-box'>
-			<ListItem component='div' className='manage-org-team-column'>
+			<ListItem component='div' className='manage-org-team-column' id='org-user-box'>
 				<Typography variant='h2' className='mng-org-head'>
 					<ActiveUserIcon />
 					{organizationBox.activeUserCount}
@@ -22,7 +22,7 @@ export const TeamColumn: React.FC<any> = (props: any) => {
 					{t('numberActiveUsers')}
 				</Typography>
 			</ListItem>
-			<ListItem component='div' className='manage-org-team-column'>
+			<ListItem component='div' className='manage-org-team-column' id='org-team-box'>
 				<Typography variant='h2' className='mng-org-head'>
 					<AddUserIcon /> {organizationBox.activeTeamCount}
 				</Typography>
