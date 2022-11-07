@@ -1689,7 +1689,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																krIndex={krIndex}
 																type={
 																	
-																	okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE
+																	okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
 																		? 3
 																		: 2
 																}

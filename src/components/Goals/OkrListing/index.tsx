@@ -680,6 +680,10 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+			if(confidenceValue) {
+				const confidenceData = `cycle=${cycleId}`;
+				props.getConfidenceAlertDetails(confidenceData);
+			}
 			const respData = resp?.data?.entity;
 			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore, targetValue } = respData;
 			let newScore = 0;
@@ -744,10 +748,11 @@ export const OkrListing: React.FC<any> = (props) => {
 											return member;
 									  })
 									: [];
+									if(confidenceValue) {
+										keys.confidenceId = confidenceValue;
+									}
 						}
-						if(confidenceValue) {
-							keys.confidenceId = confidenceValue;
-						}
+						
 						return keys;
 					});
 					return item;

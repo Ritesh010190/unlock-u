@@ -1076,6 +1076,21 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							) : (
 								<></>
 							)} */}
+								<Box className='progress-confidence-area'>
+								<Typography variant='h5' className='popper-progress-title'>
+									{t('updateConfidence')}
+								</Typography>
+								<Box className='progress-confidence-box'>
+									<KrConfidence
+										{...props}
+										handleConfidenceClick={(confidenceValue: number) => {
+											setKrConfidence(confidenceValue);
+										}}
+										confidenceValue={krConfidence}
+										showConfidenceLevelLabel={true}
+									/>
+								</Box>
+							</Box>
 							<OKRButton
 								className='btn-link-type1'
 								handleClick={handleComment}
