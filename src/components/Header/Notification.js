@@ -111,6 +111,7 @@ export default function Notification(props) {
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [isBulkDelete, setIsBulkDelete] = useState(false);
 	const [unReadMessageCount, setUnReadMessageCount] = useState(0);
+	const [requestOneOnOne, setRequestOneOnOne] = useState(false);
 
 	useEffect(() => {
 		if (notificationTabData) {
@@ -844,7 +845,11 @@ export default function Notification(props) {
 			const type = itemArray[4] ? parseInt(itemArray[4]) : 0; //=== 0 = action already been taken yet
 			let flag = false;
 			if (notification.url && notification.url.toLowerCase().includes('krassignment')) {
-				if (type > 0 && notification.notificationTypeId === Enums.TWENTY_FIVE) {
+				if (
+					type > 0 &&
+					(notification.notificationTypeId === Enums.TWENTY_EIGHT ||
+						notification.notificationTypeId === Enums.TWENTY_NINE)
+				) {
 					flag = true;
 				} else {
 					flag = false;
@@ -1099,6 +1104,34 @@ export default function Notification(props) {
 		});
 	};
 
+	const handleRequestOneOnOne = (item, type) => {
+		const itemArray = item.url && item.url.split('/');
+		const krId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+		const data = {
+			requestId: krId,
+			requestType: 2,
+			requestedTo: [item.notificationsBy],
+			requestedFrom: userDetail.employeeId,
+			onetoOneRemark: t('requestOneOnOneText'),
+		};
+		setLoader(true);
+		setRequestOneOnOne(true);
+		handleReadNotification(item);
+		props
+			.requestOneToOneFeedback(data)
+			.then((res) => {
+				enqueueSnackbar(t('requestOneOnOneForSuccess'), {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+				setLoader(false);
+			})
+			.catch((err) => {
+				setLoader(false);
+				console.error(err);
+			});
+	};
+
 	const GetNotificationList = ({ tabType, listData }) => {
 		return listData && listData.length ? (
 			listData.map((item) => (
@@ -1156,6 +1189,15 @@ export default function Notification(props) {
 									className='btn-primary'
 									id={`accept-btn-${item.id}`}
 									color='primary'
+									onClick={() => handleRequestOneOnOne(item, 'accept')}
+									disabled={item.notificationTypeId === Enums.TWENTY_NINE || requestOneOnOne}
+								>
+									{t('requestOnetoOne')}
+								</Button>
+								{/* <Button
+									className='btn-primary'
+									id={`accept-btn-${item.id}`}
+									color='primary'
 									onClick={() => requestKrAssignment(item, 'accept')}
 								>
 									{t('acceptLabel')}
@@ -1167,7 +1209,7 @@ export default function Notification(props) {
 									onClick={() => requestKrAssignment(item, 'decline')}
 								>
 									{t('decline')}
-								</Button>
+								</Button> */}
 							</Box>
 							<Typography variant='h6' id={`created-on-${item.id}`}>
 								{getTime(item.updatedOn)}
@@ -1280,7 +1322,7 @@ export default function Notification(props) {
 							</IconButton>
 						</Tooltip>
 					</Box>
-				</ListItem>
+				</ListItem >
 			))
 		) : loader ? (
 			<></>
