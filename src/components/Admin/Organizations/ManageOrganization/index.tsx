@@ -404,45 +404,43 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 									<List component='ul'>
 										<ListItem className='org-col1'>
 											<Box className='org-team-col'>
-												<Box className='team-row'>
-													<Box className='org-team-item'>
-														<Chip
-															style={{
-																backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																color: getRandomBackgroundColor(item?.colorcode),
-															}}
-															className='org-team-chip'
-															id={`org-team-chip-${index}`}
-															avatar={
-																item?.logoImagePath ? (
-																	<Avatar className='avatar-default' alt={item?.teamName} src={item?.logoImagePath} />
-																) : (
-																	<Avatar
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																			color: getRandomBackgroundColor(item?.colorcode),
-																		}}
-																		src={item?.logoImagePath}
-																	>
-																		{getUserName({
-																			firstName: '',
-																			lastName: '',
-																			fullName: item?.teamName,
-																		})}
-																	</Avatar>
-																)
-															}
-															label={
-																item?.teamName?.length > 15 ? (
-																	<Tooltip title={item?.teamName} arrow>
-																		<span>{item?.teamName.substring(0, 15)}...</span>
-																	</Tooltip>
-																) : (
-																	item?.teamName
-																)
-															}
-														/>
-													</Box>
+												<Box className='org-team-item'>
+													<Chip
+														style={{
+															backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+															color: getRandomBackgroundColor(item?.colorcode),
+														}}
+														className='org-team-chip'
+														id={`org-team-chip-${index}`}
+														avatar={
+															item?.logoImagePath ? (
+																<Avatar className='avatar-default' alt={item?.teamName} src={item?.logoImagePath} />
+															) : (
+																<Avatar
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																		color: getRandomBackgroundColor(item?.colorcode),
+																	}}
+																	src={item?.logoImagePath}
+																>
+																	{getUserName({
+																		firstName: '',
+																		lastName: '',
+																		fullName: item?.teamName,
+																	})}
+																</Avatar>
+															)
+														}
+														label={
+															item?.teamName?.length > 15 ? (
+																<Tooltip title={item?.teamName} arrow>
+																	<span>{item?.teamName.substring(0, 15)}...</span>
+																</Tooltip>
+															) : (
+																item?.teamName
+															)
+														}
+													/>
 												</Box>
 												<Box className='org-actions'>
 													<OKRButton
@@ -495,55 +493,53 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 										<ListItem className='org-col3'>
 											{item?.parentTeamResponse && item?.parentTeamResponse.teamName ? (
 												<Box className='org-team-col'>
-													<Box className='team-row'>
-														<Box className='org-team-item'>
-															<Chip
-																style={{
-																	backgroundColor: getRandomBackgroundColor(
-																		item?.parentTeamResponse?.backGroundColorCode
-																	),
-																	color: getRandomBackgroundColor(item?.parentTeamResponse?.colorcode),
-																}}
-																className='org-team-chip'
-																id={`parent-team-chip-${index}`}
-																avatar={
-																	item?.parentTeamResponse?.logoImagePath ? (
-																		<Avatar
-																			className='avatar-default'
-																			alt={item?.parentTeamResponse?.teamName}
-																			src={item?.parentTeamResponse?.logoImagePath}
-																		/>
-																	) : (
-																		<Avatar
-																			style={{
-																				backgroundColor: getRandomBackgroundColor(
-																					item?.parentTeamResponse?.backGroundColorCode
-																				),
-																				color: getRandomBackgroundColor(item?.parentTeamResponse?.colorcode),
-																			}}
-																			src={item?.parentTeamResponse?.logoImagePath}
-																		>
-																			{getUserName({
-																				firstName: '',
-																				lastName: '',
-																				fullName: item?.parentTeamResponse?.teamName,
-																			})}
-																		</Avatar>
-																	)
-																}
-																label={
-																	item?.parentTeamResponse?.teamName?.length > 15 ? (
-																		<>
-																			<Tooltip title={item?.parentTeamResponse?.teamName} arrow>
-																				<span>{item?.parentTeamResponse?.teamName.substring(0, 15)}...</span>
-																			</Tooltip>
-																		</>
-																	) : (
-																		item?.parentTeamResponse?.teamName
-																	)
-																}
-															/>
-														</Box>
+													<Box className='org-team-item'>
+														<Chip
+															style={{
+																backgroundColor: getRandomBackgroundColor(
+																	item?.parentTeamResponse?.backGroundColorCode
+																),
+																color: getRandomBackgroundColor(item?.parentTeamResponse?.colorcode),
+															}}
+															className='org-team-chip'
+															id={`parent-team-chip-${index}`}
+															avatar={
+																item?.parentTeamResponse?.logoImagePath ? (
+																	<Avatar
+																		className='avatar-default'
+																		alt={item?.parentTeamResponse?.teamName}
+																		src={item?.parentTeamResponse?.logoImagePath}
+																	/>
+																) : (
+																	<Avatar
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(
+																				item?.parentTeamResponse?.backGroundColorCode
+																			),
+																			color: getRandomBackgroundColor(item?.parentTeamResponse?.colorcode),
+																		}}
+																		src={item?.parentTeamResponse?.logoImagePath}
+																	>
+																		{getUserName({
+																			firstName: '',
+																			lastName: '',
+																			fullName: item?.parentTeamResponse?.teamName,
+																		})}
+																	</Avatar>
+																)
+															}
+															label={
+																item?.parentTeamResponse?.teamName?.length > 15 ? (
+																	<>
+																		<Tooltip title={item?.parentTeamResponse?.teamName} arrow>
+																			<span>{item?.parentTeamResponse?.teamName.substring(0, 15)}...</span>
+																		</Tooltip>
+																	</>
+																) : (
+																	item?.parentTeamResponse?.teamName
+																)
+															}
+														/>
 													</Box>
 												</Box>
 											) : (

@@ -138,12 +138,6 @@
 						max-width: 354px;
 						display: flex;
 						flex-direction: column;
-						.team-row {
-							display: inline-flex;
-							@include align-items(center);
-							flex-wrap: wrap;
-							//width: 100%;
-						}
 						.user-team-item {
 							@include flex;
 							@include align-items(center);
