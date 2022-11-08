@@ -12,13 +12,13 @@
 	&.org-chart-dashboard {
 		padding: 0;
 		.org-chart-head {
-			padding: 1em 0 3px;
+			padding: 0.5em 0 3px;
 		}
 	}
 }
 /**org chart card css start here**/
 .org-chart-card {
-	padding: 16px;
+	padding: 10px 16px;
 	@include border-radius(6px);
 	&.highlight {
 		background: $color-okr-highlighter;
@@ -41,7 +41,7 @@
 	.team-leader-name {
 		font-weight: normal;
 		text-align: center;
-		margin-top: 10px;
+		margin-top: 5px;
 		@include flex;
 		@include align-items(center);
 		@include justify-content(center);
@@ -63,7 +63,7 @@
 	.team-info {
 		@include flex;
 		@include justify-content(space-between);
-		margin-top: 13px;
+		margin-top: 6px;
 		svg {
 			width: 14px;
 			height: 14px;

@@ -288,14 +288,14 @@ export default function render(config) {
 	// 	.on('click', onClick(config));
 	// // .attr('clip-path', 'url(#avatarClip)');
 */
-	const heightForTitle = 15; // getHeightForText(d.person.title)
+	const heightForTitle = 10; // getHeightForText(d.person.title)
 	nodeEnter
 		.append('image')
 		.attr('width', 18)
 		.attr('height', 18)
 		.attr('id', (d) => 'expandImg_' + d.id)
 		.attr('x', nodeWidth / 2 - 9)
-		.attr('y', namePos.y + nodePaddingY + heightForTitle)
+		.attr('y', namePos.y + nodePaddingY - heightForTitle)
 		.attr('stroke', borderColor)
 		.attr('href', plusIcon)
 		.attr('src', plusIcon)
