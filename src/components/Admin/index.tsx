@@ -8,6 +8,7 @@ import { checkPermission } from '../../config/rolePermission';
 import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementPage } from './AdminConstant';
 import { User } from './User';
 import { OrgChartWrapper } from './d3OrgChart/OrgChartWrapper';
+import { ManageOrganization } from './Organizations/ManageOrganization';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
@@ -98,8 +99,7 @@ export const Admin: React.FC<any> = (props: any) => {
 					{orgDropdownSelected === 0 ? (
 						<OrgChartWrapper {...props} tabSelected={tabSelected} isOrgChart={false} />
 					) : (
-						// <Typography>manage org</Typography>
-						<></>
+						<ManageOrganization {...props} />
 					)}
 				</AdminTabPanel>
 				{/* <AdminTabPanel value={tabSelected} index={3} className='admin-org-tab'>

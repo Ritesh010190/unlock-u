@@ -7,7 +7,6 @@ import { toTree, find } from '../../../config/utils';
 import '../../../styles/pages/organization-chart/organization.scss';
 import '../../../styles/pages/organization-chart/customTree.scss';
 import { useTranslation } from 'react-i18next';
-import RolesnPermisson from '../AddRolePermission/RolePermission';
 import { AddTeam } from '../Organizations/AddTeam/AddTeam';
 
 export default function Organizations(props) {
