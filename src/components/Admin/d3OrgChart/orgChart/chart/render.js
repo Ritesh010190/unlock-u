@@ -288,7 +288,7 @@ export default function render(config) {
 	// 	.on('click', onClick(config));
 	// // .attr('clip-path', 'url(#avatarClip)');
 */
-	const heightForTitle = 15; // getHeightForText(d.person.title)
+	const heightForTitle = 3; // getHeightForText(d.person.title)
 	nodeEnter
 		.append('image')
 		.attr('width', 18)
