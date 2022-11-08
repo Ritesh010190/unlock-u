@@ -17,6 +17,9 @@
 		}
 	}
 }
+.manage-org-area {
+	padding: 0 60px;
+}
 
 /**user licenses details css start here**/
 .user-licenses-details {
@@ -82,7 +85,7 @@
 	@include flex-direction(column);
 	position: relative;
 	.MuiInputBase-root {
-		padding: 0 1em!important;
+		padding: 0 1em !important;
 		font-weight: $font-weight-regular !important;
 		font-size: $font-size-base;
 		color: $color-primary2;

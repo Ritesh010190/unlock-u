@@ -55,7 +55,6 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 		}
 		setAnchorEl(anchorEl ? null : divRef.current);
 		setOpen(true);
-		console.log(event, divRef.current);
 	};
 	const handleClose = (event: any) => {
 		setAnchorEl(null);
@@ -113,7 +112,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 							</ListItemAvatar>
 							<ListItemText primary={t('orgStructure')} />
 						</ListItem>
-						{/* <ListItem
+						<ListItem
 							className={orgDropdownSelected === 1 ? 'active' : ''}
 							id='manage-org'
 							onClick={(e) => {
@@ -125,7 +124,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 								<ManageOrgIcon />
 							</ListItemAvatar>
 							<ListItemText primary={t('manageOrganizationLabel')} />
-						</ListItem> */}
+						</ListItem>
 					</>
 				}
 			></PopperMenu>

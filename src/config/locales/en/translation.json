@@ -769,6 +769,7 @@
 	"addTeamsLabel": "Add Teams",
 	"addTeamLabel": "Add Team",
 	"editTeamLabel": "Edit Team",
+	"deletTeamLabel": "Delete Team",
 	"teamDetailsLabel": "Team Details",
 	"editTitleLabel": "Edit Title",
 	"parentTeamLabel": "Parent Team",
@@ -779,6 +780,11 @@
 	"cadencsNotificationPlaceholdar": "Cadence for Check-in Notification",
 	"cadencsNotificationShortText": "Users will be alerted for updates based on this cadence",
 	"teamNameLabel": "Team Name",
+	"teamLeaderLabel": "Team Leader",
+	"parentTeamNameLabel": "Parent Team Name",
+	"noOfMembersLabel": "# of Members",
+	"createOnLabel": "Created On",
+	"lastModifiedLabel": "Last Modified",
 	"teamFieldValidationText": "Team Name cannot be blank",
 	"organisationFieldValidationText": "Organization Name cannot be blank",
 	"manageMembers": "Manage Members",
@@ -1075,5 +1081,9 @@
 	"zoomOutLabel":"Zoom Out",
 	"sendPraiseTooltip": "Send praise to",
 	"praiseSentTooltip": "Praise sent to",
-	"acceptedOkr": "Accepted"
+	"activeUsers":"Active Users",
+	"numberActiveUsers":"Number of Active Users",
+	"numberTeamOrg":"Number of Teams in Organization",
+	"acceptedOkr": "Accepted",
+	"manageOrgnizationsLevel": "Manage Organizations"
 }
