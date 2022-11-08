@@ -48,9 +48,10 @@ function MentionCustomization(editor) {
 			return writer.createAttributeElement(
 				'a',
 				{
-					class: 'mention',
+					class: 'mention tagged-name',
 					'data-mention': modelAttributeValue.id,
 					'data-user-id': modelAttributeValue.userId,
+					'rel': modelAttributeValue.userId,
 				},
 				{
 					// Make mention attribute to be wrapped by other attribute elements.
