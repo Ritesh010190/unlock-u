@@ -146,7 +146,7 @@ export const SubHeader: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-					{props.tabSelected === 2 ? (
+					{props.tabSelected === 2 && orgDropdownSelected === 0 ? (
 						<Box className='chart-zoom-buttons'>
 							<Tooltip arrow title={t('zoomInLabel')} placement={'left-end'}>
 								<button className='zoom-button' id='zoom-in'>
