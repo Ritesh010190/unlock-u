@@ -23,18 +23,10 @@ export default class OrganizationChart extends React.Component {
 	}
 
 	getChild = (d) => {
-		// return getLevelOneData(apiStaticData, d);
 		return getLevelOneData(this.state.completeChartData, d);
 	};
 
 	getParent = (d) => {
-		// if (d.id === 100) {
-		// 	return {};
-		// } else if (d.id === 500) {
-		// 	return {};
-		// } else {
-		// 	return d;
-		// }
 		return d;
 	};
 
@@ -69,23 +61,6 @@ export default class OrganizationChart extends React.Component {
 			<Box height={'100vh'} className={`org-chart-wrapper ${isOrgChart ? 'org-chart-dashboard' : ''}`}>
 				<Box className='org-chart-head'>
 					<Typography variant='h2'>Organization Structure</Typography>
-					{/* <Box className='chart-zoom-buttons'>
-						<Tooltip arrow title={this.props.t('zoomInLabel')} placement={'left-end'}>
-							<button className='zoom-button' id='zoom-in'>
-								<AddIconSvg />
-							</button>
-						</Tooltip>
-						<Tooltip arrow title={this.props.t('zoomOutLabel')} placement={'left-end'}>
-							<button className='zoom-button' id='zoom-out'>
-								<DashIcon />
-							</button>
-						</Tooltip>
-						<Tooltip arrow title={this.props.t('resetLabel')} placement={'left-end'}>
-							<button className='zoom-button reset-btn' id='zoom-extent'>
-								<ResetTypeIcon />
-							</button>
-						</Tooltip>
-					</Box> */}
 				</Box>
 
 				<OrgChart
