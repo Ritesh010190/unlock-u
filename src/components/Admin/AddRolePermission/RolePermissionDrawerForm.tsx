@@ -10,6 +10,8 @@ import { AddStatusIcon, ErrorIcon, RoleIcon } from '../../../config/svg/formElem
 import { Enums } from '../../../config/enums';
 import { checkPermission } from '../../../config/rolePermission';
 import { addNewRole, editExistingRole } from '../AdminConstant';
+import CkEditor from '../../Common/CkEditor/CkEditor';
+import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 
 const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 	const {
@@ -106,7 +108,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 								</Button>
 								<Collapse in={collape} className='desc-wrap-field'>
 									<Box className='drawer-desc-field editior-pane'>
-										<SfEditor
+									<CkEditor 
 											isDisabled={
 												roleData.roleId > 0
 													? !checkPermission(getPermissionResult?.employeePermissions, editExistingRole)
@@ -119,6 +121,7 @@ const RolePermissionDrawerForm: React.FC<any> = (props: any) => {
 											handleEditorChange={(value: string) => {
 												handleDescription(value);
 											}}
+											removedPlugins={roleRemovePlugin}
 										/>
 									</Box>
 								</Collapse>
