@@ -22,6 +22,12 @@ import { UserSearchListPopover } from '../../CommonComponent/UserSearchListPopov
 import { OKRButton } from '../../../Common/OKRButton';
 import { AnimatedIcon } from '../../CommonComponent/AnimatedIcon';
 import noRecordFound from '../../../../images/search-placeholder.svg';
+import { AddTeam } from '../AddTeam/AddTeam';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
+import { Enums } from '../../../../config/enums';
+import { useSnackbar } from 'notistack';
+import CreateOrganization from '../CreateOrganization';
+import { EditOrganization } from '../EditOrganization/EditOrganization';
 
 export const ManageOrganization: React.FC<any> = (props: any) => {
 	const { isOnHoverVisible = true } = props;
@@ -36,7 +42,11 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	const [searchValue, setSearchValue] = useState('');
 	const [anchorElUserSearch, setAnchorElUserSearch] = useState(null);
 	const [openUserSearch, setOpenUserSearch] = useState<any>(false);
+	const [drawerProps, setDrawerProps] = useState<any>({ createType: '', header: '', callApi: false });
 	const [totalUser, setTotalUser] = useState(0);
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
+	const { enqueueSnackbar } = useSnackbar();
+
 
 	const handleUserOpen = (event: any) => {
 		setAnchorElUserSearch(event.currentTarget);
@@ -114,6 +124,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		fetchOrgList(payload);
 	};
 
+
 	const clearSearch = (searchText: any) => {
 		if (searchText === 'all') {
 			setPageIndex(1);
@@ -179,6 +190,10 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		fetchOrgList(payload);
 	};
 
+	const closeDrawer = () => {
+		setDrawerProps({ createType: '', header: '' });
+	}
+
 	const handleChangeRowsPerPage = async (event: any) => {
 		let pSize = event.target.value;
 		setPageSize(pSize);
@@ -194,6 +209,73 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		fetchOrgList(payload);
 	};
 
+	const handleDeleteOrganization = (e: any, organisation: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		let isCancel = false;
+		let message = '';
+		if (organisation._children && organisation._children.length > 0) {
+			isCancel = true;
+			message = t('deleteNestedOrganisation');
+			setModalProps({
+				open: true,
+				openDeleteModal: false,
+				message: message,
+				organisation,
+				isCancel,
+			})
+		} else if (organisation.parentId !== 0) {
+			setModalProps({
+				openDeleteModal: true,
+				open: false,
+				organisation,
+			})
+			// message = 'If you will delete this Organization, All the users will be moved to parent organization';
+		} else if (organisation.parentId === 0 && organisation.employeeCount > 0) {
+			isCancel = true;
+			message =
+				'Go and change the organization of all the user aligned to this organization first otherwise all the user aligned to organization will be deleted on the deletion of this organization.';
+		} else {
+			// this.setState({
+			// 	...this.state,
+			// 	showDeleteDialog: true,
+			// });
+			message = `Are you sure you want to delete this organization? This action can not be undone!`;
+		}
+	};
+
+	const handleDialogCancelClick = () => {
+		setModalProps({
+			openDeleteModal: false,
+			open: false,
+		})
+	};
+
+	const handleConfirmClick = async () => {
+		let data = `teamId=${modalProps.organisation.teamId}`;
+		let response = await props.deleteTeam(data);
+		if (response.data.status === 200) {
+			enqueueSnackbar(t('teamDeleteSuccess'), {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+			fetchOrgList(payload);
+		} else {
+			if (response.data.messageList.teamId) {
+				enqueueSnackbar(response.data.messageList.teamId, {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
+		}
+		setModalProps({
+			openDeleteModal: false,
+			open: false,
+		})
+	};
+	const handleOrgUpdate = () => {
+		fetchOrgList(payload);
+	};
 	//console.log('test', manageOrgResult);
 	return (
 		<Box className='manage-org-area'>
@@ -440,20 +522,24 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 															}
 														/>
 													</Box>
-													{/* <Box className='org-actions'>
+													<Box className='org-actions'>
 														<OKRButton
 															className='org-edit-btn'
 															icon={<EditIcon />}
 															title={t('editTeamLabel')}
 															id={`edit-org-btn-${item?.teamId}`}
+															handleClick={() => {
+																setDrawerProps({ createType: item.parentId === 0 ? 'editOrg' : 'editChild', header: 'Edit Child', currentItem: item });
+															}}
 														/>
-														<OKRButton
+														{item.parentId !== 0 && <OKRButton
 															className='org-delete-btn'
 															icon={<DeleteIcon />}
 															title={t('deletTeamLabel')}
 															id={`delete-org-btn-${item?.teamId}`}
-														/>
-													</Box> */}
+															handleClick={(e) => handleDeleteOrganization(e, item)}
+														/>}
+													</Box>
 												</Box>
 											</ListItem>
 											<ListItem className='org-col2'>
@@ -461,8 +547,8 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 													<Box className='org-user-info'>
 														<Box className='org-user-img' id={`org-user-img-${index}`}>
 															{item &&
-															item?.teamHeadResponse?.imagePath &&
-															item?.teamHeadResponse?.imagePath.trim() !== '' ? (
+																item?.teamHeadResponse?.imagePath &&
+																item?.teamHeadResponse?.imagePath.trim() !== '' ? (
 																<Avatar src={item?.teamHeadResponse?.imagePath} />
 															) : item && item?.teamHeadResponse?.firstName ? (
 																<Avatar>
@@ -594,6 +680,38 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 					</Box>
 				)}
 			</Box>
+			{drawerProps.createType === 'editOrg' && (
+				<EditOrganization
+					{...props}
+					handleClose={closeDrawer}
+					openEditOrgDrawer={closeDrawer}
+					currentOrg={drawerProps.currentItem}
+					handleOrgUpdate={handleOrgUpdate}
+				/>
+			)}
+			{drawerProps.createType === 'editChild' && (
+				<AddTeam
+					{...props}
+					isEditForm={true}
+					refreshList={true}
+					teamDetails={drawerProps.currentItem}
+					handleMenuClick={closeDrawer}
+					fetchOrgList={fetchOrgList}
+					payload={payload}
+					openAddTeamDrawer={drawerProps.createType === 'editChild'}
+				/>
+			)}
+			{modalProps.openDeleteModal && (
+				<DialogComponent
+					module='confirmation'
+					modalOpen={modalProps.openDeleteModal}
+					handleCloseModal={handleDialogCancelClick}
+					matchString={Enums.DELETE_TEXT}
+					handleConfirmClick={handleConfirmClick}
+					headingText={t('deleteOrgHeading')}
+					subHeading={t('deleteOrgSubHeading')}
+				/>
+			)}
 		</Box>
 	);
 };
