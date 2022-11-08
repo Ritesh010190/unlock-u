@@ -1,27 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-
-// import { toTree } from '../../../config/utils';
 import OrganizationChart from './OrganizationChart';
-import { setLocalStorageItem } from '../../../services/StorageService';
-import { HOME, TEAM_VIEW } from '../../../config/app-url';
-// import apiStaticData from './DummyAPIResp.json';
 
 export const OrgChartWrapper = (props) => {
 	const { getOrgList, tabSelected, fetchOrgFailed, showLoader, isOrgChart } = props;
 
 	const { t } = useTranslation();
 
-	// const [dataFound, setDataFound] = useState(false);
 	const [organizationList, setOrganizationList] = useState([]);
-	// const [orgData, setOrgData] = useState([]);
 
 	useEffect(() => {
 		if (tabSelected === 2) {
 			showLoader(true);
 			fetchOrganization();
-			// props.getLicenseDetails();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabSelected]);
@@ -37,7 +29,6 @@ export const OrgChartWrapper = (props) => {
 	}, [tabSelected]);
 
 	const fetchOrganization = () => {
-		// setSearchClear(false);
 		getOrgList(isOrgChart)
 			.then((response) => {
 				if (response.status === 200) {
@@ -52,23 +43,14 @@ export const OrgChartWrapper = (props) => {
 								  })
 								: orgChartList;
 						setOrganizationList(updatedList);
-						// const data = response.data.entityList;
-						// if (data.length === 0) {
-						// 	// setDataFound(true);
-						// } else {
-						// 	// let result = toTree(data, currentItem);
-						// 	// setOrgData(result);
-						// }
 					} else {
 						fetchOrgFailed('error');
 					}
 				} else {
-					// setDataFound(true);
 					showLoader(false);
 				}
 			})
 			.catch((error) => {
-				// setDataFound(true);
 				showLoader(false);
 				fetchOrgFailed(error);
 			});
