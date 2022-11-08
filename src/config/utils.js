@@ -993,7 +993,7 @@ export const getLevelOneData = (orgChartData, currentItem) => {
 		const data = rootNode && rootNode.length ? rootNode.filter((item) => item.parentId === currentItem.teamId) : [];
 		data.map((item) => {
 			const childCount = getNodes(rootNode, item);
-			item.id = Math.floor(Math.random() * 10000);
+			// item.id = Math.floor(Math.random() * 10000);
 			// item.hasChild = false;
 			// item.childTeamsCount = childCount;
 			item.hasChild = childCount ? true : false;
@@ -1009,7 +1009,7 @@ export const getLevelOneData = (orgChartData, currentItem) => {
 			.filter((rec) => rec.level === 0)
 			.map((item) => {
 				const childCount = getNodes(rootNode, item);
-				item.id = Math.floor(Math.random() * 10000);
+				// item.id = Math.floor(Math.random() * 10000);
 				// item.childTeamsCount = childCount;
 				item.hasChild = childCount ? true : false;
 				item.hasParent = false;

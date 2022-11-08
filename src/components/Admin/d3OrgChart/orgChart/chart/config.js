@@ -2,8 +2,8 @@ const animationDuration = 350;
 const shouldResize = true;
 
 // Nodes
-const nodeWidth = 300;
-const nodeHeight = 118;
+const nodeWidth = 280;
+const nodeHeight = 93;
 const nodeSpacing = 12;
 const nodePaddingX = 16;
 const nodePaddingY = 16;

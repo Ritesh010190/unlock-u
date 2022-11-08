@@ -111,7 +111,7 @@ export default function Notification(props) {
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const [isBulkDelete, setIsBulkDelete] = useState(false);
 	const [unReadMessageCount, setUnReadMessageCount] = useState(0);
-	const [requestOneOnOne, setRequestOneOnOne] = useState(false);
+	const [requestOneOnOne, setRequestOneOnOne] = useState({});
 
 	useEffect(() => {
 		if (notificationTabData) {
@@ -1115,7 +1115,9 @@ export default function Notification(props) {
 			onetoOneRemark: t('requestOneOnOneText'),
 		};
 		setLoader(true);
-		setRequestOneOnOne(true);
+		setRequestOneOnOne({
+			buttonId: item.id,
+		});
 		handleReadNotification(item);
 		props
 			.requestOneToOneFeedback(data)
@@ -1125,6 +1127,9 @@ export default function Notification(props) {
 					autoHideDuration: 5000,
 				});
 				setLoader(false);
+				if (value === 2) {
+					fetchNotifications(0, 2);
+				}
 			})
 			.catch((err) => {
 				setLoader(false);
@@ -1190,7 +1195,7 @@ export default function Notification(props) {
 									id={`accept-btn-${item.id}`}
 									color='primary'
 									onClick={() => handleRequestOneOnOne(item, 'accept')}
-									disabled={item.notificationTypeId === Enums.TWENTY_NINE || requestOneOnOne}
+									disabled={item.notificationTypeId === Enums.TWENTY_NINE || requestOneOnOne?.buttonId === item.id}
 								>
 									{t('requestOnetoOne')}
 								</Button>

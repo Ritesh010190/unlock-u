@@ -94,7 +94,7 @@ export function init(options) {
 			'translate(' +
 				parseInt(childrenWidth + (elemWidth - childrenWidth * 2) / 2 - margin.left / 2 - 150) +
 				',' +
-				48 +
+				10 +
 				')'
 		);
 

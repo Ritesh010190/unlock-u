@@ -12,29 +12,29 @@ export const ChatTile = (props) => {
 		<foreignObject width={nodeWidth} height={nodeHeight}>
 			<Box className={`org-chart-card ${isOrgChart && record?.isLoggedInUserTeam ? 'highlight' : ''}`}>
 				{isOrgChart ? (
-					<Tooltip arrow title={record?.teamName?.length > 35 ? record?.teamName : ''}>
+					<Tooltip arrow title={record?.teamName?.length > 25 ? record?.teamName : ''}>
 						<Typography
 							variant='h4'
 							className='team-name team-name-link'
 							onClick={(event) => handleViewOrganization(event, record)}
 						>
-							{record?.teamName?.length > 35 ? `${record?.teamName.substring(0, 35)}...` : record?.teamName}
+							{record?.teamName?.length > 25 ? `${record?.teamName.substring(0, 25)}...` : record?.teamName}
 						</Typography>
 					</Tooltip>
 				) : (
-					<Tooltip arrow title={record?.teamName?.length > 35 ? record?.teamName : ''}>
+					<Tooltip arrow title={record?.teamName?.length > 25 ? record?.teamName : ''}>
 						<Typography variant='h4' className='team-name'>
-							{record?.teamName?.length > 35 ? `${record?.teamName.substring(0, 35)}...` : record?.teamName}
+							{record?.teamName?.length > 25 ? `${record?.teamName.substring(0, 25)}...` : record?.teamName}
 						</Typography>
 					</Tooltip>
 				)}
 				<Box className={`team-leader-name ${!record?.teamHeadName ? 'no-data' : ''}`}>
 					<UserReportingToIcon />
 					{record?.teamHeadName ? (
-						<Tooltip arrow title={record?.teamHeadName?.length > 32 ? record?.teamHeadName : ''}>
+						<Tooltip arrow title={record?.teamHeadName?.length > 25 ? record?.teamHeadName : ''}>
 							<Typography variant='h5'>
-								{record?.teamHeadName?.length > 32
-									? `${record?.teamHeadName.substring(0, 35)}...`
+								{record?.teamHeadName?.length > 25
+									? `${record?.teamHeadName.substring(0, 25)}...`
 									: record?.teamHeadName}
 							</Typography>
 						</Tooltip>
