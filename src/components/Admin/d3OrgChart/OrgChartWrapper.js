@@ -43,7 +43,15 @@ export const OrgChartWrapper = (props) => {
 				if (response.status === 200) {
 					showLoader(false);
 					if (response.data && response.data.entityList) {
-						setOrganizationList(response.data.entityList);
+						const orgChartList = response.data.entityList;
+						const updatedList =
+							orgChartList && orgChartList.length
+								? orgChartList.map((rec, index) => {
+										rec.id = index + 1;
+										return rec;
+								  })
+								: orgChartList;
+						setOrganizationList(updatedList);
 						// const data = response.data.entityList;
 						// if (data.length === 0) {
 						// 	// setDataFound(true);
