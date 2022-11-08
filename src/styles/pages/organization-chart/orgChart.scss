@@ -18,7 +18,7 @@
 }
 /**org chart card css start here**/
 .org-chart-card {
-	padding: 10px 16px;
+	padding: 10px;
 	@include border-radius(6px);
 	&.highlight {
 		background: $color-okr-highlighter;
