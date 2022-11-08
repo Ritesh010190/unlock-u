@@ -440,7 +440,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 															}
 														/>
 													</Box>
-													<Box className='org-actions'>
+													{/* <Box className='org-actions'>
 														<OKRButton
 															className='org-edit-btn'
 															icon={<EditIcon />}
@@ -453,7 +453,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 															title={t('deletTeamLabel')}
 															id={`delete-org-btn-${item?.teamId}`}
 														/>
-													</Box>
+													</Box> */}
 												</Box>
 											</ListItem>
 											<ListItem className='org-col2'>
