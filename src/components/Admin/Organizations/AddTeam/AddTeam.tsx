@@ -76,25 +76,25 @@ export const AddTeam: React.FC<any> = (props) => {
 			teamFormDetails.imagePath = teamDetails.logoImagePath;
 			setImage(teamDetails.logoImagePath);
 			setUploadedImage(teamDetails.logoImagePath);
-			if (teamDetails.teamHeadId) {
-				teamFormDetails.teamLeaderEmployeeId = teamDetails.teamHeadId;
+			if (teamDetails.teamHeadResponse) {
+				teamFormDetails.teamLeaderEmployeeId = teamDetails.teamHeadResponse.employeeId;
 				teamFormDetails.teamLeaderId = {
-					fullName: teamDetails.teamHeadName,
-					imagePath: teamDetails.teamHeadImage,
-					employeeId: teamDetails.teamHeadId,
+					fullName: teamDetails.teamHeadResponse.firstName +' '+ teamDetails.teamHeadResponse.lastName,
+					imagePath: teamDetails.teamHeadResponse.imagePath,
+					employeeId: teamDetails.teamHeadResponse.employeeId,
 				};
 				setTlStatus(true);
 			}
-			if (teamDetails.parent && teamDetails.parent.teamName) {
+			if (teamDetails.parentTeamResponse && teamDetails.parentTeamResponse.teamName) {
 				teamFormDetails.parentId = [
 					{
-						label: teamDetails.parent.teamName,
-						value: teamDetails.parent.teamId,
-						imagePath: teamDetails.parent.logoImagePath,
-						secondaryText: teamDetails.parent.teamHeadName,
-						count: teamDetails.parent.employeeCount,
-						colorCode: teamDetails.parent.colorcode,
-						backGroundColorCode: teamDetails.parent.backGroundColorCode,
+						label: teamDetails.parentTeamResponse.teamName,
+						value: teamDetails.parentTeamResponse.teamId,
+						imagePath: teamDetails.parentTeamResponse.logoImagePath,
+						secondaryText: teamDetails.parentTeamResponse.teamHeadName,
+						count: teamDetails.parentTeamResponse.employeeCount,
+						colorCode: teamDetails.parentTeamResponse.colorcode,
+						backGroundColorCode: teamDetails.parentTeamResponse.backGroundColorCode,
 					},
 				];
 			}
@@ -293,7 +293,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				setFormError({});
 				showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
 				if (refreshList === true) {
-					props.fetchOrganization();
+					props.fetchOrgList(props.payload);
 				}
 				handleMenuClick(event, 'addNewTeam');
 			} else {
