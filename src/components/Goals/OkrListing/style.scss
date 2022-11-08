@@ -1473,9 +1473,6 @@
 		.progress-input-area {
 			margin-bottom: 1.5em;
 			@include flex;
-			&.owner-progress-input-area {
-				margin-bottom: 5px;
-			}
 			.progress-link-icon {
 				width: 42px;
 				height: 38px;
