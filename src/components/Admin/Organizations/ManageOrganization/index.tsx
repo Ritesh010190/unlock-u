@@ -77,13 +77,11 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	}, []);
 
 	useEffect(() => {
-		if (manageOrgSuccess) {
+		if (manageOrgResult?.records?.organizationListDetailResponse) {
 			setOrganizationListDetail(manageOrgResult.records.organizationListDetailResponse);
 			setTotalUser(manageOrgResult.pagingInfo && manageOrgResult.pagingInfo.totalRecords);
-		} else {
-			setOrganizationListDetail([]);
 		}
-	}, [manageOrgSuccess]);
+	}, [manageOrgResult]);
 
 	useEffect(() => {
 		setOrganizationBox(manageTeamBox);
@@ -399,181 +397,182 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 							</List>
 						</Box>
 						<Box className='org-listing-area'>
-							{organizationListDetail.map((item: any, index: any) => (
-								<Box className='org-listing-content' key={item?.teamId} id={`org-list-item-${index}`}>
-									<List component='ul'>
-										<ListItem className='org-col1'>
-											<Box className='org-team-col'>
-												<Box className='org-team-item'>
-													<Chip
-														style={{
-															backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-															color: getRandomBackgroundColor(item?.colorcode),
-														}}
-														className='org-team-chip'
-														id={`org-team-chip-${index}`}
-														avatar={
-															item?.logoImagePath ? (
-																<Avatar className='avatar-default' alt={item?.teamName} src={item?.logoImagePath} />
-															) : (
-																<Avatar
-																	style={{
-																		backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																		color: getRandomBackgroundColor(item?.colorcode),
-																	}}
-																	src={item?.logoImagePath}
-																>
+							{organizationListDetail.length > 0 &&
+								organizationListDetail.map((item: any, index: any) => (
+									<Box className='org-listing-content' key={item?.teamId} id={`org-list-item-${index}`}>
+										<List component='ul'>
+											<ListItem className='org-col1'>
+												<Box className='org-team-col'>
+													<Box className='org-team-item'>
+														<Chip
+															style={{
+																backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																color: getRandomBackgroundColor(item?.colorcode),
+															}}
+															className='org-team-chip'
+															id={`org-team-chip-${index}`}
+															avatar={
+																item?.logoImagePath ? (
+																	<Avatar className='avatar-default' alt={item?.teamName} src={item?.logoImagePath} />
+																) : (
+																	<Avatar
+																		style={{
+																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																			color: getRandomBackgroundColor(item?.colorcode),
+																		}}
+																		src={item?.logoImagePath}
+																	>
+																		{getUserName({
+																			firstName: '',
+																			lastName: '',
+																			fullName: item?.teamName,
+																		})}
+																	</Avatar>
+																)
+															}
+															label={
+																item?.teamName?.length > 15 ? (
+																	<Tooltip title={item?.teamName} arrow>
+																		<span>{item?.teamName.substring(0, 15)}...</span>
+																	</Tooltip>
+																) : (
+																	item?.teamName
+																)
+															}
+														/>
+													</Box>
+													<Box className='org-actions'>
+														<OKRButton
+															className='org-edit-btn'
+															icon={<EditIcon />}
+															title={t('editTeamLabel')}
+															id={`edit-org-btn-${item?.teamId}`}
+														/>
+														<OKRButton
+															className='org-delete-btn'
+															icon={<DeleteIcon />}
+															title={t('deletTeamLabel')}
+															id={`delete-org-btn-${item?.teamId}`}
+														/>
+													</Box>
+												</Box>
+											</ListItem>
+											<ListItem className='org-col2'>
+												{item?.teamHeadResponse && item?.teamHeadResponse.firstName ? (
+													<Box className='org-user-info'>
+														<Box className='org-user-img' id={`org-user-img-${index}`}>
+															{item &&
+															item?.teamHeadResponse?.imagePath &&
+															item?.teamHeadResponse?.imagePath.trim() !== '' ? (
+																<Avatar src={item?.teamHeadResponse?.imagePath} />
+															) : item && item?.teamHeadResponse?.firstName ? (
+																<Avatar>
 																	{getUserName({
 																		firstName: '',
 																		lastName: '',
 																		fullName: item?.teamName,
 																	})}
 																</Avatar>
-															)
-														}
-														label={
-															item?.teamName?.length > 15 ? (
-																<Tooltip title={item?.teamName} arrow>
-																	<span>{item?.teamName.substring(0, 15)}...</span>
-																</Tooltip>
 															) : (
-																item?.teamName
-															)
-														}
-													/>
-												</Box>
-												<Box className='org-actions'>
-													<OKRButton
-														className='org-edit-btn'
-														icon={<EditIcon />}
-														title={t('editTeamLabel')}
-														id={`edit-org-btn-${item?.teamId}`}
-													/>
-													<OKRButton
-														className='org-delete-btn'
-														icon={<DeleteIcon />}
-														title={t('deletTeamLabel')}
-														id={`delete-org-btn-${item?.teamId}`}
-													/>
-												</Box>
-											</Box>
-										</ListItem>
-										<ListItem className='org-col2'>
-											{item?.teamHeadResponse && item?.teamHeadResponse.firstName ? (
-												<Box className='org-user-info'>
-													<Box className='org-user-img' id={`org-user-img-${index}`}>
-														{item &&
-														item?.teamHeadResponse?.imagePath &&
-														item?.teamHeadResponse?.imagePath.trim() !== '' ? (
-															<Avatar src={item?.teamHeadResponse?.imagePath} />
-														) : item && item?.teamHeadResponse?.firstName ? (
-															<Avatar>
-																{getUserName({
-																	firstName: '',
-																	lastName: '',
-																	fullName: item?.teamName,
-																})}
-															</Avatar>
-														) : (
-															<Avatar></Avatar>
-														)}
+																<Avatar></Avatar>
+															)}
+														</Box>
+														<Box className='org-user-info-details' id={`org-user-info-${index}`}>
+															<Typography>
+																{item?.teamHeadResponse?.firstName} {item?.teamHeadResponse?.lastName}
+															</Typography>
+															<Typography variant='subtitle2'>{item?.teamHeadResponse?.designation}</Typography>
+															<Typography className='subtitle3'>{item?.teamHeadResponse?.emailId}</Typography>
+														</Box>
 													</Box>
-													<Box className='org-user-info-details' id={`org-user-info-${index}`}>
-														<Typography>
-															{item?.teamHeadResponse?.firstName} {item?.teamHeadResponse?.lastName}
-														</Typography>
-														<Typography variant='subtitle2'>{item?.teamHeadResponse?.designation}</Typography>
-														<Typography className='subtitle3'>{item?.teamHeadResponse?.emailId}</Typography>
+												) : (
+													<></>
+												)}
+											</ListItem>
+											<ListItem className='org-col3'>
+												{item?.parentTeamResponse && item?.parentTeamResponse.teamName ? (
+													<Box className='org-team-col'>
+														<Box className='org-team-item'>
+															<Chip
+																style={{
+																	backgroundColor: getRandomBackgroundColor(
+																		item?.parentTeamResponse?.backGroundColorCode
+																	),
+																	color: getRandomBackgroundColor(item?.parentTeamResponse?.colorcode),
+																}}
+																className='org-team-chip'
+																id={`parent-team-chip-${index}`}
+																avatar={
+																	item?.parentTeamResponse?.logoImagePath ? (
+																		<Avatar
+																			className='avatar-default'
+																			alt={item?.parentTeamResponse?.teamName}
+																			src={item?.parentTeamResponse?.logoImagePath}
+																		/>
+																	) : (
+																		<Avatar
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(
+																					item?.parentTeamResponse?.backGroundColorCode
+																				),
+																				color: getRandomBackgroundColor(item?.parentTeamResponse?.colorcode),
+																			}}
+																			src={item?.parentTeamResponse?.logoImagePath}
+																		>
+																			{getUserName({
+																				firstName: '',
+																				lastName: '',
+																				fullName: item?.parentTeamResponse?.teamName,
+																			})}
+																		</Avatar>
+																	)
+																}
+																label={
+																	item?.parentTeamResponse?.teamName?.length > 15 ? (
+																		<>
+																			<Tooltip title={item?.parentTeamResponse?.teamName} arrow>
+																				<span>{item?.parentTeamResponse?.teamName.substring(0, 15)}...</span>
+																			</Tooltip>
+																		</>
+																	) : (
+																		item?.parentTeamResponse?.teamName
+																	)
+																}
+															/>
+														</Box>
 													</Box>
+												) : (
+													<></>
+												)}
+											</ListItem>
+											<ListItem className='org-col4'>
+												<Typography variant='h4' id={`employee-count-${index}`}>
+													{item?.employeeCount === 0 ? '-' : item?.employeeCount}
+												</Typography>
+											</ListItem>
+											<ListItem className='org-col5'>
+												<Box className='created-on'>
+													<Typography variant='h4' id={`created-on-${index}`}>
+														{getMonthDateYear(item?.createdOn)}
+													</Typography>
+													<Typography variant='subtitle2' id={`created-by-${index}`}>
+														{item?.createdByName?.trim()?.length > 0 ? `By: ${item?.createdByName}` : ''}
+													</Typography>
 												</Box>
-											) : (
-												<></>
-											)}
-										</ListItem>
-										<ListItem className='org-col3'>
-											{item?.parentTeamResponse && item?.parentTeamResponse.teamName ? (
-												<Box className='org-team-col'>
-													<Box className='org-team-item'>
-														<Chip
-															style={{
-																backgroundColor: getRandomBackgroundColor(
-																	item?.parentTeamResponse?.backGroundColorCode
-																),
-																color: getRandomBackgroundColor(item?.parentTeamResponse?.colorcode),
-															}}
-															className='org-team-chip'
-															id={`parent-team-chip-${index}`}
-															avatar={
-																item?.parentTeamResponse?.logoImagePath ? (
-																	<Avatar
-																		className='avatar-default'
-																		alt={item?.parentTeamResponse?.teamName}
-																		src={item?.parentTeamResponse?.logoImagePath}
-																	/>
-																) : (
-																	<Avatar
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(
-																				item?.parentTeamResponse?.backGroundColorCode
-																			),
-																			color: getRandomBackgroundColor(item?.parentTeamResponse?.colorcode),
-																		}}
-																		src={item?.parentTeamResponse?.logoImagePath}
-																	>
-																		{getUserName({
-																			firstName: '',
-																			lastName: '',
-																			fullName: item?.parentTeamResponse?.teamName,
-																		})}
-																	</Avatar>
-																)
-															}
-															label={
-																item?.parentTeamResponse?.teamName?.length > 15 ? (
-																	<>
-																		<Tooltip title={item?.parentTeamResponse?.teamName} arrow>
-																			<span>{item?.parentTeamResponse?.teamName.substring(0, 15)}...</span>
-																		</Tooltip>
-																	</>
-																) : (
-																	item?.parentTeamResponse?.teamName
-																)
-															}
-														/>
-													</Box>
+											</ListItem>
+											<ListItem className='org-col6'>
+												<Box className='last-modified'>
+													<Typography variant='h4' id={`updated-on-${index}`}>
+														{getMonthDateYear(item?.updatedOn)}
+													</Typography>
+													<Typography variant='subtitle2' id={`updated-by-${index}`}>
+														{item?.updatedByName?.trim()?.length > 0 ? `By: ${item?.updatedByName}` : ''}
+													</Typography>
 												</Box>
-											) : (
-												<></>
-											)}
-										</ListItem>
-										<ListItem className='org-col4'>
-											<Typography variant='h4' id={`employee-count-${index}`}>
-												{item?.employeeCount === 0 ? '-' : item?.employeeCount}
-											</Typography>
-										</ListItem>
-										<ListItem className='org-col5'>
-											<Box className='created-on'>
-												<Typography variant='h4' id={`created-on-${index}`}>
-													{getMonthDateYear(item?.createdOn)}
-												</Typography>
-												<Typography variant='subtitle2' id={`created-by-${index}`}>
-													{item?.createdByName?.trim()?.length > 0 ? `By: ${item?.createdByName}` : ''}
-												</Typography>
-											</Box>
-										</ListItem>
-										<ListItem className='org-col6'>
-											<Box className='last-modified'>
-												<Typography variant='h4' id={`updated-on-${index}`}>
-													{getMonthDateYear(item?.updatedOn)}
-												</Typography>
-												<Typography variant='subtitle2' id={`updated-by-${index}`}>
-													{item?.updatedByName?.trim()?.length > 0 ? `By: ${item?.updatedByName}` : ''}
-												</Typography>
-											</Box>
-										</ListItem>
-									</List>
-								</Box>
-							))}
+											</ListItem>
+										</List>
+									</Box>
+								))}
 						</Box>
 					</>
 				) : manageOrgPending ? (
