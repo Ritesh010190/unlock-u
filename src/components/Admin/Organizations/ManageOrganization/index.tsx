@@ -320,7 +320,6 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								<ListItem className='org-col1'>
 									<Typography
 										variant='body2'
-										// className={'sort-title asc'}
 										className={sortingColumn === 'teamName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 										id={'sort-team-name'}
 										onClick={(e) => sortUserList(e, 'teamName')}
