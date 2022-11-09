@@ -358,8 +358,3 @@ export const getManageOrgList = (data) => {
 			});
 	};
 };
-
-export const updateTeamSaved = (data) => ({
-	type: actionTypes.IS_ADD_TEAM_UPDATED,
-	payload: data,
-});
