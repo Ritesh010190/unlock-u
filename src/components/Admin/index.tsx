@@ -134,7 +134,7 @@ export const Admin: React.FC<any> = (props: any) => {
 						openCreateUserDrawer={openCreateUserDrawer}
 					/>
 				)}
-				{openAddTeamDrawer && (tabSelected === 1 || tabSelected === 0) && (
+				{openAddTeamDrawer && (
 					<Organizations
 						{...props}
 						tabSelected={tabSelected}
