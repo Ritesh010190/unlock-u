@@ -12,7 +12,6 @@ import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
-import { updateTeamSaved } from '../../../../action/organization';
 
 export const AddTeam: React.FC<any> = (props) => {
 	const {
@@ -82,7 +81,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			if (teamDetails.teamHeadResponse) {
 				teamFormDetails.teamLeaderEmployeeId = teamDetails.teamHeadResponse.employeeId;
 				teamFormDetails.teamLeaderId = {
-					fullName: teamDetails.teamHeadResponse.firstName +' '+ teamDetails.teamHeadResponse.lastName,
+					fullName: teamDetails.teamHeadResponse.firstName + ' ' + teamDetails.teamHeadResponse.lastName,
 					imagePath: teamDetails.teamHeadResponse.imagePath,
 					employeeId: teamDetails.teamHeadResponse.employeeId,
 				};
@@ -296,7 +295,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				setFormError({});
 				showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
 				if (refreshList === true) {
-					dispatch(updateTeamSaved(true));
+					props.fetchOrgListing(props.payload);
 				}
 				handleMenuClick(event, 'addNewTeam');
 			} else {
@@ -315,16 +314,17 @@ export const AddTeam: React.FC<any> = (props) => {
 				}
 			}
 		}
-		if (((isEditForm && tlStatus) || !isEditForm) && 
+		if (
+			((isEditForm && tlStatus) || !isEditForm) &&
 			teamFormData?.teamLeaderId?.firstName === '' &&
 			teamFormData?.teamLeaderId?.lastName === '' &&
-			(teamFormData?.teamLeaderId?.employeeId === '' || 
-			teamFormData?.teamLeaderId?.employeeId === 0) &&
+			(teamFormData?.teamLeaderId?.employeeId === '' || teamFormData?.teamLeaderId?.employeeId === 0) &&
 			teamFormData?.teamLeaderId?.imagePath === '' &&
-			teamFormData?.parentId !== 0) {
-				setTimeout(() => {
-					showApiMsgs(t('unlockValetAddMsg'), 'success');
-				}, 1000);
+			teamFormData?.parentId !== 0
+		) {
+			setTimeout(() => {
+				showApiMsgs(t('unlockValetAddMsg'), 'success');
+			}, 1000);
 		}
 		setTlStatus(false);
 	};

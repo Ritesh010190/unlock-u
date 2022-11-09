@@ -47,7 +47,6 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
 	const { enqueueSnackbar } = useSnackbar();
 
-
 	const handleUserOpen = (event: any) => {
 		setAnchorElUserSearch(event.currentTarget);
 		setOpenUserSearch(true);
@@ -81,13 +80,6 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		dispatch(getManageOrgList(payload));
 	};
 	const teamBox = Object.keys(organizationBox);
-
-	useEffect(() => {
-		if (newTeamSaved) {
-			fetchOrgList(payload);
-			dispatch(updateTeamSaved(false));
-		}
-	}, [newTeamSaved]);
 
 	useEffect(() => {
 		fetchOrgList(payload);
@@ -130,7 +122,6 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		};
 		fetchOrgList(payload);
 	};
-
 
 	const clearSearch = (searchText: any) => {
 		if (searchText === 'all') {
@@ -199,7 +190,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 
 	const closeDrawer = () => {
 		setDrawerProps({ createType: '', header: '' });
-	}
+	};
 
 	const handleChangeRowsPerPage = async (event: any) => {
 		let pSize = event.target.value;
@@ -230,13 +221,13 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 				message: message,
 				organisation,
 				isCancel,
-			})
+			});
 		} else if (organisation.parentId !== 0) {
 			setModalProps({
 				openDeleteModal: true,
 				open: false,
 				organisation,
-			})
+			});
 			// message = 'If you will delete this Organization, All the users will be moved to parent organization';
 		} else if (organisation.parentId === 0 && organisation.employeeCount > 0) {
 			isCancel = true;
@@ -255,7 +246,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		setModalProps({
 			openDeleteModal: false,
 			open: false,
-		})
+		});
 	};
 
 	const handleConfirmClick = async () => {
@@ -278,7 +269,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		setModalProps({
 			openDeleteModal: false,
 			open: false,
-		})
+		});
 	};
 	const handleOrgUpdate = () => {
 		fetchOrgList(payload);
@@ -536,16 +527,22 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 															title={t('editTeamLabel')}
 															id={`edit-org-btn-${item?.teamId}`}
 															handleClick={() => {
-																setDrawerProps({ createType: item.parentId === 0 ? 'editOrg' : 'editChild', header: 'Edit Child', currentItem: item });
+																setDrawerProps({
+																	createType: item.parentId === 0 ? 'editOrg' : 'editChild',
+																	header: 'Edit Child',
+																	currentItem: item,
+																});
 															}}
 														/>
-														{item.parentId !== 0 && <OKRButton
-															className='org-delete-btn'
-															icon={<DeleteIcon />}
-															title={t('deletTeamLabel')}
-															id={`delete-org-btn-${item?.teamId}`}
-															handleClick={(e) => handleDeleteOrganization(e, item)}
-														/>}
+														{item.parentId !== 0 && (
+															<OKRButton
+																className='org-delete-btn'
+																icon={<DeleteIcon />}
+																title={t('deletTeamLabel')}
+																id={`delete-org-btn-${item?.teamId}`}
+																handleClick={(e) => handleDeleteOrganization(e, item)}
+															/>
+														)}
 													</Box>
 												</Box>
 											</ListItem>
@@ -554,8 +551,8 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 													<Box className='org-user-info'>
 														<Box className='org-user-img' id={`org-user-img-${index}`}>
 															{item &&
-																item?.teamHeadResponse?.imagePath &&
-																item?.teamHeadResponse?.imagePath.trim() !== '' ? (
+															item?.teamHeadResponse?.imagePath &&
+															item?.teamHeadResponse?.imagePath.trim() !== '' ? (
 																<Avatar src={item?.teamHeadResponse?.imagePath} />
 															) : item && item?.teamHeadResponse?.firstName ? (
 																<Avatar>
