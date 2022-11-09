@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import OrganizationChart from './OrganizationChart';
+import { AddTeam } from '../Organizations/AddTeam/AddTeam';
 
 export const OrgChartWrapper = (props) => {
-	const { getOrgList, tabSelected, fetchOrgFailed, showLoader, isOrgChart } = props;
+	const { getOrgList, tabSelected, fetchOrgFailed, showLoader, isOrgChart, openAddTeamDrawer, handleMenuClick } = props;
 
 	const { t } = useTranslation();
 
@@ -33,6 +34,7 @@ export const OrgChartWrapper = (props) => {
 			.then((response) => {
 				if (response.status === 200) {
 					showLoader(false);
+					setOrganizationList([]);
 					if (response.data && response.data.entityList) {
 						const orgChartList = response.data.entityList;
 						const updatedList =
@@ -68,6 +70,16 @@ export const OrgChartWrapper = (props) => {
 					<Typography variant='body2'>{t('scrollZoomLabel')}</Typography>
 					<Typography variant='body2'>{t('dragToMoveView')}</Typography>
 				</div>
+			)}
+			{openAddTeamDrawer && (
+				<AddTeam
+					{...props}
+					fetchOrganization={fetchOrganization}
+					handleMenuClick={handleMenuClick}
+					openAddTeamDrawer={openAddTeamDrawer}
+					refreshList={tabSelected === 2}
+					fetchOrgList={fetchOrganization}
+				/>
 			)}
 		</>
 	);

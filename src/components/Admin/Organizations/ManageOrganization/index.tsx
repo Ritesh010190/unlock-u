@@ -30,7 +30,7 @@ import CreateOrganization from '../CreateOrganization';
 import { EditOrganization } from '../EditOrganization/EditOrganization';
 
 export const ManageOrganization: React.FC<any> = (props: any) => {
-	const { isOnHoverVisible = true } = props;
+	const { isOnHoverVisible = true, openAddTeamDrawer, handleMenuClick, tabSelected } = props;
 	const { t } = useTranslation();
 	const [pageIndex, setPageIndex] = useState<number>(1);
 	const [pageSize, setPageSize] = useState<number>(10);
@@ -714,6 +714,17 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 					handleConfirmClick={handleConfirmClick}
 					headingText={t('deleteOrgHeading')}
 					subHeading={t('deleteOrgSubHeading')}
+				/>
+			)}
+			{openAddTeamDrawer && (
+				<AddTeam
+					{...props}
+					fetchOrganization={props.fetchOrganization}
+					handleMenuClick={handleMenuClick}
+					openAddTeamDrawer={openAddTeamDrawer}
+					refreshList={tabSelected === 2}
+					fetchOrgList={fetchOrgList}
+					payload={payload}
 				/>
 			)}
 		</Box>
