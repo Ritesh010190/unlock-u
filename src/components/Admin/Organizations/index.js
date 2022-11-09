@@ -8,6 +8,8 @@ import '../../../styles/pages/organization-chart/organization.scss';
 import '../../../styles/pages/organization-chart/customTree.scss';
 import { useTranslation } from 'react-i18next';
 import { AddTeam } from '../Organizations/AddTeam/AddTeam';
+import { useDispatch, useSelector } from 'react-redux';
+import { getManageOrgList } from '../../../action/organization';
 
 export default function Organizations(props) {
 	const treeRef = useRef(null);
@@ -29,6 +31,7 @@ export default function Organizations(props) {
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
 	const [searchClear, setSearchClear] = useState(false);
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 
 	useEffect(() => {
 		if (tabSelected === 2) {
@@ -55,6 +58,10 @@ export default function Organizations(props) {
 
 			setOrgData(result);
 		}
+	};
+
+	const fetchOrgList = (payload) => {
+		dispatch(getManageOrgList(payload));
 	};
 
 	const fetchOrganization = (currentItem) => {
@@ -151,6 +158,7 @@ export default function Organizations(props) {
 					handleMenuClick={handleMenuClick}
 					openAddTeamDrawer={openAddTeamDrawer}
 					refreshList={tabSelected === 2}
+					fetchOrgList={fetchOrgList}
 				/>
 			)}
 			{/* <RolesnPermisson {...props} /> */}
