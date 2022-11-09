@@ -272,17 +272,17 @@
 				}
 			}
 			.user-col1 {
-				width: 35%;
+				width: 40%;
 				padding-right: 0px;
 			}
 			.user-col2 {
-				width: 25%;
+				width: 33%;
 			}
 			.user-col3 {
-				width: 18%;
+				width: 20%;
 			}
 			.user-col4 {
-				width: 22%;
+				width: 7%;
 				.btn-wrap {
 					max-width: 2em;
 					opacity: 0;
@@ -330,11 +330,11 @@
 					padding-left: 16px;
 				}
 				.user-col1 {
-					width: 35%;
+					width: 40%;
 					padding-right: 0px;
 				}
 				.user-col2 {
-					width: 25%;
+					width: 33%;
 					.MuiTypography-root {
 						@include flex;
 						@include align-items(center);
@@ -349,10 +349,10 @@
 					}
 				}
 				.user-col3 {
-					width: 18%;
+					width: 20%;
 				}
 				.user-col4 {
-					width: 22%;
+					width: 7%;
 					@include justify-content(space-between);
 					.btn-wrap {
 						max-width: 2em;

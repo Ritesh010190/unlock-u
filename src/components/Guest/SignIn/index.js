@@ -79,6 +79,10 @@ const ProfileContent = (props) => {
 						'TenantId',
 						resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
 					);
+					setLocalStorageItem(
+						'TenantData',
+						resp !== null && resp.data !== null && resp.data.entity !== null ? JSON.stringify(resp.data.entity) : ''
+					);
 				});
 		} catch (err) {
 			// console.log(err, 'error in try catch tenant api call');
@@ -208,6 +212,12 @@ export default function Login(props) {
 								setLocalStorageItem(
 									'TenantId',
 									resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
+								);
+								setLocalStorageItem(
+									'TenantData',
+									resp !== null && resp.data !== null && resp.data.entity !== null
+										? JSON.stringify(resp.data.entity)
+										: ''
 								);
 								//avoid multiple calls
 								if (resp.data.status === 200) {

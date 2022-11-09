@@ -13,6 +13,7 @@ import { msalConfig } from './config/azureAuthConfig';
 import './styles/base.scss';
 import AlertDialog from './components/Common/Dialog';
 import { clearLocalStorage } from './services/StorageService';
+import { WhatsNewAlert } from './components/Common/WhatsNewAlert';
 /**
  * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
  * We recommend initializing this outside of your root component to ensure it is not re-initialized on re-renders
@@ -75,6 +76,7 @@ const App = (props) => {
 					modalOpen={isSessionExpire}
 				/>
 			)}
+			<WhatsNewAlert {...props} />
 		</Fragment>
 	);
 };

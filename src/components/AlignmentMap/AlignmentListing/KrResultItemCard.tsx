@@ -354,31 +354,18 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 					let isAlreadyAlignedContributor = okr.okrViewKeyResults.filter((kr: any) => {
 						let hasContributor = kr?.okrViewKeyContributors.filter(
 							(items: any) =>
-								items.employeeId === loggedInUserDetail.employeeId && items.krStatusId === Enums.KR_STATUS_ACCEPTED
+								items.employeeId === loggedInUserDetail.employeeId
 						);
 						return hasContributor.length > 0;
 					});
 					if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
-						if (getKRDetail.data.entity.krStatusId === Enums.KR_STATUS_PENDING) {
-							setOpenDrawer({
-								open: true,
-								okr: {
-									...getOKRDetail.data.entity,
-									okrContributors: isAlreadyAlignedContributor,
-								},
-								kr: getKRDetail.data.entity,
-								type: type,
-								KRType: 'WithParent',
-							});
-						} else {
-							setModalProps({
-								open: true,
-								type: 'AcceptKR',
-								message: t('actionAlreadyTaken'),
-								module: 'user',
-								isCancel: true,
-							});
-						}
+						setModalProps({
+							open: true,
+							type: 'AcceptKR',
+							message: t('actionAlreadyTaken'),
+							module: 'user',
+							isCancel: true,
+						});
 					}
 				}
 			});
@@ -458,38 +445,7 @@ const KrResultItemCard: React.FC<any> = (props: any) => {
 							userSelectedCycle={props.userSelectedCycle}
 						/>
 
-						{krItem.krStatusId === Enums.KR_STATUS_PENDING ? (
-							<OkrPopperMenu
-								{...props}
-								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
-								okr={okr}
-								kr={krItem}
-								type={4}
-								t={t}
-								handleDeleteOkr={handleDeleteOkr}
-								KRType={'WithParent'}
-								alignmentMap={true}
-								handleAcceptDeclineClick={handleAcceptDeclineClick}
-								currentUser={currentUser}
-								//poperPlacement={'bottom-start'}
-								poperContainer={false}
-								handleKRClick={handleKRClick}
-								keyAttribute={keyAttribute}
-								setKeyAttribute={setKeyAttribute}
-								keyRes={keyRes}
-								// setKeyRes={setKeyRes}
-								dataUpdated={dataUpdated}
-								setdataUpdated={setdataUpdated}
-								goalDetail={dataUpdated}
-								setGoalDetail={setdataUpdated}
-								handleDrawerClose={handleDrawerClose}
-								keyData={dataUpdated.kr}
-								handleKebabClick={handleKebabClick}
-								loader={krLoader}
-								showKr={showKr}
-								diagramInstance={props.diagramInstance}
-							/>
-						) : (
+						{(
 							<OkrPopperMenu
 								{...props}
 								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}

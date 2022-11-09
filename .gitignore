@@ -13,3 +13,7 @@ npm-debug.log
 #ignore coverage
 coverage
 debug.log
+
+
+# Allow
+!ckeditor5/build

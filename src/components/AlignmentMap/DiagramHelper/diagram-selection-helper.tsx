@@ -1010,7 +1010,7 @@ export class DiagramSelectionHelper {
 				krNode.okrViewKeyResults &&
 				krNode.okrViewKeyResults.find((item: any) => {
 					if (krData.childOkrs && krData.childOkrs[0]) {
-						return item.krStatusId === Enums.KR_STATUS_PENDING && item.krUniqueId === krData.childOkrs[0];
+						return item.krUniqueId === krData.childOkrs[0];
 					}
 					return false;
 				});

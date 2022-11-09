@@ -229,32 +229,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								) : (
 									''
 								)}
-								{okr.krStatusId === Enums.KR_STATUS_PENDING && !isLocked && (
-									<Box className='action-message-wrap'>
-										<Box className='action-message'>
-											<InfoIcon />
-											<Typography variant='body2'>{t('actionRequired')}</Typography>
-										</Box>
-
-										<Box className='orphen-action-btn'>
-											<OKRButton
-												className='btn-accept'
-												text={'Accept'}
-												handleClick={() =>
-													setOpenDrawer({ open: true, okr, kr: {}, type: 'accept', KRType: 'Standalone' })
-												}
-											/>
-											<OKRButton
-												className='btn-decline'
-												text={'Decline'}
-												handleClick={() =>
-													setOpenDrawer({ open: true, okr, kr: {}, type: 'decline', KRType: 'Standalone' })
-												}
-											/>
-										</Box>
-									</Box>
-								)}
-								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+								{
 									!isLocked &&
 									!currentUser &&
 									okr?.goalStatusId !== Enums.THREE &&
@@ -278,13 +253,13 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								contributorDetails={
 									okr.contributors && okr.contributors.length
 										? okr.contributors.filter(
-												(item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED && !item.isSource
+												(item: any) => !item.isSource
 										  )
 										: []
 								}
 								addButtonClassName='add-btn'
 								avatarClassName=''
-								isButtonVisible={!isLocked && okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false}
+								isButtonVisible={!isLocked}
 								handleAddUserClick={(event: any) => handleAddUserClick(event, null, okr)}
 								max={3}
 								loginUserAvatar={
@@ -301,7 +276,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
 								<Box className='calender-date'>
-									{okr.krStatusId === Enums.KR_STATUS_ACCEPTED &&
+									{
 									!isLocked &&
 									!currentUser &&
 									okr?.goalStatusId !== Enums.THREE &&
@@ -352,7 +327,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 									(okr?.goalStatusId === Enums.GOAL_STATUS_DRAFT &&
 										okr.teamId !== Enums.ZERO &&
 										okr?.createdBy === userDetail?.employeeId) ||
-									(okr.goalTypeId !== 1 && okr.myGoalsDetails && okr.krStatusId !== Enums.KR_STATUS_PENDING)) && (
+									(okr.goalTypeId !== 1 && okr.myGoalsDetails)) && (
 									<DeltaKrPopper {...props} recentContribution={okr.recentContributorData} kr={okr} />
 								)}
 							<OkrProgressBar

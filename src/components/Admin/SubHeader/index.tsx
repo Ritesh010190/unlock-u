@@ -1,19 +1,27 @@
-import { Box, Button, ListItem, ListItemAvatar, ListItemText } from '@material-ui/core';
+import { Box, Button, ListItem, ListItemAvatar, ListItemText, Tooltip } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvg';
 import { addNewRole, addNewUsers, createTeams } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
-import { AddRoleIcon, AddTeamsIcon, AddUserIcon } from '../../../config/svg/CommonSvgIcon';
+import { AddRoleIcon, AddTeamsIcon, AddUserIcon, ResetTypeIcon } from '../../../config/svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 
 export const SubHeader: React.FC<any> = (props) => {
-	const { tabSelected, handleMenuClick, getPermissionResult, licenseDetails } = props;
+	const {
+		tabSelected,
+		handleMenuClick,
+		getPermissionResult,
+		licenseDetails,
+		setOrgDropdownSelected,
+		orgDropdownSelected,
+	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [modalOpen, setModalOpen] = useState(false);
+
 	const { t } = useTranslation();
 
 	useEffect(() => {
@@ -49,7 +57,14 @@ export const SubHeader: React.FC<any> = (props) => {
 	return (
 		<Box className='page-subheader' id='page-admin-subheader'>
 			<Box className='page-subheader-inner'>
-				<AdminListingTabs tabSelected={props.tabSelected} handleTabChange={props.handleTabChange} {...props} />
+				<AdminListingTabs
+					tabSelected={props.tabSelected}
+					handleTabChange={props.handleTabChange}
+					setOrgDropdownValue={props.setOrgDropdownValue}
+					setOrgDropdownSelected={setOrgDropdownSelected}
+					orgDropdownSelected={orgDropdownSelected}
+					{...props}
+				/>
 
 				<Box className='page-subheader-right' id='admin-plus-icon'>
 					{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ||
@@ -128,6 +143,27 @@ export const SubHeader: React.FC<any> = (props) => {
 								connectorIcon={true}
 							></PopperMenu>
 						</>
+					) : (
+						<></>
+					)}
+					{props.tabSelected === 2 && orgDropdownSelected === 0 ? (
+						<Box className='chart-zoom-buttons'>
+							<Tooltip arrow title={t('zoomInLabel')} placement={'left-end'}>
+								<button className='zoom-button' id='zoom-in'>
+									<AddIconSvg />
+								</button>
+							</Tooltip>
+							<Tooltip arrow title={t('zoomOutLabel')} placement={'left-end'}>
+								<button className='zoom-button' id='zoom-out'>
+									<DashIcon />
+								</button>
+							</Tooltip>
+							<Tooltip arrow title={t('resetLabel')} placement={'left-end'}>
+								<button className='zoom-button reset-btn' id='zoom-extent'>
+									<ResetTypeIcon />
+								</button>
+							</Tooltip>
+						</Box>
 					) : (
 						<></>
 					)}

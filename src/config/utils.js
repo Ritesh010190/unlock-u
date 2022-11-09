@@ -507,7 +507,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) { }
+	} catch (e) {}
 };
 
 const getMonths = (start, end) =>
@@ -809,28 +809,6 @@ export const isCollaboratorOkr = (objective) => {
 	return isColaborator;
 };
 
-export const contributorObject = {
-	employeeId: 0,
-	designation: '',
-	firstName: '',
-	lastName: '',
-	fullName: '',
-	imagePath: '',
-	krStatusId: 1,
-	krStatusName: 'Pending',
-	assignmentTypeId: 0,
-	keyResult: '',
-	score: 0,
-	startDate: '',
-	dueDate: '',
-	startValue: 0,
-	targetValue: 0,
-	krAssignerMessage: '',
-	metricName: '',
-	currencyName: '',
-	objectiveName: '',
-};
-
 export const nextOKRObjectToEdit = {
 	okr: null,
 	kr: null,
@@ -1001,4 +979,44 @@ export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 };
 export const openPost = (url, params) => {
 	window.open(url + params.payload, '_blank');
+};
+
+const getNodes = (allData, currentItem) => {
+	const nodes = allData && allData.length ? allData.filter((item) => item.parentId === currentItem.teamId) : [];
+	return nodes && nodes.length ? nodes.length : 0;
+};
+
+export const getLevelOneData = (orgChartData, currentItem) => {
+	let apiData = orgChartData;
+	if (currentItem) {
+		const rootNode = apiData && apiData.length ? [...apiData] : [];
+		const data = rootNode && rootNode.length ? rootNode.filter((item) => item.parentId === currentItem.teamId) : [];
+		data.map((item) => {
+			const childCount = getNodes(rootNode, item);
+			// item.id = Math.floor(Math.random() * 10000);
+			// item.hasChild = false;
+			// item.childTeamsCount = childCount;
+			item.hasChild = childCount ? true : false;
+			item.hasParent = true;
+			delete item.level;
+			return item;
+		});
+
+		return data;
+	} else {
+		const rootNode = apiData && apiData.length ? [...apiData] : [];
+		const filteredDetails = rootNode
+			.filter((rec) => rec.level === 0)
+			.map((item) => {
+				const childCount = getNodes(rootNode, item);
+				// item.id = Math.floor(Math.random() * 10000);
+				// item.childTeamsCount = childCount;
+				item.hasChild = childCount ? true : false;
+				item.hasParent = false;
+				item.children = [];
+				return item;
+			});
+
+		return filteredDetails && filteredDetails.length > 0 ? filteredDetails[0] : {};
+	}
 };

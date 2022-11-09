@@ -159,23 +159,6 @@ export const BecomeContributor: React.FC<any> = (props) => {
 				return false;
 			}
 		}
-
-		if (becomeAContributor === true && goalTypeId() === Enums.ONE && !formData.GoalTypeId) {
-			setKRAttrDateError({
-				error: t('selectionTypeError'),
-				helperText: t('selectionTypeError'),
-				type: 'assignment_error',
-			});
-			return false;
-		}
-		if (formData.GoalTypeId && formData.GoalTypeId !== 0 && formData.GoalTypeId === 1 && !formData.TeamId) {
-			setKRAttrDateError({
-				error: t('errorTeamRequired'),
-				helperText: t('errorTeamRequired'),
-				type: 'assignment_error',
-			});
-			return false;
-		}
 		return true;
 	};
 
@@ -305,31 +288,6 @@ export const BecomeContributor: React.FC<any> = (props) => {
 							setAnchorElCallouts={() => {}}
 							hideKrConfidence={!becomeAContributor}
 						/>
-						{becomeAContributor && goalTypeId() === Enums.ONE && (
-							<Box className='drawer-field-row'>
-								<AssignmentSelection
-									{...props}
-									keyData={
-										krContributorDetailDashboard
-									}
-									kr={
-										objectiveKRDetails && objectiveKRDetails.krDetails
-											? objectiveKRDetails.krDetails
-											: objectiveKRDetails.okrDetails
-									}
-									okr={
-										objectiveKRDetails && objectiveKRDetails.okrDetails
-											? objectiveKRDetails.okrDetails
-											: objectiveKRDetails.krDetails
-									}
-									okrMasterData={okrMasterData}
-									durationCycleDetail={durationCycleDetail}
-									krAttrDateError={krAttrDateError}
-									updateData={updateData}
-									currentUser={props.currentUser}
-								/>
-							</Box>
-						)}
 					</Box>
 				</Box>
 				{modalProps.open && (

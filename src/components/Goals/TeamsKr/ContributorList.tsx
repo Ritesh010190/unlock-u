@@ -369,12 +369,15 @@ export const ContributorList: React.FC<any> = (props) => {
 											<Box className='kr-contributor-list-content'>
 												{selectedUsersData.length > 0 &&
 													selectedUsersData.map((selectedUser: any, index: number) => (
-														<Box className='kr-contributor-list-row' id={`kr-contributor-list-${index}`}>
+														<Box
+															className='kr-contributor-list-row'
+															id={`kr-contributors-list-${selectedUser.employeeId}`}
+														>
 															<Box>
 																<List component='ul'>
-																	<ListItem className='user-col1' id={`kr-contributor-list-${index}`}>
+																	<ListItem className='user-col1' id={`kr-contributor-list-${selectedUser.employeeId}`}>
 																		<Box className='user-info'>
-																			<Box className='user-img'>
+																			<Box className='user-img' id={`kr-contributor-avatar-${selectedUser.employeeId}`}>
 																				{selectedUser && selectedUser.imagePath ? (
 																					<Avatar alt={`${selectedUser.fullname}`} src={selectedUser.imagePath} />
 																				) : (
@@ -396,8 +399,13 @@ export const ContributorList: React.FC<any> = (props) => {
 																			</Box>
 
 																			<Box className='user-info-details'>
-																				<Typography variant='h4'>{selectedUser.fullName}</Typography>
-																				<Typography variant='subtitle2'>
+																				<Typography variant='h4' id={`kr-contributor-name-${selectedUser.employeeId}`}>
+																					{selectedUser.fullName}
+																				</Typography>
+																				<Typography
+																					variant='subtitle2'
+																					id={`kr-contributor-desination-${selectedUser.employeeId}`}
+																				>
 																					{selectedUser.secondaryText ? (
 																						<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
 																					) : (
@@ -405,7 +413,10 @@ export const ContributorList: React.FC<any> = (props) => {
 																					)}
 																				</Typography>
 																				{selectedUser && selectedUser?.teamName && (
-																					<Box className='teams-chips'>
+																					<Box
+																						className='teams-chips'
+																						id={`kr-contributor-team-${selectedUser.employeeId}`}
+																					>
 																						{selectedUser?.isExternal && (
 																							<Tooltip
 																								title={
@@ -578,7 +589,10 @@ export const ContributorList: React.FC<any> = (props) => {
 																		ref={index === 0 ? inputRefcommonDueDate : inputRefcommonDueDateOther}
 																	>
 																		<Box className='set-timeline-area'>
-																			<Box className='calender-date helperText-bottom'>
+																			<Box
+																				className='calender-date helperText-bottom'
+																				id={`due-date-${selectedUser.employeeId}`}
+																			>
 																				{/*getMonthDate(selectedUser.dueDate)*/}
 																				<DueDateInput
 																					data={selectedUser}
