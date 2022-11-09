@@ -134,14 +134,14 @@ export const Admin: React.FC<any> = (props: any) => {
 						openCreateUserDrawer={openCreateUserDrawer}
 					/>
 				)}
-				{openAddTeamDrawer && (
+				{/* {openAddTeamDrawer && (
 					<Organizations
 						{...props}
 						tabSelected={tabSelected}
 						handleMenuClick={handleMenuClick}
 						openAddTeamDrawer={openAddTeamDrawer}
 					/>
-				)}
+				)} */}
 			</Box>
 		</Fragment>
 	);

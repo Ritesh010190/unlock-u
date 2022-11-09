@@ -724,6 +724,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 					openAddTeamDrawer={openAddTeamDrawer}
 					refreshList={tabSelected === 2}
 					fetchOrgList={fetchOrgList}
+					payload={payload}
 				/>
 			)}
 		</Box>
