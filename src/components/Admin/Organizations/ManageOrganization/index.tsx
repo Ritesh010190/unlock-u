@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import { CrossIcon, DeleteIcon, EditIcon, SearchIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/manageOrganization.scss';
-import { getManageOrgList } from '../../../../action/organization';
+import { getManageOrgList, updateTeamSaved } from '../../../../action/organization';
 import { useDispatch, useSelector } from 'react-redux';
 import { TeamColumn } from './TeamColumn';
 import { getMonthDateYear, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
@@ -61,7 +61,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	 * Used hooks to dispatch action and et data from redux state
 	 */
 	const dispatch = useDispatch();
-	const { manageOrgSuccess, manageOrgResult, manageOrgPending, manageTeamBox } = useSelector(
+	const { manageOrgSuccess, manageOrgResult, manageOrgPending, manageTeamBox, newTeamSaved } = useSelector(
 		(state: any) => state.organizationReducer
 	);
 	/**
@@ -81,6 +81,13 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		dispatch(getManageOrgList(payload));
 	};
 	const teamBox = Object.keys(organizationBox);
+
+	useEffect(() => {
+		if (newTeamSaved) {
+			fetchOrgList(payload);
+			dispatch(updateTeamSaved(false));
+		}
+	}, [newTeamSaved]);
 
 	useEffect(() => {
 		fetchOrgList(payload);
