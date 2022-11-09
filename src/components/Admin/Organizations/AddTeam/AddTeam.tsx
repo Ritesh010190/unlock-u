@@ -79,7 +79,7 @@ export const AddTeam: React.FC<any> = (props) => {
 			if (teamDetails.teamHeadResponse) {
 				teamFormDetails.teamLeaderEmployeeId = teamDetails.teamHeadResponse.employeeId;
 				teamFormDetails.teamLeaderId = {
-					fullName: teamDetails.teamHeadResponse.firstName +' '+ teamDetails.teamHeadResponse.lastName,
+					fullName: teamDetails.teamHeadResponse.firstName + ' ' + teamDetails.teamHeadResponse.lastName,
 					imagePath: teamDetails.teamHeadResponse.imagePath,
 					employeeId: teamDetails.teamHeadResponse.employeeId,
 				};
@@ -312,16 +312,17 @@ export const AddTeam: React.FC<any> = (props) => {
 				}
 			}
 		}
-		if (((isEditForm && tlStatus) || !isEditForm) && 
+		if (
+			((isEditForm && tlStatus) || !isEditForm) &&
 			teamFormData?.teamLeaderId?.firstName === '' &&
 			teamFormData?.teamLeaderId?.lastName === '' &&
-			(teamFormData?.teamLeaderId?.employeeId === '' || 
-			teamFormData?.teamLeaderId?.employeeId === 0) &&
+			(teamFormData?.teamLeaderId?.employeeId === '' || teamFormData?.teamLeaderId?.employeeId === 0) &&
 			teamFormData?.teamLeaderId?.imagePath === '' &&
-			teamFormData?.parentId !== 0) {
-				setTimeout(() => {
-					showApiMsgs(t('unlockValetAddMsg'), 'success');
-				}, 1000);
+			teamFormData?.parentId !== 0
+		) {
+			setTimeout(() => {
+				showApiMsgs(t('unlockValetAddMsg'), 'success');
+			}, 1000);
 		}
 		setTlStatus(false);
 	};
