@@ -66,7 +66,7 @@ export default function CreateOrganization(props) {
 	useEffect(() => {
 		if (createType === 'editOrg') {
 			setLoader(true);
-			const data = `organisationId=${currentItem.organisationId}`;
+			const data = `organisationId=${currentItem.teamId}`;
 			getOrganization(data)
 				.then((response) => {
 					setLoader(false);
