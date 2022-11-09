@@ -22,6 +22,7 @@ const INITIAL_STATE = {
 	manageOrgResult: [],
 	manageOrgError: '',
 	manageTeamBox: {},
+	newTeamSaved: false,
 };
 
 export default function organizationReducer(state = INITIAL_STATE, action) {
@@ -217,6 +218,11 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				manageOrgPending: false,
 				manageOrgSuccess: false,
 				manageOrgError: action.error,
+			};
+		case actionTypes.IS_ADD_TEAM_UPDATED:
+			return {
+				...state,
+				newTeamSaved: action.payload,
 			};
 		default:
 			return state;
