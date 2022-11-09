@@ -30,7 +30,7 @@ import CreateOrganization from '../CreateOrganization';
 import { EditOrganization } from '../EditOrganization/EditOrganization';
 
 export const ManageOrganization: React.FC<any> = (props: any) => {
-	const { isOnHoverVisible = true } = props;
+	const { isOnHoverVisible = true, openAddTeamDrawer, handleMenuClick, tabSelected } = props;
 	const { t } = useTranslation();
 	const [pageIndex, setPageIndex] = useState<number>(1);
 	const [pageSize, setPageSize] = useState<number>(10);
@@ -46,7 +46,6 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	const [totalUser, setTotalUser] = useState(0);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
 	const { enqueueSnackbar } = useSnackbar();
-
 
 	const handleUserOpen = (event: any) => {
 		setAnchorElUserSearch(event.currentTarget);
@@ -124,7 +123,6 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		fetchOrgList(payload);
 	};
 
-
 	const clearSearch = (searchText: any) => {
 		if (searchText === 'all') {
 			setPageIndex(1);
@@ -192,7 +190,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 
 	const closeDrawer = () => {
 		setDrawerProps({ createType: '', header: '' });
-	}
+	};
 
 	const handleChangeRowsPerPage = async (event: any) => {
 		let pSize = event.target.value;
@@ -223,13 +221,13 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 				message: message,
 				organisation,
 				isCancel,
-			})
+			});
 		} else if (organisation.parentId !== 0) {
 			setModalProps({
 				openDeleteModal: true,
 				open: false,
 				organisation,
-			})
+			});
 			// message = 'If you will delete this Organization, All the users will be moved to parent organization';
 		} else if (organisation.parentId === 0 && organisation.employeeCount > 0) {
 			isCancel = true;
@@ -248,7 +246,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		setModalProps({
 			openDeleteModal: false,
 			open: false,
-		})
+		});
 	};
 
 	const handleConfirmClick = async () => {
@@ -271,7 +269,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		setModalProps({
 			openDeleteModal: false,
 			open: false,
-		})
+		});
 	};
 	const handleOrgUpdate = () => {
 		fetchOrgList(payload);
@@ -529,16 +527,22 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 															title={t('editTeamLabel')}
 															id={`edit-org-btn-${item?.teamId}`}
 															handleClick={() => {
-																setDrawerProps({ createType: item.parentId === 0 ? 'editOrg' : 'editChild', header: 'Edit Child', currentItem: item });
+																setDrawerProps({
+																	createType: item.parentId === 0 ? 'editOrg' : 'editChild',
+																	header: 'Edit Child',
+																	currentItem: item,
+																});
 															}}
 														/>
-														{item.parentId !== 0 && <OKRButton
-															className='org-delete-btn'
-															icon={<DeleteIcon />}
-															title={t('deletTeamLabel')}
-															id={`delete-org-btn-${item?.teamId}`}
-															handleClick={(e) => handleDeleteOrganization(e, item)}
-														/>}
+														{item.parentId !== 0 && (
+															<OKRButton
+																className='org-delete-btn'
+																icon={<DeleteIcon />}
+																title={t('deletTeamLabel')}
+																id={`delete-org-btn-${item?.teamId}`}
+																handleClick={(e) => handleDeleteOrganization(e, item)}
+															/>
+														)}
 													</Box>
 												</Box>
 											</ListItem>
@@ -547,8 +551,8 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 													<Box className='org-user-info'>
 														<Box className='org-user-img' id={`org-user-img-${index}`}>
 															{item &&
-																item?.teamHeadResponse?.imagePath &&
-																item?.teamHeadResponse?.imagePath.trim() !== '' ? (
+															item?.teamHeadResponse?.imagePath &&
+															item?.teamHeadResponse?.imagePath.trim() !== '' ? (
 																<Avatar src={item?.teamHeadResponse?.imagePath} />
 															) : item && item?.teamHeadResponse?.firstName ? (
 																<Avatar>
@@ -710,6 +714,17 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 					handleConfirmClick={handleConfirmClick}
 					headingText={t('deleteOrgHeading')}
 					subHeading={t('deleteOrgSubHeading')}
+				/>
+			)}
+			{openAddTeamDrawer && (
+				<AddTeam
+					{...props}
+					fetchOrganization={props.fetchOrganization}
+					handleMenuClick={handleMenuClick}
+					openAddTeamDrawer={openAddTeamDrawer}
+					refreshList={tabSelected === 2}
+					fetchOrgList={fetchOrgList}
+					payload={payload}
 				/>
 			)}
 		</Box>
