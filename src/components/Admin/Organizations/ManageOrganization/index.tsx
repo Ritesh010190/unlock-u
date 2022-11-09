@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import { CrossIcon, DeleteIcon, EditIcon, SearchIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/manageOrganization.scss';
-import { getManageOrgList, updateTeamSaved } from '../../../../action/organization';
+import { getManageOrgList } from '../../../../action/organization';
 import { useDispatch, useSelector } from 'react-redux';
 import { TeamColumn } from './TeamColumn';
 import { getMonthDateYear, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';

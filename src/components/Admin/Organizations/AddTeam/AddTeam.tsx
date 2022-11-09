@@ -11,7 +11,6 @@ import ImageEditor from '../ImageEditor';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
-import { useDispatch, useSelector } from 'react-redux';
 
 export const AddTeam: React.FC<any> = (props) => {
 	const {
@@ -67,7 +66,6 @@ export const AddTeam: React.FC<any> = (props) => {
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 	const [isSaveInProgress, setIsSaveInProgress] = useState(false);
 	const [tlStatus, setTlStatus] = useState(false);
-	const dispatch = useDispatch();
 
 	useEffect(() => {
 		if (isEditForm === true && teamDetails) {
@@ -295,7 +293,7 @@ export const AddTeam: React.FC<any> = (props) => {
 				setFormError({});
 				showApiMsgs(response?.data?.messageList?.messageSuccess, 'success');
 				if (refreshList === true) {
-					props.fetchOrgListing(props.payload);
+					props.fetchOrgList(props.payload);
 				}
 				handleMenuClick(event, 'addNewTeam');
 			} else {
