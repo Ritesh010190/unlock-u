@@ -78,6 +78,8 @@ export const Admin: React.FC<any> = (props: any) => {
 						addUserClick={handleMenuClick}
 						openCreateUserDrawer={openCreateUserDrawer}
 						setOpenCreateUserDrawer={setOpenCreateUserDrawer}
+						openAddTeamDrawer={openAddTeamDrawer}
+						handleMenuClick={handleMenuClick}
 					/>
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={1} className='admin-role-tab'>
@@ -86,6 +88,7 @@ export const Admin: React.FC<any> = (props: any) => {
 						tabSelected={tabSelected}
 						openRolePermissionDrawer={openRolePermissionDrawer}
 						handleMenuClick={handleMenuClick}
+						openAddTeamDrawer={openAddTeamDrawer}
 					/>
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={2} className='admin-org-tab'>

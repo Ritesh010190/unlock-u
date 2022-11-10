@@ -8,6 +8,7 @@ import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import CloneRoleComponent from '../CommonComponent/CloneRoleDialog';
 import { Enums } from '../../../config/enums';
+import { AddTeam } from '../Organizations/AddTeam/AddTeam';
 
 export const RolesPermissionList: React.FC<any> = (props) => {
 	const {
@@ -349,6 +350,15 @@ export const RolesPermissionList: React.FC<any> = (props) => {
 				handleCloseModal={handleCloneRole}
 				handleCloneSubmit={handleCloneSubmit}
 			/>
+			{props.openAddTeamDrawer && (
+				<AddTeam
+					{...props}
+					handleMenuClick={handleMenuClick}
+					openAddTeamDrawer={props.openAddTeamDrawer}
+					refreshList={false}
+					fetchOrgList={() => {}}
+				/>
+			)}
 		</Fragment>
 	);
 };
