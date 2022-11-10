@@ -205,3 +205,13 @@
 		// }
 	}
 }
+.download-status-link {
+	svg {
+		path {
+			fill: $color-primary1;
+		}
+	}
+	a {
+		color: $color-primary1;
+	}
+}
