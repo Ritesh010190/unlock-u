@@ -605,7 +605,6 @@ export const AddTeam: React.FC<any> = (props) => {
 		setLoader(true);
 		const response: any = await dispatch(addBulkTeamUpload(formData));
 
-		console.log('res', response);
 		if (response.data && response.data.status === 200) {
 			setLoader(false);
 			setUploadFileData({

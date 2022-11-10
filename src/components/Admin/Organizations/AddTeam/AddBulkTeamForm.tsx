@@ -49,7 +49,6 @@ export const AddBulkTeamForm: React.FC<any> = (props) => {
 				selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
 			}
 		}, 15);
-		console.log(file, uploadFileData);
 	};
 
 	/**
@@ -86,7 +85,6 @@ export const AddBulkTeamForm: React.FC<any> = (props) => {
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
-	console.log("errorlogmsg",statusLogMessage);
 
 	return (
 		<>
