@@ -1,7 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import { Box } from '@material-ui/core';
 import { AdminTabPanel } from './AdminListingTabs';
-import Organizations from './Organizations';
 import { SubHeader } from './SubHeader';
 import { RolesPermissionList } from './AddRolePermission';
 import { checkPermission } from '../../config/rolePermission';
@@ -113,9 +112,6 @@ export const Admin: React.FC<any> = (props: any) => {
 						/>
 					)}
 				</AdminTabPanel>
-				{/* <AdminTabPanel value={tabSelected} index={3} className='admin-org-tab'>
-					<OrgChartWrapper {...props} tabSelected={tabSelected} />
-				</AdminTabPanel> */}
 
 				{openRolePermissionDrawer && (tabSelected === 0 || tabSelected === 2) && (
 					<RolesPermissionList

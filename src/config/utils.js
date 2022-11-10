@@ -981,6 +981,20 @@ export const openPost = (url, params) => {
 	window.open(url + params.payload, '_blank');
 };
 
+const getRootNodeChild = (apiData, currentItem) => {
+	const rootNode = apiData && apiData.length ? [...apiData] : [];
+	const data = rootNode && rootNode.length ? rootNode.filter((item) => item.parentId === currentItem.teamId) : [];
+	data.map((item) => {
+		const childCount = getNodes(rootNode, item);
+		item.hasChild = childCount ? true : false;
+		item.hasParent = true;
+		delete item.level;
+		return item;
+	});
+
+	return data;
+};
+
 const getNodes = (allData, currentItem) => {
 	const nodes = allData && allData.length ? allData.filter((item) => item.parentId === currentItem.teamId) : [];
 	return nodes && nodes.length ? nodes.length : 0;
@@ -993,9 +1007,6 @@ export const getLevelOneData = (orgChartData, currentItem) => {
 		const data = rootNode && rootNode.length ? rootNode.filter((item) => item.parentId === currentItem.teamId) : [];
 		data.map((item) => {
 			const childCount = getNodes(rootNode, item);
-			// item.id = Math.floor(Math.random() * 10000);
-			// item.hasChild = false;
-			// item.childTeamsCount = childCount;
 			item.hasChild = childCount ? true : false;
 			item.hasParent = true;
 			delete item.level;
@@ -1009,11 +1020,9 @@ export const getLevelOneData = (orgChartData, currentItem) => {
 			.filter((rec) => rec.level === 0)
 			.map((item) => {
 				const childCount = getNodes(rootNode, item);
-				// item.id = Math.floor(Math.random() * 10000);
-				// item.childTeamsCount = childCount;
 				item.hasChild = childCount ? true : false;
 				item.hasParent = false;
-				item.children = [];
+				item.children = getRootNodeChild(apiData, item) || [];
 				return item;
 			});
 

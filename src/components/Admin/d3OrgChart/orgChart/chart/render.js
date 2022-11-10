@@ -3,54 +3,55 @@ import ReactDOM from 'react-dom';
 import d3 from 'd3';
 // import { wrapText, helpers, covertImageToBase64 } from '../utils';
 import wrapText from '../utils/wrapText';
-import { getCursorForNode, getTextForTitle } from '../utils/helpers';
-import covertImageToBase64 from '../utils/covertImageToBase64';
+import { getCursorForNode } from '../utils/helpers'; //getTextForTitle
+// import covertImageToBase64 from '../utils/covertImageToBase64';
 import renderLines from './renderLines';
 import exportOrgChartImage from './exportOrgChartImage';
 import exportOrgChartPdf from './exportOrgChartPdf';
 import onClick from './onClick';
-import { iconLink, profileLink } from './components/iconLink';
+// import { iconLink, profileLink } from './components/iconLink';
 import supervisorIcon from './components/supervisorIcon';
-import profileIcon from '../../assets/profileIcon.svg';
-import teamIcon from '../../assets/teamIcon.svg';
-import userIcon from '../../assets/userIcon.svg';
+// import profileIcon from '../../assets/profileIcon.svg';
+// import teamIcon from '../../assets/teamIcon.svg';
+// import userIcon from '../../assets/userIcon.svg';
 import plusIcon from '../../assets/plusIcon.svg';
+import minusIcon from '../../assets/minusIcon.svg';
 import { ChatTile } from '../ChatTile';
-import { id } from 'date-fns/locale';
+// import { id } from 'date-fns/locale';
 
 const CHART_NODE_CLASS = 'org-chart-node';
-const PERSON_LINK_CLASS = 'org-chart-person-link';
+// const PERSON_LINK_CLASS = 'org-chart-person-link';
 const PERSON_NAME_CLASS = 'org-chart-person-name';
 const PERSON_TITLE_CLASS = 'org-chart-person-title';
 const PERSON_HIGHLIGHT = 'org-chart-person-highlight';
-const PERSON_REPORTS_CLASS = 'org-chart-person-reports';
+// const PERSON_REPORTS_CLASS = 'org-chart-person-reports';
 
 export default function render(config) {
 	const {
 		svgroot,
+		nodePaddingX,
+		nameColor,
+		titleColor,
+		reportsColor,
+		onPersonLinkClick,
+		loadImage,
+		elemWidth,
+		margin,
 		svg,
 		tree,
 		animationDuration,
 		nodeWidth,
 		nodeHeight,
-		nodePaddingX,
 		nodePaddingY,
 		nodeBorderRadius,
 		backgroundColor,
-		nameColor,
-		titleColor,
-		reportsColor,
 		borderColor,
 		avatarWidth,
 		lineDepthY,
 		treeData,
 		sourceNode,
-		onPersonLinkClick,
-		loadImage,
 		downloadImageId,
 		downloadPdfId,
-		elemWidth,
-		margin,
 		onConfigChange,
 		handleViewOrganization,
 		isOrgChart,
@@ -91,7 +92,6 @@ export default function render(config) {
 		.insert('g')
 		.attr('class', CHART_NODE_CLASS)
 		.attr('transform', `translate(${parentNode.x0}, ${parentNode.y0})`);
-	// .on('click', onClick(config));
 
 	// Person Card Shadow
 	nodeEnter
@@ -148,146 +148,6 @@ export default function render(config) {
 			);
 	});
 
-	// nodeEnter.append();
-
-	// Person's Name
-	// nodeEnter
-	// 	.append('text')
-	// 	.attr('class', PERSON_NAME_CLASS + ' unedited')
-	// 	.attr('x', namePos.x)
-	// 	.attr('y', namePos.y)
-	// 	.attr('dy', '.2em')
-	// 	.style('cursor', 'pointer')
-	// 	.style('fill', nameColor)
-	// 	.style('font-size', 14)
-	// 	.text((d) => d.person.name);
-	// // .on('click', onParentClick(config))
-	/*
-	// Person's Name
-	nodeEnter
-		.append('text')
-		.attr('class', PERSON_NAME_CLASS + ' unedited')
-		.attr('x', nodeWidth / 2)
-		.attr('y', avatarPos.y + 20)
-		.attr('dy', '.2em')
-		.style('cursor', 'pointer')
-		.style('fill', nameColor)
-		.style('font-size', 14)
-		.style('font-weight', 700)
-		.text((d) => d.teamName);
-	// .on('click', onParentClick(config))
-
-	// Person's Title
-	nodeEnter
-		.append('text')
-		.attr('class', PERSON_TITLE_CLASS + ' unedited')
-		.attr('x', nodeWidth / 2)
-		.attr('y', namePos.y)
-		.attr('dy', '0.1em')
-		.style('font-size', 14)
-		.style('cursor', 'pointer')
-		.style('fill', titleColor)
-		.text((d) => d.teamHeadName);
-
-	nodeEnter
-		.append('image')
-		.attr('width', 18)
-		.attr('height', 18)
-		.attr('x', nodeWidth / 2 - 65)
-		.attr('y', namePos.y - 10)
-		.attr('stroke', borderColor)
-		.attr('href', profileIcon)
-		.attr('src', profileIcon);
-
-	nodeEnter
-		.append('text')
-		.attr('class', PERSON_TITLE_CLASS + ' unedited')
-		.attr('x', 60)
-		.attr('y', namePos.y + 30)
-		.attr('dy', '0.1em')
-		.style('font-size', 14)
-		.style('cursor', 'pointer')
-		.style('fill', titleColor)
-		.text((d) => (d.childTeamsCount ? `${d.childTeamsCount} Teams` : `No Teams`));
-
-	nodeEnter
-		.append('image')
-		.attr('width', 18)
-		.attr('height', 18)
-		.attr('x', 20)
-		.attr('y', namePos.y + 15)
-		.attr('stroke', borderColor)
-		.attr('href', teamIcon)
-		.attr('src', teamIcon);
-
-	nodeEnter
-		.append('text')
-		.attr('class', PERSON_TITLE_CLASS + ' unedited')
-		.attr('x', nodeWidth - 40)
-		.attr('y', namePos.y + 30)
-		.attr('dy', '0.1em')
-		.style('font-size', 14)
-		.style('cursor', 'pointer')
-		.style('fill', titleColor)
-		.text((d) => (d.employeeCount ? `${d.employeeCount} Members` : `No Members`));
-
-	nodeEnter
-		.append('image')
-		.attr('width', 18)
-		.attr('height', 18)
-		.attr('x', nodeWidth - 90)
-		.attr('y', namePos.y + 15)
-		.attr('stroke', borderColor)
-		.attr('href', userIcon)
-		.attr('src', userIcon);
-
-	// Person's Reports
-	// nodeEnter
-	// 	.append('text')
-	// 	.attr('class', PERSON_REPORTS_CLASS)
-	// 	.attr('x', nodeWidth / 2 - 5)
-	// 	.attr('y', namePos.y + nodePaddingY + heightForTitle)
-	// 	.attr('dy', '.9em')
-	// 	.style('font-size', 14)
-	// 	.style('font-weight', 400)
-	// 	.style('cursor', 'pointer')
-	// 	.style('fill', reportsColor)
-	// 	.text(getTextForTitle)
-	// 	.on('click', onClick(config));
-
-	// Person's Avatar
-	// nodeEnter
-	// 	.append('image')
-	// 	.attr('id', (d) => `image-${d.id}`)
-	// 	// .attr('width', avatarWidth)
-	// 	// .attr('height', avatarWidth)
-	// 	// .attr('x', avatarPos.x)
-	// 	// .attr('y', avatarPos.y)
-	// 	.style('background-color', 'blue')
-	// 	.attr('width', 30)
-	// 	.attr('height', 30)
-	// 	.attr('x', nodeWidth / 2 - 15)
-	// 	.attr('y', namePos.y + nodePaddingY + heightForTitle)
-	// 	.attr('stroke', borderColor)
-	// 	.attr('s', (d) => {
-	// 		const ss =
-	// 			d.hasChild && d.expandCollapseImage
-	// 				? d.expandCollapseImage
-	// 				: loadImage(d).then((res) => {
-	// 						covertImageToBase64(res, function (dataUrl) {
-	// 							d3.select(`#image-${d.id}`).attr('src', dataUrl);
-	// 							d.expandCollapseImage = dataUrl;
-	// 						});
-	// 						// d.hasImage = true;
-	// 						return d.expandCollapseImage;
-	// 				  });
-	// 	})
-	// 	.attr('src', (d) => d.expandCollapseImage)
-	// 	.style('cursor', 'pointer')
-	// 	.attr('href', (d) => d.expandCollapseImage)
-	// 	.on('click', onClick(config));
-	// // .attr('clip-path', 'url(#avatarClip)');
-*/
 	const heightForTitle = 10; // getHeightForText(d.person.title)
 	nodeEnter
 		.append('image')
@@ -297,27 +157,11 @@ export default function render(config) {
 		.attr('x', nodeWidth / 2 - 9)
 		.attr('y', namePos.y + nodePaddingY - heightForTitle)
 		.attr('stroke', borderColor)
-		.attr('href', plusIcon)
+		.attr('href', (d) => (d?.children ? minusIcon : plusIcon))
 		.attr('src', plusIcon)
 		.style('cursor', 'pointer')
 		.style('display', (d) => (d?.hasChild ? '' : 'none'))
 		.on('click', onClick(config));
-
-	// Person's Link
-	// const nodeLink = nodeEnter
-	// 	.append('a')
-	// 	.attr('id', (d) => `expand_collapse_${d.id}`)
-	// 	.attr('class', PERSON_LINK_CLASS)
-	// 	.attr('display', (d) => (d?.hasChild ? '' : 'none'))
-	// 	.on('click', onClick(config));
-
-	// iconLink({
-	// 	svg: nodeLink,
-	// 	x: nodeWidth / 2 - 5,
-	// 	y: namePos.y + nodePaddingY + heightForTitle,
-	// 	// x: nodeWidth - 20,
-	// 	// y: 8,
-	// });
 
 	// Transition nodes to their new position.
 	const nodeUpdate = node
