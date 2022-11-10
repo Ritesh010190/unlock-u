@@ -13,6 +13,7 @@ import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
 import AlertDialog from '../../Common/Dialog';
+import { SearchLinkingKr } from '../../Common/LinkingKr';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const { userDetail, checkInResult, showApiMsgs, checkinMasterData, getCheckinMasterData } = props;
@@ -315,6 +316,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							/>
 						</Box>
 					)}
+				</Box>
+				<Box>
+					<SearchLinkingKr />
 				</Box>
 				<Box className='check-ins-content'>
 					<Box className='col-two-third'>
