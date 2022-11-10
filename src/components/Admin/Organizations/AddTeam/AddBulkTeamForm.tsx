@@ -153,6 +153,11 @@ export const AddBulkTeamForm: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
+				<Box className='note-text' id='uploaded-file-details'>
+					<Typography variant='body1' className='short-des-text'>
+						<strong>{t('RoleEditNote')}:</strong> {t('bulkTeamUploadNote')}
+					</Typography>
+				</Box>
 				<Box id='bottom-scroll'></Box>
 			</Box>
 

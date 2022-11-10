@@ -1088,5 +1088,6 @@
 	"manageOrgnizationsLevel": "Manage Organizations",
 	"addBulkTeams":"Add Bulk Teams",
 	"bulkTeamUploadHeading": " to add team in bulk.",
-	"downloadStatusReportsText": "Download Status Reports"
+	"downloadStatusReportsText": "Download Status Reports",
+	"bulkTeamUploadNote":"If parent team is left blank then the team would be linked to main"
 }
