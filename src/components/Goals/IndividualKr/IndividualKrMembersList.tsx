@@ -297,6 +297,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 
 export const UserInfo = (props: any) => {
 	let kr = props.userInfo;
+	//console.log(props.userInfo);
 	return (
 		<Box className='user-info '>
 			<Box className='user-img' id={`kr-user-img-${kr.employeeId}`}>
@@ -322,6 +323,7 @@ export const UserInfo = (props: any) => {
 					<Typography variant='h4' id={`kr-user-name-${kr.employeeId}`}>
 						{kr.fullName}
 					</Typography>
+					<Typography>{kr.emailId}</Typography>
 					{kr.isParent && (
 						<Typography
 							variant='subtitle2'

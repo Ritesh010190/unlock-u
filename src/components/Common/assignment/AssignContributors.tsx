@@ -173,6 +173,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}, 100);
 	};
 	const prepareIndividualData = () => {
+		console.log(contributorDetails);
 		let contributorsList: any[] = [];
 		let selVal: any[] = [];
 		contributorDetails.forEach((childData: any) => {
@@ -319,7 +320,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				imagePath: '',
 			});
 		}
-		
+
 		let ownerId = 0;
 		if (actionType === 'editKR' && okr?.goalTypeId) {
 			ownerId = okr.owner;
@@ -497,7 +498,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
 				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.TWO,
-				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName :  t('acceptedOkr'),
+				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName : t('acceptedOkr'),
 				isSelfCreation: existingContributor.length > 0 ? existingContributor[0].isSelfCreation : false,
 				score: 0,
 				startDate: isParent === true ? contributorDetail.startDate : selectedTeam.startDate,
@@ -506,10 +507,14 @@ export const AssignContributors: React.FC<any> = (props) => {
 				targetValue: isParent === true ? contributorDetail.targetValue : selectedTeam.targetValue,
 				krAssignerMessage: contributorDetail.krAssignerMessage,
 				imagePath: selectedTeam.imagePath,
-				goalStatusId:  actionType === 'editKR' ? (okr.goalStatusId || 2) : 2,
+				goalStatusId: actionType === 'editKR' ? okr.goalStatusId || 2 : 2,
 				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 				year: props.userSelectedCycle?.year,
-				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID === 'external' ? selectedTeam.userTeamId : selectedTeam.parentID,
+				teamId: selectedTeam.isParent
+					? selectedTeam.id
+					: selectedTeam.parentID === 'external'
+					? selectedTeam.userTeamId
+					: selectedTeam.parentID,
 				teamName: selectedTeam.teamName,
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
 				colorCode: selectedTeam.teamcolorCode,
@@ -562,7 +567,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
 				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.TWO,
-				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName :  t('acceptedOkr'),
+				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName : t('acceptedOkr'),
 				isSelfCreation: existingContributor.length > 0 ? existingContributor[0].isSelfCreation : false,
 				score: 0,
 				startDate: selectedTeam.startDate,
@@ -570,7 +575,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				startValue: selectedTeam.startValue,
 				targetValue: selectedTeam.targetValue,
 				imagePath: selectedTeam.imagePath,
-				goalStatusId: actionType === 'editKR' ? (okr.goalStatusId || 2) : 2,
+				goalStatusId: actionType === 'editKR' ? okr.goalStatusId || 2 : 2,
 				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 				year: props.userSelectedCycle?.year,
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
