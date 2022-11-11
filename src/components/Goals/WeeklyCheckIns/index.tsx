@@ -317,9 +317,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						</Box>
 					)}
 				</Box>
-				<Box>
+				{/* <Box>
 					<SearchLinkingKr />
-				</Box>
+				</Box> */}
 				<Box className='check-ins-content'>
 					<Box className='col-two-third'>
 						<Box className='check-ins-content-head'>
