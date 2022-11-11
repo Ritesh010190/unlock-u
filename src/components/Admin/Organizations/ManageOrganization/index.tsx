@@ -680,10 +680,10 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 														<Typography variant='subtitle2'>
 															{item?.createdByName?.length > 20 ? (
 																<Tooltip title={item?.createdByName} arrow>
-																	<span>{item?.createdByName.substring(0, 20)}...</span>
+																	<span>{`By: ${item?.createdByName.substring(0, 20)}...`}</span>
 																</Tooltip>
 															) : (
-																item?.createdByName
+																<>{`By: ${item?.createdByName} `}</>
 															)}
 														</Typography>
 													) : (
@@ -700,10 +700,10 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 														<Typography variant='subtitle2'>
 															{item?.updatedByName?.length > 20 ? (
 																<Tooltip title={item?.updatedByName} arrow>
-																	<span>{item?.updatedByName.substring(0, 20)}...</span>
+																	<span>{`By: ${item?.updatedByName.substring(0, 20)}...`}</span>
 																</Tooltip>
 															) : (
-																item?.updatedByName
+																<>{`By: ${item?.updatedByName} `}</>
 															)}
 														</Typography>
 													) : (
