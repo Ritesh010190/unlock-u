@@ -38,6 +38,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 		uploadFileData,
 		statusLogMessage,
 		setBulkTeamEdited,
+		downloadButtonClass,
 	} = props;
 	const { t } = useTranslation();
 	const [inlineEdit, setInlineEdit] = React.useState(false);
@@ -278,6 +279,7 @@ export const AddTeamForm: React.FC<any> = (props) => {
 							uploadFileData={uploadFileData}
 							statusLogMessage={statusLogMessage}
 							setBulkTeamEdited={setBulkTeamEdited}
+							downloadButtonClass={downloadButtonClass}
 						/>
 					</>
 				) : (
