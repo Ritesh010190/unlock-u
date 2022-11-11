@@ -292,7 +292,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								id='org-list-pagination'
 								count={totalUser}
 								page={pageIndex > 1 ? pageIndex - 1 : 0}
-								onChangePage={handleChangePage}
+								// onChangePage={handleChangePage}
 								onPageChange={handleChangePage}
 								rowsPerPage={pageSize}
 								onChangeRowsPerPage={handleChangeRowsPerPage}

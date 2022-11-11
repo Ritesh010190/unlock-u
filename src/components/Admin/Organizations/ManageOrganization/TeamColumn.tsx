@@ -11,7 +11,7 @@ export const TeamColumn: React.FC<any> = (props: any) => {
 			<ListItem component='div' className='manage-org-team-column' id='org-user-box'>
 				<Typography variant='h2' className='mng-org-head'>
 					<ActiveUserIcon />
-					{organizationBox.activeUserCount}
+					{organizationBox?.activeUserCount}
 				</Typography>
 
 				<Typography variant='h5' className='mng-org-middle'>
@@ -24,7 +24,7 @@ export const TeamColumn: React.FC<any> = (props: any) => {
 			</ListItem>
 			<ListItem component='div' className='manage-org-team-column' id='org-team-box'>
 				<Typography variant='h2' className='mng-org-head'>
-					<AddUserIcon /> {organizationBox.activeTeamCount}
+					<AddUserIcon /> {organizationBox?.activeTeamCount}
 				</Typography>
 
 				<Typography variant='h5' className='mng-org-middle'>
