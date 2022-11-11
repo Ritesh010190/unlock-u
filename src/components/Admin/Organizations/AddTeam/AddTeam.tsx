@@ -605,7 +605,6 @@ export const AddTeam: React.FC<any> = (props) => {
 		formData.append('formFile', file.filePath);
 		setLoader(true);
 		const response: any = await dispatch(addBulkTeamUpload(formData));
-
 		if (response.data && response.data.status === 200) {
 			setLoader(false);
 			setUploadFileData({
@@ -642,15 +641,8 @@ export const AddTeam: React.FC<any> = (props) => {
 	 * handle Upload Bulk Team on click of save
 	 */
 	const uploadBulkTeam = async (e: any) => {
-		const format = [
-			'application/vnd.ms-excel',
-			'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-			'text/csv',
-		];
 		if (uploadFileData.fileSize >= 1024) {
 			enqueueSnackbar(t('fileSize1MB'), { variant: 'error', autoHideDuration: 5000 });
-		} else if (!format.includes(uploadFileData.fileType.toLowerCase())) {
-			enqueueSnackbar(t('fileType4BulkUpload'), { variant: 'error', autoHideDuration: 5000 });
 		} else {
 			let fileObj = { filePath: uploadFileData.filePath, fileName: uploadFileData.fileName };
 			validateBulkTeam(fileObj);
