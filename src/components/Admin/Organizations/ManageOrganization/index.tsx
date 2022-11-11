@@ -279,7 +279,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		<Box className='manage-org-area'>
 			{/* Remove the above box when this component bind under org Tab */}
 			<Box className='admin-tabpanel-inner'>
-				{<TeamColumn {...props} organizationBox={organizationBox} />}
+				{teamBox && teamBox.length ? <TeamColumn {...props} organizationBox={organizationBox} /> : <></>}
 				<Box className='admin-tabpanel-head'>
 					<Box className='admin-tabpanel-head-left'>
 						<Typography variant='h2'>{t('manageOrgnizationsLevel')}</Typography>
