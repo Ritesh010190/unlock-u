@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useState, useEffect, useRef } from 'react';
-import { Box, List, ListItem, Typography } from '@material-ui/core';
+import { Box, List, ListItem, TextareaAutosize, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
@@ -152,6 +152,18 @@ export const QuesAns: React.FC<any> = (props) => {
 					</Box>
 				) : (
 					<Box className='ques-ans-list'>
+						<Box className='ques-ans-list-inner'>
+							<Typography className='qa-list-index'>1</Typography>
+							<Typography variant='h3'>What did I accomplish?​</Typography>
+							<Box className='ans-box editior-pane'>
+								<TextField
+									className='accomplish-answer'
+									id='accomplish-answer'
+									placeholder='Type “/” to link with Key Result'
+									multiline
+								/>
+							</Box>
+						</Box>
 						{checkInData &&
 							checkInData.length > 0 &&
 							checkInData.map((item: any, index: number) => (
@@ -160,7 +172,7 @@ export const QuesAns: React.FC<any> = (props) => {
 									<Typography variant='h3'>{item.checkInPoints}</Typography>
 									<Box className='ans-box editior-pane'>
 										{canCheckInEdit() && !(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
-											<CkEditor 
+											<CkEditor
 												{...props}
 												className={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
 												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}

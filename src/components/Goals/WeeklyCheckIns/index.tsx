@@ -326,9 +326,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						</Box>
 					)}
 				</Box>
-				<Box>
-					<TextField value={createTaskValue} onChange={handleTaskChange} />
-				</Box>
 				<Box className='check-ins-content'>
 					<Box className='col-two-third'>
 						<Box className='check-ins-content-head'>
