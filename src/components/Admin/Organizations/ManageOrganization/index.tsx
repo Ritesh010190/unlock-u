@@ -557,9 +557,9 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 															) : item && item?.teamHeadResponse?.firstName ? (
 																<Avatar>
 																	{getUserName({
-																		firstName: '',
-																		lastName: '',
-																		fullName: item?.teamName,
+																		firstName: item?.teamHeadResponse?.firstName,
+																		lastName: item?.teamHeadResponse?.lastName,
+																		fullName: '',
 																	})}
 																</Avatar>
 															) : (
@@ -567,11 +567,43 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 															)}
 														</Box>
 														<Box className='org-user-info-details' id={`org-user-info-${index}`}>
-															<Typography>
-																{item?.teamHeadResponse?.firstName} {item?.teamHeadResponse?.lastName}
-															</Typography>
-															<Typography variant='subtitle2'>{item?.teamHeadResponse?.designation}</Typography>
-															<Typography className='subtitle3'>{item?.teamHeadResponse?.emailId}</Typography>
+															{(item?.teamHeadResponse?.firstName + item?.teamHeadResponse?.lastName).length > 20 ? (
+																<Tooltip
+																	title={item?.teamHeadResponse?.firstName + ' ' + item?.teamHeadResponse?.lastName}
+																	arrow
+																>
+																	<Typography>
+																		{(
+																			item?.teamHeadResponse?.firstName +
+																			' ' +
+																			item?.teamHeadResponse?.lastName
+																		).substring(0, 20)}
+																		...
+																	</Typography>
+																</Tooltip>
+															) : (
+																<Typography>
+																	{item?.teamHeadResponse?.firstName} {item?.teamHeadResponse?.lastName}
+																</Typography>
+															)}
+															{item?.teamHeadResponse?.designation?.length > 25 ? (
+																<Tooltip title={item?.teamHeadResponse?.designation} arrow>
+																	<Typography variant='subtitle2'>
+																		{item?.teamHeadResponse?.designation.substring(0, 25)}...
+																	</Typography>
+																</Tooltip>
+															) : (
+																<Typography variant='subtitle2'>{item?.teamHeadResponse?.designation}</Typography>
+															)}
+															{item?.teamHeadResponse?.emailId?.length > 30 ? (
+																<Tooltip title={item?.teamHeadResponse?.emailId} arrow>
+																	<Typography className='subtitle3'>
+																		{item?.teamHeadResponse?.emailId.substring(0, 30)}...
+																	</Typography>
+																</Tooltip>
+															) : (
+																<Typography className='subtitle3'>{item?.teamHeadResponse?.emailId}</Typography>
+															)}
 														</Box>
 													</Box>
 												) : (
@@ -644,9 +676,19 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 													<Typography variant='h4' id={`created-on-${index}`}>
 														{getMonthDateYear(item?.createdOn)}
 													</Typography>
-													<Typography variant='subtitle2' id={`created-by-${index}`}>
-														{item?.createdByName?.trim()?.length > 0 ? `By: ${item?.createdByName}` : ''}
-													</Typography>
+													{item?.createdByName?.trim()?.length > 0 ? (
+														<Typography variant='subtitle2'>
+															{item?.createdByName?.length > 20 ? (
+																<Tooltip title={item?.createdByName} arrow>
+																	<span>{item?.createdByName.substring(0, 20)}...</span>
+																</Tooltip>
+															) : (
+																item?.createdByName
+															)}
+														</Typography>
+													) : (
+														<></>
+													)}
 												</Box>
 											</ListItem>
 											<ListItem className='org-col6'>
@@ -654,9 +696,22 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 													<Typography variant='h4' id={`updated-on-${index}`}>
 														{getMonthDateYear(item?.updatedOn)}
 													</Typography>
-													<Typography variant='subtitle2' id={`updated-by-${index}`}>
+													{item?.updatedByName?.trim()?.length > 0 ? (
+														<Typography variant='subtitle2'>
+															{item?.updatedByName?.length > 20 ? (
+																<Tooltip title={item?.updatedByName} arrow>
+																	<span>{item?.updatedByName.substring(0, 20)}...</span>
+																</Tooltip>
+															) : (
+																item?.updatedByName
+															)}
+														</Typography>
+													) : (
+														<></>
+													)}
+													{/* <Typography variant='subtitle2' id={`updated-by-${index}`}>
 														{item?.updatedByName?.trim()?.length > 0 ? `By: ${item?.updatedByName}` : ''}
-													</Typography>
+													</Typography> */}
 												</Box>
 											</ListItem>
 										</List>
