@@ -37,6 +37,10 @@
 		@include border-radius(6px);
 		@include flex;
 		@include justify-content('space-between');
+		.col-one {
+			width: 100%;
+			padding: 0 30px;
+		}
 		.col-one-third {
 			width: 410px;
 			padding: 0 20px;
@@ -48,16 +52,22 @@
 		}
 		.check-ins-content-head {
 			padding: 40px 0 20px;
+			@include flex;
 			.user-avatar {
 				width: 80px;
 				height: 80px;
 				@include border-radius(100%);
 				font-size: 2em;
+				margin-top: 0px;
 			}
 			.user-info-details {
 				position: relative;
 				flex: 1 1;
 				width: calc(100% - 95px);
+			}
+			.user-info {
+				margin-right: 60px;
+				@include align-items(center);
 			}
 		}
 		.back-to-main {
@@ -446,38 +456,104 @@
 }
 .tab-scroller {
 	width: auto;
-	max-width: 610px;
-	margin-top: 0.625em;
+	max-width: 690px;
+	margin-top: 0;
+	position: relative;
 	@include flex;
+	.MuiTabs-scroller {
+		position: static;
+	}
 	.MuiTabs-root {
 		min-height: 36px;
 		background: $color-bg-tabscroller;
 		padding: 0px;
 		@include border-radius(100px);
+		max-height: 74px;
 	}
 	.MuiTab-root {
-		padding: 10px 6px;
-		@include border-radius(100px);
-		font-size: $font-size-h6;
-		font-weight: $font-weight-bold;
-		line-height: $line-height5;
-		text-transform: uppercase !important;
-		color: $color-primary2;
-		min-width: 130px;
-		margin: 5px 2px;
-		min-height: 36px;
+		min-width: 140px;
+		margin: 0px;
+		padding: 13px 2px 5px;
 		opacity: 1;
+		.MuiTouchRipple-root {
+			display: none;
+		}
+		.tab-text {
+			padding: 6px 6px;
+			@include border-radius(100px);
+			font-size: $font-size-h6;
+			font-weight: $font-weight-bold;
+			line-height: $line-height5;
+			text-transform: none;
+			color: $color-primary2;
+			border: 1.4px solid $color-white;
+			min-width: 142px;
+			min-height: 32px;
+			background-color: $color-white;
+			margin: 0px 8px 0 0;
+			@include flex;
+			@include align-items(center);
+			@include justify-content(center);
+		}
 		.MuiTab-wrapper {
-			flex-direction: row;
+			flex-direction: column;
 		}
 		&.Mui-selected {
-			background-color: $color-white;
-			@include default-shadow;
-			color: $color-primary1;
+			.tab-text {
+				background-color: $color-white;
+				//@include default-shadow;
+				color: $color-primary1;
+				@include box-shadow(4px 5px 9px rgba(41, 41, 41, 0.1));
+			}
+			&.exc-plan-tab {
+				.tab-text {
+					background: $color-secondary1;
+					color: $color-white;
+					border-color: $color-white;
+					@include box-shadow(4px 5px 9px rgba(115, 143, 181, 0.3));
+				}
+			}
+		}
+		&.accomplished-tab {
+			.accomplished {
+				opacity: 0;
+			}
+			&:first-child {
+				.accomplished {
+					opacity: 1;
+					position: absolute;
+					bottom: 14px;
+					left: 49px;
+				}
+				.tab-text {
+					margin-bottom: 20px;
+				}
+			}
+		}
+		&.exc-plan-tab {
+			.tab-text {
+				background: $color-secondary1;
+				color: $color-white;
+				border-color: $color-secondary1;
+				.week-status {
+					background: transparent;
+					border-color: $color-white;
+				}
+			}
+		}
+		.week-help-txt {
+			font-size: 10px;
+			font-weight: 700;
+			color: rgba($color-primary2, 0.3);
+			text-transform: uppercase;
+			margin-top: 2px;
 		}
 	}
 	.MuiTabScrollButton-root {
 		width: 36px;
+		background: #f8f9fb;
+		box-shadow: 6px 0 5px -5px rgba(41, 41, 41, 0.2);
+		max-height: 74px;
 		.MuiTouchRipple-root {
 			display: none;
 		}
@@ -511,4 +587,14 @@
 	box-shadow: none;
 	padding: 8px;
 	z-index: 9999 !important;
+}
+.MuiTabs-flexContainer,
+.tab-scroller .MuiTab-root,
+.MuiTabs-scrollable {
+	position: static;
+}
+.MuiTabs-scrollable {
+	& + .MuiTabScrollButton-root {
+		@include box-shadow(inset 7px 1px 10px -9px rgba(41, 41, 41, 0.2));
+	}
 }

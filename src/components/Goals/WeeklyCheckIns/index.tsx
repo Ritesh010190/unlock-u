@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Avatar, Box, Link, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, ClickAwayListener, Link, List, ListItem, TextField, Typography } from '@material-ui/core';
 import Select from 'react-select';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
@@ -25,6 +25,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [modalOpen, setModalOpen] = useState<boolean>(false);
 	const [isCheckinPermission, setIsCheckinPermission] = useState<boolean>(false);
 	const [createTaskValue, setCreateTaskValue] = useState<string>('');
+	const [linkedKr, setLinkedKr] = useState<any>({});
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue !== tabSelected) {
@@ -33,6 +34,13 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setTabSelected(newValue);
 		setIsEdit(false);
 	};
+
+	const [krList, setKrList] = useState<any>([
+		{ krTitle: 'kr1' },
+		{ krTitle: 'kr2' },
+		{ krTitle: 'kr3' },
+		{ krTitle: 'kr4' },
+	]);
 
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [currentDate, setCurrentDate] = useState<any>({});
@@ -45,6 +53,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [isDataLoaded, setIsDataLoaded] = useState<boolean>(false);
 	const [checkinVisibility, setCheckinVisibility] = useState<any>(0);
 	const [checkinVisibilityList, setCheckinVisibilityList] = useState<any>([]);
+	const [openKrList, setOpenKrList] = useState<boolean>(false);
 
 	useEffect(() => {
 		setSelectedUser(userDetail);
@@ -295,10 +304,32 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		const { value } = e.target;
 		setCreateTaskValue(value);
 		if (value.includes(' /')) {
-			console.log(value);
-			alert('Open KR');
+			setOpenKrList(true);
 		}
 	};
+
+	const handleKrListClickAway = () => {
+		setOpenKrList(false);
+	};
+
+	const handleKRLink = (e: any, kr: any) => {
+		setLinkedKr(kr);
+		let taskText = createTaskValue.split('/')[0];
+		setOpenKrList(false);
+		setCreateTaskValue(taskText);
+	};
+
+	useEffect(() => {
+		if (createTaskValue && openKrList && Boolean(linkedKr)) {
+			let searchKrVal = createTaskValue.split('/')[1];
+			let filterList = krList.filter((kr: any) => {
+				if (kr.krTitle.toLowerCase().includes(searchKrVal.toLowerCase())) {
+					return kr;
+				}
+			});
+			setKrList(filterList);
+		}
+	}, [createTaskValue]);
 
 	return (
 		<>
@@ -326,8 +357,23 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						</Box>
 					)}
 				</Box>
+				<Box>
+					<TextField value={createTaskValue} onChange={handleTaskChange} />
+					{linkedKr && linkedKr?.krTitle}
+					{openKrList && (
+						<ClickAwayListener onClickAway={handleKrListClickAway}>
+							<List>
+								{krList.map((item: any, index: number) => (
+									<ListItem key={index} onClick={(e) => handleKRLink(e, item)}>
+										{item.krTitle}
+									</ListItem>
+								))}
+							</List>
+						</ClickAwayListener>
+					)}
+				</Box>
 				<Box className='check-ins-content'>
-					<Box className='col-two-third'>
+					<Box className='col-one'>
 						<Box className='check-ins-content-head'>
 							<Box className='user-info'>
 								<Box className='user-img'>
@@ -356,15 +402,15 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 										{selectedUser.firstName} {selectedUser.lastName}
 									</Typography>
 									<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
-									<WeekRangeTabs
-										{...props}
-										tabSelected={tabSelected}
-										handleTabChange={handleTabChange}
-										checkInDates={checkInDates}
-										handleSelectDate={handleSelectDate}
-									/>
 								</Box>
 							</Box>
+							<WeekRangeTabs
+								{...props}
+								tabSelected={tabSelected}
+								handleTabChange={handleTabChange}
+								checkInDates={checkInDates}
+								handleSelectDate={handleSelectDate}
+							/>
 						</Box>
 						<WeekRangeTabPanel>
 							{isDataLoaded ? (
@@ -392,7 +438,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							)}
 						</WeekRangeTabPanel>
 					</Box>
-					<Box className='col-one-third'>
+					{/* <Box className='col-one-third'>
 						<GlobalSearch
 							{...props}
 							module={'myGoal'}
@@ -409,7 +455,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							getUserName={getUserName}
 							handleUserClick={onSelectedUser}
 						/>
-					</Box>
+					</Box> */}
 				</Box>
 			</Box>
 
