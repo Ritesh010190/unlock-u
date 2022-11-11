@@ -7,7 +7,6 @@ import minusIcon from '../../assets/minusIcon.svg';
 // module.exports = onClick;
 
 export default function onClick(configOnClick) {
-	// console.log(configOnClick, '====>');
 	const { loadConfig } = configOnClick;
 
 	return (datum) => {
