@@ -289,3 +289,6 @@ export const POST_RECOGNITION = `${OkrManagement}/People/Recognition`;
 
 //Manage Org
 export const MANAGE_LIST_ORG = `${TeamManagement}/organization/GetAllOrganizations`;
+
+//Bulk Upload Team
+export const ADD_BULK_TEAM = `${TeamManagement}/bulk/teamupload`;
