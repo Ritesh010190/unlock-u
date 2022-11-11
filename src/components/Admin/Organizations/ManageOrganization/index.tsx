@@ -279,7 +279,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 		<Box className='manage-org-area'>
 			{/* Remove the above box when this component bind under org Tab */}
 			<Box className='admin-tabpanel-inner'>
-				{teamBox && teamBox.length ? <TeamColumn {...props} organizationBox={organizationBox} /> : <></>}
+				{<TeamColumn {...props} organizationBox={organizationBox} />}
 				<Box className='admin-tabpanel-head'>
 					<Box className='admin-tabpanel-head-left'>
 						<Typography variant='h2'>{t('manageOrgnizationsLevel')}</Typography>
@@ -292,7 +292,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								id='org-list-pagination'
 								count={totalUser}
 								page={pageIndex > 1 ? pageIndex - 1 : 0}
-								onChangePage={handleChangePage}
+								// onChangePage={handleChangePage}
 								onPageChange={handleChangePage}
 								rowsPerPage={pageSize}
 								onChangeRowsPerPage={handleChangeRowsPerPage}
