@@ -9,7 +9,14 @@ import exportFromJSON from 'export-from-json';
 import { BulkTeamCsvTemplateUrl } from '../../../../config/url';
 
 export const AddBulkTeamForm: React.FC<any> = (props) => {
-	const { uploadFileData, setUploadFileData, statusLogMessage, setStatusLogMessage, setBulkTeamEdited } = props;
+	const {
+		uploadFileData,
+		setUploadFileData,
+		statusLogMessage,
+		setStatusLogMessage,
+		setBulkTeamEdited,
+		downloadButtonClass,
+	} = props;
 	const { t } = useTranslation();
 	const inputFileRef = useRef<HTMLInputElement>(null);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
@@ -145,7 +152,7 @@ export const AddBulkTeamForm: React.FC<any> = (props) => {
 				)}
 				{uploadFileData.fileUploaded ? (
 					<Box className='upload-result'>
-						<Box className='download-status-link' onClick={exportToExcel}>
+						<Box className={`download-status-link ${downloadButtonClass ? 'error' : ''}`} onClick={exportToExcel}>
 							<DownloadIcon />
 							<Link>{t('downloadStatusReportsText')}</Link>
 						</Box>

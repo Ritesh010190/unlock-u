@@ -373,7 +373,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					)}
 				</Box>
 				<Box className='check-ins-content'>
-					<Box className='col-two-third'>
+					<Box className='col-one'>
 						<Box className='check-ins-content-head'>
 							<Box className='user-info'>
 								<Box className='user-img'>
@@ -402,15 +402,15 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 										{selectedUser.firstName} {selectedUser.lastName}
 									</Typography>
 									<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
-									<WeekRangeTabs
-										{...props}
-										tabSelected={tabSelected}
-										handleTabChange={handleTabChange}
-										checkInDates={checkInDates}
-										handleSelectDate={handleSelectDate}
-									/>
 								</Box>
 							</Box>
+							<WeekRangeTabs
+								{...props}
+								tabSelected={tabSelected}
+								handleTabChange={handleTabChange}
+								checkInDates={checkInDates}
+								handleSelectDate={handleSelectDate}
+							/>
 						</Box>
 						<WeekRangeTabPanel>
 							{isDataLoaded ? (
@@ -438,7 +438,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							)}
 						</WeekRangeTabPanel>
 					</Box>
-					<Box className='col-one-third'>
+					{/* <Box className='col-one-third'>
 						<GlobalSearch
 							{...props}
 							module={'myGoal'}
@@ -455,7 +455,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							getUserName={getUserName}
 							handleUserClick={onSelectedUser}
 						/>
-					</Box>
+					</Box> */}
 				</Box>
 			</Box>
 

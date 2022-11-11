@@ -214,4 +214,14 @@
 	a {
 		color: $color-primary1;
 	}
+	&.error {
+		svg {
+			path {
+				fill: $color-text-info;
+			}
+		}
+		a {
+			color: $color-text-info;
+		}
+	}
 }

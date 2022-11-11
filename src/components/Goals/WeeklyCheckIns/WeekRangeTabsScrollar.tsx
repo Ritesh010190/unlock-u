@@ -39,29 +39,29 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 	const { handleTabChange = {}, tabSelected, checkInDates, handleSelectDate } = props;
 
 	return (
-		<div>
-			<Box className='tab-scroller'>
-				<Tabs
-					value={tabSelected}
-					onChange={handleTabChange}
-					indicatorColor='primary'
-					textColor='primary'
-					variant='scrollable'
-					scrollButtons='on'
-					aria-label='scrollable auto tabs example'
-				>
-					{checkInDates &&
-						checkInDates.length > 0 &&
-						checkInDates.map((item: any, index: number) => (
-							<Tooltip
-								key={index}
-								arrow
-								title={`${item.checkInStatusDetails}`}
-								classes={{ popper: 'tooltip-layout-margin' }}
-							>
-								<Tab
-									label={
-										<>
+		<Box className='tab-scroller'>
+			<Tabs
+				value={tabSelected}
+				onChange={handleTabChange}
+				indicatorColor='primary'
+				textColor='primary'
+				variant='scrollable'
+				scrollButtons='on'
+				aria-label='scrollable auto tabs example'
+			>
+				{checkInDates &&
+					checkInDates.length > 0 &&
+					checkInDates.map((item: any, index: number) => (
+						<Tooltip
+							key={index}
+							arrow
+							title={`${item.checkInStatusDetails}`}
+							classes={{ popper: 'tooltip-layout-margin' }}
+						>
+							<Tab
+								label={
+									<>
+										<Box className='tab-text'>
 											<span
 												className={`week-status ${
 													item.checkInStatus === Enums.CHECKED_IN_MISSED
@@ -76,15 +76,21 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 												}`}
 											></span>
 											<span>{item.displayDate}</span>
-										</>
-									}
-									{...a11yProps(index)}
-									onClick={(e) => handleSelectDate(e, item)}
-								/>
-							</Tooltip>
-						))}
-				</Tabs>
-			</Box>
-		</div>
+										</Box>
+										{item.checkInWeekType === -1 && (
+											<span className='accomplished week-help-txt'>Accomplished week</span>
+										)}
+										{item.checkInWeekType === 0 && <span className='week-help-txt'>Executing week</span>}
+										{item.checkInWeekType === 1 && <span className='week-help-txt'>Planning week</span>}
+									</>
+								}
+								className={item.checkInWeekType === -1 ? 'accomplished-tab' : 'exc-plan-tab'}
+								{...a11yProps(index)}
+								onClick={(e) => handleSelectDate(e, item)}
+							/>
+						</Tooltip>
+					))}
+			</Tabs>
+		</Box>
 	);
 };
