@@ -60,6 +60,7 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import UserImage from '../../../images/my-user-bg.svg';
 import { OKRPopper } from '../../Common/OKRPopper';
 import { TeamList } from '../../Common/TeamList';
+import { AddTeam } from '../Organizations/AddTeam/AddTeam';
 
 export const User: React.FC<any> = (props) => {
 	const {
@@ -1165,6 +1166,15 @@ export const User: React.FC<any> = (props) => {
 					handleMenuClick={addUserClick}
 					editUserDetails={editUserDetails}
 					isEditForm={isUserEdited}
+				/>
+			)}
+			{props.openAddTeamDrawer && (
+				<AddTeam
+					{...props}
+					handleMenuClick={props.handleMenuClick}
+					openAddTeamDrawer={props.openAddTeamDrawer}
+					refreshList={false}
+					fetchOrgList={() => {}}
 				/>
 			)}
 		</Box>
