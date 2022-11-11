@@ -21,6 +21,7 @@ import {
 	getOrgViewApi,
 	getCheckinMasterDataAPI,
 	getManageOrgListAPI,
+	addBulkTeamUploadAPI,
 } from '../services/OrgService';
 import { showLoader } from './common';
 
@@ -356,5 +357,12 @@ export const getManageOrgList = (data) => {
 				dispatch(fetchManageOrgFailed(error));
 				dispatch(showLoader(false));
 			});
+	};
+};
+
+/** Add Bulk Team Upload  */
+export const addBulkTeamUpload = (data) => {
+	return () => {
+		return addBulkTeamUploadAPI(data);
 	};
 };

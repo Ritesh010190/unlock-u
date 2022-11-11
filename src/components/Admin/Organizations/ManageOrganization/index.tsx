@@ -37,7 +37,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	const [sortOrder, setSortOrder] = useState<string>('ASC');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [searchTextArray, setSearchTextArray] = useState<any>([]);
-	const [organizationListDetail, setOrganizationListDetail] = useState<any>(['']);
+	const [organizationListDetail, setOrganizationListDetail] = useState<any>([]);
 	const [organizationBox, setOrganizationBox] = useState<any>({});
 	const [searchValue, setSearchValue] = useState('');
 	const [anchorElUserSearch, setAnchorElUserSearch] = useState(null);
