@@ -13,6 +13,7 @@ import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
 import { useDispatch } from 'react-redux';
 import { addBulkTeamUpload } from '../../../../action/organization';
+import exportFromJSON from 'export-from-json';
 
 export const AddTeam: React.FC<any> = (props) => {
 	const {
@@ -79,6 +80,7 @@ export const AddTeam: React.FC<any> = (props) => {
 	});
 	const [statusLogMessage, setStatusLogMessage] = useState([]);
 	const [bulkTeamEdited, setBulkTeamEdited] = useState<boolean>(false);
+	const [downloadButtonClass, setDownloadButtonClass] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (isEditForm === true && teamDetails) {
@@ -596,7 +598,6 @@ export const AddTeam: React.FC<any> = (props) => {
 	 * Used hooks to dispatch action
 	 */
 	const dispatch = useDispatch();
-
 	/**
 	 * handle Upload Bulk Team API response
 	 */
@@ -619,6 +620,14 @@ export const AddTeam: React.FC<any> = (props) => {
 			showApiMsgs(`${messages} `, 'success');
 			if (response.data.entityList && response.data.entityList.length > 0) {
 				const errorDetail = response.data.entityList;
+				const isErrorFound = errorDetail.some((element: any) => {
+					if (element.status === 'Error') {
+						return true;
+					}
+					return false;
+				});
+				setDownloadButtonClass(isErrorFound);
+				exportFromJSON({ data: errorDetail, fileName: 'status_report', exportType: 'csv' });
 				setStatusLogMessage(errorDetail);
 			}
 			setTimeout(() => {
@@ -678,10 +687,11 @@ export const AddTeam: React.FC<any> = (props) => {
 							isChildTeam={isChildTeam}
 							uploadedImage={uploadedImage}
 							setUploadFileData={setUploadFileData}
-							uploadFileData = {uploadFileData}
+							uploadFileData={uploadFileData}
 							statusLogMessage={statusLogMessage}
 							setStatusLogMessage={setStatusLogMessage}
 							setBulkTeamEdited={setBulkTeamEdited}
+							downloadButtonClass={downloadButtonClass}
 						/>
 					</Box>
 				}
