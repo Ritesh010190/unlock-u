@@ -1085,5 +1085,9 @@
 	"numberActiveUsers":"Number of Active Users",
 	"numberTeamOrg":"Number of Teams in Organization",
 	"acceptedOkr": "Accepted",
-	"manageOrgnizationsLevel": "Manage Organizations"
+	"manageOrgnizationsLevel": "Manage Organizations",
+	"addBulkTeams":"Add Bulk Teams",
+	"bulkTeamUploadHeading": " to add team in bulk.",
+	"downloadStatusReportsText": "Download Status Report",
+	"bulkTeamUploadNote":"If parent team is left blank then the team would be linked to main"
 }
