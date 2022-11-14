@@ -14,8 +14,6 @@ import {
 } from '@material-ui/core';
 import { CrossIcon, DeleteIcon, EditIcon, SearchIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/manageOrganization.scss';
-import { getManageOrgList } from '../../../../action/organization';
-import { useDispatch, useSelector } from 'react-redux';
 import { TeamColumn } from './TeamColumn';
 import { getMonthDateYear, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 import { UserSearchListPopover } from '../../CommonComponent/UserSearchListPopover';
@@ -30,7 +28,7 @@ import CreateOrganization from '../CreateOrganization';
 import { EditOrganization } from '../EditOrganization/EditOrganization';
 
 export const ManageOrganization: React.FC<any> = (props: any) => {
-	const { isOnHoverVisible = true, openAddTeamDrawer, handleMenuClick, tabSelected } = props;
+	const { isOnHoverVisible = true, openAddTeamDrawer, handleMenuClick, tabSelected, manageOrgResult, manageOrgPending, manageTeamBox } = props;
 	const { t } = useTranslation();
 	const [pageIndex, setPageIndex] = useState<number>(1);
 	const [pageSize, setPageSize] = useState<number>(10);
@@ -57,13 +55,6 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	};
 
 	/**
-	 * Used hooks to dispatch action and et data from redux state
-	 */
-	const dispatch = useDispatch();
-	const { manageOrgSuccess, manageOrgResult, manageOrgPending, manageTeamBox, newTeamSaved } = useSelector(
-		(state: any) => state.organizationReducer
-	);
-	/**
 	 * initial state of payload
 	 */
 	const payload = {
@@ -77,7 +68,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	 * Fetch org list
 	 */
 	const fetchOrgList = (payload: any) => {
-		dispatch(getManageOrgList(payload));
+		props.getManageOrgList(payload);
 	};
 	const teamBox = Object.keys(organizationBox);
 
