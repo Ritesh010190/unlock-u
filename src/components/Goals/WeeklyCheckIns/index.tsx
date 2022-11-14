@@ -24,8 +24,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [isFirstLoad, setIsFirstLoad] = useState<boolean>(true);
 	const [modalOpen, setModalOpen] = useState<boolean>(false);
 	const [isCheckinPermission, setIsCheckinPermission] = useState<boolean>(false);
-	const [createTaskValue, setCreateTaskValue] = useState<string>('');
-	const [linkedKr, setLinkedKr] = useState<any>({});
+	// const [createTaskValue, setCreateTaskValue] = useState<string>('');
+	// const [linkedKr, setLinkedKr] = useState<any>({});
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue !== tabSelected) {
@@ -35,12 +35,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsEdit(false);
 	};
 
-	const [krList, setKrList] = useState<any>([
-		{ krTitle: 'kr1' },
-		{ krTitle: 'kr2' },
-		{ krTitle: 'kr3' },
-		{ krTitle: 'kr4' },
-	]);
+	// const [krList, setKrList] = useState<any>([
+	// 	{ krTitle: 'kr1' },
+	// 	{ krTitle: 'kr2' },
+	// 	{ krTitle: 'kr3' },
+	// 	{ krTitle: 'kr4' },
+	// ]);
 
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [currentDate, setCurrentDate] = useState<any>({});
@@ -53,7 +53,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [isDataLoaded, setIsDataLoaded] = useState<boolean>(false);
 	const [checkinVisibility, setCheckinVisibility] = useState<any>(0);
 	const [checkinVisibilityList, setCheckinVisibilityList] = useState<any>([]);
-	const [openKrList, setOpenKrList] = useState<boolean>(false);
+	//const [openKrList, setOpenKrList] = useState<boolean>(false);
 
 	useEffect(() => {
 		setSelectedUser(userDetail);
@@ -300,36 +300,36 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		handleGoBack();
 	};
 
-	const handleTaskChange = (e: any) => {
-		const { value } = e.target;
-		setCreateTaskValue(value);
-		if (value.includes(' /')) {
-			setOpenKrList(true);
-		}
-	};
+	// const handleTaskChange = (e: any) => {
+	// 	const { value } = e.target;
+	// 	setCreateTaskValue(value);
+	// 	if (value.includes(' /')) {
+	// 		setOpenKrList(true);
+	// 	}
+	// };
 
-	const handleKrListClickAway = () => {
-		setOpenKrList(false);
-	};
+	// const handleKrListClickAway = () => {
+	// 	setOpenKrList(false);
+	// };
 
-	const handleKRLink = (e: any, kr: any) => {
-		setLinkedKr(kr);
-		let taskText = createTaskValue.split('/')[0];
-		setOpenKrList(false);
-		setCreateTaskValue(taskText);
-	};
+	// const handleKRLink = (e: any, kr: any) => {
+	// 	setLinkedKr(kr);
+	// 	let taskText = createTaskValue.split('/')[0];
+	// 	setOpenKrList(false);
+	// 	setCreateTaskValue(taskText);
+	// };
 
-	useEffect(() => {
-		if (createTaskValue && openKrList && Boolean(linkedKr)) {
-			let searchKrVal = createTaskValue.split('/')[1];
-			let filterList = krList.filter((kr: any) => {
-				if (kr.krTitle.toLowerCase().includes(searchKrVal.toLowerCase())) {
-					return kr;
-				}
-			});
-			setKrList(filterList);
-		}
-	}, [createTaskValue]);
+	// useEffect(() => {
+	// 	if (createTaskValue && openKrList && Boolean(linkedKr)) {
+	// 		let searchKrVal = createTaskValue.split('/')[1];
+	// 		let filterList = krList.filter((kr: any) => {
+	// 			if (kr.krTitle.toLowerCase().includes(searchKrVal.toLowerCase())) {
+	// 				return kr;
+	// 			}
+	// 		});
+	// 		setKrList(filterList);
+	// 	}
+	// }, [createTaskValue]);
 
 	return (
 		<>
@@ -357,7 +357,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						</Box>
 					)}
 				</Box>
-				<Box>
+				{/* <Box>
 					<TextField value={createTaskValue} onChange={handleTaskChange} />
 					{linkedKr && linkedKr?.krTitle}
 					{openKrList && (
@@ -371,7 +371,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							</List>
 						</ClickAwayListener>
 					)}
-				</Box>
+				</Box> */}
 				<Box className='check-ins-content'>
 					<Box className='col-one'>
 						<Box className='check-ins-content-head'>

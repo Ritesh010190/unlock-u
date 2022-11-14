@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useState, useEffect, useRef } from 'react';
-import { Box, List, ListItem, TextareaAutosize, TextField, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, List, ListItem, TextareaAutosize, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
@@ -33,6 +33,15 @@ export const QuesAns: React.FC<any> = (props) => {
 	const ref = useRef<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
+	const [createTaskValue, setCreateTaskValue] = useState<string>('');
+	const [openKrList, setOpenKrList] = useState<boolean>(false);
+	const [linkedKr, setLinkedKr] = useState<any>({});
+	const [krList, setKrList] = useState<any>([
+		{ krTitle: 'kr1' },
+		{ krTitle: 'kr2' },
+		{ krTitle: 'kr3' },
+		{ krTitle: 'kr4' },
+	]);
 
 	// useEffect(() => {
 	// 	document.addEventListener('click', handleClickOutside, true);
@@ -82,6 +91,34 @@ export const QuesAns: React.FC<any> = (props) => {
 		}
 		setModalProps({ open: false, event: {} });
 	};
+
+	const handleTaskChange = (e: any) => {
+		const { value } = e.target;
+		setCreateTaskValue(value);
+		if (value.includes(' /')) {
+			setOpenKrList(true);
+		}
+	};
+	const handleKrListClickAway = () => {
+		setOpenKrList(false);
+	};
+	const handleKRLink = (e: any, kr: any) => {
+		setLinkedKr(kr);
+		let taskText = createTaskValue.split('/')[0];
+		setOpenKrList(false);
+		setCreateTaskValue(taskText);
+	};
+	useEffect(() => {
+		if (createTaskValue && openKrList && Boolean(linkedKr)) {
+			let searchKrVal = createTaskValue.split('/')[1];
+			let filterList = krList.filter((kr: any) => {
+				if (kr.krTitle.toLowerCase().includes(searchKrVal.toLowerCase())) {
+					return kr;
+				}
+			});
+			setKrList(filterList);
+		}
+	}, [createTaskValue]);
 
 	return (
 		<>
@@ -161,7 +198,21 @@ export const QuesAns: React.FC<any> = (props) => {
 									id='accomplish-answer'
 									placeholder='Type “/” to link with Key Result'
 									multiline
+									value={createTaskValue}
+									onChange={handleTaskChange}
 								/>
+								{linkedKr && linkedKr?.krTitle}
+								{openKrList && (
+									<ClickAwayListener onClickAway={handleKrListClickAway}>
+										<List>
+											{krList.map((item: any, index: number) => (
+												<ListItem key={index} onClick={(e) => handleKRLink(e, item)}>
+													{item.krTitle}
+												</ListItem>
+											))}
+										</List>
+									</ClickAwayListener>
+								)}
 							</Box>
 						</Box>
 						{checkInData &&
