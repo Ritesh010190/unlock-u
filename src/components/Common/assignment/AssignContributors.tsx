@@ -176,6 +176,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		let contributorsList: any[] = [];
 		let selVal: any[] = [];
 		contributorDetails.forEach((childData: any) => {
+			console.log(childData)
 			selVal.push(childData.employeeId);
 			contributorsList.push({
 				id: childData.employeeId,
@@ -198,6 +199,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				targetValue: childData['targetValue'],
 				isAddedNew: childData.isAddedNew,
 				krAssignerMessage: childData.krAssignerMessage,
+				isKrOwner: childData.isKrOwner,
+				checkEdited: childData.checkEdited,
 			});
 		});
 		setTreeNodesData(contributorsList);
@@ -367,7 +370,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 			let orgEmpData = orgData.teamEmployees;
 			let childrenData: any[] = [];
 			orgEmpData?.forEach((childData: any) => {
-				if (ownerId !== childData.employeeId) {
 					let childKey = orgData.organisationId + '_' + childData.employeeId;
 					let isExists = selValChild.indexOf(childKey) !== -1;
 					let childObj = {
@@ -417,6 +419,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 							teamName: nodesData[childKey]['teamName'],
 							teambackGroundColorCode: nodesData[childKey]['backGroundColorCode'],
 							teamcolorCode: nodesData[childKey]['colorCode'],
+							isKrOwner: nodesData[childKey]['isKrOwner'],
+							checkEdited: nodesData[childKey]['checkEdited'],
 						});
 						teamObj.expanded = true;
 					} else {
@@ -429,7 +433,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 					}
 					childrenData.push(childObj);
 					tCount++;
-				}
 			});
 			//teamObj.membersCount = tCount;
 			teamObj.children = childrenData;
@@ -467,6 +470,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		isParent: boolean
 	) => {
 		let updateContributors: any = [];
+		isParent = false;
 		selectedTeams.forEach((selectedTeam: any) => {
 			if (
 				selectedContributorDetails &&
@@ -515,6 +519,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				colorCode: selectedTeam.teamcolorCode,
 				isTeamSelected: selectedTeam.isParent ? true : false,
 				selectedMetric: selectedMetricDetail,
+				isKrOwner: selectedTeam.isKrOwner,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
@@ -578,6 +583,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				selectedMetric: selectedMetricDetail,
 				isAddedNew: selectedTeam.isAddedNew,
 				krAssignerMessage: selectedTeam.krAssignerMessage,
+				isKrOwner: selectedTeam.isKrOwner,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;

@@ -387,7 +387,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																			<ListItem
 																				id={`custom-scroll-id-${child.id}`}
 																				button
-																				className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
+																				className={`${child.isKrOwner || child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
 																			>
 																				<ListItemIcon>
 																					<Checkbox
@@ -398,7 +398,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																						onChange={(e) => {
 																							childSelected(child, e);
 																						}}
-																						disabled={child.isAlreadyAligned === true ? true : false}
+																						disabled={child.isKrOwner || child.isAlreadyAligned === true ? true : false}
 																					/>
 																				</ListItemIcon>
 																				<Box className='display-flex-space-between'>
@@ -461,7 +461,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 						});
 						if (isAllTeamSelected === true) {
 							setIsParentChecked(true);
-							handleNext(3);
+							handleNext(1);
 						} else {
 							setIsParentChecked(false);
 							handleNext(1);
@@ -479,18 +479,6 @@ export const TeamMembersList: React.FC<any> = (props) => {
 						selectedTeamIds.length > 0 &&
 						!(disabledNodes.length !== 0 && selectedTeamIds.length === disabledNodes.length)
 					) && t('disabledNextButton')
-				}
-				isSaveButtonDisabled={
-					!(
-						completeOrgData &&
-						completeOrgData.length > 0 &&
-						selectedTeamIds.length > 0 &&
-						!(
-							(
-								disabledNodes.length !== 0 && _.isEqual(disabledNodes, selectedTeamIds)
-							) /* selectedTeamIds.length === disabledNodes.length*/
-						)
-					)
 				}
 				saveButtonText={'Next'}
 				showBackButton={false}

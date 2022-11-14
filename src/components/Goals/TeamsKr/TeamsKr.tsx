@@ -187,15 +187,28 @@ export const TeamsKr: React.FC<any> = (props) => {
 		});
 
 		let selectedTeamsData: any[] = [];
+		let ownerData: any[] = [];
+		let nonOwnerData: any[] = [];
 		treeNodesData.forEach((treeNode: any) => {
 			treeNode.children.forEach((child: any) => {
 				// if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
 				if (selectedT.indexOf(child.id.toString()) !== -1) {
 					// in case AlreadyAligned user not requred in list
-					selectedTeamsData.push(child);
+					console.log(child);
+					if(child.isKrOwner && child.checkEdited) {
+						child.checkEdited = false;
+						child.startValue = keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue;
+						child.targetValue = keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue;
+					}
+					if (child.isKrOwner){
+						ownerData.push(child);
+					} else {
+						nonOwnerData.push(child);
+					}
 				}
 			});
 		});
+		selectedTeamsData = [...ownerData, ...nonOwnerData]
 		setSelectedUsersData(selectedTeamsData);
 	};
 
@@ -240,6 +253,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 				targetValue: teamDetailData.targetValue,
 			});
 			selectedContributorDetails.isAddedNew = true;
+			
 		}
 		setCurrentScreen(screenNumber);
 	};
@@ -292,7 +306,10 @@ export const TeamsKr: React.FC<any> = (props) => {
 						<ContributorList
 							{...props}
 							handleBack={handleBack}
-							handleNext={handleNext}
+							handleNext={() => {
+								onSaveContributorDetailClick({}, selectedContributorDetails);
+								}
+							}
 							handleCancel={handleCancel}
 							contributorList={selectedUsersData}
 							teamDetails={teamDetails}

@@ -967,13 +967,14 @@ export const OkrListing: React.FC<any> = (props) => {
 					}
 				});
 			}
+			console.log(kr?.contributors);
 			const updatedKr =
 				kr && kr?.contributors && kr?.contributors.length
 					? {
 							...kr,
 							isContributorOnly: okr.owner !== userDetail?.employeeId && isContributor,
 							contributors: kr.contributors.filter(
-								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+								(item: any) => !item.isSource && (item.employeeId !== userDetail.employeeId || (item.employeeId === userDetail.employeeId && item.isKrOwner))
 							),
 					  }
 					: kr;

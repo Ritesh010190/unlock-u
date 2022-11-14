@@ -548,6 +548,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																	: props.userSelectedCycle?.symbol + ', ' + props.userSelectedCycle?.year}
 															</Typography>
 														</Box>
+														{!item.isKrOwner &&
 														<OKRButton
 															className='delete-btn'
 															id={`kr-contributor-delete-${item.employeeId}`}
@@ -557,7 +558,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 															title={
 																!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''
 															}
-														/>
+														/>}
 													</ListItem>
 
 													{/* <ListItem className='user-col4'>

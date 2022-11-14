@@ -401,6 +401,40 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setFinalSubmitted(false);
 		handleUserClickOnCard(e);
 		setIsAddClicked(true);
+		console.log('userDetail', userDetail);
+		const contData = {
+			employeeId: userDetail.employeeId,
+			assignmentTypeId: 2,
+			isExternal: false,
+			objectiveName: okr.objectiveName,
+			fullName: userDetail.fullName,
+			firstName: userDetail.firstName,
+			lastName: userDetail.lastName,
+			designation: userDetail.designation,
+			keyResult: '',
+			krStatusId: Enums.TWO,
+			krStatusName: t('acceptedOkr'),
+			isSelfCreation:  false,
+			score: 0,
+			startDate: okr.startDate,
+			dueDate: okr.dueDate,
+			startValue: Enums.ZERO,
+			targetValue: Enums.ZERO,
+			krAssignerMessage: '',
+			imagePath: userDetail.imagePath,
+			goalStatusId:  2,
+			cycleId: props.userSelectedCycle?.organisationCycleId || 0,
+			year: props.userSelectedCycle?.year,
+			teamId: okr.teamId,
+			teamName: okr.teamName,
+			backGroundColorCode: okr.teamOkrRequests.length > 0 ? okr.teamOkrRequests.backGroundColorCode: '',
+			colorCode: okr.teamOkrRequests.length > 0 ? okr.teamOkrRequests.colorCode: '',
+			isTeamSelected: false,
+			selectedMetric: {},
+			isKrOwner: true,
+			checkEdited: true,
+			goalId: okr.goalObjectiveId,
+		};
 		setNewKeyList([
 			...newKeyList,
 			{
@@ -409,7 +443,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				dueDate: okr.dueDate,
 				startDate: okr.startDate,
 				isNewKey: false,
+				goalKeyId: okr.goalObjectiveId,
 				owner: okr.isCoach === true ? okr.owner : userDetail?.employeeId,
+				contributors:[contData]
 			},
 		]);
 	};
