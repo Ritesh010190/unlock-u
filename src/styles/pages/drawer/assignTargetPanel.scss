@@ -28,6 +28,14 @@
 					.user-col1 {
 						width: 33%;
 						padding: 0 0 0 1em;
+						.user-info {
+							.user-info-details {
+								h4 {
+									@include flex;
+									@include align-items(center);
+								}
+							}
+						}
 					}
 					.user-col2 {
 						width: 40%;

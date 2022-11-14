@@ -1089,5 +1089,7 @@
 	"addBulkTeams":"Add Bulk Teams",
 	"bulkTeamUploadHeading": " to add team in bulk.",
 	"downloadStatusReportsText": "Download Status Report",
-	"bulkTeamUploadNote":"If parent team is left blank then the team would be linked to main"
+	"bulkTeamUploadNote":"If parent team is left blank then the team would be linked to main",
+	"underAssigned":"Under assigned target:",
+	"overAssigned":"Over assigned target:"
 }

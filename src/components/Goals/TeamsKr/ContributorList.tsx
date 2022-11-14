@@ -353,6 +353,14 @@ export const ContributorList: React.FC<any> = (props) => {
 							<Box className='drawer-inner-content'>
 								<Box className='drawer-content-subpanel'>
 									<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
+										<Box className='target-assignment-msg'>
+											<Typography variant='h5' className='under-assigned'>
+												{t('underAssigned')}
+											</Typography>
+											{/* <Typography variant='h5' className='over-assigned'>
+												{t('overAssigned')}
+											</Typography> */}
+										</Box>
 										<Box className='kr-contributor-listing' onClick={() => {}}>
 											<Box className='kr-contributor-list-head'>
 												<List component='ul'>
@@ -423,7 +431,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																						<Tooltip title={selectedUser.secondaryText} arrow>
 																							<Typography
 																								variant='subtitle2'
-																								id={`kr-contributor-desination-${selectedUser.employeeId}`}
+																								id={`kr-contributor-designation-${selectedUser.employeeId}`}
 																							>
 																								<span className='secondary-text-span'>
 																									{selectedUser.secondaryText.substring(0, 25) + '...'}
@@ -433,7 +441,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																					) : (
 																						<Typography
 																							variant='subtitle2'
-																							id={`kr-contributor-desination-${selectedUser.employeeId}`}
+																							id={`kr-contributor-designation-${selectedUser.employeeId}`}
 																						>
 																							<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
 																						</Typography>
@@ -441,6 +449,10 @@ export const ContributorList: React.FC<any> = (props) => {
 																				) : (
 																					''
 																				)}
+																				<Box className='owner-tag'>
+																					<span className='owner-chip'>{t('mySelfTab')}</span>
+																				</Box>
+
 																				{/* {selectedUser && selectedUser?.teamName && (
 																					<Box
 																						className='teams-chips'

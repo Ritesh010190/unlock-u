@@ -317,8 +317,16 @@ export const KrContributorList: React.FC<any> = (props) => {
 	}, [props.activeOnboardingPanel]);
 	return (
 		<Box className='drawer-inner-content'>
-			<Box className='drawer-content-panel okr-drawer-form-area'>
+			<Box className='drawer-content-subpanel okr-drawer-form-area'>
 				<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
+					<Box className='target-assignment-msg'>
+						<Typography variant='h5' className='under-assigned'>
+							{t('underAssigned')}
+						</Typography>
+						{/* <Typography variant='h5' className='over-assigned'>
+							{t('overAssigned')}
+						</Typography> */}
+					</Box>
 					{filteredConList && filteredConList.length ? (
 						<Box className='kr-contributor-listing' onClick={() => {}}>
 							<Box className='kr-contributor-list-head'>
@@ -420,6 +428,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 																) : (
 																	<Typography variant='subtitle2'>{item.designation}</Typography>
 																)}
+																<Box className='owner-tag'>
+																	<span className='owner-chip'>{t('mySelfTab')}</span>
+																</Box>
 																{/* {item && item.teamName && (
 																	<Box className='teams-chips'>
 																		{item?.isExternal && (
