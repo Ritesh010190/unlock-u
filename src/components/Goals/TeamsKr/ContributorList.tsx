@@ -20,7 +20,7 @@ import {
 	abbreviateNumber,
 	getCurrentQuarterAndYear,
 } from '../../../config/utils';
-import { AddIconSvg, EditIcon, ExternalContributorIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon, EditIcon, ExternalContributorIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
@@ -32,6 +32,8 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import '../../../styles/pages/drawer/assignTargetPanel.scss';
+import { CancelIcon } from '../../../config/svg/Action';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export const ContributorList: React.FC<any> = (props) => {
 	const {
@@ -399,20 +401,47 @@ export const ContributorList: React.FC<any> = (props) => {
 																			</Box>
 
 																			<Box className='user-info-details'>
-																				<Typography variant='h4' id={`kr-contributor-name-${selectedUser.employeeId}`}>
-																					{selectedUser.fullName}
-																				</Typography>
-																				<Typography
-																					variant='subtitle2'
-																					id={`kr-contributor-desination-${selectedUser.employeeId}`}
-																				>
-																					{selectedUser.secondaryText ? (
-																						<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
+																				{selectedUser?.fullName && selectedUser?.fullName.length > 15 ? (
+																					<Tooltip title={selectedUser.fullName} arrow>
+																						<Typography
+																							variant='h4'
+																							id={`kr-contributor-name-${selectedUser.employeeId}`}
+																						>
+																							{selectedUser.fullName.substring(0, 15) + '...'}
+																						</Typography>
+																					</Tooltip>
+																				) : (
+																					<Typography
+																						variant='h4'
+																						id={`kr-contributor-name-${selectedUser.employeeId}`}
+																					>
+																						{selectedUser.fullName}
+																					</Typography>
+																				)}
+																				{selectedUser.secondaryText ? (
+																					selectedUser?.secondaryText && selectedUser?.secondaryText.length > 25 ? (
+																						<Tooltip title={selectedUser.secondaryText} arrow>
+																							<Typography
+																								variant='subtitle2'
+																								id={`kr-contributor-desination-${selectedUser.employeeId}`}
+																							>
+																								<span className='secondary-text-span'>
+																									{selectedUser.secondaryText.substring(0, 25) + '...'}
+																								</span>
+																							</Typography>
+																						</Tooltip>
 																					) : (
-																						''
-																					)}
-																				</Typography>
-																				{selectedUser && selectedUser?.teamName && (
+																						<Typography
+																							variant='subtitle2'
+																							id={`kr-contributor-desination-${selectedUser.employeeId}`}
+																						>
+																							<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
+																						</Typography>
+																					)
+																				) : (
+																					''
+																				)}
+																				{/* {selectedUser && selectedUser?.teamName && (
 																					<Box
 																						className='teams-chips'
 																						id={`kr-contributor-team-${selectedUser.employeeId}`}
@@ -452,7 +481,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																							/>
 																						</Tooltip>
 																					</Box>
-																				)}
+																				)} */}
 																			</Box>
 																		</Box>
 																	</ListItem>
@@ -460,6 +489,34 @@ export const ContributorList: React.FC<any> = (props) => {
 																		className='user-col2'
 																		ref={index === 0 ? inputRefstartTarget : inputRefstartTargetOther}
 																	>
+																		{/* added assign target input field start here*/}
+																		<Box className='assign-target-metric-field'>
+																			<Box className='kr-metrics-fileds kr-metrics-full-width'>
+																				<Box className='kr-metrics-fileds-inner'>
+																					<Box display='flex'>
+																						<CurrentInputValue
+																							keyAttribute={keyAttribute}
+																							selectedMetricDetail={selectedMetricDetail}
+																							data={selectedUser}
+																							valueChanged={valueChanged}
+																							getCurrencyIcon={getCurrencyIcon}
+																						/>
+																						<Box className='matrics-field-seprator' component='span'>
+																							{'/'}
+																						</Box>
+																						<TargetInputValue
+																							keyAttribute={keyAttribute}
+																							selectedMetricDetail={selectedMetricDetail}
+																							data={selectedUser}
+																							valueChanged={valueChanged}
+																							getCurrencyIcon={getCurrencyIcon}
+																						/>
+																					</Box>
+																				</Box>
+																			</Box>
+																		</Box>
+																		{/* added assign target input field start here*/}
+
 																		{selectedMetricDetail.selectedMetric.metricId &&
 																			selectedMetricDetail.selectedMetric.metricId !== 5 &&
 																			selectedMetricDetail.selectedMetric.metricId !== 4 && (
@@ -505,6 +562,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																							</Box>
 																						)
 																					)}
+
 																					{(openTarget &&
 																						openId === selectedUser.id &&
 																						prevValue &&
@@ -603,6 +661,11 @@ export const ContributorList: React.FC<any> = (props) => {
 																				/>
 																			</Box>
 																		</Box>
+																		<OKRButton
+																			className='assign-target-delete'
+																			icon={<DeleteIcon />}
+																			title={t('delete')}
+																		/>
 																	</ListItem>
 																</List>
 															</Box>
@@ -673,9 +736,9 @@ export const ContributorList: React.FC<any> = (props) => {
 export const CurrentInputValue = (props: any) => {
 	return (
 		<TextField
-			className='current-value'
+			className='current-value helperText-bottom'
 			id='current-value'
-			label={'Start'}
+			//label={'Start'}
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['startValue']}
 			fullWidth
@@ -705,7 +768,13 @@ export const CurrentInputValue = (props: any) => {
 			}}
 			error={props.data['invalid'] && props.data['invalid']['startValue'] ? true : false}
 			helperText={
-				props.data['invalid'] && props.data['invalid']['startValue'] ? props.data['invalid']['startValue'] : ''
+				props.data['invalid'] && props.data['invalid']['startValue'] ? (
+					<>
+						<ErrorIcon /> {props.data['invalid']['startValue']}
+					</>
+				) : (
+					''
+				)
 			}
 		/>
 	);
@@ -714,9 +783,9 @@ export const CurrentInputValue = (props: any) => {
 export const TargetInputValue = (props: any) => {
 	return (
 		<TextField
-			className='target-value'
+			className='target-value helperText-bottom'
 			id='target-value'
-			label={'Target'}
+			//label={'Target'}
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['targetValue']}
 			fullWidth
@@ -746,7 +815,13 @@ export const TargetInputValue = (props: any) => {
 			}}
 			error={props.data['invalid'] && props.data['invalid']['targetValue'] ? true : false}
 			helperText={
-				props.data['invalid'] && props.data['invalid']['targetValue'] ? props.data['invalid']['targetValue'] : ''
+				props.data['invalid'] && props.data['invalid']['targetValue'] ? (
+					<>
+						<ErrorIcon /> {props.data['invalid']['targetValue']}
+					</>
+				) : (
+					''
+				)
 			}
 		/>
 	);

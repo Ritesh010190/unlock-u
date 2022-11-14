@@ -30,6 +30,7 @@ import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import '../../../styles/pages/drawer/contributorsListPanel.scss';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export const KrContributorList: React.FC<any> = (props) => {
 	const {
@@ -357,7 +358,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 											</span>
 										</Typography>
 									</ListItem>
-									<ListItem className='user-col4'></ListItem>
+									{/* <ListItem className='user-col4'></ListItem> */}
 								</List>
 							</Box>
 							<Box className='kr-contributor-list-content'>
@@ -386,11 +387,40 @@ export const KrContributorList: React.FC<any> = (props) => {
 																max={1}
 															/>
 															<Box className='user-info-details'>
-																<Typography variant='h4'>
+																{item?.fullName ? (
+																	item?.fullName.length > 22 ? (
+																		<Tooltip title={item?.fullName} arrow>
+																			<Typography variant='h4'>{item.fullName.substring(0, 22) + '...'}</Typography>
+																		</Tooltip>
+																	) : (
+																		<Typography variant='h4'>{item.fullName}</Typography>
+																	)
+																) : item?.firstName ? (
+																	(item?.firstName + item?.lastName).length > 22 ? (
+																		<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																			<Typography variant='h4'>
+																				{(item?.firstName + ' ' + item?.lastName).substring(0, 22)}...
+																			</Typography>
+																		</Tooltip>
+																	) : (
+																		<Typography variant='h4'>{`${item?.firstName} ${item?.lastName}`}</Typography>
+																	)
+																) : (
+																	<></>
+																)}
+																{/* <Typography variant='h4'>
 																	{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
-																</Typography>
-																<Typography variant='subtitle2'>{item.designation}</Typography>
-																{item && item.teamName && (
+																</Typography> */}
+																{item?.designation && item?.designation.length > 25 ? (
+																	<Tooltip title={item.designation} arrow>
+																		<Typography variant='subtitle2'>
+																			{item.designation.substring(0, 25) + '...'}
+																		</Typography>
+																	</Tooltip>
+																) : (
+																	<Typography variant='subtitle2'>{item.designation}</Typography>
+																)}
+																{/* {item && item.teamName && (
 																	<Box className='teams-chips'>
 																		{item?.isExternal && (
 																			<Tooltip
@@ -425,12 +455,69 @@ export const KrContributorList: React.FC<any> = (props) => {
 																			/>
 																		</Tooltip>
 																	</Box>
-																)}
+																)} */}
 															</Box>
 														</Box>
 													</ListItem>
 													<ListItem className='user-col2'>
-														<Tooltip
+														{/* added assign target input field start here*/}
+														<Box className='manage-contributor-metric-field'>
+															<Box className='kr-metrics-fileds kr-metrics-full-width'>
+																<Box className='kr-metrics-fileds-inner'>
+																	<Box display='flex'>
+																		<TextField
+																			className='current-value helperText-bottom'
+																			id='current-value'
+																			placeholder={'0'}
+																			//value={''}
+																			fullWidth
+																			onChange={(e) => e.target.value}
+																			inputProps={{}}
+																			InputProps={{
+																				startAdornment: (
+																					<InputAdornment position='start'>
+																						{getMetricCurrencyIcon(item)}
+																					</InputAdornment>
+																				),
+																			}}
+																			//error={''}
+																			// helperText={
+																			// 	<>
+																			// 		<ErrorIcon /> error value
+																			// 	</>
+																			// }
+																		/>
+																		<Box className='matrics-field-seprator' component='span'>
+																			{'/'}
+																		</Box>
+																		<TextField
+																			className='target-value helperText-bottom'
+																			id='target-value'
+																			placeholder={'0'}
+																			//value={}
+																			fullWidth
+																			onChange={(e) => e.target.value}
+																			inputProps={{}}
+																			InputProps={{
+																				startAdornment: (
+																					<InputAdornment position='start'>
+																						{getMetricCurrencyIcon(item)}
+																					</InputAdornment>
+																				),
+																			}}
+																			//error={''}
+																			// helperText={
+																			// 	<>
+																			// 		<ErrorIcon /> error value
+																			// 	</>
+																			// }
+																		/>
+																	</Box>
+																</Box>
+															</Box>
+														</Box>
+														{/* added assign target input field start here*/}
+														{/* <Tooltip
 															title={
 																!getLocalStorageItem('showCallouts') || anchorElCallouts === null
 																	? t('metricNotChangeMessage')
@@ -439,18 +526,30 @@ export const KrContributorList: React.FC<any> = (props) => {
 															arrow
 														>
 															<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
-														</Tooltip>
+														</Tooltip> */}
 													</ListItem>
 													<ListItem className='user-col3'>
-														<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
-														<Typography variant='h6'>
-															{props.goalDetail && props.goalDetail?.okr?.goalTypeId
-																? props.goalDetail.okr.dueCycle
-																: props.userSelectedCycle?.symbol + ', ' + props.userSelectedCycle?.year}
-														</Typography>
+														<Box className='date'>
+															<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
+															<Typography variant='h6'>
+																{props.goalDetail && props.goalDetail?.okr?.goalTypeId
+																	? props.goalDetail.okr.dueCycle
+																	: props.userSelectedCycle?.symbol + ', ' + props.userSelectedCycle?.year}
+															</Typography>
+														</Box>
+														<OKRButton
+															className='delete-btn'
+															id={`kr-contributor-delete-${item.employeeId}`}
+															disabled={false}
+															icon={<DeleteIcon />}
+															handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+															title={
+																!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''
+															}
+														/>
 													</ListItem>
 
-													<ListItem className='user-col4'>
+													{/* <ListItem className='user-col4'>
 														<Box className='btn-wrap'>
 															<OKRButton
 																className='edit-btn'
@@ -475,7 +574,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																}
 															/>
 														</Box>
-													</ListItem>
+													</ListItem> */}
 												</List>
 												{expandContributor && expandContributor.employeeId === item.employeeId && (
 													<Box className='okr-info-list'>
