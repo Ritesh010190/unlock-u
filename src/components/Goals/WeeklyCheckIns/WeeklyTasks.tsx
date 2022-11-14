@@ -60,20 +60,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	}, []);
 
 	React.useEffect(() => {
-		if (tabSelected === 2 && taskStatus !== 'success') {
-			getAllTask();
-		}
-	}, [tabSelected]);
-
-	React.useEffect(() => {
-		if (taskStatus === 'pending') {
-			setIsDataSaving(true);
-		} else {
-			setIsDataSaving(false);
-		}
-	}, [taskStatus]);
-
-	React.useEffect(() => {
 		if (allTasks && allTasks.length) {
 			let totalTasksCompleted = allTasks.filter((item: any) => item.isCompleted).length;
 			setTaskCount({ totalTask: allTasks.length, taskCompleted: totalTasksCompleted });
@@ -125,7 +111,9 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		let tasksCopy = [...allTasks];
 		let data = { taskId: task.taskId, taskName: task?.taskName.trim() };
 		setIsDataSaving(true);
+		props.showLoader(true);
 		let updateTaskResponse = await props.updateTask(data);
+		props.showLoader(false);
 		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
 			showApiMsgs(t('taskUpdate'), 'success');
 			// getAllTask();
@@ -187,7 +175,9 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		};
 		setIsDataSaving(true);
 		setAllTasks([...allTasks, newTask]);
+		props.showLoader(true);
 		const response = await props.postNewTask(newTask);
+		props.showLoader(false);
 		if (Boolean(response) && response.data.status === 200) {
 			showApiMsgs(t('taskAdded'), 'success');
 			setTaskText('');
@@ -212,8 +202,10 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const handleConfirmClick = async () => {
 		let data = `taskId=${deleteSelected.taskId}`;
 		setIsDataSaving(true);
+		props.showLoader(true);
 		const deleteTaskResponse = await props.deleteTask(data);
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
+			props.showLoader(false);
 			setDeleteSelected({});
 			setOpenDeleteDialog(!openDeleteDialog);
 			showApiMsgs(t('taskDeleted'), 'success');
