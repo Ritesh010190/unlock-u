@@ -13,6 +13,7 @@ import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
 import AlertDialog from '../../Common/Dialog';
+import _ from 'lodash';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const { userDetail, checkInResult, showApiMsgs, checkinMasterData, getCheckinMasterData } = props;
@@ -21,6 +22,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [checkInDates, setCheckInDates] = React.useState<any>([]);
 	const [defaultCheckInData, setDefaultCheckInData] = React.useState<any>([]);
 	const [checkInData, setCheckInData] = useState<any>([]);
+	const [checkInDataCopy, setCheckInDataCopy] = useState<any>([]);
 	const [isFirstLoad, setIsFirstLoad] = useState<boolean>(true);
 	const [modalOpen, setModalOpen] = useState<boolean>(false);
 	const [isCheckinPermission, setIsCheckinPermission] = useState<boolean>(false);
@@ -155,6 +157,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			});
 			setDefaultCheckInData(data);
 			setCheckInData(updateResponse);
+			setCheckInDataCopy(JSON.parse(JSON.stringify(updateResponse)));
 			props.showLoader(false);
 			setIsDataLoaded(true);
 			setAllTasks(checkInDataResponse.data.entity.taskResponse);
@@ -202,7 +205,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setCheckInData(checkInDataClone);
 	};
 
-	const handleCheckInUpdate = async (e: any) => {
+	const handleCheckInUpdate = async () => {
 		setIsDataSaving(true);
 		let setCheckInDataCopy = [...checkInData];
 		let findBlankField = setCheckInDataCopy.filter(
@@ -221,8 +224,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			};
 		});
 
-		if (findBlankField === checkInData.length) {
-			showApiMsgs(t('leastFieldError'), 'error');
+		if (findBlankField === checkInData.length || _.isEqual(checkInDataCopy, checkInData)) {
+			// showApiMsgs(t('leastFieldError'), 'error');
 			setIsDataSaving(false);
 		} else {
 			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
@@ -230,8 +233,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				handleAPImessages(submitCheckIn.data.messageList, 'success');
 				props.isCheckinSubmitted();
 				getCheckInDates();
-				setIsEdit(false);
-				// setIsDataSaving(false);
 			}
 		}
 	};

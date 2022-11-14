@@ -24,6 +24,7 @@ import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/Sf
 import moment from 'moment';
 import AlertDialog from '../../Common/Dialog';
 import CkEditor from '../../Common/CkEditor/CkEditor';
+import { WeeklyTasks } from './WeeklyTasks';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -131,6 +132,10 @@ export const QuesAns: React.FC<any> = (props) => {
 		}
 	}, [createTaskValue]);
 
+	const handleBlur = () => {
+		handleCheckInUpdate();
+	};
+
 	return (
 		<>
 			<div className='ques-ans-area' ref={ref}>
@@ -140,7 +145,7 @@ export const QuesAns: React.FC<any> = (props) => {
 					) : (
 						<Typography variant='h3'>{t('checkinsHeading2')}</Typography>
 					)} */}
-					{selectedDate?.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData?.length > 0 && canCheckInEdit() && (
+					{/* {selectedDate?.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData?.length > 0 && canCheckInEdit() && (
 						<Box className='cont-style'>
 							<OKRButton
 								handleClick={(e) => editCheckIn()}
@@ -151,14 +156,13 @@ export const QuesAns: React.FC<any> = (props) => {
 								id={'edit-res-btn'}
 							></OKRButton>
 
-							{/* {console.log('checkInData', checkInData[0])} */}
 							{checkInData[0]?.isAfterCycleCutoff && (
 								<Typography className='text-style' variant='body2'>
 									Last updated on {moment(checkInData[0]?.checkInSubmitDate).format('MM/DD/YYYY')}
 								</Typography>
 							)}
 						</Box>
-					)}
+					)} */}
 				</Box>
 
 				{viewToShow === 'missed' ? (
@@ -245,38 +249,51 @@ export const QuesAns: React.FC<any> = (props) => {
 						{checkInData &&
 							checkInData.length > 0 &&
 							checkInData.map((item: any, index: number) => (
-								<Box className='ques-ans-list-inner' key={index}>
-									<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
-									<Typography variant='h3'>{item.checkInPoints}</Typography>
-									<Box className='ans-box editior-pane'>
-										{canCheckInEdit() && !(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
-											<CkEditor
-												{...props}
-												className={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
-												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
-												value={item.checkInDetails}
-												skipBlankCheck={true}
-												handleEditorChange={(value: string) => {
-													setIsFormEdited(true);
-													handleQuestionChange(value, item, index);
-												}}
-												id={`question-${index}`}
-												editorId={`question-${index}`}
-												toolbarSettings={toolbarNoSimleySettings}
-											/>
-										) : (
-											<Box
-												className='long-text'
-												dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}
-											></Box>
-										)}
-									</Box>
-								</Box>
+								<>
+									{item.checkInPointsId === 1 ? (
+										<Box className='ques-ans-list-inner' key={index}>
+											<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
+											<Typography variant='h3'>{item.checkInPoints}</Typography>
+											<Box className='ans-box editior-pane'>
+												<WeeklyTasks {...props} />
+											</Box>
+										</Box>
+									) : (
+										<Box className='ques-ans-list-inner' key={index}>
+											<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
+											<Typography variant='h3'>{item.checkInPoints}</Typography>
+											<Box className='ans-box editior-pane'>
+												{canCheckInEdit() ? (
+													<CkEditor
+														{...props}
+														className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
+														//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+														value={item.checkInDetails}
+														skipBlankCheck={true}
+														handleEditorChange={(value: string) => {
+															setIsFormEdited(true);
+															handleQuestionChange(value, item, index);
+														}}
+														id={`question-${index}`}
+														editorId={`question-${index}`}
+														toolbarSettings={toolbarNoSimleySettings}
+														handleBlur={handleBlur}
+													/>
+												) : (
+													<Box
+														className='long-text'
+														dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}
+													></Box>
+												)}
+											</Box>
+										</Box>
+									)}
+								</>
 							))}
 					</Box>
 				)}
 
-				{canCheckInEdit() && checkInData && checkInData.length > 0 && (
+				{/* {canCheckInEdit() && checkInData && checkInData.length > 0 && (
 					<Box className='ques-ans-list-bottom'>
 						<Box className='ques-ans-notes'>
 							<Typography
@@ -297,7 +314,7 @@ export const QuesAns: React.FC<any> = (props) => {
 							/>
 						</Box>
 					</Box>
-				)}
+				)} */}
 				{/* {modalProps.open && (
 					<AlertDialog
 						message={t('checkinUnsavedMessage')}
