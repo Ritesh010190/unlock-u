@@ -270,6 +270,7 @@ export const CHECKINDATES = `${okrCheckins}/checkIn/CheckInWeeklyDates`;
 export const CHECKINDATA = `${okrCheckins}/checkIn`;
 export const CHECKIN_VISIBILTY_UPDATE_DATA = `${okrCheckins}/checkIn`;
 export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;
+export const GET_TASK_LIST = `${okrCheckins}/taskList`;
 
 //confidence
 export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;

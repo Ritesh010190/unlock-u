@@ -27,6 +27,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [isCheckinPermission, setIsCheckinPermission] = useState<boolean>(false);
 	const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	const [linkedKr, setLinkedKr] = useState<any>({});
+	const [allTasks, setAllTasks] = useState<any>([]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue !== tabSelected) {
@@ -144,7 +145,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsDataLoaded(() => false);
 		setCheckInData([]);
 		if (checkInDataResponse.data.status === Enums.STATUS_SUCCESS) {
-			let data = checkInDataResponse.data.entityList;
+			let data = checkInDataResponse.data.entity.checkInDetailsResponse;
 			let updateResponse = data.map((item: any) => {
 				return {
 					...item,
@@ -156,6 +157,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			setCheckInData(updateResponse);
 			props.showLoader(false);
 			setIsDataLoaded(true);
+			setAllTasks(checkInDataResponse.data.entity.taskResponse);
 			if (selectedDate.checkInStatus !== Enums.STATUS_CHECKED_ID) {
 				setIsDataSaving(false);
 			}
@@ -172,8 +174,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setIsCheckinPermission(response.data.entity.isCheckinDataVisible);
 				let getLastDate;
 				if (isFirstLoad) {
-					getLastDate = reverseDates.slice(-1)[0];
-					setTabSelected(reverseDates.length - 1);
+					getLastDate = reverseDates.slice(-2)[0];
+					setTabSelected(reverseDates.length - 2);
 					setIsFirstLoad(false);
 					setSelectedDate(getLastDate);
 					setCurrentDate(getLastDate);
@@ -432,7 +434,10 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									selectedDate={selectedDate}
 									setIsDataSaving={setIsDataSaving}
 									defaultCheckInData={defaultCheckInData}
+									allTasks={allTasks}
+									setAllTasks={setAllTasks}
 									{...props}
+									fetchCheckInData={fetchCheckInData}
 								/>
 							) : (
 								<Box className='loading-center'>

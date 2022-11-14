@@ -15,6 +15,7 @@ import AlertDialog from '../../Common/Dialog';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { useDispatch, useSelector } from 'react-redux';
 import { getKrListing } from '../../../action/myGoal';
+import { WeeklyTasks } from './WeeklyTasks';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -45,7 +46,7 @@ export const QuesAns: React.FC<any> = (props) => {
 	// }, [isFormEdited]);
 
 	useEffect(() => {
-		if (!krList.length) {
+		if (!krList.length && krListDataStatus !== 'pending') {
 			dispatch(getKrListing());
 		}
 	}, []);
@@ -90,6 +91,10 @@ export const QuesAns: React.FC<any> = (props) => {
 		} else {
 		}
 		setModalProps({ open: false, event: {} });
+	};
+
+	const getTasks = () => {
+		console.log('getTasks');
 	};
 
 	return (
@@ -164,33 +169,47 @@ export const QuesAns: React.FC<any> = (props) => {
 						{checkInData &&
 							checkInData.length > 0 &&
 							checkInData.map((item: any, index: number) => (
-								<Box className='ques-ans-list-inner' key={index}>
-									<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
-									<Typography variant='h3'>{item.checkInPoints}</Typography>
-									<Box className='ans-box editior-pane'>
-										{canCheckInEdit() && !(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
-											<CkEditor
-												{...props}
-												className={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
-												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
-												value={item.checkInDetails}
-												skipBlankCheck={true}
-												handleEditorChange={(value: string) => {
-													setIsFormEdited(true);
-													handleQuestionChange(value, item, index);
-												}}
-												id={`question-${index}`}
-												editorId={`question-${index}`}
-												toolbarSettings={toolbarNoSimleySettings}
-											/>
-										) : (
-											<Box
-												className='long-text'
-												dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}
-											></Box>
-										)}
-									</Box>
-								</Box>
+								<>
+									{item.checkInPointsId === 1 ? (
+										<Box className='ques-ans-list-inner' key={index}>
+											<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
+											<Typography variant='h3'>{item.checkInPoints}</Typography>
+											<Box className='ans-box editior-pane'>
+												<WeeklyTasks {...props} getTasks={getTasks} />
+											</Box>
+										</Box>
+									) : (
+										<Box className='ques-ans-list-inner' key={index}>
+											<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
+											<Typography variant='h3'>{item.checkInPoints}</Typography>
+											<Box className='ans-box editior-pane'>
+												{canCheckInEdit() && !(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
+													<CkEditor
+														{...props}
+														className={
+															selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''
+														}
+														//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+														value={item.checkInDetails}
+														skipBlankCheck={true}
+														handleEditorChange={(value: string) => {
+															setIsFormEdited(true);
+															handleQuestionChange(value, item, index);
+														}}
+														id={`question-${index}`}
+														editorId={`question-${index}`}
+														toolbarSettings={toolbarNoSimleySettings}
+													/>
+												) : (
+													<Box
+														className='long-text'
+														dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}
+													></Box>
+												)}
+											</Box>
+										</Box>
+									)}
+								</>
 							))}
 					</Box>
 				)}

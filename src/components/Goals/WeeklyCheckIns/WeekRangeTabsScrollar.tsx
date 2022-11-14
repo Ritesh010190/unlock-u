@@ -100,6 +100,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 								}
 								{...a11yProps(index)}
 								onClick={(e) => handleSelectDate(e, item)}
+								focusRipple={item.checkInWeekType === 1}
 							/>
 						</Tooltip>
 					))}

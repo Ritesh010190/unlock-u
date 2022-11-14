@@ -199,6 +199,7 @@ export const Tasks: React.FC<any> = (props) => {
 			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
 			taskName: taskText,
 			isCompleted: false,
+			taskType: 1,
 		};
 		setLoader(true);
 		const response = await postNewTask(newTask);

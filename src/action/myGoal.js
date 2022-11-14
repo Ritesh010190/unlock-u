@@ -75,7 +75,8 @@ import {
 	postMyOkrImportApi,
 	updateCheckInVisibilityDataApi,
 	postRecognitionApi,
-	getKRListingApi
+	getKRListingApi,
+	getTaskListAPI
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1239,4 +1240,10 @@ export const getKrListing = (data) => (dispatch) => {
 			console.log(error, 'error');
 			dispatch(getKrListingFailure(error));
 		});
+};
+
+export const getTaskList = (data) => {
+	return () => {
+		return getTaskListAPI(data);
+	};
 };
