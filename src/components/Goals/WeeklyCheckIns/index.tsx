@@ -405,13 +405,15 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
 								</Box>
 							</Box>
-							<WeekRangeTabs
-								{...props}
-								tabSelected={tabSelected}
-								handleTabChange={handleTabChange}
-								checkInDates={checkInDates}
-								handleSelectDate={handleSelectDate}
-							/>
+							{checkInDates && checkInDates.length > 0 && (
+								<WeekRangeTabs
+									{...props}
+									tabSelected={tabSelected}
+									handleTabChange={handleTabChange}
+									checkInDates={checkInDates}
+									handleSelectDate={handleSelectDate}
+								/>
+							)}
 						</Box>
 						<WeekRangeTabPanel>
 							{isDataLoaded ? (
