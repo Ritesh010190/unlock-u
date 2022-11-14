@@ -125,25 +125,25 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		let tasksCopy = [...allTasks];
 		let data = { taskId: task.taskId, taskName: task?.taskName.trim() };
 		setIsDataSaving(true);
-		setAllTasks([...tasksCopy, task]);
-		// let updateTaskResponse = await props.updateTask(data);
-		// if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
-		// 	showApiMsgs(t('taskUpdate'), 'success');
-		// 	getAllTask();
-		// 	let updateTask = tasksCopy.map((item: any) => {
-		// 		if (item.taskId === task.taskId) {
-		// 			item.isEditMode = false;
-		// 		}
-		// 		return item;
-		// 	});
-		// 	setAllTasks(updateTask);
-		// } else {
-		// 	const responseAPI = updateTaskResponse.data.messageList;
-		// 	const keys = Object.keys(responseAPI);
-		// 	const messages = keys.map((item) => responseAPI[item]);
-		// 	showApiMsgs(`${messages} `, 'error');
-		// 	setIsDataSaving(false);
-		// }
+		let updateTaskResponse = await props.updateTask(data);
+		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
+			showApiMsgs(t('taskUpdate'), 'success');
+			// getAllTask();
+			props.fetchCheckInData();
+			let updateTask = tasksCopy.map((item: any) => {
+				if (item.taskId === task.taskId) {
+					item.isEditMode = false;
+				}
+				return item;
+			});
+			setAllTasks(updateTask);
+		} else {
+			const responseAPI = updateTaskResponse.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages} `, 'error');
+			setIsDataSaving(false);
+		}
 	};
 
 	const handleTaskOnEnter = (e: any, task: any) => {
@@ -191,7 +191,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		if (Boolean(response) && response.data.status === 200) {
 			showApiMsgs(t('taskAdded'), 'success');
 			setTaskText('');
-			// getAllTask();
+			props.fetchCheckInData();
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
