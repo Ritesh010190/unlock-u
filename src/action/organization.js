@@ -339,7 +339,13 @@ const fetchManageOrgFailed = (error) => ({
 	error,
 });
 
-export const getManageOrgList = (data) => {
+export const getManageOrgList = (data= {
+	pageIndex: 1,
+	pageSize: 10,
+	sortingText: '',
+	order: '',
+	finder: [],
+}) => {
 	return (dispatch) => {
 		dispatch(showLoader(true));
 		dispatch(fetchManageOrgPending());

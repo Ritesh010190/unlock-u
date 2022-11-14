@@ -218,14 +218,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		}
 	};
 	const refreshOrgList = () => {
-		const payload = {
-			pageIndex: 1,
-			pageSize: 15,
-			sortingText: '',
-			order: '',
-			finder: [],
-		};
-		props.getManageOrgList(payload);
+		props.getManageOrgList();
 	}
 	const uploadBulkUser = async (e: any) => {
 		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
