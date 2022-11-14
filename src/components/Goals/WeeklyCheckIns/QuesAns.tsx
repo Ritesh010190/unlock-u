@@ -1,6 +1,15 @@
 import * as React from 'react';
 import { useState, useEffect, useRef } from 'react';
-import { Box, ClickAwayListener, List, ListItem, TextareaAutosize, TextField, Typography } from '@material-ui/core';
+import {
+	Box,
+	ClickAwayListener,
+	InputAdornment,
+	List,
+	ListItem,
+	TextareaAutosize,
+	TextField,
+	Typography,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
@@ -200,6 +209,9 @@ export const QuesAns: React.FC<any> = (props) => {
 									multiline
 									value={createTaskValue}
 									onChange={handleTaskChange}
+									InputProps={{
+										endAdornment: <InputAdornment position='start'>Type "/” to link</InputAdornment>,
+									}}
 								/>
 								{linkedKr && linkedKr?.krTitle}
 								{openKrList && (

@@ -38,8 +38,22 @@ function a11yProps(index: number) {
 export const WeekRangeTabs: React.FC<any> = (props) => {
 	const { handleTabChange = {}, tabSelected, checkInDates, handleSelectDate } = props;
 
+	const checkWeekType: any = (checkInDates: any) => {
+		checkInDates &&
+			checkInDates.length > 0 &&
+			checkInDates.some((element: any) => {
+				console.log(element);
+				if (element.checkInWeekType === -1) {
+					return true;
+				} else {
+					return false;
+				}
+			});
+	};
 	return (
 		<Box className='tab-scroller'>
+			{checkWeekType && <span className='accomplished-text'>Accomplished Weeks</span>}
+
 			<Tabs
 				value={tabSelected}
 				onChange={handleTabChange}
@@ -61,30 +75,29 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 							<Tab
 								label={
 									<>
-										<Box className='tab-text'>
-											<span
-												className={`week-status ${
-													item.checkInStatus === Enums.CHECKED_IN_MISSED
-														? 'checked-in-missed'
-														: item.checkInStatus === Enums.NOT_YET_CHECKED_IN
-														? 'not-yet-checked'
-														: item.checkInStatus === Enums.STATUS_CHECKED_ID
-														? 'checked-in'
-														: item.checkInStatus === Enums.CHECKED_IN_NO_DATA
-														? 'checked-no-data'
-														: ''
-												}`}
-											></span>
-											<span>{item.displayDate}</span>
-										</Box>
-										{item.checkInWeekType === -1 && (
-											<span className='accomplished week-help-txt'>Accomplished week</span>
-										)}
-										{item.checkInWeekType === 0 && <span className='week-help-txt'>Executing week</span>}
-										{item.checkInWeekType === 1 && <span className='week-help-txt'>Planning week</span>}
+										<span
+											className={`week-status ${
+												item.checkInStatus === Enums.CHECKED_IN_MISSED
+													? 'checked-in-missed'
+													: item.checkInStatus === Enums.NOT_YET_CHECKED_IN
+													? 'not-yet-checked'
+													: item.checkInStatus === Enums.STATUS_CHECKED_ID
+													? 'checked-in'
+													: item.checkInStatus === Enums.CHECKED_IN_NO_DATA
+													? 'checked-no-data'
+													: ''
+											}`}
+										></span>
+										<span>{item.displayDate}</span>
 									</>
 								}
-								className={item.checkInWeekType === -1 ? 'accomplished-tab' : 'exc-plan-tab'}
+								className={
+									item.checkInWeekType === -1
+										? 'accomplished-tab'
+										: item.checkInWeekType === 1
+										? 'future-plan-tab planning-tab'
+										: 'exc-plan-tab planning-tab'
+								}
 								{...a11yProps(index)}
 								onClick={(e) => handleSelectDate(e, item)}
 							/>

@@ -318,7 +318,7 @@
 					}
 					&.Mui-focused {
 						textarea {
-							box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
+							@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
 						}
 					}
 				}
@@ -327,6 +327,24 @@
 					line-height: 19px;
 					color: $color-primary2;
 					font-weight: $font-weight-regular;
+				}
+				.accomplish-answer {
+					.MuiInputBase-root {
+						textarea {
+							background-color: transparent;
+						}
+						&.Mui-focused {
+							textarea {
+								box-shadow: none;
+							}
+						}
+						.MuiInputAdornment-positionStart {
+							.MuiTypography-body1 {
+								font-size: $font-size-h5;
+								color: rgba($color-primary2, 0.5);
+							}
+						}
+					}
 				}
 			}
 			.action-btn {
@@ -456,13 +474,23 @@
 }
 .tab-scroller {
 	width: auto;
-	max-width: 690px;
+	max-width: 692px;
 	margin-top: 0;
 	position: relative;
 	@include flex;
-	.MuiTabs-scroller {
-		position: static;
+	.accomplished-text {
+		position: absolute;
+		left: 55px;
+		top: 51px;
+		z-index: 9;
+		pointer-events: none;
+		font-size: $font-size-subtitle2;
+		line-height: 12px;
+		font-weight: $font-weight-bold;
+		color: rgba($color-primary2, 0.3);
+		text-transform: uppercase;
 	}
+
 	.MuiTabs-root {
 		min-height: 36px;
 		background: $color-bg-tabscroller;
@@ -471,95 +499,95 @@
 		max-height: 74px;
 	}
 	.MuiTab-root {
-		min-width: 140px;
-		margin: 0px;
-		padding: 13px 2px 5px;
+		margin: 0px 5px 0px;
 		opacity: 1;
+		position: relative;
+		overflow: initial;
+		padding: 6px 6px;
+		@include border-radius(100px);
+		font-size: $font-size-h6;
+		font-weight: $font-weight-bold;
+		line-height: $line-height5;
+		text-transform: none;
+		color: $color-primary2;
+		border: 1.4px solid $color-white;
+		min-width: 145px;
+		min-height: 32px;
+		background-color: $color-white;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(center);
+
 		.MuiTouchRipple-root {
 			display: none;
 		}
-		.tab-text {
-			padding: 6px 6px;
-			@include border-radius(100px);
-			font-size: $font-size-h6;
-			font-weight: $font-weight-bold;
-			line-height: $line-height5;
-			text-transform: none;
-			color: $color-primary2;
-			border: 1.4px solid $color-white;
-			min-width: 142px;
-			min-height: 32px;
-			background-color: $color-white;
-			margin: 0px 8px 0 0;
-			@include flex;
-			@include align-items(center);
-			@include justify-content(center);
-		}
+
 		.MuiTab-wrapper {
-			flex-direction: column;
+			flex-direction: row;
 		}
 		&.Mui-selected {
-			.tab-text {
-				background-color: $color-white;
-				//@include default-shadow;
-				color: $color-primary1;
-				@include box-shadow(4px 5px 9px rgba(41, 41, 41, 0.1));
-			}
-			&.exc-plan-tab {
-				.tab-text {
-					background: $color-secondary1;
-					color: $color-white;
-					border-color: $color-white;
-					@include box-shadow(4px 5px 9px rgba(115, 143, 181, 0.3));
-				}
-			}
-		}
-		&.accomplished-tab {
-			.accomplished {
-				opacity: 0;
-			}
-			&:first-child {
-				.accomplished {
-					opacity: 1;
-					position: absolute;
-					bottom: 14px;
-					left: 49px;
-				}
-				.tab-text {
-					margin-bottom: 20px;
-				}
-			}
-		}
-		&.exc-plan-tab {
-			.tab-text {
+			background-color: $color-white;
+			color: $color-primary1;
+			@include box-shadow(-1px 5px 9px rgba($color-primary2, 0.1));
+			&.planning-tab {
 				background: $color-secondary1;
 				color: $color-white;
-				border-color: $color-secondary1;
-				.week-status {
-					background: transparent;
-					border-color: $color-white;
-				}
+				border-color: $color-white;
+				@include box-shadow(-3px 5px 9px rgba($color-secondary1, 0.3));
 			}
 		}
-		.week-help-txt {
-			font-size: 10px;
-			font-weight: 700;
-			color: rgba($color-primary2, 0.3);
-			text-transform: uppercase;
-			margin-top: 2px;
+
+		&.exc-plan-tab {
+			&::after {
+				content: 'Executing Week';
+			}
+		}
+		&.future-plan-tab {
+			&::after {
+				content: 'Planning Week';
+			}
+		}
+		&.planning-tab {
+			background: $color-secondary1;
+			color: $color-white;
+			border-color: $color-secondary1;
+			.week-status {
+				background: transparent;
+				border-color: $color-white;
+			}
+			&::after {
+				position: absolute;
+				left: 0px;
+				top: 100%;
+				pointer-events: none;
+				width: 100%;
+				text-align: center;
+				font-size: $font-size-subtitle2;
+				line-height: 12px;
+				font-weight: $font-weight-bold;
+				color: rgba($color-primary2, 0.3);
+				text-transform: uppercase;
+				margin-top: 6px;
+			}
 		}
 	}
 	.MuiTabScrollButton-root {
 		width: 36px;
-		background: #f8f9fb;
-		box-shadow: 6px 0 5px -5px rgba(41, 41, 41, 0.2);
 		max-height: 74px;
+		opacity: 1;
 		.MuiTouchRipple-root {
 			display: none;
 		}
-	}
-	.MuiTabScrollButton-root {
-		opacity: 1;
+		&::after {
+			content: '';
+			background: url('../../../images/tab-shadow.png') no-repeat right center #f8f9fb;
+			background-size: 15px 70px;
+			width: 15px;
+			height: 74px;
+			position: absolute;
+			right: 0px;
+			top: 0px;
+		}
 		svg {
 			font-size: 1.5em;
 		}
@@ -568,10 +596,35 @@
 			svg {
 				opacity: 0.4 !important;
 			}
+			&::after {
+				display: none;
+			}
+		}
+		&:hover {
+			svg {
+				color: $color-primary1;
+			}
 		}
 	}
+
 	.MuiTabs-indicator {
 		display: none;
+	}
+
+	.MuiTabs-scrollable {
+		padding: 13px 0 5px !important;
+		& + .MuiTabScrollButton-root {
+			&::after {
+				@include transform(rotate(180deg));
+				right: auto;
+				left: 0px;
+			}
+			&.Mui-disabled {
+				&::after {
+					display: none;
+				}
+			}
+		}
 	}
 }
 
@@ -587,14 +640,4 @@
 	box-shadow: none;
 	padding: 8px;
 	z-index: 9999 !important;
-}
-.MuiTabs-flexContainer,
-.tab-scroller .MuiTab-root,
-.MuiTabs-scrollable {
-	position: static;
-}
-.MuiTabs-scrollable {
-	& + .MuiTabScrollButton-root {
-		@include box-shadow(inset 7px 1px 10px -9px rgba(41, 41, 41, 0.2));
-	}
 }
