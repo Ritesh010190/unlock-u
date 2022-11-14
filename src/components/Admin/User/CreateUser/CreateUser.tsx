@@ -138,6 +138,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				if (!isEditForm) {
 					props.refetchLicenceDetails();
+					refreshOrgList();
 				}
 				setFormError({});
 				updateStatus();
@@ -216,7 +217,16 @@ export const CreateUser: React.FC<any> = (props) => {
 			}
 		}
 	};
-
+	const refreshOrgList = () => {
+		const payload = {
+			pageIndex: 1,
+			pageSize: 15,
+			sortingText: '',
+			order: '',
+			finder: [],
+		};
+		props.getManageOrgList(payload);
+	}
 	const uploadBulkUser = async (e: any) => {
 		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
 			try {
@@ -229,6 +239,7 @@ export const CreateUser: React.FC<any> = (props) => {
 				if (fileUploadDetails.status === 200) {
 					enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
 					props.getLicenseDetails();
+					refreshOrgList();
 					handleMenuClick(e, 'addNewUsers');
 					setFormError({});
 					setLoader(false);

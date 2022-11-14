@@ -28,6 +28,7 @@ import {
 	deleteTeam,
 	assignedEmployeeTeam,
 	getCheckinMasterData,
+	getManageOrgList,
 } from '../../action/organization';
 import {
 	addRolePermission,
@@ -157,6 +158,9 @@ const mapStateToProps = (state) => {
 		parentOrganisation: state.organizationReducer.parentOrganisation,
 		currentRoute: state.commonReducer.currentRoute,
 		checkinMasterData: state.organizationReducer.checkinMasterData,
+		manageOrgResult: state.organizationReducer.manageOrgResult,
+		manageOrgPending: state.organizationReducer.manageOrgPending,
+		manageTeamBox: state.organizationReducer.manageTeamBox,
 	};
 };
 
@@ -244,6 +248,7 @@ const mapDispatchToProps = (dispatch) =>
 			validateBulkEmailsUpload,
 			inviteUser,
 			getCheckinMasterData,
+			getManageOrgList ,
 		},
 		dispatch
 	);

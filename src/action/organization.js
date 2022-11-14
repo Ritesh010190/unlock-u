@@ -328,14 +328,14 @@ export const assignedEmployeeTeam = (data) => {
 /** Get manage organization  list  */
 
 const fetchManageOrgPending = () => ({
-	type: actionTypes.GET_Manage_ORGANISATIONS_PENDING,
+	type: actionTypes.GET_MANAGE_ORGANISATIONS_PENDING,
 });
 const fetchManageOrgCompleted = (payload) => ({
-	type: actionTypes.GET_Manage_ORGANISATIONS_SUCCESS,
+	type: actionTypes.GET_MANAGE_ORGANISATIONS_SUCCESS,
 	payload,
 });
 const fetchManageOrgFailed = (error) => ({
-	type: actionTypes.GET_Manage_ORGANISATIONS_FAILED,
+	type: actionTypes.GET_MANAGE_ORGANISATIONS_FAILED,
 	error,
 });
 
