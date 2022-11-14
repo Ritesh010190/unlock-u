@@ -13,6 +13,7 @@ import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
 import AlertDialog from '../../Common/Dialog';
+import _ from 'lodash';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const { userDetail, checkInResult, showApiMsgs, checkinMasterData, getCheckinMasterData } = props;
@@ -303,7 +304,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const handleTaskChange = (e: any) => {
 		const { value } = e.target;
 		setCreateTaskValue(value);
-		if (value.includes(' /')) {
+		if (value.includes(' /') && _.isEmpty(linkedKr)) {
 			setOpenKrList(true);
 		}
 	};
@@ -320,7 +321,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if (createTaskValue && openKrList && Boolean(linkedKr)) {
+		if (createTaskValue && openKrList) {
 			let searchKrVal = createTaskValue.split('/')[1];
 			let filterList = krList.filter((kr: any) => {
 				if (kr.krTitle.toLowerCase().includes(searchKrVal.toLowerCase())) {

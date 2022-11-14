@@ -13,6 +13,8 @@ import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/Sf
 import moment from 'moment';
 import AlertDialog from '../../Common/Dialog';
 import CkEditor from '../../Common/CkEditor/CkEditor';
+import { useDispatch, useSelector } from 'react-redux';
+import { getKrListing } from '../../../action/myGoal';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -33,13 +35,20 @@ export const QuesAns: React.FC<any> = (props) => {
 	const ref = useRef<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
-
+	const dispatch = useDispatch();
+	const { krList, krListDataStatus } = useSelector((state: any) => state.okrReducer);
 	// useEffect(() => {
 	// 	document.addEventListener('click', handleClickOutside, true);
 	// 	return () => {
 	// 		document.removeEventListener('click', handleClickOutside, true);
 	// 	};
 	// }, [isFormEdited]);
+
+	useEffect(() => {
+		if (!krList.length) {
+			dispatch(getKrListing());
+		}
+	}, []);
 
 	const isDataChanged = () => {
 		let isChanged = false;
@@ -160,7 +169,7 @@ export const QuesAns: React.FC<any> = (props) => {
 									<Typography variant='h3'>{item.checkInPoints}</Typography>
 									<Box className='ans-box editior-pane'>
 										{canCheckInEdit() && !(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
-											<CkEditor 
+											<CkEditor
 												{...props}
 												className={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
 												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}

@@ -130,6 +130,7 @@ export const TEAM_VIEW_LIST = `${OkrManagement}/Dashboard/TeamView`;
 /** Import api */
 export const OKR_IMPORT = `${OkrManagement}/Import`;
 export const OKR_CATEGORY_IMPORT = `${OkrManagement}/Import/ImportCategory`;
+export const KR_LISTING = `${OkrManagement}/MyGoals/LinkCheckInKeyResults`;
 export const MY_OKR_IMPORT = `${OkrManagement}/Import/ImportOkr`;
 
 /** ---------- alignment --------------- */
