@@ -2,12 +2,14 @@ import * as React from 'react';
 import { useState, useEffect, useRef } from 'react';
 import {
 	Box,
+	Chip,
 	ClickAwayListener,
 	InputAdornment,
 	List,
 	ListItem,
 	TextareaAutosize,
 	TextField,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
@@ -216,13 +218,26 @@ export const QuesAns: React.FC<any> = (props) => {
 								{linkedKr && linkedKr?.krTitle}
 								{openKrList && (
 									<ClickAwayListener onClickAway={handleKrListClickAway}>
-										<List>
+										<Box className='link-to-kr-list'>
+											<Box className='my-kr-title'>
+												<Typography>My Key Result</Typography>
+											</Box>
 											{krList.map((item: any, index: number) => (
-												<ListItem key={index} onClick={(e) => handleKRLink(e, item)}>
-													{item.krTitle}
-												</ListItem>
+												<Box className='my-kr-list-box' id={`my-kr-${index}`} onClick={(e) => handleKRLink(e, item)}>
+													<Typography>{item.krTitle}</Typography>
+													<Box className='my-kr-info'>
+														<Box className='teams-chips'>
+															<Tooltip title={'Infopro Learning'} arrow>
+																<Chip label={'IR'} />
+															</Tooltip>
+														</Box>
+														<Box className='my-kr-date'>
+															<Typography variant='h6'>Jun 30 (Q2)</Typography>
+														</Box>
+													</Box>
+												</Box>
 											))}
-										</List>
+										</Box>
 									</ClickAwayListener>
 								)}
 							</Box>

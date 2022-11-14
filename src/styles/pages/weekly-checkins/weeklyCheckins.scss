@@ -288,6 +288,7 @@
 				font-size: $font-size-h5;
 			}
 			.ans-box {
+				position: relative;
 				margin-top: 15px;
 				.MuiFormControl-root {
 					min-width: 100%;
@@ -640,4 +641,52 @@
 	box-shadow: none;
 	padding: 8px;
 	z-index: 9999 !important;
+}
+.link-to-kr-list {
+	z-index: 9;
+	position: absolute;
+	left: 0;
+	top: 100%;
+	width: 100%;
+	max-height: 348px;
+	border: 1.4px solid rgba(57, 163, 250, 0.5);
+	@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+	@include border-radius(6px);
+	background-color: $color-white;
+	.my-kr-title {
+		padding: 10px;
+		background-color: $color-secondary2;
+		@include border-radius(6px 6px 0 0);
+		.MuiTypography-body1 {
+			font-size: $font-size-h5;
+			color: $color-primary1;
+			text-transform: uppercase;
+		}
+	}
+	.my-kr-list-box {
+		padding: 10px 20px;
+		.my-kr-info {
+			margin-top: 7px;
+			@include flex;
+			@include align-items(center);
+			.teams-chips {
+				margin: 0;
+				.MuiChip-root {
+					height: 20px;
+					padding: 0;
+					@include border-radius(12px);
+					border: 1.4px solid $color-white;
+					.MuiChip-label {
+						padding-left: 7px;
+						padding-right: 7px;
+						font-size: 10px;
+						line-height: 20px;
+					}
+				}
+			}
+		}
+		&:hover {
+			background-color: #efefef;
+		}
+	}
 }

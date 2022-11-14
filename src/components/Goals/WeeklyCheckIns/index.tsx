@@ -26,6 +26,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [isCheckinPermission, setIsCheckinPermission] = useState<boolean>(false);
 	// const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	// const [linkedKr, setLinkedKr] = useState<any>({});
+	const [allTasks, setAllTasks] = useState<any>([]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue !== tabSelected) {
@@ -142,8 +143,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		let checkInDataResponse = await props.getCheckInData(data);
 		setIsDataLoaded(() => false);
 		setCheckInData([]);
+
 		if (checkInDataResponse.data.status === Enums.STATUS_SUCCESS) {
-			let data = checkInDataResponse.data.entityList;
+			let data = checkInDataResponse.data.entity.checkInDetailsResponse;
 			let updateResponse = data.map((item: any) => {
 				return {
 					...item,
@@ -155,6 +157,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			setCheckInData(updateResponse);
 			props.showLoader(false);
 			setIsDataLoaded(true);
+			setAllTasks(checkInDataResponse.data.entity.taskResponse);
 			if (selectedDate.checkInStatus !== Enums.STATUS_CHECKED_ID) {
 				setIsDataSaving(false);
 			}
@@ -431,6 +434,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									selectedDate={selectedDate}
 									setIsDataSaving={setIsDataSaving}
 									defaultCheckInData={defaultCheckInData}
+									allTasks={allTasks}
+									setAllTasks={setAllTasks}
 									{...props}
 								/>
 							) : (
