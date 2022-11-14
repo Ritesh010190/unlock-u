@@ -186,7 +186,7 @@ export const QuesAns: React.FC<any> = (props) => {
 											<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
 											<Typography variant='h3'>{item.checkInPoints}</Typography>
 											<Box className='ans-box editior-pane'>
-												{canCheckInEdit() && selectedDate.checkInWeekType !== Enums.PREVIOUS_WEEK ? (
+												{canCheckInEdit() ? (
 													<CkEditor
 														{...props}
 														className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
