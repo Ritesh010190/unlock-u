@@ -13,6 +13,7 @@ import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/Sf
 import moment from 'moment';
 import AlertDialog from '../../Common/Dialog';
 import CkEditor from '../../Common/CkEditor/CkEditor';
+import { weeklyChekinRemovePlugins } from '../../Common/CkEditor/CkEditorEnums';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -172,7 +173,7 @@ export const QuesAns: React.FC<any> = (props) => {
 												}}
 												id={`question-${index}`}
 												editorId={`question-${index}`}
-												toolbarSettings={toolbarNoSimleySettings}
+												removedPlugins={weeklyChekinRemovePlugins}
 											/>
 										) : (
 											<Box
