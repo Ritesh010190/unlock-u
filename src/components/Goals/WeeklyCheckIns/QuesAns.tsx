@@ -97,6 +97,10 @@ export const QuesAns: React.FC<any> = (props) => {
 		console.log('getTasks');
 	};
 
+	const handleBlur = () => {
+		handleCheckInUpdate();
+	};
+
 	return (
 		<>
 			<div className='ques-ans-area' ref={ref}>
@@ -106,7 +110,7 @@ export const QuesAns: React.FC<any> = (props) => {
 					) : (
 						<Typography variant='h3'>{t('checkinsHeading2')}</Typography>
 					)} */}
-					{selectedDate?.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData?.length > 0 && canCheckInEdit() && (
+					{/* {selectedDate?.checkInStatus === Enums.STATUS_CHECKED_ID && checkInData?.length > 0 && canCheckInEdit() && (
 						<Box className='cont-style'>
 							<OKRButton
 								handleClick={(e) => editCheckIn()}
@@ -117,14 +121,13 @@ export const QuesAns: React.FC<any> = (props) => {
 								id={'edit-res-btn'}
 							></OKRButton>
 
-							{/* {console.log('checkInData', checkInData[0])} */}
 							{checkInData[0]?.isAfterCycleCutoff && (
 								<Typography className='text-style' variant='body2'>
 									Last updated on {moment(checkInData[0]?.checkInSubmitDate).format('MM/DD/YYYY')}
 								</Typography>
 							)}
 						</Box>
-					)}
+					)} */}
 				</Box>
 
 				{viewToShow === 'missed' ? (
@@ -183,12 +186,10 @@ export const QuesAns: React.FC<any> = (props) => {
 											<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
 											<Typography variant='h3'>{item.checkInPoints}</Typography>
 											<Box className='ans-box editior-pane'>
-												{canCheckInEdit() && !(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
+												{canCheckInEdit() && selectedDate.checkInWeekType !== Enums.PREVIOUS_WEEK ? (
 													<CkEditor
 														{...props}
-														className={
-															selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''
-														}
+														className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
 														//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
 														value={item.checkInDetails}
 														skipBlankCheck={true}
@@ -199,6 +200,7 @@ export const QuesAns: React.FC<any> = (props) => {
 														id={`question-${index}`}
 														editorId={`question-${index}`}
 														toolbarSettings={toolbarNoSimleySettings}
+														handleBlur={handleBlur}
 													/>
 												) : (
 													<Box
@@ -214,7 +216,7 @@ export const QuesAns: React.FC<any> = (props) => {
 					</Box>
 				)}
 
-				{canCheckInEdit() && checkInData && checkInData.length > 0 && (
+				{/* {canCheckInEdit() && checkInData && checkInData.length > 0 && (
 					<Box className='ques-ans-list-bottom'>
 						<Box className='ques-ans-notes'>
 							<Typography
@@ -235,7 +237,7 @@ export const QuesAns: React.FC<any> = (props) => {
 							/>
 						</Box>
 					</Box>
-				)}
+				)} */}
 				{/* {modalProps.open && (
 					<AlertDialog
 						message={t('checkinUnsavedMessage')}

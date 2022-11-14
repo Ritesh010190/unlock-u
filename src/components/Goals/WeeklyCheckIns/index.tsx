@@ -202,7 +202,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setCheckInData(checkInDataClone);
 	};
 
-	const handleCheckInUpdate = async (e: any) => {
+	const handleCheckInUpdate = async () => {
 		setIsDataSaving(true);
 		let setCheckInDataCopy = [...checkInData];
 		let findBlankField = setCheckInDataCopy.filter(
@@ -222,7 +222,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		});
 
 		if (findBlankField === checkInData.length) {
-			showApiMsgs(t('leastFieldError'), 'error');
+			// showApiMsgs(t('leastFieldError'), 'error');
 			setIsDataSaving(false);
 		} else {
 			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);

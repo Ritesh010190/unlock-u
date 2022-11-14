@@ -116,7 +116,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		props.showLoader(false);
 		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
 			showApiMsgs(t('taskUpdate'), 'success');
-			// getAllTask();
 			props.fetchCheckInData();
 			let updateTask = tasksCopy.map((item: any) => {
 				if (item.taskId === task.taskId) {
@@ -248,7 +247,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 	const handleEnterClick = (e: any) => {
 		if (e.keyCode === 13 && taskText !== '') {
-			// handleAddNewTask();
+			handleAddNewTask();
 		}
 	};
 

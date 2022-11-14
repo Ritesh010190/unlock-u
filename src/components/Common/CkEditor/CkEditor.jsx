@@ -155,7 +155,7 @@ export default class CkEditor extends React.Component {
 						}}
 						data={this.props.value}
 						config={{
-							removePlugins: ['Title','ImageUpload', 'MediaEmbed', 'BlockQuote', 'Table', 'TableToolbar','Indent'],
+							removePlugins: ['Title', 'ImageUpload', 'MediaEmbed', 'BlockQuote', 'Table', 'TableToolbar', 'Indent'],
 							extraPlugins: [MentionCustomization],
 							mention: {
 								feeds: [
@@ -168,6 +168,9 @@ export default class CkEditor extends React.Component {
 									},
 								],
 							},
+						}}
+						onBlur={(event, editor) => {
+							this.props.handleBlur && this.props.handleBlur();
 						}}
 					/>
 				}
