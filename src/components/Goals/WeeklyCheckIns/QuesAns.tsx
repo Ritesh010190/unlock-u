@@ -199,7 +199,6 @@ export const QuesAns: React.FC<any> = (props) => {
 						{checkInData &&
 							checkInData.length > 0 &&
 							checkInData.map((item: any, index: number) => (
-<<<<<<< HEAD
 								<>
 									{item.checkInPointsId === 1 ? (
 										<Box className='ques-ans-list-inner' key={index}>
@@ -245,35 +244,6 @@ export const QuesAns: React.FC<any> = (props) => {
 										</Box>
 									)}
 								</>
-=======
-								<Box className='ques-ans-list-inner' key={index}>
-									<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
-									<Typography variant='h3'>{item.checkInPoints}</Typography>
-									<Box className='ans-box editior-pane'>
-										{canCheckInEdit() && !(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) ? (
-											<CkEditor 
-												{...props}
-												className={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? 'inactive' : ''}
-												//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
-												value={item.checkInDetails}
-												skipBlankCheck={true}
-												handleEditorChange={(value: string) => {
-													setIsFormEdited(true);
-													handleQuestionChange(value, item, index);
-												}}
-												id={`question-${index}`}
-												editorId={`question-${index}`}
-												removedPlugins={weeklyChekinRemovePlugins}
-											/>
-										) : (
-											<Box
-												className='long-text'
-												dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}
-											></Box>
-										)}
-									</Box>
-								</Box>
->>>>>>> 4b8a41acee8258633270e262551c277cb1e3485b
 							))}
 					</Box>
 				)}
