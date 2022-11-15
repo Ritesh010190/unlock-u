@@ -64,6 +64,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	const [krListing, setKrListing] = useState<any>([]);
 	const [krListingCopy, setKrListingCopy] = useState<any>([]);
+	const [showKrLink, setShowKrLink] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (krList && !krList.length && krListDataStatus !== 'success') {
@@ -178,14 +179,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			handleTaskUpdate(task);
 		}
 	};
-
-	// const handleNewTask = () => {
-	// 	const { value } = e.target;
-	// 	setCreateTaskValue(value);
-	// 	if (value.includes(' /')) {
-	// 		setOpenKrList(true);
-	// 	}
-	// };
 
 	const handleTaskChange = (e: any, index: number) => {
 		const tasksCopy = [...allTasks];
@@ -323,6 +316,14 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		}
 	};
 
+	const handleOpenLinking = () => {
+		setShowKrLink(true);
+	};
+
+	const handleKrLinkClickAway = () => {
+		setShowKrLink(false);
+	};
+
 	useEffect(() => {
 		if (editorText && openKrList && !linkedKr?.keyDescription) {
 			let searchKrVal = editorText.split(' /')[1];
@@ -348,7 +349,11 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 							value={editorText}
 							onChange={handleTaskOnChange}
 							InputProps={{
-								endAdornment: <InputAdornment position='start'>Type "/” to link</InputAdornment>,
+								endAdornment: linkedKr?.keyDescription ? (
+									''
+								) : (
+									<InputAdornment position='start'>Type "/” to link</InputAdornment>
+								),
 							}}
 							onKeyDown={handleEnterClick}
 						/>
@@ -392,38 +397,49 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 							</Box>
 						)}
 
-						{linkedKr && linkedKr?.krTitle ? (
+						{linkedKr && linkedKr?.keyDescription ? (
 							<Box className='linked-kr-chip-box'>
-								<Box className='linked-kr-chip'>
+								<Box className='linked-kr-chip' onClick={handleOpenLinking}>
 									<LinkIcon />
-									{linkedKr?.krTitle}
+									{linkedKr?.keyDescription}
 								</Box>
-								{openKrList && (
-									<ClickAwayListener onClickAway={handleKrListClickAway}>
+								{showKrLink && (
+									<ClickAwayListener onClickAway={handleKrLinkClickAway}>
 										<Box className='link-to-kr-list linked-kr-popup'>
 											<Box className='my-kr-title'>
 												<Typography>Linked Key Result</Typography>
 											</Box>
-											{krList.map((item: any, index: number) => (
-												<Box className='my-kr-list-box' id={`my-kr-${index}`} onClick={(e) => handleKRLink(e, item)}>
-													<Box className='my-kr-list-title'>
-														<Typography>{item.krTitle}</Typography>
-														<Box className='my-kr-list-link-btn'>
-															<LinkIcon />
-														</Box>
-													</Box>
-													<Box className='my-kr-info'>
-														<Box className='teams-chips'>
-															<Tooltip title={'Infopro Learning'} arrow>
-																<Chip label={'IR'} />
-															</Tooltip>
-														</Box>
-														<Box className='my-kr-date'>
-															<Typography variant='h6'>Jun 30 (Q2)</Typography>
-														</Box>
+											<Box className='my-kr-list-box'>
+												<Box className='my-kr-list-title'>
+													<Typography>{linkedKr.keyDescription}</Typography>
+													<Box className='my-kr-list-link-btn'>
+														<LinkIcon />
 													</Box>
 												</Box>
-											))}
+												<Box className='my-kr-info'>
+													{linkedKr.teamName && (
+														<Box className='teams-chips'>
+															<Tooltip title={linkedKr.teamName} arrow>
+																<Chip
+																	style={{
+																		backgroundColor: getRandomBackgroundColor(linkedKr?.backGroundColorCode),
+																		color: getRandomColor(linkedKr?.colorCode),
+																		cursor: 'pointer',
+																	}}
+																	label={getUserName({
+																		firstName: '',
+																		lastName: '',
+																		fullName: linkedKr.teamName || '',
+																	})}
+																/>
+															</Tooltip>
+														</Box>
+													)}
+													<Box className='my-kr-date'>
+														<Typography variant='h6'>{linkedKr?.dueCycle}</Typography>
+													</Box>
+												</Box>
+											</Box>
 										</Box>
 									</ClickAwayListener>
 								)}
@@ -448,7 +464,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 											<Box className='my-kr-info'>
 												{item.teamName && (
 													<Box className='teams-chips'>
-														<Tooltip title={'Infopro Learning'} arrow>
+														<Tooltip title={item.teamName} arrow>
 															<Chip
 																style={{
 																	backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),

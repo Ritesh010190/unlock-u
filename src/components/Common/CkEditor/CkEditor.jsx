@@ -51,7 +51,7 @@ function MentionCustomization(editor) {
 					class: 'mention tagged-name',
 					'data-mention': modelAttributeValue.id,
 					'data-user-id': modelAttributeValue.userId,
-					'rel': modelAttributeValue.userId,
+					rel: modelAttributeValue.userId,
 				},
 				{
 					// Make mention attribute to be wrapped by other attribute elements.
@@ -106,8 +106,8 @@ export default class CkEditor extends React.Component {
 	constructor(props) {
 		super(props);
 		this.state = {
-			editorValue: props.value
-		}
+			editorValue: props.value,
+		};
 	}
 
 	getFeedItems = async (text) => {
@@ -129,7 +129,7 @@ export default class CkEditor extends React.Component {
 
 	imageUploadSuccess = (fileData) => {
 		this.props.imageList.push(fileData);
-	}
+	};
 
 	render() {
 		return (
@@ -148,7 +148,9 @@ export default class CkEditor extends React.Component {
 						data={this.state.editorValue}
 						config={{
 							removePlugins: this.props.removedPlugins,
-							extraPlugins: this.props.uploadImage ? [MentionCustomization, MyCustomUploadAdapterPlugin] : [MentionCustomization],
+							extraPlugins: this.props.uploadImage
+								? [MentionCustomization, MyCustomUploadAdapterPlugin]
+								: [MentionCustomization],
 							uploadUrl: this.props.uploadCase === 'CONVERSATION' ? UPLOAD_CONVERSATION_FILES : UPLOAD_NOTES_FILES,
 							mention: {
 								feeds: [
@@ -162,7 +164,7 @@ export default class CkEditor extends React.Component {
 								],
 							},
 							ImageUploadSuccess: {
-								onUpload: this.imageUploadSuccess
+								onUpload: this.imageUploadSuccess,
 							},
 						}}
 						onChange={(event, editor) => {
@@ -172,6 +174,7 @@ export default class CkEditor extends React.Component {
 						onBlur={(event, editor) => {
 							this.props.handleBlur && this.props.handleBlur();
 						}}
+						ImageUploadSuccess={this.imageUploadSuccess}
 					/>
 				}
 			</Box>
@@ -189,12 +192,14 @@ class MyUploadAdapter {
 	}
 	// Starts the upload process.
 	upload() {
-		return this.loader.file
-			.then(file => new Promise((resolve, reject) => {
-				this._initRequest();
-				this._initListeners(resolve, reject, file, this.uploadSuccess);
-				this._sendRequest(file);
-			}));
+		return this.loader.file.then(
+			(file) =>
+				new Promise((resolve, reject) => {
+					this._initRequest();
+					this._initListeners(resolve, reject, file, this.uploadSuccess);
+					this._sendRequest(file);
+				})
+		);
 	}
 
 	// Aborts the upload process.
@@ -205,7 +210,7 @@ class MyUploadAdapter {
 	}
 	// Initializes the XMLHttpRequest object using the URL passed to the constructor.
 	_initRequest() {
-		const xhr = this.xhr = new XMLHttpRequest();
+		const xhr = (this.xhr = new XMLHttpRequest());
 
 		// Note that your request may look different. It is up to you and your editor
 		// integration to choose the right communication channel. This example uses
@@ -235,13 +240,13 @@ class MyUploadAdapter {
 			uploadSuccess.onUpload({
 				filePath: response.entity,
 				fileName: file.name,
-			})
+			});
 			// If the upload is successful, resolve the upload promise with an object containing
 			// at least the "default" URL, pointing to the image on the server.
 			// This URL will be used to display the image in the content. Learn more in the
 			// UploadAdapter#upload documentation.
 			resolve({
-				default: response.entity
+				default: response.entity,
 			});
 		});
 
@@ -249,7 +254,7 @@ class MyUploadAdapter {
 		// properties which are used e.g. to display the upload progress bar in the editor
 		// user interface.
 		if (xhr.upload) {
-			xhr.upload.addEventListener('progress', evt => {
+			xhr.upload.addEventListener('progress', (evt) => {
 				if (evt.lengthComputable) {
 					loader.uploadTotal = evt.total;
 					loader.uploaded = evt.loaded;
