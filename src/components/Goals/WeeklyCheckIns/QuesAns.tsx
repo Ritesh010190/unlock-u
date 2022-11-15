@@ -12,11 +12,8 @@ import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/Sf
 import moment from 'moment';
 import AlertDialog from '../../Common/Dialog';
 import CkEditor from '../../Common/CkEditor/CkEditor';
-<<<<<<< HEAD
 import { WeeklyTasks } from './WeeklyTasks';
-=======
 import { weeklyChekinRemovePlugins } from '../../Common/CkEditor/CkEditorEnums';
->>>>>>> 4b8a41acee8258633270e262551c277cb1e3485b
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {

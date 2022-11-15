@@ -169,13 +169,10 @@ export default class CkEditor extends React.Component {
 							const data = editor.getData();
 							this.props.handleEditorChange(data);
 						}}
-<<<<<<< HEAD
 						onBlur={(event, editor) => {
 							this.props.handleBlur && this.props.handleBlur();
 						}}
-=======
 						ImageUploadSuccess={this.imageUploadSuccess}
->>>>>>> 4b8a41acee8258633270e262551c277cb1e3485b
 					/>
 				}
 			</Box>
