@@ -1,19 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { Box, FormLabel, makeStyles } from '@material-ui/core';
+import React from 'react';
+import { Box } from '@material-ui/core';
 import * as ClassicEditor from 'ckeditor5-custom-build';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import { getRandomBackgroundColor, getUserName, getRandomColor } from '../../../config/utils';
-const toolbarTaggingSettings = [
-	'bold',
-	'italic',
-	'strikethrough',
-	'underline',
-	'bulletedList',
-	'numberedList',
-	'insertTable',
-	'link',
-	'uploadImage',
-];
+import { UPLOAD_NOTES_FILES, UPLOAD_CONVERSATION_FILES } from '../../../config/api-url';
+import { getHeaders } from '../../../config/auth';
+
 function MentionCustomization(editor) {
 	// The upcast converter will convert view <a class="mention" href="" data-user-id="">
 	// elements to the model 'mention' text attribute.
@@ -56,9 +48,10 @@ function MentionCustomization(editor) {
 			return writer.createAttributeElement(
 				'a',
 				{
-					class: 'mention',
+					class: 'mention tagged-name',
 					'data-mention': modelAttributeValue.id,
 					'data-user-id': modelAttributeValue.userId,
+					'rel': modelAttributeValue.userId,
 				},
 				{
 					// Make mention attribute to be wrapped by other attribute elements.
@@ -108,17 +101,15 @@ function customItemRenderer(item) {
 	itemElement.appendChild(userWrap);
 	return itemElement;
 }
-/*
-1. remove extra toolbar items 
-2. flag base tagging
-3. pick field label from this.props.
-4. write editor on change event to capture data
-5. add specific id
-*/
+
 export default class CkEditor extends React.Component {
 	constructor(props) {
 		super(props);
+		this.state = {
+			editorValue: props.value
+		}
 	}
+
 	getFeedItems = async (text) => {
 		let resp = await this.props.globalSearchAPIWithTeam(text, 1, 15, 1);
 		let entityList = resp.data.entityList;
@@ -136,27 +127,29 @@ export default class CkEditor extends React.Component {
 		return entityList;
 	};
 
+	imageUploadSuccess = (fileData) => {
+		this.props.imageList.push(fileData);
+	}
+
 	render() {
 		return (
-			<Box>
-				<FormLabel>{this.props.placeholder}</FormLabel>
+			<Box className='ck-editor-box '>
 				{
 					<CKEditor
 						id={this.props.id}
+						className={'ck-editor-area'}
 						editor={ClassicEditor}
 						onError={(a) => {
-							console.trace();
 							console.log('Error', a);
 						}}
-						onChange={(event, editor) => {
-							const data = editor.getData();
-							//setValue(data);
-							this.props.handleEditorChange(data);
+						onReady={(a) => {
+							a.setData(this.props.value);
 						}}
-						data={this.props.value}
+						data={this.state.editorValue}
 						config={{
-							removePlugins: ['Title', 'ImageUpload', 'MediaEmbed', 'BlockQuote', 'Table', 'TableToolbar', 'Indent'],
-							extraPlugins: [MentionCustomization],
+							removePlugins: this.props.removedPlugins,
+							extraPlugins: this.props.uploadImage ? [MentionCustomization, MyCustomUploadAdapterPlugin] : [MentionCustomization],
+							uploadUrl: this.props.uploadCase === 'CONVERSATION' ? UPLOAD_CONVERSATION_FILES : UPLOAD_NOTES_FILES,
 							mention: {
 								feeds: [
 									{
@@ -168,13 +161,121 @@ export default class CkEditor extends React.Component {
 									},
 								],
 							},
+							ImageUploadSuccess: {
+								onUpload: this.imageUploadSuccess
+							},
 						}}
+						onChange={(event, editor) => {
+							const data = editor.getData();
+							this.props.handleEditorChange(data);
+						}}
+<<<<<<< HEAD
 						onBlur={(event, editor) => {
 							this.props.handleBlur && this.props.handleBlur();
 						}}
+=======
+						ImageUploadSuccess={this.imageUploadSuccess}
+>>>>>>> 4b8a41acee8258633270e262551c277cb1e3485b
 					/>
 				}
 			</Box>
 		);
 	}
+}
+
+class MyUploadAdapter {
+	constructor(loader, uploadUrl, uploadSuccess) {
+		// The file loader instance to use during the upload. It sounds scary but do not
+		// worry — the loader will be passed into the adapter later on in this guide.
+		this.loader = loader;
+		this.uploadUrl = uploadUrl;
+		this.uploadSuccess = uploadSuccess;
+	}
+	// Starts the upload process.
+	upload() {
+		return this.loader.file
+			.then(file => new Promise((resolve, reject) => {
+				this._initRequest();
+				this._initListeners(resolve, reject, file, this.uploadSuccess);
+				this._sendRequest(file);
+			}));
+	}
+
+	// Aborts the upload process.
+	abort() {
+		if (this.xhr) {
+			this.xhr.abort();
+		}
+	}
+	// Initializes the XMLHttpRequest object using the URL passed to the constructor.
+	_initRequest() {
+		const xhr = this.xhr = new XMLHttpRequest();
+
+		// Note that your request may look different. It is up to you and your editor
+		// integration to choose the right communication channel. This example uses
+		// a POST request with JSON as a data structure but your configuration
+		// could be different.
+		xhr.open('POST', this.uploadUrl, true);
+		xhr.responseType = 'json';
+	}
+	_initListeners(resolve, reject, file, uploadSuccess) {
+		const xhr = this.xhr;
+		const loader = this.loader;
+		const genericErrorText = `Couldn't upload file: ${file.name}.`;
+
+		xhr.addEventListener('error', () => reject(genericErrorText));
+		xhr.addEventListener('abort', () => reject());
+		xhr.addEventListener('load', () => {
+			const response = xhr.response;
+			// This example assumes the XHR server's "response" object will come with
+			// an "error" which has its own "message" that can be passed to reject()
+			// in the upload promise.
+			//
+			// Your integration may handle upload errors in a different way so make sure
+			// it is done properly. The reject() function must be called when the upload fails.
+			if (!response || response.error) {
+				return reject(response && response.error ? response.error.message : genericErrorText);
+			}
+			uploadSuccess.onUpload({
+				filePath: response.entity,
+				fileName: file.name,
+			})
+			// If the upload is successful, resolve the upload promise with an object containing
+			// at least the "default" URL, pointing to the image on the server.
+			// This URL will be used to display the image in the content. Learn more in the
+			// UploadAdapter#upload documentation.
+			resolve({
+				default: response.entity
+			});
+		});
+
+		// Upload progress when it is supported. The file loader has the #uploadTotal and #uploaded
+		// properties which are used e.g. to display the upload progress bar in the editor
+		// user interface.
+		if (xhr.upload) {
+			xhr.upload.addEventListener('progress', evt => {
+				if (evt.lengthComputable) {
+					loader.uploadTotal = evt.total;
+					loader.uploaded = evt.loaded;
+				}
+			});
+		}
+	}
+	_sendRequest(file) {
+		const data = new FormData();
+		data.append('UploadFiles', file);
+		data.append('featureListType', 2);
+		let headers = getHeaders();
+		Object.keys(headers).forEach((value) => {
+			this.xhr.setRequestHeader(value, headers[value]);
+		});
+		this.xhr.send(data);
+	}
+}
+
+function MyCustomUploadAdapterPlugin(editor) {
+	editor.plugins.get('FileRepository').createUploadAdapter = (loader) => {
+		// Configure the URL to the upload script in your back-end here!
+		return new MyUploadAdapter(loader, editor.config.get('uploadUrl'), editor.config.get('ImageUploadSuccess'));
+	};
 }

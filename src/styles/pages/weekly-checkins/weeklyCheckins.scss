@@ -310,7 +310,7 @@
 					textarea {
 						@include transition(0.25s);
 						height: auto;
-						padding: 1em 1.25em;
+						padding: 10px 12px;
 						font-size: $font-size-h5;
 						line-height: 1.25;
 						//border: 1.4px solid rgba($color-input-field, 0.5);
@@ -343,6 +343,41 @@
 							.MuiTypography-body1 {
 								font-size: $font-size-h5;
 								color: rgba($color-primary2, 0.5);
+							}
+						}
+					}
+				}
+				.linked-kr-chip-box {
+					position: relative;
+					@include flex;
+					@include align-items(center);
+					max-width: 200px;
+					height: 38px;
+					position: absolute;
+					right: 13.4px;
+					top: 1.4px;
+					@include border-radius(6px);
+					background: $color-bg-form;
+					.linked-kr-chip {
+						cursor: pointer;
+						padding: 0 10px;
+						height: 18px;
+						@include flex;
+						@include align-items(center);
+						font-size: $font-size-h6;
+						color: $color-secondary1;
+						font-weight: $font-weight-bold;
+						line-height: $line-height4;
+						background-color: #f1fbfc;
+						border: 1px solid $color-hover;
+						@include border-radius(20px);
+						svg {
+							width: 11px;
+							height: 11px;
+							margin-right: 5px;
+							path {
+								fill: $color-secondary1;
+								stroke: $color-secondary1;
 							}
 						}
 					}
@@ -670,6 +705,9 @@
 	}
 	.my-kr-list-box {
 		padding: 10px 20px;
+		.my-kr-list-title {
+			@include flex;
+		}
 		.my-kr-info {
 			margin-top: 7px;
 			@include flex;

@@ -9,6 +9,8 @@ import { useState, useEffect } from 'react';
 import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
 import { toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
+import CkEditor from '../../Common/CkEditor/CkEditor';
+import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
 
 export const AddText: React.FC<any> = (props) => {
 	const {
@@ -119,7 +121,7 @@ export const AddText: React.FC<any> = (props) => {
 					)}
 					<Box className='editior-pane'>
 						<Box className='cfr-control-section' id='rteImage'>
-							<SfEditor
+							<CkEditor
 								{...props}
 								enableTagging={true}
 								focusOnLoad={true}
@@ -138,6 +140,8 @@ export const AddText: React.FC<any> = (props) => {
 								setImageList={setImageList}
 								imageList={imageList}
 								uploadCase={uploadCase}
+								removedPlugins ={enableTaggingWithImage}
+								uploadImage={true}
 							/>
 						</Box>
 					</Box>

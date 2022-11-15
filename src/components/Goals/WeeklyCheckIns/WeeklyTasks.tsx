@@ -13,7 +13,7 @@ import {
 	Chip,
 } from '@material-ui/core';
 import { OKRButton } from '../../../components/Common/OKRButton';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { DeleteIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import { CheckedIcon, BorderCheckboxIcon } from '../../../config/svg/formElementIcons';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
 import { NoRecord } from '../Cfr/NoRecord';
@@ -384,7 +384,45 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 							</Box>
 						)}
 
-						{linkedKr && linkedKr?.keyDescription}
+						{linkedKr && linkedKr?.krTitle ? (
+							<Box className='linked-kr-chip-box'>
+								<Box className='linked-kr-chip'>
+									<LinkIcon />
+									{linkedKr?.krTitle}
+								</Box>
+								{openKrList && (
+									<ClickAwayListener onClickAway={handleKrListClickAway}>
+										<Box className='link-to-kr-list linked-kr-popup'>
+											<Box className='my-kr-title'>
+												<Typography>Linked Key Result</Typography>
+											</Box>
+											{krList.map((item: any, index: number) => (
+												<Box className='my-kr-list-box' id={`my-kr-${index}`} onClick={(e) => handleKRLink(e, item)}>
+													<Box className='my-kr-list-title'>
+														<Typography>{item.krTitle}</Typography>
+														<Box className='my-kr-list-link-btn'>
+															<LinkIcon />
+														</Box>
+													</Box>
+													<Box className='my-kr-info'>
+														<Box className='teams-chips'>
+															<Tooltip title={'Infopro Learning'} arrow>
+																<Chip label={'IR'} />
+															</Tooltip>
+														</Box>
+														<Box className='my-kr-date'>
+															<Typography variant='h6'>Jun 30 (Q2)</Typography>
+														</Box>
+													</Box>
+												</Box>
+											))}
+										</Box>
+									</ClickAwayListener>
+								)}
+							</Box>
+						) : (
+							<></>
+						)}
 						{openKrList && krListing.length && (
 							<ClickAwayListener onClickAway={handleKrListClickAway}>
 								<Box className='link-to-kr-list'>
