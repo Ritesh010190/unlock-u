@@ -316,12 +316,31 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleOpenLinking = () => {
-		setShowKrLink(true);
+	const handleOpenLinking = (type: any, task: any, index: any) => {
+		if (type === 'task') {
+			const tasksCopy = [...allTasks];
+			tasksCopy[index].showKrList = false;
+			tasksCopy.map((task: any) => {
+				task.showKrLinked = false;
+			});
+			tasksCopy[index].showKrLinked = true;
+			setAllTasks(tasksCopy);
+		} else {
+			setShowKrLink(true);
+		}
 	};
 
-	const handleKrLinkClickAway = () => {
-		setShowKrLink(false);
+	const handleKrLinkClickAway = (type?: any, task?: any, index?: any) => {
+		if (type === 'task') {
+			const tasksCopy = [...allTasks];
+			tasksCopy[index].showKrList = false;
+			tasksCopy.map((task: any) => {
+				task.showKrLinked = false;
+			});
+			setAllTasks(tasksCopy);
+		} else {
+			setShowKrLink(false);
+		}
 	};
 
 	const handleLinkKrToTask = (e: any, index: number, kr: any) => {
@@ -436,7 +455,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 					{linkedKr && linkedKr?.keyDescription ? (
 						<Box className='linked-kr-chip-box'>
-							<Box className='linked-kr-chip' onClick={handleOpenLinking}>
+							<Box className='linked-kr-chip' onClick={(e) => handleOpenLinking(e, 'create', '')}>
 								<LinkIcon />
 								{linkedKr?.keyDescription}
 							</Box>
@@ -563,14 +582,14 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 												onChange={(e) => handleCompleteTask(e, task)}
 											/>
 										)}
-										{!task.openEditMode && (
+										{/* {!task.openEditMode && (
 											<Typography onClick={(e) => handleEditMode(e, index)}>{task.taskName}</Typography>
 										)}
-										{task.openEditMode && (
-											<>
-												{!isPastCycle ? (
-													<>
-														{/* <TextField
+										{task.openEditMode && ( */}
+										<>
+											{!isPastCycle ? (
+												<>
+													{/* <TextField
 															disabled={!canEditOrModify() || task.isCompleted}
 															onChange={(e) => handleTaskChange(e, index)}
 															value={task.taskName}
@@ -582,152 +601,152 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 															onKeyDown={(e) => handleTaskOnEnter(e, task)}
 														/> */}
 
-														<TextField
-															disabled={!canEditOrModify() || task.isCompleted}
-															className='accomplish-answer'
-															id='accomplish-answer'
-															placeholder='Type “/” to link with Key Result'
-															multiline
-															autoFocus
-															value={task.taskName}
-															onChange={(e) => handleTaskChange(e, index)}
-															InputProps={{
-																endAdornment: task?.krLinked?.keyDescription ? (
-																	''
-																) : (
-																	<InputAdornment position='start'>Type "/” to link</InputAdornment>
-																),
-															}}
-															onBlur={(e) => handleBlurTask(e, index)}
-															onKeyDown={(e) => handleTaskOnEnter(e, task)}
-														/>
-														{task?.krLinked && task?.krLinked?.goalKeyId ? (
-															<Box className='linked-kr-chip-box'>
-																<Box className='linked-kr-chip' onClick={handleOpenLinking}>
-																	<LinkIcon />
-																	{task.krLinked?.keyDescription}
-																</Box>
-																{showKrLink && (
-																	<ClickAwayListener onClickAway={handleKrLinkClickAway}>
-																		<Box className='link-to-kr-list linked-kr-popup'>
-																			<Box className='my-kr-title'>
-																				<Typography>Linked Key Result</Typography>
-																			</Box>
-																			<Box className='my-kr-list-box'>
-																				<Box className='my-kr-list-title'>
-																					<Typography>{task.krLinked.keyDescription}</Typography>
-																					<Box
-																						className='my-kr-list-unlink-btn'
-																						onClick={(e) => handleUnlinked(e, task, index)}
-																					>
-																						<UnLinkIcon />
-																					</Box>
-																				</Box>
-																				<Box className='my-kr-info'>
-																					{task.krLinked.teamName && (
-																						<Box className='teams-chips'>
-																							<Tooltip title={task.krLinked.teamName} arrow>
-																								<Chip
-																									style={{
-																										backgroundColor: getRandomBackgroundColor(
-																											task.krLinked?.backGroundColorCode
-																										),
-																										color: getRandomColor(task.krLinked?.colorCode),
-																										cursor: 'pointer',
-																									}}
-																									label={getUserName({
-																										firstName: '',
-																										lastName: '',
-																										fullName: task.krLinked.teamName || '',
-																									})}
-																								/>
-																							</Tooltip>
-																						</Box>
-																					)}
-																					<Box className='my-kr-date'>
-																						<Typography variant='h6'>{task.krLinked?.dueCycle}</Typography>
-																					</Box>
-																				</Box>
-																			</Box>
-																		</Box>
-																	</ClickAwayListener>
-																)}
+													<TextField
+														disabled={(!canEditOrModify() || task.isCompleted) && !task.openEditMode}
+														className='accomplish-answer'
+														id='accomplish-answer'
+														placeholder='Type “/” to link with Key Result'
+														multiline
+														autoFocus
+														value={task.taskName}
+														onChange={(e) => handleTaskChange(e, index)}
+														InputProps={{
+															endAdornment: task?.krLinked?.keyDescription ? (
+																''
+															) : (
+																<InputAdornment position='start'>Type "/” to link</InputAdornment>
+															),
+														}}
+														onBlur={(e) => handleBlurTask(e, index)}
+														onKeyDown={(e) => handleTaskOnEnter(e, task)}
+													/>
+													{task?.krLinked && task?.krLinked?.goalKeyId ? (
+														<Box className='linked-kr-chip-box'>
+															<Box className='linked-kr-chip' onClick={(e) => handleOpenLinking('task', task, index)}>
+																<LinkIcon />
+																{task.krLinked?.keyDescription}
 															</Box>
-														) : (
-															<></>
-														)}
-														{task.showKrList && krListing.length && (
-															<ClickAwayListener onClickAway={handleKrListClickAway}>
-																<Box className='link-to-kr-list'>
-																	<Box className='my-kr-title'>
-																		<Typography>My Key Result</Typography>
-																	</Box>
-																	{krListing.map((item: any, krIndex: number) => (
-																		<Box
-																			className='my-kr-list-box'
-																			key={item.goalKeyId}
-																			id={`my-kr-${krIndex}`}
-																			onClick={(e) => handleLinkKrToTask(e, index, item)}
-																		>
-																			<Typography>{item.keyDescription}</Typography>
+															{task?.showKrLinked && (
+																<ClickAwayListener onClickAway={(e) => handleKrLinkClickAway('task', task, index)}>
+																	<Box className='link-to-kr-list linked-kr-popup'>
+																		<Box className='my-kr-title'>
+																			<Typography>Linked Key Result</Typography>
+																		</Box>
+																		<Box className='my-kr-list-box'>
+																			<Box className='my-kr-list-title'>
+																				<Typography>{task.krLinked.keyDescription}</Typography>
+																				<Box
+																					className='my-kr-list-unlink-btn'
+																					onClick={(e) => handleUnlinked(e, task, index)}
+																				>
+																					<UnLinkIcon />
+																				</Box>
+																			</Box>
 																			<Box className='my-kr-info'>
-																				{item.teamName && (
+																				{task.krLinked.teamName && (
 																					<Box className='teams-chips'>
-																						<Tooltip title={item.teamName} arrow>
+																						<Tooltip title={task.krLinked.teamName} arrow>
 																							<Chip
 																								style={{
-																									backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																									color: getRandomColor(item?.colorCode),
+																									backgroundColor: getRandomBackgroundColor(
+																										task.krLinked?.backGroundColorCode
+																									),
+																									color: getRandomColor(task.krLinked?.colorCode),
 																									cursor: 'pointer',
 																								}}
 																								label={getUserName({
 																									firstName: '',
 																									lastName: '',
-																									fullName: item.teamName || '',
+																									fullName: task.krLinked.teamName || '',
 																								})}
 																							/>
 																						</Tooltip>
 																					</Box>
 																				)}
 																				<Box className='my-kr-date'>
-																					<Typography variant='h6'>{item.dueCycle}</Typography>
+																					<Typography variant='h6'>{task.krLinked?.dueCycle}</Typography>
 																				</Box>
 																			</Box>
 																		</Box>
-																	))}
+																	</Box>
+																</ClickAwayListener>
+															)}
+														</Box>
+													) : (
+														<></>
+													)}
+													{task.showKrList && krListing.length && (
+														<ClickAwayListener onClickAway={handleKrListClickAway}>
+															<Box className='link-to-kr-list'>
+																<Box className='my-kr-title'>
+																	<Typography>My Key Result</Typography>
 																</Box>
-															</ClickAwayListener>
-														)}
-													</>
-												) : (
-													<Box>
-														<Typography>{task.taskName}</Typography>
-													</Box>
-												)}
-												{canEditOrModify() && !isPastCycle ? (
-													<Box className='task-edit-actions'>
-														<OKRButton
-															className='task-edit-cancel'
-															id='task-edit-cancel'
-															icon={<CancelIcon />}
-															handleClick={(e) => {
-																handleCancelUpdate(e, index);
-															}}
-														/>
-														<OKRButton
-															className='task-edit-save'
-															id='task-edit-save'
-															icon={<TickIcon />}
-															handleClick={(e) => {
-																handleTaskUpdate(task);
-															}}
-														/>
-													</Box>
-												) : isPastCycle ? (
-													<></>
-												) : null}
-											</>
-										)}
+																{krListing.map((item: any, krIndex: number) => (
+																	<Box
+																		className='my-kr-list-box'
+																		key={item.goalKeyId}
+																		id={`my-kr-${krIndex}`}
+																		onClick={(e) => handleLinkKrToTask(e, index, item)}
+																	>
+																		<Typography>{item.keyDescription}</Typography>
+																		<Box className='my-kr-info'>
+																			{item.teamName && (
+																				<Box className='teams-chips'>
+																					<Tooltip title={item.teamName} arrow>
+																						<Chip
+																							style={{
+																								backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																								color: getRandomColor(item?.colorCode),
+																								cursor: 'pointer',
+																							}}
+																							label={getUserName({
+																								firstName: '',
+																								lastName: '',
+																								fullName: item.teamName || '',
+																							})}
+																						/>
+																					</Tooltip>
+																				</Box>
+																			)}
+																			<Box className='my-kr-date'>
+																				<Typography variant='h6'>{item.dueCycle}</Typography>
+																			</Box>
+																		</Box>
+																	</Box>
+																))}
+															</Box>
+														</ClickAwayListener>
+													)}
+												</>
+											) : (
+												<Box>
+													<Typography>{task.taskName}</Typography>
+												</Box>
+											)}
+											{canEditOrModify() && !isPastCycle ? (
+												<Box className='task-edit-actions'>
+													<OKRButton
+														className='task-edit-cancel'
+														id='task-edit-cancel'
+														icon={<CancelIcon />}
+														handleClick={(e) => {
+															handleCancelUpdate(e, index);
+														}}
+													/>
+													<OKRButton
+														className='task-edit-save'
+														id='task-edit-save'
+														icon={<TickIcon />}
+														handleClick={(e) => {
+															handleTaskUpdate(task);
+														}}
+													/>
+												</Box>
+											) : isPastCycle ? (
+												<></>
+											) : null}
+										</>
+										{/* )}s */}
 									</Box>
 									<Box className='timestamp'>
 										<Typography variant='body2'>
