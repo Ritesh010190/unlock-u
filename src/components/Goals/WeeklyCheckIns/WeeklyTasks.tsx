@@ -373,10 +373,10 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 							handleEnterClick={handleEnterClick}
 						/> */}
 					{editorText && (
-						<Box className='btn-wrap'>
+						<Box className='accomplish-task-actions'>
 							<OKRButton
-								className='add-cfr-cancel'
-								id={'add-cfr-cancel'}
+								className='acc-task-cancel-btn'
+								id={'acc-task-cancel-btn'}
 								icon={<CancelIcon />}
 								handleClick={(e) => {
 									e.preventDefault();
@@ -385,8 +385,8 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 								}}
 							/>
 							<OKRButton
-								className={`add-cfr-save ${(!editorText || editorText.trim() === '') && 'btn-disabled'}`}
-								id={'add-cfr-save'}
+								className={`acc-task-save-btn ${(!editorText || editorText.trim() === '') && 'btn-disabled'}`}
+								id={'acc-task-save-btn'}
 								icon={<TickIcon />}
 								// disabled={showEditor && disableBtn === true}
 								handleClick={(e: any) => {

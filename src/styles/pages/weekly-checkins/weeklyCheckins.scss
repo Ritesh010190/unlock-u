@@ -382,6 +382,19 @@
 						}
 					}
 				}
+				.accomplish-task-actions {
+					position: absolute;
+					right: 0;
+					top: 100%;
+					.acc-task-save-btn {
+						background-color: $color-primary1;
+						svg {
+							path {
+								fill: $color-white;
+							}
+						}
+					}
+				}
 			}
 			.action-btn {
 				@include flex;
