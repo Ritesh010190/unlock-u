@@ -369,7 +369,7 @@
 						color: $color-secondary1;
 						font-weight: $font-weight-bold;
 						line-height: $line-height4;
-						background-color: #f1fbfc;
+						background-color: rgba($color-white, 0.75);
 						border: 1px solid $color-hover;
 						@include border-radius(20px);
 						svg {
@@ -708,6 +708,12 @@
 		padding: 10px 20px;
 		.my-kr-list-title {
 			@include flex;
+			@include justify-content(space-between);
+			.my-kr-list-unlink-btn {
+				cursor: pointer;
+				width: 14px;
+				height: 14px;
+			}
 		}
 		.my-kr-info {
 			margin-top: 7px;
@@ -732,5 +738,10 @@
 		&:hover {
 			background-color: #efefef;
 		}
+	}
+	&.linked-kr-popup {
+		width: 670px;
+		left: auto;
+		right: 0;
 	}
 }
