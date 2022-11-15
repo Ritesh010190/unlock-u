@@ -1,23 +1,11 @@
 import * as React from 'react';
 import { useState, useEffect, useRef } from 'react';
-import {
-	Box,
-	Chip,
-	ClickAwayListener,
-	InputAdornment,
-	List,
-	ListItem,
-	TextareaAutosize,
-	TextField,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
 import CheckInsMissed from '../../../images/check-ins-missed.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { EditIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
 import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
@@ -204,93 +192,6 @@ export const QuesAns: React.FC<any> = (props) => {
 					</Box>
 				) : (
 					<Box className='ques-ans-list'>
-						<Box className='ques-ans-list-inner'>
-							<Typography className='qa-list-index'>1</Typography>
-							<Typography variant='h3'>What did I accomplish?​</Typography>
-							<Box className='ans-box editior-pane'>
-								<TextField
-									className='accomplish-answer'
-									id='accomplish-answer'
-									placeholder='Type “/” to link with Key Result'
-									multiline
-									value={createTaskValue}
-									onChange={handleTaskChange}
-									InputProps={{
-										endAdornment: <InputAdornment position='start'>Type "/” to link</InputAdornment>,
-									}}
-								/>
-								{linkedKr && linkedKr?.krTitle ? (
-									<Box className='linked-kr-chip-box'>
-										<Box className='linked-kr-chip'>
-											<LinkIcon />
-											{linkedKr?.krTitle}
-										</Box>
-										{openKrList && (
-											<ClickAwayListener onClickAway={handleKrListClickAway}>
-												<Box className='link-to-kr-list linked-kr-popup'>
-													<Box className='my-kr-title'>
-														<Typography>Linked Key Result</Typography>
-													</Box>
-													{krList.map((item: any, index: number) => (
-														<Box
-															className='my-kr-list-box'
-															id={`my-kr-${index}`}
-															onClick={(e) => handleKRLink(e, item)}
-														>
-															<Box className='my-kr-list-title'>
-																<Typography>{item.krTitle}</Typography>
-																<Box className='my-kr-list-link-btn'>
-																	<LinkIcon />
-																</Box>
-															</Box>
-															<Box className='my-kr-info'>
-																<Box className='teams-chips'>
-																	<Tooltip title={'Infopro Learning'} arrow>
-																		<Chip label={'IR'} />
-																	</Tooltip>
-																</Box>
-																<Box className='my-kr-date'>
-																	<Typography variant='h6'>Jun 30 (Q2)</Typography>
-																</Box>
-															</Box>
-														</Box>
-													))}
-												</Box>
-											</ClickAwayListener>
-										)}
-									</Box>
-								) : (
-									<></>
-								)}
-
-								{openKrList && (
-									<ClickAwayListener onClickAway={handleKrListClickAway}>
-										<Box className='link-to-kr-list'>
-											<Box className='my-kr-title'>
-												<Typography>My Key Result</Typography>
-											</Box>
-											{krList.map((item: any, index: number) => (
-												<Box className='my-kr-list-box' id={`my-kr-${index}`} onClick={(e) => handleKRLink(e, item)}>
-													<Box className='my-kr-list-title'>
-														<Typography>{item.krTitle}</Typography>
-													</Box>
-													<Box className='my-kr-info'>
-														<Box className='teams-chips'>
-															<Tooltip title={'Infopro Learning'} arrow>
-																<Chip label={'IR'} />
-															</Tooltip>
-														</Box>
-														<Box className='my-kr-date'>
-															<Typography variant='h6'>Jun 30 (Q2)</Typography>
-														</Box>
-													</Box>
-												</Box>
-											))}
-										</Box>
-									</ClickAwayListener>
-								)}
-							</Box>
-						</Box>
 						{checkInData &&
 							checkInData.length > 0 &&
 							checkInData.map((item: any, index: number) => (
@@ -300,7 +201,12 @@ export const QuesAns: React.FC<any> = (props) => {
 											<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
 											<Typography variant='h3'>{item.checkInPoints}</Typography>
 											<Box className='ans-box editior-pane'>
-												<WeeklyTasks {...props} />
+												<WeeklyTasks
+													linkedKr={linkedKr}
+													openKrList={openKrList}
+													handleKrListClickAway={handleKrListClickAway}
+													{...props}
+												/>
 											</Box>
 										</Box>
 									) : (
