@@ -240,7 +240,7 @@
 	"okrDeletedSuccess": "Objective deleted successfully!",
 	"contributorDeletedSuccess": "Contributor removed successfully!",
 	"contributorDeletedFail": "Error while removing contributor",
-	"alreadyAlign": " is already aligned with this Objective",
+	"alreadyAlign": " is already added to this Key Result",
 	"assignContributor": "Assign Contributor(s)",
 	"contributorsLabel": "Contributor(s)",
 	"createandAlign": "Create and Align",
