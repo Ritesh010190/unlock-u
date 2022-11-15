@@ -553,8 +553,13 @@
 			color: $color-white;
 			border-color: $color-secondary1;
 			.week-status {
-				background: transparent;
-				border-color: $color-white;
+				&.checked-in {
+					border-color: $color-white;
+				}
+				&.not-yet-checked {
+					background-color: transparent;
+					border-color: $color-white;
+				}
 			}
 			&::after {
 				position: absolute;
