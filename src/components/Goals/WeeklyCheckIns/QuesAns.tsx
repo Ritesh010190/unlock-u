@@ -17,7 +17,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
 import CheckInsMissed from '../../../images/check-ins-missed.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { EditIcon } from '../../../config/svg/CommonSvg';
+import { EditIcon, LinkIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
 import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
@@ -219,7 +219,50 @@ export const QuesAns: React.FC<any> = (props) => {
 										endAdornment: <InputAdornment position='start'>Type "/” to link</InputAdornment>,
 									}}
 								/>
-								{linkedKr && linkedKr?.krTitle}
+								{linkedKr && linkedKr?.krTitle ? (
+									<Box className='linked-kr-chip-box'>
+										<Box className='linked-kr-chip'>
+											<LinkIcon />
+											{linkedKr?.krTitle}
+										</Box>
+										{openKrList && (
+											<ClickAwayListener onClickAway={handleKrListClickAway}>
+												<Box className='link-to-kr-list linked-kr-popup'>
+													<Box className='my-kr-title'>
+														<Typography>Linked Key Result</Typography>
+													</Box>
+													{krList.map((item: any, index: number) => (
+														<Box
+															className='my-kr-list-box'
+															id={`my-kr-${index}`}
+															onClick={(e) => handleKRLink(e, item)}
+														>
+															<Box className='my-kr-list-title'>
+																<Typography>{item.krTitle}</Typography>
+																<Box className='my-kr-list-link-btn'>
+																	<LinkIcon />
+																</Box>
+															</Box>
+															<Box className='my-kr-info'>
+																<Box className='teams-chips'>
+																	<Tooltip title={'Infopro Learning'} arrow>
+																		<Chip label={'IR'} />
+																	</Tooltip>
+																</Box>
+																<Box className='my-kr-date'>
+																	<Typography variant='h6'>Jun 30 (Q2)</Typography>
+																</Box>
+															</Box>
+														</Box>
+													))}
+												</Box>
+											</ClickAwayListener>
+										)}
+									</Box>
+								) : (
+									<></>
+								)}
+
 								{openKrList && (
 									<ClickAwayListener onClickAway={handleKrListClickAway}>
 										<Box className='link-to-kr-list'>
@@ -228,7 +271,9 @@ export const QuesAns: React.FC<any> = (props) => {
 											</Box>
 											{krList.map((item: any, index: number) => (
 												<Box className='my-kr-list-box' id={`my-kr-${index}`} onClick={(e) => handleKRLink(e, item)}>
-													<Typography>{item.krTitle}</Typography>
+													<Box className='my-kr-list-title'>
+														<Typography>{item.krTitle}</Typography>
+													</Box>
 													<Box className='my-kr-info'>
 														<Box className='teams-chips'>
 															<Tooltip title={'Infopro Learning'} arrow>
