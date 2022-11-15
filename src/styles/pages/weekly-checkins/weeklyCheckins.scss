@@ -67,6 +67,7 @@
 			}
 			.user-info {
 				margin-right: 60px;
+				max-width: 330px;
 				@include align-items(center);
 			}
 		}
@@ -516,8 +517,8 @@
 	@include flex;
 	.accomplished-text {
 		position: absolute;
-		left: 55px;
-		top: 51px;
+		left: 58px;
+		top: 50px;
 		z-index: 9;
 		pointer-events: none;
 		font-size: $font-size-subtitle2;
