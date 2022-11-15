@@ -346,6 +346,11 @@
 							}
 						}
 					}
+					&.accomplish-ans-edit {
+						.MuiInputBase-root {
+							@include border-radius(6px 6px 0 6px);
+						}
+					}
 				}
 				.linked-kr-chip-box {
 					position: relative;
@@ -386,12 +391,32 @@
 					position: absolute;
 					right: 0;
 					top: 100%;
-					.acc-task-save-btn {
-						background-color: $color-primary1;
-						svg {
-							path {
-								fill: $color-white;
+					button {
+						padding-top: 4px;
+						padding-bottom: 4px;
+						&:hover {
+							background-color: transparent;
+						}
+						&.acc-task-save-btn {
+							padding-left: 12px;
+							padding-right: 12px;
+							@include border-radius(0 0 6px 6px);
+							background-color: $color-primary1;
+							svg {
+								path {
+									fill: $color-white;
+								}
 							}
+						}
+						&.acc-task-cancel-btn {
+							svg {
+								path {
+									fill: $color-primary1;
+								}
+							}
+						}
+						.MuiTouchRipple-root {
+							display: none;
 						}
 					}
 				}

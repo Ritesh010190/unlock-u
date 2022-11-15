@@ -348,7 +348,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			{canEditOrModify() ? (
 				<Box className='ans-box editior-pane'>
 					<TextField
-						className='accomplish-answer'
+						className={`accomplish-answer ${editorText ? 'accomplish-ans-edit' : ''}`}
 						id='accomplish-answer'
 						placeholder='Type “/” to link with Key Result'
 						multiline
