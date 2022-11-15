@@ -190,8 +190,8 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				task.disabled = true;
 			}
 		});
-		if (value.includes(' /') && !linkedKr?.keyDescription) {
-			setOpenKrList(true);
+		if (value.includes(' /') && !tasksCopy[index].linkedKr) {
+			tasksCopy[index].showKrList = true;
 		}
 		setAllTasks(tasksCopy);
 	};
@@ -322,6 +322,13 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 	const handleKrLinkClickAway = () => {
 		setShowKrLink(false);
+	};
+
+	const handleLinkKrToTask = (e: any, index: number, kr: any) => {
+		const tasksCopy = [...allTasks];
+		tasksCopy[index].krLinked = kr;
+		tasksCopy[index].showKrList = false;
+		setAllTasks(tasksCopy);
 	};
 
 	useEffect(() => {
@@ -531,17 +538,61 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 										{task.openEditMode && (
 											<>
 												{!isPastCycle ? (
-													<TextField
-														disabled={!canEditOrModify() || task.isCompleted}
-														onChange={(e) => handleTaskChange(e, index)}
-														value={task.taskName}
-														autoFocus
-														multiline
-														rows={2}
-														inputProps={{ maxLength: 150 }}
-														onBlur={(e) => handleBlurTask(e, index)}
-														onKeyDown={(e) => handleTaskOnEnter(e, task)}
-													/>
+													<>
+														<TextField
+															disabled={!canEditOrModify() || task.isCompleted}
+															onChange={(e) => handleTaskChange(e, index)}
+															value={task.taskName}
+															autoFocus
+															multiline
+															rows={2}
+															inputProps={{ maxLength: 150 }}
+															onBlur={(e) => handleBlurTask(e, index)}
+															onKeyDown={(e) => handleTaskOnEnter(e, task)}
+														/>
+														{task.showKrList && krListing.length && (
+															<ClickAwayListener onClickAway={handleKrListClickAway}>
+																<Box className='link-to-kr-list'>
+																	<Box className='my-kr-title'>
+																		<Typography>My Key Result</Typography>
+																	</Box>
+																	{krListing.map((item: any, krIndex: number) => (
+																		<Box
+																			className='my-kr-list-box'
+																			key={item.goalKeyId}
+																			id={`my-kr-${krIndex}`}
+																			onClick={(e) => handleLinkKrToTask(e, index, item)}
+																		>
+																			<Typography>{item.keyDescription}</Typography>
+																			<Box className='my-kr-info'>
+																				{item.teamName && (
+																					<Box className='teams-chips'>
+																						<Tooltip title={item.teamName} arrow>
+																							<Chip
+																								style={{
+																									backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																									color: getRandomColor(item?.colorCode),
+																									cursor: 'pointer',
+																								}}
+																								label={getUserName({
+																									firstName: '',
+																									lastName: '',
+																									fullName: item.teamName || '',
+																								})}
+																							/>
+																						</Tooltip>
+																					</Box>
+																				)}
+																				<Box className='my-kr-date'>
+																					<Typography variant='h6'>{item.dueCycle}</Typography>
+																				</Box>
+																			</Box>
+																		</Box>
+																	))}
+																</Box>
+															</ClickAwayListener>
+														)}
+													</>
 												) : (
 													<Box>
 														<Typography>{task.taskName}</Typography>
