@@ -74,7 +74,9 @@ import {
 	postOkrImportApi,
 	postMyOkrImportApi,
 	updateCheckInVisibilityDataApi,
-	postRecognitionApi
+	postRecognitionApi,
+	getKRListingApi,
+	getTaskListAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1209,5 +1211,38 @@ export const updateCheckInVisibilityData = (data) => {
 export const updateRecognition = (data) => {
 	return () => {
 		return postRecognitionApi(data);
+	};
+};
+
+const getKrListingPending = () => ({
+	type: actionTypes.KR_LISTING_PENDING,
+});
+const getKrListingSuccess = (payload) => ({
+	type: actionTypes.KR_LISTING_SUCCESS,
+	payload,
+});
+const getKrListingFailure = (error) => ({
+	type: actionTypes.KR_LISTING_FAILED,
+	error,
+});
+export const getKrListing = (data) => (dispatch) => {
+	dispatch(getKrListingPending());
+	return getKRListingApi(data)
+		.then((response) => {
+			if (response.status === 200) {
+				dispatch(getKrListingSuccess(response.data));
+			} else {
+				dispatch(getKrListingFailure('error'));
+			}
+		})
+		.catch((error) => {
+			console.log(error, 'error');
+			dispatch(getKrListingFailure(error));
+		});
+};
+
+export const getTaskList = (data) => {
+	return () => {
+		return getTaskListAPI(data);
 	};
 };

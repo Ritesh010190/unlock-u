@@ -77,6 +77,8 @@ import {
 	MY_OKR_IMPORT,
 	CHECKIN_VISIBILTY_UPDATE_DATA,
 	POST_RECOGNITION,
+	KR_LISTING,
+	GET_TASK_LIST,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -187,6 +189,9 @@ export const freeTrialApiPassword = (data) =>
 
 export const getOkrImportApi = (data) => getRequest(`${OKR_IMPORT}`);
 export const getOkrImportCategoryApi = (data) => getRequest(`${OKR_CATEGORY_IMPORT}`);
+export const getKRListingApi = (data) => getRequest(`${KR_LISTING}`);
 export const postOkrImportApi = (data) => postRequest(`${OKR_IMPORT}`, data);
 export const postMyOkrImportApi = (data) => postRequest(`${MY_OKR_IMPORT}`, data);
 export const postRecognitionApi = (data) => postRequest(`${POST_RECOGNITION}?${data}`, data);
+
+export const getTaskListAPI = (data) => getRequest(`${GET_TASK_LIST}?${data}`, data);

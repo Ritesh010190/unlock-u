@@ -177,8 +177,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setIsCheckinPermission(response.data.entity.isCheckinDataVisible);
 				let getLastDate;
 				if (isFirstLoad) {
-					getLastDate = reverseDates.slice(-1)[0];
-					setTabSelected(reverseDates.length - 1);
+					getLastDate = reverseDates.slice(-2)[0];
+					setTabSelected(reverseDates.length - 2);
 					setIsFirstLoad(false);
 					setSelectedDate(getLastDate);
 					setCurrentDate(getLastDate);
@@ -437,6 +437,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									defaultCheckInData={defaultCheckInData}
 									allTasks={allTasks}
 									setAllTasks={setAllTasks}
+									fetchCheckInData={fetchCheckInData}
 									{...props}
 								/>
 							) : (
