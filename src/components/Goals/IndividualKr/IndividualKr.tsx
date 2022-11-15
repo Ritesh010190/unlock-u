@@ -165,11 +165,18 @@ export const IndividualKr: React.FC<any> = (props) => {
 			selectedT.push(existingTeam);
 		});
 		let selectedTeamsData: any[] = [];
+		let ownerData: any[] = [];
+		let nonOwnerData: any[] = [];
 		completeOrgData.forEach((child: any) => {
 			if (selectedT.indexOf(child.id) !== -1) {
-				selectedTeamsData.push(child);
+				if (child.isKrOwner){
+					ownerData.push(child);
+				} else {
+					nonOwnerData.push(child);
+				}
 			}
 		});
+		selectedTeamsData = [...ownerData, ...nonOwnerData]
 		setSelectedUsersData(selectedTeamsData);
 	};
 	const handleCancel = () => {

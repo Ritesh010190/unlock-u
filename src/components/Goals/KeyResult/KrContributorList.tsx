@@ -27,24 +27,21 @@ import {
 	getUserName,
 } from '../../../config/utils';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
-import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import '../../../styles/pages/drawer/contributorsListPanel.scss';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import { Enums } from '../../../config/enums';
+import { checkNumber } from '../../../config/utils';
 
 export const KrContributorList: React.FC<any> = (props) => {
 	const {
 		t,
-		objectiveDetail,
 		keyData,
 		keyAttribute,
-		contributorDetails,
 		objectiveEndDate,
 		getCurrencyIcon,
 		okrMasterData,
 		onDeleteContributor,
-		onEditContributor,
-		goalTypeId,
 		sortContributorsList,
 		sortingColumn,
 		sortOrder,
@@ -53,21 +50,22 @@ export const KrContributorList: React.FC<any> = (props) => {
 		initialCallout,
 		calloutsData,
 		anchorElCallouts,
+		updatedContributorList,
+		setUpdatedContributorList,
 	} = props;
-	const [expandContributor, setExpandContributor] = useState<any>(null);
-	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
-	const [addOpen, setAddOpen] = useState<boolean>(false);
-	const loggedInUserDetail = getUserDetails();
-	const { year, quarterSymbol } = getCurrentQuarterAndYear();
-	const [filteredConList, setFilteredConList] = useState([]);
-	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-	const [openPopper, setOpenPopper] = useState<boolean>(false);
-	const selectedYear = getLocalStorageItem('year') || year;
+	const [filteredConList, setFilteredConList] = useState<any[]>([]);
+	const [selectedMetricDetail, setSelectedMetricDetail] = useState<any>(null);
+	const [selectedCurrencyData, setSelectedCurrencyData] = useState<any>([]);
 
 	useEffect(() => {
-		setAddOpen(false);
-		setFilteredConList(contributorDetails);
-	}, [contributorDetails]);
+		const { selectedMetric, selectedCurrencyDetail } = getMetricDetails();
+		setSelectedMetricDetail(selectedMetric);
+		setSelectedCurrencyData(selectedCurrencyDetail);
+	}, []);
+
+	useEffect(() => {
+		setFilteredConList(updatedContributorList);
+	}, [updatedContributorList]);
 
 	const getMetricDetails = () => {
 		const { metricMasters } = okrMasterData;
@@ -77,7 +75,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 			? 5
 			: keyData?.metricId;
 		const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
-		let selectedCurrencyDetail: any = {};
+		let selectedCurrencyDetail: any = null;
 		const selectedMetric =
 			metricMasters && metricMasters.length
 				? metricMasters.find((item: any) => item.metricId === selectedMetricId)
@@ -94,199 +92,32 @@ export const KrContributorList: React.FC<any> = (props) => {
 	};
 
 	const getMetricCurrencyIcon = (item: any) => {
-		const { selectedMetric, selectedCurrencyDetail } = getMetricDetails();
 		let component: React.ReactNode = <></>;
-		if (selectedMetric.name === 'Currency') {
+		if (selectedMetricDetail.name === 'Currency') {
 			component = (
 				<>
-					{getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')}
-					{`${abbreviateNumber(item.startValue) || 0}/`}
-					{getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')}
-					{`${abbreviateNumber(item.targetValue) || 0}`}
+					{getCurrencyIcon(selectedCurrencyData?.name ? selectedCurrencyData.name : 'Dollar')}
 				</>
 			);
-		} else if (selectedMetric.name === 'Percentage') {
+		} else if (selectedMetricDetail.name === 'Percentage') {
 			component = (
 				<>
-					{`${item.startValue || 0}`}
-					<PercentageIcon />
-					{`/${item.targetValue || 0}`}
 					<PercentageIcon />
 				</>
 			);
-		} else if (selectedMetric.name === 'Numbers') {
+		} else if (selectedMetricDetail.name === 'Numbers') {
 			component = (
 				<>
 					<NumbersIcon />
-					{`${abbreviateNumber(item.startValue) || 0}/`}
-					<NumbersIcon />
-					{`${abbreviateNumber(item.targetValue) || 0}`}
 				</>
 			);
-		} else if (selectedMetric.metricId === 4 || selectedMetric.metricId === 5) {
-			component = <>{`${selectedMetric.description}`}</>;
+		} else if (selectedMetricDetail.metricId === 4 || selectedMetricDetail.metricId === 5) {
+			component = <>{`${selectedMetricDetail.description}`}</>;
 		}
 
 		return component;
 	};
-	const expandCollapseHandleClick = (event: any, item: any) => {
-		event.stopPropagation();
-		if (expandContributor && expandContributor.employeeId === item.employeeId) {
-			setExpandContributor(null);
-			setAddAnchorEl(null);
-			setAddOpen(false);
-		} else {
-			setExpandContributor(item);
-			setAddAnchorEl(event.currentTarget);
-			setAddOpen(true);
-		}
-	};
-	const MetricDetail = () => {
-		const { selectedMetric, selectedCurrencyDetail } = getMetricDetails();
 
-		return (
-			<Box display='flex'>
-				{selectedMetric.name === 'NoUnits' || selectedMetric.name === 'Boolean' ? (
-					<></>
-				) : (
-					<Box className='kr-metrics-fileds'>
-						<Box className='kr-metrics-fileds-inner'>
-							<TextField
-								value={`${expandContributor.startValue || 0}`}
-								className='current-value'
-								id={'start-value'}
-								label={'Current'}
-								disabled={true}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{
-									inputComponent: NumberFormatComponent,
-									startAdornment: (
-										<InputAdornment position='start'>
-											{selectedMetric.name === 'Percentage' ? (
-												<PercentageIcon />
-											) : selectedMetric.name === 'Numbers' ? (
-												<NumbersIcon />
-											) : (
-												getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
-											)}
-										</InputAdornment>
-									),
-								}}
-							/>
-							<Box className='matrics-field-seprator' component='span'>
-								{'/'}
-							</Box>
-							<TextField
-								value={expandContributor?.targetValue || 0}
-								className='target-value'
-								id={'target-value'}
-								label={'Target'}
-								disabled={true}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{
-									inputComponent: NumberFormatComponent,
-									startAdornment: (
-										<InputAdornment position='start'>
-											{selectedMetric.name === 'Percentage' ? (
-												<PercentageIcon />
-											) : selectedMetric.name === 'Numbers' ? (
-												<NumbersIcon />
-											) : (
-												getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
-											)}
-										</InputAdornment>
-									),
-								}}
-							/>
-						</Box>
-					</Box>
-				)}
-			</Box>
-		);
-	};
-	const handleToggle = (e: any) => {
-		e.preventDefault();
-		e.stopPropagation();
-		setAnchorEl(e.currentTarget);
-		setOpenPopper((prev) => !prev);
-	};
-	const getContributorStatus = (item: any, type: Number) => {
-		let statusName = item?.krStatusName ? item?.krStatusName : t('acceptedOkr');
-		if (item.isSelfCreation === true) {
-			statusName = t('selfAligned');
-		}
-		return type === 1 ? statusName : statusName.toLowerCase();
-	};
-
-	const getStatusList = () => {
-		const statuses =
-			contributorDetails.length &&
-			contributorDetails.map((item: any) => {
-				return getContributorStatus(item, 1);
-			});
-		const uniqueStatus: any = [];
-		statuses &&
-			statuses.map((sts: any) => {
-				if (uniqueStatus.indexOf(sts) === -1) {
-					uniqueStatus.push(sts);
-				}
-				return true;
-			});
-		uniqueStatus.sort();
-		return (
-			<MenuList>
-				{uniqueStatus &&
-					uniqueStatus.map((item: any) => {
-						return (
-							<MenuItem
-								key={`menu-item-${item}`}
-								onClick={(e) => {
-									setOpenPopper(false);
-									filterContributor(item);
-								}}
-							>
-								{item}
-							</MenuItem>
-						);
-					})}
-				{uniqueStatus.length > 1 && (
-					<MenuItem
-						key={`menu-item-all`}
-						onClick={(e) => {
-							setOpenPopper(false);
-							filterContributor('all');
-						}}
-					>
-						{t('viewAll')}
-					</MenuItem>
-				)}
-			</MenuList>
-		);
-	};
-
-	const filterContributor = (item: any) => {
-		let getFilteredList = [];
-		if (item === 'all') {
-			getFilteredList = contributorDetails;
-		} else if (item === t('selfAligned')) {
-			getFilteredList =
-				contributorDetails.length &&
-				contributorDetails.filter((i: any) => {
-					return i.isSelfCreation;
-				});
-		} else {
-			getFilteredList =
-				contributorDetails.length &&
-				contributorDetails.filter((i: any) => {
-					return getKRStatus(parseInt(i?.krStatusId || 1)) === item && !i?.isSelfCreation;
-				});
-		}
-		setFilteredConList(getFilteredList);
-	};
 	//callouts
 	const refcontributorList: any = useRef();
 	useEffect(() => {
@@ -315,6 +146,13 @@ export const KrContributorList: React.FC<any> = (props) => {
 			setCallOut && setCallOut(initialCallout);
 		}
 	}, [props.activeOnboardingPanel]);
+
+	const updateValue = (key: string, keyValue:any, keyIndex:number) =>{
+		let list = [...updatedContributorList];
+		list[keyIndex][key] = checkNumber(key, keyValue, selectedCurrencyData);
+		delete list[keyIndex].targetErrorText;
+		setUpdatedContributorList(list);
+	}
 	return (
 		<Box className='drawer-inner-content'>
 			<Box className='drawer-content-subpanel okr-drawer-form-area'>
@@ -371,16 +209,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 							</Box>
 							<Box className='kr-contributor-list-content'>
 								{filteredConList.length ? (
-									filteredConList.map((item: any) => (
+									filteredConList.map((item: any, itemIndex:number) => (
 										<Box
 											key={item.employeeId}
-											className={`kr-contributor-list-row ${
-												expandContributor && expandContributor.employeeId === item.employeeId
-													? 'expanded-contributor'
-													: ''
-											}`}
+											className={`kr-contributor-list-row`}
 											id={`kr-contributor-list-${item.employeeId}`}
-											onClick={(event: any) => expandCollapseHandleClick(event, item)}
 										>
 											<Box className='contributor-expand-collapse-view'>
 												<List component='ul'>
@@ -480,10 +313,13 @@ export const KrContributorList: React.FC<any> = (props) => {
 																			className='current-value helperText-bottom'
 																			id='current-value'
 																			placeholder={'0'}
-																			//value={''}
+																			value={item.startValue}
 																			fullWidth
-																			onChange={(e) => e.target.value}
-																			inputProps={{}}
+																			onChange={(event:any) => {
+																				updateValue('startValue', event.target.value, itemIndex)
+																				}
+																			}
+																			inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 																			InputProps={{
 																				startAdornment: (
 																					<InputAdornment position='start'>
@@ -491,12 +327,6 @@ export const KrContributorList: React.FC<any> = (props) => {
 																					</InputAdornment>
 																				),
 																			}}
-																			//error={''}
-																			// helperText={
-																			// 	<>
-																			// 		<ErrorIcon /> error value
-																			// 	</>
-																			// }
 																		/>
 																		<Box className='matrics-field-seprator' component='span'>
 																			{'/'}
@@ -505,9 +335,12 @@ export const KrContributorList: React.FC<any> = (props) => {
 																			className='target-value helperText-bottom'
 																			id='target-value'
 																			placeholder={'0'}
-																			//value={}
+																			value={item.targetValue}
 																			fullWidth
-																			onChange={(e) => e.target.value}
+																			onChange={(event:any) => {
+																				updateValue('targetValue', event.target.value, itemIndex)
+																				}
+																			}
 																			inputProps={{}}
 																			InputProps={{
 																				startAdornment: (
@@ -516,12 +349,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 																					</InputAdornment>
 																				),
 																			}}
-																			//error={''}
-																			// helperText={
-																			// 	<>
-																			// 		<ErrorIcon /> error value
-																			// 	</>
-																			// }
+																			error={item.targetErrorText}
+																			helperText={
+																				item.targetErrorText && 
+																				(<><ErrorIcon /> {item.targetErrorText}</>)
+																			}
 																		/>
 																	</Box>
 																</Box>
@@ -588,185 +420,6 @@ export const KrContributorList: React.FC<any> = (props) => {
 														</Box>
 													</ListItem> */}
 												</List>
-												{expandContributor && expandContributor.employeeId === item.employeeId && (
-													<Box className='okr-info-list'>
-														<form className='okr-attributes-form' noValidate autoComplete='off'>
-															{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
-																<Box className='field-row'>
-																	<FormLabel component='legend'>{t('objective')}</FormLabel>
-																	<Typography>
-																		{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
-																	</Typography>
-																</Box>
-															) : goalTypeId !== 1 ? (
-																<></>
-															) : (
-																<Box className='field-row'>
-																	<FormLabel component='legend'>{t('objective')}</FormLabel>
-																	<Typography>
-																		{expandContributor?.objectiveName || objectiveDetail?.objectiveName || ''}
-																	</Typography>
-																</Box>
-															)}
-															<Box className='field-row'>
-																<FormLabel component='legend'>{t('keyResult')}</FormLabel>
-																<Typography>
-																	{expandContributor?.keyResult ||
-																		keyData?.keyDescription ||
-																		keyAttribute?.keyDescription ||
-																		''}
-																</Typography>
-															</Box>
-														</form>
-														{expandContributor.krAssignerMessage && (
-															<Box className='message-trail'>
-																<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
-																{expandContributor.krAssignerMessage && (
-																	<Box className='message-trail-first-label'>
-																		<Box className='first-label-row'>
-																			<Box className='user-info'>
-																				{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-																					<Avatar
-																						className='user-img'
-																						alt={`${loggedInUserDetail.fullname}`}
-																						src={loggedInUserDetail.imagePath}
-																					/>
-																				) : (
-																					<Avatar
-																						className='user-img'
-																						style={{
-																							backgroundColor: getRandomBackgroundColor(
-																								loggedInUserDetail.backGroundColorCode
-																							),
-																							color: getRandomColor(loggedInUserDetail.colorCode),
-																						}}
-																					>
-																						{getUserName({
-																							firstName: loggedInUserDetail.firstName,
-																							lastName: loggedInUserDetail.lastName,
-																							fullName: loggedInUserDetail.fullName,
-																						})}
-																					</Avatar>
-																				)}
-																				<Box className='user-info-details'>
-																					<Typography variant='h4'>{`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}</Typography>
-																					<Box className='user-info-list'>
-																						<Typography variant='subtitle2'>
-																							{loggedInUserDetail.designation}
-																						</Typography>
-																						<Typography variant='subtitle2'>
-																							{t('sentOn')}{' '}
-																							{expandContributor.createdOnAssigner &&
-																								getMonthDate(expandContributor.createdOnAssigner)}
-																						</Typography>
-																					</Box>
-																				</Box>
-																			</Box>
-																			<Box className='user-message-description'>
-																				<Typography>{expandContributor.krAssignerMessage}</Typography>
-																			</Box>
-																			{expandContributor.krAssigneeMessage && (
-																				<Box className='message-trail-second-label'>
-																					<Box className='user-info'>
-																						{expandContributor && expandContributor.imagePath ? (
-																							<Avatar
-																								className='user-img'
-																								alt={`${expandContributor.fullname}`}
-																								src={expandContributor.imagePath}
-																							/>
-																						) : (
-																							<Avatar
-																								className='user-img'
-																								style={{
-																									backgroundColor: getRandomBackgroundColor(
-																										expandContributor.backGroundColorCode
-																									),
-																									color: getRandomColor(expandContributor.colorCode),
-																								}}
-																							>
-																								{getUserName({
-																									firstName: expandContributor.firstName,
-																									lastName: expandContributor.lastName,
-																									fullName: expandContributor.fullName,
-																								})}
-																							</Avatar>
-																						)}
-																						<Box className='user-info-details'>
-																							<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
-																							<Box className='user-info-list'>
-																								<Typography variant='subtitle2'>
-																									{expandContributor.designation}
-																								</Typography>
-																								<Typography variant='subtitle2'>
-																									{t('receivedOn')}{' '}
-																									{expandContributor.createdOnAssigner &&
-																										getMonthDate(expandContributor.createdOnAssignee)}
-																								</Typography>
-																							</Box>
-																						</Box>
-																					</Box>
-																					<Box className='user-message-description'>
-																						<Typography>{expandContributor.krAssigneeMessage}</Typography>
-																					</Box>
-																				</Box>
-																			)}
-																		</Box>
-																	</Box>
-																)}
-															</Box>
-														)}
-														{!expandContributor.krAssignerMessage && expandContributor.krAssigneeMessage && (
-															<Box className='message-trail'>
-																<Typography className='message-trail-label'>{t('FeedbackMessageLabel')}</Typography>
-																{expandContributor.krAssigneeMessage && (
-																	<Box className='message-trail-first-label'>
-																		<Box className='first-label-row'>
-																			<Box className='user-info'>
-																				{expandContributor && expandContributor.imagePath ? (
-																					<Avatar
-																						className='user-img'
-																						alt={`${expandContributor.fullname}`}
-																						src={expandContributor.imagePath}
-																					/>
-																				) : (
-																					<Avatar
-																						className='user-img'
-																						style={{
-																							backgroundColor: getRandomBackgroundColor(
-																								expandContributor.backGroundColorCode
-																							),
-																							color: getRandomColor(expandContributor.colorCode),
-																						}}
-																					>
-																						{getUserName({
-																							firstName: expandContributor.firstName,
-																							lastName: expandContributor.lastName,
-																							fullName: expandContributor.fullName,
-																						})}
-																					</Avatar>
-																				)}
-																				<Box className='user-info-details'>
-																					<Typography variant='h4'>{`${expandContributor.firstName} ${expandContributor.lastName}`}</Typography>
-																					<Box className='user-info-list'>
-																						<Typography variant='subtitle2'>{expandContributor.designation}</Typography>
-																						<Typography variant='subtitle2'>
-																							{t('receivedOn')}{' '}
-																							{expandContributor.createdOnAssigner &&
-																								getMonthDate(expandContributor.createdOnAssignee)}
-																						</Typography>
-																					</Box>
-																				</Box>
-																			</Box>
-																			<Box className='user-message-description'>
-																				<Typography>{expandContributor.krAssigneeMessage}</Typography>
-																			</Box>
-																		</Box>
-																	</Box>
-																)}
-															</Box>
-														)}
-													</Box>
-												)}
 											</Box>
 										</Box>
 									))

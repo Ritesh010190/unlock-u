@@ -465,7 +465,9 @@
 	"deleteKeyResult": "Delete Key Result",
 	"deleteOkrAlertMessageNew": "Deleting this objective will permanently delete all key results under it. Do you still want to delete it?",
 	"decline": "Decline",
-	"deleteKRContributor": "Are you sure you want to delete this contributor?",
+	"deleteNewKRContributor": "Are you sure you want to delete this contributor?",
+
+	"deleteKRContributor": "You will be given the target amount of \"{{amount}}\" while removing the contributor.<br />Are you sure you want to remove contributor?",
 	"blankValueText": "Please enter objective title",
 	"saved": "Draft Saved",
 	"draft": "Draft",

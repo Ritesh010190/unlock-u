@@ -106,8 +106,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [completeOrgData, setCompleteOrgData] = React.useState<any[]>([]);
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [disabledNodes, setDisabledNodes] = React.useState<any>([]);
-	const [krMsg, setKrMsg] = React.useState<any>('');
-	const [showKrAddMessage, setShowKrAddMessage] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (actionType === 'editKR') {
@@ -121,21 +119,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 			});
 		}
 	}, [okr]);
-
-	useEffect(() => {
-		if (contributorDetails.length > 0) {
-			let isAddedNewContributor = false;
-			contributorDetails.forEach((element: any) => {
-				if (element.isAddedNew === true) {
-					isAddedNewContributor = true;
-				}
-			});
-			setKrMsg(keyAttribute.krMsg);
-			setShowKrAddMessage(isAddedNewContributor);
-		} else {
-			setShowKrAddMessage(false);
-		}
-	}, [contributorDetails]);
 
 	useEffect(() => {
 		if (resetTeamListData) {
@@ -176,7 +159,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 		let contributorsList: any[] = [];
 		let selVal: any[] = [];
 		contributorDetails.forEach((childData: any) => {
-			console.log(childData)
 			selVal.push(childData.employeeId);
 			contributorsList.push({
 				id: childData.employeeId,
@@ -398,8 +380,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamcolorCode: orgData.colorCode,
 						userTeamId: orgData.organisationId === 'external' ? childData.teamId : orgData.organisationId,
 						isAlreadyAligned: childData.isAlreadyAligned,
-						startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
-						targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 					};
 					if (isExists === true) {
 						teamObj.expanded = true;
@@ -427,8 +407,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 						childObj = Object.assign(childObj, {
 							dueDate: teamObj['dueDate'],
 							startValue: teamObj['startValue'],
-							startDate: teamObj['startDate'],
-							targetValue: teamObj['targetValue'],
+							startDate: 0,
+							targetValue: 0,
 						});
 					}
 					childrenData.push(childObj);
@@ -751,7 +731,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			setModalProps({
 				open: true,
 				type: 'DeleteKRContributor',
-				message: t('deleteKRContributor'),
+				message: contributor.isAddedNew ? t('deleteNewKRContributor') : t('deleteKRContributor',{amount: contributor.targetValue}),
 				module: 'user',
 				event,
 				data: contributor,
@@ -884,29 +864,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 							<></>
 						)}
 					</Box>
-					{goalTypeId === 2 && showKrAddMessage === true && (
-						<FormControl fullWidth>
-							<TextField
-								className='assign-contributor-message'
-								id={'assign-contributor-msg'}
-								defaultValue={keyAttribute.krMsg}
-								onChange={(event: any) => {
-									const { value } = event.target;
-									handleKrMessageChange(value);
-									setKrMsg(value);
-									updateKeyAttrDetail('krMsg', value);
-								}}
-								multiline
-								rows={2}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								label={t('addMessage')}
-								InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
-								placeholder={t('addMessagePlaceholder')}
-							/>
-						</FormControl>
-					)}
 				</Box>
 			) : (
 				getTeamData() !== '' && (
@@ -1002,7 +959,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 					showAssignKrTitleCallouts={showAssignKrTitleCallouts}
 					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 					calloutsData={calloutsData}
-					krMsg={krMsg}
 				/>
 			) : (
 				<></>

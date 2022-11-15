@@ -147,7 +147,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setObjectiveDetail(okr);
 			setShowKr(true);
 		}
-
+		
 		return () => {
 			// setShowKr(false);
 		};
