@@ -179,14 +179,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		}
 	};
 
-	// const handleNewTask = () => {
-	// 	const { value } = e.target;
-	// 	setCreateTaskValue(value);
-	// 	if (value.includes(' /')) {
-	// 		setOpenKrList(true);
-	// 	}
-	// };
-
 	const handleTaskChange = (e: any, index: number) => {
 		const tasksCopy = [...allTasks];
 		const { value } = e.target;

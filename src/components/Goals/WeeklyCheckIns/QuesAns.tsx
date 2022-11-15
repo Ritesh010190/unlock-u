@@ -210,7 +210,7 @@ export const QuesAns: React.FC<any> = (props) => {
 								<>
 									{item.checkInPointsId === 1 ? (
 										<Box className='ques-ans-list-inner' key={index}>
-											<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
+											<Typography className='qa-list-index'>{index + 1}</Typography>
 											<Typography variant='h3'>{item.checkInPoints}</Typography>
 											<Box className='ans-box editior-pane'>
 												<WeeklyTasks
@@ -223,10 +223,10 @@ export const QuesAns: React.FC<any> = (props) => {
 										</Box>
 									) : (
 										<Box className='ques-ans-list-inner' key={index}>
-											<Typography className='qa-list-index'>{item.checkInPointsId}</Typography>
+											<Typography className='qa-list-index'>{index + 1}</Typography>
 											<Typography variant='h3'>{item.checkInPoints}</Typography>
 											<Box className='ans-box editior-pane'>
-												{canCheckInEdit() ? (
+												{canCheckInEdit() && selectedDate.checkInStatus !== Enums.STATUS_CHECKED_ID ? (
 													<CkEditor
 														{...props}
 														className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
