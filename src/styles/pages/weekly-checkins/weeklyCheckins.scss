@@ -5,7 +5,7 @@
 	/**checkin head css start here**/
 	.check-ins-head {
 		@include flex;
-		@include align-items(baseline);
+		@include align-items(center);
 		@include justify-content(space-between);
 		padding: 0.8em 0.625em;
 		h5 {
@@ -19,6 +19,7 @@
 		}
 		.check-ins-head-left {
 			@include flex;
+			@include flex-direction(column);
 			@include align-items(baseline);
 		}
 		.check-ins-head-right {
