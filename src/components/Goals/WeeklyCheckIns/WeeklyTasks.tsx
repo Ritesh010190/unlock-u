@@ -42,6 +42,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		tabSelected,
 		taskStatus,
 		tasks,
+		isDataSaving,
 		setIsDataSaving,
 		showApiMsgs,
 		isTaskEdited,
@@ -65,6 +66,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const [krListing, setKrListing] = useState<any>([]);
 	const [krListingCopy, setKrListingCopy] = useState<any>([]);
 	const [showKrLink, setShowKrLink] = useState<boolean>(false);
+	const [isKRLinked, setIsKRLinked] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (krList && !krList.length && krListDataStatus !== 'success') {
@@ -150,9 +152,14 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 	const handleTaskUpdate = async (task: any) => {
 		let tasksCopy = [...allTasks];
-		let data = { taskId: task.taskId, taskName: task?.taskName.trim() };
+		let data = {
+			taskId: task.taskId,
+			taskName: task?.taskName.trim(),
+			goalId: task?.krLinked?.goalKeyId ? task?.krLinked?.goalKeyId : 0,
+		};
 		setIsDataSaving(true);
 		props.showLoader(true);
+		setIsKRLinked(false);
 		let updateTaskResponse = await props.updateTask(data);
 		props.showLoader(false);
 		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
@@ -190,7 +197,8 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				task.disabled = true;
 			}
 		});
-		if (value.includes(' /') && !tasksCopy[index].linkedKr) {
+
+		if (value.slice(-2) === ' /' && !tasksCopy[index].krLinked?.goalKeyId) {
 			tasksCopy[index].showKrList = true;
 		}
 		setAllTasks(tasksCopy);
@@ -301,17 +309,24 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		setOpenKrList(false);
 	};
 
+	const handleKrListClickAwayList = () => {
+		const tasksCopy = [...allTasks];
+		tasksCopy.map((task: any) => {
+			task.showKrList = false;
+		});
+	};
+
 	const handleKRLink = (e: any, kr: any) => {
 		setLinkedKr(kr);
-		let taskText = editorText.split('/')[0];
+		let lastIndex = editorText.lastIndexOf(' /');
 		setOpenKrList(false);
-		setEditorText(taskText);
+		setEditorText(editorText.substring(0, lastIndex));
 	};
 
 	const handleTaskOnChange = (e: any) => {
 		const { value } = e.target;
 		setEditorText(value);
-		if (value.includes(' /') && !linkedKr?.keyDescription) {
+		if (value.slice(-2) === ' /' && !linkedKr?.goalKeyId) {
 			setOpenKrList(true);
 		}
 	};
@@ -346,6 +361,8 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const handleLinkKrToTask = (e: any, index: number, kr: any) => {
 		const tasksCopy = [...allTasks];
 		tasksCopy[index].krLinked = kr;
+		let lastIndex = tasksCopy[index].taskName.lastIndexOf(' /');
+		tasksCopy[index].taskName = tasksCopy[index].taskName.substring(0, lastIndex);
 		tasksCopy[index].showKrList = false;
 		setAllTasks(tasksCopy);
 	};
@@ -353,11 +370,13 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const handleUnlinked = (e: any, task: any, index?: any) => {
 		if (!task) {
 			setLinkedKr({});
+			setShowKrLink(false);
 		} else {
 			const tasksCopy = [...allTasks];
 			tasksCopy[index].krLinked = {};
 			tasksCopy[index].showKrList = false;
 			setAllTasks(tasksCopy);
+			handleTaskUpdate(task);
 		}
 	};
 
@@ -372,26 +391,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			setKrListing(filterList);
 		}
 	}, [editorText]);
-
-	const [isKRLinked, setIsKRLinked] = useState<boolean>(false);
-
-	useEffect(() => {
-		if (krList.length && allTasks.length && !isKRLinked) {
-			let linkTaskWithKr = allTasks.map((item: any) => {
-				let task: any = item;
-				krList.map((kr: any) => {
-					if (item.goalId !== 0 && item.goalId === kr.goalKeyId) {
-						task.krLinked = kr;
-					}
-					return item;
-				});
-				return task;
-			});
-			setIsKRLinked(true);
-			setAllTasks(linkTaskWithKr);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [allTasks, krList]);
 
 	return (
 		<>
