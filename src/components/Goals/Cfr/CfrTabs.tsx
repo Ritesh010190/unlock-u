@@ -81,23 +81,25 @@ export const CfrTabs: React.FC<any> = (props) => {
 			)}
 
 			{/* <Tab icon={<PersonalFeedbackIcon />} label={t('feedbackLabel')} value={1} {...a11yProps(1)} /> */}
-			<Tab
-				icon={
-					<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
-						<TasksIcon />
-					</Badge>
-				}
-				label={
-					<>
-						{t('tasksLabel')}
-						<span className='count-text'>
-							({taskCount.taskCompleted}/{taskCount.totalTask})
-						</span>
-					</>
-				}
-				value={2}
-				{...a11yProps(2)}
-			/>
+			{type === 2 && (
+				<Tab
+					icon={
+						<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
+							<TasksIcon />
+						</Badge>
+					}
+					label={
+						<>
+							{t('tasksLabel')}
+							<span className='count-text'>
+								({taskCount.taskCompleted}/{taskCount.totalTask})
+							</span>
+						</>
+					}
+					value={2}
+					{...a11yProps(2)}
+				/>
+			)}
 			<Tab
 				icon={
 					<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>
