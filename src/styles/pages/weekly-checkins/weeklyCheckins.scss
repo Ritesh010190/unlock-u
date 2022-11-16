@@ -275,7 +275,20 @@
 				@include flex;
 				@include justify-content(space-between);
 				.acc-task-import-btn {
-					max-width: 100px;
+					max-width: 110px;
+					font-size: $font-size-h6;
+					font-weight: $font-weight-bold;
+					line-height: $line-height5;
+					color: $color-primary1;
+					svg {
+						margin-right: 10px;
+						width: 16px;
+						height: 16px;
+						path,
+						rect {
+							fill: $color-primary1;
+						}
+					}
 				}
 			}
 			.qa-list-index {
@@ -315,7 +328,7 @@
 					&:after {
 						display: none;
 					}
-					textarea {
+					.MuiInputBase-input {
 						@include transition(0.25s);
 						height: auto;
 						padding: 7px 12px;
@@ -339,11 +352,11 @@
 				}
 				.accomplish-answer {
 					.MuiInputBase-root {
-						textarea {
+						.MuiInputBase-input {
 							background-color: transparent;
 						}
 						&.Mui-focused {
-							textarea {
+							.MuiInputBase-input {
 								box-shadow: none;
 							}
 						}
@@ -361,6 +374,7 @@
 					}
 				}
 				.linked-kr-chip-box {
+					padding-left: 10px;
 					position: relative;
 					@include flex;
 					@include align-items(center);
@@ -549,7 +563,7 @@
 						}
 						.MuiInputBase-root {
 							border: 1.4px solid transparent;
-							textarea {
+							.MuiInputBase-input {
 								padding-left: 35px;
 							}
 							&.Mui-focused {
@@ -573,7 +587,7 @@
 							flex: 1;
 							&.completed-task {
 								text-decoration: line-through;
-								textarea {
+								.MuiInputBase-input {
 									color: rgba($color-primary2, 0.5);
 								}
 							}

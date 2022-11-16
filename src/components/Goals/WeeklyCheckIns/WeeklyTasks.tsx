@@ -424,22 +424,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 						}}
 						onKeyDown={handleEnterClick}
 					/>
-					{/* <AddText
-							{...props}
-							setId={'tasks-tab'}
-							handleSave={handleAddNewTask}
-							handleCancel={handleCancelTask}
-							showAvatar={false}
-							// placeholderText={t('addTaskPlaceholdarText')}
-							placeholderText='Type “/” to link with Key Result'
-							setEditorText={setTaskText}
-							editorText={taskText}
-							showEditor={false}
-							setShowEditor={() => {}}
-							maxLength={150}
-							isAdded={true}
-							handleEnterClick={handleEnterClick}
-						/> */}
 					{editorText && (
 						<Box className='accomplish-task-actions'>
 							<OKRButton
@@ -465,10 +449,16 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 					)}
 
 					{linkedKr && linkedKr?.keyDescription ? (
-						<Box className='linked-kr-chip-box'>
-							<Box className='linked-kr-chip' onClick={(e) => handleOpenLinking(e, 'create', '')}>
+						<Box
+							className='linked-kr-chip-box'
+							onMouseEnter={(e) => handleOpenLinking(e, 'create', '')}
+							onMouseLeave={handleKrLinkClickAway}
+						>
+							<Box className='linked-kr-chip'>
 								<LinkIcon />
-								{linkedKr?.keyDescription}
+								{linkedKr?.keyDescription.length > 25
+									? `${linkedKr?.keyDescription?.substring(0, 22)}...`
+									: linkedKr?.keyDescription}
 							</Box>
 							{showKrLink && (
 								<ClickAwayListener onClickAway={handleKrLinkClickAway}>
@@ -609,20 +599,26 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 												onChange={(e) => handleTaskChange(e, index)}
 												InputProps={{
 													endAdornment:
-														task?.krLinked?.keyDescription || task?.isCompleted ? (
+														task?.krLinked?.goalKeyId || task?.isCompleted || !task?.isEditMode ? (
 															''
 														) : (
 															<InputAdornment position='start'>Type "/” to link</InputAdornment>
 														),
 												}}
-												onBlur={(e) => handleBlurTask(e, index)}
+												// onBlur={(e) => handleBlurTask(e, index)}
 												onKeyDown={(e) => handleTaskOnEnter(e, task)}
 											/>
 											{task?.krLinked && task?.krLinked?.goalKeyId ? (
-												<Box className='linked-kr-chip-box'>
-													<Box className='linked-kr-chip' onClick={(e) => handleOpenLinking('task', task, index)}>
+												<Box
+													className='linked-kr-chip-box'
+													onMouseEnter={(e) => handleOpenLinking('task', task, index)}
+													onMouseLeave={(e) => handleKrLinkClickAway('task', task, index)}
+												>
+													<Box className='linked-kr-chip'>
 														<LinkIcon />
-														{task.krLinked?.keyDescription}
+														{task?.krLinked?.keyDescription.length > 25
+															? `${task?.krLinked?.keyDescription?.substring(0, 22)}...`
+															: task?.krLinked?.keyDescription}
 													</Box>
 													{task?.showKrLinked && (
 														<ClickAwayListener onClickAway={(e) => handleKrLinkClickAway('task', task, index)}>

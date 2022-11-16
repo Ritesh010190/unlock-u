@@ -14,6 +14,7 @@ import AlertDialog from '../../Common/Dialog';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { WeeklyTasks } from './WeeklyTasks';
 import { weeklyChekinRemovePlugins } from '../../Common/CkEditor/CkEditorEnums';
+import { ImportTaskIcon } from '../../../config/svg/CommonSvg';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -199,6 +200,7 @@ export const QuesAns: React.FC<any> = (props) => {
 												{!props.checkInResult?.isImportButtonVisible && (
 													<OKRButton
 														className='acc-task-import-btn'
+														icon={<ImportTaskIcon />}
 														text='Pull incomplete task'
 														handleClick={handleImportTask}
 													/>
