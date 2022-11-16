@@ -25,6 +25,8 @@ import { CallOutTooltip } from '../../OkrAction/CallOutTooltip';
 import { calloutsDataForObjective, defaultCalloutProps } from '../../../config/constant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { OkrTeamDropdown } from '../../Common/OkrTeamDropdown';
+
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
@@ -1372,6 +1374,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						)}
 						{nature !== 0 || loggedInUserDetail.isTeamLeader || isCoachAccess ? (
 							<Box className='drawer-input-field'>
+								<Box>
+									<FormLabel component='legend' id='team-selection'>
+										{t('okrTeamLabel')}
+									</FormLabel>
+									<OkrTeamDropdown />
+								</Box>
 								{/* Creation flow and if its user okr */}
 								{(loggedInUserDetail.isTeamLeader || isCoachAccess) &&
 								(isNewOkr ||
