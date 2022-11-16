@@ -188,7 +188,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	};
 
 	const handleTaskChange = (e: any, index: number) => {
-		debugger;
 		const tasksCopy = [...allTasks];
 		const { value } = e.target;
 		tasksCopy[index].taskName = value;
@@ -414,7 +413,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 						className={`accomplish-answer ${editorText ? 'accomplish-ans-edit' : ''}`}
 						id='accomplish-answer'
 						placeholder='Type “/” to link with Key Result'
-						multiline
 						value={editorText}
 						onChange={handleTaskOnChange}
 						InputProps={{
@@ -481,9 +479,11 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 										<Box className='my-kr-list-box'>
 											<Box className='my-kr-list-title'>
 												<Typography>{linkedKr.keyDescription}</Typography>
-												<Box className='my-kr-list-unlink-btn' onClick={(e) => handleUnlinked(e, null)}>
-													<UnLinkIcon />
-												</Box>
+												<Tooltip arrow title='Unlink'>
+													<Box className='my-kr-list-unlink-btn' onClick={(e) => handleUnlinked(e, null)}>
+														<UnLinkIcon />
+													</Box>
+												</Tooltip>
 											</Box>
 											<Box className='my-kr-info'>
 												{linkedKr.teamName && (
@@ -605,15 +605,15 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 												className='accomplish-answer'
 												id='accomplish-answer'
 												placeholder='Type “/” to link with Key Result'
-												multiline
 												value={task.taskName}
 												onChange={(e) => handleTaskChange(e, index)}
 												InputProps={{
-													endAdornment: task?.krLinked?.keyDescription ? (
-														''
-													) : (
-														<InputAdornment position='start'>Type "/” to link</InputAdornment>
-													),
+													endAdornment:
+														task?.krLinked?.keyDescription || task?.isCompleted ? (
+															''
+														) : (
+															<InputAdornment position='start'>Type "/” to link</InputAdornment>
+														),
 												}}
 												onBlur={(e) => handleBlurTask(e, index)}
 												onKeyDown={(e) => handleTaskOnEnter(e, task)}
@@ -633,12 +633,14 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 																<Box className='my-kr-list-box'>
 																	<Box className='my-kr-list-title'>
 																		<Typography>{task.krLinked.keyDescription}</Typography>
-																		<Box
-																			className='my-kr-list-unlink-btn'
-																			onClick={(e) => handleUnlinked(e, task, index)}
-																		>
-																			<UnLinkIcon />
-																		</Box>
+																		<Tooltip arrow title='Unlink'>
+																			<Box
+																				className='my-kr-list-unlink-btn'
+																				onClick={(e) => handleUnlinked(e, task, index)}
+																			>
+																				<UnLinkIcon />
+																			</Box>
+																		</Tooltip>
 																	</Box>
 																	<Box className='my-kr-info'>
 																		{task.krLinked.teamName && (
@@ -721,7 +723,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 											<Typography>{task.taskName}</Typography>
 										</Box>
 									)}
-									{canEditOrModify() && !isPastCycle ? (
+									{canEditOrModify() && !isPastCycle && task?.isEditMode ? (
 										<Box className='accomplish-task-actions'>
 											<OKRButton
 												className='acc-task-cancel-btn'
@@ -745,7 +747,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 									) : null}
 								</Box>
 
-								{canEditOrModify() && !task.disabled && !isPastCycle ? (
+								{canEditOrModify() && !task?.isCompleted && !task.disabled && !isPastCycle ? (
 									<OKRButton
 										handleClick={(e) => handleDeleteTask(e, task)}
 										className='delete-btn'
@@ -755,7 +757,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 									<></>
 								) : null}
 							</Box>
-							<Box className='timestamp'>
+							{/* <Box className='timestamp'>
 								<Typography variant='body2'>
 									{task.isCompleted ? (
 										<>Completed {task.isUpdatingMode ? '...' : getTime(task.completedDate)}</>
@@ -763,7 +765,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 										<>Created {getTime(task.createdOn)}</>
 									)}
 								</Typography>
-							</Box>
+							</Box> */}
 						</Box>
 					))}
 				</Box>
