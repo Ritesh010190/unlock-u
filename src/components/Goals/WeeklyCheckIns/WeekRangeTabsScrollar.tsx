@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
@@ -28,9 +28,9 @@ WeekRangeTabPanel.propTypes = {
 	value: PropTypes.any,
 };
 
-function a11yProps(index: number) {
+function a11yProps(index: number, item: any) {
 	return {
-		id: `weekrange-tabpanel-${index}`,
+		id: item.checkInWeekType === 1 ? 'week-future-tab' : `weekrange-tabpanel-${index}`,
 		'aria-controls': `weekrange-tabpanel-${index}`,
 	};
 }
@@ -50,6 +50,14 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 				}
 			});
 	};
+	useEffect(() => {
+		setTimeout(() => {
+			const selectedEl = document.getElementById('week-future-tab');
+			if (selectedEl) {
+				selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'end' });
+			}
+		}, 1000);
+	}, []);
 	return (
 		<Box className='tab-scroller'>
 			{checkWeekType && <span className='accomplished-text'>Accomplished Weeks</span>}
@@ -98,7 +106,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 										? 'future-plan-tab planning-tab'
 										: 'exc-plan-tab planning-tab'
 								}
-								{...a11yProps(index)}
+								{...a11yProps(index, item)}
 								onClick={(e) => handleSelectDate(e, item)}
 							/>
 						</Tooltip>

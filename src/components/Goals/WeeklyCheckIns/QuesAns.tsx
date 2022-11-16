@@ -200,7 +200,10 @@ export const QuesAns: React.FC<any> = (props) => {
 									{item.checkInPointsId === 1 ? (
 										<Box className='ques-ans-list-inner' key={index}>
 											<Typography className='qa-list-index'>{index + 1}</Typography>
-											<Typography variant='h3'>{item.checkInPoints}</Typography>
+											<Box className='accomplish-ques-title'>
+												<Typography variant='h3'>{item.checkInPoints}</Typography>
+												<OKRButton className='acc-task-import-btn' text='Import Task' />
+											</Box>
 											<WeeklyTasks
 												linkedKr={linkedKr}
 												openKrList={openKrList}

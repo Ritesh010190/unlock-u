@@ -67,6 +67,7 @@
 			}
 			.user-info {
 				margin-right: 60px;
+				max-width: 330px;
 				@include align-items(center);
 			}
 		}
@@ -270,6 +271,13 @@
 			align-items: unset;
 			background: $color-bg-form;
 			@include border-radius(6px);
+			.accomplish-ques-title {
+				@include flex;
+				@include justify-content(space-between);
+				.acc-task-import-btn {
+					max-width: 100px;
+				}
+			}
 			.qa-list-index {
 				margin-right: 1em;
 				position: absolute;
@@ -521,6 +529,19 @@
 					@include justify-content(center);
 				}
 			}
+			.accomplish-task {
+				.ans-box {
+					textarea {
+						padding-left: 35px;
+					}
+					.MuiCheckbox-root {
+						position: absolute;
+						left: 0;
+						top: 0;
+						z-index: 1;
+					}
+				}
+			}
 		}
 	}
 	.ques-ans-list-bottom {
@@ -567,8 +588,8 @@
 	@include flex;
 	.accomplished-text {
 		position: absolute;
-		left: 55px;
-		top: 51px;
+		left: 58px;
+		top: 50px;
 		z-index: 9;
 		pointer-events: none;
 		font-size: $font-size-subtitle2;
@@ -786,7 +807,7 @@
 			}
 		}
 		&:hover {
-			background-color: #efefef;
+			background-color: $color-hover;
 		}
 	}
 	&.linked-kr-popup {
