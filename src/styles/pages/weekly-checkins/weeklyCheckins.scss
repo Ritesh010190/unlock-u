@@ -5,7 +5,7 @@
 	/**checkin head css start here**/
 	.check-ins-head {
 		@include flex;
-		@include align-items(baseline);
+		@include align-items(center);
 		@include justify-content(space-between);
 		padding: 0.8em 0.625em;
 		h5 {
@@ -19,6 +19,7 @@
 		}
 		.check-ins-head-left {
 			@include flex;
+			@include flex-direction(column);
 			@include align-items(baseline);
 		}
 		.check-ins-head-right {
@@ -519,26 +520,11 @@
 					height: 26px;
 				}
 			}
-			.count-head {
-				.count-head-text {
-					padding: 15px 0 0;
-				}
-				.count-head-no-task {
-					padding: 18px 0 0;
-					@include flex;
-					@include justify-content(center);
-				}
-			}
-			.accomplish-task {
-				.ans-box {
-					textarea {
-						padding-left: 35px;
-					}
-					.MuiCheckbox-root {
-						position: absolute;
-						left: 0;
-						top: 0;
-						z-index: 1;
+
+			.ck {
+				&.ck-editor__main {
+					> .ck-content {
+						min-height: 100px;
 					}
 				}
 			}

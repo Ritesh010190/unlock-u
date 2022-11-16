@@ -51,12 +51,14 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 			});
 	};
 	useEffect(() => {
-		setTimeout(() => {
-			const selectedEl = document.getElementById('week-future-tab');
-			if (selectedEl) {
-				selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'end' });
-			}
-		}, 1000);
+		if (checkInDates && checkInDates.length > 0) {
+			setTimeout(() => {
+				const selectedEl = document.getElementById('week-future-tab');
+				if (selectedEl) {
+					selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'end' });
+				}
+			}, 400);
+		}
 	}, []);
 	return (
 		<Box className='tab-scroller'>

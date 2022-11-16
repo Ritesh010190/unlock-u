@@ -231,6 +231,13 @@ export const QuesAns: React.FC<any> = (props) => {
 														editorId={`question-${index}`}
 														toolbarSettings={toolbarNoSimleySettings}
 														handleBlur={handleBlur}
+														placeHolderText={
+															item.checkInPointsId === 2
+																? t('learnPlaceholder')
+																: item.checkInPointsId === 4
+																? t('challengesPlaceholder')
+																: ''
+														}
 													/>
 												) : (
 													<Box
