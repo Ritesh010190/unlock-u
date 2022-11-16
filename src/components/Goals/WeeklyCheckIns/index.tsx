@@ -14,6 +14,8 @@ import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
 import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
+import { useDispatch, useSelector } from 'react-redux';
+import { getKrListing } from '../../../action/myGoal';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const { userDetail, checkInResult, showApiMsgs, checkinMasterData, getCheckinMasterData } = props;
@@ -38,13 +40,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsEdit(false);
 	};
 
-	// const [krList, setKrList] = useState<any>([
-	// 	{ krTitle: 'kr1' },
-	// 	{ krTitle: 'kr2' },
-	// 	{ krTitle: 'kr3' },
-	// 	{ krTitle: 'kr4' },
-	// ]);
-
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [currentDate, setCurrentDate] = useState<any>({});
 	const [selectedDate, setSelectedDate] = useState<any>({});
@@ -57,11 +52,19 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [checkinVisibility, setCheckinVisibility] = useState<any>(0);
 	const [checkinVisibilityList, setCheckinVisibilityList] = useState<any>([]);
 	//const [openKrList, setOpenKrList] = useState<boolean>(false);
+	const dispatch = useDispatch();
+	const { krList, krListDataStatus } = useSelector((state: any) => state.okrReducer);
 
 	useEffect(() => {
 		setSelectedUser(userDetail);
 		if (!checkinMasterData.length) {
 			getCheckinMasterData();
+		}
+	}, []);
+
+	useEffect(() => {
+		if (krList && !krList.length && krListDataStatus !== 'success') {
+			dispatch(getKrListing());
 		}
 	}, []);
 
@@ -158,12 +161,40 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			setDefaultCheckInData(data);
 			setCheckInData(updateResponse);
 			setCheckInDataCopy(JSON.parse(JSON.stringify(updateResponse)));
-			props.showLoader(false);
+
 			setIsDataLoaded(true);
-			setAllTasks(checkInDataResponse.data.entity.taskResponse);
+			let addHistoryKey =
+				checkInDataResponse.data.entity.taskResponse.length > 0
+					? checkInDataResponse.data.entity.taskResponse.map((item: any) => {
+							return {
+								...item,
+								history: item.taskName,
+							};
+					  })
+					: [];
+			setAllTasks(linkTaskWithKr(krList, addHistoryKey));
 			if (selectedDate.checkInStatus !== Enums.STATUS_CHECKED_ID) {
 				setIsDataSaving(false);
 			}
+			props.showLoader(false);
+		}
+	};
+
+	const linkTaskWithKr = (krListing: any, allTasksList: any) => {
+		if (allTasksList.length && krListing.length) {
+			let linkTaskWithKrList = allTasksList.map((item: any) => {
+				let task: any = item;
+				krListing.map((kr: any) => {
+					if (item.goalId !== 0 && item.goalId === kr.goalKeyId) {
+						task.krLinked = kr;
+					}
+					return item;
+				});
+				return task;
+			});
+			return linkTaskWithKrList;
+		} else {
+			return allTasksList;
 		}
 	};
 
