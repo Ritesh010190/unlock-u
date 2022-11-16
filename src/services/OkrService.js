@@ -196,4 +196,4 @@ export const postMyOkrImportApi = (data) => postRequest(`${MY_OKR_IMPORT}`, data
 export const postRecognitionApi = (data) => postRequest(`${POST_RECOGNITION}?${data}`, data);
 
 export const getTaskListAPI = (data) => getRequest(`${GET_TASK_LIST}?${data}`, data);
-export const postCheckInImportAPI = (data) => postRequest(`${POST_TASK_IMPORT}?${data}`, data);
+export const postCheckInImportAPI = (data) => postRequest(`${POST_TASK_IMPORT}`, data);

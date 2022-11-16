@@ -139,7 +139,12 @@ export const Tasks: React.FC<any> = (props) => {
 	};
 	const handleTaskUpdate = async (task: any) => {
 		let tasksCopy = [...allTasks];
-		let data = { taskId: task.taskId, taskName: task?.taskName.trim(), taskType: 1 };
+		let data = {
+			taskId: task.taskId,
+			taskName: task?.taskName.trim(),
+			taskType: 1,
+			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
+		};
 		setLoader(true);
 		let updateTaskResponse = await props.updateTask(data);
 		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {

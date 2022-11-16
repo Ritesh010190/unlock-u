@@ -37,12 +37,6 @@ export const QuesAns: React.FC<any> = (props) => {
 	const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	const [openKrList, setOpenKrList] = useState<boolean>(false);
 	const [linkedKr, setLinkedKr] = useState<any>({});
-	const [krList, setKrList] = useState<any>([
-		{ krTitle: 'kr1' },
-		{ krTitle: 'kr2' },
-		{ krTitle: 'kr3' },
-		{ krTitle: 'kr4' },
-	]);
 
 	// useEffect(() => {
 	// 	document.addEventListener('click', handleClickOutside, true);
@@ -109,20 +103,20 @@ export const QuesAns: React.FC<any> = (props) => {
 		setOpenKrList(false);
 		setCreateTaskValue(taskText);
 	};
-	useEffect(() => {
-		if (createTaskValue && openKrList && Boolean(linkedKr)) {
-			let searchKrVal = createTaskValue.split('/')[1];
-			let filterList = krList.filter((kr: any) => {
-				if (kr.krTitle.toLowerCase().includes(searchKrVal.toLowerCase())) {
-					return kr;
-				}
-			});
-			setKrList(filterList);
-		}
-	}, [createTaskValue]);
 
 	const handleBlur = () => {
 		handleCheckInUpdate();
+	};
+
+	const handleImportTask = async () => {
+		props.showLoader(true);
+		const importResponse = await props.checkInImport();
+		if (Boolean(importResponse) && importResponse.data.isSuccess) {
+			props.showApiMsgs(t('taskImportedSuccess'), 'success');
+			props.fetchCheckInData();
+		} else {
+			props.handleAPImessages(importResponse.data.messageList, 'error');
+		}
 	};
 
 	return (
@@ -202,7 +196,13 @@ export const QuesAns: React.FC<any> = (props) => {
 											<Typography className='qa-list-index'>{index + 1}</Typography>
 											<Box className='accomplish-ques-title'>
 												<Typography variant='h3'>{item.checkInPoints}</Typography>
-												<OKRButton className='acc-task-import-btn' text='Import Task' />
+												{!props.checkInResult?.isImportButtonVisible && (
+													<OKRButton
+														className='acc-task-import-btn'
+														text='Import Task'
+														handleClick={handleImportTask}
+													/>
+												)}
 											</Box>
 											<WeeklyTasks
 												linkedKr={linkedKr}

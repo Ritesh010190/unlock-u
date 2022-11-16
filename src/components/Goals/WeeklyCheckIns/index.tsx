@@ -469,6 +469,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									allTasks={allTasks}
 									setAllTasks={setAllTasks}
 									fetchCheckInData={fetchCheckInData}
+									handleAPImessages={handleAPImessages}
 									{...props}
 								/>
 							) : (

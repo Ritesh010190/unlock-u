@@ -360,7 +360,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	};
 
 	const handleKrLinkClickAway = (type?: any, task?: any, index?: any) => {
-		debugger;
 		if (type === 'task') {
 			const tasksCopy = [...allTasks];
 			tasksCopy[index].showKrList = false;
