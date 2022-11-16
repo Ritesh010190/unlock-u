@@ -72,6 +72,9 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	};
 
 	const onSaveContributorDetails = () => {
+		if (updatedContributorList.length > 0 && updatedContributorList[0].isKrOwner === true && updatedContributorList[0].checkEdited) {
+			delete updatedContributorList[0].checkEdited;
+		}
 		setContributorDetails(updatedContributorList);
 		updateKeyAttrDetail('contributors', updatedContributorList);
 		setIsContributorUpdated(true);

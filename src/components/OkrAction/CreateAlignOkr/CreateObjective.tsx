@@ -76,10 +76,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const [keyDetailObject, setKeyDetailObject] = useState<any>(getKeyDetailObject());
 	const [goalDetailObject, setGoalDetailObject] = useState<any>(getGoalDetailObject());
-	const [objectiveDetail, setObjectiveDetail] = useState<any>({
-		...getGoalDetailObject(),
-		myGoalsDetails: [{ ...getKeyDetailObject() }],
-	});
+	const [objectiveDetail, setObjectiveDetail] = useState<any>({myGoalsDetails:[]});
 	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
 	const [goalFormError, setGoalFormError] = useState<any>(defaultFormError);
 
@@ -93,6 +90,20 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [isDataSaved, setIsDataSaved] = useState<any>(false);
 	const [parentKeyAttribute, setParentKeyAttribute] = useState<any>({});
 	const [krFocus, setKrFocus] = useState<Boolean>(false);
+	const userDetail: any = getUserDetails();
+
+	useEffect(() => {
+		if(objectiveDetail.myGoalsDetails.length === 0){
+			const okrData = getGoalDetailObject();
+			const krData: any = { ...getKeyDetailObject()};
+			krData.contributors = [{...getOwnerAsContributor(okrData)}]
+			setObjectiveDetail({
+				...objectiveDetail,
+				...okrData,
+				myGoalsDetails: [krData],
+			})
+		}
+	}, [objectiveDetail]);
 
 	useEffect(() => {
 		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
@@ -160,6 +171,42 @@ export const CreateObjective: React.FC<any> = (props) => {
 	// 	});
 	// }, [props.userSelectedCycle]);
 
+	const getOwnerAsContributor = (objectiveDetails: any) => {
+		let contData:any = {
+			employeeId: userDetail.employeeId,
+			assignmentTypeId: 2,
+			isExternal: false,
+			objectiveName: objectiveDetails.objectiveName,
+			fullName: userDetail.fullName,
+			firstName: userDetail.firstName,
+			lastName: userDetail.lastName,
+			designation: userDetail.designation,
+			keyResult: '',
+			krStatusId: Enums.TWO,
+			krStatusName: t('acceptedOkr'),
+			isSelfCreation:  false,
+			score: 0,
+			startDate: objectiveDetails.startDate,
+			dueDate: objectiveDetails.dueDate,
+			startValue: Enums.ZERO,
+			targetValue: Enums.ZERO,
+			krAssignerMessage: '',
+			imagePath: userDetail.imagePath,
+			goalStatusId:  2,
+			cycleId: props.userSelectedCycle?.organisationCycleId || 0,
+			year: props.userSelectedCycle?.year,
+			teamId: objectiveDetails.teamId,
+			teamName: objectiveDetails.teamName,
+			backGroundColorCode: objectiveDetails.teamOkrRequests?.length > 0 ? objectiveDetails.teamOkrRequests.backGroundColorCode: '',
+			colorCode: objectiveDetails.teamOkrRequests?.length > 0 ? objectiveDetails.teamOkrRequests.colorCode: '',
+			isTeamSelected: false,
+			selectedMetric: {},
+			isKrOwner: true,
+			checkEdited: true,
+			goalId: objectiveDetails.goalObjectiveId,
+		};
+		return contData;
+	}
 	/**
 	 * @param date
 	 * @param _name
@@ -732,7 +779,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		} else if (type === 2) {
 			if (modalProps.type === 'Goal') {
 				if (autoSaveData?.goalObjectiveId) {
-					const userDetail: any = getUserDetails();
 					const { employeeId } = userDetail;
 					const id = autoSaveData?.goalObjectiveId;
 					const goalType = Enums.ONE;
@@ -951,6 +997,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						dueDate: objectiveDetails.endDate,
 						startDate: objectiveDetails.startDate,
 						isNewKey: true,
+						contributors:[{...getOwnerAsContributor(objectiveDetails)}],
 					});
 					setObjectiveDetail({
 						...objectiveDetails,

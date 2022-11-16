@@ -401,7 +401,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		setFinalSubmitted(false);
 		handleUserClickOnCard(e);
 		setIsAddClicked(true);
-		console.log('userDetail', userDetail);
 		const contData = {
 			employeeId: userDetail.employeeId,
 			assignmentTypeId: 2,

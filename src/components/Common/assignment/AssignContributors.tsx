@@ -731,7 +731,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			setModalProps({
 				open: true,
 				type: 'DeleteKRContributor',
-				message: contributor.isAddedNew ? t('deleteNewKRContributor') : t('deleteKRContributor',{amount: contributor.targetValue}),
+				message: !contributor.targetValue || contributor.targetValue === '' ? t('deleteNewKRContributor') : t('deleteKRContributor',{amount: contributor.targetValue}),
 				module: 'user',
 				event,
 				data: contributor,
@@ -918,6 +918,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					showAssignKrTitleCallouts={showAssignKrTitleCallouts}
 					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 					calloutsData={calloutsData}
+					onDeleteContributor={onDeleteContributor}
 				/>
 			)}
 
@@ -959,6 +960,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					showAssignKrTitleCallouts={showAssignKrTitleCallouts}
 					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 					calloutsData={calloutsData}
+					onDeleteContributor={onDeleteContributor}
 				/>
 			) : (
 				<></>

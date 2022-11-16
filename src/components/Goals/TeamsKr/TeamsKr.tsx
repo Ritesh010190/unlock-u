@@ -41,6 +41,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 		showAssignKrTitleCallouts,
 		setShowAssignKrTitleCallouts,
 		calloutsData,
+		onDeleteContributor,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -305,6 +306,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 								}
 							}
 							handleCancel={handleCancel}
+							onDeleteContributor={onDeleteContributor}
 							contributorList={selectedUsersData}
 							teamDetails={teamDetails}
 							targetValue={targetValue}

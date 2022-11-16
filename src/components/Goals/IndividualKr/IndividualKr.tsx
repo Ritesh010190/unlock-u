@@ -34,6 +34,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 		setShowAssignKrTitleCallouts,
 		calloutsData,
 		krMsg,
+		onDeleteContributor,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -227,6 +228,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 							setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 							calloutsData={calloutsData}
 							saveButtonText={'Assign'}
+							onDeleteContributor={onDeleteContributor}
 						/>
 					) : (
 						<IndividualKrMembersList

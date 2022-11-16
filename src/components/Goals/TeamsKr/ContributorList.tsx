@@ -60,6 +60,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		showAssignKrTitleCallouts,
 		calloutsData,
 		saveButtonText,
+		onDeleteContributor,
 	} = props;
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
@@ -210,8 +211,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
 			selectedUsersData.forEach((userData: any) => {
-				//if (userData.targetValue === 0 || userData.targetValue === '') {
-				if (userData.targetValue === userData.startValue) {
+				if (userData.targetValue === 0 || userData.targetValue === '' || userData.targetValue === userData.startValue) {
 					isError = true;
 				}
 			});
@@ -551,6 +551,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																		{!selectedUser.isKrOwner &&<OKRButton
 																			className='assign-target-delete'
 																			icon={<DeleteIcon />}
+																			handleClick={(event: any) => onDeleteContributor(event, selectedUser, 'Delete')}
 																			title={t('delete')}
 																		/>}
 																	</ListItem>

@@ -459,6 +459,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}));
 			setContributorDetails(updatedContributorDetails);
 			updateKeyAttrDetail('contributors', updatedContributorDetails);
+		} else {
+			updateOwnerData('startValue', value)
 		}
 	};
 
@@ -478,6 +480,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}));
 			setContributorDetails(updatedContributorDetails);
 			updateKeyAttrDetail('contributors', updatedContributorDetails);
+		} else {
+			updateOwnerData('targetValue', value)
 		}
 	};
 
@@ -817,7 +821,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const dateChangeHandler = (range: any, start: any, end: any, selectionType: any) => {
 		updateKeyAttrDetail('startDate', formatDate(new Date(start)));
 		updateKeyAttrDetail('dueDate', formatDate(new Date(end)));
-	};
+		updateOwnerData('startDate', formatDate(new Date(start)))
+		updateOwnerData('dueDate', formatDate(new Date(end)))
+	}
+
+	const updateOwnerData = (key: string, value: any) => {
+		if (contributorDetails.length > 0 && contributorDetails[0].isKrOwner === true && contributorDetails[0].checkEdited) {
+			let ownerContrib = Object.assign({}, contributorDetails[0]);
+			ownerContrib[key] = value;
+			contributorDetails[0] = ownerContrib;
+			updateKeyAttrDetail('contributors', contributorDetails);
+		}
+	}
+
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
