@@ -199,7 +199,7 @@ export const QuesAns: React.FC<any> = (props) => {
 												{!props.checkInResult?.isImportButtonVisible && (
 													<OKRButton
 														className='acc-task-import-btn'
-														text='Import Task'
+														text='Pull incomplete task'
 														handleClick={handleImportTask}
 													/>
 												)}
