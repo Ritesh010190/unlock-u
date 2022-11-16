@@ -209,6 +209,10 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		tasksCopy[index].taskName = tasksCopy[index].history;
 		tasksCopy[index].isEditMode = false;
 		tasksCopy[index].openEditMode = false;
+		if (tasksCopy[index].goalId === 0) {
+			tasksCopy[index].krLinked = {};
+		}
+		tasksCopy[index].openEditMode = false;
 		tasksCopy.map((task: any) => {
 			task.disabled = false;
 		});

@@ -77,6 +77,7 @@ import {
 	postRecognitionApi,
 	getKRListingApi,
 	getTaskListAPI,
+	postCheckInImportAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1244,5 +1245,11 @@ export const getKrListing = (data) => (dispatch) => {
 export const getTaskList = (data) => {
 	return () => {
 		return getTaskListAPI(data);
+	};
+};
+
+export const checkInImport = (data) => {
+	return () => {
+		return postCheckInImportAPI(data);
 	};
 };

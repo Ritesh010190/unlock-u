@@ -79,6 +79,7 @@ import {
 	POST_RECOGNITION,
 	KR_LISTING,
 	GET_TASK_LIST,
+	POST_TASK_IMPORT,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -195,3 +196,4 @@ export const postMyOkrImportApi = (data) => postRequest(`${MY_OKR_IMPORT}`, data
 export const postRecognitionApi = (data) => postRequest(`${POST_RECOGNITION}?${data}`, data);
 
 export const getTaskListAPI = (data) => getRequest(`${GET_TASK_LIST}?${data}`, data);
+export const postCheckInImportAPI = (data) => postRequest(`${POST_TASK_IMPORT}?${data}`, data);
