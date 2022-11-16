@@ -188,6 +188,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	};
 
 	const handleTaskChange = (e: any, index: number) => {
+		debugger;
 		const tasksCopy = [...allTasks];
 		const { value } = e.target;
 		tasksCopy[index].taskName = value;
@@ -200,6 +201,14 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 		if (value.slice(-2) === ' /' && !tasksCopy[index].krLinked?.goalKeyId) {
 			tasksCopy[index].showKrList = true;
+		} else if (tasksCopy[index].showKrList) {
+			let searchKrVal = tasksCopy[index].taskName.split(' /')[1];
+			let filterList = krListingCopy.filter((kr: any) => {
+				if (kr.keyDescription.toLowerCase().includes(searchKrVal.toLowerCase())) {
+					return kr;
+				}
+			});
+			setKrListing(filterList);
 		}
 		setAllTasks(tasksCopy);
 	};
@@ -314,6 +323,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		tasksCopy.map((task: any) => {
 			task.showKrList = false;
 		});
+		setAllTasks(tasksCopy);
 	};
 
 	const handleKRLink = (e: any, kr: any) => {
@@ -346,6 +356,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	};
 
 	const handleKrLinkClickAway = (type?: any, task?: any, index?: any) => {
+		debugger;
 		if (type === 'task') {
 			const tasksCopy = [...allTasks];
 			tasksCopy[index].showKrList = false;
@@ -587,7 +598,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 											id='accomplish-answer'
 											placeholder='Type “/” to link with Key Result'
 											multiline
-											autoFocus
 											value={task.taskName}
 											onChange={(e) => handleTaskChange(e, index)}
 											InputProps={{
@@ -656,7 +666,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 											<></>
 										)}
 										{task.showKrList && krListing.length && (
-											<ClickAwayListener onClickAway={handleKrListClickAway}>
+											<ClickAwayListener onClickAway={handleKrListClickAwayList}>
 												<Box className='link-to-kr-list'>
 													<Box className='my-kr-title'>
 														<Typography>My Key Result</Typography>
