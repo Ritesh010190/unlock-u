@@ -202,7 +202,7 @@ export const QuesAns: React.FC<any> = (props) => {
 											<Typography className='qa-list-index'>{index + 1}</Typography>
 											<Box className='accomplish-ques-title'>
 												<Typography variant='h3'>{item.checkInPoints}</Typography>
-												<OKRButton className='acc-task-import-btn' text='Import Task' handleClick={handleImportTask} />
+												<OKRButton className='acc-task-import-btn' text='Import Task' />
 											</Box>
 											<WeeklyTasks
 												linkedKr={linkedKr}
