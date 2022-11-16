@@ -1092,5 +1092,6 @@
 	"bulkTeamUploadNote": "If parent team is left blank then the team would be linked to main",
 	"learnPlaceholder": "Write your learnings",
 	"challengesPlaceholder": "Write any challenges or roadblocks",
-	"taskImportedSuccess": "Tasks imported successfully"
+	"taskImportedSuccess": "Tasks imported successfully",
+	"checkinImport": "Are you sure you want to import tasks?"
 }

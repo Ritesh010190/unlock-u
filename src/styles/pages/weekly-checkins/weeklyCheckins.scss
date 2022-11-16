@@ -550,10 +550,6 @@
 				}
 			}
 			.accomplish-task {
-				max-height: 240px;
-				overflow-y: auto;
-				overflow-x: hidden;
-				@include custom-scrollbar;
 				.ans-box {
 					.accomplish-ans-box {
 						@include flex;

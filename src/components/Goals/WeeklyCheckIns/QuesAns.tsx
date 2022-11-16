@@ -38,6 +38,7 @@ export const QuesAns: React.FC<any> = (props) => {
 	const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	const [openKrList, setOpenKrList] = useState<boolean>(false);
 	const [linkedKr, setLinkedKr] = useState<any>({});
+	const [questonSaving, setQuestonSaving] = useState<number>(0);
 
 	// useEffect(() => {
 	// 	document.addEventListener('click', handleClickOutside, true);
@@ -105,19 +106,37 @@ export const QuesAns: React.FC<any> = (props) => {
 		setCreateTaskValue(taskText);
 	};
 
-	const handleBlur = () => {
-		handleCheckInUpdate();
+	useEffect(() => {
+		setQuestonSaving(0);
+	}, [checkInData]);
+
+	const handleBlur = (e: any, checkInQuestion: any, index: number) => {
+		let checkInDataClone = [...checkInData];
+		if (checkInDataClone[index].checkInDetails !== props.checkInDataCopy[index].checkInDetails) {
+			setQuestonSaving(checkInDataClone[index].checkInDetailsId);
+			handleCheckInUpdate();
+		}
 	};
 
-	const handleImportTask = async () => {
-		props.showLoader(true);
-		const importResponse = await props.checkInImport();
-		if (Boolean(importResponse) && importResponse.data.isSuccess) {
-			props.showApiMsgs(t('taskImportedSuccess'), 'success');
-			props.fetchCheckInData();
-		} else {
-			props.handleAPImessages(importResponse.data.messageList, 'error');
+	const [importModalProps, setImportModalProps] = useState<boolean>(false);
+
+	const handleImportTask = () => {
+		setImportModalProps(true);
+	};
+
+	const handleImportCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			props.showLoader(true);
+			const importResponse = await props.checkInImport();
+			if (Boolean(importResponse) && importResponse.data.isSuccess) {
+				props.showApiMsgs(t('taskImportedSuccess'), 'success');
+				props.fetchCheckInData();
+			} else {
+				props.handleAPImessages(importResponse.data.messageList, 'error');
+			}
 		}
+		setImportModalProps(false);
 	};
 
 	return (
@@ -197,14 +216,15 @@ export const QuesAns: React.FC<any> = (props) => {
 											<Typography className='qa-list-index'>{index + 1}</Typography>
 											<Box className='accomplish-ques-title'>
 												<Typography variant='h3'>{item.checkInPoints}</Typography>
-												{!props.checkInResult?.isImportButtonVisible && (
-													<OKRButton
-														className='acc-task-import-btn'
-														icon={<ImportTaskIcon />}
-														text='Pull incomplete task'
-														handleClick={handleImportTask}
-													/>
-												)}
+												{!props.checkInResult?.isImportButtonVisible &&
+													selectedDate.checkInWeekType === Enums.CURRENT_WEEK && (
+														<OKRButton
+															className='acc-task-import-btn'
+															icon={<ImportTaskIcon />}
+															text='Pull incomplete task'
+															handleClick={handleImportTask}
+														/>
+													)}
 											</Box>
 											<WeeklyTasks
 												linkedKr={linkedKr}
@@ -219,28 +239,42 @@ export const QuesAns: React.FC<any> = (props) => {
 											<Typography variant='h3'>{item.checkInPoints}</Typography>
 											<Box className='ans-box editior-pane'>
 												{canCheckInEdit() ? (
-													<CkEditor
-														{...props}
-														className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
-														//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
-														value={item.checkInDetails}
-														skipBlankCheck={true}
-														handleEditorChange={(value: string) => {
-															setIsFormEdited(true);
-															handleQuestionChange(value, item, index);
-														}}
-														id={`question-${index}`}
-														editorId={`question-${index}`}
-														toolbarSettings={toolbarNoSimleySettings}
-														handleBlur={handleBlur}
-														placeHolderText={
-															item.checkInPointsId === 2
-																? t('learnPlaceholder')
-																: item.checkInPointsId === 4
-																? t('challengesPlaceholder')
-																: ''
-														}
-													/>
+													<>
+														<CkEditor
+															key={index}
+															{...props}
+															className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
+															//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+															value={item.checkInDetails}
+															skipBlankCheck={true}
+															handleEditorChange={(value: string) => {
+																setIsFormEdited(true);
+																handleQuestionChange(value, item, index);
+															}}
+															id={`question-${index}`}
+															editorId={`question-${index}`}
+															toolbarSettings={toolbarNoSimleySettings}
+															handleBlur={(value: string) => {
+																handleBlur(value, item, index);
+															}}
+															placeHolderText={
+																item.checkInPointsId === 2
+																	? t('learnPlaceholder')
+																	: item.checkInPointsId === 4
+																	? t('challengesPlaceholder')
+																	: ''
+															}
+														/>
+														{questonSaving === item.checkInDetailsId && (
+															<Box className='progress-save-loader'>
+																<Box className='spinner'>
+																	<Box className='bounce1'></Box>
+																	<Box className='bounce2'></Box>
+																	<Box className='bounce3'></Box>
+																</Box>
+															</Box>
+														)}
+													</>
 												) : (
 													<Box
 														className='long-text'
@@ -284,6 +318,13 @@ export const QuesAns: React.FC<any> = (props) => {
 						modalOpen={modalProps.open}
 					/>
 				)} */}
+				{importModalProps && (
+					<AlertDialog
+						message={t('checkinImport')}
+						handleCloseModal={handleImportCloseModal}
+						modalOpen={importModalProps}
+					/>
+				)}
 			</div>
 		</>
 	);

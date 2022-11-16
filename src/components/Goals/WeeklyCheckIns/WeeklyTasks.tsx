@@ -31,6 +31,7 @@ import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from
 import { Enums } from '../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { getKrListing } from '../../../action/myGoal';
+import _ from 'lodash';
 
 export const WeeklyTasks: React.FC<any> = (props) => {
 	const {
@@ -50,6 +51,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		isPastCycle,
 		setAllTasks,
 		allTasks,
+		canCheckInEdit,
 	} = props;
 	const { t } = useTranslation();
 	const [openKrList, setOpenKrList] = useState<boolean>(false);
@@ -69,10 +71,10 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const [isKRLinked, setIsKRLinked] = useState<boolean>(false);
 
 	useEffect(() => {
-		if (krList && !krList.length && krListDataStatus !== 'success') {
+		if (props.dashboardCurrentTab === 3) {
 			dispatch(getKrListing());
 		}
-	}, []);
+	}, [props.dashboardCurrentTab]);
 
 	useEffect(() => {
 		if (krList.length) {
@@ -111,6 +113,8 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const handleCancelTask = () => {
 		setEditorText('');
 		setLinkedKr({});
+		setKrListing(krListingCopy);
+		setOpenKrList(false);
 	};
 
 	const handleCompleteTask = async (e: any, task: any) => {
@@ -184,6 +188,8 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const handleTaskOnEnter = (e: any, task: any) => {
 		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
 			handleTaskUpdate(task);
+		} else if (e.keyCode === 191) {
+			setKrListing(krListingCopy);
 		}
 	};
 
@@ -197,17 +203,22 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				task.disabled = true;
 			}
 		});
-
-		if (value.slice(-2) === ' /' && !tasksCopy[index].krLinked?.goalKeyId) {
+		if (value.slice(-2) === ' /' && !tasksCopy[index]?.krLinked?.goalKeyId && _.isEmpty(tasksCopy[index]?.krLinked)) {
 			tasksCopy[index].showKrList = true;
 		} else if (tasksCopy[index].showKrList) {
-			let searchKrVal = tasksCopy[index].taskName.split(' /')[1];
-			let filterList = krListingCopy.filter((kr: any) => {
-				if (kr.keyDescription.toLowerCase().includes(searchKrVal.toLowerCase())) {
-					return kr;
-				}
-			});
-			setKrListing(filterList);
+			let lastIndex = tasksCopy[index].taskName.lastIndexOf(' /');
+			let searchKrVal = tasksCopy[index].taskName.substring(lastIndex, tasksCopy[index].taskName.length);
+			searchKrVal = searchKrVal.split(' /')[1];
+			if (searchKrVal) {
+				let filterList = krListingCopy.filter((kr: any) => {
+					if (kr.keyDescription.toLowerCase().includes(searchKrVal.toLowerCase())) {
+						return kr;
+					}
+				});
+				setKrListing(filterList);
+			} else {
+				setKrListing(krListingCopy);
+			}
 		}
 		setAllTasks(tasksCopy);
 	};
@@ -237,7 +248,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			startDate: props.selectedDate.startDate,
 		};
 		setIsDataSaving(true);
-		setAllTasks([...allTasks, newTask]);
 		props.showLoader(true);
 		setEditorText('');
 		setLinkedKr({});
@@ -314,6 +324,8 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const handleEnterClick = (e: any) => {
 		if (e.keyCode === 13 && taskText !== '') {
 			handleAddNewTask();
+		} else if (e.keyCode === 191) {
+			setKrListing(krListingCopy);
 		}
 	};
 
@@ -334,6 +346,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		let lastIndex = editorText.lastIndexOf(' /');
 		setOpenKrList(false);
 		setEditorText(editorText.substring(0, lastIndex));
+		setKrListing(krListingCopy);
 	};
 
 	const handleTaskOnChange = (e: any) => {
@@ -378,6 +391,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		tasksCopy[index].taskName = tasksCopy[index].taskName.substring(0, lastIndex);
 		tasksCopy[index].showKrList = false;
 		setAllTasks(tasksCopy);
+		setKrListing(krListingCopy);
 	};
 
 	const handleUnlinked = (e: any, task: any, index?: any) => {
@@ -395,13 +409,20 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (editorText && openKrList && !linkedKr?.keyDescription) {
-			let searchKrVal = editorText.split(' /')[1];
-			let filterList = krListingCopy.filter((kr: any) => {
-				if (kr.keyDescription.toLowerCase().includes(searchKrVal.toLowerCase())) {
-					return kr;
-				}
-			});
-			setKrListing(filterList);
+			let lastIndex = editorText.lastIndexOf(' /');
+			let searchKrVal = editorText.substring(lastIndex, editorText.length);
+			searchKrVal = searchKrVal.split(' /')[1];
+			if (searchKrVal) {
+				let filterList = krListingCopy.filter((kr: any) => {
+					if (kr.keyDescription.toLowerCase().includes(searchKrVal.toLowerCase())) {
+						return kr;
+					}
+				});
+				setKrListing(filterList);
+			} else {
+				// setShowKrLink(false);
+				setKrListing(krListingCopy);
+			}
 		}
 	}, [editorText]);
 
@@ -506,7 +527,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-					{openKrList && krListing.length && (
+					{openKrList && krListing.length > 0 && (
 						<ClickAwayListener onClickAway={handleKrListClickAway}>
 							<Box className='link-to-kr-list'>
 								<Box className='my-kr-title'>
@@ -587,11 +608,11 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 												checkedIcon={<CheckedIcon />}
 												aria-label='Task Checkbox'
 												checked={task.isCompleted}
-												disabled={!canEditOrModify() || task.isEditMode || task.disabled}
+												disabled={!canCheckInEdit() || task.isEditMode || task.disabled}
 												onChange={(e) => handleCompleteTask(e, task)}
 											/>
 											<TextField
-												disabled={(!canEditOrModify() || task.isCompleted) && !task.openEditMode}
+												disabled={!canCheckInEdit() || task.disabled}
 												className='accomplish-answer'
 												id='accomplish-answer'
 												placeholder='Type “/” to link with Key Result'
@@ -599,13 +620,13 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 												onChange={(e) => handleTaskChange(e, index)}
 												InputProps={{
 													endAdornment:
-														task?.krLinked?.goalKeyId || task?.isCompleted || !task?.isEditMode ? (
+														task?.krLinked?.keyDescription || task?.isCompleted || task?.isEditMode ? (
 															''
 														) : (
 															<InputAdornment position='start'>Type "/” to link</InputAdornment>
 														),
 												}}
-												// onBlur={(e) => handleBlurTask(e, index)}
+												onBlur={(e) => handleBlurTask(e, index)}
 												onKeyDown={(e) => handleTaskOnEnter(e, task)}
 											/>
 											{task?.krLinked && task?.krLinked?.goalKeyId ? (
@@ -671,7 +692,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 											) : (
 												<></>
 											)}
-											{task.showKrList && krListing.length && (
+											{task.showKrList && krListing.length > 0 && (
 												<ClickAwayListener onClickAway={handleKrListClickAwayList}>
 													<Box className='link-to-kr-list'>
 														<Box className='my-kr-title'>

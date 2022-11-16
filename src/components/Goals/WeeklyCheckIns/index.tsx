@@ -8,7 +8,7 @@ import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
-import { getUserName } from '../../../config/utils';
+import { getUserName, objDiff } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
@@ -59,12 +59,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setSelectedUser(userDetail);
 		if (!checkinMasterData.length) {
 			getCheckinMasterData();
-		}
-	}, []);
-
-	useEffect(() => {
-		if (krList && !krList.length && krListDataStatus !== 'success') {
-			dispatch(getKrListing());
 		}
 	}, []);
 
@@ -236,6 +230,11 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setCheckInData(checkInDataClone);
 	};
 
+	const isArrayEqual = (x: any, y: any) => {
+		const isSameSize = _.size(x) === _.size(y);
+		return isSameSize && _(x).xorWith(y, _.isEqual).isEmpty();
+	};
+
 	const handleCheckInUpdate = async () => {
 		setIsDataSaving(true);
 		let setCheckInDataCopy = [...checkInData];
@@ -255,11 +254,13 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			};
 		});
 
-		if (findBlankField === checkInData.length || _.isEqual(checkInDataCopy, checkInData)) {
+		if (findBlankField === checkInData.length) {
 			// showApiMsgs(t('leastFieldError'), 'error');
 			setIsDataSaving(false);
 		} else {
+			props.showLoader(true);
 			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
+			props.showLoader(false);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
 				handleAPImessages(submitCheckIn.data.messageList, 'success');
 				props.isCheckinSubmitted();
@@ -470,6 +471,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									setAllTasks={setAllTasks}
 									fetchCheckInData={fetchCheckInData}
 									handleAPImessages={handleAPImessages}
+									checkInDataCopy={checkInDataCopy}
 									{...props}
 								/>
 							) : (
