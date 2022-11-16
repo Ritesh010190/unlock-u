@@ -620,7 +620,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 												onChange={(e) => handleTaskChange(e, index)}
 												InputProps={{
 													endAdornment:
-														task?.krLinked?.keyDescription || task?.isCompleted || task?.isEditMode ? (
+														task?.krLinked?.keyDescription || task?.isCompleted || !task?.isEditMode ? (
 															''
 														) : (
 															<InputAdornment position='start'>Type "/” to link</InputAdornment>
