@@ -166,6 +166,7 @@ export default class CkEditor extends React.Component {
 							ImageUploadSuccess: {
 								onUpload: this.imageUploadSuccess,
 							},
+							placeholder: this.props.placeHolderText || '',
 						}}
 						onChange={(event, editor) => {
 							const data = editor.getData();

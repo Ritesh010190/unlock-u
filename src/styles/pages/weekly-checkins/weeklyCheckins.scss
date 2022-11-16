@@ -471,6 +471,14 @@
 					height: 26px;
 				}
 			}
+
+			.ck {
+				&.ck-editor__main {
+					> .ck-content {
+						min-height: 100px;
+					}
+				}
+			}
 		}
 	}
 	.ques-ans-list-bottom {
