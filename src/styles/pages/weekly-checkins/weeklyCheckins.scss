@@ -847,7 +847,7 @@
 	top: 100%;
 	width: 100%;
 	max-height: 348px;
-	border: 1.4px solid rgba(57, 163, 250, 0.5);
+	border: 1.4px solid rgba($color-primary1, 0.5);
 	@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
 	@include border-radius(6px);
 	background-color: $color-white;
@@ -901,8 +901,34 @@
 		}
 	}
 	&.linked-kr-popup {
+		overflow: initial;
 		width: 670px;
 		left: auto;
 		right: 0;
+		&:after,
+		&:before {
+			border: solid transparent;
+			content: ' ';
+			display: block;
+			height: 0;
+			position: absolute;
+			pointer-events: none;
+			width: 0;
+			bottom: 100%;
+		}
+		&:after {
+			border-color: rgba(255, 255, 255, 0);
+			border-bottom-color: $color-secondary2;
+			right: 21.4px;
+			margin-left: -8px;
+			border-width: 8px;
+		}
+		&:before {
+			border-color: rgba(255, 255, 255, 0);
+			border-bottom-color: rgba($color-primary1, 0.5);
+			right: 20px;
+			margin-left: -9.4px;
+			border-width: 9.4px;
+		}
 	}
 }
