@@ -200,15 +200,16 @@ export const QuesAns: React.FC<any> = (props) => {
 									{item.checkInPointsId === 1 ? (
 										<Box className='ques-ans-list-inner' key={index}>
 											<Typography className='qa-list-index'>{index + 1}</Typography>
-											<Typography variant='h3'>{item.checkInPoints}</Typography>
-											<Box className='ans-box editior-pane'>
-												<WeeklyTasks
-													linkedKr={linkedKr}
-													openKrList={openKrList}
-													handleKrListClickAway={handleKrListClickAway}
-													{...props}
-												/>
+											<Box className='accomplish-ques-title'>
+												<Typography variant='h3'>{item.checkInPoints}</Typography>
+												<OKRButton className='acc-task-import-btn' text='Import Task' />
 											</Box>
+											<WeeklyTasks
+												linkedKr={linkedKr}
+												openKrList={openKrList}
+												handleKrListClickAway={handleKrListClickAway}
+												{...props}
+											/>
 										</Box>
 									) : (
 										<Box className='ques-ans-list-inner' key={index}>
@@ -230,6 +231,13 @@ export const QuesAns: React.FC<any> = (props) => {
 														editorId={`question-${index}`}
 														toolbarSettings={toolbarNoSimleySettings}
 														handleBlur={handleBlur}
+														placeHolderText={
+															item.checkInPointsId === 2
+																? t('learnPlaceholder')
+																: item.checkInPointsId === 4
+																? t('challengesPlaceholder')
+																: ''
+														}
 													/>
 												) : (
 													<Box

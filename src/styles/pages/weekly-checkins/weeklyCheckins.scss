@@ -5,7 +5,7 @@
 	/**checkin head css start here**/
 	.check-ins-head {
 		@include flex;
-		@include align-items(baseline);
+		@include align-items(center);
 		@include justify-content(space-between);
 		padding: 0.8em 0.625em;
 		h5 {
@@ -19,6 +19,7 @@
 		}
 		.check-ins-head-left {
 			@include flex;
+			@include flex-direction(column);
 			@include align-items(baseline);
 		}
 		.check-ins-head-right {
@@ -271,6 +272,13 @@
 			align-items: unset;
 			background: $color-bg-form;
 			@include border-radius(6px);
+			.accomplish-ques-title {
+				@include flex;
+				@include justify-content(space-between);
+				.acc-task-import-btn {
+					max-width: 100px;
+				}
+			}
 			.qa-list-index {
 				margin-right: 1em;
 				position: absolute;
@@ -311,7 +319,7 @@
 					textarea {
 						@include transition(0.25s);
 						height: auto;
-						padding: 10px 12px;
+						padding: 7px 12px;
 						font-size: $font-size-h5;
 						line-height: 1.25;
 						//border: 1.4px solid rgba($color-input-field, 0.5);
@@ -347,13 +355,18 @@
 							}
 						}
 					}
+					&.accomplish-ans-edit {
+						.MuiInputBase-root {
+							@include border-radius(6px 6px 0 6px);
+						}
+					}
 				}
 				.linked-kr-chip-box {
 					position: relative;
 					@include flex;
 					@include align-items(center);
 					max-width: 200px;
-					height: 38px;
+					height: 32px;
 					position: absolute;
 					right: 13.4px;
 					top: 1.4px;
@@ -380,6 +393,42 @@
 								fill: $color-secondary1;
 								stroke: $color-secondary1;
 							}
+						}
+					}
+				}
+				.accomplish-task-actions {
+					position: absolute;
+					right: 0;
+					top: 100%;
+					button {
+						padding-top: 4px;
+						padding-bottom: 4px;
+						&:hover {
+							background-color: transparent;
+						}
+						&.acc-task-save-btn {
+							padding-left: 12px;
+							padding-right: 12px;
+							@include border-radius(0 0 6px 6px);
+							background-color: $color-primary1;
+							svg {
+								path {
+									fill: $color-white;
+								}
+							}
+						}
+						&.acc-task-cancel-btn {
+							svg {
+								width: 12px;
+								height: 12px;
+								path {
+									fill: $color-primary1;
+									stroke: $color-primary1;
+								}
+							}
+						}
+						.MuiTouchRipple-root {
+							display: none;
 						}
 					}
 				}
@@ -469,6 +518,14 @@
 			&:last-child {
 				&:after {
 					height: 26px;
+				}
+			}
+
+			.ck {
+				&.ck-editor__main {
+					> .ck-content {
+						min-height: 100px;
+					}
 				}
 			}
 		}
@@ -736,7 +793,7 @@
 			}
 		}
 		&:hover {
-			background-color: #efefef;
+			background-color: $color-hover;
 		}
 	}
 	&.linked-kr-popup {
