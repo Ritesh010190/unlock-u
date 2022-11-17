@@ -78,6 +78,7 @@ import {
 	getKRListingApi,
 	getTaskListAPI,
 	postCheckInImportAPI,
+	underAssignAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -485,6 +486,12 @@ export const fetchFeedbackReport = (data) => {
 export const updateSequence = (data) => {
 	return () => {
 		return updateSequenceAPI(data);
+	};
+};
+
+export const underAssign = (data) => {
+	return () => {
+		return underAssignAPI(data);
 	};
 };
 

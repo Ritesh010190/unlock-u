@@ -1310,6 +1310,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										>
 											{selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId ? (
 												<AssignContributors
+													underAssign={props.underAssign}
 													updatePage={props.updatePage}
 													getOwnerTeamsData={props.getOwnerTeamsData}
 													globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}

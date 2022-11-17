@@ -1096,5 +1096,6 @@
 	"learnPlaceholder": "Write your learnings",
 	"challengesPlaceholder": "Write any challenges or roadblocks",
 	"taskImportedSuccess": "Tasks imported successfully",
-	"checkinImport": "Are you sure you want to import tasks?"
+	"checkinImport": "Are you sure you want to import tasks?",
+	"underAssignAlert": "You will be assigned the pending target of {{value}}. Would you rather like to assign the pending target to your contributors"
 }
