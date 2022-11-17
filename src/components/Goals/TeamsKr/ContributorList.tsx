@@ -71,17 +71,14 @@ export const ContributorList: React.FC<any> = (props) => {
 	const { year } = getCurrentQuarterAndYear();
 	const [subModalProps, setSubModalProps] = useState<any>(null);
 	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
+	const [saveClicked, setSaveClicked] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
 			setSelectedUsersData(contributorList);
-			isSaveButtonActive();
 		}
 	}, [completeOrgData, contributorList]);
 
-	useEffect(() => {
-		isSaveButtonActive();
-	}, [selectedUsersData]);
 
 	const checkNumber = (value: any, oldValue: any) => {
 		const regexp = /^[0-9\b]+$/;
@@ -150,7 +147,6 @@ export const ContributorList: React.FC<any> = (props) => {
 				}
 			} else if (
 				treeData['targetValue'] &&
-				treeData['startValue'] &&
 				treeData['targetValue'] !== treeData['startValue'] &&
 				treeData['invalid']
 			) {
@@ -164,7 +160,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			value = formatDate(value);
 		}
 		let nodeData: any = getValidField(field, fieldType, value, treeData);
-		let treeData1 = Object.assign([], selectedUsersData);
+		let treeData1 = selectedUsersData.map((item:any) => item);
 		treeData1.forEach((element: any) => {
 			if (element.id === nodeData.id) {
 				element = nodeData;
@@ -203,20 +199,30 @@ export const ContributorList: React.FC<any> = (props) => {
 		setOpenId(0);
 		setPrevValue({});
 	};
-	const isSaveButtonActive = () => {
+	const isSaveButtonActive = (checkValid= false) => {
 		let isError: boolean = false;
 		if (
 			selectedMetricDetail &&
 			selectedMetricDetail.selectedMetric.metricId !== 5 &&
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
-			selectedUsersData.forEach((userData: any) => {
+			const selectedUsersDataList = selectedUsersData.map((item:any)=>item);
+			selectedUsersDataList.forEach((userData: any) => {
 				if (userData.targetValue === 0 || userData.targetValue === '' || userData.targetValue === userData.startValue) {
 					isError = true;
+					if(saveClicked || checkValid){
+						userData['invalid'] = {};
+						if (userData.targetValue === 0 || userData.targetValue === '') {
+							userData['invalid']['targetValue'] = 'Error';
+						} else {
+							userData['invalid']['targetValue'] = 'Current and Target value is same';
+						}
+					}
 				}
 			});
+			setSelectedUsersData(selectedUsersDataList);
 		}
-		setHasError(isError);
+		return isError;
 	};
 	//callouts
 	const assignTarget: any = useRef();
@@ -570,22 +576,16 @@ export const ContributorList: React.FC<any> = (props) => {
 							checkAssignContributorUpdated(e);
 						}}
 						handleSaveClick={(event: any) => {
-							handleNext(2);
-							/*setAnchorElCallouts && setAnchorElCallouts(null);
-							setCallOut && setCallOut(initialCallout);
-							props.updateCalloutPanel && props.updateCalloutPanel('');
-							if (saveButtonText !== 'Next') {
-								setTimeout(() => {
-									props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-								}, 500);
-							}*/
+							setSaveClicked(true);
+							if(!isSaveButtonActive(true)) {
+								handleNext(2);
+							}
 						}}
 						handleCancelClick={(e: any) => {
 							checkAssignContributorUpdated(e);
 						}}
 						hideDefaultButton={false}
-						isSaveButtonDisabled={hasError}
-						saveButtonText={saveButtonText}
+						saveButtonText={'Save'}
 						showBackButton={true}
 						backButton={
 							<Button

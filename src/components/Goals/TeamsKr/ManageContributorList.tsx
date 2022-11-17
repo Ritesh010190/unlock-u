@@ -30,6 +30,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		setAnchorElCallouts,
 		initialCallout,
 		calloutsData,
+		onSaveContributorDetails
 	} = props;
 
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
@@ -69,16 +70,6 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		}, 500);
 		setCurrentScreen(0);
 		handleClose();
-	};
-
-	const onSaveContributorDetails = () => {
-		if (updatedContributorList.length > 0 && updatedContributorList[0].isKrOwner === true && updatedContributorList[0].checkEdited) {
-			delete updatedContributorList[0].checkEdited;
-		}
-		setContributorDetails(updatedContributorList);
-		updateKeyAttrDetail('contributors', updatedContributorList);
-		setIsContributorUpdated(true);
-		setOpen(false);
 	};
 
 	const sortContributorsList = (e: any, column: any) => {
@@ -160,7 +151,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 				handleDrawerClose={checkContributorsUpdated}
 				handleSaveClick={(event: any) => {
 					if(!validateSave()) {
-						onSaveContributorDetails();
+						onSaveContributorDetails(updatedContributorList);
 					}
 				}}
 				handleCancelClick={checkContributorsUpdated}

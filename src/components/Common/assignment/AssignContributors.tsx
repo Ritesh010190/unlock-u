@@ -82,7 +82,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		year,
 		isAddedNew: false,
 	};
-	const staticModalProps = {
+	const staticModalProps: any = {
 		open: false,
 		type: '',
 		message: '',
@@ -406,8 +406,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 					} else {
 						childObj = Object.assign(childObj, {
 							dueDate: teamObj['dueDate'],
-							startValue: teamObj['startValue'],
-							startDate: 0,
+							startValue: 0,
+							startDate: teamObj['startDate'],
 							targetValue: 0,
 						});
 					}
@@ -505,15 +505,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
 			updateContributors.push(contData);
 		});
-		setContributorDetails(updateContributors);
-		setShowTeamsOkr(false);
-		updateKeyAttrDetail('contributors', updateContributors);
-		setIsButtonDisable(false);
-		setIsContributorUpdated(true);
-		enqueueSnackbar(t('contributorsAddedMsg'), {
-			variant: 'success',
-			autoHideDuration: 5000,
-		});
+		onSaveContributorDetails(updateContributors, 'team');
 	};
 
 	const onSaveIndividualContributorsDetailClick = (
@@ -569,15 +561,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
 			updateContributors.push(contData);
 		});
-		setContributorDetails(updateContributors);
-		setShowTeamsOkr(false);
-		updateKeyAttrDetail('contributors', updateContributors);
-		setIsButtonDisable(false);
-		setIsContributorUpdated(true);
-		enqueueSnackbar(t('contributorsAddedMsg'), {
-			variant: 'success',
-			autoHideDuration: 5000,
-		});
+		onSaveContributorDetails(updateContributors, 'individual');
 	};
 
 	const deleteContributorFromKR = async (
@@ -760,6 +744,12 @@ export const AssignContributors: React.FC<any> = (props) => {
 			if (modalProps.type === 'DeleteKRContributor') {
 				deleteContributorFromKR(modalProps.data);
 			}
+		} else {
+			if (modalProps.type === 'underAssign') {
+				let contData = modalProps.data.contributors.map((item:any) => item);
+				contData[0].targetValue = parseInt(contData[0].targetValue) + parseInt(modalProps.data.value); 
+				closeDrawer(contData, modalProps.data.type)
+			}
 		}
 		setModalProps(staticModalProps);
 	};
@@ -772,6 +762,82 @@ export const AssignContributors: React.FC<any> = (props) => {
 		});
 	};
 
+	
+	const onSaveContributorDetails = async (updatedContributorList: any, type: string) => {
+		let data: any = {
+			krStartValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+  			krTargetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+			underAssignAndOverAssign: []
+		};
+		updatedContributorList.forEach((item: any) => {
+			data.underAssignAndOverAssign.push({
+				employeeId: item.employeeId,
+				isOwner: item.isKrOwner || false,
+				startValue: item.startValue,
+				targetValue: item.targetValue
+			});
+		});
+		const apiRes = await props.underAssign(data);
+		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+			if (apiRes.data.entity.deviationValue < 0) {
+				setModalProps({
+					open: true,
+					type: 'underAssign',
+					message: t('underAssignAlert',{value: Math.abs(apiRes.data.entity.deviationValue)}),
+					module: 'user',
+					event: null,
+					data: { 
+						value: Math.abs(apiRes.data.entity.deviationValue), 
+						contributors: updatedContributorList,
+						type
+					},
+				});
+			} else {
+				closeDrawer(updatedContributorList, type);
+			}
+		}
+	};
+	const closeDrawer = (updatedContributorList: any, type: string) => {
+		if(type === 'manage'){
+			closeManageContributor(updatedContributorList);
+		} else if(type === 'individual') {
+			closeIndividualContributor(updatedContributorList);
+		} else if(type === 'team') {
+			closeTeamContributor(updatedContributorList);
+		}
+	}
+	const closeManageContributor = (updatedContributorList: any) => {
+		if (updatedContributorList.length > 0 && updatedContributorList[0].isKrOwner === true && updatedContributorList[0].checkEdited) {
+			delete updatedContributorList[0].checkEdited;
+		}
+		setContributorDetails(updatedContributorList);
+		updateKeyAttrDetail('contributors', updatedContributorList);
+		setIsContributorUpdated(true);
+		setIsListEnabled(false);
+	}
+	const closeIndividualContributor = (updateContributors: any) => {
+		setContributorDetails(updateContributors);
+		setShowTeamsOkr(false);
+		setAddContributorOpen(false);
+		updateKeyAttrDetail('contributors', updateContributors);
+		setIsButtonDisable(false);
+		setIsContributorUpdated(true);
+		enqueueSnackbar(t('contributorsAddedMsg'), {
+			variant: 'success',
+			autoHideDuration: 5000,
+		});
+	}
+	const closeTeamContributor = (updateContributors: any) => {
+		setContributorDetails(updateContributors);
+		setShowTeamsOkr(false);
+		updateKeyAttrDetail('contributors', updateContributors);
+		setIsButtonDisable(false);
+		setIsContributorUpdated(true);
+		enqueueSnackbar(t('contributorsAddedMsg'), {
+			variant: 'success',
+			autoHideDuration: 5000,
+		});
+	}
 	return (
 		<Box
 			className={
@@ -1017,6 +1083,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					anchorElCallouts={anchorElCallouts}
 					initialCallout={initialCallout}
 					calloutsData={calloutsData}
+					onSaveContributorDetails={onSaveContributorDetails}
 				/>
 			)}
 

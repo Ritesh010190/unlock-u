@@ -91,6 +91,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [parentKeyAttribute, setParentKeyAttribute] = useState<any>({});
 	const [krFocus, setKrFocus] = useState<Boolean>(false);
 	const userDetail: any = getUserDetails();
+	const [objectiveExistingData, setObjectiveExistingData] = useState<any>({});
 
 	useEffect(() => {
 		if(objectiveDetail.myGoalsDetails.length === 0){
@@ -138,7 +139,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 			myGoalsDetails: updatedData,
 			symbol: props.userSelectedCycle.symbol,
 		});
-		// getKeyDetailObject;
 	}, []);
 
 	/** ======================================== */
@@ -368,6 +368,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 		resetContribtor = false,
 		startDate?: any
 	) => {
+		if (resetContribtor === true) {
+			let objectData = Object.assign({}, objectiveDetail);
+			setObjectiveExistingData(objectData);
+		}
 		const { myGoalsDetails } = objectiveDetail;
 		let updatedDetail = [];
 		if (isKeyData) {
@@ -392,7 +396,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					element.confidenceId = keyAttribute.confidenceId;
 				}
 				if (resetContribtor === true) {
-					element.contributors = [];
+					element.contributors = element.contributors.filter((item: any) => item.isKrOwner);
 				}
 				return element;
 			});
@@ -458,6 +462,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 		if (!isUpdated && goalPrev.goalTypeId && goalPrev.goalTypeId !== goalNew.goalTypeId) {
 			isUpdated =
 				goalPrev.goalTypeId !== 1 ||
+				(goalPrev.goalTypeId !== goalNew.goalTypeId)||
+				(goalPrev.goalTypeId === 1 && goalNew.goalTypeId === 2 && (goalPrev.teamOkrRequests === undefined ||
+					goalPrev.teamOkrRequests === null ||
+					goalPrev.teamOkrRequests.length === 0)) ||
 				(goalPrev.teamOkrRequests !== undefined &&
 					goalPrev.teamOkrRequests !== null &&
 					goalPrev.teamOkrRequests.length !== 0 &&
@@ -607,7 +615,17 @@ export const CreateObjective: React.FC<any> = (props) => {
 						if (goalsAttribute.teamOkrRequests?.length > 0) {
 							objectiveDetail.goalTypeId = 1;
 						}
-						setObjectiveDetail({
+						let myGoalDetails = goalsAttribute.myGoalsDetails ? 
+												goalsAttribute.myGoalsDetails : 
+												objectiveDetail.myGoalsDetails;
+						myGoalDetails = myGoalDetails.map((item:any) => {
+							if (item.contributors.length > 0 && item.contributors[0].isKrOwner) {
+								item.contributors[0].teamId = goalsAttribute.teamId ? goalsAttribute.teamId : objectiveDetail.teamId;
+								item.contributors[0].teamName = goalsAttribute.teamName ? goalsAttribute.teamName : objectiveDetail.teamName;
+							}
+							return item;
+						})
+						let objData = {
 							...objectiveDetail,
 							goalTypeId: goalsAttribute.goalTypeId
 								? goalsAttribute.goalTypeId
@@ -629,9 +647,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 								: objectiveDetail.objectiveDescription,
 							startDate: goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate,
 							endDate: goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate,
-							myGoalsDetails: goalsAttribute.myGoalsDetails
-								? goalsAttribute.myGoalsDetails
-								: objectiveDetail.myGoalsDetails,
+							myGoalsDetails: myGoalDetails,
 							teamOkrRequests: goalsAttribute.teamOkrRequests
 								? goalsAttribute.teamOkrRequests
 								: objectiveDetail.teamOkrRequests,
@@ -686,11 +702,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 								goalsAttribute?.cycleDetailData?.organisationCycleId ||
 								objectiveDetail?.cycleDetailData?.organisationCycleId ||
 								props.userSelectedCycle?.organisationCycleId,
-						});
+						}
+						setObjectiveDetail(objData);
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
 						setOpenDrawer(false);
 						setGoalsAttribute({});
+						setObjectiveExistingData({...objData})
 						props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 					}
 				}
