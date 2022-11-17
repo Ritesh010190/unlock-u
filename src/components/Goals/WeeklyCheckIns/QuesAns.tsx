@@ -275,12 +275,12 @@ export const QuesAns: React.FC<any> = (props) => {
 														{questonSaving === item.checkInDetailsId && props.isDataSaving ? (
 															<Box className='common-save-loader'>
 																<RefreshIcon />
-																<Typography variant='h6'>Saving Changes</Typography>
+																<Typography variant='h6'>{t('savingChangesLevel')}</Typography>
 															</Box>
 														) : questonSaving === item.checkInDetailsId && !props.isDataSaving ? (
 															<Box className='common-save-loader'>
 																<TickIcon />
-																<Typography variant='h6'>Changes Saved</Typography>
+																<Typography variant='h6'>{t('changesSavedLevel')}</Typography>
 															</Box>
 														) : (
 															<></>

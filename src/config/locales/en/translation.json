@@ -1096,5 +1096,11 @@
 	"learnPlaceholder": "Write your learnings",
 	"challengesPlaceholder": "Write any challenges or roadblocks",
 	"taskImportedSuccess": "Tasks imported successfully",
-	"checkinImport": "Are you sure you want to import tasks?"
+	"checkinImport": "Are you sure you want to import tasks?",
+	"myKrLevel": "My Key Result",
+	"linkedKrLevel": "Linked Key Result",
+	"typeToLinkKrLevel": "Type \"/\" to link with Key Result",
+	"typeToLinkLevel":"Type \"/\" to link",
+	"savingChangesLevel": "Saving Changes",
+	"changesSavedLevel": "Changes Saved"
 }
