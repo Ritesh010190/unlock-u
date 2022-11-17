@@ -158,9 +158,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 			<Box className='drawer-content-subpanel okr-drawer-form-area'>
 				<Box className='contributors-list-panel' {...({ ref: refcontributorList } as any)}>
 					<Box className='target-assignment-msg'>
-						<Typography variant='h5' className='under-assigned'>
+						{/* <Typography variant='h5' className='under-assigned'>
 							{t('underAssigned')}
-						</Typography>
+						</Typography> */}
 						{/* <Typography variant='h5' className='over-assigned'>
 							{t('overAssigned')}
 						</Typography> */}
