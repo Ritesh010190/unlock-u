@@ -609,7 +609,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 											/>
 											<TextField
 												disabled={!canCheckInEdit() || task.disabled}
-												className='accomplish-answer'
+												className={`accomplish-answer ${task.isEditMode ? 'accomplish-ans-edit' : ''}`}
 												id='accomplish-answer'
 												placeholder='Type “/” to link with Key Result'
 												value={task.taskName}
