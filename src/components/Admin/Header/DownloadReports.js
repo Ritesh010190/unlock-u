@@ -32,8 +32,10 @@ export default function DownloadReports(props) {
 			setStatusLoader(true);
 			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${roleId === 1 ? false : Boolean(directReports)}`;
 			await props
-				.fetchStatusReport(data)
-				.then((r) => setStatusReportData(r.data.entity))
+				.getStatusReport(data)
+				.then((r) => {
+					setStatusReportData(r.data.entity);
+				})
 				.catch((e) => console.log(e));
 			statusRef.current.link.click();
 			setStatusLoader(false);
@@ -106,7 +108,7 @@ export default function DownloadReports(props) {
 									<Box className='bounce3'></Box>
 								</Box>
 							)}
-							<Typography variant='button'>{t('statusReport')}</Typography>
+							<Typography variant='button'>{t('statusReport ppppp')}</Typography>
 							<CSVLink
 								data={statusReportData}
 								headers={[

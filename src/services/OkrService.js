@@ -80,6 +80,7 @@ import {
 	KR_LISTING,
 	GET_TASK_LIST,
 	POST_TASK_IMPORT,
+	STATUS_REPORT_ENGAGEMENT,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -118,6 +119,7 @@ export const downloadPdfAPI = (data) => postRequest(`${DOWNLOAD_GOAL_PDF}?${data
 
 export const fetchQuarterReportAPI = (data) => getRequest(`${QUARTER_REPORT}?${data}`, data);
 export const fetchStatusReportAPI = (data) => getRequest(`${STATUS_REPORT}?${data}`, data);
+export const fetchEngagementReportAPI = (data) => getRequest(`${STATUS_REPORT_ENGAGEMENT}?${data}`, data);
 export const fetchProgressReportAPI = (data) => getRequest(`${PROGRESS_REPORT}?${data}`, data);
 export const fetchFeedbackReportAPI = (data) => downloadXLSFile(`${PERSONAL_FEEDBACK_REPORT}?${data}`, data);
 export const updateSequenceAPI = (data) => putRequest(`${UPDATE_OKR_SEQUENCE}`, data);
