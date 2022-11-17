@@ -507,7 +507,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -1028,4 +1028,8 @@ export const getLevelOneData = (orgChartData, currentItem) => {
 
 		return filteredDetails && filteredDetails.length > 0 ? filteredDetails[0] : {};
 	}
+};
+
+export const objDiff = (arrayObj1, arrayObj2) => {
+	return arrayObj1.filter((elem) => !arrayObj2.find(({ checkInDetails }) => elem.checkInDetails === checkInDetails));
 };

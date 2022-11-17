@@ -88,6 +88,12 @@ export enum Enums {
 	PRAISE_SEND = 1,
 	PRAISE_SENT = 2,
 
+	/** CHECKIN DATE STATUS */
+
+	PREVIOUS_WEEK = -1,
+	CURRENT_WEEK = 0,
+	FUTURE_WEEK = 1,
+
 	/** SignalR Topics*/
 	topicAddContributor = 'TopicAddContributor',
 	topicDeleteOKR = 'TopicDeleteOKR',
