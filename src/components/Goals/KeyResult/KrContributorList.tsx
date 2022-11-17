@@ -261,9 +261,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 																) : (
 																	<Typography variant='subtitle2'>{item.designation}</Typography>
 																)}
-																<Box className='owner-tag'>
+																{item.isKrOwner && <Box className='owner-tag'>
 																	<span className='owner-chip'>{t('mySelfTab')}</span>
-																</Box>
+																</Box>}
 																{/* {item && item.teamName && (
 																	<Box className='teams-chips'>
 																		{item?.isExternal && (

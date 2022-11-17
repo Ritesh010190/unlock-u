@@ -93,7 +93,6 @@ export const IndividualKr: React.FC<any> = (props) => {
 				}
 			});
 			setSelectedValues(modalProps.data.selectedT);
-			handleClose();
 			let selectedTeamsData: any[] = [];
 			completeOrgData.forEach((child: any) => {
 				if (modalProps.data.selectedT.indexOf(child.id) !== -1) {
@@ -106,7 +105,6 @@ export const IndividualKr: React.FC<any> = (props) => {
 				selectedTeamsData,
 				false
 			);
-			setCurrentScreen(0);
 		} else {
 			setModalProps({
 				...modalProps,
@@ -148,7 +146,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 			});
 		} else {
 			setSelectedValues(selectedT);
-			handleClose();
+			//handleClose();
 			let selectedTeamsData: any[] = [];
 			completeOrgData.forEach((child: any) => {
 				if (selectedT.indexOf(child.id) !== -1) {
@@ -156,7 +154,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 				}
 			});
 			onSaveIndividualContributorsDetailClick(event, krContributorDetail, selectedTeamsData, false);
-			setCurrentScreen(0);
+			//setCurrentScreen(0);
 		}
 	};
 

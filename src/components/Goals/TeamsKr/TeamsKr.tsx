@@ -110,7 +110,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 				}
 			});
 			setSelectedValues(modalProps.data.selectedT);
-			handleClose();
+			//handleClose();
 			let selectedTeamsData: any[] = [];
 			treeNodesData.forEach((parent: any) => {
 				parent.children.forEach((child: any) => {
@@ -125,7 +125,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 				selectedTeamsData,
 				isParentChecked === true
 			);
-			setCurrentScreen(0);
+			//setCurrentScreen(0);
 		} else {
 			setModalProps({
 				...modalProps,
@@ -167,7 +167,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			});
 		} else {
 			setSelectedValues(selectedT);
-			handleClose();
+			//handleClose();
 			let selectedTeamsData: any[] = [];
 			treeNodesData.forEach((parent: any) => {
 				parent.children.forEach((child: any) => {
@@ -177,7 +177,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 				});
 			});
 			onSaveTeamContributorsDetailClick(event, krContributorDetail, selectedTeamsData, isParentChecked === true);
-			setCurrentScreen(0);
+			//setCurrentScreen(0);
 		}
 	};
 
@@ -321,7 +321,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							showAssignKrTitleCallouts={showAssignKrTitleCallouts}
 							setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 							calloutsData={calloutsData}
-							saveButtonText={'Next'}
+							saveButtonText={'Save'}
 						/>
 					) : (
 						<TeamMembersList

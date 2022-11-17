@@ -534,6 +534,9 @@ export const UserInfo = (props: any) => {
 								{t('alreadyAssignedLabel')}
 							</Typography>
 						)}
+						{kr.isKrOwner && <Box className='owner-tag'>
+							<span className='owner-chip'>{t('mySelfTab')}</span>
+						</Box>}
 					</Box>
 					{kr.isParent && (
 						<Typography
