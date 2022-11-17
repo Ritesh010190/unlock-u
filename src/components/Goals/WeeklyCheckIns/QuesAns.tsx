@@ -38,7 +38,7 @@ export const QuesAns: React.FC<any> = (props) => {
 	const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	const [openKrList, setOpenKrList] = useState<boolean>(false);
 	const [linkedKr, setLinkedKr] = useState<any>({});
-	const [questonSaving, setQuestonSaving] = useState<number>(0);
+	const [questonSaving, setQuestonSaving] = useState<number>(-1);
 
 	// useEffect(() => {
 	// 	document.addEventListener('click', handleClickOutside, true);
@@ -107,8 +107,8 @@ export const QuesAns: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		setQuestonSaving(0);
-	}, [checkInData]);
+		setQuestonSaving(-1);
+	}, [checkInData, selectedDate]);
 
 	const handleBlur = (e: any, checkInQuestion: any, index: number) => {
 		let checkInDataClone = [...checkInData];
