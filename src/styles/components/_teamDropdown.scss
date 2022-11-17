@@ -39,8 +39,9 @@
 		border-bottom: 1.4px solid $color-hover;
 		padding: 5px 1em;
 		p {
-			font-weight: $font-weight-bold;
 			color: $color-primary1;
+			font-size: $font-size-h5;
+			line-height: $line-height3;
 		}
 	}
 	.team-dropdown {
