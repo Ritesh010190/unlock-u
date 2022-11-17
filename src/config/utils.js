@@ -507,7 +507,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -1045,4 +1045,8 @@ export const checkNumber = (keyName, value, selectedCurrency) => {
 		}
 	}
 	return '';
+};
+
+export const objDiff = (arrayObj1, arrayObj2) => {
+	return arrayObj1.filter((elem) => !arrayObj2.find(({ checkInDetails }) => elem.checkInDetails === checkInDetails));
 };

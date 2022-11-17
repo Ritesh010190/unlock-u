@@ -92,7 +92,10 @@ export const AddText: React.FC<any> = (props) => {
 								setShowEditor(true);
 							}
 						}}
-						inputProps={{ maxLength: maxLength }}
+						inputProps={{
+							maxLength: maxLength,
+							endAdornment: <InputAdornment position='start'>Type "/” to link</InputAdornment>,
+						}}
 						onKeyDown={handleEnterClick}
 					/>
 				</>

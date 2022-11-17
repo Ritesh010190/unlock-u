@@ -1028,7 +1028,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														okr={okr}
 														objName={okr?.objectiveName || ''}
 														description={okr?.objectiveDescription || ''}
-														showTasks={okr.totalTask > 0 ? true : false}
+														showTasks={false}
 													/>
 												</Box>
 											) : (
