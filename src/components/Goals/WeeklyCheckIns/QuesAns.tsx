@@ -8,12 +8,16 @@ import CheckInsMissed from '../../../images/check-ins-missed.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { Enums } from '../../../config/enums';
 import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
-import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
+import { toolbarNoSimleySettings, toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import moment from 'moment';
 import AlertDialog from '../../Common/Dialog';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { WeeklyTasks } from './WeeklyTasks';
-import { weeklyChekinRemovePlugins } from '../../Common/CkEditor/CkEditorEnums';
+import {
+	enableTaggingWithImage,
+	roleRemovePlugin,
+	weeklyChekinRemovePlugins,
+} from '../../Common/CkEditor/CkEditorEnums';
 import { ImportTaskIcon } from '../../../config/svg/CommonSvg';
 
 export const QuesAns: React.FC<any> = (props) => {
@@ -253,7 +257,7 @@ export const QuesAns: React.FC<any> = (props) => {
 															}}
 															id={`question-${index}`}
 															editorId={`question-${index}`}
-															toolbarSettings={toolbarNoSimleySettings}
+															removedPlugins={roleRemovePlugin}
 															handleBlur={(value: string) => {
 																handleBlur(value, item, index);
 															}}
