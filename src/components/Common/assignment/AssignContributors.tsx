@@ -106,8 +106,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [completeOrgData, setCompleteOrgData] = React.useState<any[]>([]);
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [disabledNodes, setDisabledNodes] = React.useState<any>([]);
-	const [krMsg, setKrMsg] = React.useState<any>('');
-	const [showKrAddMessage, setShowKrAddMessage] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (actionType === 'editKR') {
@@ -121,21 +119,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 			});
 		}
 	}, [okr]);
-
-	useEffect(() => {
-		if (contributorDetails.length > 0) {
-			let isAddedNewContributor = false;
-			contributorDetails.forEach((element: any) => {
-				if (element.isAddedNew === true) {
-					isAddedNewContributor = true;
-				}
-			});
-			setKrMsg(keyAttribute.krMsg);
-			setShowKrAddMessage(isAddedNewContributor);
-		} else {
-			setShowKrAddMessage(false);
-		}
-	}, [contributorDetails]);
 
 	useEffect(() => {
 		if (resetTeamListData) {
@@ -198,6 +181,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				targetValue: childData['targetValue'],
 				isAddedNew: childData.isAddedNew,
 				krAssignerMessage: childData.krAssignerMessage,
+				isKrOwner: childData.isKrOwner,
+				checkEdited: childData.checkEdited,
 			});
 		});
 		setTreeNodesData(contributorsList);
@@ -367,7 +352,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 			let orgEmpData = orgData.teamEmployees;
 			let childrenData: any[] = [];
 			orgEmpData?.forEach((childData: any) => {
-				if (ownerId !== childData.employeeId) {
 					let childKey = orgData.organisationId + '_' + childData.employeeId;
 					let isExists = selValChild.indexOf(childKey) !== -1;
 					let childObj = {
@@ -396,8 +380,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 						teamcolorCode: orgData.colorCode,
 						userTeamId: orgData.organisationId === 'external' ? childData.teamId : orgData.organisationId,
 						isAlreadyAligned: childData.isAlreadyAligned,
-						startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
-						targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
 					};
 					if (isExists === true) {
 						teamObj.expanded = true;
@@ -417,19 +399,20 @@ export const AssignContributors: React.FC<any> = (props) => {
 							teamName: nodesData[childKey]['teamName'],
 							teambackGroundColorCode: nodesData[childKey]['backGroundColorCode'],
 							teamcolorCode: nodesData[childKey]['colorCode'],
+							isKrOwner: nodesData[childKey]['isKrOwner'],
+							checkEdited: nodesData[childKey]['checkEdited'],
 						});
 						teamObj.expanded = true;
 					} else {
 						childObj = Object.assign(childObj, {
 							dueDate: teamObj['dueDate'],
 							startValue: teamObj['startValue'],
-							startDate: teamObj['startDate'],
-							targetValue: teamObj['targetValue'],
+							startDate: 0,
+							targetValue: 0,
 						});
 					}
 					childrenData.push(childObj);
 					tCount++;
-				}
 			});
 			//teamObj.membersCount = tCount;
 			teamObj.children = childrenData;
@@ -467,6 +450,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		isParent: boolean
 	) => {
 		let updateContributors: any = [];
+		isParent = false;
 		selectedTeams.forEach((selectedTeam: any) => {
 			if (
 				selectedContributorDetails &&
@@ -515,6 +499,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				colorCode: selectedTeam.teamcolorCode,
 				isTeamSelected: selectedTeam.isParent ? true : false,
 				selectedMetric: selectedMetricDetail,
+				isKrOwner: selectedTeam.isKrOwner,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
@@ -578,6 +563,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				selectedMetric: selectedMetricDetail,
 				isAddedNew: selectedTeam.isAddedNew,
 				krAssignerMessage: selectedTeam.krAssignerMessage,
+				isKrOwner: selectedTeam.isKrOwner,
 			};
 			contData.startValue = contData.startValue === '' ? 0 : contData.startValue;
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
@@ -745,7 +731,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			setModalProps({
 				open: true,
 				type: 'DeleteKRContributor',
-				message: t('deleteKRContributor'),
+				message: !contributor.targetValue || contributor.targetValue === '' ? t('deleteNewKRContributor') : t('deleteKRContributor',{amount: contributor.targetValue}),
 				module: 'user',
 				event,
 				data: contributor,
@@ -878,29 +864,6 @@ export const AssignContributors: React.FC<any> = (props) => {
 							<></>
 						)}
 					</Box>
-					{goalTypeId === 2 && showKrAddMessage === true && (
-						<FormControl fullWidth>
-							<TextField
-								className='assign-contributor-message'
-								id={'assign-contributor-msg'}
-								defaultValue={keyAttribute.krMsg}
-								onChange={(event: any) => {
-									const { value } = event.target;
-									handleKrMessageChange(value);
-									setKrMsg(value);
-									updateKeyAttrDetail('krMsg', value);
-								}}
-								multiline
-								rows={2}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								label={t('addMessage')}
-								InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
-								placeholder={t('addMessagePlaceholder')}
-							/>
-						</FormControl>
-					)}
 				</Box>
 			) : (
 				getTeamData() !== '' && (
@@ -955,6 +918,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					showAssignKrTitleCallouts={showAssignKrTitleCallouts}
 					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 					calloutsData={calloutsData}
+					onDeleteContributor={onDeleteContributor}
 				/>
 			)}
 
@@ -996,7 +960,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					showAssignKrTitleCallouts={showAssignKrTitleCallouts}
 					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 					calloutsData={calloutsData}
-					krMsg={krMsg}
+					onDeleteContributor={onDeleteContributor}
 				/>
 			) : (
 				<></>

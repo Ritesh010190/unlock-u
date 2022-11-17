@@ -34,6 +34,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 		setShowAssignKrTitleCallouts,
 		calloutsData,
 		krMsg,
+		onDeleteContributor,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -165,11 +166,18 @@ export const IndividualKr: React.FC<any> = (props) => {
 			selectedT.push(existingTeam);
 		});
 		let selectedTeamsData: any[] = [];
+		let ownerData: any[] = [];
+		let nonOwnerData: any[] = [];
 		completeOrgData.forEach((child: any) => {
 			if (selectedT.indexOf(child.id) !== -1) {
-				selectedTeamsData.push(child);
+				if (child.isKrOwner){
+					ownerData.push(child);
+				} else {
+					nonOwnerData.push(child);
+				}
 			}
 		});
+		selectedTeamsData = [...ownerData, ...nonOwnerData]
 		setSelectedUsersData(selectedTeamsData);
 	};
 	const handleCancel = () => {
@@ -220,6 +228,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 							setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 							calloutsData={calloutsData}
 							saveButtonText={'Assign'}
+							onDeleteContributor={onDeleteContributor}
 						/>
 					) : (
 						<IndividualKrMembersList
