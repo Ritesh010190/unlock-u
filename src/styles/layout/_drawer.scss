@@ -235,6 +235,9 @@
 		svg {
 			width: 18px;
 			height: 18px;
+			path {
+				fill: $color-primary1;
+			}
 		}
 		&:hover {
 			background: none;
