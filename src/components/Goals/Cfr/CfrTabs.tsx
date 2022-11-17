@@ -81,7 +81,7 @@ export const CfrTabs: React.FC<any> = (props) => {
 			)}
 
 			{/* <Tab icon={<PersonalFeedbackIcon />} label={t('feedbackLabel')} value={1} {...a11yProps(1)} /> */}
-			{type === 2 && (
+			{type !== 1 && (
 				<Tab
 					icon={
 						<Badge variant='dot' className='dot-bubble' color='secondary' invisible={true}>

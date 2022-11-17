@@ -123,7 +123,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					) : isPastCycle ? (
 						<></>
 					) : null}
-					{type === 2 && (
+					{type !== 1 && (
 						<OKRButton
 							className={`task-btn`}
 							id={`task-btn-${id}`}
