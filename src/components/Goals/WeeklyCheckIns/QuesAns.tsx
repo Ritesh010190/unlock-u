@@ -14,7 +14,8 @@ import AlertDialog from '../../Common/Dialog';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { WeeklyTasks } from './WeeklyTasks';
 import { weeklyChekinRemovePlugins } from '../../Common/CkEditor/CkEditorEnums';
-import { ImportTaskIcon } from '../../../config/svg/CommonSvg';
+import { ImportTaskIcon, RefreshIcon } from '../../../config/svg/CommonSvg';
+import { TickIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -115,6 +116,9 @@ export const QuesAns: React.FC<any> = (props) => {
 		if (checkInDataClone[index].checkInDetails !== props.checkInDataCopy[index].checkInDetails) {
 			setQuestonSaving(checkInDataClone[index].checkInDetailsId);
 			handleCheckInUpdate();
+			if (questonSaving !== -1) {
+				setQuestonSaving(-1);
+			}
 		}
 	};
 
@@ -138,7 +142,6 @@ export const QuesAns: React.FC<any> = (props) => {
 		}
 		setImportModalProps(false);
 	};
-
 	return (
 		<>
 			<div className='ques-ans-area' ref={ref}>
@@ -265,14 +268,18 @@ export const QuesAns: React.FC<any> = (props) => {
 																	: ''
 															}
 														/>
-														{questonSaving === item.checkInDetailsId && (
-															<Box className='progress-save-loader'>
-																<Box className='spinner'>
-																	<Box className='bounce1'></Box>
-																	<Box className='bounce2'></Box>
-																	<Box className='bounce3'></Box>
-																</Box>
+														{questonSaving === item.checkInDetailsId && props.isDataSaving ? (
+															<Box className='common-save-loader'>
+																<RefreshIcon />
+																<Typography variant='h6'>Saving Changes</Typography>
 															</Box>
+														) : questonSaving === item.checkInDetailsId && !props.isDataSaving ? (
+															<Box className='common-save-loader'>
+																<TickIcon />
+																<Typography variant='h6'>Changes Saved</Typography>
+															</Box>
+														) : (
+															<></>
 														)}
 													</>
 												) : (
