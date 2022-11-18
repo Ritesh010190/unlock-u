@@ -118,9 +118,9 @@ export const peopleMapAPI = (data) => getRequest(`${PEOPLE_MAP_LIST}?${data}`, d
 export const getAllParentByObjective = (data) => getRequest(`${ALIGNMENT_PARENT_DETAIL}?${data}`, data);
 export const downloadPdfAPI = (data) => postRequest(`${DOWNLOAD_GOAL_PDF}?${data}`, data);
 
-export const fetchQuarterReportAPI = (data) => getRequest(`${QUARTER_REPORT}?${data}`, data);
+export const fetchQuarterReportAPI = (data) => downloadXLSFile(`${QUARTER_REPORT}?${data}`, data);
 export const fetchStatusReportAPI = (data) => getRequest(`${STATUS_REPORT}?${data}`, data);
-export const fetchEngagementReportAPI = (data) => getRequest(`${STATUS_REPORT_ENGAGEMENT}?${data}`, data);
+export const fetchEngagementReportAPI = (data) => downloadXLSFile(`${STATUS_REPORT_ENGAGEMENT}?${data}`, data);
 export const fetchProgressReportAPI = (data) => getRequest(`${PROGRESS_REPORT}?${data}`, data);
 export const fetchFeedbackReportAPI = (data) => downloadXLSFile(`${PERSONAL_FEEDBACK_REPORT}?${data}`, data);
 export const updateSequenceAPI = (data) => putRequest(`${UPDATE_OKR_SEQUENCE}`, data);

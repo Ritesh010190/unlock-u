@@ -65,9 +65,9 @@ const AddNewKr: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			{updatedNewKRList &&
-				updatedNewKRList.length > 0 &&
-				updatedNewKRList.map((item: any) => (
+			{newKeyList &&
+				newKeyList.length > 0 &&
+				newKeyList.map((item: any) => (
 					<Box className=''>
 						<Box
 							className='my-obj-listing-content kr-listing-content orphen-kr-content'
