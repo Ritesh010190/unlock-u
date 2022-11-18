@@ -201,7 +201,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			selectedMetricDetail.selectedMetric.metricId !== 5 &&
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
-			const selectedUsersDataList = selectedUsersData.map((item:any)=>item);
+			const selectedUsersDataList = selectedUsersData.map((item: any) => item);
 			selectedUsersDataList.forEach((item: any) => {
 				const start = parseInt(item.startValue === '' ? 0 : item.startValue);
 				const target = parseInt(item.targetValue === '' ? 0 : item.targetValue);
@@ -209,10 +209,7 @@ export const ContributorList: React.FC<any> = (props) => {
 					item['invalid'] = {};
 					item['invalid']['targetValue'] = t('targetEmpty');
 					isError = true;
-				} else if (
-					(item.isKrOwner && (target > 0 && start === target)) ||
-					(!item.isKrOwner && (start === target))
-				) {
+				} else if ((item.isKrOwner && target > 0 && start === target) || (!item.isKrOwner && start === target)) {
 					item['invalid'] = {};
 					item['invalid']['targetValue'] = t('startTargetSame');
 					isError = true;
@@ -430,7 +427,16 @@ export const ContributorList: React.FC<any> = (props) => {
 																						{selectedUser.fullName}
 																					</Typography>
 																				)}
-																				{selectedUser.secondaryText ? (
+																				{selectedUser?.emailId && selectedUser?.emailId.length > 25 ? (
+																					<Tooltip title={selectedUser.emailId} arrow>
+																						<Typography variant='subtitle2'>
+																							{selectedUser.emailId.substring(0, 25) + '...'}
+																						</Typography>
+																					</Tooltip>
+																				) : (
+																					<Typography variant='subtitle2'>{selectedUser.emailId}</Typography>
+																				)}
+																				{/* {selectedUser.secondaryText ? (
 																					selectedUser?.secondaryText && selectedUser?.secondaryText.length > 25 ? (
 																						<Tooltip title={selectedUser.secondaryText} arrow>
 																							<Typography
@@ -452,7 +458,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																					)
 																				) : (
 																					''
-																				)}
+																				)} */}
 																				{selectedUser.isKrOwner && (
 																					<Box className='owner-tag'>
 																						<span className='owner-chip'>{t('mySelfTab')}</span>

@@ -154,6 +154,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			fullName: childData.firstName + ' ' + childData.lastName,
 			firstName: childData.firstName,
 			lastName: childData.lastName,
+			emailId: childData.emailId,
 			teamCount: childData.teamCount,
 			membersCount: childData.membersCount,
 			secondaryText: childData.designation,
@@ -545,16 +546,17 @@ export const UserInfo = (props: any) => {
 						)}
 					</Box>
 					{kr.isParent && (
-						<Typography
-							variant='subtitle2'
-							style={{
-								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
-								color: getRandomColor(kr.parentTeamColorCode),
-							}}
-							id={`kr-parent-name-${kr.employeeId}`}
-						>
-							{kr.secondaryText}
-						</Typography>
+						// <Typography
+						// 	variant='subtitle2'
+						// 	style={{
+						// 		backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
+						// 		color: getRandomColor(kr.parentTeamColorCode),
+						// 	}}
+						// 	id={`kr-parent-name-${kr.employeeId}`}
+						// >
+						// 	{kr.secondaryText}
+						// </Typography>
+						<Typography variant='subtitle2'>{kr.emailId}</Typography>
 					)}
 				</ListItemText>
 				{kr.isParent ? (
@@ -572,9 +574,10 @@ export const UserInfo = (props: any) => {
 						)}
 					</Typography>
 				) : (
-					<Typography variant='subtitle2' id={`kr-sec-text-${kr.employeeId}`}>
-						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
-					</Typography>
+					// <Typography variant='subtitle2' id={`kr-sec-text-${kr.employeeId}`}>
+					// 	{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
+					// </Typography>
+					<Typography variant='subtitle2'>{kr.emailId}</Typography>
 				)}
 			</Box>
 		</Box>
