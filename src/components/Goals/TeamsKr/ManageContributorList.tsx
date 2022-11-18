@@ -104,10 +104,16 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		let dis: boolean = false;
 		let list = [...updatedContributorList];
 		list.forEach((item: any) => {
-			if (
-				item.targetValue === '' || item.targetValue === 0 || parseInt(item.startValue === '' ? 0 : item.startValue) === parseInt(item.targetValue === '' ? 0 : item.targetValue)
+			const start = parseInt(item.startValue === '' ? 0 : item.startValue);
+			const target = parseInt(item.targetValue === '' ? 0 : item.targetValue);
+			if (!item.isKrOwner && target === 0) {
+				item.targetErrorText = t('targetEmpty');
+				dis = true;
+			} else if (
+				(item.isKrOwner && (target > 0 && start === target)) ||
+				(!item.isKrOwner && (start === target))
 			) {
-				item.targetErrorText = 'Error';
+				item.targetErrorText = t('startTargetSame');
 				dis = true;
 			}
 		});
@@ -151,7 +157,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 				handleDrawerClose={checkContributorsUpdated}
 				handleSaveClick={(event: any) => {
 					if(!validateSave()) {
-						onSaveContributorDetails(updatedContributorList);
+						onSaveContributorDetails(updatedContributorList, 'manage');
 					}
 				}}
 				handleCancelClick={checkContributorsUpdated}
