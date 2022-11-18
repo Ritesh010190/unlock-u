@@ -138,6 +138,7 @@
 							margin-top: -10px;
 							left: -55px;
 							line-height: 14px;
+							z-index: 9;
 							svg {
 								path {
 									fill: $color-text-info !important;
@@ -188,4 +189,15 @@
 	display: inline-block;
 	vertical-align: top;
 	min-width: 50px;
+	text-align: center;
+}
+/**lets assign contributor **/
+.contributor-my-self {
+	@include flex;
+	@include align-items(center);
+	.owner-tag {
+		@include flex;
+		@include align-items(center);
+		margin-left: 5px;
+	}
 }
