@@ -79,7 +79,6 @@ export const ContributorList: React.FC<any> = (props) => {
 		}
 	}, [completeOrgData, contributorList]);
 
-
 	const checkNumber = (value: any, oldValue: any) => {
 		const regexp = /^[0-9\b]+$/;
 		const regexpWithDecimal = /^(\d*\.)?\d+$/;
@@ -145,11 +144,7 @@ export const ContributorList: React.FC<any> = (props) => {
 				} else {
 					treeData['invalid'] = { targetValue: 'Current and Target value is same' };
 				}
-			} else if (
-				treeData['targetValue'] &&
-				treeData['targetValue'] !== treeData['startValue'] &&
-				treeData['invalid']
-			) {
+			} else if (treeData['targetValue'] && treeData['targetValue'] !== treeData['startValue'] && treeData['invalid']) {
 				delete treeData['invalid']['targetValue'];
 			}
 		}
@@ -160,7 +155,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			value = formatDate(value);
 		}
 		let nodeData: any = getValidField(field, fieldType, value, treeData);
-		let treeData1 = selectedUsersData.map((item:any) => item);
+		let treeData1 = selectedUsersData.map((item: any) => item);
 		treeData1.forEach((element: any) => {
 			if (element.id === nodeData.id) {
 				element = nodeData;
@@ -199,7 +194,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		setOpenId(0);
 		setPrevValue({});
 	};
-	const isSaveButtonActive = (checkValid= false) => {
+	const isSaveButtonActive = (checkValid = false) => {
 		let isError: boolean = false;
 		if (
 			selectedMetricDetail &&
@@ -458,9 +453,11 @@ export const ContributorList: React.FC<any> = (props) => {
 																				) : (
 																					''
 																				)}
-																				{selectedUser.isKrOwner && <Box className='owner-tag'>
-																					<span className='owner-chip'>{t('mySelfTab')}</span>
-																				</Box>}
+																				{selectedUser.isKrOwner && (
+																					<Box className='owner-tag'>
+																						<span className='owner-chip'>{t('mySelfTab')}</span>
+																					</Box>
+																				)}
 
 																				{/* {selectedUser && selectedUser?.teamName && (
 																					<Box
@@ -557,12 +554,14 @@ export const ContributorList: React.FC<any> = (props) => {
 																				/>
 																			</Box>
 																		</Box>
-																		{!selectedUser.isKrOwner &&<OKRButton
-																			className='assign-target-delete'
-																			icon={<DeleteIcon />}
-																			handleClick={(event: any) => onDeleteContributor(event, selectedUser, 'Delete')}
-																			title={t('delete')}
-																		/>}
+																		{!selectedUser.isKrOwner && (
+																			<OKRButton
+																				className='assign-target-delete'
+																				icon={<DeleteIcon />}
+																				handleClick={(event: any) => onDeleteContributor(event, selectedUser, 'Delete')}
+																				title={t('delete')}
+																			/>
+																		)}
 																	</ListItem>
 																</List>
 															</Box>
@@ -580,7 +579,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						}}
 						handleSaveClick={(event: any) => {
 							setSaveClicked(true);
-							if(!isSaveButtonActive(true)) {
+							if (!isSaveButtonActive(true)) {
 								handleNext(2);
 							}
 						}}

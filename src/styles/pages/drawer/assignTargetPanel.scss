@@ -172,9 +172,10 @@
 							margin-top: -10px;
 							left: -55px;
 							line-height: 14px;
+							z-index: 9;
 							svg {
 								path {
-									fill: #ff0000 !important;
+									fill: $color-text-info !important;
 									stroke: none !important;
 								}
 							}
