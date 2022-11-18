@@ -76,6 +76,7 @@ import {
 	postMyOkrImport,
 	updateCheckInVisibilityData,
 	checkInImport,
+	underAssign,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -393,6 +394,7 @@ const mapDispatchToProps = (dispatch) =>
 			getCheckinMasterData,
 			updateCheckInVisibilityData,
 			checkInImport,
+			underAssign,
 		},
 		dispatch
 	);

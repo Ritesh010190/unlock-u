@@ -81,6 +81,7 @@ import {
 	GET_TASK_LIST,
 	POST_TASK_IMPORT,
 	STATUS_REPORT_ENGAGEMENT,
+	UNDER_ASSIGNED,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -123,6 +124,7 @@ export const fetchEngagementReportAPI = (data) => getRequest(`${STATUS_REPORT_EN
 export const fetchProgressReportAPI = (data) => getRequest(`${PROGRESS_REPORT}?${data}`, data);
 export const fetchFeedbackReportAPI = (data) => downloadXLSFile(`${PERSONAL_FEEDBACK_REPORT}?${data}`, data);
 export const updateSequenceAPI = (data) => putRequest(`${UPDATE_OKR_SEQUENCE}`, data);
+export const underAssignAPI = (data) => postRequest(`${UNDER_ASSIGNED}`, data);
 
 /** okr master data API */
 export const getOkrMasterDataApi = (data) => getRequest(`${OKR_MASTER_DATA}`, data);

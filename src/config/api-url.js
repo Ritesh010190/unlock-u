@@ -296,3 +296,8 @@ export const MANAGE_LIST_ORG = `${TeamManagement}/organization/GetAllOrganizatio
 
 //Bulk Upload Team
 export const ADD_BULK_TEAM = `${TeamManagement}/bulk/teamupload`;
+
+//Under Assign
+export const UNDER_ASSIGNED = `${OkrManagement}/MyGoals/UnderAndOverAssign`;
+
+

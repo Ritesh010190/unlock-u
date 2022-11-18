@@ -542,7 +542,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 											<Box className='contributors-avatar-group'>
 												<UserAvatarGroup
 													{...props}
-													contributorDetails={keyData?.contributors}
+													contributorDetails={
+														keyData?.contributors && keyData?.contributors.length
+															? keyData?.contributors
+																	.slice(1, keyData?.contributors.length)
+																	.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+															: []
+													}
 													avatarClassName=''
 													isButtonVisible={false}
 													max={3}
