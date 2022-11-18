@@ -94,11 +94,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 	const getMetricCurrencyIcon = (item: any) => {
 		let component: React.ReactNode = <></>;
 		if (selectedMetricDetail.name === 'Currency') {
-			component = (
-				<>
-					{getCurrencyIcon(selectedCurrencyData?.name ? selectedCurrencyData.name : 'Dollar')}
-				</>
-			);
+			component = <>{getCurrencyIcon(selectedCurrencyData?.name ? selectedCurrencyData.name : 'Dollar')}</>;
 		} else if (selectedMetricDetail.name === 'Percentage') {
 			component = (
 				<>
@@ -147,12 +143,12 @@ export const KrContributorList: React.FC<any> = (props) => {
 		}
 	}, [props.activeOnboardingPanel]);
 
-	const updateValue = (key: string, keyValue:any, keyIndex:number) =>{
+	const updateValue = (key: string, keyValue: any, keyIndex: number) => {
 		let list = [...updatedContributorList];
 		list[keyIndex][key] = checkNumber(key, keyValue, selectedCurrencyData);
 		delete list[keyIndex].targetErrorText;
 		setUpdatedContributorList(list);
-	}
+	};
 	return (
 		<Box className='drawer-inner-content'>
 			<Box className='drawer-content-subpanel okr-drawer-form-area'>
@@ -209,7 +205,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 							</Box>
 							<Box className='kr-contributor-list-content'>
 								{filteredConList.length ? (
-									filteredConList.map((item: any, itemIndex:number) => (
+									filteredConList.map((item: any, itemIndex: number) => (
 										<Box
 											key={item.employeeId}
 											className={`kr-contributor-list-row`}
@@ -252,7 +248,14 @@ export const KrContributorList: React.FC<any> = (props) => {
 																{/* <Typography variant='h4'>
 																	{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
 																</Typography> */}
-																{item?.designation && item?.designation.length > 25 ? (
+																{item?.emailId && item?.emailId.length > 30 ? (
+																	<Tooltip title={item.emailId} arrow>
+																		<Typography variant='subtitle2'>{item.emailId.substring(0, 30) + '...'}</Typography>
+																	</Tooltip>
+																) : (
+																	<Typography variant='subtitle2'>{item.emailId}</Typography>
+																)}
+																{/* {item?.designation && item?.designation.length > 25 ? (
 																	<Tooltip title={item.designation} arrow>
 																		<Typography variant='subtitle2'>
 																			{item.designation.substring(0, 25) + '...'}
@@ -260,10 +263,12 @@ export const KrContributorList: React.FC<any> = (props) => {
 																	</Tooltip>
 																) : (
 																	<Typography variant='subtitle2'>{item.designation}</Typography>
+																)} */}
+																{item.isKrOwner && (
+																	<Box className='owner-tag'>
+																		<span className='owner-chip'>{t('mySelfTab')}</span>
+																	</Box>
 																)}
-																{item.isKrOwner && <Box className='owner-tag'>
-																	<span className='owner-chip'>{t('mySelfTab')}</span>
-																</Box>}
 																{/* {item && item.teamName && (
 																	<Box className='teams-chips'>
 																		{item?.isExternal && (
@@ -315,10 +320,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 																			placeholder={'0'}
 																			value={item.startValue}
 																			fullWidth
-																			onChange={(event:any) => {
-																				updateValue('startValue', event.target.value, itemIndex)
-																				}
-																			}
+																			onChange={(event: any) => {
+																				updateValue('startValue', event.target.value, itemIndex);
+																			}}
 																			inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 																			InputProps={{
 																				startAdornment: (
@@ -337,10 +341,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 																			placeholder={'0'}
 																			value={item.targetValue}
 																			fullWidth
-																			onChange={(event:any) => {
-																				updateValue('targetValue', event.target.value, itemIndex)
-																				}
-																			}
+																			onChange={(event: any) => {
+																				updateValue('targetValue', event.target.value, itemIndex);
+																			}}
 																			inputProps={{}}
 																			InputProps={{
 																				startAdornment: (
@@ -351,8 +354,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 																			}}
 																			error={item.targetErrorText}
 																			helperText={
-																				item.targetErrorText && 
-																				(<><ErrorIcon /> {item.targetErrorText}</>)
+																				item.targetErrorText && (
+																					<>
+																						<ErrorIcon /> {item.targetErrorText}
+																					</>
+																				)
 																			}
 																		/>
 																	</Box>
@@ -380,17 +386,18 @@ export const KrContributorList: React.FC<any> = (props) => {
 																	: props.userSelectedCycle?.symbol + ', ' + props.userSelectedCycle?.year}
 															</Typography>
 														</Box>
-														{!item.isKrOwner &&
-														<OKRButton
-															className='delete-btn'
-															id={`kr-contributor-delete-${item.employeeId}`}
-															disabled={false}
-															icon={<DeleteIcon />}
-															handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
-															title={
-																!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''
-															}
-														/>}
+														{!item.isKrOwner && (
+															<OKRButton
+																className='delete-btn'
+																id={`kr-contributor-delete-${item.employeeId}`}
+																disabled={false}
+																icon={<DeleteIcon />}
+																handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+																title={
+																	!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('delete') : ''
+																}
+															/>
+														)}
 													</ListItem>
 
 													{/* <ListItem className='user-col4'>

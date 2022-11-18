@@ -400,20 +400,39 @@ const GlobalSearch = (props) => {
 											<Typography variant='h4' key={option.employeeId} id={`src-user-name-${option.employeeId}`}>
 												<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
 											</Typography>
-											{/* {module === 'profile' ? ( */}
-											<Box className='des-with-team'>
-												{option.emailId && option.emailId.length > 25 ? (
-													<Tooltip arrow title={option.emailId}>
+											{module === 'global' ? (
+												<Box className='des-with-team'>
+													{option.emailId && option.emailId.length > 35 ? (
+														<Tooltip arrow title={option.emailId}>
+															<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+																{option.emailId.substring(0, 35)}...
+															</Typography>
+														</Tooltip>
+													) : (
 														<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
-															{option.emailId.substring(0, 25)}...
+															{option.emailId}
 														</Typography>
-													</Tooltip>
-												) : (
-													<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
-														{option.emailId}
-													</Typography>
-												)}
-											</Box>
+													)}
+												</Box>
+											) : module === 'myGoal' || module === 'feedback' ? (
+												<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+													{option.emailId}
+												</Typography>
+											) : (
+												<Box className='des-with-team'>
+													{option.emailId && option.emailId.length > 25 ? (
+														<Tooltip arrow title={option.emailId}>
+															<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+																{option.emailId.substring(0, 25)}...
+															</Typography>
+														</Tooltip>
+													) : (
+														<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+															{option.emailId}
+														</Typography>
+													)}
+												</Box>
+											)}
 											{/* ) : module === 'peopleSearch' ? (
 												<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
 													{option.emailId}

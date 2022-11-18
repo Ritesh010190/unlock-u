@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Box,
@@ -51,11 +51,12 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	const [openKrList, setOpenKrList] = useState<boolean>(false);
-	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<boolean>(false);
+	const [openDeleteDialog, setOpenDeleteDialog] = React.useState<any>({ open: false, type: '', message: '' });
 	const [deleteSelected, setDeleteSelected] = React.useState<any>({});
 	const [taskText, setTaskText] = React.useState<string>('');
 	const [taskCount, setTaskCount] = React.useState<any>({ totalTask: 0 });
 	const [editorText, setEditorText] = React.useState<string>('');
+	const [focus, setFocus] = React.useState<boolean>(false);
 	const currentUser = getCurrentUserDetails();
 	const dispatch = useDispatch();
 	const { krList, krListDataStatus } = useSelector((state: any) => state.okrReducer);
@@ -65,6 +66,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const [krListingCopy, setKrListingCopy] = useState<any>([]);
 	const [showKrLink, setShowKrLink] = useState<boolean>(false);
 	const [isKRLinked, setIsKRLinked] = useState<boolean>(false);
+	const inputRef: any = useRef(null);
 
 	useEffect(() => {
 		if (props.dashboardCurrentTab === 3) {
@@ -90,12 +92,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const handleListClick = (e: any) => {
 		setShowDialog(true);
 	};
-
-	React.useEffect(() => {
-		return () => {
-			props.resetTasks();
-		};
-	}, []);
 
 	React.useEffect(() => {
 		if (allTasks && allTasks.length) {
@@ -190,6 +186,16 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	};
 
 	const handleTaskChange = (e: any, index: number) => {
+		if (editorText !== '') {
+			setOpenDeleteDialog({
+				...openDeleteDialog,
+				open: true,
+				type: 'editMode',
+				message: t('taskUnsavedChanges'),
+			});
+			setFocus(true);
+			return false;
+		}
 		const tasksCopy = [...allTasks];
 		const { value } = e.target;
 		tasksCopy[index].taskName = value;
@@ -267,7 +273,11 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		if (type === 2) {
 			handleConfirmClick();
 		}
-		setOpenDeleteDialog(!openDeleteDialog);
+		setOpenDeleteDialog({
+			...openDeleteDialog,
+			open: false,
+			message: t('taskDeleteMessage'),
+		});
 	};
 
 	const handleConfirmClick = async () => {
@@ -278,7 +288,11 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
 			props.showLoader(false);
 			setDeleteSelected({});
-			setOpenDeleteDialog(!openDeleteDialog);
+			setOpenDeleteDialog({
+				...openDeleteDialog,
+				open: false,
+				message: t('taskDeleteMessage'),
+			});
 			showApiMsgs(t('taskDeleted'), 'success');
 			props.fetchCheckInData();
 		} else {
@@ -298,7 +312,11 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 	const handleDeleteTask = (e: any, task: any) => {
 		setDeleteSelected(task);
-		setOpenDeleteDialog(!openDeleteDialog);
+		setOpenDeleteDialog({
+			...openDeleteDialog,
+			open: true,
+			message: t('taskDeleteMessage'),
+		});
 	};
 
 	const handleEditMode = (e: any, index: number) => {
@@ -318,12 +336,18 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	};
 
 	const handleEnterClick = (e: any) => {
-		if (e.keyCode === 13 && taskText !== '') {
+		if (e.keyCode === 13 && editorText !== '') {
 			handleAddNewTask();
 		} else if (e.keyCode === 191) {
 			setKrListing(krListingCopy);
 		}
 	};
+
+	useEffect(() => {
+		if (!openKrList && focus) {
+			inputRef.current.focus();
+		}
+	}, [openKrList, focus]);
 
 	const handleKrListClickAway = () => {
 		setOpenKrList(false);
@@ -347,9 +371,18 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 	const handleTaskOnChange = (e: any) => {
 		const { value } = e.target;
-		setEditorText(value);
-		if (value.slice(-2) === ' /' && !linkedKr?.goalKeyId) {
-			setOpenKrList(true);
+		if (checkIfEditMode() > 0) {
+			setOpenDeleteDialog({
+				...openDeleteDialog,
+				open: true,
+				type: 'editMode',
+				message: t('taskUnsavedChanges'),
+			});
+		} else {
+			setEditorText(value);
+			if (value.slice(-2) === ' /' && !linkedKr?.goalKeyId) {
+				setOpenKrList(true);
+			}
 		}
 	};
 
@@ -403,6 +436,13 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		}
 	};
 
+	const checkIfEditMode = () => {
+		const tasksCopy = [...allTasks];
+		// task?.isEditMode
+		let filterForEditMode = tasksCopy.filter((item: any) => item.isEditMode);
+		return filterForEditMode.length;
+	};
+
 	useEffect(() => {
 		if (editorText && openKrList && !linkedKr?.keyDescription) {
 			let lastIndex = editorText.lastIndexOf(' /');
@@ -422,11 +462,22 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		}
 	}, [editorText]);
 
+	const handleEditModeDialog = () => {
+		inputRef.current.blur();
+		setOpenDeleteDialog({
+			...openDeleteDialog,
+			open: false,
+			message: '',
+			type: '',
+		});
+	};
+
 	return (
 		<>
 			{canEditOrModify() ? (
 				<Box className='ans-box'>
 					<TextField
+						inputRef={inputRef}
 						className={`accomplish-answer ${editorText ? 'accomplish-ans-edit' : ''}`}
 						id='accomplish-answer'
 						placeholder={t('typeToLinkKrLevel')}
@@ -440,6 +491,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 							),
 						}}
 						onKeyDown={handleEnterClick}
+						// onFocus={checkIfEditMode}
 					/>
 					{editorText && (
 						<Box className='accomplish-task-actions'>
@@ -786,14 +838,24 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				</Box>
 			)}
 
-			{openDeleteDialog && (
+			{openDeleteDialog.open && (
 				<AlertDialog
-					module='deleteMyObjective'
-					message={t('taskDeleteMessage')}
-					handleCloseModal={handleDialogCancelClick}
-					modalOpen={openDeleteDialog}
+					module={openDeleteDialog.type === 'editMode' ? '' : 'deleteMyObjective'}
+					message={openDeleteDialog.message}
+					handleCloseModal={openDeleteDialog.type === 'editMode' ? handleEditModeDialog : handleDialogCancelClick}
+					modalOpen={openDeleteDialog.open}
+					isCancel={openDeleteDialog.type === 'editMode'}
 				/>
 			)}
+
+			{/* {showDialog && (
+				<AlertDialog
+					message={t('taskUnsavedChanges')}
+					handleCloseModal={handleCloseModal}
+					modalOpen={showDialog}
+					isCancel={true}
+				/>
+			)} */}
 		</>
 	);
 };

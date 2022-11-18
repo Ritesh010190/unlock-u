@@ -320,29 +320,31 @@ export const UserInfo = (props: any) => {
 						})}
 					</Avatar>
 				)}
-				{kr.isKrOwner && (
-					<Box className='owner-tag'>
-						<span className='owner-chip'>{t('mySelfTab')}</span>
-					</Box>
-				)}
 			</Box>
 			<Box className='user-info-details'>
 				<ListItemText className={`contributor-name`}>
-					<Typography variant='h4' id={`kr-user-name-${kr.employeeId}`}>
-						{kr.fullName}
-					</Typography>
-					<Typography>{kr.emailId}</Typography>
-					{kr.isParent && (
-						<Typography
-							variant='subtitle2'
-							style={{
-								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
-								color: getRandomColor(kr.parentTeamColorCode),
-							}}
-							id={`user-desg-${kr.employeeId}`}
-						>
-							{kr.secondaryText}
+					<Box className='contributor-my-self'>
+						<Typography variant='h4' id={`kr-user-name-${kr.employeeId}`}>
+							{kr.fullName}
 						</Typography>
+						{kr.isKrOwner && (
+							<Box className='owner-tag'>
+								<span className='owner-chip'>{t('mySelfTab')}</span>
+							</Box>
+						)}
+					</Box>
+					{kr.isParent && (
+						// <Typography
+						// 	variant='subtitle2'
+						// 	style={{
+						// 		backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
+						// 		color: getRandomColor(kr.parentTeamColorCode),
+						// 	}}
+						// 	id={`user-desg-${kr.employeeId}`}
+						// >
+						// 	{kr.secondaryText}
+						// </Typography>
+						<Typography variant='subtitle2'>{kr.emailId}</Typography>
 					)}
 				</ListItemText>
 				{kr.isParent ? (
@@ -360,9 +362,10 @@ export const UserInfo = (props: any) => {
 						)}
 					</Typography>
 				) : (
-					<Typography variant='subtitle2' id={`kr-user-sec-${kr.employeeId}`}>
-						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
-					</Typography>
+					// <Typography variant='subtitle2' id={`kr-user-sec-${kr.employeeId}`}>
+					// 	{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
+					// </Typography>
+					<Typography variant='subtitle2'>{kr.emailId}</Typography>
 				)}
 			</Box>
 		</Box>
