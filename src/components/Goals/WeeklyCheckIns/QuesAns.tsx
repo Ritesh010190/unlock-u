@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useState, useEffect, useRef } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import { Box, Typography, ClickAwayListener } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
@@ -119,7 +119,7 @@ export const QuesAns: React.FC<any> = (props) => {
 		let checkInDataClone = [...checkInData];
 		if (checkInDataClone[index].checkInDetails !== props.checkInDataCopy[index].checkInDetails) {
 			setQuestonSaving(checkInDataClone[index].checkInDetailsId);
-			handleCheckInUpdate();
+			handleCheckInUpdate(checkInDataClone[index]);
 			if (questonSaving !== -1) {
 				setQuestonSaving(-1);
 			}
@@ -247,44 +247,52 @@ export const QuesAns: React.FC<any> = (props) => {
 											<Box className='ans-box editior-pane'>
 												{canCheckInEdit() ? (
 													<>
-														<CkEditor
-															key={index}
-															{...props}
-															className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
-															//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
-															value={item.checkInDetails}
-															skipBlankCheck={true}
-															handleEditorChange={(value: string) => {
-																setIsFormEdited(true);
-																handleQuestionChange(value, item, index);
+														<ClickAwayListener
+															onClickAway={(e) => {
+																handleBlur(e, item, index);
 															}}
-															id={`question-${index}`}
-															editorId={`question-${index}`}
-															removedPlugins={roleRemovePlugin}
-															handleBlur={(value: string) => {
-																handleBlur(value, item, index);
-															}}
-															placeHolderText={
-																item.checkInPointsId === 2
-																	? t('learnPlaceholder')
-																	: item.checkInPointsId === 4
-																	? t('challengesPlaceholder')
-																	: ''
-															}
-														/>
-														{questonSaving === item.checkInDetailsId && props.isDataSaving ? (
-															<Box className='common-save-loader'>
-																<RefreshIcon />
-																<Typography variant='h6'>{t('savingChangesLevel')}</Typography>
+														>
+															<Box>
+																<CkEditor
+																	key={index}
+																	{...props}
+																	className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
+																	//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+																	value={item.checkInDetails}
+																	skipBlankCheck={true}
+																	handleEditorChange={(value: string) => {
+																		setIsFormEdited(true);
+																		handleQuestionChange(value, item, index);
+																	}}
+																	id={`question-${index}`}
+																	editorId={`question-${index}`}
+																	removedPlugins={roleRemovePlugin}
+																	// handleBlur={(value: string) => {
+																	// 	handleBlur(value, item, index);
+																	// }}
+																	placeHolderText={
+																		item.checkInPointsId === 2
+																			? t('learnPlaceholder')
+																			: item.checkInPointsId === 4
+																			? t('challengesPlaceholder')
+																			: ''
+																	}
+																/>
+																{questonSaving === item.checkInDetailsId && props.isDataSaving ? (
+																	<Box className='common-save-loader'>
+																		<RefreshIcon />
+																		<Typography variant='h6'>{t('savingChangesLevel')}</Typography>
+																	</Box>
+																) : questonSaving === item.checkInDetailsId && !props.isDataSaving ? (
+																	<Box className='common-save-loader'>
+																		<TickIcon />
+																		<Typography variant='h6'>{t('changesSavedLevel')}</Typography>
+																	</Box>
+																) : (
+																	<></>
+																)}
 															</Box>
-														) : questonSaving === item.checkInDetailsId && !props.isDataSaving ? (
-															<Box className='common-save-loader'>
-																<TickIcon />
-																<Typography variant='h6'>{t('changesSavedLevel')}</Typography>
-															</Box>
-														) : (
-															<></>
-														)}
+														</ClickAwayListener>
 													</>
 												) : (
 													<Box
