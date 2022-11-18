@@ -34,7 +34,16 @@ export default function DownloadReports(props) {
 			await props
 				.getStatusReport(data)
 				.then((r) => {
-					setStatusReportData(r.data.entity);
+					const url = window.URL.createObjectURL(new Blob([r.data]));
+					const link = document.createElement('a');
+					link.href = url;
+					var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+					var matches = filenameRegex.exec(r.headers['content-disposition']);
+					link.setAttribute('download', matches && matches.length > 0 ? matches[1] : 'EngagementReport.xlsx');
+					document.body.appendChild(link);
+					link.click();
+					document.body.removeChild(link);
+					setFeedbackLoader(0);
 				})
 				.catch((e) => console.log(e));
 			statusRef.current.link.click();
