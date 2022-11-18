@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useState, useEffect, useRef } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import { Box, Typography, ClickAwayListener } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
@@ -118,7 +118,7 @@ export const QuesAns: React.FC<any> = (props) => {
 		let checkInDataClone = [...checkInData];
 		if (checkInDataClone[index].checkInDetails !== props.checkInDataCopy[index].checkInDetails) {
 			setQuestonSaving(checkInDataClone[index].checkInDetailsId);
-			handleCheckInUpdate();
+			handleCheckInUpdate(checkInDataClone[index]);
 		}
 	};
 
@@ -244,40 +244,48 @@ export const QuesAns: React.FC<any> = (props) => {
 											<Box className='ans-box editior-pane'>
 												{canCheckInEdit() ? (
 													<>
-														<CkEditor
-															key={index}
-															{...props}
-															className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
-															//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
-															value={item.checkInDetails}
-															skipBlankCheck={true}
-															handleEditorChange={(value: string) => {
-																setIsFormEdited(true);
-																handleQuestionChange(value, item, index);
+														<ClickAwayListener
+															onClickAway={(e) => {
+																handleBlur(e, item, index);
 															}}
-															id={`question-${index}`}
-															editorId={`question-${index}`}
-															removedPlugins={roleRemovePlugin}
-															handleBlur={(value: string) => {
-																handleBlur(value, item, index);
-															}}
-															placeHolderText={
-																item.checkInPointsId === 2
-																	? t('learnPlaceholder')
-																	: item.checkInPointsId === 4
-																	? t('challengesPlaceholder')
-																	: ''
-															}
-														/>
-														{questonSaving === item.checkInDetailsId && (
-															<Box className='progress-save-loader'>
-																<Box className='spinner'>
-																	<Box className='bounce1'></Box>
-																	<Box className='bounce2'></Box>
-																	<Box className='bounce3'></Box>
-																</Box>
+														>
+															<Box>
+																<CkEditor
+																	key={index}
+																	{...props}
+																	className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
+																	//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+																	value={item.checkInDetails}
+																	skipBlankCheck={true}
+																	handleEditorChange={(value: string) => {
+																		setIsFormEdited(true);
+																		handleQuestionChange(value, item, index);
+																	}}
+																	id={`question-${index}`}
+																	editorId={`question-${index}`}
+																	removedPlugins={roleRemovePlugin}
+																	// handleBlur={(value: string) => {
+																	// 	handleBlur(value, item, index);
+																	// }}
+																	placeHolderText={
+																		item.checkInPointsId === 2
+																			? t('learnPlaceholder')
+																			: item.checkInPointsId === 4
+																			? t('challengesPlaceholder')
+																			: ''
+																	}
+																/>
+																{questonSaving === item.checkInDetailsId && (
+																	<Box className='progress-save-loader'>
+																		<Box className='spinner'>
+																			<Box className='bounce1'></Box>
+																			<Box className='bounce2'></Box>
+																			<Box className='bounce3'></Box>
+																		</Box>
+																	</Box>
+																)}
 															</Box>
-														)}
+														</ClickAwayListener>
 													</>
 												) : (
 													<Box
