@@ -32,10 +32,19 @@ export default function DownloadReports(props) {
 			setStatusLoader(true);
 			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${roleId === 1 ? false : Boolean(directReports)}`;
 			await props
-				.fetchStatusReport(data)
-				.then((r) => setStatusReportData(r.data.entity))
+				.getStatusReport(data)
+				.then((r) => {
+					const url = window.URL.createObjectURL(new Blob([r.data]));
+					const link = document.createElement('a');
+					link.href = url;
+					var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+					var matches = filenameRegex.exec(r.headers['content-disposition']);
+					link.setAttribute('download', matches && matches.length > 0 ? matches[1] : 'EngagementReport.xlsx');
+					document.body.appendChild(link);
+					link.click();
+					document.body.removeChild(link);
+				})
 				.catch((e) => console.log(e));
-			statusRef.current.link.click();
 			setStatusLoader(false);
 		}
 	};
@@ -46,9 +55,19 @@ export default function DownloadReports(props) {
 			const data = `cycle=${cycleId}&year=${selectedYear}&isOwnTeam=${roleId === 1 ? false : Boolean(directReports)}`;
 			await props
 				.fetchQuarterReport(data)
-				.then((r) => setQuarterReportData(r.data.entity))
+				.then((r) => {
+					const url = window.URL.createObjectURL(new Blob([r.data], { type: 'application/vnd.ms-excel' }));
+					const link = document.createElement('a');
+					link.href = url;
+					var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+					var matches = filenameRegex.exec(r.headers['content-disposition']);
+					link.setAttribute('download', matches && matches.length > 0 ? matches[1] : 'Org_Report.xlsx');
+					document.body.appendChild(link);
+					link.click();
+					document.body.removeChild(link);
+				})
 				.catch((e) => console.log(e));
-			quarterRef.current.link.click();
+			// quarterRef.current.link.click();
 			setQuarterLoader(false);
 		}
 	};
@@ -107,7 +126,7 @@ export default function DownloadReports(props) {
 								</Box>
 							)}
 							<Typography variant='button'>{t('statusReport')}</Typography>
-							<CSVLink
+							{/* <CSVLink
 								data={statusReportData}
 								headers={[
 									{ key: 'employeeCode', label: 'Employee ID' },
@@ -120,41 +139,42 @@ export default function DownloadReports(props) {
 								style={{ display: 'none' }}
 								ref={statusRef}
 								target='_blank'
-							/>
+							/> */}
 						</MenuItem>
-
-						<MenuItem className='reports-download' onClick={quarterReport}>
-							<DownloadReportIcon />
-							{quarterLoader && (
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
-								</Box>
-							)}
-							<Typography variant='button'>{t('quarterReport')}</Typography>
-							<CSVLink
-								data={quarterReportData}
-								headers={[
-									{ key: 'employeeId', label: 'Employee ID' },
-									{ key: 'firstName', label: 'Employee First Name' },
-									{ key: 'lastName', label: 'Employee Last Name' },
-									{ key: 'emailId', label: 'Email ID' },
-									{ key: 'reportingToFirstName', label: 'Reporting To First Name' },
-									{ key: 'reportingToLastName', label: 'Reporting To Last Name' },
-									{ key: 'objectiveName', label: 'Objective Name' },
-									{ key: 'objectiveScore', label: 'Objective Score' },
-									{ key: 'keyDescription', label: 'Key Description' },
-									{ key: 'keyStartDate', label: 'Key Start Date' },
-									{ key: 'keyDueDate', label: 'Key Due Date' },
-									{ key: 'keyScore', label: 'Key Score' },
-								]}
-								filename='Org_Progress_Report.csv'
-								style={{ display: 'none' }}
-								ref={quarterRef}
-								target='_blank'
-							/>
-						</MenuItem>
+						{(userDetail.roleId === 2 || userDetail.roleId === 1) && (
+							<MenuItem className='reports-download' onClick={quarterReport}>
+								<DownloadReportIcon />
+								{quarterLoader && (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								)}
+								<Typography variant='button'>{t('quarterReport')}</Typography>
+								<CSVLink
+									data={quarterReportData}
+									headers={[
+										{ key: 'employeeId', label: 'Employee ID' },
+										{ key: 'firstName', label: 'Employee First Name' },
+										{ key: 'lastName', label: 'Employee Last Name' },
+										{ key: 'emailId', label: 'Email ID' },
+										{ key: 'reportingToFirstName', label: 'Reporting To First Name' },
+										{ key: 'reportingToLastName', label: 'Reporting To Last Name' },
+										{ key: 'objectiveName', label: 'Objective Name' },
+										{ key: 'objectiveScore', label: 'Objective Score' },
+										{ key: 'keyDescription', label: 'Key Description' },
+										{ key: 'keyStartDate', label: 'Key Start Date' },
+										{ key: 'keyDueDate', label: 'Key Due Date' },
+										{ key: 'keyScore', label: 'Key Score' },
+									]}
+									filename='Org_Progress_Report.csv'
+									style={{ display: 'none' }}
+									ref={quarterRef}
+									target='_blank'
+								/>
+							</MenuItem>
+						)}
 
 						<MenuItem className='reports-download' onClick={progressReport}>
 							<DownloadReportIcon />

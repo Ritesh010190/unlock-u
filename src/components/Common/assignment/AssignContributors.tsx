@@ -167,6 +167,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				fullName: childData.firstName + ' ' + childData.lastName,
 				firstName: childData.firstName,
 				lastName: childData.lastName,
+				emailId: childData.emailId,
 				teamCount: childData.teamCount,
 				membersCount: childData.membersCount,
 				isExternal: childData.isExternal === true ? true : false,
@@ -235,6 +236,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			employeeCode: childData.employeeId,
 			firstName: childData.firstName,
 			lastName: childData.lastName,
+			emailId: childData.emailId,
 			imagePath: childData.imagePath,
 			organisationId: orgData.organisationId,
 			isExternal: true,
@@ -305,7 +307,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				imagePath: '',
 			});
 		}
-		
+
 		let ownerId = 0;
 		if (actionType === 'editKR' && okr?.goalTypeId) {
 			ownerId = okr.owner;
@@ -353,67 +355,68 @@ export const AssignContributors: React.FC<any> = (props) => {
 			let orgEmpData = orgData.teamEmployees;
 			let childrenData: any[] = [];
 			orgEmpData?.forEach((childData: any) => {
-					let childKey = orgData.organisationId + '_' + childData.employeeId;
-					let isExists = selValChild.indexOf(childKey) !== -1;
-					let childObj = {
-						id: orgData.organisationId + '_' + childData.employeeId,
-						isChecked: isExists,
-						employeeId: childData.employeeId,
-						fullName: childData.firstName + ' ' + childData.lastName,
-						firstName: childData.firstName,
-						lastName: childData.lastName,
-						teamCount: childData.teamCount,
-						membersCount: childData.membersCount,
-						isExternal: childData.isExternal === true ? true : false,
-						secondaryText: childData.designation,
-						imagePath: childData.imagePath,
-						backGroundColorCode: childData.backGroundColorCode,
-						colorCode: childData.colorCode,
-						canHaveForm: true,
-						isParent: false,
-						parentID: orgData.organisationId,
-						hasForm: isExists,
-						teamId: orgData.organisationId,
-						startDate: startDate,
-						dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
-						teamName: orgData.organisationName,
-						teambackGroundColorCode: orgData.backGroundColorCode,
-						teamcolorCode: orgData.colorCode,
-						userTeamId: orgData.organisationId === 'external' ? childData.teamId : orgData.organisationId,
-						isAlreadyAligned: childData.isAlreadyAligned,
-					};
-					if (isExists === true) {
-						teamObj.expanded = true;
+				let childKey = orgData.organisationId + '_' + childData.employeeId;
+				let isExists = selValChild.indexOf(childKey) !== -1;
+				let childObj = {
+					id: orgData.organisationId + '_' + childData.employeeId,
+					isChecked: isExists,
+					employeeId: childData.employeeId,
+					fullName: childData.firstName + ' ' + childData.lastName,
+					firstName: childData.firstName,
+					lastName: childData.lastName,
+					emailId: childData.emailId,
+					teamCount: childData.teamCount,
+					membersCount: childData.membersCount,
+					isExternal: childData.isExternal === true ? true : false,
+					secondaryText: childData.designation,
+					imagePath: childData.imagePath,
+					backGroundColorCode: childData.backGroundColorCode,
+					colorCode: childData.colorCode,
+					canHaveForm: true,
+					isParent: false,
+					parentID: orgData.organisationId,
+					hasForm: isExists,
+					teamId: orgData.organisationId,
+					startDate: startDate,
+					dueDate: keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate,
+					teamName: orgData.organisationName,
+					teambackGroundColorCode: orgData.backGroundColorCode,
+					teamcolorCode: orgData.colorCode,
+					userTeamId: orgData.organisationId === 'external' ? childData.teamId : orgData.organisationId,
+					isAlreadyAligned: childData.isAlreadyAligned,
+				};
+				if (isExists === true) {
+					teamObj.expanded = true;
+				}
+				if (childData.isAlreadyAligned === true) {
+					if (selVal.indexOf(childKey) === -1) {
+						selVal.push(childKey);
 					}
-					if (childData.isAlreadyAligned === true) {
-						if (selVal.indexOf(childKey) === -1) {
-							selVal.push(childKey);
-						}
-						disabledNodesList.push(childKey);
-					}
-					if (nodesData[childKey]) {
-						childObj = Object.assign(childObj, {
-							dueDate: nodesData[childKey]['dueDate'],
-							startValue: nodesData[childKey]['startValue'],
-							startDate: nodesData[childKey]['startDate'],
-							targetValue: nodesData[childKey]['targetValue'],
-							teamName: nodesData[childKey]['teamName'],
-							teambackGroundColorCode: nodesData[childKey]['backGroundColorCode'],
-							teamcolorCode: nodesData[childKey]['colorCode'],
-							isKrOwner: nodesData[childKey]['isKrOwner'],
-							checkEdited: nodesData[childKey]['checkEdited'],
-						});
-						teamObj.expanded = true;
-					} else {
-						childObj = Object.assign(childObj, {
-							dueDate: teamObj['dueDate'],
-							startValue: 0,
-							startDate: teamObj['startDate'],
-							targetValue: 0,
-						});
-					}
-					childrenData.push(childObj);
-					tCount++;
+					disabledNodesList.push(childKey);
+				}
+				if (nodesData[childKey]) {
+					childObj = Object.assign(childObj, {
+						dueDate: nodesData[childKey]['dueDate'],
+						startValue: nodesData[childKey]['startValue'],
+						startDate: nodesData[childKey]['startDate'],
+						targetValue: nodesData[childKey]['targetValue'],
+						teamName: nodesData[childKey]['teamName'],
+						teambackGroundColorCode: nodesData[childKey]['backGroundColorCode'],
+						teamcolorCode: nodesData[childKey]['colorCode'],
+						isKrOwner: nodesData[childKey]['isKrOwner'],
+						checkEdited: nodesData[childKey]['checkEdited'],
+					});
+					teamObj.expanded = true;
+				} else {
+					childObj = Object.assign(childObj, {
+						dueDate: teamObj['dueDate'],
+						startValue: 0,
+						startDate: teamObj['startDate'],
+						targetValue: 0,
+					});
+				}
+				childrenData.push(childObj);
+				tCount++;
 			});
 			//teamObj.membersCount = tCount;
 			teamObj.children = childrenData;
@@ -482,7 +485,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
 				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.TWO,
-				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName :  t('acceptedOkr'),
+				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName : t('acceptedOkr'),
 				isSelfCreation: existingContributor.length > 0 ? existingContributor[0].isSelfCreation : false,
 				score: 0,
 				startDate: isParent === true ? contributorDetail.startDate : selectedTeam.startDate,
@@ -491,10 +494,14 @@ export const AssignContributors: React.FC<any> = (props) => {
 				targetValue: isParent === true ? contributorDetail.targetValue : selectedTeam.targetValue,
 				krAssignerMessage: contributorDetail.krAssignerMessage,
 				imagePath: selectedTeam.imagePath,
-				goalStatusId:  actionType === 'editKR' ? (okr.goalStatusId || 2) : 2,
+				goalStatusId: actionType === 'editKR' ? okr.goalStatusId || 2 : 2,
 				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 				year: props.userSelectedCycle?.year,
-				teamId: selectedTeam.isParent ? selectedTeam.id : selectedTeam.parentID === 'external' ? selectedTeam.userTeamId : selectedTeam.parentID,
+				teamId: selectedTeam.isParent
+					? selectedTeam.id
+					: selectedTeam.parentID === 'external'
+					? selectedTeam.userTeamId
+					: selectedTeam.parentID,
 				teamName: selectedTeam.teamName,
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
 				colorCode: selectedTeam.teamcolorCode,
@@ -540,7 +547,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
 				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.TWO,
-				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName :  t('acceptedOkr'),
+				krStatusName: existingContributor.length > 0 ? existingContributor[0].krStatusName : t('acceptedOkr'),
 				isSelfCreation: existingContributor.length > 0 ? existingContributor[0].isSelfCreation : false,
 				score: 0,
 				startDate: selectedTeam.startDate,
@@ -548,7 +555,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				startValue: selectedTeam.startValue,
 				targetValue: selectedTeam.targetValue,
 				imagePath: selectedTeam.imagePath,
-				goalStatusId: actionType === 'editKR' ? (okr.goalStatusId || 2) : 2,
+				goalStatusId: actionType === 'editKR' ? okr.goalStatusId || 2 : 2,
 				cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 				year: props.userSelectedCycle?.year,
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
@@ -717,7 +724,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 			setModalProps({
 				open: true,
 				type: 'DeleteKRContributor',
-				message: !contributor.targetValue || contributor.targetValue === '' ? t('deleteNewKRContributor') : t('deleteKRContributor',{amount: contributor.targetValue}),
+				message:
+					!contributor.targetValue || contributor.targetValue === ''
+						? t('deleteNewKRContributor')
+						: t('deleteKRContributor', { amount: contributor.targetValue }),
 				module: 'user',
 				event,
 				data: contributor,
@@ -748,9 +758,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 			}
 		} else {
 			if (modalProps.type === 'underAssign') {
-				let contData = modalProps.data.contributors.map((item:any) => item);
-				contData[0].targetValue = parseInt(contData[0].targetValue) + parseInt(modalProps.data.value); 
-				closeDrawer(contData, modalProps.data.type)
+				let contData = modalProps.data.contributors.map((item: any) => item);
+				contData[0].targetValue = parseInt(contData[0].targetValue) + parseInt(modalProps.data.value);
+				closeDrawer(contData, modalProps.data.type);
 			}
 		}
 		setModalProps(staticModalProps);
@@ -764,19 +774,18 @@ export const AssignContributors: React.FC<any> = (props) => {
 		});
 	};
 
-	
 	const onSaveContributorDetails = async (updatedContributorList: any, type: string) => {
 		let data: any = {
 			krStartValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
-  			krTargetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
-			underAssignAndOverAssign: []
+			krTargetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+			underAssignAndOverAssign: [],
 		};
 		updatedContributorList.forEach((item: any) => {
 			data.underAssignAndOverAssign.push({
 				employeeId: item.employeeId,
 				isOwner: item.isKrOwner || false,
 				startValue: item.startValue,
-				targetValue: item.targetValue
+				targetValue: item.targetValue,
 			});
 		});
 		const apiRes = await props.underAssign(data);
@@ -785,13 +794,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 				setModalProps({
 					open: true,
 					type: 'underAssign',
-					message: t('underAssignAlert',{value: Math.abs(apiRes.data.entity.deviationValue)}),
+					message: t('underAssignAlert', { value: Math.abs(apiRes.data.entity.deviationValue) }),
 					module: 'user',
 					event: null,
-					data: { 
-						value: Math.abs(apiRes.data.entity.deviationValue), 
+					data: {
+						value: Math.abs(apiRes.data.entity.deviationValue),
 						contributors: updatedContributorList,
-						type
+						type,
 					},
 				});
 			} else {
@@ -800,23 +809,27 @@ export const AssignContributors: React.FC<any> = (props) => {
 		}
 	};
 	const closeDrawer = (updatedContributorList: any, type: string) => {
-		if(type === 'manage'){
+		if (type === 'manage') {
 			closeManageContributor(updatedContributorList);
-		} else if(type === 'individual') {
+		} else if (type === 'individual') {
 			closeIndividualContributor(updatedContributorList);
-		} else if(type === 'team') {
+		} else if (type === 'team') {
 			closeTeamContributor(updatedContributorList);
 		}
-	}
+	};
 	const closeManageContributor = (updatedContributorList: any) => {
-		if (updatedContributorList.length > 0 && updatedContributorList[0].isKrOwner === true && updatedContributorList[0].checkEdited) {
+		if (
+			updatedContributorList.length > 0 &&
+			updatedContributorList[0].isKrOwner === true &&
+			updatedContributorList[0].checkEdited
+		) {
 			delete updatedContributorList[0].checkEdited;
 		}
 		setContributorDetails(updatedContributorList);
 		updateKeyAttrDetail('contributors', updatedContributorList);
 		setIsContributorUpdated(true);
 		setIsListEnabled(false);
-	}
+	};
 	const closeIndividualContributor = (updateContributors: any) => {
 		setContributorDetails(updateContributors);
 		setShowTeamsOkr(false);
@@ -828,7 +841,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			variant: 'success',
 			autoHideDuration: 5000,
 		});
-	}
+	};
 	const closeTeamContributor = (updateContributors: any) => {
 		setContributorDetails(updateContributors);
 		setShowTeamsOkr(false);
@@ -839,7 +852,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			variant: 'success',
 			autoHideDuration: 5000,
 		});
-	}
+	};
 	return (
 		<Box
 			className={

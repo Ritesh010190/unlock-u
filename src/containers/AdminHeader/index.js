@@ -7,7 +7,7 @@ import {
 	resetNotification,
 	personalFeedbackAcceptReject,
 } from '../../action/notification';
-import { fetchProgressReport, fetchFeedbackReport, fetchStatusReport, fetchQuarterReport, getGoalsDetails } from '../../action/myGoal';
+import { fetchProgressReport, fetchFeedbackReport, getStatusReport, fetchStatusReport, fetchQuarterReport, getGoalsDetails } from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
 import { logoutAction, impersonateUser } from '../../action/signin';
 import {
@@ -133,6 +133,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchProgressReport,
 			fetchFeedbackReport,
 			fetchStatusReport,
+			getStatusReport,
 			fetchQuarterReport,
 			getGoalsDetails,
 			getUserById,

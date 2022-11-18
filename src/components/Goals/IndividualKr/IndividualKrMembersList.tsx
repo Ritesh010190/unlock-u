@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useRef, useState } from 'react';
+import React, { Children, Fragment, useEffect, useRef, useState } from 'react';
 import { Avatar, Box, Typography, ListItem, Checkbox, ListItemIcon, ListItemText, List } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import _ from 'lodash';
@@ -61,6 +61,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			fullName: childData.firstName + ' ' + childData.lastName,
 			firstName: childData.firstName,
 			lastName: childData.lastName,
+			emailId: childData.emailId,
 			teamCount: childData.teamCount,
 			membersCount: childData.membersCount,
 			secondaryText: childData.designation,
@@ -322,7 +323,7 @@ export const UserInfo = (props: any) => {
 			</Box>
 			<Box className='user-info-details'>
 				<ListItemText className={`contributor-name`}>
-					<Box  className='contributor-my-self'>
+					<Box className='contributor-my-self'>
 						<Typography variant='h4' id={`kr-user-name-${kr.employeeId}`}>
 							{kr.fullName}
 						</Typography>
@@ -333,16 +334,17 @@ export const UserInfo = (props: any) => {
 						)}
 					</Box>
 					{kr.isParent && (
-						<Typography
-							variant='subtitle2'
-							style={{
-								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
-								color: getRandomColor(kr.parentTeamColorCode),
-							}}
-							id={`user-desg-${kr.employeeId}`}
-						>
-							{kr.secondaryText}
-						</Typography>
+						// <Typography
+						// 	variant='subtitle2'
+						// 	style={{
+						// 		backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
+						// 		color: getRandomColor(kr.parentTeamColorCode),
+						// 	}}
+						// 	id={`user-desg-${kr.employeeId}`}
+						// >
+						// 	{kr.secondaryText}
+						// </Typography>
+						<Typography variant='subtitle2'>{kr.emailId}</Typography>
 					)}
 				</ListItemText>
 				{kr.isParent ? (
@@ -360,9 +362,10 @@ export const UserInfo = (props: any) => {
 						)}
 					</Typography>
 				) : (
-					<Typography variant='subtitle2' id={`kr-user-sec-${kr.employeeId}`}>
-						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
-					</Typography>
+					// <Typography variant='subtitle2' id={`kr-user-sec-${kr.employeeId}`}>
+					// 	{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
+					// </Typography>
+					<Typography variant='subtitle2'>{kr.emailId}</Typography>
 				)}
 			</Box>
 		</Box>

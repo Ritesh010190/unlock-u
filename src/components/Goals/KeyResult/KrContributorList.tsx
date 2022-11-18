@@ -248,7 +248,14 @@ export const KrContributorList: React.FC<any> = (props) => {
 																{/* <Typography variant='h4'>
 																	{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
 																</Typography> */}
-																{item?.designation && item?.designation.length > 25 ? (
+																{item?.emailId && item?.emailId.length > 30 ? (
+																	<Tooltip title={item.emailId} arrow>
+																		<Typography variant='subtitle2'>{item.emailId.substring(0, 30) + '...'}</Typography>
+																	</Tooltip>
+																) : (
+																	<Typography variant='subtitle2'>{item.emailId}</Typography>
+																)}
+																{/* {item?.designation && item?.designation.length > 25 ? (
 																	<Tooltip title={item.designation} arrow>
 																		<Typography variant='subtitle2'>
 																			{item.designation.substring(0, 25) + '...'}
@@ -256,7 +263,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																	</Tooltip>
 																) : (
 																	<Typography variant='subtitle2'>{item.designation}</Typography>
-																)}
+																)} */}
 																{item.isKrOwner && (
 																	<Box className='owner-tag'>
 																		<span className='owner-chip'>{t('mySelfTab')}</span>
