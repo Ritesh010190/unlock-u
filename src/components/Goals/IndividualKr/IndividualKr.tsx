@@ -35,6 +35,8 @@ export const IndividualKr: React.FC<any> = (props) => {
 		calloutsData,
 		krMsg,
 		onDeleteContributor,
+		deletedContributor,
+		setDeletedContributor,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -45,6 +47,21 @@ export const IndividualKr: React.FC<any> = (props) => {
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [targetValue, setTargetValue] = useState<number>(0);
+
+	useEffect(() => {
+		if(deletedContributor && deletedContributor.employeeId) {
+			let sTeams: any = []
+			let extstingList = selectedUsersData.filter((item:any) => {
+				if(item.employeeId !== deletedContributor.employeeId) {
+					sTeams.push(item.id);
+				}
+				return item.employeeId !== deletedContributor.employeeId
+			});
+			setSelectedTeamIds(sTeams);
+			setSelectedUsersData(extstingList);
+			setDeletedContributor({})
+		}
+	}, [deletedContributor]);
 
 	useEffect(() => {
 		if (

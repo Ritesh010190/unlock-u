@@ -82,7 +82,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				selectedParents.splice(indexParent, 1);
 			}
 			item.children.forEach((child: any) => {
-				if (child.isAlreadyAligned === true) {
+				if (child.isAlreadyAligned === true || child.isKrOwner) {
 					selectedIdsL.push(child.id);
 				} else {
 					let selectedIndex = selectedIdsL.indexOf(child.id);
