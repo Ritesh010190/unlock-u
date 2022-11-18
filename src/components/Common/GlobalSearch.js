@@ -375,7 +375,6 @@ const GlobalSearch = (props) => {
 					labelKey={(option) => `${option.firstName} ${option.lastName}`}
 					inputProps={{ id: customId ? customId : 'src-input-field' }}
 					renderMenuItemChildren={(option, props) => {
-						console.log(option);
 						if (option.length === 0) {
 							return null;
 						}
@@ -403,10 +402,10 @@ const GlobalSearch = (props) => {
 											</Typography>
 											{/* {module === 'profile' ? ( */}
 											<Box className='des-with-team'>
-												{option.emailId && option.emailId.length > 22 ? (
+												{option.emailId && option.emailId.length > 25 ? (
 													<Tooltip arrow title={option.emailId}>
 														<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
-															{option.emailId.substring(0, 22)}...
+															{option.emailId.substring(0, 25)}...
 														</Typography>
 													</Tooltip>
 												) : (

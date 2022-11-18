@@ -77,6 +77,10 @@ import {
 	MY_OKR_IMPORT,
 	CHECKIN_VISIBILTY_UPDATE_DATA,
 	POST_RECOGNITION,
+	KR_LISTING,
+	GET_TASK_LIST,
+	POST_TASK_IMPORT,
+	UNDER_ASSIGNED,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -118,6 +122,7 @@ export const fetchStatusReportAPI = (data) => getRequest(`${STATUS_REPORT}?${dat
 export const fetchProgressReportAPI = (data) => getRequest(`${PROGRESS_REPORT}?${data}`, data);
 export const fetchFeedbackReportAPI = (data) => downloadXLSFile(`${PERSONAL_FEEDBACK_REPORT}?${data}`, data);
 export const updateSequenceAPI = (data) => putRequest(`${UPDATE_OKR_SEQUENCE}`, data);
+export const underAssignAPI = (data) => postRequest(`${UNDER_ASSIGNED}`, data);
 
 /** okr master data API */
 export const getOkrMasterDataApi = (data) => getRequest(`${OKR_MASTER_DATA}`, data);
@@ -187,6 +192,10 @@ export const freeTrialApiPassword = (data) =>
 
 export const getOkrImportApi = (data) => getRequest(`${OKR_IMPORT}`);
 export const getOkrImportCategoryApi = (data) => getRequest(`${OKR_CATEGORY_IMPORT}`);
+export const getKRListingApi = (data) => getRequest(`${KR_LISTING}`);
 export const postOkrImportApi = (data) => postRequest(`${OKR_IMPORT}`, data);
 export const postMyOkrImportApi = (data) => postRequest(`${MY_OKR_IMPORT}`, data);
 export const postRecognitionApi = (data) => postRequest(`${POST_RECOGNITION}?${data}`, data);
+
+export const getTaskListAPI = (data) => getRequest(`${GET_TASK_LIST}?${data}`, data);
+export const postCheckInImportAPI = (data) => postRequest(`${POST_TASK_IMPORT}`, data);

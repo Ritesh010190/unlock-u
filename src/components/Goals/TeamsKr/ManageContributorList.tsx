@@ -30,6 +30,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		setAnchorElCallouts,
 		initialCallout,
 		calloutsData,
+		onSaveContributorDetails
 	} = props;
 
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
@@ -38,12 +39,11 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	const [sortOrder, setSortOrder] = useState('asc');
 	const [sortingColumn, setSortingColumn] = useState('');
 	const [subModalProps, setSubModalProps] = useState<any>(null);
-	const [defaultContributorDetails, setDefaultContributorDetails] = useState<any>(null);
+	const [updatedContributorList, setUpdatedContributorList] = useState<any[]>([]);
 
 	useEffect(() => {
-		if (defaultContributorDetails === null && contributorDetails) {
-			setDefaultContributorDetails(contributorDetails);
-		}
+		const contributorsList = contributorDetails.map((cont: any) => ({ ...cont }));
+		setUpdatedContributorList(contributorsList);
 	}, [contributorDetails]);
 
 	useEffect(() => {
@@ -72,138 +72,97 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		handleClose();
 	};
 
-	const handleBack = (screenNum: number) => {
-		setCurrentScreen(screenNum);
-	};
-
-	const handleNext = async (screenNumber: number) => {
-		setCurrentScreen(screenNumber);
-	};
-
-	const onEditContributor = (e: any, item: any, action: string) => {
-		item.goalTypeId = goalTypeId;
-		setSelectedContibutorD(item);
-		setCurrentScreen(1);
-	};
-	const onHandleSaveClick = () => {};
-
-	const onSaveContributorDetails = (event: any, krContributorDetail: any) => {
-		let updateContributors = Object.assign([], contributorDetails);
-		updateContributors.forEach((element: any, index: number) => {
-			if (element.employeeId === krContributorDetail.employeeId) {
-				updateContributors[index] = krContributorDetail;
-			}
-		});
-		setContributorDetails(updateContributors);
-		updateKeyAttrDetail('contributors', updateContributors);
-		setIsContributorUpdated(true);
-		handleBack(0);
-	};
 	const sortContributorsList = (e: any, column: any) => {
 		let sortClass: any = 'desc';
 		if (column === sortingColumn) {
 			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
 		}
-		let list = _.orderBy(contributorDetails, column, sortClass);
-		setContributorDetails(list);
+		let list = _.orderBy(updatedContributorList, column, sortClass);
+		setUpdatedContributorList(list);
 		setSortOrder(sortClass);
 		setSortingColumn(column);
 	};
 	const checkContributorsUpdated = (e: any) => {
-		handleCancel();
-		props.updateCalloutPanel && props.updateCalloutPanel('');
-		setTimeout(() => {
-			props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-		}, 500);
+		let list = _.orderBy(updatedContributorList, 'firstName', 'asc');
+		let list2 = _.orderBy(contributorDetails, 'firstName', 'asc');
+		if(_.isEqual(list, list2)) {
+			setOpen(false);
+		} else {
+			setSubModalProps(true);
+		}
 	};
 	const handleCloseSubModal = (event: any, type: number) => {
 		event.preventDefault();
 		event.stopPropagation();
 		if (type === 1) {
-			setAnchorElCallouts && setAnchorElCallouts(null);
-			setCallOut && setCallOut(initialCallout);
-			handleCancel();
-			props.updateCalloutPanel && props.updateCalloutPanel('');
-			setTimeout(() => {
-				props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-			}, 500);
+			setOpen(false);
 		}
 		setSubModalProps(false);
 	};
 
+	const validateSave = () => {
+		let dis: boolean = false;
+		let list = [...updatedContributorList];
+		list.forEach((item: any) => {
+			if (
+				item.targetValue === '' || item.targetValue === 0 || parseInt(item.startValue === '' ? 0 : item.startValue) === parseInt(item.targetValue === '' ? 0 : item.targetValue)
+			) {
+				item.targetErrorText = 'Error';
+				dis = true;
+			}
+		});
+		setUpdatedContributorList(list);
+		return dis;
+	}
+
 	return (
 		<Fragment>
-			{currentScreen === 1 ? (
-				<AddEditContributorDetail
-					{...props}
-					t={t}
-					type={2}
-					keyData={keyData}
-					durationCycleDetail={durationCycleDetail}
-					objectiveStartDate={objectiveStartDate}
-					objectiveEndDate={objectiveEndDate}
-					selectedContributorDetails={selectedContibutorD}
-					onHandleCancelClick={() => {}}
-					onSaveContributorDetailClick={onSaveContributorDetails}
-					getCurrencyIcon={getCurrencyIcon}
-					handleBack={handleBack}
-					handleCancel={handleCancel}
-					onHandleSaveClick={onHandleSaveClick}
-					isIndividual={true}
-					setCallOut={setCallOut}
-					setAnchorElCallouts={setAnchorElCallouts}
-					initialCallout={initialCallout}
-					calloutsData={calloutsData}
-					anchorElCallouts={anchorElCallouts}
-					hideKrConfidence={true}
-				/>
-			) : (
-				<OKRDrawer
-					open={open}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={t('contributorsLabel')}
-					children={
-						<Box className='okr-drawer-content'>
-							<KrContributorList
-								{...props}
-								contributorDetails={contributorDetails}
-								keyAttribute={keyAttribute}
-								keyData={keyData}
-								objectiveEndDate={objectiveEndDate}
-								getCurrencyIcon={getCurrencyIcon}
-								onDeleteContributor={onDeleteContributor}
-								onEditContributor={onEditContributor}
-								teamDetails={teamDetails}
-								t={props.t}
-								goalTypeId={goalTypeId}
-								dueCycle={dueCycle}
-								sortContributorsList={sortContributorsList}
-								sortOrder={sortOrder}
-								sortingColumn={sortingColumn}
-								setCallOut={setCallOut}
-								setAnchorElCallouts={setAnchorElCallouts}
-								initialCallout={initialCallout}
-								calloutsData={calloutsData}
-								anchorElCallouts={anchorElCallouts}
-							/>
-						</Box>
+			<OKRDrawer
+				open={open}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('contributorsLabel')}
+				children={
+					<Box className='okr-drawer-content'>
+						<KrContributorList
+							{...props}
+							keyAttribute={keyAttribute}
+							keyData={keyData}
+							objectiveEndDate={objectiveEndDate}
+							getCurrencyIcon={getCurrencyIcon}
+							onDeleteContributor={onDeleteContributor}
+							teamDetails={teamDetails}
+							t={props.t}
+							goalTypeId={goalTypeId}
+							dueCycle={dueCycle}
+							sortContributorsList={sortContributorsList}
+							sortOrder={sortOrder}
+							sortingColumn={sortingColumn}
+							setCallOut={setCallOut}
+							setAnchorElCallouts={setAnchorElCallouts}
+							initialCallout={initialCallout}
+							calloutsData={calloutsData}
+							anchorElCallouts={anchorElCallouts}
+							updatedContributorList={updatedContributorList}
+							setUpdatedContributorList={setUpdatedContributorList}
+						/>
+					</Box>
+				}
+				moreButton={false}
+				handleDrawerClose={checkContributorsUpdated}
+				handleSaveClick={(event: any) => {
+					if(!validateSave()) {
+						onSaveContributorDetails(updatedContributorList);
 					}
-					moreButton={false}
-					handleDrawerClose={checkContributorsUpdated}
-					handleSaveClick={(event: any) => {
-						handleNext(1);
-					}}
-					handleCancelClick={checkContributorsUpdated}
-					hideDefaultButton={currentScreen === 0}
-					isSaveButtonDisabled={false}
-					saveButtonText={'Next'}
-					showBackButton={currentScreen === 1}
-					drawerClassName={'main-drawer-panel main-drawer-subpanel drawer-no-footer'}
-					isAnyDrawerOpened={props.isAnyDrawerOpened}
-					appDrawerInfo={props.appDrawerInfo}
-					// hideCloseIcon={true}
-				/>
-			)}
+				}}
+				handleCancelClick={checkContributorsUpdated}
+				hideDefaultButton={false}
+				isSaveButtonDisabled={false}
+				saveButtonText={'Save'}
+				showBackButton={currentScreen === 1}
+				drawerClassName={'main-drawer-panel main-drawer-subpanel'}
+				isAnyDrawerOpened={props.isAnyDrawerOpened}
+				appDrawerInfo={props.appDrawerInfo}
+			/>
 			{subModalProps && (
 				<AlertDialog
 					module='myGoal'

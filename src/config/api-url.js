@@ -130,6 +130,7 @@ export const TEAM_VIEW_LIST = `${OkrManagement}/Dashboard/TeamView`;
 /** Import api */
 export const OKR_IMPORT = `${OkrManagement}/Import`;
 export const OKR_CATEGORY_IMPORT = `${OkrManagement}/Import/ImportCategory`;
+export const KR_LISTING = `${OkrManagement}/MyGoals/LinkCheckInKeyResults`;
 export const MY_OKR_IMPORT = `${OkrManagement}/Import/ImportOkr`;
 
 /** ---------- alignment --------------- */
@@ -269,6 +270,8 @@ export const CHECKINDATES = `${okrCheckins}/checkIn/CheckInWeeklyDates`;
 export const CHECKINDATA = `${okrCheckins}/checkIn`;
 export const CHECKIN_VISIBILTY_UPDATE_DATA = `${okrCheckins}/checkIn`;
 export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;
+export const GET_TASK_LIST = `${okrCheckins}/taskList`;
+export const POST_TASK_IMPORT = `${okrCheckins}/checkIn/Import`;
 
 //confidence
 export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;
@@ -292,3 +295,8 @@ export const MANAGE_LIST_ORG = `${TeamManagement}/organization/GetAllOrganizatio
 
 //Bulk Upload Team
 export const ADD_BULK_TEAM = `${TeamManagement}/bulk/teamupload`;
+
+//Under Assign
+export const UNDER_ASSIGNED = `${OkrManagement}/MyGoals/UnderAndOverAssign`;
+
+

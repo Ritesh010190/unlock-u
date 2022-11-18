@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
@@ -28,9 +28,9 @@ WeekRangeTabPanel.propTypes = {
 	value: PropTypes.any,
 };
 
-function a11yProps(index: number) {
+function a11yProps(index: number, item: any) {
 	return {
-		id: `weekrange-tabpanel-${index}`,
+		id: item.checkInWeekType === 1 ? 'week-future-tab' : `weekrange-tabpanel-${index}`,
 		'aria-controls': `weekrange-tabpanel-${index}`,
 	};
 }
@@ -38,53 +38,82 @@ function a11yProps(index: number) {
 export const WeekRangeTabs: React.FC<any> = (props) => {
 	const { handleTabChange = {}, tabSelected, checkInDates, handleSelectDate } = props;
 
+	const checkWeekType: any = (checkInDates: any) => {
+		checkInDates &&
+			checkInDates.length > 0 &&
+			checkInDates.some((element: any) => {
+				console.log(element);
+				if (element.checkInWeekType === -1) {
+					return true;
+				} else {
+					return false;
+				}
+			});
+	};
+	useEffect(() => {
+		if (checkInDates && checkInDates.length > 0) {
+			setTimeout(() => {
+				const selectedEl = document.getElementById('week-future-tab');
+				if (selectedEl) {
+					selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'end' });
+				}
+			}, 400);
+		}
+	}, []);
 	return (
-		<div>
-			<Box className='tab-scroller'>
-				<Tabs
-					value={tabSelected}
-					onChange={handleTabChange}
-					indicatorColor='primary'
-					textColor='primary'
-					variant='scrollable'
-					scrollButtons='on'
-					aria-label='scrollable auto tabs example'
-				>
-					{checkInDates &&
-						checkInDates.length > 0 &&
-						checkInDates.map((item: any, index: number) => (
-							<Tooltip
-								key={index}
-								arrow
-								title={`${item.checkInStatusDetails}`}
-								classes={{ popper: 'tooltip-layout-margin' }}
-							>
-								<Tab
-									label={
-										<>
-											<span
-												className={`week-status ${
-													item.checkInStatus === Enums.CHECKED_IN_MISSED
-														? 'checked-in-missed'
-														: item.checkInStatus === Enums.NOT_YET_CHECKED_IN
-														? 'not-yet-checked'
-														: item.checkInStatus === Enums.STATUS_CHECKED_ID
-														? 'checked-in'
-														: item.checkInStatus === Enums.CHECKED_IN_NO_DATA
-														? 'checked-no-data'
-														: ''
-												}`}
-											></span>
-											<span>{item.displayDate}</span>
-										</>
-									}
-									{...a11yProps(index)}
-									onClick={(e) => handleSelectDate(e, item)}
-								/>
-							</Tooltip>
-						))}
-				</Tabs>
-			</Box>
-		</div>
+		<Box className='tab-scroller'>
+			{checkWeekType && <span className='accomplished-text'>Accomplished Weeks</span>}
+
+			<Tabs
+				value={tabSelected}
+				onChange={handleTabChange}
+				indicatorColor='primary'
+				textColor='primary'
+				variant='scrollable'
+				scrollButtons='on'
+				aria-label='scrollable auto tabs example'
+			>
+				{checkInDates &&
+					checkInDates.length > 0 &&
+					checkInDates.map((item: any, index: number) => (
+						<Tooltip
+							key={index}
+							arrow
+							title={`${item.checkInStatusDetails}`}
+							classes={{ popper: 'tooltip-layout-margin' }}
+						>
+							<Tab
+								label={
+									<>
+										<span
+											className={`week-status ${
+												item.checkInStatus === Enums.CHECKED_IN_MISSED
+													? 'checked-in-missed'
+													: item.checkInStatus === Enums.NOT_YET_CHECKED_IN
+													? 'not-yet-checked'
+													: item.checkInStatus === Enums.STATUS_CHECKED_ID
+													? 'checked-in'
+													: item.checkInStatus === Enums.CHECKED_IN_NO_DATA
+													? 'checked-no-data'
+													: ''
+											}`}
+										></span>
+										<span>{item.displayDate}</span>
+									</>
+								}
+								className={
+									item.checkInWeekType === -1
+										? 'accomplished-tab'
+										: item.checkInWeekType === 1
+										? 'future-plan-tab planning-tab'
+										: 'exc-plan-tab planning-tab'
+								}
+								{...a11yProps(index, item)}
+								onClick={(e) => handleSelectDate(e, item)}
+							/>
+						</Tooltip>
+					))}
+			</Tabs>
+		</Box>
 	);
 };

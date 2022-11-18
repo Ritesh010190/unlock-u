@@ -14,8 +14,6 @@ import {
 } from '@material-ui/core';
 import { CrossIcon, DeleteIcon, EditIcon, SearchIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/manageOrganization.scss';
-import { getManageOrgList } from '../../../../action/organization';
-import { useDispatch, useSelector } from 'react-redux';
 import { TeamColumn } from './TeamColumn';
 import { getMonthDateYear, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../../config/utils';
 import { UserSearchListPopover } from '../../CommonComponent/UserSearchListPopover';
@@ -30,7 +28,7 @@ import CreateOrganization from '../CreateOrganization';
 import { EditOrganization } from '../EditOrganization/EditOrganization';
 
 export const ManageOrganization: React.FC<any> = (props: any) => {
-	const { isOnHoverVisible = true, openAddTeamDrawer, handleMenuClick, tabSelected } = props;
+	const { isOnHoverVisible = true, openAddTeamDrawer, handleMenuClick, tabSelected, manageOrgResult, manageOrgPending, manageTeamBox } = props;
 	const { t } = useTranslation();
 	const [pageIndex, setPageIndex] = useState<number>(1);
 	const [pageSize, setPageSize] = useState<number>(10);
@@ -57,13 +55,6 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	};
 
 	/**
-	 * Used hooks to dispatch action and et data from redux state
-	 */
-	const dispatch = useDispatch();
-	const { manageOrgSuccess, manageOrgResult, manageOrgPending, manageTeamBox, newTeamSaved } = useSelector(
-		(state: any) => state.organizationReducer
-	);
-	/**
 	 * initial state of payload
 	 */
 	const payload = {
@@ -77,7 +68,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 	 * Fetch org list
 	 */
 	const fetchOrgList = (payload: any) => {
-		dispatch(getManageOrgList(payload));
+		props.getManageOrgList(payload);
 	};
 	const teamBox = Object.keys(organizationBox);
 
@@ -292,7 +283,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								id='org-list-pagination'
 								count={totalUser}
 								page={pageIndex > 1 ? pageIndex - 1 : 0}
-								onChangePage={handleChangePage}
+								// onChangePage={handleChangePage}
 								onPageChange={handleChangePage}
 								rowsPerPage={pageSize}
 								onChangeRowsPerPage={handleChangeRowsPerPage}
@@ -557,9 +548,9 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 															) : item && item?.teamHeadResponse?.firstName ? (
 																<Avatar>
 																	{getUserName({
-																		firstName: '',
-																		lastName: '',
-																		fullName: item?.teamName,
+																		firstName: item?.teamHeadResponse?.firstName,
+																		lastName: item?.teamHeadResponse?.lastName,
+																		fullName: '',
 																	})}
 																</Avatar>
 															) : (
@@ -567,11 +558,43 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 															)}
 														</Box>
 														<Box className='org-user-info-details' id={`org-user-info-${index}`}>
-															<Typography>
-																{item?.teamHeadResponse?.firstName} {item?.teamHeadResponse?.lastName}
-															</Typography>
-															<Typography variant='subtitle2'>{item?.teamHeadResponse?.designation}</Typography>
-															<Typography className='subtitle3'>{item?.teamHeadResponse?.emailId}</Typography>
+															{(item?.teamHeadResponse?.firstName + item?.teamHeadResponse?.lastName).length > 20 ? (
+																<Tooltip
+																	title={item?.teamHeadResponse?.firstName + ' ' + item?.teamHeadResponse?.lastName}
+																	arrow
+																>
+																	<Typography>
+																		{(
+																			item?.teamHeadResponse?.firstName +
+																			' ' +
+																			item?.teamHeadResponse?.lastName
+																		).substring(0, 20)}
+																		...
+																	</Typography>
+																</Tooltip>
+															) : (
+																<Typography>
+																	{item?.teamHeadResponse?.firstName} {item?.teamHeadResponse?.lastName}
+																</Typography>
+															)}
+															{item?.teamHeadResponse?.designation?.length > 25 ? (
+																<Tooltip title={item?.teamHeadResponse?.designation} arrow>
+																	<Typography variant='subtitle2'>
+																		{item?.teamHeadResponse?.designation.substring(0, 25)}...
+																	</Typography>
+																</Tooltip>
+															) : (
+																<Typography variant='subtitle2'>{item?.teamHeadResponse?.designation}</Typography>
+															)}
+															{item?.teamHeadResponse?.emailId?.length > 30 ? (
+																<Tooltip title={item?.teamHeadResponse?.emailId} arrow>
+																	<Typography className='subtitle3'>
+																		{item?.teamHeadResponse?.emailId.substring(0, 30)}...
+																	</Typography>
+																</Tooltip>
+															) : (
+																<Typography className='subtitle3'>{item?.teamHeadResponse?.emailId}</Typography>
+															)}
 														</Box>
 													</Box>
 												) : (
@@ -644,9 +667,19 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 													<Typography variant='h4' id={`created-on-${index}`}>
 														{getMonthDateYear(item?.createdOn)}
 													</Typography>
-													<Typography variant='subtitle2' id={`created-by-${index}`}>
-														{item?.createdByName?.trim()?.length > 0 ? `By: ${item?.createdByName}` : ''}
-													</Typography>
+													{item?.createdByName?.trim()?.length > 0 ? (
+														<Typography variant='subtitle2'>
+															{item?.createdByName?.length > 20 ? (
+																<Tooltip title={item?.createdByName} arrow>
+																	<span>{`By: ${item?.createdByName.substring(0, 20)}...`}</span>
+																</Tooltip>
+															) : (
+																<>{`By: ${item?.createdByName} `}</>
+															)}
+														</Typography>
+													) : (
+														<></>
+													)}
 												</Box>
 											</ListItem>
 											<ListItem className='org-col6'>
@@ -654,9 +687,22 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 													<Typography variant='h4' id={`updated-on-${index}`}>
 														{getMonthDateYear(item?.updatedOn)}
 													</Typography>
-													<Typography variant='subtitle2' id={`updated-by-${index}`}>
+													{item?.updatedByName?.trim()?.length > 0 ? (
+														<Typography variant='subtitle2'>
+															{item?.updatedByName?.length > 20 ? (
+																<Tooltip title={item?.updatedByName} arrow>
+																	<span>{`By: ${item?.updatedByName.substring(0, 20)}...`}</span>
+																</Tooltip>
+															) : (
+																<>{`By: ${item?.updatedByName} `}</>
+															)}
+														</Typography>
+													) : (
+														<></>
+													)}
+													{/* <Typography variant='subtitle2' id={`updated-by-${index}`}>
 														{item?.updatedByName?.trim()?.length > 0 ? `By: ${item?.updatedByName}` : ''}
-													</Typography>
+													</Typography> */}
 												</Box>
 											</ListItem>
 										</List>
