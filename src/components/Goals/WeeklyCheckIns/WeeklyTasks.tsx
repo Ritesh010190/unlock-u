@@ -350,7 +350,9 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	}, [openKrList]);
 
 	useEffect(() => {
-		if (!openDeleteDialog.open) {
+		if (!openDeleteDialog.open && editorText === '') {
+			inputRef.current.blur();
+		} else {
 			inputRef.current.focus();
 		}
 	}, [openDeleteDialog]);
