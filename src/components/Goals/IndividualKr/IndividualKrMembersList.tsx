@@ -210,7 +210,9 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 														<ListItem
 															id={`custom-scroll-id-${child.id}`}
 															button
-															className={`${child.isKrOwner || child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
+															className={`${
+																child.isKrOwner || child.isAlreadyAligned === true ? 'already-aligned-child' : ''
+															}`}
 														>
 															<ListItemIcon>
 																<Checkbox
@@ -317,15 +319,19 @@ export const UserInfo = (props: any) => {
 						})}
 					</Avatar>
 				)}
-				{kr.isKrOwner && <Box className='owner-tag'>
-					<span className='owner-chip'>{t('mySelfTab')}</span>
-				</Box>}
 			</Box>
 			<Box className='user-info-details'>
 				<ListItemText className={`contributor-name`}>
-					<Typography variant='h4' id={`kr-user-name-${kr.employeeId}`}>
-						{kr.fullName}
-					</Typography>
+					<Box  className='contributor-my-self'>
+						<Typography variant='h4' id={`kr-user-name-${kr.employeeId}`}>
+							{kr.fullName}
+						</Typography>
+						{kr.isKrOwner && (
+							<Box className='owner-tag'>
+								<span className='owner-chip'>{t('mySelfTab')}</span>
+							</Box>
+						)}
+					</Box>
 					{kr.isParent && (
 						<Typography
 							variant='subtitle2'
