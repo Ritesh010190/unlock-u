@@ -125,7 +125,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			if (isGuidedTourShow === 'false' && isEditForm !== true) {
 				createUserPayload.roleId = USER_ROLE_ID;
 				createUserPayload.reportingTo = loggedInUserDetail.employeeId;
-				createUserPayload.teamId = loggedInUserDetail.organisationId;
+				createUserPayload.teamId = [loggedInUserDetail.organisationId];
 			}
 			let response: any = {};
 			setLoader(true);
