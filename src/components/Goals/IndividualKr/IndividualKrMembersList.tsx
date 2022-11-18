@@ -76,8 +76,8 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			teamName: childData.organisationName,
 			teambackGroundColorCode: childData.backGroundColorCode,
 			teamcolorCode: childData.colorCode,
-			startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
-			targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+			startValue: 0,
+			targetValue: 0,
 			isAddedNew: true,
 			krAssignerMessage: krMsg,
 		};
@@ -210,7 +210,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 														<ListItem
 															id={`custom-scroll-id-${child.id}`}
 															button
-															className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
+															className={`${child.isKrOwner || child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
 														>
 															<ListItemIcon>
 																<Checkbox
@@ -221,11 +221,11 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 																	onChange={(e) => {
 																		childSelected(child, e);
 																	}}
-																	disabled={child.isAlreadyAligned === true ? true : false}
+																	disabled={child.isKrOwner || child.isAlreadyAligned === true ? true : false}
 																/>
 															</ListItemIcon>
 															<ListItemText>
-																<UserInfo userInfo={child} chartProps={props} />
+																<UserInfo {...props} userInfo={child} chartProps={props} />
 															</ListItemText>
 														</ListItem>
 													))
@@ -296,6 +296,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 };
 
 export const UserInfo = (props: any) => {
+	const { t } = props;
 	let kr = props.userInfo;
 	return (
 		<Box className='user-info '>
@@ -316,6 +317,9 @@ export const UserInfo = (props: any) => {
 						})}
 					</Avatar>
 				)}
+				{kr.isKrOwner && <Box className='owner-tag'>
+					<span className='owner-chip'>{t('mySelfTab')}</span>
+				</Box>}
 			</Box>
 			<Box className='user-info-details'>
 				<ListItemText className={`contributor-name`}>
