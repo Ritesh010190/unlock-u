@@ -344,10 +344,18 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if (!openKrList && focus) {
+		if (!openKrList) {
 			inputRef.current.focus();
 		}
-	}, [openKrList, focus]);
+	}, [openKrList]);
+
+	useEffect(() => {
+		if (!openDeleteDialog.open && editorText === '') {
+			inputRef.current.blur();
+		} else {
+			inputRef.current.focus();
+		}
+	}, [openDeleteDialog]);
 
 	const handleKrListClickAway = () => {
 		setOpenKrList(false);
