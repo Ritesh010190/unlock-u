@@ -480,14 +480,14 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 						inputRef={inputRef}
 						className={`accomplish-answer ${editorText ? 'accomplish-ans-edit' : ''}`}
 						id='accomplish-answer'
-						placeholder='Type “/” to link with Key Result'
+						placeholder={t('typeToLinkKrLevel')}
 						value={editorText}
 						onChange={handleTaskOnChange}
 						InputProps={{
 							endAdornment: linkedKr?.keyDescription ? (
 								''
 							) : (
-								<InputAdornment position='start'>Type "/” to link</InputAdornment>
+								<InputAdornment position='start'>{t('typeToLinkLevel')}</InputAdornment>
 							),
 						}}
 						onKeyDown={handleEnterClick}
@@ -533,7 +533,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 								<ClickAwayListener onClickAway={handleKrLinkClickAway}>
 									<Box className='link-to-kr-list linked-kr-popup'>
 										<Box className='my-kr-title'>
-											<Typography>Linked Key Result</Typography>
+											<Typography>{t('linkedKrLevel')}</Typography>
 										</Box>
 										<Box className='my-kr-list-box'>
 											<Box className='my-kr-list-title'>
@@ -579,7 +579,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 						<ClickAwayListener onClickAway={handleKrListClickAway}>
 							<Box className='link-to-kr-list'>
 								<Box className='my-kr-title'>
-									<Typography>My Key Result</Typography>
+									<Typography>{t('myKrLevel')}</Typography>
 								</Box>
 								{krListing.map((item: any, index: number) => (
 									<Box
@@ -661,9 +661,9 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 											/>
 											<TextField
 												disabled={!canCheckInEdit() || task.disabled}
-												className='accomplish-answer'
+												className={`accomplish-answer ${task.isEditMode ? 'accomplish-ans-edit' : ''}`}
 												id='accomplish-answer'
-												placeholder='Type “/” to link with Key Result'
+												placeholder={t('typeToLinkKrLevel')}
 												value={task.taskName}
 												onChange={(e) => handleTaskChange(e, index)}
 												InputProps={{
@@ -671,7 +671,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 														task?.krLinked?.keyDescription || task?.isCompleted || !task?.isEditMode ? (
 															''
 														) : (
-															<InputAdornment position='start'>Type "/” to link</InputAdornment>
+															<InputAdornment position='start'>{t('typeToLinkLevel')}</InputAdornment>
 														),
 												}}
 												onBlur={(e) => handleBlurTask(e, index)}
@@ -693,7 +693,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 														<ClickAwayListener onClickAway={(e) => handleKrLinkClickAway('task', task, index)}>
 															<Box className='link-to-kr-list linked-kr-popup'>
 																<Box className='my-kr-title'>
-																	<Typography>Linked Key Result</Typography>
+																	<Typography>{t('linkedKrLevel')}</Typography>
 																</Box>
 																<Box className='my-kr-list-box'>
 																	<Box className='my-kr-list-title'>
@@ -744,7 +744,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 												<ClickAwayListener onClickAway={handleKrListClickAwayList}>
 													<Box className='link-to-kr-list'>
 														<Box className='my-kr-title'>
-															<Typography>My Key Result</Typography>
+															<Typography>{t('myKrLevel')}</Typography>
 														</Box>
 														{krListing.map((item: any, krIndex: number) => (
 															<Box

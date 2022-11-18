@@ -20,7 +20,7 @@ import {
 	abbreviateNumber,
 	getCurrentQuarterAndYear,
 } from '../../../config/utils';
-import { AddIconSvg, EditIcon, ExternalContributorIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon, EditIcon, ExternalContributorIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import { NumberFormatComponent } from '../../Common/NumberFormat';
 import { NumbersIcon, PercentageIcon } from '../../../config/svg/MyGoalSvg';
@@ -32,6 +32,8 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import '../../../styles/pages/drawer/assignTargetPanel.scss';
+import { CancelIcon } from '../../../config/svg/Action';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export const ContributorList: React.FC<any> = (props) => {
 	const {
@@ -58,6 +60,7 @@ export const ContributorList: React.FC<any> = (props) => {
 		showAssignKrTitleCallouts,
 		calloutsData,
 		saveButtonText,
+		onDeleteContributor,
 	} = props;
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [openTarget, setOpenTarget] = useState<boolean>(false);
@@ -68,17 +71,13 @@ export const ContributorList: React.FC<any> = (props) => {
 	const { year } = getCurrentQuarterAndYear();
 	const [subModalProps, setSubModalProps] = useState<any>(null);
 	const [defaultSelectedUsersData, setDefaultSelectedUsersData] = useState([]);
+	const [saveClicked, setSaveClicked] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (contributorList && contributorList.length > 0 && completeOrgData.length > 0) {
 			setSelectedUsersData(contributorList);
-			isSaveButtonActive();
 		}
 	}, [completeOrgData, contributorList]);
-
-	useEffect(() => {
-		isSaveButtonActive();
-	}, [selectedUsersData]);
 
 	const checkNumber = (value: any, oldValue: any) => {
 		const regexp = /^[0-9\b]+$/;
@@ -145,12 +144,7 @@ export const ContributorList: React.FC<any> = (props) => {
 				} else {
 					treeData['invalid'] = { targetValue: 'Current and Target value is same' };
 				}
-			} else if (
-				treeData['targetValue'] &&
-				treeData['startValue'] &&
-				treeData['targetValue'] !== treeData['startValue'] &&
-				treeData['invalid']
-			) {
+			} else if (treeData['targetValue'] && treeData['targetValue'] !== treeData['startValue'] && treeData['invalid']) {
 				delete treeData['invalid']['targetValue'];
 			}
 		}
@@ -161,7 +155,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			value = formatDate(value);
 		}
 		let nodeData: any = getValidField(field, fieldType, value, treeData);
-		let treeData1 = Object.assign([], selectedUsersData);
+		let treeData1 = selectedUsersData.map((item: any) => item);
 		treeData1.forEach((element: any) => {
 			if (element.id === nodeData.id) {
 				element = nodeData;
@@ -200,21 +194,33 @@ export const ContributorList: React.FC<any> = (props) => {
 		setOpenId(0);
 		setPrevValue({});
 	};
-	const isSaveButtonActive = () => {
+	const isSaveButtonActive = (checkValid = false) => {
 		let isError: boolean = false;
 		if (
 			selectedMetricDetail &&
 			selectedMetricDetail.selectedMetric.metricId !== 5 &&
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
-			selectedUsersData.forEach((userData: any) => {
-				//if (userData.targetValue === 0 || userData.targetValue === '') {
-				if (userData.targetValue === userData.startValue) {
+			const selectedUsersDataList = selectedUsersData.map((item:any)=>item);
+			selectedUsersDataList.forEach((item: any) => {
+				const start = parseInt(item.startValue === '' ? 0 : item.startValue);
+				const target = parseInt(item.targetValue === '' ? 0 : item.targetValue);
+				if (!item.isKrOwner && target === 0) {
+					item['invalid'] = {};
+					item['invalid']['targetValue'] = t('targetEmpty');
+					isError = true;
+				} else if (
+					(item.isKrOwner && (target > 0 && start === target)) ||
+					(!item.isKrOwner && (start === target))
+				) {
+					item['invalid'] = {};
+					item['invalid']['targetValue'] = t('startTargetSame');
 					isError = true;
 				}
 			});
+			setSelectedUsersData(selectedUsersDataList);
 		}
-		setHasError(isError);
+		return isError;
 	};
 	//callouts
 	const assignTarget: any = useRef();
@@ -351,6 +357,14 @@ export const ContributorList: React.FC<any> = (props) => {
 							<Box className='drawer-inner-content'>
 								<Box className='drawer-content-subpanel'>
 									<Box className='assign-target-panel' {...({ ref: assignTarget } as any)}>
+										<Box className='target-assignment-msg'>
+											{/* <Typography variant='h5' className='under-assigned'>
+												{t('underAssigned')}
+											</Typography> */}
+											{/* <Typography variant='h5' className='over-assigned'>
+												{t('overAssigned')}
+											</Typography> */}
+										</Box>
 										<Box className='kr-contributor-listing' onClick={() => {}}>
 											<Box className='kr-contributor-list-head'>
 												<List component='ul'>
@@ -399,20 +413,53 @@ export const ContributorList: React.FC<any> = (props) => {
 																			</Box>
 
 																			<Box className='user-info-details'>
-																				<Typography variant='h4' id={`kr-contributor-name-${selectedUser.employeeId}`}>
-																					{selectedUser.fullName}
-																				</Typography>
-																				<Typography
-																					variant='subtitle2'
-																					id={`kr-contributor-desination-${selectedUser.employeeId}`}
-																				>
-																					{selectedUser.secondaryText ? (
-																						<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
+																				{selectedUser?.fullName && selectedUser?.fullName.length > 15 ? (
+																					<Tooltip title={selectedUser.fullName} arrow>
+																						<Typography
+																							variant='h4'
+																							id={`kr-contributor-name-${selectedUser.employeeId}`}
+																						>
+																							{selectedUser.fullName.substring(0, 15) + '...'}
+																						</Typography>
+																					</Tooltip>
+																				) : (
+																					<Typography
+																						variant='h4'
+																						id={`kr-contributor-name-${selectedUser.employeeId}`}
+																					>
+																						{selectedUser.fullName}
+																					</Typography>
+																				)}
+																				{selectedUser.secondaryText ? (
+																					selectedUser?.secondaryText && selectedUser?.secondaryText.length > 25 ? (
+																						<Tooltip title={selectedUser.secondaryText} arrow>
+																							<Typography
+																								variant='subtitle2'
+																								id={`kr-contributor-designation-${selectedUser.employeeId}`}
+																							>
+																								<span className='secondary-text-span'>
+																									{selectedUser.secondaryText.substring(0, 25) + '...'}
+																								</span>
+																							</Typography>
+																						</Tooltip>
 																					) : (
-																						''
-																					)}
-																				</Typography>
-																				{selectedUser && selectedUser?.teamName && (
+																						<Typography
+																							variant='subtitle2'
+																							id={`kr-contributor-designation-${selectedUser.employeeId}`}
+																						>
+																							<span className='secondary-text-span'>{selectedUser.secondaryText}</span>
+																						</Typography>
+																					)
+																				) : (
+																					''
+																				)}
+																				{selectedUser.isKrOwner && (
+																					<Box className='owner-tag'>
+																						<span className='owner-chip'>{t('mySelfTab')}</span>
+																					</Box>
+																				)}
+
+																				{/* {selectedUser && selectedUser?.teamName && (
 																					<Box
 																						className='teams-chips'
 																						id={`kr-contributor-team-${selectedUser.employeeId}`}
@@ -452,7 +499,7 @@ export const ContributorList: React.FC<any> = (props) => {
 																							/>
 																						</Tooltip>
 																					</Box>
-																				)}
+																				)} */}
 																			</Box>
 																		</Box>
 																	</ListItem>
@@ -460,129 +507,33 @@ export const ContributorList: React.FC<any> = (props) => {
 																		className='user-col2'
 																		ref={index === 0 ? inputRefstartTarget : inputRefstartTargetOther}
 																	>
-																		{selectedMetricDetail.selectedMetric.metricId &&
-																			selectedMetricDetail.selectedMetric.metricId !== 5 &&
-																			selectedMetricDetail.selectedMetric.metricId !== 4 && (
-																				<Box className='display-flex'>
-																					{openTarget && openId === selectedUser.id ? (
-																						<Box className='edit_icon-target'>
-																							{prevValue &&
-																								((prevValue.startValue !== '' && prevValue.startValue !== 0) ||
-																									(prevValue.targetValue !== 0 && prevValue.targetValue !== '')) &&
-																								((selectedUser.startValue !== 0 && selectedUser.startValue !== '') ||
-																									(selectedUser.targetValue !== 0 &&
-																										selectedUser.targetValue !== '')) && (
-																									<Box className='display-flex'>
-																										<Typography variant='body1'>
-																											{getCurrencyIconSpan()}
-																											{prevValue.startValue === ''
-																												? 0
-																												: abbreviateNumber(prevValue.startValue)}{' '}
-																											/{getCurrencyIconSpan()}
-																											{prevValue.targetValue === ''
-																												? 0
-																												: abbreviateNumber(prevValue.targetValue)}
-																										</Typography>
-																									</Box>
-																								)}
-																						</Box>
-																					) : (
-																						((selectedUser.startValue !== 0 && selectedUser.startValue !== '') ||
-																							(selectedUser.targetValue !== 0 && selectedUser.targetValue !== '')) && (
-																							<Box className='edit_icon-target'>
-																								<Box className='display-flex'>
-																									<Typography variant='body1'>
-																										{getCurrencyIconSpan()}
-																										{selectedUser.startValue === ''
-																											? 0
-																											: abbreviateNumber(selectedUser.startValue)}{' '}
-																										/ {getCurrencyIconSpan()}
-																										{selectedUser.targetValue === ''
-																											? 0
-																											: abbreviateNumber(selectedUser.targetValue)}
-																									</Typography>
-																								</Box>
-																							</Box>
-																						)
-																					)}
-																					{(openTarget &&
-																						openId === selectedUser.id &&
-																						prevValue &&
-																						(prevValue.startValue === 0 || prevValue.startValue === '') &&
-																						(prevValue.targetValue === 0 || prevValue.targetValue === '')) ||
-																					((selectedUser.startValue === 0 || selectedUser.startValue === '') &&
-																						(selectedUser.targetValue === 0 || selectedUser.targetValue === '')) ? (
-																						<OKRButton
-																							className='target-btn'
-																							id='target-btn'
-																							disabled={false}
-																							icon={<AddIconSvg />}
-																							text={t('target')}
-																							handleClick={(e) => {
-																								handleTarget(e, selectedUser);
-																							}}
+																		{/* added assign target input field start here*/}
+																		<Box className='assign-target-metric-field'>
+																			<Box className='kr-metrics-fileds kr-metrics-full-width'>
+																				<Box className='kr-metrics-fileds-inner'>
+																					<Box display='flex'>
+																						<CurrentInputValue
+																							keyAttribute={keyAttribute}
+																							selectedMetricDetail={selectedMetricDetail}
+																							data={selectedUser}
+																							valueChanged={valueChanged}
+																							getCurrencyIcon={getCurrencyIcon}
 																						/>
-																					) : (
-																						<OKRButton
-																							className={'edit-btn'}
-																							id='edit-btn'
-																							icon={<EditIcon />}
-																							title={
-																								!getLocalStorageItem('showCallouts') || anchorElCallouts === null
-																									? t('editLabel')
-																									: ''
-																							}
-																							handleClick={(e) => {
-																								handleTarget(e, selectedUser);
-																							}}
-																						/>
-																					)}
-																					<Popover
-																						className='popper-contributor-progress'
-																						open={openTarget && openId === selectedUser.id}
-																						anchorEl={anchorEl}
-																						onClose={handleClosePopup}
-																						anchorOrigin={{
-																							vertical: 'bottom',
-																							horizontal: 'center',
-																						}}
-																						transformOrigin={{
-																							vertical: 'top',
-																							horizontal: 'center',
-																						}}
-																					>
-																						<Box className='kr-metrics-fileds kr-metrics-full-width'>
-																							<Box className='kr-metrics-fileds-inner'>
-																								<Box display='flex'>
-																									<CurrentInputValue
-																										keyAttribute={keyAttribute}
-																										selectedMetricDetail={selectedMetricDetail}
-																										data={selectedUser}
-																										valueChanged={valueChanged}
-																										getCurrencyIcon={getCurrencyIcon}
-																									/>
-																									<Box className='matrics-field-seprator' component='span'>
-																										{'/'}
-																									</Box>
-																									<TargetInputValue
-																										keyAttribute={keyAttribute}
-																										selectedMetricDetail={selectedMetricDetail}
-																										data={selectedUser}
-																										valueChanged={valueChanged}
-																										getCurrencyIcon={getCurrencyIcon}
-																									/>
-																								</Box>
-																							</Box>
+																						<Box className='matrics-field-seprator' component='span'>
+																							{'/'}
 																						</Box>
-																					</Popover>
+																						<TargetInputValue
+																							keyAttribute={keyAttribute}
+																							selectedMetricDetail={selectedMetricDetail}
+																							data={selectedUser}
+																							valueChanged={valueChanged}
+																							getCurrencyIcon={getCurrencyIcon}
+																						/>
+																					</Box>
 																				</Box>
-																			)}
-																		{selectedMetricDetail.selectedMetric.metricId &&
-																			selectedMetricDetail.selectedMetric.metricId === 5 &&
-																			selectedMetricDetail.selectedMetric.description}
-																		{selectedMetricDetail.selectedMetric.metricId &&
-																			selectedMetricDetail.selectedMetric.metricId === 4 &&
-																			selectedMetricDetail.selectedMetric.description}
+																			</Box>
+																		</Box>
+																		{/* added assign target input field start here*/}
 																	</ListItem>
 																	<ListItem
 																		className='user-col3'
@@ -603,6 +554,14 @@ export const ContributorList: React.FC<any> = (props) => {
 																				/>
 																			</Box>
 																		</Box>
+																		{!selectedUser.isKrOwner && (
+																			<OKRButton
+																				className='assign-target-delete'
+																				icon={<DeleteIcon />}
+																				handleClick={(event: any) => onDeleteContributor(event, selectedUser, 'Delete')}
+																				title={t('delete')}
+																			/>
+																		)}
 																	</ListItem>
 																</List>
 															</Box>
@@ -619,22 +578,16 @@ export const ContributorList: React.FC<any> = (props) => {
 							checkAssignContributorUpdated(e);
 						}}
 						handleSaveClick={(event: any) => {
-							handleNext(2);
-							/*setAnchorElCallouts && setAnchorElCallouts(null);
-							setCallOut && setCallOut(initialCallout);
-							props.updateCalloutPanel && props.updateCalloutPanel('');
-							if (saveButtonText !== 'Next') {
-								setTimeout(() => {
-									props.updateCalloutPanel && props.updateCalloutPanel('krDrawer');
-								}, 500);
-							}*/
+							setSaveClicked(true);
+							if (!isSaveButtonActive(true)) {
+								handleNext(2);
+							}
 						}}
 						handleCancelClick={(e: any) => {
 							checkAssignContributorUpdated(e);
 						}}
 						hideDefaultButton={false}
-						isSaveButtonDisabled={hasError}
-						saveButtonText={saveButtonText}
+						saveButtonText={'Save'}
 						showBackButton={true}
 						backButton={
 							<Button
@@ -673,9 +626,9 @@ export const ContributorList: React.FC<any> = (props) => {
 export const CurrentInputValue = (props: any) => {
 	return (
 		<TextField
-			className='current-value'
+			className='current-value helperText-bottom'
 			id='current-value'
-			label={'Start'}
+			//label={'Start'}
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['startValue']}
 			fullWidth
@@ -705,7 +658,13 @@ export const CurrentInputValue = (props: any) => {
 			}}
 			error={props.data['invalid'] && props.data['invalid']['startValue'] ? true : false}
 			helperText={
-				props.data['invalid'] && props.data['invalid']['startValue'] ? props.data['invalid']['startValue'] : ''
+				props.data['invalid'] && props.data['invalid']['startValue'] ? (
+					<>
+						<ErrorIcon /> {props.data['invalid']['startValue']}
+					</>
+				) : (
+					''
+				)
 			}
 		/>
 	);
@@ -714,9 +673,9 @@ export const CurrentInputValue = (props: any) => {
 export const TargetInputValue = (props: any) => {
 	return (
 		<TextField
-			className='target-value'
+			className='target-value helperText-bottom'
 			id='target-value'
-			label={'Target'}
+			//label={'Target'}
 			placeholder={props.selectedMetricDetail.selectedMetric.metricId === 2 ? '0' : '0'}
 			value={props.data['targetValue']}
 			fullWidth
@@ -746,7 +705,13 @@ export const TargetInputValue = (props: any) => {
 			}}
 			error={props.data['invalid'] && props.data['invalid']['targetValue'] ? true : false}
 			helperText={
-				props.data['invalid'] && props.data['invalid']['targetValue'] ? props.data['invalid']['targetValue'] : ''
+				props.data['invalid'] && props.data['invalid']['targetValue'] ? (
+					<>
+						<ErrorIcon /> {props.data['invalid']['targetValue']}
+					</>
+				) : (
+					''
+				)
 			}
 		/>
 	);

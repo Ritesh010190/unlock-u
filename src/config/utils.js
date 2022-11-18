@@ -1030,6 +1030,23 @@ export const getLevelOneData = (orgChartData, currentItem) => {
 	}
 };
 
+export const checkNumber = (keyName, value, selectedCurrency) => {
+	const regexp = /^[0-9\b]+$/;
+	const regexpWithDecimal = /^(\d*\.)?\d+$/;
+	if (Boolean(selectedCurrency)) {
+		// this is for decimal
+		if (value === '' || regexpWithDecimal.test(value)) {
+			return value;
+		}
+	} else {
+		// this is for number only
+		if (value === '' || regexp.test(value)) {
+			return value;
+		}
+	}
+	return '';
+};
+
 export const objDiff = (arrayObj1, arrayObj2) => {
 	return arrayObj1.filter((elem) => !arrayObj2.find(({ checkInDetails }) => elem.checkInDetails === checkInDetails));
 };
