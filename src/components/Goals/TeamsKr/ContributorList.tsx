@@ -207,17 +207,20 @@ export const ContributorList: React.FC<any> = (props) => {
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
 			const selectedUsersDataList = selectedUsersData.map((item:any)=>item);
-			selectedUsersDataList.forEach((userData: any) => {
-				if (userData.targetValue === 0 || userData.targetValue === '' || userData.targetValue === userData.startValue) {
+			selectedUsersDataList.forEach((item: any) => {
+				const start = parseInt(item.startValue === '' ? 0 : item.startValue);
+				const target = parseInt(item.targetValue === '' ? 0 : item.targetValue);
+				if (!item.isKrOwner && target === 0) {
+					item['invalid'] = {};
+					item['invalid']['targetValue'] = t('targetEmpty');
 					isError = true;
-					if(saveClicked || checkValid){
-						userData['invalid'] = {};
-						if (userData.targetValue === 0 || userData.targetValue === '') {
-							userData['invalid']['targetValue'] = 'Error';
-						} else {
-							userData['invalid']['targetValue'] = 'Current and Target value is same';
-						}
-					}
+				} else if (
+					(item.isKrOwner && (target > 0 && start === target)) ||
+					(!item.isKrOwner && (start === target))
+				) {
+					item['invalid'] = {};
+					item['invalid']['targetValue'] = t('startTargetSame');
+					isError = true;
 				}
 			});
 			setSelectedUsersData(selectedUsersDataList);
