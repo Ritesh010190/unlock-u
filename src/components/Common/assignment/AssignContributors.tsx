@@ -90,7 +90,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		event: null,
 		data: { metricId: '', type: '', date: '' },
 	};
-	const [modalProps, setModalProps] = useState(staticModalProps);
+	const [modalProps, setModalProps] = useState<any>(staticModalProps);
 	const [hideDefaultButton, setHideDefaultButton] = useState<boolean>(false);
 	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
@@ -106,6 +106,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [completeOrgData, setCompleteOrgData] = React.useState<any[]>([]);
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [disabledNodes, setDisabledNodes] = React.useState<any>([]);
+	const [deletedContributor, setDeletedContributor] = React.useState<any>({});
 
 	useEffect(() => {
 		if (actionType === 'editKR') {
@@ -570,6 +571,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		showMessage: boolean = true
 	) => {
 		const { isAddedNew, employeeId, goalId } = contributor;
+		setDeletedContributor(contributor);
 		if (isAddedNew) {
 			if (updateContributor) {
 				const updatedContributorDetails =
@@ -943,6 +945,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 			{showTeamsOkr && (
 				<TeamsKr
 					{...props}
+					setDeletedContributor={setDeletedContributor}
+					deletedContributor={deletedContributor}
 					disabledNodes={disabledNodes}
 					selectedValues={selectedValues}
 					setSelectedValues={setSelectedValues}
@@ -992,6 +996,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				<IndividualKr
 					{...props}
 					t={t}
+					setDeletedContributor={setDeletedContributor}
+					deletedContributor={deletedContributor}
 					open={addContributorOpen}
 					setOpen={setAddContributorOpen}
 					completeOrgData={completeOrgData}

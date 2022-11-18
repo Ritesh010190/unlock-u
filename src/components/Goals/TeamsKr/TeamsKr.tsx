@@ -42,6 +42,8 @@ export const TeamsKr: React.FC<any> = (props) => {
 		setShowAssignKrTitleCallouts,
 		calloutsData,
 		onDeleteContributor,
+		deletedContributor,
+		setDeletedContributor,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -62,6 +64,21 @@ export const TeamsKr: React.FC<any> = (props) => {
 			setTeamDetails(completeOrgData[0]);
 		}
 	}, [completeOrgData]);
+
+	useEffect(() => {
+		if(deletedContributor && deletedContributor.employeeId) {
+			let sTeams: any = []
+			let extstingList = selectedUsersData.filter((item:any) => {
+				if(item.employeeId !== deletedContributor.employeeId) {
+					sTeams.push(item.id);
+				}
+				return item.employeeId !== deletedContributor.employeeId
+			});
+			setSelectedTeamIds(sTeams);
+			setSelectedUsersData(extstingList);
+			setDeletedContributor({})
+		}
+	}, [deletedContributor]);
 
 	useEffect(() => {
 		if (
