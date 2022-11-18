@@ -78,6 +78,7 @@ import {
 	getKRListingApi,
 	getTaskListAPI,
 	postCheckInImportAPI,
+	fetchEngagementReportAPI,
 	underAssignAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
@@ -462,6 +463,12 @@ export const downloadPdf = (data) => {
 export const fetchStatusReport = (data) => {
 	return () => {
 		return fetchStatusReportAPI(data);
+	};
+};
+
+export const getStatusReport = (data) => {
+	return () => {
+		return fetchEngagementReportAPI(data);
 	};
 };
 
