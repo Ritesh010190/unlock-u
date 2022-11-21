@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Box, ClickAwayListener, Link, List, ListItem, TextField, Typography } from '@material-ui/core';
 import Select from 'react-select';
-import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { BackArrow, RightArrowIcon } from '../../../config/svg/GlobalSvg';
 import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
@@ -16,6 +16,9 @@ import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
 import { useDispatch, useSelector } from 'react-redux';
 import { getKrListing } from '../../../action/myGoal';
+import { OKRButton } from '../../Common/OKRButton';
+import { CancelIcon } from '../../../config/svg/Action';
+import { LeftArrow, RightArrow } from '../../../config/svg/ArrowSvg';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const { userDetail, checkInResult, showApiMsgs, checkinMasterData, getCheckinMasterData } = props;
@@ -31,6 +34,15 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	// const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	// const [linkedKr, setLinkedKr] = useState<any>({});
 	const [allTasks, setAllTasks] = useState<any>([]);
+	const [open, setOpen] = React.useState(false);
+
+	const handleClick = () => {
+		setOpen((prev) => !prev);
+	};
+
+	const handleClickAway = () => {
+		setOpen(false);
+	};
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue !== tabSelected) {
@@ -461,6 +473,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									handleSelectDate={handleSelectDate}
 								/>
 							)}
+						
 						</Box>
 						<WeekRangeTabPanel>
 							{isDataLoaded ? (
@@ -493,24 +506,31 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							)}
 						</WeekRangeTabPanel>
 					</Box>
-					{/* <Box className='col-one-third'>
-						<GlobalSearch
-							{...props}
-							module={'myGoal'}
-							fetchCycleUsers={true}
-							customClass={'user-quick-search-type2'}
-							placeHolderText={t('searchPeopleText')}
-							onSelectedUser={onSelectedUser}
-							customId={'weekly-checkins-src'}
-						/>
-						<MembersList
-							{...props}
-							directReporteesLoaded={directReporteesLoaded}
-							directReportees={directReportees}
-							getUserName={getUserName}
-							handleUserClick={onSelectedUser}
-						/>
-					</Box> */}
+
+					<Box className={`check-ins-direct-reportees ${open ? 'active' : ''}`}>
+						<Box className='action-btn'>
+							<OKRButton icon={<LeftArrow />} className={'iconBtn right-icon'} handleClick={handleClick} />
+							<OKRButton icon={<CancelIcon />} className={'iconBtn cancel-icon'} handleClick={handleClickAway} />
+						</Box>
+						<Box className='member-list-wrap'>
+							<GlobalSearch
+								{...props}
+								module={'myGoal'}
+								fetchCycleUsers={true}
+								customClass={'user-quick-search-type2'}
+								placeHolderText={t('searchPeopleText')}
+								onSelectedUser={onSelectedUser}
+								customId={'weekly-checkins-src'}
+							/>
+							<MembersList
+								{...props}
+								directReporteesLoaded={directReporteesLoaded}
+								directReportees={directReportees}
+								getUserName={getUserName}
+								handleUserClick={onSelectedUser}
+							/>
+						</Box>
+					</Box>
 				</Box>
 			</Box>
 

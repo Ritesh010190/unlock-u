@@ -37,6 +37,8 @@
 		@include border-radius(6px);
 		@include flex;
 		@include justify-content('space-between');
+		position: relative;
+		overflow: hidden;
 		.col-one {
 			width: 100%;
 			padding: 0 30px;
@@ -100,6 +102,80 @@
 
 		.user-quick-search-type2 {
 			margin-top: 1.25em;
+			min-width: 348px !important;
+			.rbt-menu#async-pagination {
+				min-width: 350px !important;
+			}
+		}
+		/** checkins css start here**/
+		.check-ins-direct-reportees {
+			width: 431px;
+			padding: 45px 30px;
+			border-left: 1px solid $color-hover;
+			background: #f4f8ff;
+			border-left: 1.4px solid #efefef;
+			@include border-radius(0px 6px 6px 0px);
+			position: absolute;
+			right: -400px;
+			top: 0px;
+			height: 100%;
+			@include transition(0.1s);
+
+			.action-btn {
+				@include flex;
+				@include align-items(center);
+				@include justify-content(space-between);
+				position: absolute;
+				width: 100%;
+				top: 0px;
+				right: 0px;
+				.iconBtn {
+					width: 24px;
+					height: 24px;
+					@include border-radius(100%);
+					margin-top: 16px;
+					margin-right: 15px;
+					padding: 0px;
+					&:hover {
+						background: none;
+					}
+					&.right-icon {
+						border: 1.4px solid $color-primary1;
+						background: #f4f8ff;
+						margin-left: -12px;
+						svg {
+							width: 10px;
+							height: 10px;
+							path {
+								fill: $color-primary1;
+								stroke: $color-primary1;
+								stroke-width: 2px;
+							}
+						}
+					}
+					&.cancel-icon {
+						svg {
+							width: 24px;
+							height: 24px;
+						}
+					}
+				}
+			}
+			&.active {
+				right: 0px;
+				@include box-shadow(-3px 0px 10px rgba(41, 41, 41, 0.12));
+				.right-icon {
+					opacity: 0;
+					pointer-events: none;
+				}
+			}
+
+			.member-list-wrap {
+				position: -webkit-sticky;
+				position: sticky;
+				top: 0px;
+				right: 0px;
+			}
 		}
 	}
 }
@@ -178,16 +254,29 @@
 	// 	}
 	// }
 }
-
+/**team member css start here**/
+.reportees-team-list.MuiList-root {
+	margin-top: 0.625em;
+	> .MuiListItem-root {
+		display: block;
+		padding: 0px 0 10px 0;
+		border-bottom: 1.4px solid #efefef;
+		margin-bottom: 10px;
+		.team-details {
+			//margin-bottom: 10px !important;
+		}
+	}
+}
+/**team member css end here**/
 /**member list css start here**/
 .reportees-members {
 	margin-top: 2.25em;
-
 	> h5 {
-		padding: 0 0.625em !important;
+		//padding: 0 0.625em !important;
 	}
 	.reportees-members-list {
 		margin-top: 0.625em;
+		padding-left: 40px;
 		li {
 			padding: 10px 0.625em;
 			@include align-items(flex-start);
@@ -229,6 +318,7 @@
 }
 /* Weekly Checkins Questions Answers */
 .ques-ans-area {
+	padding-right: 30px;
 	.ques-ans-head {
 		@include flex;
 		@include justify-content(flex-end);
