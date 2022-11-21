@@ -157,9 +157,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 						{/* <Typography variant='h5' className='under-assigned'>
 							{t('underAssigned')}
 						</Typography> */}
-						{/* <Typography variant='h5' className='over-assigned'>
-							{t('overAssigned')}
-						</Typography> */}
+						{keyAttribute?.keyValueDeviation > 0 && <Typography variant='h5' className='over-assigned'>
+							{t('overAssigned')} {keyAttribute?.keyValueDeviation}
+						</Typography>}
 					</Box>
 					{filteredConList && filteredConList.length ? (
 						<Box className='kr-contributor-listing' onClick={() => {}}>

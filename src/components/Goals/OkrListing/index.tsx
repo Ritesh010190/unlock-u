@@ -443,6 +443,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				setModalProps({ open: false, type: '', message: '', module: '' });
 			}
 		} else {
+			setModalProps({ open: false, type: '', message: '', module: '' });
 			handleCloseObjectiveModal(event, type);
 		}
 	};
