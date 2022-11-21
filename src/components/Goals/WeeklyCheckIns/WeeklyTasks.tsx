@@ -673,6 +673,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 												id='accomplish-answer'
 												placeholder={t('typeToLinkKrLevel')}
 												value={task.taskName}
+												multiline
 												onChange={(e) => handleTaskChange(e, index)}
 												InputProps={{
 													endAdornment:
