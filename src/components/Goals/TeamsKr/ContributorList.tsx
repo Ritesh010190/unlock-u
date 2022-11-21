@@ -362,7 +362,7 @@ export const ContributorList: React.FC<any> = (props) => {
 												{t('overAssigned')}
 											</Typography> */}
 										</Box>
-										<Box className='kr-contributor-listing' onClick={() => {}}>
+										<Box className='kr-contributor-listing' onClick={() => { }}>
 											<Box className='kr-contributor-list-head'>
 												<List component='ul'>
 													<ListItem className='user-col1'>
@@ -459,11 +459,30 @@ export const ContributorList: React.FC<any> = (props) => {
 																				) : (
 																					''
 																				)} */}
-																				{selectedUser.isKrOwner && (
+																				{selectedUser.isKrOwner ? (
 																					<Box className='owner-tag'>
 																						<span className='owner-chip'>{t('mySelfTab')}</span>
 																					</Box>
-																				)}
+																				) : (selectedUser?.isExternal && (
+																					<Box
+																						className='teams-chips'
+																						id={`kr-contributor-team-${selectedUser.employeeId}`}
+																					>
+																						<Tooltip
+																							title={
+																								!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																									? t('externalContributorTooltip')
+																									: ''
+																							}
+																							arrow
+																						>
+																							<span className='external-link'>
+																								{' '}
+																								<ExternalContributorIcon />{' '}
+																							</span>
+																						</Tooltip>
+																					</Box>
+																				))}
 
 																				{/* {selectedUser && selectedUser?.teamName && (
 																					<Box
@@ -611,7 +630,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						isAnyDrawerOpened={props.isAnyDrawerOpened}
 						appDrawerInfo={props.appDrawerInfo}
 						drawerClassName={'main-drawer-panel main-drawer-subpanel'}
-						// hideCloseIcon={true}
+					// hideCloseIcon={true}
 					/>
 				</Box>
 			) : (

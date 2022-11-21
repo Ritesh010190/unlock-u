@@ -172,8 +172,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			teamName: childData.organisationName,
 			teambackGroundColorCode: childData.backGroundColorCode,
 			teamcolorCode: childData.colorCode,
-			startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
-			targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+			startValue: 0,
+			targetValue: 0,
 			isAddedNew: true,
 		};
 	};
