@@ -156,7 +156,7 @@ export default function DownloadReports(props) {
 							/>
 						</MenuItem>
 
-						<MenuItem className='reports-download' onClick={progressReport}>
+						{/* <MenuItem className='reports-download' onClick={progressReport}>
 							<DownloadReportIcon />
 							{progressLoader && (
 								<Box className='spinner'>
@@ -182,7 +182,7 @@ export default function DownloadReports(props) {
 								ref={progressRef}
 								target='_blank'
 							/>
-						</MenuItem>
+						</MenuItem> */}
 						{userDetail.directReports ? (
 							<MenuItem className='reports-download' onClick={() => { feedbackReport(1) }}>
 								<DownloadReportIcon />
