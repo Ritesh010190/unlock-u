@@ -264,11 +264,30 @@ export const KrContributorList: React.FC<any> = (props) => {
 																) : (
 																	<Typography variant='subtitle2'>{item.designation}</Typography>
 																)} */}
-																{item.isKrOwner && (
+																{item.isKrOwner ? (
 																	<Box className='owner-tag'>
 																		<span className='owner-chip'>{t('mySelfTab')}</span>
 																	</Box>
-																)}
+																) : (item?.isExternal && (
+																	<Box
+																		className='teams-chips'
+																		id={`kr-contributor-team-${item.employeeId}`}
+																	>
+																		<Tooltip
+																			title={
+																				!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																					? t('externalContributorTooltip')
+																					: ''
+																			}
+																			arrow
+																		>
+																			<span className='external-link'>
+																				{' '}
+																				<ExternalContributorIcon />{' '}
+																			</span>
+																		</Tooltip>
+																	</Box>
+																))}
 																{/* {item && item.teamName && (
 																	<Box className='teams-chips'>
 																		{item?.isExternal && (

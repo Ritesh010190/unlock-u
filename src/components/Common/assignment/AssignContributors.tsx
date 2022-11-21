@@ -577,7 +577,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		updateContributor: boolean = true,
 		showMessage: boolean = true
 	) => {
-		const { isAddedNew, employeeId, goalId } = contributor;
+		const { isAddedNew, employeeId, goalId, targetValue } = contributor;
 		setDeletedContributor(contributor);
 		if (isAddedNew) {
 			if (updateContributor) {
@@ -585,6 +585,21 @@ export const AssignContributors: React.FC<any> = (props) => {
 					contributorDetails && contributorDetails.length
 						? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
 						: [];
+				
+				if(updatedContributorDetails.length>0 && updatedContributorDetails[0].isKrOwner){
+					updatedContributorDetails[0].targetValue = parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
+				}
+				if (treeNodesData) {
+					let treeNodesDataCp: any = treeNodesData.map((item: any)=> item); 
+					if (goalTypeId === 2 && treeNodesDataCp.length > 0 && treeNodesDataCp[0].isKrOwner) {
+						treeNodesDataCp[0].targetValue = parseInt(treeNodesDataCp[0].targetValue) + parseInt(targetValue);
+					} else if(goalTypeId === 1) {
+						if(treeNodesDataCp.length>0 && treeNodesDataCp?.children?.length>0 && treeNodesDataCp?.children[0].isKrOwner) {
+							treeNodesDataCp.children[0].targetValue = parseInt(treeNodesDataCp.children[0].targetValue) + parseInt(targetValue);
+						}
+					}
+					setTreeNodesData(treeNodesDataCp);
+				}
 				setContributorDetails(updatedContributorDetails);
 				updateKeyAttrDetail('contributors', updatedContributorDetails);
 				if (updatedContributorDetails.length === 0) {
@@ -601,6 +616,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 						contributorDetails && contributorDetails.length
 							? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
 							: [];
+					if(updatedContributorDetails.length>0 && updatedContributorDetails[0].isKrOwner){
+						updatedContributorDetails[0].targetValue = parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
+					}
 					setContributorDetails(updatedContributorDetails);
 					updateKeyAttrDetail('contributors', updatedContributorDetails);
 					if (updatedContributorDetails.length === 0) {
