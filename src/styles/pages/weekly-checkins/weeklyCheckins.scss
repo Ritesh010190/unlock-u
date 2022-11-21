@@ -356,7 +356,10 @@
 				}
 				.accomplish-answer {
 					.MuiInputBase-root {
+						position: relative;
 						.MuiInputBase-input {
+							box-sizing: border-box;
+							width: calc(100% - 206px);
 							background-color: transparent;
 						}
 						&.Mui-focused {
@@ -364,7 +367,11 @@
 								box-shadow: none;
 							}
 						}
-						.MuiInputAdornment-positionStart {
+						.MuiInputAdornment-root {
+							height: auto;
+							position: absolute;
+							right: 10px;
+							top: 5px;
 							.MuiTypography-body1 {
 								font-size: $font-size-h5;
 								color: rgba($color-primary2, 0.5);
@@ -379,23 +386,22 @@
 					}
 				}
 				.linked-kr-chip-box {
-					padding-left: 10px;
-					position: relative;
 					@include flex;
 					@include align-items(center);
-					max-width: 200px;
-					height: 30.2px;
+					@include justify-content(flex-end);
+					width: 206px;
+					height: 32px;
 					position: absolute;
-					right: 13.4px;
+					right: 0;
 					top: 1.4px;
 					@include border-radius(6px);
-					background: $color-bg-form;
 					.linked-kr-chip {
+						margin: 0 10px;
+						@include flex;
+						@include align-items(center);
 						cursor: pointer;
 						padding: 0 10px;
 						height: 18px;
-						@include flex;
-						@include align-items(center);
 						font-size: $font-size-h6;
 						color: $color-secondary1;
 						font-weight: $font-weight-bold;
