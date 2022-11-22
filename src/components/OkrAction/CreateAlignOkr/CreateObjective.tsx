@@ -622,6 +622,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 							if (item.contributors.length > 0 && item.contributors[0].isKrOwner) {
 								item.contributors[0].teamId = goalsAttribute.teamId ? goalsAttribute.teamId : objectiveDetail.teamId;
 								item.contributors[0].teamName = goalsAttribute.teamName ? goalsAttribute.teamName : objectiveDetail.teamName;
+								if (item.contributors[0].checkEdited) {
+									item.contributors[0].startDate = goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate;
+									item.contributors[0].dueDate = goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate;
+								}
 							}
 							return item;
 						})

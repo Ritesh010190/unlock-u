@@ -205,11 +205,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			selectedUsersDataList.forEach((item: any) => {
 				const start = parseInt(item.startValue === '' ? 0 : item.startValue);
 				const target = parseInt(item.targetValue === '' ? 0 : item.targetValue);
-				if (!item.isKrOwner && target === 0) {
-					item['invalid'] = {};
-					item['invalid']['targetValue'] = t('targetEmpty');
-					isError = true;
-				} else if ((item.isKrOwner && target > 0 && start === target) || (!item.isKrOwner && start === target)) {
+				if((item.isKrOwner && target > 0 && start === target) || (!item.isKrOwner && start === target)) {
 					item['invalid'] = {};
 					item['invalid']['targetValue'] = t('startTargetSame');
 					isError = true;
@@ -337,6 +333,19 @@ export const ContributorList: React.FC<any> = (props) => {
 		setSubModalProps(false);
 	};
 
+	const getMetricCurrencyIconString = (value: any) => {
+		let component: string = '';
+		if (selectedMetricDetail.selectedMetric.name === 'Currency') {
+			component = (selectedMetricDetail.selectedCurrencyDetail.symbol ? selectedMetricDetail.selectedCurrencyDetail.symbol : 'Dollar') + ''+ value;
+		} else if (selectedMetricDetail.selectedMetric.name === 'Percentage') {
+			component = value+'%';
+		} else if (selectedMetricDetail.selectedMetric.name === 'Numbers') {
+			component = '#'+value;
+		} else if (selectedMetricDetail.selectedMetric.metricId === 4 || selectedMetricDetail.selectedMetric.metricId === 5) {
+			component = selectedMetricDetail.selectedMetric.description + ' '+ value;
+		}
+		return component;
+	};
 	return (
 		<Fragment>
 			{open ? (
@@ -358,11 +367,11 @@ export const ContributorList: React.FC<any> = (props) => {
 											{/* <Typography variant='h5' className='under-assigned'>
 												{t('underAssigned')}
 											</Typography> */}
-											{/* <Typography variant='h5' className='over-assigned'>
-												{t('overAssigned')}
-											</Typography> */}
+											{ keyAttribute?.keyValueDeviation > 0 && <Typography variant='h5' className='over-assigned'>
+												{t('overAssigned')} {getMetricCurrencyIconString(keyAttribute?.keyValueDeviation)}
+											</Typography> }
 										</Box>
-										<Box className='kr-contributor-listing' onClick={() => {}}>
+										<Box className='kr-contributor-listing' onClick={() => { }}>
 											<Box className='kr-contributor-list-head'>
 												<List component='ul'>
 													<ListItem className='user-col1'>
@@ -459,11 +468,30 @@ export const ContributorList: React.FC<any> = (props) => {
 																				) : (
 																					''
 																				)} */}
-																				{selectedUser.isKrOwner && (
+																				{selectedUser.isKrOwner ? (
 																					<Box className='owner-tag'>
 																						<span className='owner-chip'>{t('mySelfTab')}</span>
 																					</Box>
-																				)}
+																				) : (selectedUser?.isExternal && (
+																					<Box
+																						className='teams-chips'
+																						id={`kr-contributor-team-${selectedUser.employeeId}`}
+																					>
+																						<Tooltip
+																							title={
+																								!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																									? t('externalContributorTooltip')
+																									: ''
+																							}
+																							arrow
+																						>
+																							<span className='external-link'>
+																								{' '}
+																								<ExternalContributorIcon />{' '}
+																							</span>
+																						</Tooltip>
+																					</Box>
+																				))}
 
 																				{/* {selectedUser && selectedUser?.teamName && (
 																					<Box
@@ -611,7 +639,7 @@ export const ContributorList: React.FC<any> = (props) => {
 						isAnyDrawerOpened={props.isAnyDrawerOpened}
 						appDrawerInfo={props.appDrawerInfo}
 						drawerClassName={'main-drawer-panel main-drawer-subpanel'}
-						// hideCloseIcon={true}
+					// hideCloseIcon={true}
 					/>
 				</Box>
 			) : (

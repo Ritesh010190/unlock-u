@@ -138,10 +138,23 @@ export const AssignContributors: React.FC<any> = (props) => {
 			callTreeNodes(event);
 		}
 	};
-
 	const getMinDate = (date: any, okrDate: any) => {
 		const datesDifferenceInDays = moment(new Date(okrDate)).isAfter(new Date(formatDate(date) || new Date()), 'days');
 		return datesDifferenceInDays ? okrDate : date;
+	};
+
+	const getMetricCurrencyIcon = (value: any) => {
+		let component: string = '';
+		if (selectedMetricDetail.selectedMetric.name === 'Currency') {
+			component = (selectedMetricDetail.selectedCurrencyDetail.symbol ? selectedMetricDetail.selectedCurrencyDetail.symbol : 'Dollar') + ''+ value;
+		} else if (selectedMetricDetail.selectedMetric.name === 'Percentage') {
+			component = value+'%';
+		} else if (selectedMetricDetail.selectedMetric.name === 'Numbers') {
+			component = '#'+value;
+		} else if (selectedMetricDetail.selectedMetric.metricId === 4 || selectedMetricDetail.selectedMetric.metricId === 5) {
+			component = selectedMetricDetail.selectedMetric.description + ' '+ value;
+		}
+		return component;
 	};
 
 	const callTreeNodes = (event: any, scrollerId = '') => {
@@ -577,7 +590,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		updateContributor: boolean = true,
 		showMessage: boolean = true
 	) => {
-		const { isAddedNew, employeeId, goalId } = contributor;
+		const { isAddedNew, employeeId, goalId, targetValue, startValue } = contributor;
 		setDeletedContributor(contributor);
 		if (isAddedNew) {
 			if (updateContributor) {
@@ -585,6 +598,24 @@ export const AssignContributors: React.FC<any> = (props) => {
 					contributorDetails && contributorDetails.length
 						? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
 						: [];
+				
+				if(updatedContributorDetails.length>0 && updatedContributorDetails[0].isKrOwner){
+					updatedContributorDetails[0].targetValue = parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
+					updatedContributorDetails[0].startValue = parseInt(updatedContributorDetails[0].startValue) + parseInt(startValue);
+				}
+				if (treeNodesData) {
+					let treeNodesDataCp: any = treeNodesData.map((item: any)=> item); 
+					if (goalTypeId === 2 && treeNodesDataCp.length > 0 && treeNodesDataCp[0].isKrOwner) {
+						treeNodesDataCp[0].targetValue = parseInt(treeNodesDataCp[0].targetValue) + parseInt(targetValue);
+						treeNodesDataCp[0].startValue = parseInt(treeNodesDataCp[0].startValue) + parseInt(startValue);
+					} else if(goalTypeId === 1) {
+						if(treeNodesDataCp.length>0 && treeNodesDataCp?.children?.length>0 && treeNodesDataCp?.children[0].isKrOwner) {
+							treeNodesDataCp.children[0].targetValue = parseInt(treeNodesDataCp.children[0].targetValue) + parseInt(targetValue);
+							treeNodesDataCp.children[0].startValue = parseInt(treeNodesDataCp.children[0].startValue) + parseInt(startValue);
+						}
+					}
+					setTreeNodesData(treeNodesDataCp);
+				}
 				setContributorDetails(updatedContributorDetails);
 				updateKeyAttrDetail('contributors', updatedContributorDetails);
 				if (updatedContributorDetails.length === 0) {
@@ -601,6 +632,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 						contributorDetails && contributorDetails.length
 							? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
 							: [];
+					if(updatedContributorDetails.length>0 && updatedContributorDetails[0].isKrOwner){
+						updatedContributorDetails[0].targetValue = parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
+					}
 					setContributorDetails(updatedContributorDetails);
 					updateKeyAttrDetail('contributors', updatedContributorDetails);
 					if (updatedContributorDetails.length === 0) {
@@ -727,7 +761,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				message:
 					!contributor.targetValue || contributor.targetValue === ''
 						? t('deleteNewKRContributor')
-						: t('deleteKRContributor', { amount: contributor.targetValue }),
+						: t('deleteKRContributor', { amount: getMetricCurrencyIcon(contributor.targetValue) }),
 				module: 'user',
 				event,
 				data: contributor,
@@ -759,7 +793,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 		} else {
 			if (modalProps.type === 'underAssign') {
 				let contData = modalProps.data.contributors.map((item: any) => item);
-				contData[0].targetValue = parseInt(contData[0].targetValue) + parseInt(modalProps.data.value);
+				if (contData && contData.length > 0 && contData[0].isKrOwner) {
+					if(modalProps.data.deviationOn){
+				        contData[0].startValue = parseInt(contData[0].startValue) + parseInt(modalProps.data.value);
+					} else {
+						contData[0].targetValue = parseInt(contData[0].targetValue) + parseInt(modalProps.data.value);
+					}
+				}
 				closeDrawer(contData, modalProps.data.type);
 			}
 		}
@@ -794,12 +834,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 				setModalProps({
 					open: true,
 					type: 'underAssign',
-					message: t('underAssignAlert', { value: Math.abs(apiRes.data.entity.deviationValue) }),
+					message: t('underAssignAlert', { value: getMetricCurrencyIcon(Math.abs(apiRes.data.entity.deviationValue)) }),
 					module: 'user',
 					event: null,
 					data: {
 						value: Math.abs(apiRes.data.entity.deviationValue),
 						contributors: updatedContributorList,
+						deviationOn: apiRes.data.entity.IsReverseProgress,
 						type,
 					},
 				});
@@ -1103,6 +1144,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					initialCallout={initialCallout}
 					calloutsData={calloutsData}
 					onSaveContributorDetails={onSaveContributorDetails}
+					selectedMetricDetail={selectedMetricDetail}
 				/>
 			)}
 

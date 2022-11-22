@@ -90,7 +90,19 @@ export const KrContributorList: React.FC<any> = (props) => {
 		}
 		return { selectedMetric, selectedCurrencyDetail };
 	};
-
+	const getMetricCurrencyIconString = (value: any) => {
+		let component: string = '';
+		if (selectedMetricDetail?.name === 'Currency') {
+			component = (selectedCurrencyData?.symbol ? selectedCurrencyData?.symbol : 'Dollar') + ''+ value;
+		} else if (selectedMetricDetail?.name === 'Percentage') {
+			component = value+'%';
+		} else if (selectedMetricDetail?.name === 'Numbers') {
+			component = '#'+value;
+		} else if (selectedMetricDetail?.metricId === 4 || selectedMetricDetail?.metricId === 5) {
+			component = selectedMetricDetail.description + ' '+ value;
+		}
+		return component;
+	};
 	const getMetricCurrencyIcon = (item: any) => {
 		let component: React.ReactNode = <></>;
 		if (selectedMetricDetail.name === 'Currency') {
@@ -157,9 +169,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 						{/* <Typography variant='h5' className='under-assigned'>
 							{t('underAssigned')}
 						</Typography> */}
-						{/* <Typography variant='h5' className='over-assigned'>
-							{t('overAssigned')}
-						</Typography> */}
+						{keyAttribute?.keyValueDeviation > 0 && <Typography variant='h5' className='over-assigned'>
+							{t('overAssigned')} {getMetricCurrencyIconString(keyAttribute?.keyValueDeviation)}
+						</Typography>}
 					</Box>
 					{filteredConList && filteredConList.length ? (
 						<Box className='kr-contributor-listing' onClick={() => {}}>
@@ -264,11 +276,30 @@ export const KrContributorList: React.FC<any> = (props) => {
 																) : (
 																	<Typography variant='subtitle2'>{item.designation}</Typography>
 																)} */}
-																{item.isKrOwner && (
+																{item.isKrOwner ? (
 																	<Box className='owner-tag'>
 																		<span className='owner-chip'>{t('mySelfTab')}</span>
 																	</Box>
-																)}
+																) : (item?.isExternal && (
+																	<Box
+																		className='teams-chips'
+																		id={`kr-contributor-team-${item.employeeId}`}
+																	>
+																		<Tooltip
+																			title={
+																				!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																					? t('externalContributorTooltip')
+																					: ''
+																			}
+																			arrow
+																		>
+																			<span className='external-link'>
+																				{' '}
+																				<ExternalContributorIcon />{' '}
+																			</span>
+																		</Tooltip>
+																	</Box>
+																))}
 																{/* {item && item.teamName && (
 																	<Box className='teams-chips'>
 																		{item?.isExternal && (
