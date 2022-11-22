@@ -618,6 +618,13 @@
 								opacity: 1;
 							}
 						}
+						&.not-editable {
+							&:hover {
+								.MuiInputBase-root {
+									border: 1.4px solid transparent;
+								}
+							}
+						}
 						.MuiInputBase-root {
 							border: 1.4px solid transparent;
 							.MuiInputBase-input {

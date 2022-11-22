@@ -647,7 +647,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 					{allTasks.map((task: any, index: number) => (
 						<Box className='ans-box'>
 							{taskText && <Box className='overlayTask' onClick={handleListClick}></Box>}
-							<Box className='accomplish-ans-box'>
+							<Box className={`accomplish-ans-box ${!canCheckInEdit() ? 'not-editable' : ''}`}>
 								<Box
 									className={`accomplish-task-box ${
 										task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : ''
