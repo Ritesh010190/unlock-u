@@ -30,7 +30,8 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		setAnchorElCallouts,
 		initialCallout,
 		calloutsData,
-		onSaveContributorDetails
+		onSaveContributorDetails,
+		selectedMetricDetail,
 	} = props;
 
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
@@ -106,13 +107,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 		list.forEach((item: any) => {
 			const start = parseInt(item.startValue === '' ? 0 : item.startValue);
 			const target = parseInt(item.targetValue === '' ? 0 : item.targetValue);
-			if (!item.isKrOwner && target === 0) {
-				item.targetErrorText = t('targetEmpty');
-				dis = true;
-			} else if (
-				(item.isKrOwner && (target > 0 && start === target)) ||
-				(!item.isKrOwner && (start === target))
-			) {
+			if((item.isKrOwner && target > 0 && start === target) || (!item.isKrOwner && start === target)) {
 				item.targetErrorText = t('startTargetSame');
 				dis = true;
 			}
@@ -150,6 +145,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 							anchorElCallouts={anchorElCallouts}
 							updatedContributorList={updatedContributorList}
 							setUpdatedContributorList={setUpdatedContributorList}
+							selectedMetricDetail={selectedMetricDetail}
 						/>
 					</Box>
 				}

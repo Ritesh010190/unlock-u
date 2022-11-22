@@ -442,7 +442,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				dueDate: okr.dueDate,
 				startDate: okr.startDate,
 				isNewKey: false,
-				goalKeyId: okr.goalObjectiveId,
 				owner: okr.isCoach === true ? okr.owner : userDetail?.employeeId,
 				contributors:[contData]
 			},
