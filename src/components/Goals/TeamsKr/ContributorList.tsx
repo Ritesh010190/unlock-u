@@ -205,11 +205,7 @@ export const ContributorList: React.FC<any> = (props) => {
 			selectedUsersDataList.forEach((item: any) => {
 				const start = parseInt(item.startValue === '' ? 0 : item.startValue);
 				const target = parseInt(item.targetValue === '' ? 0 : item.targetValue);
-				if (!item.isKrOwner && target === 0) {
-					item['invalid'] = {};
-					item['invalid']['targetValue'] = t('targetEmpty');
-					isError = true;
-				} else if ((item.isKrOwner && target > 0 && start === target) || (!item.isKrOwner && start === target)) {
+				if((item.isKrOwner && target > 0 && start === target) || (!item.isKrOwner && start === target)) {
 					item['invalid'] = {};
 					item['invalid']['targetValue'] = t('startTargetSame');
 					isError = true;
@@ -337,6 +333,19 @@ export const ContributorList: React.FC<any> = (props) => {
 		setSubModalProps(false);
 	};
 
+	const getMetricCurrencyIconString = (value: any) => {
+		let component: string = '';
+		if (selectedMetricDetail.selectedMetric.name === 'Currency') {
+			component = (selectedMetricDetail.selectedCurrencyDetail.symbol ? selectedMetricDetail.selectedCurrencyDetail.symbol : 'Dollar') + ''+ value;
+		} else if (selectedMetricDetail.selectedMetric.name === 'Percentage') {
+			component = value+'%';
+		} else if (selectedMetricDetail.selectedMetric.name === 'Numbers') {
+			component = '#'+value;
+		} else if (selectedMetricDetail.selectedMetric.metricId === 4 || selectedMetricDetail.selectedMetric.metricId === 5) {
+			component = selectedMetricDetail.selectedMetric.description + ' '+ value;
+		}
+		return component;
+	};
 	return (
 		<Fragment>
 			{open ? (
@@ -359,7 +368,7 @@ export const ContributorList: React.FC<any> = (props) => {
 												{t('underAssigned')}
 											</Typography> */}
 											{ keyAttribute?.keyValueDeviation > 0 && <Typography variant='h5' className='over-assigned'>
-												{t('overAssigned')}{keyAttribute?.keyValueDeviation}
+												{t('overAssigned')} {getMetricCurrencyIconString(keyAttribute?.keyValueDeviation)}
 											</Typography> }
 										</Box>
 										<Box className='kr-contributor-listing' onClick={() => { }}>

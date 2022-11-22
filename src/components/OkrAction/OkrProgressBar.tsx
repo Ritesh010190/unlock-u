@@ -647,7 +647,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const getActionableProgressBar = () => {
 		return (
 			<Box>
-				{okr?.ownTargetValue === 0 ? (
+				{okr?.ownTargetValue === 0 && okr?.ownStartValue === 0 ? (
 					<Paper>
 						<Box className='popup-progress-top'>
 							<Box className='popup-progress-area'>

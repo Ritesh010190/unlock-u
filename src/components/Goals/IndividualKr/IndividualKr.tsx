@@ -226,6 +226,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 					{currentScreen === 1 ? (
 						<ContributorList
 							{...props}
+							selectedMetricDetail={selectedMetricDetail}
 							handleBack={handleBack}
 							handleNext={handleNext}
 							handleCancel={handleCancel}
