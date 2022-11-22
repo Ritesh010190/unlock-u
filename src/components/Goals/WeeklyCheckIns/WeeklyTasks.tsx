@@ -139,13 +139,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		}
 	};
 
-	const canEditOrModify = () => {
-		if (currentUser) {
-			return false;
-		}
-		return true;
-	};
-
 	const handleTaskUpdate = async (task: any) => {
 		let tasksCopy = [...allTasks];
 		let data = {
@@ -344,16 +337,20 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if (!openKrList) {
-			inputRef.current.focus();
+		if (canCheckInEdit()) {
+			if (!openKrList) {
+				inputRef.current.focus();
+			}
 		}
 	}, [openKrList]);
 
 	useEffect(() => {
-		if (!openDeleteDialog.open && editorText === '') {
-			inputRef.current.blur();
-		} else {
-			inputRef.current.focus();
+		if (canCheckInEdit()) {
+			if (!openDeleteDialog.open && editorText === '') {
+				inputRef.current.blur();
+			} else {
+				inputRef.current.focus();
+			}
 		}
 	}, [openDeleteDialog]);
 
@@ -482,7 +479,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 	return (
 		<>
-			{canEditOrModify() ? (
+			{canCheckInEdit() ? (
 				<Box className='ans-box'>
 					<TextField
 						inputRef={inputRef}
@@ -796,7 +793,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 											<Typography>{task.taskName}</Typography>
 										</Box>
 									)}
-									{canEditOrModify() && !isPastCycle && task?.isEditMode ? (
+									{canCheckInEdit() && !isPastCycle && task?.isEditMode ? (
 										<Box className='accomplish-task-actions'>
 											<OKRButton
 												className='acc-task-cancel-btn'
@@ -820,7 +817,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 									) : null}
 								</Box>
 
-								{canEditOrModify() && !task?.isCompleted && !task.disabled && !isPastCycle ? (
+								{canCheckInEdit() && !task?.isCompleted && !task.disabled && !isPastCycle ? (
 									<OKRButton
 										handleClick={(e) => handleDeleteTask(e, task)}
 										className='delete-btn'
@@ -839,7 +836,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 					<NoRecord
 						{...props}
 						noRecordHead={t('noTaskHead')}
-						noRecordMsg={canEditOrModify() ? t('noTaskMessage') : ''}
+						noRecordMsg={canCheckInEdit() ? t('noTaskMessage') : ''}
 						noRecordImg={NotesImg}
 						noImgWidth={148}
 					/>

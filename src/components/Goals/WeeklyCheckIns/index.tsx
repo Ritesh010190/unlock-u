@@ -19,6 +19,7 @@ import { getKrListing } from '../../../action/myGoal';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon } from '../../../config/svg/Action';
 import { LeftArrow, RightArrow } from '../../../config/svg/ArrowSvg';
+import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const { userDetail, checkInResult, showApiMsgs, checkinMasterData, getCheckinMasterData } = props;
@@ -435,6 +436,16 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				<Box className='check-ins-content'>
 					<Box className='col-one'>
 						<Box className='check-ins-content-head'>
+							{checkIfNotLoggedInUser() && (
+								<Box className='back-to-main'>
+									<Typography variant='body2'>
+										<Link onClick={handleGoBack} className='back-to-main-link'>
+											<BackArrow /> {t('back')}
+										</Link>
+										{t('watchingCheckins', { name: `${selectedUser.firstName} ${selectedUser.lastName}` })}
+									</Typography>
+								</Box>
+							)}
 							<Box className='user-info'>
 								<Box className='user-img'>
 									{selectedUser && selectedUser.imagePath && selectedUser.imagePath.trim() !== '' ? (
@@ -448,16 +459,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									)}
 								</Box>
 								<Box className='user-info-details'>
-									{checkIfNotLoggedInUser() && (
-										<Box className='back-to-main'>
-											<Typography variant='body2'>
-												<Link onClick={handleGoBack} className='back-to-main-link'>
-													<BackArrow /> {t('back')}
-												</Link>
-												{t('watchingCheckins', { name: `${selectedUser.firstName} ${selectedUser.lastName}` })}
-											</Typography>
-										</Box>
-									)}
 									<Typography variant='h4'>
 										{selectedUser.firstName} {selectedUser.lastName}
 									</Typography>
@@ -473,7 +474,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									handleSelectDate={handleSelectDate}
 								/>
 							)}
-						
 						</Box>
 						<WeekRangeTabPanel>
 							{isDataLoaded ? (
@@ -506,31 +506,36 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							)}
 						</WeekRangeTabPanel>
 					</Box>
+					<ClickAwayListener onClickAway={handleClickAway}>
+						<Box className={`check-ins-right-sidebar `}>
+							<OKRButton
+								icon={open ? <CrossIcon /> : <LeftArrow />}
+								className={`action-btn  ${open ? 'cancel-icon' : 'right-icon'} `}
+								handleClick={handleClick}
+							/>
 
-					<Box className={`check-ins-direct-reportees ${open ? 'active' : ''}`}>
-						<Box className='action-btn'>
-							<OKRButton icon={<LeftArrow />} className={'iconBtn right-icon'} handleClick={handleClick} />
-							<OKRButton icon={<CancelIcon />} className={'iconBtn cancel-icon'} handleClick={handleClickAway} />
+							<Box className={`check-ins-direct-reportees ${open ? 'active' : ''}`}>
+								<Box className='member-list-wrap'>
+									<GlobalSearch
+										{...props}
+										module={'myGoal'}
+										fetchCycleUsers={true}
+										customClass={'user-quick-search-type2'}
+										placeHolderText={t('searchPeopleText')}
+										onSelectedUser={onSelectedUser}
+										customId={'weekly-checkins-src'}
+									/>
+									<MembersList
+										{...props}
+										directReporteesLoaded={directReporteesLoaded}
+										directReportees={directReportees}
+										getUserName={getUserName}
+										handleUserClick={onSelectedUser}
+									/>
+								</Box>
+							</Box>
 						</Box>
-						<Box className='member-list-wrap'>
-							<GlobalSearch
-								{...props}
-								module={'myGoal'}
-								fetchCycleUsers={true}
-								customClass={'user-quick-search-type2'}
-								placeHolderText={t('searchPeopleText')}
-								onSelectedUser={onSelectedUser}
-								customId={'weekly-checkins-src'}
-							/>
-							<MembersList
-								{...props}
-								directReporteesLoaded={directReporteesLoaded}
-								directReportees={directReportees}
-								getUserName={getUserName}
-								handleUserClick={onSelectedUser}
-							/>
-						</Box>
-					</Box>
+					</ClickAwayListener>
 				</Box>
 			</Box>
 
