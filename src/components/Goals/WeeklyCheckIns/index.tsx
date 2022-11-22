@@ -235,36 +235,48 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		return isSameSize && _(x).xorWith(y, _.isEqual).isEmpty();
 	};
 
-	const handleCheckInUpdate = async () => {
+	const handleCheckInUpdate = async (checkinRow?: any) => {
 		setIsDataSaving(true);
-		let setCheckInDataCopy = [...checkInData];
-		let findBlankField = setCheckInDataCopy.filter(
-			(item: any) =>
-				!item.checkInDetails ||
-				item.checkInDetails?.trim() === '' ||
-				item.checkInDetails?.trim() === '<p></p>' ||
-				item.checkInDetails?.trim() === '<p><br></p>'
-		).length;
-
-		setCheckInDataCopy = setCheckInDataCopy.map((item: any) => {
-			return {
-				...item,
-				checkInDetails: item.checkInDetails === null ? '' : item.checkInDetails,
-				checkInDate: selectedDate.startDate,
-			};
-		});
-
-		if (findBlankField === checkInData.length) {
-			// showApiMsgs(t('leastFieldError'), 'error');
-			setIsDataSaving(false);
-		} else {
+		if (checkinRow) {
 			props.showLoader(true);
-			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
+			let submitCheckIn = await props.updateCheckInData([checkinRow]);
 			props.showLoader(false);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
+				setIsDataSaving(false);
 				handleAPImessages(submitCheckIn.data.messageList, 'success');
 				props.isCheckinSubmitted();
 				getCheckInDates();
+			}
+		} else {
+			let setCheckInDataCopy = [...checkInData];
+			let findBlankField = setCheckInDataCopy.filter(
+				(item: any) =>
+					!item.checkInDetails ||
+					item.checkInDetails?.trim() === '' ||
+					item.checkInDetails?.trim() === '<p></p>' ||
+					item.checkInDetails?.trim() === '<p><br></p>'
+			).length;
+
+			setCheckInDataCopy = setCheckInDataCopy.map((item: any) => {
+				return {
+					...item,
+					checkInDetails: item.checkInDetails === null ? '' : item.checkInDetails,
+					checkInDate: selectedDate.startDate,
+				};
+			});
+
+			if (findBlankField === checkInData.length) {
+				// showApiMsgs(t('leastFieldError'), 'error');
+				setIsDataSaving(false);
+			} else {
+				props.showLoader(true);
+				let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
+				props.showLoader(false);
+				if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
+					handleAPImessages(submitCheckIn.data.messageList, 'success');
+					props.isCheckinSubmitted();
+					getCheckInDates();
+				}
 			}
 		}
 	};

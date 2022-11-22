@@ -15,6 +15,7 @@ import {
 	getGoalsDetails,
 	getConversationById,
 	getNoteById,
+	getStatusReport,
 } from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
 import { logoutAction, impersonateUser } from '../../action/signin';
@@ -211,6 +212,7 @@ const mapDispatchToProps = (dispatch) =>
 			currentDashboardTab,
 			isImpersonated,
 			updateImpersonateToastStatus,
+			getStatusReport,
 		},
 		dispatch
 	);

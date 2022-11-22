@@ -265,7 +265,7 @@
 		padding: 1.25em 0 1em 2.625em;
 		.ques-ans-list-inner {
 			position: relative;
-			padding: 1.75em 2em 2.25em;
+			padding: 30px 30px 35px;
 			margin-bottom: 10px;
 			@include flex-direction(column);
 			align-items: unset;
@@ -356,7 +356,10 @@
 				}
 				.accomplish-answer {
 					.MuiInputBase-root {
+						position: relative;
 						.MuiInputBase-input {
+							box-sizing: border-box;
+							width: calc(100% - 206px);
 							background-color: transparent;
 						}
 						&.Mui-focused {
@@ -364,7 +367,11 @@
 								box-shadow: none;
 							}
 						}
-						.MuiInputAdornment-positionStart {
+						.MuiInputAdornment-root {
+							height: auto;
+							position: absolute;
+							right: 10px;
+							top: 5px;
 							.MuiTypography-body1 {
 								font-size: $font-size-h5;
 								color: rgba($color-primary2, 0.5);
@@ -373,28 +380,28 @@
 					}
 					&.accomplish-ans-edit {
 						.MuiInputBase-root {
+							border: 1.4px solid $color-primary1 !important;
 							@include border-radius(6px 6px 0 6px);
 						}
 					}
 				}
 				.linked-kr-chip-box {
-					padding-left: 10px;
-					position: relative;
 					@include flex;
 					@include align-items(center);
-					max-width: 200px;
+					@include justify-content(flex-end);
+					width: 206px;
 					height: 32px;
 					position: absolute;
-					right: 13.4px;
+					right: 0;
 					top: 1.4px;
 					@include border-radius(6px);
-					background: $color-bg-form;
 					.linked-kr-chip {
+						margin: 0 10px;
+						@include flex;
+						@include align-items(center);
 						cursor: pointer;
 						padding: 0 10px;
 						height: 18px;
-						@include flex;
-						@include align-items(center);
 						font-size: $font-size-h6;
 						color: $color-secondary1;
 						font-weight: $font-weight-bold;
@@ -843,9 +850,9 @@
 .link-to-kr-list {
 	z-index: 9;
 	position: absolute;
-	left: 0;
+	left: 20%;
 	top: 100%;
-	width: 100%;
+	width: 80%;
 	max-height: 348px;
 	border: 1.4px solid rgba($color-primary1, 0.5);
 	@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
@@ -862,7 +869,7 @@
 		.MuiTypography-body1 {
 			font-size: $font-size-h5;
 			color: $color-primary1;
-			text-transform: uppercase;
+			font-weight: $font-weight-bold;
 		}
 	}
 	.my-kr-list-box {
@@ -930,5 +937,19 @@
 			margin-left: -9.4px;
 			border-width: 9.4px;
 		}
+	}
+}
+.common-save-loader {
+	position: absolute;
+	right: 0;
+	top: 100%;
+	margin-top: 8px;
+	@include flex;
+	@include justify-content(flex-end);
+	@include align-items(center);
+	svg {
+		margin-right: 2px;
+		width: 14px;
+		height: 14px;
 	}
 }
