@@ -90,7 +90,19 @@ export const KrContributorList: React.FC<any> = (props) => {
 		}
 		return { selectedMetric, selectedCurrencyDetail };
 	};
-
+	const getMetricCurrencyIconString = (value: any) => {
+		let component: string = '';
+		if (selectedMetricDetail?.name === 'Currency') {
+			component = (selectedCurrencyData?.symbol ? selectedCurrencyData?.symbol : 'Dollar') + ''+ value;
+		} else if (selectedMetricDetail?.name === 'Percentage') {
+			component = value+'%';
+		} else if (selectedMetricDetail?.name === 'Numbers') {
+			component = '#'+value;
+		} else if (selectedMetricDetail?.metricId === 4 || selectedMetricDetail?.metricId === 5) {
+			component = selectedMetricDetail.description + ' '+ value;
+		}
+		return component;
+	};
 	const getMetricCurrencyIcon = (item: any) => {
 		let component: React.ReactNode = <></>;
 		if (selectedMetricDetail.name === 'Currency') {
@@ -158,7 +170,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 							{t('underAssigned')}
 						</Typography> */}
 						{keyAttribute?.keyValueDeviation > 0 && <Typography variant='h5' className='over-assigned'>
-							{t('overAssigned')} {keyAttribute?.keyValueDeviation}
+							{t('overAssigned')} {getMetricCurrencyIconString(keyAttribute?.keyValueDeviation)}
 						</Typography>}
 					</Box>
 					{filteredConList && filteredConList.length ? (
