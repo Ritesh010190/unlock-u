@@ -976,7 +976,15 @@ export const getValueFromPercentage = (targetVal, percentage, startValue, curren
 export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 	let percentage = (((currentValue - startValue) / (targetValue - startValue)) * 100).toFixed(2);
 	return percentage > 100 ? 100 : percentage;
+	// if (startValue < targetValue) {
+	// 	let percentage = (((currentValue - startValue) / (targetValue - startValue)) * 100).toFixed(2);
+	// 	return percentage > 100 ? 100 : percentage;
+	// } else {
+	// 	let percentage = (((currentValue - startValue) / (targetValue - startValue)) * 100).toFixed(2);
+	// 	return percentage > 100 ? 100 : percentage;
+	// }
 };
+
 export const openPost = (url, params) => {
 	window.open(url + params.payload, '_blank');
 };
