@@ -123,8 +123,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			}
 
 			let percentage: any;
-			if (okr.importedId === 0) {
-				percentage = getPercentageOfKr(okr?.ownStartValue, okr?.currentValue, okr?.ownTargetValue);
+			if (okr?.ownStartValue === 0 && okr?.ownTargetValue === 0) {
+				percentage = getPercentageOfKr(okr?.startValue, okr?.currentValue, okr?.targetValue);
 			} else {
 				percentage = getPercentageOfKr(okr?.ownStartValue, okr?.currentValue, okr?.ownTargetValue);
 			}
@@ -300,8 +300,15 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				// setProgressValue(score);
 				// let scoreFromPercentage = getValueFromPercentage(okr.targetValue, newValue);
 				// setScoreInNumber(scoreFromPercentage);
-				let score = getPercentageOfKr(okr.ownStartValue, newValue, okr.ownTargetValue);
-				let percentage: any = getPercentageOfKr(okr.ownStartValue, newValue, okr.ownTargetValue);
+				let score: any = 0;
+				let percentage: any = 0;
+				if (okr?.ownStartValue === 0 && okr?.ownTargetValue === 0) {
+					score = getPercentageOfKr(okr?.startValue, newValue, okr?.targetValue);
+					percentage = getPercentageOfKr(okr?.startValue, newValue, okr?.targetValue);
+				} else {
+					score = getPercentageOfKr(okr.ownStartValue, newValue, okr.ownTargetValue);
+					percentage = getPercentageOfKr(okr.ownStartValue, newValue, okr.ownTargetValue);
+				}
 				setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 				setProgressValue(score < 0 ? 0 : score);
 			} else {
