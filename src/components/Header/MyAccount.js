@@ -74,6 +74,7 @@ export default function MyAccount(props) {
 			<Tooltip
 				title={userDetail?.isImpersonatedUser ? `${userDetail.firstName} ${userDetail.lastName}` : t('meLabel')}
 				arrow
+				placement='right'
 			>
 				<IconButton
 					className='profile-btn'
@@ -84,9 +85,9 @@ export default function MyAccount(props) {
 					id='profile-btn'
 				>
 					{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
-						<Avatar className='avatar-type3' src={userDetail.imagePath} />
+						<Avatar src={userDetail.imagePath} />
 					) : userDetail && userDetail.firstName ? (
-						<Avatar className='avatar-type3'>{getUserName(userDetail)}</Avatar>
+						<Avatar>{getUserName(userDetail)}</Avatar>
 					) : (
 						<Avatar></Avatar>
 					)}
@@ -140,7 +141,7 @@ export default function MyAccount(props) {
 					showPersonalFeedback={showPersonalFeedback}
 					userDetail={userDetail}
 					resetPFData={resetPFData}
-					setFeedbackData={() => { }}
+					setFeedbackData={() => {}}
 				/>
 			)}
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}

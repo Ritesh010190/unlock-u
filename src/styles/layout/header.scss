@@ -879,3 +879,107 @@ body {
 		}
 	}
 }
+
+/**left menu drawer css start here**/
+.left-menu-bar.MuiAppBar-root {
+	background: $color-white !important;
+	box-shadow: none !important;
+	z-index: 9990 !important;
+	padding: 10px 15px !important;
+	width: 65px;
+	left: 0px !important;
+	right: auto !important;
+	height: 100vh;
+	text-align: center;
+	border-right: 1.4px solid $color-border-tile;
+	.MuiLinearProgress-root {
+		position: fixed !important;
+		top: 0 !important;
+		z-index: 9999;
+		width: 100%;
+	}
+	.MuiToolbar-root {
+		@include flex;
+		@include justify-content(space-between);
+		@include flex-direction(column);
+		height: 100%;
+		padding: 0px;
+	}
+	.app-logo {
+		margin-bottom: 40px;
+		button {
+			padding: 5px;
+			width: 30px;
+			height: 30px;
+			@include border-radius(100%);
+		}
+	}
+	ul.left-menu-links {
+		> li {
+			padding: 0px;
+			margin-bottom: 14px;
+			@include justify-content(center);
+			text-align: center;
+			.menu-links {
+				position: relative;
+			}
+			button {
+				width: 30px;
+				height: 30px;
+				@include border-radius(6px);
+				svg {
+					width: 16px;
+					height: 16px;
+				}
+				&:hover,
+				&.active {
+					background: $color-hover;
+					svg {
+						path {
+							fill: $color-primary1;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	.user-tab {
+		.profile-btn {
+			padding: 0;
+		}
+	}
+	.left-menu-bottom {
+		margin-bottom: 10px;
+	}
+}
+/**left sub menu css start here**/
+.left-sub-menu-dropdown {
+	width: 240px;
+	background: $color-white;
+	@include border-radius(6px);
+	position: absolute;
+	@include panel-shadow;
+	z-index: 999;
+	// left: 24px !important;
+	// top: 0px;
+	// transform: none !important;
+	//overflow: hidden;
+	ul {
+		max-height: 265px;
+		overflow: auto;
+		@include custom-scrollbar;
+		li {
+			padding: 0.75em 1em;
+			cursor: pointer;
+			svg {
+				width: 16px;
+				height: 16px;
+				margin-right: 1em;
+			}
+			&:hover {
+				background: $color-hover;
+			}
+		}
+	}
+}
