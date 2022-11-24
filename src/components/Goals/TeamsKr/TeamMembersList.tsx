@@ -453,8 +453,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 					if (
 						completeOrgData &&
 						completeOrgData.length > 0 &&
-						selectedTeamIds.length > 0 &&
-						!(disabledNodes.length !== 0 && selectedTeamIds.length === disabledNodes.length)
+						selectedTeamIds.length > 0
 					) {
 						let externalIndex = selectedParents.indexOf('external');
 						externalIndex !== -1 && selectedParents.splice(externalIndex, 1);
