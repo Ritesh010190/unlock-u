@@ -11,6 +11,9 @@ import ImageEditor from '../ImageEditor';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import AvatarEditor from 'react-avatar-editor';
 import { createUUID } from '../../../../config/utils';
+import { useDispatch } from 'react-redux';
+import { addBulkTeamUpload } from '../../../../action/organization';
+import exportFromJSON from 'export-from-json';
 
 export const AddTeam: React.FC<any> = (props) => {
 	const {
@@ -66,6 +69,18 @@ export const AddTeam: React.FC<any> = (props) => {
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 	const [isSaveInProgress, setIsSaveInProgress] = useState(false);
 	const [tlStatus, setTlStatus] = useState(false);
+
+	//=======Bulk Upload state ===========//
+	const [uploadFileData, setUploadFileData] = useState({
+		filePath: '',
+		fileName: '',
+		fileSize: 0,
+		fileType: '',
+		fileUploaded: false,
+	});
+	const [statusLogMessage, setStatusLogMessage] = useState([]);
+	const [bulkTeamEdited, setBulkTeamEdited] = useState<boolean>(false);
+	const [downloadButtonClass, setDownloadButtonClass] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (isEditForm === true && teamDetails) {
@@ -334,9 +349,15 @@ export const AddTeam: React.FC<any> = (props) => {
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
-			createTeam(event);
+			if (selectedAddNewUserTab === 2) {
+				uploadBulkTeam(event);
+			} else {
+				createTeam(event);
+			}
 		} else if (type === 'cancel' || type === 'close') {
 			if (formEdited) {
+				setModalOpen(true);
+			} else if (bulkTeamEdited && selectedAddNewUserTab === 2 && !uploadFileData.fileUploaded) {
 				setModalOpen(true);
 			} else {
 				handleMenuClick(event, 'addNewTeam');
@@ -351,6 +372,14 @@ export const AddTeam: React.FC<any> = (props) => {
 	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
 		event.preventDefault();
 		setselectedAddNewUserTab(newValue);
+		setStatusLogMessage([]);
+		setUploadFileData({
+			filePath: '',
+			fileName: '',
+			fileSize: 0,
+			fileType: '',
+			fileUploaded: false,
+		});
 	};
 
 	const showApiMsgs = (msg: string, variant: any) => {
@@ -546,6 +575,7 @@ export const AddTeam: React.FC<any> = (props) => {
 		if (openUserDrawer) {
 			if (type === 1) {
 				setUserFormEdited(false);
+				setBulkTeamEdited(false);
 				setOpenUserDrawer(false);
 			}
 			setModalOpen(false);
@@ -562,6 +592,72 @@ export const AddTeam: React.FC<any> = (props) => {
 		}
 	};
 
+	//==============Bulk Team Functions start===================//
+
+	/**
+	 * Used hooks to dispatch action
+	 */
+	const dispatch = useDispatch();
+	/**
+	 * handle Upload Bulk Team API response
+	 */
+	const validateBulkTeam = async (file: any) => {
+		const formData = new FormData();
+		formData.append('formFile', file.filePath);
+		setLoader(true);
+		const response: any = await dispatch(addBulkTeamUpload(formData));
+		if (response.data && response.data.status === 200) {
+			setLoader(false);
+			setUploadFileData({
+				...props.uploadFileData,
+				filePath: file.filePath,
+				fileName: file.fileName,
+				fileUploaded: true,
+			});
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages} `, 'success');
+			if (response.data.entityList && response.data.entityList.length > 0) {
+				const errorDetail = response.data.entityList;
+				const isErrorFound = errorDetail.some((element: any) => {
+					if (element.status === 'Error') {
+						return true;
+					}
+					return false;
+				});
+				setDownloadButtonClass(isErrorFound);
+				exportFromJSON({ data: errorDetail, fileName: 'status_report', exportType: 'csv' });
+				setStatusLogMessage(errorDetail);
+			}
+			setTimeout(() => {
+				const selectedEl = document.getElementById('bottom-scroll');
+				if (selectedEl) {
+					selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+				}
+			}, 15);
+			return response.data;
+		} else if (response.data.status === 400) {
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			showApiMsgs(`${messages} `, 'error');
+			setLoader(false);
+		}
+	};
+
+	/**
+	 * handle Upload Bulk Team on click of save
+	 */
+	const uploadBulkTeam = async (e: any) => {
+		if (uploadFileData.fileSize >= 1024) {
+			enqueueSnackbar(t('fileSize1MB'), { variant: 'error', autoHideDuration: 5000 });
+		} else {
+			let fileObj = { filePath: uploadFileData.filePath, fileName: uploadFileData.fileName };
+			validateBulkTeam(fileObj);
+		}
+	};
+	//==============Bulk Team Functions end===================//
 	return (
 		<Fragment>
 			<MainDrawer
@@ -590,10 +686,20 @@ export const AddTeam: React.FC<any> = (props) => {
 							isEditForm={isEditForm}
 							isChildTeam={isChildTeam}
 							uploadedImage={uploadedImage}
+							setUploadFileData={setUploadFileData}
+							uploadFileData={uploadFileData}
+							statusLogMessage={statusLogMessage}
+							setStatusLogMessage={setStatusLogMessage}
+							setBulkTeamEdited={setBulkTeamEdited}
+							downloadButtonClass={downloadButtonClass}
 						/>
 					</Box>
 				}
-				isSaveButtonDisabled={isSaveInProgress === true}
+				isSaveButtonDisabled={
+					isSaveInProgress === true ||
+					(selectedAddNewUserTab === 2 && uploadFileData.fileName === '') ||
+					(selectedAddNewUserTab === 2 && uploadFileData.fileUploaded)
+				}
 				saveButtonText={isEditForm ? t('update') : t('saveBtn')}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}

@@ -59,6 +59,7 @@ import {
 	getWeeklyTrendDetails,
 	peopleViewFeedback,
 	fetchFeedbackReport,
+	underAssign,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import {
@@ -208,6 +209,7 @@ const mapDispatchToProps = (dispatch) =>
 			getWeeklyTrendDetails,
 			peopleViewFeedback,
 			fetchFeedbackReport,
+			underAssign,
 		},
 		dispatch
 	);

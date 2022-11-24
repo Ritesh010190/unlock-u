@@ -142,6 +142,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			anchor='right'
 			open={open || false}
 			transitionDuration={DrawerTransitionSetting}
+			disableEnforceFocus
 		>
 			{/* {!hideCloseIcon && ( */}
 			<Button className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerClose}>

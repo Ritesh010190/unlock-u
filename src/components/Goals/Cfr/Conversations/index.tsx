@@ -205,6 +205,8 @@ export const Conversations: React.FC<any> = (props) => {
 				});
 			}
 		}
+
+		let imageData = elem.getElementsByTagName('img');
 		images.forEach((value: any) => {
 			if (payload.description.includes(value.filePath)) {
 				payload.assignedFiles.push({

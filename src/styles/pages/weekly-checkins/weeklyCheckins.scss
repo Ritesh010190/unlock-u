@@ -37,6 +37,10 @@
 		@include border-radius(6px);
 		@include flex;
 		@include justify-content('space-between');
+		.col-one {
+			width: 100%;
+			padding: 0 30px;
+		}
 		.col-one-third {
 			width: 410px;
 			padding: 0 20px;
@@ -48,16 +52,23 @@
 		}
 		.check-ins-content-head {
 			padding: 40px 0 20px;
+			@include flex;
 			.user-avatar {
 				width: 80px;
 				height: 80px;
 				@include border-radius(100%);
 				font-size: 2em;
+				margin-top: 0px;
 			}
 			.user-info-details {
 				position: relative;
 				flex: 1 1;
 				width: calc(100% - 95px);
+			}
+			.user-info {
+				margin-right: 60px;
+				max-width: 330px;
+				@include align-items(center);
 			}
 		}
 		.back-to-main {
@@ -254,12 +265,36 @@
 		padding: 1.25em 0 1em 2.625em;
 		.ques-ans-list-inner {
 			position: relative;
-			padding: 1.75em 2em 2.25em;
+			padding: 30px 30px 35px;
 			margin-bottom: 10px;
 			@include flex-direction(column);
 			align-items: unset;
 			background: $color-bg-form;
 			@include border-radius(6px);
+			.accomplish-ques-title {
+				@include flex;
+				@include justify-content(space-between);
+				.acc-task-import-btn {
+					padding: 0;
+					max-width: 140px;
+					font-size: $font-size-h6;
+					font-weight: $font-weight-bold;
+					line-height: $line-height5;
+					color: $color-primary1;
+					svg {
+						margin-right: 10px;
+						width: 16px;
+						height: 16px;
+						path,
+						rect {
+							fill: $color-primary1;
+						}
+					}
+					&:hover {
+						background-color: transparent;
+					}
+				}
+			}
 			.qa-list-index {
 				margin-right: 1em;
 				position: absolute;
@@ -278,7 +313,8 @@
 				font-size: $font-size-h5;
 			}
 			.ans-box {
-				margin-top: 15px;
+				position: relative;
+				margin-top: 13px;
 				.MuiFormControl-root {
 					min-width: 100%;
 				}
@@ -296,10 +332,10 @@
 					&:after {
 						display: none;
 					}
-					textarea {
+					.MuiInputBase-input {
 						@include transition(0.25s);
 						height: auto;
-						padding: 1em 1.25em;
+						padding: 7px 12px;
 						font-size: $font-size-h5;
 						line-height: 1.25;
 						//border: 1.4px solid rgba($color-input-field, 0.5);
@@ -308,7 +344,7 @@
 					}
 					&.Mui-focused {
 						textarea {
-							box-shadow: 2px 2px 10px rgba(41, 41, 41, 0.12);
+							@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
 						}
 					}
 				}
@@ -317,6 +353,110 @@
 					line-height: 19px;
 					color: $color-primary2;
 					font-weight: $font-weight-regular;
+				}
+				.accomplish-answer {
+					.MuiInputBase-root {
+						position: relative;
+						.MuiInputBase-input {
+							box-sizing: border-box;
+							width: calc(100% - 206px);
+							background-color: transparent;
+						}
+						&.Mui-focused {
+							.MuiInputBase-input {
+								box-shadow: none;
+							}
+						}
+						.MuiInputAdornment-root {
+							height: auto;
+							position: absolute;
+							right: 10px;
+							top: 5px;
+							.MuiTypography-body1 {
+								font-size: $font-size-h5;
+								color: rgba($color-primary2, 0.5);
+							}
+						}
+					}
+					&.accomplish-ans-edit {
+						.MuiInputBase-root {
+							border: 1.4px solid $color-primary1 !important;
+							@include border-radius(6px 6px 0 6px);
+						}
+					}
+				}
+				.linked-kr-chip-box {
+					@include flex;
+					@include align-items(center);
+					@include justify-content(flex-end);
+					width: 206px;
+					height: 32px;
+					position: absolute;
+					right: 0;
+					top: 1.4px;
+					@include border-radius(6px);
+					.linked-kr-chip {
+						margin: 0 10px;
+						@include flex;
+						@include align-items(center);
+						cursor: pointer;
+						padding: 0 10px;
+						height: 18px;
+						font-size: $font-size-h6;
+						color: $color-secondary1;
+						font-weight: $font-weight-bold;
+						line-height: $line-height4;
+						background-color: #f1fbfc;
+						border: 1px solid $color-hover;
+						@include border-radius(20px);
+						svg {
+							width: 11px;
+							height: 11px;
+							margin-right: 5px;
+							path {
+								fill: $color-secondary1;
+								stroke: $color-secondary1;
+							}
+						}
+					}
+				}
+				.accomplish-task-actions {
+					position: absolute;
+					right: 0;
+					top: 100%;
+					z-index: 1;
+					button {
+						padding-top: 4px;
+						padding-bottom: 4px;
+						&:hover {
+							background-color: transparent;
+						}
+						&.acc-task-save-btn {
+							padding-left: 12px;
+							padding-right: 12px;
+							@include border-radius(0 0 6px 6px);
+							background-color: $color-primary1;
+							svg {
+								path {
+									fill: $color-white;
+								}
+							}
+						}
+						&.acc-task-cancel-btn {
+							background: $color-bg-form;
+							svg {
+								width: 12px;
+								height: 12px;
+								path {
+									fill: $color-primary1;
+									stroke: $color-primary1;
+								}
+							}
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+					}
 				}
 			}
 			.action-btn {
@@ -406,6 +546,95 @@
 					height: 26px;
 				}
 			}
+			.count-head {
+				.count-head-text {
+					padding: 15px 0 0;
+				}
+				.count-head-no-task {
+					padding: 18px 0 0;
+					@include flex;
+					@include justify-content(center);
+				}
+			}
+			.accomplish-task {
+				.ans-box {
+					.accomplish-ans-box {
+						@include flex;
+						@include align-items(center);
+						&:hover {
+							.MuiInputBase-root {
+								border: 1.4px solid rgba($color-input-field, 0.5);
+								&.Mui-focused {
+									border: 1.4px solid $color-primary1;
+								}
+							}
+							.delete-btn {
+								opacity: 1;
+							}
+						}
+						.MuiInputBase-root {
+							border: 1.4px solid transparent;
+							.MuiInputBase-input {
+								padding-left: 35px;
+							}
+							&.Mui-focused {
+								border: 1.4px solid $color-primary1;
+							}
+						}
+						.MuiCheckbox-root {
+							position: absolute;
+							left: 0;
+							top: 0;
+							z-index: 1;
+							&:hover {
+								background-color: transparent !important;
+							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
+						}
+						.accomplish-task-box {
+							position: relative;
+							flex: 1;
+							&.completed-task {
+								text-decoration: line-through;
+								.MuiInputBase-input {
+									color: rgba($color-primary2, 0.5);
+								}
+							}
+						}
+						.delete-btn {
+							position: absolute;
+							left: 100%;
+							top: 5px;
+							@include transition(0.25s);
+							opacity: 0;
+							svg {
+								path {
+									fill: $color-primary1;
+								}
+							}
+							&:hover {
+								background-color: transparent;
+							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
+						}
+					}
+					.timestamp {
+						margin-left: 35px;
+						margin-top: 5px;
+					}
+				}
+			}
+			.ck {
+				&.ck-editor__main {
+					> .ck-content {
+						min-height: 100px;
+					}
+				}
+			}
 		}
 	}
 	.ques-ans-list-bottom {
@@ -446,44 +675,125 @@
 }
 .tab-scroller {
 	width: auto;
-	max-width: 610px;
-	margin-top: 0.625em;
+	max-width: 692px;
+	margin-top: 0;
+	position: relative;
 	@include flex;
+	.accomplished-text {
+		position: absolute;
+		left: 58px;
+		top: 50px;
+		z-index: 9;
+		pointer-events: none;
+		font-size: $font-size-subtitle2;
+		line-height: 12px;
+		font-weight: $font-weight-bold;
+		color: rgba($color-primary2, 0.3);
+		text-transform: uppercase;
+	}
+
 	.MuiTabs-root {
 		min-height: 36px;
 		background: $color-bg-tabscroller;
 		padding: 0px;
 		@include border-radius(100px);
+		max-height: 74px;
 	}
 	.MuiTab-root {
-		padding: 10px 6px;
+		margin: 0px 5px 0px;
+		opacity: 1;
+		position: relative;
+		overflow: initial;
+		padding: 6px 6px;
 		@include border-radius(100px);
 		font-size: $font-size-h6;
 		font-weight: $font-weight-bold;
 		line-height: $line-height5;
-		text-transform: uppercase !important;
+		text-transform: none;
 		color: $color-primary2;
-		min-width: 130px;
-		margin: 5px 2px;
-		min-height: 36px;
-		opacity: 1;
+		border: 1.4px solid $color-white;
+		min-width: 145px;
+		min-height: 32px;
+		background-color: $color-white;
+		@include flex;
+		@include align-items(center);
+		@include justify-content(center);
+
+		.MuiTouchRipple-root {
+			display: none;
+		}
+
 		.MuiTab-wrapper {
 			flex-direction: row;
 		}
 		&.Mui-selected {
 			background-color: $color-white;
-			@include default-shadow;
 			color: $color-primary1;
+			@include box-shadow(-1px 5px 9px rgba($color-primary2, 0.1));
+			&.planning-tab {
+				background: $color-secondary1;
+				color: $color-white;
+				border-color: $color-white;
+				@include box-shadow(-3px 5px 9px rgba($color-secondary1, 0.3));
+			}
+		}
+
+		&.exc-plan-tab {
+			&::after {
+				content: 'Executing Week';
+			}
+		}
+		&.future-plan-tab {
+			&::after {
+				content: 'Planning Week';
+			}
+		}
+		&.planning-tab {
+			background: $color-secondary1;
+			color: $color-white;
+			border-color: $color-secondary1;
+			.week-status {
+				&.checked-in {
+					border-color: $color-white;
+				}
+				&.not-yet-checked {
+					background-color: transparent;
+					border-color: $color-white;
+				}
+			}
+			&::after {
+				position: absolute;
+				left: 0px;
+				top: 100%;
+				pointer-events: none;
+				width: 100%;
+				text-align: center;
+				font-size: $font-size-subtitle2;
+				line-height: 12px;
+				font-weight: $font-weight-bold;
+				color: rgba($color-primary2, 0.3);
+				text-transform: uppercase;
+				margin-top: 6px;
+			}
 		}
 	}
 	.MuiTabScrollButton-root {
 		width: 36px;
+		max-height: 74px;
+		opacity: 1;
 		.MuiTouchRipple-root {
 			display: none;
 		}
-	}
-	.MuiTabScrollButton-root {
-		opacity: 1;
+		&::after {
+			content: '';
+			background: url('../../../images/tab-shadow.png') no-repeat right center #f8f9fb;
+			background-size: 15px 70px;
+			width: 15px;
+			height: 74px;
+			position: absolute;
+			right: 0px;
+			top: 0px;
+		}
 		svg {
 			font-size: 1.5em;
 		}
@@ -492,10 +802,35 @@
 			svg {
 				opacity: 0.4 !important;
 			}
+			&::after {
+				display: none;
+			}
+		}
+		&:hover {
+			svg {
+				color: $color-primary1;
+			}
 		}
 	}
+
 	.MuiTabs-indicator {
 		display: none;
+	}
+
+	.MuiTabs-scrollable {
+		padding: 13px 0 5px !important;
+		& + .MuiTabScrollButton-root {
+			&::after {
+				@include transform(rotate(180deg));
+				right: auto;
+				left: 0px;
+			}
+			&.Mui-disabled {
+				&::after {
+					display: none;
+				}
+			}
+		}
 	}
 }
 
@@ -511,4 +846,110 @@
 	box-shadow: none;
 	padding: 8px;
 	z-index: 9999 !important;
+}
+.link-to-kr-list {
+	z-index: 9;
+	position: absolute;
+	left: 20%;
+	top: 100%;
+	width: 80%;
+	max-height: 348px;
+	border: 1.4px solid rgba($color-primary1, 0.5);
+	@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+	@include border-radius(6px);
+	background-color: $color-white;
+	max-height: 240px;
+	overflow-y: auto;
+	overflow-x: hidden;
+	@include custom-scrollbar;
+	.my-kr-title {
+		padding: 10px;
+		background-color: $color-secondary2;
+		@include border-radius(6px 6px 0 0);
+		.MuiTypography-body1 {
+			font-size: $font-size-h5;
+			color: $color-primary1;
+			font-weight: $font-weight-bold;
+		}
+	}
+	.my-kr-list-box {
+		padding: 10px 20px;
+		.my-kr-list-title {
+			@include flex;
+			@include justify-content(space-between);
+			.my-kr-list-unlink-btn {
+				cursor: pointer;
+				width: 14px;
+				height: 14px;
+			}
+		}
+		.my-kr-info {
+			margin-top: 7px;
+			@include flex;
+			@include align-items(center);
+			.teams-chips {
+				margin: 0;
+				.MuiChip-root {
+					height: 20px;
+					padding: 0;
+					@include border-radius(12px);
+					border: 1.4px solid $color-white;
+					.MuiChip-label {
+						padding-left: 7px;
+						padding-right: 7px;
+						font-size: 10px;
+						line-height: 20px;
+					}
+				}
+			}
+		}
+		&:hover {
+			background-color: $color-hover;
+		}
+	}
+	&.linked-kr-popup {
+		overflow: initial;
+		width: 670px;
+		left: auto;
+		right: 0;
+		&:after,
+		&:before {
+			border: solid transparent;
+			content: ' ';
+			display: block;
+			height: 0;
+			position: absolute;
+			pointer-events: none;
+			width: 0;
+			bottom: 100%;
+		}
+		&:after {
+			border-color: rgba(255, 255, 255, 0);
+			border-bottom-color: $color-secondary2;
+			right: 21.4px;
+			margin-left: -8px;
+			border-width: 8px;
+		}
+		&:before {
+			border-color: rgba(255, 255, 255, 0);
+			border-bottom-color: rgba($color-primary1, 0.5);
+			right: 20px;
+			margin-left: -9.4px;
+			border-width: 9.4px;
+		}
+	}
+}
+.common-save-loader {
+	position: absolute;
+	right: 0;
+	top: 100%;
+	margin-top: 8px;
+	@include flex;
+	@include justify-content(flex-end);
+	@include align-items(center);
+	svg {
+		margin-right: 2px;
+		width: 14px;
+		height: 14px;
+	}
 }

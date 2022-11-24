@@ -34,6 +34,9 @@ export const IndividualKr: React.FC<any> = (props) => {
 		setShowAssignKrTitleCallouts,
 		calloutsData,
 		krMsg,
+		onDeleteContributor,
+		deletedContributor,
+		setDeletedContributor,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -44,6 +47,21 @@ export const IndividualKr: React.FC<any> = (props) => {
 	const [currentScreen, setCurrentScreen] = useState<number>(0);
 	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [targetValue, setTargetValue] = useState<number>(0);
+
+	useEffect(() => {
+		if(deletedContributor && deletedContributor.employeeId) {
+			let sTeams: any = []
+			let extstingList = selectedUsersData.filter((item:any) => {
+				if(item.employeeId !== deletedContributor.employeeId) {
+					sTeams.push(item.id);
+				}
+				return item.employeeId !== deletedContributor.employeeId
+			});
+			setSelectedTeamIds(sTeams);
+			setSelectedUsersData(extstingList);
+			setDeletedContributor({})
+		}
+	}, [deletedContributor]);
 
 	useEffect(() => {
 		if (
@@ -92,7 +110,6 @@ export const IndividualKr: React.FC<any> = (props) => {
 				}
 			});
 			setSelectedValues(modalProps.data.selectedT);
-			handleClose();
 			let selectedTeamsData: any[] = [];
 			completeOrgData.forEach((child: any) => {
 				if (modalProps.data.selectedT.indexOf(child.id) !== -1) {
@@ -105,7 +122,6 @@ export const IndividualKr: React.FC<any> = (props) => {
 				selectedTeamsData,
 				false
 			);
-			setCurrentScreen(0);
 		} else {
 			setModalProps({
 				...modalProps,
@@ -147,7 +163,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 			});
 		} else {
 			setSelectedValues(selectedT);
-			handleClose();
+			//handleClose();
 			let selectedTeamsData: any[] = [];
 			completeOrgData.forEach((child: any) => {
 				if (selectedT.indexOf(child.id) !== -1) {
@@ -155,7 +171,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 				}
 			});
 			onSaveIndividualContributorsDetailClick(event, krContributorDetail, selectedTeamsData, false);
-			setCurrentScreen(0);
+			//setCurrentScreen(0);
 		}
 	};
 
@@ -165,11 +181,18 @@ export const IndividualKr: React.FC<any> = (props) => {
 			selectedT.push(existingTeam);
 		});
 		let selectedTeamsData: any[] = [];
+		let ownerData: any[] = [];
+		let nonOwnerData: any[] = [];
 		completeOrgData.forEach((child: any) => {
 			if (selectedT.indexOf(child.id) !== -1) {
-				selectedTeamsData.push(child);
+				if (child.isKrOwner){
+					ownerData.push(child);
+				} else {
+					nonOwnerData.push(child);
+				}
 			}
 		});
+		selectedTeamsData = [...ownerData, ...nonOwnerData]
 		setSelectedUsersData(selectedTeamsData);
 	};
 	const handleCancel = () => {
@@ -203,6 +226,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 					{currentScreen === 1 ? (
 						<ContributorList
 							{...props}
+							selectedMetricDetail={selectedMetricDetail}
 							handleBack={handleBack}
 							handleNext={handleNext}
 							handleCancel={handleCancel}
@@ -220,6 +244,7 @@ export const IndividualKr: React.FC<any> = (props) => {
 							setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 							calloutsData={calloutsData}
 							saveButtonText={'Assign'}
+							onDeleteContributor={onDeleteContributor}
 						/>
 					) : (
 						<IndividualKrMembersList
