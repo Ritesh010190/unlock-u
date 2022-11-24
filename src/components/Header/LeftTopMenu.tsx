@@ -18,11 +18,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState(false);
 	const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-	
 
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
-		setOpen((prev) => !prev);
+		setOpen((previousOpen) => !previousOpen);
 	};
 	// const handleClick = () => {
 	// 	setOpen((prev) => !prev);
@@ -39,7 +38,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<OKRButton icon={<DashboardIcon />} title={t('dashboardLabel')} tooltipPlacement={'right'} />
 				</ListItem>
 				<ListItem>
-					<Box className='menu-links' >
+					<Box className='menu-links' onClick={handleClick}>
 						<OKRButton
 							icon={<AlignIcon />}
 							title={t('alignLabel')}
@@ -77,7 +76,6 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				setOpenPopper={setOpen}
 				setAnchorEl={setAnchorEl}
 				popperPlacement={'right'}
-				//popperContainer={true}
 				popperClassName={'left-sub-menu-dropdown'}
 				children={<LeftSubMenu {...props} />}
 			/>

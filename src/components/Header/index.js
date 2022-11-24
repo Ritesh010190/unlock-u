@@ -332,8 +332,8 @@ export default function Header(props) {
 							<Box className='left-menu-bottom'>
 								<LeftBottomMenu {...props} />
 								<ClientLogo className='client-logo' />
-								{/* <Notification {...props} />
-								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
+								<Notification {...props} />
+								<TenureNavigation {...props} handleToggle={handleToggle} />
 								<MyAccount
 									{...props}
 									profileOpen={profileOpen}
