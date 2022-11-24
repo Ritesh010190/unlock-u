@@ -3,6 +3,16 @@
 	.kr-contributor-listing {
 		.kr-contributor-list-head {
 			.MuiList-root {
+				.user-col1 {
+					width: 40%;
+					padding: 0 0 0 1em;
+				}
+				.user-col2 {
+					width: 40%;
+				}
+				.user-col3 {
+					width: 20%;
+				}
 				.user-col4 {
 					.kebab-icon {
 						padding: 0;
@@ -28,8 +38,38 @@
 			.MuiAvatar-root {
 				box-shadow: none;
 			}
-			.user-col3 {
-				@include flex-direction(column);
+			.MuiList-root {
+				.user-col1 {
+					width: 40%;
+					padding: 0 0 0 1em;
+				}
+				.user-col2 {
+					width: 40%;
+				}
+				.user-col3 {
+					width: 20%;
+					@include justify-content(space-between!important);
+					.delete-btn {
+						@include border-radius(100%);
+						padding: 0px;
+						opacity: 0;
+						margin-top: 4px;
+						@include transition-default;
+						svg {
+							width: 16px;
+							height: 16px;
+							path {
+								fill: $color-primary1;
+							}
+						}
+						&:hover {
+							background: none;
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+					}
+				}
 			}
 			.contributor-expand-collapse-view {
 				.user-info {
@@ -71,6 +111,43 @@
 						}
 					}
 				}
+				.user-col3 {
+					.delete-btn {
+						opacity: 1;
+					}
+				}
+			}
+		}
+
+		.manage-contributor-metric-field {
+			.kr-metrics-fileds {
+				.MuiInputBase-root {
+					padding-left: 0.5em !important;
+					padding-right: 0.5em !important;
+				}
+				.matrics-field-seprator {
+					margin: 0 0.5em;
+				}
+				.kr-metrics-fileds-inner {
+					.MuiFormHelperText-root {
+						&.Mui-error {
+							padding: 0.417em 0.5em !important;
+							min-width: 220px;
+							top: 100%;
+							bottom: auto;
+							margin-top: -10px;
+							left: -55px;
+							line-height: 14px;
+							z-index: 9;
+							svg {
+								path {
+									fill: $color-text-info !important;
+									stroke: none !important;
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 	}
@@ -82,5 +159,45 @@
 		.field-row {
 			padding-bottom: 1.875em;
 		}
+	}
+}
+
+/**target-assignment-msg**/
+.target-assignment-msg {
+	text-align: right;
+	margin-bottom: 10px;
+	margin-top: -10px;
+	.under-assigned {
+		color: $color-text-info;
+	}
+	.over-assigned {
+		color: $color-completed;
+	}
+}
+
+/**my self chip css **/
+.owner-chip {
+	padding: 0 0.625em 0 0.625em;
+	color: $color-primary2;
+	background: $color-secondary2;
+	font-size: $font-size-subtitle2;
+	line-height: $line-height5;
+	font-weight: $font-weight-bold;
+	@include border-radius(0.1875em);
+	margin-left: 0;
+	letter-spacing: 0.1px;
+	display: inline-block;
+	vertical-align: top;
+	min-width: 50px;
+	text-align: center;
+}
+/**lets assign contributor **/
+.contributor-my-self {
+	@include flex;
+	@include align-items(center);
+	.owner-tag {
+		@include flex;
+		@include align-items(center);
+		margin-left: 5px;
 	}
 }

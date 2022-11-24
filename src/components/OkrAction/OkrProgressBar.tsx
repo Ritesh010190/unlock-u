@@ -123,10 +123,10 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			}
 
 			let percentage: any;
-			if (okr.importedId === 0) {
+			if (okr?.ownStartValue === 0 && okr?.ownTargetValue === 0) {
 				percentage = getPercentageOfKr(okr?.startValue, okr?.currentValue, okr?.targetValue);
 			} else {
-				percentage = getPercentageOfKr(okr?.startValue, okr?.currentValue, okr?.targetValue);
+				percentage = getPercentageOfKr(okr?.ownStartValue, okr?.currentValue, okr?.ownTargetValue);
 			}
 			setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 			setProgressValue(Number(percentage) < 0 ? 0 : Number(percentage));
@@ -195,7 +195,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			if (okr.metricId === 3 || okr.metricId === 2 || okr.metricId === 1 || okr.metricId === 5) {
 				setProgressValue(okr.krCurrentValue);
 			} else {
-				setProgressValue(okr.krScore || okr.score || okr.krCurrentValue);
+				setProgressValue(okr.krScore || okr.myScore || okr.krCurrentValue);
 			}
 		}
 		if (props.diagramInstance) {
@@ -259,9 +259,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (Boolean(parentOkr) && Boolean(parentOkr.goalObjectiveId)) {
 			assignmentTypeId = parentOkr.assignmentTypeId;
 		}
-		let score: any = getValueFromPercentage(okr.targetValue, newValue, okr.startValue, okr.currentValue);
-		let percentage: any = getPercentageOfKr(okr.startValue, score, okr.targetValue);
-		setScoreInNumber(score);
+		let score: any = getValueFromPercentage(okr.ownTargetValue, newValue, okr.ownStartValue, okr.currentValue);
+		let percentage: any = getPercentageOfKr(okr.ownStartValue, score, okr.ownTargetValue);
+		if (Number(score) === 0) {
+			setScoreInNumber(0);
+		} else {
+			setScoreInNumber(score);
+		}
 		setProgressPercentageValue(percentage);
 		setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 		setIsProgressUpdated(true);
@@ -296,8 +300,15 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				// setProgressValue(score);
 				// let scoreFromPercentage = getValueFromPercentage(okr.targetValue, newValue);
 				// setScoreInNumber(scoreFromPercentage);
-				let score = getPercentageOfKr(okr.startValue, newValue, okr.targetValue);
-				let percentage: any = getPercentageOfKr(okr.startValue, newValue, okr.targetValue);
+				let score: any = 0;
+				let percentage: any = 0;
+				if (okr?.ownStartValue === 0 && okr?.ownTargetValue === 0) {
+					score = getPercentageOfKr(okr?.startValue, newValue, okr?.targetValue);
+					percentage = getPercentageOfKr(okr?.startValue, newValue, okr?.targetValue);
+				} else {
+					score = getPercentageOfKr(okr.ownStartValue, newValue, okr.ownTargetValue);
+					percentage = getPercentageOfKr(okr.ownStartValue, newValue, okr.ownTargetValue);
+				}
 				setProgressValuePercentage(Number(percentage) < 0 ? 0 : Number(percentage));
 				setProgressValue(score < 0 ? 0 : score);
 			} else {
@@ -647,7 +658,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const getActionableProgressBar = () => {
 		return (
 			<Box>
-				{okr.importedId === 0 ? (
+				{okr?.ownTargetValue === 0 && okr?.ownStartValue === 0 ? (
 					<Paper>
 						<Box className='popup-progress-top'>
 							<Box className='popup-progress-area'>
@@ -814,7 +825,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 													? getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))
 													: '#'}
 												{/* {getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))} */}
-												{abbreviateNumber(okr.startValue)}
+												{abbreviateNumber(okr.ownStartValue)}
 											</Typography>
 											<Typography variant='subtitle2'>
 												{okr.metricId === 1
@@ -822,12 +833,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 													: okr.metricId === 2
 													? getCurrencyIcon(getCurrencyName(okr?.metricId, okr?.currencyId))
 													: '#'}
-												{abbreviateNumber(okr.targetValue)}
+												{abbreviateNumber(okr.ownTargetValue)}
 											</Typography>
 											{/* <Typography variant='subtitle2'>0</Typography>
 										<Typography variant='subtitle2'>100</Typography> */}
 										</Box>
 										<Box className='popup-progress-rail'>
+											{console.log(progressValue)}
 											<Slider
 												aria-label={t('MyGoalProgressSlider')}
 												style={{ color }}
@@ -843,7 +855,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 													setProgressValue(val);
 													handleSliderChange(e, val);
 												}}
-												className={okr.score < 1 ? 'show-blue-slider' : ''}
+												className={okr.myScore < 1 ? 'show-blue-slider' : ''}
 											/>
 										</Box>
 									</Box>
