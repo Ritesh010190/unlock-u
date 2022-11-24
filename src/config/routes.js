@@ -33,6 +33,7 @@ import {
 	VALID_ROUTES,
 	REPORTS,
 	TEAM_VIEW,
+	FEEDBACK,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
@@ -53,6 +54,7 @@ import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
 import FreeTrial from '../containers/Guest/FreeTrial';
+import Feedback from '../components/Engagement/Feedback';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -430,7 +432,7 @@ export default function AppRoutes(props) {
 				{/* <PrivateRoute path={INSIGHT} exact component={Insights} /> */}
 				<PrivateRoute path={REPORTS} exact component={Reports} />
 				<PrivateRoute path={INSIGHT} exact component={Insight} />
-				<PrivateRoute path={TEAM_VIEW} exact component={TeamView} />
+				<PrivateRoute path={FEEDBACK} exact component={Feedback} />
 			</RenderRoute>
 		</Switch>
 	);
