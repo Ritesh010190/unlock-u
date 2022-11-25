@@ -676,12 +676,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		const selectedYear = getLocalStorageItem('year') || year;
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data: any = { goalKeyId: goalKeyId, currentValue: value, year: selectedYear };
-		if(confidenceValue) {
+		if (confidenceValue) {
 			data.confidenceId = confidenceValue;
 		}
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-			if(confidenceValue) {
+			if (confidenceValue) {
 				const confidenceData = `cycle=${cycleId}`;
 				props.getConfidenceAlertDetails(confidenceData);
 			}
@@ -698,7 +698,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				updatedList = myGoalList.map((item: any) => {
 					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
-						if(confidenceValue) {
+						if (confidenceValue) {
 							item.confidenceId = confidenceValue;
 						}
 						item.currentValue = value;
@@ -749,11 +749,11 @@ export const OkrListing: React.FC<any> = (props) => {
 											return member;
 									  })
 									: [];
-									if(confidenceValue) {
-										keys.confidenceId = confidenceValue;
-									}
+							if (confidenceValue) {
+								keys.confidenceId = confidenceValue;
+							}
 						}
-						
+
 						return keys;
 					});
 					return item;
@@ -920,7 +920,9 @@ export const OkrListing: React.FC<any> = (props) => {
 												isContributorOnly:
 													okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
 												contributors: item.contributors.filter(
-													(items: any) => (!items.isSource && items.employeeId !== userDetail.employeeId) || (items.employeeId === userDetail.employeeId && items.isKrOwner)
+													(items: any) =>
+														(!items.isSource && items.employeeId !== userDetail.employeeId) ||
+														(items.employeeId === userDetail.employeeId && items.isKrOwner)
 												),
 											};
 									  })
@@ -952,7 +954,9 @@ export const OkrListing: React.FC<any> = (props) => {
 												isContributorOnly:
 													okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
 												contributors: item.contributors.filter(
-													(items: any) => (!items.isSource && items.employeeId !== userDetail.employeeId) || (items.employeeId === userDetail.employeeId && items.isKrOwner)
+													(items: any) =>
+														(!items.isSource && items.employeeId !== userDetail.employeeId) ||
+														(items.employeeId === userDetail.employeeId && items.isKrOwner)
 												),
 											};
 									  })
@@ -975,7 +979,9 @@ export const OkrListing: React.FC<any> = (props) => {
 							...kr,
 							isContributorOnly: okr.owner !== userDetail?.employeeId && isContributor,
 							contributors: kr.contributors.filter(
-								(items: any) => (!items.isSource && items.employeeId !== userDetail.employeeId) || (items.employeeId === userDetail.employeeId && items.isKrOwner)
+								(items: any) =>
+									(!items.isSource && items.employeeId !== userDetail.employeeId) ||
+									(items.employeeId === userDetail.employeeId && items.isKrOwner)
 							),
 					  }
 					: kr;
@@ -1941,12 +1947,18 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
+	// useEffect(() => {
+	// 	if (currentDashboardTab) {
+	// 		currentDashboardTab(tabValue);
+	// 	}
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [tabValue]);
+
 	useEffect(() => {
-		if (currentDashboardTab) {
-			currentDashboardTab(tabValue);
+		if (tabValue !== props.dashboardCurrentTab) {
+			setTabValue(props.dashboardCurrentTab);
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [tabValue]);
+	}, [props.dashboardCurrentTab]);
 
 	useEffect(() => {
 		if (props.userImpersonated?.redirection && tabValue !== 0) {
@@ -1962,6 +1974,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		removeLocalStorageItem('teamId');
 		setOpenTeamDetails(null);
 		setTabValue(newValue);
+		currentDashboardTab(tabValue);
 		addAlignmentFilter([]);
 		setIsTabChanged(true);
 		showAddGoalForm(false);
@@ -2139,14 +2152,15 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Box>
 				</>
 			)}
+			{console.log(props.dashboardProgressData)}
 			{props.dashboardProgressData && props.dashboardProgressData.hasOwnProperty('avgScore') && (
 				<Box
 					className='page-subheader page-subheader-home'
 					id='obj-header'
-					style={{
-						visibility:
-							readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
-					}}
+					// style={{
+					// 	visibility:
+					// 		readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
+					// }}
 				>
 					<Box className='page-subheader-inner'>
 						<Box className='page-subheader-left'>

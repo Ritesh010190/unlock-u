@@ -13,33 +13,33 @@ import {
 import { useTranslation } from 'react-i18next';
 import { LeftSubMenu } from './LeftSubMenu';
 import { OKRPopper } from '../Common/OKRPopper';
+import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS } from '../../config/app-url';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState(false);
 	const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-	
 
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen((prev) => !prev);
 	};
-	// const handleClick = () => {
-	// 	setOpen((prev) => !prev);
-	// };
 
-	// const handleClickAway = () => {
-	// 	setOpen(false);
-	// };
-	console.log(anchorEl);
 	return (
 		<Box>
 			<List className='left-menu-links' disablePadding>
 				<ListItem>
-					<OKRButton icon={<DashboardIcon />} title={t('dashboardLabel')} tooltipPlacement={'right'} />
+					<OKRButton
+						handleClick={(e) => {
+							props.switchUser(e, 'user', HOME);
+						}}
+						icon={<DashboardIcon />}
+						title={t('dashboardLabel')}
+						tooltipPlacement={'right'}
+					/>
 				</ListItem>
 				<ListItem>
-					<Box className='menu-links' >
+					<Box className='menu-links'>
 						<OKRButton
 							icon={<AlignIcon />}
 							title={t('alignLabel')}
@@ -68,7 +68,15 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<OKRButton icon={<LearnLinkIcon />} title={t('learnLabel')} tooltipPlacement={'right'} />
 				</ListItem>
 				<ListItem>
-					<OKRButton icon={<ReportsLinkIcon />} title={t('reports')} tooltipPlacement={'right'} />
+					<OKRButton
+						className={props.currentRoute === REPORTS ? 'active' : ''}
+						handleClick={(e) => {
+							props.switchUser(e, 'user', REPORTS);
+						}}
+						icon={<ReportsLinkIcon />}
+						title={t('reports')}
+						tooltipPlacement={'right'}
+					/>
 				</ListItem>
 			</List>
 			<OKRPopper

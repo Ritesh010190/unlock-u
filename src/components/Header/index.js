@@ -236,7 +236,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -257,7 +257,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -332,8 +332,8 @@ export default function Header(props) {
 							<Box className='left-menu-bottom'>
 								<LeftBottomMenu {...props} />
 								<ClientLogo className='client-logo' />
-								{/* <Notification {...props} />
-								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
+								<Notification {...props} />
+								<TenureNavigation {...props} handleToggle={handleToggle} />
 								<MyAccount
 									{...props}
 									profileOpen={profileOpen}
