@@ -970,7 +970,7 @@ body {
 	position: absolute;
 	@include panel-shadow;
 	z-index: 999;
-	left: 48px !important;
+	left: 49px !important;
 	top: -5px;
 	transform: none !important;
 	overflow: hidden;
@@ -1002,19 +1002,18 @@ body {
 	background: $color-white;
 	@include border-radius(6px);
 	position: absolute;
-	@include box-shadow(0px 0px 50px rgba(41, 41, 41, 0.1));
+	@include box-shadow(0px 0px 50px rgba($color-primary2, 0.1));
 	z-index: 999;
-	left: 48px !important;
+	left: 50px !important;
 	bottom: 0px;
 	transform: none !important;
 	overflow: hidden;
 	padding: 15px 18px;
 	.user-settings {
 		@include flex;
-		border-top: 1.4px solid #efefef;
-		border-bottom: 1.4px solid #efefef;
+		border-top: 1.4px solid $color-hover;
+		border-bottom: 1.4px solid $color-hover;
 		padding: 15px 0px;
-
 		.user-account-setting {
 			width: 50%;
 			text-align: left;
@@ -1029,7 +1028,7 @@ body {
 					display: block;
 					cursor: pointer;
 					> .link-txt {
-						color: #292929;
+						color: $color-primary2;
 						width: 100%;
 						display: flex;
 						align-items: center;
@@ -1058,11 +1057,14 @@ body {
 							padding-left: 2.4em;
 							background-position: 10px 12px;
 							@include border-radius(6px);
-							border-bottom: 1.4px solid $color-primary1;
-
+							border-bottom: 1.4px solid rgba($color-input-field, 0.5);
+							&[aria-expanded='true'] {
+								border-bottom: 1.4px solid $color-primary1;
+							}
 							&:focus {
 								background-position: 10px -102px;
 								border-color: $color-primary1;
+								border-bottom: 1.4px solid $color-primary1;
 							}
 						}
 						.rbt-menu#async-pagination {
@@ -1101,27 +1103,28 @@ body {
 			.MuiAvatar-root {
 				width: 50px;
 				height: 50px;
-				border: 5px solid #efefef;
+				border: 5px solid $color-hover;
+				font-size: $font-size-base;
 			}
 		}
 		.user-info-details {
 			text-align: left;
 			margin-top: 6px;
 			.chip-wrapper {
-				margin-top: 0px;
+				margin-top: 4px;
 				@include flex;
 				.MuiChip-root {
-					background: #f1f3f4;
+					background: $color-bg-tag;
 					min-height: 14px;
 					min-width: 3.0625em;
 					border-radius: 12px;
 					padding: 2px 7px;
 					height: auto;
-					color: #292929;
+					color: $color-primary2;
 					.MuiChip-label {
-						font-size: 10px;
-						font-weight: 700;
-						line-height: 16px;
+						font-size: $font-size-subtitle2;
+						font-weight: $font-weight-bold;
+						line-height: $line-height5;
 						padding: 0;
 						display: block;
 						text-align: center;
