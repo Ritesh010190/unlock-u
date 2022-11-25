@@ -4,6 +4,7 @@ import { OKRButton } from '../Common/OKRButton';
 import {
 	AlignIcon,
 	DashboardIcon,
+	DownloadIcon,
 	EngageIcon,
 	LearningPlusIcon,
 	LearnLinkIcon,
@@ -167,7 +168,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<Typography variant='h5'>{t('orgReportLabel')}</Typography>
 								</ListItem>
 								<ListItem>
-									<TeamIcon />
+									<DownloadIcon />
 									<Typography variant='h5'>{t('downloadableReports')}</Typography>
 								</ListItem>
 							</List>

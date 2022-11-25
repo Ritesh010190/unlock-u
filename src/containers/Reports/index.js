@@ -24,7 +24,14 @@ import Reports from '../../components/Reports';
 import { updatePage, updateRoute, showLoader, updatePrevRoute, currentDashboardTab } from '../../action/common';
 import { resetAlignment } from '../../action/alignment';
 import { resetFeedback, requestOneToOneFeedback } from '../../action/feedback';
-import { getOkrMasterData } from '../../action/myGoal';
+import {
+	getOkrMasterData,
+	fetchProgressReport,
+	fetchFeedbackReport,
+	fetchStatusReport,
+	fetchQuarterReport,
+	getStatusReport,
+} from '../../action/myGoal';
 
 const mapStateToProps = (state) => {
 	return {
@@ -71,6 +78,11 @@ const mapDispatchToProps = (dispatch) =>
 			getMyLeadingTeamsDetails,
 			resetLeadingTeam,
 			currentDashboardTab,
+			fetchProgressReport,
+			fetchFeedbackReport,
+			fetchStatusReport,
+			fetchQuarterReport,
+			getStatusReport,
 		},
 		dispatch
 	);

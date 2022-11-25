@@ -225,3 +225,29 @@
 #charts {
 	overflow: initial !important;
 }
+
+/**downloadable reports css start here**/
+.reports-card {
+	.download-report-menu {
+		padding: 0px;
+		li {
+			margin-bottom: 20px;
+			padding: 0px;
+			svg {
+				width: 16px;
+				min-width: 16px;
+				height: 16px;
+				margin-right: 1.25em;
+			}
+			.spinner {
+				order: 2;
+			}
+			&:hover {
+				background: transparent;
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
+		}
+	}
+}
