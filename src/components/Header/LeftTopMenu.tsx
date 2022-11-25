@@ -22,7 +22,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
-		setOpen((prev) => !prev);
+		setOpen((previousOpen) => !previousOpen);
 	};
 
 	return (
@@ -85,7 +85,6 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				setOpenPopper={setOpen}
 				setAnchorEl={setAnchorEl}
 				popperPlacement={'right'}
-				//popperContainer={true}
 				popperClassName={'left-sub-menu-dropdown'}
 				children={<LeftSubMenu {...props} />}
 			/>
