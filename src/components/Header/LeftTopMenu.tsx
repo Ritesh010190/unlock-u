@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, ClickAwayListener, List, ListItem } from '@material-ui/core';
+import { Box, ClickAwayListener, List, ListItem, Paper, Popper, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import {
 	AlignIcon,
@@ -9,19 +9,39 @@ import {
 	PerformanceIcon,
 	ReportsLinkIcon,
 	RewardsIcon,
+	TeamIcon,
 } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { LeftSubMenu } from './LeftSubMenu';
 import { OKRPopper } from '../Common/OKRPopper';
+import { LeftClickAway } from './LeftClickAway';
+import { ObjectiveIcon } from '../../config/svg/MyGoalSvg';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
-	const [open, setOpen] = React.useState(false);
+	const [open, setOpen] = React.useState(true);
 	const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+
+	const [poperOpen, setPoperOpen] = React.useState([]); // array of popers states
+	const [justChange, setJustChange] = React.useState(); // array of popers states
 
 	const handleClick = (event: any) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen((previousOpen) => !previousOpen);
+	};
+
+	// one handle click for open/close
+	const handleSubClick = (event: any, uniqueid: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen((prev) => justChange !== uniqueid || !prev);
+		setJustChange(uniqueid);
+	};
+	const handleClose = (event: any, uniqueid: any) => {
+		console.log(event);
+		setOpen(false);
+		setAnchorEl(null);
+		//setOpen((prev) => justChange !== uniqueid || !prev);
+		//setAnchorEl(null);
 	};
 	// const handleClick = () => {
 	// 	setOpen((prev) => !prev);
@@ -38,24 +58,25 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<OKRButton icon={<DashboardIcon />} title={t('dashboardLabel')} tooltipPlacement={'right'} />
 				</ListItem>
 				<ListItem>
-					<Box className='menu-links' onClick={handleClick}>
-						<OKRButton
-							icon={<AlignIcon />}
-							title={t('alignLabel')}
-							tooltipPlacement={'right'}
-							className={open ? 'active' : ''}
-						/>
-					</Box>
+					<LeftClickAway btnIcon={<AlignIcon />} btnTooltip={t('alignLabel')} children={<LeftSubMenu {...props} />} />
 				</ListItem>
 				<ListItem>
-					<Box className='menu-links' onClick={handleClick}>
-						<OKRButton
-							icon={<EngageIcon />}
-							title={t('engageLabel')}
-							tooltipPlacement={'right'}
-							className={open ? 'active' : ''}
-						/>
-					</Box>
+					<LeftClickAway
+						btnIcon={<EngageIcon />}
+						btnTooltip={t('engageLabel')}
+						children={
+							<List className='left-sub-menu' disablePadding>
+								<ListItem>
+									<ObjectiveIcon />
+									<Typography variant='h5'>{t('myOkrsLabel')}</Typography>
+								</ListItem>
+								<ListItem>
+									<TeamIcon />
+									<Typography variant='h5'>{t('TeamOkrsLabel')}</Typography>
+								</ListItem>
+							</List>
+						}
+					/>
 				</ListItem>
 				<ListItem>
 					<OKRButton icon={<PerformanceIcon />} title={t('performanceLabel')} tooltipPlacement={'right'} />
@@ -70,15 +91,24 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<OKRButton icon={<ReportsLinkIcon />} title={t('reports')} tooltipPlacement={'right'} />
 				</ListItem>
 			</List>
-			<OKRPopper
-				anchorEl={anchorEl}
+			{/* <OKRPopper
+				anchorEl={justChange}
 				openPopper={open}
 				setOpenPopper={setOpen}
 				setAnchorEl={setAnchorEl}
 				popperPlacement={'right'}
 				popperClassName={'left-sub-menu-dropdown'}
 				children={<LeftSubMenu {...props} />}
-			/>
+			/> */}
+			{/* <Popper open={open} anchorEl={anchorEl} transition>
+				{({ TransitionProps }) => (
+					<ClickAwayListener onClickAway={(e) => handleClose(e, justChange)}>
+						<Paper>
+							<Typography>The content of the Popper.</Typography>
+						</Paper>
+					</ClickAwayListener>
+				)}
+			</Popper> */}
 		</Box>
 	);
 };

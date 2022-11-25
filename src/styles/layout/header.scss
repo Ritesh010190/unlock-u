@@ -961,10 +961,10 @@ body {
 	position: absolute;
 	@include panel-shadow;
 	z-index: 999;
-	// left: 24px !important;
-	// top: 0px;
-	// transform: none !important;
-	//overflow: hidden;
+	left: 48px !important;
+	top: 0px;
+	transform: none !important;
+	overflow: hidden;
 	ul {
 		max-height: 265px;
 		overflow: auto;

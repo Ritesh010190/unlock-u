@@ -8,7 +8,7 @@ import { DirectReportsIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
 export const LeftSubMenu: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	return (
-		<Box className='left-sub-menu-dropdown'>
+		<>
 			<List className='left-sub-menu' disablePadding>
 				<ListItem>
 					<ObjectiveIcon />
@@ -31,6 +31,6 @@ export const LeftSubMenu: React.FC<any> = (props: any) => {
 					<Typography variant='h5'>{t('orgChartLabel')}</Typography>
 				</ListItem>
 			</List>
-		</Box>
+		</>
 	);
 };
