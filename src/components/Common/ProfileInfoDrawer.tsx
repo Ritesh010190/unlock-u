@@ -1,4 +1,4 @@
-import { Avatar, Box, ClickAwayListener, Drawer, List, ListItem, Typography } from '@material-ui/core';
+import { Avatar, Box, Chip, ClickAwayListener, Drawer, List, ListItem, Typography } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SwitchUserIcon, UserProfileIcon } from '../../config/svg/CommonSvg';
@@ -18,6 +18,8 @@ import { impersonateUser } from '../Admin/AdminConstant';
 import { useSnackbar } from 'notistack';
 import { HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
+import { UnlockOkrIcon } from '../../config/svg/DrawerSvg';
+import Logo from '../../images/okr-logo.svg';
 
 export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	const { open, handleClose, setProfileOpen, getPermissionResult } = props;
@@ -118,40 +120,48 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Drawer
-			className='profile-setting-drawer'
-			anchor='right'
-			open={open}
-			onClose={handleClose}
-			id='profile-setting-drawer'
-		>
-			<Box className='profile-inner-wrapper'>
-				{loader && <LinearLoader />}
-				<Box className='user-account-info'>
-					<Box className='user-info-wrap'>
-						<Avatar
-							id='profile-avatar'
-							src={userDetail.imagePath ? userDetail.imagePath : ''}
-							className='user-setting-avatar'
-							alt={`${userDetail.firstName} ${userDetail.lastName}`}
-						>
-							{userDetail.imagePath
-								? ''
-								: getUserName({
-										firstName: userDetail?.firstName,
-										lastName: userDetail?.lastName,
-										fullName: null,
-								  })}
-						</Avatar>
-						<Typography>
-							{userDetail?.firstName} {userDetail?.lastName}
+		// <Drawer
+		// 	className='profile-setting-drawer'
+		// 	anchor='right'
+		// 	open={open}
+		// 	onClose={handleClose}
+		// 	id='profile-setting-drawer'
+		// >
+		<Box className='profile-inner-wrapper'>
+			{loader && <LinearLoader />}
+
+			<Box className='user-info user-info-account'>
+				<Box className='user-img'>
+					<Avatar
+						id='profile-avatar'
+						src={userDetail.imagePath ? userDetail.imagePath : ''}
+						alt={`${userDetail.firstName} ${userDetail.lastName}`}
+					>
+						{userDetail.imagePath
+							? ''
+							: getUserName({
+									firstName: userDetail?.firstName,
+									lastName: userDetail?.lastName,
+									fullName: null,
+							  })}
+					</Avatar>
+				</Box>
+				<Box className='user-info-details'>
+					<Typography variant='body1'>
+						{userDetail?.firstName} {userDetail?.lastName}
+					</Typography>
+					{userDetail?.designation && (
+						<Typography variant='subtitle2'>
+							{userDetail?.firstName} {userDetail?.designation}
 						</Typography>
-						{userDetail?.designation && <Typography variant='h6'>{userDetail?.designation}</Typography>}
-						<Typography variant='subtitle2' className='user-role-chip'>
-							{userDetail?.roleName}
-						</Typography>
+					)}
+					<Box className='chip-wrapper'>
+						<Chip label={`${userDetail?.roleName}`} />
 					</Box>
 				</Box>
+			</Box>
+
+			<Box className='user-settings'>
 				<Box className='user-account-setting'>
 					<Typography variant='h6' className='account-head'>
 						{t('accountSettings')}
@@ -222,7 +232,48 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 						)}
 					</List>
 				</Box>
+				<Box className='user-account-setting admin-settings'>
+					<Typography variant='h6' className='account-head'>
+						{t('accountSettings')}
+					</Typography>
+					<List>
+						<ListItem>
+							<Box className='link-txt'>
+								<SwitchUserIcon />
+								<Typography>{t('organizationLabel')}</Typography>
+							</Box>
+						</ListItem>
+						<ListItem>
+							<Box className='link-txt'>
+								<SwitchUserIcon />
+								<Typography>{t('Permission')}</Typography>
+							</Box>
+						</ListItem>
+						<ListItem>
+							<Box className='link-txt'>
+								<SwitchUserIcon />
+								<Typography>{t('manageUserLabel')}</Typography>
+							</Box>
+						</ListItem>
+					</List>
+				</Box>
 			</Box>
-		</Drawer>
+			<Box className='okr-links'>
+				<List>
+					<ListItem>
+					<Box className='link-txt'>
+						<UnlockOkrIcon />
+						<Typography>{t('aboutUnlockOKR')}</Typography>
+						</Box>
+					</ListItem>
+					<ListItem>
+						<div className='logo-img'>
+							<img src={Logo} alt={t('HeaderDrawerListLogo')} />
+						</div>
+					</ListItem>
+				</List>
+			</Box>
+		</Box>
+		// </Drawer>
 	);
 };

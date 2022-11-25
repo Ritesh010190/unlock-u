@@ -10,6 +10,7 @@ export const LeftSubMenu: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 
 	const handleMenuClick = (e: any, tabToOpen: number) => {
+		debugger;
 		props.currentDashboardTab(tabToOpen);
 		if (props.currentRoute !== '/unlock-me') {
 			props.switchUser(e, 'user', HOME);

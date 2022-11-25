@@ -2157,10 +2157,10 @@ export const OkrListing: React.FC<any> = (props) => {
 				<Box
 					className='page-subheader page-subheader-home'
 					id='obj-header'
-					// style={{
-					// 	visibility:
-					// 		readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
-					// }}
+					style={{
+						visibility:
+							readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
+					}}
 				>
 					<Box className='page-subheader-inner'>
 						<Box className='page-subheader-left'>

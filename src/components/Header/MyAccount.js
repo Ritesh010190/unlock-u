@@ -39,11 +39,12 @@ export default function MyAccount(props) {
 		}
 	}, []);
 
-	const handleToggle = () => {
-		setOpen((prev) => !prev);
+	const handleClickAway = (e) => {
+		setOpen(false);
 	};
+
 	const handleOpen = () => {
-		setOpen(true);
+		setOpen((prev) => !prev);
 	};
 	const handleClose = (event) => {
 		if (event && anchorRef.current && anchorRef.current.contains(event.target)) {
@@ -70,69 +71,44 @@ export default function MyAccount(props) {
 	};
 
 	return (
-		<Box className='user-tab'>
-			<Tooltip
-				title={userDetail?.isImpersonatedUser ? `${userDetail.firstName} ${userDetail.lastName}` : t('meLabel')}
-				arrow
-				placement='right'
-			>
-				<IconButton
-					className='profile-btn'
-					type='button'
-					ref={anchorRef}
-					aria-controls={open ? 'menu-list-grow' : undefined}
-					onClick={handleOpen}
-					id='profile-btn'
-				>
-					{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
-						<Avatar src={userDetail.imagePath} />
-					) : userDetail && userDetail.firstName ? (
-						<Avatar>{getUserName(userDetail)}</Avatar>
-					) : (
-						<Avatar></Avatar>
-					)}
-				</IconButton>
-			</Tooltip>
-			<ProfileInfoDrawer
-				{...props}
-				open={open}
-				handleClose={handleClose}
-				profileOpen={profileOpen}
-				setProfileOpen={setProfileOpen}
-			/>
-
-			{/* <Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
-				{({ TransitionProps, placement }) => (
-					<Grow
-						{...TransitionProps}
-						style={{ transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom' }}
+		<>
+			<ClickAwayListener onClickAway={(e) => handleClickAway(e)}>
+				<Box className='user-tab'>
+					<Tooltip
+						title={userDetail?.isImpersonatedUser ? `${userDetail.firstName} ${userDetail.lastName}` : t('meLabel')}
+						arrow
+						placement='right'
 					>
-						<Paper className=''>
-							<ClickAwayListener onClickAway={handleClose}>
-								<MenuList id='menu-list-grow'>
-									<MenuItem className='profile-btn' onClick={handleClose} id='profile-link'>
-										<MaterialLink underline='none' to={'#'} onClick={() => setProfileOpen(true)}>
-											<ProfileIcon />
-											<Typography>{t('profile')}</Typography>
-										</MaterialLink>
-									</MenuItem>
-
-									{getLocalStorageItem('LoginAs') === 'user' && (
-										<MenuItem className='logout-btn pfeedback-btn' id='feedback-link' onClick={openPersonalFeedback}>
-											<PersonalFeedbackIcon />
-											<Typography>{t('myPF')}</Typography>
-										</MenuItem>
-									)}
-									<MenuItem className='logout-btn' onClick={logoutUser} id='logout-link'>
-										<LogoutIcon />
-										<Typography>{t('logout')}</Typography>
-									</MenuItem>
-								</MenuList>
-							</ClickAwayListener>
-						</Paper>
-					</Grow>
-				)}
-			</Popper> */}
+						<IconButton
+							className='profile-btn'
+							type='button'
+							ref={anchorRef}
+							aria-controls={open ? 'menu-list-grow' : undefined}
+							onClick={handleOpen}
+							id='profile-btn'
+						>
+							{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
+								<Avatar src={userDetail.imagePath} />
+							) : userDetail && userDetail.firstName ? (
+								<Avatar>{getUserName(userDetail)}</Avatar>
+							) : (
+								<Avatar></Avatar>
+							)}
+						</IconButton>
+					</Tooltip>
+					{open && (
+						<Box className='profile-sub-panel'>
+							<ProfileInfoDrawer
+								{...props}
+								open={open}
+								handleClose={handleClose}
+								profileOpen={profileOpen}
+								setProfileOpen={setProfileOpen}
+							/>
+						</Box>
+					)}
+				</Box>
+			</ClickAwayListener>
 			{feedbackRedirection && Boolean(showPersonalFeedback) && (
 				<PersonalFeedbackMenu
 					{...props}
@@ -145,6 +121,6 @@ export default function MyAccount(props) {
 				/>
 			)}
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
-		</Box>
+		</>
 	);
 }
