@@ -11,7 +11,9 @@ export const LeftSubMenu: React.FC<any> = (props: any) => {
 
 	const handleMenuClick = (e: any, tabToOpen: number) => {
 		props.currentDashboardTab(tabToOpen);
-		props.switchUser(e, 'user', HOME);
+		if (props.currentRoute !== '/unlock-me') {
+			props.switchUser(e, 'user', HOME);
+		}
 	};
 
 	return (
