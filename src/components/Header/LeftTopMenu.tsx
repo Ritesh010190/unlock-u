@@ -1,34 +1,34 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, ClickAwayListener, List, ListItem, Paper, Popper, Typography } from '@material-ui/core';
+import { Badge, Box, ClickAwayListener, List, ListItem, Paper, Popper, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import {
 	AlignIcon,
 	DashboardIcon,
 	EngageIcon,
+	LearningPlusIcon,
 	LearnLinkIcon,
+	OrgChartIcon,
 	PerformanceIcon,
 	ReportsLinkIcon,
 	RewardsIcon,
+	SelfReviewIcon,
 	TeamIcon,
+	TeamReviewIcon,
 } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
-import { LeftSubMenu } from './LeftSubMenu';
-import { OKRPopper } from '../Common/OKRPopper';
-import { LeftClickAway } from './LeftClickAway';
-import { ObjectiveIcon } from '../../config/svg/MyGoalSvg';
+import { LeftMenuItem } from './LeftMenuItem';
+import { CheckInsIcon, DirectReportsIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
 import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS } from '../../config/app-url';
+import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
+import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
+import { LearningIcon } from '../../config/svg/DrawerSvg';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
-	const [open, setOpen] = React.useState(true);
-	const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 
-	const [poperOpen, setPoperOpen] = React.useState([]); // array of popers states
-	const [justChange, setJustChange] = React.useState(); // array of popers states
-
-	const handleClick = (event: any) => {
-		setAnchorEl(anchorEl ? null : event.currentTarget);
-		setOpen((previousOpen) => !previousOpen);
+	const handleMenuClick = (e: any, tabToOpen: number) => {
+		props.currentDashboardTab(tabToOpen);
+		props.switchUser(e, 'user', HOME);
 	};
 
 	return (
@@ -45,65 +45,136 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					/>
 				</ListItem>
 				<ListItem>
-					<LeftClickAway btnIcon={<AlignIcon />} btnTooltip={t('alignLabel')} children={<LeftSubMenu {...props} />} />
-				</ListItem>
-				<ListItem>
-					<LeftClickAway
-						btnIcon={<EngageIcon />}
-						btnTooltip={t('engageLabel')}
+					<LeftMenuItem
+						btnIcon={
+							<Badge variant='dot' className='dot-bubble' overlap='circular'>
+								<AlignIcon />
+							</Badge>
+						}
+						btnTooltip={t('alignLabel')}
 						children={
 							<List className='left-sub-menu' disablePadding>
-								<ListItem>
+								<ListItem onClick={(e) => handleMenuClick(e, 0)}>
 									<ObjectiveIcon />
-									<Typography variant='h5'>{t('myOkrsLabel')}</Typography>
+									<Typography variant='h5'>
+										<Badge variant='dot' className='dot-bubble' overlap='circular'>
+											{t('myOkrsLabel')}
+										</Badge>
+									</Typography>
 								</ListItem>
-								<ListItem>
+								<ListItem onClick={(e) => handleMenuClick(e, 1)}>
 									<TeamIcon />
 									<Typography variant='h5'>{t('TeamOkrsLabel')}</Typography>
+								</ListItem>
+								<ListItem>
+									<AlignIcon />
+									<Typography variant='h5'>{t('alignmentMaps')}</Typography>
+								</ListItem>
+								<ListItem onClick={(e) => handleMenuClick(e, 4)}>
+									<OrgChartIcon />
+									<Typography variant='h5'>{t('orgChartLabel')}</Typography>
+								</ListItem>
+								<ListItem onClick={(e) => handleMenuClick(e, 2)}>
+									<DirectReportsIcon />
+									<Typography variant='h5'>{t('DirectReportsLable')}</Typography>
 								</ListItem>
 							</List>
 						}
 					/>
 				</ListItem>
 				<ListItem>
-					<OKRButton icon={<PerformanceIcon />} title={t('performanceLabel')} tooltipPlacement={'right'} />
+					<LeftMenuItem
+						btnIcon={<EngageIcon />}
+						btnTooltip={t('engageLabel')}
+						children={
+							<List className='left-sub-menu' disablePadding>
+								<ListItem>
+									<RequestOneOnOneIcon />
+									<Typography variant='h5'>{t('requestOnLabel')}</Typography>
+								</ListItem>
+								<ListItem>
+									<GiveFeedbackIcon />
+									<Typography variant='h5'>{t('feedbackLabel')}</Typography>
+								</ListItem>
+								<ListItem>
+									<CheckInsIcon />
+									<Typography variant='h5'>{t('checkInsLabel')}</Typography>
+								</ListItem>
+							</List>
+						}
+					/>
 				</ListItem>
 				<ListItem>
-					<OKRButton icon={<RewardsIcon />} title={t('rewardsLabel')} tooltipPlacement={'right'} />
+					<LeftMenuItem
+						btnIcon={<PerformanceIcon />}
+						btnTooltip={t('performanceLabel')}
+						children={
+							<List className='left-sub-menu' disablePadding>
+								<ListItem>
+									<SelfReviewIcon />
+									<Typography variant='h5'>{t('myAssessment')}</Typography>
+								</ListItem>
+								<ListItem>
+									<TeamReviewIcon />
+									<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
+								</ListItem>
+							</List>
+						}
+					/>
 				</ListItem>
 				<ListItem>
-					<OKRButton icon={<LearnLinkIcon />} title={t('learnLabel')} tooltipPlacement={'right'} />
+					<LeftMenuItem btnIcon={<RewardsIcon />} btnTooltip={t('rewardsLabel')} />
 				</ListItem>
 				<ListItem>
-					<OKRButton
-						className={props.currentRoute === REPORTS ? 'active' : ''}
-						handleClick={(e) => {
-							props.switchUser(e, 'user', REPORTS);
-						}}
-						icon={<ReportsLinkIcon />}
-						title={t('reports')}
-						tooltipPlacement={'right'}
+					<LeftMenuItem
+						btnIcon={<LearnLinkIcon />}
+						btnTooltip={t('learnLabel')}
+						children={
+							<List className='left-sub-menu' disablePadding>
+								<ListItem>
+									<LearningIcon />
+									<Typography variant='h5'>{t('academyLabel')}</Typography>
+								</ListItem>
+								<ListItem>
+									<LearningPlusIcon />
+									<Typography variant='h5'>{t('academyPlusLabel')}</Typography>
+								</ListItem>
+							</List>
+						}
+					/>
+				</ListItem>
+				<ListItem>
+					<LeftMenuItem
+						btnIcon={<ReportsLinkIcon />}
+						btnTooltip={t('reports')}
+						children={
+							<List className='left-sub-menu' disablePadding>
+								<ListItem
+									className={props.currentRoute === REPORTS ? 'active' : ''}
+									onClick={(e) => {
+										props.switchUser(e, 'user', REPORTS);
+									}}
+								>
+									<ReportsIcon />
+									<Typography variant='h5'>{t('myReportsLabel')}</Typography>
+								</ListItem>
+								<ListItem>
+									<TeamReportsIcon />
+									<Typography variant='h5'>{t('teamReportsLabel')}</Typography>
+								</ListItem>
+								<ListItem>
+									<OrgReportsIcon />
+									<Typography variant='h5'>{t('orgReportLabel')}</Typography>
+								</ListItem>
+								<ListItem>
+									<TeamIcon />
+									<Typography variant='h5'>{t('downloadableReports')}</Typography>
+								</ListItem>
+							</List>
+						}
 					/>
 				</ListItem>
 			</List>
-			{/* <OKRPopper
-				anchorEl={justChange}
-				openPopper={open}
-				setOpenPopper={setOpen}
-				setAnchorEl={setAnchorEl}
-				popperPlacement={'right'}
-				popperClassName={'left-sub-menu-dropdown'}
-				children={<LeftSubMenu {...props} />}
-			/> */}
-			{/* <Popper open={open} anchorEl={anchorEl} transition>
-				{({ TransitionProps }) => (
-					<ClickAwayListener onClickAway={(e) => handleClose(e, justChange)}>
-						<Paper>
-							<Typography>The content of the Popper.</Typography>
-						</Paper>
-					</ClickAwayListener>
-				)}
-			</Popper> */}
 		</Box>
 	);
 };

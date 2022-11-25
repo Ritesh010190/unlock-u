@@ -233,107 +233,107 @@ body {
 }
 
 /*Header CSS */
-.app-header {
-	background: $color-secondary2 !important;
-	box-shadow: none !important;
-	z-index: 9990 !important;
-	position: relative !important;
-	padding-right: 0px !important;
-	.MuiToolbar-root {
-		@include flex;
-		@include justify-content(space-between);
-	}
-	.header-left {
-		@include flex;
-		@include align-items(center);
-		min-width: 30%;
-		.MuiIconButton-root {
-			padding: 0;
-		}
-		.app-logo {
-			padding: 0 1em;
-			button {
-				&:hover {
-					background: transparent;
-				}
-			}
-			h1 {
-				line-height: 0.75;
-			}
-		}
-		.drawer-open {
-			width: 44px;
-			height: 44px;
-		}
-	}
-	.header-right {
-		@include flex;
-		@include align-items(center);
-		@include justify-content(flex-end);
-		min-width: 30%;
-		.notification-area {
-			@include flex;
-			@include align-items(center);
-			.notification-btn {
-				width: 16px;
-				height: 16px;
-				font-size: 1em;
-				padding: 0;
-				object {
-					//display: none;
-					display: block;
-					position: relative;
-					z-index: -9;
-				}
-				&.notification-btn-alert {
-					/*animation: pulse_animation;
-					animation-duration: 1000ms;
-					animation-iteration-count: infinite;
-					animation-timing-function: linear;*/
-					object {
-						display: block;
-						position: relative;
-						z-index: -9;
-					}
-					svg {
-						display: none;
-					}
-				}
-				&:hover {
-					background: transparent;
-				}
-				.MuiTouchRipple-root {
-					display: none;
-				}
-			}
-			.chat-bubble {
-				display: block;
-				svg {
-					width: 1em;
-					height: 1em;
-				}
-			}
-		}
-		.user-tab {
-			position: relative;
-			@include flex;
-			@include align-items(center);
-			.profile-btn {
-				padding: 0;
-			}
-		}
-		.client-logo {
-			max-width: 100px;
-			margin-right: 1em;
-		}
-	}
-	.MuiLinearProgress-root {
-		position: fixed !important;
-		top: 0 !important;
-		z-index: 9999;
-		width: 100%;
-	}
-}
+// .app-header {
+// 	background: $color-secondary2 !important;
+// 	box-shadow: none !important;
+// 	z-index: 9990 !important;
+// 	position: relative !important;
+// 	padding-right: 0px !important;
+// 	.MuiToolbar-root {
+// 		@include flex;
+// 		@include justify-content(space-between);
+// 	}
+// 	.header-left {
+// 		@include flex;
+// 		@include align-items(center);
+// 		min-width: 30%;
+// 		.MuiIconButton-root {
+// 			padding: 0;
+// 		}
+// 		.app-logo {
+// 			padding: 0 1em;
+// 			button {
+// 				&:hover {
+// 					background: transparent;
+// 				}
+// 			}
+// 			h1 {
+// 				line-height: 0.75;
+// 			}
+// 		}
+// 		.drawer-open {
+// 			width: 44px;
+// 			height: 44px;
+// 		}
+// 	}
+// 	.header-right {
+// 		@include flex;
+// 		@include align-items(center);
+// 		@include justify-content(flex-end);
+// 		min-width: 30%;
+// 		.notification-area {
+// 			@include flex;
+// 			@include align-items(center);
+// 			.notification-btn {
+// 				width: 16px;
+// 				height: 16px;
+// 				font-size: 1em;
+// 				padding: 0;
+// 				object {
+// 					//display: none;
+// 					display: block;
+// 					position: relative;
+// 					z-index: -9;
+// 				}
+// 				&.notification-btn-alert {
+// 					/*animation: pulse_animation;
+// 					animation-duration: 1000ms;
+// 					animation-iteration-count: infinite;
+// 					animation-timing-function: linear;*/
+// 					object {
+// 						display: block;
+// 						position: relative;
+// 						z-index: -9;
+// 					}
+// 					svg {
+// 						display: none;
+// 					}
+// 				}
+// 				&:hover {
+// 					background: transparent;
+// 				}
+// 				.MuiTouchRipple-root {
+// 					display: none;
+// 				}
+// 			}
+// 			.chat-bubble {
+// 				display: block;
+// 				svg {
+// 					width: 1em;
+// 					height: 1em;
+// 				}
+// 			}
+// 		}
+// 		.user-tab {
+// 			position: relative;
+// 			@include flex;
+// 			@include align-items(center);
+// 			.profile-btn {
+// 				padding: 0;
+// 			}
+// 		}
+// 		.client-logo {
+// 			max-width: 100px;
+// 			margin-right: 1em;
+// 		}
+// 	}
+// 	.MuiLinearProgress-root {
+// 		position: fixed !important;
+// 		top: 0 !important;
+// 		z-index: 9999;
+// 		width: 100%;
+// 	}
+// }
 .tenure-navigation {
 	margin: 0 20px;
 }
@@ -788,97 +788,97 @@ body {
 }
 
 /**profile info right drawer css start here**/
-.profile-setting-drawer {
-	z-index: 9990 !important;
-	.MuiDrawer-paper {
-		width: 300px;
-		@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
-		@include custom-scrollbar;
-		.user-account-info {
-			text-align: center;
-			padding: 1.25em 1.25em 0.9375em;
-			.user-info-wrap {
-				padding-bottom: 1.25em;
-				border-bottom: 1.4px solid $color-hover;
-			}
-			.user-setting-avatar {
-				margin: 0 auto 0.625em;
-			}
-			.user-role-chip {
-				margin-top: 0.625em;
-				background: #f0f0f0;
-				padding: 0 7px;
-				@include border-radius(100px);
-				@include inline-flex;
-				color: $color-primary2;
-			}
-		}
-		.user-account-setting {
-			.account-head {
-				padding-left: 1.25em;
-				padding-bottom: 0.5em;
-			}
-			ul {
-				padding: 0px;
-				> li {
-					padding: 0.625em 1.25em;
-					display: block;
-					cursor: pointer;
-					> .link-txt {
-						color: #292929;
-						width: 100%;
-						display: flex;
-						align-items: center;
-						p {
-							font-size: $font-size-h5;
-							line-height: $line-height4;
-						}
-						svg {
-							width: 14px;
-							height: 14px;
-							margin-right: 1.25em;
-						}
-					}
-					&.activeMenu {
-						background: $color-hover;
-					}
-					&:hover {
-						background: $color-hover;
-					}
-					.user-quick-search-type2 {
-						min-width: 257px;
-						margin-top: 2px;
-						.rbt-input-main {
-							min-width: 257px;
-						}
-						.rbt-menu#async-pagination {
-							min-width: 257px !important;
-							max-height: 250px !important;
-							a {
-								.search-no-record {
-									h2 {
-										font-size: $font-size-base;
-										line-height: $line-height3;
-										white-space: nowrap;
-									}
-									h6 {
-										font-size: $font-size-subtitle2;
-									}
-								}
-							}
-							.des-with-team {
-								@include flex;
-								.team-avatar-smaller {
-									margin-left: 10px;
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-}
+// .profile-setting-drawer {
+// 	z-index: 9990 !important;
+// 	.MuiDrawer-paper {
+// 		width: 300px;
+// 		@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
+// 		@include custom-scrollbar;
+// 		.user-account-info {
+// 			text-align: center;
+// 			padding: 1.25em 1.25em 0.9375em;
+// 			.user-info-wrap {
+// 				padding-bottom: 1.25em;
+// 				border-bottom: 1.4px solid $color-hover;
+// 			}
+// 			.user-setting-avatar {
+// 				margin: 0 auto 0.625em;
+// 			}
+// 			.user-role-chip {
+// 				margin-top: 0.625em;
+// 				background: #f0f0f0;
+// 				padding: 0 7px;
+// 				@include border-radius(100px);
+// 				@include inline-flex;
+// 				color: $color-primary2;
+// 			}
+// 		}
+// 		.user-account-setting {
+// 			.account-head {
+// 				padding-left: 1.25em;
+// 				padding-bottom: 0.5em;
+// 			}
+// 			ul {
+// 				padding: 0px;
+// 				> li {
+// 					padding: 0.625em 1.25em;
+// 					display: block;
+// 					cursor: pointer;
+// 					> .link-txt {
+// 						color: #292929;
+// 						width: 100%;
+// 						display: flex;
+// 						align-items: center;
+// 						p {
+// 							font-size: $font-size-h5;
+// 							line-height: $line-height4;
+// 						}
+// 						svg {
+// 							width: 14px;
+// 							height: 14px;
+// 							margin-right: 1.25em;
+// 						}
+// 					}
+// 					&.activeMenu {
+// 						background: $color-hover;
+// 					}
+// 					&:hover {
+// 						background: $color-hover;
+// 					}
+// 					.user-quick-search-type2 {
+// 						min-width: 257px;
+// 						margin-top: 2px;
+// 						.rbt-input-main {
+// 							min-width: 257px;
+// 						}
+// 						.rbt-menu#async-pagination {
+// 							min-width: 257px !important;
+// 							max-height: 250px !important;
+// 							a {
+// 								.search-no-record {
+// 									h2 {
+// 										font-size: $font-size-base;
+// 										line-height: $line-height3;
+// 										white-space: nowrap;
+// 									}
+// 									h6 {
+// 										font-size: $font-size-subtitle2;
+// 									}
+// 								}
+// 							}
+// 							.des-with-team {
+// 								@include flex;
+// 								.team-avatar-smaller {
+// 									margin-left: 10px;
+// 								}
+// 							}
+// 						}
+// 					}
+// 				}
+// 			}
+// 		}
+// 	}
+// }
 
 /**left menu drawer css start here**/
 .left-menu-bar.MuiAppBar-root {
@@ -931,7 +931,10 @@ body {
 					width: 16px;
 					height: 16px;
 				}
-				&:hover,
+				&:hover {
+					background: $color-hover;
+				}
+
 				&.active {
 					background: $color-hover;
 					svg {
@@ -952,6 +955,12 @@ body {
 	.left-menu-bottom {
 		margin-bottom: 10px;
 	}
+
+	.dot-bubble {
+		.MuiBadge-anchorOriginTopRightCircular {
+			right: -2px !important;
+		}
+	}
 }
 /**left sub menu css start here**/
 .left-sub-menu-dropdown {
@@ -962,7 +971,7 @@ body {
 	@include panel-shadow;
 	z-index: 999;
 	left: 48px !important;
-	top: 0px;
+	top: -5px;
 	transform: none !important;
 	overflow: hidden;
 	ul {
@@ -979,6 +988,177 @@ body {
 			}
 			&:hover {
 				background: $color-hover;
+			}
+			&.active {
+				background: $color-secondary2;
+			}
+		}
+	}
+}
+
+/**profile sub panel css start here**/
+.profile-sub-panel {
+	width: 458px;
+	background: $color-white;
+	@include border-radius(6px);
+	position: absolute;
+	@include box-shadow(0px 0px 50px rgba(41, 41, 41, 0.1));
+	z-index: 999;
+	left: 48px !important;
+	bottom: 0px;
+	transform: none !important;
+	overflow: hidden;
+	padding: 15px 18px;
+	.user-settings {
+		@include flex;
+		border-top: 1.4px solid #efefef;
+		border-bottom: 1.4px solid #efefef;
+		padding: 15px 0px;
+
+		.user-account-setting {
+			width: 50%;
+			text-align: left;
+			padding: 0 5px;
+			.account-head {
+				padding-bottom: 0.5em;
+			}
+			ul {
+				padding: 0px;
+				> li {
+					padding: 8px 5px;
+					display: block;
+					cursor: pointer;
+					> .link-txt {
+						color: #292929;
+						width: 100%;
+						display: flex;
+						align-items: center;
+						p {
+							font-size: $font-size-h5;
+							line-height: $line-height4;
+						}
+						svg {
+							width: 14px;
+							height: 14px;
+							margin-right: 1.25em;
+						}
+					}
+					&.activeMenu {
+						background: $color-hover;
+					}
+					&:hover {
+						background: $color-hover;
+					}
+					.user-quick-search-type2 {
+						min-width: 193px;
+						margin-top: 2px;
+						.rbt-input-main {
+							min-width: 193px;
+							padding-right: 0.625em;
+							padding-left: 2.4em;
+							background-position: 10px 12px;
+							@include border-radius(6px);
+							border-bottom: 1.4px solid $color-primary1;
+
+							&:focus {
+								background-position: 10px -102px;
+								border-color: $color-primary1;
+							}
+						}
+						.rbt-menu#async-pagination {
+							min-width: 300px !important;
+							max-height: 189px !important;
+							border-top: 1.4px solid $color-primary1;
+							@include border-radius(6px);
+							margin-top: 4px;
+							a {
+								.search-no-record {
+									h2 {
+										font-size: $font-size-base;
+										line-height: $line-height3;
+										white-space: nowrap;
+									}
+									h6 {
+										font-size: $font-size-subtitle2;
+									}
+								}
+							}
+							.des-with-team {
+								@include flex;
+								.team-avatar-smaller {
+									margin-left: 10px;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	.user-info.user-info-account {
+		padding-bottom: 20px;
+		.user-img {
+			.MuiAvatar-root {
+				width: 50px;
+				height: 50px;
+				border: 5px solid #efefef;
+			}
+		}
+		.user-info-details {
+			text-align: left;
+			margin-top: 6px;
+			.chip-wrapper {
+				margin-top: 0px;
+				@include flex;
+				.MuiChip-root {
+					background: #f1f3f4;
+					min-height: 14px;
+					min-width: 3.0625em;
+					border-radius: 12px;
+					padding: 2px 7px;
+					height: auto;
+					color: #292929;
+					.MuiChip-label {
+						font-size: 10px;
+						font-weight: 700;
+						line-height: 16px;
+						padding: 0;
+						display: block;
+						text-align: center;
+						text-transform: uppercase;
+					}
+				}
+			}
+		}
+	}
+
+	.okr-links {
+		padding: 15px 0 10px;
+		ul {
+			padding: 0px;
+			li {
+				padding: 0px;
+				.link-txt {
+					@include flex;
+					cursor: pointer;
+					@include align-items(center);
+				}
+				p {
+					font-size: $font-size-h5;
+					line-height: $line-height4;
+				}
+				svg {
+					width: 14px;
+					height: 14px;
+					margin-right: 1.25em;
+				}
+				.logo-img {
+					max-width: 127px;
+					cursor: pointer;
+				}
+				&:first-child {
+					margin-bottom: 20px;
+				}
 			}
 		}
 	}

@@ -1,9 +1,10 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, List, ListItem } from '@material-ui/core';
+import { Badge, Box, List, ListItem, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
-import { SupportIcon } from '../../config/svg/CommonSvg';
+import { FaqIcon, SupportIcon } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
-import { OpinionIcon } from '../../config/svg/DrawerSvg';
+import { OpinionIcon, WhatsNewIcon } from '../../config/svg/DrawerSvg';
+import { LeftMenuItem } from './LeftMenuItem';
 
 export const LeftBottomMenu: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -11,7 +12,30 @@ export const LeftBottomMenu: React.FC<any> = (props: any) => {
 		<Box>
 			<List className='left-menu-links' disablePadding>
 				<ListItem>
-					<OKRButton icon={<SupportIcon />} title={t('helpSupportLabel')} tooltipPlacement={'right'} />
+					<LeftMenuItem
+						btnIcon={
+							<Badge variant='dot' className='dot-bubble' overlap='circular'>
+								<SupportIcon />
+							</Badge>
+						}
+						btnTooltip={t('helpSupportLabel')}
+						children={
+							<List className='left-sub-menu' disablePadding>
+								<ListItem>
+									<FaqIcon />
+									<Typography variant='h5'>{t('helpSupportLabel')}</Typography>
+								</ListItem>
+								<ListItem>
+									<WhatsNewIcon />
+									<Typography variant='h5'>
+										<Badge variant='dot' className='dot-bubble' overlap='circular'>
+											{t('whatsNew')}
+										</Badge>
+									</Typography>
+								</ListItem>
+							</List>
+						}
+					/>
 				</ListItem>
 				<ListItem>
 					<OKRButton icon={<OpinionIcon />} title={t('productFeedback')} tooltipPlacement={'right'} />

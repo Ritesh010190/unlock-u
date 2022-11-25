@@ -203,7 +203,7 @@
 	"requestRaisedSuccessfully": "Request for 1:1 has been raised successfully!",
 	"errorRaisingRequest": "Error while raising Request 1:1",
 	"myProgressLabel": "My Progress",
-	"aboutUnlockOKR": "About Unlock:OKR",
+	"aboutUnlockOKR": "About Unlock:Works",
 	"shareOpinion": "Suggest Improvements",
 	"guidedTour": "Guided Tour",
 	"guidedTourTooltip": "Wonderful! I am right here to help you out. You can start the tour again here.",
@@ -1109,8 +1109,14 @@
 	"dashboardLabel":"Dashboard",
 	"alignLabel":"Align",
 	"engageLabel":"Engage",
-	"performanceLabel":"Performance",
+	"performanceLabel":"Perform",
 	"rewardsLabel":"Rewards",
 	"learnLabel":"Learn",
-	"helpSupportLabel":"Help & Support"
+	"helpSupportLabel":"Help & Support",
+	"myAssessment ":" My Assessment",
+	"myTeamsAssessment":"My Teams Assessment",
+	"academyLabel":"Academy",
+	"academyPlusLabel":" Academy +",
+	"downloadableReports":"Downloadable reports",
+	"requestOnLabel":"1-on-1's"
 }
