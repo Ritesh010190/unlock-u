@@ -2152,70 +2152,68 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Box>
 				</>
 			)}
-			{console.log(props.dashboardProgressData)}
-			{props.dashboardProgressData && props.dashboardProgressData.hasOwnProperty('avgScore') && (
-				<Box
-					className='page-subheader page-subheader-home'
-					id='obj-header'
-					// style={{
-					// 	visibility:
-					// 		readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
-					// }}
-				>
-					<Box className='page-subheader-inner'>
-						<Box className='page-subheader-left'>
-							<OkrListingTabs
-								t={t}
-								okrType={okrType}
-								handleTabChange={handleTabChange}
-								tabValue={tabValue}
-								userDetail={userDetail}
-								showHideArchiveList={showHideArchiveList}
-								showArchiveList={showArchiveList}
-								handleOkrTypeChange={handleOkrTypeChange}
-								{...props}
-							/>
-							{!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
-								<Box className='goal-okr-filter alignment-map-filter'>
-									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
-								</Box>
-							)}
-						</Box>
-						<Box className='page-subheader-right'>
-							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-								<Tooltip title={`${t('lockTooltipText')}`} arrow>
-									<Button
-										disabled={currentUser ? true : false}
-										className='btn-circle-white lockPurple'
-										onClick={() => sendUnlockRequest()}
-									>
-										<LockIcon />
-									</Button>
-								</Tooltip>
-							)}
+			<Box
+				className='page-subheader page-subheader-home'
+				id='obj-header'
+				// style={{
+				// 	visibility:
+				// 		readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
+				// }}
+			>
+				<Box className='page-subheader-inner'>
+					<Box className='page-subheader-left'>
+						<OkrListingTabs
+							t={t}
+							okrType={okrType}
+							handleTabChange={handleTabChange}
+							tabValue={tabValue}
+							userDetail={userDetail}
+							showHideArchiveList={showHideArchiveList}
+							showArchiveList={showArchiveList}
+							handleOkrTypeChange={handleOkrTypeChange}
+							{...props}
+						/>
+						{!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
+							<Box className='goal-okr-filter alignment-map-filter'>
+								{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
+							</Box>
+						)}
+					</Box>
+					<Box className='page-subheader-right'>
+						{/* <TopSubHeader {...props} /> */}
+						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+							<Tooltip title={`${t('lockTooltipText')}`} arrow>
+								<Button
+									disabled={currentUser ? true : false}
+									className='btn-circle-white lockPurple'
+									onClick={() => sendUnlockRequest()}
+								>
+									<LockIcon />
+								</Button>
+							</Tooltip>
+						)}
 
-							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
-								<CreateAlignOkr
-									{...props}
-									setOpenImportDrawer={setOpenImportDrawer}
-									year={year}
-									cycleId={cycleId}
-									showApiMsgs={showApiMsgs}
-									setLoader={setLoader}
-									handleOpenImportDrawer={handleOpenImportDrawer}
-									openImportDrawer={openImportDrawer}
-									showAddGoalForm={showAddGoalFormAndUpdateList}
-									panelOpenFrom={HOME}
-									setTabValue={setTabValue}
-								/>
-							) : (
-								<></>
-							)}
-						</Box>
+						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+						{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
+							<CreateAlignOkr
+								{...props}
+								setOpenImportDrawer={setOpenImportDrawer}
+								year={year}
+								cycleId={cycleId}
+								showApiMsgs={showApiMsgs}
+								setLoader={setLoader}
+								handleOpenImportDrawer={handleOpenImportDrawer}
+								openImportDrawer={openImportDrawer}
+								showAddGoalForm={showAddGoalFormAndUpdateList}
+								panelOpenFrom={HOME}
+								setTabValue={setTabValue}
+							/>
+						) : (
+							<></>
+						)}
 					</Box>
 				</Box>
-			)}
+			</Box>
 			{props.dashboardProgressData &&
 				props.dashboardProgressData.hasOwnProperty('avgScore') &&
 				!currentUser &&
