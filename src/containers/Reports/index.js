@@ -21,7 +21,7 @@ import {
 	resetLeadingTeam,
 } from '../../action/report';
 import Reports from '../../components/Reports';
-import { updatePage, updateRoute, showLoader, updatePrevRoute } from '../../action/common';
+import { updatePage, updateRoute, showLoader, updatePrevRoute, currentDashboardTab } from '../../action/common';
 import { resetAlignment } from '../../action/alignment';
 import { resetFeedback, requestOneToOneFeedback } from '../../action/feedback';
 import { getOkrMasterData } from '../../action/myGoal';
@@ -37,6 +37,7 @@ const mapStateToProps = (state) => {
 		leadingTeamsReport: state.reportsReducer.leadingTeamsReport,
 		myLeadingTeams: state.reportsReducer.myLeadingTeams,
 		userSelectedCycle: state.commonReducer.userSelectedCycle,
+		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
 	};
 };
 
@@ -69,6 +70,7 @@ const mapDispatchToProps = (dispatch) =>
 			getLeadingTeamsReports,
 			getMyLeadingTeamsDetails,
 			resetLeadingTeam,
+			currentDashboardTab,
 		},
 		dispatch
 	);

@@ -16,6 +16,7 @@ import { LeftSubMenu } from './LeftSubMenu';
 import { OKRPopper } from '../Common/OKRPopper';
 import { LeftClickAway } from './LeftClickAway';
 import { ObjectiveIcon } from '../../config/svg/MyGoalSvg';
+import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS } from '../../config/app-url';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -30,32 +31,18 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 		setOpen((previousOpen) => !previousOpen);
 	};
 
-	// one handle click for open/close
-	const handleSubClick = (event: any, uniqueid: any) => {
-		setAnchorEl(event.currentTarget);
-		setOpen((prev) => justChange !== uniqueid || !prev);
-		setJustChange(uniqueid);
-	};
-	const handleClose = (event: any, uniqueid: any) => {
-		console.log(event);
-		setOpen(false);
-		setAnchorEl(null);
-		//setOpen((prev) => justChange !== uniqueid || !prev);
-		//setAnchorEl(null);
-	};
-	// const handleClick = () => {
-	// 	setOpen((prev) => !prev);
-	// };
-
-	// const handleClickAway = () => {
-	// 	setOpen(false);
-	// };
-	console.log(anchorEl);
 	return (
 		<Box>
 			<List className='left-menu-links' disablePadding>
 				<ListItem>
-					<OKRButton icon={<DashboardIcon />} title={t('dashboardLabel')} tooltipPlacement={'right'} />
+					<OKRButton
+						handleClick={(e) => {
+							props.switchUser(e, 'user', HOME);
+						}}
+						icon={<DashboardIcon />}
+						title={t('dashboardLabel')}
+						tooltipPlacement={'right'}
+					/>
 				</ListItem>
 				<ListItem>
 					<LeftClickAway btnIcon={<AlignIcon />} btnTooltip={t('alignLabel')} children={<LeftSubMenu {...props} />} />
@@ -88,7 +75,15 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<OKRButton icon={<LearnLinkIcon />} title={t('learnLabel')} tooltipPlacement={'right'} />
 				</ListItem>
 				<ListItem>
-					<OKRButton icon={<ReportsLinkIcon />} title={t('reports')} tooltipPlacement={'right'} />
+					<OKRButton
+						className={props.currentRoute === REPORTS ? 'active' : ''}
+						handleClick={(e) => {
+							props.switchUser(e, 'user', REPORTS);
+						}}
+						icon={<ReportsLinkIcon />}
+						title={t('reports')}
+						tooltipPlacement={'right'}
+					/>
 				</ListItem>
 			</List>
 			{/* <OKRPopper

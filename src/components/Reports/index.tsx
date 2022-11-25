@@ -17,16 +17,21 @@ const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(0);
 	const { t } = useTranslation();
+	const [isReportDataAvailable, setIsReportDataAvailable] = useState<boolean>(true);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
+		props.currentDashboardTab(newValue);
 	};
-	const [isReportDataAvailable, setIsReportDataAvailable] = useState<boolean>(true);
 
 	useEffect(() => {
 		return () => {
 			props.resetLeadingTeam();
 		};
 	}, []);
+
+	// useEffect(() => {
+	// 	setTabSelected(props.dashboardCurrentTab);
+	// }, [props.dashboardCurrentTab]);
 
 	return (
 		<>
