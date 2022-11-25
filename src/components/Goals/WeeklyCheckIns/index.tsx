@@ -111,8 +111,19 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			} else if (selectedDate.checkInStatus === Enums.CHECKED_IN_MISSED && checkIfNotLoggedInUser()) {
 				setViewToShow('missed');
 				props.showLoader(false);
-			} else if (selectedDate.checkInStatus === Enums.NOT_YET_CHECKED_IN && checkIfNotLoggedInUser()) {
+			} else if (
+				selectedDate.checkInStatus === Enums.NOT_YET_CHECKED_IN &&
+				checkIfNotLoggedInUser() &&
+				selectedDate.checkInWeekType === 0
+			) {
 				setViewToShow('noYetChecked');
+				props.showLoader(false);
+			} else if (
+				selectedDate.checkInStatus === Enums.NOT_YET_CHECKED_IN &&
+				checkIfNotLoggedInUser() &&
+				selectedDate.checkInWeekType === 1
+			) {
+				setViewToShow('noYetCheckedPlanning');
 				props.showLoader(false);
 			} else if (selectedDate.checkInStatus === Enums.CHECKED_NO_PERMISSION && checkIfNotLoggedInUser()) {
 				setViewToShow('noPermission');
@@ -215,8 +226,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setIsCheckinPermission(response.data.entity.isCheckinDataVisible);
 				let getLastDate;
 				if (isFirstLoad) {
-					getLastDate = reverseDates.slice(-2)[0];
-					setTabSelected(reverseDates.length - 2);
+					getLastDate = canCheckInEdit() ? reverseDates.slice(-2)[0] : reverseDates.slice(-3)[0];
+					setTabSelected(canCheckInEdit() ? reverseDates.length - 2 : reverseDates.length - 3);
 					setIsFirstLoad(false);
 					setSelectedDate(getLastDate);
 					setCurrentDate(getLastDate);
@@ -472,6 +483,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									handleTabChange={handleTabChange}
 									checkInDates={checkInDates}
 									handleSelectDate={handleSelectDate}
+									selectedUser={selectedUser}
 								/>
 							)}
 						</Box>
