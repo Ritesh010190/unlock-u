@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Box, Typography, InputBase } from '@material-ui/core';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
-import { getTime } from '../../config/utils';
+import { getMonthDateYear, getTime } from '../../config/utils';
 // import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
@@ -12,9 +12,20 @@ import { useDispatch } from 'react-redux';
 import { viewPersonalFeedback } from '../../action/personalFeedback';
 import { peopleViewFeedback } from '../../action/myGoal';
 import { ReplyPersonalFeedbackDirect } from './ReplyPersonalFeedbackDirect';
+import { Enums } from '../../config/enums';
 
 export const ViewPersonalFeedBackDirect = (props) => {
-	const { setLoader, userDetail, currentUser, setFormDataUpdated, loader, feedbackData, isPeoplePage } = props;
+	const {
+		setLoader,
+		userDetail,
+		currentUser,
+		setIsDownloadDisabled,
+		setFormDataUpdated,
+		loader,
+		feedbackData,
+		isPeoplePage,
+		selectedDateRange,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
@@ -22,15 +33,19 @@ export const ViewPersonalFeedBackDirect = (props) => {
 	const [sortFeedback, setSortFeedback] = useState(true);
 	const [searchFeedback, setSearchFeedback] = useState('');
 	const [expandViewFeedback, setExpandViewFeedback] = useState(null);
+	const [pageIndex, setPageIndex] = useState(0);
+	const [showLoadMore, setShowLoadMore] = useState(false);
 
 	useEffect(() => {
 		setLoader(true);
+		setShowLoadMore(false);
 		fetchViewFeedback({
 			sort: sortFeedback,
 			search: searchFeedback,
+			pgIndex: 0,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [selectedDateRange]);
 
 	const sortViewFeedbackList = (e, sort) => {
 		setLoader(true);
@@ -40,18 +55,38 @@ export const ViewPersonalFeedBackDirect = (props) => {
 		fetchViewFeedback({
 			sort: sort,
 			search: searchFeedback,
+			pgIndex: 0,
 		});
 	};
 
-	const fetchViewFeedback = async ({ sort, search }) => {
+	const fetchViewFeedback = async ({ sort, search, pgIndex }) => {
 		if (!currentUser) {
 			setExpandViewFeedback(null);
 			try {
-				dispatch(viewPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`))
+				setPageIndex(pgIndex + 1);
+				const startDate = selectedDateRange && selectedDateRange.start ? new Date(selectedDateRange.start) : new Date();
+				const endDate = selectedDateRange && selectedDateRange.end ? new Date(selectedDateRange.end) : new Date();
+				const requestPayload = {
+					employeeId: userDetail.employeeId,
+					sortOrder: sort,
+					searchName: search,
+					startDate: startDate,
+					endDate: endDate,
+					pageIndex: pgIndex + 1,
+					pageSize: Enums.TEN,
+				};
+				dispatch(viewPersonalFeedback(requestPayload))
 					.then((response) => {
 						if (response && response.data && response.data.status === 200) {
-							setViewPFList(response.data.entityList);
+							const { entity } = response.data;
+							const { totalPages, pageIndex, results } = entity || {};
+							setViewPFList([...viewPFList, ...results]);
 							setLoader(false);
+							if (totalPages > 1 && totalPages > pageIndex) {
+								setShowLoadMore(true);
+							} else {
+								setShowLoadMore(false);
+							}
 
 							if (Boolean(feedbackData) && feedbackData.feedbackDetailId) {
 								setTimeout(() => {
@@ -75,7 +110,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 				console.error(e);
 			}
 		} else {
-			fetchPeopleViewFeedback({ sort, search });
+			fetchPeopleViewFeedback({ sort, search, pgIndex });
 		}
 	};
 	const fetchPeopleViewFeedback = async ({ sort, search }) => {
@@ -85,7 +120,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 				.then((response) => {
 					if (response && response.data && response.data.status === 200) {
 						setViewPFList(response.data.entityList);
-						props.setIsDownloadDisabled(response.data.entityList.length > 0);
+						setIsDownloadDisabled(response.data.entityList.length > 0);
 						setLoader(false);
 
 						if (Boolean(feedbackData) && feedbackData.feedbackDetailId) {
@@ -122,6 +157,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 			fetchViewFeedback({
 				sort: sortFeedback,
 				search: value.trim(),
+				pgIndex: 0,
 			});
 		}
 	};
@@ -130,6 +166,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 			fetchViewFeedback({
 				sort: sortFeedback,
 				search: e.target.value.trim(),
+				pgIndex: 0,
 			});
 		}
 	};
@@ -162,7 +199,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 									onClick={(e) => {
 										setSearchFeedback('');
 										setSortFeedback(true);
-										fetchViewFeedback({ sort: true, search: '' });
+										fetchViewFeedback({ sort: true, search: '', pgIndex: 0 });
 									}}
 								>
 									<CancelIconSvg />
@@ -224,6 +261,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 										fetchViewFeedback({
 											sort: sortFeedback,
 											search: searchFeedback,
+											pgIndex: 0,
 										})
 									}
 									isPeoplePage={isPeoplePage}
@@ -274,6 +312,31 @@ export const ViewPersonalFeedBackDirect = (props) => {
 						/>
 					</Box>
 				</Box>
+			)}
+			{viewPFList && viewPFList.length && showLoadMore ? (
+				<Box className='load-more-link'>
+					<Box
+						onClick={(e) => {
+							fetchViewFeedback({
+								sort: sortFeedback,
+								search: searchFeedback,
+								pgIndex: pageIndex || 0,
+							});
+						}}
+					>
+						{loader ? (
+							<Box className='spinner'>
+								<Box className='bounce1'></Box>
+								<Box className='bounce2'></Box>
+								<Box className='bounce3'></Box>
+							</Box>
+						) : (
+							t('Load More')
+						)}
+					</Box>
+				</Box>
+			) : (
+				<></>
 			)}
 		</Fragment>
 	);

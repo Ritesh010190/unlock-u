@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
@@ -7,42 +7,151 @@ import { ViewFeedback, AskFeedbackIcon, GiveFeedbackIcon } from '../../../config
 import LinearLoader from '../../Common/Loader';
 import { ViewPersonalFeedBackDirect } from '../ViewPersonalFeedBackDirect';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { getUserDetails } from '../../../config/utils';
+import { getMonthDateYear, getUserDetails } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
-import { DownloadIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DownloadIcon } from '../../../config/svg/CommonSvg';
 import { fetchFeedbackReport } from '../../../action/myGoal';
+import RequestPersonalFeedbackDirect from '../RequestPersonalFeedbackDirect';
+import AlertDialog from '../../Common/Dialog';
+import GivePersonalFeedbackDirect from '../GivePersonalFeedbackDirect';
+import { FeedbackDrawer } from '../FeedbackDrawer';
+import { getAllFeedbackCount } from '../../../action/personalFeedback';
+import { PendingPersonalFeedBackDirect } from '../PendingPersonalFeedBackDirect';
 
-export default function Feedback() {
+export default function Feedback(props: any) {
+	const { selectedDateRange } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	const userDetail = getUserDetails();
 
+	const [allFeedbackCount, setAllFeedbackCount] = useState<any>();
 	const [currentActiveTab, setCurrentActiveTab] = useState<Number>(1);
 	const [loader, setLoader] = useState<any>(false);
 	const [formDataUpdated, setFormDataUpdated] = useState<any>(false);
 	const [feedbackData, setFeedbackData] = useState([]);
 	const [isDownloadDisabled, setIsDownloadDisabled] = useState(false);
 	const [peopleFeedbackLoader, setPeopleFeedbackLoader] = useState(false);
+	const [modalWarningOpen, setWarningModalOpen] = useState(false);
+	const [openDrawer, setOpenDrawer] = useState<any>();
 
+	useEffect(() => {
+		fetchAllFeedbackCount();
+
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	const fetchAllFeedbackCount = async () => {
+		const startDate = selectedDateRange && selectedDateRange.start ? new Date(selectedDateRange.start) : new Date();
+		const endDate = selectedDateRange && selectedDateRange.end ? new Date(selectedDateRange.end) : new Date();
+
+		const requestPayload = { startDate: startDate, endDate: endDate };
+		const response: any = await dispatch(getAllFeedbackCount(requestPayload));
+		if (response && response.data && response.data.status === 200) {
+			const { entity } = response.data || {};
+			setAllFeedbackCount(entity || {});
+		}
+	};
 	const handleBoxClick = (event: any, boxType: Number) => {
 		setCurrentActiveTab(boxType || 1);
 	};
 
-	const RenderSelectedTabData = () => {
-		const props = {
-			setLoader,
-			userDetail,
-			currentUser,
-			setFormDataUpdated,
-			loader,
-			feedbackData,
-			isPeoplePage: false,
-			setIsDownloadDisabled,
-		};
+	/** open popup for warning */
+	const handleDrawerConfirmation = (event: any) => {
+		if (formDataUpdated) {
+			setWarningModalOpen(true);
+		} else {
+			handleWaringCloseModal(event, 1);
+		}
+	};
 
-		return currentActiveTab === 1 ? <ViewPersonalFeedBackDirect {...props} /> : <>{currentActiveTab}</>;
+	/** open warning popup */
+	const handleWaringCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			handlePersonalFeedbackClose(e);
+		}
+		setWarningModalOpen(false);
+	};
+
+	/** Close Personal Feedback Drawer  */
+	const handlePersonalFeedbackClose = (e: any) => {
+		setOpenDrawer({ open: false });
+	};
+
+	const RenderSelectedTabData = () => {
+		switch (currentActiveTab) {
+			case 1:
+				return (
+					<ViewPersonalFeedBackDirect
+						{...props}
+						setLoader={setLoader}
+						userDetail={userDetail}
+						currentUser={currentUser}
+						setFormDataUpdated={setFormDataUpdated}
+						loader={loader}
+						feedbackData={feedbackData}
+						isPeoplePage={false}
+						setIsDownloadDisabled={setIsDownloadDisabled}
+						selectedDateRange={selectedDateRange}
+					/>
+				);
+			case 2:
+				return (
+					<RequestPersonalFeedbackDirect
+						{...props}
+						tabValue={1}
+						changeTabValue={() => {}}
+						setLoader={setLoader}
+						loader={loader}
+						handleDrawerConfirmation={handleDrawerConfirmation}
+						setFormDataUpdated={setFormDataUpdated}
+						handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+						loggedInUser={!currentUser}
+						currentUser={currentUser}
+						userDetail={userDetail}
+						selectedDateRange={selectedDateRange}
+					/>
+				);
+			case 3:
+				return (
+					<GivePersonalFeedbackDirect
+						{...props}
+						tabValue={1}
+						changeTabValue={() => {}}
+						setLoader={setLoader}
+						loader={loader}
+						handleDrawerConfirmation={handleDrawerConfirmation}
+						setFormDataUpdated={setFormDataUpdated}
+						handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+						loggedInUser={!currentUser}
+						currentUser={currentUser}
+						userDetail={userDetail}
+						feedbackData={feedbackData}
+						selectedDateRange={selectedDateRange}
+					/>
+				);
+			case 4:
+				return (
+					<PendingPersonalFeedBackDirect
+						{...props}
+						tabValue={1}
+						changeTabValue={() => {}}
+						setLoader={setLoader}
+						loader={loader}
+						handleDrawerConfirmation={handleDrawerConfirmation}
+						setFormDataUpdated={setFormDataUpdated}
+						handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+						loggedInUser={!currentUser}
+						currentUser={currentUser}
+						userDetail={userDetail}
+						selectedDateRange={selectedDateRange}
+					/>
+				);
+			default:
+				return <></>;
+		}
 	};
 
 	const feedbackReport = async () => {
@@ -61,8 +170,13 @@ export default function Feedback() {
 				document.body.removeChild(link);
 				setPeopleFeedbackLoader(false);
 			}
-			// .catch((e: any) => console.log(e));
 		}
+	};
+
+	const handleAddClick = (e: any) => {
+		e.preventDefault();
+		console.log(currentActiveTab);
+		setOpenDrawer({ open: true });
 	};
 
 	return (
@@ -79,7 +193,7 @@ export default function Feedback() {
 				>
 					<Typography variant='h2' className='feedback-state-title'>
 						<ViewFeedback />
-						10
+						{allFeedbackCount?.feedbackReceived || ''}
 					</Typography>
 					<Typography variant='h4' className='feedback-state-count'>
 						{t('feedbacksReceived')}
@@ -91,7 +205,7 @@ export default function Feedback() {
 				>
 					<Typography variant='h2' className='feedback-state-title'>
 						<AskFeedbackIcon />
-						10
+						{allFeedbackCount?.feedbackRequested || ''}
 					</Typography>
 					<Typography variant='h4' className='feedback-state-count'>
 						{t('feedbacksRequested')}
@@ -103,7 +217,7 @@ export default function Feedback() {
 				>
 					<Typography variant='h2' className='feedback-state-title'>
 						<GiveFeedbackIcon />
-						10
+						{allFeedbackCount?.feedbackGiven || ''}
 					</Typography>
 					<Typography variant='h4' className='feedback-state-count'>
 						{t('feedbacksGiven')}
@@ -115,12 +229,25 @@ export default function Feedback() {
 				>
 					<Typography variant='h2' className='feedback-state-title'>
 						<ViewFeedback />
-						10
+						{allFeedbackCount?.feedbackRequestPending || ''}
 					</Typography>
 					<Typography variant='h4' className='feedback-state-count'>
 						{t('feedbacksRequestPending')}
 					</Typography>
 				</Box>
+
+				{currentActiveTab === 2 || currentActiveTab === 3 ? (
+					<Box>
+						<OKRButton
+							className='btn-circle-blue'
+							icon={<AddIconSvg />}
+							title={currentActiveTab === 2 ? 'Request Feedback' : 'Give Feedback'}
+							handleClick={handleAddClick}
+						/>
+					</Box>
+				) : (
+					<></>
+				)}
 			</Box>
 			<Box style={{ padding: 20 }}>
 				{currentUser && isDownloadDisabled && (
@@ -133,8 +260,39 @@ export default function Feedback() {
 						}}
 					></OKRButton>
 				)}
-				{RenderSelectedTabData()}
+				{allFeedbackCount ? RenderSelectedTabData() : <></>}
 			</Box>
+			{openDrawer && openDrawer?.open ? (
+				<FeedbackDrawer
+					open={openDrawer?.open || false}
+					// handleDrawerConfirmation={handleDrawerConfirmation}
+					// loader={loader}
+					type={currentActiveTab}
+					{...props}
+					tabValue={0}
+					changeTabValue={() => {}}
+					setLoader={setLoader}
+					loader={loader}
+					handleDrawerConfirmation={handleDrawerConfirmation}
+					setFormDataUpdated={setFormDataUpdated}
+					handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+					loggedInUser={!currentUser}
+					currentUser={currentUser}
+					userDetail={userDetail}
+					feedbackData={feedbackData}
+					selectedDateRange={selectedDateRange}
+				/>
+			) : (
+				<></>
+			)}
+			{modalWarningOpen && (
+				<AlertDialog
+					module='mygoal'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleWaringCloseModal}
+					modalOpen={modalWarningOpen}
+				/>
+			)}
 		</Box>
 	);
 }

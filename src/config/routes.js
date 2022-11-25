@@ -55,6 +55,7 @@ import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
 import FreeTrial from '../containers/Guest/FreeTrial';
 import Feedback from '../components/Engagement/Feedback';
+import { Engagement } from '../components/Engagement';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -432,7 +433,7 @@ export default function AppRoutes(props) {
 				{/* <PrivateRoute path={INSIGHT} exact component={Insights} /> */}
 				<PrivateRoute path={REPORTS} exact component={Reports} />
 				<PrivateRoute path={INSIGHT} exact component={Insight} />
-				<PrivateRoute path={FEEDBACK} exact component={Feedback} />
+				<PrivateRoute path={FEEDBACK} exact component={Engagement} />
 			</RenderRoute>
 		</Switch>
 	);
