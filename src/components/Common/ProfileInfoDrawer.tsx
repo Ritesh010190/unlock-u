@@ -1,7 +1,7 @@
 import { Avatar, Box, Chip, ClickAwayListener, Drawer, List, ListItem, Typography } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SwitchUserIcon, UserProfileIcon } from '../../config/svg/CommonSvg';
+import { OrgChartIcon, SwitchUserIcon, UserMgtIcon, UserProfileIcon } from '../../config/svg/CommonSvg';
 import { LogoutIcon } from '../../config/svg/ProfileSvg';
 import { getUserName, getUserDetails } from '../../config/utils';
 import GlobalSearch from './GlobalSearch';
@@ -20,6 +20,8 @@ import { HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { UnlockOkrIcon } from '../../config/svg/DrawerSvg';
 import Logo from '../../images/okr-logo.svg';
+import { RoleIcon } from '../../config/svg/formElementIcons';
+import { SettingIcon } from '../../config/svg/CommonSvgIcon';
 
 export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	const { open, handleClose, setProfileOpen, getPermissionResult } = props;
@@ -151,7 +153,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 						{userDetail?.firstName} {userDetail?.lastName}
 					</Typography>
 					{userDetail?.designation && (
-						<Typography variant='subtitle2'>
+						<Typography variant='h6'>
 							{userDetail?.firstName} {userDetail?.designation}
 						</Typography>
 					)}
@@ -234,25 +236,31 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 				</Box>
 				<Box className='user-account-setting admin-settings'>
 					<Typography variant='h6' className='account-head'>
-						{t('accountSettings')}
+						{t('adminSettings')}
 					</Typography>
 					<List>
 						<ListItem>
 							<Box className='link-txt'>
-								<SwitchUserIcon />
+								<UserMgtIcon />
+								<Typography>{t('manageUserLabel')}</Typography>
+							</Box>
+						</ListItem>
+						<ListItem>
+							<Box className='link-txt'>
+							<RoleIcon />
+								<Typography>{t('role&Permission')}</Typography>
+							</Box>
+						</ListItem>
+						<ListItem>
+							<Box className='link-txt'>
+								<OrgChartIcon />
 								<Typography>{t('organizationLabel')}</Typography>
 							</Box>
 						</ListItem>
 						<ListItem>
 							<Box className='link-txt'>
-								<SwitchUserIcon />
-								<Typography>{t('Permission')}</Typography>
-							</Box>
-						</ListItem>
-						<ListItem>
-							<Box className='link-txt'>
-								<SwitchUserIcon />
-								<Typography>{t('manageUserLabel')}</Typography>
+								<SettingIcon />
+								<Typography>{t('settingsLabel')}</Typography>
 							</Box>
 						</ListItem>
 					</List>

@@ -41,7 +41,7 @@
 	"insights": "Insights",
 	"reports": "Reports",
 	"manageUserLabel": "Manage Users",
-	"role&Permission": "Roles & Permission",
+	"role&Permission": "Roles & Permissions",
 	"AllTabLabel": "ALL",
 	"TeamOkrsLabel": "Team OKRs",
 	"DirectReportsLable": "Direct Reports",
@@ -1039,9 +1039,10 @@
 	"peopleSearchLevel": "People Search",
 	"okrLibraryLevel": "OKR Library",
 	"startImportOKRMsg": "Start by copying your own or another's objectives",
-	"switchUser": "Switch User",
+	"switchUser": "Switch to User",
 	"switchback": "Switch Back",
 	"accountSettings": "Account Settings",
+	"adminSettings": "Admin Settings",
 	"myProfile": "My Profile",
 	"switchBack": "Switch Back",
 	"allokrs": "All OKRs",
@@ -1118,5 +1119,6 @@
 	"academyLabel":"Academy",
 	"academyPlusLabel":" Academy +",
 	"downloadableReports":"Downloadable reports",
-	"requestOnLabel":"1-on-1's"
+	"requestOnLabel":"1-on-1's",
+	"settingsLabel":"Settings"
 }
