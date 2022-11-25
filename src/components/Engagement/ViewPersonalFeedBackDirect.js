@@ -43,6 +43,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 			sort: sortFeedback,
 			search: searchFeedback,
 			pgIndex: 0,
+			reset: true,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);
@@ -59,7 +60,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 		});
 	};
 
-	const fetchViewFeedback = async ({ sort, search, pgIndex }) => {
+	const fetchViewFeedback = async ({ sort, search, pgIndex, reset }) => {
 		if (!currentUser) {
 			setExpandViewFeedback(null);
 			try {
@@ -80,7 +81,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 						if (response && response.data && response.data.status === 200) {
 							const { entity } = response.data;
 							const { totalPages, pageIndex, results } = entity || {};
-							setViewPFList([...viewPFList, ...results]);
+							!reset ? setViewPFList([...viewPFList, ...results]) : setViewPFList([...results]);
 							setLoader(false);
 							if (totalPages > 1 && totalPages > pageIndex) {
 								setShowLoadMore(true);

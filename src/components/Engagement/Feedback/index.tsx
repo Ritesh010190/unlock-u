@@ -40,13 +40,13 @@ export default function Feedback(props: any) {
 		fetchAllFeedbackCount();
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [selectedDateRange]);
 
 	const fetchAllFeedbackCount = async () => {
 		const startDate = selectedDateRange && selectedDateRange.start ? new Date(selectedDateRange.start) : new Date();
 		const endDate = selectedDateRange && selectedDateRange.end ? new Date(selectedDateRange.end) : new Date();
 
-		const requestPayload = { startDate: startDate, endDate: endDate };
+		const requestPayload = { employeeId: userDetail.employeeId, startDate: startDate, endDate: endDate };
 		const response: any = await dispatch(getAllFeedbackCount(requestPayload));
 		if (response && response.data && response.data.status === 200) {
 			const { entity } = response.data || {};
@@ -54,7 +54,7 @@ export default function Feedback(props: any) {
 		}
 	};
 	const handleBoxClick = (event: any, boxType: Number) => {
-		setCurrentActiveTab(boxType || 1);
+		allFeedbackCount && setCurrentActiveTab(boxType || 1);
 	};
 
 	/** open popup for warning */
@@ -193,7 +193,7 @@ export default function Feedback(props: any) {
 				>
 					<Typography variant='h2' className='feedback-state-title'>
 						<ViewFeedback />
-						{allFeedbackCount?.feedbackReceived || ''}
+						{allFeedbackCount?.feedbackReceived || 0}
 					</Typography>
 					<Typography variant='h4' className='feedback-state-count'>
 						{t('feedbacksReceived')}
@@ -205,7 +205,7 @@ export default function Feedback(props: any) {
 				>
 					<Typography variant='h2' className='feedback-state-title'>
 						<AskFeedbackIcon />
-						{allFeedbackCount?.feedbackRequested || ''}
+						{allFeedbackCount?.feedbackRequested || 0}
 					</Typography>
 					<Typography variant='h4' className='feedback-state-count'>
 						{t('feedbacksRequested')}
@@ -217,7 +217,7 @@ export default function Feedback(props: any) {
 				>
 					<Typography variant='h2' className='feedback-state-title'>
 						<GiveFeedbackIcon />
-						{allFeedbackCount?.feedbackGiven || ''}
+						{allFeedbackCount?.feedbackGiven || 0}
 					</Typography>
 					<Typography variant='h4' className='feedback-state-count'>
 						{t('feedbacksGiven')}
@@ -229,7 +229,7 @@ export default function Feedback(props: any) {
 				>
 					<Typography variant='h2' className='feedback-state-title'>
 						<ViewFeedback />
-						{allFeedbackCount?.feedbackRequestPending || ''}
+						{allFeedbackCount?.feedbackRequestPending || 0}
 					</Typography>
 					<Typography variant='h4' className='feedback-state-count'>
 						{t('feedbacksRequestPending')}

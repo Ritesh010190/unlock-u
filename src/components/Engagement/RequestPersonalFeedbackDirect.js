@@ -97,6 +97,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 			sort: sortFeedback,
 			search: '',
 			pgIndex: 0,
+			reset: true,
 		});
 	};
 	const setMessageValue = (event) => {
@@ -207,7 +208,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 		});
 	};
 
-	const fetchAskFeedback = async ({ sort, search, pgIndex }) => {
+	const fetchAskFeedback = async ({ sort, search, pgIndex, reset }) => {
 		if (loggedInUser) {
 			try {
 				setLoader(true);
@@ -230,7 +231,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 							// setAskPFList(response.data.entityList);
 							const { entity } = response.data;
 							const { totalPages, pageIndex, results } = entity || {};
-							setAskPFList([...askPFList, ...results]);
+							!reset ? setAskPFList([...askPFList, ...results]) : setAskPFList([...results]);
 							setLoader(false);
 							if (totalPages > 1 && totalPages > pageIndex) {
 								setShowLoadMore(true);

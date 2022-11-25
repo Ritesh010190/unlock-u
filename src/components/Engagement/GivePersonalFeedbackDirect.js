@@ -69,22 +69,7 @@ const GivePersonalFeedbackDirect = (props) => {
 	const [showLoadMore, setShowLoadMore] = useState(false);
 
 	useEffect(() => {
-		// if (tabValue === 0) {
-		// 	setFormData(staticData);
-		// 	setSwitchCheck(false);
-		// 	setSortFeedback(true);
-		// 	setMaxFeedbackRequestId(0);
-		// 	!Boolean(praiseCriteriaMaster) && !Boolean(growthOpportunityCriteriaMaster)
-		// 		? fetchGiveFeedback(sortFeedback, searchFeedback, 1)
-		// 		: getAPICall();
-		// } else {
-		// if (Boolean(searchFeedback) && searchFeedback.trim() !== '') {
-		// 	getAPICall();
-		// } else if (Boolean(feedbackData) && Boolean(feedbackData.feedbackDetailId)) {
-		// 	getAPICall();
-		// }
 		getAPICall();
-		// }
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);
 
@@ -115,7 +100,7 @@ const GivePersonalFeedbackDirect = (props) => {
 
 	const getAPICall = () => {
 		setSearchFeedback('');
-		fetchGiveFeedback(true, '', 0, 0);
+		fetchGiveFeedback(true, '', 0, 0, true);
 	};
 	const handleChange = (event) => {
 		setSwitchCheck(event.target.checked);
@@ -262,7 +247,7 @@ const GivePersonalFeedbackDirect = (props) => {
 		}
 	};
 
-	const fetchGiveFeedback = async (sort, searchName, type, pgIndex) => {
+	const fetchGiveFeedback = async (sort, searchName, type, pgIndex, reset) => {
 		setLoader(true);
 		setExpandGivenFeedback(null);
 		setPageIndex(pgIndex + 1);
@@ -334,7 +319,7 @@ const GivePersonalFeedbackDirect = (props) => {
 					// setGivePFList(response.data.entityList);
 					const { entity } = response.data;
 					const { totalPages, pageIndex, results } = entity || {};
-					setGivePFList([...givePFList, ...results]);
+					!reset ? setGivePFList([...givePFList, ...results]) : setGivePFList([...results]);
 					if (totalPages > 1 && totalPages > pageIndex) {
 						setShowLoadMore(true);
 					} else {
