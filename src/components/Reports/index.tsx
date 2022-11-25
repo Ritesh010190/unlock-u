@@ -29,9 +29,9 @@ const Reports = (props: any) => {
 		};
 	}, []);
 
-	// useEffect(() => {
-	// 	setTabSelected(props.dashboardCurrentTab);
-	// }, [props.dashboardCurrentTab]);
+	useEffect(() => {
+		setTabSelected(props.dashboardCurrentTab);
+	}, [props.dashboardCurrentTab]);
 
 	return (
 		<>

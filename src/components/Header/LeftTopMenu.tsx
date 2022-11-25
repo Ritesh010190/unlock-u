@@ -24,12 +24,29 @@ import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/C
 import { LearningIcon } from '../../config/svg/DrawerSvg';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
+	const { currentRoute, updateRoute, location, resetOkr } = props;
 	const { t } = useTranslation();
 
-	const handleMenuClick = (e: any, tabToOpen: number) => {
-		props.currentDashboardTab(tabToOpen);
-		props.switchUser(e, 'user', HOME);
+	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string) => {
+		if (routeToOpen === 'REPORTS') {
+			props.currentDashboardTab(tabToOpen);
+			props.updateRoute('/reports');
+			props.switchUser(e, 'user', REPORTS);
+		} else {
+			props.currentDashboardTab(tabToOpen);
+			props.updateRoute('/unlock-me');
+			props.switchUser(e, 'user', HOME);
+		}
+		// if (props.currentRoute !== '/unlock-me') {
+		// }
 	};
+
+	useEffect(() => {
+		const path = location && location.pathname ? location.pathname : '';
+		resetOkr();
+		updateRoute(path);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	return (
 		<Box>
@@ -47,22 +64,33 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				<ListItem>
 					<LeftMenuItem
 						btnIcon={
-							<Badge variant='dot' className='dot-bubble' overlap='circular'>
+							<Badge invisible={!props.confidenceAlertData} variant='dot' className='dot-bubble' overlap='circular'>
 								<AlignIcon />
 							</Badge>
 						}
 						btnTooltip={t('alignLabel')}
 						children={
 							<List className='left-sub-menu' disablePadding>
-								<ListItem onClick={(e) => handleMenuClick(e, 0)}>
+								<ListItem
+									className={`${props.dashboardCurrentTab === 0 ? 'active' : ''}`}
+									onClick={(e) => handleMenuClick(e, 0, HOME)}
+								>
 									<ObjectiveIcon />
 									<Typography variant='h5'>
-										<Badge variant='dot' className='dot-bubble' overlap='circular'>
+										<Badge
+											variant='dot'
+											invisible={!props.confidenceAlertData}
+											className='dot-bubble'
+											overlap='circular'
+										>
 											{t('myOkrsLabel')}
 										</Badge>
 									</Typography>
 								</ListItem>
-								<ListItem onClick={(e) => handleMenuClick(e, 1)}>
+								<ListItem
+									className={`${props.dashboardCurrentTab === 1 ? 'active' : ''}`}
+									onClick={(e) => handleMenuClick(e, 1, HOME)}
+								>
 									<TeamIcon />
 									<Typography variant='h5'>{t('TeamOkrsLabel')}</Typography>
 								</ListItem>
@@ -70,11 +98,17 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<AlignIcon />
 									<Typography variant='h5'>{t('alignmentMaps')}</Typography>
 								</ListItem>
-								<ListItem onClick={(e) => handleMenuClick(e, 4)}>
+								<ListItem
+									className={`${props.dashboardCurrentTab === 4 ? 'active' : ''}`}
+									onClick={(e) => handleMenuClick(e, 0, HOME)}
+								>
 									<OrgChartIcon />
 									<Typography variant='h5'>{t('orgChartLabel')}</Typography>
 								</ListItem>
-								<ListItem onClick={(e) => handleMenuClick(e, 2)}>
+								<ListItem
+									className={`${props.dashboardCurrentTab === 2 ? 'active' : ''}`}
+									onClick={(e) => handleMenuClick(e, 2, HOME)}
+								>
 									<DirectReportsIcon />
 									<Typography variant='h5'>{t('DirectReportsLable')}</Typography>
 								</ListItem>
@@ -150,23 +184,39 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						children={
 							<List className='left-sub-menu' disablePadding>
 								<ListItem
-									className={props.currentRoute === REPORTS ? 'active' : ''}
+									className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 0 ? 'active' : ''}`}
 									onClick={(e) => {
-										props.switchUser(e, 'user', REPORTS);
+										handleMenuClick(e, 0, 'REPORTS');
 									}}
 								>
 									<ReportsIcon />
 									<Typography variant='h5'>{t('myReportsLabel')}</Typography>
 								</ListItem>
-								<ListItem>
+								<ListItem
+									className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 1 ? 'active' : ''}`}
+									onClick={(e) => {
+										handleMenuClick(e, 1, 'REPORTS');
+									}}
+								>
 									<TeamReportsIcon />
 									<Typography variant='h5'>{t('teamReportsLabel')}</Typography>
 								</ListItem>
-								<ListItem>
+								<ListItem
+									className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 2 ? 'active' : ''}`}
+									onClick={(e) => {
+										props.updateRoute('/reports');
+										handleMenuClick(e, 2, 'REPORTS');
+									}}
+								>
 									<OrgReportsIcon />
 									<Typography variant='h5'>{t('orgReportLabel')}</Typography>
 								</ListItem>
-								<ListItem>
+								<ListItem
+									className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}
+									// onClick={(e) => {
+									// 	props.switchUser(e, 'user', REPORTS);
+									// }}
+								>
 									<TeamIcon />
 									<Typography variant='h5'>{t('downloadableReports')}</Typography>
 								</ListItem>
