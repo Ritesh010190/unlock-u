@@ -202,10 +202,12 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		let user = selectedUser[0];
 		let childExists: boolean = false;
 		let externalIndex = 0;
+		let parentId = 0;
 		completeOrgData.forEach((parent: any, parentIndex: any) => {
 			parent.children.forEach((element: any) => {
 				if (element.id === parent.id + '_' + user.employeeId) {
 					childExists = true;
+					parentId = parent.id;
 					user = element;
 					user.isAddedNew = true;
 				}
@@ -239,7 +241,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				setCompleteOrgData(fullList);
 				childSelected(user, { target: { checked: true } });
 			}
-		} else if (selectedTeamIds.indexOf(completeOrgData[0].id + '_' + user.employeeId) > 0) {
+		} else if (selectedTeamIds.indexOf(parentId + '_' + user.employeeId) > 0) {
 			enqueueSnackbar(`${user.firstName + ' ' + user.lastName} ${t('alreadyAlign')}`, {
 				variant: 'info',
 				autoHideDuration: 3000,
@@ -453,8 +455,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 					if (
 						completeOrgData &&
 						completeOrgData.length > 0 &&
-						selectedTeamIds.length > 0 &&
-						!(disabledNodes.length !== 0 && selectedTeamIds.length === disabledNodes.length)
+						selectedTeamIds.length > 0 
 					) {
 						let externalIndex = selectedParents.indexOf('external');
 						externalIndex !== -1 && selectedParents.splice(externalIndex, 1);
