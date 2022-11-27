@@ -247,7 +247,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem>
 							<Box className='link-txt'>
-							<RoleIcon />
+								<RoleIcon />
 								<Typography>{t('role&Permission')}</Typography>
 							</Box>
 						</ListItem>
@@ -269,9 +269,9 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			<Box className='okr-links'>
 				<List>
 					<ListItem>
-					<Box className='link-txt'>
-						<UnlockOkrIcon />
-						<Typography>{t('aboutUnlockOKR')}</Typography>
+						<Box className='link-txt'>
+							<UnlockOkrIcon />
+							<Typography>{t('aboutUnlockOKR')}</Typography>
 						</Box>
 					</ListItem>
 					<ListItem>
