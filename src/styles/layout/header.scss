@@ -236,10 +236,11 @@ body {
 .app-header {
 	background: $color-secondary2 !important;
 	box-shadow: none !important;
-	z-index: 9990 !important;
-	//position: relative !important;
+	z-index: 0 !important;
+	position: relative !important;
 	padding-right: 0px !important;
 	width: auto !important;
+	padding-left: 65px;
 	.MuiToolbar-root {
 		@include flex;
 		@include justify-content(space-between);
@@ -888,6 +889,7 @@ body {
 	z-index: 9990;
 	padding: 10px 15px;
 	width: 65px;
+	top: 0px;
 	left: 0px;
 	right: auto;
 	position: fixed;
