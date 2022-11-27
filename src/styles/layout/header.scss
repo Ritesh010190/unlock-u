@@ -937,6 +937,17 @@ body {
 					}
 				}
 			}
+			&.help-support-link {
+				.left-sub-menu-dropdown {
+					top: auto;
+					bottom: -90px;
+				}
+			}
+			.dot-bubble {
+				.MuiBadge-anchorOriginTopRightCircular {
+					right: -2px !important;
+				}
+			}
 		}
 	}
 
@@ -948,12 +959,6 @@ body {
 	.left-menu-bottom {
 		margin-bottom: 10px;
 	}
-
-	.dot-bubble {
-		.MuiBadge-anchorOriginTopRightCircular {
-			right: -2px !important;
-		}
-	}
 }
 /**left sub menu css start here**/
 .left-sub-menu-dropdown {
@@ -964,7 +969,7 @@ body {
 	@include panel-shadow;
 	z-index: 999;
 	left: 49px !important;
-	top: -5px;
+	top: -8px;
 	transform: none !important;
 	overflow: hidden;
 	ul {
@@ -974,6 +979,11 @@ body {
 		li {
 			padding: 0.75em 1em;
 			cursor: pointer;
+			a {
+				@include flex;
+				@include align-items(center);
+				width: 100%;
+			}
 			svg {
 				width: 16px;
 				height: 16px;
@@ -984,6 +994,18 @@ body {
 			}
 			&.active {
 				background: $color-secondary2;
+			}
+			h5 {
+				position: relative;
+				.MuiBadge-root.dot-bubble {
+					position: absolute;
+					right: -2px;
+					top: 0px;
+					padding: 0px;
+					.MuiBadge-anchorOriginTopRightCircular {
+						right: 0px !important;
+					}
+				}
 			}
 		}
 	}
