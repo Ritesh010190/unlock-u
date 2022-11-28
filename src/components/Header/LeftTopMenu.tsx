@@ -19,7 +19,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { LeftMenuItem } from './LeftMenuItem';
 import { CheckInsIcon, DirectReportsIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
-import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS, FEEDBACK } from '../../config/app-url';
+import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS, FEEDBACK, ENGAGE } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
@@ -33,6 +33,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute('/reports');
 			props.switchUser(e, 'user', REPORTS);
+		} else if (routeToOpen === ENGAGE) {
+			// props.currentDashboardTab(tabToOpen);
+			props.updateRoute(ENGAGE);
+			props.switchUser(e, 'user', ENGAGE);
 		} else {
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute('/unlock-me');
@@ -120,7 +124,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								</ListItem>
 								<ListItem
 									className={`${props.dashboardCurrentTab === 4 ? 'active' : ''}`}
-									onClick={(e) => handleMenuClick(e, 0, HOME)}
+									onClick={(e) => handleMenuClick(e, 4, HOME)}
 									id='org-chart-link'
 								>
 									<OrgChartIcon />
@@ -150,7 +154,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<RequestOneOnOneIcon />
 									<Typography variant='h5'>{t('requestOnLabel')}</Typography>
 								</ListItem>
-								<ListItem id='feedback-link' onClick={(e) => props.switchUser(e, 'user', FEEDBACK)}>
+								<ListItem id='feedback-link' onClick={(e) => handleMenuClick(e, 1, ENGAGE)}>
 									<GiveFeedbackIcon />
 									<Typography variant='h5'>{t('feedbackLabel')}</Typography>
 								</ListItem>

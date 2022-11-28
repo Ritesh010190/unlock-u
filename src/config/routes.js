@@ -34,6 +34,7 @@ import {
 	REPORTS,
 	TEAM_VIEW,
 	FEEDBACK,
+	ENGAGE,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
@@ -433,7 +434,7 @@ export default function AppRoutes(props) {
 				{/* <PrivateRoute path={INSIGHT} exact component={Insights} /> */}
 				<PrivateRoute path={REPORTS} exact component={Reports} />
 				<PrivateRoute path={INSIGHT} exact component={Insight} />
-				<PrivateRoute path={FEEDBACK} exact component={Engagement} />
+				<PrivateRoute path={ENGAGE} exact component={Engagement} />
 			</RenderRoute>
 		</Switch>
 	);
