@@ -280,7 +280,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 																	<Box className='owner-tag'>
 																		<span className='owner-chip'>{t('mySelfTab')}</span>
 																	</Box>
-																) : (item?.isExternal && (
+																) : ((item && item?.teamName && item?.isExternal) && (
 																	<Box
 																		className='teams-chips'
 																		id={`kr-contributor-team-${item.employeeId}`}
