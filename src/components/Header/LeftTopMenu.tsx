@@ -110,13 +110,17 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<TeamIcon />
 									<Typography variant='h5'>{t('TeamOkrsLabel')}</Typography>
 								</ListItem>
-								<ListItem id='alignment-map-link'>
+								<ListItem
+									className={`${props.dashboardCurrentTab === 5 ? 'active' : ''}`}
+									onClick={(e) => handleMenuClick(e, 5, HOME)}
+									id='alignment-map-link'
+								>
 									<AlignIcon />
 									<Typography variant='h5'>{t('alignmentMaps')}</Typography>
 								</ListItem>
 								<ListItem
 									className={`${props.dashboardCurrentTab === 4 ? 'active' : ''}`}
-									onClick={(e) => handleMenuClick(e, 0, HOME)}
+									onClick={(e) => handleMenuClick(e, 4, HOME)}
 									id='org-chart-link'
 								>
 									<OrgChartIcon />

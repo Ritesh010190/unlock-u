@@ -13,10 +13,10 @@ import {
 	removeLocalStorageItem,
 	setLocalStorageItem,
 } from '../../services/StorageService';
-import { checkPermission } from '../../config/rolePermission';
+import { adminTabPermission, checkPermission } from '../../config/rolePermission';
 import { impersonateUser } from '../Admin/AdminConstant';
 import { useSnackbar } from 'notistack';
-import { HOME } from '../../config/app-url';
+import { ADMIN, HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { UnlockOkrIcon } from '../../config/svg/DrawerSvg';
 import Logo from '../../images/okr-logo.svg';
@@ -119,6 +119,33 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 
 	const handleClickAway = () => {
 		setShowGlobalSearch(false);
+	};
+
+	let employeePermissions = [];
+	if (
+		props.getPermissionStatus === 'success' &&
+		props.getPermissionResult &&
+		props.getPermissionResult.employeePermissions
+	) {
+		employeePermissions = props.getPermissionResult.employeePermissions;
+	}
+
+	const handleAdminMenu = (e: any, tabToOpen: number) => {
+		props.currentDashboardTab(tabToOpen);
+		props.updateRoute('/admin');
+		props.switchUser(e, 'admin', ADMIN);
+	};
+
+	const handleActiveAdminClass = (tab: any) => {
+		if (props.currentRoute === '/admin') {
+			if (props.dashboardCurrentTab === tab) {
+				return 'active';
+			} else {
+				return '';
+			}
+		} else {
+			return '';
+		}
 	};
 
 	return (
@@ -234,37 +261,41 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 						)}
 					</List>
 				</Box>
-				<Box className='user-account-setting admin-settings'>
-					<Typography variant='h6' className='account-head'>
-						{t('adminSettings')}
-					</Typography>
-					<List>
-						<ListItem>
-							<Box className='link-txt'>
-								<UserMgtIcon />
-								<Typography>{t('manageUserLabel')}</Typography>
-							</Box>
-						</ListItem>
-						<ListItem>
-							<Box className='link-txt'>
-								<RoleIcon />
-								<Typography>{t('role&Permission')}</Typography>
-							</Box>
-						</ListItem>
-						<ListItem>
-							<Box className='link-txt'>
-								<OrgChartIcon />
-								<Typography>{t('organizationLabel')}</Typography>
-							</Box>
-						</ListItem>
-						<ListItem>
-							<Box className='link-txt'>
-								<SettingIcon />
-								<Typography>{t('settingsLabel')}</Typography>
-							</Box>
-						</ListItem>
-					</List>
-				</Box>
+				{adminTabPermission(employeePermissions) ? (
+					<Box className='user-account-setting admin-settings'>
+						<Typography variant='h6' className='account-head'>
+							{t('adminSettings')}
+						</Typography>
+						<List>
+							<ListItem className={handleActiveAdminClass(0)} onClick={(e) => handleAdminMenu(e, 0)}>
+								<Box className='link-txt'>
+									<UserMgtIcon />
+									<Typography>{t('manageUserLabel')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className={handleActiveAdminClass(1)} onClick={(e) => handleAdminMenu(e, 1)}>
+								<Box className='link-txt'>
+									<RoleIcon />
+									<Typography>{t('role&Permission')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className={handleActiveAdminClass(2)} onClick={(e) => handleAdminMenu(e, 2)}>
+								<Box className='link-txt'>
+									<OrgChartIcon />
+									<Typography>{t('organizationLabel')}</Typography>
+								</Box>
+							</ListItem>
+							<ListItem>
+								<Box className='link-txt'>
+									<SettingIcon />
+									<Typography>{t('settingsLabel')}</Typography>
+								</Box>
+							</ListItem>
+						</List>
+					</Box>
+				) : (
+					<></>
+				)}
 			</Box>
 			<Box className='okr-links'>
 				<List>

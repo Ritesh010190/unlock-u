@@ -45,6 +45,7 @@ import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
 import AlignmentMap from '../../../containers/AlignmentMap';
+import Header from '../../../containers/Header';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2182,6 +2183,9 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Box>
 					<Box className='page-subheader-right'>
 						{/* <TopSubHeader {...props} /> */}
+						<Box>
+							<Header {...props} fromTab={true} />
+						</Box>
 						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
 							<Tooltip title={`${t('lockTooltipText')}`} arrow>
 								<Button
