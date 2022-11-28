@@ -41,6 +41,8 @@ import { CancelIcon } from '../../config/svg/Action';
 import { HayHandIcon } from '../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateUserVersion } from '../../action/common';
+import { LeftTopMenu } from './LeftTopMenu';
+import { LeftBottomMenu } from './LeftBottomMenu';
 
 export default function Header(props) {
 	const {
@@ -234,7 +236,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -255,7 +257,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -273,10 +275,9 @@ export default function Header(props) {
 		<Fragment>
 			{userDetail && (
 				<Fragment>
-					<AppBar className='app-header' onClick={checkDrawer}>
-						<Toolbar>
-							<Box className='header-left'>
-								{userVersion?.showTooltip ? (
+					<Box className='left-menu-bar'>
+						<Box className='left-menu-top'>
+							{/* {userVersion?.showTooltip ? (
 									<Tooltip
 										open={true}
 										title={
@@ -311,46 +312,49 @@ export default function Header(props) {
 									>
 										{open ? <LeftArrow /> : <MenuIcon />}
 									</IconButton>
-								)}
-								<Box className='app-logo'>
-									<Typography variant='h1'>
-										<Tooltip title={`${t('homeLabel')}`} arrow>
-											<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
-												<Logo />
-											</IconButton>
-										</Tooltip>
-									</Typography>
-								</Box>
-								<PrimarySearch {...props} />
+								)} */}
+							<Box className='app-logo'>
+								<Typography variant='h1'>
+									<Tooltip title={`${t('homeLabel')}`} arrow placement={'right'}>
+										<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
+											<Logo />
+										</IconButton>
+									</Tooltip>
+								</Typography>
 							</Box>
-							<nav className='main-nav' aria-label='Main'>
+							<LeftTopMenu {...props} />
+						</Box>
+						<Box className='left-menu-bottom'>
+							<LeftBottomMenu {...props} />
+							<ClientLogo className='client-logo' />
+							<MyAccount {...props} profileOpen={profileOpen} setProfileOpen={setProfileOpen} loginAs={props.loginAs} />
+						</Box>
+					</Box>
+					<AppBar className='app-header' onClick={checkDrawer}>
+						<Toolbar>
+							{/* <nav className='main-nav' aria-label='Main'>
 								<UserNavigation {...props} userDetail={userDetail} />
-							</nav>
+							</nav> */}
 							<Box className='header-right'>
-								<ClientLogo className='client-logo' />
+								<PrimarySearch {...props} />
 								<Notification {...props} />
 								<TenureNavigation {...props} handleToggle={handleToggle} />
-								<MyAccount
-									{...props}
-									profileOpen={profileOpen}
-									setProfileOpen={setProfileOpen}
-									loginAs={props.loginAs}
-								/>
 							</Box>
 						</Toolbar>
 
 						{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
 					</AppBar>
-					<Drawer
+
+					{/* <Drawer
 						className='drawer-nav'
 						anchor='left'
 						open={open}
 						onClose={handleDrawerClose}
-					// onEscapeKeyDown={handleDrawerClose}
-					// onBackdropClick={handleDrawerClose}
+						// onEscapeKeyDown={handleDrawerClose}
+						// onBackdropClick={handleDrawerClose}
 					>
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
-					</Drawer>
+					</Drawer> */}
 				</Fragment>
 			)}
 

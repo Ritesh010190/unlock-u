@@ -35,6 +35,8 @@ import {
 	giveUpdatePersonalFeedback,
 } from '../../action/personalFeedback';
 import GlobalSearch from '../Common/GlobalSearch';
+import { globalSearchAPIWithTeam, searchEmployee } from '../../action/search';
+import { updatePage } from '../../action/common';
 
 const AntSwitch = withStyles((theme) => ({
 	root: {
@@ -531,7 +533,16 @@ const CreateGivePersonalFeedback = (props) => {
 			</Box>
 		);
 	};
-	console.log('feedbackData ===> ', feedbackData);
+
+	const searchCustomEmployee = (searchStr, page, pageSize) => {
+		return dispatch(searchEmployee(searchStr, page, pageSize));
+	};
+	const updateCustomPage = (page) => {
+		return dispatch(updatePage(page));
+	};
+	const globalSearchWithTeam = (searchStr, page, pageSize, type) => {
+		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, type));
+	};
 
 	return (
 		<Fragment>
@@ -728,6 +739,10 @@ const CreateGivePersonalFeedback = (props) => {
 											fetchCycleUsers={true}
 											customClass={'user-quick-search-type2'}
 											customId={'give-pf-src'}
+											searchEmployee={searchCustomEmployee}
+											updatePage={updateCustomPage}
+											globalSearchAPIWithTeam={globalSearchWithTeam}
+											multiple={false}
 										/>
 										{Boolean(formData) && formData.raisedForId === 0 && formData.submit ? (
 											<Typography className='error-field' variant='caption' color='error'>

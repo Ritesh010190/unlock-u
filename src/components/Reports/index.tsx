@@ -11,22 +11,28 @@ import TeamReports from './TeamReports';
 import MyEngagementReport from './MyEngagementReport';
 import NoReports from './NoReports';
 import { Enums } from '../../config/enums';
+import DownloadReports from '../Admin/Header/DownloadReports';
 // import { ReportsPart2 } from './ReportsPart2';
 
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(0);
 	const { t } = useTranslation();
+	const [isReportDataAvailable, setIsReportDataAvailable] = useState<boolean>(true);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
+		props.currentDashboardTab(newValue);
 	};
-	const [isReportDataAvailable, setIsReportDataAvailable] = useState<boolean>(true);
 
 	useEffect(() => {
 		return () => {
 			props.resetLeadingTeam();
 		};
 	}, []);
+
+	useEffect(() => {
+		setTabSelected(props.dashboardCurrentTab);
+	}, [props.dashboardCurrentTab]);
 
 	return (
 		<>
@@ -65,6 +71,9 @@ const Reports = (props: any) => {
 							{/* <ReportTabPanel value={tabSelected} index={3}>
 								<ReportsPart2 {...props} />
 							</ReportTabPanel> */}
+							<ReportTabPanel value={tabSelected} index={3}>
+								<DownloadReports {...props} />
+							</ReportTabPanel>
 						</Box>
 					</Box>
 				</Fragment>
