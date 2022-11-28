@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment } from 'react';
 import { Box } from '@material-ui/core';
-import { Header } from './Header';
+import { ReportHeader } from './Header';
 import { ReportTabPanel } from './HeaderTabs';
 import { useTranslation } from 'react-i18next';
 import '../../styles/pages/reports/reportLayout.scss';
@@ -38,7 +38,7 @@ const Reports = (props: any) => {
 		<>
 			{isReportDataAvailable && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
 				<Fragment>
-					<Header
+					<ReportHeader
 						tabSelected={tabSelected}
 						setTabSelectedTeam={setTabSelectedTeam}
 						handleTabChange={handleTabChange}

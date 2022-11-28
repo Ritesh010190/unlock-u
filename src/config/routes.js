@@ -356,7 +356,8 @@ export default function AppRoutes(props) {
 			<Fragment>
 				{currentRoute === ADMIN ? (
 					<div className={`admin-wrapper wrapper`}>
-						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
+						{/* <AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} /> */}
+						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={'page-container main-wrapper'}>
 							{props.children}
 						</main>

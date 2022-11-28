@@ -1,9 +1,10 @@
 import { Box } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { useHistory } from 'react-router-dom';
+import Header from '../../containers/Header';
 import { HeaderTabs } from './HeaderTabs';
 
-export const Header: React.FC<any> = (props) => {
+export const ReportHeader: React.FC<any> = (props) => {
 	const { tabSelected, setTabSelectedTeam } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	// const [open, setOpen] = useState<boolean>(false);
@@ -46,6 +47,9 @@ export const Header: React.FC<any> = (props) => {
 					setTabSelectedTeam={setTabSelectedTeam}
 					{...props}
 				/>
+			</Box>
+			<Box>
+				<Header {...props} fromTab={true} />
 			</Box>
 		</Box>
 	);

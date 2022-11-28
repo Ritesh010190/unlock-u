@@ -236,7 +236,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -257,7 +257,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -322,7 +322,7 @@ export default function Header(props) {
 									</Tooltip>
 								</Typography>
 							</Box>
-							<LeftTopMenu {...props} />
+							<LeftTopMenu {...props} userDetail={userDetail} />
 						</Box>
 						<Box className='left-menu-bottom'>
 							<LeftBottomMenu {...props} />
@@ -330,11 +330,8 @@ export default function Header(props) {
 							<MyAccount {...props} profileOpen={profileOpen} setProfileOpen={setProfileOpen} loginAs={props.loginAs} />
 						</Box>
 					</Box>
-					<AppBar className='app-header' onClick={checkDrawer}>
+					<AppBar onClick={checkDrawer} className={`${props.fromTab ? 'app-header' : 'app-header hideVisibility'}`}>
 						<Toolbar>
-							{/* <nav className='main-nav' aria-label='Main'>
-								<UserNavigation {...props} userDetail={userDetail} />
-							</nav> */}
 							<Box className='header-right'>
 								<PrimarySearch {...props} />
 								<Notification {...props} />

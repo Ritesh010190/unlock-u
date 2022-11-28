@@ -5,11 +5,11 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../services/Stor
 import { PeopleHeader } from './PeopleHeader';
 import './style.scss';
 import { getUserDetails } from '../../config/utils';
+import Header from '../../containers/Header';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { listOkrResult } =
-		props;
+	const { listOkrResult } = props;
 
 	// const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
@@ -114,13 +114,15 @@ export const PageHeader: React.FC<any> = (props) => {
 			{/* {!showArchiveList && ( */}
 			{listOkrResult && currentUser && (
 				<>
+					<>
+						<Header {...props} fromTab={true} />
+					</>
 					<PeopleHeader
 						{...props}
 						currentUser={currentUser}
 						listOkrResult={listOkrResult}
 						loggedInUser={!currentUser}
 						userDetail={userDetail}
-						
 					/>
 
 					{/* <Box

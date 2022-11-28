@@ -23,6 +23,7 @@ import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS, FEEDBACK, ENGAGE } from '../../con
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
+import { Enums } from '../../config/enums';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr } = props;
@@ -52,6 +53,16 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 		updateRoute(path);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	const getActiveClassDashboard = (tab: any) => {
+		if (props.currentRoute !== '/unlock-me') {
+			if (props.dashboardCurrentTab === tab) {
+				return 'active';
+			}
+		} else {
+			return '';
+		}
+	};
 
 	return (
 		<Box>
@@ -83,7 +94,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						children={
 							<List className='left-sub-menu' disablePadding>
 								<ListItem
-									className={`${props.dashboardCurrentTab === 0 ? 'active' : ''}`}
+									className={getActiveClassDashboard(0)}
 									onClick={(e) => handleMenuClick(e, 0, HOME)}
 									id='my-okr-link'
 								>
@@ -111,41 +122,52 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									</Typography>
 								</ListItem>
 								<ListItem
-									className={`${props.dashboardCurrentTab === 1 ? 'active' : ''}`}
+									className={getActiveClassDashboard(1)}
 									onClick={(e) => handleMenuClick(e, 1, HOME)}
 									id='team-okr-link'
 								>
 									<TeamIcon />
 									<Typography variant='h5'>{t('TeamOkrsLabel')}</Typography>
 								</ListItem>
-								<ListItem id='alignment-map-link'>
+								<ListItem
+									className={getActiveClassDashboard(5)}
+									onClick={(e) => handleMenuClick(e, 5, HOME)}
+									id='alignment-map-link'
+								>
 									<AlignIcon />
 									<Typography variant='h5'>{t('alignmentMaps')}</Typography>
 								</ListItem>
-								<ListItem
-									className={`${props.dashboardCurrentTab === 4 ? 'active' : ''}`}
-									onClick={(e) => handleMenuClick(e, 4, HOME)}
-									id='org-chart-link'
-								>
-									<OrgChartIcon />
-									<Typography variant='h5'>{t('orgChartLabel')}</Typography>
-								</ListItem>
-								<ListItem
-									className={`${props.dashboardCurrentTab === 2 ? 'active' : ''}`}
-									onClick={(e) => handleMenuClick(e, 2, HOME)}
-									id='direct-report-link'
-								>
-									<DirectReportsIcon />
-									<Typography variant='h5'>{t('DirectReportsLable')}</Typography>
-								</ListItem>
+								{props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
+									<ListItem
+										className={getActiveClassDashboard(4)}
+										onClick={(e) => handleMenuClick(e, 4, HOME)}
+										id='org-chart-link'
+									>
+										<OrgChartIcon />
+										<Typography variant='h5'>{t('orgChartLabel')}</Typography>
+									</ListItem>
+								)}
+								{props?.userDetail?.directReports && (
+									<ListItem
+										className={getActiveClassDashboard(2)}
+										onClick={(e) => handleMenuClick(e, 2, HOME)}
+										id='direct-report-link'
+									>
+										<DirectReportsIcon />
+										<Typography variant='h5'>{t('DirectReportsLable')}</Typography>
+									</ListItem>
+								)}
 							</List>
 						}
 					/>
 				</ListItem>
 				<ListItem>
 					<LeftMenuItem
-						btnIcon={<EngageIcon />}
-						btnText={<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>}
+						btnIcon={
+							<Badge invisible={!props.checkInResult?.isAlert} variant='dot' className='dot-bubble' overlap='circular'>
+								<EngageIcon />
+							</Badge>
+						}
 						btnTooltip={t('engageLabel')}
 						btnId={'engage-link'}
 						children={
@@ -158,15 +180,22 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<GiveFeedbackIcon />
 									<Typography variant='h5'>{t('feedbackLabel')}</Typography>
 								</ListItem>
-								<ListItem id='check-ins-link'>
-									<CheckInsIcon />
-									<Typography variant='h5'>
-										<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={''}>
-											<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
-										</Tooltip>
-										{t('checkInsLabel')}
-									</Typography>
-								</ListItem>
+								{!props.isFutureCycle && (
+									<ListItem id='check-ins-link'>
+										<CheckInsIcon />
+										<Typography variant='h5'>
+											<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={''}>
+												<Badge
+													invisible={!props.checkInResult?.isAlert}
+													variant='dot'
+													className='dot-bubble'
+													overlap='circular'
+												></Badge>
+											</Tooltip>
+											{t('checkInsLabel')}
+										</Typography>
+									</ListItem>
+								)}
 							</List>
 						}
 					/>

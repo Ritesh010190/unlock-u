@@ -115,7 +115,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						{...a11yProps(2)}
 					/>
 				)}
-				{!props.isFutureCycle && (
+				{/* {!props.isFutureCycle && (
 					<Tab
 						icon={<CheckInsIcon />}
 						label={
@@ -133,10 +133,12 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						className='check-ins-tab'
 						{...a11yProps(3)}
 					/>
-				)}
+				)} */}
 				{props.isFutureCycle !== true && (
 					<Tab className='org-tab' icon={<OrgChartIcon />} label={t('orgChartLabel')} value={4} {...a11yProps(4)} />
 				)}
+
+				<Tab icon={<TeamIcon />} value={5} label={t('alignmentMaps')} {...a11yProps(5)} />
 			</Tabs>
 			<PopperMenu
 				anchorEl={anchorEl}
