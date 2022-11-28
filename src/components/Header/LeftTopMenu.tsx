@@ -76,10 +76,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				</ListItem>
 				<ListItem>
 					<LeftMenuItem
-						btnIcon={
-							<Badge invisible={!props.confidenceAlertData} variant='dot' className='dot-bubble' overlap='circular'>
-								<AlignIcon />
-							</Badge>
+						btnIcon={<AlignIcon />}
+						btnText={
+							<Badge
+								invisible={!props.confidenceAlertData}
+								variant='dot'
+								className='dot-bubble'
+								overlap='circular'
+							></Badge>
 						}
 						btnTooltip={t('alignLabel')}
 						btnId={'align-link'}
