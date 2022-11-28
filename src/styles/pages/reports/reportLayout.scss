@@ -4,8 +4,8 @@
 
 .reports-wrapper {
 	.page-content-wrapper {
-		padding-left: 60px;
-		padding-right: 60px;
+		padding-left: 25px;
+		padding-right: 25px;
 	}
 }
 
@@ -230,20 +230,36 @@
 .reports-card {
 	.download-report-menu {
 		padding: 0px;
+		@include flex;
+		@include flex-direction(column);
+		@include flex-wrap(nowrap);
+		@include align-items(align-items);
+
 		li {
 			margin-bottom: 20px;
 			padding: 0px;
+			color: $color-primary1;
+			width: auto;
+			.MuiTypography-root {
+				color: $color-primary1;
+			}
 			svg {
 				width: 16px;
 				min-width: 16px;
 				height: 16px;
 				margin-right: 1.25em;
+				path {
+					fill: $color-primary1;
+				}
 			}
 			.spinner {
 				order: 2;
 			}
 			&:hover {
 				background: transparent;
+				.MuiTypography-root {
+					text-decoration: underline;
+				}
 			}
 			.MuiTouchRipple-root {
 				display: none;

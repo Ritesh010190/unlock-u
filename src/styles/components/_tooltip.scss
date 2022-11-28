@@ -78,6 +78,11 @@ body {
 					margin-top: 5px;
 				}
 			}
+			&.custom-tooltip-btn {
+				.MuiTooltip-tooltip {
+					margin-left: 20px;
+				}
+			}
 		}
 		&.tooltip-layout1 {
 			.MuiTooltip-tooltip {
