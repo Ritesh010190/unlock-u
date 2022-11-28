@@ -13,10 +13,21 @@ export const LeftBottomMenu: React.FC<any> = (props: any) => {
 			<List className='left-menu-links' disablePadding>
 				<ListItem className='help-support-link'>
 					<LeftMenuItem
-						btnIcon={
-							<Badge variant='dot' className='dot-bubble' overlap='circular'>
-								<SupportIcon />
-							</Badge>
+						btnIcon={<SupportIcon />}
+						btnText={
+							<Tooltip
+								placement='right'
+								arrow
+								classes={{ popper: 'custom-tooltip-icon custom-tooltip-btn' }}
+								title={
+									<Box className='tooltip-text'>
+										<HayHandIcon />
+										<Typography dangerouslySetInnerHTML={{ __html: t('whatsNewTooltip') }}></Typography>
+									</Box>
+								}
+							>
+								<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+							</Tooltip>
 						}
 						btnTooltip={t('helpSupportLabel')}
 						btnId={'help-support-link'}

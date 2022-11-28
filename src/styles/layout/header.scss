@@ -236,11 +236,11 @@ body {
 .app-header {
 	background: $color-secondary2 !important;
 	box-shadow: none !important;
-	z-index: 0 !important;
+	z-index: 9 !important;
 	position: relative !important;
 	padding-right: 0px !important;
 	width: auto !important;
-	padding-left: 65px;
+	padding-left: 0px;
 	.MuiToolbar-root {
 		@include flex;
 		@include justify-content(space-between);
@@ -732,7 +732,7 @@ body {
 }
 /**subheader**/
 .page-subheader {
-	padding: 0em 60px 0em;
+	padding: 0em 25px 0em;
 	position: -webkit-sticky;
 	position: sticky;
 	top: 0em;
@@ -948,6 +948,7 @@ body {
 			.dot-bubble {
 				.MuiBadge-anchorOriginTopRightCircular {
 					right: -2px !important;
+					top: -6px;
 				}
 			}
 		}
@@ -1006,6 +1007,7 @@ body {
 					padding: 0px;
 					.MuiBadge-anchorOriginTopRightCircular {
 						right: 0px !important;
+						top: 0px;
 					}
 				}
 			}
@@ -1022,7 +1024,7 @@ body {
 	@include box-shadow(0px 0px 50px rgba($color-primary2, 0.1));
 	z-index: 999;
 	left: 65px !important;
-	bottom: 0px;
+	bottom: 3px;
 	transform: none !important;
 	overflow: hidden;
 	padding: 15px 18px;
