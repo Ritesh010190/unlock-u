@@ -14,7 +14,12 @@ import {
 	setLocalStorageItem,
 } from '../../services/StorageService';
 import { adminTabPermission, checkPermission } from '../../config/rolePermission';
-import { impersonateUser } from '../Admin/AdminConstant';
+import {
+	impersonateUser,
+	viewOrganizationManagementPage,
+	viewRoleManagement,
+	viewUserManagementPage,
+} from '../Admin/AdminConstant';
 import { useSnackbar } from 'notistack';
 import { ADMIN, HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
@@ -267,24 +272,30 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 							{t('adminSettings')}
 						</Typography>
 						<List>
-							<ListItem className={handleActiveAdminClass(0)} onClick={(e) => handleAdminMenu(e, 0)}>
-								<Box className='link-txt'>
-									<UserMgtIcon />
-									<Typography>{t('manageUserLabel')}</Typography>
-								</Box>
-							</ListItem>
-							<ListItem className={handleActiveAdminClass(1)} onClick={(e) => handleAdminMenu(e, 1)}>
-								<Box className='link-txt'>
-									<RoleIcon />
-									<Typography>{t('role&Permission')}</Typography>
-								</Box>
-							</ListItem>
-							<ListItem className={handleActiveAdminClass(2)} onClick={(e) => handleAdminMenu(e, 2)}>
-								<Box className='link-txt'>
-									<OrgChartIcon />
-									<Typography>{t('organizationLabel')}</Typography>
-								</Box>
-							</ListItem>
+							{checkPermission(getPermissionResult?.employeePermissions, viewUserManagementPage) && (
+								<ListItem className={handleActiveAdminClass(0)} onClick={(e) => handleAdminMenu(e, 0)}>
+									<Box className='link-txt'>
+										<UserMgtIcon />
+										<Typography>{t('manageUserLabel')}</Typography>
+									</Box>
+								</ListItem>
+							)}
+							{checkPermission(getPermissionResult?.employeePermissions, viewRoleManagement) && (
+								<ListItem className={handleActiveAdminClass(1)} onClick={(e) => handleAdminMenu(e, 1)}>
+									<Box className='link-txt'>
+										<RoleIcon />
+										<Typography>{t('role&Permission')}</Typography>
+									</Box>
+								</ListItem>
+							)}
+							{checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) && (
+								<ListItem className={handleActiveAdminClass(2)} onClick={(e) => handleAdminMenu(e, 2)}>
+									<Box className='link-txt'>
+										<OrgChartIcon />
+										<Typography>{t('organizationLabel')}</Typography>
+									</Box>
+								</ListItem>
+							)}
 							<ListItem>
 								<Box className='link-txt'>
 									<SettingIcon />

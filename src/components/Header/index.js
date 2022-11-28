@@ -322,7 +322,7 @@ export default function Header(props) {
 									</Tooltip>
 								</Typography>
 							</Box>
-							<LeftTopMenu {...props} />
+							<LeftTopMenu {...props} userDetail={userDetail} />
 						</Box>
 						<Box className='left-menu-bottom'>
 							<LeftBottomMenu {...props} />
