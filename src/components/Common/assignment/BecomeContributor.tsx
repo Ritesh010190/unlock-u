@@ -148,8 +148,8 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			return false;
 		}
 		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			formData.startValue = !formData.startValue ? 0 : formData.startValue;
-			formData.targetValue = !formData.targetValue ? 0 : formData.targetValue;
+			formData.startValue = parseInt(!formData.startValue ? 0 : formData.startValue);
+			formData.targetValue = parseInt(!formData.targetValue ? 0 : formData.targetValue);
 			if (formData.startValue === formData.targetValue) {
 				setKRAttrDateError({
 					error: t('startCurrentSameError'),
