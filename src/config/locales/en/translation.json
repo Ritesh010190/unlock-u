@@ -1111,14 +1111,15 @@
 	"alignLabel":"Align",
 	"engageLabel":"Engage",
 	"performanceLabel":"Perform",
-	"rewardsLabel":"Rewards",
+	"rewardsLabel":"Recognize",
 	"learnLabel":"Learn",
+	"productFaqLabel":"Product FAQ's",
 	"helpSupportLabel":"Help & Support",
-	"myAssessment ":" My Assessment",
+	"myAssessment":"My Assessment",
 	"myTeamsAssessment":"My Teams Assessment",
 	"academyLabel":"Academy",
 	"academyPlusLabel":" Academy +",
-	"downloadableReports":"Downloadable reports",
+	"downloadableReports":"Downloadable Reports",
 	"requestOnLabel":"1-on-1's",
 	"settingsLabel":"Settings"
 }

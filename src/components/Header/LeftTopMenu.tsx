@@ -1,9 +1,10 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Badge, Box, ClickAwayListener, List, ListItem, Paper, Popper, Typography } from '@material-ui/core';
+import { Badge, Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import {
 	AlignIcon,
 	DashboardIcon,
+	DownloadIcon,
 	EngageIcon,
 	LearningPlusIcon,
 	LearnLinkIcon,
@@ -59,6 +60,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						icon={<DashboardIcon />}
 						title={t('dashboardLabel')}
 						tooltipPlacement={'right'}
+						id={'dashboard-link'}
 					/>
 				</ListItem>
 				<ListItem>
@@ -69,38 +71,53 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							</Badge>
 						}
 						btnTooltip={t('alignLabel')}
+						btnId={'align-link'}
 						children={
 							<List className='left-sub-menu' disablePadding>
 								<ListItem
 									className={`${props.dashboardCurrentTab === 0 ? 'active' : ''}`}
 									onClick={(e) => handleMenuClick(e, 0, HOME)}
+									id='my-okr-link'
 								>
 									<ObjectiveIcon />
 									<Typography variant='h5'>
-										<Badge
-											variant='dot'
-											invisible={!props.confidenceAlertData}
-											className='dot-bubble'
-											overlap='circular'
+										<Tooltip
+											placement='top'
+											arrow
+											classes={{ popper: 'tooltip-alert' }}
+											title={
+												<List>
+													<ListItem>{t('receivedNewRequest')}</ListItem>
+													<ListItem>{t('updateConfidence')}</ListItem>
+												</List>
+											}
 										>
-											{t('myOkrsLabel')}
-										</Badge>
+											<Badge
+												variant='dot'
+												invisible={!props.confidenceAlertData}
+												className='dot-bubble'
+												overlap='circular'
+											></Badge>
+										</Tooltip>
+										{t('myOkrsLabel')}
 									</Typography>
 								</ListItem>
 								<ListItem
 									className={`${props.dashboardCurrentTab === 1 ? 'active' : ''}`}
 									onClick={(e) => handleMenuClick(e, 1, HOME)}
+									id='team-okr-link'
 								>
 									<TeamIcon />
 									<Typography variant='h5'>{t('TeamOkrsLabel')}</Typography>
 								</ListItem>
-								<ListItem>
+								<ListItem id='alignment-map-link'>
 									<AlignIcon />
 									<Typography variant='h5'>{t('alignmentMaps')}</Typography>
 								</ListItem>
 								<ListItem
 									className={`${props.dashboardCurrentTab === 4 ? 'active' : ''}`}
 									onClick={(e) => handleMenuClick(e, 0, HOME)}
+									id='org-chart-link'
 								>
 									<OrgChartIcon />
 									<Typography variant='h5'>{t('orgChartLabel')}</Typography>
@@ -108,6 +125,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								<ListItem
 									className={`${props.dashboardCurrentTab === 2 ? 'active' : ''}`}
 									onClick={(e) => handleMenuClick(e, 2, HOME)}
+									id='direct-report-link'
 								>
 									<DirectReportsIcon />
 									<Typography variant='h5'>{t('DirectReportsLable')}</Typography>
@@ -118,21 +136,31 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				</ListItem>
 				<ListItem>
 					<LeftMenuItem
-						btnIcon={<EngageIcon />}
+						btnIcon={
+							<Badge variant='dot' className='dot-bubble' overlap='circular'>
+								<EngageIcon />
+							</Badge>
+						}
 						btnTooltip={t('engageLabel')}
+						btnId={'engage-link'}
 						children={
 							<List className='left-sub-menu' disablePadding>
-								<ListItem>
+								<ListItem id='one-to-one-link'>
 									<RequestOneOnOneIcon />
 									<Typography variant='h5'>{t('requestOnLabel')}</Typography>
 								</ListItem>
-								<ListItem>
+								<ListItem id='feedback-link'>
 									<GiveFeedbackIcon />
 									<Typography variant='h5'>{t('feedbackLabel')}</Typography>
 								</ListItem>
-								<ListItem>
+								<ListItem id='check-ins-link'>
 									<CheckInsIcon />
-									<Typography variant='h5'>{t('checkInsLabel')}</Typography>
+									<Typography variant='h5'>
+										<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={''}>
+											<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+										</Tooltip>
+										{t('checkInsLabel')}
+									</Typography>
 								</ListItem>
 							</List>
 						}
@@ -142,13 +170,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<LeftMenuItem
 						btnIcon={<PerformanceIcon />}
 						btnTooltip={t('performanceLabel')}
+						btnId={'perform-link'}
 						children={
 							<List className='left-sub-menu' disablePadding>
-								<ListItem>
+								<ListItem id='my-assessment-link'>
 									<SelfReviewIcon />
 									<Typography variant='h5'>{t('myAssessment')}</Typography>
 								</ListItem>
-								<ListItem>
+								<ListItem id='my-team-assessment-link'>
 									<TeamReviewIcon />
 									<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
 								</ListItem>
@@ -157,19 +186,25 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					/>
 				</ListItem>
 				<ListItem>
-					<LeftMenuItem btnIcon={<RewardsIcon />} btnTooltip={t('rewardsLabel')} />
+					<OKRButton
+						icon={<RewardsIcon />}
+						title={t('rewardsLabel')}
+						tooltipPlacement={'right'}
+						id={'recognize-link'}
+					/>
 				</ListItem>
 				<ListItem>
 					<LeftMenuItem
 						btnIcon={<LearnLinkIcon />}
 						btnTooltip={t('learnLabel')}
+						btnId={'learn-link'}
 						children={
 							<List className='left-sub-menu' disablePadding>
-								<ListItem>
+								<ListItem id='academy-link'>
 									<LearningIcon />
 									<Typography variant='h5'>{t('academyLabel')}</Typography>
 								</ListItem>
-								<ListItem>
+								<ListItem id='academy-plus-link'>
 									<LearningPlusIcon />
 									<Typography variant='h5'>{t('academyPlusLabel')}</Typography>
 								</ListItem>
@@ -180,6 +215,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				<ListItem>
 					<LeftMenuItem
 						btnIcon={<ReportsLinkIcon />}
+						btnId={'report-link'}
 						btnTooltip={t('reports')}
 						children={
 							<List className='left-sub-menu' disablePadding>
@@ -188,6 +224,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									onClick={(e) => {
 										handleMenuClick(e, 0, 'REPORTS');
 									}}
+									id='my-report-link'
 								>
 									<ReportsIcon />
 									<Typography variant='h5'>{t('myReportsLabel')}</Typography>
@@ -197,6 +234,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									onClick={(e) => {
 										handleMenuClick(e, 1, 'REPORTS');
 									}}
+									id='team-report-link'
 								>
 									<TeamReportsIcon />
 									<Typography variant='h5'>{t('teamReportsLabel')}</Typography>
@@ -207,17 +245,20 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										props.updateRoute('/reports');
 										handleMenuClick(e, 2, 'REPORTS');
 									}}
+									id='org-report-link'
 								>
 									<OrgReportsIcon />
 									<Typography variant='h5'>{t('orgReportLabel')}</Typography>
 								</ListItem>
 								<ListItem
 									className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}
-									// onClick={(e) => {
-									// 	props.switchUser(e, 'user', REPORTS);
-									// }}
+									onClick={(e) => {
+										props.updateRoute('/reports');
+										handleMenuClick(e, 3, 'REPORTS');
+									}}
+									id='download-link'
 								>
-									<TeamIcon />
+									<DownloadIcon />
 									<Typography variant='h5'>{t('downloadableReports')}</Typography>
 								</ListItem>
 							</List>

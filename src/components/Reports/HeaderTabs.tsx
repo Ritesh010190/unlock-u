@@ -6,6 +6,7 @@ import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
 import { BottomArrowIcon, ReportsIcon, TeamReportsIcon, OrgIcon, OrgReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
+import { DownloadIcon } from '../../config/svg/CommonSvg';
 
 export const ReportTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -95,6 +96,7 @@ export const HeaderTabs: React.FC<any> = (props) => {
 				<Tab icon={<OrgReportsIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
 				{/* )} */}
 				{/* <Tab icon={<ReportsIcon />} label={'Reports Part 2'} value={3} {...a11yProps(3)} /> */}
+				<Tab icon={<DownloadIcon />} label={t('downloadableReports')} value={3} {...a11yProps(3)} />
 			</Tabs>
 			<PopperMenu
 				anchorEl={anchorEl}

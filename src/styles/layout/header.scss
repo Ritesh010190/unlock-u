@@ -233,107 +233,109 @@ body {
 }
 
 /*Header CSS */
-// .app-header {
-// 	background: $color-secondary2 !important;
-// 	box-shadow: none !important;
-// 	z-index: 9990 !important;
-// 	position: relative !important;
-// 	padding-right: 0px !important;
-// 	.MuiToolbar-root {
-// 		@include flex;
-// 		@include justify-content(space-between);
-// 	}
-// 	.header-left {
-// 		@include flex;
-// 		@include align-items(center);
-// 		min-width: 30%;
-// 		.MuiIconButton-root {
-// 			padding: 0;
-// 		}
-// 		.app-logo {
-// 			padding: 0 1em;
-// 			button {
-// 				&:hover {
-// 					background: transparent;
-// 				}
-// 			}
-// 			h1 {
-// 				line-height: 0.75;
-// 			}
-// 		}
-// 		.drawer-open {
-// 			width: 44px;
-// 			height: 44px;
-// 		}
-// 	}
-// 	.header-right {
-// 		@include flex;
-// 		@include align-items(center);
-// 		@include justify-content(flex-end);
-// 		min-width: 30%;
-// 		.notification-area {
-// 			@include flex;
-// 			@include align-items(center);
-// 			.notification-btn {
-// 				width: 16px;
-// 				height: 16px;
-// 				font-size: 1em;
-// 				padding: 0;
-// 				object {
-// 					//display: none;
-// 					display: block;
-// 					position: relative;
-// 					z-index: -9;
-// 				}
-// 				&.notification-btn-alert {
-// 					/*animation: pulse_animation;
-// 					animation-duration: 1000ms;
-// 					animation-iteration-count: infinite;
-// 					animation-timing-function: linear;*/
-// 					object {
-// 						display: block;
-// 						position: relative;
-// 						z-index: -9;
-// 					}
-// 					svg {
-// 						display: none;
-// 					}
-// 				}
-// 				&:hover {
-// 					background: transparent;
-// 				}
-// 				.MuiTouchRipple-root {
-// 					display: none;
-// 				}
-// 			}
-// 			.chat-bubble {
-// 				display: block;
-// 				svg {
-// 					width: 1em;
-// 					height: 1em;
-// 				}
-// 			}
-// 		}
-// 		.user-tab {
-// 			position: relative;
-// 			@include flex;
-// 			@include align-items(center);
-// 			.profile-btn {
-// 				padding: 0;
-// 			}
-// 		}
-// 		.client-logo {
-// 			max-width: 100px;
-// 			margin-right: 1em;
-// 		}
-// 	}
-// 	.MuiLinearProgress-root {
-// 		position: fixed !important;
-// 		top: 0 !important;
-// 		z-index: 9999;
-// 		width: 100%;
-// 	}
-// }
+.app-header {
+	background: $color-secondary2 !important;
+	box-shadow: none !important;
+	z-index: 0 !important;
+	position: relative !important;
+	padding-right: 0px !important;
+	width: auto !important;
+	padding-left: 65px;
+	.MuiToolbar-root {
+		@include flex;
+		@include justify-content(space-between);
+	}
+	// .header-left {
+	// 	@include flex;
+	// 	@include align-items(center);
+	// 	min-width: 30%;
+	// 	.MuiIconButton-root {
+	// 		padding: 0;
+	// 	}
+	// 	.app-logo {
+	// 		padding: 0 1em;
+	// 		button {
+	// 			&:hover {
+	// 				background: transparent;
+	// 			}
+	// 		}
+	// 		h1 {
+	// 			line-height: 0.75;
+	// 		}
+	// 	}
+	// 	.drawer-open {
+	// 		width: 44px;
+	// 		height: 44px;
+	// 	}
+	// }
+	.header-right {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(flex-end);
+		min-width: 30%;
+		.notification-area {
+			@include flex;
+			@include align-items(center);
+			.notification-btn {
+				width: 16px;
+				height: 16px;
+				font-size: 1em;
+				padding: 0;
+				object {
+					//display: none;
+					display: block;
+					position: relative;
+					z-index: -9;
+				}
+				&.notification-btn-alert {
+					/*animation: pulse_animation;
+					animation-duration: 1000ms;
+					animation-iteration-count: infinite;
+					animation-timing-function: linear;*/
+					object {
+						display: block;
+						position: relative;
+						z-index: -9;
+					}
+					svg {
+						display: none;
+					}
+				}
+				&:hover {
+					background: transparent;
+				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
+			}
+			.chat-bubble {
+				display: block;
+				svg {
+					width: 1em;
+					height: 1em;
+				}
+			}
+		}
+		// .user-tab {
+		// 	position: relative;
+		// 	@include flex;
+		// 	@include align-items(center);
+		// 	.profile-btn {
+		// 		padding: 0;
+		// 	}
+		// }
+		.client-logo {
+			max-width: 100px;
+			margin-right: 1em;
+		}
+	}
+	.MuiLinearProgress-root {
+		position: fixed !important;
+		top: 0 !important;
+		z-index: 9999;
+		width: 100%;
+	}
+}
 .tenure-navigation {
 	margin: 0 20px;
 }
@@ -881,30 +883,23 @@ body {
 // }
 
 /**left menu drawer css start here**/
-.left-menu-bar.MuiAppBar-root {
-	background: $color-white !important;
-	box-shadow: none !important;
-	z-index: 9990 !important;
-	padding: 10px 15px !important;
+.left-menu-bar {
+	background: $color-white;
+	box-shadow: none;
+	z-index: 9990;
+	padding: 10px 15px;
 	width: 65px;
-	left: 0px !important;
-	right: auto !important;
+	top: 0px;
+	left: 0px;
+	right: auto;
+	position: fixed;
 	height: 100vh;
 	text-align: center;
 	border-right: 1.4px solid $color-border-tile;
-	.MuiLinearProgress-root {
-		position: fixed !important;
-		top: 0 !important;
-		z-index: 9999;
-		width: 100%;
-	}
-	.MuiToolbar-root {
-		@include flex;
-		@include justify-content(space-between);
-		@include flex-direction(column);
-		height: 100%;
-		padding: 0px;
-	}
+	@include flex;
+	@include justify-content(space-between);
+	@include flex-direction(column);
+
 	.app-logo {
 		margin-bottom: 40px;
 		button {
@@ -944,6 +939,17 @@ body {
 					}
 				}
 			}
+			&.help-support-link {
+				.left-sub-menu-dropdown {
+					top: auto;
+					bottom: -90px;
+				}
+			}
+			.dot-bubble {
+				.MuiBadge-anchorOriginTopRightCircular {
+					right: -2px !important;
+				}
+			}
 		}
 	}
 
@@ -955,12 +961,6 @@ body {
 	.left-menu-bottom {
 		margin-bottom: 10px;
 	}
-
-	.dot-bubble {
-		.MuiBadge-anchorOriginTopRightCircular {
-			right: -2px !important;
-		}
-	}
 }
 /**left sub menu css start here**/
 .left-sub-menu-dropdown {
@@ -971,7 +971,7 @@ body {
 	@include panel-shadow;
 	z-index: 999;
 	left: 49px !important;
-	top: -5px;
+	top: -8px;
 	transform: none !important;
 	overflow: hidden;
 	ul {
@@ -981,6 +981,11 @@ body {
 		li {
 			padding: 0.75em 1em;
 			cursor: pointer;
+			a {
+				@include flex;
+				@include align-items(center);
+				width: 100%;
+			}
 			svg {
 				width: 16px;
 				height: 16px;
@@ -991,6 +996,18 @@ body {
 			}
 			&.active {
 				background: $color-secondary2;
+			}
+			h5 {
+				position: relative;
+				.MuiBadge-root.dot-bubble {
+					position: absolute;
+					right: -2px;
+					top: 0px;
+					padding: 0px;
+					.MuiBadge-anchorOriginTopRightCircular {
+						right: 0px !important;
+					}
+				}
 			}
 		}
 	}
@@ -1004,7 +1021,7 @@ body {
 	position: absolute;
 	@include box-shadow(0px 0px 50px rgba($color-primary2, 0.1));
 	z-index: 999;
-	left: 50px !important;
+	left: 65px !important;
 	bottom: 0px;
 	transform: none !important;
 	overflow: hidden;

@@ -11,6 +11,7 @@ import TeamReports from './TeamReports';
 import MyEngagementReport from './MyEngagementReport';
 import NoReports from './NoReports';
 import { Enums } from '../../config/enums';
+import DownloadReports from '../Admin/Header/DownloadReports';
 // import { ReportsPart2 } from './ReportsPart2';
 
 const Reports = (props: any) => {
@@ -70,6 +71,9 @@ const Reports = (props: any) => {
 							{/* <ReportTabPanel value={tabSelected} index={3}>
 								<ReportsPart2 {...props} />
 							</ReportTabPanel> */}
+							<ReportTabPanel value={tabSelected} index={3}>
+								<DownloadReports {...props} />
+							</ReportTabPanel>
 						</Box>
 					</Box>
 				</Fragment>
