@@ -127,13 +127,13 @@
 			}
 			&.right-icon {
 				border: 1.4px solid $color-primary1;
-				background: $color-bg-form;
+				background: $color-primary1;
 				svg {
 					width: 10px;
 					height: 10px;
 					path {
-						fill: $color-primary1;
-						stroke: $color-primary1;
+						fill: $color-white;
+						stroke: $color-white;
 						stroke-width: 2px;
 					}
 				}
@@ -142,6 +142,9 @@
 				svg {
 					width: 20px;
 					height: 20px;
+				}
+				&:hover {
+					background: $color-secondary2;
 				}
 			}
 		}
@@ -155,6 +158,7 @@
 			top: 0px;
 			height: 100%;
 			width: 30px;
+
 			.check-ins-direct-reportees {
 				width: 431px;
 				padding: 45px 30px;
@@ -177,6 +181,13 @@
 					&.active {
 						z-index: 0;
 					}
+				}
+				&.redirect-active {
+					right: -400px;
+					box-shadow: none;
+				}
+				.member-list-wrap {
+					height: 100%;
 				}
 			}
 		}
@@ -226,12 +237,15 @@
 /**member list css start here**/
 .reportees-members {
 	margin-top: 2.25em;
+	height: 100%;
 	> h5 {
 		//padding: 0 0.625em !important;
 	}
 	.reportees-members-list {
 		margin-top: 0.625em;
-
+		max-height: 85%;
+		overflow: auto;
+		@include custom-scrollbar;
 		li {
 			padding: 10px 0.625em;
 			@include align-items(flex-start);
