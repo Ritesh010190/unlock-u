@@ -392,6 +392,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 						}
 						return (
 							<Fragment>
+								{console.log(option)}
 								<Box className={`user-info ${option.searchType === 2 ? 'user-team-info' : ''}`}>
 									<Box className='user-img' id={`src-user-img-${option.employeeId}`}>
 										{option.imagePath ? (
@@ -433,7 +434,8 @@ export const SearchUsers: React.FC<any> = (props) => {
 														''
 													)
 												) : (
-													`${option.designation}`
+													`${option.emailId}`
+													// `${option.designation}`
 												)}
 											</Typography>
 											{showTeamsUsersOnly && option?.self !== true && option.organisationName && (

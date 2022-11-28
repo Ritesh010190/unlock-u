@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useState, useEffect, useRef } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import { Box, Typography, ClickAwayListener } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
@@ -8,13 +8,18 @@ import CheckInsMissed from '../../../images/check-ins-missed.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { Enums } from '../../../config/enums';
 import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
-import { toolbarNoSimleySettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
+import { toolbarNoSimleySettings, toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import moment from 'moment';
 import AlertDialog from '../../Common/Dialog';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { WeeklyTasks } from './WeeklyTasks';
-import { weeklyChekinRemovePlugins } from '../../Common/CkEditor/CkEditorEnums';
-import { ImportTaskIcon } from '../../../config/svg/CommonSvg';
+import {
+	enableTaggingWithImage,
+	roleRemovePlugin,
+	weeklyChekinRemovePlugins,
+} from '../../Common/CkEditor/CkEditorEnums';
+import { ImportTaskIcon, RefreshIcon } from '../../../config/svg/CommonSvg';
+import { TickIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -38,7 +43,7 @@ export const QuesAns: React.FC<any> = (props) => {
 	const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	const [openKrList, setOpenKrList] = useState<boolean>(false);
 	const [linkedKr, setLinkedKr] = useState<any>({});
-	const [questonSaving, setQuestonSaving] = useState<number>(0);
+	const [questonSaving, setQuestonSaving] = useState<number>(-1);
 
 	// useEffect(() => {
 	// 	document.addEventListener('click', handleClickOutside, true);
@@ -107,14 +112,17 @@ export const QuesAns: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		setQuestonSaving(0);
-	}, [checkInData]);
+		setQuestonSaving(-1);
+	}, [checkInData, selectedDate]);
 
 	const handleBlur = (e: any, checkInQuestion: any, index: number) => {
 		let checkInDataClone = [...checkInData];
 		if (checkInDataClone[index].checkInDetails !== props.checkInDataCopy[index].checkInDetails) {
 			setQuestonSaving(checkInDataClone[index].checkInDetailsId);
-			handleCheckInUpdate();
+			handleCheckInUpdate(checkInDataClone[index]);
+			if (questonSaving !== -1) {
+				setQuestonSaving(-1);
+			}
 		}
 	};
 
@@ -138,7 +146,6 @@ export const QuesAns: React.FC<any> = (props) => {
 		}
 		setImportModalProps(false);
 	};
-
 	return (
 		<>
 			<div className='ques-ans-area' ref={ref}>
@@ -205,6 +212,26 @@ export const QuesAns: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					</Box>
+				) : viewToShow === 'noYetCheckedPlanning' ? (
+					<Box className='ques-ans-area'>
+						<Box className='checkins-no-data'>
+							<Box className='no-record'>
+								<AnimatedIcon
+									className='no-record-img'
+									width={'296'}
+									type='image/svg+xml'
+									alt={'Not Yet Checked In'}
+									imagePath={NotYetCheckedIn}
+								/>
+								<Typography variant='h2'>{t('notYetCheckedInLabelDRs')}</Typography>
+								<Typography>
+									{t('notYetCheckedInSecondaryText', {
+										userName: `${selectedUser?.firstName} ${selectedUser?.lastName}`,
+									})}
+								</Typography>
+							</Box>
+						</Box>
+					</Box>
 				) : (
 					<Box className='ques-ans-list'>
 						{checkInData &&
@@ -216,7 +243,7 @@ export const QuesAns: React.FC<any> = (props) => {
 											<Typography className='qa-list-index'>{index + 1}</Typography>
 											<Box className='accomplish-ques-title'>
 												<Typography variant='h3'>{item.checkInPoints}</Typography>
-												{!props.checkInResult?.isImportButtonVisible &&
+												{props.checkInResult?.isImportButtonVisible &&
 													selectedDate.checkInWeekType === Enums.CURRENT_WEEK && (
 														<OKRButton
 															className='acc-task-import-btn'
@@ -240,40 +267,52 @@ export const QuesAns: React.FC<any> = (props) => {
 											<Box className='ans-box editior-pane'>
 												{canCheckInEdit() ? (
 													<>
-														<CkEditor
-															key={index}
-															{...props}
-															className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
-															//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
-															value={item.checkInDetails}
-															skipBlankCheck={true}
-															handleEditorChange={(value: string) => {
-																setIsFormEdited(true);
-																handleQuestionChange(value, item, index);
+														<ClickAwayListener
+															onClickAway={(e) => {
+																handleBlur(e, item, index);
 															}}
-															id={`question-${index}`}
-															editorId={`question-${index}`}
-															toolbarSettings={toolbarNoSimleySettings}
-															handleBlur={(value: string) => {
-																handleBlur(value, item, index);
-															}}
-															placeHolderText={
-																item.checkInPointsId === 2
-																	? t('learnPlaceholder')
-																	: item.checkInPointsId === 4
-																	? t('challengesPlaceholder')
-																	: ''
-															}
-														/>
-														{questonSaving === item.checkInDetailsId && (
-															<Box className='progress-save-loader'>
-																<Box className='spinner'>
-																	<Box className='bounce1'></Box>
-																	<Box className='bounce2'></Box>
-																	<Box className='bounce3'></Box>
-																</Box>
+														>
+															<Box>
+																<CkEditor
+																	key={index}
+																	{...props}
+																	className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
+																	//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+																	value={item.checkInDetails}
+																	skipBlankCheck={true}
+																	handleEditorChange={(value: string) => {
+																		setIsFormEdited(true);
+																		handleQuestionChange(value, item, index);
+																	}}
+																	id={`question-${index}`}
+																	editorId={`question-${index}`}
+																	removedPlugins={roleRemovePlugin}
+																	// handleBlur={(value: string) => {
+																	// 	handleBlur(value, item, index);
+																	// }}
+																	placeHolderText={
+																		item.checkInPointsId === 2
+																			? t('learnPlaceholder')
+																			: item.checkInPointsId === 4
+																			? t('challengesPlaceholder')
+																			: ''
+																	}
+																/>
+																{questonSaving === item.checkInDetailsId && props.isDataSaving ? (
+																	<Box className='common-save-loader'>
+																		<RefreshIcon />
+																		<Typography variant='h6'>{t('savingChangesLevel')}</Typography>
+																	</Box>
+																) : questonSaving === item.checkInDetailsId && !props.isDataSaving ? (
+																	<Box className='common-save-loader'>
+																		<TickIcon />
+																		<Typography variant='h6'>{t('changesSavedLevel')}</Typography>
+																	</Box>
+																) : (
+																	<></>
+																)}
 															</Box>
-														)}
+														</ClickAwayListener>
 													</>
 												) : (
 													<Box

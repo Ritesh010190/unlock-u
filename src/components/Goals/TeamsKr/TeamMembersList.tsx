@@ -82,7 +82,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				selectedParents.splice(indexParent, 1);
 			}
 			item.children.forEach((child: any) => {
-				if (child.isAlreadyAligned === true) {
+				if (child.isAlreadyAligned === true || child.isKrOwner) {
 					selectedIdsL.push(child.id);
 				} else {
 					let selectedIndex = selectedIdsL.indexOf(child.id);
@@ -154,6 +154,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			fullName: childData.firstName + ' ' + childData.lastName,
 			firstName: childData.firstName,
 			lastName: childData.lastName,
+			emailId: childData.emailId,
 			teamCount: childData.teamCount,
 			membersCount: childData.membersCount,
 			secondaryText: childData.designation,
@@ -171,8 +172,8 @@ export const TeamMembersList: React.FC<any> = (props) => {
 			teamName: childData.organisationName,
 			teambackGroundColorCode: childData.backGroundColorCode,
 			teamcolorCode: childData.colorCode,
-			startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
-			targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+			startValue: 0,
+			targetValue: 0,
 			isAddedNew: true,
 		};
 	};
@@ -201,10 +202,12 @@ export const TeamMembersList: React.FC<any> = (props) => {
 		let user = selectedUser[0];
 		let childExists: boolean = false;
 		let externalIndex = 0;
+		let parentId = 0;
 		completeOrgData.forEach((parent: any, parentIndex: any) => {
 			parent.children.forEach((element: any) => {
 				if (element.id === parent.id + '_' + user.employeeId) {
 					childExists = true;
+					parentId = parent.id;
 					user = element;
 					user.isAddedNew = true;
 				}
@@ -238,7 +241,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 				setCompleteOrgData(fullList);
 				childSelected(user, { target: { checked: true } });
 			}
-		} else if (selectedTeamIds.indexOf(completeOrgData[0].id + '_' + user.employeeId) > 0) {
+		} else if (selectedTeamIds.indexOf(parentId + '_' + user.employeeId) > 0) {
 			enqueueSnackbar(`${user.firstName + ' ' + user.lastName} ${t('alreadyAlign')}`, {
 				variant: 'info',
 				autoHideDuration: 3000,
@@ -387,7 +390,11 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																			<ListItem
 																				id={`custom-scroll-id-${child.id}`}
 																				button
-																				className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
+																				className={`${
+																					child.isKrOwner || child.isAlreadyAligned === true
+																						? 'already-aligned-child'
+																						: ''
+																				}`}
 																			>
 																				<ListItemIcon>
 																					<Checkbox
@@ -398,7 +405,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 																						onChange={(e) => {
 																							childSelected(child, e);
 																						}}
-																						disabled={child.isAlreadyAligned === true ? true : false}
+																						disabled={child.isKrOwner || child.isAlreadyAligned === true ? true : false}
 																					/>
 																				</ListItemIcon>
 																				<Box className='display-flex-space-between'>
@@ -448,8 +455,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 					if (
 						completeOrgData &&
 						completeOrgData.length > 0 &&
-						selectedTeamIds.length > 0 &&
-						!(disabledNodes.length !== 0 && selectedTeamIds.length === disabledNodes.length)
+						selectedTeamIds.length > 0 
 					) {
 						let externalIndex = selectedParents.indexOf('external');
 						externalIndex !== -1 && selectedParents.splice(externalIndex, 1);
@@ -461,7 +467,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 						});
 						if (isAllTeamSelected === true) {
 							setIsParentChecked(true);
-							handleNext(3);
+							handleNext(1);
 						} else {
 							setIsParentChecked(false);
 							handleNext(1);
@@ -479,18 +485,6 @@ export const TeamMembersList: React.FC<any> = (props) => {
 						selectedTeamIds.length > 0 &&
 						!(disabledNodes.length !== 0 && selectedTeamIds.length === disabledNodes.length)
 					) && t('disabledNextButton')
-				}
-				isSaveButtonDisabled={
-					!(
-						completeOrgData &&
-						completeOrgData.length > 0 &&
-						selectedTeamIds.length > 0 &&
-						!(
-							(
-								disabledNodes.length !== 0 && _.isEqual(disabledNodes, selectedTeamIds)
-							) /* selectedTeamIds.length === disabledNodes.length*/
-						)
-					)
 				}
 				saveButtonText={'Next'}
 				showBackButton={false}
@@ -537,7 +531,7 @@ export const UserInfo = (props: any) => {
 			</Box>
 			<Box className='user-info-details'>
 				<ListItemText className={`contributor-name`}>
-					<Box display='flex' alignItems='center'>
+					<Box display='flex' alignItems='center' className='contributor-my-self'>
 						<Typography variant='h4' id={`kr-team-name-${kr.employeeId}`}>
 							{kr.fullName}
 						</Typography>
@@ -546,18 +540,24 @@ export const UserInfo = (props: any) => {
 								{t('alreadyAssignedLabel')}
 							</Typography>
 						)}
+						{kr.isKrOwner && (
+							<Box className='owner-tag'>
+								<span className='owner-chip'>{t('mySelfTab')}</span>
+							</Box>
+						)}
 					</Box>
 					{kr.isParent && (
-						<Typography
-							variant='subtitle2'
-							style={{
-								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
-								color: getRandomColor(kr.parentTeamColorCode),
-							}}
-							id={`kr-parent-name-${kr.employeeId}`}
-						>
-							{kr.secondaryText}
-						</Typography>
+						// <Typography
+						// 	variant='subtitle2'
+						// 	style={{
+						// 		backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
+						// 		color: getRandomColor(kr.parentTeamColorCode),
+						// 	}}
+						// 	id={`kr-parent-name-${kr.employeeId}`}
+						// >
+						// 	{kr.secondaryText}
+						// </Typography>
+						<Typography variant='subtitle2'>{kr.emailId}</Typography>
 					)}
 				</ListItemText>
 				{kr.isParent ? (
@@ -575,9 +575,10 @@ export const UserInfo = (props: any) => {
 						)}
 					</Typography>
 				) : (
-					<Typography variant='subtitle2' id={`kr-sec-text-${kr.employeeId}`}>
-						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
-					</Typography>
+					// <Typography variant='subtitle2' id={`kr-sec-text-${kr.employeeId}`}>
+					// 	{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
+					// </Typography>
+					<Typography variant='subtitle2'>{kr.emailId}</Typography>
 				)}
 			</Box>
 		</Box>

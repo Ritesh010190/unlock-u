@@ -97,8 +97,9 @@ export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
 export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/AskUnLock`;
 export const ALIGN_STATUS = `${OkrManagement}/MyGoals/AlignStatus`;
 export const DOWNLOAD_GOAL_PDF = `${OkrManagement}/MyGoals/DownloadPdf`;
-export const QUARTER_REPORT = `${OkrManagement}/Report/QuarterReport`;
+export const QUARTER_REPORT = `${FEEDBACK_BASE_URL}/Export/OrgReport`;
 export const STATUS_REPORT = `${OkrManagement}/Report/StatusReport`;
+export const STATUS_REPORT_ENGAGEMENT = `${FEEDBACK_BASE_URL}/Export/EngagementReport`;
 export const PROGRESS_REPORT = `${OkrManagement}/Report/ProgressReport`;
 export const UPDATE_OKR_SEQUENCE = `${OkrManagement}/MyGoals/UpdateSequence`;
 export const KR_CONTRIBUTORS = `${OkrManagement}/MyGoals/KrContributors`;
@@ -295,3 +296,8 @@ export const MANAGE_LIST_ORG = `${TeamManagement}/organization/GetAllOrganizatio
 
 //Bulk Upload Team
 export const ADD_BULK_TEAM = `${TeamManagement}/bulk/teamupload`;
+
+//Under Assign
+export const UNDER_ASSIGNED = `${OkrManagement}/MyGoals/UnderAndOverAssign`;
+
+

@@ -89,10 +89,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		setModalPropsOKR({ open: false, type: '', message: '', module: '' });
 	};
 	const hasContributor = (objectiveDetail: any) => {
-		const krWithContributor = objectiveDetail.myGoalsDetails.filter(
-			(item: any) => item.contributors && item.contributors.length > 0
+		const krWithContributor = objectiveDetail?.myGoalsDetails.filter(
+			(item: any) => item.contributors && item.contributors?.length > 0
 		);
-		if (krWithContributor.length > 0) {
+		if (krWithContributor?.length > 0) {
 			return true;
 		}
 		return false;
@@ -100,10 +100,10 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 
 	const isDisabled = () => {
 		return Boolean(objectiveDetail) &&
-			objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
+			objectiveDetail?.objectiveName?.length >= Enums.DEFAULT_TYPE_CHAR &&
 			Boolean(objectiveDetail.myGoalsDetails) &&
-			objectiveDetail.myGoalsDetails.length &&
-			objectiveDetail.myGoalsDetails.find((item: any) => item.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR)
+			objectiveDetail.myGoalsDetails?.length &&
+			objectiveDetail.myGoalsDetails.find((item: any) => item.keyDescription?.length >= Enums.DEFAULT_TYPE_CHAR)
 			? false
 			: true;
 	};
@@ -111,14 +111,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const checkMandatoryFieldforObjective = () => {
 		return (
 			Boolean(objectiveDetail) &&
-			objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
+			objectiveDetail?.objectiveName?.length >= Enums.DEFAULT_TYPE_CHAR &&
 			objectiveDetail?.goalNatureId &&
 			(objectiveDetail?.goalTypeId || !loggedInUserDetail.isTeamLeader)
 		);
 	};
 	const checkMandatoryFieldforKR = () => {
 		let isValid = Boolean(objectiveDetail) && Boolean(objectiveDetail.myGoalsDetails);
-		if (isValid && objectiveDetail.myGoalsDetails.length) {
+		if (isValid && objectiveDetail?.myGoalsDetails?.length) {
 			let validKrs = objectiveDetail.myGoalsDetails.find((item: any) => {
 				if (item?.metricId === Enums.ONE || item?.metricId === Enums.TWO || item?.metricId === Enums.THREE) {
 					item.startValue = !item.startValue ? 0 : item.startValue;
@@ -128,7 +128,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					}
 				}
 				return (
-					item.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR && (item.metricId === 0 || item.metricId === undefined)
+					item.keyDescription?.length >= Enums.DEFAULT_TYPE_CHAR && (item.metricId === 0 || item.metricId === undefined)
 				);
 			});
 			isValid = !Boolean(validKrs);
@@ -231,7 +231,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		if (
 			(!getLocalStorageItem('showCallouts') || anchorElCallouts === null) &&
 			Boolean(objectiveDetail) &&
-			objectiveDetail.objectiveName.length >= 1
+			objectiveDetail.objectiveName?.length >= 1
 		) {
 			if (!handIconShowed) {
 				setHandIconShowed(true);
@@ -244,7 +244,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				}, 5000);
 			}
 		}
-		if (Boolean(objectiveDetail) && objectiveDetail.objectiveName.length <= 0) {
+		if (Boolean(objectiveDetail) && objectiveDetail?.objectiveName?.length <= 0) {
 			setAnchorElCallouts(null);
 			setCallOut(initialCallout);
 		}
@@ -309,7 +309,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 								inputRef={inputRefOkrTitle}
 							/>
 						</Box>
-						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
+						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName?.length >= Enums.DEFAULT_TYPE_CHAR ? (
 							<Fragment>
 								<Box className='okr-col2 contributors'>
 									<Box className='contributors-avatar-group'>
@@ -491,7 +491,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							<></>
 						)}
 					</Box>
-					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
+					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName?.length >= Enums.DEFAULT_TYPE_CHAR ? (
 						<Typography component='div' className='okr-field-actions' ref={inputRefOkrSetting}>
 							<OKRButton
 								className={
@@ -554,7 +554,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						<></>
 					)}
 				</Box>
-				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails.length ? (
+				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails?.length ? (
 					objectiveDetail.myGoalsDetails.map((item: Number, index: Number) => (
 						<Fragment key='index'>
 							<CreateKeyResult
@@ -603,7 +603,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				<Box display='flex' justifyContent='flex-end'>
 					<Box
 						className={`create-okr-actions ${
-							Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR
+							Boolean(objectiveDetail) && objectiveDetail?.objectiveName?.length >= Enums.DEFAULT_TYPE_CHAR
 								? ''
 								: 'hidden-actions'
 						}`}

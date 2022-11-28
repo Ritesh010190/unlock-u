@@ -976,7 +976,15 @@ export const getValueFromPercentage = (targetVal, percentage, startValue, curren
 export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 	let percentage = (((currentValue - startValue) / (targetValue - startValue)) * 100).toFixed(2);
 	return percentage > 100 ? 100 : percentage;
+	// if (startValue < targetValue) {
+	// 	let percentage = (((currentValue - startValue) / (targetValue - startValue)) * 100).toFixed(2);
+	// 	return percentage > 100 ? 100 : percentage;
+	// } else {
+	// 	let percentage = (((currentValue - startValue) / (targetValue - startValue)) * 100).toFixed(2);
+	// 	return percentage > 100 ? 100 : percentage;
+	// }
 };
+
 export const openPost = (url, params) => {
 	window.open(url + params.payload, '_blank');
 };
@@ -1028,6 +1036,23 @@ export const getLevelOneData = (orgChartData, currentItem) => {
 
 		return filteredDetails && filteredDetails.length > 0 ? filteredDetails[0] : {};
 	}
+};
+
+export const checkNumber = (keyName, value, selectedCurrency) => {
+	const regexp = /^[0-9\b]+$/;
+	const regexpWithDecimal = /^(\d*\.)?\d+$/;
+	if (Boolean(selectedCurrency)) {
+		// this is for decimal
+		if (value === '' || regexpWithDecimal.test(value)) {
+			return value;
+		}
+	} else {
+		// this is for number only
+		if (value === '' || regexp.test(value)) {
+			return value;
+		}
+	}
+	return '';
 };
 
 export const objDiff = (arrayObj1, arrayObj2) => {
