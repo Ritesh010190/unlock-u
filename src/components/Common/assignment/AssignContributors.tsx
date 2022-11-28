@@ -964,7 +964,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 								hideScore={true}
 								hideLinks={true}
 								doNotAllowUserSelection={true}
-								showTeamDetails={getTeamData() !== ''}
+								showTeamDetails={false}
 								onEditHeaderclick={() => {
 									setIsListEnabled(true);
 								}}
