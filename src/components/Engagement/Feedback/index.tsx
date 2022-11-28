@@ -43,11 +43,13 @@ export default function Feedback(props: any) {
 	}, [selectedDateRange]);
 
 	const fetchAllFeedbackCount = async () => {
+		setLoader(true);
 		const startDate = selectedDateRange && selectedDateRange.start ? new Date(selectedDateRange.start) : new Date();
 		const endDate = selectedDateRange && selectedDateRange.end ? new Date(selectedDateRange.end) : new Date();
 
 		const requestPayload = { employeeId: userDetail.employeeId, startDate: startDate, endDate: endDate };
 		const response: any = await dispatch(getAllFeedbackCount(requestPayload));
+		setLoader(false);
 		if (response && response.data && response.data.status === 200) {
 			const { entity } = response.data || {};
 			setAllFeedbackCount(entity || {});
