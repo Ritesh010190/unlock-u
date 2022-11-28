@@ -145,9 +145,6 @@ body {
 						top: 8.5px;
 					}
 				}
-				.download-report-menu {
-					padding: 0px;
-				}
 			}
 			.drawer-bottom-links {
 				width: 100%;
@@ -779,8 +776,8 @@ body {
 		}
 	}
 	&.page-subheader-home {
-		padding-left: 3%;
-		padding-right: 3%;
+		padding-left: 25px;
+		padding-right: 25px;
 		.okr-tabs-space {
 			.MuiTabs-scroller.MuiTabs-fixed {
 				margin-left: -1em;
