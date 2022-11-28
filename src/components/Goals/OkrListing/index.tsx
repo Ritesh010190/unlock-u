@@ -44,6 +44,7 @@ import noRecordFound from '../../../images/search-placeholder.svg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
+import AlignmentMap from '../../../containers/AlignmentMap';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2324,6 +2325,18 @@ export const OkrListing: React.FC<any> = (props) => {
 						<OkrTabPanel value={tabValue} index={4}>
 							<Box className='pad-container'>
 								<OrganisationChart {...props} isOrgDashboard={true} />
+							</Box>
+						</OkrTabPanel>
+
+						<OkrTabPanel value={tabValue} index={5}>
+							<Box className='pad-container'>
+								<AlignmentMap
+									directReportFilter={directReportFilter}
+									userDetail={userDetail}
+									year={year}
+									cycleId={cycleId}
+									{...props}
+								/>
 							</Box>
 						</OkrTabPanel>
 					</>
