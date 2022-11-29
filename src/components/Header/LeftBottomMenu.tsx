@@ -24,10 +24,14 @@ export const LeftBottomMenu: React.FC<any> = (props: any) => {
 									arrow
 									classes={{ popper: 'custom-tooltip-icon custom-tooltip-btn' }}
 									title={
-										<Box className='tooltip-text'>
-											<HayHandIcon />
-											<Typography dangerouslySetInnerHTML={{ __html: t('whatsNewTooltip') }}></Typography>
-										</Box>
+										userVersion?.showTooltip ? (
+											<Box className='tooltip-text'>
+												<HayHandIcon />
+												<Typography dangerouslySetInnerHTML={{ __html: t('whatsNewTooltip') }}></Typography>
+											</Box>
+										) : (
+											<></>
+										)
 									}
 								>
 									<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>

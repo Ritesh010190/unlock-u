@@ -112,9 +112,6 @@ export default function DownloadReports(props) {
 				<></>
 			) : (
 				<>
-					{/* <Typography variant='h6' className='download-report-head'>
-						<Typography component={'span'}>{t('downloadReport')}</Typography>
-					</Typography> */}
 					<Box className='reports-head'>
 						<Box className='reports-head-left'>
 							<Typography variant='h2'>{t('downloadReport')}</Typography>

@@ -9,7 +9,6 @@ body {
 		.drawer-nav-head {
 			@include flex;
 			@include align-items(center);
-
 			.nav-drawer-close {
 				margin-left: 0px;
 				width: 56px;
@@ -229,112 +228,14 @@ body {
 	}
 }
 
-/*Header CSS */
-.app-header {
-	background: $color-secondary2 !important;
-	box-shadow: none !important;
-	z-index: 9 !important;
-	position: relative !important;
-	padding-right: 0px !important;
-	width: auto !important;
-	padding-left: 0px;
-	.MuiToolbar-root {
-		@include flex;
-		@include justify-content(space-between);
-	}
-	// .header-left {
-	// 	@include flex;
-	// 	@include align-items(center);
-	// 	min-width: 30%;
-	// 	.MuiIconButton-root {
-	// 		padding: 0;
-	// 	}
-	// 	.app-logo {
-	// 		padding: 0 1em;
-	// 		button {
-	// 			&:hover {
-	// 				background: transparent;
-	// 			}
-	// 		}
-	// 		h1 {
-	// 			line-height: 0.75;
-	// 		}
-	// 	}
-	// 	.drawer-open {
-	// 		width: 44px;
-	// 		height: 44px;
-	// 	}
-	// }
-	.header-right {
-		@include flex;
-		@include align-items(center);
-		@include justify-content(flex-end);
-		min-width: 30%;
-		.notification-area {
-			@include flex;
-			@include align-items(center);
-			.notification-btn {
-				width: 16px;
-				height: 16px;
-				font-size: 1em;
-				padding: 0;
-				object {
-					//display: none;
-					display: block;
-					position: relative;
-					z-index: -9;
-				}
-				&.notification-btn-alert {
-					/*animation: pulse_animation;
-					animation-duration: 1000ms;
-					animation-iteration-count: infinite;
-					animation-timing-function: linear;*/
-					object {
-						display: block;
-						position: relative;
-						z-index: -9;
-					}
-					svg {
-						display: none;
-					}
-				}
-				&:hover {
-					background: transparent;
-				}
-				.MuiTouchRipple-root {
-					display: none;
-				}
-			}
-			.chat-bubble {
-				display: block;
-				svg {
-					width: 1em;
-					height: 1em;
-				}
-			}
-		}
-		// .user-tab {
-		// 	position: relative;
-		// 	@include flex;
-		// 	@include align-items(center);
-		// 	.profile-btn {
-		// 		padding: 0;
-		// 	}
-		// }
-		.client-logo {
-			max-width: 100px;
-			margin-right: 1em;
-		}
-	}
-	.MuiLinearProgress-root {
-		position: fixed !important;
-		top: 0 !important;
-		z-index: 9999;
-		width: 100%;
-	}
+.MuiLinearProgress-root {
+	position: fixed !important;
+	top: 0 !important;
+	z-index: 9999;
+	width: 100%;
 }
 .tenure-navigation {
-	margin: 0 20px;
+	margin: 0 15px 0 10px;
 }
 .tenure-stepper {
 	position: relative;
@@ -737,11 +638,6 @@ body {
 	width: 100%;
 	z-index: 9;
 	background: $color-secondary2;
-	&.sticky-header {
-		background: $color-white;
-		z-index: 99;
-		box-shadow: 0 4px 10px rgba($color-primary2, 0.2) !important;
-	}
 	.page-subheader-inner {
 		@include flex;
 		@include align-items(center);
@@ -755,33 +651,100 @@ body {
 			position: absolute;
 			left: 0;
 			bottom: 0;
-			border-bottom: 1px solid rgba($color-input-field, 0.5);
+			border-bottom: 1.4px solid rgba($color-input-field, 0.5);
 			opacity: 0.5;
-		}
-		.okr-tabs {
-			.MuiTabs-fixed {
-				margin-left: -1.25em;
-			}
 		}
 	}
 	.page-subheader-left {
 		@include flex;
 		@include align-items(center);
+		.okr-tabs {
+			.MuiTab-root {
+				min-height: 68px;
+				margin-left: 25px;
+				padding: 6px 0;
+				font-size: $font-size-h5;
+				font-weight: $font-weight-regular;
+				line-height: $line-height2;
+			}
+		}
 	}
 	.page-subheader-right {
 		@include flex;
 		@include align-items(center);
-		button {
-			margin-left: 1em;
+		.page-subheader-right-inner {
+			@include flex;
+			@include align-items(center);
+			@include justify-content(flex-end);
+			min-width: 30%;
+			.notification-area {
+				@include flex;
+				@include align-items(center);
+				.notification-btn {
+					width: 16px;
+					height: 16px;
+					font-size: 1em;
+					padding: 0;
+					object {
+						//display: none;
+						display: block;
+						position: relative;
+						z-index: -9;
+					}
+					&.notification-btn-alert {
+						/*animation: pulse_animation;
+					animation-duration: 1000ms;
+					animation-iteration-count: infinite;
+					animation-timing-function: linear;*/
+						object {
+							display: block;
+							position: relative;
+							z-index: -9;
+						}
+						svg {
+							display: none;
+						}
+					}
+					&:hover {
+						background: transparent;
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+				}
+				.chat-bubble {
+					display: block;
+					svg {
+						width: 1em;
+						height: 1em;
+					}
+				}
+			}
+		}
+		.page-subheader-btns {
+			display: none;
+			.MuiBox-root {
+				@include flex;
+				@include align-items(center);
+				button {
+					margin-left: 15px;
+				}
+			}
 		}
 	}
 	&.page-subheader-home {
-		//padding-left: 25px;
-		//padding-right: 25px;
-		.okr-tabs-space {
-			.MuiTabs-scroller.MuiTabs-fixed {
-				margin-left: -1em;
-			}
+		padding-left: 25px;
+		padding-right: 25px;
+	}
+	&.sticky-header {
+		background: $color-secondary2;
+		z-index: 99;
+		box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25) !important;
+		.page-subheader-right-inner {
+			display: none;
+		}
+		.page-subheader-btns {
+			display: block;
 		}
 	}
 }
@@ -879,8 +842,8 @@ body {
 // 	}
 // }
 
-/**left menu drawer css start here**/
-.left-menu-bar {
+/**Header css start here**/
+.app-header {
 	background: $color-white;
 	box-shadow: none;
 	z-index: 9990;
@@ -939,7 +902,7 @@ body {
 			&.help-support-link {
 				.left-sub-menu-dropdown {
 					top: auto;
-					bottom: -100px;
+					bottom: -105px;
 				}
 			}
 			.dot-bubble {
@@ -966,7 +929,7 @@ body {
 	background: $color-white;
 	@include border-radius(6px);
 	position: absolute;
-	@include panel-shadow;
+	@include box-shadow(0px 0px 50px rgba(41, 41, 41, 0.16));
 	z-index: 999;
 	left: 49px !important;
 	top: -8px;
@@ -1018,7 +981,7 @@ body {
 	background: $color-white;
 	@include border-radius(6px);
 	position: absolute;
-	@include box-shadow(0px 0px 50px rgba($color-primary2, 0.2));
+	@include box-shadow(0px 0px 50px rgba($color-primary2, 0.16));
 	z-index: 999;
 	left: 65px !important;
 	bottom: 3px;
@@ -1089,6 +1052,7 @@ body {
 						}
 						.rbt-menu#async-pagination {
 							min-width: 300px !important;
+							max-width: 300px !important;
 							max-height: 189px !important;
 							border-top: 1.4px solid $color-primary1;
 							@include border-radius(6px);
@@ -1182,6 +1146,14 @@ body {
 				&:first-child {
 					margin-bottom: 20px;
 				}
+			}
+		}
+	}
+	&.no-admin-settings {
+		width: 360px;
+		.user-settings {
+			.user-account-setting {
+				width: 100%;
 			}
 		}
 	}
