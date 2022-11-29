@@ -232,7 +232,7 @@
 		padding: 0px;
 		@include flex;
 		@include flex-direction(column);
-		@include flex-wrap(nowrap);
+		// @include flex-wrap(nowrap);
 		@include align-items(align-items);
 
 		li {
