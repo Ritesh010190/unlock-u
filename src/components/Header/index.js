@@ -356,7 +356,6 @@ export default function Header(props) {
 								</Box>
 							</header>
 							<Box className='page-loader'>
-								<LinearLoader data={listOkrSuccess === 'success' ? false : true} />
 								{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
 							</Box>
 						</>
