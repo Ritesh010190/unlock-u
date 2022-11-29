@@ -34,7 +34,7 @@ import {
 import { HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
-import { getCurrentUserDetails, signalRConnection } from '../../config/utils';
+import { getCurrentUserDetails, getEncryptString, openPost, signalRConnection } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
@@ -43,6 +43,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { updateUserVersion } from '../../action/common';
 import { LeftTopMenu } from './LeftTopMenu';
 import { LeftBottomMenu } from './LeftBottomMenu';
+import jwtDecode from 'jwt-decode';
+import CryptoJS from 'crypto-js';
+import { LEARNING } from '../../config/constant';
 
 export default function Header(props) {
 	const {
@@ -67,6 +70,8 @@ export default function Header(props) {
 	const [openDialog, setOpenDialog] = useState(false);
 	const { t } = useTranslation();
 	const currentUser = getCurrentUserDetails();
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData')) || {};
+	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
 
 	//SignalR implement
 	useEffect(() => {
@@ -271,6 +276,19 @@ export default function Header(props) {
 		setOpenDialog(false);
 	};
 
+	const handleNavigateToLearning = () => {
+		const unique_name = jwtDecode(getLocalStorageItem('accessTokenId'))?.unique_name || '';
+		const static_token = 'poiuytrewq0987654321';
+		const body = `${unique_name}${static_token}`;
+		const hash = CryptoJS.MD5(body);
+		const paidServiceName =
+			tenantData && tenantData.paidServiceName ? getEncryptString(tenantData.paidServiceName) : '';
+		const payloadToSend = `?access_token=${accessTokenId}&securitykey(${hash})&subscription=${paidServiceName}`;
+		const params = [];
+		params['payload'] = payloadToSend;
+		openPost(LEARNING, params);
+	};
+
 	return (
 		<Fragment>
 			{userDetail && (
@@ -322,7 +340,7 @@ export default function Header(props) {
 									</Tooltip>
 								</Typography>
 							</Box>
-							<LeftTopMenu {...props} userDetail={userDetail} />
+							<LeftTopMenu {...props} userDetail={userDetail} handleNavigateToLearning={handleNavigateToLearning} />
 						</Box>
 						<Box className='left-menu-bottom'>
 							<LeftBottomMenu {...props} />

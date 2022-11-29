@@ -142,7 +142,8 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	};
 
 	const handleActiveAdminClass = (tab: any) => {
-		if (props.currentRoute === '/admin') {
+		debugger;
+		if (props.currentRoute === ADMIN) {
 			if (props.dashboardCurrentTab === tab) {
 				return 'active';
 			} else {

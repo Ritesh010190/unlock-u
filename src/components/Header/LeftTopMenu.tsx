@@ -24,11 +24,12 @@ import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/Personal
 import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
 import { Enums } from '../../config/enums';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr } = props;
 	const { t } = useTranslation();
-
+	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string) => {
 		if (routeToOpen === 'REPORTS') {
 			props.currentDashboardTab(tabToOpen);
@@ -55,7 +56,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	}, []);
 
 	const getActiveClassDashboard = (tab: any) => {
-		if (props.currentRoute !== '/unlock-me') {
+		if (props.currentRoute === HOME) {
 			if (props.dashboardCurrentTab === tab) {
 				return 'active';
 			}
@@ -70,6 +71,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				<ListItem>
 					<OKRButton
 						handleClick={(e) => {
+							props.currentDashboardTab(0);
 							props.switchUser(e, 'user', HOME);
 						}}
 						icon={<DashboardIcon />}
@@ -91,6 +93,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						}
 						btnTooltip={t('alignLabel')}
 						btnId={'align-link'}
+						isActive={props.currentRoute === HOME}
 						children={
 							<List className='left-sub-menu' disablePadding>
 								<ListItem
@@ -227,30 +230,33 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						id={'recognize-link'}
 					/>
 				</ListItem>
-				<ListItem>
-					<LeftMenuItem
-						btnIcon={<LearnLinkIcon />}
-						btnTooltip={t('learnLabel')}
-						btnId={'learn-link'}
-						children={
-							<List className='left-sub-menu' disablePadding>
-								<ListItem id='academy-link'>
-									<LearningIcon />
-									<Typography variant='h5'>{t('academyLabel')}</Typography>
-								</ListItem>
-								<ListItem id='academy-plus-link'>
-									<LearningPlusIcon />
-									<Typography variant='h5'>{t('academyPlusLabel')}</Typography>
-								</ListItem>
-							</List>
-						}
-					/>
-				</ListItem>
+				{tenantData && tenantData.paidServiceTypeId > 0 && (
+					<ListItem>
+						<LeftMenuItem
+							btnIcon={<LearnLinkIcon />}
+							btnTooltip={t('learnLabel')}
+							btnId={'learn-link'}
+							children={
+								<List className='left-sub-menu' disablePadding>
+									<ListItem id='academy-link' onClick={props.handleNavigateToLearning}>
+										<LearningIcon />
+										<Typography variant='h5'>{t('academyLabel')}</Typography>
+									</ListItem>
+									<ListItem id='academy-plus-link'>
+										<LearningPlusIcon />
+										<Typography variant='h5'>{t('academyPlusLabel')}</Typography>
+									</ListItem>
+								</List>
+							}
+						/>
+					</ListItem>
+				)}
 				<ListItem>
 					<LeftMenuItem
 						btnIcon={<ReportsLinkIcon />}
 						btnId={'report-link'}
 						btnTooltip={t('reports')}
+						isActive={props.currentRoute === REPORTS}
 						children={
 							<List className='left-sub-menu' disablePadding>
 								<ListItem
