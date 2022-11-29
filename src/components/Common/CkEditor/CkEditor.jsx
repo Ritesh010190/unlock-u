@@ -167,6 +167,19 @@ export default class CkEditor extends React.Component {
 								onUpload: this.imageUploadSuccess,
 							},
 							placeholder: this.props.placeHolderText || '',
+							link: {
+								defaultProtocol: 'http://',
+								decorators: {
+								  addTargetToExternalLinks: {
+									mode: "automatic",
+									callback: (url) => 1===1,
+									attributes: {
+									  target: "_blank",
+									  rel: "noopener noreferrer",
+									},
+								  },
+								},
+							}
 						}}
 						onChange={(event, editor) => {
 							const data = editor.getData();
