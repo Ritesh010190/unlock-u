@@ -112,6 +112,23 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					{...a11yProps(1)}
 				/>
 
+				<Tab
+					//icon={<TeamIcon />}
+					value={5}
+					label={t('alignmentMaps')}
+					{...a11yProps(5)}
+				/>
+
+				{props.isFutureCycle !== true && (
+					<Tab
+						className='org-tab'
+						//icon={<OrgChartIcon />}
+						label={t('orgChartLabel')}
+						value={4}
+						{...a11yProps(4)}
+					/>
+				)}
+
 				{userDetail.directReports && (
 					<Tab
 						disabled={okrType === 1}
@@ -140,22 +157,6 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 						{...a11yProps(3)}
 					/>
 				)} */}
-				{props.isFutureCycle !== true && (
-					<Tab
-						className='org-tab'
-						//icon={<OrgChartIcon />}
-						label={t('orgChartLabel')}
-						value={4}
-						{...a11yProps(4)}
-					/>
-				)}
-
-				<Tab
-					//icon={<TeamIcon />}
-					value={5}
-					label={t('alignmentMaps')}
-					{...a11yProps(5)}
-				/>
 			</Tabs>
 			<PopperMenu
 				anchorEl={anchorEl}

@@ -159,7 +159,7 @@ export const Goals: React.FC<any> = (props) => {
 				if (!getLocalStorageItem('recentCalled')) {
 					props.getRecentContributordDetail(data, false);
 				}
-				!currentUser && props.isCheckinSubmitted();
+				// !currentUser && props.isCheckinSubmitted();
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 
 				//==== check is highlightGoal is set and goal is exits in the list

@@ -42,7 +42,7 @@ import { HayHandIcon } from '../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateUserVersion } from '../../action/common';
 import { LeftTopMenu } from './LeftTopMenu';
-import { LeftBottomMenu } from './LeftBottomMenu';
+import LeftBottomMenu from './LeftBottomMenu';
 import jwtDecode from 'jwt-decode';
 import CryptoJS from 'crypto-js';
 import { LEARNING } from '../../config/constant';
@@ -75,7 +75,7 @@ export default function Header(props) {
 
 	//SignalR implement
 	useEffect(() => {
-		if (history.location.pathname === '/unlock-me' && !props.isSignalRConnected) {
+		if (history.location.pathname === '/unlock-me' && !props.isSignalRConnected && !props.fromTab) {
 			props.signalRConnectionStatus(true);
 			signalRConnection(Enums.topicNotesTag);
 			signalRConnection(Enums.topicAddContributor);
