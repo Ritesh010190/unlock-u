@@ -10,7 +10,7 @@ import { Enums } from '../../../../config/enums';
 import ImageEditor from '../ImageEditor';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import AvatarEditor from 'react-avatar-editor';
-import { createUUID } from '../../../../config/utils';
+import { createUUID, GAevent } from '../../../../config/utils';
 import { useDispatch } from 'react-redux';
 import { addBulkTeamUpload } from '../../../../action/organization';
 import exportFromJSON from 'export-from-json';
@@ -354,6 +354,8 @@ export const AddTeam: React.FC<any> = (props) => {
 			} else {
 				createTeam(event);
 			}
+			// process.env.REACT_APP_ENV === "trial" && GAevent('AddTeam', 'Clicked Add Team', 'Add Team');
+			// createTeam(event);
 		} else if (type === 'cancel' || type === 'close') {
 			if (formEdited) {
 				setModalOpen(true);

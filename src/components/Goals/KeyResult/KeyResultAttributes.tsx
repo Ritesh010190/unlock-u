@@ -24,6 +24,7 @@ import {
 	getRandomColor,
 	getUserDetails,
 	getUserName,
+	GAevent,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
@@ -870,7 +871,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				handleSaveClick={(event: any) => {
-					// setApiCallComplete && setApiCallComplete(true);
+					process.env.REACT_APP_ENV === 'trial' &&
+						GAevent(
+							'SaveIndividualKeyResultFromDrawer',
+							'Clicked Save Individual Key Result From Drawer',
+							'Save key result'
+						);
 					props.updateCalloutPanel('');
 					handleDrawerClose(event, 'save');
 				}}

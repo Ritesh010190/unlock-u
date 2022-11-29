@@ -8,7 +8,7 @@ import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
-import { getUserName, objDiff } from '../../../config/utils';
+import { GAevent, getUserName } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
@@ -37,6 +37,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [allTasks, setAllTasks] = useState<any>([]);
 	const [open, setOpen] = React.useState(false);
 	const [activeClass, setActiveClass] = React.useState(false);
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData')) || {};
 
 	const handleClick = () => {
 		setOpen((prev) => !prev);
@@ -270,6 +271,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsDataSaving(true);
 		if (checkinRow) {
 			props.showLoader(true);
+			tenantData && !tenantData.paidServiceName && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
 			let submitCheckIn = await props.updateCheckInData([checkinRow]);
 			props.showLoader(false);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
@@ -278,6 +280,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				props.isCheckinSubmitted();
 				getCheckInDates();
 			}
+			// process.env.REACT_APP_ENV === "trial" && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
+			// let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
 		} else {
 			let setCheckInDataCopy = [...checkInData];
 			let findBlankField = setCheckInDataCopy.filter(

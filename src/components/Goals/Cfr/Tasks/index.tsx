@@ -8,7 +8,7 @@ import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
 import { NoRecord } from '../NoRecord';
 import NotesImg from '../../../../images/no-found-notes.svg';
 import AlertDialog from '../../../Common/Dialog';
-import { getCurrentUserDetails, getTime } from '../../../../config/utils';
+import { getCurrentUserDetails, getTime, GAevent } from '../../../../config/utils';
 import { AddText } from '../AddText';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
 import { Enums } from '../../../../config/enums';
@@ -209,6 +209,7 @@ export const Tasks: React.FC<any> = (props) => {
 		setLoader(true);
 		const response = await postNewTask(newTask);
 		if (Boolean(response) && response.data.status === 200) {
+			process.env.REACT_APP_ENV === "trial" && GAevent('TasksSubmit', 'Clicked tick in Tasks to submit', 'Clicked on tick');
 			showApiMsgs(t('taskAdded'), 'success');
 			setTaskText('');
 			getAllTask();
