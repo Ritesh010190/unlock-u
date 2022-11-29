@@ -343,7 +343,7 @@ export default function Header(props) {
 							<LeftTopMenu {...props} userDetail={userDetail} handleNavigateToLearning={handleNavigateToLearning} />
 						</Box>
 						<Box className='left-menu-bottom'>
-							<LeftBottomMenu {...props} />
+							<LeftBottomMenu {...props} userVersion={userVersion} />
 							<ClientLogo className='client-logo' />
 							<MyAccount {...props} profileOpen={profileOpen} setProfileOpen={setProfileOpen} loginAs={props.loginAs} />
 						</Box>
