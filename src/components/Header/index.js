@@ -66,6 +66,7 @@ export default function Header(props) {
 	const [openDialog, setOpenDialog] = useState(false);
 	const { t } = useTranslation();
 	const currentUser = getCurrentUserDetails();
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	//SignalR implement
 	useEffect(() => {

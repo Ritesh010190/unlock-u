@@ -155,9 +155,13 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue === 1) {
-			process.env.REACT_APP_ENV === "trial" && GAevent('TeamOKRs', 'Clicked Team OKRs Inside Alignment Maps Section', 'Team OKRs');
+			props.tenantData &&
+				props.tenantData.isLicensed &&
+				GAevent('TeamOKRs', 'Clicked Team OKRs Inside Alignment Maps Section', 'Team OKRs');
 		} else if (newValue === 2) {
-			process.env.REACT_APP_ENV === "trial" && GAevent('DirectReports', 'Clicked Direct Reports Inside Alignment Maps Section', 'Direct Reports');
+			props.tenantData &&
+				props.tenantData.isLicensed &&
+				GAevent('DirectReports', 'Clicked Direct Reports Inside Alignment Maps Section', 'Direct Reports');
 		}
 		setTabButtonFilter('');
 		setTabValue(newValue);

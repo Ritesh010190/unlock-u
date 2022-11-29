@@ -60,6 +60,7 @@ import Footer from '../containers/Footer';
 export default function AppRoutes(props) {
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData'));
 	const [loginAs, setLoginAs] = useState(
 		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
 	);
@@ -107,10 +108,11 @@ export default function AppRoutes(props) {
 			setLocalStorageItem('LoginAs', 'admin');
 			setLoginAs('admin');
 			if (url === ALIGNMENTMAPS) {
-				process.env.REACT_APP_ENV === 'trial' &&
+				tenantData &&
+					tenantData.isLicensed &&
 					GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
 			} else if (url === REPORTS) {
-				process.env.REACT_APP_ENV === 'trial' && GAevent('Reports', 'Clicked Reports Section', 'Reports');
+				tenantData && tenantData.isLicensed && GAevent('Reports', 'Clicked Reports Section', 'Reports');
 			}
 			history.push(url);
 			store.dispatch(updateRoute(url));
@@ -118,10 +120,11 @@ export default function AppRoutes(props) {
 			setLocalStorageItem('LoginAs', 'user');
 			setLoginAs('user');
 			if (url === ALIGNMENTMAPS) {
-				process.env.REACT_APP_ENV === 'trial' &&
+				props.tenantData &&
+					props.tenantData.isLicensed &&
 					GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
 			} else if (url === REPORTS) {
-				process.env.REACT_APP_ENV === 'trial' && GAevent('Reports', 'Clicked Reports Section', 'Reports');
+				props.tenantData && props.tenantData.isLicensed && GAevent('Reports', 'Clicked Reports Section', 'Reports');
 			}
 			store.dispatch(updateRoute(url));
 			history.push(url);

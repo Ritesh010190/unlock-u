@@ -140,7 +140,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const validateOkrData = (e: any, type: number) => {
 		setFinalSubmitted(true);
 		if (checkMandatoryFieldforObjective() && checkMandatoryFieldforKR()) {
-			process.env.REACT_APP_ENV === 'trial' && GAevent('SubmitOKR', 'Clicked Submit OKR', 'Submit OKR');
+			props.tenantData && props.tenantData.isLicensed && GAevent('SubmitOKR', 'Clicked Submit OKR', 'Submit OKR');
 			setFinalSubmitted(false);
 			handleSaveObjective(e, type);
 		} else {

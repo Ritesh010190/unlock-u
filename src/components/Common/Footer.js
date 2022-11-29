@@ -5,6 +5,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 export default function FooterComponent(props) {
 	const [userInfo, setUserDetail] = React.useState({});
 	const [isPFOpened, setIsPFOpened] = React.useState(false);
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
 		if (props.listOkrStatusSuccess === 'success') {
@@ -16,7 +17,9 @@ export default function FooterComponent(props) {
 
 	return (
 		<>
-			{isPFOpened && userInfo?.username && <ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} />}
+			{tenantData && !tenantData.isLicensed && userInfo?.username && (
+				<ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} />
+			)}
 		</>
 	);
 }

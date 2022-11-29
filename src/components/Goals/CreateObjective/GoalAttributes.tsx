@@ -349,7 +349,13 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					closeCalled(event);
 				}}
 				handleSaveClick={(event: any) => {
-					process.env.REACT_APP_ENV === "trial" && GAevent('SaveIndividualObjectiveFromDrawer', 'Clicked Save Individual Objective From Drawer', 'Save objective');
+					props.tenantData &&
+						props.tenantData.isLicensed &&
+						GAevent(
+							'SaveIndividualObjectiveFromDrawer',
+							'Clicked Save Individual Objective From Drawer',
+							'Save objective'
+						);
 					props.updateCalloutPanel('');
 					checkIfOwnerChanged(event);
 				}}

@@ -14,6 +14,7 @@ import { createUUID, GAevent } from '../../../../config/utils';
 import { useDispatch } from 'react-redux';
 import { addBulkTeamUpload } from '../../../../action/organization';
 import exportFromJSON from 'export-from-json';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const AddTeam: React.FC<any> = (props) => {
 	const {
@@ -27,6 +28,7 @@ export const AddTeam: React.FC<any> = (props) => {
 		isChildTeam,
 	} = props;
 	const { t } = useTranslation();
+	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const [teamFormData, setTeamFormData] = useState<any>({
 		employeeCount: 0,
 		imagePath: '',
@@ -349,6 +351,9 @@ export const AddTeam: React.FC<any> = (props) => {
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
+			if (tenantData && !tenantData.isLicensed) {
+				GAevent('AddTeam', 'Clicked Add Team', 'Add Team');
+			}
 			if (selectedAddNewUserTab === 2) {
 				uploadBulkTeam(event);
 			} else {

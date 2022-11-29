@@ -46,7 +46,8 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	const anchorRef = useRef<HTMLButtonElement>(null);
 
 	const onHandleAddUserClick = (event: any) => {
-		process.env.REACT_APP_ENV === 'trial' &&
+		props.tenantData &&
+			props.tenantData.isLicensed &&
 			GAevent('TeamOKRCreation', 'Clicked Create Team OKR', 'Contribute to a Team or Colleague');
 		setCustomStyle(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : anchorEl || event.currentTarget);
@@ -86,7 +87,9 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	};
 
 	const scrollTo = (e: any) => {
-		process.env.REACT_APP_ENV === 'trial' && GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
+		props.tenantData &&
+			props.tenantData.isLicensed &&
+			GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
 		let element = document.getElementById('dashboard');
 		if (element) {
 			let eleHeight = element!.offsetHeight;

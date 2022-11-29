@@ -18,6 +18,7 @@ import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { USER_ROLE_ID } from '../../../../config/users';
 import { getUserDetails, GAevent } from '../../../../config/utils';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus, isEditForm, editUserDetails, editUsers } =
@@ -41,6 +42,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	const [isInviteUser, setIsInviteUser] = useState<boolean>(false);
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const loggedInUserDetail = getUserDetails();
+	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
 		if (isEditForm === true && editUserDetails) {
@@ -55,7 +57,8 @@ export const CreateUser: React.FC<any> = (props) => {
 		event.preventDefault();
 		if (type === 'save') {
 			if (selectedAddNewUserTab === 0) {
-				process.env.REACT_APP_ENV === "trial" && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
+				// process.env.REACT_APP_ENV === "trial" && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
+				tenantData && tenantData.isLicensed && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
 				createUser(event);
 			} else if (selectedAddNewUserTab === 1) {
 				uploadBulkUser(event);

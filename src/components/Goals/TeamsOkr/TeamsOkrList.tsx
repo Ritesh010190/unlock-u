@@ -338,7 +338,9 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		}
 	};
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
-		process.env.REACT_APP_ENV === "trial" && GAevent('AssignContributors', 'Clicked Assign Contributor', 'Assign Contributors');
+		props.tenantData &&
+			props.tenantData.isLicensed &&
+			GAevent('AssignContributors', 'Clicked Assign Contributor', 'Assign Contributors');
 		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
 		setCustomStyle(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);

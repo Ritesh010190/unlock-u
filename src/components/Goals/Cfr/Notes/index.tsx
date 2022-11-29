@@ -155,7 +155,9 @@ export const Notes: React.FC<any> = (props) => {
 			};
 			saveNotes(payLoad, editedImageList);
 		} else {
-			process.env.REACT_APP_ENV === "trial" && GAevent('NotesSubmit', 'Clicked tick in Notes to submit', 'Clicked on tick');
+			props.tenantData &&
+				props.tenantData.isLicensed &&
+				GAevent('NotesSubmit', 'Clicked tick in Notes to submit', 'Clicked on tick');
 			saveNotes(payLoad, imageList);
 		}
 	};

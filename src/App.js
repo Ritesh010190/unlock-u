@@ -13,18 +13,20 @@ import { GAinitialize, GApageView } from './config/utils';
 import './styles/base.scss';
 import Footer from './containers/Footer';
 import AlertDialog from './components/Common/Dialog';
-import { clearLocalStorage } from './services/StorageService';
+import { clearLocalStorage, getLocalStorageItem } from './services/StorageService';
 import { WhatsNewAlert } from './components/Common/WhatsNewAlert';
 /**
  * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
  * We recommend initializing this outside of your root component to ensure it is not re-initialized on re-renders
  */
-
+const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 const msalInstance = new PublicClientApplication(msalConfig);
-process.env.REACT_APP_ENV === 'trial' && GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
+// process.env.REACT_APP_ENV === 'trial' && GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
+tenantData && tenantData.isLicensed && GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
 const App = (props) => {
 	useEffect(() => {
-		process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
+		tenantData && tenantData.isLicensed && GApageView(window.location.pathname + window.location.search);
+		// process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
 		//console.log = console.warn = console.error = () => {};
 	}, []);
 	const isSessionExpire = useSelector((state) => state?.commonReducer?.isSessionExpire);
@@ -49,14 +51,14 @@ const App = (props) => {
 		sessionStorage.clear();
 		window.location.href = window.location.origin;
 	};
-
+	console.log(tenantData);
 	return (
 		<Fragment>
 			<MsalProvider instance={msalInstance}>
 				<ThemeProvider theme={theme}>
 					{!(window !== window.parent && !window.opener) && (
 						<>
-							<AppRoutes {...props} t={t} />
+							<AppRoutes {...props} t={t} tenantData={tenantData} />
 							<Footer {...props} t={t} />
 						</>
 					)}

@@ -20,6 +20,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon } from '../../../config/svg/Action';
 import { LeftArrow, RightArrow } from '../../../config/svg/ArrowSvg';
 import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const { userDetail, checkInResult, showApiMsgs, checkinMasterData, getCheckinMasterData } = props;
@@ -37,7 +38,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [allTasks, setAllTasks] = useState<any>([]);
 	const [open, setOpen] = React.useState(false);
 	const [activeClass, setActiveClass] = React.useState(false);
-	const tenantData = JSON.parse(getLocalStorageItem('TenantData')) || {};
+	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	const handleClick = () => {
 		setOpen((prev) => !prev);
@@ -271,7 +272,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsDataSaving(true);
 		if (checkinRow) {
 			props.showLoader(true);
-			tenantData && !tenantData.paidServiceName && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
+			tenantData && !tenantData.isLicensed && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
 			let submitCheckIn = await props.updateCheckInData([checkinRow]);
 			props.showLoader(false);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {

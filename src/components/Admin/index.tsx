@@ -8,6 +8,7 @@ import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementP
 import { User } from './User';
 import { OrgChartWrapper } from './d3OrgChart/OrgChartWrapper';
 import { ManageOrganization } from './Organizations/ManageOrganization';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
@@ -15,6 +16,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [openCreateUserDrawer, setOpenCreateUserDrawer] = useState<boolean>(false);
 	const [openAddTeamDrawer, setOpenAddTeamDrawer] = useState<boolean>(false);
 	const [orgDropdownSelected, setOrgDropdownSelected] = useState<number>(0);
+	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
@@ -80,6 +82,7 @@ export const Admin: React.FC<any> = (props: any) => {
 						setOpenCreateUserDrawer={setOpenCreateUserDrawer}
 						openAddTeamDrawer={openAddTeamDrawer}
 						handleMenuClick={handleMenuClick}
+						tenantData={tenantData}
 					/>
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={1} className='admin-role-tab'>
@@ -89,6 +92,7 @@ export const Admin: React.FC<any> = (props: any) => {
 						openRolePermissionDrawer={openRolePermissionDrawer}
 						handleMenuClick={handleMenuClick}
 						openAddTeamDrawer={openAddTeamDrawer}
+						tenantData={tenantData}
 					/>
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={2} className='admin-org-tab'>
@@ -105,6 +109,7 @@ export const Admin: React.FC<any> = (props: any) => {
 							isOrgChart={false}
 							handleMenuClick={handleMenuClick}
 							openAddTeamDrawer={openAddTeamDrawer}
+							tenantData={tenantData}
 						/>
 					) : (
 						<ManageOrganization
@@ -112,6 +117,7 @@ export const Admin: React.FC<any> = (props: any) => {
 							tabSelected={tabSelected}
 							handleMenuClick={handleMenuClick}
 							openAddTeamDrawer={openAddTeamDrawer}
+							tenantData={tenantData}
 						/>
 					)}
 				</AdminTabPanel>
@@ -122,6 +128,7 @@ export const Admin: React.FC<any> = (props: any) => {
 						tabSelected={tabSelected}
 						openRolePermissionDrawer={openRolePermissionDrawer}
 						handleMenuClick={handleMenuClick}
+						tenantData={tenantData}
 					/>
 				)}
 
@@ -131,6 +138,7 @@ export const Admin: React.FC<any> = (props: any) => {
 						tabSelected={tabSelected}
 						addUserClick={handleMenuClick}
 						openCreateUserDrawer={openCreateUserDrawer}
+						tenantData={tenantData}
 					/>
 				)}
 				{/* {openAddTeamDrawer && (

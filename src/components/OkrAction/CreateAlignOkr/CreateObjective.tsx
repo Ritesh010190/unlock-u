@@ -953,7 +953,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 			if (response === 'success') {
 				if (type !== 4) {
 					type === 3 &&
-						process.env.REACT_APP_ENV === 'trial' &&
+						props.tenantData &&
+						props.tenantData.isLicensed &&
 						GAevent('SaveasDraft', 'Clicked Save as Draft', 'Save as Draft');
 					removeLocalStorageItem('showCallouts');
 					props.updateCalloutPanel('');

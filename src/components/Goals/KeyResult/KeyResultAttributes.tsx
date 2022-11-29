@@ -871,7 +871,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				handleSaveClick={(event: any) => {
-					process.env.REACT_APP_ENV === 'trial' &&
+					props.tenantData &&
+						props.tenantData.isLicensed &&
 						GAevent(
 							'SaveIndividualKeyResultFromDrawer',
 							'Clicked Save Individual Key Result From Drawer',

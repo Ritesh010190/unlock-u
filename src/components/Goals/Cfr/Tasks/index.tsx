@@ -209,7 +209,8 @@ export const Tasks: React.FC<any> = (props) => {
 		setLoader(true);
 		const response = await postNewTask(newTask);
 		if (Boolean(response) && response.data.status === 200) {
-			process.env.REACT_APP_ENV === "trial" && GAevent('TasksSubmit', 'Clicked tick in Tasks to submit', 'Clicked on tick');
+			props.tenantData &&
+				props.tenantData.isLicensed && GAevent('TasksSubmit', 'Clicked tick in Tasks to submit', 'Clicked on tick');
 			showApiMsgs(t('taskAdded'), 'success');
 			setTaskText('');
 			getAllTask();
