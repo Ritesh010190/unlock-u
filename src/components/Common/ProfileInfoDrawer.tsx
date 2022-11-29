@@ -52,7 +52,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	};
 
 	const onSelectedUser = (selectedUser: any) => {
-		setLoader(true);
+		props.showLoader(true);
 		handleImpersonateCall(selectedUser[0]);
 	};
 
@@ -72,6 +72,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			removeLocalStorageItem('currentUser');
 			removeLocalStorageItem('globalBackUrl');
 			props.getEmployeePermission(undefined, history);
+			props.currentDashboardTab(0);
 			props.resetOkr();
 			history.push(HOME);
 			props.updateRoute(HOME);
@@ -101,7 +102,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			impersonatedById: userDetail?.impersonatedById,
 			impersonatedByUserName: userDetail.impersonatedByUserName,
 		};
-		setLoader(true);
+		props.showLoader(true);
 		let response = await props.impersonateUser(data);
 		if (response.data && response.data.status === 200) {
 			setLocalStorageItem('userDetail', JSON.stringify(response.data.entity));
@@ -111,6 +112,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			handleClose();
 			props.resetOkr();
 			setLocalStorageItem('currentRoute', HOME);
+			props.currentDashboardTab(0);
 			history.push(HOME);
 			props.updateRoute(HOME);
 			props.switchUser(e, 'user', HOME);
@@ -142,7 +144,6 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	};
 
 	const handleActiveAdminClass = (tab: any) => {
-		debugger;
 		if (props.currentRoute === ADMIN) {
 			if (props.dashboardCurrentTab === tab) {
 				return 'active';
@@ -297,12 +298,12 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 									</Box>
 								</ListItem>
 							)}
-							<ListItem>
+							{/* <ListItem>
 								<Box className='link-txt'>
 									<SettingIcon />
 									<Typography>{t('settingsLabel')}</Typography>
 								</Box>
-							</ListItem>
+							</ListItem> */}
 						</List>
 					</Box>
 				) : (

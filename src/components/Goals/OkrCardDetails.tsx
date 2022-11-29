@@ -12,6 +12,7 @@ import { TeamsDashboard } from './TeamsOkr/TeamDashboard';
 import { CreateObjective } from '../OkrAction/CreateAlignOkr/CreateObjective';
 import { getLocalStorageItem } from '../../services/StorageService';
 import noRecordFound from '../../images/search-placeholder.svg';
+import { HOME } from '../../config/app-url';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
@@ -159,6 +160,17 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 						isExpandAll={isExpandAll}
 						getFilter={getFilter}
 						myGoalList={myGoalList}
+						setOpenImportDrawer={props.setOpenImportDrawer}
+						year={props.year}
+						cycleId={cycleId}
+						setLoader={props.setLoader}
+						handleOpenImportDrawer={props.handleOpenImportDrawer}
+						openImportDrawer={props.openImportDrawer}
+						showAddGoalFormAndUpdateList={props.showAddGoalFormAndUpdateList}
+						HOME={HOME}
+						setTabValue={props.setTabValue}
+						getPermissionResult={props.getPermissionResult}
+						{...props}
 					/>
 
 					<Box className='pad-container'>
@@ -182,6 +194,17 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 								getFilter={getFilter}
 								myGoalList={myGoalList}
 								expandCollapseAll={expandCollapseAll}
+								setOpenImportDrawer={props.setOpenImportDrawer}
+								year={props.year}
+								cycleId={cycleId}
+								setLoader={props.setLoader}
+								handleOpenImportDrawer={props.handleOpenImportDrawer}
+								openImportDrawer={props.openImportDrawer}
+								showAddGoalFormAndUpdateList={props.showAddGoalFormAndUpdateList}
+								HOME={HOME}
+								setTabValue={props.setTabValue}
+								getPermissionResult={props.getPermissionResult}
+								{...props}
 							/>
 						))}
 					<Box className='welcome-content teams-dashboard' id='welcome-id'>

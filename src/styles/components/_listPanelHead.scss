@@ -70,12 +70,12 @@
 		color: $color-secondary1;
 	}
 }
-.okr-listing-head{
+.okr-listing-head {
 	@include flex;
 	@include justify-content(space-between);
 	@include align-items(center);
 	padding-bottom: 10px;
-	padding-top: 1.875em;
+	padding-top: 20px;
 	.list-filter-btn {
 		padding: 0.375em 0.5em 0.375em 1em;
 		font-size: $font-size-h5;
@@ -90,11 +90,11 @@
 			background: $color-white;
 			@include default-shadow;
 		}
-		.filter-txt{
+		.filter-txt {
 			@include flex;
 			@include align-items(center);
-			svg{
-				margin-left: 10px
+			svg {
+				margin-left: 10px;
 			}
 		}
 	}
@@ -172,13 +172,20 @@
 					@include transform(rotate(90deg));
 				}
 			}
-			&:hover{
+			&:hover {
 				background: $color-white;
 				border: 1.4px solid $color-border-tile;
 				svg {
 					@include transition-rotate;
 				}
 			}
+		}
+	}
+	.okr-listing-head-right {
+		@include flex;
+		@include align-items(center);
+		.goal-okr-filter {
+			margin-right: 12px;
 		}
 	}
 }

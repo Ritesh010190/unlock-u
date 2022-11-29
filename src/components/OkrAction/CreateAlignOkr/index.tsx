@@ -199,6 +199,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				showApiMsgs={props.showApiMsgs}
 				setLoader={props.setLoader}
 				setTabValue={setTabValue}
+				t={t}
 				handleImportDrawerClose={(event: any, type: string) => handleImportDrawerClose(event, type)}
 			/>
 		</React.Fragment>

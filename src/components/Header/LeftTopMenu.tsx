@@ -199,7 +199,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						}
 					/>
 				</ListItem>
-				<ListItem>
+				{/* <ListItem>
 					<LeftMenuItem
 						btnIcon={<PerformanceIcon />}
 						btnTooltip={t('performanceLabel')}
@@ -217,15 +217,15 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							</List>
 						}
 					/>
-				</ListItem>
-				<ListItem>
+				</ListItem> */}
+				{/* <ListItem>
 					<OKRButton
 						icon={<RewardsIcon />}
 						title={t('rewardsLabel')}
 						tooltipPlacement={'right'}
 						id={'recognize-link'}
 					/>
-				</ListItem>
+				</ListItem> */}
 				{tenantData && tenantData.paidServiceTypeId > 0 && (
 					<ListItem>
 						<LeftMenuItem
@@ -238,7 +238,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										<LearningIcon />
 										<Typography variant='h5'>{t('academyLabel')}</Typography>
 									</ListItem>
-									<ListItem id='academy-plus-link'>
+									<ListItem id='academy-plus-link' onClick={props.handleNavigateToLearning}>
 										<LearningPlusIcon />
 										<Typography variant='h5'>{t('academyPlusLabel')}</Typography>
 									</ListItem>
