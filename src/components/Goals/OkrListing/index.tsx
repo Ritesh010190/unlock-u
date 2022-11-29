@@ -1869,19 +1869,33 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const getListHeader = () => (
-		<OkrListingHead
-			sortGoalList={props.sortGoalList}
-			sortingColumn={props.sortingColumn}
-			sortOrder={props.sortOrder}
-			showArchiveList={showArchiveList}
-			expandCollapseAll={expandCollapseAll}
-			isExpandAll={isExpandAll}
-			showAddGoal={showAddGoal}
-			isFutureCycle={isFutureCycle}
-			myArchiveGoalList={myArchiveGoalList}
-			getFilter={getFilter}
-			myGoalList={myGoalList}
-		/>
+		<Box>
+			<OkrListingHead
+				sortGoalList={props.sortGoalList}
+				sortingColumn={props.sortingColumn}
+				sortOrder={props.sortOrder}
+				showArchiveList={showArchiveList}
+				expandCollapseAll={expandCollapseAll}
+				isExpandAll={isExpandAll}
+				showAddGoal={showAddGoal}
+				isFutureCycle={isFutureCycle}
+				myArchiveGoalList={myArchiveGoalList}
+				getFilter={getFilter}
+				myGoalList={myGoalList}
+				setOpenImportDrawer={setOpenImportDrawer}
+				year={year}
+				cycleId={cycleId}
+				showApiMsgs={showApiMsgs}
+				setLoader={setLoader}
+				handleOpenImportDrawer={handleOpenImportDrawer}
+				openImportDrawer={openImportDrawer}
+				showAddGoalFormAndUpdateList={showAddGoalFormAndUpdateList}
+				HOME={HOME}
+				setTabValue={setTabValue}
+				getPermissionResult={getPermissionResult}
+				{...props}
+			/>
+		</Box>
 	);
 
 	const checkRedirectToUrl = async () => {
@@ -2302,6 +2316,16 @@ export const OkrListing: React.FC<any> = (props) => {
 								cardDashboard={cardDashboard}
 								showApiMsgs={showApiMsgs}
 								getFilter={getFilter}
+								setOpenImportDrawer={setOpenImportDrawer}
+								year={year}
+								cycleId={cycleId}
+								setLoader={setLoader}
+								handleOpenImportDrawer={handleOpenImportDrawer}
+								openImportDrawer={openImportDrawer}
+								showAddGoalFormAndUpdateList={showAddGoalFormAndUpdateList}
+								HOME={HOME}
+								setTabValue={setTabValue}
+								getPermissionResult={getPermissionResult}
 							/>
 						</OkrTabPanel>
 						<OkrTabPanel value={tabValue} index={2}>

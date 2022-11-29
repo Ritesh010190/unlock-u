@@ -767,6 +767,16 @@ export const OkrCard: React.FC<any> = (props) => {
 						openTeamDetails={openTeamDetails}
 						setIsProgressUpdate={setIsProgressUpdate}
 						cardDashboard={cardDashboard}
+						setOpenImportDrawer={props.setOpenImportDrawer}
+						year={year}
+						cycleId={cycleId}
+						setLoader={props.setLoader}
+						handleOpenImportDrawer={props.handleOpenImportDrawer}
+						openImportDrawer={props.openImportDrawer}
+						showAddGoalFormAndUpdateList={props.showAddGoalFormAndUpdateList}
+						HOME={HOME}
+						setTabValue={props.setTabValue}
+						getPermissionResult={props.getPermissionResult}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
 					<Box className='pad-container'>No Teams Available</Box>
