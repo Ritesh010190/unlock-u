@@ -298,12 +298,12 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 									</Box>
 								</ListItem>
 							)}
-							<ListItem>
+							{/* <ListItem>
 								<Box className='link-txt'>
 									<SettingIcon />
 									<Typography>{t('settingsLabel')}</Typography>
 								</Box>
-							</ListItem>
+							</ListItem> */}
 						</List>
 					</Box>
 				) : (

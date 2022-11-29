@@ -939,7 +939,7 @@ body {
 			&.help-support-link {
 				.left-sub-menu-dropdown {
 					top: auto;
-					bottom: -90px;
+					bottom: -100px;
 				}
 			}
 			.dot-bubble {
@@ -1018,7 +1018,7 @@ body {
 	background: $color-white;
 	@include border-radius(6px);
 	position: absolute;
-	@include box-shadow(0px 0px 50px rgba($color-primary2, 0.1));
+	@include box-shadow(0px 0px 50px rgba($color-primary2, 0.2));
 	z-index: 999;
 	left: 65px !important;
 	bottom: 3px;
@@ -1043,6 +1043,7 @@ body {
 					padding: 8px 5px;
 					display: block;
 					cursor: pointer;
+					@include border-radius(6px);
 					> .link-txt {
 						color: $color-primary2;
 						width: 100%;
@@ -1060,6 +1061,9 @@ body {
 					}
 					&.activeMenu {
 						background: $color-hover;
+					}
+					&.active {
+						background: $color-secondary2;
 					}
 					&:hover {
 						background: $color-hover;
