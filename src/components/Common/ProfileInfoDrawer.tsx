@@ -52,7 +52,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	};
 
 	const onSelectedUser = (selectedUser: any) => {
-		setLoader(true);
+		props.showLoader(true);
 		handleImpersonateCall(selectedUser[0]);
 	};
 
@@ -101,7 +101,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			impersonatedById: userDetail?.impersonatedById,
 			impersonatedByUserName: userDetail.impersonatedByUserName,
 		};
-		setLoader(true);
+		props.showLoader(true);
 		let response = await props.impersonateUser(data);
 		if (response.data && response.data.status === 200) {
 			setLocalStorageItem('userDetail', JSON.stringify(response.data.entity));
@@ -111,6 +111,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			handleClose();
 			props.resetOkr();
 			setLocalStorageItem('currentRoute', HOME);
+			props.currentDashboardTab(0);
 			history.push(HOME);
 			props.updateRoute(HOME);
 			props.switchUser(e, 'user', HOME);

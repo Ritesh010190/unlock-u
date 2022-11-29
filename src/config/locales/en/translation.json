@@ -1122,5 +1122,6 @@
 	"academyPlusLabel":" Academy +",
 	"downloadableReports":"Downloadable Reports",
 	"requestOnLabel":"1-on-1's",
-	"settingsLabel":"Settings"
+	"settingsLabel":"Settings",
+	"checkInsArrow":"Open Direct Reportees Check-ins"
 }

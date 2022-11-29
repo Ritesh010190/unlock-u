@@ -36,11 +36,18 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	// const [linkedKr, setLinkedKr] = useState<any>({});
 	const [allTasks, setAllTasks] = useState<any>([]);
 	const [open, setOpen] = React.useState(false);
+	const [activeClass, setActiveClass] = React.useState(false);
 
 	const handleClick = () => {
 		setOpen((prev) => !prev);
 	};
-
+	useEffect(() => {
+		if (!open && activeClass) {
+			setTimeout(() => {
+				setActiveClass(false);
+			}, 500);
+		}
+	}, [activeClass]);
 	const handleClickAway = () => {
 		setOpen(false);
 	};
@@ -329,6 +336,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			setIsFirstLoad(true);
 		}
 		setIsEdit(false);
+		setOpen(false);
+		setActiveClass(true);
 	};
 
 	const handleGoBack = useCallback(() => {
@@ -519,14 +528,19 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						</WeekRangeTabPanel>
 					</Box>
 					<ClickAwayListener onClickAway={handleClickAway}>
-						<Box className={`check-ins-right-sidebar `}>
+						<Box className={`check-ins-right-sidebar`}>
 							<OKRButton
 								icon={open ? <CrossIcon /> : <LeftArrow />}
 								className={`action-btn  ${open ? 'cancel-icon' : 'right-icon'} `}
 								handleClick={handleClick}
+								title={`${open ? t('closeLabel') : t('checkInsArrow')}`}
+								tooltipPlacement={`${open ? 'top' : 'right'}`}
+								tooltipClassName={`${open ? '' : 'tooltip-layout4'}`}
 							/>
 
-							<Box className={`check-ins-direct-reportees ${open ? 'active' : ''}`}>
+							<Box
+								className={`check-ins-direct-reportees ${open ? 'active' : ''} ${activeClass ? 'redirect-active' : ''}`}
+							>
 								<Box className='member-list-wrap'>
 									<GlobalSearch
 										{...props}

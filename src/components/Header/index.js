@@ -293,9 +293,11 @@ export default function Header(props) {
 		<Fragment>
 			{userDetail && (
 				<Fragment>
-					<Box className='left-menu-bar'>
-						<Box className='left-menu-top'>
-							{/* {userVersion?.showTooltip ? (
+					{!props.fromTab && (
+						<>
+							<header className='left-menu-bar'>
+								<Box className='left-menu-top'>
+									{/* {userVersion?.showTooltip ? (
 									<Tooltip
 										open={true}
 										title={
@@ -331,34 +333,40 @@ export default function Header(props) {
 										{open ? <LeftArrow /> : <MenuIcon />}
 									</IconButton>
 								)} */}
-							<Box className='app-logo'>
-								<Typography variant='h1'>
-									<Tooltip title={`${t('homeLabel')}`} arrow placement={'right'}>
-										<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
-											<Logo />
-										</IconButton>
-									</Tooltip>
-								</Typography>
+									<Box className='app-logo'>
+										<Typography variant='h1'>
+											<Tooltip title={`${t('homeLabel')}`} arrow placement={'right'}>
+												<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
+													<Logo />
+												</IconButton>
+											</Tooltip>
+										</Typography>
+									</Box>
+									<LeftTopMenu {...props} userDetail={userDetail} handleNavigateToLearning={handleNavigateToLearning} />
+								</Box>
+								<Box className='left-menu-bottom'>
+									<LeftBottomMenu {...props} />
+									<ClientLogo className='client-logo' />
+									<MyAccount
+										{...props}
+										profileOpen={profileOpen}
+										setProfileOpen={setProfileOpen}
+										loginAs={props.loginAs}
+									/>
+								</Box>
+							</header>
+							<Box className='page-loader'>
+								{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
 							</Box>
-							<LeftTopMenu {...props} userDetail={userDetail} handleNavigateToLearning={handleNavigateToLearning} />
-						</Box>
-						<Box className='left-menu-bottom'>
-							<LeftBottomMenu {...props} userVersion={userVersion} />
-							<ClientLogo className='client-logo' />
-							<MyAccount {...props} profileOpen={profileOpen} setProfileOpen={setProfileOpen} loginAs={props.loginAs} />
+						</>
+					)}
+					<Box onClick={checkDrawer} className={`${props.fromTab ? 'app-header' : 'app-header hideVisibility'}`}>
+						<Box className='header-right'>
+							<PrimarySearch {...props} />
+							<Notification {...props} />
+							<TenureNavigation {...props} handleToggle={handleToggle} />
 						</Box>
 					</Box>
-					<AppBar onClick={checkDrawer} className={`${props.fromTab ? 'app-header' : 'app-header hideVisibility'}`}>
-						<Toolbar>
-							<Box className='header-right'>
-								<PrimarySearch {...props} />
-								<Notification {...props} />
-								<TenureNavigation {...props} handleToggle={handleToggle} />
-							</Box>
-						</Toolbar>
-
-						{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
-					</AppBar>
 
 					{/* <Drawer
 						className='drawer-nav'
@@ -394,7 +402,7 @@ export default function Header(props) {
 				</Dialog>
 			)}
 
-			{userDetail?.isImpersonatedUser && (
+			{userDetail?.isImpersonatedUser && !props.fromTab && (
 				<Dialog
 					className='search-dialog'
 					open={openDialog}

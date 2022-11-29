@@ -238,7 +238,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										<LearningIcon />
 										<Typography variant='h5'>{t('academyLabel')}</Typography>
 									</ListItem>
-									<ListItem id='academy-plus-link'>
+									<ListItem id='academy-plus-link' onClick={props.handleNavigateToLearning}>
 										<LearningPlusIcon />
 										<Typography variant='h5'>{t('academyPlusLabel')}</Typography>
 									</ListItem>

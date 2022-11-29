@@ -1976,7 +1976,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		removeLocalStorageItem('teamId');
 		setOpenTeamDetails(null);
 		setTabValue(newValue);
-		currentDashboardTab(tabValue);
+		currentDashboardTab(newValue);
 		addAlignmentFilter([]);
 		setIsTabChanged(true);
 		showAddGoalForm(false);
@@ -1992,9 +1992,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			window.scrollTo({ top: 0 });
 			props.resetAlignment();
 		} else if (newValue === 3) {
-			props.updateGoalType('checkIns');
-		} else if (newValue === 4) {
 			props.updateGoalType('organisation');
+		} else if (newValue === 4) {
+			props.updateGoalType('alignmentMaps');
 		}
 		const tabToOpen =
 			newValue === 2
