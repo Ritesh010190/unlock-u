@@ -2178,6 +2178,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
+						<Box className='page-subheader-title'>
+							<Typography variant='h2'>{t('alignLabel')}</Typography>
+						</Box>
 						<OkrListingTabs
 							t={t}
 							okrType={okrType}
@@ -2196,40 +2199,41 @@ export const OkrListing: React.FC<any> = (props) => {
 						)}
 					</Box>
 					<Box className='page-subheader-right'>
-						{/* <TopSubHeader {...props} /> */}
-						<Box>
-							<Header {...props} fromTab={true} />
-						</Box>
-						{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-							<Tooltip title={`${t('lockTooltipText')}`} arrow>
-								<Button
-									disabled={currentUser ? true : false}
-									className='btn-circle-white lockPurple'
-									onClick={() => sendUnlockRequest()}
-								>
-									<LockIcon />
-								</Button>
-							</Tooltip>
-						)}
+						<Header {...props} fromTab={true} />
+						<Box className='page-subheader-btns'>
+							<Box>
+								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+									<Tooltip title={`${t('lockTooltipText')}`} arrow>
+										<Button
+											disabled={currentUser ? true : false}
+											className='btn-circle-white lockPurple'
+											onClick={() => sendUnlockRequest()}
+										>
+											<LockIcon />
+										</Button>
+									</Tooltip>
+								)}
 
-						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
-							<CreateAlignOkr
-								{...props}
-								setOpenImportDrawer={setOpenImportDrawer}
-								year={year}
-								cycleId={cycleId}
-								showApiMsgs={showApiMsgs}
-								setLoader={setLoader}
-								handleOpenImportDrawer={handleOpenImportDrawer}
-								openImportDrawer={openImportDrawer}
-								showAddGoalForm={showAddGoalFormAndUpdateList}
-								panelOpenFrom={HOME}
-								setTabValue={setTabValue}
-							/>
-						) : (
-							<></>
-						)}
+								<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+								{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
+									<CreateAlignOkr
+										{...props}
+										setOpenImportDrawer={setOpenImportDrawer}
+										year={year}
+										cycleId={cycleId}
+										showApiMsgs={showApiMsgs}
+										setLoader={setLoader}
+										handleOpenImportDrawer={handleOpenImportDrawer}
+										openImportDrawer={openImportDrawer}
+										showAddGoalForm={showAddGoalFormAndUpdateList}
+										panelOpenFrom={HOME}
+										setTabValue={setTabValue}
+									/>
+								) : (
+									<></>
+								)}
+							</Box>
+						</Box>
 					</Box>
 				</Box>
 			</Box>
