@@ -1,47 +1,35 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSnackbar } from 'notistack';
 import { Box, InputBase, Typography } from '@material-ui/core';
 import Slider from '@material-ui/core/Slider';
 import { Rating } from '@material-ui/lab';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
-import { getMonthDateYear, getTime } from '../../config/utils';
+import { getTime } from '../../config/utils';
 import { ReplyPersonalFeedbackDirect } from './ReplyPersonalFeedbackDirect';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { labels, marks } from '../../config/constant';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { useDispatch } from 'react-redux';
-import {
-	getCriteriaMaster,
-	giveDetailsPersonalFeedback,
-	giveUpdatePersonalFeedback,
-} from '../../action/personalFeedback';
+import { giveDetailsPersonalFeedback } from '../../action/personalFeedback';
 import { Enums } from '../../config/enums';
 
 const GivePersonalFeedbackDirect = (props) => {
 	const {
-		// tabValue,
-		changeTabValue,
 		userDetail,
-		handleDrawerConfirmation,
 		setFormDataUpdated,
 		setLoader,
 		loader,
-		// giveDetailsPersonalFeedback,
-		// giveUpdatePersonalFeedback,
-		// getCriteriaMaster,
-		loggedInUser,
 		currentUser,
-		handlePersonalFeedbackClose,
 		feedbackData,
 		selectedDateRange,
+		isNewFeedbackCreated,
+		setIsNewFeedbackCreated,
 	} = props;
 	const dispatch = useDispatch();
 
 	const { t } = useTranslation();
-	const { enqueueSnackbar } = useSnackbar();
 	const staticData = {
 		raisedTypeId: 1,
 		raisedForId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
@@ -74,6 +62,14 @@ const GivePersonalFeedbackDirect = (props) => {
 	}, [selectedDateRange]);
 
 	useEffect(() => {
+		if (isNewFeedbackCreated) {
+			getAPICall();
+			setIsNewFeedbackCreated(false);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isNewFeedbackCreated]);
+
+	useEffect(() => {
 		if (
 			formData.sharedRemark === t('givingForMsgPF') &&
 			formData.criteriaFeedbackMappingRequests &&
@@ -100,151 +96,7 @@ const GivePersonalFeedbackDirect = (props) => {
 
 	const getAPICall = () => {
 		setSearchFeedback('');
-		fetchGiveFeedback(true, '', 0, 0, true);
-	};
-	const handleChange = (event) => {
-		setSwitchCheck(event.target.checked);
-		setFormData({
-			...formData,
-			submit: false,
-			criteriaFeedbackMappingRequests: [],
-			criteriaTypeId: event.target.checked ? 2 : 1,
-		});
-	};
-	const setMessageValue = (event) => {
-		const { value } = event.target;
-		setFormDataUpdated(true);
-		event.preventDefault();
-		event.stopPropagation();
-		setFormData({ ...formData, sharedRemark: value, isError: false });
-	};
-	const deleteJsonKey = (data) => {
-		delete data['selectedUser'];
-		delete data['submit'];
-		delete data['isError'];
-		return data;
-	};
-	const validatePraiseOrGO = () => {
-		if (formData.criteriaTypeId === 1) {
-			const praiseCriteriaMasterDataLength =
-				Boolean(praiseCriteriaMaster) && praiseCriteriaMaster.criteriaList && praiseCriteriaMaster.criteriaList.length;
-			if (formData.criteriaFeedbackMappingRequests.length !== praiseCriteriaMasterDataLength) {
-				return false;
-			}
-		} else if (formData.criteriaTypeId === 2) {
-			const growthOpportunityDataLength =
-				Boolean(growthOpportunityCriteriaMaster) &&
-				growthOpportunityCriteriaMaster.criteriaList &&
-				growthOpportunityCriteriaMaster.criteriaList.length;
-			if (formData.criteriaFeedbackMappingRequests.length !== growthOpportunityDataLength) {
-				return false;
-			}
-		}
-		return true;
-	};
-	const givenPersonalFeedbackAPICall = (formData) => {
-		dispatch(giveUpdatePersonalFeedback(formData))
-			.then((response) => {
-				if (Boolean(response) && response.data && response.data.status === 200) {
-					setLoader(false);
-					enqueueSnackbar(t('givePFSuccess'), {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
-					if (loggedInUser && !Boolean(currentUser)) {
-						changeTabValue(1);
-						fetchGiveFeedback(true, '', 0, 0);
-					} else {
-						handlePersonalFeedbackClose();
-					}
-					setFormData(staticData);
-				} else {
-					setLoader(false);
-					const responseAPI = Boolean(response) && response.data && response.data.messageList;
-					const keys = Boolean(responseAPI) && Object.keys(responseAPI);
-					const messages = Boolean(keys) && keys.length && keys.map((item) => responseAPI[item]);
-					enqueueSnackbar(messages, {
-						variant: 'error',
-						autoHideDuration: 5000,
-					});
-				}
-				setFormDataUpdated(false);
-			})
-			.catch(() => {
-				setLoader(false);
-				setFormDataUpdated(false);
-				enqueueSnackbar(t('givePFReject'), {
-					variant: 'error',
-					autoHideDuration: 5000,
-				});
-			});
-	};
-	const submitRequest = async (event, type) => {
-		event.preventDefault();
-		event.stopPropagation();
-		if (type === 2) {
-			handleDrawerConfirmation(event);
-		} else {
-			const maxFeedbackRequestId = Math.max(...givePFList.map((o) => o.feedbackDetailId), 0);
-			setMaxFeedbackRequestId(maxFeedbackRequestId || -10);
-			setFormData({
-				...formData,
-				submit: true,
-			});
-			if (
-				Boolean(formData) &&
-				formData.sharedRemark &&
-				formData.sharedRemark.trim() !== '' &&
-				formData.raisedForId !== 0 &&
-				validatePraiseOrGO()
-			) {
-				setLoader(true);
-				deleteJsonKey(formData);
-				givenPersonalFeedbackAPICall(formData);
-			}
-		}
-	};
-	const onSelectedUser = async (selected) => {
-		const isExist =
-			formData.selectedUser &&
-			formData.selectedUser.find(
-				(item) => item.employeeId === Boolean(selected) && selected.length && selected[0].employeeId
-			);
-		if (selected.length > 0 && !isExist) {
-			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
-			const allUserIds = Boolean(allUser) && allUser.length && allUser[0].employeeId ? allUser[0].employeeId : 0;
-			setFormData(() => ({
-				...formData,
-				selectedUser: allUser,
-				raisedForId: allUserIds,
-				feedbackOnId: allUserIds,
-				isError: false,
-			}));
-			setFormDataUpdated(true);
-		} else {
-			setFormData(() => ({
-				...formData,
-				selectedUser: [],
-				raisedForId: 0,
-				feedbackOnId: 0,
-			}));
-			if (formData.sharedRemark === t('givingForMsgPF')) {
-				setFormDataUpdated(false);
-			}
-		}
-	};
-
-	const goToGiveFeedbackListing = (feedbackDetailId) => {
-		changeTabValue(1);
-		if (Boolean(feedbackDetailId)) {
-			setTimeout(() => {
-				setExpandGivenFeedback({ feedbackDetailId: feedbackDetailId });
-				var element = document.getElementById('viewPF' + feedbackDetailId);
-				if (element) {
-					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
-				}
-			}, 500);
-		}
+		fetchGiveFeedback(true, '', 0, 0);
 	};
 
 	const fetchGiveFeedback = async (sort, searchName, type, pgIndex, reset) => {
@@ -319,7 +171,7 @@ const GivePersonalFeedbackDirect = (props) => {
 					// setGivePFList(response.data.entityList);
 					const { entity } = response.data;
 					const { totalPages, pageIndex, results } = entity || {};
-					!reset ? setGivePFList([...givePFList, ...results]) : setGivePFList([...results]);
+					reset ? setGivePFList([...givePFList, ...results]) : setGivePFList([...results]);
 					if (totalPages > 1 && totalPages > pageIndex) {
 						setShowLoadMore(true);
 					} else {
@@ -681,7 +533,7 @@ const GivePersonalFeedbackDirect = (props) => {
 					<Box className='load-more-link'>
 						<Box
 							onClick={(e) => {
-								fetchGiveFeedback(sortFeedback, '', 0, 0);
+								fetchGiveFeedback(sortFeedback, '', 0, 0, true);
 							}}
 						>
 							{loader ? (

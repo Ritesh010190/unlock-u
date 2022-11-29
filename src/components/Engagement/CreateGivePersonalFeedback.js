@@ -7,7 +7,6 @@ import {
 	Button,
 	FormControl,
 	Grid,
-	InputBase,
 	InputLabel,
 	List,
 	ListItem,
@@ -20,23 +19,14 @@ import {
 } from '@material-ui/core';
 import Slider from '@material-ui/core/Slider';
 import { Rating } from '@material-ui/lab';
-import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
-import { Link } from 'react-router-dom';
 import { getMonthDateYear, getTime, getUserName } from '../../config/utils';
-import { ReplyPersonalFeedbackDirect } from './ReplyPersonalFeedbackDirect';
-import noRecordFound from '../../images/search-placeholder.svg';
 import { labels, marks } from '../../config/constant';
-import { AnimatedIcon } from '../Common/AnimatedIcon';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { useDispatch } from 'react-redux';
-import {
-	getCriteriaMaster,
-	giveDetailsPersonalFeedback,
-	giveUpdatePersonalFeedback,
-} from '../../action/personalFeedback';
+import { getCriteriaMaster, giveUpdatePersonalFeedback } from '../../action/personalFeedback';
 import GlobalSearch from '../Common/GlobalSearch';
 import { globalSearchAPIWithTeam, searchEmployee } from '../../action/search';
-import { updatePage } from '../../action/common';
+import { getUserById, updatePage } from '../../action/common';
 
 const AntSwitch = withStyles((theme) => ({
 	root: {
@@ -89,6 +79,7 @@ const CreateGivePersonalFeedback = (props) => {
 		handlePersonalFeedbackClose,
 		feedbackData,
 		selectedDateRange,
+		handleDrawerCloseAfterSave,
 	} = props;
 	const dispatch = useDispatch();
 
@@ -233,6 +224,7 @@ const CreateGivePersonalFeedback = (props) => {
 					});
 				}
 				setFormDataUpdated(false);
+				handleDrawerCloseAfterSave('GiveFeedback');
 			})
 			.catch(() => {
 				setLoader(false);
@@ -543,6 +535,9 @@ const CreateGivePersonalFeedback = (props) => {
 	const globalSearchWithTeam = (searchStr, page, pageSize, type) => {
 		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, type));
 	};
+	const getCustomUserById = (data) => {
+		return dispatch(getUserById(data));
+	};
 
 	return (
 		<Fragment>
@@ -733,16 +728,20 @@ const CreateGivePersonalFeedback = (props) => {
 											{t('givingForLabelPF')}
 										</InputLabel>
 										<GlobalSearch
+											{...props}
 											module={'feedback'}
 											onSelectedUser={onSelectedUser}
-											{...props}
 											fetchCycleUsers={true}
 											customClass={'user-quick-search-type2'}
 											customId={'give-pf-src'}
+											multiple={false}
+											defaultValue={null}
+											defaultFocus={null}
+											placeHolderText={null}
 											searchEmployee={searchCustomEmployee}
 											updatePage={updateCustomPage}
 											globalSearchAPIWithTeam={globalSearchWithTeam}
-											multiple={false}
+											getUserById={getCustomUserById}
 										/>
 										{Boolean(formData) && formData.raisedForId === 0 && formData.submit ? (
 											<Typography className='error-field' variant='caption' color='error'>

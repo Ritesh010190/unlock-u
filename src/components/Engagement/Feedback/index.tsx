@@ -35,6 +35,7 @@ export default function Feedback(props: any) {
 	const [peopleFeedbackLoader, setPeopleFeedbackLoader] = useState(false);
 	const [modalWarningOpen, setWarningModalOpen] = useState(false);
 	const [openDrawer, setOpenDrawer] = useState<any>();
+	const [isNewFeedbackCreated, setIsNewFeedbackCreated] = useState(false);
 
 	useEffect(() => {
 		fetchAllFeedbackCount();
@@ -81,6 +82,14 @@ export default function Feedback(props: any) {
 	const handlePersonalFeedbackClose = (e: any) => {
 		setOpenDrawer({ open: false });
 	};
+	const handleDrawerCloseAfterSave = (feedbackType: String) => {
+		if (feedbackType === 'GiveFeedback') {
+			setIsNewFeedbackCreated(true);
+		} else if (feedbackType === 'AskFeedback') {
+			setIsNewFeedbackCreated(true);
+		}
+		handlePersonalFeedbackClose({});
+	};
 
 	const RenderSelectedTabData = () => {
 		switch (currentActiveTab) {
@@ -114,6 +123,8 @@ export default function Feedback(props: any) {
 						currentUser={currentUser}
 						userDetail={userDetail}
 						selectedDateRange={selectedDateRange}
+						isNewFeedbackCreated={isNewFeedbackCreated}
+						setIsNewFeedbackCreated={setIsNewFeedbackCreated}
 					/>
 				);
 			case 3:
@@ -132,6 +143,8 @@ export default function Feedback(props: any) {
 						userDetail={userDetail}
 						feedbackData={feedbackData}
 						selectedDateRange={selectedDateRange}
+						isNewFeedbackCreated={isNewFeedbackCreated}
+						setIsNewFeedbackCreated={setIsNewFeedbackCreated}
 					/>
 				);
 			case 4:
@@ -267,6 +280,7 @@ export default function Feedback(props: any) {
 			{openDrawer && openDrawer?.open ? (
 				<FeedbackDrawer
 					open={openDrawer?.open || false}
+					handleDrawerCloseAfterSave={handleDrawerCloseAfterSave}
 					// handleDrawerConfirmation={handleDrawerConfirmation}
 					// loader={loader}
 					type={currentActiveTab}
@@ -277,7 +291,7 @@ export default function Feedback(props: any) {
 					loader={loader}
 					handleDrawerConfirmation={handleDrawerConfirmation}
 					setFormDataUpdated={setFormDataUpdated}
-					handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+					handlePersonalFeedbackClose={handleDrawerCloseAfterSave}
 					loggedInUser={!currentUser}
 					currentUser={currentUser}
 					userDetail={userDetail}

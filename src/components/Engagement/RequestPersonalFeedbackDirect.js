@@ -23,22 +23,15 @@ import { Enums } from '../../config/enums';
 
 const RequestPersonalFeedbackDirect = (props) => {
 	const {
-		tabValue = 1,
-		changeTabValue,
 		userDetail,
 		setLoader,
 		loader,
-		handleDrawerConfirmation,
 		setFormDataUpdated,
-		// askDetailsPersonalFeedback, //
-		// askPersonalFeedback, //
-		// requestOneToOnePersonalFeedback, //
-		// requestAgainPersonalFeedback, //
-		// cancelRequestPersonalFeedback, //
 		loggedInUser,
 		currentUser,
-		handlePersonalFeedbackClose,
 		selectedDateRange,
+		isNewFeedbackCreated,
+		setIsNewFeedbackCreated,
 	} = props;
 
 	const dispatch = useDispatch();
@@ -69,21 +62,19 @@ const RequestPersonalFeedbackDirect = (props) => {
 	const [pageIndex, setPageIndex] = useState(0);
 	const [showLoadMore, setShowLoadMore] = useState(false);
 
-	// Reset focus on textbox on drawer open
-	const callbackRef = useCallback((inputElement) => {
-		setTimeout(() => {
-			if (inputElement) {
-				inputElement.value = '';
-				inputElement.value = formData.requestRemark;
-				inputElement.focus();
-			}
-		}, 100);
-	}, []);
-
 	useEffect(() => {
 		selectedDateRange && getAPICall();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);
+
+	useEffect(() => {
+		if (isNewFeedbackCreated) {
+			getAPICall();
+			setIsNewFeedbackCreated(false);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isNewFeedbackCreated]);
+
 	useEffect(() => {
 		if (formData.requestRemark === t('askingForMsgPF') && formData.raisedForId && formData.raisedForId.length <= 0) {
 			setFormDataUpdated(false);
@@ -97,103 +88,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 			sort: sortFeedback,
 			search: '',
 			pgIndex: 0,
-			reset: true,
 		});
-	};
-	const setMessageValue = (event) => {
-		setFormDataUpdated(true);
-		event.preventDefault();
-		event.stopPropagation();
-		setFormData({ ...formData, requestRemark: event.target.value });
-	};
-	const deleteJsonKey = (data) => {
-		delete data['selectedUser'];
-		delete data['submit'];
-		return data;
-	};
-
-	const submitRequest = async (event, type) => {
-		event.preventDefault();
-		event.stopPropagation();
-		if (type === 2) {
-			handleDrawerConfirmation(event);
-		} else {
-			try {
-				const maxFeedbackRequestId = Math.max(...askPFList.map((o) => o.feedbackRequestId), 0);
-				setMaxFeedbackRequestId(maxFeedbackRequestId || -10);
-
-				setFormData({ ...formData, submit: true });
-
-				if (formData.requestRemark.trim() !== '' && formData.raisedForId.length > 0) {
-					setLoader(true);
-					deleteJsonKey(formData);
-					dispatch(askPersonalFeedback(formData))
-						.then((response) => {
-							if (response && response.data && response.data.status === 200) {
-								setLoader(false);
-								enqueueSnackbar(t('askingForSuccess'), {
-									variant: 'success',
-									autoHideDuration: 5000,
-								});
-
-								setFormData(staticData);
-								setSortFeedback(true);
-								setSearchFeedback('');
-								if (loggedInUser) {
-									changeTabValue(1);
-									fetchAskFeedback({
-										sort: true,
-										search: '',
-										pgIndex: 0,
-									});
-								} else {
-									handlePersonalFeedbackClose();
-								}
-							} else {
-								setLoader(false);
-								enqueueSnackbar(t('askingForFail'), {
-									variant: 'error',
-									autoHideDuration: 5000,
-								});
-							}
-							setFormDataUpdated(false);
-						})
-						.catch((error) => {
-							setLoader(false);
-							setFormDataUpdated(false);
-							console.error(error);
-						});
-				}
-			} catch (e) {
-				setLoader(false);
-				console.error(e);
-			}
-		}
-	};
-	const removeUser = async ({ employeeId }) => {
-		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
-		const userIds = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
-
-		setFormData({
-			...formData,
-			selectedUser: user,
-			raisedForId: [...userIds.map((item) => item.employeeId)],
-		});
-	};
-	const onSelectedUser = async (selected) => {
-		const isExist =
-			formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
-		if (selected.length > 0 && !isExist) {
-			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
-			const allUserIds = allUser.map((item) => item.employeeId);
-
-			setFormData(() => ({
-				...formData,
-				selectedUser: allUser,
-				raisedForId: allUserIds,
-			}));
-			setFormDataUpdated(true);
-		}
 	};
 
 	const sortAskFeedbackList = (e, sort) => {
@@ -231,7 +126,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 							// setAskPFList(response.data.entityList);
 							const { entity } = response.data;
 							const { totalPages, pageIndex, results } = entity || {};
-							!reset ? setAskPFList([...askPFList, ...results]) : setAskPFList([...results]);
+							reset ? setAskPFList([...askPFList, ...results]) : setAskPFList([...results]);
 							setLoader(false);
 							if (totalPages > 1 && totalPages > pageIndex) {
 								setShowLoadMore(true);
@@ -400,6 +295,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 			? setExpandRequestFeedback(null)
 			: setExpandRequestFeedback(data);
 	};
+
 	return (
 		<Fragment>
 			<Fragment>
@@ -488,7 +384,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 													<Typography variant='h4'>
 														{data.firstName} {data.lastName}
 													</Typography>
-													<Typography variant='subtitle2'>{data.designation}</Typography>
+													<Typography variant='subtitle2'>{data.emailId}</Typography>
 												</Box>
 											</Box>
 											<Box className='personal-feed-col2'>
@@ -573,7 +469,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 													<Typography variant='h4'>
 														{data.firstName} {data.lastName}
 													</Typography>
-													<Typography variant='subtitle2'>{data.designation}</Typography>
+													<Typography variant='subtitle2'>{data.emailId}</Typography>
 												</Box>
 											</Box>
 											<Box className='personal-feed-col2'>
@@ -677,6 +573,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 									sort: sortFeedback,
 									search: searchFeedback,
 									pgIndex: pageIndex || 0,
+									reset: true,
 								});
 							}}
 						>

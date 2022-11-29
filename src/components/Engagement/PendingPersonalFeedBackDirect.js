@@ -98,7 +98,6 @@ export const PendingPersonalFeedBackDirect = (props) => {
 			sort: sortFeedback,
 			search: '',
 			pgIndex: 0,
-			reset: true,
 		});
 	};
 	const setMessageValue = (event) => {
@@ -233,7 +232,7 @@ export const PendingPersonalFeedBackDirect = (props) => {
 							const { entity } = response.data;
 							const { totalPages, pageIndex, results } = entity || {};
 							setAskPFList([...askPFList, ...results]);
-							!reset ? setAskPFList([...askPFList, ...results]) : setAskPFList([...results]);
+							reset ? setAskPFList([...askPFList, ...results]) : setAskPFList([...results]);
 							setLoader(false);
 							if (totalPages > 1 && totalPages > pageIndex) {
 								setShowLoadMore(true);
@@ -490,7 +489,7 @@ export const PendingPersonalFeedBackDirect = (props) => {
 													<Typography variant='h4'>
 														{data.firstName} {data.lastName}
 													</Typography>
-													<Typography variant='subtitle2'>{data.designation}</Typography>
+													<Typography variant='subtitle2'>{data.emailId}</Typography>
 												</Box>
 											</Box>
 											<Box className='personal-feed-col2'>
@@ -575,7 +574,7 @@ export const PendingPersonalFeedBackDirect = (props) => {
 													<Typography variant='h4'>
 														{data.firstName} {data.lastName}
 													</Typography>
-													<Typography variant='subtitle2'>{data.designation}</Typography>
+													<Typography variant='subtitle2'>{data.emailId}</Typography>
 												</Box>
 											</Box>
 											<Box className='personal-feed-col2'>
@@ -679,6 +678,7 @@ export const PendingPersonalFeedBackDirect = (props) => {
 									sort: sortFeedback,
 									search: searchFeedback,
 									pgIndex: pageIndex || 0,
+									reset: true,
 								});
 							}}
 						>
