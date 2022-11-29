@@ -295,7 +295,7 @@ export default function Header(props) {
 				<Fragment>
 					{!props.fromTab && (
 						<>
-							<header className='left-menu-bar'>
+							<header className='app-header'>
 								<Box className='left-menu-top'>
 									{/* {userVersion?.showTooltip ? (
 									<Tooltip
@@ -360,11 +360,11 @@ export default function Header(props) {
 							</Box>
 						</>
 					)}
-					<Box onClick={checkDrawer} className={`${props.fromTab ? 'app-header' : 'app-header hideVisibility'}`}>
-						<Box className='header-right'>
+					<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+						<Box className='page-subheader-right-inner'>
 							<PrimarySearch {...props} />
-							<Notification {...props} />
 							<TenureNavigation {...props} handleToggle={handleToggle} />
+							<Notification {...props} />
 						</Box>
 					</Box>
 

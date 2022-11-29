@@ -56,7 +56,7 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 			<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 				<Tab
 					className={`my-okr-tab not-filled-icon ${showArchiveList ? 'selected' : ''} `}
-					icon={showArchiveList ? <ArchiveIcon /> : <ObjectiveIcon />}
+					//icon={showArchiveList ? <ArchiveIcon /> : <ObjectiveIcon />}
 					label={
 						<>
 							{showArchiveList ? (
@@ -104,12 +104,18 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					{...a11yProps(0)}
 				/>
 
-				<Tab disabled={okrType === 1} icon={<TeamIcon />} value={1} label={t('TeamOkrsLabel')} {...a11yProps(1)} />
+				<Tab
+					disabled={okrType === 1}
+					//icon={<TeamIcon />}
+					value={1}
+					label={t('TeamOkrsLabel')}
+					{...a11yProps(1)}
+				/>
 
 				{userDetail.directReports && (
 					<Tab
 						disabled={okrType === 1}
-						icon={<DirectReportsIcon />}
+						//icon={<DirectReportsIcon />}
 						label={t('DirectReportsLable')}
 						value={2}
 						{...a11yProps(2)}
@@ -135,10 +141,21 @@ export const OkrListingTabs: React.FC<any> = (props) => {
 					/>
 				)} */}
 				{props.isFutureCycle !== true && (
-					<Tab className='org-tab' icon={<OrgChartIcon />} label={t('orgChartLabel')} value={4} {...a11yProps(4)} />
+					<Tab
+						className='org-tab'
+						//icon={<OrgChartIcon />}
+						label={t('orgChartLabel')}
+						value={4}
+						{...a11yProps(4)}
+					/>
 				)}
 
-				<Tab icon={<TeamIcon />} value={5} label={t('alignmentMaps')} {...a11yProps(5)} />
+				<Tab
+					//icon={<TeamIcon />}
+					value={5}
+					label={t('alignmentMaps')}
+					{...a11yProps(5)}
+				/>
 			</Tabs>
 			<PopperMenu
 				anchorEl={anchorEl}
