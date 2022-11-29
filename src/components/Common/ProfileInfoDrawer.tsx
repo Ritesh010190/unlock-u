@@ -72,6 +72,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			removeLocalStorageItem('currentUser');
 			removeLocalStorageItem('globalBackUrl');
 			props.getEmployeePermission(undefined, history);
+			props.currentDashboardTab(0);
 			props.resetOkr();
 			history.push(HOME);
 			props.updateRoute(HOME);
