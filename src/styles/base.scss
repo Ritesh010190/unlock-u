@@ -1503,3 +1503,13 @@ body {
 		top: 50%;
 	}
 }
+
+/** page loader css start here**/
+.page-loader {
+	position: relative;
+	#loader-bar {
+		position: absolute;
+		top: 0px;
+		left: 0px;
+	}
+}

@@ -348,7 +348,7 @@ export default function AppRoutes(props) {
 		} else {
 			url = url.replace('/', '');
 		}
-
+		store.dispatch(updateRoute('/' + url));
 		checkForAuthorization(url);
 
 		const currentRoute = getLocalStorageItem('currentRoute');
