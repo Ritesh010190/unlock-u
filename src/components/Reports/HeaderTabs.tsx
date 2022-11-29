@@ -37,7 +37,7 @@ function a11yProps(index: number) {
 	};
 }
 
-export const HeaderTabs: React.FC<any> = (props) => {
+export const ReportTabs: React.FC<any> = (props) => {
 	const { handleTabChange = {}, tabSelected = 0, setTabSelectedTeam, getLeadingTeamsDetails, leadingTeams } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -70,15 +70,19 @@ export const HeaderTabs: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabSelected]);
-console.log(roleId,directReports);
 	return (
 		<>
 			<Tabs className='okr-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
-				<Tab icon={<ReportsIcon />} label={t('myReportsLabel')} value={0} {...a11yProps(0)} />
+				<Tab
+					//icon={<ReportsIcon />}
+					label={t('myReportsLabel')}
+					value={0}
+					{...a11yProps(0)}
+				/>
 				{/* {loggedInUserDetail.isTeamLeader !== false && ( */}
 				<Tab
 					aria-haspopup='true'
-					icon={<TeamReportsIcon />}
+					//icon={<TeamReportsIcon />}
 					label={
 						<>
 							{t('teamReportsLabel')}
@@ -95,11 +99,21 @@ console.log(roleId,directReports);
 				/>
 				{/* )} */}
 				{/* {(loggedInUserDetail.roleId === 1 || loggedInUserDetail.roleId === 2) && ( */}
-				<Tab icon={<OrgReportsIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
+				<Tab
+					//icon={<OrgReportsIcon />}
+					label={t('orgReportLabel')}
+					value={2}
+					{...a11yProps(2)}
+				/>
 				{/* )} */}
 				{/* <Tab icon={<ReportsIcon />} label={'Reports Part 2'} value={3} {...a11yProps(3)} /> */}
 				{roleId === 1 && directReports && (
-					<Tab icon={<DownloadIcon />} label={t('downloadableReports')} value={3} {...a11yProps(3)} />
+					<Tab
+						//icon={<DownloadIcon />}
+						label={t('downloadableReports')}
+						value={3}
+						{...a11yProps(3)}
+					/>
 				)}
 			</Tabs>
 			<PopperMenu
