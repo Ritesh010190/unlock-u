@@ -233,7 +233,12 @@ const CreateGivePersonalFeedback = (props) => {
 			setMaxFeedbackRequestId(maxFeedbackRequestId || -10);
 			let editableUserInfo =
 				isEdit && editableDetails
-					? { ...formData, raisedForId: editableDetails?.employeeId, feedbackOnId: editableDetails?.employeeId }
+					? {
+							...formData,
+							raisedForId: editableDetails?.employeeId,
+							feedbackOnId: editableDetails?.employeeId,
+							// feedbackRequestId: editableDetails?.feedbackRequestId,
+					  }
 					: { ...formData };
 			setFormData({
 				...editableUserInfo,
@@ -247,7 +252,7 @@ const CreateGivePersonalFeedback = (props) => {
 				validatePraiseOrGO()
 			) {
 				setLoader(true);
-				deleteJsonKey(formData);
+				deleteJsonKey(editableUserInfo);
 				givenPersonalFeedbackAPICall(editableUserInfo);
 			}
 		}
