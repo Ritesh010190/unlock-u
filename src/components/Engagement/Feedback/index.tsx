@@ -2,12 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-// import { ActiveUserIcon } from '../../../config/svg/CommonSvgIcon';
 import { ViewFeedback, AskFeedbackIcon, GiveFeedbackIcon } from '../../../config/svg/PersonalFeedbackSvg';
 import LinearLoader from '../../Common/Loader';
 import { ViewPersonalFeedBackDirect } from '../ViewPersonalFeedBackDirect';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { getMonthDateYear, getUserDetails } from '../../../config/utils';
+import { getUserDetails } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { AddIconSvg, DownloadIcon } from '../../../config/svg/CommonSvg';
 import { fetchFeedbackReport } from '../../../action/myGoal';
@@ -34,7 +33,10 @@ export default function Feedback(props: any) {
 	const [isDownloadDisabled, setIsDownloadDisabled] = useState(false);
 	const [peopleFeedbackLoader, setPeopleFeedbackLoader] = useState(false);
 	const [modalWarningOpen, setWarningModalOpen] = useState(false);
-	const [openDrawer, setOpenDrawer] = useState<any>();
+	const [openDrawer, setOpenDrawer] = useState<any>({
+		open: false,
+		details: null,
+	});
 	const [isNewFeedbackCreated, setIsNewFeedbackCreated] = useState(false);
 
 	useEffect(() => {
@@ -80,15 +82,21 @@ export default function Feedback(props: any) {
 
 	/** Close Personal Feedback Drawer  */
 	const handlePersonalFeedbackClose = (e: any) => {
-		setOpenDrawer({ open: false });
+		setOpenDrawer({ open: false, details: null });
 	};
 	const handleDrawerCloseAfterSave = (feedbackType: String) => {
 		if (feedbackType === 'GiveFeedback') {
 			setIsNewFeedbackCreated(true);
 		} else if (feedbackType === 'AskFeedback') {
 			setIsNewFeedbackCreated(true);
+		} else if (feedbackType === 'RequestedFeedback') {
+			setIsNewFeedbackCreated(true);
 		}
 		handlePersonalFeedbackClose({});
+	};
+
+	const openDrawerToGiveFeedback = (record: any) => {
+		setOpenDrawer({ open: true, details: record });
 	};
 
 	const RenderSelectedTabData = () => {
@@ -162,6 +170,9 @@ export default function Feedback(props: any) {
 						currentUser={currentUser}
 						userDetail={userDetail}
 						selectedDateRange={selectedDateRange}
+						openDrawerToGiveFeedback={openDrawerToGiveFeedback}
+						isNewFeedbackCreated={isNewFeedbackCreated}
+						setIsNewFeedbackCreated={setIsNewFeedbackCreated}
 					/>
 				);
 			default:
@@ -190,8 +201,8 @@ export default function Feedback(props: any) {
 
 	const handleAddClick = (e: any) => {
 		e.preventDefault();
-		console.log(currentActiveTab);
-		setOpenDrawer({ open: true });
+		console.log('handleAddClick ==> ', currentActiveTab);
+		setOpenDrawer({ open: true, details: null });
 	};
 
 	return (
@@ -279,12 +290,11 @@ export default function Feedback(props: any) {
 			</Box>
 			{openDrawer && openDrawer?.open ? (
 				<FeedbackDrawer
-					open={openDrawer?.open || false}
-					handleDrawerCloseAfterSave={handleDrawerCloseAfterSave}
-					// handleDrawerConfirmation={handleDrawerConfirmation}
-					// loader={loader}
-					type={currentActiveTab}
 					{...props}
+					open={openDrawer?.open || false}
+					editableDetails={openDrawer?.details || null}
+					handleDrawerCloseAfterSave={handleDrawerCloseAfterSave}
+					type={currentActiveTab}
 					tabValue={0}
 					changeTabValue={() => {}}
 					setLoader={setLoader}

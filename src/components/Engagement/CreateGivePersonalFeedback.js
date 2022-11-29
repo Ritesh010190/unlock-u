@@ -19,7 +19,7 @@ import {
 } from '@material-ui/core';
 import Slider from '@material-ui/core/Slider';
 import { Rating } from '@material-ui/lab';
-import { getMonthDateYear, getTime, getUserName } from '../../config/utils';
+import { getTime, getUserName } from '../../config/utils';
 import { labels, marks } from '../../config/constant';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { useDispatch } from 'react-redux';
@@ -80,7 +80,10 @@ const CreateGivePersonalFeedback = (props) => {
 		feedbackData,
 		selectedDateRange,
 		handleDrawerCloseAfterSave,
+		isEdit,
+		editableDetails,
 	} = props;
+
 	const dispatch = useDispatch();
 
 	const { t } = useTranslation();
@@ -109,22 +112,7 @@ const CreateGivePersonalFeedback = (props) => {
 	const [expandGivenFeedback, setExpandGivenFeedback] = useState(null);
 
 	useEffect(() => {
-		// if (tabValue === 0) {
-		// 	setFormData(staticData);
-		// 	setSwitchCheck(false);
-		// 	setSortFeedback(true);
-		// 	setMaxFeedbackRequestId(0);
-		// 	!Boolean(praiseCriteriaMaster) && !Boolean(growthOpportunityCriteriaMaster)
-		// 		? fetchGiveFeedback(sortFeedback, searchFeedback, 1)
-		// 		: getAPICall();
-		// } else {
-		// if (Boolean(searchFeedback) && searchFeedback.trim() !== '') {
-		// 	getAPICall();
-		// } else if (Boolean(feedbackData) && Boolean(feedbackData.feedbackDetailId)) {
-		// 	getAPICall();
-		// }
 		getAPICall();
-		// }
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);
 
@@ -224,7 +212,7 @@ const CreateGivePersonalFeedback = (props) => {
 					});
 				}
 				setFormDataUpdated(false);
-				handleDrawerCloseAfterSave('GiveFeedback');
+				handleDrawerCloseAfterSave(isEdit ? 'RequestedFeedback' : 'GiveFeedback');
 			})
 			.catch(() => {
 				setLoader(false);
@@ -243,8 +231,12 @@ const CreateGivePersonalFeedback = (props) => {
 		} else {
 			const maxFeedbackRequestId = Math.max(...givePFList.map((o) => o.feedbackDetailId), 0);
 			setMaxFeedbackRequestId(maxFeedbackRequestId || -10);
+			let editableUserInfo =
+				isEdit && editableDetails
+					? { ...formData, raisedForId: editableDetails?.employeeId, feedbackOnId: editableDetails?.employeeId }
+					: { ...formData };
 			setFormData({
-				...formData,
+				...editableUserInfo,
 				submit: true,
 			});
 			if (
@@ -256,7 +248,7 @@ const CreateGivePersonalFeedback = (props) => {
 			) {
 				setLoader(true);
 				deleteJsonKey(formData);
-				givenPersonalFeedbackAPICall(formData);
+				givenPersonalFeedbackAPICall(editableUserInfo);
 			}
 		}
 	};
@@ -306,11 +298,7 @@ const CreateGivePersonalFeedback = (props) => {
 	const fetchGiveFeedback = async (sort, searchName, type) => {
 		setLoader(true);
 		setExpandGivenFeedback(null);
-		const startDate =
-			selectedDateRange && selectedDateRange.start ? `${getMonthDateYear(selectedDateRange.start)}` : '';
-		const endDate = selectedDateRange && selectedDateRange.end ? `${getMonthDateYear(selectedDateRange.end)}` : '';
-		console.log(startDate, endDate);
-		// if (type === 1) {
+
 		Promise.allSettled([dispatch(getCriteriaMaster(`typeId=${1}`)), dispatch(getCriteriaMaster(`typeId=${2}`))])
 			.then((response) => {
 				if (response) {
@@ -717,7 +705,7 @@ const CreateGivePersonalFeedback = (props) => {
 						</Box>
 					) : (
 						<form className='okr-form-fields personal-feedback-form' noValidate autoComplete='off'>
-							{loggedInUser && !Boolean(currentUser) ? (
+							{loggedInUser && !Boolean(currentUser) && !isEdit ? (
 								<Box
 									className={` drawer-field-bottom helperText-bottom ${
 										Boolean(formData) && formData.raisedForId === 0 && formData.submit ? 'error-search' : ''
@@ -753,7 +741,22 @@ const CreateGivePersonalFeedback = (props) => {
 									</FormControl>
 								</Box>
 							) : (
-								''
+								<Box className='personal-feed-col1' display='flex' alignItems='center'>
+									{editableDetails.imagePath ? (
+										<Avatar
+											alt={`${editableDetails.firstName} ${editableDetails.lastName}`}
+											src={editableDetails.imagePath}
+										/>
+									) : (
+										<Avatar>{getUserName(editableDetails)}</Avatar>
+									)}
+									<Box>
+										<Typography variant='h4'>
+											{editableDetails.firstName} {editableDetails.lastName}
+										</Typography>
+										<Typography variant='subtitle2'>{editableDetails.emailId}</Typography>
+									</Box>
+								</Box>
 							)}
 							<Box className='feedback-scale drawer-field-bottom'>
 								<FormControl variant='outlined' style={{ width: '100%' }}>

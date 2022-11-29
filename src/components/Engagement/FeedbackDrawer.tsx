@@ -39,6 +39,11 @@ export const FeedbackDrawer: React.FC<any> = (props) => {
 									<></>
 								)}
 								{type === 3 ? <CreateGivePersonalFeedback {...props} loader={loader} setLoader={setLoader} /> : <></>}
+								{type === 4 ? (
+									<CreateGivePersonalFeedback {...props} loader={loader} setLoader={setLoader} isEdit={true} />
+								) : (
+									<></>
+								)}
 							</Box>
 						</Box>
 					</Box>
