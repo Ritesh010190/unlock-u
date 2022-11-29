@@ -103,9 +103,9 @@ export const Goals: React.FC<any> = (props) => {
 			if (!Boolean(props?.okrMasterData)) {
 				props.getOkrMasterData();
 			}
-			if (props.dashboardCurrentTab === 0 || currentUser) {
-				fetchOkr(true);
-			}
+			// if (props.dashboardCurrentTab === 0 || currentUser) {
+			fetchOkr(true);
+			// }
 		}
 
 		if (userDetail.employeeId && cycleId && selectedYear && props.dashboardCurrentTab === 0) {
