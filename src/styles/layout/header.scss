@@ -939,7 +939,7 @@ body {
 			&.help-support-link {
 				.left-sub-menu-dropdown {
 					top: auto;
-					bottom: -100px;
+					bottom: -105px;
 				}
 			}
 			.dot-bubble {
@@ -966,7 +966,7 @@ body {
 	background: $color-white;
 	@include border-radius(6px);
 	position: absolute;
-	@include panel-shadow;
+	@include box-shadow(0px 0px 50px rgba(41, 41, 41, 0.16));
 	z-index: 999;
 	left: 49px !important;
 	top: -8px;
@@ -1018,7 +1018,7 @@ body {
 	background: $color-white;
 	@include border-radius(6px);
 	position: absolute;
-	@include box-shadow(0px 0px 50px rgba($color-primary2, 0.2));
+	@include box-shadow(0px 0px 50px rgba($color-primary2, 0.16));
 	z-index: 999;
 	left: 65px !important;
 	bottom: 3px;
@@ -1089,6 +1089,7 @@ body {
 						}
 						.rbt-menu#async-pagination {
 							min-width: 300px !important;
+							max-width: 300px !important;
 							max-height: 189px !important;
 							border-top: 1.4px solid $color-primary1;
 							@include border-radius(6px);
@@ -1182,6 +1183,14 @@ body {
 				&:first-child {
 					margin-bottom: 20px;
 				}
+			}
+		}
+	}
+	&.no-admin-settings {
+		width: 360px;
+		.user-settings {
+			.user-account-setting {
+				width: 100%;
 			}
 		}
 	}

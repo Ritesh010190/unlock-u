@@ -42,6 +42,8 @@ export const HeaderTabs: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const { directReports, roleId } = userDetail || {};
 	// const loggedInUserDetail = getUserDetails();
 
 	const handleClick = (event: any) => {
@@ -68,7 +70,7 @@ export const HeaderTabs: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabSelected]);
-
+console.log(roleId,directReports);
 	return (
 		<>
 			<Tabs className='okr-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>
@@ -96,7 +98,9 @@ export const HeaderTabs: React.FC<any> = (props) => {
 				<Tab icon={<OrgReportsIcon />} label={t('orgReportLabel')} value={2} {...a11yProps(2)} />
 				{/* )} */}
 				{/* <Tab icon={<ReportsIcon />} label={'Reports Part 2'} value={3} {...a11yProps(3)} /> */}
-				<Tab icon={<DownloadIcon />} label={t('downloadableReports')} value={3} {...a11yProps(3)} />
+				{roleId === 1 && directReports && (
+					<Tab icon={<DownloadIcon />} label={t('downloadableReports')} value={3} {...a11yProps(3)} />
+				)}
 			</Tabs>
 			<PopperMenu
 				anchorEl={anchorEl}

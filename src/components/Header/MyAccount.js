@@ -97,15 +97,13 @@ export default function MyAccount(props) {
 						</IconButton>
 					</Tooltip>
 					{open && (
-						<Box className='profile-sub-panel'>
-							<ProfileInfoDrawer
-								{...props}
-								open={open}
-								handleClose={handleClose}
-								profileOpen={profileOpen}
-								setProfileOpen={setProfileOpen}
-							/>
-						</Box>
+						<ProfileInfoDrawer
+							{...props}
+							open={open}
+							handleClose={handleClose}
+							profileOpen={profileOpen}
+							setProfileOpen={setProfileOpen}
+						/>
 					)}
 				</Box>
 			</ClickAwayListener>
