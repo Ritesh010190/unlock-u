@@ -2005,9 +2005,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.updateGoalType('directReports');
 			window.scrollTo({ top: 0 });
 			props.resetAlignment();
-		} else if (newValue === 3) {
-			props.updateGoalType('organisation');
 		} else if (newValue === 4) {
+			props.updateGoalType('organisation');
+		} else if (newValue === 5) {
 			props.updateGoalType('alignmentMaps');
 		}
 		const tabToOpen =

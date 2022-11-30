@@ -85,7 +85,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						btnIcon={<AlignIcon />}
 						btnText={
 							<Badge
-								invisible={!props.confidenceAlertData}
+								invisible={!props.confidenceAlertData?.isNewOkrAlert && !props.confidenceAlertData?.isConfidenceAlert}
 								variant='dot'
 								className='dot-bubble'
 								overlap='circular'
@@ -290,17 +290,19 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<OrgReportsIcon />
 									<Typography variant='h5'>{t('orgReportLabel')}</Typography>
 								</ListItem>
-								<ListItem
-									className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}
-									onClick={(e) => {
-										props.updateRoute('/reports');
-										handleMenuClick(e, 3, 'REPORTS');
-									}}
-									id='download-link'
-								>
-									<DownloadIcon />
-									<Typography variant='h5'>{t('downloadableReports')}</Typography>
-								</ListItem>
+								{props?.userDetail?.roleId === 1 && props?.userDetail?.directReports && (
+									<ListItem
+										className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}
+										onClick={(e) => {
+											props.updateRoute('/reports');
+											handleMenuClick(e, 3, 'REPORTS');
+										}}
+										id='download-link'
+									>
+										<DownloadIcon />
+										<Typography variant='h5'>{t('downloadableReports')}</Typography>
+									</ListItem>
+								)}
 							</List>
 						}
 					/>
