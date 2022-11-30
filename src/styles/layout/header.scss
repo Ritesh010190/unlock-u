@@ -243,7 +243,7 @@ body {
 	min-height: 30px;
 	@include flex;
 	@include align-items(center);
-	background: $color-white;
+	background: rgba($color-white, 0.5);
 	padding: 0px 28px;
 	@include border-radius(128px);
 	.MuiMobileStepper-root {
@@ -743,6 +743,18 @@ body {
 	&.page-subheader-home {
 		padding-left: 25px;
 		padding-right: 25px;
+	}
+	&.alignment-page-subheader {
+		padding: 0;
+		.page-subheader-left {
+			.okr-tabs {
+				.MuiTab-root {
+					&:first-child {
+						margin-left: 0;
+					}
+				}
+			}
+		}
 	}
 	&.sticky-header {
 		background: $color-secondary2;

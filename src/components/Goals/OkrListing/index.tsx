@@ -2171,60 +2171,55 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Box>
 				</>
 			)}
-			<Box
-				className='page-subheader page-subheader-home'
-				id='obj-header'
-				style={{
-					visibility:
-						readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
-				}}
-			>
-				<Box className='page-subheader-inner'>
-					<Box className='page-subheader-left'>
-						<Box className='page-subheader-title'>
-							<Typography variant='h2'>{t('alignLabel')}</Typography>
-						</Box>
-						<OkrListingTabs
-							t={t}
-							okrType={okrType}
-							handleTabChange={handleTabChange}
-							tabValue={tabValue}
-							userDetail={userDetail}
-							showHideArchiveList={showHideArchiveList}
-							showArchiveList={showArchiveList}
-							handleOkrTypeChange={handleOkrTypeChange}
-							{...props}
-						/>
-						{!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
-							<Box className='goal-okr-filter alignment-map-filter'>
-								{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
+			{!currentUser && (
+				<Box
+					className='page-subheader page-subheader-home'
+					id='obj-header'
+					// style={{
+					// 	visibility:
+					// 		readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
+					// }}
+				>
+					<Box className='page-subheader-inner'>
+						<Box className='page-subheader-left'>
+							<Box className='page-subheader-title'>
+								<Typography variant='h2'>{t('alignLabel')}</Typography>
 							</Box>
-						)}
-					</Box>
-					<Box className='page-subheader-right'>
-						<Header
-							{...props}
-							fromTab={true}
-							listOkrResult={props.listOkrResult}
-							sendUnlockRequest={sendUnlockRequest}
-						/>
-						<Box className='page-subheader-btns'>
-							<Box>
-								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-									<Tooltip title={`${t('lockTooltipText')}`} arrow>
-										<Button
-											disabled={currentUser ? true : false}
-											className='btn-circle-white lockPurple'
-											onClick={() => sendUnlockRequest()}
-										>
-											<LockIcon />
-										</Button>
-									</Tooltip>
-								)}
+							<OkrListingTabs
+								t={t}
+								okrType={okrType}
+								handleTabChange={handleTabChange}
+								tabValue={tabValue}
+								userDetail={userDetail}
+								showHideArchiveList={showHideArchiveList}
+								showArchiveList={showArchiveList}
+								handleOkrTypeChange={handleOkrTypeChange}
+								{...props}
+							/>
+							{!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
+								<Box className='goal-okr-filter alignment-map-filter'>
+									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
+								</Box>
+							)}
+						</Box>
+						<Box className='page-subheader-right'>
+							<Header {...props} fromTab={true} />
+							<Box className='page-subheader-btns'>
+								<Box>
+									{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+										<Tooltip title={`${t('lockTooltipText')}`} arrow>
+											<Button
+												disabled={currentUser ? true : false}
+												className='btn-circle-white lockPurple'
+												onClick={() => sendUnlockRequest()}
+											>
+												<LockIcon />
+											</Button>
+										</Tooltip>
+									)}
 
-								<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-								{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
-									tabValue === 0 || tabValue === 1 ? (
+									<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+									{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
 										<CreateAlignOkr
 											{...props}
 											setOpenImportDrawer={setOpenImportDrawer}
@@ -2237,19 +2232,16 @@ export const OkrListing: React.FC<any> = (props) => {
 											showAddGoalForm={showAddGoalFormAndUpdateList}
 											panelOpenFrom={HOME}
 											setTabValue={setTabValue}
-											tabValue={tabValue}
 										/>
 									) : (
 										<></>
-									)
-								) : (
-									<></>
-								)}
+									)}
+								</Box>
 							</Box>
 						</Box>
 					</Box>
 				</Box>
-			</Box>
+			)}
 			{props.dashboardProgressData &&
 				props.dashboardProgressData.hasOwnProperty('avgScore') &&
 				!currentUser &&

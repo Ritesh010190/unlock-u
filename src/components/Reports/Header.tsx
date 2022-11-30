@@ -1,11 +1,13 @@
-import { Box } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { useHistory } from 'react-router-dom';
 import Header from '../../containers/Header';
-import { HeaderTabs } from './HeaderTabs';
+import { ReportTabs } from './HeaderTabs';
+import { useTranslation } from 'react-i18next';
 
 export const ReportHeader: React.FC<any> = (props) => {
 	const { tabSelected, setTabSelectedTeam } = props;
+	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	// const [open, setOpen] = useState<boolean>(false);
 	const history = useHistory();
@@ -41,15 +43,20 @@ export const ReportHeader: React.FC<any> = (props) => {
 	return (
 		<Box className='page-subheader' id='page-report-subheader'>
 			<Box className='page-subheader-inner'>
-				<HeaderTabs
-					tabSelected={props.tabSelected}
-					handleTabChange={props.handleTabChange}
-					setTabSelectedTeam={setTabSelectedTeam}
-					{...props}
-				/>
-			</Box>
-			<Box>
-				<Header {...props} fromTab={true} />
+				<Box className='page-subheader-left'>
+					<Box className='page-subheader-title'>
+						<Typography variant='h2'>{t('reportsLabel')}</Typography>
+					</Box>
+					<ReportTabs
+						tabSelected={props.tabSelected}
+						handleTabChange={props.handleTabChange}
+						setTabSelectedTeam={setTabSelectedTeam}
+						{...props}
+					/>
+				</Box>
+				<Box className='page-subheader-right'>
+					<Header {...props} fromTab={true} />
+				</Box>
 			</Box>
 		</Box>
 	);
