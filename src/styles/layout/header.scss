@@ -656,6 +656,7 @@ body {
 		}
 	}
 	.page-subheader-left {
+		position: relative;
 		@include flex;
 		@include align-items(center);
 		.okr-tabs {
