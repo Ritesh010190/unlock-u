@@ -31,7 +31,15 @@ export interface CreateAlignOkrProps {
 	listOkrResult?: any;
 }
 export const CreateAlignOkr: React.FC<any> = (props) => {
-	const { showAddGoalForm, handleOpenImportDrawer, openImportDrawer, handleImportDrawerClose, setTabValue } = props;
+	const {
+		showAddGoalForm,
+		handleOpenImportDrawer,
+		openImportDrawer,
+		handleImportDrawerClose,
+		setTabValue,
+		myGoalList,
+		tabValue,
+	} = props;
 	const { t } = useTranslation();
 
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
@@ -85,14 +93,27 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 
 	const scrollTo = (e: any) => {
 		//let element = document.getElementById('dashboard');
+
 		if (props.isFutureCycle === true) {
 			setTimeout(function () {
-				window.scroll({ top: 90, left: 0, behavior: 'smooth' });
+				window.scroll({ top: 5, left: 0, behavior: 'smooth' });
 			}, 500);
 		} else {
-			setTimeout(function () {
-				window.scroll({ top: 280, left: 0, behavior: 'smooth' });
-			}, 500);
+			if (myGoalList && myGoalList.length === 0) {
+				if (tabValue === 0) {
+					setTimeout(function () {
+						window.scroll({ top: 190, left: 0, behavior: 'smooth' });
+					}, 500);
+				} else {
+					setTimeout(function () {
+						window.scroll({ top: 5, left: 0, behavior: 'smooth' });
+					}, 500);
+				}
+			} else {
+				setTimeout(function () {
+					window.scroll({ top: 190, left: 0, behavior: 'smooth' });
+				}, 500);
+			}
 		}
 	};
 
@@ -106,6 +127,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
+
 	return (
 		<React.Fragment>
 			{!isLocked &&

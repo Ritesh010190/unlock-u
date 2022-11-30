@@ -57,6 +57,13 @@ export const OkrCard: React.FC<any> = (props) => {
 		tabValue,
 		cardDashboard,
 		setCardDashboard,
+		setOpenImportDrawer,
+		setLoader,
+		handleOpenImportDrawer,
+		openImportDrawer,
+		showAddGoalFormAndUpdateList,
+		setTabValue,
+		getPermissionResult,
 	} = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [teamsOKR, setTeamsOKR] = useState<any>(null);
@@ -767,16 +774,17 @@ export const OkrCard: React.FC<any> = (props) => {
 						openTeamDetails={openTeamDetails}
 						setIsProgressUpdate={setIsProgressUpdate}
 						cardDashboard={cardDashboard}
-						setOpenImportDrawer={props.setOpenImportDrawer}
+						setOpenImportDrawer={setOpenImportDrawer}
 						year={year}
 						cycleId={cycleId}
-						setLoader={props.setLoader}
-						handleOpenImportDrawer={props.handleOpenImportDrawer}
-						openImportDrawer={props.openImportDrawer}
-						showAddGoalFormAndUpdateList={props.showAddGoalFormAndUpdateList}
+						setLoader={setLoader}
+						handleOpenImportDrawer={handleOpenImportDrawer}
+						openImportDrawer={openImportDrawer}
+						showAddGoalFormAndUpdateList={showAddGoalFormAndUpdateList}
 						HOME={HOME}
-						setTabValue={props.setTabValue}
-						getPermissionResult={props.getPermissionResult}
+						setTabValue={setTabValue}
+						getPermissionResult={getPermissionResult}
+						tabValue={tabValue}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
 					<Box className='pad-container'>No Teams Available</Box>

@@ -30,6 +30,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		HOME,
 		setTabValue,
 		getPermissionResult,
+		tabValue,
 	} = props;
 	return (
 		<Box className='okr-listing-head pad-container'>
@@ -74,6 +75,8 @@ export const OkrListingHead: React.FC<any> = (props) => {
 						showAddGoalForm={showAddGoalFormAndUpdateList}
 						panelOpenFrom={HOME}
 						setTabValue={setTabValue}
+						myGoalList={myGoalList}
+						tabValue={tabValue}
 					/>
 				) : (
 					<></>
