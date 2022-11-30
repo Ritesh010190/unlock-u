@@ -500,6 +500,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		if (teamDetails && teamDetails.length) {
 			setTeamDetailsSequence(selectedTeamDetails);
 		}
+		props.addAlignmentFilter([]);
 	};
 
 	const setTeamDetailsSequence = (selectedTeamDetails: any) => {

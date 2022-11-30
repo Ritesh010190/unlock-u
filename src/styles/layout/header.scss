@@ -721,6 +721,13 @@ body {
 					}
 				}
 			}
+			.btn-circle-white.lockPurple {
+				width: 35px;
+				height: 35px;
+				min-width: 35px;
+				min-height: 35px;
+				margin-left: 10px;
+			}
 		}
 		.page-subheader-btns {
 			display: none;
@@ -932,7 +939,7 @@ body {
 	position: absolute;
 	@include box-shadow(0px 0px 50px rgba(41, 41, 41, 0.16));
 	z-index: 999;
-	left: 49px !important;
+	left: 48.5px !important;
 	top: -8px;
 	transform: none !important;
 	overflow: hidden;
@@ -1170,7 +1177,8 @@ body {
 /**sticky bar active css start here**/
 .sticky-bar-active {
 	.okr-listing-head-right {
-		.add-btn {
+		.add-btn,
+		.my-goal-actions {
 			display: none;
 		}
 	}
