@@ -19,7 +19,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { LeftMenuItem } from './LeftMenuItem';
 import { CheckInsIcon, DirectReportsIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
-import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS, DASHBOARD } from '../../config/app-url';
+import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS, DASHBOARD, FEEDBACK, ENGAGE } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
@@ -37,6 +37,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute('/reports');
 			props.switchUser(e, 'user', REPORTS);
+		} else if (routeToOpen === ENGAGE) {
+			// props.currentDashboardTab(tabToOpen);
+			props.updateRoute(ENGAGE);
+			props.switchUser(e, 'user', ENGAGE);
 		} else {
 			removeLocalStorageItem('backUrl');
 			props.currentDashboardTab(tabToOpen);
@@ -179,7 +183,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<RequestOneOnOneIcon />
 									<Typography variant='h5'>{t('requestOnLabel')}</Typography>
 								</ListItem>
-								<ListItem id='feedback-link'>
+								<ListItem id='feedback-link' onClick={(e) => handleMenuClick(e, 1, ENGAGE)}>
 									<GiveFeedbackIcon />
 									<Typography variant='h5'>{t('feedbackLabel')}</Typography>
 								</ListItem>

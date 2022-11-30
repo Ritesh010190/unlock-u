@@ -1823,7 +1823,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleOkrTypeChange = (tabValue: any) => {
 		setTabValue(0);
 		setOkrType(tabValue);
-		currentDashboardTab(tabValue);
+		// currentDashboardTab(tabValue);
 	};
 
 	const handleOkrTypeClose = () => {
