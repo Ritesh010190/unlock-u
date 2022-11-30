@@ -307,7 +307,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 				<Box className='okr-links'>
 					<List>
 						<ListItem>
-							<Box className='link-txt'>
+							<Box className='link-txt' onClick={(e) => props.openAboutUs(e, true)}>
 								<UnlockOkrIcon />
 								<Typography>{t('aboutUnlockOKR')}</Typography>
 							</Box>
