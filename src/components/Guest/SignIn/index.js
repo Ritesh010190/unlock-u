@@ -7,7 +7,7 @@ import {
 	setLocalStorageItem,
 } from '../../../services/StorageService';
 import '../../../styles/pages/login/login.scss';
-import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL } from '../../../config/app-url';
+import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL, DASHBOARD } from '../../../config/app-url';
 import { loginRequestForSignIn } from '../../../config/azureAuthConfig';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
 import { useTranslation } from 'react-i18next';
@@ -315,7 +315,7 @@ export default function Login(props) {
 						removeLocalStorageItem('empId');
 					} else {
 						setLocalStorageItem('LoginAs', 'user');
-						props.history.push(HOME);
+						props.history.push(DASHBOARD);
 						removeLocalStorageItem('impersonateUserDetail');
 					}
 				});

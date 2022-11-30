@@ -146,7 +146,14 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 					</Tooltip>
 				)}
 
-			<Popper className='my-goal-actions' open={open || false} anchorEl={anchorEl} placement={'bottom-end'} transition>
+			<Popper
+				disablePortal={true}
+				className='my-goal-actions'
+				open={open || false}
+				anchorEl={anchorEl}
+				placement={'bottom-end'}
+				transition
+			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<Paper>

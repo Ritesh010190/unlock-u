@@ -35,6 +35,7 @@ import {
 	TEAM_VIEW,
 	FEEDBACK,
 	ENGAGE,
+	DASHBOARD,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
@@ -57,6 +58,7 @@ import { useLocation } from 'react-router-dom';
 import FreeTrial from '../containers/Guest/FreeTrial';
 import Feedback from '../components/Engagement/Feedback';
 import { Engagement } from '../components/Engagement';
+import Home from '../components/HomePage';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -425,7 +427,8 @@ export default function AppRoutes(props) {
 
 			<RenderRoute>
 				<PrivateRoute path={ADMIN} exact component={Admin} />
-				<Route path='/' exact component={Dashboard} />
+				<Route path='/' exact component={Home} />
+				<PrivateRoute path={DASHBOARD} exact component={Home} />
 				<PrivateRoute path='/forbidden' exact component={Forbidden} />
 				<PrivateRoute path={HOME} exact component={Dashboard} />
 				<PrivateRoute path={MY_GOAL} exact component={MyGoal} />

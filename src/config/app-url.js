@@ -1,4 +1,5 @@
 export const HOME = '/unlock-me';
+export const DASHBOARD = '/dashboard';
 export const MY_GOAL = '/my-goal';
 export const PEOPLE = '/people';
 export const ALIGNMENT_MAP = '/goal-map';
@@ -58,4 +59,5 @@ export const VALID_ROUTES = [
 	'team-view',
 	'feedback',
 	'engage',
+	'dashboard',
 ];

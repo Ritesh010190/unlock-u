@@ -193,5 +193,16 @@
 		.add-btn {
 			margin-left: 12px;
 		}
+		.goal-okr-filter {
+			.list-filter-btn {
+				order: 2;
+				margin-left: 10px;
+			}
+			.filter-chip {
+				&.dashboard-filter-chip {
+					position: static;
+				}
+			}
+		}
 	}
 }
