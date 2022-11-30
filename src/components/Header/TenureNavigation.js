@@ -36,14 +36,18 @@ const TenureStepper = (props) => {
 	const { t } = useTranslation();
 	const handleNext = () => {
 		props.resetOkr();
-		// props.currentDashboardTab(0);
+		if (props.dashboardCurrentTab === 4 && props.currentRoute === HOME) {
+			props.currentDashboardTab(0);
+		}
 		setActiveStep((prevActiveStep) => prevActiveStep + 1);
 		props.updateStepper(stepper[activeStep + 1]?.id, stepper[activeStep + 1], stepper[activeStep + 1]?.year);
 	};
 
 	const handleBack = () => {
 		props.resetOkr();
-		// props.currentDashboardTab(0);
+		if (props.dashboardCurrentTab === 4 && props.currentRoute === HOME) {
+			props.currentDashboardTab(0);
+		}
 		setActiveStep((prevActiveStep) => prevActiveStep - 1);
 		props.updateStepper(stepper[activeStep - 1]?.id, stepper[activeStep - 1], stepper[activeStep - 1]?.year);
 	};
@@ -485,6 +489,7 @@ export default function TenureNavigation(props) {
 							userSelectedCycle={props.userSelectedCycle}
 							resetOkr={props.resetOkr}
 							currentDashboardTab={props.currentDashboardTab}
+							currentRoute={props.currentRoute}
 						/>
 					)}
 					<Drawer
