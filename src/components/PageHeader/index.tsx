@@ -89,23 +89,15 @@ export const PageHeader: React.FC<any> = (props) => {
 		const objElement = document.getElementById('obj-header');
 		const peopleElement = document.getElementById('people-info-header');
 		const wrapElement = document.getElementById('wrap-container');
-
-		// if (window.pageYOffset > 88) {
-		// 	objElement?.classList.add('sticky-header');
-		// 	peopleElement?.classList.add('sticky-header');
-		// 	//wrapElement?.classList.add('sticky-wrapelement');
-		// } else {
-		// 	objElement?.classList.remove('sticky-header');
-		// 	peopleElement?.classList.remove('sticky-header');
-		// 	//wrapElement?.classList.remove('sticky-wrapelement');
-		// }
 		if (window.pageYOffset >= 88) {
 			peopleElement?.classList.add('sticky-header');
 			objElement?.classList.add('sticky-header');
+			wrapElement?.classList.add('sticky-bar-active');
 		}
 		if (window.pageYOffset < 70) {
 			peopleElement?.classList.remove('sticky-header');
 			objElement?.classList.remove('sticky-header');
+			wrapElement?.classList.remove('sticky-bar-active');
 		}
 	};
 

@@ -1891,8 +1891,11 @@ export const OkrListing: React.FC<any> = (props) => {
 				openImportDrawer={openImportDrawer}
 				showAddGoalFormAndUpdateList={showAddGoalFormAndUpdateList}
 				HOME={HOME}
+				tabValue={tabValue}
 				setTabValue={setTabValue}
 				getPermissionResult={getPermissionResult}
+				currentUser={currentUser}
+				sendUnlockRequest={sendUnlockRequest}
 				{...props}
 			/>
 		</Box>
@@ -2081,11 +2084,11 @@ export const OkrListing: React.FC<any> = (props) => {
 	const scrollToTop = (e: any) => {
 		if (props.isFutureCycle === true) {
 			setTimeout(function () {
-				window.scroll({ top: 90, left: 0, behavior: 'smooth' });
+				window.scroll({ top: 5, left: 0, behavior: 'smooth' });
 			}, 500);
 		} else {
 			setTimeout(function () {
-				window.scroll({ top: 280, left: 0, behavior: 'smooth' });
+				window.scroll({ top: 190, left: 0, behavior: 'smooth' });
 			}, 500);
 		}
 	};
@@ -2199,7 +2202,12 @@ export const OkrListing: React.FC<any> = (props) => {
 						)}
 					</Box>
 					<Box className='page-subheader-right'>
-						<Header {...props} fromTab={true} />
+						<Header
+							{...props}
+							fromTab={true}
+							listOkrResult={props.listOkrResult}
+							sendUnlockRequest={sendUnlockRequest}
+						/>
 						<Box className='page-subheader-btns'>
 							<Box>
 								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
@@ -2228,6 +2236,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										showAddGoalForm={showAddGoalFormAndUpdateList}
 										panelOpenFrom={HOME}
 										setTabValue={setTabValue}
+										tabValue={tabValue}
 									/>
 								) : (
 									<></>

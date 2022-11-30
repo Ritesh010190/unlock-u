@@ -70,7 +70,7 @@ export const HeaderTabs: React.FC<any> = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabSelected]);
-console.log(roleId,directReports);
+
 	return (
 		<>
 			<Tabs className='okr-tabs report-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Report Tabs'>

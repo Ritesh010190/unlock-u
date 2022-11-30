@@ -661,11 +661,12 @@ body {
 		.okr-tabs {
 			.MuiTab-root {
 				min-height: 68px;
-				margin-left: 25px;
+				margin: 0 0 0 25px;
 				padding: 6px 0;
 				font-size: $font-size-h5;
 				font-weight: $font-weight-regular;
 				line-height: $line-height2;
+				overflow: initial;
 			}
 		}
 	}
@@ -1164,4 +1165,16 @@ body {
 	width: 0;
 	height: 0;
 	position: absolute;
+}
+
+/**sticky bar active css start here**/
+.sticky-bar-active {
+	.okr-listing-head-right {
+		.add-btn {
+			display: none;
+		}
+	}
+	.okr-listing-head.no-okr-head {
+		display: none;
+	}
 }
