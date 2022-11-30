@@ -3,25 +3,25 @@
 /*People View css*/
 .view-people-info {
 	width: 100%;
-	padding: 0.625em 25px;
-	top: 0;
-	left: 0;
-	position: sticky;
-	z-index: 99;
+	padding: 25px 25px 10px;
+	// top: 0;
+	// left: 0;
+	// position: sticky;
+	// z-index: 99;
 	//@include transition-default;
 	&.sticky-header {
-		background: $color-white;
-		@include box-shadow(0 4px 10px rgba($color-primary2, 0.2));
-		.view-people-status {
-			display: none;
-			opacity: 0;
-		}
-		.view-people-details {
-			@include align-items(flex-end);
-			.people-header-right {
-				//transform: translateY(70px);
-			}
-		}
+		// background: $color-white;
+		// @include box-shadow(0 4px 10px rgba($color-primary2, 0.2));
+		// .view-people-status {
+		// 	display: none;
+		// 	opacity: 0;
+		// }
+		// .view-people-details {
+		// 	@include align-items(flex-end);
+		// 	.people-header-right {
+		// 		//transform: translateY(70px);
+		// 	}
+		// }
 	}
 	.view-people-details {
 		@include flex;
@@ -99,11 +99,11 @@
 
 /**people view back link css start here**/
 .back-to-main.back-to-main-people {
-	padding: 0em 3% 0;
+	padding: 0em 25px 0;
 	width: 100%;
 	position: absolute;
 	left: 0;
-	top: 10px;
+	top: 68px;
 	p {
 		padding-left: 90px;
 	}

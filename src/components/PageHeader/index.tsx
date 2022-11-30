@@ -90,7 +90,7 @@ export const PageHeader: React.FC<any> = (props) => {
 	// };
 	const scrollPeopleHeader = (e: any) => {
 		const objElement = document.getElementById('obj-header');
-		const peopleElement = document.getElementById('people-info-header');
+		const peopleElement = document.getElementById('people-header');
 		const wrapElement = document.getElementById('wrap-container');
 		if (window.pageYOffset >= 88) {
 			peopleElement?.classList.add('sticky-header');

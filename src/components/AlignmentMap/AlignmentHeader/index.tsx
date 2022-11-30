@@ -30,6 +30,7 @@ import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../../config/app-url';
 import Feedback from '../../Feedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import { AlignmentMap } from '../../../config/url';
+import Header from '../../../containers/Header';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -589,7 +590,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 			<Box className='page-subheader alignment-page-subheader' id=''>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
-						{!currentUser && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && (
+						{/* {!currentUser && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && (
 							<Box className='back-to-main cycle-back-amaps'>
 								<Typography variant='body2'>
 									<Link className='back-to-main-link' onClick={handleBackBtn}>
@@ -598,7 +599,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 									{t('watchingOKRS', { name: `${props.userSelectedCycle?.label}` })}
 								</Typography>
 							</Box>
-						)}
+						)} */}
 						<Fragment>
 							{currentUser ? (
 								<Fragment>
@@ -640,7 +641,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						</Fragment>
 					</Box>
 					<Box className={`page-subheader-right ${showAddGoal ? 'create-form-display' : ''}`}>
-						{props.alignResult && props.alignResult.isLocked && !currentUser && (
+						{props.listOkrResult && !currentUser ? <></> : <Header {...props} fromTab={true} />}
+						{/* {props.alignResult && props.alignResult.isLocked && !currentUser && (
 							<Tooltip title={`${t('lockTooltipText')}`} arrow>
 								<Button
 									disabled={currentUser ? true : false}
@@ -656,7 +658,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						)}
+						)} */}
 					</Box>
 				</Box>
 			</Box>

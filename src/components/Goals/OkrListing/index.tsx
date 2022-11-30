@@ -2113,6 +2113,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.getConfidenceAlertDetails(data);
 		}
 	};
+
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
