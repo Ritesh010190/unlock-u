@@ -234,7 +234,8 @@
 		@include flex;
 		@include flex-direction(column);
 		// @include flex-wrap(nowrap);
-		@include align-items(align-items);
+		@include align-items(flex-start);
+		flex-wrap: nowrap;
 
 		li {
 			margin-bottom: 20px;

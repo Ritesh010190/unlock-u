@@ -19,23 +19,26 @@ import {
 import { useTranslation } from 'react-i18next';
 import { LeftMenuItem } from './LeftMenuItem';
 import { CheckInsIcon, DirectReportsIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
-import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS } from '../../config/app-url';
+import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS, DASHBOARD } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
 import { Enums } from '../../config/enums';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { useHistory } from 'react-router-dom';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr } = props;
 	const { t } = useTranslation();
 	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const history = useHistory();
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string) => {
 		if (routeToOpen === 'REPORTS') {
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute('/reports');
 			props.switchUser(e, 'user', REPORTS);
 		} else {
+			removeLocalStorageItem('backUrl');
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute('/unlock-me');
 			props.switchUser(e, 'user', HOME);
@@ -68,12 +71,13 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<OKRButton
 						handleClick={(e) => {
 							props.currentDashboardTab(0);
-							props.switchUser(e, 'user', HOME);
+							history.push(DASHBOARD);
 						}}
 						icon={<DashboardIcon />}
 						title={t('dashboardLabel')}
 						tooltipPlacement={'right'}
 						id={'dashboard-link'}
+						className={`${props.currentRoute === DASHBOARD ? 'active' : ''}`}
 					/>
 				</ListItem>
 				<ListItem>
@@ -81,7 +85,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						btnIcon={<AlignIcon />}
 						btnText={
 							<Badge
-								invisible={!props.confidenceAlertData}
+								invisible={!props.confidenceAlertData?.isNewOkrAlert && !props.confidenceAlertData?.isConfidenceAlert}
 								variant='dot'
 								className='dot-bubble'
 								overlap='circular'
@@ -238,10 +242,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										<LearningIcon />
 										<Typography variant='h5'>{t('academyLabel')}</Typography>
 									</ListItem>
-									<ListItem id='academy-plus-link' onClick={props.handleNavigateToLearning}>
+									{/* <ListItem id='academy-plus-link' onClick={props.handleNavigateToLearning}>
 										<LearningPlusIcon />
 										<Typography variant='h5'>{t('academyPlusLabel')}</Typography>
-									</ListItem>
+									</ListItem> */}
 								</List>
 							}
 						/>
@@ -286,17 +290,19 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<OrgReportsIcon />
 									<Typography variant='h5'>{t('orgReportLabel')}</Typography>
 								</ListItem>
-								<ListItem
-									className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}
-									onClick={(e) => {
-										props.updateRoute('/reports');
-										handleMenuClick(e, 3, 'REPORTS');
-									}}
-									id='download-link'
-								>
-									<DownloadIcon />
-									<Typography variant='h5'>{t('downloadableReports')}</Typography>
-								</ListItem>
+								{props?.userDetail?.roleId === 1 && props?.userDetail?.directReports && (
+									<ListItem
+										className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}
+										onClick={(e) => {
+											props.updateRoute('/reports');
+											handleMenuClick(e, 3, 'REPORTS');
+										}}
+										id='download-link'
+									>
+										<DownloadIcon />
+										<Typography variant='h5'>{t('downloadableReports')}</Typography>
+									</ListItem>
+								)}
 							</List>
 						}
 					/>

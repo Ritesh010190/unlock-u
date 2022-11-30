@@ -9,15 +9,13 @@ export default function TermsOfUse() {
 	const { t } = useTranslation();
 	return (
 		<Box className='static-page-wrapper wrapper'>
-			<AppBar className='app-header' position='fixed'>
-				<Toolbar>
-					<Box className='header-left'>
-						<Box className='app-logo' id='logo'>
-							<Logo />
-						</Box>
+			<header className='app-header-secondary'>
+				<Box className='header-left'>
+					<Box className='app-logo' id='logo'>
+						<Logo />
 					</Box>
-				</Toolbar>
-			</AppBar>
+				</Box>
+			</header>
 			<Box className='main-wrapper'>
 				<Box className='inner-wrapper'>
 					<Typography variant='h2'>Terms Of Use</Typography>

@@ -76,6 +76,12 @@
 	@include align-items(center);
 	padding-bottom: 10px;
 	padding-top: 20px;
+	&.no-okr-head {
+		@include justify-content(flex-end);
+		padding-bottom: 20px;
+		padding-top: 0px;
+		margin-top: -30px;
+	}
 	.list-filter-btn {
 		padding: 0.375em 0.5em 0.375em 1em;
 		font-size: $font-size-h5;
@@ -184,8 +190,19 @@
 	.okr-listing-head-right {
 		@include flex;
 		@include align-items(center);
+		.add-btn {
+			margin-left: 12px;
+		}
 		.goal-okr-filter {
-			margin-right: 12px;
+			.list-filter-btn {
+				order: 2;
+				margin-left: 10px;
+			}
+			.filter-chip {
+				&.dashboard-filter-chip {
+					position: static;
+				}
+			}
 		}
 	}
 }

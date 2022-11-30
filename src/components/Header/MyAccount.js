@@ -23,6 +23,79 @@ import { PersonalFeedbackIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { AZURE_LOGOUTURI } from '../../config/constant';
 import { ProfileInfoDrawer } from '../Common/ProfileInfoDrawer';
+import { getEncryptString, getQuarterStartEnd } from '../../config/utils';
+import { getVersionDetails } from '../../action/common';
+import Dialog from '@material-ui/core/Dialog';
+import '../../styles/pages/about/about.scss';
+import { Link } from 'react-router-dom';
+import { CloseIcon } from '../../config/svg/GlobalSvg';
+import { useDispatch, useSelector } from 'react-redux';
+import Logo from '../../images/okr-logo.svg';
+
+function SimpleDialog(props) {
+	const { openAboutUs, aboutUsOpen } = props;
+	const dispatch = useDispatch();
+	const { aboutUsDetails } = useSelector((state) => state?.commonReducer);
+	const { t } = useTranslation();
+	let { currentYear } = getQuarterStartEnd();
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const [aboutUsData, setAboutUsData] = useState(null);
+
+	useEffect(() => {
+		dispatch(getVersionDetails());
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
+		if (aboutUsDetails) {
+			const { entity } = aboutUsDetails;
+			entity && setAboutUsData(entity);
+		}
+	}, [aboutUsDetails]);
+
+	return (
+		<Dialog
+			onClose={(e) => openAboutUs(e, false)}
+			aria-labelledby='simple-dialog-title'
+			open={aboutUsOpen}
+			className='about-main-wrapper'
+		>
+			<Link id='close-icon' className='close-icon-right' onClick={(e) => openAboutUs(e, false)}>
+				<CloseIcon />
+			</Link>
+			<div className='about-us-wrapper'>
+				<div className='logo-img'>
+					<img src={Logo} alt={t('HeaderDrawerListLogo')} />
+				</div>
+				<div className='inner'>
+					<div className='about-info'>
+						<Typography>{`${t('version')} ${aboutUsData ? aboutUsData?.version : userDetail?.version}`}</Typography>
+						{/* <p>Product ID: {userDetail.productID}</p> */}
+						<Typography>{`${t('license')} ${aboutUsData ? aboutUsData?.license : userDetail?.license}`}</Typography>
+						{/* <Typography>{`${t('belongsTo')} ${userDetail.belongsTo}`}</Typography> */}
+						<Typography className='about-copy-reserve'>
+							&copy; {currentYear} {t('infoproRights')}
+						</Typography>
+						<p>
+							{/* <Link onClick={(e) => handleMenuClick(e)}>{t('licenseTerms')}</Link>{' '} */}
+							{/* |{' '}
+							<a href='' target='_blank'>
+								{t('thirdPartyNotice')}
+							</a> */}
+							<Link id='terms-of-use' target='_blank' to='/terms-of-use'>
+								{t('licenseTerms')}
+							</Link>
+							<span className='seprator'>|</span>
+							<Link id='privacy-policy' target='_blank' to='/privacy-policy'>
+								{t('privacyPolicy')}
+							</Link>
+						</p>
+					</div>
+					<div className='warning-info'>{t('warningAboutUs')}</div>
+				</div>
+			</div>
+		</Dialog>
+	);
+}
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -32,6 +105,20 @@ export default function MyAccount(props) {
 	const [open, setOpen] = useState(false);
 	const [feedbackRedirection, setFeedbackRedirection] = useState(false);
 	const [showPersonalFeedback, setShowPersonalFeedback] = useState('');
+	const [aboutUsOpen, setAboutUsOpen] = useState(false);
+
+	const openAboutUs = (e, value) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setAboutUsOpen(value);
+		handleClose();
+	};
+
+	const handleMenuClick = (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		return false;
+	};
 
 	useEffect(() => {
 		if (!props.isFederationUserSuccess) {
@@ -103,6 +190,7 @@ export default function MyAccount(props) {
 							handleClose={handleClose}
 							profileOpen={profileOpen}
 							setProfileOpen={setProfileOpen}
+							openAboutUs={openAboutUs}
 						/>
 					)}
 				</Box>
@@ -115,10 +203,11 @@ export default function MyAccount(props) {
 					showPersonalFeedback={showPersonalFeedback}
 					userDetail={userDetail}
 					resetPFData={resetPFData}
-					setFeedbackData={() => {}}
+					setFeedbackData={() => { }}
 				/>
 			)}
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
+			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
 		</>
 	);
 }

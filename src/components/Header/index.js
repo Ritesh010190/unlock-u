@@ -24,6 +24,7 @@ import {
 	Slide,
 	DialogContent,
 	DialogContentText,
+	Button,
 } from '@material-ui/core';
 import {
 	clearLocalStorage,
@@ -38,11 +39,11 @@ import { getCurrentUserDetails, getEncryptString, openPost, signalRConnection } 
 import { Enums } from '../../config/enums';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
-import { HayHandIcon } from '../../config/svg/CommonSvg';
+import { HayHandIcon, LockIcon } from '../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateUserVersion } from '../../action/common';
 import { LeftTopMenu } from './LeftTopMenu';
-import { LeftBottomMenu } from './LeftBottomMenu';
+import LeftBottomMenu from './LeftBottomMenu';
 import jwtDecode from 'jwt-decode';
 import CryptoJS from 'crypto-js';
 import { LEARNING } from '../../config/constant';
@@ -75,7 +76,7 @@ export default function Header(props) {
 
 	//SignalR implement
 	useEffect(() => {
-		if (history.location.pathname === '/unlock-me' && !props.isSignalRConnected) {
+		if (history.location.pathname === '/unlock-me' && !props.isSignalRConnected && !props.fromTab) {
 			props.signalRConnectionStatus(true);
 			signalRConnection(Enums.topicNotesTag);
 			signalRConnection(Enums.topicAddContributor);
@@ -241,7 +242,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -262,7 +263,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -363,6 +364,17 @@ export default function Header(props) {
 					<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 						<Box className='page-subheader-right-inner'>
 							<PrimarySearch {...props} />
+							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+								<Tooltip title={`${t('lockTooltipText')}`} arrow>
+									<Button
+										disabled={currentUser ? true : false}
+										className='btn-circle-white lockPurple'
+										onClick={() => props.sendUnlockRequest()}
+									>
+										<LockIcon />
+									</Button>
+								</Tooltip>
+							)}
 							<TenureNavigation {...props} handleToggle={handleToggle} />
 							<Notification {...props} />
 						</Box>
