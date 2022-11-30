@@ -232,8 +232,9 @@
 		padding: 0px;
 		@include flex;
 		@include flex-direction(column);
+		// @include flex-wrap(nowrap);
+		@include align-items(flex-start);
 		flex-wrap: nowrap;
-		@include align-items(align-items);
 
 		li {
 			margin-bottom: 20px;
