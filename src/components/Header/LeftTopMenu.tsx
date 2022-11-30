@@ -24,7 +24,7 @@ import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/Personal
 import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
 import { Enums } from '../../config/enums';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr } = props;
@@ -36,6 +36,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			props.updateRoute('/reports');
 			props.switchUser(e, 'user', REPORTS);
 		} else {
+			removeLocalStorageItem('backUrl');
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute('/unlock-me');
 			props.switchUser(e, 'user', HOME);

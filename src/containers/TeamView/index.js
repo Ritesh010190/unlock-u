@@ -72,6 +72,7 @@ import {
 	showLoader,
 	updateGoalType,
 	getUserById,
+	currentDashboardTab,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -289,6 +290,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateDashboardProgress,
 			underAssign,
 			getOrgList,
+			currentDashboardTab,
 		},
 		dispatch
 	);
