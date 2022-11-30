@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Box, Typography, InputBase } from '@material-ui/core';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
-import { getMonthDateYear, getTime } from '../../config/utils';
+import { getMonthDateYear } from '../../config/utils';
 // import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
@@ -276,7 +276,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 										<Typography variant='h6'>
 											{t('giveForGivenBy')}: {data.firstName} {data.lastName}
 										</Typography>
-										<Typography variant='h6'>{getTime(data.date)}</Typography>
+										<Typography variant='h6'>{getMonthDateYear(data.date)}</Typography>
 									</Box>
 									<Typography>{data.sharedRemark}</Typography>
 								</Box>

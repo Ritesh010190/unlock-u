@@ -5,7 +5,7 @@ import Slider from '@material-ui/core/Slider';
 import { Rating } from '@material-ui/lab';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
-import { getTime } from '../../config/utils';
+import { getMonthDateYear } from '../../config/utils';
 import { ReplyPersonalFeedbackDirect } from './ReplyPersonalFeedbackDirect';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { labels, marks } from '../../config/constant';
@@ -492,7 +492,7 @@ const GivePersonalFeedbackDirect = (props) => {
 											<Typography variant='h6'>
 												{t('giveForGivenTo')}: {data.firstName} {data.lastName}
 											</Typography>
-											<Typography variant='h6'>{getTime(data.date)}</Typography>
+											<Typography variant='h6'>{getMonthDateYear(data.date)}</Typography>
 										</Box>
 										<Typography>{data.sharedRemark}</Typography>
 									</Box>

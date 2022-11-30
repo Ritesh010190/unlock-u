@@ -18,7 +18,7 @@ import {
 import { Rating } from '@material-ui/lab';
 import Slider from '@material-ui/core/Slider';
 
-import { getTime, getUserName } from '../../config/utils';
+import { getMonthDateYear, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { labels, marks } from '../../config/constant';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
@@ -244,7 +244,7 @@ export const ReplyPersonalFeedbackDirect = (props) => {
 							}
 							secondary={
 								<Fragment>
-									<Typography variant='subtitle2'>{getTime(data.date)}</Typography>
+									<Typography variant='subtitle2'>{getMonthDateYear(data.date)}</Typography>
 								</Fragment>
 							}
 						/>
@@ -331,7 +331,7 @@ export const ReplyPersonalFeedbackDirect = (props) => {
 											}
 											secondary={
 												<Fragment>
-													<Typography variant='subtitle2'>{getTime(comment.createdOn)}</Typography>
+													<Typography variant='subtitle2'>{getMonthDateYear(comment.createdOn)}</Typography>
 													<Typography component='span'>{comment.comment}</Typography>
 												</Fragment>
 											}

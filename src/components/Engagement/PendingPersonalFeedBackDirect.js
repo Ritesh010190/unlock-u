@@ -5,7 +5,7 @@ import { useSnackbar } from 'notistack';
 import { Box, InputBase, Typography } from '@material-ui/core';
 // import AssignContributor from '../OkrAction/AssignContributor';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
-import { getTime } from '../../config/utils';
+import { getMonthDateYear } from '../../config/utils';
 // import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 import AlertDialog from '../Common/Dialog';
 import noRecordFound from '../../images/search-placeholder.svg';
@@ -351,7 +351,7 @@ export const PendingPersonalFeedBackDirect = (props) => {
 										<Typography variant='h6'>
 											{t('giveForGivenTo')}: {data.firstName} {data.lastName}
 										</Typography>
-										<Typography variant='h6'>{getTime(data.date)}</Typography>
+										<Typography variant='h6'>{getMonthDateYear(data.date)}</Typography>
 									</Box>
 									<Typography>{data.requestRemark}</Typography>
 								</Box>

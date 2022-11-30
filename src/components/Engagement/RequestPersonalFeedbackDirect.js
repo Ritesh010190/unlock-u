@@ -5,7 +5,7 @@ import { useSnackbar } from 'notistack';
 import { Avatar, Box, Button, FormControl, InputBase, TextField, Typography, Tooltip } from '@material-ui/core';
 import AssignContributor from '../OkrAction/AssignContributor';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
-import { getMonthDateYear, getTime, getUserName } from '../../config/utils';
+import { getMonthDateYear, getUserName } from '../../config/utils';
 import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 import AlertDialog from '../Common/Dialog';
 import noRecordFound from '../../images/search-placeholder.svg';
@@ -389,7 +389,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 											</Box>
 											<Box className='personal-feed-col2'>
 												<Tooltip title={`${t('pfRequestedOn')}`}>
-													<Typography variant='body2'>{getTime(data.date)}</Typography>
+													<Typography variant='body2'>{getMonthDateYear(data.date)}</Typography>
 												</Tooltip>
 											</Box>
 											<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
@@ -474,7 +474,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 											</Box>
 											<Box className='personal-feed-col2'>
 												<Tooltip arrow title={`${t('pfRequestedOn')}`}>
-													<Typography variant='body2'>{getTime(data.date)}</Typography>
+													<Typography variant='body2'>{getMonthDateYear(data.date)}</Typography>
 												</Tooltip>
 											</Box>
 											<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>

@@ -19,7 +19,7 @@ import {
 } from '@material-ui/core';
 import Slider from '@material-ui/core/Slider';
 import { Rating } from '@material-ui/lab';
-import { getTime, getUserName } from '../../config/utils';
+import { getMonthDateYear, getUserName } from '../../config/utils';
 import { labels, marks } from '../../config/constant';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { useDispatch } from 'react-redux';
@@ -584,7 +584,7 @@ const CreateGivePersonalFeedback = (props) => {
 											primary={`${feedbackData.askByFirstName} ${feedbackData.askByLastName}`}
 											secondary={
 												<Typography component='small' variant='body2'>
-													{getTime(feedbackData.askByCreatedOn)}
+													{getMonthDateYear(feedbackData.askByCreatedOn)}
 												</Typography>
 											}
 										/>
