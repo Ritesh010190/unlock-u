@@ -2174,10 +2174,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			<Box
 				className='page-subheader page-subheader-home'
 				id='obj-header'
-				// style={{
-				// 	visibility:
-				// 		readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
-				// }}
+				style={{
+					visibility:
+						readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
+				}}
 			>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
@@ -2301,92 +2301,94 @@ export const OkrListing: React.FC<any> = (props) => {
 					)}
 				</Fragment>
 			)}
-			<Box className='okr-tab-panel'>
-				{currentUser ? (
-					getListing()
-				) : (
-					<>
-						<OkrTabPanel value={tabValue} index={0}>
-							{getListing()}
-						</OkrTabPanel>
-						<OkrTabPanel value={tabValue} index={1}>
-							<OkrCard
-								{...props}
-								userDetail={userDetail}
-								fetchOkr={fetchOkr}
-								openTeamDetails={openTeamDetails}
-								saveActionType={saveActionType}
-								setSaveActionType={setSaveActionType}
-								tabValue={tabValue}
-								isListOkrResult={listOkrResult}
-								goalDetail={goalDetail}
-								showAddGoalForm={showAddGoalForm}
-								setGoalDetail={setGoalDetail}
-								setIsGoalCreated={setIsGoalCreated}
-								saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
-								setFormSubmit={setFormSubmit}
-								formSubmit={formSubmit}
-								isGoalCreated={isGoalCreated}
-								isTabChanged={isTabChanged}
-								setIsTabChanged={setIsTabChanged}
-								addObjectiveCallback={addObjectiveCallback}
-								cardDashboard={cardDashboard}
-								showApiMsgs={showApiMsgs}
-								getFilter={getFilter}
-								setOpenImportDrawer={setOpenImportDrawer}
-								year={year}
-								cycleId={cycleId}
-								setLoader={setLoader}
-								handleOpenImportDrawer={handleOpenImportDrawer}
-								openImportDrawer={openImportDrawer}
-								showAddGoalFormAndUpdateList={showAddGoalFormAndUpdateList}
-								HOME={HOME}
-								setTabValue={setTabValue}
-								getPermissionResult={getPermissionResult}
-							/>
-						</OkrTabPanel>
-						<OkrTabPanel value={tabValue} index={2}>
-							<Box className='pad-container'>
-								<DirectReportCard
-									directReportFilter={directReportFilter}
-									userDetail={userDetail}
-									year={year}
-									cycleId={cycleId}
-									{...props}
-								/>
-							</Box>
-						</OkrTabPanel>
-						<OkrTabPanel value={tabValue} index={3}>
-							<Box className='pad-container'>
-								<WeeklyCheckIns
+			{currentRoute !== 'team-view' && (
+				<Box className='okr-tab-panel'>
+					{currentUser ? (
+						getListing()
+					) : (
+						<>
+							<OkrTabPanel value={tabValue} index={0}>
+								{getListing()}
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={1}>
+								<OkrCard
 									{...props}
 									userDetail={userDetail}
-									year={year}
-									cycleId={currentCycleId}
+									fetchOkr={fetchOkr}
+									openTeamDetails={openTeamDetails}
+									saveActionType={saveActionType}
+									setSaveActionType={setSaveActionType}
+									tabValue={tabValue}
+									isListOkrResult={listOkrResult}
+									goalDetail={goalDetail}
+									showAddGoalForm={showAddGoalForm}
+									setGoalDetail={setGoalDetail}
+									setIsGoalCreated={setIsGoalCreated}
+									saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+									setFormSubmit={setFormSubmit}
+									formSubmit={formSubmit}
+									isGoalCreated={isGoalCreated}
+									isTabChanged={isTabChanged}
+									setIsTabChanged={setIsTabChanged}
+									addObjectiveCallback={addObjectiveCallback}
+									cardDashboard={cardDashboard}
 									showApiMsgs={showApiMsgs}
-								/>
-							</Box>
-						</OkrTabPanel>
-						<OkrTabPanel value={tabValue} index={4}>
-							<Box className='pad-container'>
-								<OrganisationChart {...props} isOrgDashboard={true} />
-							</Box>
-						</OkrTabPanel>
-
-						<OkrTabPanel value={tabValue} index={5}>
-							<Box className='pad-container'>
-								<AlignmentMap
-									directReportFilter={directReportFilter}
-									userDetail={userDetail}
+									getFilter={getFilter}
+									setOpenImportDrawer={setOpenImportDrawer}
 									year={year}
 									cycleId={cycleId}
-									{...props}
+									setLoader={setLoader}
+									handleOpenImportDrawer={handleOpenImportDrawer}
+									openImportDrawer={openImportDrawer}
+									showAddGoalFormAndUpdateList={showAddGoalFormAndUpdateList}
+									HOME={HOME}
+									setTabValue={setTabValue}
+									getPermissionResult={getPermissionResult}
 								/>
-							</Box>
-						</OkrTabPanel>
-					</>
-				)}
-			</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={2}>
+								<Box className='pad-container'>
+									<DirectReportCard
+										directReportFilter={directReportFilter}
+										userDetail={userDetail}
+										year={year}
+										cycleId={cycleId}
+										{...props}
+									/>
+								</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={3}>
+								<Box className='pad-container'>
+									<WeeklyCheckIns
+										{...props}
+										userDetail={userDetail}
+										year={year}
+										cycleId={currentCycleId}
+										showApiMsgs={showApiMsgs}
+									/>
+								</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={4}>
+								<Box className='pad-container'>
+									<OrganisationChart {...props} isOrgDashboard={true} />
+								</Box>
+							</OkrTabPanel>
+
+							<OkrTabPanel value={tabValue} index={5}>
+								<Box className='pad-container'>
+									<AlignmentMap
+										directReportFilter={directReportFilter}
+										userDetail={userDetail}
+										year={year}
+										cycleId={cycleId}
+										{...props}
+									/>
+								</Box>
+							</OkrTabPanel>
+						</>
+					)}
+				</Box>
+			)}
 			{modalProps.open && (
 				<AlertDialog
 					module={modalProps.module ? modalProps.module : 'user'}

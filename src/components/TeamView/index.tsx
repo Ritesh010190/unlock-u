@@ -100,6 +100,11 @@ export const TeamView: React.FC<any> = (props) => {
 			window.removeEventListener('scroll', scrollTeamHeader);
 		};
 	});
+
+	useEffect(() => {
+		props.currentDashboardTab(0);
+	}, []);
+
 	return (
 		<Fragment>
 			{currentOrgData && (
