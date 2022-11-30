@@ -243,7 +243,7 @@ body {
 	min-height: 30px;
 	@include flex;
 	@include align-items(center);
-	background: $color-white;
+	background: rgba($color-white, 0.5);
 	padding: 0px 28px;
 	@include border-radius(128px);
 	.MuiMobileStepper-root {
@@ -656,6 +656,7 @@ body {
 		}
 	}
 	.page-subheader-left {
+		position: relative;
 		@include flex;
 		@include align-items(center);
 		.okr-tabs {
@@ -721,6 +722,13 @@ body {
 					}
 				}
 			}
+			.btn-circle-white.lockPurple {
+				width: 35px;
+				height: 35px;
+				min-width: 35px;
+				min-height: 35px;
+				margin-left: 10px;
+			}
 		}
 		.page-subheader-btns {
 			display: none;
@@ -736,6 +744,18 @@ body {
 	&.page-subheader-home {
 		padding-left: 25px;
 		padding-right: 25px;
+	}
+	&.alignment-page-subheader {
+		padding: 0;
+		.page-subheader-left {
+			.okr-tabs {
+				.MuiTab-root {
+					&:first-child {
+						margin-left: 0;
+					}
+				}
+			}
+		}
 	}
 	&.sticky-header {
 		background: $color-secondary2;
@@ -932,7 +952,7 @@ body {
 	position: absolute;
 	@include box-shadow(0px 0px 50px rgba(41, 41, 41, 0.16));
 	z-index: 999;
-	left: 49px !important;
+	left: 48.5px !important;
 	top: -8px;
 	transform: none !important;
 	overflow: hidden;
@@ -1004,7 +1024,7 @@ body {
 			ul {
 				padding: 0px;
 				> li {
-					padding: 8px 5px;
+					padding: 8px 8px;
 					display: block;
 					cursor: pointer;
 					@include border-radius(6px);
@@ -1142,7 +1162,7 @@ body {
 				}
 				.logo-img {
 					max-width: 127px;
-					cursor: pointer;
+					//cursor: pointer;
 				}
 				&:first-child {
 					margin-bottom: 20px;
@@ -1170,7 +1190,8 @@ body {
 /**sticky bar active css start here**/
 .sticky-bar-active {
 	.okr-listing-head-right {
-		.add-btn {
+		.add-btn,
+		.my-goal-actions {
 			display: none;
 		}
 	}

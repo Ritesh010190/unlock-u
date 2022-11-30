@@ -347,7 +347,7 @@
 }
 
 .tabs-secondary {
-	padding: 1em 3% 1em;
+	padding: 1em 0 1em;
 	@include flex;
 	@include align-items(center);
 	position: -webkit-sticky;
@@ -1807,12 +1807,12 @@
 				@include border-radius(100%);
 			}
 		}
-		.contributordetails-left{
-			.tooltip-text {			
-				display: block;			
-				max-width: 140px;			
-				overflow: hidden;			
-				text-overflow: ellipsis;			
+		.contributordetails-left {
+			.tooltip-text {
+				display: block;
+				max-width: 140px;
+				overflow: hidden;
+				text-overflow: ellipsis;
 			}
 		}
 	}

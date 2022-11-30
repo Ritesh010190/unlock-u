@@ -261,7 +261,7 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 					{filter &&
 						alignmentFilterData &&
 						alignmentFilterData.length > 0 &&
-						alignmentFilterData.slice(0, 2).map((item: any, index: any) => (
+						alignmentFilterData.slice(0, 1).map((item: any, index: any) => (
 							<Fragment>
 								{item.isChecked && (
 									<ListItem key={index}>
@@ -278,9 +278,9 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 
 					{filterApplied && (
 						<>
-							{alignmentFilterData.length > 2 && (
+							{alignmentFilterData.length > 1 && (
 								<ListItem className='more-filter-count'>
-									<Typography variant='body2'>+{alignmentFilterData.length - 2}</Typography>
+									<Typography variant='body2'>+{alignmentFilterData.length - 1}</Typography>
 								</ListItem>
 							)}
 							<ListItem className='clear-all'>

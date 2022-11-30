@@ -6,10 +6,13 @@ import { PeopleHeader } from './PeopleHeader';
 import './style.scss';
 import { getUserDetails } from '../../config/utils';
 import Header from '../../containers/Header';
+import { Box, Typography } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { listOkrResult } = props;
+	const { t } = useTranslation();
 
 	// const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
@@ -106,9 +109,18 @@ export const PageHeader: React.FC<any> = (props) => {
 			{/* {!showArchiveList && ( */}
 			{listOkrResult && currentUser && (
 				<>
-					<>
-						<Header {...props} fromTab={true} />
-					</>
+					<Box className='page-subheader' id='people-header'>
+						<Box className='page-subheader-inner'>
+							<Box className='page-subheader-left'>
+								<Box className='page-subheader-title'>
+									<Typography variant='h2'>{t('alignLabel')}</Typography>
+								</Box>
+							</Box>
+							<Box className='page-subheader-right'>
+								<Header {...props} fromTab={true} />
+							</Box>
+						</Box>
+					</Box>
 					<PeopleHeader
 						{...props}
 						currentUser={currentUser}
