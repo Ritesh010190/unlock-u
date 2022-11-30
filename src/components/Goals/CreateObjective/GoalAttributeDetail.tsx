@@ -566,7 +566,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				goalsAttribute.goalObjectiveId +
 				'&teamId=' +
 				goalsAttribute.teamId
-				
+
 			);
 		}
 		assignmentSetter({ goalTypeId: modalProps.data.teamData.length > 0 ? 1 : 2 }, modalProps.data.teamData)
@@ -866,6 +866,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										treeNodesData={treeNodesData}
 										goalsAttribute={goalsAttribute}
 										handleSelectionChange={handleSelectionChange}
+										disabledBtn={!(
+											!goalsAttribute?.goalObjectiveId ||
+											(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
+												!goalsAttribute.importedId)
+										)}
 									/>
 								</Box>
 							</Box>

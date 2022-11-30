@@ -17,11 +17,13 @@ import { CancelIcon } from '../../config/svg/Action';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 
 export const OkrTeamDropdown: React.FC<any> = (props) => {
-	const { treeNodesData, selectedTeams, handleSelectionChange } = props;
+	const { treeNodesData, selectedTeams, handleSelectionChange, disabledBtn } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const handleClick = () => {
-		setOpen((prev: Boolean) => !prev);
+		if (!disabledBtn) {
+			setOpen((prev: Boolean) => !prev);
+		}
 	};
 	const handleClickAway = () => {
 		setOpen(false);
@@ -142,26 +144,32 @@ export const OkrTeamDropdown: React.FC<any> = (props) => {
 								</Typography>
 							</Box>
 						</Box>
-						<OKRButton
-							id={'edit-btn'}
-							className={'action-btn'}
-							icon={<EditTreeIcon />}
-							title={t('editLabel')}
-							handleClick={() => {
-								handleClick()
-							}}
-						/>
-						<OKRButton
-							id={'delete-btn'}
-							className={'action-btn'}
-							icon={<CancelIcon />}
-							title={t('delete')}
-							handleClick={() => {
-								nodeClicked({
-									value: 0
-								})
-							}}
-						/>
+						{
+							!disabledBtn ?
+								<>
+									<OKRButton
+										id={'edit-btn'}
+										className={'action-btn'}
+										icon={<EditTreeIcon />}
+										title={t('editLabel')}
+										handleClick={() => {
+											handleClick()
+										}}
+									/>
+									<OKRButton
+										id={'delete-btn'}
+										className={'action-btn'}
+										icon={<CancelIcon />}
+										title={t('delete')}
+										handleClick={() => {
+											nodeClicked({
+												value: 0
+											})
+										}}
+									/>
+								</> :
+								''
+						}
 					</Box>
 			}
 		</>

@@ -5,9 +5,11 @@ import { AssignContributors } from './AssignContributors';
 import { getUserDetails } from '../../../config/utils';
 import { checkPermission } from '../../../config/rolePermission';
 import { assignOkr } from '../../Admin/AdminConstant';
+import { OkrTeamDropdown } from '../OkrTeamDropdown';
+import { Enums } from '../../../config/enums';
 
 export const AssignmentSelection: React.FC<any> = (props) => {
-	const { keyData, kr, okr, okrMasterData, durationCycleDetail, updateData, krAttrDateError, getPermissionResult } =
+	const { keyData, kr, okr, okrMasterData, durationCycleDetail, updateData, krAttrDateError, getPermissionResult, t } =
 		props;
 	const [currentGoalId, setCurrentGoalId] = useState<number>(0);
 	const [contributors, setContributors] = useState<any[]>([]);
@@ -15,6 +17,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 	const [selectedMetric, setSelectedMetric] = React.useState<any>({});
 	const [resetTeamsListingData, setResetTeamsListingData] = React.useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
+	const [treeNodesData, setTreeNodesData] = React.useState<any[] | null>([]);
 
 	useEffect(() => {
 		const { metricId, currencyId } = keyData;
@@ -38,6 +41,8 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 		}
 		if (loggedInUserDetail.isTeamLeader === false) {
 			setCurrentGoalId(2);
+		} else {
+			getUserTeams();
 		}
 	}, []);
 
@@ -67,23 +72,82 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 		}
 		updateData({ currentGoalId, 'contributors': contributorData, selectedTeams });
 	}, [currentGoalId, contributors, selectedTeams]);
-
+	
+	const getUserTeams = async () => {
+		if (!treeNodesData || treeNodesData.length === 0) {
+			const apiRes = await props.getUserTeamsData('?goalType=1&empId=' + loggedInUserDetail?.employeeId);
+			setTreeNodesData(null);
+			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+				const filteredDataset = apiRes?.data?.entityList;
+				prepareTeamData(filteredDataset || []);
+			}
+		}
+	};
+	const prepareTeamNodeData = (orgData: any, secondaryText?: string) => {
+		return {
+			label: orgData.organisationName,
+			value: orgData.organisationId,
+			imagePath: orgData.imagePath,
+			secondaryText: t('membersLabel'),
+			count: orgData.membersCount,
+			backGroundColorCode: orgData.backGroundColorCode,
+			colorCode: orgData.colorCode,
+			teamLogo: orgData.imagePath,
+			id: orgData.organisationId,
+			teamId: orgData.organisationId,
+			teamName: orgData.organisationName,
+			teamMembersCount: orgData.membersCount,
+			children: [],
+			isParent: true,
+			parentTeamBackGroundColorCode: orgData.parentTeamBackGroundColorCode,
+			parentTeamColorCode: orgData.parentTeamColorCode,
+			organisationHead: orgData.organisationHead,
+			isMyTeam: orgData.isMyTeam,
+			leaderDesignation: orgData.leaderDesignation,
+			leaderFirstName: orgData.leaderFirstName,
+			leaderImagePath: orgData.leaderImagePath,
+			leaderLastName: orgData.leaderLastName,
+		};
+	};
+	const prepareTeamData = (data: any) => {
+		let completeOrgData: any = [];
+		for (let ii = 0; ii < data?.length; ii++) {
+			let orgData = data[ii];
+			let teamObj = prepareTeamNodeData(orgData, orgData.parentName);
+			completeOrgData.push(teamObj);
+		}
+		let selVal: string[] = [];
+		selectedTeams.forEach((selectedT: any) => {
+			completeOrgData.forEach((orgData: any) => {
+				if (orgData.id === selectedT.id) {
+					orgData.isChecked = true;
+					orgData.selected = true;
+				}
+			});
+		});
+		setTreeNodesData(completeOrgData);
+	};
+	const handleSelectionChange = (item: any) => {
+		let newGoalTypeId = item.length > 0 ? 1 : 2;
+		setCurrentGoalId(newGoalTypeId);
+		setSelectedTeams(item);
+	}
 	return (
 		<Box className='okr-assign-btn-grp'>
 			{loggedInUserDetail.isTeamLeader === true && (
 				<Box className='kr-field-row assigned-btn helperText-bottom'>
-					<TeamSelection
-						{...props}
-						keyData={keyData}
-						kr={kr}
-						okr={okr}
-						currentGoalId={currentGoalId}
-						setCurrentGoalId={setCurrentGoalId}
-						contributors={contributors}
-						setContributors={setContributors}
-						selectedTeams={selectedTeams}
-						setSelectedTeams={setSelectedTeams}
-					/>
+					<Box className='drawer-input-field'>
+						<Box>
+							<FormLabel component='legend' id='team-selection'>
+								{t('okrTeamLabel')}
+							</FormLabel>
+							<OkrTeamDropdown
+								selectedTeams={selectedTeams}
+								treeNodesData={treeNodesData}
+								handleSelectionChange={handleSelectionChange}
+							/>
+						</Box>
+					</Box>
 					{krAttrDateError.type === 'assignment_error' && krAttrDateError?.error && (
 						<span className='error-txt-validation-message error-field' id='error-txt-validation-message-label'>
 							{(krAttrDateError.type === 'assignment_error' && krAttrDateError?.error) || ''}
@@ -94,6 +158,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 			{checkPermission(getPermissionResult?.employeePermissions, assignOkr) &&
 				(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) ? (
 				<AssignContributors
+					isBecomeContributor={true}
 					updatePage={props.updatePage}
 					getOwnerTeamsData={props.getOwnerTeamsData}
 					globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
