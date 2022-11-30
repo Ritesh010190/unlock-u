@@ -1024,7 +1024,7 @@ body {
 			ul {
 				padding: 0px;
 				> li {
-					padding: 8px 5px;
+					padding: 8px 8px;
 					display: block;
 					cursor: pointer;
 					@include border-radius(6px);
@@ -1162,7 +1162,7 @@ body {
 				}
 				.logo-img {
 					max-width: 127px;
-					cursor: pointer;
+					//cursor: pointer;
 				}
 				&:first-child {
 					margin-bottom: 20px;
