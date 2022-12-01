@@ -768,13 +768,26 @@ body {
 	}
 	&.alignment-page-subheader {
 		padding: 0;
+		z-index: initial;
+		.page-subheader-inner {
+			margin-top: 0px;
+			min-height: 50px;
+		}
 		.page-subheader-left {
 			.okr-tabs {
+				min-height: 50px !important;
 				.MuiTab-root {
+					min-height: 50px;
 					&:first-child {
 						margin-left: 0;
 					}
 				}
+			}
+		}
+		&.alignment-future-subheader {
+			margin-top: 0px;
+			.page-subheader-inner {
+				margin-top: 20px;
 			}
 		}
 	}

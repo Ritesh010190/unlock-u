@@ -781,8 +781,11 @@
 		margin-top: 0;
 		position: absolute;
 		width: 100%;
-		top: 72px;
-		z-index: 99;
+		top: 75px;
+		//z-index: 99;
+		p {
+			line-height: 12px;
+		}
 	}
 	&.cycle-back-amaps {
 		padding-bottom: 0;
@@ -791,7 +794,7 @@
 		margin-top: 0;
 		position: absolute;
 		width: 100%;
-		top: -13px;
+		top: 3px;
 		left: 0px;
 		z-index: 99;
 	}

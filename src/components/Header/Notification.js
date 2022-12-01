@@ -338,17 +338,17 @@ export default function Notification(props) {
 
 	const openPersonalFeedback = (type, feedbackDetails) => {
 		handleNotificationClose();
-		// setPFRedirection(true);
-		// setShowPersonalFeedback(type);
-		const details = {
-			showPersonalFeedback: type,
-			pfRedirection: true,
-			feedbackData: feedbackDetails,
-		};
-		dispatch(updateFeedbackRedirectionInfo(details));
-		setTimeout(() => {
-			history.push(ENGAGE);
-		}, 500);
+		setPFRedirection(true);
+		setShowPersonalFeedback(type);
+		// const details = {
+		// 	showPersonalFeedback: type,
+		// 	pfRedirection: true,
+		// 	feedbackData: feedbackDetails,
+		// };
+		// dispatch(updateFeedbackRedirectionInfo(details));
+		// setTimeout(() => {
+		// 	history.push(ENGAGE);
+		// }, 500);
 	};
 
 	const handleNotesDifferentCycleItem = async (e, item) => {
@@ -591,19 +591,19 @@ export default function Notification(props) {
 					const feedbackRequestId = itemArray[2] ? parseInt(itemArray[2]) : 0;
 					const pfDetail = await props.personalFeedbackDetail(`feedbackRequestId=${feedbackRequestId}`);
 					if (pfDetail.status === 200) {
-						openPersonalFeedback('give', pfDetail.data.entity);
 						setFeedbackData(pfDetail.data.entity);
+						openPersonalFeedback('give', pfDetail.data.entity);
 					}
 				} else if (type === 2) {
 					//2 --- view drawer -- if gave feedback
 					const feedbackDetailId = itemArray[2] ? parseInt(itemArray[2]) : 0;
-					openPersonalFeedback('view', { feedbackDetailId: feedbackDetailId });
 					setFeedbackData({ feedbackDetailId: feedbackDetailId });
+					openPersonalFeedback('view', { feedbackDetailId: feedbackDetailId });
 				} else if (type === 4) {
 					//4 --- given PF listing drawer -- if commented on feedback
 					const feedbackDetailId = itemArray[2] ? parseInt(itemArray[2]) : 0;
-					openPersonalFeedback('viewListing', { feedbackDetailId: feedbackDetailId });
 					setFeedbackData({ feedbackDetailId: feedbackDetailId });
+					openPersonalFeedback('viewListing', { feedbackDetailId: feedbackDetailId });
 				}
 			} else if (item.url && item.url.includes('Feedback')) {
 				const itemArray = item.url && item.url.split('/');
