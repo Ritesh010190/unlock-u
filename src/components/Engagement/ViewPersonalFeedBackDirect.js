@@ -75,6 +75,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 					endDate: endDate,
 					pageIndex: pgIndex + 1,
 					pageSize: Enums.TEN,
+					feedbackDetailId: 0,
 				};
 				dispatch(viewPersonalFeedback(requestPayload))
 					.then((response) => {
@@ -89,16 +90,16 @@ export const ViewPersonalFeedBackDirect = (props) => {
 								setShowLoadMore(false);
 							}
 
-							if (Boolean(feedbackData) && feedbackData.feedbackDetailId) {
-								setTimeout(() => {
-									setExpandViewFeedback({ feedbackDetailId: feedbackData.feedbackDetailId });
-									var element = document.getElementById('viewPF' + feedbackData.feedbackDetailId);
-									if (element) {
-										element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
-									}
-									dispatch(resetFeedbackRedirectionInfo({}));
-								}, 500);
-							}
+							// if (Boolean(feedbackData) && feedbackData.feedbackDetailId) {
+							// 	setTimeout(() => {
+							// 		setExpandViewFeedback({ feedbackDetailId: feedbackData.feedbackDetailId });
+							// 		var element = document.getElementById('viewPF' + feedbackData.feedbackDetailId);
+							// 		if (element) {
+							// 			element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+							// 		}
+							// 		dispatch(resetFeedbackRedirectionInfo({}));
+							// 	}, 500);
+							// }
 						} else {
 							setLoader(false);
 						}

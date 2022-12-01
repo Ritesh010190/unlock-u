@@ -406,8 +406,7 @@ export const ReplyPersonalFeedback = (props) => {
 						) : (
 							<ListItem className='okr-form-action-wrap'>
 								<Box className='okr-form-action'>
-									{
-									!isPeoplePage && 
+									{/* {!isPeoplePage && (
 										<Button
 											id={`view-pf-requestbtn-${data.feedbackDetailId}`}
 											className='request-btn'
@@ -416,9 +415,8 @@ export const ReplyPersonalFeedback = (props) => {
 										>
 											{t('requestOnetoOne')}
 										</Button>
-									}
-									{
-										(!isPeoplePage || isPeoplePage && data.isFeedbackEditable) && 
+									)} */}
+									{(!isPeoplePage || (isPeoplePage && data.isFeedbackEditable)) && (
 										<Button
 											className='submitBtn btn-primary '
 											type='submit'
@@ -428,7 +426,7 @@ export const ReplyPersonalFeedback = (props) => {
 										>
 											{t('reply')}
 										</Button>
-									}
+									)}
 								</Box>
 							</ListItem>
 						)}
