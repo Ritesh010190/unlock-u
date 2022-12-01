@@ -2172,7 +2172,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Box>
 				</>
 			)}
-			{!currentUser && (
+
+			{!currentUser && currentRoute !== '/team-view' && (
 				<Box
 					className='page-subheader page-subheader-home'
 					id='obj-header'
