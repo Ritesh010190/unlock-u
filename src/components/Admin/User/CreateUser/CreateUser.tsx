@@ -38,11 +38,13 @@ export const CreateUser: React.FC<any> = (props) => {
 		fileName: '',
 		fileUploaded: false,
 	});
+
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
 	const [isInviteUser, setIsInviteUser] = useState<boolean>(false);
-	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const loggedInUserDetail = getUserDetails();
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const isTrialVersion = tenantData && tenantData.isLicensed;
 
 	useEffect(() => {
 		if (isEditForm === true && editUserDetails) {
@@ -89,7 +91,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		let isValid = true;
 		let errorList: any = {};
 		let requireFields = userDataRequiredFields;
-		if (isGuidedTourShow === 'false' && isEditForm !== true) {
+		if (!isTrialVersion && isEditForm !== true) {
 			requireFields = freeTrialsRequiredFields;
 		}
 		requireFields.forEach((fieldName: string) => {
@@ -125,7 +127,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	const createUser = async (event: any) => {
 		if (validateUserForm() === true) {
 			let createUserPayload: any = prepareApiPayload(userFormData);
-			if (isGuidedTourShow === 'false' && isEditForm !== true) {
+			if (!isTrialVersion && isEditForm !== true) {
 				createUserPayload.roleId = USER_ROLE_ID;
 				createUserPayload.reportingTo = loggedInUserDetail.employeeId;
 				createUserPayload.teamId = [loggedInUserDetail.organisationId];
@@ -222,7 +224,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	};
 	const refreshOrgList = () => {
 		props.getManageOrgList();
-	}
+	};
 	const uploadBulkUser = async (e: any) => {
 		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
 			try {
