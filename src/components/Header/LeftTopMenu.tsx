@@ -193,7 +193,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<RequestOneOnOneIcon />
 									<Typography variant='h5'>{t('requestOnLabel')}</Typography>
 								</ListItem>
-								<ListItem id='feedback-link' onClick={(e) => handleMenuClick(e, 1, ENGAGE)}>
+								<ListItem
+									id='feedback-link'
+									//onClick={(e) => handleMenuClick(e, 1, ENGAGE)}
+								>
 									<GiveFeedbackIcon />
 									<Typography variant='h5'>{t('feedbackLabel')}</Typography>
 								</ListItem>
