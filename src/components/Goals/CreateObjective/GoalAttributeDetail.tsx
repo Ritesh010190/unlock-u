@@ -866,11 +866,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										treeNodesData={treeNodesData}
 										goalsAttribute={goalsAttribute}
 										handleSelectionChange={handleSelectionChange}
-										disabledBtn={!(
+										disabledBtn={false/*!(
 											!goalsAttribute?.goalObjectiveId ||
 											(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
 												!goalsAttribute.importedId)
-										)}
+											)*/}
 									/>
 								</Box>
 							</Box>

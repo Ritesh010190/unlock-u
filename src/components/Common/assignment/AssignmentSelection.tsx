@@ -11,14 +11,57 @@ import { Enums } from '../../../config/enums';
 export const AssignmentSelection: React.FC<any> = (props) => {
 	const { keyData, kr, okr, okrMasterData, durationCycleDetail, updateData, krAttrDateError, getPermissionResult, t } =
 		props;
-	const [currentGoalId, setCurrentGoalId] = useState<number>(0);
-	const [contributors, setContributors] = useState<any[]>([]);
+	const [currentGoalId, setCurrentGoalId] = useState<number>(2);
 	const [selectedTeams, setSelectedTeams] = React.useState<any>([]);
 	const [selectedMetric, setSelectedMetric] = React.useState<any>({});
 	const [resetTeamsListingData, setResetTeamsListingData] = React.useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
 	const [treeNodesData, setTreeNodesData] = React.useState<any[] | null>([]);
-
+	const contData = {
+		employeeId: loggedInUserDetail.employeeId,
+		assignmentTypeId: 2,
+		isExternal: false,
+		objectiveName: okr.objectiveName,
+		fullName: loggedInUserDetail.fullName,
+		firstName: loggedInUserDetail.firstName,
+		lastName: loggedInUserDetail.lastName,
+		designation: loggedInUserDetail.designation,
+		keyResult: '',
+		krStatusId: Enums.TWO,
+		krStatusName: t('acceptedOkr'),
+		isSelfCreation:  false,
+		score: 0,
+		startDate: okr.startDate,
+		dueDate: okr.dueDate,
+		startValue: keyData.startValue,
+		targetValue: keyData.targetValue,
+		krAssignerMessage: '',
+		imagePath: loggedInUserDetail.imagePath,
+		goalStatusId:  2,
+		cycleId: props.userSelectedCycle?.organisationCycleId || 0,
+		year: props.userSelectedCycle?.year,
+		teamId: okr.teamId,
+		teamName: okr.teamName,
+		backGroundColorCode: okr.teamOkrRequests?.length > 0 ? okr.teamOkrRequests.backGroundColorCode: '',
+		colorCode: okr.teamOkrRequests?.length > 0 ? okr.teamOkrRequests.colorCode: '',
+		isTeamSelected: false,
+		selectedMetric: {},
+		isKrOwner: true,
+		checkEdited: true,
+		goalId: okr.goalObjectiveId,
+	};
+	const [contributors, setContributors] = useState<any[]>([contData]);
+	useEffect(() => {
+		const { startValue, targetValue } = keyData;
+		if (contributors.length > 0 && contributors[0].isKrOwner && contributors[0].checkEdited &&
+			(contributors[0].startValue != startValue || contributors[0].targetValue != targetValue)
+		) {
+			let ContributorData: any = Object.assign([], contributors);
+			ContributorData[0].startValue = startValue;
+			ContributorData[0].targetValue = targetValue;
+			setContributors(ContributorData);
+		}
+	}, [keyData]);
 	useEffect(() => {
 		const { metricId, currencyId } = keyData;
 		if (metricId) {
@@ -64,8 +107,8 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 			teamId = selectedTeams[0].id;
 		}
 		if (keyData.TeamId !== teamId) {
-			contributorData = [];
-			setContributors([]);
+			contributorData = contributorData.filter((contri: any) => contri.employeeId === loggedInUserDetail.employeeId);;
+			setContributors(contributorData);
 			setResetTeamsListingData(true);
 		} else {
 			setResetTeamsListingData(false);
@@ -158,7 +201,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 			{checkPermission(getPermissionResult?.employeePermissions, assignOkr) &&
 				(currentGoalId === 2 || (currentGoalId === 1 && selectedTeams.length > 0)) ? (
 				<AssignContributors
-					isBecomeContributor={true}
+					isBecomeContributor={false}
 					updatePage={props.updatePage}
 					getOwnerTeamsData={props.getOwnerTeamsData}
 					globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
@@ -196,6 +239,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					getPermissionResult={getPermissionResult}
 					resetTeamListData={resetTeamsListingData}
 					userSelectedCycle={props.userSelectedCycle}
+					underAssign={props.underAssign}
 				/>
 			) : (
 				<></>
