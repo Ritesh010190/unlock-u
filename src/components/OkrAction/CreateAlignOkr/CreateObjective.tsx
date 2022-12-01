@@ -151,7 +151,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setObjectiveDetail({
 				...objectiveDetail,
 				owner: okr.owner,
-				isCoach: okr.isCoach,
 			});
 			setOpenDrawer(true);
 		} else if (showAttributeDrawer && (actionType === 'editKr' || actionType === 'addNewKr')) {
@@ -427,6 +426,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const handleDrawerOpen = (_event: any) => {
 		setEditModee(false);
 		setShowKr(false);
+		setGoalsAttribute({...goalsAttribute, ...objectiveDetail});
 		setOpenDrawer(true);
 	};
 
@@ -572,10 +572,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						}
 
 						if (goalsAttribute.goalTypeId === 1) {
-							data.owner =
-								goalsAttribute.isCoach === true
-									? goalsAttribute.owner
-									: goalsAttribute?.teamOkrRequests[0].organisationHead;
+							data.owner = goalsAttribute?.teamOkrRequests[0].organisationHead;
 						}
 						const selectedCycleDetails = goalsAttribute?.cycleDetailData || objectiveDetail?.cycleDetailData;
 						const response = await props.updateGoalAttributes(data);
@@ -695,7 +692,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 							linkedObjective: goalsAttribute.linkedObjective
 								? goalsAttribute.linkedObjective
 								: objectiveDetail.linkedObjective,
-							isCoach: goalsAttribute.isCoach,
+							isCoach: false,
 							cycleDetailData: goalsAttribute?.cycleDetailData || objectiveDetail?.cycleDetailData,
 							year:
 								goalsAttribute?.cycleDetailData?.year ||
