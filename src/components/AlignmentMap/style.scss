@@ -548,6 +548,14 @@
 			.page-subheader {
 				&.alignment-page-subheader {
 					padding: 0px 25px 0px;
+					margin-top: 0px;
+					.page-subheader-inner {
+						margin-top: 0px;
+						min-height: 60px;
+					}
+					.page-subheader-left {
+						padding-left: 60px;
+					}
 				}
 			}
 			.tabs-secondary {
