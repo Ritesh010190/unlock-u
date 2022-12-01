@@ -85,9 +85,9 @@
 			display: none;
 		}
 		.control-panel {
-			padding: 0 3%;
+			padding: 0 25px;
 			#toolbar_diagram {
-				right: 3.5%;
+				right: 25px;
 				position: fixed;
 				top: 10.8em;
 				z-index: 999;
@@ -352,7 +352,7 @@
 	@include align-items(center);
 	position: -webkit-sticky;
 	position: sticky;
-	top: 9em;
+	top: 0;
 	left: 0;
 	width: 100%;
 	z-index: 9;
@@ -542,6 +542,21 @@
 					height: calc(100% - 10em);
 					display: none;
 				}
+			}
+		}
+		&.people-maps-wrapper {
+			.page-subheader {
+				&.alignment-page-subheader {
+					padding: 0px 25px 0px;
+				}
+			}
+			.tabs-secondary {
+				padding-left: 25px;
+				padding-right: 25px;
+			}
+			.tabpanel-inner {
+				padding-left: 25px;
+				padding-right: 25px;
 			}
 		}
 	}

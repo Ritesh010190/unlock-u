@@ -235,7 +235,7 @@ body {
 	width: 100%;
 }
 .tenure-navigation {
-	margin: 0 15px 0 10px;
+	margin: 0 10px;
 }
 .tenure-stepper {
 	position: relative;
@@ -662,12 +662,18 @@ body {
 		.okr-tabs {
 			.MuiTab-root {
 				min-height: 68px;
-				margin: 0 0 0 25px;
+				margin: 0 0 0 20px;
 				padding: 6px 0;
 				font-size: $font-size-h5;
 				font-weight: $font-weight-regular;
 				line-height: $line-height2;
 				overflow: initial;
+			}
+		}
+		.goal-okr-filter {
+			.btn-circle-white {
+				width: 35px;
+				height: 35px;
 			}
 		}
 	}

@@ -40,6 +40,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 	useEffect(() => {
 		document.body.classList.remove('guideme-home');
 	});
+
 	return (
 		<Fragment>
 			<Box className='back-to-main back-to-main-people'>
@@ -109,12 +110,12 @@ export const PeopleHeader: React.FC<any> = (props) => {
 						<></>
 					) : (
 						<Box className='people-header-right'>
-							<PersonalFeedbackAction
+							{/* <PersonalFeedbackAction
 								{...props}
 								loggedInUser={!currentUser}
 								userDetail={userDetail}
 								listOkrResult={listOkrResult}
-							/>
+							/> */}
 						</Box>
 					)}
 				</Box>
