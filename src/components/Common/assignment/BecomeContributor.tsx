@@ -56,20 +56,20 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		const myObj =
 			objectiveKRDetails && objectiveKRDetails.okrDetails
 				? {
-						objectiveName: objectiveData?.objectiveName || '',
-						goalObjectiveId: objectiveData?.goalObjectiveId,
-						goalTypeId: objectiveData.goalTypeId,
-				  }
+					objectiveName: objectiveData?.objectiveName || '',
+					goalObjectiveId: objectiveData?.goalObjectiveId,
+					goalTypeId: objectiveData.goalTypeId,
+				}
 				: {};
 		setKRContributorDetailDashboard({ ...krContributorDetailDashboard, ...myObj });
 		let contributorsList =
 			objectiveKRDetails &&
-			objectiveKRDetails.krDetails &&
-			objectiveKRDetails.krDetails.contributors &&
-			objectiveKRDetails.krDetails.contributors.length
+				objectiveKRDetails.krDetails &&
+				objectiveKRDetails.krDetails.contributors &&
+				objectiveKRDetails.krDetails.contributors.length
 				? objectiveKRDetails.krDetails.contributors
-						.slice(0, 1)
-						.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED || items.employeeId === 0)
+					.slice(0, 1)
+					.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED || items.employeeId === 0)
 				: [];
 		if (contributorsList.length > 0) {
 			setParentData(contributorsList[0]);
@@ -284,12 +284,40 @@ export const BecomeContributor: React.FC<any> = (props) => {
 									? objectiveKRDetails.krDetails
 									: objectiveKRDetails.okrDetails
 							}
-							setCallOut={() => {}}
-							setAnchorElCallouts={() => {}}
+							setCallOut={() => { }}
+							setAnchorElCallouts={() => { }}
 							hideKrConfidence={!becomeAContributor}
 						/>
+
+						{becomeAContributor /*&& goalTypeId() === Enums.ONE*/ && (
+							<Box className='drawer-field-row'>
+								<AssignmentSelection
+									{...props}
+									keyData={
+										krContributorDetailDashboard
+									}
+									kr={
+										objectiveKRDetails && objectiveKRDetails.krDetails
+											? objectiveKRDetails.krDetails
+											: objectiveKRDetails.okrDetails
+									}
+									okr={
+										objectiveKRDetails && objectiveKRDetails.okrDetails
+											? objectiveKRDetails.okrDetails
+											: objectiveKRDetails.krDetails
+									}
+									okrMasterData={okrMasterData}
+									durationCycleDetail={durationCycleDetail}
+									krAttrDateError={krAttrDateError}
+									updateData={updateData}
+									currentUser={props.currentUser}
+									t={t}
+								/>
+							</Box>
+						)}
 					</Box>
 				</Box>
+
 				{modalProps.open && (
 					<AlertDialog
 						module={'accept'}
