@@ -588,7 +588,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='page-subheader alignment-page-subheader' id=''>
+			<Box
+				className={`page-subheader alignment-page-subheader ${
+					props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? 'alignment-future-subheader' : ''
+				}`}
+			>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
 						{/* {!currentUser && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && (

@@ -11,7 +11,7 @@ const Home: React.FC<any> = (props: any) => {
 			<Box className='page-subheader-inner'>
 				<Box className='page-subheader-left'>
 					<Box className='page-subheader-title'>
-						<Typography variant='h2'>{`Welcome ${userDetail?.firstName} ${userDetail?.lastName}`}</Typography>
+						<Typography variant='h2'>{`Welcome, ${userDetail?.firstName} ${userDetail?.lastName}`}</Typography>
 					</Box>
 				</Box>
 				<Box className='page-subheader-right'></Box>

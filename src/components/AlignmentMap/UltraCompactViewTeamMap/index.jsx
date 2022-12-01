@@ -585,7 +585,7 @@ export default class UltraCompactViewTeamMap extends SampleBase {
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
 							//height={'1500px'}
-							height={'calc(100vh - 224px)'}
+							height={'calc(100vh - 210px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							//configures data source settings

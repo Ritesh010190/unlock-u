@@ -267,10 +267,10 @@ export default class RelaxedMap extends SampleBase {
 			};
 			this.props.setAlignmentMapAction(alignmentMapAction);
 		}
-		if(nextProps.okrMasterData !== this.props.okrMasterData){
-            diagramInstance.refresh();
+		if (nextProps.okrMasterData !== this.props.okrMasterData) {
+			diagramInstance.refresh();
 			diagramTimer = setTimeout(() => {
-				this.Reset(); 
+				this.Reset();
 			}, 100);
 			return true;
 		}
@@ -671,7 +671,7 @@ export default class RelaxedMap extends SampleBase {
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
 							//height={'1500px'}
-							height={'calc(100vh - 224px)'}
+							height={!this.props.currentUser ? 'calc(100vh - 210px)' : 'calc(100vh - 140px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							//configures data source settings
