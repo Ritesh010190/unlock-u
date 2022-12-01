@@ -121,6 +121,7 @@ class Tree extends React.Component {
 		);
 		this.props.resetOkr();
 		this.props.history.push(TEAM_VIEW);
+		this.props.updateRoute(TEAM_VIEW);
 	};
 
 	handleCloseModal = async (e, type) => {

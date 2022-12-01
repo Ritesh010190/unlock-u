@@ -103,12 +103,9 @@ export const Goals: React.FC<any> = (props) => {
 			if (!Boolean(props?.okrMasterData)) {
 				props.getOkrMasterData();
 			}
-			// if (props.dashboardCurrentTab === 0 || currentUser) {
 			fetchOkr(true);
-			// }
 		}
-
-		if (userDetail.employeeId && cycleId && selectedYear && props.dashboardCurrentTab === 0) {
+		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data);
 		}
