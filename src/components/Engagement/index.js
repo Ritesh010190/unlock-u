@@ -56,36 +56,36 @@ export const Engagement = (props) => {
 					</Box>
 					<Box className='page-subheader-right'>
 						{userSelectedCycle ? (
-							<Box display='flex'>
-								<ReactDateRangePicker
-									type={'ContributorList'}
-									selectedCycleDetails={userSelectedCycle || {}}
-									startDateValue={startDateValue || new Date()}
-									endDateValue={currentDate || new Date()}
-									minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
-									maximumDate={currentDate ? new Date(currentDate) : new Date()}
-									handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
-										range && setSelectedDateRange(range);
-									}}
-									isDateRangeTextFieldVisible={true}
-									isOnlyDueDateVisible={false}
-									allCycleDetails={[]}
-									isCycleVisible={false}
-									isEndOfMonthVisible={false}
-									numberOfCalendars={Enums.TWO}
-									selectionType={'range'}
-									selectedDateRange={selectedDateRange}
-									setSelectedDateRange={setSelectedDateRange}
-								/>
-								<Box>
-									<OKRButton
-										className='btn-circle-blue'
-										icon={<ResetIcon />}
-										title={'Reset Dates'}
-										handleClick={resetCalendarDate}
+							<>
+								<Box className='engage-calender'>
+									<ReactDateRangePicker
+										type={'ContributorList'}
+										selectedCycleDetails={userSelectedCycle || {}}
+										startDateValue={startDateValue || new Date()}
+										endDateValue={currentDate || new Date()}
+										minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
+										maximumDate={currentDate ? new Date(currentDate) : new Date()}
+										handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
+											range && setSelectedDateRange(range);
+										}}
+										isDateRangeTextFieldVisible={true}
+										isOnlyDueDateVisible={false}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.TWO}
+										selectionType={'range'}
+										selectedDateRange={selectedDateRange}
+										setSelectedDateRange={setSelectedDateRange}
 									/>
 								</Box>
-							</Box>
+								<OKRButton
+									className='btn-circle-blue'
+									icon={<ResetIcon />}
+									title={'Reset Dates'}
+									handleClick={resetCalendarDate}
+								/>
+							</>
 						) : (
 							<></>
 						)}

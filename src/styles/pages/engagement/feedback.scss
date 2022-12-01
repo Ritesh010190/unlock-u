@@ -2,7 +2,7 @@
 .feedback-states-area {
 	@include flex;
 	@include align-items(center);
-	margin-bottom: 25px;
+	margin: 25px 0;
 	.feedback-state-box {
 		width: 265px;
 		background: $color-expanded-tiles;
@@ -29,6 +29,26 @@
 			background-color: rgba($color-primary1, 0.2);
 			border: 1.4px solid rgba($color-primary1, 0.5);
 			box-shadow: 2px 2px 10px rgba($color-primary2, 0.2);
+		}
+	}
+}
+.feedback-list-head {
+	@include flex;
+	@include align-items(center);
+	@include justify-content(space-between);
+	padding-top: 20px;
+	padding-bottom: 20px;
+}
+.feedback-listing-area {
+	padding: 30px;
+	background: $color-white;
+	@include border-radius(6px);
+	.MuiInputBase-root {
+		border: 1.4px solid $color-border-tile;
+	}
+	.feedback-comments-area {
+		.feedback-comments {
+			border: 1.4px solid $color-border-tile;
 		}
 	}
 }
