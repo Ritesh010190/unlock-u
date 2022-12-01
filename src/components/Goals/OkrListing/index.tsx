@@ -272,6 +272,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (backUrl.teamDetails && teamDetails) {
 					setOpenTeamDetails(teamDetails);
 				}
+				props.currentDashboardTab(1);
 				removeLocalStorageItem('backUrl');
 				removeLocalStorageItem('backUrlAlignmentMaps');
 			} else if (
@@ -281,6 +282,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			) {
 				addAlignmentFilter([]);
 				setTabValue(2);
+				props.currentDashboardTab(2);
 			} else if (
 				backUrl.tabToOpen &&
 				backUrl.tabToOpen === 'orgChart' &&
@@ -289,6 +291,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				removeLocalStorageItem('backUrl');
 				removeLocalStorageItem('backUrlAlignmentMaps');
 				setTabValue(4);
+				props.currentDashboardTab(4);
 			} else if (
 				backUrl.tabToOpen &&
 				backUrl.tabToOpen === 'checkIn' &&
@@ -297,6 +300,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				removeLocalStorageItem('backUrl');
 				removeLocalStorageItem('backUrlAlignmentMaps');
 				setTabValue(3);
+			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'AlignmentMap') {
+				setTabValue(5);
+				props.currentDashboardTab(5);
 			}
 		}
 	};
@@ -2022,6 +2028,8 @@ export const OkrListing: React.FC<any> = (props) => {
 				? 'checkIn'
 				: newValue === 4
 				? 'orgChart'
+				: newValue === 5
+				? 'AlignmentMap'
 				: newValue === 0;
 		setLocalStorageItem(
 			'globalBackUrl',

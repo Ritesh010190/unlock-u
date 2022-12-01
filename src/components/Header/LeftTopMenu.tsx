@@ -107,24 +107,34 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								>
 									<ObjectiveIcon />
 									<Typography variant='h5'>
-										<Tooltip
-											placement='top'
-											arrow
-											classes={{ popper: 'tooltip-alert' }}
-											title={
-												<List>
-													<ListItem>{t('receivedNewRequest')}</ListItem>
-													<ListItem>{t('updateConfidence')}</ListItem>
-												</List>
-											}
-										>
-											<Badge
-												variant='dot'
-												invisible={!props.confidenceAlertData}
-												className='dot-bubble'
-												overlap='circular'
-											></Badge>
-										</Tooltip>
+										{props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? (
+											<Tooltip
+												placement='top'
+												arrow
+												classes={{ popper: 'tooltip-alert' }}
+												title={
+													props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
+														<List>
+															<ListItem>{t('receivedNewRequest')}</ListItem>
+															<ListItem>{t('updateConfidence')}</ListItem>
+														</List>
+													) : props.confidenceAlertData?.isNewOkrAlert ? (
+														t('receivedNewRequest')
+													) : (
+														t('updateConfidence')
+													)
+												}
+											>
+												<Badge
+													variant='dot'
+													invisible={!props.confidenceAlertData}
+													className='dot-bubble'
+													overlap='circular'
+												></Badge>
+											</Tooltip>
+										) : (
+											''
+										)}
 										{t('myOkrsLabel')}
 									</Typography>
 								</ListItem>

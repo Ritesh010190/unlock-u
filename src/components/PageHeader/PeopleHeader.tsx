@@ -22,8 +22,9 @@ export const PeopleHeader: React.FC<any> = (props) => {
 			props.history.push(props.prevRoute);
 			props.updateRoute(props.prevRoute);
 		} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
-			props.history.push(ALIGNMENTMAPS);
-			props.updateRoute(ALIGNMENTMAPS);
+			props.currentDashboardTab(5);
+			props.history.push(HOME);
+			props.updateRoute(HOME);
 		} else {
 			props.history.push(HOME);
 			props.updateRoute(HOME);

@@ -201,6 +201,9 @@
 			.filter-chip {
 				&.dashboard-filter-chip {
 					position: static;
+					ul {
+						@include justify-content(flex-end);
+					}
 				}
 			}
 		}
