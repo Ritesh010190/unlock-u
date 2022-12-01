@@ -14,6 +14,7 @@ import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { useDispatch } from 'react-redux';
 import { giveDetailsPersonalFeedback } from '../../action/personalFeedback';
 import { Enums } from '../../config/enums';
+import { resetFeedbackRedirectionInfo } from '../../action/notification';
 
 const GivePersonalFeedbackDirect = (props) => {
 	const {
@@ -183,13 +184,19 @@ const GivePersonalFeedbackDirect = (props) => {
 				setTimeout(() => {
 					setMaxFeedbackRequestId(0);
 				}, 5000);
-				if (Boolean(feedbackData.feedbackDetailId)) {
+				if (
+					Boolean(feedbackData) &&
+					feedbackData?.feedbackProvideDetails &&
+					feedbackData?.feedbackProvideDetails.length
+				) {
+					const feedbackDetailIdInfo = feedbackData?.feedbackProvideDetails[0]?.feedbackDetailId;
 					setTimeout(() => {
-						setExpandGivenFeedback({ feedbackDetailId: feedbackData.feedbackDetailId });
-						var element = document.getElementById('viewPF' + feedbackData.feedbackDetailId);
+						setExpandGivenFeedback({ feedbackDetailId: feedbackDetailIdInfo });
+						var element = document.getElementById('viewPF' + feedbackDetailIdInfo);
 						if (element) {
 							element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 						}
+						dispatch(resetFeedbackRedirectionInfo({}));
 					}, 500);
 				}
 				setLoader(false);

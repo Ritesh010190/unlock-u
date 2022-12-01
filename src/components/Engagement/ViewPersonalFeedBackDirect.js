@@ -13,6 +13,7 @@ import { viewPersonalFeedback } from '../../action/personalFeedback';
 import { peopleViewFeedback } from '../../action/myGoal';
 import { ReplyPersonalFeedbackDirect } from './ReplyPersonalFeedbackDirect';
 import { Enums } from '../../config/enums';
+import { resetFeedbackRedirectionInfo } from '../../action/notification';
 
 export const ViewPersonalFeedBackDirect = (props) => {
 	const {
@@ -95,6 +96,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 									if (element) {
 										element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 									}
+									dispatch(resetFeedbackRedirectionInfo({}));
 								}, 500);
 							}
 						} else {
@@ -130,6 +132,7 @@ export const ViewPersonalFeedBackDirect = (props) => {
 								if (element) {
 									element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 								}
+								dispatch(resetFeedbackRedirectionInfo({}));
 							}, 500);
 						}
 					} else {
