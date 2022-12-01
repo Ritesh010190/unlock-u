@@ -275,7 +275,7 @@ export default function Feedback(props: any) {
 					<></>
 				)}
 			</Box>
-			<Box style={{ padding: 20 }}>
+			<Box>
 				{currentUser && isDownloadDisabled && (
 					<OKRButton
 						className='btn-circle-blue'
