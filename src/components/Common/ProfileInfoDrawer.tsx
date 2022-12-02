@@ -141,6 +141,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 		props.currentDashboardTab(tabToOpen);
 		props.updateRoute('/admin');
 		props.switchUser(e, 'admin', ADMIN);
+		handleClose(e);
 	};
 
 	const handleActiveAdminClass = (tab: any) => {
