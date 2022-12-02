@@ -10,7 +10,7 @@ import App from './App.js';
 import { SnackbarProvider } from 'notistack';
 import { CancelIcon } from './config/svg/Action';
 import { Button } from '@material-ui/core';
-
+// import NewRelic from 'new-relic-agent-react';
 const customHistory = createBrowserHistory(); //This maintains custom history
 const notiStackRef = React.createRef();
 const onClickDismiss = (key) => () => {

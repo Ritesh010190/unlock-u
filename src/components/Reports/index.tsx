@@ -10,14 +10,22 @@ import OrgReports from './OrgReports';
 import TeamReports from './TeamReports';
 import MyEngagementReport from './MyEngagementReport';
 import NoReports from './NoReports';
+import TeamLoadDistribution from './TeamLoadDistribution';
+import { GAevent } from '../../config/utils';
 import { Enums } from '../../config/enums';
-// import { ReportsPart2 } from './ReportsPart2';
 
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(0);
 	const { t } = useTranslation();
 	const handleTabChange = (event: any, newValue: Number) => {
+		if (newValue === 1) {
+			process.env.REACT_APP_ENV === 'trial' &&
+				GAevent('TeamReports', 'Clicked Team Reports Inside Reports Section', 'Team Reports');
+		} else if (newValue === 2) {
+			process.env.REACT_APP_ENV === 'trial' &&
+				GAevent('OrgReports', 'Clicked Org Reports Inside Reports Section', 'Org Reports');
+		}
 		setTabSelected(newValue);
 	};
 	const [isReportDataAvailable, setIsReportDataAvailable] = useState<boolean>(true);

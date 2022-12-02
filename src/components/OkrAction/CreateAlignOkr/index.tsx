@@ -46,6 +46,8 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	const anchorRef = useRef<HTMLButtonElement>(null);
 
 	const onHandleAddUserClick = (event: any) => {
+		process.env.REACT_APP_ENV === 'trial' &&
+			GAevent('TeamOKRCreation', 'Clicked Create Team OKR', 'Contribute to a Team or Colleague');
 		setCustomStyle(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : anchorEl || event.currentTarget);
 		setAddContributorOpen(true);
@@ -84,15 +86,24 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	};
 
 	const scrollTo = (e: any) => {
-		//let element = document.getElementById('dashboard');
-		if (props.isFutureCycle === true) {
-			setTimeout(function () {
-				window.scroll({ top: 90, left: 0, behavior: 'smooth' });
-			}, 500);
-		} else {
-			setTimeout(function () {
-				window.scroll({ top: 280, left: 0, behavior: 'smooth' });
-			}, 500);
+		process.env.REACT_APP_ENV === 'trial' && GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
+		let element = document.getElementById('dashboard');
+		if (element) {
+			let eleHeight = element!.offsetHeight;
+			let topPos = element!.offsetTop;
+			let finalPos = topPos + eleHeight;
+			//topPos = topPos ? topPos - 50 : 0;
+
+			//let element = document.getElementById('dashboard');
+			if (props.isFutureCycle === true) {
+				setTimeout(function () {
+					window.scroll({ top: 90, left: 0, behavior: 'smooth' });
+				}, 500);
+			} else {
+				setTimeout(function () {
+					window.scroll({ top: 280, left: 0, behavior: 'smooth' });
+				}, 500);
+			}
 		}
 	};
 
@@ -102,7 +113,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 		removeLocalStorageItem('showCallouts');
 	};
 	const closePopup = () => {
-		GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
+		// GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
 		setAnchorEl(null);
 		setOpen(false);
 	};

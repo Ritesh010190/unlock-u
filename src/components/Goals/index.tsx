@@ -20,6 +20,8 @@ import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import GuidedTour from '../Common/GuidedTour';
 import { useSelector } from 'react-redux';
+import { TeamOkrListing } from './TeamOkrListing';
+import ReactGA from 'react-ga';
 
 export const Goals: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -132,6 +134,13 @@ export const Goals: React.FC<any> = (props) => {
 			isNewObjectiveFormOpened: showAddGoal,
 		});
 	}, [showAddGoal]);
+
+	useEffect(() => {
+		if (process.env.REACT_APP_ENV === 'trial') {
+			let instanceName = window.location.hostname;
+			ReactGA.set({ userId: instanceName });
+		}
+	}, []);
 
 	const fetchDashboardProgress = () => {
 		if (userDetail.employeeId && cycleId && selectedYear) {
