@@ -75,6 +75,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<OKRButton
 						handleClick={(e) => {
 							props.currentDashboardTab(0);
+							props.updateRoute('/dashboard');
 							history.push(DASHBOARD);
 						}}
 						icon={<DashboardIcon />}
