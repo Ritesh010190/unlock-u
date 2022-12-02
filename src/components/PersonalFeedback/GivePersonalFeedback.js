@@ -126,6 +126,8 @@ const GivePersonalFeedback = (props) => {
 				feedbackData?.feedbackProvideDetails[0]?.feedbackDetailId
 			) {
 				getAPICall();
+			} else if (props?.showPersonalFeedback === 'viewListing' && feedbackData?.feedbackDetailId) {
+				getAPICall();
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -308,6 +310,12 @@ const GivePersonalFeedback = (props) => {
 		setLoader(true);
 		setExpandGivenFeedback(null);
 		if (type === 1) {
+			const feedbackDetailIdValue =
+				props?.showPersonalFeedback === 'viewListing' && feedbackData?.feedbackDetailId
+					? feedbackData?.feedbackDetailId
+					: Boolean(feedbackData) && feedbackData?.feedbackProvideDetails && feedbackData?.feedbackProvideDetails.length
+					? feedbackData?.feedbackProvideDetails[0]?.feedbackDetailId || 0
+					: 0;
 			const requestPayload = {
 				employeeId: userDetail.employeeId,
 				sortOrder: sort,
@@ -316,10 +324,7 @@ const GivePersonalFeedback = (props) => {
 				endDate: new Date(),
 				pageIndex: 1,
 				pageSize: 10,
-				feedbackDetailId:
-					Boolean(feedbackData) && feedbackData?.feedbackProvideDetails && feedbackData?.feedbackProvideDetails.length
-						? feedbackData?.feedbackProvideDetails[0]?.feedbackDetailId || 0
-						: 0,
+				feedbackDetailId: feedbackDetailIdValue,
 			};
 			Promise.allSettled([
 				getCriteriaMaster(`typeId=${1}`),
@@ -367,6 +372,12 @@ const GivePersonalFeedback = (props) => {
 					setLoader(false);
 				});
 		} else {
+			const feedbackDetailIdValue =
+				props?.showPersonalFeedback === 'viewListing' && feedbackData?.feedbackDetailId
+					? feedbackData?.feedbackDetailId
+					: Boolean(feedbackData) && feedbackData?.feedbackProvideDetails && feedbackData?.feedbackProvideDetails.length
+					? feedbackData?.feedbackProvideDetails[0]?.feedbackDetailId || 0
+					: 0;
 			const requestPayload = {
 				employeeId: userDetail.employeeId,
 				sortOrder: sort,
@@ -375,10 +386,7 @@ const GivePersonalFeedback = (props) => {
 				endDate: new Date(),
 				pageIndex: 1,
 				pageSize: 10,
-				feedbackDetailId:
-					Boolean(feedbackData) && feedbackData?.feedbackProvideDetails && feedbackData?.feedbackProvideDetails.length
-						? feedbackData?.feedbackProvideDetails[0]?.feedbackDetailId || 0
-						: 0,
+				feedbackDetailId: feedbackDetailIdValue,
 			};
 			giveDetailsPersonalFeedback(requestPayload)
 				.then((response) => {
@@ -390,12 +398,8 @@ const GivePersonalFeedback = (props) => {
 					setTimeout(() => {
 						setMaxFeedbackRequestId(0);
 					}, 5000);
-					if (
-						Boolean(feedbackData) &&
-						feedbackData?.feedbackProvideDetails &&
-						feedbackData?.feedbackProvideDetails.length
-					) {
-						const feedbackDetailIdInfo = feedbackData?.feedbackProvideDetails[0]?.feedbackDetailId;
+					if (feedbackDetailIdValue) {
+						const feedbackDetailIdInfo = feedbackDetailIdValue;
 						setTimeout(() => {
 							setExpandGivenFeedback({ feedbackDetailId: feedbackDetailIdInfo });
 							var element = document.getElementById('viewPF' + feedbackDetailIdInfo);
