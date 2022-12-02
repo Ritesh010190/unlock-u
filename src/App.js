@@ -9,7 +9,7 @@ import './styles/syncfusion.css';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { MsalProvider } from '@azure/msal-react';
 import { msalConfig } from './config/azureAuthConfig';
-import { GAinitialize, GApageView } from './config/utils';
+import { GAinitialize, GApageView, isTrialVersion } from './config/utils';
 import './styles/base.scss';
 import Footer from './containers/Footer';
 import AlertDialog from './components/Common/Dialog';
@@ -21,10 +21,10 @@ import { WhatsNewAlert } from './components/Common/WhatsNewAlert';
  */
 
 const msalInstance = new PublicClientApplication(msalConfig);
-process.env.REACT_APP_ENV === 'trial' && GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
+isTrialVersion() && GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
 const App = (props) => {
 	useEffect(() => {
-		process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
+		isTrialVersion() && GApageView(window.location.pathname + window.location.search);
 		//console.log = console.warn = console.error = () => {};
 	}, []);
 	const isSessionExpire = useSelector((state) => state?.commonReducer?.isSessionExpire);

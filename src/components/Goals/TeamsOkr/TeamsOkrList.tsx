@@ -6,7 +6,7 @@ import { Enums } from '../../../config/enums';
 import { DurationCycleDetailProps } from '../dataTypes';
 import { ObjectiveList } from '../OkrListing/ObjectiveList';
 import { StandaloneKrList } from '../OkrListing/StandaloneKrList';
-import { getFullName, getUserDetails, GAevent } from '../../../config/utils';
+import { getFullName, getUserDetails, GAevent, isTrialVersion } from '../../../config/utils';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { NoListFound } from '../NoListFound';
 import { Box } from '@material-ui/core';
@@ -338,7 +338,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		}
 	};
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
-		process.env.REACT_APP_ENV === "trial" && GAevent('AssignContributors', 'Clicked Assign Contributor', 'Assign Contributors');
+		isTrialVersion() && GAevent('AssignContributors', 'Clicked Assign Contributor', 'Assign Contributors');
 		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
 		setCustomStyle(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);

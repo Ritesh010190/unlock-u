@@ -10,6 +10,7 @@ import {
 	getCurrentUserDetails,
 	getOkrProgressDetails,
 	getSelectedCycle,
+	isTrialVersion,
 } from '../../config/utils';
 import { useSnackbar } from 'notistack';
 import clone from 'clone';
@@ -136,7 +137,7 @@ export const Goals: React.FC<any> = (props) => {
 	}, [showAddGoal]);
 
 	useEffect(() => {
-		if (process.env.REACT_APP_ENV === 'trial') {
+		if (isTrialVersion()) {
 			let instanceName = window.location.hostname;
 			ReactGA.set({ userId: instanceName });
 		}

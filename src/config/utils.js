@@ -1058,3 +1058,11 @@ export const checkNumber = (keyName, value, selectedCurrency) => {
 export const objDiff = (arrayObj1, arrayObj2) => {
 	return arrayObj1.filter((elem) => !arrayObj2.find(({ checkInDetails }) => elem.checkInDetails === checkInDetails));
 };
+
+export const isTrialVersion = () => {
+	let tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	if (tenantData && !tenantData?.isLicensed) {
+		return true;
+	}
+	return false;
+};

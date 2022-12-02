@@ -19,6 +19,7 @@ import {
 	getCurrencyIcon,
 	nextOKRObjectToEdit,
 	GAevent,
+	isTrialVersion,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
@@ -1052,8 +1053,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
-		process.env.REACT_APP_ENV === 'trial' &&
-			GAevent('AssignContributors', 'Clicked Assign Contributor', 'Assign Contributors');
+		isTrialVersion() && GAevent('AssignContributors', 'Clicked Assign Contributor', 'Assign Contributors');
 		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
 		setCustomStyle(false);
 		setCustomStyle1(false);

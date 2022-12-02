@@ -25,6 +25,7 @@ import {
 	getUserDetails,
 	getUserName,
 	GAevent,
+	isTrialVersion,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
@@ -871,7 +872,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				handleSaveClick={(event: any) => {
-					process.env.REACT_APP_ENV === 'trial' &&
+					isTrialVersion() &&
 						GAevent(
 							'SaveIndividualKeyResultFromDrawer',
 							'Clicked Save Individual Key Result From Drawer',
