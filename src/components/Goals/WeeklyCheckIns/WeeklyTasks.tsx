@@ -139,13 +139,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		}
 	};
 
-	const canEditOrModify = () => {
-		if (currentUser) {
-			return false;
-		}
-		return true;
-	};
-
 	const handleTaskUpdate = async (task: any) => {
 		let tasksCopy = [...allTasks];
 		let data = {
@@ -177,7 +170,13 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleTaskOnEnter = (e: any, task: any) => {
+	const handleTaskOnEnter = (e: any, task: any, index?: any) => {
+		const tasksCopy = [...allTasks];
+		if (e.keyCode === 27 && tasksCopy[index]) {
+			tasksCopy[index].showKrList = false;
+			setAllTasks(tasksCopy);
+			return;
+		}
 		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
 			handleTaskUpdate(task);
 		} else if (e.keyCode === 191) {
@@ -205,12 +204,12 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				task.disabled = true;
 			}
 		});
-		if (value.slice(-2) === ' /' && !tasksCopy[index]?.krLinked?.goalKeyId && _.isEmpty(tasksCopy[index]?.krLinked)) {
+		if (value.slice(-1) === '/' && !tasksCopy[index]?.krLinked?.goalKeyId && _.isEmpty(tasksCopy[index]?.krLinked)) {
 			tasksCopy[index].showKrList = true;
 		} else if (tasksCopy[index].showKrList) {
-			let lastIndex = tasksCopy[index].taskName.lastIndexOf(' /');
+			let lastIndex = tasksCopy[index].taskName.lastIndexOf('/');
 			let searchKrVal = tasksCopy[index].taskName.substring(lastIndex, tasksCopy[index].taskName.length);
-			searchKrVal = searchKrVal.split(' /')[1];
+			searchKrVal = searchKrVal.split('/')[1];
 			if (searchKrVal) {
 				let filterList = krListingCopy.filter((kr: any) => {
 					if (kr.keyDescription.toLowerCase().includes(searchKrVal.toLowerCase())) {
@@ -336,6 +335,10 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	};
 
 	const handleEnterClick = (e: any) => {
+		if (e.keyCode === 27 && openKrList) {
+			setOpenKrList(false);
+			return;
+		}
 		if (e.keyCode === 13 && editorText !== '') {
 			handleAddNewTask();
 		} else if (e.keyCode === 191) {
@@ -344,16 +347,20 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if (!openKrList) {
-			inputRef.current.focus();
+		if (canCheckInEdit()) {
+			if (!openKrList) {
+				inputRef.current.focus();
+			}
 		}
 	}, [openKrList]);
 
 	useEffect(() => {
-		if (!openDeleteDialog.open && editorText === '') {
-			inputRef.current.blur();
-		} else {
-			inputRef.current.focus();
+		if (canCheckInEdit()) {
+			if (!openDeleteDialog.open && editorText === '') {
+				inputRef.current.blur();
+			} else {
+				inputRef.current.focus();
+			}
 		}
 	}, [openDeleteDialog]);
 
@@ -371,7 +378,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 	const handleKRLink = (e: any, kr: any) => {
 		setLinkedKr(kr);
-		let lastIndex = editorText.lastIndexOf(' /');
+		let lastIndex = editorText.lastIndexOf('/');
 		setOpenKrList(false);
 		setEditorText(editorText.substring(0, lastIndex));
 		setKrListing(krListingCopy);
@@ -388,7 +395,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			});
 		} else {
 			setEditorText(value);
-			if (value.slice(-2) === ' /' && !linkedKr?.goalKeyId) {
+			if (value.slice(-1) === '/' && !linkedKr?.goalKeyId) {
 				setOpenKrList(true);
 			}
 		}
@@ -424,7 +431,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const handleLinkKrToTask = (e: any, index: number, kr: any) => {
 		const tasksCopy = [...allTasks];
 		tasksCopy[index].krLinked = kr;
-		let lastIndex = tasksCopy[index].taskName.lastIndexOf(' /');
+		let lastIndex = tasksCopy[index].taskName.lastIndexOf('/');
 		tasksCopy[index].taskName = tasksCopy[index].taskName.substring(0, lastIndex);
 		tasksCopy[index].showKrList = false;
 		setAllTasks(tasksCopy);
@@ -453,9 +460,9 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (editorText && openKrList && !linkedKr?.keyDescription) {
-			let lastIndex = editorText.lastIndexOf(' /');
+			let lastIndex = editorText.lastIndexOf('/');
 			let searchKrVal = editorText.substring(lastIndex, editorText.length);
-			searchKrVal = searchKrVal.split(' /')[1];
+			searchKrVal = searchKrVal.split('/')[1];
 			if (searchKrVal) {
 				let filterList = krListingCopy.filter((kr: any) => {
 					if (kr.keyDescription.toLowerCase().includes(searchKrVal.toLowerCase())) {
@@ -482,7 +489,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 	return (
 		<>
-			{canEditOrModify() ? (
+			{canCheckInEdit() ? (
 				<Box className='ans-box'>
 					<TextField
 						inputRef={inputRef}
@@ -650,7 +657,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 					{allTasks.map((task: any, index: number) => (
 						<Box className='ans-box'>
 							{taskText && <Box className='overlayTask' onClick={handleListClick}></Box>}
-							<Box className='accomplish-ans-box'>
+							<Box className={`accomplish-ans-box ${!canCheckInEdit() ? 'not-editable' : ''}`}>
 								<Box
 									className={`accomplish-task-box ${
 										task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : ''
@@ -684,7 +691,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 														),
 												}}
 												onBlur={(e) => handleBlurTask(e, index)}
-												onKeyDown={(e) => handleTaskOnEnter(e, task)}
+												onKeyDown={(e) => handleTaskOnEnter(e, task, index)}
 											/>
 											{task?.krLinked && task?.krLinked?.goalKeyId ? (
 												<Box
@@ -797,7 +804,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 											<Typography>{task.taskName}</Typography>
 										</Box>
 									)}
-									{canEditOrModify() && !isPastCycle && task?.isEditMode ? (
+									{canCheckInEdit() && !isPastCycle && task?.isEditMode ? (
 										<Box className='accomplish-task-actions'>
 											<OKRButton
 												className='acc-task-cancel-btn'
@@ -821,7 +828,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 									) : null}
 								</Box>
 
-								{canEditOrModify() && !task?.isCompleted && !task.disabled && !isPastCycle ? (
+								{canCheckInEdit() && !task?.isCompleted && !task.disabled && !isPastCycle ? (
 									<OKRButton
 										handleClick={(e) => handleDeleteTask(e, task)}
 										className='delete-btn'
@@ -840,7 +847,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 					<NoRecord
 						{...props}
 						noRecordHead={t('noTaskHead')}
-						noRecordMsg={canEditOrModify() ? t('noTaskMessage') : ''}
+						noRecordMsg={canCheckInEdit() ? t('noTaskMessage') : ''}
 						noRecordImg={NotesImg}
 						noImgWidth={148}
 					/>
