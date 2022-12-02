@@ -276,7 +276,13 @@ const GivePersonalFeedbackDirect = (props) => {
 
 	return (
 		<Fragment>
-			<Fragment>
+			<Box className='feedback-list-head'>
+				<Box className='feedback-list-head-left'>
+					<Typography variant='h2'>{t('feedbacksGiven')}</Typography>
+				</Box>
+				<Box className='feedback-list-head-right'></Box>
+			</Box>
+			<Box className='feedback-listing-area'>
 				<Box className='pf-filter-actions'>
 					{(Boolean(givePFList) && givePFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 						<Box className='search-btn'>
@@ -426,7 +432,7 @@ const GivePersonalFeedbackDirect = (props) => {
 				) : (
 					<></>
 				)}
-			</Fragment>
+			</Box>
 		</Fragment>
 	);
 };
