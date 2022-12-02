@@ -222,11 +222,7 @@ export const ReplyPersonalFeedback = (props) => {
 		<Fragment>
 			<Box className='comments-zoom-in animate animate-fadeIn'>
 				<List className='comments-list'>
-					<ListItem
-						alignItems='flex-start'
-						style={{ cursor: 'pointer' }}
-						onClick={() => expandGivenFeedbackDetails(data)}
-					>
+					<ListItem style={{ cursor: 'pointer' }} onClick={() => expandGivenFeedbackDetails(data)}>
 						<ListItemAvatar>
 							{Boolean(data.imagePath) ? (
 								<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
@@ -251,7 +247,7 @@ export const ReplyPersonalFeedback = (props) => {
 						<ListItem>
 							<Box className='feedback-ratings-area' id={`view-pf-${data.feedbackDetailId}`}>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
-									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+									<InputLabel htmlFor='ask-feedback-from'>
 										{`${t('giveForRatedOn')}: `}
 										{Boolean(data.criteriaName)
 											? data.criteriaName

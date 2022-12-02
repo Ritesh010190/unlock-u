@@ -678,9 +678,7 @@ const GivePersonalFeedback = (props) => {
 										<ListItem>
 											<Box className='feedback-scale drawer-field-bottom'>
 												<FormControl variant='outlined' style={{ width: '100%' }}>
-													<InputLabel htmlFor='ask-feedback-from' margin={10}>
-														{t('givingForToggleLabelPF')}
-													</InputLabel>
+													<InputLabel htmlFor='ask-feedback-from'>{t('givingForToggleLabelPF')}</InputLabel>
 													<Typography component='div'>
 														<Grid component='label' container alignItems='center' spacing={1}>
 															<Grid item>{t('givingForPraise')}</Grid>

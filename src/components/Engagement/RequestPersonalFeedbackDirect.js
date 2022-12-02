@@ -298,12 +298,6 @@ const RequestPersonalFeedbackDirect = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='feedback-list-head'>
-				<Box className='feedback-list-head-left'>
-					<Typography variant='h2'>{t('feedbacksRequested')}</Typography>
-				</Box>
-				<Box className='feedback-list-head-right'></Box>
-			</Box>
 			<Box className='feedback-listing-area requested-feedback-list'>
 				<Box className='pf-filter-actions'>
 					{(Boolean(askPFList) && askPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (

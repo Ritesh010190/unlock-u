@@ -278,12 +278,6 @@ export const PendingPersonalFeedBackDirect = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='feedback-list-head'>
-				<Box className='feedback-list-head-left'>
-					<Typography variant='h2'>{t('feedbacksRequestPending')}</Typography>
-				</Box>
-				<Box className='feedback-list-head-right'></Box>
-			</Box>
 			<Box className='feedback-listing-area'>
 				<Box className='pf-filter-actions'>
 					{(Boolean(askPFList) && askPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (

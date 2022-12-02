@@ -288,11 +288,22 @@ export default function Feedback(props: any) {
 							{t('feedbacksRequestPending')}
 						</Typography>
 					</Box>
-
+				</Box>
+			) : (
+				<></>
+			)}
+			<Box className='feedback-list-head'>
+				<Box className='feedback-list-head-left'>
+					{currentActiveTab === 1 && <Typography variant='h2'>{t('feedbacksReceived')}</Typography>}
+					{currentActiveTab === 2 && <Typography variant='h2'>{t('feedbacksRequested')}</Typography>}
+					{currentActiveTab === 3 && <Typography variant='h2'>{t('feedbacksGiven')}</Typography>}
+					{currentActiveTab === 4 && <Typography variant='h2'>{t('feedbacksRequestPending')}</Typography>}
+				</Box>
+				<Box className='feedback-list-head-right'>
 					{currentActiveTab === 2 || currentActiveTab === 3 ? (
 						<Box>
 							<OKRButton
-								className='btn-circle-blue'
+								className='add-btn'
 								icon={<AddIconSvg />}
 								title={currentActiveTab === 2 ? 'Request Feedback' : 'Give Feedback'}
 								handleClick={handleAddClick}
@@ -302,9 +313,7 @@ export default function Feedback(props: any) {
 						<></>
 					)}
 				</Box>
-			) : (
-				<></>
-			)}
+			</Box>
 			<Box>
 				{currentUser && isDownloadDisabled && (
 					<OKRButton
