@@ -339,6 +339,7 @@ export default function Header(props) {
 											<Tooltip title={`${t('homeLabel')}`} arrow placement={'right'}>
 												<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
 													<Logo />
+													<ClientLogo className='client-logo' />
 												</IconButton>
 											</Tooltip>
 										</Typography>
@@ -347,7 +348,6 @@ export default function Header(props) {
 								</Box>
 								<Box className='left-menu-bottom'>
 									<LeftBottomMenu {...props} />
-									<ClientLogo className='client-logo' />
 									<MyAccount
 										{...props}
 										profileOpen={profileOpen}

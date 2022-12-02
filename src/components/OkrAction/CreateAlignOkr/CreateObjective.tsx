@@ -897,6 +897,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						? myGoalsDetails.map((element: any, index: number) => {
 								element.goalKeyId = getGoalKeyId(element, index);
 								element.contributors.map((ele: any) => {
+									ele.targetValue = parseInt(ele.targetValue);
 									ele.krStatusId = Enums.KR_STATUS_PENDING;
 									return ele;
 								});
@@ -918,6 +919,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					? objectiveDetail.myGoalsDetails.map((element: any, index: number) => {
 							element.goalKeyId = getGoalKeyId(element, index);
 							element.contributors.map((ele: any) => {
+								ele.targetValue = parseInt(ele.targetValue);
 								ele.krStatusId = Enums.KR_STATUS_PENDING;
 								return ele;
 							});

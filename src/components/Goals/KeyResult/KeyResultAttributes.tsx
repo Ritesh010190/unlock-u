@@ -467,7 +467,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const handelTargetValueChange = (event: any) => {
 		let { value } = event.target;
 		if (value == 0) {
-			value = '';
+			value = 0;
 		}
 		checkNumber(value, 'targetValue');
 		setIsUpdated && setIsUpdated(true);
@@ -606,51 +606,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 		return teamData;
 	};
-
-	const getOkrTeamSection = () => {
-		let teamData = getTeamData();
-		if (teamData !== '') {
-			return (
-				<Box className='drawer-field-bottom ' {...({ ref: okrTeamDetailsRef } as any)}>
-					<Box className='user-info user-team-info'>
-						<Box id={`kr-team-img-${teamData.teamId}`} className='user-img'>
-							{teamData.teamLogo ? (
-								<Avatar className='avatar-default' alt={`${teamData.teamName}`} src={teamData.teamLogo} />
-							) : (
-								<Avatar
-									className='avatar-default'
-									style={{
-										backgroundColor: getRandomBackgroundColor(teamData.backGroundColorCode),
-										color: getRandomColor(teamData.colorCode),
-									}}
-								>
-									{getUserName({
-										firstName: '',
-										lastName: '',
-										fullName: teamData.teamName,
-									})}
-								</Avatar>
-							)}
-						</Box>
-						<Box className='user-info-details'>
-							<Typography id={`kr-team-name-${teamData.teamId}`} variant='h4'>
-								{teamData.teamName}
-							</Typography>
-							<Typography id={`kr-team-count-${teamData.teamId}`} variant='subtitle2'>
-								{teamData.teamMembersCount !== undefined && teamData.teamMembersCount !== 0 ? (
-									<span className='secondary-text-span'>{teamData.teamMembersCount} Members</span>
-								) : (
-									<span className='secondary-text-span'>No Member</span>
-								)}
-							</Typography>
-						</Box>
-					</Box>
-				</Box>
-			);
-		}
-		return <></>;
-	};
-
 	//callout popup
 	const [showCallouts, setShowCallouts] = useState<boolean>(false);
 	useEffect(() => {
@@ -894,7 +849,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								)}
-								{getOkrTeamSection()}
 							</Box>
 							<Box className='drawer-input-field helperText-bottom'>
 								<TextField
