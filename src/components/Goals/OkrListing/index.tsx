@@ -2229,7 +2229,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										</Tooltip>
 									)}
 
-									<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+									{/* <PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} /> */}
 									{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
 										<CreateAlignOkr
 											{...props}
