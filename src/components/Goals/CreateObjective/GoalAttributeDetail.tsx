@@ -564,8 +564,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				goalsAttribute.employeeId +
 				'&goalObjectiveId=' +
 				goalsAttribute.goalObjectiveId +
-				'&teamId=' +
-				goalsAttribute.teamId
+				'&goalType=' +
+				modalProps.data.goalTypeId
 
 			);
 		}
@@ -855,7 +855,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						)}
-						{nature !== 0 || loggedInUserDetail.isTeamLeader ? (
+						{nature !== 0 && loggedInUserDetail.isTeamLeader ? (
 							<Box className='drawer-input-field'>
 								<Box>
 									<FormLabel component='legend' id='team-selection'>
