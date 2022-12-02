@@ -1902,6 +1902,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				getPermissionResult={getPermissionResult}
 				currentUser={currentUser}
 				sendUnlockRequest={sendUnlockRequest}
+				currentRoute={currentRoute}
 				{...props}
 			/>
 		</Box>
