@@ -1,4 +1,5 @@
 export const HOME = '/unlock-me';
+export const DASHBOARD = '/dashboard';
 export const MY_GOAL = '/my-goal';
 export const PEOPLE = '/people';
 export const ALIGNMENT_MAP = '/goal-map';
@@ -21,6 +22,8 @@ export const PRIVACY_POLICY = '/privacy-policy';
 export const TERMS_OF_USE = '/terms-of-use';
 export const ADMIN_ROUTES = ['admin', 'forbidden'];
 export const UNAUTHORIZED = '/unauthorized';
+export const FEEDBACK = '/feedback';
+export const ENGAGE = '/engage';
 export const USER_ROUTES = [
 	'admin',
 	'unlock-me',
@@ -36,6 +39,8 @@ export const USER_ROUTES = [
 	'people-maps',
 	'reports',
 	'team-view',
+	'feedback',
+	'engage',
 ];
 export const VALID_ROUTES = [
 	'admin',
@@ -52,4 +57,7 @@ export const VALID_ROUTES = [
 	'people-maps',
 	'reports',
 	'team-view',
+	'feedback',
+	'engage',
+	'dashboard',
 ];

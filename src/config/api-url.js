@@ -111,7 +111,7 @@ export const UPDATE_KR_PROGRESS_VALUE = `${OkrManagement}/MyGoals/UpdateKrValue`
 export const BECOME_CONTRIBUTOR = `${OkrManagement}/MyGoals/BecomeContributor`;
 export const GET_KR_DETAIL = `${OkrManagement}/MyGoals/GoalKeyDetail`;
 export const GET_OKR_DETAIL = `${OkrManagement}/MyGoals/GoalObjectiveDetail`;
-export const RESET_OBJECTIVE = `${OkrManagement}/MyGoals/ResetOkr`;
+export const RESET_OBJECTIVE = `${OkrManagement}/MyGoals/ResetOkrType`;
 export const GET_LINK_OWNER_DATA = `${UserManagement}/Organisation/TeamDetailsById`;
 
 /** ---------- dashboard --------------- */
@@ -183,6 +183,8 @@ export const PERSONAL_FEEDBACK_OneOnOne = `${FEEDBACK_BASE_URL}/PersonalizeFeedb
 export const PERSONAL_FEEDBACK_ASK = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/AskPersonalFeedback`;
 export const PERSONAL_FEEDBACK_ASK_DETAIL = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/AskedPersonalFeedbackDetails`;
 export const PERSONAL_FEEDBACK_FETCH_GIVING_FEEDBACK = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/ProvidePersonalFeedback`;
+export const PENDING_PERSONAL_FEEDBACK = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PendingPersonalFeedback`;
+export const ALL_FEEDBACK_COUNT = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PersonalFeedbackCount`;
 export const PERSONAL_FEEDBACK_UPDATE_GIVING_FEEDBACK = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/Provide`;
 export const PERSONAL_FEEDBACK_CRITERIA_MASTER = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/CriteriaMaster`;
 export const PERSONAL_FEEDBACK_REQUEST_AGAIN = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/RequestFeedbackAgain`;
@@ -299,5 +301,3 @@ export const ADD_BULK_TEAM = `${TeamManagement}/bulk/teamupload`;
 
 //Under Assign
 export const UNDER_ASSIGNED = `${OkrManagement}/MyGoals/UnderAndOverAssign`;
-
-

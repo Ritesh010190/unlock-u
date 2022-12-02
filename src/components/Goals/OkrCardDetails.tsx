@@ -12,6 +12,10 @@ import { TeamsDashboard } from './TeamsOkr/TeamDashboard';
 import { CreateObjective } from '../OkrAction/CreateAlignOkr/CreateObjective';
 import { getLocalStorageItem } from '../../services/StorageService';
 import noRecordFound from '../../images/search-placeholder.svg';
+import { HOME } from '../../config/app-url';
+import { CreateAlignOkr } from '../OkrAction/CreateAlignOkr';
+import { checkPermission } from '../../config/rolePermission';
+import { createOkrs } from '../Admin/AdminConstant';
 
 export const OkrCardDetails: React.FC<any> = (props) => {
 	const {
@@ -28,7 +32,18 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 		cardDashboard,
 		getFilter,
 		myGoalList,
+		setOpenImportDrawer,
+		showApiMsgs,
+		setLoader,
+		handleOpenImportDrawer,
+		openImportDrawer,
+		showAddGoalFormAndUpdateList,
+		setTabValue,
+		tabValue,
+		year,
+		getPermissionResult,
 	} = props;
+
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const contributorDetails = teamsOKRDetails.contributorsLastSevenDaysProgress;
@@ -159,6 +174,17 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 						isExpandAll={isExpandAll}
 						getFilter={getFilter}
 						myGoalList={myGoalList}
+						setOpenImportDrawer={setOpenImportDrawer}
+						year={year}
+						cycleId={cycleId}
+						setLoader={setLoader}
+						handleOpenImportDrawer={handleOpenImportDrawer}
+						openImportDrawer={openImportDrawer}
+						showAddGoalFormAndUpdateList={showAddGoalFormAndUpdateList}
+						HOME={HOME}
+						setTabValue={setTabValue}
+						getPermissionResult={getPermissionResult}
+						{...props}
 					/>
 
 					<Box className='pad-container'>
@@ -182,9 +208,42 @@ export const OkrCardDetails: React.FC<any> = (props) => {
 								getFilter={getFilter}
 								myGoalList={myGoalList}
 								expandCollapseAll={expandCollapseAll}
+								setOpenImportDrawer={setOpenImportDrawer}
+								year={year}
+								cycleId={cycleId}
+								setLoader={setLoader}
+								handleOpenImportDrawer={handleOpenImportDrawer}
+								openImportDrawer={openImportDrawer}
+								showAddGoalFormAndUpdateList={showAddGoalFormAndUpdateList}
+								HOME={HOME}
+								setTabValue={setTabValue}
+								getPermissionResult={getPermissionResult}
+								{...props}
 							/>
 						))}
 					<Box className='welcome-content teams-dashboard' id='welcome-id'>
+						{props.getPermissionResult &&
+						checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
+							<Box className='okr-listing-head no-okr-head pad-container'>
+								<CreateAlignOkr
+									{...props}
+									setOpenImportDrawer={setOpenImportDrawer}
+									year={year}
+									cycleId={cycleId}
+									showApiMsgs={showApiMsgs}
+									setLoader={setLoader}
+									handleOpenImportDrawer={handleOpenImportDrawer}
+									openImportDrawer={openImportDrawer}
+									showAddGoalForm={showAddGoalFormAndUpdateList}
+									panelOpenFrom={HOME}
+									setTabValue={setTabValue}
+									myGoalList={myGoalList}
+									tabValue={tabValue}
+								/>
+							</Box>
+						) : (
+							<></>
+						)}
 						{showAddGoal ? (
 							<Fragment>
 								<NoListFound showSkeleton={true} />

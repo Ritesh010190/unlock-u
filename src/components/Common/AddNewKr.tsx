@@ -214,16 +214,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 															isButtonVisible={false}
 															max={3}
 															handleAddUserClick={() => {}}
-															loginUserAvatar={
-																okr?.isCoach === true
-																	? {
-																			firstName: okr?.ownerFirstName,
-																			lastName: okr?.ownerLastName,
-																			imagePath: okr?.ownerImagePath,
-																			employeeId: okr?.employeeId,
-																	  }
-																	: loginUserAvatar
-															}
+															loginUserAvatar={loginUserAvatar}
 															currentUser={false}
 															contributorDetailsType={true}
 														/>

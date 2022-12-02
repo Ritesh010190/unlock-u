@@ -34,11 +34,17 @@ export const Admin: React.FC<any> = (props: any) => {
 		setTabSelected(newValue);
 		props.refetchUserDetails();
 		setOrgDropdownSelected(0);
+		props.currentDashboardTab(newValue);
 	};
+
+	useEffect(() => {
+		setTabSelected(props.dashboardCurrentTab);
+	}, [props.dashboardCurrentTab]);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
 	}, [tabSelected]);
+
 	useEffect(() => {
 		if (props.currentRoute === '/admin') {
 			document.body.classList.add('admin-body-class');

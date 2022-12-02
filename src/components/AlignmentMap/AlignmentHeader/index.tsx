@@ -31,6 +31,7 @@ import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../../config/app-url';
 import Feedback from '../../Feedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import { AlignmentMap } from '../../../config/url';
+import Header from '../../../containers/Header';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -204,8 +205,9 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				props.history.push(props.prevRoute);
 				props.updateRoute(props.prevRoute);
 			} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
-				props.history.push(ALIGNMENTMAPS);
-				props.updateRoute(ALIGNMENTMAPS);
+				props.currentDashboardTab(5);
+				props.history.push(HOME);
+				props.updateRoute(HOME);
 			} else {
 				props.history.push(HOME);
 				props.updateRoute(HOME);
@@ -597,17 +599,13 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box
-				// className={
-				// 	showAddGoal === true
-				// 		? 'content-header content-header-primary create-card-active'
-				// 		: 'content-header content-header-primary'
-				// }
-				className='page-subheader page-subheader-home'
-				id=''
+				className={`page-subheader alignment-page-subheader ${
+					props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID ? 'alignment-future-subheader' : ''
+				}`}
 			>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
-						{!currentUser && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && (
+						{/* {!currentUser && props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && (
 							<Box className='back-to-main cycle-back-amaps'>
 								<Typography variant='body2'>
 									<Link className='back-to-main-link' onClick={handleBackBtn}>
@@ -616,7 +614,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 									{t('watchingOKRS', { name: `${props.userSelectedCycle?.label}` })}
 								</Typography>
 							</Box>
-						)}
+						)} */}
 						<Fragment>
 							{currentUser ? (
 								<Fragment>
@@ -658,7 +656,8 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 						</Fragment>
 					</Box>
 					<Box className={`page-subheader-right ${showAddGoal ? 'create-form-display' : ''}`}>
-						{props.alignResult && props.alignResult.isLocked && !currentUser && (
+						{props.listOkrResult && !currentUser ? <></> : <Header {...props} fromTab={true} />}
+						{/* {props.alignResult && props.alignResult.isLocked && !currentUser && (
 							<Tooltip title={`${t('lockTooltipText')}`} arrow>
 								<Button
 									disabled={currentUser ? true : false}
@@ -674,7 +673,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
 						) : (
 							<PersonalFeedbackAction {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-						)}
+						)} */}
 					</Box>
 				</Box>
 			</Box>

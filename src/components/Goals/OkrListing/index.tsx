@@ -45,6 +45,8 @@ import noRecordFound from '../../../images/search-placeholder.svg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
+import AlignmentMap from '../../../containers/AlignmentMap';
+import Header from '../../../containers/Header';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -271,6 +273,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (backUrl.teamDetails && teamDetails) {
 					setOpenTeamDetails(teamDetails);
 				}
+				props.currentDashboardTab(1);
 				removeLocalStorageItem('backUrl');
 				removeLocalStorageItem('backUrlAlignmentMaps');
 			} else if (
@@ -280,6 +283,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			) {
 				addAlignmentFilter([]);
 				setTabValue(2);
+				props.currentDashboardTab(2);
 			} else if (
 				backUrl.tabToOpen &&
 				backUrl.tabToOpen === 'orgChart' &&
@@ -288,6 +292,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				removeLocalStorageItem('backUrl');
 				removeLocalStorageItem('backUrlAlignmentMaps');
 				setTabValue(4);
+				props.currentDashboardTab(4);
 			} else if (
 				backUrl.tabToOpen &&
 				backUrl.tabToOpen === 'checkIn' &&
@@ -296,6 +301,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				removeLocalStorageItem('backUrl');
 				removeLocalStorageItem('backUrlAlignmentMaps');
 				setTabValue(3);
+			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'AlignmentMap') {
+				setTabValue(5);
+				props.currentDashboardTab(5);
 			}
 		}
 	};
@@ -677,12 +685,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		const selectedYear = getLocalStorageItem('year') || year;
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data: any = { goalKeyId: goalKeyId, currentValue: value, year: selectedYear };
-		if(confidenceValue) {
+		if (confidenceValue) {
 			data.confidenceId = confidenceValue;
 		}
 		const resp = await props.updateKrProgressValue(data);
 		if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
-			if(confidenceValue) {
+			if (confidenceValue) {
 				const confidenceData = `cycle=${cycleId}`;
 				props.getConfidenceAlertDetails(confidenceData);
 			}
@@ -699,7 +707,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				updatedList = myGoalList.map((item: any) => {
 					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
-						if(confidenceValue) {
+						if (confidenceValue) {
 							item.confidenceId = confidenceValue;
 						}
 						item.currentValue = value;
@@ -750,11 +758,11 @@ export const OkrListing: React.FC<any> = (props) => {
 											return member;
 									  })
 									: [];
-									if(confidenceValue) {
-										keys.confidenceId = confidenceValue;
-									}
+							if (confidenceValue) {
+								keys.confidenceId = confidenceValue;
+							}
 						}
-						
+
 						return keys;
 					});
 					return item;
@@ -921,7 +929,9 @@ export const OkrListing: React.FC<any> = (props) => {
 												isContributorOnly:
 													okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
 												contributors: item.contributors.filter(
-													(items: any) => (!items.isSource && items.employeeId !== userDetail.employeeId) || (items.employeeId === userDetail.employeeId && items.isKrOwner)
+													(items: any) =>
+														(!items.isSource && items.employeeId !== userDetail.employeeId) ||
+														(items.employeeId === userDetail.employeeId && items.isKrOwner)
 												),
 											};
 									  })
@@ -953,7 +963,9 @@ export const OkrListing: React.FC<any> = (props) => {
 												isContributorOnly:
 													okr.owner !== userDetail?.employeeId && okr.goalTypeId === 1 && isContributor,
 												contributors: item.contributors.filter(
-													(items: any) => (!items.isSource && items.employeeId !== userDetail.employeeId) || (items.employeeId === userDetail.employeeId && items.isKrOwner)
+													(items: any) =>
+														(!items.isSource && items.employeeId !== userDetail.employeeId) ||
+														(items.employeeId === userDetail.employeeId && items.isKrOwner)
 												),
 											};
 									  })
@@ -976,7 +988,9 @@ export const OkrListing: React.FC<any> = (props) => {
 							...kr,
 							isContributorOnly: okr.owner !== userDetail?.employeeId && isContributor,
 							contributors: kr.contributors.filter(
-								(items: any) => (!items.isSource && items.employeeId !== userDetail.employeeId) || (items.employeeId === userDetail.employeeId && items.isKrOwner)
+								(items: any) =>
+									(!items.isSource && items.employeeId !== userDetail.employeeId) ||
+									(items.employeeId === userDetail.employeeId && items.isKrOwner)
 							),
 					  }
 					: kr;
@@ -1819,7 +1833,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleOkrTypeChange = (tabValue: any) => {
 		setTabValue(0);
 		setOkrType(tabValue);
-		currentDashboardTab(tabValue);
+		// currentDashboardTab(tabValue);
 	};
 
 	const handleOkrTypeClose = () => {
@@ -1865,19 +1879,37 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const getListHeader = () => (
-		<OkrListingHead
-			sortGoalList={props.sortGoalList}
-			sortingColumn={props.sortingColumn}
-			sortOrder={props.sortOrder}
-			showArchiveList={showArchiveList}
-			expandCollapseAll={expandCollapseAll}
-			isExpandAll={isExpandAll}
-			showAddGoal={showAddGoal}
-			isFutureCycle={isFutureCycle}
-			myArchiveGoalList={myArchiveGoalList}
-			getFilter={getFilter}
-			myGoalList={myGoalList}
-		/>
+		<Box>
+			<OkrListingHead
+				sortGoalList={props.sortGoalList}
+				sortingColumn={props.sortingColumn}
+				sortOrder={props.sortOrder}
+				showArchiveList={showArchiveList}
+				expandCollapseAll={expandCollapseAll}
+				isExpandAll={isExpandAll}
+				showAddGoal={showAddGoal}
+				isFutureCycle={isFutureCycle}
+				myArchiveGoalList={myArchiveGoalList}
+				getFilter={getFilter}
+				myGoalList={myGoalList}
+				setOpenImportDrawer={setOpenImportDrawer}
+				year={year}
+				cycleId={cycleId}
+				showApiMsgs={showApiMsgs}
+				setLoader={setLoader}
+				handleOpenImportDrawer={handleOpenImportDrawer}
+				openImportDrawer={openImportDrawer}
+				showAddGoalFormAndUpdateList={showAddGoalFormAndUpdateList}
+				HOME={HOME}
+				tabValue={tabValue}
+				setTabValue={setTabValue}
+				getPermissionResult={getPermissionResult}
+				currentUser={currentUser}
+				sendUnlockRequest={sendUnlockRequest}
+				currentRoute={currentRoute}
+				{...props}
+			/>
+		</Box>
 	);
 
 	const checkRedirectToUrl = async () => {
@@ -1945,12 +1977,18 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	};
 
+	// useEffect(() => {
+	// 	if (currentDashboardTab) {
+	// 		currentDashboardTab(tabValue);
+	// 	}
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [tabValue]);
+
 	useEffect(() => {
-		if (currentDashboardTab) {
-			currentDashboardTab(tabValue);
+		if (tabValue !== props.dashboardCurrentTab) {
+			setTabValue(props.dashboardCurrentTab);
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [tabValue]);
+	}, [props.dashboardCurrentTab]);
 
 	useEffect(() => {
 		if (props.userImpersonated?.redirection && tabValue !== 0) {
@@ -1966,6 +2004,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		removeLocalStorageItem('teamId');
 		setOpenTeamDetails(null);
 		setTabValue(newValue);
+		currentDashboardTab(newValue);
 		addAlignmentFilter([]);
 		setIsTabChanged(true);
 		showAddGoalForm(false);
@@ -1980,10 +2019,10 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.updateGoalType('directReports');
 			window.scrollTo({ top: 0 });
 			props.resetAlignment();
-		} else if (newValue === 3) {
-			props.updateGoalType('checkIns');
 		} else if (newValue === 4) {
 			props.updateGoalType('organisation');
+		} else if (newValue === 5) {
+			props.updateGoalType('alignmentMaps');
 		}
 		const tabToOpen =
 			newValue === 2
@@ -1994,6 +2033,8 @@ export const OkrListing: React.FC<any> = (props) => {
 				? 'checkIn'
 				: newValue === 4
 				? 'orgChart'
+				: newValue === 5
+				? 'AlignmentMap'
 				: newValue === 0;
 		setLocalStorageItem(
 			'globalBackUrl',
@@ -2056,11 +2097,11 @@ export const OkrListing: React.FC<any> = (props) => {
 	const scrollToTop = (e: any) => {
 		if (props.isFutureCycle === true) {
 			setTimeout(function () {
-				window.scroll({ top: 90, left: 0, behavior: 'smooth' });
+				window.scroll({ top: 5, left: 0, behavior: 'smooth' });
 			}, 500);
 		} else {
 			setTimeout(function () {
-				window.scroll({ top: 280, left: 0, behavior: 'smooth' });
+				window.scroll({ top: 190, left: 0, behavior: 'smooth' });
 			}, 500);
 		}
 	};
@@ -2085,6 +2126,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.getConfidenceAlertDetails(data);
 		}
 	};
+
 	return (
 		<Fragment>
 			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
@@ -2143,17 +2185,21 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Box>
 				</>
 			)}
-			{props.dashboardProgressData && props.dashboardProgressData.hasOwnProperty('avgScore') && (
+
+			{!currentUser && currentRoute !== '/team-view' && (
 				<Box
 					className='page-subheader page-subheader-home'
 					id='obj-header'
-					style={{
-						visibility:
-							readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
-					}}
+					// style={{
+					// 	visibility:
+					// 		readOnlyView === true ? 'hidden' : !currentUser && props.listOkrSuccess !== '' ? 'visible' : 'hidden',
+					// }}
 				>
 					<Box className='page-subheader-inner'>
 						<Box className='page-subheader-left'>
+							<Box className='page-subheader-title'>
+								<Typography variant='h2'>{t('alignLabel')}</Typography>
+							</Box>
 							<OkrListingTabs
 								t={t}
 								okrType={okrType}
@@ -2172,36 +2218,41 @@ export const OkrListing: React.FC<any> = (props) => {
 							)}
 						</Box>
 						<Box className='page-subheader-right'>
-							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-								<Tooltip title={`${t('lockTooltipText')}`} arrow>
-									<Button
-										disabled={currentUser ? true : false}
-										className='btn-circle-white lockPurple'
-										onClick={() => sendUnlockRequest()}
-									>
-										<LockIcon />
-									</Button>
-								</Tooltip>
-							)}
+							<Header {...props} fromTab={true} />
+							<Box className='page-subheader-btns'>
+								<Box>
+									{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+										<Tooltip title={`${t('lockTooltipText')}`} arrow>
+											<Button
+												disabled={currentUser ? true : false}
+												className='btn-circle-white lockPurple'
+												onClick={() => sendUnlockRequest()}
+											>
+												<LockIcon />
+											</Button>
+										</Tooltip>
+									)}
 
-							<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-							{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
-								<CreateAlignOkr
-									{...props}
-									setOpenImportDrawer={setOpenImportDrawer}
-									year={year}
-									cycleId={cycleId}
-									showApiMsgs={showApiMsgs}
-									setLoader={setLoader}
-									handleOpenImportDrawer={handleOpenImportDrawer}
-									openImportDrawer={openImportDrawer}
-									showAddGoalForm={showAddGoalFormAndUpdateList}
-									panelOpenFrom={HOME}
-									setTabValue={setTabValue}
-								/>
-							) : (
-								<></>
-							)}
+									<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+									{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
+										<CreateAlignOkr
+											{...props}
+											setOpenImportDrawer={setOpenImportDrawer}
+											year={year}
+											cycleId={cycleId}
+											showApiMsgs={showApiMsgs}
+											setLoader={setLoader}
+											handleOpenImportDrawer={handleOpenImportDrawer}
+											openImportDrawer={openImportDrawer}
+											showAddGoalForm={showAddGoalFormAndUpdateList}
+											panelOpenFrom={HOME}
+											setTabValue={setTabValue}
+										/>
+									) : (
+										<></>
+									)}
+								</Box>
+							</Box>
 						</Box>
 					</Box>
 				</Box>
@@ -2257,70 +2308,94 @@ export const OkrListing: React.FC<any> = (props) => {
 					)}
 				</Fragment>
 			)}
-			<Box className='okr-tab-panel'>
-				{currentUser ? (
-					getListing()
-				) : (
-					<>
-						<OkrTabPanel value={tabValue} index={0}>
-							{getListing()}
-						</OkrTabPanel>
-						<OkrTabPanel value={tabValue} index={1}>
-							<OkrCard
-								{...props}
-								userDetail={userDetail}
-								fetchOkr={fetchOkr}
-								openTeamDetails={openTeamDetails}
-								saveActionType={saveActionType}
-								setSaveActionType={setSaveActionType}
-								tabValue={tabValue}
-								isListOkrResult={listOkrResult}
-								goalDetail={goalDetail}
-								showAddGoalForm={showAddGoalForm}
-								setGoalDetail={setGoalDetail}
-								setIsGoalCreated={setIsGoalCreated}
-								saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
-								setFormSubmit={setFormSubmit}
-								formSubmit={formSubmit}
-								isGoalCreated={isGoalCreated}
-								isTabChanged={isTabChanged}
-								setIsTabChanged={setIsTabChanged}
-								addObjectiveCallback={addObjectiveCallback}
-								cardDashboard={cardDashboard}
-								showApiMsgs={showApiMsgs}
-								getFilter={getFilter}
-							/>
-						</OkrTabPanel>
-						<OkrTabPanel value={tabValue} index={2}>
-							<Box className='pad-container'>
-								<DirectReportCard
-									directReportFilter={directReportFilter}
+			{currentRoute !== 'team-view' && (
+				<Box className='okr-tab-panel'>
+					{currentUser ? (
+						getListing()
+					) : (
+						<>
+							<OkrTabPanel value={tabValue} index={0}>
+								{getListing()}
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={1}>
+								<OkrCard
+									{...props}
 									userDetail={userDetail}
+									fetchOkr={fetchOkr}
+									openTeamDetails={openTeamDetails}
+									saveActionType={saveActionType}
+									setSaveActionType={setSaveActionType}
+									tabValue={tabValue}
+									isListOkrResult={listOkrResult}
+									goalDetail={goalDetail}
+									showAddGoalForm={showAddGoalForm}
+									setGoalDetail={setGoalDetail}
+									setIsGoalCreated={setIsGoalCreated}
+									saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+									setFormSubmit={setFormSubmit}
+									formSubmit={formSubmit}
+									isGoalCreated={isGoalCreated}
+									isTabChanged={isTabChanged}
+									setIsTabChanged={setIsTabChanged}
+									addObjectiveCallback={addObjectiveCallback}
+									cardDashboard={cardDashboard}
+									showApiMsgs={showApiMsgs}
+									getFilter={getFilter}
+									setOpenImportDrawer={setOpenImportDrawer}
 									year={year}
 									cycleId={cycleId}
-									{...props}
+									setLoader={setLoader}
+									handleOpenImportDrawer={handleOpenImportDrawer}
+									openImportDrawer={openImportDrawer}
+									showAddGoalFormAndUpdateList={showAddGoalFormAndUpdateList}
+									HOME={HOME}
+									setTabValue={setTabValue}
+									getPermissionResult={getPermissionResult}
 								/>
-							</Box>
-						</OkrTabPanel>
-						<OkrTabPanel value={tabValue} index={3}>
-							<Box className='pad-container'>
-								<WeeklyCheckIns
-									{...props}
-									userDetail={userDetail}
-									year={year}
-									cycleId={currentCycleId}
-									showApiMsgs={showApiMsgs}
-								/>
-							</Box>
-						</OkrTabPanel>
-						<OkrTabPanel value={tabValue} index={4}>
-							<Box className='pad-container'>
-								<OrganisationChart {...props} isOrgDashboard={true} />
-							</Box>
-						</OkrTabPanel>
-					</>
-				)}
-			</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={2}>
+								<Box className='pad-container'>
+									<DirectReportCard
+										directReportFilter={directReportFilter}
+										userDetail={userDetail}
+										year={year}
+										cycleId={cycleId}
+										{...props}
+									/>
+								</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={3}>
+								<Box className='pad-container'>
+									<WeeklyCheckIns
+										{...props}
+										userDetail={userDetail}
+										year={year}
+										cycleId={currentCycleId}
+										showApiMsgs={showApiMsgs}
+									/>
+								</Box>
+							</OkrTabPanel>
+							<OkrTabPanel value={tabValue} index={4}>
+								<Box className='pad-container'>
+									<OrganisationChart {...props} isOrgDashboard={true} />
+								</Box>
+							</OkrTabPanel>
+
+							<OkrTabPanel value={tabValue} index={5}>
+								<Box className='pad-container'>
+									<AlignmentMap
+										directReportFilter={directReportFilter}
+										userDetail={userDetail}
+										year={year}
+										cycleId={cycleId}
+										{...props}
+									/>
+								</Box>
+							</OkrTabPanel>
+						</>
+					)}
+				</Box>
+			)}
 			{modalProps.open && (
 				<AlertDialog
 					module={modalProps.module ? modalProps.module : 'user'}

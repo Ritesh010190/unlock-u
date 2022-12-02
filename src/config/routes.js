@@ -34,6 +34,9 @@ import {
 	VALID_ROUTES,
 	REPORTS,
 	TEAM_VIEW,
+	FEEDBACK,
+	ENGAGE,
+	DASHBOARD,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
@@ -54,6 +57,9 @@ import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
 import FreeTrial from '../containers/Guest/FreeTrial';
+import Feedback from '../components/Engagement/Feedback';
+import { Engagement } from '../components/Engagement';
+import Home from '../components/HomePage';
 // import { GApageView } from './utils';
 import Footer from '../containers/Footer';
 
@@ -393,7 +399,7 @@ export default function AppRoutes(props) {
 		} else {
 			url = url.replace('/', '');
 		}
-
+		// store.dispatch(updateRoute('/' + url));
 		checkForAuthorization(url);
 
 		const currentRoute = getLocalStorageItem('currentRoute');
@@ -408,7 +414,8 @@ export default function AppRoutes(props) {
 			<Fragment>
 				{currentRoute === ADMIN ? (
 					<div className={`admin-wrapper wrapper`}>
-						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
+						{/* <AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} /> */}
+						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={'page-container main-wrapper'}>
 							{props.children}
 							{/* <ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} /> */}
@@ -479,7 +486,8 @@ export default function AppRoutes(props) {
 
 			<RenderRoute>
 				<PrivateRoute path={ADMIN} exact component={Admin} />
-				<Route path='/' exact component={Dashboard} />
+				<Route path='/' exact component={Home} />
+				<PrivateRoute path={DASHBOARD} exact component={Home} />
 				<PrivateRoute path='/forbidden' exact component={Forbidden} />
 				<PrivateRoute path={HOME} exact component={Dashboard} />
 				<PrivateRoute path={MY_GOAL} exact component={MyGoal} />
@@ -490,6 +498,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={REPORTS} exact component={Reports} />
 				<PrivateRoute path={INSIGHT} exact component={Insight} />
 				<PrivateRoute path={TEAM_VIEW} exact component={TeamView} />
+				<PrivateRoute path={ENGAGE} exact component={Engagement} />
 			</RenderRoute>
 		</Switch>
 	);

@@ -565,19 +565,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 		if (goalDetail?.okr?.goalTypeId === 1 || objectiveDetail.goalTypeId === 1) {
 			let ownerId = null;
-			let isCoach = false;
 			if (goalDetail && goalDetail?.okr?.goalTypeId) {
 				ownerId = goalDetail.okr.owner;
-				isCoach = goalDetail.okr.isCoach;
 			} else {
 				ownerId = objectiveDetail.owner;
-				isCoach = objectiveDetail.isCoach;
 			}
 			if (
 				ownerId !== null &&
 				ownerId !== loggedInUserDetail.employeeId &&
-				goalDetail?.kr?.isContributorOnly !== true &&
-				isCoach !== true
+				goalDetail?.kr?.isContributorOnly !== true
 			) {
 				return true;
 			}
@@ -1304,8 +1300,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												<Typography className='short-des-text'>{t('noGoalTypeContributor')}</Typography>
 											</Box>
 										</Box>
-									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-										(objectiveDetail.owner !== loggedInUserDetail.employeeId &&
+									) : ((objectiveDetail.owner !== loggedInUserDetail.employeeId &&
 											goalDetail?.actionType !== 'addNewKr')) &&
 										goalDetail?.kr?.isContributorOnly !== true ? (
 										''

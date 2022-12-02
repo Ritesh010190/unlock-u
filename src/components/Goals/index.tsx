@@ -108,7 +108,6 @@ export const Goals: React.FC<any> = (props) => {
 			}
 			fetchOkr(true);
 		}
-
 		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data);
@@ -167,7 +166,7 @@ export const Goals: React.FC<any> = (props) => {
 				if (!getLocalStorageItem('recentCalled')) {
 					props.getRecentContributordDetail(data, false);
 				}
-				!currentUser && props.isCheckinSubmitted();
+				// !currentUser && props.isCheckinSubmitted();
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 
 				//==== check is highlightGoal is set and goal is exits in the list
@@ -686,8 +685,7 @@ export const Goals: React.FC<any> = (props) => {
 			const response = await addUpdateObjective(dataToSave, isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				if (
-					objectiveDetail.objectiveCycleId !== parseInt(props.userSelectedCycle.organisationCycleId) &&
-					!objectiveDetail?.isCoach
+					objectiveDetail.objectiveCycleId !== parseInt(props.userSelectedCycle.organisationCycleId)
 				) {
 					props.resetOkr();
 					setShowArchiveList(false);
@@ -709,8 +707,6 @@ export const Goals: React.FC<any> = (props) => {
 							}
 						);
 					}, 1200);
-				} else if (objectiveDetail?.isCoach && type === 3) {
-					redirectToCycle(objectiveDetail.objectiveCycleId);
 				} else {
 					setShowArchiveList(false);
 					setFormSubmit(false);

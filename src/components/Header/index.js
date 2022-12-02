@@ -24,6 +24,7 @@ import {
 	Slide,
 	DialogContent,
 	DialogContentText,
+	Button,
 } from '@material-ui/core';
 import {
 	clearLocalStorage,
@@ -34,13 +35,18 @@ import {
 import { HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
-import { getCurrentUserDetails, signalRConnection } from '../../config/utils';
+import { getCurrentUserDetails, getEncryptString, openPost, signalRConnection } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
-import { HayHandIcon } from '../../config/svg/CommonSvg';
+import { HayHandIcon, LockIcon } from '../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateUserVersion } from '../../action/common';
+import { LeftTopMenu } from './LeftTopMenu';
+import LeftBottomMenu from './LeftBottomMenu';
+import jwtDecode from 'jwt-decode';
+import CryptoJS from 'crypto-js';
+import { LEARNING } from '../../config/constant';
 
 export default function Header(props) {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -67,10 +73,11 @@ export default function Header(props) {
 	const { t } = useTranslation();
 	const currentUser = getCurrentUserDetails();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
 
 	//SignalR implement
 	useEffect(() => {
-		if (history.location.pathname === '/unlock-me' && !props.isSignalRConnected) {
+		if (history.location.pathname === '/unlock-me' && !props.isSignalRConnected && !props.fromTab) {
 			props.signalRConnectionStatus(true);
 			signalRConnection(Enums.topicNotesTag);
 			signalRConnection(Enums.topicAddContributor);
@@ -271,14 +278,28 @@ export default function Header(props) {
 		setOpenDialog(false);
 	};
 
+	const handleNavigateToLearning = () => {
+		const unique_name = jwtDecode(getLocalStorageItem('accessTokenId'))?.unique_name || '';
+		const static_token = 'poiuytrewq0987654321';
+		const body = `${unique_name}${static_token}`;
+		const hash = CryptoJS.MD5(body);
+		const paidServiceName =
+			tenantData && tenantData.paidServiceName ? getEncryptString(tenantData.paidServiceName) : '';
+		const payloadToSend = `?access_token=${accessTokenId}&securitykey(${hash})&subscription=${paidServiceName}`;
+		const params = [];
+		params['payload'] = payloadToSend;
+		openPost(LEARNING, params);
+	};
+
 	return (
 		<Fragment>
 			{userDetail && (
 				<Fragment>
-					<AppBar className='app-header' onClick={checkDrawer}>
-						<Toolbar>
-							<Box className='header-left'>
-								{userVersion?.showTooltip ? (
+					{!props.fromTab && (
+						<>
+							<header className='app-header'>
+								<Box className='left-menu-top'>
+									{/* {userVersion?.showTooltip ? (
 									<Tooltip
 										open={true}
 										title={
@@ -313,46 +334,63 @@ export default function Header(props) {
 									>
 										{open ? <LeftArrow /> : <MenuIcon />}
 									</IconButton>
-								)}
-								<Box className='app-logo'>
-									<Typography variant='h1'>
-										<Tooltip title={`${t('homeLabel')}`} arrow>
-											<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
-												<Logo />
-											</IconButton>
-										</Tooltip>
-									</Typography>
+								)} */}
+									<Box className='app-logo'>
+										<Typography variant='h1'>
+											<Tooltip title={`${t('homeLabel')}`} arrow placement={'right'}>
+												<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
+													<Logo />
+												</IconButton>
+											</Tooltip>
+										</Typography>
+									</Box>
+									<LeftTopMenu {...props} userDetail={userDetail} handleNavigateToLearning={handleNavigateToLearning} />
 								</Box>
-								<PrimarySearch {...props} />
+								<Box className='left-menu-bottom'>
+									<LeftBottomMenu {...props} />
+									<ClientLogo className='client-logo' />
+									<MyAccount
+										{...props}
+										profileOpen={profileOpen}
+										setProfileOpen={setProfileOpen}
+										loginAs={props.loginAs}
+									/>
+								</Box>
+							</header>
+							<Box className='page-loader'>
+								{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
 							</Box>
-							<nav className='main-nav' aria-label='Main'>
-								<UserNavigation {...props} userDetail={userDetail} />
-							</nav>
-							<Box className='header-right'>
-								<ClientLogo className='client-logo' />
-								<Notification {...props} />
-								<TenureNavigation {...props} handleToggle={handleToggle} />
-								<MyAccount
-									{...props}
-									profileOpen={profileOpen}
-									setProfileOpen={setProfileOpen}
-									loginAs={props.loginAs}
-								/>
-							</Box>
-						</Toolbar>
+						</>
+					)}
+					<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+						<Box className='page-subheader-right-inner'>
+							<PrimarySearch {...props} />
+							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+								<Tooltip title={`${t('lockTooltipText')}`} arrow>
+									<Button
+										disabled={currentUser ? true : false}
+										className='btn-circle-white lockPurple'
+										onClick={() => props.sendUnlockRequest()}
+									>
+										<LockIcon />
+									</Button>
+								</Tooltip>
+							)}
+							<TenureNavigation {...props} handleToggle={handleToggle} />
+							<Notification {...props} />
+						</Box>
+					</Box>
 
-						{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
-					</AppBar>
-					<Drawer
+					{/* <Drawer
 						className='drawer-nav'
 						anchor='left'
 						open={open}
 						onClose={handleDrawerClose}
-					// onEscapeKeyDown={handleDrawerClose}
-					// onBackdropClick={handleDrawerClose}
+						// onEscapeKeyDown={handleDrawerClose}
+						// onBackdropClick={handleDrawerClose}
 					>
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
-					</Drawer>
+					</Drawer> */}
 				</Fragment>
 			)}
 
@@ -377,7 +415,7 @@ export default function Header(props) {
 				</Dialog>
 			)}
 
-			{userDetail?.isImpersonatedUser && (
+			{userDetail?.isImpersonatedUser && !props.fromTab && (
 				<Dialog
 					className='search-dialog'
 					open={openDialog}

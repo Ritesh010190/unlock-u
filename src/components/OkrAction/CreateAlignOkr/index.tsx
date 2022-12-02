@@ -31,7 +31,15 @@ export interface CreateAlignOkrProps {
 	listOkrResult?: any;
 }
 export const CreateAlignOkr: React.FC<any> = (props) => {
-	const { showAddGoalForm, handleOpenImportDrawer, openImportDrawer, handleImportDrawerClose, setTabValue } = props;
+	const {
+		showAddGoalForm,
+		handleOpenImportDrawer,
+		openImportDrawer,
+		handleImportDrawerClose,
+		setTabValue,
+		myGoalList,
+		tabValue,
+	} = props;
 	const { t } = useTranslation();
 
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
@@ -87,24 +95,28 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	};
 
 	const scrollTo = (e: any) => {
+		//let element = document.getElementById('dashboard');
 		props.tenantData &&
 			props.tenantData.isLicensed &&
 			GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
-		let element = document.getElementById('dashboard');
-		if (element) {
-			let eleHeight = element!.offsetHeight;
-			let topPos = element!.offsetTop;
-			let finalPos = topPos + eleHeight;
-			//topPos = topPos ? topPos - 50 : 0;
-
-			//let element = document.getElementById('dashboard');
-			if (props.isFutureCycle === true) {
-				setTimeout(function () {
-					window.scroll({ top: 90, left: 0, behavior: 'smooth' });
-				}, 500);
+		if (props.isFutureCycle === true) {
+			setTimeout(function () {
+				window.scroll({ top: 5, left: 0, behavior: 'smooth' });
+			}, 500);
+		} else {
+			if (myGoalList && myGoalList.length === 0) {
+				if (tabValue === 0) {
+					setTimeout(function () {
+						window.scroll({ top: 190, left: 0, behavior: 'smooth' });
+					}, 500);
+				} else {
+					setTimeout(function () {
+						window.scroll({ top: 5, left: 0, behavior: 'smooth' });
+					}, 500);
+				}
 			} else {
 				setTimeout(function () {
-					window.scroll({ top: 280, left: 0, behavior: 'smooth' });
+					window.scroll({ top: 190, left: 0, behavior: 'smooth' });
 				}, 500);
 			}
 		}
@@ -120,6 +132,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
+
 	return (
 		<React.Fragment>
 			{!isLocked &&
@@ -138,7 +151,14 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 					</Tooltip>
 				)}
 
-			<Popper className='my-goal-actions' open={open || false} anchorEl={anchorEl} placement={'bottom-end'} transition>
+			<Popper
+				disablePortal={true}
+				className='my-goal-actions'
+				open={open || false}
+				anchorEl={anchorEl}
+				placement={'bottom-end'}
+				transition
+			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<Paper>
@@ -213,6 +233,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 				showApiMsgs={props.showApiMsgs}
 				setLoader={props.setLoader}
 				setTabValue={setTabValue}
+				t={t}
 				handleImportDrawerClose={(event: any, type: string) => handleImportDrawerClose(event, type)}
 			/>
 		</React.Fragment>

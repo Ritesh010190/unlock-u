@@ -8,6 +8,7 @@ export enum Enums {
 	THREE = 3,
 	FOUR = 4,
 	FIVE = 5,
+	TEN = 10,
 	TWENTY_FIVE = 25,
 	TWENTY_EIGHT = 28,
 	TWENTY_NINE = 29,
@@ -78,10 +79,10 @@ export enum Enums {
 	FUTURE_CYCLE_ID = 3,
 	CURRENT_CYCLE_ID = 2,
 	PAST_CYCLE_ID = 1,
-	
+
 	/** Checkin visibility */
 	CHECKIN_VISIBILITY_RM = 2, // Visible to Reporting Manager
-	CHECKIN_VISIBILITY_ALL = 1, //Visible to all 
+	CHECKIN_VISIBILITY_ALL = 1, //Visible to all
 
 	/** Praise status code */
 	PRAISE_HIDE = 0,

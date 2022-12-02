@@ -22,8 +22,9 @@ export const PeopleHeader: React.FC<any> = (props) => {
 			props.history.push(props.prevRoute);
 			props.updateRoute(props.prevRoute);
 		} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
-			props.history.push(ALIGNMENTMAPS);
-			props.updateRoute(ALIGNMENTMAPS);
+			props.currentDashboardTab(5);
+			props.history.push(HOME);
+			props.updateRoute(HOME);
 		} else {
 			props.history.push(HOME);
 			props.updateRoute(HOME);
@@ -40,6 +41,7 @@ export const PeopleHeader: React.FC<any> = (props) => {
 	useEffect(() => {
 		document.body.classList.remove('guideme-home');
 	});
+
 	return (
 		<Fragment>
 			<Box className='back-to-main back-to-main-people'>
@@ -109,12 +111,12 @@ export const PeopleHeader: React.FC<any> = (props) => {
 						<></>
 					) : (
 						<Box className='people-header-right'>
-							<PersonalFeedbackAction
+							{/* <PersonalFeedbackAction
 								{...props}
 								loggedInUser={!currentUser}
 								userDetail={userDetail}
 								listOkrResult={listOkrResult}
-							/>
+							/> */}
 						</Box>
 					)}
 				</Box>

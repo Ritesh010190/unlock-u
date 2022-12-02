@@ -322,16 +322,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 											isButtonVisible={false}
 											max={3}
 											handleAddUserClick={() => {}}
-											loginUserAvatar={
-												objectiveDetail?.isCoach === true
-													? {
-															firstName: objectiveDetail?.ownerFirstName,
-															lastName: objectiveDetail?.ownerLastName,
-															imagePath: objectiveDetail?.ownerImagePath,
-															employeeId: objectiveDetail?.employeeId,
-													  }
-													: loginUserAvatar
-											}
+											loginUserAvatar={loginUserAvatar}
 											currentUser={false}
 											contributorDetailsType={true}
 											showTarget={false}

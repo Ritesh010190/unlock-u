@@ -442,7 +442,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				dueDate: okr.dueDate,
 				startDate: okr.startDate,
 				isNewKey: false,
-				owner: okr.isCoach === true ? okr.owner : userDetail?.employeeId,
+				owner: userDetail?.employeeId,
 				contributors:[contData]
 			},
 		]);
@@ -1260,21 +1260,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<UserAvatarGroup
 									{...props}
 									contributorDetails={
-										okr.contributors && okr.contributors.length && !okr.isCoach
+										okr.contributors && okr.contributors.length
 											? okr.contributors
 													.slice(1, okr.contributors.length)
 													.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
-											: okr.isCoach
-											? okr.contributors
 											: []
 									}
 									okr={okr}
 									addButtonClassName='add-btn grey-out-section'
 									avatarClassName=''
-									isCoach={okr.isCoach}
 									isButtonVisible={false}
 									max={3}
-									loginUserAvatar={okr.isCoach ? false : okr}
+									loginUserAvatar={okr}
 									currentUser={currentUser}
 									contributorDetailsType={true}
 									isOnHoverVisible={!currentUser && !props.teamsOkr}
@@ -1830,7 +1827,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
 							<Box className='key-result-action'>
-								{checkIfOkrList() && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null, true) && !props.readOnlyView && (
+								{checkIfOkrList() && !isCollaboratorOkr(okr) && !props.readOnlyView && (
 									<Fragment>
 										<OKRButton
 											className='btn-add-key'
