@@ -359,7 +359,7 @@ export const PendingPersonalFeedBackDirect = (props) => {
 										</Typography>
 										<Typography variant='h6'>{getMonthDateYear(data.date)}</Typography>
 									</Box>
-									<Typography>{data.requestRemark}</Typography>
+									<Typography className='remark-link'>{data.requestRemark}</Typography>
 								</Box>
 							</Box>
 						</Box>

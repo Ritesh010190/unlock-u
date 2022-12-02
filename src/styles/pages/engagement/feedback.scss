@@ -51,4 +51,14 @@
 			border: 1.4px solid $color-border-tile;
 		}
 	}
+	&.requested-feedback-list {
+		.feedback-comments-area {
+			.requested-expand-mssg {
+				padding-left: 35px;
+			}
+		}
+	}
+	.remark-link {
+		color: $color-primary1;
+	}
 }

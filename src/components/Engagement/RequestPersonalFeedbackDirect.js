@@ -304,7 +304,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 				</Box>
 				<Box className='feedback-list-head-right'></Box>
 			</Box>
-			<Box className='feedback-listing-area'>
+			<Box className='feedback-listing-area requested-feedback-list'>
 				<Box className='pf-filter-actions'>
 					{(Boolean(askPFList) && askPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 						<Box className='search-btn'>

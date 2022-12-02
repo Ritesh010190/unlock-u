@@ -746,16 +746,18 @@ const CreateGivePersonalFeedback = (props) => {
 									</FormControl>
 								</Box>
 							) : (
-								<Box className='personal-feed-col1' display='flex' alignItems='center'>
-									{editableDetails.imagePath ? (
-										<Avatar
-											alt={`${editableDetails.firstName} ${editableDetails.lastName}`}
-											src={editableDetails.imagePath}
-										/>
-									) : (
-										<Avatar>{getUserName(editableDetails)}</Avatar>
-									)}
-									<Box>
+								<Box className='personal-feed-col1 user-info drawer-field-bottom'>
+									<Box className='user-img'>
+										{editableDetails.imagePath ? (
+											<Avatar
+												alt={`${editableDetails.firstName} ${editableDetails.lastName}`}
+												src={editableDetails.imagePath}
+											/>
+										) : (
+											<Avatar>{getUserName(editableDetails)}</Avatar>
+										)}
+									</Box>
+									<Box className='user-details'>
 										<Typography variant='h4'>
 											{editableDetails.firstName} {editableDetails.lastName}
 										</Typography>
