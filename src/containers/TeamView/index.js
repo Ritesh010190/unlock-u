@@ -57,6 +57,7 @@ import {
 	dispatchLoader,
 	underAssign,
 } from '../../action/myGoal';
+import { getOrgList } from '../../action/organization';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
 import { TeamView } from '../../components/TeamView';
@@ -71,6 +72,7 @@ import {
 	showLoader,
 	updateGoalType,
 	getUserById,
+	currentDashboardTab,
 } from '../../action/common';
 import {
 	giveFeedback,
@@ -287,6 +289,8 @@ const mapDispatchToProps = (dispatch) =>
 			showNotification,
 			updateDashboardProgress,
 			underAssign,
+			getOrgList,
+			currentDashboardTab,
 		},
 		dispatch
 	);

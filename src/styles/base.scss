@@ -47,6 +47,7 @@
 @import './pages/admin/noSearchRecord.scss';
 @import './pages/people/people.scss';
 @import './pages/organization-chart/orgChart.scss';
+@import './pages/engagement/feedback.scss';
 
 //other
 @import './globalComponents.scss';
@@ -55,8 +56,8 @@
 	padding: 0 0 3em;
 }
 .pad-container {
-	padding-left: 3% !important;
-	padding-right: 3% !important;
+	padding-left: 25px !important;
+	padding-right: 25px !important;
 }
 * {
 	font-family: $font-family-lato !important;
@@ -97,6 +98,7 @@ body {
 .wrapper {
 	padding-bottom: 3em;
 	min-height: 100vh;
+	padding-left: 65px;
 	&.user-wrapper {
 		background-color: $color-secondary2;
 	}
@@ -114,12 +116,12 @@ body {
 .main-wrapper {
 	max-width: 100%;
 	min-height: calc(100vh + 3em);
-	padding: 1.5em 0 3em;
+	padding: 1.5em 0 3em 0px;
 	position: relative;
 	z-index: 1;
 }
 .page-container {
-	padding-top: 1.5em;
+	padding-top: 0;
 	position: relative;
 }
 .top-heading-area {
@@ -1500,5 +1502,16 @@ body {
 		opacity: 0;
 		left: 50%;
 		top: 50%;
+	}
+}
+
+/** page loader css start here**/
+.page-loader {
+	position: relative;
+	#loader-bar {
+		position: fixed;
+		top: 0px;
+		left: 0px;
+		z-index: 99;
 	}
 }

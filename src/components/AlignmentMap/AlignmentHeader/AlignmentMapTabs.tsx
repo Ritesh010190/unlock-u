@@ -64,7 +64,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 		<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
 			<Tab
 				className={`not-filled-icon`}
-				icon={<ObjectiveIcon />}
+				//icon={<ObjectiveIcon />}
 				label={getTabText(t('myOkrsLabel'), isUnreadFeedback.allUnread)}
 				onClick={() => {
 					addTeamOkrFilter(null);
@@ -75,7 +75,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 				{...a11yProps(0)}
 			/>
 			<Tab
-				icon={<TeamIcon />}
+				//icon={<TeamIcon />}
 				label={getTabText(t('TeamOkrsLabel'), isUnreadFeedback.teamUnread)}
 				onClick={() => {
 					addTeamOkrFilter(null);
@@ -87,7 +87,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 
 			{props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && userDetail.directReports === true && (
 				<Tab
-					icon={<DirectReportsIcon />}
+					//icon={<DirectReportsIcon />}
 					label={t('DirectReportsLable')}
 					onClick={() => {
 						addTeamOkrFilter(null);
