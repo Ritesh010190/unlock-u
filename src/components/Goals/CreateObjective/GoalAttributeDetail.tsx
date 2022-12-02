@@ -855,7 +855,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						)}
-						{nature !== 0 && loggedInUserDetail.isTeamLeader ? (
+						{loggedInUserDetail.isTeamLeader ? (
 							<Box className='drawer-input-field'>
 								<Box>
 									<FormLabel component='legend' id='team-selection'>
