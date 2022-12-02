@@ -85,9 +85,9 @@
 			display: none;
 		}
 		.control-panel {
-			padding: 0 3%;
+			padding: 0 25px;
 			#toolbar_diagram {
-				right: 3.5%;
+				right: 25px;
 				position: fixed;
 				top: 10.8em;
 				z-index: 999;
@@ -347,12 +347,12 @@
 }
 
 .tabs-secondary {
-	padding: 1em 3% 1em;
+	padding: 1em 0 1em;
 	@include flex;
 	@include align-items(center);
 	position: -webkit-sticky;
 	position: sticky;
-	top: 9em;
+	top: 0;
 	left: 0;
 	width: 100%;
 	z-index: 9;
@@ -542,6 +542,29 @@
 					height: calc(100% - 10em);
 					display: none;
 				}
+			}
+		}
+		&.people-maps-wrapper {
+			.page-subheader {
+				&.alignment-page-subheader {
+					padding: 0px 25px 0px;
+					margin-top: 0px;
+					.page-subheader-inner {
+						margin-top: 0px;
+						min-height: 60px;
+					}
+					.page-subheader-left {
+						padding-left: 60px;
+					}
+				}
+			}
+			.tabs-secondary {
+				padding-left: 25px;
+				padding-right: 25px;
+			}
+			.tabpanel-inner {
+				padding-left: 25px;
+				padding-right: 25px;
 			}
 		}
 	}
@@ -1807,12 +1830,12 @@
 				@include border-radius(100%);
 			}
 		}
-		.contributordetails-left{
-			.tooltip-text {			
-				display: block;			
-				max-width: 140px;			
-				overflow: hidden;			
-				text-overflow: ellipsis;			
+		.contributordetails-left {
+			.tooltip-text {
+				display: block;
+				max-width: 140px;
+				overflow: hidden;
+				text-overflow: ellipsis;
 			}
 		}
 	}

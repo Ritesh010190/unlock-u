@@ -4,6 +4,9 @@ import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
+import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
+import { checkPermission } from '../../../config/rolePermission';
+import { createOkrs } from '../../Admin/AdminConstant';
 
 export const OkrListingHead: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -16,6 +19,18 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		myArchiveGoalList,
 		getFilter,
 		myGoalList,
+		setOpenImportDrawer,
+		year,
+		cycleId,
+		showApiMsgs,
+		setLoader,
+		handleOpenImportDrawer,
+		openImportDrawer,
+		showAddGoalFormAndUpdateList,
+		HOME,
+		setTabValue,
+		getPermissionResult,
+		tabValue,
 	} = props;
 	return (
 		<Box className='okr-listing-head pad-container'>
@@ -45,6 +60,26 @@ export const OkrListingHead: React.FC<any> = (props) => {
 					<Box className='goal-okr-filter alignment-map-filter'>
 						{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 					</Box>
+				)}
+
+				{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
+					<CreateAlignOkr
+						{...props}
+						setOpenImportDrawer={setOpenImportDrawer}
+						year={year}
+						cycleId={cycleId}
+						showApiMsgs={showApiMsgs}
+						setLoader={setLoader}
+						handleOpenImportDrawer={handleOpenImportDrawer}
+						openImportDrawer={openImportDrawer}
+						showAddGoalForm={showAddGoalFormAndUpdateList}
+						panelOpenFrom={HOME}
+						setTabValue={setTabValue}
+						myGoalList={myGoalList}
+						tabValue={tabValue}
+					/>
+				) : (
+					<></>
 				)}
 			</Box>
 		</Box>

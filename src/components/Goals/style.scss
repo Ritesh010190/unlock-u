@@ -458,8 +458,9 @@
 			}
 		}
 		&.dashboard-filter-chip {
+			width: 200px;
 			position: absolute;
-			right: 180px;
+			left: 100%;
 		}
 	}
 }

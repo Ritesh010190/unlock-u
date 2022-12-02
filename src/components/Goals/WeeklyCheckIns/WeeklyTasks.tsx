@@ -198,12 +198,12 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				task.disabled = true;
 			}
 		});
-		if (value.slice(-2) === ' /' && !tasksCopy[index]?.krLinked?.goalKeyId && _.isEmpty(tasksCopy[index]?.krLinked)) {
+		if (value.slice(-1) === '/' && !tasksCopy[index]?.krLinked?.goalKeyId && _.isEmpty(tasksCopy[index]?.krLinked)) {
 			tasksCopy[index].showKrList = true;
 		} else if (tasksCopy[index].showKrList) {
-			let lastIndex = tasksCopy[index].taskName.lastIndexOf(' /');
+			let lastIndex = tasksCopy[index].taskName.lastIndexOf('/');
 			let searchKrVal = tasksCopy[index].taskName.substring(lastIndex, tasksCopy[index].taskName.length);
-			searchKrVal = searchKrVal.split(' /')[1];
+			searchKrVal = searchKrVal.split('/')[1];
 			if (searchKrVal) {
 				let filterList = krListingCopy.filter((kr: any) => {
 					if (kr.keyDescription.toLowerCase().includes(searchKrVal.toLowerCase())) {
@@ -368,7 +368,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 	const handleKRLink = (e: any, kr: any) => {
 		setLinkedKr(kr);
-		let lastIndex = editorText.lastIndexOf(' /');
+		let lastIndex = editorText.lastIndexOf('/');
 		setOpenKrList(false);
 		setEditorText(editorText.substring(0, lastIndex));
 		setKrListing(krListingCopy);
@@ -385,7 +385,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			});
 		} else {
 			setEditorText(value);
-			if (value.slice(-2) === ' /' && !linkedKr?.goalKeyId) {
+			if (value.slice(-1) === '/' && !linkedKr?.goalKeyId) {
 				setOpenKrList(true);
 			}
 		}
@@ -419,9 +419,10 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	};
 
 	const handleLinkKrToTask = (e: any, index: number, kr: any) => {
+		debugger;
 		const tasksCopy = [...allTasks];
 		tasksCopy[index].krLinked = kr;
-		let lastIndex = tasksCopy[index].taskName.lastIndexOf(' /');
+		let lastIndex = tasksCopy[index].taskName.lastIndexOf('/');
 		tasksCopy[index].taskName = tasksCopy[index].taskName.substring(0, lastIndex);
 		tasksCopy[index].showKrList = false;
 		setAllTasks(tasksCopy);
@@ -450,9 +451,9 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (editorText && openKrList && !linkedKr?.keyDescription) {
-			let lastIndex = editorText.lastIndexOf(' /');
+			let lastIndex = editorText.lastIndexOf('/');
 			let searchKrVal = editorText.substring(lastIndex, editorText.length);
-			searchKrVal = searchKrVal.split(' /')[1];
+			searchKrVal = searchKrVal.split('/')[1];
 			if (searchKrVal) {
 				let filterList = krListingCopy.filter((kr: any) => {
 					if (kr.keyDescription.toLowerCase().includes(searchKrVal.toLowerCase())) {

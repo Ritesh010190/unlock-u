@@ -9,6 +9,8 @@ import {
 	cancelRequestPersonalFeedbackAPI,
 	viewPersonalFeedbackAPI,
 	personalFeedbackDetailAPI,
+	pendingPersonalFeedbackAPI,
+	getAllFeedbackCountAPI,
 } from '../services/FeedbackService';
 
 export const requestOneToOnePersonalFeedback = (data) => {
@@ -34,6 +36,19 @@ export const giveDetailsPersonalFeedback = (data) => {
 		return giveDetailsPersonalFeedbackAPI(data);
 	};
 };
+
+export const pendingPersonalFeedback = (data) => {
+	return () => {
+		return pendingPersonalFeedbackAPI(data);
+	};
+};
+
+export const getAllFeedbackCount = (data) => {
+	return () => {
+		return getAllFeedbackCountAPI(data);
+	};
+};
+
 export const giveUpdatePersonalFeedback = (data) => {
 	return () => {
 		return giveUpdatePersonalFeedbackAPI(data);

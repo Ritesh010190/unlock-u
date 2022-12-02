@@ -138,6 +138,8 @@ const mapStateToProps = (state) => {
 		teamCycleData: state.commonReducer.teamCycleDetails,
 		teamCycleDetails1: state.commonReducer.teamCycleDetails,
 		isImpersonateToastShowed: state.usersReducer.isImpersonateToastShowed,
+		confidenceAlertData: state.okrReducer.confidenceAlertData,
+		checkInResult: state.okrReducer.checkInData,
 	};
 };
 

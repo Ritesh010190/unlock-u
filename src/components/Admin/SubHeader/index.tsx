@@ -1,4 +1,4 @@
-import { Box, Button, ListItem, ListItemAvatar, ListItemText, Tooltip } from '@material-ui/core';
+import { Box, Button, ListItem, ListItemAvatar, ListItemText, Tooltip, Typography } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
@@ -57,14 +57,19 @@ export const SubHeader: React.FC<any> = (props) => {
 	return (
 		<Box className='page-subheader' id='page-admin-subheader'>
 			<Box className='page-subheader-inner'>
-				<AdminListingTabs
-					tabSelected={props.tabSelected}
-					handleTabChange={props.handleTabChange}
-					setOrgDropdownValue={props.setOrgDropdownValue}
-					setOrgDropdownSelected={setOrgDropdownSelected}
-					orgDropdownSelected={orgDropdownSelected}
-					{...props}
-				/>
+				<Box className='page-subheader-left'>
+					<Box className='page-subheader-title'>
+						<Typography variant='h2'>{t('admin')}</Typography>
+					</Box>
+					<AdminListingTabs
+						tabSelected={props.tabSelected}
+						handleTabChange={props.handleTabChange}
+						setOrgDropdownValue={props.setOrgDropdownValue}
+						setOrgDropdownSelected={setOrgDropdownSelected}
+						orgDropdownSelected={orgDropdownSelected}
+						{...props}
+					/>
+				</Box>
 
 				<Box className='page-subheader-right' id='admin-plus-icon'>
 					{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ||

@@ -57,6 +57,13 @@ export const OkrCard: React.FC<any> = (props) => {
 		tabValue,
 		cardDashboard,
 		setCardDashboard,
+		setOpenImportDrawer,
+		setLoader,
+		handleOpenImportDrawer,
+		openImportDrawer,
+		showAddGoalFormAndUpdateList,
+		setTabValue,
+		getPermissionResult,
 	} = props;
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [teamsOKR, setTeamsOKR] = useState<any>(null);
@@ -493,6 +500,7 @@ export const OkrCard: React.FC<any> = (props) => {
 		if (teamDetails && teamDetails.length) {
 			setTeamDetailsSequence(selectedTeamDetails);
 		}
+		props.addAlignmentFilter([]);
 	};
 
 	const setTeamDetailsSequence = (selectedTeamDetails: any) => {
@@ -767,6 +775,17 @@ export const OkrCard: React.FC<any> = (props) => {
 						openTeamDetails={openTeamDetails}
 						setIsProgressUpdate={setIsProgressUpdate}
 						cardDashboard={cardDashboard}
+						setOpenImportDrawer={setOpenImportDrawer}
+						year={year}
+						cycleId={cycleId}
+						setLoader={setLoader}
+						handleOpenImportDrawer={handleOpenImportDrawer}
+						openImportDrawer={openImportDrawer}
+						showAddGoalFormAndUpdateList={showAddGoalFormAndUpdateList}
+						HOME={HOME}
+						setTabValue={setTabValue}
+						getPermissionResult={getPermissionResult}
+						tabValue={tabValue}
 					/>
 				) : teamsOKRDetails && teamsOKRDetails.length === 0 ? (
 					<Box className='pad-container'>No Teams Available</Box>

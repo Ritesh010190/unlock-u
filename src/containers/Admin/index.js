@@ -79,7 +79,7 @@ import {
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../action/search';
-import { updatePage, updateRoute, getUserById, showLoader } from '../../action/common';
+import { updatePage, updateRoute, getUserById, showLoader, currentDashboardTab } from '../../action/common';
 import { Admin } from '../../components/Admin';
 import { globalSearchAPIWithTeam, searchTeamEmpAPI, searchEmployeeInRole } from '../../action/search';
 const mapStateToProps = (state) => {
@@ -161,6 +161,7 @@ const mapStateToProps = (state) => {
 		manageOrgResult: state.organizationReducer.manageOrgResult,
 		manageOrgPending: state.organizationReducer.manageOrgPending,
 		manageTeamBox: state.organizationReducer.manageTeamBox,
+		dashboardCurrentTab: state.commonReducer.dashboardCurrentTab,
 	};
 };
 
@@ -248,7 +249,8 @@ const mapDispatchToProps = (dispatch) =>
 			validateBulkEmailsUpload,
 			inviteUser,
 			getCheckinMasterData,
-			getManageOrgList ,
+			getManageOrgList,
+			currentDashboardTab,
 		},
 		dispatch
 	);
