@@ -467,7 +467,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const handelTargetValueChange = (event: any) => {
 		let { value } = event.target;
 		if (value == 0) {
-			value = '';
+			value = 0;
 		}
 		checkNumber(value, 'targetValue');
 		setIsUpdated && setIsUpdated(true);
