@@ -106,7 +106,7 @@ export const getGoalDetailObject = () => {
 		source: Enums.ZERO,
 		sequence: Enums.ZERO,
 		goalStatusId: Enums.TWO,
-		goalTypeId: 0, //default unselected
+		goalTypeId: 2, //default unselected
 		myGoalsDetails: [],
 		showCurrentTarget: false,
 		metricName: '',
