@@ -564,8 +564,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				goalsAttribute.employeeId +
 				'&goalObjectiveId=' +
 				goalsAttribute.goalObjectiveId +
-				'&teamId=' +
-				goalsAttribute.teamId
+				'&goalType=' +
+				modalProps.data.goalTypeId
 
 			);
 		}

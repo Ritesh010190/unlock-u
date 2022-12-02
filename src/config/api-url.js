@@ -111,7 +111,7 @@ export const UPDATE_KR_PROGRESS_VALUE = `${OkrManagement}/MyGoals/UpdateKrValue`
 export const BECOME_CONTRIBUTOR = `${OkrManagement}/MyGoals/BecomeContributor`;
 export const GET_KR_DETAIL = `${OkrManagement}/MyGoals/GoalKeyDetail`;
 export const GET_OKR_DETAIL = `${OkrManagement}/MyGoals/GoalObjectiveDetail`;
-export const RESET_OBJECTIVE = `${OkrManagement}/MyGoals/ResetOkrType`;
+export const RESET_OBJECTIVE = `${OkrManagement}/MyGoals/ResetOkr`;
 export const GET_LINK_OWNER_DATA = `${UserManagement}/Organisation/TeamDetailsById`;
 
 /** ---------- dashboard --------------- */
