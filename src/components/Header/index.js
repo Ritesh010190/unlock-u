@@ -35,7 +35,7 @@ import {
 import { HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
-import { getCurrentUserDetails, getEncryptString, openPost, signalRConnection } from '../../config/utils';
+import { getCurrentUserDetails, getDifferenceBetweenDates, getEncryptString, openPost, signalRConnection } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
@@ -70,6 +70,7 @@ export default function Header(props) {
 	const [impersonateUserToastOpen, setImpersonateUserToastOpen] = useState(false);
 	const [alreadyShown, setAlreadyShown] = useState(false);
 	const [openDialog, setOpenDialog] = useState(false);
+	const [showTrialDialog, setShowTrialDialog] = useState(false);
 	const { t } = useTranslation();
 	const currentUser = getCurrentUserDetails();
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
@@ -152,6 +153,25 @@ export default function Header(props) {
 		}
 		window.location = LOGIN_INITIATOR_URL;
 	}
+
+	const handleDialogCloseTrialExpiry = () => {
+		setShowTrialDialog(false);
+	};
+
+	useEffect(() => {
+		let isExpiryDialogShown = JSON.parse(getLocalStorageItem('expiryAlertShown'));
+		if (tenantData && tenantData.demoExpiryDate && !isExpiryDialogShown) {
+			setLocalStorageItem('expiryAlertShown', 'true');
+			let today = new Date();
+			let diffrenceInDate = getDifferenceBetweenDates(today, tenantData.demoExpiryDate);
+			if (diffrenceInDate <= 2) {
+				setShowTrialDialog(true);
+			}
+			setTimeout(() => {
+				setShowTrialDialog(false);
+			}, 3000);
+		}
+	}, [tenantData]);
 
 	useEffect(() => {
 		if (!currentUser && userDetail?.isImpersonatedUser && props.isImpersonateToastShowed === false) {
@@ -431,6 +451,27 @@ export default function Header(props) {
 								{t('impersonatingUser', { name: `${userDetail?.firstName} ${userDetail?.lastName}` })}
 							</Typography>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
+						</DialogContentText>
+					</DialogContent>
+				</Dialog>
+			)}
+
+			{showTrialDialog && (
+				<Dialog
+					className='search-dialog'
+					open={showTrialDialog}
+					onClose={handleDialogCloseTrialExpiry}
+					aria-labelledby='responsive-dialog-title'
+					TransitionComponent={Slide}
+					transitionDuration={{ enter: 500, exit: 800 }}
+					BackdropProps={{ invisible: true }}
+				>
+					<DialogContent>
+						<DialogContentText>
+							<Typography variant='h4' className='signalR'>
+								{t('instanceExpiryMsg')}
+							</Typography>
+							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogCloseTrialExpiry} />
 						</DialogContentText>
 					</DialogContent>
 				</Dialog>
