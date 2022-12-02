@@ -79,9 +79,11 @@ const ProfileContent = (props) => {
 						'TenantId',
 						resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
 					);
+					let data = resp.data.entity;
+					data.isLicensed = false;
 					setLocalStorageItem(
 						'TenantData',
-						resp !== null && resp.data !== null && resp.data.entity !== null ? JSON.stringify(resp.data.entity) : ''
+						resp !== null && resp.data !== null && resp.data.entity !== null ? JSON.stringify(data) : ''
 					);
 				});
 		} catch (err) {

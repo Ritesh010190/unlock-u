@@ -60,7 +60,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		if (type === 'save') {
 			if (selectedAddNewUserTab === 0) {
 				// process.env.REACT_APP_ENV === "trial" && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
-				tenantData && tenantData.isLicensed && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
+				tenantData && !tenantData.isLicensed && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
 				createUser(event);
 			} else if (selectedAddNewUserTab === 1) {
 				uploadBulkUser(event);
