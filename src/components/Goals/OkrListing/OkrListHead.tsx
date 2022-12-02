@@ -31,6 +31,7 @@ export const OkrListingHead: React.FC<any> = (props) => {
 		setTabValue,
 		getPermissionResult,
 		tabValue,
+		currentRoute,
 	} = props;
 	return (
 		<Box className='okr-listing-head pad-container'>
@@ -63,21 +64,23 @@ export const OkrListingHead: React.FC<any> = (props) => {
 				)}
 
 				{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
-					<CreateAlignOkr
-						{...props}
-						setOpenImportDrawer={setOpenImportDrawer}
-						year={year}
-						cycleId={cycleId}
-						showApiMsgs={showApiMsgs}
-						setLoader={setLoader}
-						handleOpenImportDrawer={handleOpenImportDrawer}
-						openImportDrawer={openImportDrawer}
-						showAddGoalForm={showAddGoalFormAndUpdateList}
-						panelOpenFrom={HOME}
-						setTabValue={setTabValue}
-						myGoalList={myGoalList}
-						tabValue={tabValue}
-					/>
+					currentRoute !== '/team-view' && (
+						<CreateAlignOkr
+							{...props}
+							setOpenImportDrawer={setOpenImportDrawer}
+							year={year}
+							cycleId={cycleId}
+							showApiMsgs={showApiMsgs}
+							setLoader={setLoader}
+							handleOpenImportDrawer={handleOpenImportDrawer}
+							openImportDrawer={openImportDrawer}
+							showAddGoalForm={showAddGoalFormAndUpdateList}
+							panelOpenFrom={HOME}
+							setTabValue={setTabValue}
+							myGoalList={myGoalList}
+							tabValue={tabValue}
+						/>
+					)
 				) : (
 					<></>
 				)}

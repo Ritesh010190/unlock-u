@@ -170,7 +170,13 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		}
 	};
 
-	const handleTaskOnEnter = (e: any, task: any) => {
+	const handleTaskOnEnter = (e: any, task: any, index?: any) => {
+		const tasksCopy = [...allTasks];
+		if (e.keyCode === 27 && tasksCopy[index]) {
+			tasksCopy[index].showKrList = false;
+			setAllTasks(tasksCopy);
+			return;
+		}
 		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
 			handleTaskUpdate(task);
 		} else if (e.keyCode === 191) {
@@ -329,6 +335,10 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	};
 
 	const handleEnterClick = (e: any) => {
+		if (e.keyCode === 27 && openKrList) {
+			setOpenKrList(false);
+			return;
+		}
 		if (e.keyCode === 13 && editorText !== '') {
 			handleAddNewTask();
 		} else if (e.keyCode === 191) {
@@ -419,7 +429,6 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	};
 
 	const handleLinkKrToTask = (e: any, index: number, kr: any) => {
-		debugger;
 		const tasksCopy = [...allTasks];
 		tasksCopy[index].krLinked = kr;
 		let lastIndex = tasksCopy[index].taskName.lastIndexOf('/');
@@ -682,7 +691,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 														),
 												}}
 												onBlur={(e) => handleBlurTask(e, index)}
-												onKeyDown={(e) => handleTaskOnEnter(e, task)}
+												onKeyDown={(e) => handleTaskOnEnter(e, task, index)}
 											/>
 											{task?.krLinked && task?.krLinked?.goalKeyId ? (
 												<Box
