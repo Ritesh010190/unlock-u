@@ -119,7 +119,12 @@ const GivePersonalFeedback = (props) => {
 		} else {
 			if (Boolean(searchFeedback) && searchFeedback.trim() !== '') {
 				getAPICall();
-			} else if (Boolean(feedbackData) && Boolean(feedbackData.feedbackDetailId)) {
+			} else if (
+				Boolean(feedbackData) &&
+				Boolean(feedbackData?.feedbackProvideDetails) &&
+				feedbackData?.feedbackProvideDetails.length &&
+				feedbackData?.feedbackProvideDetails[0]?.feedbackDetailId
+			) {
 				getAPICall();
 			}
 		}
@@ -303,10 +308,23 @@ const GivePersonalFeedback = (props) => {
 		setLoader(true);
 		setExpandGivenFeedback(null);
 		if (type === 1) {
+			const requestPayload = {
+				employeeId: userDetail.employeeId,
+				sortOrder: sort,
+				searchName: searchName,
+				startDate: new Date(),
+				endDate: new Date(),
+				pageIndex: 1,
+				pageSize: 10,
+				feedbackDetailId:
+					Boolean(feedbackData) && feedbackData?.feedbackProvideDetails && feedbackData?.feedbackProvideDetails.length
+						? feedbackData?.feedbackProvideDetails[0]?.feedbackDetailId || 0
+						: 0,
+			};
 			Promise.allSettled([
 				getCriteriaMaster(`typeId=${1}`),
 				getCriteriaMaster(`typeId=${2}`),
-				giveDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${searchName}`),
+				giveDetailsPersonalFeedback(requestPayload),
 			])
 				.then((response) => {
 					if (response) {
@@ -332,7 +350,7 @@ const GivePersonalFeedback = (props) => {
 							setGrowthOpportunityCriteriaMaster(getCriteriaMastersRespGrowthOpportunity.data.entity || []);
 						}
 						if (Boolean(givingPFData) && givingPFData.data && givingPFData.data.status === 200) {
-							setGivePFList(givingPFData.data.entityList);
+							setGivePFList(givingPFData.data.entity?.results);
 							setTimeout(() => {
 								setMaxFeedbackRequestId(0);
 							}, 5000);
@@ -349,20 +367,38 @@ const GivePersonalFeedback = (props) => {
 					setLoader(false);
 				});
 		} else {
-			giveDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${searchName}`)
+			const requestPayload = {
+				employeeId: userDetail.employeeId,
+				sortOrder: sort,
+				searchName: searchName,
+				startDate: new Date(),
+				endDate: new Date(),
+				pageIndex: 1,
+				pageSize: 10,
+				feedbackDetailId:
+					Boolean(feedbackData) && feedbackData?.feedbackProvideDetails && feedbackData?.feedbackProvideDetails.length
+						? feedbackData?.feedbackProvideDetails[0]?.feedbackDetailId || 0
+						: 0,
+			};
+			giveDetailsPersonalFeedback(requestPayload)
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
-						setGivePFList(response.data.entityList);
+						setGivePFList(response.data.entity?.results);
 					} else {
 						setGivePFList([]);
 					}
 					setTimeout(() => {
 						setMaxFeedbackRequestId(0);
 					}, 5000);
-					if (Boolean(feedbackData.feedbackDetailId)) {
+					if (
+						Boolean(feedbackData) &&
+						feedbackData?.feedbackProvideDetails &&
+						feedbackData?.feedbackProvideDetails.length
+					) {
+						const feedbackDetailIdInfo = feedbackData?.feedbackProvideDetails[0]?.feedbackDetailId;
 						setTimeout(() => {
-							setExpandGivenFeedback({ feedbackDetailId: feedbackData.feedbackDetailId });
-							var element = document.getElementById('viewPF' + feedbackData.feedbackDetailId);
+							setExpandGivenFeedback({ feedbackDetailId: feedbackDetailIdInfo });
+							var element = document.getElementById('viewPF' + feedbackDetailIdInfo);
 							if (element) {
 								element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 							}
@@ -589,7 +625,7 @@ const GivePersonalFeedback = (props) => {
 									flexDirection='column'
 								>
 									<Typography variant='h4'>{t('feedbackAlreadyGiven1')},</Typography>
-									<Typography variant='h4'>
+									{/* <Typography variant='h4'>
 										<Button
 											onClick={() =>
 												goToGiveFeedbackListing(
@@ -602,7 +638,7 @@ const GivePersonalFeedback = (props) => {
 											{t('clickHere')}
 										</Button>{' '}
 										{t('feedbackAlreadyGiven2')}
-									</Typography>
+									</Typography> */}
 								</Box>
 							) : (
 								<List className='comments-list'>
@@ -888,7 +924,7 @@ const GivePersonalFeedback = (props) => {
 				)
 			) : (
 				<Fragment>
-					<Box className='pf-filter-actions'>
+					{/* <Box className='pf-filter-actions'>
 						{(Boolean(givePFList) && givePFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 							<Box className='search-btn'>
 								<InputBase
@@ -937,7 +973,7 @@ const GivePersonalFeedback = (props) => {
 								</Link>
 							</Box>
 						)}
-					</Box>
+					</Box> */}
 					{Boolean(givePFList) && givePFList.length > 0 ? (
 						givePFList.map((data) => (
 							<Box

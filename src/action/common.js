@@ -315,3 +315,10 @@ export const updateUserVersion = () => {
 		type: actionTypes.UPDATE_USER_VERSION,
 	};
 };
+
+export const currentEngageTabs = (payload) => {
+	return {
+		type: actionTypes.CURRENT_ENGAGE_TAB,
+		payload,
+	};
+};

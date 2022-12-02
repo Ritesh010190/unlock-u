@@ -33,7 +33,7 @@ const PersonalFeedbackDrawer = (props) => {
 	}, [tabValue]);
 
 	useEffect(() => {
-		if (showPersonalFeedback === 'viewListing') {
+		if (showPersonalFeedback === 'viewListing' || showPersonalFeedback === 'give') {
 			setTabValue(1);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -79,14 +79,14 @@ const PersonalFeedbackDrawer = (props) => {
 				.fetchFeedbackReport(`empId=${currentUser.employeeId}&type=3`)
 				.then((r) => {
 					const url = window.URL.createObjectURL(new Blob([r.data]));
-					const link = document.createElement('a')
-					link.href = url
+					const link = document.createElement('a');
+					link.href = url;
 					var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
 					var matches = filenameRegex.exec(r.headers['content-disposition']);
-					link.setAttribute('download', matches && matches.length> 0 ? matches[1] : 'Feedback.xlsx')
-					document.body.appendChild(link)
-					link.click()
-					document.body.removeChild(link)
+					link.setAttribute('download', matches && matches.length > 0 ? matches[1] : 'Feedback.xlsx');
+					document.body.appendChild(link);
+					link.click();
+					document.body.removeChild(link);
 					setPeopleFeedbackLoader(false);
 				})
 				.catch((e) => console.log(e));
@@ -109,12 +109,15 @@ const PersonalFeedbackDrawer = (props) => {
 				</IconButton>
 				<Box className='drawer-area'>
 					<Box className='drawer-head drawer-head-tabs'>
-						{type === 'viewPersonalFeedback' && <Typography variant='h3'>{
-							!currentUser ?
-								t('viewFeedbackPF') : t('peoplePersonalFeedback', {
-									name: currentUser.firstName
-								})
-						}</Typography>}
+						{type === 'viewPersonalFeedback' && (
+							<Typography variant='h3'>
+								{!currentUser
+									? t('viewFeedbackPF')
+									: t('peoplePersonalFeedback', {
+											name: currentUser.firstName,
+									  })}
+							</Typography>
+						)}
 						{type === 'givePersonalFeedback' &&
 							(loggedInUser && !Boolean(props.feedbackData) ? (
 								<Tabs
@@ -165,9 +168,16 @@ const PersonalFeedbackDrawer = (props) => {
 								</MenuItem>
 							</Select>
 						)}
-						{(currentUser && isDownloadDisabled) && 
-							<OKRButton className='btn-circle-blue' icon={<DownloadIcon />} title={'Download'} handleClick={() => { feedbackReport() }} ></OKRButton>
-						}
+						{currentUser && isDownloadDisabled && (
+							<OKRButton
+								className='btn-circle-blue'
+								icon={<DownloadIcon />}
+								title={'Download'}
+								handleClick={() => {
+									feedbackReport();
+								}}
+							></OKRButton>
+						)}
 					</Box>
 					{loader && (
 						<Box className='loader-wrap'>

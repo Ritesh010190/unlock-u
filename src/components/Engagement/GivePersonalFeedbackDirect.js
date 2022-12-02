@@ -1,19 +1,20 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, InputBase, Typography } from '@material-ui/core';
-import Slider from '@material-ui/core/Slider';
-import { Rating } from '@material-ui/lab';
+// import Slider from '@material-ui/core/Slider';
+// import { Rating } from '@material-ui/lab';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 import { getMonthDateYear } from '../../config/utils';
 import { ReplyPersonalFeedbackDirect } from './ReplyPersonalFeedbackDirect';
 import noRecordFound from '../../images/search-placeholder.svg';
-import { labels, marks } from '../../config/constant';
+// import { labels, marks } from '../../config/constant';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
-import { ErrorIcon } from '../../config/svg/formElementIcons';
+// import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { useDispatch } from 'react-redux';
 import { giveDetailsPersonalFeedback } from '../../action/personalFeedback';
 import { Enums } from '../../config/enums';
+import { resetFeedbackRedirectionInfo } from '../../action/notification';
 
 const GivePersonalFeedbackDirect = (props) => {
 	const {
@@ -47,7 +48,7 @@ const GivePersonalFeedbackDirect = (props) => {
 	const [givePFList, setGivePFList] = useState([]);
 	const [praiseCriteriaMaster, setPraiseCriteriaMaster] = useState();
 	const [growthOpportunityCriteriaMaster, setGrowthOpportunityCriteriaMaster] = useState();
-	const [switchCheck, setSwitchCheck] = React.useState(false);
+	// const [switchCheck, setSwitchCheck] = React.useState(false);
 	const [sortFeedback, setSortFeedback] = useState(true);
 	const [searchFeedback, setSearchFeedback] = useState('');
 	const [maxFeedbackRequestId, setMaxFeedbackRequestId] = useState(0);
@@ -113,58 +114,8 @@ const GivePersonalFeedbackDirect = (props) => {
 			endDate: endDate,
 			pageIndex: pgIndex + 1,
 			pageSize: Enums.TEN,
+			feedbackDetailId: 0,
 		};
-		/*
-        if (type === 1) {
-			Promise.allSettled([
-				dispatch(getCriteriaMaster(`typeId=${1}`)),
-				dispatch(getCriteriaMaster(`typeId=${2}`)),
-				dispatch(
-					giveDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${searchName}`)
-				),
-			])
-				.then((response) => {
-					if (response) {
-						let getCriteriaMastersRespPraise =
-							Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
-						let getCriteriaMastersRespGrowthOpportunity =
-							Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
-						let givingPFData =
-							Boolean(response) && response.length && response[2] && response[2].value ? response[2].value : '';
-
-						if (
-							Boolean(getCriteriaMastersRespPraise) &&
-							getCriteriaMastersRespPraise.data &&
-							getCriteriaMastersRespPraise.data.status === 200
-						) {
-							setPraiseCriteriaMaster(getCriteriaMastersRespPraise.data.entity || []);
-						}
-						if (
-							Boolean(getCriteriaMastersRespGrowthOpportunity) &&
-							getCriteriaMastersRespGrowthOpportunity.data &&
-							getCriteriaMastersRespGrowthOpportunity.data.status === 200
-						) {
-							setGrowthOpportunityCriteriaMaster(getCriteriaMastersRespGrowthOpportunity.data.entity || []);
-						}
-						if (Boolean(givingPFData) && givingPFData.data && givingPFData.data.status === 200) {
-							setGivePFList(givingPFData.data.entityList);
-							setTimeout(() => {
-								setMaxFeedbackRequestId(0);
-							}, 5000);
-						} else {
-							setGivePFList([]);
-						}
-						setTimeout(() => {
-							setMaxFeedbackRequestId(0);
-						}, 5000);
-						setLoader(false);
-					}
-				})
-				.catch((error) => {
-					setLoader(false);
-				});
-		} else {
-            */
 		dispatch(giveDetailsPersonalFeedback(requestPayload))
 			.then((response) => {
 				if (Boolean(response) && response.data && response.data.status === 200) {
@@ -183,21 +134,26 @@ const GivePersonalFeedbackDirect = (props) => {
 				setTimeout(() => {
 					setMaxFeedbackRequestId(0);
 				}, 5000);
-				if (Boolean(feedbackData.feedbackDetailId)) {
-					setTimeout(() => {
-						setExpandGivenFeedback({ feedbackDetailId: feedbackData.feedbackDetailId });
-						var element = document.getElementById('viewPF' + feedbackData.feedbackDetailId);
-						if (element) {
-							element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
-						}
-					}, 500);
-				}
+				// if (
+				// 	Boolean(feedbackData) &&
+				// 	feedbackData?.feedbackProvideDetails &&
+				// 	feedbackData?.feedbackProvideDetails.length
+				// ) {
+				// 	const feedbackDetailIdInfo = feedbackData?.feedbackProvideDetails[0]?.feedbackDetailId;
+				// 	setTimeout(() => {
+				// 		setExpandGivenFeedback({ feedbackDetailId: feedbackDetailIdInfo });
+				// 		var element = document.getElementById('viewPF' + feedbackDetailIdInfo);
+				// 		if (element) {
+				// 			element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+				// 		}
+				// 		dispatch(resetFeedbackRedirectionInfo({}));
+				// 	}, 500);
+				// }
 				setLoader(false);
 			})
 			.catch((error) => {
 				setLoader(false);
 			});
-		// }
 	};
 	const updateUsersRating = (formData, praiseDetail, value) => {
 		const checkVals = formData.criteriaFeedbackMappingRequests;
@@ -292,86 +248,6 @@ const GivePersonalFeedbackDirect = (props) => {
 			setFormDataUpdated(true);
 		}
 	};
-	const FeedbackPraiseRatingComponent = ({ name, label, criteriaMasterId, disable, defaultValue }) => {
-		const selectedValue =
-			Boolean(formData.criteriaFeedbackMappingRequests) &&
-			formData.criteriaFeedbackMappingRequests.length &&
-			formData.criteriaFeedbackMappingRequests.find((item) => item.criteriaMasterId === criteriaMasterId);
-		const selectedRating = Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0;
-		const [hover, setHover] = React.useState(selectedValue ? selectedValue.score : -1);
-
-		return (
-			<Box className='praise-rating helperText-bottom'>
-				<Typography component='legend'>{label}</Typography>
-				<Rating
-					name={name}
-					defaultValue={0}
-					value={selectedRating}
-					getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
-					precision={1}
-					onChange={onChangePraiseRating}
-					disabled={disable}
-					onChangeActive={(_event, newHover) => {
-						setHover(newHover);
-					}}
-				/>
-				{Boolean(selectedRating) || hover !== -1 ? (
-					<Typography variant='body2'>{labels[hover !== -1 ? hover : parseInt(selectedRating)]}</Typography>
-				) : (
-					<></>
-				)}
-				{Boolean(formData) && formData.submit && !selectedValue ? (
-					<Typography className='error-field' variant='caption' color='error'>
-						<ErrorIcon />
-						{t('giveForPleaseSelect')}
-					</Typography>
-				) : (
-					''
-				)}
-			</Box>
-		);
-	};
-	const FeedbackGrowthOpportunity = ({ name, label, criteriaMasterId, disable, defaultValue }) => {
-		const selectedValue =
-			Boolean(formData.criteriaFeedbackMappingRequests) &&
-			formData.criteriaFeedbackMappingRequests.length &&
-			formData.criteriaFeedbackMappingRequests.find((item) => item.criteriaMasterId === criteriaMasterId);
-		const [sliderValue, setSliderValue] = React.useState(selectedValue ? selectedValue.score : 0);
-
-		return (
-			<Box className='growth-ratings' display='flex' justifyContent='space-between'>
-				<Box className='growth-ratings-label'>
-					<Typography id={`${name}-slider-small-steps`} gutterBottom>
-						{label}
-					</Typography>
-				</Box>
-				<Box className='growth-ratings-slider helperText-bottom'>
-					<Slider
-						defaultValue={0}
-						name={`${name}`}
-						aria-labelledby={`${name}-slider-small-steps`}
-						step={1}
-						value={Boolean(defaultValue) ? defaultValue : Boolean(sliderValue) ? sliderValue : 0}
-						min={0}
-						max={5}
-						valueLabelDisplay='off'
-						marks={marks}
-						onChangeCommitted={(event, value) => onChangeGrowthOpportunityRating(event, value, name)}
-						onChange={(e, value) => setSliderValue(value)}
-						disabled={disable}
-					/>
-					{Boolean(formData) && formData.submit && !selectedValue ? (
-						<Typography variant='caption' color='error' className='error-field'>
-							{/* {`${t('giveForPleaseSelect')} ${label}.`} */}
-							{t('giveForPleaseSelect')}
-						</Typography>
-					) : (
-						''
-					)}
-				</Box>
-			</Box>
-		);
-	};
 	const sortAskFeedbackList = (e, sort) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -400,7 +276,13 @@ const GivePersonalFeedbackDirect = (props) => {
 
 	return (
 		<Fragment>
-			<Fragment>
+			<Box className='feedback-list-head'>
+				<Box className='feedback-list-head-left'>
+					<Typography variant='h2'>{t('feedbacksGiven')}</Typography>
+				</Box>
+				<Box className='feedback-list-head-right'></Box>
+			</Box>
+			<Box className='feedback-listing-area'>
 				<Box className='pf-filter-actions'>
 					{(Boolean(givePFList) && givePFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 						<Box className='search-btn'>
@@ -550,7 +432,7 @@ const GivePersonalFeedbackDirect = (props) => {
 				) : (
 					<></>
 				)}
-			</Fragment>
+			</Box>
 		</Fragment>
 	);
 };

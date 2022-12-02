@@ -26,10 +26,13 @@ import { LearningIcon } from '../../config/svg/DrawerSvg';
 import { Enums } from '../../config/enums';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { useHistory } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { currentEngageTabs } from '../../action/common';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr } = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const history = useHistory();
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string) => {
@@ -38,7 +41,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			props.updateRoute('/reports');
 			props.switchUser(e, 'user', REPORTS);
 		} else if (routeToOpen === ENGAGE) {
-			// props.currentDashboardTab(tabToOpen);
+			dispatch(currentEngageTabs(tabToOpen));
 			props.updateRoute(ENGAGE);
 			props.switchUser(e, 'user', ENGAGE);
 		} else {
@@ -189,7 +192,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						btnId={'engage-link'}
 						children={
 							<List className='left-sub-menu' disablePadding>
-								<ListItem id='one-to-one-link'>
+								<ListItem id='one-to-one-link' onClick={(e) => handleMenuClick(e, 0, ENGAGE)}>
 									<RequestOneOnOneIcon />
 									<Typography variant='h5'>{t('requestOnLabel')}</Typography>
 								</ListItem>
@@ -198,7 +201,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									<Typography variant='h5'>{t('feedbackLabel')}</Typography>
 								</ListItem>
 								{!props.isFutureCycle && (
-									<ListItem id='check-ins-link'>
+									<ListItem id='check-ins-link' onClick={(e) => handleMenuClick(e, 2, ENGAGE)}>
 										<CheckInsIcon />
 										<Typography variant='h5'>
 											<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={''}>
