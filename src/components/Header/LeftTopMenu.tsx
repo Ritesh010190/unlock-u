@@ -190,6 +190,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						}
 						btnTooltip={t('engageLabel')}
 						btnId={'engage-link'}
+						isActive={props.currentRoute === ENGAGE}
 						children={
 							<List className='left-sub-menu' disablePadding>
 								<ListItem id='one-to-one-link' onClick={(e) => handleMenuClick(e, 0, ENGAGE)}>
