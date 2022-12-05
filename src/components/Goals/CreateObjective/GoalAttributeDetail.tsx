@@ -316,6 +316,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (goalsAttribute && goalsAttribute.goalTypeId) {
 			setCurrentGoalId(goalsAttribute.goalTypeId);
 			setGaolAttrDateError({});
+			let canSetTeam = true;
+			if(goalDetail.actionType === 'editGoal' && goalsAttribute.isMyTeamOkr === false) {
+				canSetTeam = false;
+			}
 			if (goalsAttribute.goalTypeId === 1) {
 				if (
 					objectiveDetail.teamOkrRequests.length > 0 &&
@@ -330,7 +334,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							teamMembersCount: objectiveDetail.teamMembersCount
 						});
 					});
-					if (selectedTeams.length === 0 || selectedTeams[0].id !== selected[0].id) {
+					if (canSetTeam && (selectedTeams.length === 0 || selectedTeams[0].id !== selected[0].id)) {
 						setSelectedTeams(selected);
 					}
 				} else if (
@@ -350,7 +354,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								backGroundColorCode: goalsAttribute.backGroundColorCode,
 							});
 						});
-						if (selectedTeams.length === 0 || selectedTeams[0].id !== selected[0].id) {
+						if (canSetTeam && (selectedTeams.length === 0 || selectedTeams[0].id !== selected[0].id)) {
 							setSelectedTeams(selected);
 						}
 					}
@@ -371,7 +375,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								backGroundColorCode: goalsAttribute.backGroundColorCode,
 							});
 						});
-						if (selectedTeams.length === 0 || selectedTeams[0].id !== selected[0].id) {
+						if (canSetTeam && (selectedTeams.length === 0 || selectedTeams[0].id !== selected[0].id)) {
 							setSelectedTeams(selected);
 						}
 					}
@@ -431,6 +435,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setGoalsAttribute({
 				...goalsAttribute,
 				goalTypeId: 1,
+				isMyTeamOkr: true,
 				teamOkrRequests: teamData,
 				backGroundColorCode: teamData[0].backGroundColorCode,
 				colorCode: teamData[0].colorCode,
@@ -454,6 +459,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			objectiveDetail.teamName = '';
 			setGoalsAttribute({
 				...goalsAttribute,
+				isMyTeamOkr: true,
 				goalTypeId: 2,
 				teamId: 0,
 				teamName: '',
@@ -755,6 +761,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			if (dataToCheck?.teamOkrRequests?.length > 0 && dataToCheck.teamOkrRequests[0]['id'] !== item[0]['id']) {
 				isResetRequired = true;
 			}
+		}
+		if (goalDetail.actionType === 'editGoal' && goalsAttribute.isMyTeamOkr === false) {
+			isResetRequired = false;
 		}
 		if (goalDetail.actionType !== 'editGoal') {
 			isResetRequired = isResetRequired && resetObjectiveContributor();
