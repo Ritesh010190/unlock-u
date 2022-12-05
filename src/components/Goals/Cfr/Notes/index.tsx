@@ -11,7 +11,7 @@ import { ReadMore } from '../ReadMore';
 import { AddText } from '../AddText';
 import { useSnackbar } from 'notistack';
 import { Enums } from '../../../../config/enums';
-import { getCurrentUserDetails, getTime } from '../../../../config/utils';
+import { getCurrentUserDetails, getTime, GAevent } from '../../../../config/utils';
 import { EditNotes } from './EditNotes';
 import AlertDialog from '../../../Common/Dialog';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../../services/StorageService';
@@ -155,6 +155,9 @@ export const Notes: React.FC<any> = (props) => {
 			};
 			saveNotes(payLoad, editedImageList);
 		} else {
+			props.tenantData &&
+				props.tenantData.isLicensed &&
+				GAevent('NotesSubmit', 'Clicked tick in Notes to submit', 'Clicked on tick');
 			saveNotes(payLoad, imageList);
 		}
 	};

@@ -18,6 +18,7 @@ import {
 	getOkrProgressDetails,
 	getCurrencyIcon,
 	nextOKRObjectToEdit,
+	GAevent,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
@@ -1065,6 +1066,9 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
+		props.tenantData &&
+			props.tenantData.isLicensed &&
+			GAevent('AssignContributors', 'Clicked Assign Contributor', 'Assign Contributors');
 		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
 		setCustomStyle(false);
 		setCustomStyle1(false);
