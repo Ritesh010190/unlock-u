@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { ViewFeedback, AskFeedbackIcon, GiveFeedbackIcon } from '../../../config/svg/PersonalFeedbackSvg';
 import LinearLoader from '../../Common/Loader';
 import { ViewPersonalFeedBackDirect } from '../ViewPersonalFeedBackDirect';
@@ -22,6 +22,7 @@ export default function Feedback(props: any) {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
+	const { feedbackRedirectionDetails } = useSelector((state: any) => state.notificationReducer);
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	const userDetail = getUserDetails();
 
@@ -29,7 +30,7 @@ export default function Feedback(props: any) {
 	const [currentActiveTab, setCurrentActiveTab] = useState<Number>(1);
 	const [loader, setLoader] = useState<any>(false);
 	const [formDataUpdated, setFormDataUpdated] = useState<any>(false);
-	const [feedbackData, setFeedbackData] = useState([]);
+	const [feedbackLocalData, setFeedbackLocalData] = useState<any>({});
 	const [isDownloadDisabled, setIsDownloadDisabled] = useState(false);
 	const [peopleFeedbackLoader, setPeopleFeedbackLoader] = useState(false);
 	const [modalWarningOpen, setWarningModalOpen] = useState(false);
@@ -44,6 +45,24 @@ export default function Feedback(props: any) {
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);
+
+	useEffect(() => {
+		if (feedbackRedirectionDetails) {
+			const { showPersonalFeedback, pfRedirection, feedbackData } = feedbackRedirectionDetails || {};
+			feedbackData && setFeedbackLocalData(feedbackData);
+			if (pfRedirection && Boolean(showPersonalFeedback)) {
+				if (showPersonalFeedback === 'view') {
+					setCurrentActiveTab(1);
+				} else if (showPersonalFeedback === 'give' || showPersonalFeedback === 'viewListing') {
+					setCurrentActiveTab(3);
+				}
+			}
+		}
+		// else {
+		// 	setCurrentActiveTab(1);
+		// }
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [feedbackRedirectionDetails]);
 
 	const fetchAllFeedbackCount = async () => {
 		setLoader(true);
@@ -100,6 +119,8 @@ export default function Feedback(props: any) {
 	};
 
 	const RenderSelectedTabData = () => {
+		const { showPersonalFeedback, pfRedirection, feedbackData } = feedbackRedirectionDetails || {};
+
 		switch (currentActiveTab) {
 			case 1:
 				return (
@@ -114,6 +135,9 @@ export default function Feedback(props: any) {
 						isPeoplePage={false}
 						setIsDownloadDisabled={setIsDownloadDisabled}
 						selectedDateRange={selectedDateRange}
+						feedbackRedirectionDetails={feedbackRedirectionDetails}
+						showPersonalFeedback={showPersonalFeedback}
+						pfRedirection={pfRedirection}
 					/>
 				);
 			case 2:
@@ -153,6 +177,8 @@ export default function Feedback(props: any) {
 						selectedDateRange={selectedDateRange}
 						isNewFeedbackCreated={isNewFeedbackCreated}
 						setIsNewFeedbackCreated={setIsNewFeedbackCreated}
+						showPersonalFeedback={showPersonalFeedback}
+						pfRedirection={pfRedirection}
 					/>
 				);
 			case 4:
@@ -201,7 +227,6 @@ export default function Feedback(props: any) {
 
 	const handleAddClick = (e: any) => {
 		e.preventDefault();
-		console.log('handleAddClick ==> ', currentActiveTab);
 		setOpenDrawer({ open: true, details: null });
 	};
 
@@ -212,68 +237,81 @@ export default function Feedback(props: any) {
 					<LinearLoader data={true} />
 				</Box>
 			)}
-			<Box className='feedback-states-area'>
-				<Box
-					className={`feedback-state-box ${currentActiveTab === 1 ? 'active' : ''}`}
-					onClick={(event: any) => handleBoxClick(event, 1)}
-				>
-					<Typography variant='h2' className='feedback-state-title'>
-						<ViewFeedback />
-						{allFeedbackCount?.feedbackReceived || 0}
-					</Typography>
-					<Typography variant='h4' className='feedback-state-count'>
-						{t('feedbacksReceived')}
-					</Typography>
-				</Box>
-				<Box
-					className={`feedback-state-box ${currentActiveTab === 2 ? 'active' : ''}`}
-					onClick={(event: any) => handleBoxClick(event, 2)}
-				>
-					<Typography variant='h2' className='feedback-state-title'>
-						<AskFeedbackIcon />
-						{allFeedbackCount?.feedbackRequested || 0}
-					</Typography>
-					<Typography variant='h4' className='feedback-state-count'>
-						{t('feedbacksRequested')}
-					</Typography>
-				</Box>
-				<Box
-					className={`feedback-state-box ${currentActiveTab === 3 ? 'active' : ''}`}
-					onClick={(event: any) => handleBoxClick(event, 3)}
-				>
-					<Typography variant='h2' className='feedback-state-title'>
-						<GiveFeedbackIcon />
-						{allFeedbackCount?.feedbackGiven || 0}
-					</Typography>
-					<Typography variant='h4' className='feedback-state-count'>
-						{t('feedbacksGiven')}
-					</Typography>
-				</Box>
-				<Box
-					className={`feedback-state-box ${currentActiveTab === 4 ? 'active' : ''}`}
-					onClick={(event: any) => handleBoxClick(event, 4)}
-				>
-					<Typography variant='h2' className='feedback-state-title'>
-						<ViewFeedback />
-						{allFeedbackCount?.feedbackRequestPending || 0}
-					</Typography>
-					<Typography variant='h4' className='feedback-state-count'>
-						{t('feedbacksRequestPending')}
-					</Typography>
-				</Box>
-
-				{currentActiveTab === 2 || currentActiveTab === 3 ? (
-					<Box>
-						<OKRButton
-							className='btn-circle-blue'
-							icon={<AddIconSvg />}
-							title={currentActiveTab === 2 ? 'Request Feedback' : 'Give Feedback'}
-							handleClick={handleAddClick}
-						/>
+			{currentActiveTab ? (
+				<Box className='feedback-states-area'>
+					<Box
+						className={`feedback-state-box ${currentActiveTab === 1 ? 'active' : ''}`}
+						onClick={(event: any) => handleBoxClick(event, 1)}
+					>
+						<Typography variant='h2' className='feedback-state-title'>
+							<ViewFeedback />
+							{allFeedbackCount?.feedbackReceived || 0}
+						</Typography>
+						<Typography variant='h4' className='feedback-state-count'>
+							{t('feedbacksReceived')}
+						</Typography>
 					</Box>
-				) : (
-					<></>
-				)}
+					<Box
+						className={`feedback-state-box ${currentActiveTab === 2 ? 'active' : ''}`}
+						onClick={(event: any) => handleBoxClick(event, 2)}
+					>
+						<Typography variant='h2' className='feedback-state-title'>
+							<AskFeedbackIcon />
+							{allFeedbackCount?.feedbackRequested || 0}
+						</Typography>
+						<Typography variant='h4' className='feedback-state-count'>
+							{t('feedbacksRequested')}
+						</Typography>
+					</Box>
+					<Box
+						className={`feedback-state-box ${currentActiveTab === 3 ? 'active' : ''}`}
+						onClick={(event: any) => handleBoxClick(event, 3)}
+					>
+						<Typography variant='h2' className='feedback-state-title'>
+							<GiveFeedbackIcon />
+							{allFeedbackCount?.feedbackGiven || 0}
+						</Typography>
+						<Typography variant='h4' className='feedback-state-count'>
+							{t('feedbacksGiven')}
+						</Typography>
+					</Box>
+					<Box
+						className={`feedback-state-box ${currentActiveTab === 4 ? 'active' : ''}`}
+						onClick={(event: any) => handleBoxClick(event, 4)}
+					>
+						<Typography variant='h2' className='feedback-state-title'>
+							<ViewFeedback />
+							{allFeedbackCount?.feedbackRequestPending || 0}
+						</Typography>
+						<Typography variant='h4' className='feedback-state-count'>
+							{t('feedbacksRequestPending')}
+						</Typography>
+					</Box>
+				</Box>
+			) : (
+				<></>
+			)}
+			<Box className='feedback-list-head'>
+				<Box className='feedback-list-head-left'>
+					{currentActiveTab === 1 && <Typography variant='h2'>{t('feedbacksReceived')}</Typography>}
+					{currentActiveTab === 2 && <Typography variant='h2'>{t('feedbacksRequested')}</Typography>}
+					{currentActiveTab === 3 && <Typography variant='h2'>{t('feedbacksGiven')}</Typography>}
+					{currentActiveTab === 4 && <Typography variant='h2'>{t('feedbacksRequestPending')}</Typography>}
+				</Box>
+				<Box className='feedback-list-head-right'>
+					{currentActiveTab === 2 || currentActiveTab === 3 ? (
+						<Box>
+							<OKRButton
+								className='add-btn'
+								icon={<AddIconSvg />}
+								title={currentActiveTab === 2 ? 'Request Feedback' : 'Give Feedback'}
+								handleClick={handleAddClick}
+							/>
+						</Box>
+					) : (
+						<></>
+					)}
+				</Box>
 			</Box>
 			<Box>
 				{currentUser && isDownloadDisabled && (
@@ -305,7 +343,7 @@ export default function Feedback(props: any) {
 					loggedInUser={!currentUser}
 					currentUser={currentUser}
 					userDetail={userDetail}
-					feedbackData={feedbackData}
+					feedbackData={feedbackLocalData || {}}
 					selectedDateRange={selectedDateRange}
 				/>
 			) : (

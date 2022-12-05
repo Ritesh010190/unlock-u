@@ -747,6 +747,26 @@ body {
 				}
 			}
 		}
+		.engage-calender {
+			position: relative;
+			display: flex;
+			align-items: center;
+			.form-control {
+				width: 185px;
+				cursor: pointer;
+				height: 30px;
+				padding: 0 10px 0 28px;
+				font-size: $font-size-h6;
+				font-weight: $font-weight-bold;
+				border: 1.4px solid rgba($color-white, 0.5);
+				@include border-radius(30px);
+				background-color: rgba($color-white, 0.5);
+				background-image: url(../../images/calendarSmall.svg);
+				background-repeat: no-repeat;
+				background-position: 10px center;
+				background-size: 12px;
+			}
+		}
 	}
 	&.page-subheader-home {
 		padding-left: 25px;

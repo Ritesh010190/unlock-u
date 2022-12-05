@@ -35,6 +35,7 @@ const INITIAL_STATE = {
 	aboutUsError: null,
 	isCycleChanged: false,
 	userVersion: {},
+	currentEngageTab: 1,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -174,6 +175,8 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 					showTooltip: false,
 				},
 			};
+		case actionTypes.CURRENT_ENGAGE_TAB:
+			return { ...state, currentEngageTab: action.payload };
 		default:
 			return { ...state };
 	}

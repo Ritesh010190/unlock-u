@@ -222,11 +222,7 @@ export const ReplyPersonalFeedback = (props) => {
 		<Fragment>
 			<Box className='comments-zoom-in animate animate-fadeIn'>
 				<List className='comments-list'>
-					<ListItem
-						alignItems='flex-start'
-						style={{ cursor: 'pointer' }}
-						onClick={() => expandGivenFeedbackDetails(data)}
-					>
+					<ListItem style={{ cursor: 'pointer' }} onClick={() => expandGivenFeedbackDetails(data)}>
 						<ListItemAvatar>
 							{Boolean(data.imagePath) ? (
 								<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
@@ -251,7 +247,7 @@ export const ReplyPersonalFeedback = (props) => {
 						<ListItem>
 							<Box className='feedback-ratings-area' id={`view-pf-${data.feedbackDetailId}`}>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
-									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+									<InputLabel htmlFor='ask-feedback-from'>
 										{`${t('giveForRatedOn')}: `}
 										{Boolean(data.criteriaName)
 											? data.criteriaName
@@ -406,8 +402,7 @@ export const ReplyPersonalFeedback = (props) => {
 						) : (
 							<ListItem className='okr-form-action-wrap'>
 								<Box className='okr-form-action'>
-									{
-									!isPeoplePage && 
+									{/* {!isPeoplePage && (
 										<Button
 											id={`view-pf-requestbtn-${data.feedbackDetailId}`}
 											className='request-btn'
@@ -416,9 +411,8 @@ export const ReplyPersonalFeedback = (props) => {
 										>
 											{t('requestOnetoOne')}
 										</Button>
-									}
-									{
-										(!isPeoplePage || isPeoplePage && data.isFeedbackEditable) && 
+									)} */}
+									{(!isPeoplePage || (isPeoplePage && data.isFeedbackEditable)) && (
 										<Button
 											className='submitBtn btn-primary '
 											type='submit'
@@ -428,7 +422,7 @@ export const ReplyPersonalFeedback = (props) => {
 										>
 											{t('reply')}
 										</Button>
-									}
+									)}
 								</Box>
 							</ListItem>
 						)}

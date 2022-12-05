@@ -278,7 +278,7 @@ export const PendingPersonalFeedBackDirect = (props) => {
 
 	return (
 		<Fragment>
-			<Fragment>
+			<Box className='feedback-listing-area'>
 				<Box className='pf-filter-actions'>
 					{(Boolean(askPFList) && askPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 						<Box className='search-btn'>
@@ -353,7 +353,7 @@ export const PendingPersonalFeedBackDirect = (props) => {
 										</Typography>
 										<Typography variant='h6'>{getMonthDateYear(data.date)}</Typography>
 									</Box>
-									<Typography>{data.requestRemark}</Typography>
+									<Typography className='remark-link'>{data.requestRemark}</Typography>
 								</Box>
 							</Box>
 						</Box>
@@ -414,7 +414,7 @@ export const PendingPersonalFeedBackDirect = (props) => {
 				) : (
 					<></>
 				)}
-			</Fragment>
+			</Box>
 
 			{modalProps.open && (
 				<AlertDialog

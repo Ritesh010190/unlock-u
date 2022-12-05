@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Box, Drawer, IconButton } from '@material-ui/core';
+import { Box, Drawer, IconButton, Typography } from '@material-ui/core';
 import { DrawerTransitionSetting } from '../../config/utils';
+import { useTranslation } from 'react-i18next';
 import LinearLoader from '../Common/Loader';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import CreateGivePersonalFeedback from './CreateGivePersonalFeedback';
@@ -8,7 +9,7 @@ import CreateRequestPersonalFeedback from './CreateRequestPersonalFeedback';
 
 export const FeedbackDrawer: React.FC<any> = (props) => {
 	const { open, handleDrawerConfirmation, type } = props;
-
+	const { t } = useTranslation();
 	const [loader, setLoader] = useState<any>(false);
 
 	return (
@@ -24,7 +25,15 @@ export const FeedbackDrawer: React.FC<any> = (props) => {
 					<RightArrowIcon />
 				</IconButton>
 				<Box className='drawer-area'>
-					<Box className='drawer-head drawer-head-tabs'></Box>
+					<Box className='drawer-head drawer-head-tabs'>
+						<Box className='drawer-title'>
+							<Typography variant='h3'>
+								{type === 2 ? t('askFeedbackPF') : <></>}
+								{type === 3 ? t('giveFeedbackPF') : <></>}
+								{type === 4 ? t('giveFeedbackPF') : <></>}
+							</Typography>
+						</Box>
+					</Box>
 					{loader && (
 						<Box className='loader-wrap'>
 							<LinearLoader data={true} />
