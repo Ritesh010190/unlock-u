@@ -227,7 +227,6 @@ export default function Feedback(props: any) {
 
 	const handleAddClick = (e: any) => {
 		e.preventDefault();
-		console.log('handleAddClick ==> ', currentActiveTab);
 		setOpenDrawer({ open: true, details: null });
 	};
 
