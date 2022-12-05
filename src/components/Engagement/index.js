@@ -20,7 +20,7 @@ export const Engagement = (props) => {
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
 
 	const [selectedDateRange, setSelectedDateRange] = useState(null);
-	const [tabSelected, setTabSelected] = useState(0);
+	const [tabSelected, setTabSelected] = useState(1);
 
 	const resetCalendarDate = () => {
 		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));

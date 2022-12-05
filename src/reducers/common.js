@@ -35,7 +35,7 @@ const INITIAL_STATE = {
 	aboutUsError: null,
 	isCycleChanged: false,
 	userVersion: {},
-	currentEngageTab: 0,
+	currentEngageTab: 1,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {

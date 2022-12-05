@@ -26,13 +26,14 @@ import { LearningIcon } from '../../config/svg/DrawerSvg';
 import { Enums } from '../../config/enums';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { useHistory } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { currentEngageTabs } from '../../action/common';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const { currentEngageTab } = useSelector((state: any) => state.commonReducer);
 	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const history = useHistory();
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string) => {
@@ -194,16 +195,28 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						isActive={props.currentRoute === ENGAGE}
 						children={
 							<List className='left-sub-menu' disablePadding>
-								<ListItem id='one-to-one-link' onClick={(e) => handleMenuClick(e, 0, ENGAGE)}>
+								{/* <ListItem
+									id='one-to-one-link'
+									className={props.currentRoute === ENGAGE && currentEngageTab === 0 ? 'active' : ''}
+									onClick={(e) => handleMenuClick(e, 0, ENGAGE)}
+								>
 									<RequestOneOnOneIcon />
 									<Typography variant='h5'>{t('requestOnLabel')}</Typography>
-								</ListItem>
-								<ListItem id='feedback-link' onClick={(e) => handleMenuClick(e, 1, ENGAGE)}>
+								</ListItem> */}
+								<ListItem
+									id='feedback-link'
+									className={props.currentRoute === ENGAGE && currentEngageTab === 1 ? 'active' : ''}
+									onClick={(e) => handleMenuClick(e, 1, ENGAGE)}
+								>
 									<GiveFeedbackIcon />
 									<Typography variant='h5'>{t('feedbackLabel')}</Typography>
 								</ListItem>
 								{!props.isFutureCycle && (
-									<ListItem id='check-ins-link' onClick={(e) => handleMenuClick(e, 2, ENGAGE)}>
+									<ListItem
+										id='check-ins-link'
+										className={props.currentRoute === ENGAGE && currentEngageTab === 2 ? 'active' : ''}
+										onClick={(e) => handleMenuClick(e, 2, ENGAGE)}
+									>
 										<CheckInsIcon />
 										<Typography variant='h5'>
 											<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={''}>
