@@ -51,7 +51,6 @@ const App = (props) => {
 		sessionStorage.clear();
 		window.location.href = window.location.origin;
 	};
-	console.log(tenantData);
 	return (
 		<Fragment>
 			<MsalProvider instance={msalInstance}>
