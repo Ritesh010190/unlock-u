@@ -1170,7 +1170,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												)}
 											</Box>
 										</Box>
-										{isPastCycle && (
+										{(isPastCycle && !props.isTeamView) && (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -1189,7 +1189,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											/>
 										)}
 
-										{checkIfOkrList() &&
+										{!props.isTeamView && checkIfOkrList() &&
 										findKrStatusPending(okr) &&
 										(checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr)) ? (
 											<OkrFieldActions
@@ -1209,7 +1209,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												{...props}
 											/>
 										) : (
-											checkIfOkrList() &&
+											!props.isTeamView && checkIfOkrList() &&
 											findKrStatusPending(okr) &&
 											(checkOkrOwner(okr) ||
 												checkTeamIdAndOwner(okr) ||
@@ -1234,7 +1234,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											)
 										)}
 
-										{currentUser && !isPastCycle && (
+										{currentUser && !isPastCycle && !props.isTeamView && (
 											<OkrFieldActions
 												peopleViewActions={true}
 												handleListAction={handleListAction}
@@ -1535,7 +1535,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															''
 														)}
 														{ (
-															checkIfOkrList() &&
+															!props.isTeamView && checkIfOkrList() &&
 															(kr?.owner === userDetail?.employeeId ||
 																checkTeamIdAndCreatedBy(okr) ||
 																checkCanAddKr(okr, kr)) && (
@@ -1558,7 +1558,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																/>
 															)
 														)}
-														{currentUser && !isPastCycle && (
+														{currentUser && !isPastCycle && !props.isTeamView && (
 															<OkrFieldActions
 																peopleViewActions={true}
 																openCFR={openCFR}
@@ -1578,7 +1578,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																}
 															/>
 														)}
-														{isPastCycle && (
+														{isPastCycle && !props.isTeamView && (
 															<OkrFieldActions
 																openCFR={openCFR}
 																setOpenCFR={setOpenCFR}

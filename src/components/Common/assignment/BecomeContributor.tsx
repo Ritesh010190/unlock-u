@@ -190,17 +190,15 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			});
 			return false;
 		}
-		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
-			formData.startValue = parseInt(!formData.startValue ? 0 : formData.startValue);
-			formData.targetValue = parseInt(!formData.targetValue ? 0 : formData.targetValue);
-			if (formData.startValue === formData.targetValue) {
-				setKRAttrDateError({
-					error: t('startCurrentSameError'),
-					helperText: t('startCurrentSameError'),
-					type: 'targetValue',
-				});
-				return false;
-			}
+		formData.startValue = parseInt(!formData.startValue ? 0 : formData.startValue);
+		formData.targetValue = parseInt(!formData.targetValue ? 0 : formData.targetValue);
+		if (formData.startValue === formData.targetValue) {
+			setKRAttrDateError({
+				error: t('startCurrentSameError'),
+				helperText: t('startCurrentSameError'),
+				type: 'targetValue',
+			});
+			return false;
 		}
 		return true;
 	};
