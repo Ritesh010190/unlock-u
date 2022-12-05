@@ -9,7 +9,7 @@ import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
-import { getUserDetails, getUserName, objDiff } from '../../../config/utils';
+import { GAevent, getUserDetails, getUserName } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
@@ -21,6 +21,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon } from '../../../config/svg/Action';
 import { LeftArrow, RightArrow } from '../../../config/svg/ArrowSvg';
 import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const {
@@ -54,6 +55,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [allTasks, setAllTasks] = useState<any>([]);
 	const [open, setOpen] = React.useState(false);
 	const [activeClass, setActiveClass] = React.useState(false);
+	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	const showApiMsgs = (msg: any, variant: any) => {
 		enqueueSnackbar(msg, {
@@ -294,6 +296,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsDataSaving(true);
 		if (checkinRow) {
 			showLoader(true);
+			tenantData && !tenantData.isLicensed && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
 			let submitCheckIn = await updateCheckInData([checkinRow]);
 			showLoader(false);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
@@ -302,6 +305,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				isCheckinSubmitted();
 				getCheckInDates();
 			}
+			// process.env.REACT_APP_ENV === "trial" && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
+			// let submitCheckIn = await updateCheckInData(setCheckInDataCopy);
 		} else {
 			let setCheckInDataCopy = [...checkInData];
 			let findBlankField = setCheckInDataCopy.filter(

@@ -10,6 +10,8 @@ import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkPermission } from '../../../config/rolePermission';
 import { addNewRole, editExistingRole } from './../AdminConstant';
 import { useCallback } from 'react';
+import { GAevent } from '../../../config/utils';
+import { getLocalStorageItem } from '../../../services/StorageService';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
 	fetchRolePermission?: (event: any) => void;
@@ -56,6 +58,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 	const [currentSort, setCurrentSort] = useState<any>('');
 	const [userFormEdited, setUserFormEdited] = useState<boolean>(false);
 	const [searchEmployeeText, setSearchEmployeeText] = useState<any>('');
+	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	/**
 	 * auto status true if any user assigned
@@ -160,6 +163,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				if (isEditRole) {
 					updateExistingRole();
 				} else {
+					tenantData && !tenantData.isLicensed && GAevent('AddRoles', 'Clicked Add Roles', 'Add Roles');
 					saveNewRoleAndPermission();
 				}
 			}

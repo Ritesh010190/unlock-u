@@ -20,6 +20,8 @@ import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import GuidedTour from '../Common/GuidedTour';
 import { useSelector } from 'react-redux';
+import { TeamOkrListing } from './TeamOkrListing';
+import ReactGA from 'react-ga';
 
 export const Goals: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -75,6 +77,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [tabZeroOnTeamCreateObjecive, setTabZeroOnTeamCreateObjecive] = useState<Boolean>(false);
 	let getCycle = JSON.parse(getLocalStorageItem('otherCycleObjective') || '{}');
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
+	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
 		setShowArchiveList(false);
@@ -131,6 +134,13 @@ export const Goals: React.FC<any> = (props) => {
 			isNewObjectiveFormOpened: showAddGoal,
 		});
 	}, [showAddGoal]);
+
+	useEffect(() => {
+		if (tenantData && tenantData.isLicensed) {
+			let instanceName = window.location.hostname;
+			ReactGA.set({ userId: instanceName });
+		}
+	}, []);
 
 	const fetchDashboardProgress = () => {
 		if (userDetail.employeeId && cycleId && selectedYear) {
@@ -896,6 +906,7 @@ export const Goals: React.FC<any> = (props) => {
 				year={year}
 				currentCycleId={currentCycleId}
 				showArchiveList={showArchiveList}
+				tenantData={tenantData}
 			/>
 			<Box className={`wrapper-container ${showAddGoal ? 'create-form-display' : ''}`} id='wrap-container'>
 				<Box className='my-goals-area' id='myObjective'>
@@ -950,6 +961,7 @@ export const Goals: React.FC<any> = (props) => {
 						}
 						isPastCycle={props?.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID}
 						redirectToCycleId={redirectToCycle}
+						tenantData={tenantData}
 					/>
 				</Box>
 			</Box>
