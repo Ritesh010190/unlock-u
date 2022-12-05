@@ -61,4 +61,14 @@
 	.remark-link {
 		color: $color-primary1;
 	}
+	.feedback-comments-area {
+		.comments-sub-list {
+			li {
+				padding-left: 40px;
+			}
+		}
+	}
+	.praise-area {
+		max-width: 70%;
+	}
 }
