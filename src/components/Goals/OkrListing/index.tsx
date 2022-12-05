@@ -2235,19 +2235,24 @@ export const OkrListing: React.FC<any> = (props) => {
 
 									{/* <PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} /> */}
 									{getPermissionResult && checkPermission(getPermissionResult?.employeePermissions, createOkrs) ? (
-										<CreateAlignOkr
-											{...props}
-											setOpenImportDrawer={setOpenImportDrawer}
-											year={year}
-											cycleId={cycleId}
-											showApiMsgs={showApiMsgs}
-											setLoader={setLoader}
-											handleOpenImportDrawer={handleOpenImportDrawer}
-											openImportDrawer={openImportDrawer}
-											showAddGoalForm={showAddGoalFormAndUpdateList}
-											panelOpenFrom={HOME}
-											setTabValue={setTabValue}
-										/>
+										tabValue === 0 || tabValue === 1 ? (
+											<CreateAlignOkr
+												{...props}
+												setOpenImportDrawer={setOpenImportDrawer}
+												year={year}
+												cycleId={cycleId}
+												showApiMsgs={showApiMsgs}
+												setLoader={setLoader}
+												handleOpenImportDrawer={handleOpenImportDrawer}
+												openImportDrawer={openImportDrawer}
+												showAddGoalForm={showAddGoalFormAndUpdateList}
+												panelOpenFrom={HOME}
+												setTabValue={setTabValue}
+												tabValue={tabValue}
+											/>
+										) : (
+											<></>
+										)
 									) : (
 										<></>
 									)}
