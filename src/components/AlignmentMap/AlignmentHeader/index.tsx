@@ -97,9 +97,11 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	});
 
 	useEffect(() => {
-		window.addEventListener('scroll', scrollListHeader);
+		//window.addEventListener('scroll', scrollListHeader);
 	});
-
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, []);
 	// check if filter has already value then reset it
 	useEffect(() => {
 		if (props.alignmentFilterData && props.alignmentFilterData.length) {
