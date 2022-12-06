@@ -32,7 +32,7 @@ import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
-import { HOME, USER_VIEW } from '../../config/app-url';
+import { ENGAGE, HOME, USER_VIEW } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
@@ -42,7 +42,11 @@ import { Enums } from '../../config/enums';
 import LinearLoader from '../Common/Loader';
 import { OKRButton } from '../Common/OKRButton';
 import { MarkReadIcon } from '../../config/svg/DrawerSvg';
-import { fetchNotificationForTabs } from '../../action/notification';
+import {
+	fetchNotificationForTabs,
+	resetFeedbackRedirectionInfo,
+	updateFeedbackRedirectionInfo,
+} from '../../action/notification';
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (
@@ -336,7 +340,20 @@ export default function Notification(props) {
 		setShowPersonalFeedback('');
 	};
 
-	const openPersonalFeedback = (type) => {
+	const openPersonalFeedback = (type, feedbackDetails) => {
+		if (
+			type === 'give' &&
+			(!feedbackDetails?.feedbackProvideDetails || feedbackDetails?.feedbackProvideDetails.length === 0)
+		) {
+			const details = {
+				showPersonalFeedback: type,
+				pfRedirection: true,
+				feedbackData: feedbackDetails,
+			};
+			dispatch(updateFeedbackRedirectionInfo(details));
+		} else {
+			dispatch(resetFeedbackRedirectionInfo(null));
+		}
 		handleNotificationClose();
 		setPFRedirection(true);
 		setShowPersonalFeedback(type);
@@ -580,21 +597,21 @@ export default function Notification(props) {
 				if (type === 1) {
 					//1 --- give drawer --- if requested
 					const feedbackRequestId = itemArray[2] ? parseInt(itemArray[2]) : 0;
-					openPersonalFeedback('give');
 					const pfDetail = await props.personalFeedbackDetail(`feedbackRequestId=${feedbackRequestId}`);
 					if (pfDetail.status === 200) {
 						setFeedbackData(pfDetail.data.entity);
+						openPersonalFeedback('give', pfDetail.data.entity);
 					}
 				} else if (type === 2) {
 					//2 --- view drawer -- if gave feedback
 					const feedbackDetailId = itemArray[2] ? parseInt(itemArray[2]) : 0;
-					openPersonalFeedback('view');
 					setFeedbackData({ feedbackDetailId: feedbackDetailId });
+					openPersonalFeedback('view', { feedbackDetailId: feedbackDetailId });
 				} else if (type === 4) {
 					//4 --- given PF listing drawer -- if commented on feedback
 					const feedbackDetailId = itemArray[2] ? parseInt(itemArray[2]) : 0;
-					openPersonalFeedback('viewListing');
 					setFeedbackData({ feedbackDetailId: feedbackDetailId });
+					openPersonalFeedback('viewListing', { feedbackDetailId: feedbackDetailId });
 				}
 			} else if (item.url && item.url.includes('Feedback')) {
 				const itemArray = item.url && item.url.split('/');
@@ -836,7 +853,7 @@ export default function Notification(props) {
 					}
 				}
 			}
-		} catch (err) { }
+		} catch (err) {}
 	};
 
 	const checkKrAssignment = (notification) => {
@@ -919,8 +936,9 @@ export default function Notification(props) {
 			personalFeedbackAcceptReject(requestData)
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
-						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
-							} successfully`;
+						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${
+							status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
+						} successfully`;
 						enqueueSnackbar(customMessage, {
 							variant: 'success',
 							autoHideDuration: 5000,
@@ -1082,20 +1100,20 @@ export default function Notification(props) {
 					const updatedData =
 						notificationData && notificationData.length
 							? [...notificationData].map((rec) => {
-								if (rec.id === ids[0]) {
-									rec.isRead = isRead;
-								}
-								return rec;
-							})
+									if (rec.id === ids[0]) {
+										rec.isRead = isRead;
+									}
+									return rec;
+							  })
 							: [];
 					setNotificationData([...updatedData]);
 				} else {
 					const updatedData =
 						notificationData && notificationData.length
 							? [...notificationData].map((rec) => {
-								rec.isRead = isRead;
-								return rec;
-							})
+									rec.isRead = isRead;
+									return rec;
+							  })
 							: [];
 					setNotificationData([...updatedData]);
 				}
@@ -1327,7 +1345,7 @@ export default function Notification(props) {
 							</IconButton>
 						</Tooltip>
 					</Box>
-				</ListItem >
+				</ListItem>
 			))
 		) : loader ? (
 			<></>
@@ -1599,7 +1617,7 @@ export default function Notification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
-					setFeedback={() => { }}
+					setFeedback={() => {}}
 					feedbackOnData={feedbackData}
 				/>
 			)}

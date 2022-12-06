@@ -17,7 +17,8 @@ import { Enums } from '../../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { USER_ROLE_ID } from '../../../../config/users';
-import { getUserDetails } from '../../../../config/utils';
+import { getUserDetails, GAevent } from '../../../../config/utils';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus, isEditForm, editUserDetails, editUsers } =
@@ -37,10 +38,11 @@ export const CreateUser: React.FC<any> = (props) => {
 		fileName: '',
 		fileUploaded: false,
 	});
+
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
 	const [isInviteUser, setIsInviteUser] = useState<boolean>(false);
-	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const loggedInUserDetail = getUserDetails();
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 
 	useEffect(() => {
 		if (isEditForm === true && editUserDetails) {
@@ -55,6 +57,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		event.preventDefault();
 		if (type === 'save') {
 			if (selectedAddNewUserTab === 0) {
+				// process.env.REACT_APP_ENV === "trial" && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
 				createUser(event);
 			} else if (selectedAddNewUserTab === 1) {
 				uploadBulkUser(event);
@@ -85,7 +88,6 @@ export const CreateUser: React.FC<any> = (props) => {
 		let isValid = true;
 		let errorList: any = {};
 		let requireFields = userDataRequiredFields;
-
 		if (isGuidedTourShow === 'false' && isEditForm !== true) {
 			requireFields = freeTrialsRequiredFields;
 		}
@@ -125,7 +127,7 @@ export const CreateUser: React.FC<any> = (props) => {
 			if (isGuidedTourShow === 'false' && isEditForm !== true) {
 				createUserPayload.roleId = USER_ROLE_ID;
 				createUserPayload.reportingTo = loggedInUserDetail.employeeId;
-				createUserPayload.teamId = loggedInUserDetail.organisationId;
+				createUserPayload.teamId = [loggedInUserDetail.organisationId];
 			}
 			let response: any = {};
 			setLoader(true);
@@ -219,7 +221,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	};
 	const refreshOrgList = () => {
 		props.getManageOrgList();
-	}
+	};
 	const uploadBulkUser = async (e: any) => {
 		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
 			try {

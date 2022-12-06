@@ -4,6 +4,7 @@ import { Enums } from '../../../config/enums';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
+import { GAevent } from '../../../config/utils';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { getDueDays, getDueDaysText, getUserDetails } from '../../../config/utils';
 import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
@@ -336,9 +337,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												durationCycleDetail={durationCycleDetail}
 												startDateValue={objectiveDetail.startDate}
 												endDateValue={objectiveDetail.endDate}
-												minimumDate={
-													selectedCycleDetails?.startDate
-												}
+												minimumDate={selectedCycleDetails?.startDate}
 												maximumDate={selectedCycleDetails.endDate}
 												isDateRangeTextFieldVisible={false}
 												isOnlyDueDateVisible={true}

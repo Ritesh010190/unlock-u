@@ -253,7 +253,7 @@ export const ReplyPersonalFeedbackDirect = (props) => {
 						<ListItem>
 							<Box className='feedback-ratings-area' id={`view-pf-${data.feedbackDetailId}`}>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
-									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+									<InputLabel htmlFor='ask-feedback-from'>
 										{`${t('giveForRatedOn')}: `}
 										{Boolean(data.criteriaName)
 											? data.criteriaName

@@ -298,7 +298,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 
 	return (
 		<Fragment>
-			<Fragment>
+			<Box className='feedback-listing-area requested-feedback-list'>
 				<Box className='pf-filter-actions'>
 					{(Boolean(askPFList) && askPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 						<Box className='search-btn'>
@@ -389,7 +389,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 											</Box>
 											<Box className='personal-feed-col2'>
 												<Tooltip title={`${t('pfRequestedOn')}`}>
-													<Typography variant='body2'>{getMonthDateYear(data.date)}</Typography>
+													<Typography variant='h6'>{getMonthDateYear(data.date)}</Typography>
 												</Tooltip>
 											</Box>
 											<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
@@ -474,7 +474,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 											</Box>
 											<Box className='personal-feed-col2'>
 												<Tooltip arrow title={`${t('pfRequestedOn')}`}>
-													<Typography variant='body2'>{getMonthDateYear(data.date)}</Typography>
+													<Typography variant='h6'>{getMonthDateYear(data.date)}</Typography>
 												</Tooltip>
 											</Box>
 											<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
@@ -591,7 +591,7 @@ const RequestPersonalFeedbackDirect = (props) => {
 				) : (
 					<></>
 				)}
-			</Fragment>
+			</Box>
 
 			{modalProps.open && (
 				<AlertDialog

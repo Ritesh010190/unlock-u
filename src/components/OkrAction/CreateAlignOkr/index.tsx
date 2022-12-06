@@ -93,7 +93,6 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 
 	const scrollTo = (e: any) => {
 		//let element = document.getElementById('dashboard');
-
 		if (props.isFutureCycle === true) {
 			setTimeout(function () {
 				window.scroll({ top: 5, left: 0, behavior: 'smooth' });

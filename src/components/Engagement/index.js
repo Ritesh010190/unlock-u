@@ -10,16 +10,17 @@ import { OKRButton } from '../Common/OKRButton';
 import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import { EngagementTabs } from './EngagementTabs';
 import { EngagementTabPanel } from './EngagementTabs';
+import WeeklyCheckIns from '../../containers/WeeklyCheckIns';
 
 export const Engagement = (props) => {
-	const { userSelectedCycle } = useSelector((state) => state.commonReducer);
+	const { userSelectedCycle, currentEngageTab } = useSelector((state) => state.commonReducer);
 	const { t } = useTranslation();
 	const currentDate = new Date();
 	const startDateValue = new Date();
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
 
 	const [selectedDateRange, setSelectedDateRange] = useState(null);
-	const [tabSelected, setTabSelected] = useState(0);
+	const [tabSelected, setTabSelected] = useState(1);
 
 	const resetCalendarDate = () => {
 		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
@@ -27,22 +28,25 @@ export const Engagement = (props) => {
 	const handleTabChange = (event, newValue) => {
 		setTabSelected(newValue);
 	};
+	useEffect(() => {
+		setTabSelected(currentEngageTab);
+	}, [currentEngageTab]);
 
-	// useEffect(() => {
-	// 	window.addEventListener('scroll', scrollPageHeader);
-	// 	return () => {
-	// 		window.removeEventListener('scroll', scrollPageHeader);
-	// 	};
-	// });
-	// const scrollPageHeader = (e) => {
-	// 	const objElement = document.getElementById('page-engagement-subheader');
-	// 	if (window.pageYOffset >= 88) {
-	// 		objElement?.classList.add('sticky-header');
-	// 	}
-	// 	if (window.pageYOffset < 70) {
-	// 		objElement?.classList.remove('sticky-header');
-	// 	}
-	// };
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPageHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPageHeader);
+		};
+	});
+	const scrollPageHeader = (e) => {
+		const objElement = document.getElementById('page-engagement-subheader');
+		if (window.pageYOffset >= 88) {
+			objElement && objElement.classList.add('sticky-header');
+		}
+		if (window.pageYOffset < 70) {
+			objElement && objElement.classList.remove('sticky-header');
+		}
+	};
 
 	return (
 		<>
@@ -55,37 +59,37 @@ export const Engagement = (props) => {
 						<EngagementTabs tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
 					</Box>
 					<Box className='page-subheader-right'>
-						{userSelectedCycle ? (
-							<Box display='flex'>
-								<ReactDateRangePicker
-									type={'ContributorList'}
-									selectedCycleDetails={userSelectedCycle || {}}
-									startDateValue={startDateValue || new Date()}
-									endDateValue={currentDate || new Date()}
-									minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
-									maximumDate={currentDate ? new Date(currentDate) : new Date()}
-									handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
-										range && setSelectedDateRange(range);
-									}}
-									isDateRangeTextFieldVisible={true}
-									isOnlyDueDateVisible={false}
-									allCycleDetails={[]}
-									isCycleVisible={false}
-									isEndOfMonthVisible={false}
-									numberOfCalendars={Enums.TWO}
-									selectionType={'range'}
-									selectedDateRange={selectedDateRange}
-									setSelectedDateRange={setSelectedDateRange}
-								/>
-								<Box>
-									<OKRButton
-										className='btn-circle-blue'
-										icon={<ResetIcon />}
-										title={'Reset Dates'}
-										handleClick={resetCalendarDate}
+						{userSelectedCycle && tabSelected === 1 ? (
+							<>
+								<Box className='engage-calender'>
+									<ReactDateRangePicker
+										type={'ContributorList'}
+										selectedCycleDetails={userSelectedCycle || {}}
+										startDateValue={startDateValue || new Date()}
+										endDateValue={currentDate || new Date()}
+										minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
+										maximumDate={currentDate ? new Date(currentDate) : new Date()}
+										handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
+											range && setSelectedDateRange(range);
+										}}
+										isDateRangeTextFieldVisible={true}
+										isOnlyDueDateVisible={false}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.TWO}
+										selectionType={'range'}
+										selectedDateRange={selectedDateRange}
+										setSelectedDateRange={setSelectedDateRange}
 									/>
 								</Box>
-							</Box>
+								<OKRButton
+									className='btn-circle-blue'
+									icon={<ResetIcon />}
+									title={'Reset Dates'}
+									handleClick={resetCalendarDate}
+								/>
+							</>
 						) : (
 							<></>
 						)}
@@ -94,7 +98,13 @@ export const Engagement = (props) => {
 			</Box>
 			<Box className='pad-container'>
 				<EngagementTabPanel value={tabSelected} index={0}>
+					<></>
+				</EngagementTabPanel>
+				<EngagementTabPanel value={tabSelected} index={1}>
 					{selectedDateRange && <Feedback {...props} selectedDateRange={selectedDateRange} />}
+				</EngagementTabPanel>
+				<EngagementTabPanel value={tabSelected} index={2}>
+					<WeeklyCheckIns />
 				</EngagementTabPanel>
 			</Box>
 		</>

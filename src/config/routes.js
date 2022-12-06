@@ -68,6 +68,9 @@ export default function AppRoutes(props) {
 		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
 	);
 	// useEffect(() => {
+	// 	process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
+	// }, [location.pathname]);
+	// useEffect(() => {
 	// 	GApageView(window.location.pathname + window.location.search);
 	// }, [location.pathname]);
 	const switchUser = (e, type, url) => {
@@ -354,6 +357,7 @@ export default function AppRoutes(props) {
 		checkForAuthorization(url);
 
 		const currentRoute = getLocalStorageItem('currentRoute');
+
 		return (
 			<Fragment>
 				{currentRoute === ADMIN ? (

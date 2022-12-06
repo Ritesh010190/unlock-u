@@ -90,6 +90,7 @@ export default function DrawerList(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [aboutUsOpen, setAboutUsOpen] = useState(false);
 	const { t } = useTranslation();
+	const [jiraField, setJiraField] = useState({});
 	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData')) || {};
 	const handleMenuClick = (e) => {

@@ -237,7 +237,7 @@ const CreateGivePersonalFeedback = (props) => {
 							...formData,
 							raisedForId: editableDetails?.employeeId,
 							feedbackOnId: editableDetails?.employeeId,
-							// feedbackRequestId: editableDetails?.feedbackRequestId,
+							feedbackRequestId: editableDetails?.feedbackRequestId,
 					  }
 					: { ...formData };
 			setFormData({
@@ -596,9 +596,7 @@ const CreateGivePersonalFeedback = (props) => {
 										<ListItem>
 											<Box className='feedback-scale drawer-field-bottom'>
 												<FormControl variant='outlined' style={{ width: '100%' }}>
-													<InputLabel htmlFor='ask-feedback-from' margin={10}>
-														{t('givingForToggleLabelPF')}
-													</InputLabel>
+													<InputLabel htmlFor='ask-feedback-from'>{t('givingForToggleLabelPF')}</InputLabel>
 													<Typography component='div'>
 														<Grid component='label' container alignItems='center' spacing={1}>
 															<Grid item>{t('givingForPraise')}</Grid>
@@ -746,16 +744,18 @@ const CreateGivePersonalFeedback = (props) => {
 									</FormControl>
 								</Box>
 							) : (
-								<Box className='personal-feed-col1' display='flex' alignItems='center'>
-									{editableDetails.imagePath ? (
-										<Avatar
-											alt={`${editableDetails.firstName} ${editableDetails.lastName}`}
-											src={editableDetails.imagePath}
-										/>
-									) : (
-										<Avatar>{getUserName(editableDetails)}</Avatar>
-									)}
-									<Box>
+								<Box className='personal-feed-col1 user-info drawer-field-bottom'>
+									<Box className='user-img'>
+										{editableDetails.imagePath ? (
+											<Avatar
+												alt={`${editableDetails.firstName} ${editableDetails.lastName}`}
+												src={editableDetails.imagePath}
+											/>
+										) : (
+											<Avatar>{getUserName(editableDetails)}</Avatar>
+										)}
+									</Box>
+									<Box className='user-details'>
 										<Typography variant='h4'>
 											{editableDetails.firstName} {editableDetails.lastName}
 										</Typography>
