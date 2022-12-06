@@ -2,24 +2,22 @@ import * as React from 'react';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { Avatar, Box, ClickAwayListener, Link, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, ClickAwayListener, Link, Typography } from '@material-ui/core';
 import Select from 'react-select';
-import { BackArrow, RightArrowIcon } from '../../../config/svg/GlobalSvg';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
 import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
-import { GAevent, getUserDetails, getUserName } from '../../../config/utils';
+import { GAevent, getCurrentUserDetails, getUserDetails, getUserName } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
 import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
 import { useDispatch, useSelector } from 'react-redux';
-import { getKrListing } from '../../../action/myGoal';
 import { OKRButton } from '../../Common/OKRButton';
-import { CancelIcon } from '../../../config/svg/Action';
-import { LeftArrow, RightArrow } from '../../../config/svg/ArrowSvg';
+import { LeftArrow } from '../../../config/svg/ArrowSvg';
 import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 import { getLocalStorageItem } from '../../../services/StorageService';
 
@@ -38,6 +36,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		isCheckinSubmitted,
 		updateCheckInVisibilityData,
 	} = props;
+
+	const currentUser: any = getCurrentUserDetails();
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const userDetail: any = getUserDetails();
@@ -67,6 +67,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const handleClick = () => {
 		setOpen((prev) => !prev);
 	};
+
+	useEffect(() => {
+		!currentUser && isCheckinSubmitted();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
 	useEffect(() => {
 		if (!open && activeClass) {
 			setTimeout(() => {
