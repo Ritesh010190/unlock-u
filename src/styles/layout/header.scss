@@ -1057,7 +1057,8 @@ body {
 		.user-account-setting {
 			width: 50%;
 			text-align: left;
-			padding: 0 5px;
+			//padding: 0 5px;
+			margin: 0 8px 0 0;
 			.account-head {
 				padding-bottom: 0.5em;
 			}
@@ -1065,6 +1066,7 @@ body {
 				padding: 0px;
 				> li {
 					padding: 8px 8px;
+					margin: 0 -8px;
 					display: block;
 					cursor: pointer;
 					@include border-radius(6px);
