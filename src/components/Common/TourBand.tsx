@@ -53,7 +53,5 @@ const getTourBand = (props: any, t: any) => {
 
 export const TourBand = (props: any) => {
 	const { t } = useTranslation();
-	return <>
-		{/* {ReactDOM.render(getTourBand(props, t), document.getElementById('tour-band'))} */}
-	</>;
+	return <>{ReactDOM.render(getTourBand(props, t), document.getElementById('tour-band'))}</>;
 };

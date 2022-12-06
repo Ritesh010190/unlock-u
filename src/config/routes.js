@@ -1,7 +1,6 @@
-import React, { Fragment, useState, useEffect } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Route, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
-// import ProductFruits from 'react-product-fruits';
 import SignIn from '../containers/Guest/SignIn';
 import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
@@ -50,7 +49,7 @@ import Forbidden from '../containers/Forbidden';
 import { InternalServerError } from '../components/InternalServerError';
 import { UnderMaintainence } from '../components/UnderMaintainence';
 import { toLower } from 'lodash';
-import { getParameterByName, GAevent, GApageView } from './utils';
+import { getParameterByName } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
 import Logout from '../components/Logout';
@@ -61,47 +60,16 @@ import Feedback from '../components/Engagement/Feedback';
 import { Engagement } from '../components/Engagement';
 import Home from '../components/HomePage';
 // import { GApageView } from './utils';
-import Footer from '../containers/Footer';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const tenantData = JSON.parse(getLocalStorageItem('TenantData'));
 	const [loginAs, setLoginAs] = useState(
 		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
 	);
-	//	const location = useLocation();
 	// useEffect(() => {
 	// 	process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
 	// }, [location.pathname]);
-	useEffect(() => {
-		window.addEventListener('productfruits_card_custom_btn_click', (e) => {
-			if (e.detail.id == 'my-button-1') {
-				switchUser(e, 'user', HOME);
-				window.productFruits.api.tours.advanceToNextStep(4281);
-			} else if (e.detail.id == 'my-button-2') {
-				switchUser(e, 'user', HOME);
-				window.productFruits.api.tours.advanceToNextStep(2503);
-			} else if (e.detail.id == 'my-button-3') {
-				switchUser(e, 'user', HOME);
-				window.productFruits.api.tours.advanceToNextStep(2500);
-			}
-		});
-		return () => {
-			window.removeEventListener('productfruits_card_custom_btn_click', (e) => {
-				if (e.detail.id == 'my-button-1') {
-					switchUser(e, 'user', HOME);
-					window.productFruits.api.tours.advanceToNextStep(4281);
-				} else if (e.detail.id == 'my-button-2') {
-					switchUser(e, 'user', HOME);
-					window.productFruits.api.tours.advanceToNextStep(2503);
-				} else if (e.detail.id == 'my-button-3') {
-					switchUser(e, 'user', HOME);
-					window.productFruits.api.tours.advanceToNextStep(2500);
-				}
-			});
-		};
-	}, []);
 	// useEffect(() => {
 	// 	GApageView(window.location.pathname + window.location.search);
 	// }, [location.pathname]);
@@ -113,25 +81,11 @@ export default function AppRoutes(props) {
 		if (type === 'admin') {
 			setLocalStorageItem('LoginAs', 'admin');
 			setLoginAs('admin');
-			if (url === ALIGNMENTMAPS) {
-				tenantData &&
-					tenantData.isLicensed &&
-					GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
-			} else if (url === REPORTS) {
-				tenantData && tenantData.isLicensed && GAevent('Reports', 'Clicked Reports Section', 'Reports');
-			}
 			history.push(url);
 			store.dispatch(updateRoute(url));
 		} else if (type === 'user') {
 			setLocalStorageItem('LoginAs', 'user');
 			setLoginAs('user');
-			if (url === ALIGNMENTMAPS) {
-				props.tenantData &&
-					props.tenantData.isLicensed &&
-					GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
-			} else if (url === REPORTS) {
-				props.tenantData && props.tenantData.isLicensed && GAevent('Reports', 'Clicked Reports Section', 'Reports');
-			}
 			store.dispatch(updateRoute(url));
 			history.push(url);
 		}
@@ -404,12 +358,6 @@ export default function AppRoutes(props) {
 
 		const currentRoute = getLocalStorageItem('currentRoute');
 
-		// let username = userDetail?.firstName + ' ' + userDetail?.lastName
-
-		// const userInfo = {
-		// 	username: username,
-		// };
-
 		return (
 			<Fragment>
 				{currentRoute === ADMIN ? (
@@ -418,7 +366,6 @@ export default function AppRoutes(props) {
 						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={'page-container main-wrapper'}>
 							{props.children}
-							{/* <ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} /> */}
 						</main>
 					</div>
 				) : (
@@ -429,11 +376,9 @@ export default function AppRoutes(props) {
 							className={`page-container ${url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}`}
 						>
 							{props.children}
-							{/* <ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} /> */}
 						</main>
 					</div>
 				)}
-				{/* <Footer {...props} /> */}
 			</Fragment>
 		);
 	};

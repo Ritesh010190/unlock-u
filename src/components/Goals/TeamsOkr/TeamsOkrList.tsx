@@ -6,7 +6,7 @@ import { Enums } from '../../../config/enums';
 import { DurationCycleDetailProps } from '../dataTypes';
 import { ObjectiveList } from '../OkrListing/ObjectiveList';
 import { StandaloneKrList } from '../OkrListing/StandaloneKrList';
-import { getFullName, getUserDetails, GAevent } from '../../../config/utils';
+import { getFullName, getUserDetails } from '../../../config/utils';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { NoListFound } from '../NoListFound';
 import { Box } from '@material-ui/core';
@@ -228,13 +228,12 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		value: number,
 		year: number,
 		okr?: any,
-		confidenceValue = 0,
-
+		confidenceValue = 0
 	) => {
 		const selectedYear = getLocalStorageItem('year') || year;
 		setShowEditLoader({ status: 'pending', id: goalKeyId });
 		const data: any = { goalKeyId: goalKeyId, currentValue: value, year: year };
-		if(confidenceValue) {
+		if (confidenceValue) {
 			data.confidenceId = confidenceValue;
 		}
 		const resp = await props.updateKrProgressValue(data);
@@ -256,7 +255,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 				updatedList = myGoalList.map((item: any) => {
 					if (item.goalKeyId === goalKeyId) {
 						goalData = item;
-						if(confidenceValue) {
+						if (confidenceValue) {
 							item.confidenceId = confidenceValue;
 						}
 						item.currentValue = value;
@@ -298,11 +297,11 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 											return member;
 									  })
 									: [];
-									if(confidenceValue) {
-										keys.confidenceId = confidenceValue;
-									}
+							if (confidenceValue) {
+								keys.confidenceId = confidenceValue;
+							}
 						}
-					
+
 						return keys;
 					});
 					return item;
@@ -338,9 +337,6 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 		}
 	};
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
-		props.tenantData &&
-			props.tenantData.isLicensed &&
-			GAevent('AssignContributors', 'Clicked Assign Contributor', 'Assign Contributors');
 		setObjectiveKRDetails({ krDetails: krDetails || null, okrDetails: okrDetails || null });
 		setCustomStyle(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
