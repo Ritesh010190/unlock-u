@@ -11,10 +11,12 @@ import RequestOneOnOne from './RequestOneOnOne';
 import AlertDialog from '../Common/Dialog';
 import { DrawerTransitionSetting } from '../../config/utils';
 import { OKRButton } from '../Common/OKRButton';
+import { useSelector } from 'react-redux';
 
 const PersonalFeedbackDrawer = (props) => {
 	const { type, openDrawer, loggedInUser, currentUser, showPersonalFeedback, setFeedbackData, isPeoplePage } = props;
 	const { t } = useTranslation();
+	const { feedbackRedirectionDetails } = useSelector((state) => state.notificationReducer);
 	const givenListRef = useRef(null);
 	const [modalWarningOpen, setWarningModalOpen] = useState(false);
 	const [formDataUpdated, setFormDataUpdated] = useState(false);
@@ -33,8 +35,15 @@ const PersonalFeedbackDrawer = (props) => {
 	}, [tabValue]);
 
 	useEffect(() => {
-		if (showPersonalFeedback === 'viewListing' || showPersonalFeedback === 'give') {
+		if (showPersonalFeedback === 'viewListing') {
 			setTabValue(1);
+		} else if (showPersonalFeedback === 'give') {
+			if (
+				!feedbackRedirectionDetails?.feedbackDetails?.feedbackProvideDetails ||
+				feedbackRedirectionDetails?.feedbackDetails?.feedbackProvideDetails.length === 0
+			) {
+				setTabValue(0);
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showPersonalFeedback]);

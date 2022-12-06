@@ -46,23 +46,18 @@ export default function Feedback(props: any) {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);
 
-	useEffect(() => {
-		if (feedbackRedirectionDetails) {
-			const { showPersonalFeedback, pfRedirection, feedbackData } = feedbackRedirectionDetails || {};
-			feedbackData && setFeedbackLocalData(feedbackData);
-			if (pfRedirection && Boolean(showPersonalFeedback)) {
-				if (showPersonalFeedback === 'view') {
-					setCurrentActiveTab(1);
-				} else if (showPersonalFeedback === 'give' || showPersonalFeedback === 'viewListing') {
-					setCurrentActiveTab(3);
-				}
-			}
-		}
-		// else {
-		// 	setCurrentActiveTab(1);
-		// }
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [feedbackRedirectionDetails]);
+	// useEffect(() => {
+	// 	if (feedbackRedirectionDetails) {
+	// 		debugger;
+	// 		const { showPersonalFeedback, pfRedirection, feedbackData } = feedbackRedirectionDetails || {};
+	// 		if (pfRedirection && Boolean(showPersonalFeedback)) {
+	// 			if (showPersonalFeedback === 'give') {
+	// 				setOpenDrawer({ open: true, details: feedbackData, isRedirection: true });
+	// 			}
+	// 		}
+	// 	}
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [feedbackRedirectionDetails]);
 
 	const fetchAllFeedbackCount = async () => {
 		setLoader(true);
@@ -101,6 +96,9 @@ export default function Feedback(props: any) {
 
 	/** Close Personal Feedback Drawer  */
 	const handlePersonalFeedbackClose = (e: any) => {
+		if (openDrawer?.details) {
+			fetchAllFeedbackCount();
+		}
 		setOpenDrawer({ open: false, details: null });
 	};
 	const handleDrawerCloseAfterSave = (feedbackType: String) => {

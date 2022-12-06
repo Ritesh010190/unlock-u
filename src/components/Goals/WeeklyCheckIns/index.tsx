@@ -522,6 +522,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									checkInDates={checkInDates}
 									handleSelectDate={handleSelectDate}
 									selectedUser={selectedUser}
+									showApiMsgs={showApiMsgs}
+									userDetail={userDetail}
 								/>
 							)}
 						</Box>
@@ -547,6 +549,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									fetchCheckInData={fetchCheckInData}
 									handleAPImessages={handleAPImessages}
 									checkInDataCopy={checkInDataCopy}
+									showApiMsgs={showApiMsgs}
+									userDetail={userDetail}
 									{...props}
 								/>
 							) : (
@@ -579,6 +583,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 										placeHolderText={t('searchPeopleText')}
 										onSelectedUser={onSelectedUser}
 										customId={'weekly-checkins-src'}
+										showApiMsgs={showApiMsgs}
+										userDetail={userDetail}
 									/>
 									<MembersList
 										{...props}
@@ -586,6 +592,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 										directReportees={directReportees}
 										getUserName={getUserName}
 										handleUserClick={onSelectedUser}
+										showApiMsgs={showApiMsgs}
+										userDetail={userDetail}
 									/>
 								</Box>
 							</Box>
