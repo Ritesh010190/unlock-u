@@ -452,11 +452,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 					checkCloseForUnsavedData(e);
 				}}
 				handleSaveClick={(event: any) => {
-					if (
-						completeOrgData &&
-						completeOrgData.length > 0 &&
-						selectedTeamIds.length > 0 
-					) {
+					if (completeOrgData && completeOrgData.length > 0 && selectedTeamIds.length > 0) {
 						let externalIndex = selectedParents.indexOf('external');
 						externalIndex !== -1 && selectedParents.splice(externalIndex, 1);
 						let isAllTeamSelected = true;
