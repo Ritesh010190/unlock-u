@@ -4,7 +4,7 @@ import '../style.scss';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { GoalAttributeDetail } from './GoalAttributeDetail';
 import AlertDialog from '../../Common/Dialog';
-import { formatDate, getUserDetails } from '../../../config/utils';
+import { formatDate, getUserDetails, GAevent, isTrialVersion } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { checkPermission } from '../../../config/rolePermission';
 import { allowCreateOkrsOnBehalfOfAnotherPerson } from '../../Admin/AdminConstant';
@@ -349,6 +349,12 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					closeCalled(event);
 				}}
 				handleSaveClick={(event: any) => {
+					isTrialVersion() &&
+						GAevent(
+							'SaveIndividualObjectiveFromDrawer',
+							'Clicked Save Individual Objective From Drawer',
+							'Save objective'
+						);
 					props.updateCalloutPanel('');
 					checkIfOwnerChanged(event);
 				}}

@@ -8,7 +8,7 @@ import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
-import { getUserName, objDiff } from '../../../config/utils';
+import { getUserName, objDiff, GAevent, isTrialVersion } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
@@ -16,6 +16,7 @@ import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
 import { useDispatch, useSelector } from 'react-redux';
 import { getKrListing } from '../../../action/myGoal';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const { userDetail, checkInResult, showApiMsgs, checkinMasterData, getCheckinMasterData } = props;
@@ -31,7 +32,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	// const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	// const [linkedKr, setLinkedKr] = useState<any>({});
 	const [allTasks, setAllTasks] = useState<any>([]);
-
+	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue !== tabSelected) {
 			setCheckInData([]);
@@ -239,6 +240,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsDataSaving(true);
 		if (checkinRow) {
 			props.showLoader(true);
+			tenantData && !tenantData.isLicensed && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
 			let submitCheckIn = await props.updateCheckInData([checkinRow]);
 			props.showLoader(false);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
@@ -247,6 +249,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				props.isCheckinSubmitted();
 				getCheckInDates();
 			}
+			isTrialVersion() && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
+			// let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
 		} else {
 			let setCheckInDataCopy = [...checkInData];
 			let findBlankField = setCheckInDataCopy.filter(

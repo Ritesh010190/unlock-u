@@ -9,7 +9,9 @@ import {
 	createUUID,
 	getUserDetails,
 	getEndDateForEveryMonthForQuarter,
+	GAevent,
 	getSelectedCycle,
+	isTrialVersion,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
@@ -951,6 +953,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			const response = await saveAndEditObjectiveAndKr(apiRequest, type, isNew);
 			if (response === 'success') {
 				if (type !== 4) {
+					type === 3 && isTrialVersion() && GAevent('SaveasDraft', 'Clicked Save as Draft', 'Save as Draft');
 					removeLocalStorageItem('showCallouts');
 					props.updateCalloutPanel('');
 				}

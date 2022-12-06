@@ -43,7 +43,7 @@ export default function UserNavigation(props) {
 			>
 				<Link>{t('alignmentMaps')}</Link>
 			</MenuItem>
-			{/* <MenuItem
+			 {/*<MenuItem
 				id='insight'
 				className={currentRoute === INSIGHT ? 'active' : ''}
 				onClick={(e) => {

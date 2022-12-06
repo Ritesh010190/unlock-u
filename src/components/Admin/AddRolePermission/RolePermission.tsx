@@ -10,6 +10,7 @@ import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkPermission } from '../../../config/rolePermission';
 import { addNewRole, editExistingRole } from './../AdminConstant';
 import { useCallback } from 'react';
+import { GAevent, isTrialVersion } from '../../../config/utils';
 interface RolesnPermissonProps {
 	addRolePermission?: (event: any) => void;
 	fetchRolePermission?: (event: any) => void;
@@ -160,6 +161,7 @@ const RolesAndPermisson: React.FC<RolesnPermissonProps> = (props: any) => {
 				if (isEditRole) {
 					updateExistingRole();
 				} else {
+					isTrialVersion() && GAevent('AddRoles', 'Clicked Add Roles', 'Add Roles');
 					saveNewRoleAndPermission();
 				}
 			}
