@@ -211,8 +211,9 @@ const GivePersonalFeedback = (props) => {
 						autoHideDuration: 5000,
 					});
 					if (loggedInUser && !Boolean(currentUser)) {
-						changeTabValue(1);
-						fetchGiveFeedback(true, '', 0);
+						// changeTabValue(1);
+						// fetchGiveFeedback(true, '', 0);
+						handlePersonalFeedbackClose();
 					} else {
 						handlePersonalFeedbackClose();
 					}
@@ -294,7 +295,7 @@ const GivePersonalFeedback = (props) => {
 	};
 
 	const goToGiveFeedbackListing = (feedbackDetailId) => {
-		changeTabValue(1);
+		// changeTabValue(1);
 		if (Boolean(feedbackDetailId)) {
 			setTimeout(() => {
 				setExpandGivenFeedback({ feedbackDetailId: feedbackDetailId });
