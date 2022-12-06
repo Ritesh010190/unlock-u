@@ -42,7 +42,11 @@ import { Enums } from '../../config/enums';
 import LinearLoader from '../Common/Loader';
 import { OKRButton } from '../Common/OKRButton';
 import { MarkReadIcon } from '../../config/svg/DrawerSvg';
-import { fetchNotificationForTabs, updateFeedbackRedirectionInfo } from '../../action/notification';
+import {
+	fetchNotificationForTabs,
+	resetFeedbackRedirectionInfo,
+	updateFeedbackRedirectionInfo,
+} from '../../action/notification';
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (
@@ -337,18 +341,22 @@ export default function Notification(props) {
 	};
 
 	const openPersonalFeedback = (type, feedbackDetails) => {
+		if (
+			type === 'give' &&
+			(!feedbackDetails?.feedbackProvideDetails || feedbackDetails?.feedbackProvideDetails.length === 0)
+		) {
+			const details = {
+				showPersonalFeedback: type,
+				pfRedirection: true,
+				feedbackData: feedbackDetails,
+			};
+			dispatch(updateFeedbackRedirectionInfo(details));
+		} else {
+			dispatch(resetFeedbackRedirectionInfo(null));
+		}
 		handleNotificationClose();
 		setPFRedirection(true);
 		setShowPersonalFeedback(type);
-		// const details = {
-		// 	showPersonalFeedback: type,
-		// 	pfRedirection: true,
-		// 	feedbackData: feedbackDetails,
-		// };
-		// dispatch(updateFeedbackRedirectionInfo(details));
-		// setTimeout(() => {
-		// 	history.push(ENGAGE);
-		// }, 500);
 	};
 
 	const handleNotesDifferentCycleItem = async (e, item) => {
