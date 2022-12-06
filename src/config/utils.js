@@ -1061,7 +1061,7 @@ export const objDiff = (arrayObj1, arrayObj2) => {
 
 export const isTrialVersion = () => {
 	let tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
-	if (tenantData && !tenantData?.isLicensed) {
+	if (Object.keys(tenantData).length && tenantData && !tenantData?.isLicensed) {
 		return true;
 	}
 	return false;
