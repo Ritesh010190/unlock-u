@@ -1099,7 +1099,7 @@
 	"learnPlaceholder": "Write your learnings",
 	"challengesPlaceholder": "Write any challenges or roadblocks",
 	"taskImportedSuccess": "Tasks imported successfully",
-	"checkinImport": "Are you sure you want to import tasks?",
+	"checkinImport": "Do you want to pull incomplete tasks from last week?",
 	"myKrLevel": "My Key Result",
 	"linkedKrLevel": "Linked Key Result",
 	"typeToLinkKrLevel": "Type \"/\" to link with Key Result",
