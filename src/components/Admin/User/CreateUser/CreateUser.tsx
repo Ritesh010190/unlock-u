@@ -43,8 +43,6 @@ export const CreateUser: React.FC<any> = (props) => {
 	const [isInviteUser, setIsInviteUser] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
-	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
-	const isTrialVersion = tenantData && tenantData.isLicensed;
 
 	useEffect(() => {
 		if (isEditForm === true && editUserDetails) {
@@ -60,7 +58,6 @@ export const CreateUser: React.FC<any> = (props) => {
 		if (type === 'save') {
 			if (selectedAddNewUserTab === 0) {
 				// process.env.REACT_APP_ENV === "trial" && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
-				tenantData && !tenantData.isLicensed && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
 				createUser(event);
 			} else if (selectedAddNewUserTab === 1) {
 				uploadBulkUser(event);
@@ -91,7 +88,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		let isValid = true;
 		let errorList: any = {};
 		let requireFields = userDataRequiredFields;
-		if (!isTrialVersion && isEditForm !== true) {
+		if (isGuidedTourShow === 'false' && isEditForm !== true) {
 			requireFields = freeTrialsRequiredFields;
 		}
 		requireFields.forEach((fieldName: string) => {
@@ -127,7 +124,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	const createUser = async (event: any) => {
 		if (validateUserForm() === true) {
 			let createUserPayload: any = prepareApiPayload(userFormData);
-			if (!isTrialVersion && isEditForm !== true) {
+			if (isGuidedTourShow === 'false' && isEditForm !== true) {
 				createUserPayload.roleId = USER_ROLE_ID;
 				createUserPayload.reportingTo = loggedInUserDetail.employeeId;
 				createUserPayload.teamId = [loggedInUserDetail.organisationId];
