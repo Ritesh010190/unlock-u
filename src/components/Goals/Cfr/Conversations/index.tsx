@@ -18,7 +18,6 @@ import {
 	getTime,
 	getUserDetails,
 	getUserName,
-	GAevent,
 } from '../../../../config/utils';
 import { EditConversations } from './EditConversations';
 import AlertDialog from '../../../Common/Dialog';
@@ -184,7 +183,6 @@ export const Conversations: React.FC<any> = (props) => {
 			};
 			saveConversation(payLoad, editedImageList);
 		} else {
-			process.env.REACT_APP_ENV === "trial" && GAevent('ConversationSubmit', 'Clicked tick in Conversations to submit', 'Clicked on tick');
 			saveConversation(payLoad, imageList);
 		}
 	};

@@ -26,6 +26,7 @@ import '../../../../styles/pages/admin/users.scss';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const CreateUserForm: React.FC<any> = (props) => {
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
 		getDesignation,
 		searchEmployee,
@@ -43,8 +44,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		getLicenseDetails,
 		licenseDetailsStatus,
 	} = props;
-	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
-	const isTrialVersion = tenantData && tenantData.isLicensed;
 	const [designationList, setDesignationList] = useState<string[]>([]);
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [teamsOptions, setTeamsOptions] = useState<any>([]);
@@ -406,7 +405,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									/>
 								)}
 							/>
-							{(isTrialVersion || isEditForm === true) && (
+							{(isGuidedTourShow === 'true' || isEditForm === true) && (
 								<Box
 									className={`field-col2 ${
 										formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]
@@ -446,7 +445,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								</Box>
 							)}
 						</Box>
-						{(isTrialVersion || isEditForm === true) && (
+						{(isGuidedTourShow === 'true' || isEditForm === true) && (
 							<Box className={`drawer-input-field drawer-input-field-col2`}>
 								<Box
 									className={`team-field-col2 ${
@@ -509,7 +508,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							</Box>
 						)}
 					</Box>
-					{(isTrialVersion || isEditForm === true) && (
+					{(isGuidedTourShow === 'true' || isEditForm === true) && (
 						<Box className='drawer-form-fields-group'>
 							<Box className='field-head'>
 								<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
