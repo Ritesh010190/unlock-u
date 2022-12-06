@@ -69,9 +69,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const inputRef: any = useRef(null);
 
 	useEffect(() => {
-		if (props.dashboardCurrentTab === 3) {
-			dispatch(getKrListing());
-		}
+		dispatch(getKrListing());
 	}, [props.dashboardCurrentTab]);
 
 	useEffect(() => {
