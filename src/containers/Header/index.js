@@ -16,6 +16,7 @@ import {
 	getConversationById,
 	getNoteById,
 	getStatusReport,
+	isCheckinSubmitted,
 } from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
 import { logoutAction, impersonateUser } from '../../action/signin';
@@ -215,6 +216,7 @@ const mapDispatchToProps = (dispatch) =>
 			isImpersonated,
 			updateImpersonateToastStatus,
 			getStatusReport,
+			isCheckinSubmitted,
 		},
 		dispatch
 	);
