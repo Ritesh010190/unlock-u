@@ -276,6 +276,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 		case actionTypes.RESET_OKR: {
 			return {
 				...INITIAL_STATE,
+				checkInData: state.checkInData,
 				okrMasterData: state.okrMasterData,
 			};
 		}
