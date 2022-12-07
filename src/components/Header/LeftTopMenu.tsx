@@ -28,6 +28,7 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../services/Stor
 import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { currentEngageTabs } from '../../action/common';
+import { getCurrentUserDetails } from '../../config/utils';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr } = props;
@@ -36,6 +37,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentEngageTab } = useSelector((state: any) => state.commonReducer);
 	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const history = useHistory();
+	const currentUser: any = getCurrentUserDetails();
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string) => {
 		if (routeToOpen === 'REPORTS') {
 			props.currentDashboardTab(tabToOpen);
@@ -59,6 +61,11 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 		const path = location && location.pathname ? location.pathname : '';
 		resetOkr();
 		updateRoute(path);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	useEffect(() => {
+		!currentUser && props.isCheckinSubmitted();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
