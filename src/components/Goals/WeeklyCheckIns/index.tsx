@@ -68,11 +68,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		!currentUser && isCheckinSubmitted();
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
-
-	useEffect(() => {
 		if (!open && activeClass) {
 			setTimeout(() => {
 				setActiveClass(false);
