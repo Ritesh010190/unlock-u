@@ -65,9 +65,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	}, []);
 
 	useEffect(() => {
-		!currentUser && props.isCheckinSubmitted();
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+		if (props.checkInResult && Object.keys(props.checkInResult).length === 0) {
+			!currentUser && props.isCheckinSubmitted();
+		}
+	}, [history.location]);
 
 	const getActiveClassDashboard = (tab: any) => {
 		if (props.currentRoute === HOME) {
