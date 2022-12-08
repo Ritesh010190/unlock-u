@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { Box, Tab, Tabs } from '@material-ui/core';
+import { Box, Tab, Tabs, Badge } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
+import { CheckInsIcon } from '../../config/svg/MyGoalSvg';
+import { AlertInfoIcon } from '../../config/svg/CommonSvg';
 
 export const EngagementTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -37,7 +39,23 @@ export const EngagementTabs: React.FC<any> = (props) => {
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Engagement Tabs'>
 			{/* <Tab value={0} label={t('requestOnetoOne')} {...a11yProps(0)} /> */}
-			<Tab value={1} label={t('feedbackLabel')} {...a11yProps(1)} />
+			<Tab
+				icon={<CheckInsIcon />}
+				label={
+					<>
+						<Badge
+							className='badge-icon'
+							overlap='rectangular'
+							badgeContent={props.checkInResult?.isAlert && <AlertInfoIcon />}
+						>
+							{t('feedbackLabel')}
+						</Badge>
+					</>
+				}
+				value={1}
+				// label={t('feedbackLabel')}
+				{...a11yProps(1)}
+			/>
 			<Tab value={2} label={t('checkInsLabel')} {...a11yProps(2)} />
 		</Tabs>
 	);
