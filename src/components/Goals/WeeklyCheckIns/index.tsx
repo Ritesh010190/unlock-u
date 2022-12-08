@@ -9,7 +9,7 @@ import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
-import { GAevent, getCurrentUserDetails, getUserDetails, getUserName } from '../../../config/utils';
+import { getCurrentUserDetails, getUserDetails, getUserName } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
@@ -55,7 +55,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [allTasks, setAllTasks] = useState<any>([]);
 	const [open, setOpen] = React.useState(false);
 	const [activeClass, setActiveClass] = React.useState(false);
-	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	const showApiMsgs = (msg: any, variant: any) => {
 		enqueueSnackbar(msg, {
@@ -67,11 +66,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const handleClick = () => {
 		setOpen((prev) => !prev);
 	};
-
-	useEffect(() => {
-		!currentUser && isCheckinSubmitted();
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
 
 	useEffect(() => {
 		if (!open && activeClass) {
@@ -302,7 +296,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setIsDataSaving(true);
 		if (checkinRow) {
 			showLoader(true);
-			tenantData && !tenantData.isLicensed && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
 			let submitCheckIn = await updateCheckInData([checkinRow]);
 			showLoader(false);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {

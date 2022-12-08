@@ -140,7 +140,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const validateOkrData = (e: any, type: number) => {
 		setFinalSubmitted(true);
 		if (checkMandatoryFieldforObjective() && checkMandatoryFieldforKR()) {
-			props.tenantData && props.tenantData.isLicensed && GAevent('SubmitOKR', 'Clicked Submit OKR', 'Submit OKR');
 			setFinalSubmitted(false);
 			handleSaveObjective(e, type);
 		} else {
@@ -338,9 +337,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 												durationCycleDetail={durationCycleDetail}
 												startDateValue={objectiveDetail.startDate}
 												endDateValue={objectiveDetail.endDate}
-												minimumDate={
-													selectedCycleDetails?.startDate
-												}
+												minimumDate={selectedCycleDetails?.startDate}
 												maximumDate={selectedCycleDetails.endDate}
 												isDateRangeTextFieldVisible={false}
 												isOnlyDueDateVisible={true}

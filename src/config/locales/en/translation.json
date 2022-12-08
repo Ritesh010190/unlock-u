@@ -707,7 +707,7 @@
 	"userEmployeeIDPlaceholder": "xxxxx (Optional)",
 	"managePermissionsLabel": "Manage Permissions",
 	"managePermissionsHelpText": "Manage specific Permissions for this User",
-	"assignJobMgrTeamLabel": "Assign a job title",
+	"assignJobMgrTeamLabel": "Assign a job title, manager & team",
 	"deletingRole": "Delete Role?",
 	"userNotLogin": "Users will not be able to login into Unlock:OKR platform.",
 	"maxSelectionError": "You can select max {{maxSelection}} options",
