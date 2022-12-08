@@ -9,6 +9,8 @@ export enum Enums {
 	FOUR = 4,
 	FIVE = 5,
 	TWENTY_FIVE = 25,
+	TWENTY_EIGHT = 28,
+	TWENTY_NINE = 29,
 	/** metricId default unit */
 	NO_UNITS = 'NoUnits',
 	PERCENTAGE = 'Percentage',
@@ -80,6 +82,17 @@ export enum Enums {
 	/** Checkin visibility */
 	CHECKIN_VISIBILITY_RM = 2, // Visible to Reporting Manager
 	CHECKIN_VISIBILITY_ALL = 1, //Visible to all 
+
+	/** Praise status code */
+	PRAISE_HIDE = 0,
+	PRAISE_SEND = 1,
+	PRAISE_SENT = 2,
+
+	/** CHECKIN DATE STATUS */
+
+	PREVIOUS_WEEK = -1,
+	CURRENT_WEEK = 0,
+	FUTURE_WEEK = 1,
 
 	/** SignalR Topics*/
 	topicAddContributor = 'TopicAddContributor',

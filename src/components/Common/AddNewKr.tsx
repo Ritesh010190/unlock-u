@@ -203,7 +203,13 @@ const AddNewKr: React.FC<any> = (props: any) => {
 													<Box className='contributors-avatar-group'>
 														<UserAvatarGroup
 															{...props}
-															contributorDetails={item?.contributors}
+															contributorDetails={
+																item?.contributors && item?.contributors.length
+																	? item?.contributors
+																			.slice(1, item?.contributors.length)
+																			.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+																	: []
+															}
 															avatarClassName=''
 															isButtonVisible={false}
 															max={3}

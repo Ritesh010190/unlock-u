@@ -809,28 +809,6 @@ export const isCollaboratorOkr = (objective) => {
 	return isColaborator;
 };
 
-export const contributorObject = {
-	employeeId: 0,
-	designation: '',
-	firstName: '',
-	lastName: '',
-	fullName: '',
-	imagePath: '',
-	krStatusId: 1,
-	krStatusName: 'Pending',
-	assignmentTypeId: 0,
-	keyResult: '',
-	score: 0,
-	startDate: '',
-	dueDate: '',
-	startValue: 0,
-	targetValue: 0,
-	krAssignerMessage: '',
-	metricName: '',
-	currencyName: '',
-	objectiveName: '',
-};
-
 export const nextOKRObjectToEdit = {
 	okr: null,
 	kr: null,
@@ -998,7 +976,93 @@ export const getValueFromPercentage = (targetVal, percentage, startValue, curren
 export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 	let percentage = (((currentValue - startValue) / (targetValue - startValue)) * 100).toFixed(2);
 	return percentage > 100 ? 100 : percentage;
+	// if (startValue < targetValue) {
+	// 	let percentage = (((currentValue - startValue) / (targetValue - startValue)) * 100).toFixed(2);
+	// 	return percentage > 100 ? 100 : percentage;
+	// } else {
+	// 	let percentage = (((currentValue - startValue) / (targetValue - startValue)) * 100).toFixed(2);
+	// 	return percentage > 100 ? 100 : percentage;
+	// }
 };
+
 export const openPost = (url, params) => {
 	window.open(url + params.payload, '_blank');
+};
+
+const getRootNodeChild = (apiData, currentItem) => {
+	const rootNode = apiData && apiData.length ? [...apiData] : [];
+	const data = rootNode && rootNode.length ? rootNode.filter((item) => item.parentId === currentItem.teamId) : [];
+	data.map((item) => {
+		const childCount = getNodes(rootNode, item);
+		item.hasChild = childCount ? true : false;
+		item.hasParent = true;
+		delete item.level;
+		return item;
+	});
+
+	return data;
+};
+
+const getNodes = (allData, currentItem) => {
+	const nodes = allData && allData.length ? allData.filter((item) => item.parentId === currentItem.teamId) : [];
+	return nodes && nodes.length ? nodes.length : 0;
+};
+
+export const getLevelOneData = (orgChartData, currentItem) => {
+	let apiData = orgChartData;
+	if (currentItem) {
+		const rootNode = apiData && apiData.length ? [...apiData] : [];
+		const data = rootNode && rootNode.length ? rootNode.filter((item) => item.parentId === currentItem.teamId) : [];
+		data.map((item) => {
+			const childCount = getNodes(rootNode, item);
+			item.hasChild = childCount ? true : false;
+			item.hasParent = true;
+			delete item.level;
+			return item;
+		});
+
+		return data;
+	} else {
+		const rootNode = apiData && apiData.length ? [...apiData] : [];
+		const filteredDetails = rootNode
+			.filter((rec) => rec.level === 0)
+			.map((item) => {
+				const childCount = getNodes(rootNode, item);
+				item.hasChild = childCount ? true : false;
+				item.hasParent = false;
+				item.children = getRootNodeChild(apiData, item) || [];
+				return item;
+			});
+
+		return filteredDetails && filteredDetails.length > 0 ? filteredDetails[0] : {};
+	}
+};
+
+export const checkNumber = (keyName, value, selectedCurrency) => {
+	const regexp = /^[0-9\b]+$/;
+	const regexpWithDecimal = /^(\d*\.)?\d+$/;
+	if (Boolean(selectedCurrency)) {
+		// this is for decimal
+		if (value === '' || regexpWithDecimal.test(value)) {
+			return value;
+		}
+	} else {
+		// this is for number only
+		if (value === '' || regexp.test(value)) {
+			return value;
+		}
+	}
+	return '';
+};
+
+export const objDiff = (arrayObj1, arrayObj2) => {
+	return arrayObj1.filter((elem) => !arrayObj2.find(({ checkInDetails }) => elem.checkInDetails === checkInDetails));
+};
+
+export const isTrialVersion = () => {
+	let tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	if (Object.keys(tenantData).length && tenantData && !tenantData?.isLicensed) {
+		return true;
+	}
+	return false;
 };

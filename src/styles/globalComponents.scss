@@ -861,3 +861,74 @@
 	color: $color-text-info !important;
 	margin-top: 30px !important;
 }
+
+/**whats new popup css start here**/
+.whats-new-popup {
+	@include flex;
+	@include align-items(flex-end);
+	@include justify-content(flex-start);
+	z-index: 9999 !important;
+	div[aria-hidden='true'] {
+		background: rgba($color-primary2, 0.3) !important;
+	}
+}
+.whats-new-popup-wrap {
+	padding-left: 2.5em;
+	position: relative;
+	bottom: 40px;
+	left: 0;
+	@include transition(1s);
+	height: 203px;
+	min-height: 203px;
+	@include animation(slide-right 0.5s);
+	.popup-inner {
+		padding: 36px 16px 40px;
+		background-color: $color-primary1;
+		background-image: url(../images/hills_City.svg);
+		background-repeat: no-repeat;
+		background-position: 0 bottom;
+		@include box-shadow(0px 0px 20px rgba($color-primary2, 0.2));
+		@include border-radius(6px);
+		min-width: 350px;
+		max-width: 350px;
+		min-height: 203px;
+		@include flex;
+		.close {
+			position: absolute;
+			right: 6px;
+			top: 6px;
+			padding: 5px;
+			cursor: pointer;
+			opacity: 0.7;
+			svg {
+				path {
+					fill: $color-white;
+				}
+			}
+			&:hover {
+				opacity: 1;
+			}
+		}
+		p {
+			color: $color-white;
+		}
+		.button-white-bg {
+			@include border-radius(30px);
+			color: $color-primary1;
+			background: $color-white;
+			@include transition-default;
+			border: 1px solid $color-primary1;
+			margin-top: 30px;
+			min-width: 126px;
+			line-height: 24px;
+			&:hover {
+				background: $color-white;
+				@include box-shadow(6px 9px 26px rgba($color-white, 0.3));
+			}
+		}
+		.popup-des {
+			padding-left: 16px;
+			padding-top: 7px;
+		}
+	}
+}

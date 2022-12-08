@@ -15,10 +15,10 @@ import {
 	getEndDateForEveryMonthForQuarter,
 	getUserDetails,
 	GAmodalView,
+	GAevent,
+	isTrialVersion,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
-import { KrAcceptAttributes } from '../../OkrAction/KrAcceptAttributes';
-import { KrDeclineAttributes } from '../../OkrAction/KrDeclineAttributes';
 import { clone } from 'lodash';
 import { AlignmentMapTeamsSecondaryTabs } from './AlignmentMapTeamsSecondaryTabs';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
@@ -155,6 +155,12 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	}, [tabValue]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
+		if (newValue === 1) {
+			isTrialVersion() && GAevent('TeamOKRs', 'Clicked Team OKRs Inside Alignment Maps Section', 'Team OKRs');
+		} else if (newValue === 2) {
+			isTrialVersion() &&
+				GAevent('DirectReports', 'Clicked Direct Reports Inside Alignment Maps Section', 'Direct Reports');
+		}
 		setTabButtonFilter('');
 		setTabValue(newValue);
 		setIsTabChanged(true);
@@ -808,43 +814,6 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 					message={objectiveModalProps.message}
 					handleCloseModal={handleCloseObjectiveModal}
 					modalOpen={objectiveModalProps.open}
-				/>
-			)}
-
-			{openDrawer.open && openDrawer.type === 'accept' && (
-				<KrAcceptAttributes
-					{...props}
-					loader={loader}
-					goalList={myGoalList}
-					open={openDrawer.open}
-					okr={openDrawer.okr}
-					KRType={openDrawer?.KRType || 'Standalone'}
-					kr={openDrawer?.kr || {}}
-					isAcceptKRFormUpdated={isAcceptKRFormUpdated}
-					setIsAcceptKRFormUpdated={setIsAcceptKRFormUpdated}
-					setFeedback={setFeedback}
-					openDrawer={openDrawer}
-					setOpenDrawer={setOpenDrawer}
-					setLoader={setLoader}
-					fetchOkr={fetchOkr}
-					isAlignment={true}
-				/>
-			)}
-			{openDrawer.open && openDrawer.type === 'decline' && (
-				<KrDeclineAttributes
-					{...props}
-					loader={loader}
-					goalList={myGoalList}
-					open={openDrawer.open}
-					okr={openDrawer.okr}
-					KRType={openDrawer?.KRType || 'Standalone'}
-					kr={openDrawer?.kr || {}}
-					setFeedback={setFeedback}
-					setModalProps={setModalProps}
-					setOpenDrawer={setOpenDrawer}
-					setLoader={setLoader}
-					fetchOkr={fetchOkr}
-					isAlignment={true}
 				/>
 			)}
 			{feedback.open && (

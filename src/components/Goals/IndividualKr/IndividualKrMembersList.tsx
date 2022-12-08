@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useRef, useState } from 'react';
+import React, { Children, Fragment, useEffect, useRef, useState } from 'react';
 import { Avatar, Box, Typography, ListItem, Checkbox, ListItemIcon, ListItemText, List } from '@material-ui/core';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
 import _ from 'lodash';
@@ -61,6 +61,7 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			fullName: childData.firstName + ' ' + childData.lastName,
 			firstName: childData.firstName,
 			lastName: childData.lastName,
+			emailId: childData.emailId,
 			teamCount: childData.teamCount,
 			membersCount: childData.membersCount,
 			secondaryText: childData.designation,
@@ -76,8 +77,8 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 			teamName: childData.organisationName,
 			teambackGroundColorCode: childData.backGroundColorCode,
 			teamcolorCode: childData.colorCode,
-			startValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
-			targetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+			startValue: 0,
+			targetValue: 0,
 			isAddedNew: true,
 			krAssignerMessage: krMsg,
 		};
@@ -210,7 +211,9 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 														<ListItem
 															id={`custom-scroll-id-${child.id}`}
 															button
-															className={`${child.isAlreadyAligned === true ? 'already-aligned-child' : ''}`}
+															className={`${
+																child.isKrOwner || child.isAlreadyAligned === true ? 'already-aligned-child' : ''
+															}`}
 														>
 															<ListItemIcon>
 																<Checkbox
@@ -221,11 +224,11 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 																	onChange={(e) => {
 																		childSelected(child, e);
 																	}}
-																	disabled={child.isAlreadyAligned === true ? true : false}
+																	disabled={child.isKrOwner || child.isAlreadyAligned === true ? true : false}
 																/>
 															</ListItemIcon>
 															<ListItemText>
-																<UserInfo userInfo={child} chartProps={props} />
+																<UserInfo {...props} userInfo={child} chartProps={props} />
 															</ListItemText>
 														</ListItem>
 													))
@@ -296,10 +299,11 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 };
 
 export const UserInfo = (props: any) => {
+	const { t } = props;
 	let kr = props.userInfo;
 	return (
 		<Box className='user-info '>
-			<Box className='user-img'>
+			<Box className='user-img' id={`kr-user-img-${kr.employeeId}`}>
 				{kr && kr.imagePath ? (
 					<Avatar alt={`${kr.fullname}`} src={kr.imagePath} />
 				) : (
@@ -319,21 +323,32 @@ export const UserInfo = (props: any) => {
 			</Box>
 			<Box className='user-info-details'>
 				<ListItemText className={`contributor-name`}>
-					<Typography variant='h4'>{kr.fullName}</Typography>
-					{kr.isParent && (
-						<Typography
-							variant='subtitle2'
-							style={{
-								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
-								color: getRandomColor(kr.parentTeamColorCode),
-							}}
-						>
-							{kr.secondaryText}
+					<Box className='contributor-my-self'>
+						<Typography variant='h4' id={`kr-user-name-${kr.employeeId}`}>
+							{kr.fullName}
 						</Typography>
+						{kr.isKrOwner && (
+							<Box className='owner-tag'>
+								<span className='owner-chip'>{t('mySelfTab')}</span>
+							</Box>
+						)}
+					</Box>
+					{kr.isParent && (
+						// <Typography
+						// 	variant='subtitle2'
+						// 	style={{
+						// 		backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
+						// 		color: getRandomColor(kr.parentTeamColorCode),
+						// 	}}
+						// 	id={`user-desg-${kr.employeeId}`}
+						// >
+						// 	{kr.secondaryText}
+						// </Typography>
+						<Typography variant='subtitle2'>{kr.emailId}</Typography>
 					)}
 				</ListItemText>
 				{kr.isParent ? (
-					<Typography variant='subtitle2'>
+					<Typography variant='subtitle2' id={`kr-user-member-${kr.employeeId}`}>
 						{kr.teamCount !== undefined ? <span className='secondary-text-span'>{kr.teamCount} Teams</span> : ''}
 						{kr.membersCount !== undefined && kr.teamCount !== undefined ? (
 							<span className='secondary-text-span'> | </span>
@@ -347,9 +362,10 @@ export const UserInfo = (props: any) => {
 						)}
 					</Typography>
 				) : (
-					<Typography variant='subtitle2'>
-						{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
-					</Typography>
+					// <Typography variant='subtitle2' id={`kr-user-sec-${kr.employeeId}`}>
+					// 	{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
+					// </Typography>
+					<Typography variant='subtitle2'>{kr.emailId}</Typography>
 				)}
 			</Box>
 		</Box>

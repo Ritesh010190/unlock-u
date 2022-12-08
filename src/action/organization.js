@@ -20,7 +20,10 @@ import {
 	assignedEmployeeTeamAPI,
 	getOrgViewApi,
 	getCheckinMasterDataAPI,
+	getManageOrgListAPI,
+	addBulkTeamUploadAPI,
 } from '../services/OrgService';
+import { showLoader } from './common';
 
 export const fetchOrgPending = () => ({
 	type: actionTypes.FETCH_ORG_PENDING,
@@ -319,5 +322,53 @@ export const deleteTeam = (data) => {
 export const assignedEmployeeTeam = (data) => {
 	return () => {
 		return assignedEmployeeTeamAPI(data);
+	};
+};
+
+/** Get manage organization  list  */
+
+const fetchManageOrgPending = () => ({
+	type: actionTypes.GET_MANAGE_ORGANISATIONS_PENDING,
+});
+const fetchManageOrgCompleted = (payload) => ({
+	type: actionTypes.GET_MANAGE_ORGANISATIONS_SUCCESS,
+	payload,
+});
+const fetchManageOrgFailed = (error) => ({
+	type: actionTypes.GET_MANAGE_ORGANISATIONS_FAILED,
+	error,
+});
+
+export const getManageOrgList = (data= {
+	pageIndex: 1,
+	pageSize: 10,
+	sortingText: '',
+	order: '',
+	finder: [],
+}) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchManageOrgPending());
+		return getManageOrgListAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchManageOrgCompleted(response.data));
+				} else {
+					dispatch(fetchManageOrgFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchManageOrgFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+/** Add Bulk Team Upload  */
+export const addBulkTeamUpload = (data) => {
+	return () => {
+		return addBulkTeamUploadAPI(data);
 	};
 };

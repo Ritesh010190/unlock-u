@@ -402,7 +402,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			ownerImagePath: coachTeam[0].leaderImagePath,
 			ownerEmployeeCode: coachTeam[0].organisationHead,
 			ownerEmailId: '',
-			isCoach: true,
+			isCoach: false,
 		});
 	};
 
@@ -669,14 +669,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (goalsAttribute.goalObjectiveId) {
 			if (goalsAttribute && goalsAttribute.myGoalsDetails) {
 				goalsAttribute.myGoalsDetails.forEach((kr: any) => {
-					if (kr.contributors && kr.contributors.length > 0) {
+					if (kr.contributors && kr.contributors.filter((item: any) => parseInt(item.employeeId) !== loggedInUserDetail.employeeId).length > 0) {
 						callReset = true;
 					}
 				});
 			}
 		} else if (objectiveDetail && objectiveDetail.myGoalsDetails) {
 			objectiveDetail.myGoalsDetails.forEach((kr: any) => {
-				if (kr.contributors && kr.contributors.length > 0) {
+				if (kr.contributors && kr.contributors.filter((item: any) => parseInt(item.employeeId) !== loggedInUserDetail.employeeId).length > 0) {
 					callReset = true;
 				}
 			});

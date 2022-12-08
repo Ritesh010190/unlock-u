@@ -82,8 +82,9 @@
 		}
 	}
 
-	/**Myokrs tab dashbord css start here**/
-	.my-okr-tab {
+	/**Myokrs tab dashbord & org-tab css start here**/
+	.my-okr-tab,
+	.org-tab {
 		.arrowIcon {
 			padding: 0 5px;
 			display: block;
@@ -104,6 +105,15 @@
 						stroke: $color-primary1;
 						stroke-width: 3px;
 					}
+				}
+			}
+		}
+	}
+	.org-tab {
+		&.Mui-selected {
+			svg {
+				circle {
+					stroke: $color-primary1;
 				}
 			}
 		}

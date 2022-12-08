@@ -45,6 +45,7 @@
 @import './pages/onboarding/onboarding.scss';
 @import './pages/admin/noSearchRecord.scss';
 @import './pages/people/people.scss';
+@import './pages/organization-chart/orgChart.scss';
 
 //other
 @import './globalComponents.scss';
@@ -1224,6 +1225,30 @@ body {
 					svg {
 						path {
 							fill: $color-lagging;
+						}
+					}
+				}
+			}
+
+			.kr-recognition {
+				@include flex;
+				@include align-items(flex-start);
+				@include justify-content(flex-end);
+				.kr-clap-icon {
+					margin-right: 10px;
+					button {
+						padding: 0px !important;
+						background: none !important;
+						svg {
+							width: 16px;
+							height: 16px;
+						}
+						object {
+							width: 26px;
+							height: 26px;
+						}
+						.MuiTouchRipple-root {
+							display: none;
 						}
 					}
 				}

@@ -236,7 +236,7 @@ const GlobalSearch = (props) => {
 			if (props.module === 'myGoal') {
 				try {
 					ref.current && ref.current.blur();
-				} catch (err) { }
+				} catch (err) {}
 				ref.current && ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -267,7 +267,7 @@ const GlobalSearch = (props) => {
 					page: 1,
 					selected: [],
 				});
-			} catch (err) { }
+			} catch (err) {}
 		}
 	};
 
@@ -289,7 +289,7 @@ const GlobalSearch = (props) => {
 					selected: [],
 				});
 			}
-		} catch (err) { }
+		} catch (err) {}
 	};
 
 	const changeRoute = (e, type, option) => {
@@ -316,7 +316,7 @@ const GlobalSearch = (props) => {
 				page: 1,
 				selected: [],
 			});
-		} catch (err) { }
+		} catch (err) {}
 		if (type === 1) {
 			props.resetAlignment();
 			props.resetOkr();
@@ -400,12 +400,12 @@ const GlobalSearch = (props) => {
 											<Typography variant='h4' key={option.employeeId} id={`src-user-name-${option.employeeId}`}>
 												<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
 											</Typography>
-											{module === 'profile' ? (
+											{module === 'global' ? (
 												<Box className='des-with-team'>
-													{option.emailId && option.emailId.length > 22 ? (
+													{option.emailId && option.emailId.length > 35 ? (
 														<Tooltip arrow title={option.emailId}>
 															<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
-																{option.emailId.substring(0, 22)}...
+																{option.emailId.substring(0, 35)}...
 															</Typography>
 														</Tooltip>
 													) : (
@@ -414,7 +414,26 @@ const GlobalSearch = (props) => {
 														</Typography>
 													)}
 												</Box>
-											) : module === 'peopleSearch' ? (
+											) : module === 'myGoal' || module === 'feedback' ? (
+												<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+													{option.emailId}
+												</Typography>
+											) : (
+												<Box className='des-with-team'>
+													{option.emailId && option.emailId.length > 25 ? (
+														<Tooltip arrow title={option.emailId}>
+															<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+																{option.emailId.substring(0, 25)}...
+															</Typography>
+														</Tooltip>
+													) : (
+														<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
+															{option.emailId}
+														</Typography>
+													)}
+												</Box>
+											)}
+											{/* ) : module === 'peopleSearch' ? (
 												<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
 													{option.emailId}
 												</Typography>
@@ -422,7 +441,7 @@ const GlobalSearch = (props) => {
 												<Typography variant='subtitle2' id={`src-user-info-${option.employeeId}`}>
 													{option.designation}
 												</Typography>
-											)}
+											)} */}
 										</Box>
 
 										{module === 'global' && (

@@ -1,27 +1,37 @@
-import React, { useEffect, useState } from 'react';
-import Organizations from '../../Admin/Organizations';
-interface OrganisationChartProps {}
+import React, { useState } from 'react';
+import { HOME, TEAM_VIEW } from '../../../config/app-url';
+import { setLocalStorageItem } from '../../../services/StorageService';
+import { OrgChartWrapper } from '../../Admin/d3OrgChart/OrgChartWrapper';
+// import Organizations from '../../Admin/Organizations';
 
-const OrganisationChart: React.FC<OrganisationChartProps> = (props) => {
-	const [loader, showLoader] = useState<boolean>(false);
-	const [tabSelected, setTabSelected] = useState<number>(0);
+const OrganisationChart: React.FC<any> = (props) => {
+	const [modelProps, setModelProps] = useState<any>({});
 
-	useEffect(() => {
-		setTabSelected(2); // default as we are calling org component from admin
-	}, [setTabSelected]);
+	const handleViewOrganization = (e: any, currentOrg: any) => {
+		const selectedOrg = currentOrg ? { ...currentOrg } : {};
 
-	const handleMenuClick = () => {
-		showLoader(true);
+		selectedOrg?.parent && delete selectedOrg['parent'];
+		selectedOrg?.children && delete selectedOrg['children'];
+		selectedOrg?._children && delete selectedOrg['_children'];
+
+		setModelProps({ ...modelProps, anchorEl: null, open: false });
+
+		//Set current organisation
+		setLocalStorageItem('currentOrganisation', JSON.stringify(selectedOrg));
+		// setting redirect url for dashboard teamsOkr tab
+		setLocalStorageItem(
+			'backUrl',
+			JSON.stringify({
+				url: HOME,
+				tabToOpen: 'orgChart',
+			})
+		);
+		props.resetOkr();
+		props.history.push(TEAM_VIEW);
 	};
 
 	return (
-		<Organizations
-			{...props}
-			tabSelected={tabSelected}
-			handleMenuClick={handleMenuClick}
-			showLoader={showLoader}
-			isOrgChart={true}
-		/>
+		<OrgChartWrapper {...props} tabSelected={2} isOrgChart={true} handleViewOrganization={handleViewOrganization} />
 	);
 };
 

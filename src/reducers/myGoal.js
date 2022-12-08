@@ -47,6 +47,8 @@ const INITIAL_STATE = {
 	okrImportCategoryDataStatus: '',
 	myOkrImportData: {},
 	myOkrImportDataStatus: '',
+	krList: [],
+	krListDataStatus: [],
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -555,6 +557,27 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				...state,
 				myOkrImportData: {},
 				myOkrImportDataStatus: 'failed',
+			};
+		}
+		case actionTypes.KR_LISTING_PENDING: {
+			return {
+				...state,
+				krList: [],
+				krListDataStatus: 'pending',
+			};
+		}
+		case actionTypes.KR_LISTING_SUCCESS: {
+			return {
+				...state,
+				krList: action.payload.entityList,
+				krListDataStatus: 'success',
+			};
+		}
+		case actionTypes.KR_LISTING_FAILED: {
+			return {
+				...state,
+				krList: [],
+				krListDataStatus: 'failed',
 			};
 		}
 		default:

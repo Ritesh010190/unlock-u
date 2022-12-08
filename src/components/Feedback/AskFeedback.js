@@ -27,6 +27,8 @@ import {
 	getUserName,
 	getRandomBackgroundColor,
 	getRandomColor,
+	GAevent,
+	isTrialVersion,
 } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { CancelIcon } from '../../config/svg/Action';
@@ -67,12 +69,7 @@ export default function AskFeedback(props) {
 	useEffect(() => {
 		if (defaultId === false && requestOneOnOne) {
 			let isPending = false;
-			if (
-				(type === 'kr' && kr?.krStatusId === Enums.KR_STATUS_PENDING) ||
-				(type === 'okr' && objective?.krStatusId === Enums.KR_STATUS_PENDING)
-			) {
-				isPending = true;
-			}
+			
 			setCheckOneOnOne(isPending);
 			if (isPending === true) {
 				let defaultVal = objective.createdBy !== objective.owner ? objective.owner : objective.createdBy;
@@ -211,6 +208,7 @@ export default function AskFeedback(props) {
 			setFormData({ ...formData, submit: true });
 
 			if (formData.message.trim() !== '') {
+				isTrialVersion() && GAevent('Request1:1', 'Clicked send in Request1:1 to submit', 'Clicked on Request1:1');
 				feedbackRequest(event);
 			}
 		}

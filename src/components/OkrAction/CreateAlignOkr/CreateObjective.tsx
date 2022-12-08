@@ -9,7 +9,9 @@ import {
 	createUUID,
 	getUserDetails,
 	getEndDateForEveryMonthForQuarter,
+	GAevent,
 	getSelectedCycle,
+	isTrialVersion,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
@@ -76,10 +78,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const [keyDetailObject, setKeyDetailObject] = useState<any>(getKeyDetailObject());
 	const [goalDetailObject, setGoalDetailObject] = useState<any>(getGoalDetailObject());
-	const [objectiveDetail, setObjectiveDetail] = useState<any>({
-		...getGoalDetailObject(),
-		myGoalsDetails: [{ ...getKeyDetailObject() }],
-	});
+	const [objectiveDetail, setObjectiveDetail] = useState<any>({myGoalsDetails:[]});
 	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
 	const [goalFormError, setGoalFormError] = useState<any>(defaultFormError);
 
@@ -93,6 +92,21 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [isDataSaved, setIsDataSaved] = useState<any>(false);
 	const [parentKeyAttribute, setParentKeyAttribute] = useState<any>({});
 	const [krFocus, setKrFocus] = useState<Boolean>(false);
+	const userDetail: any = getUserDetails();
+	const [objectiveExistingData, setObjectiveExistingData] = useState<any>({});
+
+	useEffect(() => {
+		if(objectiveDetail.myGoalsDetails.length === 0){
+			const okrData = getGoalDetailObject();
+			const krData: any = { ...getKeyDetailObject()};
+			krData.contributors = [{...getOwnerAsContributor(okrData)}]
+			setObjectiveDetail({
+				...objectiveDetail,
+				...okrData,
+				myGoalsDetails: [krData],
+			})
+		}
+	}, [objectiveDetail]);
 
 	useEffect(() => {
 		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
@@ -127,7 +141,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 			myGoalsDetails: updatedData,
 			symbol: props.userSelectedCycle.symbol,
 		});
-		// getKeyDetailObject;
 	}, []);
 
 	/** ======================================== */
@@ -147,7 +160,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setObjectiveDetail(okr);
 			setShowKr(true);
 		}
-
+		
 		return () => {
 			// setShowKr(false);
 		};
@@ -160,6 +173,42 @@ export const CreateObjective: React.FC<any> = (props) => {
 	// 	});
 	// }, [props.userSelectedCycle]);
 
+	const getOwnerAsContributor = (objectiveDetails: any) => {
+		let contData:any = {
+			employeeId: userDetail.employeeId,
+			assignmentTypeId: 2,
+			isExternal: false,
+			objectiveName: objectiveDetails.objectiveName,
+			fullName: userDetail.fullName,
+			firstName: userDetail.firstName,
+			lastName: userDetail.lastName,
+			designation: userDetail.designation,
+			keyResult: '',
+			krStatusId: Enums.TWO,
+			krStatusName: t('acceptedOkr'),
+			isSelfCreation:  false,
+			score: 0,
+			startDate: objectiveDetails.startDate,
+			dueDate: objectiveDetails.dueDate,
+			startValue: Enums.ZERO,
+			targetValue: Enums.ZERO,
+			krAssignerMessage: '',
+			imagePath: userDetail.imagePath,
+			goalStatusId:  2,
+			cycleId: props.userSelectedCycle?.organisationCycleId || 0,
+			year: props.userSelectedCycle?.year,
+			teamId: objectiveDetails.teamId,
+			teamName: objectiveDetails.teamName,
+			backGroundColorCode: objectiveDetails.teamOkrRequests?.length > 0 ? objectiveDetails.teamOkrRequests.backGroundColorCode: '',
+			colorCode: objectiveDetails.teamOkrRequests?.length > 0 ? objectiveDetails.teamOkrRequests.colorCode: '',
+			isTeamSelected: false,
+			selectedMetric: {},
+			isKrOwner: true,
+			checkEdited: true,
+			goalId: objectiveDetails.goalObjectiveId,
+		};
+		return contData;
+	}
 	/**
 	 * @param date
 	 * @param _name
@@ -321,6 +370,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 		resetContribtor = false,
 		startDate?: any
 	) => {
+		if (resetContribtor === true) {
+			let objectData = Object.assign({}, objectiveDetail);
+			setObjectiveExistingData(objectData);
+		}
 		const { myGoalsDetails } = objectiveDetail;
 		let updatedDetail = [];
 		if (isKeyData) {
@@ -345,7 +398,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					element.confidenceId = keyAttribute.confidenceId;
 				}
 				if (resetContribtor === true) {
-					element.contributors = [];
+					element.contributors = element.contributors.filter((item: any) => item.isKrOwner);
 				}
 				return element;
 			});
@@ -411,6 +464,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 		if (!isUpdated && goalPrev.goalTypeId && goalPrev.goalTypeId !== goalNew.goalTypeId) {
 			isUpdated =
 				goalPrev.goalTypeId !== 1 ||
+				(goalPrev.goalTypeId !== goalNew.goalTypeId)||
+				(goalPrev.goalTypeId === 1 && goalNew.goalTypeId === 2 && (goalPrev.teamOkrRequests === undefined ||
+					goalPrev.teamOkrRequests === null ||
+					goalPrev.teamOkrRequests.length === 0)) ||
 				(goalPrev.teamOkrRequests !== undefined &&
 					goalPrev.teamOkrRequests !== null &&
 					goalPrev.teamOkrRequests.length !== 0 &&
@@ -560,7 +617,21 @@ export const CreateObjective: React.FC<any> = (props) => {
 						if (goalsAttribute.teamOkrRequests?.length > 0) {
 							objectiveDetail.goalTypeId = 1;
 						}
-						setObjectiveDetail({
+						let myGoalDetails = goalsAttribute.myGoalsDetails ? 
+												goalsAttribute.myGoalsDetails : 
+												objectiveDetail.myGoalsDetails;
+						myGoalDetails = myGoalDetails.map((item:any) => {
+							if (item.contributors.length > 0 && item.contributors[0].isKrOwner) {
+								item.contributors[0].teamId = goalsAttribute.teamId ? goalsAttribute.teamId : objectiveDetail.teamId;
+								item.contributors[0].teamName = goalsAttribute.teamName ? goalsAttribute.teamName : objectiveDetail.teamName;
+								if (item.contributors[0].checkEdited) {
+									item.contributors[0].startDate = goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate;
+									item.contributors[0].dueDate = goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate;
+								}
+							}
+							return item;
+						})
+						let objData = {
 							...objectiveDetail,
 							goalTypeId: goalsAttribute.goalTypeId
 								? goalsAttribute.goalTypeId
@@ -582,9 +653,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 								: objectiveDetail.objectiveDescription,
 							startDate: goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate,
 							endDate: goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate,
-							myGoalsDetails: goalsAttribute.myGoalsDetails
-								? goalsAttribute.myGoalsDetails
-								: objectiveDetail.myGoalsDetails,
+							myGoalsDetails: myGoalDetails,
 							teamOkrRequests: goalsAttribute.teamOkrRequests
 								? goalsAttribute.teamOkrRequests
 								: objectiveDetail.teamOkrRequests,
@@ -639,11 +708,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 								goalsAttribute?.cycleDetailData?.organisationCycleId ||
 								objectiveDetail?.cycleDetailData?.organisationCycleId ||
 								props.userSelectedCycle?.organisationCycleId,
-						});
+						}
+						setObjectiveDetail(objData);
 						setIsSaveDisabled(true);
 						setGaolAttrDateError(defaultGaolDateError);
 						setOpenDrawer(false);
 						setGoalsAttribute({});
+						setObjectiveExistingData({...objData})
 						props.updateCalloutPanel && props.updateCalloutPanel('createOkr');
 					}
 				}
@@ -732,7 +803,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		} else if (type === 2) {
 			if (modalProps.type === 'Goal') {
 				if (autoSaveData?.goalObjectiveId) {
-					const userDetail: any = getUserDetails();
 					const { employeeId } = userDetail;
 					const id = autoSaveData?.goalObjectiveId;
 					const goalType = Enums.ONE;
@@ -883,6 +953,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			const response = await saveAndEditObjectiveAndKr(apiRequest, type, isNew);
 			if (response === 'success') {
 				if (type !== 4) {
+					type === 3 && isTrialVersion() && GAevent('SaveasDraft', 'Clicked Save as Draft', 'Save as Draft');
 					removeLocalStorageItem('showCallouts');
 					props.updateCalloutPanel('');
 				}
@@ -951,6 +1022,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						dueDate: objectiveDetails.endDate,
 						startDate: objectiveDetails.startDate,
 						isNewKey: true,
+						contributors:[{...getOwnerAsContributor(objectiveDetails)}],
 					});
 					setObjectiveDetail({
 						...objectiveDetails,

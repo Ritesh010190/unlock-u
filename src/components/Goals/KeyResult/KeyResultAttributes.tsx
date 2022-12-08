@@ -24,6 +24,8 @@ import {
 	getRandomColor,
 	getUserDetails,
 	getUserName,
+	GAevent,
+	isTrialVersion,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { OKRButton } from '../../Common/OKRButton';
@@ -212,20 +214,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			const updatedData =
 				Boolean(metricMasters) && metricMasters.length
 					? metricMasters.map(async (item: any, index: number) => {
-							let SvgIcon: any = `${item.name}Icon`;
-							let Icon: any = await import(`../../../config/svg/MyGoalSvg`);
-							item.Component = Icon[SvgIcon];
-							item.activeButton = '';
-							if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
-								//item.activeButton = Enums.ACTIVE;
-								//item.isDisabled = true;
-								//updateKeyAttrDetail('metricId', item.metricId);
-							}
-							return item;
-					  })
+						let SvgIcon: any = `${item.name}Icon`;
+						let Icon: any = await import(`../../../config/svg/MyGoalSvg`);
+						item.Component = Icon[SvgIcon];
+						item.activeButton = '';
+						if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
+							//item.activeButton = Enums.ACTIVE;
+							//item.isDisabled = true;
+							//updateKeyAttrDetail('metricId', item.metricId);
+						}
+						return item;
+					})
 					: [];
 			setMetricData(await Promise.all(updatedData));
-		} catch (e) {}
+		} catch (e) { }
 	};
 
 	const handleMetricChangeCloseModal = (event: any, type: Number) => {
@@ -323,7 +325,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 
 	const handleMetricValidation = (contributorDetails: any) => {
-		if (contributorDetails && contributorDetails.length) {
+		if (contributorDetails && contributorDetails.filter((item: any) => (item.employeeId !== loggedInUserDetail.employeeId)).length) {
 			return true;
 		}
 
@@ -342,13 +344,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
 				? metricMasters.map((item: any) => {
-						item.activeButton = '';
-						item.isDisabled = false;
-						if (item.metricId === data.metricId) {
-							item.activeButton = 'active';
-						}
-						return item;
-				  })
+					item.activeButton = '';
+					item.isDisabled = false;
+					if (item.metricId === data.metricId) {
+						item.activeButton = 'active';
+					}
+					return item;
+				})
 				: [];
 		if (data.metricId === 2) {
 			type === 1 ? setAnchorEl(event.currentTarget) : setAnchorEl(event);
@@ -404,10 +406,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							? props.userSelectedCycle?.cycleStatus === 3 && contributorDetails.length
 								? t('futureCycleMetricUpdate')
 								: contributorDetails.length > 0
-								? t('allContributors')
-								: !contributorDetails.length && parseInt(goalDetail.kr.currentValue) > 0
-								? t('contributionLost')
-								: ''
+									? t('allContributors')
+									: !contributorDetails.length && parseInt(goalDetail.kr.currentValue) > 0
+										? t('contributionLost')
+										: ''
 							: t('metricChangeAlert'),
 					module: 'user',
 					event,
@@ -459,13 +461,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}));
 			setContributorDetails(updatedContributorDetails);
 			updateKeyAttrDetail('contributors', updatedContributorDetails);
+		} else {
+			updateOwnerData('startValue', value)
 		}
 	};
 
 	const handelTargetValueChange = (event: any) => {
 		let { value } = event.target;
 		if (value == 0) {
-			value = '';
+			value = 0;
 		}
 		checkNumber(value, 'targetValue');
 		setIsUpdated && setIsUpdated(true);
@@ -478,6 +482,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			}));
 			setContributorDetails(updatedContributorDetails);
 			updateKeyAttrDetail('contributors', updatedContributorDetails);
+		} else {
+			updateOwnerData('targetValue', value)
 		}
 	};
 
@@ -613,7 +619,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			return (
 				<Box className='drawer-field-bottom ' {...({ ref: okrTeamDetailsRef } as any)}>
 					<Box className='user-info user-team-info'>
-						<Box className='user-img'>
+						<Box id={`kr-team-img-${teamData.teamId}`} className='user-img'>
 							{teamData.teamLogo ? (
 								<Avatar className='avatar-default' alt={`${teamData.teamName}`} src={teamData.teamLogo} />
 							) : (
@@ -633,8 +639,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							)}
 						</Box>
 						<Box className='user-info-details'>
-							<Typography variant='h4'>{teamData.teamName}</Typography>
-							<Typography variant='subtitle2'>
+							<Typography id={`kr-team-name-${teamData.teamId}`} variant='h4'>
+								{teamData.teamName}
+							</Typography>
+							<Typography id={`kr-team-count-${teamData.teamId}`} variant='subtitle2'>
 								{teamData.teamMembersCount !== undefined && teamData.teamMembersCount !== 0 ? (
 									<span className='secondary-text-span'>{teamData.teamMembersCount} Members</span>
 								) : (
@@ -815,7 +823,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const dateChangeHandler = (range: any, start: any, end: any, selectionType: any) => {
 		updateKeyAttrDetail('startDate', formatDate(new Date(start)));
 		updateKeyAttrDetail('dueDate', formatDate(new Date(end)));
-	};
+		updateOwnerData('startDate', formatDate(new Date(start)))
+		updateOwnerData('dueDate', formatDate(new Date(end)))
+	}
+
+	const updateOwnerData = (key: string, value: any) => {
+		if (contributorDetails.length > 0 && contributorDetails[0].isKrOwner === true && contributorDetails[0].checkEdited) {
+			let ownerContrib = Object.assign({}, contributorDetails[0]);
+			ownerContrib[key] = value;
+			contributorDetails[0] = ownerContrib;
+			updateKeyAttrDetail('contributors', contributorDetails);
+		}
+	}
+
 	const [selectedDateRange, setSelectedDateRange] = useState<any>();
 	const [dueDaysDiff, setDueDaysDiff] = useState<any>(0);
 	const cycleDetail = getLocalStorageItem('cycleDetail') && JSON.parse(getLocalStorageItem('cycleDetail') || '');
@@ -852,7 +872,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					handleDrawerClose(event, 'close');
 				}}
 				handleSaveClick={(event: any) => {
-					// setApiCallComplete && setApiCallComplete(true);
+					isTrialVersion() &&
+						GAevent(
+							'SaveIndividualKeyResultFromDrawer',
+							'Clicked Save Individual Key Result From Drawer',
+							'Save key result'
+						);
 					props.updateCalloutPanel('');
 					handleDrawerClose(event, 'save');
 				}}
@@ -874,7 +899,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							<Box className='drawer-input-field key-result-head'>
 								{krNatureData && krNatureData.name && (
 									<Box className='okr-nature-type-tag'>
-										<Box className='kr-nature-type'>
+										<Box id={`kr-nature`} className='kr-nature-type'>
 											{krNatureData.okrNatureId === 1 ? <AspirationalIcon /> : <CommittedIcon />}
 											<Typography>{krNatureData.name}</Typography>
 										</Box>
@@ -973,13 +998,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									{...props}
 									confidenceLabel={true}
 									handleOpenWeeklyTrend={(event: any) =>
-										handleOpenWeeklyTrend(
-											event,
-											keyAttribute,
-											props?.type || keyAttribute.krStatusId === Enums.KR_STATUS_PENDING ? 3 : 2,
-											keyAttribute.confidenceId,
-											goalDetail
-										)
+										handleOpenWeeklyTrend(event, keyAttribute, props?.type || 2, keyAttribute.confidenceId, goalDetail)
 									}
 									handleConfidenceClick={(confidenceValue: number) => {
 										updateKeyAttrDetail('confidenceId', confidenceValue);
@@ -1096,10 +1115,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													keyAttribute.startValue
 														? keyAttribute.startValue
 														: isStartValueUpdated
-														? keyAttribute.startValue
 															? keyAttribute.startValue
-															: ''
-														: keyAttribute.startValue || ''
+																? keyAttribute.startValue
+																: ''
+															: keyAttribute.startValue || ''
 												}
 												className='current-value helperText-bottom'
 												id={'kr-start-date'}
@@ -1144,8 +1163,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-															inputComponent: NumberFormatComponent,
-														}),
+														inputComponent: NumberFormatComponent,
+													}),
 													startAdornment: (
 														<InputAdornment position='start'>
 															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1173,10 +1192,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													keyAttribute.targetValue
 														? keyAttribute.targetValue
 														: isTargetValueUpdated
-														? keyAttribute.targetValue
 															? keyAttribute.targetValue
-															: ''
-														: keyAttribute.targetValue || ''
+																? keyAttribute.targetValue
+																: ''
+															: keyAttribute.targetValue || ''
 												}
 												className='target-value helperText-bottom'
 												id={'kr-target-date'}
@@ -1223,8 +1242,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												InputProps={{
 													...(selectedMetricDetail &&
 														selectedMetricDetail?.selectedMetric?.name !== 'Percentage' && {
-															inputComponent: NumberFormatComponent,
-														}),
+														inputComponent: NumberFormatComponent,
+													}),
 													startAdornment: (
 														<InputAdornment position='start'>
 															{selectedMetricDetail && selectedMetricDetail?.selectedMetric?.name === 'Percentage' ? (
@@ -1256,7 +1275,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							) : (
 								<>
 									{(goalDetail?.okr?.goalTypeId === 0 && goalDetail.actionType === 'editKR') ||
-									(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
+										(objectiveDetail.goalTypeId === 0 && goalDetail.actionType !== 'editKR') ? (
 										<Box className='drawer-input-field'>
 											<Box className='kr-assign-contributor assignee-data'>
 												<Box className='assign-contributor-label'>
@@ -1286,9 +1305,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											</Box>
 										</Box>
 									) : ((goalDetail?.okr?.goalStatusId === Enums.ONE && goalDetail?.okr?.isCoach) ||
-											(objectiveDetail.owner !== loggedInUserDetail.employeeId &&
-												goalDetail?.actionType !== 'addNewKr')) &&
-									  goalDetail?.kr?.isContributorOnly !== true ? (
+										(objectiveDetail.owner !== loggedInUserDetail.employeeId &&
+											goalDetail?.actionType !== 'addNewKr')) &&
+										goalDetail?.kr?.isContributorOnly !== true ? (
 										''
 									) : (
 										<Box
@@ -1298,6 +1317,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										>
 											{selectedMetricDetail?.selectedMetric && selectedMetricDetail?.selectedMetric?.metricId ? (
 												<AssignContributors
+													underAssign={props.underAssign}
 													updatePage={props.updatePage}
 													getOwnerTeamsData={props.getOwnerTeamsData}
 													globalSearchAPIWithTeam={props.globalSearchAPIWithTeam}
@@ -1345,7 +1365,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 													userSelectedCycle={okrCycleDetail}
 													isKeyResultDrawer={
 														goalDetail.actionType === 'editKR' &&
-														goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
+															goalDetail?.okr?.goalStatusId !== Enums.GOAL_STATUS_DRAFT
 															? true
 															: false
 													}

@@ -13,6 +13,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 		handleConfidenceClick,
 		showWeekelyTrend,
 		showOnlySelected,
+		showConfidenceLevelLabel,
 	} = props;
 	const { t } = useTranslation();
 
@@ -40,7 +41,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 									tooltipClassName={`${
 										item.confidenceValue !== 0 && 'tooltip-layout3 ' + confidenceIconId(item.confidenceValue)
 									}`}
-									text={confidenceLabel ? item.confidenceName : ''}
+									text={confidenceLabel || showConfidenceLevelLabel ? item.confidenceName : ''}
 									icon={confidenceIcon(item.confidenceValue)}
 									title={
 										<>
