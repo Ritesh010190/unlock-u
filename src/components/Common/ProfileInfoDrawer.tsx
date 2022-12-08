@@ -181,11 +181,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 						<Typography variant='body1'>
 							{userDetail?.firstName} {userDetail?.lastName}
 						</Typography>
-						{userDetail?.designation && (
-							<Typography variant='h6'>
-								{userDetail?.firstName} {userDetail?.designation}
-							</Typography>
-						)}
+						{userDetail?.designation && <Typography variant='h6'>{userDetail?.designation}</Typography>}
 						<Box className='chip-wrapper'>
 							<Chip label={`${userDetail?.roleName}`} />
 						</Box>

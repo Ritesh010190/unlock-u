@@ -11,14 +11,15 @@
 		h5 {
 			color: $color-primary2;
 			opacity: 0.5;
-			margin-left: 0.625em;
+			//margin-left: 0.625em;
 			&.red {
 				color: $color-text-info;
 				opacity: 1;
 			}
 		}
 		.check-ins-head-left {
-			@include flex;
+			//@include flex;
+			display: block;
 			@include align-items(baseline);
 		}
 		.check-ins-head-right {
