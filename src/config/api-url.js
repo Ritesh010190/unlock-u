@@ -97,8 +97,9 @@ export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
 export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/AskUnLock`;
 export const ALIGN_STATUS = `${OkrManagement}/MyGoals/AlignStatus`;
 export const DOWNLOAD_GOAL_PDF = `${OkrManagement}/MyGoals/DownloadPdf`;
-export const QUARTER_REPORT = `${OkrManagement}/Report/QuarterReport`;
+export const QUARTER_REPORT = `${FEEDBACK_BASE_URL}/Export/OrgReport`;
 export const STATUS_REPORT = `${OkrManagement}/Report/StatusReport`;
+export const STATUS_REPORT_ENGAGEMENT = `${FEEDBACK_BASE_URL}/Export/EngagementReport`;
 export const PROGRESS_REPORT = `${OkrManagement}/Report/ProgressReport`;
 export const UPDATE_OKR_SEQUENCE = `${OkrManagement}/MyGoals/UpdateSequence`;
 export const KR_CONTRIBUTORS = `${OkrManagement}/MyGoals/KrContributors`;
@@ -130,6 +131,7 @@ export const TEAM_VIEW_LIST = `${OkrManagement}/Dashboard/TeamView`;
 /** Import api */
 export const OKR_IMPORT = `${OkrManagement}/Import`;
 export const OKR_CATEGORY_IMPORT = `${OkrManagement}/Import/ImportCategory`;
+export const KR_LISTING = `${OkrManagement}/MyGoals/LinkCheckInKeyResults`;
 export const MY_OKR_IMPORT = `${OkrManagement}/Import/ImportOkr`;
 
 /** ---------- alignment --------------- */
@@ -195,6 +197,7 @@ export const PEOPLEVIEW_PERSONAL_FEEDBACK = `${FEEDBACK_BASE_URL}/PersonalizeFee
 
 /** Tenant */
 export const TENANT_DATA = `${Tenant}/Tenant`;
+export const USER_VERSION = `${Tenant}/UserVersion`;
 
 /**Guided Tour */
 export const GUIDED_TOUR = `${GuideTour}/GuidedTour`;
@@ -268,6 +271,8 @@ export const CHECKINDATES = `${okrCheckins}/checkIn/CheckInWeeklyDates`;
 export const CHECKINDATA = `${okrCheckins}/checkIn`;
 export const CHECKIN_VISIBILTY_UPDATE_DATA = `${okrCheckins}/checkIn`;
 export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;
+export const GET_TASK_LIST = `${okrCheckins}/taskList`;
+export const POST_TASK_IMPORT = `${okrCheckins}/checkIn/Import`;
 
 //confidence
 export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;
@@ -282,3 +287,17 @@ export const FREE_TRIAL_PASSWORD = `${OkrTrialEnv}/check-password`;
 
 // About Us
 export const GET_VERSION_DETAILS = `${versionDetails}/Copyright`;
+
+//Praise
+export const POST_RECOGNITION = `${OkrManagement}/People/Recognition`;
+
+//Manage Org
+export const MANAGE_LIST_ORG = `${TeamManagement}/organization/GetAllOrganizations`;
+
+//Bulk Upload Team
+export const ADD_BULK_TEAM = `${TeamManagement}/bulk/teamupload`;
+
+//Under Assign
+export const UNDER_ASSIGNED = `${OkrManagement}/MyGoals/UnderAndOverAssign`;
+
+

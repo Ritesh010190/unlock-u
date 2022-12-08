@@ -17,6 +17,11 @@ const INITIAL_STATE = {
 	cycleMasterData: [],
 	parentOrganisation: {},
 	checkinMasterData: [],
+	manageOrgPending: false,
+	manageOrgSuccess: false,
+	manageOrgResult: [],
+	manageOrgError: '',
+	manageTeamBox: {},
 };
 
 export default function organizationReducer(state = INITIAL_STATE, action) {
@@ -182,6 +187,27 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				checkinMasterData: action.error,
 			};
 		}
+		case actionTypes.GET_MANAGE_ORGANISATIONS_PENDING:
+			return {
+				...state,
+				manageOrgPending: true,
+				manageOrgSuccess: false,
+			};
+		case actionTypes.GET_MANAGE_ORGANISATIONS_SUCCESS:
+			return {
+				...state,
+				manageOrgPending: false,
+				manageOrgSuccess: true,
+				manageOrgResult: { records: action.payload.entity, pagingInfo: action.payload.paggingInfo },
+				manageTeamBox: action.payload.entity.organizationBoxResponse,
+			};
+		case actionTypes.GET_MANAGE_ORGANISATIONS_FAILED:
+			return {
+				...state,
+				manageOrgPending: false,
+				manageOrgSuccess: false,
+				manageOrgError: action.error,
+			};
 		default:
 			return state;
 	}

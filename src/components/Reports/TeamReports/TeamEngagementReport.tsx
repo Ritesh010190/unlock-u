@@ -373,7 +373,7 @@ const TeamEngagementReport: React.FC<any> = (props: any) => {
 						reportsData={reportsData}
 						labels={[t('myTeamsLabel'), t('orgLabel'), t('mostEngaggedTeamLabel')]}
 						xAxisText={'Weeks'}
-						yAxisText={'Progress'}
+						yAxisText={'Engagement'}
 						isEngagement={isEngagement}
 					/>
 					{/* <Line

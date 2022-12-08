@@ -44,6 +44,9 @@ export const BulkCsvTemplateUrl = `${BaseBlobUrl}/common/BulkUploadEmployeeTempl
 /**Bulk Emails CSV Template url */
 export const BulkEmailCsvTemplateUrl = `${BaseBlobUrl}/common/BulkEmailUpdateTemplate.csv`;
 
+/**Bulk Team CSV Template url */
+export const BulkTeamCsvTemplateUrl = `${BaseBlobUrl}/common/TeamBulkUploadTemplate.csv`;
+
 /** team management  */
 export const OkrTeamManagement = `${BaseUrl}/team`;
 
@@ -63,7 +66,7 @@ export const okrConversation = `${BaseUrl}/conversation`;
 export const okrCheckins = `${BaseUrl}/checkin`;
 
 // Trial Env Api
-export const OkrTrialEnv = `${TrialEnvApiUrl}/okrtrial`;
+export const OkrTrialEnv = `${BaseUrl}/okrtrial`;
 
 // Get about us details
 export const versionDetails = `${UserManagement}/Master`;

@@ -41,6 +41,9 @@ export const TeamsKr: React.FC<any> = (props) => {
 		showAssignKrTitleCallouts,
 		setShowAssignKrTitleCallouts,
 		calloutsData,
+		onDeleteContributor,
+		deletedContributor,
+		setDeletedContributor,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -61,6 +64,21 @@ export const TeamsKr: React.FC<any> = (props) => {
 			setTeamDetails(completeOrgData[0]);
 		}
 	}, [completeOrgData]);
+
+	useEffect(() => {
+		if(deletedContributor && deletedContributor.employeeId) {
+			let sTeams: any = []
+			let extstingList = selectedUsersData.filter((item:any) => {
+				if(item.employeeId !== deletedContributor.employeeId) {
+					sTeams.push(item.id);
+				}
+				return item.employeeId !== deletedContributor.employeeId
+			});
+			setSelectedTeamIds(sTeams);
+			setSelectedUsersData(extstingList);
+			setDeletedContributor({})
+		}
+	}, [deletedContributor]);
 
 	useEffect(() => {
 		if (
@@ -98,7 +116,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			let total = modalProps.data.missingContributor.length;
 			let counter = 0;
 			modalProps.data.missingContributor.forEach((contributor: any) => {
-				let childId = contributor.split('_')[1];
+				let childId = parseInt(contributor.split('_')[1]);
 				let contributorIs = contributorDetails.filter((cont: any) => childId === cont.employeeId);
 				if (contributorIs.length > 0) {
 					counter++;
@@ -109,11 +127,11 @@ export const TeamsKr: React.FC<any> = (props) => {
 				}
 			});
 			setSelectedValues(modalProps.data.selectedT);
-			handleClose();
+			//handleClose();
 			let selectedTeamsData: any[] = [];
 			treeNodesData.forEach((parent: any) => {
 				parent.children.forEach((child: any) => {
-					if (modalProps.data.selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
+					if (modalProps.data.selectedT.indexOf(child.id.toString()) !== -1 /*&& child.isAlreadyAligned !== true*/) {
 						selectedTeamsData.push(child);
 					}
 				});
@@ -124,7 +142,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 				selectedTeamsData,
 				isParentChecked === true
 			);
-			setCurrentScreen(0);
+			//setCurrentScreen(0);
 		} else {
 			setModalProps({
 				...modalProps,
@@ -166,7 +184,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			});
 		} else {
 			setSelectedValues(selectedT);
-			handleClose();
+			//handleClose();
 			let selectedTeamsData: any[] = [];
 			treeNodesData.forEach((parent: any) => {
 				parent.children.forEach((child: any) => {
@@ -176,7 +194,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 				});
 			});
 			onSaveTeamContributorsDetailClick(event, krContributorDetail, selectedTeamsData, isParentChecked === true);
-			setCurrentScreen(0);
+			//setCurrentScreen(0);
 		}
 	};
 
@@ -187,15 +205,22 @@ export const TeamsKr: React.FC<any> = (props) => {
 		});
 
 		let selectedTeamsData: any[] = [];
+		let ownerData: any[] = [];
+		let nonOwnerData: any[] = [];
 		treeNodesData.forEach((treeNode: any) => {
 			treeNode.children.forEach((child: any) => {
 				// if (selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
 				if (selectedT.indexOf(child.id.toString()) !== -1) {
 					// in case AlreadyAligned user not requred in list
-					selectedTeamsData.push(child);
+					if (child.isKrOwner){
+						ownerData.push(child);
+					} else {
+						nonOwnerData.push(child);
+					}
 				}
 			});
 		});
+		selectedTeamsData = [...ownerData, ...nonOwnerData]
 		setSelectedUsersData(selectedTeamsData);
 	};
 
@@ -240,6 +265,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 				targetValue: teamDetailData.targetValue,
 			});
 			selectedContributorDetails.isAddedNew = true;
+			
 		}
 		setCurrentScreen(screenNumber);
 	};
@@ -291,9 +317,14 @@ export const TeamsKr: React.FC<any> = (props) => {
 					) : currentScreen === 1 ? (
 						<ContributorList
 							{...props}
+							selectedMetricDetail={selectedMetricDetail}
 							handleBack={handleBack}
-							handleNext={handleNext}
+							handleNext={() => {
+								onSaveContributorDetailClick({}, selectedContributorDetails);
+								}
+							}
 							handleCancel={handleCancel}
+							onDeleteContributor={onDeleteContributor}
 							contributorList={selectedUsersData}
 							teamDetails={teamDetails}
 							targetValue={targetValue}
@@ -308,7 +339,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 							showAssignKrTitleCallouts={showAssignKrTitleCallouts}
 							setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 							calloutsData={calloutsData}
-							saveButtonText={'Next'}
+							saveButtonText={'Save'}
 						/>
 					) : (
 						<TeamMembersList

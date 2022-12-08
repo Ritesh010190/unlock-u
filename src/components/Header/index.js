@@ -38,8 +38,12 @@ import { getCurrentUserDetails, signalRConnection } from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
+import { HayHandIcon } from '../../config/svg/CommonSvg';
+import { useDispatch, useSelector } from 'react-redux';
+import { updateUserVersion } from '../../action/common';
 
 export default function Header(props) {
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
 		loaderStatus,
 		listOkrResult,
@@ -51,7 +55,8 @@ export default function Header(props) {
 		listOkrSuccess,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
-
+	const { userVersion } = useSelector((state) => state?.commonReducer);
+	const dispatch = useDispatch();
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -84,6 +89,14 @@ export default function Header(props) {
 
 		// signalRConnection(Enums.topicSignalR);
 	}, [history.location]);
+
+	useEffect(() => {
+		if (userVersion && userVersion?.showTooltip) {
+			setTimeout(() => {
+				dispatch(updateUserVersion());
+			}, 3000);
+		}
+	}, [userVersion]);
 
 	useEffect(() => {
 		if (props.getPermissionStatus === '') {
@@ -264,16 +277,42 @@ export default function Header(props) {
 					<AppBar className='app-header' onClick={checkDrawer}>
 						<Toolbar>
 							<Box className='header-left'>
-								<IconButton
-									color='inherit'
-									aria-label={t('HeaderMainAriaLabel')}
-									onClick={() => handleToggle(1)}
-									edge='start'
-									className='drawer-open'
-									id='side-nav-bar'
-								>
-									{open ? <LeftArrow /> : <MenuIcon />}
-								</IconButton>
+								{userVersion?.showTooltip ? (
+									<Tooltip
+										open={true}
+										title={
+											<Box className='tooltip-text'>
+												<HayHandIcon />
+												<Typography dangerouslySetInnerHTML={{ __html: t('whatsNewTooltip') }}></Typography>
+											</Box>
+										}
+										placement='bottom-start'
+										arrow
+										classes={{ popper: 'custom-tooltip-icon' }}
+									>
+										<IconButton
+											color='inherit'
+											aria-label={t('HeaderMainAriaLabel')}
+											onClick={() => handleToggle(1)}
+											edge='start'
+											className='drawer-open'
+											id='side-nav-bar'
+										>
+											{open ? <LeftArrow /> : <MenuIcon />}
+										</IconButton>
+									</Tooltip>
+								) : (
+									<IconButton
+										color='inherit'
+										aria-label={t('HeaderMainAriaLabel')}
+										onClick={() => handleToggle(1)}
+										edge='start'
+										className='drawer-open'
+										id='side-nav-bar'
+									>
+										{open ? <LeftArrow /> : <MenuIcon />}
+									</IconButton>
+								)}
 								<Box className='app-logo'>
 									<Typography variant='h1'>
 										<Tooltip title={`${t('homeLabel')}`} arrow>

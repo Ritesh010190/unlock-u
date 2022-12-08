@@ -361,7 +361,7 @@ const MyTeamsProgress: React.FC<any> = (props: any) => {
 						checkedTeam={checkedTeam}
 						toolTipPostfix={'%'}
 						xAxisText={'Weeks'}
-						yAxisText={'Progress'}
+						yAxisText={'Engagement'}
 					/>
 					{/* <Line
 						{...props}

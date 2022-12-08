@@ -1,18 +1,22 @@
 import * as React from 'react';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Avatar, Box, Link, Typography } from '@material-ui/core';
+import { Avatar, Box, ClickAwayListener, Link, List, ListItem, TextField, Typography } from '@material-ui/core';
 import Select from 'react-select';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
-import { getUserName } from '../../../config/utils';
+import { getUserName, objDiff, GAevent, isTrialVersion } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
 import AlertDialog from '../../Common/Dialog';
+import _ from 'lodash';
+import { useDispatch, useSelector } from 'react-redux';
+import { getKrListing } from '../../../action/myGoal';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const { userDetail, checkInResult, showApiMsgs, checkinMasterData, getCheckinMasterData } = props;
@@ -21,10 +25,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [checkInDates, setCheckInDates] = React.useState<any>([]);
 	const [defaultCheckInData, setDefaultCheckInData] = React.useState<any>([]);
 	const [checkInData, setCheckInData] = useState<any>([]);
+	const [checkInDataCopy, setCheckInDataCopy] = useState<any>([]);
 	const [isFirstLoad, setIsFirstLoad] = useState<boolean>(true);
 	const [modalOpen, setModalOpen] = useState<boolean>(false);
 	const [isCheckinPermission, setIsCheckinPermission] = useState<boolean>(false);
-
+	// const [createTaskValue, setCreateTaskValue] = useState<string>('');
+	// const [linkedKr, setLinkedKr] = useState<any>({});
+	const [allTasks, setAllTasks] = useState<any>([]);
+	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue !== tabSelected) {
 			setCheckInData([]);
@@ -44,6 +52,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [isDataLoaded, setIsDataLoaded] = useState<boolean>(false);
 	const [checkinVisibility, setCheckinVisibility] = useState<any>(0);
 	const [checkinVisibilityList, setCheckinVisibilityList] = useState<any>([]);
+	//const [openKrList, setOpenKrList] = useState<boolean>(false);
+	const dispatch = useDispatch();
+	const { krList, krListDataStatus } = useSelector((state: any) => state.okrReducer);
 
 	useEffect(() => {
 		setSelectedUser(userDetail);
@@ -132,8 +143,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		let checkInDataResponse = await props.getCheckInData(data);
 		setIsDataLoaded(() => false);
 		setCheckInData([]);
+
 		if (checkInDataResponse.data.status === Enums.STATUS_SUCCESS) {
-			let data = checkInDataResponse.data.entityList;
+			let data = checkInDataResponse.data.entity.checkInDetailsResponse;
 			let updateResponse = data.map((item: any) => {
 				return {
 					...item,
@@ -143,11 +155,41 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			});
 			setDefaultCheckInData(data);
 			setCheckInData(updateResponse);
-			props.showLoader(false);
+			setCheckInDataCopy(JSON.parse(JSON.stringify(updateResponse)));
+
 			setIsDataLoaded(true);
+			let addHistoryKey =
+				checkInDataResponse.data.entity.taskResponse.length > 0
+					? checkInDataResponse.data.entity.taskResponse.map((item: any) => {
+							return {
+								...item,
+								history: item.taskName,
+							};
+					  })
+					: [];
+			setAllTasks(linkTaskWithKr(krList, addHistoryKey));
 			if (selectedDate.checkInStatus !== Enums.STATUS_CHECKED_ID) {
 				setIsDataSaving(false);
 			}
+			props.showLoader(false);
+		}
+	};
+
+	const linkTaskWithKr = (krListing: any, allTasksList: any) => {
+		if (allTasksList.length && krListing.length) {
+			let linkTaskWithKrList = allTasksList.map((item: any) => {
+				let task: any = item;
+				krListing.map((kr: any) => {
+					if (item.goalId !== 0 && item.goalId === kr.goalKeyId) {
+						task.krLinked = kr;
+					}
+					return item;
+				});
+				return task;
+			});
+			return linkTaskWithKrList;
+		} else {
+			return allTasksList;
 		}
 	};
 
@@ -161,8 +203,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setIsCheckinPermission(response.data.entity.isCheckinDataVisible);
 				let getLastDate;
 				if (isFirstLoad) {
-					getLastDate = reverseDates.slice(-1)[0];
-					setTabSelected(reverseDates.length - 1);
+					getLastDate = reverseDates.slice(-2)[0];
+					setTabSelected(reverseDates.length - 2);
 					setIsFirstLoad(false);
 					setSelectedDate(getLastDate);
 					setCurrentDate(getLastDate);
@@ -189,36 +231,56 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setCheckInData(checkInDataClone);
 	};
 
-	const handleCheckInUpdate = async (e: any) => {
+	const isArrayEqual = (x: any, y: any) => {
+		const isSameSize = _.size(x) === _.size(y);
+		return isSameSize && _(x).xorWith(y, _.isEqual).isEmpty();
+	};
+
+	const handleCheckInUpdate = async (checkinRow?: any) => {
 		setIsDataSaving(true);
-		let setCheckInDataCopy = [...checkInData];
-		let findBlankField = setCheckInDataCopy.filter(
-			(item: any) =>
-				!item.checkInDetails ||
-				item.checkInDetails?.trim() === '' ||
-				item.checkInDetails?.trim() === '<p></p>' ||
-				item.checkInDetails?.trim() === '<p><br></p>'
-		).length;
-
-		setCheckInDataCopy = setCheckInDataCopy.map((item: any) => {
-			return {
-				...item,
-				checkInDetails: item.checkInDetails === null ? '' : item.checkInDetails,
-				checkInDate: selectedDate.startDate,
-			};
-		});
-
-		if (findBlankField === checkInData.length) {
-			showApiMsgs(t('leastFieldError'), 'error');
-			setIsDataSaving(false);
-		} else {
-			let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
+		if (checkinRow) {
+			props.showLoader(true);
+			tenantData && !tenantData.isLicensed && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
+			let submitCheckIn = await props.updateCheckInData([checkinRow]);
+			props.showLoader(false);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
+				setIsDataSaving(false);
 				handleAPImessages(submitCheckIn.data.messageList, 'success');
 				props.isCheckinSubmitted();
 				getCheckInDates();
-				setIsEdit(false);
-				// setIsDataSaving(false);
+			}
+			isTrialVersion() && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
+			// let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
+		} else {
+			let setCheckInDataCopy = [...checkInData];
+			let findBlankField = setCheckInDataCopy.filter(
+				(item: any) =>
+					!item.checkInDetails ||
+					item.checkInDetails?.trim() === '' ||
+					item.checkInDetails?.trim() === '<p></p>' ||
+					item.checkInDetails?.trim() === '<p><br></p>'
+			).length;
+
+			setCheckInDataCopy = setCheckInDataCopy.map((item: any) => {
+				return {
+					...item,
+					checkInDetails: item.checkInDetails === null ? '' : item.checkInDetails,
+					checkInDate: selectedDate.startDate,
+				};
+			});
+
+			if (findBlankField === checkInData.length) {
+				// showApiMsgs(t('leastFieldError'), 'error');
+				setIsDataSaving(false);
+			} else {
+				props.showLoader(true);
+				let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
+				props.showLoader(false);
+				if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
+					handleAPImessages(submitCheckIn.data.messageList, 'success');
+					props.isCheckinSubmitted();
+					getCheckInDates();
+				}
 			}
 		}
 	};
@@ -290,6 +352,37 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		handleGoBack();
 	};
 
+	// const handleTaskChange = (e: any) => {
+	// 	const { value } = e.target;
+	// 	setCreateTaskValue(value);
+	// 	if (value.includes(' /')) {
+	// 		setOpenKrList(true);
+	// 	}
+	// };
+
+	// const handleKrListClickAway = () => {
+	// 	setOpenKrList(false);
+	// };
+
+	// const handleKRLink = (e: any, kr: any) => {
+	// 	setLinkedKr(kr);
+	// 	let taskText = createTaskValue.split('/')[0];
+	// 	setOpenKrList(false);
+	// 	setCreateTaskValue(taskText);
+	// };
+
+	// useEffect(() => {
+	// 	if (createTaskValue && openKrList && Boolean(linkedKr)) {
+	// 		let searchKrVal = createTaskValue.split('/')[1];
+	// 		let filterList = krList.filter((kr: any) => {
+	// 			if (kr.krTitle.toLowerCase().includes(searchKrVal.toLowerCase())) {
+	// 				return kr;
+	// 			}
+	// 		});
+	// 		setKrList(filterList);
+	// 	}
+	// }, [createTaskValue]);
+
 	return (
 		<>
 			<Box className='weekly-check-ins-wrap'>
@@ -316,8 +409,23 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 						</Box>
 					)}
 				</Box>
+				{/* <Box>
+					<TextField value={createTaskValue} onChange={handleTaskChange} />
+					{linkedKr && linkedKr?.krTitle}
+					{openKrList && (
+						<ClickAwayListener onClickAway={handleKrListClickAway}>
+							<List>
+								{krList.map((item: any, index: number) => (
+									<ListItem key={index} onClick={(e) => handleKRLink(e, item)}>
+										{item.krTitle}
+									</ListItem>
+								))}
+							</List>
+						</ClickAwayListener>
+					)}
+				</Box> */}
 				<Box className='check-ins-content'>
-					<Box className='col-two-third'>
+					<Box className='col-one'>
 						<Box className='check-ins-content-head'>
 							<Box className='user-info'>
 								<Box className='user-img'>
@@ -346,15 +454,17 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 										{selectedUser.firstName} {selectedUser.lastName}
 									</Typography>
 									<Typography variant='subtitle2'>{selectedUser.designation}</Typography>
-									<WeekRangeTabs
-										{...props}
-										tabSelected={tabSelected}
-										handleTabChange={handleTabChange}
-										checkInDates={checkInDates}
-										handleSelectDate={handleSelectDate}
-									/>
 								</Box>
 							</Box>
+							{checkInDates && checkInDates.length > 0 && (
+								<WeekRangeTabs
+									{...props}
+									tabSelected={tabSelected}
+									handleTabChange={handleTabChange}
+									checkInDates={checkInDates}
+									handleSelectDate={handleSelectDate}
+								/>
+							)}
 						</Box>
 						<WeekRangeTabPanel>
 							{isDataLoaded ? (
@@ -373,6 +483,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									selectedDate={selectedDate}
 									setIsDataSaving={setIsDataSaving}
 									defaultCheckInData={defaultCheckInData}
+									allTasks={allTasks}
+									setAllTasks={setAllTasks}
+									fetchCheckInData={fetchCheckInData}
+									handleAPImessages={handleAPImessages}
+									checkInDataCopy={checkInDataCopy}
+									{...props}
 								/>
 							) : (
 								<Box className='loading-center'>
@@ -381,7 +497,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							)}
 						</WeekRangeTabPanel>
 					</Box>
-					<Box className='col-one-third'>
+					{/* <Box className='col-one-third'>
 						<GlobalSearch
 							{...props}
 							module={'myGoal'}
@@ -398,7 +514,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							getUserName={getUserName}
 							handleUserClick={onSelectedUser}
 						/>
-					</Box>
+					</Box> */}
 				</Box>
 			</Box>
 

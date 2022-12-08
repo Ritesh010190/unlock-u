@@ -44,6 +44,7 @@ import {
 	SearchIcon,
 	CrossIcon,
 	StarIcon,
+	InviteUserIcon,
 } from '../../../config/svg/CommonSvgIcon';
 import { UserTeamSearchFilter } from './UserTeamsSearchFilter';
 import AlertDialog from '../../Common/Dialog';
@@ -59,6 +60,7 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import UserImage from '../../../images/my-user-bg.svg';
 import { OKRPopper } from '../../Common/OKRPopper';
 import { TeamList } from '../../Common/TeamList';
+import { AddTeam } from '../Organizations/AddTeam/AddTeam';
 
 export const User: React.FC<any> = (props) => {
 	const {
@@ -1007,7 +1009,7 @@ export const User: React.FC<any> = (props) => {
 															}}
 														>
 															<ListItemAvatar>
-																<EditUserIcon />
+																<InviteUserIcon />
 															</ListItemAvatar>
 															{user?.isInviteEmailSend ? (
 																<ListItemText primary={t('inviteAgainKebabLabel')} />
@@ -1164,6 +1166,15 @@ export const User: React.FC<any> = (props) => {
 					handleMenuClick={addUserClick}
 					editUserDetails={editUserDetails}
 					isEditForm={isUserEdited}
+				/>
+			)}
+			{props.openAddTeamDrawer && (
+				<AddTeam
+					{...props}
+					handleMenuClick={props.handleMenuClick}
+					openAddTeamDrawer={props.openAddTeamDrawer}
+					refreshList={false}
+					fetchOrgList={() => {}}
 				/>
 			)}
 		</Box>

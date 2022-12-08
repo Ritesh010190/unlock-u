@@ -188,7 +188,18 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 										item &&
 										!item.isSource &&
 										(item.employeeId || item.teamId) &&
-										(item.imagePath || item.image ? (
+										(item.imagePath || item.image) ? (
+											<Avatar
+												className={`${
+													contributorDetails.length <= 3 || contributorDetails.length <= 10
+														? 'removeBlue'
+														: avatarClassName
+												}`}
+												key={`user-icon-${item.employeeId}`}
+												alt={`${item.firstName} ${item.lastName}`}
+												src={item.imagePath || item.image || ''}
+											/>
+										) : (item.imagePath || item.image) ? (
 											<Avatar
 												className={`${
 													contributorDetails.length <= 3 || contributorDetails.length <= 10
@@ -214,7 +225,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 													fullName: item.fullName || '',
 												})}
 											</Avatar>
-										))
+										)
 									)
 								)}
 							</AvatarGroup>
