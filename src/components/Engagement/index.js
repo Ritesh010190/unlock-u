@@ -14,7 +14,7 @@ import WeeklyCheckIns from '../../containers/WeeklyCheckIns';
 
 export const Engagement = (props) => {
 	const { userSelectedCycle, currentEngageTab } = useSelector((state) => state.commonReducer);
-	const { checkInResult } = useSelector((state) => state.okrReducer);
+	const { checkInData } = useSelector((state) => state.okrReducer);
 	const { t } = useTranslation();
 	const currentDate = new Date();
 	const startDateValue = new Date();
@@ -105,7 +105,7 @@ export const Engagement = (props) => {
 					{selectedDateRange && <Feedback {...props} selectedDateRange={selectedDateRange} />}
 				</EngagementTabPanel>
 				<EngagementTabPanel value={tabSelected} index={2}>
-					<WeeklyCheckIns checkInResult={checkInResult} />
+					<WeeklyCheckIns checkInResult={checkInData} />
 				</EngagementTabPanel>
 			</Box>
 		</>
