@@ -278,6 +278,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				...INITIAL_STATE,
 				checkInData: state.checkInData,
 				okrMasterData: state.okrMasterData,
+				confidenceAlertData: state.confidenceAlertData,
 			};
 		}
 		case actionTypes.ARCHIVE_OKR_PENDING: {
