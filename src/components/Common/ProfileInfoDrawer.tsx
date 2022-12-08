@@ -289,12 +289,12 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 										</Box>
 									</ListItem>
 								)}
-								{/* <ListItem>
-								<Box className='link-txt'>
-									<SettingIcon />
-									<Typography>{t('settingsLabel')}</Typography>
-								</Box>
-							</ListItem> */}
+								<ListItem className={handleActiveAdminClass(3)} onClick={(e) => handleAdminMenu(e, 3)}>
+									<Box className='link-txt'>
+										<SettingIcon />
+										<Typography>{t('settingsLabel')}</Typography>
+									</Box>
+								</ListItem>
 							</List>
 						</Box>
 					) : (
