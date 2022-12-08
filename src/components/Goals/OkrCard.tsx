@@ -614,8 +614,8 @@ export const OkrCard: React.FC<any> = (props) => {
 			(showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1))) ? (
 				<Box className='okr-tabpanel-actions pad-container'>
 					<Box className='teams-filter'>
-						<Box className='teams-filter-btns fgdfgd'>
-							{showTeamsBar && teamDetails && teamDetails?.length > 1 && <span>Select Team</span>}
+						<Box className='teams-filter-btns'>
+							{showTeamsBar && teamDetails && teamDetails?.length > 1 && <span className='team-label'>Select Team:</span>}
 							{showTeamsBar && teamDetails && teamDetails?.length > 1 ? (
 								[0].map((team: any) =>
 									teamDetails[team].teamName && teamDetails[team].teamName.length > 12 ? (
@@ -623,11 +623,11 @@ export const OkrCard: React.FC<any> = (props) => {
 											<OKRButton
 												key={teamDetails[team]?.teamId}
 												id={`team-name-${teamDetails[team]?.teamId}`}
-												className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
+												className={`team-btn team-btn-no-cursor ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
 												text={teamDetails[team].teamName.substring(0, 12) + '...'}
-												handleClick={(event: any) =>
-													viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
-												}
+												// handleClick={(event: any) =>
+												// 	viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
+												// }
 												percentage={teamDetails[team]}
 												style={{
 													backgroundColor: getRandomBackgroundColor(teamDetails[team]?.backGroundColorCode),
@@ -641,9 +641,9 @@ export const OkrCard: React.FC<any> = (props) => {
 											id={`team-name-${teamDetails[team]?.teamId}`}
 											className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
 											text={teamDetails[team].teamName}
-											handleClick={(event: any) =>
-												viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
-											}
+											// handleClick={(event: any) =>
+											// 	viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
+											// }
 											percentage={teamDetails[team]}
 											style={{
 												backgroundColor: getRandomBackgroundColor(teamDetails[team]?.backGroundColorCode),
