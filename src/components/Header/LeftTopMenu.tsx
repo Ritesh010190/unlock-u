@@ -193,10 +193,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				</ListItem>
 				<ListItem>
 					<LeftMenuItem
-						btnIcon={
-							<Badge invisible={!props.checkInResult?.isAlert} variant='dot' className='dot-bubble' overlap='circular'>
-								<EngageIcon />
-							</Badge>
+						btnIcon={<EngageIcon />}
+						btnText={
+							<Badge
+								invisible={!props.checkInResult?.isAlert}
+								variant='dot'
+								className='dot-bubble'
+								overlap='circular'
+							></Badge>
 						}
 						btnTooltip={t('engageLabel')}
 						btnId={'engage-link'}
