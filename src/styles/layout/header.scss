@@ -660,6 +660,7 @@ body {
 		@include flex;
 		@include align-items(center);
 		.okr-tabs {
+			overflow: initial !important;
 			.MuiTab-root {
 				min-height: 68px;
 				margin: 0 0 0 20px;
@@ -668,6 +669,9 @@ body {
 				font-weight: $font-weight-regular;
 				line-height: $line-height2;
 				overflow: initial;
+			}
+			.MuiTabs-fixed{
+				overflow: initial !important;
 			}
 		}
 		.goal-okr-filter {

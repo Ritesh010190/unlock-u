@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs, Badge } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { CheckInsIcon } from '../../config/svg/MyGoalSvg';
 import { AlertInfoIcon } from '../../config/svg/CommonSvg';
+import { useSelector } from 'react-redux';
 
 export const EngagementTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -36,27 +36,27 @@ function a11yProps(index: number) {
 export const EngagementTabs: React.FC<any> = (props) => {
 	const { tabSelected = 0, handleTabChange } = props;
 	const { t } = useTranslation();
+	const { checkInData } = useSelector((state: any) => state.okrReducer);
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Engagement Tabs'>
 			{/* <Tab value={0} label={t('requestOnetoOne')} {...a11yProps(0)} /> */}
+			<Tab value={1} label={t('feedbackLabel')} {...a11yProps(1)} />
 			<Tab
-				icon={<CheckInsIcon />}
 				label={
 					<>
 						<Badge
 							className='badge-icon'
 							overlap='rectangular'
-							badgeContent={props.checkInResult?.isAlert && <AlertInfoIcon />}
+							badgeContent={checkInData?.isAlert && <AlertInfoIcon />}
 						>
-							{t('feedbackLabel')}
+							{t('checkInsLabel')}
 						</Badge>
 					</>
 				}
-				value={1}
-				// label={t('feedbackLabel')}
-				{...a11yProps(1)}
+				value={2}
+				// label={t('checkInsLabel')}
+				{...a11yProps(2)}
 			/>
-			<Tab value={2} label={t('checkInsLabel')} {...a11yProps(2)} />
 		</Tabs>
 	);
 };
