@@ -217,6 +217,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				setKrListing(filterList);
 			} else {
 				setKrListing(krListingCopy);
+				tasksCopy[index].showKrList = false;
 			}
 		}
 		setAllTasks(tasksCopy);
@@ -395,6 +396,8 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			setEditorText(value);
 			if (value.slice(-1) === '/' && !linkedKr?.goalKeyId) {
 				setOpenKrList(true);
+			} else {
+				setOpenKrList(false);
 			}
 		}
 	};
