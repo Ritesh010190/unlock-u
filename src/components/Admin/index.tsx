@@ -8,6 +8,8 @@ import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementP
 import { User } from './User';
 import { OrgChartWrapper } from './d3OrgChart/OrgChartWrapper';
 import { ManageOrganization } from './Organizations/ManageOrganization';
+import { PerformanceReview } from './Settings/PerformanceReview';
+import { AddPerformanceReview } from './Settings/PerformanceReview/AddPerformanceReview';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
@@ -15,6 +17,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [openCreateUserDrawer, setOpenCreateUserDrawer] = useState<boolean>(false);
 	const [openAddTeamDrawer, setOpenAddTeamDrawer] = useState<boolean>(false);
 	const [orgDropdownSelected, setOrgDropdownSelected] = useState<number>(0);
+	const [settingDropdownSelected, setSettingDropdownSelected] = useState<boolean>(false);
 
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
@@ -33,6 +36,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		props.refetchUserDetails();
 		setOrgDropdownSelected(0);
 		props.currentDashboardTab(newValue);
+		setSettingDropdownSelected(false);
 	};
 
 	useEffect(() => {
@@ -74,6 +78,7 @@ export const Admin: React.FC<any> = (props: any) => {
 				openCreateUserDrawer={openCreateUserDrawer}
 				setOrgDropdownSelected={setOrgDropdownSelected}
 				orgDropdownSelected={orgDropdownSelected}
+				setSettingDropdownSelected={setSettingDropdownSelected}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -120,6 +125,9 @@ export const Admin: React.FC<any> = (props: any) => {
 							openAddTeamDrawer={openAddTeamDrawer}
 						/>
 					)}
+				</AdminTabPanel>
+				<AdminTabPanel value={tabSelected} index={3} className='admin-role-tab'>
+					{settingDropdownSelected ? <AddPerformanceReview {...props} /> : <PerformanceReview {...props} />}
 				</AdminTabPanel>
 
 				{openRolePermissionDrawer && (tabSelected === 0 || tabSelected === 2) && (

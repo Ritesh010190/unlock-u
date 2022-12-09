@@ -1,0 +1,115 @@
+@import '../../../sass-utils/variables';
+.add-perform-review {
+	.admin-tabpanel-inner {
+		.admin-tabpanel-head {
+			@include justify-content(flex-start);
+			padding-bottom: 20px;
+			padding-top: 4px;
+			min-height: auto;
+			.back-to-main {
+				padding-bottom: 0px;
+			}
+		}
+	}
+}
+/**perform card css start here**/
+.perform-card {
+	background: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+	padding: 30px;
+	margin-bottom: 10px;
+	.perform-card-head {
+		margin-bottom: 30px;
+	}
+	.col-full {
+		width: 100%;
+		@include flex;
+
+		.col-half {
+			width: calc(50% - 40px);
+			&:first-child {
+				margin-right: 40px;
+			}
+		}
+	}
+	&.perform-input-stream {
+		.setting-blue-box {
+			margin-right: 10px;
+			&:last-child {
+				margin-right: 0px;
+			}
+		}
+	}
+}
+/**perform text field css start here**/
+.perform-txt-field {
+	@include flex;
+	@include justify-content(space-between);
+	margin-bottom: 25px;
+	.MuiFormLabel-root {
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+			vertical-align: middle;
+		}
+	}
+	.field-col-2 {
+		width: 50%;
+	}
+	&:last-child {
+		margin-bottom: 0px;
+	}
+}
+/**setting blue box css start here**/
+.setting-blue-box {
+	background: $color-bg-form;
+	padding: 25px;
+	@include border-radius(6px);
+	width: 25%;
+	min-width: 25%;
+	margin-right: 5px;
+	.setting-blue-box-head {
+		@include flex;
+		@include align-items(center);
+		margin-bottom: 20px;
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 10px;
+		}
+	}
+	&:last-child {
+		margin-right: 0px;
+	}
+	.setting-user-action {
+		.MuiFormControlLabel-root {
+			margin: 0px 0 6px;
+			@include flex;
+			@include align-items(flex-start);
+			.MuiFormControlLabel-label {
+				font-size: $font-size-h5;
+				line-height: $line-height4;
+				margin-left: 10px;
+			}
+			.MuiSwitch-root {
+				margin-top: 3px;
+			}
+		}
+		h6 {
+			padding-left: 34px;
+		}
+		.setting-des {
+			padding-left: 34px;
+			h6 {
+				padding: 0px 0 15px 0;
+			}
+			.MuiTextField-root {
+				.MuiInput-root {
+					background: $color-white;
+				}
+			}
+		}
+	}
+}
