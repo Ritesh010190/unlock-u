@@ -36,6 +36,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		props.refetchUserDetails();
 		setOrgDropdownSelected(0);
 		props.currentDashboardTab(newValue);
+		setSettingDropdownSelected(false);
 	};
 
 	useEffect(() => {
