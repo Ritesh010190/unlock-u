@@ -65,7 +65,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 			<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
 				{checkPermission(getPermissionResult?.employeePermissions, viewUserManagementPage) && (
 					<Tab
-						// icon={<TeamUserIcon />}
+						//icon={<TeamUserIcon />}
 						label={t('manageUserLabel')}
 						value={0}
 						{...a11yProps(0)}
@@ -73,7 +73,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 				)}
 				{checkPermission(getPermissionResult?.employeePermissions, viewRoleManagement) && (
 					<Tab
-						// icon={<EditUserIcon />}
+						//icon={<EditUserIcon />}
 						label={t('role&Permission')}
 						value={1}
 						{...a11yProps(1)}
@@ -81,7 +81,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 				)}
 				{checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) && (
 					<Tab
-						// icon={<OrgChartIcon />}
+						//icon={<OrgChartIcon />}
 						className='org-tab'
 						label={
 							<>
