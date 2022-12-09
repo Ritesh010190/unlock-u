@@ -4,6 +4,7 @@
 		.admin-tabpanel-head {
 			@include justify-content(flex-start);
 			padding-bottom: 20px;
+			padding-top: 4px;
 			min-height: auto;
 			.back-to-main {
 				padding-bottom: 0px;
