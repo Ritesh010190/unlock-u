@@ -214,7 +214,7 @@ export const Goals: React.FC<any> = (props) => {
 
 				if (cycleId) {
 					const data = `cycle=${cycleId}`;
-					props.getConfidenceAlertDetails(data);
+					// props.getConfidenceAlertDetails(data);
 				}
 				setRecentContributor(goalListUpdated);
 			}

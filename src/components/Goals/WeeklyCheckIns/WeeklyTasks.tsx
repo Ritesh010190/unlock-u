@@ -394,7 +394,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			});
 		} else {
 			setEditorText(value);
-			if (value.slice(-1) === '/' && !linkedKr?.goalKeyId) {
+			if (value.slice(-1) === '/' || (!linkedKr?.goalKeyId && value.includes('/'))) {
 				setOpenKrList(true);
 			} else {
 				setOpenKrList(false);
