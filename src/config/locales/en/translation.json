@@ -1140,6 +1140,13 @@
 	"completeBy":"Complete By",
 	"completeByNote":"Users will be able to take the assessment by this date.",
 	"excludeUsers":"Exclude Users",
-	"excludeUsersNote":"Users will not be eligible for this performance review cycle."
+	"excludeUsersNote":"Users will not be eligible for this performance review cycle.",
+	"settingRequest1on1":"Allow users for schedule 1on1",
+	"performanceInputsStream":"Performance Rating Inputs Streams",
+	"committedOKRsPrg":"Committed OKRs Progress",
+	"scoreConsidered":"Score will be considered",
+	"scoreFinalAssessment":"Score to be added in Final Assessment",
+	"selfRating":"Self Rating",
+	"managerRating":"Manager Rating"
 	
 }

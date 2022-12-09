@@ -1,9 +1,10 @@
 import React, { Fragment, useState } from 'react';
-import { Box, FormLabel, TextField, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { CalendarIcon, EmailIdIcon, ErrorIcon, NameIcon } from '../../../../../config/svg/formElementIcons';
 import { UserAvatarGroup } from '../../../CommonComponent/UserAvatarGroup';
+import { RequestOneOnOneIcon } from '../../../../../config/svg/PersonalFeedbackSvg';
 
 export const GeneralSettings: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -70,6 +71,22 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					max={6}
 				/>
 				<Typography variant='h6'>{t('excludeUsersNote')}</Typography>
+			</Box>
+			<Box className='setting-blue-box'>
+				<Box className='setting-blue-box-head'>
+					<RequestOneOnOneIcon />
+					<Typography>{t('requestOnetoOne')}</Typography>
+				</Box>
+				<Box className='setting-user-action'>
+						<FormControlLabel
+							control={
+								<Switch name='settingRequest1on1'  />
+							}
+							label={t('settingRequest1on1')}
+						/>
+						<Typography variant='h6'>{t('excludeUsersNote')}</Typography>
+				</Box>
+				
 			</Box>
 		</Box>
 	);

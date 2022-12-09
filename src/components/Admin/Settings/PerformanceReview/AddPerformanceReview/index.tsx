@@ -1,10 +1,10 @@
 import React, { Fragment, useState } from 'react';
-import { Box, FormLabel, Link, TextField, Typography } from '@material-ui/core';
+import { Box,Link,Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { BackArrow } from '../../../../../config/svg/GlobalSvg';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
-import { CalendarIcon, EmailIdIcon, ErrorIcon } from '../../../../../config/svg/formElementIcons';
-import { GeneralSettings } from './GeneralSettings';
+import { GeneralSettings} from './GeneralSettings';
+import { PerformanceInputStream } from './PerformanceInputsStream';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -28,6 +28,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					<Typography>{t('generalSettings')}</Typography>
 				</Box>
 				<GeneralSettings {...props}/>
+			</Box>
+			<Box className='perform-card perform-input-stream'>
+				<Box className='perform-card-head'>
+					<Typography>{t('performanceInputsStream')}</Typography>
+				</Box>
+				<PerformanceInputStream {...props}/>
 			</Box>
 		</Box>
 	);
