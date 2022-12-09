@@ -1138,6 +1138,8 @@
 	"reviewName":"Enter review name",
 	"setaDuration":"Set a Duration",
 	"completeBy":"Complete By",
-	"completeByNote":"Users will be able to take the assessment by this date."
+	"completeByNote":"Users will be able to take the assessment by this date.",
+	"excludeUsers":"Exclude Users",
+	"excludeUsersNote":"Users will not be eligible for this performance review cycle."
 	
 }
