@@ -1131,5 +1131,7 @@
 	"settingsLabel": "Settings",
 	"checkInsArrow": "Open Direct Reportees Check-ins",
 	"instanceExpiryMsg": "Free trial of 14 days is about to end.",
-	"manageRatingFormsLevel": "Manage Rating Forms"
+	"manageRatingFormsLevel": "Manage Rating Forms",
+	"organizationOkrsLevel":"Organization OKRs",
+	"performReviewLevel": "Perform Review"
 }
