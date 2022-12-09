@@ -6,7 +6,7 @@ import { ViewFeedback, AskFeedbackIcon, GiveFeedbackIcon } from '../../../config
 import LinearLoader from '../../Common/Loader';
 import { ViewPersonalFeedBackDirect } from '../ViewPersonalFeedBackDirect';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { getUserDetails } from '../../../config/utils';
+import { formatFeedbackDate, getUserDetails } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { AddIconSvg, DownloadIcon } from '../../../config/svg/CommonSvg';
 import { fetchFeedbackReport } from '../../../action/myGoal';
@@ -61,10 +61,15 @@ export default function Feedback(props: any) {
 
 	const fetchAllFeedbackCount = async () => {
 		setLoader(true);
-		const startDate = selectedDateRange && selectedDateRange.start ? new Date(selectedDateRange.start) : new Date();
-		const endDate = selectedDateRange && selectedDateRange.end ? new Date(selectedDateRange.end) : new Date();
 
-		const requestPayload = { employeeId: userDetail.employeeId, startDate: startDate, endDate: endDate };
+		const startDate = selectedDateRange?.start?._d || new Date();
+		const endDate = selectedDateRange?.end?._d || new Date();
+
+		const requestPayload = {
+			employeeId: userDetail.employeeId,
+			startDate: formatFeedbackDate(startDate),
+			endDate: formatFeedbackDate(endDate),
+		};
 		const response: any = await dispatch(getAllFeedbackCount(requestPayload));
 		setLoader(false);
 		if (response && response.data && response.data.status === 200) {
@@ -89,19 +94,21 @@ export default function Feedback(props: any) {
 	const handleWaringCloseModal = (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			handlePersonalFeedbackClose(e);
+			handlePersonalFeedbackClose(e, '');
 		}
 		setWarningModalOpen(false);
 	};
 
 	/** Close Personal Feedback Drawer  */
-	const handlePersonalFeedbackClose = (e: any) => {
+	const handlePersonalFeedbackClose = (e: any, type: any) => {
 		if (openDrawer?.details) {
+			fetchAllFeedbackCount();
+		} else if (type === 'save') {
 			fetchAllFeedbackCount();
 		}
 		setOpenDrawer({ open: false, details: null });
 	};
-	const handleDrawerCloseAfterSave = (feedbackType: String) => {
+	const handleDrawerCloseAfterSave = (feedbackType: String, type: any) => {
 		if (feedbackType === 'GiveFeedback') {
 			setIsNewFeedbackCreated(true);
 		} else if (feedbackType === 'AskFeedback') {
@@ -109,7 +116,7 @@ export default function Feedback(props: any) {
 		} else if (feedbackType === 'RequestedFeedback') {
 			setIsNewFeedbackCreated(true);
 		}
-		handlePersonalFeedbackClose({});
+		handlePersonalFeedbackClose({}, type || '');
 	};
 
 	const openDrawerToGiveFeedback = (record: any) => {

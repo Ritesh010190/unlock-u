@@ -5,7 +5,7 @@ import { Box, InputBase, Typography } from '@material-ui/core';
 // import { Rating } from '@material-ui/lab';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
-import { getMonthDateYear } from '../../config/utils';
+import { formatFeedbackDate, getMonthDateYear } from '../../config/utils';
 import { ReplyPersonalFeedbackDirect } from './ReplyPersonalFeedbackDirect';
 import noRecordFound from '../../images/search-placeholder.svg';
 // import { labels, marks } from '../../config/constant';
@@ -45,7 +45,7 @@ const GivePersonalFeedbackDirect = (props) => {
 		submit: false,
 		isError: true,
 	};
-	const [givePFList, setGivePFList] = useState([]);
+	const [givePFList, setGivePFList] = useState(null);
 	const [praiseCriteriaMaster, setPraiseCriteriaMaster] = useState();
 	const [growthOpportunityCriteriaMaster, setGrowthOpportunityCriteriaMaster] = useState();
 	// const [switchCheck, setSwitchCheck] = React.useState(false);
@@ -104,20 +104,21 @@ const GivePersonalFeedbackDirect = (props) => {
 		setLoader(true);
 		setExpandGivenFeedback(null);
 		setPageIndex(pgIndex + 1);
-		const startDate = selectedDateRange && selectedDateRange.start ? new Date(selectedDateRange.start) : new Date();
-		const endDate = selectedDateRange && selectedDateRange.end ? new Date(selectedDateRange.end) : new Date();
+		const startDate = selectedDateRange?.start?._d || new Date();
+		const endDate = selectedDateRange?.end?._d || new Date();
 		const requestPayload = {
 			employeeId: userDetail.employeeId,
 			sortOrder: sort,
 			searchName: searchName,
-			startDate: startDate,
-			endDate: endDate,
+			startDate: formatFeedbackDate(startDate),
+			endDate: formatFeedbackDate(endDate),
 			pageIndex: pgIndex + 1,
 			pageSize: Enums.TEN,
 			feedbackDetailId: 0,
 		};
 		dispatch(giveDetailsPersonalFeedback(requestPayload))
 			.then((response) => {
+				!givePFList && setGivePFList([]);
 				if (Boolean(response) && response.data && response.data.status === 200) {
 					// setGivePFList(response.data.entityList);
 					const { entity } = response.data;
@@ -276,157 +277,162 @@ const GivePersonalFeedbackDirect = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='feedback-listing-area'>
-				<Box className='pf-filter-actions'>
-					{(Boolean(givePFList) && givePFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
-						<Box className='search-btn'>
-							<InputBase
-								className={searchFeedback.trim() ? 'Mui-focused' : ''}
-								id='give-pf-search'
-								placeholder={t('searchPeople')}
-								value={searchFeedback}
-								inputProps={{ 'aria-label': t('searchPeople') }}
-								onChange={(e) => handleSearchUserChange(e)}
-								onKeyDown={(e) => handleSearchUserClicked(e)}
-							/>
-							<Box className='search-icon'>
-								{Boolean(searchFeedback) && searchFeedback.trim() ? (
-									<Box
-										style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
-										onClick={(e) => {
-											setSearchFeedback('');
-											fetchGiveFeedback(sortFeedback, '', 0, 0);
-										}}
-									>
-										<CancelIconSvg />
+			{Boolean(givePFList) ? (
+				<Box className='feedback-listing-area'>
+					<Box className='pf-filter-actions'>
+						{(Boolean(givePFList) && givePFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
+							<Box className='search-btn'>
+								<InputBase
+									className={searchFeedback.trim() ? 'Mui-focused' : ''}
+									id='give-pf-search'
+									placeholder={t('searchPeople')}
+									value={searchFeedback}
+									inputProps={{ 'aria-label': t('searchPeople') }}
+									onChange={(e) => handleSearchUserChange(e)}
+									onKeyDown={(e) => handleSearchUserClicked(e)}
+								/>
+								<Box className='search-icon'>
+									{Boolean(searchFeedback) && searchFeedback.trim() ? (
+										<Box
+											style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
+											onClick={(e) => {
+												setSearchFeedback('');
+												fetchGiveFeedback(sortFeedback, '', 0, 0);
+											}}
+										>
+											<CancelIconSvg />
+										</Box>
+									) : (
+										<SearchIcon />
+									)}
+								</Box>
+							</Box>
+						) : (
+							<></>
+						)}
+						{Boolean(givePFList) && givePFList.length > 0 && (
+							<Box className='sorting-action' display='flex'>
+								<Link
+									id='filter-newest-givepf'
+									className={sortFeedback ? 'active' : ''}
+									onClick={(e) => sortAskFeedbackList(e, true)}
+								>
+									{t('giveForNewest')}
+								</Link>
+								<Link
+									id='filter-oldest-givepf'
+									className={sortFeedback ? '' : 'active'}
+									onClick={(e) => sortAskFeedbackList(e, false)}
+								>
+									{t('giveForOldest')}
+								</Link>
+							</Box>
+						)}
+					</Box>
+					{Boolean(givePFList) && givePFList.length > 0 ? (
+						givePFList.map((data) => (
+							<Box
+								key={data.feedbackDetailId}
+								id={`give-pf-list-${data.feedbackDetailId}`}
+								className={
+									Boolean(maxFeedbackRequestId) && data.feedbackDetailId > maxFeedbackRequestId
+										? 'newly-highlighted feedback-comments-area pf-comments-area'
+										: 'feedback-comments-area pf-comments-area'
+								}
+							>
+								<Box
+									className={
+										Boolean(expandGivenFeedback) && expandGivenFeedback.feedbackDetailId === data.feedbackDetailId
+											? 'feedback-comments active'
+											: 'feedback-comments'
+									}
+								>
+									{Boolean(expandGivenFeedback) && expandGivenFeedback.feedbackDetailId === data.feedbackDetailId ? (
+										<ReplyPersonalFeedbackDirect
+											{...props}
+											expandGivenFeedbackDetails={expandGivenFeedbackDetails}
+											data={data}
+											userDetail={userDetail}
+											formData={formData}
+											onChangePraiseRating={onChangePraiseRating}
+											onChangeGrowthOpportunityRating={onChangeGrowthOpportunityRating}
+											currentUser={currentUser}
+											setFormDataUpdated={setFormDataUpdated}
+											fetchGiveFeedback={() => fetchGiveFeedback(sortFeedback, searchFeedback, 0, 0)}
+										/>
+									) : (
+										<Box
+											className='comments-zoom-out'
+											style={{ cursor: 'pointer' }}
+											onClick={() => expandGivenFeedbackDetails(data)}
+										>
+											<Box className='comments-top' display='flex' justifyContent='space-between'>
+												<Typography variant='h6'>
+													{t('giveForGivenTo')}: {data.firstName} {data.lastName}
+												</Typography>
+												<Typography variant='h6'>{getMonthDateYear(data.date)}</Typography>
+											</Box>
+											<Typography>{data.sharedRemark}</Typography>
+										</Box>
+									)}
+								</Box>
+							</Box>
+						))
+					) : loader ? (
+						<Typography></Typography>
+					) : (
+						<Box className='search-no-record-global'>
+							<Box className='no-record-message'>
+								{(Boolean(givePFList) && givePFList.length > 0) ||
+								(Boolean(searchFeedback) && searchFeedback.trim()) ? (
+									<Fragment>
+										<Typography variant='h2' component='h2'>
+											{t('CommonOOPS')}
+										</Typography>
+										<Typography variant='h6' className='no-sentence-case'>
+											{t('globalSearchNoRecord')}
+										</Typography>
+									</Fragment>
+								) : (
+									<Typography variant='h2' component='h2'>
+										{t('NoRecord')}
+									</Typography>
+								)}
+								<AnimatedIcon
+									className='no-record-img'
+									width='250'
+									type='image/svg+xml'
+									alt={t('globalSearchNoRecord')}
+									imagePath={noRecordFound}
+								/>
+							</Box>
+						</Box>
+					)}
+					{givePFList && givePFList.length && showLoadMore ? (
+						<Box className='load-more-link'>
+							<Box
+								onClick={(e) => {
+									fetchGiveFeedback(sortFeedback, '', 0, pageIndex || 0, true);
+								}}
+							>
+								{loader ? (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
 									</Box>
 								) : (
-									<SearchIcon />
+									t('Load More')
 								)}
 							</Box>
 						</Box>
 					) : (
 						<></>
 					)}
-					{Boolean(givePFList) && givePFList.length > 0 && (
-						<Box className='sorting-action' display='flex'>
-							<Link
-								id='filter-newest-givepf'
-								className={sortFeedback ? 'active' : ''}
-								onClick={(e) => sortAskFeedbackList(e, true)}
-							>
-								{t('giveForNewest')}
-							</Link>
-							<Link
-								id='filter-oldest-givepf'
-								className={sortFeedback ? '' : 'active'}
-								onClick={(e) => sortAskFeedbackList(e, false)}
-							>
-								{t('giveForOldest')}
-							</Link>
-						</Box>
-					)}
 				</Box>
-				{Boolean(givePFList) && givePFList.length > 0 ? (
-					givePFList.map((data) => (
-						<Box
-							key={data.feedbackDetailId}
-							id={`give-pf-list-${data.feedbackDetailId}`}
-							className={
-								Boolean(maxFeedbackRequestId) && data.feedbackDetailId > maxFeedbackRequestId
-									? 'newly-highlighted feedback-comments-area pf-comments-area'
-									: 'feedback-comments-area pf-comments-area'
-							}
-						>
-							<Box
-								className={
-									Boolean(expandGivenFeedback) && expandGivenFeedback.feedbackDetailId === data.feedbackDetailId
-										? 'feedback-comments active'
-										: 'feedback-comments'
-								}
-							>
-								{Boolean(expandGivenFeedback) && expandGivenFeedback.feedbackDetailId === data.feedbackDetailId ? (
-									<ReplyPersonalFeedbackDirect
-										{...props}
-										expandGivenFeedbackDetails={expandGivenFeedbackDetails}
-										data={data}
-										userDetail={userDetail}
-										formData={formData}
-										onChangePraiseRating={onChangePraiseRating}
-										onChangeGrowthOpportunityRating={onChangeGrowthOpportunityRating}
-										currentUser={currentUser}
-										setFormDataUpdated={setFormDataUpdated}
-										fetchGiveFeedback={() => fetchGiveFeedback(sortFeedback, searchFeedback, 0, 0)}
-									/>
-								) : (
-									<Box
-										className='comments-zoom-out'
-										style={{ cursor: 'pointer' }}
-										onClick={() => expandGivenFeedbackDetails(data)}
-									>
-										<Box className='comments-top' display='flex' justifyContent='space-between'>
-											<Typography variant='h6'>
-												{t('giveForGivenTo')}: {data.firstName} {data.lastName}
-											</Typography>
-											<Typography variant='h6'>{getMonthDateYear(data.date)}</Typography>
-										</Box>
-										<Typography>{data.sharedRemark}</Typography>
-									</Box>
-								)}
-							</Box>
-						</Box>
-					))
-				) : loader ? (
-					<Typography></Typography>
-				) : (
-					<Box className='search-no-record-global'>
-						<Box className='no-record-message'>
-							{(Boolean(givePFList) && givePFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
-								<Fragment>
-									<Typography variant='h2' component='h2'>
-										{t('CommonOOPS')}
-									</Typography>
-									<Typography variant='h6' className='no-sentence-case'>
-										{t('globalSearchNoRecord')}
-									</Typography>
-								</Fragment>
-							) : (
-								<Typography variant='h2' component='h2'>
-									{t('NoRecord')}
-								</Typography>
-							)}
-							<AnimatedIcon
-								className='no-record-img'
-								width='250'
-								type='image/svg+xml'
-								alt={t('globalSearchNoRecord')}
-								imagePath={noRecordFound}
-							/>
-						</Box>
-					</Box>
-				)}
-				{givePFList && givePFList.length && showLoadMore ? (
-					<Box className='load-more-link'>
-						<Box
-							onClick={(e) => {
-								fetchGiveFeedback(sortFeedback, '', 0, 0, true);
-							}}
-						>
-							{loader ? (
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
-								</Box>
-							) : (
-								t('Load More')
-							)}
-						</Box>
-					</Box>
-				) : (
-					<></>
-				)}
-			</Box>
+			) : (
+				<></>
+			)}
 		</Fragment>
 	);
 };
