@@ -1130,6 +1130,8 @@
 	"requestOnLabel": "1-on-1's",
 	"settingsLabel": "Settings",
 	"checkInsArrow": "Open Direct Reportees Check-ins",
-	"instanceExpiryMsg": "Free trial of 14 days is about to end."
+	"instanceExpiryMsg": "Free trial of 14 days is about to end.",
+	"addPerformReview":"Add Performance Review",
+	"addReviewTemplate":"Add Review Template"
 	
 }

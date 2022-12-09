@@ -6,7 +6,7 @@ import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvg';
 import { addNewRole, addNewUsers, createTeams } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
-import { AddRoleIcon, AddTeamsIcon, AddUserIcon, ResetTypeIcon } from '../../../config/svg/CommonSvgIcon';
+import { AddRoleIcon, AddTeamsIcon, AddUserIcon, PerformReviewIcon, ResetTypeIcon, ReviewTempIcon } from '../../../config/svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 
 export const SubHeader: React.FC<any> = (props) => {
@@ -17,6 +17,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		licenseDetails,
 		setOrgDropdownSelected,
 		orgDropdownSelected,
+		setSettingDropdownSelected,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -67,14 +68,96 @@ export const SubHeader: React.FC<any> = (props) => {
 						setOrgDropdownValue={props.setOrgDropdownValue}
 						setOrgDropdownSelected={setOrgDropdownSelected}
 						orgDropdownSelected={orgDropdownSelected}
+						handleClose={handleClose}
 						{...props}
 					/>
 				</Box>
 
 				<Box className='page-subheader-right' id='admin-plus-icon'>
-					{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ||
-					checkPermission(getPermissionResult?.employeePermissions, addNewRole) ||
-					checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
+					{props.tabSelected !== 3 && (
+						<>
+							{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ||
+							checkPermission(getPermissionResult?.employeePermissions, addNewRole) ||
+							checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
+								<>
+									<Button
+										className={open ? 'add-btn active' : 'add-btn'}
+										color='primary'
+										onClick={handleClick}
+										id={'quick-link-add'}
+									>
+										<AddIconSvg />
+									</Button>
+									<PopperMenu
+										{...props}
+										anchorEl={anchorEl}
+										open={open}
+										handleClose={handleClose}
+										children={
+											<>
+												{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ? (
+													<ListItem
+														id='add-user-tab'
+														onClick={(e: any) => {
+															handleClose(e);
+															if (!licenseDetails || licenseDetails.isAddUserAllow === false) {
+																setModalOpen(true);
+															} else {
+																handleMenuClick(e, 'addNewUsers');
+															}
+														}}
+													>
+														<ListItemAvatar>
+															<AddUserIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('addUserLabel')} />
+													</ListItem>
+												) : (
+													<></>
+												)}
+												{checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
+													<ListItem
+														id='add-team-tab'
+														onClick={(e: any) => {
+															handleClose(e);
+															handleMenuClick(e, 'addNewTeam');
+														}}
+													>
+														<ListItemAvatar>
+															<AddTeamsIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('addTeamsLabel')} />
+													</ListItem>
+												) : (
+													<></>
+												)}
+												{checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (
+													<ListItem
+														id='add-role-tab'
+														onClick={(e: any) => {
+															handleClose(e);
+															handleMenuClick(e, 'addNewRole');
+														}}
+													>
+														<ListItemAvatar>
+															<AddRoleIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('addRolesLabel')} />
+													</ListItem>
+												) : (
+													<></>
+												)}
+											</>
+										}
+										connectorIcon={true}
+									></PopperMenu>
+								</>
+							) : (
+								<></>
+							)}
+						</>
+					)}
+					{props.tabSelected === 3 && (
 						<>
 							<Button
 								className={open ? 'add-btn active' : 'add-btn'}
@@ -91,65 +174,34 @@ export const SubHeader: React.FC<any> = (props) => {
 								handleClose={handleClose}
 								children={
 									<>
-										{checkPermission(getPermissionResult?.employeePermissions, addNewUsers) ? (
-											<ListItem
-												id='add-user-tab'
-												onClick={(e: any) => {
-													handleClose(e);
-													if (!licenseDetails || licenseDetails.isAddUserAllow === false) {
-														setModalOpen(true);
-													} else {
-														handleMenuClick(e, 'addNewUsers');
-													}
-												}}
-											>
-												<ListItemAvatar>
-													<AddUserIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('addUserLabel')} />
-											</ListItem>
-										) : (
-											<></>
-										)}
-										{checkPermission(getPermissionResult.employeePermissions, createTeams) ? (
-											<ListItem
-												id='add-team-tab'
-												onClick={(e: any) => {
-													handleClose(e);
-													handleMenuClick(e, 'addNewTeam');
-												}}
-											>
-												<ListItemAvatar>
-													<AddTeamsIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('addTeamsLabel')} />
-											</ListItem>
-										) : (
-											<></>
-										)}
-										{checkPermission(getPermissionResult?.employeePermissions, addNewRole) ? (
-											<ListItem
-												id='add-role-tab'
-												onClick={(e: any) => {
-													handleClose(e);
-													handleMenuClick(e, 'addNewRole');
-												}}
-											>
-												<ListItemAvatar>
-													<AddRoleIcon />
-												</ListItemAvatar>
-												<ListItemText primary={t('addRolesLabel')} />
-											</ListItem>
-										) : (
-											<></>
-										)}
+										<ListItem
+											id='add-perform-tab'
+											onClick={(e: any) => {
+												handleClose(e);
+												setSettingDropdownSelected(true);
+											}}
+										>
+											<ListItemAvatar>
+												<PerformReviewIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('addPerformReview')} />
+										</ListItem>
+										<ListItem
+											id='add-review-tab'
+											onClick={(e: any) => {
+												handleClose(e);
+											}}
+										>
+											<ListItemAvatar>
+												<ReviewTempIcon />
+											</ListItemAvatar>
+											<ListItemText primary={t('addReviewTemplate')} />
+										</ListItem>
 									</>
 								}
 								connectorIcon={true}
 							></PopperMenu>
 						</>
-					) : (
-						<></>
 					)}
 					{props.tabSelected === 2 && orgDropdownSelected === 0 ? (
 						<Box className='chart-zoom-buttons'>
