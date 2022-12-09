@@ -1133,5 +1133,13 @@
 	"instanceExpiryMsg": "Free trial of 14 days is about to end.",
 	"manageRatingFormsLevel": "Manage Rating Forms",
 	"organizationOkrsLevel":"Organization OKRs",
-	"performReviewLevel": "Perform Review"
+	"performReviewLevel": "Perform Review",
+	"addPerformReview":"Add Performance Review",
+	"addReviewTemplate":"Add Review Template",
+	"generalSettings":"General Settings",
+	"performanceReviewName":"Performance Review Name",
+	"reviewName":"Enter review name",
+	"setaDuration":"Set a Duration",
+	"completeBy":"Complete By",
+	"completeByNote":"Users will be able to take the assessment by this date."
 }

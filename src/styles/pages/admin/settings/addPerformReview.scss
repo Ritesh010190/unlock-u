@@ -1,0 +1,51 @@
+@import '../../../sass-utils/variables';
+.add-perform-review {
+	.admin-tabpanel-inner {
+		.admin-tabpanel-head {
+			@include justify-content(flex-start);
+			padding-bottom: 20px;
+			.back-to-main {
+				padding-bottom: 0px;
+			}
+		}
+	}
+}
+/**perform card css start here**/
+.perform-card {
+	background: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+	padding: 1.5em;
+	margin-bottom: 2.25em;
+	.perform-card-head {
+		margin-bottom: 30px;
+	}
+	.col-full {
+		width: 100%;
+		@include flex;
+		@include align-items(flex-start);
+		.col-half {
+			width: 50%;
+		}
+	}
+}
+/**perform text field css start here**/
+.perform-txt-field {
+	@include flex;
+	@include justify-content(space-between);
+	margin-bottom: 25px;
+	.MuiFormLabel-root {
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+			vertical-align: middle;
+		}
+	}
+	.field-col-2 {
+		width: 50%;
+	}
+	&:last-child {
+		margin-bottom: 0px;
+	}
+}
