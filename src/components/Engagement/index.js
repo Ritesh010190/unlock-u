@@ -3,7 +3,7 @@ import moment from 'moment';
 import Feedback from './Feedback';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { Enums } from '../../config/enums';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
@@ -11,11 +11,13 @@ import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import { EngagementTabs } from './EngagementTabs';
 import { EngagementTabPanel } from './EngagementTabs';
 import WeeklyCheckIns from '../../containers/WeeklyCheckIns';
+import { currentEngageTabs } from '../../action/common';
 
 export const Engagement = (props) => {
 	const { userSelectedCycle, currentEngageTab } = useSelector((state) => state.commonReducer);
 	const { checkInData } = useSelector((state) => state.okrReducer);
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const currentDate = new Date();
 	const startDateValue = new Date();
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
@@ -27,6 +29,7 @@ export const Engagement = (props) => {
 		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
 	};
 	const handleTabChange = (event, newValue) => {
+		dispatch(currentEngageTabs(newValue));
 		setTabSelected(newValue);
 	};
 	useEffect(() => {

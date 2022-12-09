@@ -124,7 +124,7 @@ const CreateRequestPersonalFeedback = (props) => {
 								// } else {
 								// 	handlePersonalFeedbackClose();
 								// }
-								handlePersonalFeedbackClose('AskFeedback');
+								handlePersonalFeedbackClose('AskFeedback', 'save');
 							} else {
 								setLoader(false);
 								enqueueSnackbar(t('askingForFail'), {

@@ -198,7 +198,7 @@ const CreateGivePersonalFeedback = (props) => {
 						changeTabValue(1);
 						fetchGiveFeedback(true, '', 0);
 					} else {
-						handlePersonalFeedbackClose();
+						handlePersonalFeedbackClose({}, 'save');
 					}
 					setFormData(staticData);
 				} else {
@@ -212,7 +212,7 @@ const CreateGivePersonalFeedback = (props) => {
 					});
 				}
 				setFormDataUpdated(false);
-				handleDrawerCloseAfterSave(isEdit ? 'RequestedFeedback' : 'GiveFeedback');
+				handleDrawerCloseAfterSave(isEdit ? 'RequestedFeedback' : 'GiveFeedback', 'save');
 			})
 			.catch(() => {
 				setLoader(false);
