@@ -607,145 +607,163 @@ export const OkrCard: React.FC<any> = (props) => {
 			updateTeamData();
 		}
 	}, [isProgressUpdate]);
-
+	
 	return (
 		<Fragment>
-			<Box className='okr-tabpanel-actions pad-container'>
-				<Box className='teams-filter'>
-					<Box className='teams-filter-btns'>
-						{showTeamsBar && teamDetails && teamDetails?.length >= 2 ? (
-							[0, 1].map((team: any) =>
-								teamDetails[team].teamName && teamDetails[team].teamName.length > 12 ? (
-									<Tooltip title={teamDetails[team].teamName} arrow>
+			{(showTeamsBar && teamDetails && teamDetails?.length > 1) ||
+			(showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1))) ? (
+				<Box className='okr-tabpanel-actions pad-container'>
+					<Box className='teams-filter'>
+						<Box className='teams-filter-btns'>
+							{showTeamsBar && teamDetails && teamDetails?.length > 1 && <span className='team-label'>Select Team:</span>}
+							{showTeamsBar && teamDetails && teamDetails?.length > 1 ? (
+								[0].map((team: any) =>
+									teamDetails[team].teamName && teamDetails[team].teamName.length > 12 ? (
+										<Tooltip title={teamDetails[team].teamName} arrow>
+											<OKRButton
+												key={teamDetails[team]?.teamId}
+												id={`team-name-${teamDetails[team]?.teamId}`}
+												className={`team-btn team-btn-no-cursor ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
+												text={teamDetails[team].teamName.substring(0, 12) + '...'}
+												// handleClick={(event: any) =>
+												// 	viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
+												// }
+												percentage={teamDetails[team]}
+												style={{
+													backgroundColor: getRandomBackgroundColor(teamDetails[team]?.backGroundColorCode),
+													color: getRandomColor(teamDetails[team]?.colorCode),
+												}}
+											/>
+										</Tooltip>
+									) : (
 										<OKRButton
 											key={teamDetails[team]?.teamId}
 											id={`team-name-${teamDetails[team]?.teamId}`}
 											className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
-											text={teamDetails[team].teamName.substring(0, 12) + '...'}
-											handleClick={(event: any) =>
-												viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
-											}
+											text={teamDetails[team].teamName}
+											// handleClick={(event: any) =>
+											// 	viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
+											// }
 											percentage={teamDetails[team]}
 											style={{
 												backgroundColor: getRandomBackgroundColor(teamDetails[team]?.backGroundColorCode),
 												color: getRandomColor(teamDetails[team]?.colorCode),
 											}}
 										/>
-									</Tooltip>
-								) : (
-									<OKRButton
-										key={teamDetails[team]?.teamId}
-										id={`team-name-${teamDetails[team]?.teamId}`}
-										className={`team-btn ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
-										text={teamDetails[team].teamName}
-										handleClick={(event: any) =>
-											viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
-										}
-										percentage={teamDetails[team]}
-										style={{
-											backgroundColor: getRandomBackgroundColor(teamDetails[team]?.backGroundColorCode),
-											color: getRandomColor(teamDetails[team]?.colorCode),
-										}}
-									/>
+									)
 								)
-							)
-						) : (
-							<></>
-						)}
-					</Box>
-					{showTeamsBar && teamDetails && teamDetails?.length > 2 && (
-						<Fragment>
-							<Box className='teams-filter-dropdown'>
-								<OKRButton title={t('moreTeams')} icon={<DownFilledArrow />} handleClick={handleToggle} />
-							</Box>
-							<Popper
-								className='popper-menu-list team-filter-list-menu'
-								open={openTeamMenu}
-								anchorEl={anchorEl}
-								placement='bottom-start'
-								transition
-							>
-								{({ TransitionProps }) => (
-									<Grow {...TransitionProps}>
-										<Paper>
-											<ClickAwayListener onClickAway={handleClose}>
-												<MenuList id='menu-list-grow'>
-													{teamDetails.slice(2, teamDetails.length).map((team: any) => (
-														<MenuItem
-															key={team?.teamId}
-															id={`team-name-${team?.teamId}`}
-															onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
-														>
-															<ListItemAvatar>
-																{team?.teamLogo ? (
-																	<Avatar className='team-avatar-small' alt={`${team.teamName}`} src={team?.teamLogo} />
-																) : (
-																	<Avatar
-																		className='team-avatar-small'
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
-																			color: getRandomColor(team.colorCode),
-																		}}
-																	>
-																		{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
-																	</Avatar>
-																)}
-															</ListItemAvatar>
-															<ListItemText
-																primary={
-																	<Typography variant='h5' className='team-filter-txt'>
-																		{team.teamName && team.teamName.length > 12 ? (
-																			<Tooltip arrow title={team?.teamName} aria-label='Teams'>
-																				<Typography>{team?.teamName.substring(0, 12)}...</Typography>
-																			</Tooltip>
-																		) : (
-																			<Typography>{team.teamName}</Typography>
-																		)}
-																	</Typography>
-																}
-															/>
-
-															<ProgressLabel percentage={team} />
-														</MenuItem>
-													))}
-												</MenuList>
-											</ClickAwayListener>
-										</Paper>
-									</Grow>
-								)}
-							</Popper>
-						</Fragment>
-					)}
-				</Box>
-				{showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1)) ? (
-					<Box className='nudge-message-box'>
-						{teamsOKRDetails?.myGoalOkrResponses.length > 0 && teamsOKR && teamsOKR.teamScore < 1 ? (
-							isAnyOkrCreatedBefore(6) ? (
-								<Box className='nudge-bar'>
-									<Typography variant='body2'>
-										{`No progress in last 7 days. Take the next few mins to update progress.`}
-									</Typography>
-									<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setShowNudgeBar(false)} />
-								</Box>
 							) : (
 								<></>
-							)
-						) : (
-							teamDetails &&
-							teamDetails?.length > 0 && (
-								<Box className='nudge-bar'>
-									<Typography variant='body2'>
-										{`${getAttentionTeamsCount()} items need your attention. Take the next few mins to update progress.`}
-									</Typography>
-									<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={() => setShowNudgeBar(false)} />
+							)}
+						</Box>
+						{showTeamsBar && teamDetails && teamDetails?.length > 1 && (
+							<Fragment>
+								<Box className='teams-filter-dropdown'>
+									<OKRButton title={t('moreTeams')} icon={<DownFilledArrow />} handleClick={handleToggle} />
 								</Box>
-							)
+								<Popper
+									className='popper-menu-list team-filter-list-menu'
+									open={openTeamMenu}
+									anchorEl={anchorEl}
+									placement='bottom-start'
+									transition
+								>
+									{({ TransitionProps }) => (
+										<Grow {...TransitionProps}>
+											<Paper>
+												<ClickAwayListener onClickAway={handleClose}>
+													<MenuList id='menu-list-grow'>
+														{teamDetails.slice(1, teamDetails.length).map((team: any) => (
+															<MenuItem
+																key={team?.teamId}
+																id={`team-name-${team?.teamId}`}
+																onClick={(event: any) => viewSelectedTeamsOkr(event, team, team?.teamName)}
+															>
+																<ListItemAvatar>
+																	{team?.teamLogo ? (
+																		<Avatar
+																			className='team-avatar-small'
+																			alt={`${team.teamName}`}
+																			src={team?.teamLogo}
+																		/>
+																	) : (
+																		<Avatar
+																			className='team-avatar-small'
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(team.backGroundColorCode),
+																				color: getRandomColor(team.colorCode),
+																			}}
+																		>
+																			{getUserName({ firstName: '', lastName: '', fullName: team.teamName })}
+																		</Avatar>
+																	)}
+																</ListItemAvatar>
+																<ListItemText
+																	primary={
+																		<Typography variant='h5' className='team-filter-txt'>
+																			{team.teamName && team.teamName.length > 12 ? (
+																				<Tooltip arrow title={team?.teamName} aria-label='Teams'>
+																					<Typography>{team?.teamName.substring(0, 12)}...</Typography>
+																				</Tooltip>
+																			) : (
+																				<Typography>{team.teamName}</Typography>
+																			)}
+																		</Typography>
+																	}
+																/>
+
+																<ProgressLabel percentage={team} />
+															</MenuItem>
+														))}
+													</MenuList>
+												</ClickAwayListener>
+											</Paper>
+										</Grow>
+									)}
+								</Popper>
+							</Fragment>
 						)}
 					</Box>
-				) : (
-					''
-				)}
-			</Box>
+					{showNudgeBar && (getAttentionTeamsCount() > 0 || (teamsOKR && teamsOKR.teamScore < 1)) ? (
+						<Box className='nudge-message-box'>
+							{teamsOKRDetails?.myGoalOkrResponses.length > 0 && teamsOKR && teamsOKR.teamScore < 1 ? (
+								isAnyOkrCreatedBefore(6) ? (
+									<Box className='nudge-bar'>
+										<Typography variant='body2'>
+											{`No progress in last 7 days. Take the next few mins to update progress.`}
+										</Typography>
+										<OKRButton
+											className='cancel-btn'
+											icon={<CancelIcon />}
+											handleClick={() => setShowNudgeBar(false)}
+										/>
+									</Box>
+								) : (
+									<></>
+								)
+							) : (
+								teamDetails &&
+								teamDetails?.length > 0 && (
+									<Box className='nudge-bar'>
+										<Typography variant='body2'>
+											{`${getAttentionTeamsCount()} items need your attention. Take the next few mins to update progress.`}
+										</Typography>
+										<OKRButton
+											className='cancel-btn'
+											icon={<CancelIcon />}
+											handleClick={() => setShowNudgeBar(false)}
+										/>
+									</Box>
+								)
+							)}
+						</Box>
+					) : (
+						''
+					)}
+				</Box>
+			) : (
+				<></>
+			)}
 			{teamsOKR ? (
 				teamsOKRDetails && teamsOKRDetails?.myGoalOkrResponses ? (
 					<OkrCardDetails
