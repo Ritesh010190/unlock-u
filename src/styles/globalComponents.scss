@@ -367,6 +367,13 @@
 			}
 		}
 	}
+	.team-label {
+		margin-right: 10px;
+		font-weight: 700;
+	}
+	.team-btn-no-cursor {
+		cursor: default;
+	}
 }
 
 /**OKR Popover(list of OKR & KR)**/

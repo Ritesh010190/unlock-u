@@ -38,6 +38,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const history = useHistory();
 	const currentUser: any = getCurrentUserDetails();
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string) => {
 		if (routeToOpen === 'REPORTS') {
 			props.currentDashboardTab(tabToOpen);
@@ -68,7 +70,11 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 		if (props.checkInResult && Object.keys(props.checkInResult).length === 0) {
 			!currentUser && props.isCheckinSubmitted();
 		}
-	}, [history.location]);
+		if (!props.confidenceAlertData?.isNewOkrAlert) {
+			const confidenceData = `cycle=${cycleId}`;
+			props.getConfidenceAlertDetails(confidenceData);
+		}
+	}, []);
 
 	const getActiveClassDashboard = (tab: any) => {
 		if (props.currentRoute === HOME) {
