@@ -117,11 +117,17 @@ export const QuesAns: React.FC<any> = (props) => {
 
 	const handleBlur = (e: any, checkInQuestion: any, index: number) => {
 		let checkInDataClone = [...checkInData];
-		if (checkInDataClone[index].checkInDetails !== props.checkInDataCopy[index].checkInDetails) {
-			setQuestonSaving(checkInDataClone[index].checkInDetailsId);
-			handleCheckInUpdate(checkInDataClone[index]);
-			if (questonSaving !== -1) {
-				setQuestonSaving(-1);
+		if (props.checkInDataCopy.length) {
+			if (
+				checkInDataClone[index].checkInDetails !== props.checkInDataCopy[index].checkInDetails &&
+				props.checkInDataCopy.length
+			) {
+				setQuestonSaving(checkInDataClone[index].checkInDetailsId);
+				handleCheckInUpdate(checkInDataClone[index]);
+				props.setCheckInDataCopy([]);
+				if (questonSaving !== -1) {
+					setQuestonSaving(-1);
+				}
 			}
 		}
 	};
