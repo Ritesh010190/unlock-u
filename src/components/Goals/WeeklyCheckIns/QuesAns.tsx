@@ -219,27 +219,95 @@ export const QuesAns: React.FC<any> = (props) => {
 							checkInData.map((item: any, index: number) => (
 								<>
 									{item.checkInPointsId === 1 ? (
-										<Box className='ques-ans-list-inner' key={index}>
-											<Typography className='qa-list-index'>{index + 1}</Typography>
-											<Box className='accomplish-ques-title'>
-												<Typography variant='h3'>{item.checkInPoints}</Typography>
-												{props.checkInResult?.isImportButtonVisible &&
-													selectedDate.checkInWeekType === Enums.CURRENT_WEEK && (
-														<OKRButton
-															className='acc-task-import-btn'
-															icon={<ImportTaskIcon />}
-															text='Pull incomplete task'
-															handleClick={handleImportTask}
-														/>
-													)}
-											</Box>
-											<WeeklyTasks
-												linkedKr={linkedKr}
-												openKrList={openKrList}
-												handleKrListClickAway={handleKrListClickAway}
-												{...props}
-											/>
-										</Box>
+										<>
+											{props.isOldVersion ? (
+												<Box className='ques-ans-list-inner' key={index}>
+													<Typography className='qa-list-index'>{index + 1}</Typography>
+													<Typography variant='h3'>{item.checkInPoints}</Typography>
+													<Box className='ans-box editior-pane'>
+														{canCheckInEdit() ? (
+															<>
+																<ClickAwayListener
+																	onClickAway={(e) => {
+																		handleBlur(e, item, index);
+																	}}
+																>
+																	<Box>
+																		<CkEditor
+																			key={index}
+																			{...props}
+																			className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
+																			//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+																			value={item.checkInDetails}
+																			skipBlankCheck={true}
+																			handleEditorChange={(value: string) => {
+																				setIsFormEdited(true);
+																				handleQuestionChange(value, item, index);
+																			}}
+																			id={`question-${index}`}
+																			editorId={`question-${index}`}
+																			removedPlugins={roleRemovePlugin}
+																			// handleBlur={(value: string) => {
+																			// 	handleBlur(value, item, index);
+																			// }}
+																			placeHolderText={
+																				item.checkInPointsId === 1
+																					? t('accomplishmentPlaceholder')
+																					: item.checkInPointsId === 2
+																					? t('learnPlaceholder')
+																					: item.checkInPointsId === 4
+																					? t('challengesPlaceholder')
+																					: ''
+																			}
+																		/>
+																		{questonSaving === item.checkInDetailsId && props.isDataSaving ? (
+																			<Box className='common-save-loader'>
+																				<RefreshIcon />
+																				<Typography variant='h6'>{t('savingChangesLevel')}</Typography>
+																			</Box>
+																		) : questonSaving === item.checkInDetailsId && !props.isDataSaving ? (
+																			<Box className='common-save-loader'>
+																				<TickIcon />
+																				<Typography variant='h6'>{t('changesSavedLevel')}</Typography>
+																			</Box>
+																		) : (
+																			<></>
+																		)}
+																	</Box>
+																</ClickAwayListener>
+															</>
+														) : (
+															<Box
+																className='long-text'
+																dangerouslySetInnerHTML={{ __html: item.checkInDetails ? item.checkInDetails : '--' }}
+															></Box>
+														)}
+													</Box>
+												</Box>
+											) : (
+												<Box className='ques-ans-list-inner' key={index}>
+													<Typography className='qa-list-index'>{index + 1}</Typography>
+													<Box className='accomplish-ques-title'>
+														<Typography variant='h3'>{item.checkInPoints}</Typography>
+														{props.checkInResult?.isImportButtonVisible &&
+															selectedDate.checkInWeekType === Enums.CURRENT_WEEK && (
+																<OKRButton
+																	className='acc-task-import-btn'
+																	icon={<ImportTaskIcon />}
+																	text='Pull incomplete task'
+																	handleClick={handleImportTask}
+																/>
+															)}
+													</Box>
+													<WeeklyTasks
+														linkedKr={linkedKr}
+														openKrList={openKrList}
+														handleKrListClickAway={handleKrListClickAway}
+														{...props}
+													/>
+												</Box>
+											)}
+										</>
 									) : (
 										<Box className='ques-ans-list-inner' key={index}>
 											<Typography className='qa-list-index'>{index + 1}</Typography>
