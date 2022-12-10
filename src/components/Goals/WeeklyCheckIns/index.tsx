@@ -491,6 +491,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									handleAPImessages={handleAPImessages}
 									checkInDataCopy={checkInDataCopy}
 									isOldVersion={isOldVersion}
+									setCheckInDataCopy={setCheckInDataCopy}
 									{...props}
 								/>
 							) : (
