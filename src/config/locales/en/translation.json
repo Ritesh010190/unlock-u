@@ -1100,10 +1100,11 @@
 	"myKrLevel": "My Key Result",
 	"linkedKrLevel": "Linked Key Result",
 	"typeToLinkKrLevel": "Type \"/\" to link with Key Result",
-	"typeToLinkLevel":"Type \"/\" to link",
+	"typeToLinkLevel": "Type \"/\" to link",
 	"savingChangesLevel": "Saving Changes",
 	"changesSavedLevel": "Changes Saved",
 	"targetEmpty": "Target cannot be zero",
 	"startTargetSame": "Start and Target value cannot be same",
-	"underAssignAlert": "You will be assigned the pending target of {{value}}. Would you rather like to assign the pending target to your contributors?"
+	"underAssignAlert": "You will be assigned the pending target of {{value}}. Would you rather like to assign the pending target to your contributors?",
+	"accomplishmentPlaceholder": "Write your accomplishments"
 }

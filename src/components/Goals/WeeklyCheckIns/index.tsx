@@ -29,6 +29,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [isFirstLoad, setIsFirstLoad] = useState<boolean>(true);
 	const [modalOpen, setModalOpen] = useState<boolean>(false);
 	const [isCheckinPermission, setIsCheckinPermission] = useState<boolean>(false);
+	const [isOldVersion, setIsOldVersion] = useState<boolean>(false);
 	// const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	// const [linkedKr, setLinkedKr] = useState<any>({});
 	const [allTasks, setAllTasks] = useState<any>([]);
@@ -145,6 +146,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setCheckInData([]);
 
 		if (checkInDataResponse.data.status === Enums.STATUS_SUCCESS) {
+			setIsOldVersion(checkInDataResponse.data.entity.isOldVersion);
 			let data = checkInDataResponse.data.entity.checkInDetailsResponse;
 			let updateResponse = data.map((item: any) => {
 				return {
@@ -488,6 +490,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									fetchCheckInData={fetchCheckInData}
 									handleAPImessages={handleAPImessages}
 									checkInDataCopy={checkInDataCopy}
+									isOldVersion={isOldVersion}
 									{...props}
 								/>
 							) : (
