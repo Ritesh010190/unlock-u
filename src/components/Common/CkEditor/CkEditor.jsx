@@ -107,6 +107,7 @@ export default class CkEditor extends React.Component {
 		super(props);
 		this.state = {
 			editorValue: props.value,
+			extraConfig:props.extraConfig? props.extraConfig: {},
 		};
 	}
 
@@ -147,6 +148,7 @@ export default class CkEditor extends React.Component {
 						}}
 						data={this.state.editorValue}
 						config={{
+							...this.state.extraConfig,
 							removePlugins: this.props.removedPlugins,
 							extraPlugins: this.props.uploadImage
 								? [MentionCustomization, MyCustomUploadAdapterPlugin]
