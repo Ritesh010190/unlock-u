@@ -45,7 +45,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		try {
 			const response: any = await dispatch(getPerformanceCycleList(requestPayload));
 			if (response) {
-				!performanceReviewList && setPerformanceReviewList([]);
+				!performanceReviewList && setPerformanceReviewList({ records: [], paggingInfo: {} });
 				if (response && response.data && response.data.status === 200) {
 					const { entity, entityList, paggingInfo } = response.data;
 					const updatedData = { records: entityList, paggingInfo: paggingInfo };
@@ -155,7 +155,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						<Box className='user-search'></Box>
 					</Box>
 				</Box>
-				{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
+				{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length === 0 ? (
 					<Box className='okr-list-panel-head'>
 						<List component='ul'>
 							<ListItem className='perform-col1'>
@@ -205,7 +205,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
+				{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length === 0 ? (
 					<Box className='performance-listing-area'>
 						<Box className='performance-listing-content'>
 							<List component='ul'>
