@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Box, Typography, InputBase } from '@material-ui/core';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
-import { getMonthDateYear } from '../../config/utils';
+import { formatFeedbackDate, getMonthDateYear } from '../../config/utils';
 // import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
@@ -65,20 +65,21 @@ export const ViewPersonalFeedBackDirect = (props) => {
 			setExpandViewFeedback(null);
 			try {
 				setPageIndex(pgIndex + 1);
-				const startDate = selectedDateRange && selectedDateRange.start ? new Date(selectedDateRange.start) : new Date();
-				const endDate = selectedDateRange && selectedDateRange.end ? new Date(selectedDateRange.end) : new Date();
+				const startDate = selectedDateRange?.start?._d || new Date();
+				const endDate = selectedDateRange?.end?._d || new Date();
 				const requestPayload = {
 					employeeId: userDetail.employeeId,
 					sortOrder: sort,
 					searchName: search,
-					startDate: startDate,
-					endDate: endDate,
+					startDate: formatFeedbackDate(startDate),
+					endDate: formatFeedbackDate(endDate),
 					pageIndex: pgIndex + 1,
 					pageSize: Enums.TEN,
 					feedbackDetailId: 0,
 				};
 				dispatch(viewPersonalFeedback(requestPayload))
 					.then((response) => {
+						!viewPFList && setViewPFList([]);
 						if (response && response.data && response.data.status === 200) {
 							const { entity } = response.data;
 							const { totalPages, pageIndex, results } = entity || {};
@@ -184,167 +185,172 @@ export const ViewPersonalFeedBackDirect = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='feedback-listing-area'>
-				<Box className='pf-filter-actions'>
-					{(Boolean(viewPFList) && viewPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
-						<Box className='search-btn'>
-							<InputBase
-								className={searchFeedback.trim() ? 'Mui-focused' : ''}
-								placeholder={`${t('searchPeople')}…`}
-								value={searchFeedback}
-								inputProps={{ 'aria-label': t('searchPeople') }}
-								onChange={(e) => handleChange(e)}
-								onKeyDown={(e) => searchClicked(e)}
-								id={'view-pf-src-field'}
-							/>
-							<Box className='search-icon' id='view-pf-src-icon'>
-								{Boolean(searchFeedback) && searchFeedback.trim() ? (
-									<Box
-										style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
-										onClick={(e) => {
-											setSearchFeedback('');
-											setSortFeedback(true);
-											fetchViewFeedback({ sort: true, search: '', pgIndex: 0 });
-										}}
-									>
-										<CancelIconSvg />
+			{Boolean(viewPFList) ? (
+				<Box className='feedback-listing-area'>
+					<Box className='pf-filter-actions'>
+						{(Boolean(viewPFList) && viewPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
+							<Box className='search-btn'>
+								<InputBase
+									className={searchFeedback.trim() ? 'Mui-focused' : ''}
+									placeholder={`${t('searchPeople')}…`}
+									value={searchFeedback}
+									inputProps={{ 'aria-label': t('searchPeople') }}
+									onChange={(e) => handleChange(e)}
+									onKeyDown={(e) => searchClicked(e)}
+									id={'view-pf-src-field'}
+								/>
+								<Box className='search-icon' id='view-pf-src-icon'>
+									{Boolean(searchFeedback) && searchFeedback.trim() ? (
+										<Box
+											style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
+											onClick={(e) => {
+												setSearchFeedback('');
+												setSortFeedback(true);
+												fetchViewFeedback({ sort: true, search: '', pgIndex: 0 });
+											}}
+										>
+											<CancelIconSvg />
+										</Box>
+									) : (
+										<SearchIcon />
+									)}
+								</Box>
+							</Box>
+						) : (
+							<></>
+						)}
+						{Boolean(viewPFList) && viewPFList.length > 0 && (
+							<Box className='sorting-action' display='flex'>
+								<Link
+									id='filter-newest-viewpf'
+									className={sortFeedback ? 'active' : ''}
+									onClick={(e) => sortViewFeedbackList(e, true)}
+								>
+									Newest
+								</Link>
+								<Link
+									id='filter-oldest-viewpf'
+									className={sortFeedback ? '' : 'active'}
+									onClick={(e) => sortViewFeedbackList(e, false)}
+								>
+									Oldest
+								</Link>
+							</Box>
+						)}
+					</Box>
+
+					{Boolean(viewPFList) && viewPFList.length > 0 ? (
+						viewPFList.map((data) => (
+							<Box
+								className='feedback-comments-area pf-comments-area'
+								key={`viewPF_${data.feedbackDetailId}`}
+								id={`view-pf-${data.feedbackDetailId}`}
+							>
+								<Box
+									className={
+										Boolean(expandViewFeedback) && expandViewFeedback.feedbackDetailId === data.feedbackDetailId
+											? 'feedback-comments active'
+											: 'feedback-comments'
+									}
+								>
+									{Boolean(expandViewFeedback) && expandViewFeedback.feedbackDetailId === data.feedbackDetailId ? (
+										<ReplyPersonalFeedbackDirect
+											{...props}
+											expandGivenFeedbackDetails={expandViewFeedbackDetails}
+											data={data}
+											userDetail={userDetail}
+											formData={data}
+											onChangePraiseRating={() => {}}
+											onChangeGrowthOpportunityRating={() => {}}
+											currentUser={currentUser}
+											setFormDataUpdated={setFormDataUpdated}
+											fetchGiveFeedback={() =>
+												fetchViewFeedback({
+													sort: sortFeedback,
+													search: searchFeedback,
+													pgIndex: 0,
+												})
+											}
+											isPeoplePage={isPeoplePage}
+										/>
+									) : (
+										<Box
+											className='comments-zoom-out'
+											style={{ cursor: 'pointer' }}
+											onClick={() => expandViewFeedbackDetails(data)}
+										>
+											<Box className='comments-top' display='flex' justifyContent='space-between'>
+												<Typography variant='h6'>
+													{t('giveForGivenBy')}: {data.firstName} {data.lastName}
+												</Typography>
+												<Typography variant='h6'>{getMonthDateYear(data.date)}</Typography>
+											</Box>
+											<Typography>{data.sharedRemark}</Typography>
+										</Box>
+									)}
+								</Box>
+							</Box>
+						))
+					) : loader ? (
+						<Typography></Typography>
+					) : (
+						<Box className='search-no-record-global' display='flex' justifyContent='center'>
+							<Box className='no-record-message'>
+								{(Boolean(viewPFList) && viewPFList.length > 0) ||
+								(Boolean(searchFeedback) && searchFeedback.trim()) ? (
+									<Fragment>
+										<Typography variant='h2' component='h2'>
+											{t('CommonOOPS')}
+										</Typography>
+										<Typography variant='h6' className='no-sentence-case'>
+											{t('globalSearchNoRecord')}
+										</Typography>
+									</Fragment>
+								) : (
+									<Typography variant='h2' component='h2'>
+										{t('NoRecord')}
+									</Typography>
+								)}
+								<AnimatedIcon
+									className='no-record-img'
+									width='250'
+									type='image/svg+xml'
+									alt={t('globalSearchNoRecord')}
+									imagePath={noRecordFound}
+								/>
+							</Box>
+						</Box>
+					)}
+					{viewPFList && viewPFList.length && showLoadMore ? (
+						<Box className='load-more-link'>
+							<Box
+								onClick={(e) => {
+									fetchViewFeedback({
+										sort: sortFeedback,
+										search: searchFeedback,
+										pgIndex: pageIndex || 0,
+										reset: true,
+									});
+								}}
+							>
+								{loader ? (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
 									</Box>
 								) : (
-									<SearchIcon />
+									t('Load More')
 								)}
 							</Box>
 						</Box>
 					) : (
 						<></>
 					)}
-					{Boolean(viewPFList) && viewPFList.length > 0 && (
-						<Box className='sorting-action' display='flex'>
-							<Link
-								id='filter-newest-viewpf'
-								className={sortFeedback ? 'active' : ''}
-								onClick={(e) => sortViewFeedbackList(e, true)}
-							>
-								Newest
-							</Link>
-							<Link
-								id='filter-oldest-viewpf'
-								className={sortFeedback ? '' : 'active'}
-								onClick={(e) => sortViewFeedbackList(e, false)}
-							>
-								Oldest
-							</Link>
-						</Box>
-					)}
 				</Box>
-
-				{Boolean(viewPFList) && viewPFList.length > 0 ? (
-					viewPFList.map((data) => (
-						<Box
-							className='feedback-comments-area pf-comments-area'
-							key={`viewPF_${data.feedbackDetailId}`}
-							id={`view-pf-${data.feedbackDetailId}`}
-						>
-							<Box
-								className={
-									Boolean(expandViewFeedback) && expandViewFeedback.feedbackDetailId === data.feedbackDetailId
-										? 'feedback-comments active'
-										: 'feedback-comments'
-								}
-							>
-								{Boolean(expandViewFeedback) && expandViewFeedback.feedbackDetailId === data.feedbackDetailId ? (
-									<ReplyPersonalFeedbackDirect
-										{...props}
-										expandGivenFeedbackDetails={expandViewFeedbackDetails}
-										data={data}
-										userDetail={userDetail}
-										formData={data}
-										onChangePraiseRating={() => {}}
-										onChangeGrowthOpportunityRating={() => {}}
-										currentUser={currentUser}
-										setFormDataUpdated={setFormDataUpdated}
-										fetchGiveFeedback={() =>
-											fetchViewFeedback({
-												sort: sortFeedback,
-												search: searchFeedback,
-												pgIndex: 0,
-											})
-										}
-										isPeoplePage={isPeoplePage}
-									/>
-								) : (
-									<Box
-										className='comments-zoom-out'
-										style={{ cursor: 'pointer' }}
-										onClick={() => expandViewFeedbackDetails(data)}
-									>
-										<Box className='comments-top' display='flex' justifyContent='space-between'>
-											<Typography variant='h6'>
-												{t('giveForGivenBy')}: {data.firstName} {data.lastName}
-											</Typography>
-											<Typography variant='h6'>{getMonthDateYear(data.date)}</Typography>
-										</Box>
-										<Typography>{data.sharedRemark}</Typography>
-									</Box>
-								)}
-							</Box>
-						</Box>
-					))
-				) : loader ? (
-					<Typography></Typography>
-				) : (
-					<Box className='search-no-record-global' display='flex' justifyContent='center'>
-						<Box className='no-record-message'>
-							{(Boolean(viewPFList) && viewPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
-								<Fragment>
-									<Typography variant='h2' component='h2'>
-										{t('CommonOOPS')}
-									</Typography>
-									<Typography variant='h6' className='no-sentence-case'>
-										{t('globalSearchNoRecord')}
-									</Typography>
-								</Fragment>
-							) : (
-								<Typography variant='h2' component='h2'>
-									{t('NoRecord')}
-								</Typography>
-							)}
-							<AnimatedIcon
-								className='no-record-img'
-								width='250'
-								type='image/svg+xml'
-								alt={t('globalSearchNoRecord')}
-								imagePath={noRecordFound}
-							/>
-						</Box>
-					</Box>
-				)}
-				{viewPFList && viewPFList.length && showLoadMore ? (
-					<Box className='load-more-link'>
-						<Box
-							onClick={(e) => {
-								fetchViewFeedback({
-									sort: sortFeedback,
-									search: searchFeedback,
-									pgIndex: pageIndex || 0,
-									reset: true,
-								});
-							}}
-						>
-							{loader ? (
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
-								</Box>
-							) : (
-								t('Load More')
-							)}
-						</Box>
-					</Box>
-				) : (
-					<></>
-				)}
-			</Box>
+			) : (
+				<></>
+			)}
 		</Fragment>
 	);
 };
