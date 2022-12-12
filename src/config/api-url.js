@@ -301,3 +301,8 @@ export const ADD_BULK_TEAM = `${TeamManagement}/bulk/teamupload`;
 
 //Under Assign
 export const UNDER_ASSIGNED = `${OkrManagement}/MyGoals/UnderAndOverAssign`;
+
+/**
+ * Admin Setting related API Urls
+ */
+export const PERFORMANCE_CYCLE_LIST = `${UserManagement}/PerformanceCycle/List`;
