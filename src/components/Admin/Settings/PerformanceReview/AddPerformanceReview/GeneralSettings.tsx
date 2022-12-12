@@ -58,16 +58,15 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						placeholder={t('reviewName')}
 						value={formData.performanceReviewName || ''}
 						name='performanceReviewName'
-						error={(performanceReviewError?.type === 'cadenceDays' && performanceReviewError?.error) || ''}
+						error={(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.error) || ''}
 						helperText={
-							performanceReviewError?.type === 'cadenceDays' && performanceReviewError?.helperText ? (
+							(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText && (
 								<>
 									<ErrorIcon />
 									{performanceReviewError?.helperText}
 								</>
-							) : (
-								<></>
-							)
+							)) ||
+							''
 						}
 						onChange={handleNameChange}
 						InputLabelProps={{
