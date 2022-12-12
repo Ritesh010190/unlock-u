@@ -63,7 +63,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 										<Typography variant='h6'>{t('roleLabel')}</Typography>
 									</Box>
 								</ListItem>
-								
+
 								<ListItem className='col-2'>
 									<Box className='rating-form-name'>
 										<Typography>360 Performance Review</Typography>
