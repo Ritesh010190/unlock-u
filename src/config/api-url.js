@@ -306,3 +306,4 @@ export const UNDER_ASSIGNED = `${OkrManagement}/MyGoals/UnderAndOverAssign`;
  * Admin Setting related API Urls
  */
 export const PERFORMANCE_CYCLE_LIST = `${UserManagement}/PerformanceCycle/List`;
+export const ADD_PERFORMANCE_CYCLE = `${UserManagement}/PerformanceCycle`;
