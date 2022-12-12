@@ -132,10 +132,8 @@ export const PendingPersonalFeedBackDirect = (props) => {
 					.then((response) => {
 						!askPFList && setAskPFList([]);
 						if (response && response.data && response.data.status === 200) {
-							// setAskPFList(response.data.entityList);
 							const { entity } = response.data;
 							const { totalPages, pageIndex, results } = entity || {};
-							setAskPFList([...askPFList, ...results]);
 							reset ? setAskPFList([...askPFList, ...results]) : setAskPFList([...results]);
 							setLoader(false);
 							if (totalPages > 1 && totalPages > pageIndex) {
