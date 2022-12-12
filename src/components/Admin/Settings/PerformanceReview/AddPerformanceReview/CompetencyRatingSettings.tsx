@@ -58,24 +58,23 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 							<List disablePadding>
 								<ListItem className='col-1'>
 									<Box>
-										<Typography>Top Management</Typography>
+										<Typography>Middle Management Level - 2</Typography>
 										<Typography variant='h6'>Role</Typography>
 									</Box>
 								</ListItem>
 								<ListItem className='col-2'>
 									<Box>
-										<Typography>Top Management</Typography>
-										<Typography variant='h6'>Role</Typography>
+										<Typography>360 Performance Review</Typography>
+										<Typography variant='h6'>Rating Form</Typography>
 									</Box>
 									<Box>
 										<Typography>action</Typography>
-										
 									</Box>
 								</ListItem>
 								<ListItem className='col-3'>
 									<Box>
-										<Typography>Top Management</Typography>
-										<Typography variant='h6'>Role</Typography>
+										<Typography>230</Typography>
+										<Typography variant='h6'>Assessees</Typography>
 									</Box>
 								</ListItem>
 							</List>
