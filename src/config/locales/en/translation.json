@@ -1145,6 +1145,7 @@
 	"durationLevel":"Duration",
 	"assessesLevel": "Assesses",
 	"publishedLevel":"Published",
+	"draftLevel":"Draft",
 	"createdLevel":"Created",
 	"excludeUsers":"Exclude Users",
 	"excludeUsersNote":"Users will not be eligible for this performance review cycle."
