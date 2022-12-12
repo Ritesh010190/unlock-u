@@ -1132,6 +1132,14 @@
 	"checkInsArrow": "Open Direct Reportees Check-ins",
 	"instanceExpiryMsg": "Free trial of 14 days is about to end.",
 	"addPerformReview":"Add Performance Review",
-	"addReviewTemplate":"Add Review Template"
+	"addReviewTemplate":"Add Review Template",
+	"generalSettings":"General Settings",
+	"performanceReviewName":"Performance Review Name",
+	"reviewName":"Enter review name",
+	"setaDuration":"Set a Duration",
+	"completeBy":"Complete By",
+	"completeByNote":"Users will be able to take the assessment by this date.",
+	"excludeUsers":"Exclude Users",
+	"excludeUsersNote":"Users will not be eligible for this performance review cycle."
 	
 }

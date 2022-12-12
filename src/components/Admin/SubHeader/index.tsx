@@ -6,7 +6,14 @@ import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvg';
 import { addNewRole, addNewUsers, createTeams } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
-import { AddRoleIcon, AddTeamsIcon, AddUserIcon, PerformReviewIcon, ResetTypeIcon, ReviewTempIcon } from '../../../config/svg/CommonSvgIcon';
+import {
+	AddRoleIcon,
+	AddTeamsIcon,
+	AddUserIcon,
+	PerformReviewIcon,
+	ResetTypeIcon,
+	ReviewTempIcon,
+} from '../../../config/svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 
 export const SubHeader: React.FC<any> = (props) => {
@@ -26,10 +33,10 @@ export const SubHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		if (tabSelected) {
-			setAnchorEl(null);
-			setOpen(false);
-		}
+		// if (tabSelected) {
+		setAnchorEl(null);
+		setOpen(false);
+		//}
 	}, [tabSelected]);
 
 	const handleClick = (event: any) => {
