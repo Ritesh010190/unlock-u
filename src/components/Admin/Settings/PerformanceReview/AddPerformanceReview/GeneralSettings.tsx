@@ -1,16 +1,20 @@
 import React, { Fragment, useState } from 'react';
-import { Box, FormLabel, TextField, Typography } from '@material-ui/core';
+import { useDispatch } from 'react-redux';
+import { Box, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { CalendarIcon, EmailIdIcon, ErrorIcon, NameIcon } from '../../../../../config/svg/formElementIcons';
 import { UserAvatarGroup } from '../../../CommonComponent/UserAvatarGroup';
+import { RequestOneOnOneIcon } from '../../../../../config/svg/PersonalFeedbackSvg';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { Enums } from '../../../../../config/enums';
-import { formatDate } from '../../../../../config/utils';
+import { formatDate, formatFeedbackDate } from '../../../../../config/utils';
 import { getLocalStorageItem } from '../../../../../services/StorageService';
+import { addPerformanceCycle } from '../../../../../action/adminSettings';
 
 export const GeneralSettings: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 
@@ -23,6 +27,8 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		type: '',
 	});
 
+	console.log(completeByDate, selectedDateRange);
+
 	const validateForm = () => {
 		if (!formData?.performanceReviewName) {
 			setPerformanceReviewError({
@@ -30,15 +36,58 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 				helperText: 'Please enter Performance Review name',
 				type: 'performanceReviewName',
 			});
+			return false;
+		} else {
+			return true;
+		}
+	};
+
+	const submitPerformanceReviewCreateRequest = async () => {
+		if (validateForm()) {
+			const startDate = selectedDateRange?.start?._d || new Date();
+			const endDate = selectedDateRange?.end?._d || new Date();
+			const reviewDate = completeByDate?._d || new Date();
+			const requestPayload = {
+				name: formData?.performanceReviewName || '',
+				startDate: formatFeedbackDate(startDate),
+				endDate: formatFeedbackDate(endDate),
+				reviewDate: formatFeedbackDate(reviewDate),
+				isOneToOneReview: false,
+				isOkrProgressPercentage: true,
+				okrProgressPercentage: 0,
+				isSelfRatingPercentage: true,
+				selfRatingPercentage: 0,
+				managerRatingPercentage: 0,
+				ratingFormType: 1,
+				performanceRoleLinkedFormRequest: [
+					{
+						performanceRoleLinkedFormId: 0,
+						performanceRoleId: 0,
+						ratingFormId: 0,
+						ratingFormName: 'string',
+					},
+				],
+				excludedEmployeeId: [0],
+			};
+			console.log(requestPayload);
+			// const response: any = await dispatch(addPerformanceCycle(requestPayload));
+			// if(response) {}
 		}
 	};
 
 	const handleNameChange = (event: any) => {
 		const { value, name } = event?.target;
-		setFormData({ [name]: value });
-	};
 
-	console.log(curCycleData, formData);
+		setFormData({ [name]: value?.trim() });
+
+		if (name === 'performanceReviewName' && value) {
+			setPerformanceReviewError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+		}
+	};
 
 	return (
 		<Box className='col-full '>
@@ -84,8 +133,8 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						<ReactDateRangePicker
 							type={'ContributorList'}
 							selectedCycleDetails={curCycleData || {}}
-							startDateValue={new Date()}
-							endDateValue={new Date()}
+							// startDateValue={undefined}
+							// endDateValue={undefined}
 							minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
 							maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
 							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
@@ -110,8 +159,8 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						<ReactDateRangePicker
 							type={'ContributorList'}
 							selectedCycleDetails={curCycleData || {}}
-							startDateValue={new Date()}
-							endDateValue={new Date()}
+							// startDateValue={undefined}
+							// endDateValue={undefined}
 							minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
 							maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
 							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
@@ -147,6 +196,16 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					max={6}
 				/>
 				<Typography variant='h6'>{t('excludeUsersNote')}</Typography>
+			</Box>
+			<Box className='setting-blue-box'>
+				<Box className='setting-blue-box-head'>
+					<RequestOneOnOneIcon />
+					<Typography>{t('requestOnetoOne')}</Typography>
+				</Box>
+				<Box className='setting-user-action'>
+					<FormControlLabel control={<Switch name='settingRequest1on1' />} label={t('settingRequest1on1')} />
+					<Typography variant='h6'>{t('requestDes')}</Typography>
+				</Box>
 			</Box>
 		</Box>
 	);

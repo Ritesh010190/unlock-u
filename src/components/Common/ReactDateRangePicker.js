@@ -129,9 +129,11 @@ export default function ReactDateRangePicker(props) {
 
 	useEffect(() => {
 		setSelectedDateRange(
-			selectionType === 'range'
+			selectionType === 'range' && startDateValue && endDateValue
 				? moment().range(new Date(startDateValue), new Date(endDateValue))
-				: moment(new Date(startDateValue))
+				: startDateValue
+				? moment(new Date(startDateValue))
+				: null
 		);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
