@@ -1147,6 +1147,11 @@
 	"scoreConsidered":"Score will be considered",
 	"scoreFinalAssessment":"Score to be added in Final Assessment",
 	"selfRating":"Self Rating",
-	"managerRating":"Manager Rating"
+	"managerRating":"Manager Rating",
+	"competencySettings":"Competency Rating Form Settings",
+	"competencyDes":"For Self and Manager Rarting",
+	"mngRatingForm":"Manage Rating Forms",
+	"performReviewRoles":"Performance Review Roles",
+	"coreValues":"Core Values"
 	
 }

@@ -21,6 +21,18 @@
 	margin-bottom: 10px;
 	.perform-card-head {
 		margin-bottom: 30px;
+		@include flex;
+		@include align-items(flex-start);
+		@include justify-content(space-between);
+		.btn-link {
+			margin-right: 0px;
+			height: auto;
+			font-size: $font-size-h5;
+			line-height: $line-height4;
+		}
+		h6 {
+			text-transform: initial !important;
+		}
 	}
 	.col-full {
 		width: 100%;
@@ -109,6 +121,30 @@
 				.MuiInput-root {
 					background: $color-white;
 				}
+			}
+		}
+	}
+}
+
+/**perform-review-role-listing**/
+.perform-review-role-listing {
+	.perform-role-item {
+		position: relative;
+		padding: 1em 0;
+		margin-bottom: -1px;
+		transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+		background-color: $color-white;
+		border: 1.4px solid $color-border-tile;
+		@include border-radius(6px);
+		ul {
+			@include flex;
+			@include align-items(center);
+			padding: 0;
+			li {
+				padding: 0 0.75em 0 1.25em;
+				flex: auto;
 			}
 		}
 	}
