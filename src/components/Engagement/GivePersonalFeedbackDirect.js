@@ -15,6 +15,7 @@ import { useDispatch } from 'react-redux';
 import { giveDetailsPersonalFeedback } from '../../action/personalFeedback';
 import { Enums } from '../../config/enums';
 import { resetFeedbackRedirectionInfo } from '../../action/notification';
+import { OKRButton } from '../Common/OKRButton';
 
 const GivePersonalFeedbackDirect = (props) => {
 	const {
@@ -410,21 +411,23 @@ const GivePersonalFeedbackDirect = (props) => {
 					)}
 					{givePFList && givePFList.length && showLoadMore ? (
 						<Box className='load-more-link'>
-							<Box
-								onClick={(e) => {
+							<OKRButton
+								handleClick={(e) => {
 									fetchGiveFeedback(sortFeedback, '', 0, pageIndex || 0, true);
 								}}
-							>
-								{loader ? (
-									<Box className='spinner'>
-										<Box className='bounce1'></Box>
-										<Box className='bounce2'></Box>
-										<Box className='bounce3'></Box>
-									</Box>
-								) : (
-									t('Load More')
-								)}
-							</Box>
+								className={`load-more-btn`}
+								text={
+									loader ? (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									) : (
+										t('loadMore')
+									)
+								}
+							/>
 						</Box>
 					) : (
 						<></>
