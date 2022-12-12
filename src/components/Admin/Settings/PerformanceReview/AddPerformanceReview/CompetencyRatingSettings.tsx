@@ -1,5 +1,5 @@
-import React, { Fragment, useState } from 'react';
-import { Box, FormControlLabel, List, ListItem, Switch, Tab, Tabs, TextField, Typography } from '@material-ui/core';
+import React, { useState } from 'react';
+import { Box, List, ListItem, Tab, Tabs, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
@@ -132,6 +132,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 											icon={<ChangeTemplateIcon />}
 											title={t('performNoTemplate')}
 											id={`perform-no-temp-btn`}
+											tooltipClassName='tooltip-layout3'
 										/>
 									</Box>
 								</ListItem>

@@ -205,6 +205,8 @@
 					line-height: $line-height2;
 				}
 				.action-btn-wrap {
+					opacity: 0;
+					@include transition(0.3s);
 					button {
 						width: 24px;
 						height: 24px;
@@ -231,6 +233,9 @@
 		&:hover {
 			box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
 			z-index: 1;
+			.action-btn-wrap {
+				opacity: 1;
+			}
 		}
 		&.before-selected-form {
 			ul {
