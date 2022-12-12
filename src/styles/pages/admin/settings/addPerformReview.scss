@@ -4,10 +4,13 @@
 		.admin-tabpanel-head {
 			@include justify-content(flex-start);
 			padding-bottom: 20px;
-			padding-top: 4px;
+			padding-top: 10px;
 			min-height: auto;
 			.back-to-main {
 				padding-bottom: 0px;
+				a {
+					margin-right: 14px;
+				}
 			}
 		}
 	}
@@ -46,10 +49,22 @@
 		}
 	}
 	&.perform-input-stream {
+		position: relative;
 		.setting-blue-box {
 			margin-right: 10px;
 			&:last-child {
 				margin-right: 0px;
+			}
+		}
+		.information-message {
+			top: 66px;
+			padding: 5px 30px;
+			@include flex;
+			@include align-items(center);
+		}
+		&.iserror {
+			.perform-card-head {
+				margin-bottom: 60px;
 			}
 		}
 	}
@@ -68,10 +83,19 @@
 		}
 	}
 	.field-col-2 {
-		width: 50%;
+		width: calc(100% - 30px);
+		margin-right: 30px;
+		&:last-child {
+			margin-right: 0px;
+		}
 	}
 	&:last-child {
 		margin-bottom: 0px;
+	}
+	&.drawer-date-field {
+		input.form-control {
+			width: 100%;
+		}
 	}
 }
 /**setting blue box css start here**/
@@ -125,10 +149,25 @@
 		}
 	}
 }
-
-/**perform-review-role-listing**/
+.competency-tab-panel-wrap {
+	margin-top: 10px;
+}
+.add-perform-action {
+	@include flex;
+	@include justify-content(space-between);
+	@include align-items(center);
+	margin-top: 34px;
+	.btn-link {
+		height: auto;
+		line-height: 22px;
+		svg {
+			margin-right: 10px;
+		}
+	}
+}
 .perform-review-role-listing {
 	.perform-role-item {
+		min-height: 78px;
 		position: relative;
 		padding: 1em 0;
 		margin-bottom: -1px;
@@ -140,11 +179,66 @@
 		@include border-radius(6px);
 		ul {
 			@include flex;
-			@include align-items(center);
+			@include align-items(flex-start);
 			padding: 0;
 			li {
 				padding: 0 0.75em 0 1.25em;
 				flex: auto;
+				width: 33.33%;
+				@include align-items(flex-start);
+
+				p {
+					font-size: $font-size-h5;
+					line-height: $line-height2;
+				}
+				h6 {
+					font-weight: normal;
+				}
+				.rating-form-name {
+					width: 65%;
+					margin-right: 10px;
+				}
+				.btn-link {
+					margin-right: 0px;
+					height: auto;
+					font-size: $font-size-h6;
+					line-height: $line-height2;
+				}
+				.action-btn-wrap {
+					button {
+						width: 24px;
+						height: 24px;
+						@include border-radius(100%);
+						padding: 0px;
+						margin-right: 5px;
+						svg {
+							width: 14px;
+							height: 14px;
+							path {
+								fill: $color-primary1;
+							}
+						}
+						&:hover {
+							background: $color-secondary2;
+						}
+						&:last-child {
+							margin-right: 0px;
+						}
+					}
+				}
+			}
+		}
+		&:hover {
+			box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
+			z-index: 1;
+		}
+		&.before-selected-form {
+			ul {
+				li {
+					&.col-2 {
+						width: 66.33%;
+					}
+				}
 			}
 		}
 	}

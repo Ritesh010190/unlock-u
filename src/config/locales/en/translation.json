@@ -1159,5 +1159,13 @@
 	"competencyDes":"For Self and Manager Rarting",
 	"mngRatingForm":"Manage Rating Forms",
 	"performReviewRoles":"Performance Review Roles",
-	"coreValues":"Core Values"
+	"coreValues":"Core Values",
+	"preview":"Preview",
+	"performNoTemplate":"Template can not change during running performance cycle",
+	"selectedRatingForm":"Selected Rating Form",
+	"allEmployees":"All Employees",
+	"allEmployeesDes":"All Employees included in performance cycle",
+	"publishLabel":"Publish",
+	"requestDes":"Users will be able to schedule 1on1 meeting on performance reviews.",
+	"totalPerformance":"The total performance rating should be 100%."
 }

@@ -171,6 +171,7 @@
 
 .okr-tab-button {
 	margin: 0px;
+	min-height: 44px !important;
 	.MuiTabs-indicator {
 		display: none;
 	}
@@ -196,7 +197,7 @@
 			}
 		}
 		&.MuiTab-labelIcon {
-			padding-top: 6px;
+			padding: 7px 19px;
 		}
 		&.Mui-selected {
 			background-color: $color-secondary2;
@@ -212,7 +213,7 @@
 		svg {
 			width: 14px;
 			height: 14px;
-			margin-right: 0.5em;
+			margin-right: 10px;
 		}
 	}
 }

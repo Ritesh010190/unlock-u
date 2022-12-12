@@ -4,12 +4,13 @@ import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import {
-	CommittedIcon,
+	ChangeTemplateIcon,
 	CoreValuesIcon,
-	ManagerRatingIcon,
 	PerformReviewRolesIcon,
-	SelfRatingIcon,
+	TemplateIcon,
 } from '../../../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../../../Common/OKRButton';
+import { Visibility } from '../../../../../config/svg/ProfileSvg';
 
 export const CompetencyTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -59,16 +60,79 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 								<ListItem className='col-1'>
 									<Box>
 										<Typography>Middle Management Level - 2</Typography>
-										<Typography variant='h6'>Role</Typography>
+										<Typography variant='h6'>{t('roleLabel')}</Typography>
+									</Box>
+								</ListItem>
+								
+								<ListItem className='col-2'>
+									<Box className='rating-form-name'>
+										<Typography>360 Performance Review</Typography>
+										<Typography variant='h6'>Rating Form</Typography>
+									</Box>
+									<Box className='action-btn-wrap'>
+										<OKRButton className='action-btn' icon={<Visibility />} title={t('preview')} id={`preview-btn`} />
+										<OKRButton
+											className='action-btn'
+											icon={<ChangeTemplateIcon />}
+											title={t('performNoTemplate')}
+											id={`perform-no-temp-btn`}
+											tooltipClassName='tooltip-layout3'
+										/>
+									</Box>
+								</ListItem>
+								<ListItem className='col-3'>
+									<Box>
+										<Typography>230</Typography>
+										<Typography variant='h6'>Assessees</Typography>
+									</Box>
+								</ListItem>
+							</List>
+						</Box>
+						<Box className='perform-role-item before-selected-form'>
+							<List disablePadding>
+								<ListItem className='col-1'>
+									<Box>
+										<Typography>Middle Management Level - 2</Typography>
+										<Typography variant='h6'>{t('roleLabel')}</Typography>
 									</Box>
 								</ListItem>
 								<ListItem className='col-2'>
 									<Box>
+										<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('selectedRatingForm')} />
+									</Box>
+								</ListItem>
+							</List>
+						</Box>
+					</Box>
+				</CompetencyTabPanel>
+				<CompetencyTabPanel value={tabSelected} index={1}>
+					<Box className='perform-review-role-listing'>
+						<Box className='perform-role-item'>
+							<List disablePadding>
+								<ListItem className='col-1'>
+									<Box>
+										<Typography>{t('allEmployees')}</Typography>
+										<Typography variant='h6'>{t('allEmployeesDes')}</Typography>
+									</Box>
+								</ListItem>
+								<ListItem className='col-2'>
+									<Box>
+										<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('selectedRatingForm')} />
+									</Box>
+								</ListItem>
+								<ListItem className='col-2'>
+									<Box className='rating-form-name'>
 										<Typography>360 Performance Review</Typography>
 										<Typography variant='h6'>Rating Form</Typography>
 									</Box>
-									<Box>
-										<Typography>action</Typography>
+									<Box className='action-btn-wrap'>
+										<OKRButton className='action-btn' icon={<Visibility />} title={t('preview')} id={`preview-btn`} />
+										<OKRButton
+											className='action-btn'
+											icon={<ChangeTemplateIcon />}
+											title={t('performNoTemplate')}
+											id={`perform-no-temp-btn`}
+										/>
 									</Box>
 								</ListItem>
 								<ListItem className='col-3'>
@@ -80,9 +144,6 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 							</List>
 						</Box>
 					</Box>
-				</CompetencyTabPanel>
-				<CompetencyTabPanel value={tabSelected} index={1}>
-					test1
 				</CompetencyTabPanel>
 			</Box>
 		</Box>

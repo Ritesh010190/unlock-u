@@ -156,7 +156,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='setting-user-action'>
 					<FormControlLabel control={<Switch name='settingRequest1on1' />} label={t('settingRequest1on1')} />
-					<Typography variant='h6'>{t('excludeUsersNote')}</Typography>
+					<Typography variant='h6'>{t('requestDes')}</Typography>
 				</Box>
 			</Box>
 		</Box>
