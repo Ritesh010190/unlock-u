@@ -14,6 +14,7 @@ import { peopleViewFeedback } from '../../action/myGoal';
 import { ReplyPersonalFeedbackDirect } from './ReplyPersonalFeedbackDirect';
 import { Enums } from '../../config/enums';
 import { resetFeedbackRedirectionInfo } from '../../action/notification';
+import { OKRButton } from '../Common/OKRButton';
 
 export const ViewPersonalFeedBackDirect = (props) => {
 	const {
@@ -323,8 +324,8 @@ export const ViewPersonalFeedBackDirect = (props) => {
 					)}
 					{viewPFList && viewPFList.length && showLoadMore ? (
 						<Box className='load-more-link'>
-							<Box
-								onClick={(e) => {
+							<OKRButton
+								handleClick={(e) => {
 									fetchViewFeedback({
 										sort: sortFeedback,
 										search: searchFeedback,
@@ -332,17 +333,19 @@ export const ViewPersonalFeedBackDirect = (props) => {
 										reset: true,
 									});
 								}}
-							>
-								{loader ? (
-									<Box className='spinner'>
-										<Box className='bounce1'></Box>
-										<Box className='bounce2'></Box>
-										<Box className='bounce3'></Box>
-									</Box>
-								) : (
-									t('Load More')
-								)}
-							</Box>
+								className={`load-more-btn`}
+								text={
+									loader ? (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									) : (
+										t('loadMore')
+									)
+								}
+							/>
 						</Box>
 					) : (
 						<></>
