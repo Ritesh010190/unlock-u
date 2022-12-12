@@ -115,11 +115,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 										<Typography variant='h6'>{t('allEmployeesDes')}</Typography>
 									</Box>
 								</ListItem>
-								<ListItem className='col-2'>
-									<Box>
-										<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('selectedRatingForm')} />
-									</Box>
-								</ListItem>
+
 								<ListItem className='col-2'>
 									<Box className='rating-form-name'>
 										<Typography>360 Performance Review</Typography>
@@ -142,6 +138,23 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 										<Typography variant='h6'>Assessees</Typography>
 									</Box>
 								</ListItem>
+							</List>
+						</Box>
+						<Box className='perform-role-item before-selected-form'>
+							<List disablePadding>
+								<ListItem className='col-1'>
+									<Box>
+										<Typography>{t('allEmployees')}</Typography>
+										<Typography variant='h6'>{t('allEmployeesDes')}</Typography>
+									</Box>
+								</ListItem>
+								<ListItem className='col-2'>
+									<Box>
+										<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('selectedRatingForm')} />
+									</Box>
+								</ListItem>
+
+							
 							</List>
 						</Box>
 					</Box>
