@@ -7,7 +7,9 @@ import { SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/settings/perfomanceReviewListing.scss';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
+	console.log('PerformanceReview ===> ', props);
 	const { t } = useTranslation();
+
 	return (
 		<Box className='settings-page-area'>
 			<Box className='admin-tabpanel-inner'>

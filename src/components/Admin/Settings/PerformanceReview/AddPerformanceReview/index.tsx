@@ -7,7 +7,13 @@ import { CalendarIcon, EmailIdIcon, ErrorIcon } from '../../../../../config/svg/
 import { GeneralSettings } from './GeneralSettings';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
+	console.log('AddPerformanceReview ===> ', props);
+	const { setSettingDropdownSelected } = props;
 	const { t } = useTranslation();
+
+	const handleBackButtonClick = () => {
+		setSettingDropdownSelected(false);
+	};
 
 	return (
 		<Box className='add-perform-review'>
@@ -15,7 +21,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				<Box className='admin-tabpanel-head'>
 					<Box className='back-to-main'>
 						<Typography variant='body2'>
-							<Link id='back-btn'>
+							<Link id='back-btn' onClick={handleBackButtonClick}>
 								<BackArrow /> {t('back')}
 							</Link>
 						</Typography>
@@ -27,7 +33,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				<Box className='perform-card-head'>
 					<Typography>{t('generalSettings')}</Typography>
 				</Box>
-				<GeneralSettings {...props}/>
+				<GeneralSettings {...props} />
 			</Box>
 		</Box>
 	);
