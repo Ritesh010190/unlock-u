@@ -1,0 +1,84 @@
+@import '../../../../styles/sass-utils/variables.scss';
+.admin-tabpanel-head {
+	.admin-tabpanel-head-left {
+		.setting-header-actions {
+			padding-top: 15px;
+			button {
+				font-size: $font-size-h5 !important;
+				&.settings-grey-btn {
+					margin-right: 20px;
+					padding: 4px 10px;
+					color: $color-white;
+					background: $color-secondary1;
+					@include border-radius(3px);
+				}
+				&.btn-link {
+					height: auto;
+					line-height: 1;
+				}
+			}
+		}
+	}
+	.admin-tabpanel-head-right {
+	}
+}
+.performance-listing-content {
+	min-height: 92px;
+	position: relative;
+	padding: 1em 0;
+	margin-bottom: -1px;
+	transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+	transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+	transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+	background-color: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+	ul {
+		@include flex;
+		@include align-items(center);
+		padding: 0;
+		li {
+			padding: 0 0.75em 0 1.25em;
+			flex: auto;
+			&.perform-col5,
+			&.perform-col6 {
+				.MuiTypography-h4 {
+					font-weight: $font-weight-regular;
+				}
+				.MuiTypography-body2 {
+					color: $color-secondary1;
+					font-weight: $font-weight-regular;
+				}
+			}
+		}
+	}
+	&:hover {
+		box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
+		z-index: 1;
+	}
+}
+.okr-list-panel-head,
+.performance-listing-content {
+	ul {
+		li {
+			&.perform-col1 {
+				width: 28%;
+			}
+			&.perform-col2 {
+				width: 14%;
+			}
+			&.perform-col3 {
+				width: 18%;
+			}
+			&.perform-col4 {
+				width: 10%;
+			}
+			&.perform-col5 {
+				width: 15%;
+			}
+			&.perform-col6 {
+				width: 15%;
+			}
+		}
+	}
+}
