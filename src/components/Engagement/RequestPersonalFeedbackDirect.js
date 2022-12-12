@@ -20,6 +20,7 @@ import {
 	requestOneToOnePersonalFeedback,
 } from '../../action/personalFeedback';
 import { Enums } from '../../config/enums';
+import { OKRButton } from '../Common/OKRButton';
 
 const RequestPersonalFeedbackDirect = (props) => {
 	const {
@@ -580,8 +581,8 @@ const RequestPersonalFeedbackDirect = (props) => {
 
 					{askPFList && askPFList.length && showLoadMore ? (
 						<Box className='load-more-link'>
-							<Box
-								onClick={(e) => {
+							<OKRButton
+								handleClick={(e) => {
 									fetchAskFeedback({
 										sort: sortFeedback,
 										search: searchFeedback,
@@ -589,17 +590,19 @@ const RequestPersonalFeedbackDirect = (props) => {
 										reset: true,
 									});
 								}}
-							>
-								{loader ? (
-									<Box className='spinner'>
-										<Box className='bounce1'></Box>
-										<Box className='bounce2'></Box>
-										<Box className='bounce3'></Box>
-									</Box>
-								) : (
-									t('Load More')
-								)}
-							</Box>
+								className={`load-more-btn`}
+								text={
+									loader ? (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									) : (
+										t('loadMore')
+									)
+								}
+							/>
 						</Box>
 					) : (
 						<></>
