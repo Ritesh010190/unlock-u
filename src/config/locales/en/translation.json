@@ -1141,5 +1141,9 @@
 	"reviewName":"Enter review name",
 	"setaDuration":"Set a Duration",
 	"completeBy":"Complete By",
-	"completeByNote":"Users will be able to take the assessment by this date."
+	"completeByNote":"Users will be able to take the assessment by this date.",
+	"durationLevel":"Duration",
+	"assessesLevel": "Assesses",
+	"publishedLevel":"Published",
+	"createdLevel":"Created"
 }
