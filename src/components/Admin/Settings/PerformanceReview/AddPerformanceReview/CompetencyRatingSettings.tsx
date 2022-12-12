@@ -153,8 +153,6 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 										<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('selectedRatingForm')} />
 									</Box>
 								</ListItem>
-
-							
 							</List>
 						</Box>
 					</Box>
