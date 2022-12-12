@@ -39,8 +39,6 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		setFormData({ [name]: value });
 	};
 
-	console.log(curCycleData, formData);
-
 	return (
 		<Box className='col-full '>
 			<Box className='col-half '>

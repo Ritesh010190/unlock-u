@@ -71,4 +71,17 @@
 	.praise-area {
 		max-width: 70%;
 	}
+	.load-more-link {
+		.load-more-btn {
+			cursor: pointer;
+			color: $color-primary1;
+			text-decoration: underline;
+			&:hover {
+				background-color: transparent;
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
+		}
+	}
 }

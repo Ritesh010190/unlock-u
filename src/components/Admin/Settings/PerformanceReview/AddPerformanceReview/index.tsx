@@ -12,7 +12,13 @@ import { DeleteIcon, DraftIcon } from '../../../../../config/svg/CommonSvg';
 import { InformationMessage } from '../../../CommonComponent/InformationMessage';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
+	console.log('AddPerformanceReview ===> ', props);
+	const { setSettingDropdownSelected } = props;
 	const { t } = useTranslation();
+
+	const handleBackButtonClick = () => {
+		setSettingDropdownSelected(false);
+	};
 
 	return (
 		<Box className='add-perform-review'>
@@ -20,7 +26,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				<Box className='admin-tabpanel-head'>
 					<Box className='back-to-main'>
 						<Typography variant='body2'>
-							<Link id='back-btn'>
+							<Link id='back-btn' onClick={handleBackButtonClick}>
 								<BackArrow /> {t('back')}
 							</Link>
 						</Typography>
