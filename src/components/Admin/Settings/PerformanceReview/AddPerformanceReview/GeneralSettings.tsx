@@ -34,9 +34,9 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 	};
 	const handleExcludeUserClick = (event: any) => {
 		setOpenUserDrawer(true);
-	};	
+	};
 
-return (
+	return (
 		<Box className='col-full '>
 			<Box className='col-half '>
 				<Box className='perform-txt-field'>
@@ -159,24 +159,24 @@ return (
 					<Typography variant='h6'>{t('requestDes')}</Typography>
 				</Box>
 			</Box>
-           {openUserDrawer && (
-					<MainDrawer
-						open={openUserDrawer}
-						transitionDuration={{ enter: 500, exit: 1000 }}
-						headerTitle={'Exclude Users'}
-				       // loader={loader}
-						children={
-							<Box className='drawer-inner-content'>
-								<ExcludeUserDrawer {...props} />
-							</Box>
-						}
-						saveButtonText={t('Exclude')}
-						rightCloseBtn={false}						
-						drawerClassName={'main-drawer-panel '}
-						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-						handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-						handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-					/>
+			{openUserDrawer && (
+				<MainDrawer
+					open={openUserDrawer}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={'Exclude Users'}
+					// loader={loader}
+					children={
+						<Box className='drawer-inner-content'>
+							<ExcludeUserDrawer {...props} />
+						</Box>
+					}
+					saveButtonText={t('Exclude')}
+					rightCloseBtn={false}
+					drawerClassName={'main-drawer-panel '}
+					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+				/>
 			)}
 		</Box>
 	);

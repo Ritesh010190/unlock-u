@@ -1170,5 +1170,6 @@
 	"requestDes":"Users will be able to schedule 1on1 meeting on performance reviews.",
 	"totalPerformance":"The total performance rating should be 100%.",
 	"noExcludeMainHead":"You can include multiple members to this list",
-	"noExcludeSubHead":"Add members who should not be part of the performance cycle"
+	"noExcludeSubHead":"Add members who should not be part of the performance cycle",
+	"assessmentFormsLevel":"Assessment Forms"
 }
