@@ -82,6 +82,7 @@ export default function ReactDateRangePicker(props) {
 		editModee,
 		setEditModee,
 		showBottomText,
+		placeholderText,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -295,6 +296,7 @@ export default function ReactDateRangePicker(props) {
 			{type !== 'WeeklyTrend' && isDateRangeTextFieldVisible && (
 				<input
 					id='date-range-inputfield'
+					placeholder={placeholderText ? placeholderText : ''}
 					type='text'
 					className='form-control'
 					readOnly={true}

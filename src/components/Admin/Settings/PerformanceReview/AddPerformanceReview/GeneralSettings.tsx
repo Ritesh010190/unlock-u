@@ -96,6 +96,7 @@ return (
 							selectionType={'range'}
 							selectedDateRange={selectedDateRange}
 							setSelectedDateRange={setSelectedDateRange}
+							placeholderText={t('selectedDateRange')}
 						/>
 					</Box>
 					<Box className='field-col-2'>
@@ -123,6 +124,7 @@ return (
 							selectionType={'single'}
 							selectedDateRange={completeByDate}
 							setSelectedDateRange={setCompleteBy}
+							placeholderText={t('selectedDate')}
 						/>
 						<Typography variant='h6'>{t('completeByNote')}</Typography>
 					</Box>
@@ -163,14 +165,14 @@ return (
 					<MainDrawer
 						open={openUserDrawer}
 						transitionDuration={{ enter: 500, exit: 1000 }}
-						headerTitle={'Exclude Users'}
+						headerTitle={t('excludeUsers')}
 				       // loader={loader}
 						children={
 							<Box className='drawer-inner-content'>
 								<ExcludeUserDrawer {...props} />
 							</Box>
 						}
-						saveButtonText={t('Exclude')}
+						saveButtonText={t('excludeLabel')}
 						rightCloseBtn={false}						
 						drawerClassName={'main-drawer-panel '}
 						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
