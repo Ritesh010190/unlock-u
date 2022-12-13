@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Box, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
@@ -7,7 +7,11 @@ import { UserAvatarGroup } from '../../../CommonComponent/UserAvatarGroup';
 import { RequestOneOnOneIcon } from '../../../../../config/svg/PersonalFeedbackSvg';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { Enums } from '../../../../../config/enums';
-import { formatDate } from '../../../../../config/utils';
+import { formatDate, formatFeedbackDate } from '../../../../../config/utils';
+// import { getLocalStorageItem } from '../../../../../services/StorageService';
+// import { addPerformanceCycle } from '../../../../../action/adminSettings';
+import { MainDrawer } from '../../../CommonComponent/MainDrawer';
+import { ExcludeUserDrawer } from './ExcludeUserDrawer';
 
 export const GeneralSettings: React.FC<any> = (props: any) => {
 	const {
@@ -24,8 +28,15 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 	console.log('GeneralSettings ===>', formData);
 
 	const { t } = useTranslation();
+	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
+	const handleDrawerClose = (event: any, type: string) => {
+		setOpenUserDrawer(false);
+	};
+	const handleExcludeUserClick = (event: any) => {
+		setOpenUserDrawer(true);
+	};	
 
-	return (
+return (
 		<Box className='col-full '>
 			<Box className='col-half '>
 				<Box className='perform-txt-field'>
@@ -127,7 +138,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					{...props}
 					subTitle={' '}
 					helpText={' '}
-					//handleAddUserClick={}
+					handleAddUserClick={handleExcludeUserClick}
 					//assignedUserDetails={assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)}
 					max={6}
 				/>
@@ -148,6 +159,25 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					<Typography variant='h6'>{t('requestDes')}</Typography>
 				</Box>
 			</Box>
+           {openUserDrawer && (
+					<MainDrawer
+						open={openUserDrawer}
+						transitionDuration={{ enter: 500, exit: 1000 }}
+						headerTitle={'Exclude Users'}
+				       // loader={loader}
+						children={
+							<Box className='drawer-inner-content'>
+								<ExcludeUserDrawer {...props} />
+							</Box>
+						}
+						saveButtonText={t('Exclude')}
+						rightCloseBtn={false}						
+						drawerClassName={'main-drawer-panel '}
+						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+						handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+						handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+					/>
+			)}
 		</Box>
 	);
 };

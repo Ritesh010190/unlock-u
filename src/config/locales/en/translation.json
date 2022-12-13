@@ -1139,7 +1139,7 @@
 	"generalSettings":"General Settings",
 	"performanceReviewName":"Performance Review Name",
 	"reviewName":"Enter review name",
-	"setaDuration":"Set a Duration",
+	"setaDuration":"Set Cycle Duration",
 	"completeBy":"Complete By",
 	"completeByNote":"Users will be able to take the assessment by this date.",
 	"durationLevel":"Duration",
@@ -1168,5 +1168,7 @@
 	"allEmployeesDes":"All Employees included in performance cycle",
 	"publishLabel":"Publish",
 	"requestDes":"Users will be able to schedule 1on1 meeting on performance reviews.",
-	"totalPerformance":"The total performance rating should be 100%."
+	"totalPerformance":"The total performance rating should be 100%.",
+	"noExcludeMainHead":"You can include multiple members to this list",
+	"noExcludeSubHead":"Add members who should not be part of the performance cycle"
 }
