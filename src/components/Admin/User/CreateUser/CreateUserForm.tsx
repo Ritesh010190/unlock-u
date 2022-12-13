@@ -17,7 +17,7 @@ import _ from 'lodash';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { userDataFields } from '../UsersHelper';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
-import { getTooltipLicense, getUserDetails } from '../../../../config/utils';
+import { getTooltipLicense, getUserDetails, isTrialVersion } from '../../../../config/utils';
 import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { Enums } from '../../../../config/enums';
 import { USER_ROLE_ID } from '../../../../config/users';
@@ -26,7 +26,6 @@ import '../../../../styles/pages/admin/users.scss';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const CreateUserForm: React.FC<any> = (props) => {
-	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 	const {
 		getDesignation,
 		searchEmployee,
@@ -405,7 +404,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									/>
 								)}
 							/>
-							{(isGuidedTourShow === 'true' || isEditForm === true) && (
+							{(!isTrialVersion() || isEditForm === true) && (
 								<Box
 									className={`field-col2 ${
 										formError[userDataFields.reportingTo] && formError[userDataFields.reportingTo]
@@ -445,7 +444,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 								</Box>
 							)}
 						</Box>
-						{(isGuidedTourShow === 'true' || isEditForm === true) && (
+						{(!isTrialVersion() || isEditForm === true) && (
 							<Box className={`drawer-input-field drawer-input-field-col2`}>
 								<Box
 									className={`team-field-col2 ${
@@ -508,7 +507,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 							</Box>
 						)}
 					</Box>
-					{(isGuidedTourShow === 'true' || isEditForm === true) && (
+					{(!isTrialVersion() || isEditForm === true) && (
 						<Box className='drawer-form-fields-group'>
 							<Box className='field-head'>
 								<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
