@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Link, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { BackArrow } from '../../../../../config/svg/GlobalSvg';
@@ -10,14 +10,118 @@ import { InformationIcon, TemplateIcon } from '../../../../../config/svg/CommonS
 import { CompetencyRatingSettings } from './CompetencyRatingSettings';
 import { DeleteIcon, DraftIcon } from '../../../../../config/svg/CommonSvg';
 import { InformationMessage } from '../../../CommonComponent/InformationMessage';
+import { formatFeedbackDate } from '../../../../../config/utils';
+import { useDispatch } from 'react-redux';
+import { addPerformanceCycle } from '../../../../../action/adminSettings';
+import { getLocalStorageItem } from '../../../../../services/StorageService';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	console.log('AddPerformanceReview ===> ', props);
-	const { setSettingDropdownSelected } = props;
+	const { setSettingDropdownSelected, type } = props;
+	console.log(type);
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const currentCycleDetails = getLocalStorageItem('currentCycle');
+	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 
 	const handleBackButtonClick = () => {
 		setSettingDropdownSelected(false);
+	};
+	/**
+	 *
+	 */
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const [completeByDate, setCompleteBy] = useState<any>(null);
+	const [formData, setFormData] = useState<any>({});
+	const [performanceReviewError, setPerformanceReviewError] = useState<any>({
+		error: '',
+		helperText: '',
+		type: '',
+	});
+
+	console.log(completeByDate, selectedDateRange);
+
+	useEffect(() => {
+		if (type === 'Add') {
+			setFormData({
+				performanceReviewName: '',
+				excludedUsersList: [],
+				settingRequest1on1: false,
+			});
+		}
+	}, [type]);
+
+	const validateForm = () => {
+		if (!formData?.performanceReviewName) {
+			setPerformanceReviewError({
+				error: 'Please enter Performance Review name',
+				helperText: 'Please enter Performance Review name',
+				type: 'performanceReviewName',
+			});
+			return false;
+		} else {
+			return true;
+		}
+	};
+
+	const submitPerformanceReviewCreateRequest = async () => {
+		if (validateForm()) {
+			const startDate = selectedDateRange?.start?._d || new Date();
+			const endDate = selectedDateRange?.end?._d || new Date();
+			const reviewDate = completeByDate?._d || new Date();
+			const requestPayload = {
+				name: formData?.performanceReviewName || '',
+				startDate: formatFeedbackDate(startDate),
+				endDate: formatFeedbackDate(endDate),
+				reviewDate: formatFeedbackDate(reviewDate),
+				isOneToOneReview: false,
+				isOkrProgressPercentage: true,
+				okrProgressPercentage: 0,
+				isSelfRatingPercentage: true,
+				selfRatingPercentage: 0,
+				managerRatingPercentage: 0,
+				ratingFormType: 1,
+				performanceRoleLinkedFormRequest: [
+					{
+						performanceRoleLinkedFormId: 0,
+						performanceRoleId: 0,
+						ratingFormId: 0,
+						ratingFormName: 'string',
+					},
+				],
+				excludedEmployeeId: [0],
+			};
+			console.log(requestPayload);
+			// const response: any = await dispatch(addPerformanceCycle(requestPayload));
+			// if(response) {}
+		}
+	};
+
+	const handleNameChange = (event: any) => {
+		const { value, name, checked } = event?.target;
+
+		if (name === 'performanceReviewName' && value) {
+			setPerformanceReviewError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+		}
+
+		if (name === 'settingRequest1on1') {
+			setFormData({ ...formData, [name]: checked });
+		} else {
+			setFormData({ ...formData, [name]: value?.trim() });
+		}
+	};
+	const savePerformanceAsDraft = (e: any) => {
+		console.log('Draft ===> ', formData);
+	};
+	const savePerformanceAsPublish = (e: any) => {
+		console.log('Publish ===> ', formData);
+	};
+	const deletePerformance = (e: any) => {
+		console.log('Delete ===> ', formData);
 	};
 
 	return (
@@ -38,14 +142,25 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				<Box className='perform-card-head'>
 					<Typography>{t('generalSettings')}</Typography>
 				</Box>
-				<GeneralSettings {...props} />
+				<GeneralSettings
+					{...props}
+					formData={formData}
+					performanceReviewError={performanceReviewError}
+					handleNameChange={handleNameChange}
+					selectedDateRange={selectedDateRange}
+					setSelectedDateRange={setSelectedDateRange}
+					completeByDate={completeByDate}
+					setCompleteBy={setCompleteBy}
+					currentCycleDetails={currentCycleDetails}
+					curCycleData={curCycleData}
+				/>
 			</Box>
 			<Box className='perform-card perform-input-stream'>
 				<Box className='perform-card-head'>
 					<Typography>{t('performanceInputsStream')}</Typography>
 				</Box>
 				<InformationMessage messageText={t('totalPerformance')} icon={true} />
-				<PerformanceInputStream {...props} />
+				<PerformanceInputStream {...props} formData={formData} />
 			</Box>
 			<Box className='perform-card perform-input-stream'>
 				<Box className='perform-card-head'>
@@ -56,13 +171,30 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 					<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('mngRatingForm')} />
 				</Box>
-				<CompetencyRatingSettings {...props} />
+				<CompetencyRatingSettings {...props} formData={formData} />
 			</Box>
 			<Box className='add-perform-action'>
-				<OKRButton icon={<DeleteIcon />} className={'btn-link'} id={'btn-delete'} text={t('delete')} />
+				<OKRButton
+					icon={<DeleteIcon />}
+					handleClick={deletePerformance}
+					className={'btn-link'}
+					id={'btn-delete'}
+					text={t('delete')}
+				/>
 				<Box>
-					<OKRButton icon={<DraftIcon />} className={'btn-link'} id={'btn-save-draft'} text={'Save Draft'} />
-					<OKRButton className={'btn-primary'} id={'btn-publish'} text={t('publishLabel')} />
+					<OKRButton
+						icon={<DraftIcon />}
+						handleClick={savePerformanceAsDraft}
+						className={'btn-link'}
+						id={'btn-save-draft'}
+						text={'Save Draft'}
+					/>
+					<OKRButton
+						handleClick={savePerformanceAsPublish}
+						className={'btn-primary'}
+						id={'btn-publish'}
+						text={t('publishLabel')}
+					/>
 				</Box>
 			</Box>
 		</Box>

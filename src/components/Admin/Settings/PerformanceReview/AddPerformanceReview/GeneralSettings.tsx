@@ -1,5 +1,4 @@
-import React, { Fragment, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { Fragment } from 'react';
 import { Box, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
@@ -8,86 +7,23 @@ import { UserAvatarGroup } from '../../../CommonComponent/UserAvatarGroup';
 import { RequestOneOnOneIcon } from '../../../../../config/svg/PersonalFeedbackSvg';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { Enums } from '../../../../../config/enums';
-import { formatDate, formatFeedbackDate } from '../../../../../config/utils';
-import { getLocalStorageItem } from '../../../../../services/StorageService';
-import { addPerformanceCycle } from '../../../../../action/adminSettings';
+import { formatDate } from '../../../../../config/utils';
 
 export const GeneralSettings: React.FC<any> = (props: any) => {
+	const {
+		formData,
+		performanceReviewError,
+		handleNameChange,
+		selectedDateRange,
+		setSelectedDateRange,
+		completeByDate,
+		setCompleteBy,
+		currentCycleDetails,
+		curCycleData,
+	} = props;
+	console.log('GeneralSettings ===>', formData);
+
 	const { t } = useTranslation();
-	const dispatch = useDispatch();
-	const currentCycleDetails = getLocalStorageItem('currentCycle');
-	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
-
-	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
-	const [completeByDate, setCompleteBy] = useState<any>(null);
-	const [formData, setFormData] = useState<any>({});
-	const [performanceReviewError, setPerformanceReviewError] = useState<any>({
-		error: '',
-		helperText: '',
-		type: '',
-	});
-
-	console.log(completeByDate, selectedDateRange);
-
-	const validateForm = () => {
-		if (!formData?.performanceReviewName) {
-			setPerformanceReviewError({
-				error: 'Please enter Performance Review name',
-				helperText: 'Please enter Performance Review name',
-				type: 'performanceReviewName',
-			});
-			return false;
-		} else {
-			return true;
-		}
-	};
-
-	const submitPerformanceReviewCreateRequest = async () => {
-		if (validateForm()) {
-			const startDate = selectedDateRange?.start?._d || new Date();
-			const endDate = selectedDateRange?.end?._d || new Date();
-			const reviewDate = completeByDate?._d || new Date();
-			const requestPayload = {
-				name: formData?.performanceReviewName || '',
-				startDate: formatFeedbackDate(startDate),
-				endDate: formatFeedbackDate(endDate),
-				reviewDate: formatFeedbackDate(reviewDate),
-				isOneToOneReview: false,
-				isOkrProgressPercentage: true,
-				okrProgressPercentage: 0,
-				isSelfRatingPercentage: true,
-				selfRatingPercentage: 0,
-				managerRatingPercentage: 0,
-				ratingFormType: 1,
-				performanceRoleLinkedFormRequest: [
-					{
-						performanceRoleLinkedFormId: 0,
-						performanceRoleId: 0,
-						ratingFormId: 0,
-						ratingFormName: 'string',
-					},
-				],
-				excludedEmployeeId: [0],
-			};
-			console.log(requestPayload);
-			// const response: any = await dispatch(addPerformanceCycle(requestPayload));
-			// if(response) {}
-		}
-	};
-
-	const handleNameChange = (event: any) => {
-		const { value, name } = event?.target;
-
-		setFormData({ [name]: value?.trim() });
-
-		if (name === 'performanceReviewName' && value) {
-			setPerformanceReviewError({
-				error: '',
-				helperText: '',
-				type: '',
-			});
-		}
-	};
 
 	return (
 		<Box className='col-full '>
@@ -203,7 +139,12 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					<Typography>{t('requestOnetoOne')}</Typography>
 				</Box>
 				<Box className='setting-user-action'>
-					<FormControlLabel control={<Switch name='settingRequest1on1' />} label={t('settingRequest1on1')} />
+					<FormControlLabel
+						control={
+							<Switch name='settingRequest1on1' checked={formData.settingRequest1on1} onChange={handleNameChange} />
+						}
+						label={t('settingRequest1on1')}
+					/>
 					<Typography variant='h6'>{t('requestDes')}</Typography>
 				</Box>
 			</Box>

@@ -230,8 +230,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				)}
 				{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
 					<Box className='performance-listing-area'>
-						{performanceReviewList.records.map((record: any) => (
-							<Box className='performance-listing-content'>
+						{performanceReviewList.records.map((record: any, index: number) => (
+							<Box className='performance-listing-content' key={`performance_cycle_${index + 1}`}>
 								<List component='ul'>
 									<ListItem className='perform-col1'>
 										<Box className='perform-review-name'>

@@ -1,10 +1,11 @@
 import React, { Fragment, useState } from 'react';
-import { Box, FormControlLabel,  Switch, TextField, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { CommittedIcon, ManagerRatingIcon, SelfRatingIcon } from '../../../../../config/svg/CommonSvgIcon';
 
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
+	const { formData } = props;
 	const { t } = useTranslation();
 
 	return (

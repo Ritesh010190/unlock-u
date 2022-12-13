@@ -130,6 +130,7 @@ export const Admin: React.FC<any> = (props: any) => {
 					{settingDropdownSelected ? (
 						<AddPerformanceReview
 							{...props}
+							type={'Add'}
 							settingDropdownSelected={settingDropdownSelected}
 							setSettingDropdownSelected={setSettingDropdownSelected}
 						/>
