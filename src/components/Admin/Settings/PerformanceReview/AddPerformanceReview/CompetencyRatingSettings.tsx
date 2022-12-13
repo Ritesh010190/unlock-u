@@ -41,7 +41,7 @@ function a11yProps(index: number) {
 	};
 }
 export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
-	const { formData } = props;
+	const { performanceFormData } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const handleTabChange = (event: any, newValue: Number) => {

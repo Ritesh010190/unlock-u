@@ -5,7 +5,7 @@ import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { CommittedIcon, ManagerRatingIcon, SelfRatingIcon } from '../../../../../config/svg/CommonSvgIcon';
 
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
-	const { formData } = props;
+	const { performanceFormData } = props;
 	const { t } = useTranslation();
 
 	return (

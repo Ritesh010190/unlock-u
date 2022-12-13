@@ -15,7 +15,8 @@ import { ExcludeUserDrawer } from './ExcludeUserDrawer';
 
 export const GeneralSettings: React.FC<any> = (props: any) => {
 	const {
-		formData,
+		performanceFormData,
+		setPerformanceFormData,
 		performanceReviewError,
 		handleNameChange,
 		selectedDateRange,
@@ -25,11 +26,25 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		currentCycleDetails,
 		curCycleData,
 	} = props;
-	console.log('GeneralSettings ===>', formData);
+	console.log('GeneralSettings ===>', performanceFormData);
 
 	const { t } = useTranslation();
+	const staticData = {
+		selectedUser: [],
+		raisedForId: [],
+	};
+
+	const [excludedUseList, setExcludedUseList] = useState<any>(staticData);
 	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
+
 	const handleDrawerClose = (event: any, type: string) => {
+		if (type === 'exclude') {
+			setPerformanceFormData({
+				...performanceFormData,
+				excludedEmployeeId: excludedUseList?.raisedForId,
+				excludedUsersList: excludedUseList?.selectedUser,
+			});
+		}
 		setOpenUserDrawer(false);
 	};
 	const handleExcludeUserClick = (event: any) => {
@@ -52,7 +67,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							</Fragment>
 						}
 						placeholder={t('reviewName')}
-						value={formData.performanceReviewName || ''}
+						value={performanceFormData.performanceReviewName || ''}
 						name='performanceReviewName'
 						error={(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.error) || ''}
 						helperText={
@@ -141,7 +156,11 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					subTitle={' '}
 					helpText={' '}
 					handleAddUserClick={handleExcludeUserClick}
-					//assignedUserDetails={assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)}
+					assignedUserDetails={
+						performanceFormData?.excludedUsersList &&
+						performanceFormData?.excludedUsersList.length > 0 &&
+						performanceFormData?.excludedUsersList.map((item: any, index: number) => item)
+					}
 					max={6}
 				/>
 				<Typography variant='h6'>{t('excludeUsersNote')}</Typography>
@@ -154,31 +173,35 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 				<Box className='setting-user-action'>
 					<FormControlLabel
 						control={
-							<Switch name='settingRequest1on1' checked={formData.settingRequest1on1} onChange={handleNameChange} />
+							<Switch
+								name='settingRequest1on1'
+								checked={performanceFormData.settingRequest1on1}
+								onChange={handleNameChange}
+							/>
 						}
 						label={t('settingRequest1on1')}
 					/>
 					<Typography variant='h6'>{t('requestDes')}</Typography>
 				</Box>
 			</Box>
-           {openUserDrawer && (
-					<MainDrawer
-						open={openUserDrawer}
-						transitionDuration={{ enter: 500, exit: 1000 }}
-						headerTitle={t('excludeUsers')}
-				       // loader={loader}
-						children={
-							<Box className='drawer-inner-content'>
-								<ExcludeUserDrawer {...props} />
-							</Box>
-						}
-						saveButtonText={t('excludeLabel')}
-						rightCloseBtn={false}						
-						drawerClassName={'main-drawer-panel '}
-						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-						handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-						handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-					/>
+			{openUserDrawer && (
+				<MainDrawer
+					open={openUserDrawer}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={t('excludeUsers')}
+					// loader={loader}
+					children={
+						<Box className='drawer-inner-content'>
+							<ExcludeUserDrawer {...props} excludedUseList={excludedUseList} setExcludedUseList={setExcludedUseList} />
+						</Box>
+					}
+					saveButtonText={t('excludeLabel')}
+					rightCloseBtn={false}
+					drawerClassName={'main-drawer-panel '}
+					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+					handleSaveClick={(event: any) => handleDrawerClose(event, 'exclude')}
+					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+				/>
 			)}
 		</Box>
 	);

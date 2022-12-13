@@ -32,7 +32,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	 */
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [completeByDate, setCompleteBy] = useState<any>(null);
-	const [formData, setFormData] = useState<any>({});
+	const [performanceFormData, setPerformanceFormData] = useState<any>({});
 	const [performanceReviewError, setPerformanceReviewError] = useState<any>({
 		error: '',
 		helperText: '',
@@ -43,7 +43,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		if (type === 'Add') {
-			setFormData({
+			setPerformanceFormData({
 				performanceReviewName: '',
 				excludedUsersList: [],
 				settingRequest1on1: false,
@@ -52,7 +52,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	}, [type]);
 
 	const validateForm = () => {
-		if (!formData?.performanceReviewName) {
+		if (!performanceFormData?.performanceReviewName) {
 			setPerformanceReviewError({
 				error: 'Please enter Performance Review name',
 				helperText: 'Please enter Performance Review name',
@@ -70,7 +70,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			const endDate = selectedDateRange?.end?._d || new Date();
 			const reviewDate = completeByDate?._d || new Date();
 			const requestPayload = {
-				name: formData?.performanceReviewName || '',
+				name: performanceFormData?.performanceReviewName || '',
 				startDate: formatFeedbackDate(startDate),
 				endDate: formatFeedbackDate(endDate),
 				reviewDate: formatFeedbackDate(reviewDate),
@@ -109,19 +109,19 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 
 		if (name === 'settingRequest1on1') {
-			setFormData({ ...formData, [name]: checked });
+			setPerformanceFormData({ ...performanceFormData, [name]: checked });
 		} else {
-			setFormData({ ...formData, [name]: value?.trim() });
+			setPerformanceFormData({ ...performanceFormData, [name]: value?.trim() });
 		}
 	};
 	const savePerformanceAsDraft = (e: any) => {
-		console.log('Draft ===> ', formData);
+		console.log('Draft ===> ', performanceFormData);
 	};
 	const savePerformanceAsPublish = (e: any) => {
-		console.log('Publish ===> ', formData);
+		console.log('Publish ===> ', performanceFormData);
 	};
 	const deletePerformance = (e: any) => {
-		console.log('Delete ===> ', formData);
+		console.log('Delete ===> ', performanceFormData);
 	};
 
 	return (
@@ -144,7 +144,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				</Box>
 				<GeneralSettings
 					{...props}
-					formData={formData}
+					performanceFormData={performanceFormData}
+					setPerformanceFormData={setPerformanceFormData}
 					performanceReviewError={performanceReviewError}
 					handleNameChange={handleNameChange}
 					selectedDateRange={selectedDateRange}
@@ -160,7 +161,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					<Typography>{t('performanceInputsStream')}</Typography>
 				</Box>
 				<InformationMessage messageText={t('totalPerformance')} icon={true} />
-				<PerformanceInputStream {...props} formData={formData} />
+				<PerformanceInputStream
+					{...props}
+					performanceFormData={performanceFormData}
+					setPerformanceFormData={setPerformanceFormData}
+				/>
 			</Box>
 			<Box className='perform-card perform-input-stream'>
 				<Box className='perform-card-head'>
@@ -171,7 +176,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 					<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('mngRatingForm')} />
 				</Box>
-				<CompetencyRatingSettings {...props} formData={formData} />
+				<CompetencyRatingSettings
+					{...props}
+					performanceFormData={performanceFormData}
+					setPerformanceFormData={setPerformanceFormData}
+				/>
 			</Box>
 			<Box className='add-perform-action'>
 				<OKRButton
