@@ -1,0 +1,363 @@
+import React, { Fragment, useEffect, useState } from 'react';
+import { Badge, Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
+import { OKRButton } from '../Common/OKRButton';
+import {
+	AlignIcon,
+	DashboardIcon,
+	DownloadIcon,
+	EngageIcon,
+	LearningPlusIcon,
+	LearnLinkIcon,
+	OrgChartIcon,
+	PerformanceIcon,
+	ReportsLinkIcon,
+	RewardsIcon,
+	SelfReviewIcon,
+	TeamIcon,
+	TeamReviewIcon,
+} from '../../config/svg/CommonSvg';
+import { useTranslation } from 'react-i18next';
+import { LeftMenuItem } from './LeftMenuItem';
+import { CheckInsIcon, DirectReportsIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
+import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS, DASHBOARD, FEEDBACK, ENGAGE } from '../../config/app-url';
+import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
+import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
+import { LearningIcon } from '../../config/svg/DrawerSvg';
+import { Enums } from '../../config/enums';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { useHistory } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { currentEngageTabs } from '../../action/common';
+import { getCurrentUserDetails } from '../../config/utils';
+
+export const LeftTopMenu: React.FC<any> = (props: any) => {
+	const { currentRoute, updateRoute, location, resetOkr } = props;
+	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const { currentEngageTab } = useSelector((state: any) => state.commonReducer);
+	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const history = useHistory();
+	const currentUser: any = getCurrentUserDetails();
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+
+	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string) => {
+		if (routeToOpen === 'REPORTS') {
+			props.currentDashboardTab(tabToOpen);
+			props.updateRoute('/reports');
+			props.switchUser(e, 'user', REPORTS);
+		} else if (routeToOpen === ENGAGE) {
+			dispatch(currentEngageTabs(tabToOpen));
+			props.updateRoute(ENGAGE);
+			props.switchUser(e, 'user', ENGAGE);
+		} else {
+			removeLocalStorageItem('backUrl');
+			props.currentDashboardTab(tabToOpen);
+			props.updateRoute('/unlock-me');
+			props.switchUser(e, 'user', HOME);
+		}
+		// if (props.currentRoute !== '/unlock-me') {
+		// }
+	};
+
+	useEffect(() => {
+		const path = location && location.pathname ? location.pathname : '';
+		resetOkr();
+		updateRoute(path);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	useEffect(() => {
+		if (props.checkInResult && Object.keys(props.checkInResult).length === 0) {
+			!currentUser && props.isCheckinSubmitted();
+		}
+		if (!props.confidenceAlertData?.isNewOkrAlert) {
+			const confidenceData = `cycle=${cycleId}`;
+			props.getConfidenceAlertDetails(confidenceData);
+		}
+	}, []);
+
+	const getActiveClassDashboard = (tab: any) => {
+		if (props.currentRoute === HOME) {
+			if (props.dashboardCurrentTab === tab) {
+				return 'active';
+			}
+		} else {
+			return '';
+		}
+	};
+
+	return (
+		<Box>
+			<List className='left-menu-links' disablePadding>
+				<ListItem>
+					<OKRButton
+						handleClick={(e) => {
+							props.currentDashboardTab(0);
+							props.updateRoute('/dashboard');
+							history.push(DASHBOARD);
+						}}
+						icon={<DashboardIcon />}
+						title={t('dashboardLabel')}
+						tooltipPlacement={'right'}
+						id={'dashboard-link'}
+						className={`${props.currentRoute === DASHBOARD ? 'active' : ''}`}
+					/>
+				</ListItem>
+				<ListItem>
+					<LeftMenuItem
+						btnIcon={<AlignIcon />}
+						btnText={
+							<Badge
+								invisible={!props.confidenceAlertData?.isNewOkrAlert && !props.confidenceAlertData?.isConfidenceAlert}
+								variant='dot'
+								className='dot-bubble'
+								overlap='circular'
+							></Badge>
+						}
+						btnTooltip={t('alignLabel')}
+						btnId={'align-link'}
+						isActive={props.currentRoute === HOME}
+						children={
+							<List className='left-sub-menu' disablePadding>
+								<ListItem
+									className={getActiveClassDashboard(0)}
+									onClick={(e) => handleMenuClick(e, 0, HOME)}
+									id='my-okr-link'
+								>
+									<ObjectiveIcon />
+									<Typography variant='h5'>
+										{props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? (
+											<Tooltip
+												placement='top'
+												arrow
+												classes={{ popper: 'tooltip-alert' }}
+												title={
+													props.confidenceAlertData?.isNewOkrAlert && props.confidenceAlertData?.isConfidenceAlert ? (
+														<List>
+															<ListItem>{t('receivedNewRequest')}</ListItem>
+															<ListItem>{t('updateConfidence')}</ListItem>
+														</List>
+													) : props.confidenceAlertData?.isNewOkrAlert ? (
+														t('receivedNewRequest')
+													) : (
+														t('updateConfidence')
+													)
+												}
+											>
+												<Badge
+													variant='dot'
+													invisible={!props.confidenceAlertData}
+													className='dot-bubble'
+													overlap='circular'
+												></Badge>
+											</Tooltip>
+										) : (
+											''
+										)}
+										{t('myOkrsLabel')}
+									</Typography>
+								</ListItem>
+								<ListItem
+									className={getActiveClassDashboard(1)}
+									onClick={(e) => handleMenuClick(e, 1, HOME)}
+									id='team-okr-link'
+								>
+									<TeamIcon />
+									<Typography variant='h5'>{t('TeamOkrsLabel')}</Typography>
+								</ListItem>
+								<ListItem
+									className={getActiveClassDashboard(5)}
+									onClick={(e) => handleMenuClick(e, 5, HOME)}
+									id='alignment-map-link'
+								>
+									<AlignIcon />
+									<Typography variant='h5'>{t('alignmentMaps')}</Typography>
+								</ListItem>
+								{props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID && (
+									<ListItem
+										className={getActiveClassDashboard(4)}
+										onClick={(e) => handleMenuClick(e, 4, HOME)}
+										id='org-chart-link'
+									>
+										<OrgChartIcon />
+										<Typography variant='h5'>{t('orgChartLabel')}</Typography>
+									</ListItem>
+								)}
+								{props?.userDetail?.directReports && (
+									<ListItem
+										className={getActiveClassDashboard(2)}
+										onClick={(e) => handleMenuClick(e, 2, HOME)}
+										id='direct-report-link'
+									>
+										<DirectReportsIcon />
+										<Typography variant='h5'>{t('DirectReportsLable')}</Typography>
+									</ListItem>
+								)}
+							</List>
+						}
+					/>
+				</ListItem>
+				<ListItem>
+					<LeftMenuItem
+						btnIcon={<EngageIcon />}
+						btnText={
+							<Badge
+								invisible={!props.checkInResult?.isAlert}
+								variant='dot'
+								className='dot-bubble'
+								overlap='circular'
+							></Badge>
+						}
+						btnTooltip={t('engageLabel')}
+						btnId={'engage-link'}
+						isActive={props.currentRoute === ENGAGE}
+						children={
+							<List className='left-sub-menu' disablePadding>
+								{/* <ListItem
+									id='one-to-one-link'
+									className={props.currentRoute === ENGAGE && currentEngageTab === 0 ? 'active' : ''}
+									onClick={(e) => handleMenuClick(e, 0, ENGAGE)}
+								>
+									<RequestOneOnOneIcon />
+									<Typography variant='h5'>{t('requestOnLabel')}</Typography>
+								</ListItem> */}
+								<ListItem
+									id='feedback-link'
+									className={props.currentRoute === ENGAGE && currentEngageTab === 1 ? 'active' : ''}
+									onClick={(e) => handleMenuClick(e, 1, ENGAGE)}
+								>
+									<GiveFeedbackIcon />
+									<Typography variant='h5'>{t('feedbackLabel')}</Typography>
+								</ListItem>
+								{!props.isFutureCycle && (
+									<ListItem
+										id='check-ins-link'
+										className={props.currentRoute === ENGAGE && currentEngageTab === 2 ? 'active' : ''}
+										onClick={(e) => handleMenuClick(e, 2, ENGAGE)}
+									>
+										<CheckInsIcon />
+										<Typography variant='h5'>
+											<Tooltip placement='top' arrow classes={{ popper: 'tooltip-alert' }} title={''}>
+												<Badge
+													invisible={!props.checkInResult?.isAlert}
+													variant='dot'
+													className='dot-bubble'
+													overlap='circular'
+												></Badge>
+											</Tooltip>
+											{t('checkInsLabel')}
+										</Typography>
+									</ListItem>
+								)}
+							</List>
+						}
+					/>
+				</ListItem>
+				{/* <ListItem>
+					<LeftMenuItem
+						btnIcon={<PerformanceIcon />}
+						btnTooltip={t('performanceLabel')}
+						btnId={'perform-link'}
+						children={
+							<List className='left-sub-menu' disablePadding>
+								<ListItem id='my-assessment-link'>
+									<SelfReviewIcon />
+									<Typography variant='h5'>{t('myAssessment')}</Typography>
+								</ListItem>
+								<ListItem id='my-team-assessment-link'>
+									<TeamReviewIcon />
+									<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
+								</ListItem>
+							</List>
+						}
+					/>
+				</ListItem> */}
+				{/* <ListItem>
+					<OKRButton
+						icon={<RewardsIcon />}
+						title={t('rewardsLabel')}
+						tooltipPlacement={'right'}
+						id={'recognize-link'}
+					/>
+				</ListItem> */}
+				{tenantData && tenantData.paidServiceTypeId > 0 && (
+					<ListItem>
+						<LeftMenuItem
+							btnIcon={<LearnLinkIcon />}
+							btnTooltip={t('learnLabel')}
+							btnId={'learn-link'}
+							children={
+								<List className='left-sub-menu' disablePadding>
+									<ListItem id='academy-link' onClick={props.handleNavigateToLearning}>
+										<LearningIcon />
+										<Typography variant='h5'>{t('academyLabel')}</Typography>
+									</ListItem>
+									{/* <ListItem id='academy-plus-link' onClick={props.handleNavigateToLearning}>
+										<LearningPlusIcon />
+										<Typography variant='h5'>{t('academyPlusLabel')}</Typography>
+									</ListItem> */}
+								</List>
+							}
+						/>
+					</ListItem>
+				)}
+				<ListItem>
+					<LeftMenuItem
+						btnIcon={<ReportsLinkIcon />}
+						btnId={'report-link'}
+						btnTooltip={t('reports')}
+						isActive={props.currentRoute === REPORTS}
+						children={
+							<List className='left-sub-menu' disablePadding>
+								<ListItem
+									className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 0 ? 'active' : ''}`}
+									onClick={(e) => {
+										handleMenuClick(e, 0, 'REPORTS');
+									}}
+									id='my-report-link'
+								>
+									<ReportsIcon />
+									<Typography variant='h5'>{t('myReportsLabel')}</Typography>
+								</ListItem>
+								<ListItem
+									className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 1 ? 'active' : ''}`}
+									onClick={(e) => {
+										handleMenuClick(e, 1, 'REPORTS');
+									}}
+									id='team-report-link'
+								>
+									<TeamReportsIcon />
+									<Typography variant='h5'>{t('teamReportsLabel')}</Typography>
+								</ListItem>
+								<ListItem
+									className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 2 ? 'active' : ''}`}
+									onClick={(e) => {
+										props.updateRoute('/reports');
+										handleMenuClick(e, 2, 'REPORTS');
+									}}
+									id='org-report-link'
+								>
+									<OrgReportsIcon />
+									<Typography variant='h5'>{t('orgReportLabel')}</Typography>
+								</ListItem>
+								{props?.userDetail?.roleId === 1 && props?.userDetail?.directReports && (
+									<ListItem
+										className={`${props.currentRoute === REPORTS && props.dashboardCurrentTab === 3 ? 'active' : ''}`}
+										onClick={(e) => {
+											props.updateRoute('/reports');
+											handleMenuClick(e, 3, 'REPORTS');
+										}}
+										id='download-link'
+									>
+										<DownloadIcon />
+										<Typography variant='h5'>{t('downloadableReports')}</Typography>
+									</ListItem>
+								)}
+							</List>
+						}
+					/>
+				</ListItem>
+			</List>
+		</Box>
+	);
+};

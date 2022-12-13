@@ -1,7 +1,6 @@
-import React, { Fragment, useState, useEffect } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Route, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
-// import ProductFruits from 'react-product-fruits';
 import SignIn from '../containers/Guest/SignIn';
 import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
@@ -34,6 +33,9 @@ import {
 	VALID_ROUTES,
 	REPORTS,
 	TEAM_VIEW,
+	FEEDBACK,
+	ENGAGE,
+	DASHBOARD,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
@@ -54,8 +56,10 @@ import Logout from '../components/Logout';
 import { resetOkr } from '../action/myGoal';
 import { useLocation } from 'react-router-dom';
 import FreeTrial from '../containers/Guest/FreeTrial';
+import Feedback from '../components/Engagement/Feedback';
+import { Engagement } from '../components/Engagement';
+import Home from '../components/HomePage';
 // import { GApageView } from './utils';
-import Footer from '../containers/Footer';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -63,38 +67,9 @@ export default function AppRoutes(props) {
 	const [loginAs, setLoginAs] = useState(
 		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
 	);
-	//	const location = useLocation();
 	// useEffect(() => {
 	// 	process.env.REACT_APP_ENV === 'trial' && GApageView(window.location.pathname + window.location.search);
 	// }, [location.pathname]);
-	useEffect(() => {
-		window.addEventListener('productfruits_card_custom_btn_click', (e) => {
-			if (e.detail.id == 'my-button-1') {
-				switchUser(e, 'user', HOME);
-				window.productFruits.api.tours.advanceToNextStep(4281);
-			} else if (e.detail.id == 'my-button-2') {
-				switchUser(e, 'user', HOME);
-				window.productFruits.api.tours.advanceToNextStep(2503);
-			} else if (e.detail.id == 'my-button-3') {
-				switchUser(e, 'user', HOME);
-				window.productFruits.api.tours.advanceToNextStep(2500);
-			}
-		});
-		return () => {
-			window.removeEventListener('productfruits_card_custom_btn_click', (e) => {
-				if (e.detail.id == 'my-button-1') {
-					switchUser(e, 'user', HOME);
-					window.productFruits.api.tours.advanceToNextStep(4281);
-				} else if (e.detail.id == 'my-button-2') {
-					switchUser(e, 'user', HOME);
-					window.productFruits.api.tours.advanceToNextStep(2503);
-				} else if (e.detail.id == 'my-button-3') {
-					switchUser(e, 'user', HOME);
-					window.productFruits.api.tours.advanceToNextStep(2500);
-				}
-			});
-		};
-	}, []);
 	// useEffect(() => {
 	// 	GApageView(window.location.pathname + window.location.search);
 	// }, [location.pathname]);
@@ -388,25 +363,19 @@ export default function AppRoutes(props) {
 		} else {
 			url = url.replace('/', '');
 		}
-
+		// store.dispatch(updateRoute('/' + url));
 		checkForAuthorization(url);
 
 		const currentRoute = getLocalStorageItem('currentRoute');
-
-		// let username = userDetail?.firstName + ' ' + userDetail?.lastName
-
-		// const userInfo = {
-		// 	username: username,
-		// };
 
 		return (
 			<Fragment>
 				{currentRoute === ADMIN ? (
 					<div className={`admin-wrapper wrapper`}>
-						<AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} />
+						{/* <AdminHeader {...props} switchUser={switchUser} loginAs={loginAs} /> */}
+						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
 						<main role='main' className={'page-container main-wrapper'}>
 							{props.children}
-							{/* <ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} /> */}
 						</main>
 					</div>
 				) : (
@@ -417,11 +386,9 @@ export default function AppRoutes(props) {
 							className={`page-container ${url === 'people-view' ? 'people-main-wrapper' : 'main-wrapper'}`}
 						>
 							{props.children}
-							{/* <ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} /> */}
 						</main>
 					</div>
 				)}
-				{/* <Footer {...props} /> */}
 			</Fragment>
 		);
 	};
@@ -474,7 +441,8 @@ export default function AppRoutes(props) {
 
 			<RenderRoute>
 				<PrivateRoute path={ADMIN} exact component={Admin} />
-				<Route path='/' exact component={Dashboard} />
+				<Route path='/' exact component={Home} />
+				<PrivateRoute path={DASHBOARD} exact component={Home} />
 				<PrivateRoute path='/forbidden' exact component={Forbidden} />
 				<PrivateRoute path={HOME} exact component={Dashboard} />
 				<PrivateRoute path={MY_GOAL} exact component={MyGoal} />
@@ -485,6 +453,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={REPORTS} exact component={Reports} />
 				<PrivateRoute path={INSIGHT} exact component={Insight} />
 				<PrivateRoute path={TEAM_VIEW} exact component={TeamView} />
+				<PrivateRoute path={ENGAGE} exact component={Engagement} />
 			</RenderRoute>
 		</Switch>
 	);

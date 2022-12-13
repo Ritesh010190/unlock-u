@@ -202,7 +202,7 @@ export default class DirectReportsMap extends SampleBase {
 									id='diagram'
 									ref={(diagram) => (diagramInstance = diagram)}
 									width={'100%'}
-									height={'calc(100vh - 221px)'}
+									height={'calc(100vh - 210px)'}
 									//height={'1500px'}
 									tool={DiagramTools.ZoomPan}
 									nodeTemplate={template.bind(this)}

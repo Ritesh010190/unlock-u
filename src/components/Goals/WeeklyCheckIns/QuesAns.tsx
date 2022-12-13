@@ -218,6 +218,26 @@ export const QuesAns: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					</Box>
+				) : viewToShow === 'noYetCheckedPlanning' ? (
+					<Box className='ques-ans-area'>
+						<Box className='checkins-no-data'>
+							<Box className='no-record'>
+								<AnimatedIcon
+									className='no-record-img'
+									width={'296'}
+									type='image/svg+xml'
+									alt={'Not Yet Checked In'}
+									imagePath={NotYetCheckedIn}
+								/>
+								<Typography variant='h2'>{t('notYetCheckedInLabelDRs')}</Typography>
+								<Typography>
+									{t('notYetCheckedInSecondaryText', {
+										userName: `${selectedUser?.firstName} ${selectedUser?.lastName}`,
+									})}
+								</Typography>
+							</Box>
+						</Box>
+					</Box>
 				) : (
 					<Box className='ques-ans-list'>
 						{checkInData &&

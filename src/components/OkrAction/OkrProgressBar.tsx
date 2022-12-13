@@ -39,6 +39,8 @@ import { CancelIcon, TickIcon } from '../../config/svg/Action';
 import SfEditor from '../Admin/CommonComponent/SfEditor/SfEditor';
 import { toolbarProgressSettings } from '../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import { KrConfidence } from '../Common/KrConfidence';
+import CkEditor from '../Common/CkEditor/CkEditor';
+import { progressRemovePlugin } from '../Common/CkEditor/CkEditorEnums';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
 	const {
@@ -772,16 +774,18 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<Typography variant='h5' className='popper-progress-title'>
 									{t('updateCommentlevel')}
 								</Typography>
-								<SfEditor
-									{...props}
+								<CkEditor									{...props}
 									key={okr.krId}
 									enableTagging={true}
-									toolbarSettings={toolbarProgressSettings}
-									placeholder={t('progressNotePlaceholdarText')}
+									placeHolderText={t('progressNotePlaceholdarText')}
 									handleEditorChange={(value: string) => {
 										setNotesContent(value);
 									}}
 									value={notesContent}
+									extraConfig={{toolbar:'Custom',
+									toolbar_Custom: [],}}
+								removedPlugins ={progressRemovePlugin}
+
 									// isDisabled={!showNotes}
 								/>
 							</Box>
@@ -1125,15 +1129,17 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<Typography variant='h5' className='popper-progress-title'>
 									{t('updateCommentlevel')}
 								</Typography>
-								<SfEditor
+								<CkEditor
 									{...props}
 									key={okr.krId}
 									enableTagging={true}
-									toolbarSettings={toolbarProgressSettings}
-									placeholder={t('progressNotePlaceholdarText')}
+									removedPlugins ={progressRemovePlugin}
+									placeHolderText={t('progressNotePlaceholdarText')}
 									handleEditorChange={(value: string) => {
 										setNotesContent(value);
 									}}
+									extraConfig={{toolbar:'Custom',
+									toolbar_Custom: [],}}
 									value={notesContent}
 									// isDisabled={!showNotes}
 								/>

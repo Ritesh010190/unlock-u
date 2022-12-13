@@ -1,7 +1,7 @@
-import { Avatar, Box, ClickAwayListener, Drawer, List, ListItem, Typography } from '@material-ui/core';
+import { Avatar, Box, Chip, ClickAwayListener, Drawer, List, ListItem, Typography } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SwitchUserIcon, UserProfileIcon } from '../../config/svg/CommonSvg';
+import { OrgChartIcon, SwitchUserIcon, UserMgtIcon, UserProfileIcon } from '../../config/svg/CommonSvg';
 import { LogoutIcon } from '../../config/svg/ProfileSvg';
 import { getUserName, getUserDetails } from '../../config/utils';
 import GlobalSearch from './GlobalSearch';
@@ -13,11 +13,20 @@ import {
 	removeLocalStorageItem,
 	setLocalStorageItem,
 } from '../../services/StorageService';
-import { checkPermission } from '../../config/rolePermission';
-import { impersonateUser } from '../Admin/AdminConstant';
+import { adminTabPermission, checkPermission } from '../../config/rolePermission';
+import {
+	impersonateUser,
+	viewOrganizationManagementPage,
+	viewRoleManagement,
+	viewUserManagementPage,
+} from '../Admin/AdminConstant';
 import { useSnackbar } from 'notistack';
-import { HOME } from '../../config/app-url';
+import { ADMIN, HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
+import { UnlockOkrIcon } from '../../config/svg/DrawerSvg';
+import Logo from '../../images/okr-logo.svg';
+import { RoleIcon } from '../../config/svg/formElementIcons';
+import { SettingIcon } from '../../config/svg/CommonSvgIcon';
 
 export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	const { open, handleClose, setProfileOpen, getPermissionResult } = props;
@@ -43,7 +52,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	};
 
 	const onSelectedUser = (selectedUser: any) => {
-		setLoader(true);
+		props.showLoader(true);
 		handleImpersonateCall(selectedUser[0]);
 	};
 
@@ -63,6 +72,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			removeLocalStorageItem('currentUser');
 			removeLocalStorageItem('globalBackUrl');
 			props.getEmployeePermission(undefined, history);
+			props.currentDashboardTab(0);
 			props.resetOkr();
 			history.push(HOME);
 			props.updateRoute(HOME);
@@ -92,7 +102,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			impersonatedById: userDetail?.impersonatedById,
 			impersonatedByUserName: userDetail.impersonatedByUserName,
 		};
-		setLoader(true);
+		props.showLoader(true);
 		let response = await props.impersonateUser(data);
 		if (response.data && response.data.status === 200) {
 			setLocalStorageItem('userDetail', JSON.stringify(response.data.entity));
@@ -102,6 +112,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			handleClose();
 			props.resetOkr();
 			setLocalStorageItem('currentRoute', HOME);
+			props.currentDashboardTab(0);
 			history.push(HOME);
 			props.updateRoute(HOME);
 			props.switchUser(e, 'user', HOME);
@@ -117,22 +128,44 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 		setShowGlobalSearch(false);
 	};
 
+	let employeePermissions = [];
+	if (
+		props.getPermissionStatus === 'success' &&
+		props.getPermissionResult &&
+		props.getPermissionResult.employeePermissions
+	) {
+		employeePermissions = props.getPermissionResult.employeePermissions;
+	}
+
+	const handleAdminMenu = (e: any, tabToOpen: number) => {
+		props.currentDashboardTab(tabToOpen);
+		props.updateRoute('/admin');
+		props.switchUser(e, 'admin', ADMIN);
+		handleClose(e);
+	};
+
+	const handleActiveAdminClass = (tab: any) => {
+		if (props.currentRoute === ADMIN) {
+			if (props.dashboardCurrentTab === tab) {
+				return 'active';
+			} else {
+				return '';
+			}
+		} else {
+			return '';
+		}
+	};
+
 	return (
-		<Drawer
-			className='profile-setting-drawer'
-			anchor='right'
-			open={open}
-			onClose={handleClose}
-			id='profile-setting-drawer'
-		>
+		<Box className={`profile-sub-panel ${!adminTabPermission(employeePermissions) ? 'no-admin-settings' : ''}`}>
 			<Box className='profile-inner-wrapper'>
 				{loader && <LinearLoader />}
-				<Box className='user-account-info'>
-					<Box className='user-info-wrap'>
+
+				<Box className='user-info user-info-account'>
+					<Box className='user-img'>
 						<Avatar
 							id='profile-avatar'
 							src={userDetail.imagePath ? userDetail.imagePath : ''}
-							className='user-setting-avatar'
 							alt={`${userDetail.firstName} ${userDetail.lastName}`}
 						>
 							{userDetail.imagePath
@@ -143,86 +176,147 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 										fullName: null,
 								  })}
 						</Avatar>
-						<Typography>
+					</Box>
+					<Box className='user-info-details'>
+						<Typography variant='body1'>
 							{userDetail?.firstName} {userDetail?.lastName}
 						</Typography>
 						{userDetail?.designation && <Typography variant='h6'>{userDetail?.designation}</Typography>}
-						<Typography variant='subtitle2' className='user-role-chip'>
-							{userDetail?.roleName}
-						</Typography>
+						<Box className='chip-wrapper'>
+							<Chip label={`${userDetail?.roleName}`} />
+						</Box>
 					</Box>
 				</Box>
-				<Box className='user-account-setting'>
-					<Typography variant='h6' className='account-head'>
-						{t('accountSettings')}
-					</Typography>
-					<List>
-						{checkPermission(getPermissionResult?.employeePermissions, impersonateUser) &&
-						!userDetail?.isImpersonatedUser ? (
-							<>
-								<ClickAwayListener onClickAway={handleClickAway}>
-									<ListItem
-										onClick={(e) => setShowGlobalSearch(!showGlobalSearch)}
-										className={showGlobalSearch ? 'activeMenu' : ''}
-									>
-										<Box className='link-txt'>
-											<SwitchUserIcon />
-											<Typography>{t('switchUser')}</Typography>
-										</Box>
-										<Box
-											onClick={(e) => {
-												e.preventDefault();
-												e.stopPropagation();
-											}}
+
+				<Box className='user-settings'>
+					<Box className='user-account-setting'>
+						<Typography variant='h6' className='account-head'>
+							{t('accountSettings')}
+						</Typography>
+						<List>
+							{checkPermission(getPermissionResult?.employeePermissions, impersonateUser) &&
+							!userDetail?.isImpersonatedUser ? (
+								<>
+									<ClickAwayListener onClickAway={handleClickAway}>
+										<ListItem
+											onClick={(e) => setShowGlobalSearch(!showGlobalSearch)}
+											className={showGlobalSearch ? 'activeMenu' : ''}
 										>
-											{showGlobalSearch && (
-												<GlobalSearch
-													{...props}
-													module={'profile'}
-													customClass={'user-quick-search-type2'}
-													placeHolderText={t('searchPeopleText')}
-													customId={'profile-user-src'}
-													onSelectedUser={onSelectedUser}
-													fetchCycleUsers={true}
-												/>
-											)}
+											<Box className='link-txt'>
+												<SwitchUserIcon />
+												<Typography>{t('switchUser')}</Typography>
+											</Box>
+											<Box
+												onClick={(e) => {
+													e.preventDefault();
+													e.stopPropagation();
+												}}
+											>
+												{showGlobalSearch && (
+													<GlobalSearch
+														{...props}
+														module={'profile'}
+														customClass={'user-quick-search-type2'}
+														placeHolderText={t('searchPeopleText')}
+														customId={'profile-user-src'}
+														onSelectedUser={onSelectedUser}
+														fetchCycleUsers={true}
+													/>
+												)}
+											</Box>
+										</ListItem>
+									</ClickAwayListener>
+								</>
+							) : (
+								<></>
+							)}
+							{userDetail?.isImpersonatedUser && (
+								<ListItem onClick={(e) => handleSwitchBack(e)}>
+									<Box className='link-txt'>
+										<SwitchUserIcon />
+										<Typography>{t('switchBack')}</Typography>
+									</Box>
+								</ListItem>
+							)}
+							<ListItem
+								onClick={(e) => {
+									handleClose(e);
+									setProfileOpen(true);
+								}}
+							>
+								<Box className='link-txt'>
+									<UserProfileIcon />
+									<Typography>{t('myProfile')}</Typography>
+								</Box>
+							</ListItem>
+							{!userDetail?.isImpersonatedUser && (
+								<ListItem onClick={logoutUser}>
+									<Box className='link-txt'>
+										<LogoutIcon />
+										<Typography>{t('logout')}</Typography>
+									</Box>
+								</ListItem>
+							)}
+						</List>
+					</Box>
+					{adminTabPermission(employeePermissions) ? (
+						<Box className='user-account-setting admin-settings'>
+							<Typography variant='h6' className='account-head'>
+								{t('adminSettings')}
+							</Typography>
+							<List>
+								{checkPermission(getPermissionResult?.employeePermissions, viewUserManagementPage) && (
+									<ListItem className={handleActiveAdminClass(0)} onClick={(e) => handleAdminMenu(e, 0)}>
+										<Box className='link-txt'>
+											<UserMgtIcon />
+											<Typography>{t('manageUserLabel')}</Typography>
 										</Box>
 									</ListItem>
-								</ClickAwayListener>
-							</>
-						) : (
-							<></>
-						)}
-						{userDetail?.isImpersonatedUser && (
-							<ListItem onClick={(e) => handleSwitchBack(e)}>
+								)}
+								{checkPermission(getPermissionResult?.employeePermissions, viewRoleManagement) && (
+									<ListItem className={handleActiveAdminClass(1)} onClick={(e) => handleAdminMenu(e, 1)}>
+										<Box className='link-txt'>
+											<RoleIcon />
+											<Typography>{t('role&Permission')}</Typography>
+										</Box>
+									</ListItem>
+								)}
+								{checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) && (
+									<ListItem className={handleActiveAdminClass(2)} onClick={(e) => handleAdminMenu(e, 2)}>
+										<Box className='link-txt'>
+											<OrgChartIcon />
+											<Typography>{t('organizationLabel')}</Typography>
+										</Box>
+									</ListItem>
+								)}
+								{/* <ListItem>
 								<Box className='link-txt'>
-									<SwitchUserIcon />
-									<Typography>{t('switchBack')}</Typography>
+									<SettingIcon />
+									<Typography>{t('settingsLabel')}</Typography>
 								</Box>
-							</ListItem>
-						)}
-						<ListItem
-							onClick={(e) => {
-								handleClose(e);
-								setProfileOpen(true);
-							}}
-						>
-							<Box className='link-txt'>
-								<UserProfileIcon />
-								<Typography>{t('myProfile')}</Typography>
+							</ListItem> */}
+							</List>
+						</Box>
+					) : (
+						<></>
+					)}
+				</Box>
+				<Box className='okr-links'>
+					<List>
+						<ListItem>
+							<Box className='link-txt' onClick={(e) => props.openAboutUs(e, true)}>
+								<UnlockOkrIcon />
+								<Typography>{t('aboutUnlockOKR')}</Typography>
 							</Box>
 						</ListItem>
-						{!userDetail?.isImpersonatedUser && (
-							<ListItem onClick={logoutUser}>
-								<Box className='link-txt'>
-									<LogoutIcon />
-									<Typography>{t('logout')}</Typography>
-								</Box>
-							</ListItem>
-						)}
+						<ListItem>
+							<div className='logo-img'>
+								<img src={Logo} alt={t('HeaderDrawerListLogo')} />
+							</div>
+						</ListItem>
 					</List>
 				</Box>
 			</Box>
-		</Drawer>
+		</Box>
 	);
 };

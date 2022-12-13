@@ -1,4 +1,4 @@
-import React, { useEffect, Fragment } from 'react';
+import React, { Fragment, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { Typography, Box } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
@@ -11,7 +11,6 @@ import { MsalProvider } from '@azure/msal-react';
 import { msalConfig } from './config/azureAuthConfig';
 import { GAinitialize, GApageView, isTrialVersion } from './config/utils';
 import './styles/base.scss';
-import Footer from './containers/Footer';
 import AlertDialog from './components/Common/Dialog';
 import { clearLocalStorage } from './services/StorageService';
 import { WhatsNewAlert } from './components/Common/WhatsNewAlert';
@@ -54,12 +53,7 @@ const App = (props) => {
 		<Fragment>
 			<MsalProvider instance={msalInstance}>
 				<ThemeProvider theme={theme}>
-					{!(window !== window.parent && !window.opener) && (
-						<>
-							<AppRoutes {...props} t={t} />
-							<Footer {...props} t={t} />
-						</>
-					)}
+					{!(window !== window.parent && !window.opener) && <AppRoutes {...props} t={t} />}
 
 					<div className='screenlock-message'>
 						<Box className='screenlock-img'>

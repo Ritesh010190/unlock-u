@@ -69,7 +69,7 @@ export default function AskFeedback(props) {
 	useEffect(() => {
 		if (defaultId === false && requestOneOnOne) {
 			let isPending = false;
-			
+
 			setCheckOneOnOne(isPending);
 			if (isPending === true) {
 				let defaultVal = objective.createdBy !== objective.owner ? objective.owner : objective.createdBy;
@@ -142,8 +142,8 @@ export default function AskFeedback(props) {
 									: t('askFeedbackKr')
 								: t('askFeedbackKr')
 							: type === 'okr'
-							? t('teamsObjectiveMsg', { objectiveType: 'Objective' })
-							: t('teamsObjectiveMsg', { objectiveType: 'KR' }),
+								? t('teamsObjectiveMsg', { objectiveType: 'Objective' })
+								: t('teamsObjectiveMsg', { objectiveType: 'KR' }),
 					selectedUser: isTeamOkr ? owner : [], // set default user if teamsokr
 					submit: isTeamOkr ? true : false, // set submit true if teamsokr
 					employeeIds: isTeamOkr ? [objective.owner] : [], // set employeeIds array if teamsokr
@@ -571,9 +571,8 @@ export default function AskFeedback(props) {
 																	formData.selectedUser.map((item) => (
 																		<ListItem
 																			key={`assign_contributor_${item.employeeId}`}
-																			className={`${
-																				requestOneOnOne && defaultId === item.employeeId ? 'no-background' : ''
-																			}`}
+																			className={`${requestOneOnOne && defaultId === item.employeeId ? 'no-background' : ''
+																				}`}
 																		>
 																			{item.imagePath ? (
 																				<Avatar alt={`${item.firstName} ${item.lastName}`} src={item.imagePath} />
@@ -681,9 +680,8 @@ export default function AskFeedback(props) {
 																		)}
 																	</ListItemAvatar>
 																	<ListItemText
-																		primary={`${objective.askByFirstName ? objective.askByFirstName : ''} ${
-																			objective.askByLastName ? objective.askByLastName : ''
-																		}`}
+																		primary={`${objective.askByFirstName ? objective.askByFirstName : ''} ${objective.askByLastName ? objective.askByLastName : ''
+																			}`}
 																		secondary={
 																			<Fragment>
 																				<Typography component='small' variant='body2'>
@@ -800,20 +798,20 @@ export default function AskFeedback(props) {
 								</Box>
 								{objective.feedbackProvideDetails && objective.feedbackProvideDetails.length > 0
 									? objective.feedbackProvideDetails.map((feedback) => (
-											<Box className='feedback-comments-area view-feedback-area'>
-												<Box className='feedback-comments'>
-													<Box className='comments-zoom-out'>
-														<Box display='flex' justifyContent='space-between'>
-															<Typography variant='body2'>
-																Given By: {feedback.sharedByFirstname} {feedback.sharedByLastname}
-															</Typography>
-															<Typography variant='body2'>{getTime(feedback.sharedByCreatedOn)}</Typography>
-														</Box>
-														<Typography>{feedback.sharedRemark}</Typography>
+										<Box className='feedback-comments-area view-feedback-area'>
+											<Box className='feedback-comments'>
+												<Box className='comments-zoom-out'>
+													<Box display='flex' justifyContent='space-between'>
+														<Typography variant='body2'>
+															Given By: {feedback.sharedByFirstname} {feedback.sharedByLastname}
+														</Typography>
+														<Typography variant='body2'>{getTime(feedback.sharedByCreatedOn)}</Typography>
 													</Box>
+													<Typography>{feedback.sharedRemark}</Typography>
 												</Box>
 											</Box>
-									  ))
+										</Box>
+									))
 									: ''}
 							</Box>
 						</Box>

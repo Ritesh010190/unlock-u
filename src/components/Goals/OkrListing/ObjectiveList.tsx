@@ -442,7 +442,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				dueDate: okr.dueDate,
 				startDate: okr.startDate,
 				isNewKey: false,
-				owner: okr.isCoach === true ? okr.owner : userDetail?.employeeId,
+				owner: userDetail?.employeeId,
 				contributors:[contData]
 			},
 		]);
@@ -1170,7 +1170,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												)}
 											</Box>
 										</Box>
-										{isPastCycle && (
+										{(isPastCycle && !props.isTeamView) && (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -1189,7 +1189,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											/>
 										)}
 
-										{checkIfOkrList() &&
+										{!props.isTeamView && checkIfOkrList() &&
 										findKrStatusPending(okr) &&
 										(checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr)) ? (
 											<OkrFieldActions
@@ -1209,7 +1209,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												{...props}
 											/>
 										) : (
-											checkIfOkrList() &&
+											!props.isTeamView && checkIfOkrList() &&
 											findKrStatusPending(okr) &&
 											(checkOkrOwner(okr) ||
 												checkTeamIdAndOwner(okr) ||
@@ -1234,7 +1234,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											)
 										)}
 
-										{currentUser && !isPastCycle && (
+										{currentUser && !isPastCycle && !props.isTeamView && (
 											<OkrFieldActions
 												peopleViewActions={true}
 												handleListAction={handleListAction}
@@ -1260,21 +1260,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<UserAvatarGroup
 									{...props}
 									contributorDetails={
-										okr.contributors && okr.contributors.length && !okr.isCoach
+										okr.contributors && okr.contributors.length
 											? okr.contributors
 													.slice(1, okr.contributors.length)
 													.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
-											: okr.isCoach
-											? okr.contributors
 											: []
 									}
 									okr={okr}
 									addButtonClassName='add-btn grey-out-section'
 									avatarClassName=''
-									isCoach={okr.isCoach}
 									isButtonVisible={false}
 									max={3}
-									loginUserAvatar={okr.isCoach ? false : okr}
+									loginUserAvatar={okr}
 									currentUser={currentUser}
 									contributorDetailsType={true}
 									isOnHoverVisible={!currentUser && !props.teamsOkr}
@@ -1538,7 +1535,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															''
 														)}
 														{ (
-															checkIfOkrList() &&
+															!props.isTeamView && checkIfOkrList() &&
 															(kr?.owner === userDetail?.employeeId ||
 																checkTeamIdAndCreatedBy(okr) ||
 																checkCanAddKr(okr, kr)) && (
@@ -1561,7 +1558,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																/>
 															)
 														)}
-														{currentUser && !isPastCycle && (
+														{currentUser && !isPastCycle && !props.isTeamView && (
 															<OkrFieldActions
 																peopleViewActions={true}
 																openCFR={openCFR}
@@ -1581,7 +1578,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																}
 															/>
 														)}
-														{isPastCycle && (
+														{isPastCycle && !props.isTeamView && (
 															<OkrFieldActions
 																openCFR={openCFR}
 																setOpenCFR={setOpenCFR}
@@ -1830,7 +1827,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 
 						{checkPermission(props.getPermissionResult?.employeePermissions, createOkrs) ? (
 							<Box className='key-result-action'>
-								{checkIfOkrList() && !isCollaboratorOkr(okr) && checkCanAddKr(okr, null, true) && !props.readOnlyView && (
+								{checkIfOkrList() && !isCollaboratorOkr(okr) && !props.readOnlyView && (
 									<Fragment>
 										<OKRButton
 											className='btn-add-key'

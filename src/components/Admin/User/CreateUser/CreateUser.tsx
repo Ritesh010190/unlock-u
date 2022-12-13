@@ -38,9 +38,11 @@ export const CreateUser: React.FC<any> = (props) => {
 		fileName: '',
 		fileUploaded: false,
 	});
+
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
 	const [isInviteUser, setIsInviteUser] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
 
 	useEffect(() => {
 		if (isEditForm === true && editUserDetails) {
@@ -220,7 +222,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	};
 	const refreshOrgList = () => {
 		props.getManageOrgList();
-	}
+	};
 	const uploadBulkUser = async (e: any) => {
 		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
 			try {

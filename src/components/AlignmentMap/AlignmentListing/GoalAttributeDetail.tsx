@@ -323,7 +323,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 												primary={`<Typography variant='h4'>${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}</Typography>`}
 												secondary={<Typography variant='body2'>{t('mySelfLabel')}</Typography>}
 											/>
-											<Typography variant='subtitle2'>{loggedInUserDetail.designation}</Typography>
+											<Typography variant='subtitle2'>{loggedInUserDetail.emailId}</Typography>
 										</Box>
 									</Box>
 								</Box>

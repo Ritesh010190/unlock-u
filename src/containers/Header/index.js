@@ -16,6 +16,8 @@ import {
 	getConversationById,
 	getNoteById,
 	getStatusReport,
+	isCheckinSubmitted,
+	getConfidenceAlertDetails,
 } from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
 import { logoutAction, impersonateUser } from '../../action/signin';
@@ -138,6 +140,8 @@ const mapStateToProps = (state) => {
 		teamCycleData: state.commonReducer.teamCycleDetails,
 		teamCycleDetails1: state.commonReducer.teamCycleDetails,
 		isImpersonateToastShowed: state.usersReducer.isImpersonateToastShowed,
+		confidenceAlertData: state.okrReducer.confidenceAlertData,
+		checkInResult: state.okrReducer.checkInData,
 	};
 };
 
@@ -213,6 +217,8 @@ const mapDispatchToProps = (dispatch) =>
 			isImpersonated,
 			updateImpersonateToastStatus,
 			getStatusReport,
+			isCheckinSubmitted,
+			getConfidenceAlertDetails,
 		},
 		dispatch
 	);

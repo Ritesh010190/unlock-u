@@ -23,6 +23,79 @@ import { PersonalFeedbackIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { AZURE_LOGOUTURI } from '../../config/constant';
 import { ProfileInfoDrawer } from '../Common/ProfileInfoDrawer';
+import { getEncryptString, getQuarterStartEnd } from '../../config/utils';
+import { getVersionDetails } from '../../action/common';
+import Dialog from '@material-ui/core/Dialog';
+import '../../styles/pages/about/about.scss';
+import { Link } from 'react-router-dom';
+import { CloseIcon } from '../../config/svg/GlobalSvg';
+import { useDispatch, useSelector } from 'react-redux';
+import Logo from '../../images/okr-logo.svg';
+
+function SimpleDialog(props) {
+	const { openAboutUs, aboutUsOpen } = props;
+	const dispatch = useDispatch();
+	const { aboutUsDetails } = useSelector((state) => state?.commonReducer);
+	const { t } = useTranslation();
+	let { currentYear } = getQuarterStartEnd();
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const [aboutUsData, setAboutUsData] = useState(null);
+
+	useEffect(() => {
+		dispatch(getVersionDetails());
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	useEffect(() => {
+		if (aboutUsDetails) {
+			const { entity } = aboutUsDetails;
+			entity && setAboutUsData(entity);
+		}
+	}, [aboutUsDetails]);
+
+	return (
+		<Dialog
+			onClose={(e) => openAboutUs(e, false)}
+			aria-labelledby='simple-dialog-title'
+			open={aboutUsOpen}
+			className='about-main-wrapper'
+		>
+			<Link id='close-icon' className='close-icon-right' onClick={(e) => openAboutUs(e, false)}>
+				<CloseIcon />
+			</Link>
+			<div className='about-us-wrapper'>
+				<div className='logo-img'>
+					<img src={Logo} alt={t('HeaderDrawerListLogo')} />
+				</div>
+				<div className='inner'>
+					<div className='about-info'>
+						<Typography>{`${t('version')} ${aboutUsData ? aboutUsData?.version : userDetail?.version}`}</Typography>
+						{/* <p>Product ID: {userDetail.productID}</p> */}
+						<Typography>{`${t('license')} ${aboutUsData ? aboutUsData?.license : userDetail?.license}`}</Typography>
+						{/* <Typography>{`${t('belongsTo')} ${userDetail.belongsTo}`}</Typography> */}
+						<Typography className='about-copy-reserve'>
+							&copy; {currentYear} {t('infoproRights')}
+						</Typography>
+						<p>
+							{/* <Link onClick={(e) => handleMenuClick(e)}>{t('licenseTerms')}</Link>{' '} */}
+							{/* |{' '}
+							<a href='' target='_blank'>
+								{t('thirdPartyNotice')}
+							</a> */}
+							<Link id='terms-of-use' target='_blank' to='/terms-of-use'>
+								{t('licenseTerms')}
+							</Link>
+							<span className='seprator'>|</span>
+							<Link id='privacy-policy' target='_blank' to='/privacy-policy'>
+								{t('privacyPolicy')}
+							</Link>
+						</p>
+					</div>
+					<div className='warning-info'>{t('warningAboutUs')}</div>
+				</div>
+			</div>
+		</Dialog>
+	);
+}
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -32,6 +105,20 @@ export default function MyAccount(props) {
 	const [open, setOpen] = useState(false);
 	const [feedbackRedirection, setFeedbackRedirection] = useState(false);
 	const [showPersonalFeedback, setShowPersonalFeedback] = useState('');
+	const [aboutUsOpen, setAboutUsOpen] = useState(false);
+
+	const openAboutUs = (e, value) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setAboutUsOpen(value);
+		handleClose();
+	};
+
+	const handleMenuClick = (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		return false;
+	};
 
 	useEffect(() => {
 		if (!props.isFederationUserSuccess) {
@@ -39,11 +126,12 @@ export default function MyAccount(props) {
 		}
 	}, []);
 
-	const handleToggle = () => {
-		setOpen((prev) => !prev);
+	const handleClickAway = (e) => {
+		setOpen(false);
 	};
+
 	const handleOpen = () => {
-		setOpen(true);
+		setOpen((prev) => !prev);
 	};
 	const handleClose = (event) => {
 		if (event && anchorRef.current && anchorRef.current.contains(event.target)) {
@@ -70,68 +158,43 @@ export default function MyAccount(props) {
 	};
 
 	return (
-		<Box className='user-tab'>
-			<Tooltip
-				title={userDetail?.isImpersonatedUser ? `${userDetail.firstName} ${userDetail.lastName}` : t('meLabel')}
-				arrow
-			>
-				<IconButton
-					className='profile-btn'
-					type='button'
-					ref={anchorRef}
-					aria-controls={open ? 'menu-list-grow' : undefined}
-					onClick={handleOpen}
-					id='profile-btn'
-				>
-					{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
-						<Avatar className='avatar-type3' src={userDetail.imagePath} />
-					) : userDetail && userDetail.firstName ? (
-						<Avatar className='avatar-type3'>{getUserName(userDetail)}</Avatar>
-					) : (
-						<Avatar></Avatar>
-					)}
-				</IconButton>
-			</Tooltip>
-			<ProfileInfoDrawer
-				{...props}
-				open={open}
-				handleClose={handleClose}
-				profileOpen={profileOpen}
-				setProfileOpen={setProfileOpen}
-			/>
-
-			{/* <Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
-				{({ TransitionProps, placement }) => (
-					<Grow
-						{...TransitionProps}
-						style={{ transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom' }}
+		<>
+			<ClickAwayListener onClickAway={(e) => handleClickAway(e)}>
+				<Box className='user-tab'>
+					<Tooltip
+						title={userDetail?.isImpersonatedUser ? `${userDetail.firstName} ${userDetail.lastName}` : t('meLabel')}
+						arrow
+						placement='right'
 					>
-						<Paper className=''>
-							<ClickAwayListener onClickAway={handleClose}>
-								<MenuList id='menu-list-grow'>
-									<MenuItem className='profile-btn' onClick={handleClose} id='profile-link'>
-										<MaterialLink underline='none' to={'#'} onClick={() => setProfileOpen(true)}>
-											<ProfileIcon />
-											<Typography>{t('profile')}</Typography>
-										</MaterialLink>
-									</MenuItem>
-
-									{getLocalStorageItem('LoginAs') === 'user' && (
-										<MenuItem className='logout-btn pfeedback-btn' id='feedback-link' onClick={openPersonalFeedback}>
-											<PersonalFeedbackIcon />
-											<Typography>{t('myPF')}</Typography>
-										</MenuItem>
-									)}
-									<MenuItem className='logout-btn' onClick={logoutUser} id='logout-link'>
-										<LogoutIcon />
-										<Typography>{t('logout')}</Typography>
-									</MenuItem>
-								</MenuList>
-							</ClickAwayListener>
-						</Paper>
-					</Grow>
-				)}
-			</Popper> */}
+						<IconButton
+							className='profile-btn'
+							type='button'
+							ref={anchorRef}
+							aria-controls={open ? 'menu-list-grow' : undefined}
+							onClick={handleOpen}
+							id='profile-btn'
+						>
+							{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
+								<Avatar src={userDetail.imagePath} />
+							) : userDetail && userDetail.firstName ? (
+								<Avatar>{getUserName(userDetail)}</Avatar>
+							) : (
+								<Avatar></Avatar>
+							)}
+						</IconButton>
+					</Tooltip>
+					{open && (
+						<ProfileInfoDrawer
+							{...props}
+							open={open}
+							handleClose={handleClose}
+							profileOpen={profileOpen}
+							setProfileOpen={setProfileOpen}
+							openAboutUs={openAboutUs}
+						/>
+					)}
+				</Box>
+			</ClickAwayListener>
 			{feedbackRedirection && Boolean(showPersonalFeedback) && (
 				<PersonalFeedbackMenu
 					{...props}
@@ -144,6 +207,7 @@ export default function MyAccount(props) {
 				/>
 			)}
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
-		</Box>
+			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
+		</>
 	);
 }

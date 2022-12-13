@@ -227,6 +227,22 @@
 	@include flex;
 	align-items: center;
 	margin-top: 1em;
+	.action-btn {
+		padding: 0px;
+		background: none;
+		@include border-radius(100%);
+		margin-left: 1em;
+		svg {
+			width: 18px;
+			height: 18px;
+			path {
+				fill: $color-primary1;
+			}
+		}
+		&:hover {
+			background: none;
+		}
+	}
 }
 
 /**date field**/

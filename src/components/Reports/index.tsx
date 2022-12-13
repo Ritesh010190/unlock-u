@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment } from 'react';
 import { Box } from '@material-ui/core';
-import { Header } from './Header';
+import { ReportHeader } from './Header';
 import { ReportTabPanel } from './HeaderTabs';
 import { useTranslation } from 'react-i18next';
 import '../../styles/pages/reports/reportLayout.scss';
@@ -13,11 +13,14 @@ import NoReports from './NoReports';
 import TeamLoadDistribution from './TeamLoadDistribution';
 import { GAevent, isTrialVersion } from '../../config/utils';
 import { Enums } from '../../config/enums';
+import DownloadReports from '../Admin/Header/DownloadReports';
+// import { ReportsPart2 } from './ReportsPart2';
 
 const Reports = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [tabSelectedTeam, setTabSelectedTeam] = useState<any>(0);
 	const { t } = useTranslation();
+	const [isReportDataAvailable, setIsReportDataAvailable] = useState<boolean>(true);
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue === 1) {
 			isTrialVersion() && GAevent('TeamReports', 'Clicked Team Reports Inside Reports Section', 'Team Reports');
@@ -25,8 +28,8 @@ const Reports = (props: any) => {
 			isTrialVersion() && GAevent('OrgReports', 'Clicked Org Reports Inside Reports Section', 'Org Reports');
 		}
 		setTabSelected(newValue);
+		props.currentDashboardTab(newValue);
 	};
-	const [isReportDataAvailable, setIsReportDataAvailable] = useState<boolean>(true);
 
 	useEffect(() => {
 		return () => {
@@ -34,11 +37,15 @@ const Reports = (props: any) => {
 		};
 	}, []);
 
+	useEffect(() => {
+		setTabSelected(props.dashboardCurrentTab);
+	}, [props.dashboardCurrentTab]);
+
 	return (
 		<>
 			{isReportDataAvailable && props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID ? (
 				<Fragment>
-					<Header
+					<ReportHeader
 						tabSelected={tabSelected}
 						setTabSelectedTeam={setTabSelectedTeam}
 						handleTabChange={handleTabChange}
@@ -71,6 +78,9 @@ const Reports = (props: any) => {
 							{/* <ReportTabPanel value={tabSelected} index={3}>
 								<ReportsPart2 {...props} />
 							</ReportTabPanel> */}
+							<ReportTabPanel value={tabSelected} index={3}>
+								<DownloadReports {...props} />
+							</ReportTabPanel>
 						</Box>
 					</Box>
 				</Fragment>

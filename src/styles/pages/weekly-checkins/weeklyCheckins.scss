@@ -11,14 +11,15 @@
 		h5 {
 			color: $color-primary2;
 			opacity: 0.5;
-			margin-left: 0.625em;
+			//margin-left: 0.625em;
 			&.red {
 				color: $color-text-info;
 				opacity: 1;
 			}
 		}
 		.check-ins-head-left {
-			@include flex;
+			//@include flex;
+			display: block;
 			@include align-items(baseline);
 		}
 		.check-ins-head-right {
@@ -37,6 +38,8 @@
 		@include border-radius(6px);
 		@include flex;
 		@include justify-content('space-between');
+		position: relative;
+		overflow: hidden;
 		.col-one {
 			width: 100%;
 			padding: 0 30px;
@@ -53,6 +56,7 @@
 		.check-ins-content-head {
 			padding: 40px 0 20px;
 			@include flex;
+			position: relative;
 			.user-avatar {
 				width: 80px;
 				height: 80px;
@@ -75,7 +79,7 @@
 			padding-bottom: 0.625em;
 			position: absolute;
 			left: 0;
-			top: -24px;
+			top: 10px;
 			a {
 				color: $color-primary1;
 				font-style: normal;
@@ -100,6 +104,96 @@
 
 		.user-quick-search-type2 {
 			margin-top: 1.25em;
+			min-width: 348px !important;
+			.rbt-menu#async-pagination {
+				min-width: 350px !important;
+			}
+		}
+
+		/** check-ins right side bar css start here**/
+		.action-btn {
+			width: 24px;
+			height: 24px;
+			@include border-radius(100%);
+			margin-top: 16px;
+			margin-left: -12px;
+			padding: 0px;
+			z-index: 9;
+			border: 1.4px solid transparent;
+			.MuiTouchRipple-root {
+				display: none;
+			}
+			&:hover {
+				background: none;
+			}
+			&.right-icon {
+				border: 1.4px solid $color-primary1;
+				background: $color-primary1;
+				svg {
+					width: 10px;
+					height: 10px;
+					path {
+						fill: $color-white;
+						stroke: $color-white;
+						stroke-width: 2px;
+					}
+				}
+			}
+			&.cancel-icon {
+				svg {
+					width: 20px;
+					height: 20px;
+				}
+				&:hover {
+					background: $color-secondary2;
+				}
+			}
+		}
+		.check-ins-right-sidebar {
+			padding-left: 0px;
+			border-left: 1px solid $color-hover;
+			background: $color-bg-form;
+			@include border-radius(0px 6px 6px 0px);
+			position: absolute;
+			right: 0;
+			top: 0px;
+			height: 100%;
+			width: 30px;
+
+			.check-ins-direct-reportees {
+				width: 431px;
+				padding: 45px 30px;
+				border-left: 1px solid $color-hover;
+				background: $color-bg-form;
+				@include border-radius(0px 6px 6px 0px);
+				position: absolute;
+				right: -400px;
+				top: 0px;
+				height: 100%;
+				@include transition(0.1s);
+				&.active {
+					right: 0px;
+					@include box-shadow(-3px 0px 10px rgba($color-primary2, 0.12));
+				}
+				&:hover {
+					right: 0px;
+					@include box-shadow(-3px 0px 10px rgba($color-primary2, 0.12));
+					z-index: 9;
+					&.active {
+						z-index: 0;
+					}
+				}
+				&.redirect-active {
+					right: -400px;
+					box-shadow: none;
+				}
+				.member-list-wrap {
+					height: 100%;
+				}
+			}
+		}
+		.loading-center {
+			min-height: 300px;
 		}
 	}
 }
@@ -139,55 +233,20 @@
 	.rbt-aux {
 		display: none;
 	}
-	// .rbt-input-main {
-	// 	padding: 0 2em 0 2.6875em;
-	// 	height: 50px;
-	// 	font-weight: $font-weight-regular;
-	// 	font-size: $font-size-h5;
-	// 	line-height: $line-height4;
-	// 	color: $color-primary2;
-	// 	max-width: 390px;
-	// 	width: 100%;
-	// 	border: none;
-	// 	border-bottom: 1.4px solid rgba($color-input-field, 0.5);
-	// 	background: url(../../../images/search-icon.svg) no-repeat 6px center;
-	// 	background-size: 14px;
-	// 	background-color: $color-white;
-	// 	position: relative;
-	// 	z-index: 2;
-	// 	&:focus {
-	// 		background: url(../../../images/search-icon-blue.svg) no-repeat 6px center;
-	// 		background-size: 14px;
-	// 	}
-	// }
-	// .rbt-menu {
-	// 	width: 100% !important;
-	// 	max-width: 390px !important;
-	// 	border: 0px;
-	// 	@include panel-shadow;
-	// 	margin-top: -3.125em;
-	// 	padding: 3.125em 0 0 0;
-	// 	margin-left: -0.625em;
-	// 	@include border-radius(6px);
-	// 	z-index: 1;
-	// 	max-height: 384px !important;
-	// 	a {
-	// 		&.disabled {
-	// 			cursor: default;
-	// 		}
-	// 	}
-	// }
 }
 
 /**member list css start here**/
 .reportees-members {
 	margin-top: 2.25em;
-
+	height: 100%;
 	> h5 {
-		padding: 0 0.625em !important;
+		//padding: 0 0.625em !important;
 	}
 	.reportees-members-list {
 		margin-top: 0.625em;
+		max-height: 85%;
+		overflow: auto;
+		@include custom-scrollbar;
 		li {
 			padding: 10px 0.625em;
 			@include align-items(flex-start);
@@ -229,6 +288,8 @@
 }
 /* Weekly Checkins Questions Answers */
 .ques-ans-area {
+	padding-right: 30px;
+	min-height: 300px;
 	.ques-ans-head {
 		@include flex;
 		@include justify-content(flex-end);
@@ -570,6 +631,13 @@
 							}
 							.delete-btn {
 								opacity: 1;
+							}
+						}
+						&.not-editable {
+							&:hover {
+								.MuiInputBase-root {
+									border: 1.4px solid transparent;
+								}
 							}
 						}
 						.MuiInputBase-root {

@@ -89,3 +89,13 @@ export const fetchNotificationForTabs = (data) => {
 		}
 	};
 };
+
+export const updateFeedbackRedirectionInfo = (payload) => ({
+	type: actionTypes.FEEDBACK_REDIRECTION_DETAILS,
+	payload,
+});
+
+export const resetFeedbackRedirectionInfo = (payload) => ({
+	type: actionTypes.RESET_FEEDBACK_REDIRECTION_DETAILS,
+	payload,
+});
