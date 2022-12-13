@@ -130,22 +130,13 @@ export const Admin: React.FC<any> = (props: any) => {
 					)}
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={3} className='admin-role-tab'>
-					{settingDropdownSelected ? (
-						<AddPerformanceReview
-							{...props}
-							type={'Add'}
-							settingDropdownSelected={settingDropdownSelected}
-							setSettingDropdownSelected={setSettingDropdownSelected}
-						/>
-					) : (
-						<PerformanceReview
-							{...props}
-							settingDropdownSelected={settingDropdownSelected}
-							setSettingDropdownSelected={setSettingDropdownSelected}
-							setOpenAssessmentForm={setOpenAssessmentForm}
-							openAssessmentForm={openAssessmentForm}
-						/>
-					)}
+					<PerformanceReview
+						{...props}
+						settingDropdownSelected={settingDropdownSelected}
+						setSettingDropdownSelected={setSettingDropdownSelected}
+						setOpenAssessmentForm={setOpenAssessmentForm}
+						openAssessmentForm={openAssessmentForm}
+					/>
 				</AdminTabPanel>
 
 				{openRolePermissionDrawer && (tabSelected === 0 || tabSelected === 2) && (
