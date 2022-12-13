@@ -1178,5 +1178,14 @@
 	"manageForms":"Manage Forms",
 	"addForms":"Add Forms",
 	"addForm":"Add Form",
-	"moreActionsLevel":"More Actions"
+	"moreActionsLevel":"More Actions",
+	"formName":"Form Name",
+	"formNamePlaceHolder":"Enter rating form name",
+	"performEvalueQes":"Performance Evaluation Questions",
+	"performFeedbackQes":"Performance Feedback Questions",
+	"quesCommentBox":"These questions will only have a comment box.",
+	"enterQuestion":"Enter Question",
+	"questionLabel":"Question",
+	"addQuestion":"Add Questions",
+	"addFormNote":"You can add up to 150 questions."
 }
