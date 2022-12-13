@@ -16,6 +16,7 @@ import { MainDrawer } from '../../CommonComponent/MainDrawer';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	console.log('PerformanceReview ===> ', props);
+	const { openAssessmentForm, setOpenAssessmentForm } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
@@ -28,7 +29,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
-	const [openManageReviewForm, setOpenManageReviewForm] = useState<boolean>(false);
 
 	useEffect(() => {
 		setLoader(true);
@@ -119,14 +119,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			pageSize: pSize,
 		});
 	};
-
 	const handleManageReviewForm = (event: any) => {
-		setOpenManageReviewForm(true);
+		setOpenAssessmentForm(true);
 	};
 	const handleDrawerClose = (event: any, type: string) => {
-		setOpenManageReviewForm(false);
+		setOpenAssessmentForm(false);
 	};
-
 	console.log('PerformanceReview ===> ', performanceReviewList, sortOrder, sortingColumn);
 
 	return (
@@ -380,9 +378,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 			</Box>
-			{openManageReviewForm && (
+			{openAssessmentForm && (
 				<MainDrawer
-					open={openManageReviewForm}
+					open={openAssessmentForm}
 					transitionDuration={{ enter: 500, exit: 1000 }}
 					headerTitle={t('assessmentFormsLevel')}
 					children={<Box className='drawer-inner-content'></Box>}
