@@ -1309,6 +1309,13 @@
 		.MuiTypography-h5 {
 			margin-bottom: 10px;
 		}
+		.ck-editor-box{
+			.ck-editor{
+				.ck-reset_all{
+					display: none;
+				}
+			}
+		}
 		.MuiTextField-root {
 			width: 100%;
 		}
