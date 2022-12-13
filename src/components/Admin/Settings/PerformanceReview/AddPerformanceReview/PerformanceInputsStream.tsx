@@ -5,7 +5,7 @@ import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { CommittedIcon, ManagerRatingIcon, SelfRatingIcon } from '../../../../../config/svg/CommonSvgIcon';
 
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
-	const { performanceFormData } = props;
+	const { performanceFormData, handlePerformanceReviewValueChange } = props;
 	const { t } = useTranslation();
 	console.log('PerformanceInputStream ===> ', performanceFormData);
 
@@ -18,7 +18,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='setting-user-action'>
 					<FormControlLabel
-						control={<Switch name='scoreConsidered' checked={Boolean(performanceFormData?.isOkrProgressPercentage)} />}
+						control={
+							<Switch
+								name='scoreConsidered'
+								checked={Boolean(performanceFormData?.isOkrProgressPercentage)}
+								onChange={handlePerformanceReviewValueChange}
+							/>
+						}
 						label={t('scoreConsidered')}
 					/>
 					<Box className='setting-des'>

@@ -11,16 +11,17 @@ import { CompetencyRatingSettings } from './CompetencyRatingSettings';
 import { DeleteIcon, DraftIcon } from '../../../../../config/svg/CommonSvg';
 import { InformationMessage } from '../../../CommonComponent/InformationMessage';
 import { formatFeedbackDate } from '../../../../../config/utils';
-import { useDispatch } from 'react-redux';
-import { addPerformanceCycle } from '../../../../../action/adminSettings';
+import { useDispatch, useSelector } from 'react-redux';
+import { addPerformanceCycle, performanceRoleAssigned } from '../../../../../action/adminSettings';
 import { getLocalStorageItem } from '../../../../../services/StorageService';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
-	// console.log('AddPerformanceReview ===> ', props);
 	const { setSettingDropdownSelected, type } = props;
-	// console.log(type);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const { performanceReviewRoleList, performanceReviewRoleError } = useSelector(
+		(state: any) => state?.adminSettingReducer
+	);
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 
@@ -43,6 +44,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 	// console.log(completeByDate, selectedDateRange);
 
+	useEffect(() => {
+		dispatch(performanceRoleAssigned());
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	console.log(performanceReviewRoleList, performanceReviewRoleError);
 	useEffect(() => {
 		if (type === 'Add') {
 			setPerformanceFormData({
@@ -125,7 +131,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const handleNameChange = (event: any) => {
+	const handlePerformanceReviewValueChange = (event: any) => {
 		const { value, name, checked } = event?.target;
 
 		if (name === 'performanceReviewName' && value) {
@@ -176,7 +182,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					performanceFormData={performanceFormData}
 					setPerformanceFormData={setPerformanceFormData}
 					performanceReviewError={performanceReviewError}
-					handleNameChange={handleNameChange}
+					handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
 					selectedDateRange={selectedDateRange}
 					setSelectedDateRange={setSelectedDateRange}
 					completeByDate={completeByDate}
@@ -195,6 +201,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					{...props}
 					performanceFormData={performanceFormData}
 					setPerformanceFormData={setPerformanceFormData}
+					handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
 				/>
 			</Box>
 			<Box className='perform-card perform-input-stream'>
@@ -210,6 +217,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					{...props}
 					performanceFormData={performanceFormData}
 					setPerformanceFormData={setPerformanceFormData}
+					handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
 				/>
 			</Box>
 			<Box className='add-perform-action'>

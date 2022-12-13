@@ -18,7 +18,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		performanceFormData,
 		setPerformanceFormData,
 		performanceReviewError,
-		handleNameChange,
+		handlePerformanceReviewValueChange,
 		selectedDateRange,
 		setSelectedDateRange,
 		completeByDate,
@@ -79,7 +79,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							)) ||
 							''
 						}
-						onChange={handleNameChange}
+						onChange={handlePerformanceReviewValueChange}
 						InputLabelProps={{
 							shrink: true,
 						}}
@@ -176,7 +176,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							<Switch
 								name='isOneToOneReview'
 								checked={Boolean(performanceFormData.isOneToOneReview)}
-								onChange={handleNameChange}
+								onChange={handlePerformanceReviewValueChange}
 							/>
 						}
 						label={t('isOneToOneReview')}
