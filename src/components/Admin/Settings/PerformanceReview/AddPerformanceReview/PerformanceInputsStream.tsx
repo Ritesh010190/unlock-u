@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, FormControlLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
@@ -7,6 +7,7 @@ import { CommittedIcon, ManagerRatingIcon, SelfRatingIcon } from '../../../../..
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	const { performanceFormData } = props;
 	const { t } = useTranslation();
+	console.log('PerformanceInputStream ===> ', performanceFormData);
 
 	return (
 		<Box className='col-full '>
@@ -16,7 +17,10 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<Typography>{t('committedOKRsPrg')}</Typography>
 				</Box>
 				<Box className='setting-user-action'>
-					<FormControlLabel control={<Switch name='scoreConsidered' />} label={t('scoreConsidered')} />
+					<FormControlLabel
+						control={<Switch name='scoreConsidered' checked={Boolean(performanceFormData?.isOkrProgressPercentage)} />}
+						label={t('scoreConsidered')}
+					/>
 					<Box className='setting-des'>
 						<Typography variant='h6'>{t('scoreFinalAssessment')}</Typography>
 						<TextField
@@ -24,14 +28,9 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
-							value={'0%'}
+							disabled={!performanceFormData?.isOkrProgressPercentage}
+							value={performanceFormData?.okrProgressPercentage || '0'}
 							name={t('committedOKRsPrg')}
-							//error={''}
-							// helperText={
-							// 	<>
-							// 		<ErrorIcon />
-							// 	</>
-							// }
 							onChange={(e) => {}}
 							InputLabelProps={{
 								shrink: true,
@@ -47,7 +46,10 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<Typography>{t('selfRating')}</Typography>
 				</Box>
 				<Box className='setting-user-action'>
-					<FormControlLabel control={<Switch name='scoreConsidered' />} label={t('scoreConsidered')} />
+					<FormControlLabel
+						control={<Switch name='scoreConsidered' checked={Boolean(performanceFormData.isSelfRatingPercentage)} />}
+						label={t('scoreConsidered')}
+					/>
 					<Box className='setting-des'>
 						<Typography variant='h6'>{t('scoreFinalAssessment')}</Typography>
 						<TextField
@@ -55,14 +57,9 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
-							value={'0%'}
+							disabled={!performanceFormData?.isSelfRatingPercentage}
+							value={performanceFormData?.selfRatingPercentage || '0'}
 							name={t('selfRating')}
-							//error={''}
-							// helperText={
-							// 	<>
-							// 		<ErrorIcon />
-							// 	</>
-							// }
 							onChange={(e) => {}}
 							InputLabelProps={{
 								shrink: true,
@@ -78,7 +75,16 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<Typography>{t('managerRating')}</Typography>
 				</Box>
 				<Box className='setting-user-action'>
-					<FormControlLabel control={<Switch name='scoreConsidered' />} label={t('scoreConsidered')} />
+					<FormControlLabel
+						control={
+							<Switch
+								disabled={true}
+								name='scoreConsidered'
+								checked={Boolean(performanceFormData.isManagerRatingPercentage)}
+							/>
+						}
+						label={t('scoreConsidered')}
+					/>
 					<Box className='setting-des'>
 						<Typography variant='h6'>{t('scoreFinalAssessment')}</Typography>
 						<TextField
@@ -86,14 +92,9 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
-							value={'0%'}
+							disabled={!performanceFormData?.isManagerRatingPercentage}
+							value={performanceFormData?.managerRatingPercentage || '0'}
 							name={t('managerRating')}
-							//error={''}
-							// helperText={
-							// 	<>
-							// 		<ErrorIcon />
-							// 	</>
-							// }
 							onChange={(e) => {}}
 							InputLabelProps={{
 								shrink: true,

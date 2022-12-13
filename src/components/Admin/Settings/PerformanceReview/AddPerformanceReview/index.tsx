@@ -16,9 +16,9 @@ import { addPerformanceCycle } from '../../../../../action/adminSettings';
 import { getLocalStorageItem } from '../../../../../services/StorageService';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
-	console.log('AddPerformanceReview ===> ', props);
+	// console.log('AddPerformanceReview ===> ', props);
 	const { setSettingDropdownSelected, type } = props;
-	console.log(type);
+	// console.log(type);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
@@ -30,6 +30,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	/**
 	 *
 	 */
+	const [isDraftCreated, setIsDraftCreated] = useState<boolean>(false);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const [performanceFormData, setPerformanceFormData] = useState<any>({});
@@ -38,18 +39,44 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		helperText: '',
 		type: '',
 	});
+	const [totalValueCount, setTotalValueCount] = useState<number>(0);
 
-	console.log(completeByDate, selectedDateRange);
+	// console.log(completeByDate, selectedDateRange);
 
 	useEffect(() => {
 		if (type === 'Add') {
 			setPerformanceFormData({
 				performanceReviewName: '',
 				excludedUsersList: [],
-				settingRequest1on1: false,
+				excludedEmployeeId: [],
+				isOneToOneReview: false,
+				isOkrProgressPercentage: true,
+				okrProgressPercentage: 33.33,
+				isSelfRatingPercentage: true,
+				selfRatingPercentage: 33.33,
+				isManagerRatingPercentage: true,
+				managerRatingPercentage: 33.33,
 			});
+			setIsDraftCreated(false);
+		} else if (type === 'edit') {
+			setIsDraftCreated(true);
 		}
 	}, [type]);
+
+	useEffect(() => {
+		let totalValue = 0;
+		if (performanceFormData?.isOkrProgressPercentage) {
+			totalValue = totalValue + performanceFormData?.okrProgressPercentage;
+		}
+		if (performanceFormData?.isSelfRatingPercentage) {
+			totalValue = totalValue + performanceFormData?.selfRatingPercentage;
+		}
+		if (performanceFormData?.isManagerRatingPercentage) {
+			totalValue = totalValue + performanceFormData?.managerRatingPercentage;
+		}
+		totalValue = Math.round(totalValue);
+		setTotalValueCount(totalValue);
+	}, [performanceFormData]);
 
 	const validateForm = () => {
 		if (!performanceFormData?.performanceReviewName) {
@@ -74,23 +101,24 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				startDate: formatFeedbackDate(startDate),
 				endDate: formatFeedbackDate(endDate),
 				reviewDate: formatFeedbackDate(reviewDate),
-				isOneToOneReview: false,
-				isOkrProgressPercentage: true,
-				okrProgressPercentage: 0,
-				isSelfRatingPercentage: true,
-				selfRatingPercentage: 0,
-				managerRatingPercentage: 0,
+				isOneToOneReview: performanceFormData?.isOneToOneReview || false,
+				isOkrProgressPercentage: performanceFormData?.isOkrProgressPercentage || false,
+				okrProgressPercentage: performanceFormData?.okrProgressPercentage || 0,
+				isSelfRatingPercentage: performanceFormData?.isSelfRatingPercentage || true,
+				selfRatingPercentage: performanceFormData?.selfRatingPercentage || 0,
+				managerRatingPercentage: performanceFormData?.managerRatingPercentage || 0,
 				ratingFormType: 1,
 				performanceRoleLinkedFormRequest: [
 					{
 						performanceRoleLinkedFormId: 0,
 						performanceRoleId: 0,
 						ratingFormId: 0,
-						ratingFormName: 'string',
+						ratingFormName: '',
 					},
 				],
-				excludedEmployeeId: [0],
+				excludedEmployeeId: performanceFormData?.excludedEmployeeId,
 			};
+
 			console.log(requestPayload);
 			// const response: any = await dispatch(addPerformanceCycle(requestPayload));
 			// if(response) {}
@@ -108,7 +136,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			});
 		}
 
-		if (name === 'settingRequest1on1') {
+		if (name === 'isOneToOneReview') {
 			setPerformanceFormData({ ...performanceFormData, [name]: checked });
 		} else {
 			setPerformanceFormData({ ...performanceFormData, [name]: value?.trim() });
@@ -116,6 +144,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	};
 	const savePerformanceAsDraft = (e: any) => {
 		console.log('Draft ===> ', performanceFormData);
+		submitPerformanceReviewCreateRequest();
 	};
 	const savePerformanceAsPublish = (e: any) => {
 		console.log('Publish ===> ', performanceFormData);
@@ -160,7 +189,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				<Box className='perform-card-head'>
 					<Typography>{t('performanceInputsStream')}</Typography>
 				</Box>
-				<InformationMessage messageText={t('totalPerformance')} icon={true} />
+				{totalValueCount !== 100 ? <InformationMessage messageText={t('totalPerformance')} icon={true} /> : <></>}
+
 				<PerformanceInputStream
 					{...props}
 					performanceFormData={performanceFormData}
@@ -184,6 +214,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='add-perform-action'>
 				<OKRButton
+					disabled={!isDraftCreated}
 					icon={<DeleteIcon />}
 					handleClick={deletePerformance}
 					className={'btn-link'}
@@ -199,6 +230,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						text={'Save Draft'}
 					/>
 					<OKRButton
+						disabled={!isDraftCreated}
 						handleClick={savePerformanceAsPublish}
 						className={'btn-primary'}
 						id={'btn-publish'}
