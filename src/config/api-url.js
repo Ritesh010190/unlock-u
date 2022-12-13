@@ -307,3 +307,4 @@ export const UNDER_ASSIGNED = `${OkrManagement}/MyGoals/UnderAndOverAssign`;
  */
 export const PERFORMANCE_CYCLE_LIST = `${UserManagement}/PerformanceCycle/List`;
 export const ADD_PERFORMANCE_CYCLE = `${UserManagement}/PerformanceCycle`;
+export const PERFORMANCE_ROLE_ASSIGNED = `${UserManagement}/PerformanceRole/Assigned`;

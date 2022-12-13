@@ -18,7 +18,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		performanceFormData,
 		setPerformanceFormData,
 		performanceReviewError,
-		handleNameChange,
+		handlePerformanceReviewValueChange,
 		selectedDateRange,
 		setSelectedDateRange,
 		completeByDate,
@@ -26,7 +26,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		currentCycleDetails,
 		curCycleData,
 	} = props;
-	console.log('GeneralSettings ===>', performanceFormData);
+	// console.log('GeneralSettings ===>', performanceFormData);
 
 	const { t } = useTranslation();
 	const staticData = {
@@ -79,7 +79,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							)) ||
 							''
 						}
-						onChange={handleNameChange}
+						onChange={handlePerformanceReviewValueChange}
 						InputLabelProps={{
 							shrink: true,
 						}}
@@ -127,7 +127,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
 							maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
 							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-								console.log(new Date(formatDate(start)), range);
+								// console.log(new Date(formatDate(start)), range);
 								range && setCompleteBy(range);
 							}}
 							isDateRangeTextFieldVisible={true}
@@ -174,12 +174,12 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					<FormControlLabel
 						control={
 							<Switch
-								name='settingRequest1on1'
-								checked={performanceFormData.settingRequest1on1}
-								onChange={handleNameChange}
+								name='isOneToOneReview'
+								checked={Boolean(performanceFormData.isOneToOneReview)}
+								onChange={handlePerformanceReviewValueChange}
 							/>
 						}
-						label={t('settingRequest1on1')}
+						label={t('isOneToOneReview')}
 					/>
 					<Typography variant='h6'>{t('requestDes')}</Typography>
 				</Box>

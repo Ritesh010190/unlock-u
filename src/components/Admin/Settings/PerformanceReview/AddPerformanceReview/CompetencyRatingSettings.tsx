@@ -47,6 +47,8 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
+	// console.log('CompetencyRatingSettings ===> ', performanceFormData);
+
 	return (
 		<Box className='competency-rating'>
 			<Tabs className='okr-tab-button' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>

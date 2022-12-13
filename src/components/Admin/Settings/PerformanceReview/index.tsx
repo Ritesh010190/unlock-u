@@ -262,6 +262,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 											<ListItem className='perform-col2'>
 												{record?.status === Enums.TWO ? (
 													<Box className='performance-review-status'>
+														<span className='status'></span>
+														<Chip label={t('publishedLevel')} />
+													</Box>
+												) : record?.status === Enums.THREE ? (
+													<Box className='performance-review-status'>
 														<span className='status published'></span>
 														<Chip label={t('publishedLevel')} />
 													</Box>
@@ -296,7 +301,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 									</Box>
 								))}
 								{/* CREATED RECORD SAMPLE */}
-								<Box className='performance-listing-content'>
+								{/* <Box className='performance-listing-content'>
 									<List component='ul'>
 										<ListItem className='perform-col1'>
 											<Box className='perform-review-name'>
@@ -310,7 +315,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 										</ListItem>
 										<ListItem className='perform-col2'>
 											<Box className='performance-review-status'>
-												<span className='status'></span>
+												<span className='status published'></span>
 												<Chip label={t('publishedLevel')} />
 											</Box>
 										</ListItem>
@@ -333,9 +338,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 											</Box>
 										</ListItem>
 									</List>
-								</Box>
+								</Box> */}
 								{/* DRAFT RECORD SAMPLE */}
-								<Box className='performance-listing-content'>
+								{/* <Box className='performance-listing-content'>
 									<List component='ul'>
 										<ListItem className='perform-col1'>
 											<Box className='perform-review-name'>
@@ -369,7 +374,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 											</Box>
 										</ListItem>
 									</List>
-								</Box>
+								</Box> */}
 							</Box>
 						) : performanceReviewList ? (
 							<Box className='search-not-found'>

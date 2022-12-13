@@ -58,7 +58,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 		return dispatch(getUserById(data));
 	};
 
-	console.log(excludedUseList);
+	// console.log(excludedUseList);
 
 	return (
 		<Box className='manage-user-drawer'>
