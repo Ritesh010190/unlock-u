@@ -11,6 +11,8 @@ import { Enums } from '../../../../../config/enums';
 import { formatDate, formatFeedbackDate } from '../../../../../config/utils';
 import { getLocalStorageItem } from '../../../../../services/StorageService';
 import { addPerformanceCycle } from '../../../../../action/adminSettings';
+import { MainDrawer } from '../../../CommonComponent/MainDrawer';
+import { ExcludeUserDrawer } from './ExcludeUserDrawer';
 
 export const GeneralSettings: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -26,7 +28,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		helperText: '',
 		type: '',
 	});
-
+	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
 	console.log(completeByDate, selectedDateRange);
 
 	const validateForm = () => {
@@ -88,7 +90,12 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 			});
 		}
 	};
-
+	const handleDrawerClose = (event: any, type: string) => {
+		setOpenUserDrawer(false);
+	};
+	const handleExcludeUserClick = (event: any) => {
+		setOpenUserDrawer(true);
+	};
 	return (
 		<Box className='col-full '>
 			<Box className='col-half '>
@@ -191,7 +198,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					{...props}
 					subTitle={' '}
 					helpText={' '}
-					//handleAddUserClick={}
+					handleAddUserClick={handleExcludeUserClick}
 					//assignedUserDetails={assignedUser.length > 0 && assignedUser.map((item: any, index: number) => item)}
 					max={6}
 				/>
@@ -207,6 +214,25 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					<Typography variant='h6'>{t('requestDes')}</Typography>
 				</Box>
 			</Box>
+           {openUserDrawer && (
+					<MainDrawer
+						open={openUserDrawer}
+						transitionDuration={{ enter: 500, exit: 1000 }}
+						headerTitle={'Exclude Users'}
+				       // loader={loader}
+						children={
+							<Box className='drawer-inner-content'>
+								<ExcludeUserDrawer {...props} />
+							</Box>
+						}
+						saveButtonText={t('Exclude')}
+						rightCloseBtn={false}						
+						drawerClassName={'main-drawer-panel '}
+						handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+						handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+						handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+					/>
+			)}
 		</Box>
 	);
 };

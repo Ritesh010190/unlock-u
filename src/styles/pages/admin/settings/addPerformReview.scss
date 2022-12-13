@@ -248,3 +248,14 @@
 		}
 	}
 }
+
+/**exclude manage user drawer css start here**/
+.exclude-mng-user {
+	padding-top: 10px;
+}
+.load-more-box {
+	@include flex;
+	@include justify-content(center);
+	width: 100%;
+	margin-top: 20px;
+}

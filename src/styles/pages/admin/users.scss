@@ -731,7 +731,7 @@
 				padding: 0 0 0 1.25em;
 				position: relative;
 				&.user-col1 {
-					width: 49%;
+					width: 50%;
 					padding-left: 0;
 				}
 				&.user-col2 {
@@ -768,7 +768,7 @@
 					position: relative;
 					@include align-items(flex-start);
 					&.user-col1 {
-						width: 49%;
+						width: 50%;
 						padding-left: 0;
 					}
 					&.user-col2 {
