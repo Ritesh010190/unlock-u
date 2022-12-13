@@ -34,9 +34,9 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 	};
 	const handleExcludeUserClick = (event: any) => {
 		setOpenUserDrawer(true);
-	};	
+	};
 
-return (
+	return (
 		<Box className='col-full '>
 			<Box className='col-half '>
 				<Box className='perform-txt-field'>
