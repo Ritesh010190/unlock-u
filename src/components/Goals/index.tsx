@@ -236,7 +236,7 @@ export const Goals: React.FC<any> = (props) => {
 				}, 3000);
 			}
 		}
-		return () => clearTimeout();
+		return () => clearTimeout(1);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.listOkrSuccess, props.listOkrResult]);
 
