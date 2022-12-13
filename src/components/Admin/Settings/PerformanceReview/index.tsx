@@ -212,9 +212,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 									</ListItem>
 									<ListItem className='perform-col4'>
 										<Typography
-											onClick={(e) => sortUserList(e, 'assesseesCount')}
+											onClick={(e) => sortUserList(e, 'assessesCount')}
 											variant='body2'
-											className={sortingColumn === 'assesseesCount' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											className={sortingColumn === 'assessesCount' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 											id={'assesses'}
 										>
 											<span className='sortable-label'>
@@ -282,7 +282,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 												)}`}</Typography>
 											</ListItem>
 											<ListItem className='perform-col4'>
-												<Typography>{record?.assesseesCount || 0}</Typography>
+												<Typography>{record?.assessesCount || 0}</Typography>
 											</ListItem>
 											<ListItem className='perform-col5'>
 												<Box className='published'>

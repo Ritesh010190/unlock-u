@@ -41,12 +41,14 @@ function a11yProps(index: number) {
 	};
 }
 export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
-	const { performanceFormData } = props;
+	const { performanceFormData, performanceReviewRoleList, performanceReviewRoleError } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>(null);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
+	// console.log('CompetencyRatingSettings ===> ', performanceReviewRoleList, performanceReviewRoleError);
 	// console.log('CompetencyRatingSettings ===> ', performanceFormData);
 
 	return (
@@ -58,54 +60,63 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 			<Box className='competency-tab-panel-wrap'>
 				<CompetencyTabPanel value={tabSelected} index={0}>
 					<Box className='perform-review-role-listing'>
-						<Box className='perform-role-item'>
-							<List disablePadding>
-								<ListItem className='col-1'>
-									<Box>
-										<Typography>Middle Management Level - 2</Typography>
-										<Typography variant='h6'>{t('roleLabel')}</Typography>
-									</Box>
-								</ListItem>
-
-								<ListItem className='col-2'>
-									<Box className='rating-form-name'>
-										<Typography>360 Performance Review</Typography>
-										<Typography variant='h6'>Rating Form</Typography>
-									</Box>
-									<Box className='action-btn-wrap'>
-										<OKRButton className='action-btn' icon={<Visibility />} title={t('preview')} id={`preview-btn`} />
-										<OKRButton
-											className='action-btn'
-											icon={<ChangeTemplateIcon />}
-											title={t('performNoTemplate')}
-											id={`perform-no-temp-btn`}
-											tooltipClassName='tooltip-layout3'
-										/>
-									</Box>
-								</ListItem>
-								<ListItem className='col-3'>
-									<Box>
-										<Typography>230</Typography>
-										<Typography variant='h6'>Assessees</Typography>
-									</Box>
-								</ListItem>
-							</List>
-						</Box>
-						<Box className='perform-role-item before-selected-form'>
-							<List disablePadding>
-								<ListItem className='col-1'>
-									<Box>
-										<Typography>Middle Management Level - 2</Typography>
-										<Typography variant='h6'>{t('roleLabel')}</Typography>
-									</Box>
-								</ListItem>
-								<ListItem className='col-2'>
-									<Box>
-										<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('selectedRatingForm')} />
-									</Box>
-								</ListItem>
-							</List>
-						</Box>
+						{Boolean(performanceReviewRoleList) &&
+						performanceReviewRoleList?.entityList &&
+						performanceReviewRoleList?.entityList.length > 0 ? (
+							performanceReviewRoleList?.entityList.map((record: any) => (
+								<Box className='perform-role-item'>
+									<List disablePadding>
+										<ListItem className='col-1'>
+											<Box>
+												<Typography>{record?.performanceRoleName || ''}</Typography>
+												<Typography variant='h6'>{t('roleLabel')}</Typography>
+											</Box>
+										</ListItem>
+										<ListItem className='col-2'>
+											{selectedTemplateDetails ? (
+												<>
+													<Box className='rating-form-name'>
+														<Typography>360 Performance Review</Typography>
+														<Typography variant='h6'>Rating Form</Typography>
+													</Box>
+													<Box className='action-btn-wrap'>
+														<OKRButton
+															className='action-btn'
+															icon={<Visibility />}
+															title={t('preview')}
+															id={`preview-btn`}
+														/>
+														<OKRButton
+															className='action-btn'
+															icon={<ChangeTemplateIcon />}
+															title={t('performNoTemplate')}
+															id={`perform-no-temp-btn`}
+															tooltipClassName='tooltip-layout3'
+														/>
+													</Box>
+												</>
+											) : (
+												<Box>
+													<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('selectedRatingForm')} />
+												</Box>
+											)}
+										</ListItem>
+										<ListItem className='col-3'>
+											{selectedTemplateDetails ? (
+												<Box>
+													<Typography>{record?.employeeCount || ''}</Typography>
+													{record?.employeeCount ? <Typography variant='h6'>Assessees</Typography> : <></>}
+												</Box>
+											) : (
+												<></>
+											)}
+										</ListItem>
+									</List>
+								</Box>
+							))
+						) : (
+							<></>
+						)}
 					</Box>
 				</CompetencyTabPanel>
 				<CompetencyTabPanel value={tabSelected} index={1}>

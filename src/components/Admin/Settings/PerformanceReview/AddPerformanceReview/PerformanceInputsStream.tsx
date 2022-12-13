@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Box, FormControlLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
@@ -7,7 +7,6 @@ import { CommittedIcon, ManagerRatingIcon, SelfRatingIcon } from '../../../../..
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	const { performanceFormData, handlePerformanceReviewValueChange } = props;
 	const { t } = useTranslation();
-	console.log('PerformanceInputStream ===> ', performanceFormData);
 
 	return (
 		<Box className='col-full '>
@@ -20,7 +19,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<FormControlLabel
 						control={
 							<Switch
-								name='scoreConsidered'
+								name='isOkrProgressPercentage'
 								checked={Boolean(performanceFormData?.isOkrProgressPercentage)}
 								onChange={handlePerformanceReviewValueChange}
 							/>
@@ -30,14 +29,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<Box className='setting-des'>
 						<Typography variant='h6'>{t('scoreFinalAssessment')}</Typography>
 						<TextField
-							id='committed-okr-prg'
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
 							disabled={!performanceFormData?.isOkrProgressPercentage}
 							value={performanceFormData?.okrProgressPercentage || '0'}
-							name={t('committedOKRsPrg')}
-							onChange={(e) => {}}
+							onChange={handlePerformanceReviewValueChange}
+							name={'okrProgressPercentage'}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -53,20 +51,25 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='setting-user-action'>
 					<FormControlLabel
-						control={<Switch name='scoreConsidered' checked={Boolean(performanceFormData.isSelfRatingPercentage)} />}
+						control={
+							<Switch
+								name='isSelfRatingPercentage'
+								onChange={handlePerformanceReviewValueChange}
+								checked={Boolean(performanceFormData.isSelfRatingPercentage)}
+							/>
+						}
 						label={t('scoreConsidered')}
 					/>
 					<Box className='setting-des'>
 						<Typography variant='h6'>{t('scoreFinalAssessment')}</Typography>
 						<TextField
-							id='committed-okr-prg'
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
 							disabled={!performanceFormData?.isSelfRatingPercentage}
 							value={performanceFormData?.selfRatingPercentage || '0'}
-							name={t('selfRating')}
-							onChange={(e) => {}}
+							onChange={handlePerformanceReviewValueChange}
+							name={'selfRatingPercentage'}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -85,7 +88,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						control={
 							<Switch
 								disabled={true}
-								name='scoreConsidered'
+								name='isManagerRatingPercentage'
+								onChange={handlePerformanceReviewValueChange}
 								checked={Boolean(performanceFormData.isManagerRatingPercentage)}
 							/>
 						}
@@ -94,14 +98,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<Box className='setting-des'>
 						<Typography variant='h6'>{t('scoreFinalAssessment')}</Typography>
 						<TextField
-							id='manager-rating'
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
 							disabled={!performanceFormData?.isManagerRatingPercentage}
 							value={performanceFormData?.managerRatingPercentage || '0'}
-							name={t('managerRating')}
-							onChange={(e) => {}}
+							onChange={handlePerformanceReviewValueChange}
+							name={'managerRatingPercentage'}
 							InputLabelProps={{
 								shrink: true,
 							}}

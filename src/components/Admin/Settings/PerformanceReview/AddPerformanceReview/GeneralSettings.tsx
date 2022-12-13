@@ -25,6 +25,8 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		setCompleteBy,
 		currentCycleDetails,
 		curCycleData,
+		cycleDurationError,
+		completeByError,
 	} = props;
 	// console.log('GeneralSettings ===>', performanceFormData);
 
@@ -69,16 +71,16 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						placeholder={t('reviewName')}
 						value={performanceFormData.performanceReviewName || ''}
 						name='performanceReviewName'
-						error={(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.error) || ''}
-						helperText={
-							(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText && (
-								<>
-									<ErrorIcon />
-									{performanceReviewError?.helperText}
-								</>
-							)) ||
-							''
-						}
+						// error={(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.error) || ''}
+						// helperText={
+						// 	(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText && (
+						// 		<>
+						// 			<ErrorIcon />
+						// 			{performanceReviewError?.helperText}
+						// 		</>
+						// 	)) ||
+						// 	''
+						// }
 						onChange={handlePerformanceReviewValueChange}
 						InputLabelProps={{
 							shrink: true,
@@ -86,6 +88,11 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						InputProps={{ 'aria-label': t('performanceReviewName'), disableUnderline: true }}
 					/>
 				</Box>
+				{performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText ? (
+					<Typography style={{ color: 'red' }}>{performanceReviewError?.helperText}</Typography>
+				) : (
+					<></>
+				)}
 				<Box className='perform-txt-field drawer-date-field'>
 					<Box className='field-col-2'>
 						<FormLabel id='set-a-duration' component='legend'>
@@ -113,6 +120,11 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							setSelectedDateRange={setSelectedDateRange}
 							placeholderText={t('selectedDateRange')}
 						/>
+						{cycleDurationError?.type === 'startDate' && cycleDurationError?.helperText ? (
+							<Typography style={{ color: 'red' }}>{cycleDurationError?.helperText}</Typography>
+						) : (
+							<></>
+						)}
 					</Box>
 					<Box className='field-col-2'>
 						<FormLabel id='set-a-duration' component='legend'>
@@ -124,7 +136,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							selectedCycleDetails={curCycleData || {}}
 							// startDateValue={undefined}
 							// endDateValue={undefined}
-							minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
+							minimumDate={selectedDateRange?.end?._d ? new Date(selectedDateRange?.end?._d) : new Date()}
 							maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
 							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 								// console.log(new Date(formatDate(start)), range);
@@ -142,6 +154,11 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							placeholderText={t('selectedDate')}
 						/>
 						<Typography variant='h6'>{t('completeByNote')}</Typography>
+						{completeByError?.type === 'reviewDate' && completeByError?.helperText ? (
+							<Typography style={{ color: 'red' }}>{completeByError?.helperText}</Typography>
+						) : (
+							<></>
+						)}
 					</Box>
 				</Box>
 			</Box>
