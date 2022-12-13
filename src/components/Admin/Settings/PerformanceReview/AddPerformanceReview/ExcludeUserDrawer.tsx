@@ -11,8 +11,8 @@ export const ExcludeUserDrawer: React.FC<any> = (props: any) => {
 	};
 	function a11yProps(index: number) {
 		return {
-			id: `competency-tabpanel-${index}`,
-			'aria-controls': `competency-tabpanel-${index}`,
+			id: `exclude-tabpanel-${index}`,
+			'aria-controls': `exclude-tabpanel-${index}`,
 		};
 	}
 	return (

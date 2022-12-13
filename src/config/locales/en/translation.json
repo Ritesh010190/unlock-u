@@ -1174,5 +1174,8 @@
 	"selectedDateRange":"- Selected date range -",
 	"selectedDate":"- Selected date - ",
 	"excludeLabel":"Exclude",
-	"assessmentFormsLevel":"Assessment Forms"
+	"assessmentFormsLevel":"Assessment Forms",
+	"manageForms":"Manage Forms",
+	"addForms":"Add Forms",
+	"addForm":"Add Form"
 }

@@ -164,3 +164,31 @@
 		}
 	}
 }
+
+/**assessment manage form**/
+.assessment-manage-form {
+	padding: 0 3.75em 1.875em;
+	.drawer-input-field {
+		padding: 0 0 1.875em !important;
+	}
+	.manage-form-list-content {
+		.manage-form-list-row {
+			padding: 0.6875em 0;
+			cursor: pointer;
+			@include transition(0.3s);
+			border-bottom: 1px solid $color-hover;
+			ul {
+				@include flex;
+				@include align-items(center);
+				padding: 0;
+				li {
+					padding: 0 0.75em 0 1.25em;
+					flex: auto;
+				}
+			}
+			&:hover {
+				background: rgba($color-hover, 0.5);
+			}
+		}
+	}
+}
