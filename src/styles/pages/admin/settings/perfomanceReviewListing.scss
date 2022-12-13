@@ -40,6 +40,74 @@
 		li {
 			padding: 0 0.75em 0 1.25em;
 			flex: auto;
+			&.perform-col1 {
+				@include flex;
+				@include justify-content(space-between);
+				.perform-review-name {
+					width: 75%;
+				}
+				.perform-review-actions {
+					@include flex;
+					@include align-items(center);
+					button {
+						padding: 0;
+						min-width: auto;
+						width: 24px;
+						height: 24px;
+						@include border-radius(100%);
+						margin-left: 0.5em;
+						@include transition(0.25s);
+						opacity: 0;
+						svg {
+							width: 14px;
+							height: 14px;
+							path {
+								fill: $color-primary1;
+							}
+						}
+					}
+				}
+			}
+			&.perform-col2 {
+				.performance-review-status {
+					@include flex;
+					@include align-items(center);
+					.status {
+						width: 14px;
+						height: 14px;
+						min-width: 14px;
+						min-height: 14px;
+						border-radius: 100px;
+						border: 1.4px solid $color-primary1;
+						background: $color-white;
+						margin-right: 5px;
+						&.published {
+							background: $color-completed;
+							border-color: $color-completed;
+						}
+						&.no-status {
+							background: transparent;
+							border-color: transparent;
+						}
+					}
+					.MuiChip-root {
+						padding: 0 7px;
+						color: rgba($color-primary2, 0.7);
+						line-height: 1;
+						border: 1px solid $color-bg-tag;
+						&.draft-chip {
+							color: $color-tags;
+							border: 1px solid #fdd4bd;
+							background-color: $color-okr-highlighter;
+						}
+					}
+				}
+			}
+			&.perform-col3 {
+				.MuiTypography-body1 {
+					font-size: $font-size-h5;
+				}
+			}
 			&.perform-col5,
 			&.perform-col6 {
 				.MuiTypography-h4 {
@@ -49,12 +117,26 @@
 					color: $color-secondary1;
 					font-weight: $font-weight-regular;
 				}
+				svg {
+					path {
+						stroke: $color-primary2;
+					}
+				}
 			}
 		}
 	}
 	&:hover {
 		box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
 		z-index: 1;
+		li {
+			&.perform-col1 {
+				.perform-review-actions {
+					button {
+						opacity: 1;
+					}
+				}
+			}
+		}
 	}
 }
 .okr-list-panel-head,
