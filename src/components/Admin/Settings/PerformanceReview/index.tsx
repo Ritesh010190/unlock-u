@@ -23,7 +23,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	// const [showLoadMore, setShowLoadMore] = useState<boolean>(false);
 	const [performanceReviewList, setPerformanceReviewList] = useState<any>(null);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
-	const [sortOrder, setSortOrder] = useState<string>('ASC');
+	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
 
@@ -47,8 +47,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			if (response) {
 				!performanceReviewList && setPerformanceReviewList({ records: [], paggingInfo: {} });
 				if (response && response.data && response.data.status === 200) {
-					const { entity, entityList, paggingInfo } = response.data;
-					const updatedData = { records: entityList, paggingInfo: paggingInfo };
+					const { entity, paggingInfo } = response.data;
+					const { records } = entity;
+					const updatedData = { records: records, paggingInfo: paggingInfo };
 					setPerformanceReviewList(updatedData);
 					setTotalUser(paggingInfo && paggingInfo.totalRecords);
 					setLoader(false);
@@ -155,7 +156,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						<Box className='user-search'></Box>
 					</Box>
 				</Box>
-				{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length === 0 ? (
+				{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
 					<Box className='okr-list-panel-head'>
 						<List component='ul'>
 							<ListItem className='perform-col1'>
@@ -189,14 +190,16 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 							<ListItem className='perform-col5'>
 								<Typography variant='body2' className='sort-title' id={'published-on'}>
 									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('publishedLevel')}</span> <BottomArrowIcon />
+										<span className='txt-wrap'>{t('publishedLevel')}</span>
+										{/* <BottomArrowIcon /> */}
 									</span>
 								</Typography>
 							</ListItem>
 							<ListItem className='perform-col6'>
 								<Typography variant='body2' className='sort-title' id={'created-on'}>
 									<span className='sortable-label'>
-										<span className='txt-wrap'>{t('createdLevel')}</span> <BottomArrowIcon />
+										<span className='txt-wrap'>{t('createdLevel')}</span>
+										{/* <BottomArrowIcon /> */}
 									</span>
 								</Typography>
 							</ListItem>
@@ -205,7 +208,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length === 0 ? (
+				{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
 					<Box className='performance-listing-area'>
 						<Box className='performance-listing-content'>
 							<List component='ul'>
@@ -226,32 +229,22 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 									</Box>
 								</ListItem>
 								<ListItem className='perform-col3'>
-									<Typography variant='body2' className='sort-title' id={'duration'}>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>{t('durationLevel')}</span> <SortingIcon />
-										</span>
-									</Typography>
+									<Typography>Apr 1, 2022 - Jun 31, 2022</Typography>
 								</ListItem>
 								<ListItem className='perform-col4'>
-									<Typography variant='body2' className='sort-title' id={'assesses'}>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>{t('assessesLevel')}</span> <SortingIcon />
-										</span>
-									</Typography>
+									<Typography>500</Typography>
 								</ListItem>
 								<ListItem className='perform-col5'>
-									<Typography variant='body2' className='sort-title' id={'published-on'}>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>{t('publishedLevel')}</span> <SortingIcon />
-										</span>
-									</Typography>
+									<Box className='published'>
+										<Typography variant='h4'>April 1, 2022</Typography>
+										<Typography variant='body2'>Ronald Richards</Typography>
+									</Box>
 								</ListItem>
 								<ListItem className='perform-col6'>
-									<Typography variant='body2' className='sort-title' id={'created-on'}>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>{t('createdLevel')}</span> <SortingIcon />
-										</span>
-									</Typography>
+									<Box className='created'>
+										<Typography variant='h4'>April 1, 2022</Typography>
+										<Typography variant='body2'>Jerome Bell</Typography>
+									</Box>
 								</ListItem>
 							</List>
 						</Box>
