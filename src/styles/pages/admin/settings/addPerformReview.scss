@@ -259,3 +259,39 @@
 	width: 100%;
 	margin-top: 20px;
 }
+
+/**assessment add form css start here**/
+.assessment-add-form {
+	.short-des-text {
+		font-weight: normal !important;
+	}
+	.drawer-blue-bg-full {
+		h5 {
+			margin-bottom: 20px;
+			color: $color-secondary1;
+		}
+		.short-des-text {
+			font-weight: normal;
+			margin-bottom: 20px;
+		}
+	}
+	.ques-row {
+		margin-bottom: 20px;
+		.helperText-bottom {
+			.MuiFormHelperText-root {
+				bottom: -20px !important;
+			}
+		}
+		.delete-icon {
+			@include border-radius(100%);
+			padding: 4px;
+			margin-left: 10px;
+			svg {
+				margin: 0px;
+			}
+		}
+	}
+	.note-text {
+		//margin-top: 20px;
+	}
+}

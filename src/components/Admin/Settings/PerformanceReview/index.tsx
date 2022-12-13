@@ -14,6 +14,7 @@ import LinearLoader from '../../../Common/Loader';
 import { getFullName, getMonthDateYear } from '../../../../config/utils';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { AddPerformanceReview } from './AddPerformanceReview';
+import { AssessmentFormsDrawer } from './AssessmentFormsDrawer';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	console.log('PerformanceReview ===> ', props);
@@ -398,7 +399,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					open={openAssessmentForm}
 					transitionDuration={{ enter: 500, exit: 1000 }}
 					headerTitle={t('assessmentFormsLevel')}
-					children={<Box className='drawer-inner-content'></Box>}
+					children={
+						<Box className='drawer-inner-content'>
+							<AssessmentFormsDrawer {...props} />
+						</Box>
+					}
 					saveButtonText={t('publishLabel')}
 					rightCloseBtn={false}
 					drawerClassName={'main-drawer-panel '}
