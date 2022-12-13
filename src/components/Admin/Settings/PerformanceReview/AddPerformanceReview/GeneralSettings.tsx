@@ -111,6 +111,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							selectionType={'range'}
 							selectedDateRange={selectedDateRange}
 							setSelectedDateRange={setSelectedDateRange}
+							placeholderText={t('selectedDateRange')}
 						/>
 					</Box>
 					<Box className='field-col-2'>
@@ -138,6 +139,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							selectionType={'single'}
 							selectedDateRange={completeByDate}
 							setSelectedDateRange={setCompleteBy}
+							placeholderText={t('selectedDate')}
 						/>
 						<Typography variant='h6'>{t('completeByNote')}</Typography>
 					</Box>
@@ -186,14 +188,14 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 				<MainDrawer
 					open={openUserDrawer}
 					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={'Exclude Users'}
+					headerTitle={t('excludeUsers')}
 					// loader={loader}
 					children={
 						<Box className='drawer-inner-content'>
 							<ExcludeUserDrawer {...props} excludedUseList={excludedUseList} setExcludedUseList={setExcludedUseList} />
 						</Box>
 					}
-					saveButtonText={t('Exclude')}
+					saveButtonText={t('excludeLabel')}
 					rightCloseBtn={false}
 					drawerClassName={'main-drawer-panel '}
 					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
