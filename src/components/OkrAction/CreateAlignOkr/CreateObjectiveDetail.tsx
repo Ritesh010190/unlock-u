@@ -4,7 +4,7 @@ import { Enums } from '../../../config/enums';
 import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from '../../Goals/KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
-import { GAevent } from '../../../config/utils';
+import { GAevent, isTrialVersion } from '../../../config/utils';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { getDueDays, getDueDaysText, getUserDetails } from '../../../config/utils';
 import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
@@ -140,6 +140,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	const validateOkrData = (e: any, type: number) => {
 		setFinalSubmitted(true);
 		if (checkMandatoryFieldforObjective() && checkMandatoryFieldforKR()) {
+			isTrialVersion() && GAevent('SubmitOKR', 'Clicked Submit OKR', 'Submit OKR');
 			setFinalSubmitted(false);
 			handleSaveObjective(e, type);
 		} else {

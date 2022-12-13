@@ -15,6 +15,8 @@ import {
 	getEndDateForEveryMonthForQuarter,
 	getUserDetails,
 	GAmodalView,
+	GAevent,
+	isTrialVersion,
 } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { clone } from 'lodash';
@@ -156,6 +158,12 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 	}, [tabValue]);
 
 	const handleTabChange = (event: any, newValue: Number) => {
+		if (newValue === 1) {
+			isTrialVersion() && GAevent('TeamOKRs', 'Clicked Team OKRs Inside Alignment Maps Section', 'Team OKRs');
+		} else if (newValue === 2) {
+			isTrialVersion() &&
+				GAevent('DirectReports', 'Clicked Direct Reports Inside Alignment Maps Section', 'Direct Reports');
+		}
 		setTabButtonFilter('');
 		setTabValue(newValue);
 		setIsTabChanged(true);
