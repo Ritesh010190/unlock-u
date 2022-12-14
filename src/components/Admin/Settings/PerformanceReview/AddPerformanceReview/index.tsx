@@ -122,7 +122,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	};
 
 	const submitPerformanceReviewCreateRequest = async () => {
-		if (validateForm()) {
+		if (validateForm() && totalValueCount === 100) {
 			setCycleDurationError({
 				error: '',
 				helperText: '',
