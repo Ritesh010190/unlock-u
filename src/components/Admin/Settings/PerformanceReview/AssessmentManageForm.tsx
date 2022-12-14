@@ -320,11 +320,11 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 														}
 													/>
 												)}
-												{openAssessmentForm?.ratingFormType === 'direct' ? (
+												{/* {openAssessmentForm?.ratingFormType === 'direct' ? (
 													<></>
 												) : (
 													<OKRButton icon={<TickIcon />} title={t('moreActionsLevel')} />
-												)}
+												)} */}
 											</Box>
 										</ListItem>
 									</List>
