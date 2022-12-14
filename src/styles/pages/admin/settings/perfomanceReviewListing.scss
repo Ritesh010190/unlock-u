@@ -172,106 +172,161 @@
 	.drawer-input-field {
 		padding: 0 0 1.875em !important;
 	}
-	.okr-list-panel-head,
-	.manage-form-list-content {
-		ul {
-			li {
-				padding: 0 10px;
-				&.manage-form-col1 {
-					width: 32.5%;
-					padding: 0 10px 0 0;
-				}
-				&.manage-form-col2 {
-					width: 17.5%;
-				}
-				&.manage-form-col3 {
-					width: 17.5%;
-				}
-				&.manage-form-col4 {
-					width: 32.5%;
-				}
-			}
-		}
-	}
-	.okr-list-panel-head {
-		ul {
-			li {
-				&:before {
-					bottom: auto;
-					top: 11px;
-				}
-			}
-		}
-	}
-	.manage-form-list-content {
-		padding: 0.6875em 0;
-		cursor: pointer;
-		@include transition(0.3s);
-		border-bottom: 1px solid $color-hover;
-		ul {
-			@include flex;
-			@include align-items(center);
-			padding: 0;
-			li {
-				flex: auto;
-				&.manage-form-col1 {
+	.assessment-listing {
+		.okr-list-panel-head,
+		.assessment-list-content {
+			ul {
+				li {
 					padding: 0 10px;
+					&.assessment-col1 {
+						width: 32.5%;
+						padding: 0 10px 0 0;
+					}
+					&.assessment-col2 {
+						width: 17.5%;
+					}
+					&.assessment-col3 {
+						width: 17.5%;
+					}
+					&.assessment-col4 {
+						width: 32.5%;
+					}
 				}
-				&.manage-form-col2 {
-					.MuiChip-root {
-						padding: 0 7px;
-						color: $color-primary2;
-						line-height: 1;
-						border: 1px solid $color-bg-tag;
-						&.draft-chip {
-							color: $color-tags;
-							border: 1px solid #fdd4bd;
-							background-color: $color-okr-highlighter;
+			}
+		}
+		.okr-list-panel-head {
+			ul {
+				li {
+					&:before {
+						bottom: auto;
+						top: 11px;
+					}
+				}
+			}
+		}
+		.assessment-list-content {
+			padding: 0.6875em 0;
+			cursor: pointer;
+			@include transition(0.3s);
+			border-bottom: 1px solid $color-hover;
+			ul {
+				@include flex;
+				@include align-items(center);
+				padding: 0;
+				li {
+					flex: auto;
+					&.assessment-col1 {
+						padding: 0 10px;
+					}
+					&.assessment-col2 {
+						.MuiChip-root {
+							padding: 0 7px;
+							color: $color-primary2;
+							line-height: 1;
+							border: 1px solid $color-bg-tag;
+							&.draft-chip {
+								color: $color-tags;
+								border: 1px solid #fdd4bd;
+								background-color: $color-okr-highlighter;
+							}
+						}
+					}
+					&.assessment-col3,
+					&.assessment-col4 {
+						.MuiTypography-body2 {
+							color: $color-secondary1;
+							font-weight: $font-weight-regular;
+							line-height: $line-height2;
+						}
+					}
+					&.assessment-col4 {
+						@include flex;
+						@include justify-content(space-between);
+						.assessment-actions {
+							@include flex;
+							@include align-items(center);
+							button {
+								padding: 0;
+								min-width: auto;
+								width: 24px;
+								height: 24px;
+								@include border-radius(100%);
+								margin-left: 5px;
+								@include transition(0.25s);
+								opacity: 0;
+								svg {
+									width: 14px;
+									height: 14px;
+									path {
+										fill: $color-primary1;
+									}
+								}
+							}
+							&.visible {
+								opacity: 1;
+							}
 						}
 					}
 				}
-				&.manage-form-col3,
-				&.manage-form-col4 {
-					.MuiTypography-body2 {
-						color: $color-secondary1;
-						font-weight: $font-weight-regular;
-						line-height: $line-height2;
-					}
-				}
-				&.manage-form-col4 {
-					@include flex;
-					@include justify-content(space-between);
-					.manage-form-actions {
-						@include flex;
-						@include align-items(center);
-						button {
-							padding: 0;
-							min-width: auto;
-							width: 24px;
-							height: 24px;
-							@include border-radius(100%);
-							margin-left: 5px;
-							@include transition(0.25s);
-							opacity: 0;
-							svg {
-								width: 14px;
-								height: 14px;
-								path {
-									fill: $color-primary1;
-								}
+			}
+			&:hover {
+				background: rgba($color-hover, 0.5);
+				li {
+					&.assessment-col4 {
+						.assessment-actions {
+							button {
+								opacity: 1;
 							}
 						}
 					}
 				}
 			}
 		}
-		&:hover {
-			background: rgba($color-hover, 0.5);
-			li {
-				&.manage-form-col4 {
-					.manage-form-actions {
-						button {
-							opacity: 1;
+		&.assessment-template-listing {
+			.okr-list-panel-head,
+			.assessment-list-content {
+				ul {
+					li {
+						padding: 0 10px;
+						&.assessment-col1 {
+							width: 40%;
+							padding: 0 10px 0 0;
+						}
+						&.assessment-col4 {
+							width: 25%;
+						}
+					}
+				}
+			}
+			.assessment-list-content {
+				ul {
+					li {
+						&.assessment-col1 {
+							padding: 0 10px;
+							.apply-btn {
+								margin-right: 10px;
+								width: 30px;
+								height: 30px;
+								background-color: $color-white;
+								border: 1.4px solid rgba($color-input-field, 0.5);
+								@include border-radius(100px);
+								color: $color-primary1;
+								svg {
+									width: 14px;
+									height: 14px;
+									path {
+										fill: rgba($color-input-field, 0.5);
+									}
+								}
+								&:hover {
+									border: 1.4px solid $color-primary1;
+									svg {
+										path {
+											fill: $color-primary1;
+										}
+									}
+								}
+							}
 						}
 					}
 				}

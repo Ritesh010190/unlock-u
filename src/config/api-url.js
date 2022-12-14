@@ -308,7 +308,9 @@ export const UNDER_ASSIGNED = `${OkrManagement}/MyGoals/UnderAndOverAssign`;
 export const PERFORMANCE_CYCLE_LIST = `${UserManagement}/PerformanceCycle/List`;
 export const ADD_PERFORMANCE_CYCLE = `${UserManagement}/PerformanceCycle`;
 export const PERFORMANCE_ROLE_ASSIGNED = `${UserManagement}/PerformanceRole/Assigned`;
+export const PERFORMANCE_CYCLE_OVERLAP = `${UserManagement}/PerformanceCycle/Overlap`;
+export const PERFORMANCE_CYCLE_EMPLOYEE = `${UserManagement}/PerformanceCycleEmployee/List`;
 // Rating Form API Url list
-export const RATING_FORM_LIST = `${UserManagement}/RatingForm/RatingFormList`;
+export const RATING_FORM_LIST = `${UserManagement}/RatingForm/List`;
 export const RATING_FORM = `${UserManagement}/RatingForm`;
 export const RATING_FORM_DETAILS = `${UserManagement}/RatingForm/RatingFormDetails`;

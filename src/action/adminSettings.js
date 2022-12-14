@@ -1,8 +1,9 @@
 import {
 	addPerformanceCycleAPI,
+	cycleDateOverlapAPI,
+	performanceCycleExcludeEmployeeListAPI,
 	performanceCycleListAPI,
 	performanceRoleAssignedAPI,
-	ratingFormAPI,
 	ratingFormCreateAPI,
 	ratingFormDeleteAPI,
 	ratingFormDetailsDeleteAPI,
@@ -80,15 +81,21 @@ export const performanceRoleAssignedForCodeValue = (data) => {
 	};
 };
 
+export const performanceCycleExcludeEmployeeList = (data) => {
+	return () => {
+		return performanceCycleExcludeEmployeeListAPI(data);
+	};
+};
+
 export const ratingFormList = (data) => {
 	return () => {
 		return ratingFormListAPI(data);
 	};
 };
 
-export const ratingForm = (data) => {
+export const cycleDateOverlap = (data) => {
 	return () => {
-		return ratingFormAPI(data);
+		return cycleDateOverlapAPI(data);
 	};
 };
 
