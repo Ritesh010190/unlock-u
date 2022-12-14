@@ -85,7 +85,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 						onSelectedUser={onSelectedUser}
 						removeUser={removeUser}
 						addKey={''}
-						fieldLabel={t('askingForLabelPF')}
+						fieldLabel={''}
 						fetchCycleUsers={true}
 						customClass={'user-quick-search-type2'}
 						customId={'give-pf-src'}
