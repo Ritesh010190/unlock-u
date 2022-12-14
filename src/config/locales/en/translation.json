@@ -1187,5 +1187,8 @@
 	"enterQuestion":"Enter Question",
 	"questionLabel":"Question",
 	"addQuestion":"Add Questions",
-	"addFormNote":"You can add up to 150 questions."
+	"addFormNote":"You can add up to 150 questions.",
+	"addFormInfo":"Because the performance cycle is still running, the template will not be added in the current cycle.",
+	"quesType":"Questions Type",
+	"saveDraft":"Save Draft"
 }

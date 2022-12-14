@@ -298,7 +298,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						handleClick={savePerformanceAsDraft}
 						className={'btn-link'}
 						id={'btn-save-draft'}
-						text={'Save Draft'}
+						text={t('saveDraft')}
 					/>
 					<OKRButton
 						disabled={!isDraftCreated}
