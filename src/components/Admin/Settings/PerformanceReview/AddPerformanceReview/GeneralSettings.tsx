@@ -193,7 +193,6 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						performanceFormData?.excludedUsersList.map((item: any, index: number) => item)
 					}
 					max={6}
-					isOnHoverVisible={false}
 				/>
 				<Typography variant='h6'>{t('excludeUsersNote')}</Typography>
 			</Box>
