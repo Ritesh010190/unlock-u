@@ -166,7 +166,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 						{reviewFormList && reviewFormList?.records && reviewFormList?.records.length > 0 ? (
 							<Box className='okr-list-panel-head'>
 								<List component='ul' disablePadding>
-									<ListItem className='manage-form-col1'>
+									<ListItem className='assessment-col1'>
 										<Typography
 											variant='body2'
 											onClick={(e) => sortUserList(e, 'name')}
@@ -179,7 +179,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 											</span>
 										</Typography>
 									</ListItem>
-									<ListItem className='manage-form-col2'>
+									<ListItem className='assessment-col2'>
 										<Typography
 											variant='body2'
 											onClick={(e) => sortUserList(e, 'isPublish')}
@@ -192,7 +192,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 											</span>
 										</Typography>
 									</ListItem>
-									<ListItem className='manage-form-col3'>
+									<ListItem className='assessment-col3'>
 										<Typography
 											variant='body2'
 											onClick={(e) => sortUserList(e, 'createdOn')}
@@ -205,7 +205,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 											</span>
 										</Typography>
 									</ListItem>
-									<ListItem className='manage-form-col4'>
+									<ListItem className='assessment-col4'>
 										<Typography
 											variant='body2'
 											onClick={(e) => sortUserList(e, 'updatedOn')}
