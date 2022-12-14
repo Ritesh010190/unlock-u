@@ -8,6 +8,7 @@ import {
 	ListItemText,
 	Typography,
 	TablePagination,
+	Tooltip,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import {
@@ -26,11 +27,13 @@ import { PopperMenu } from '../../CommonComponent/PopperMenu';
 import { useDispatch } from 'react-redux';
 import { ratingFormList } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
+import { getFullName, getMonthDateYear } from '../../../../config/utils';
 
 export const AssessmentManageForm: React.FC<any> = (props: any) => {
-	const { setLoader } = props;
+	const { setLoader, openAssessmentForm } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const maxLen = 15;
 
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -39,12 +42,16 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 	const [pageIndex, setPageIndex] = useState<any>(0);
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
+	const [sortOrder, setSortOrder] = useState<string>('asc');
+	const [sortingColumn, setSortingColumn] = useState<string>('');
 
 	useEffect(() => {
 		getRatingFormListDetails({
 			publishType: 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
 			finder: searchTextArray,
 			pageIndex: 1,
+			sortingText: sortingColumn,
+			order: sortOrder,
 			pageSize: pageSize,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -52,8 +59,9 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 
 	const getRatingFormListDetails = async (requestPayload: any) => {
 		setLoader(true);
+		// delete requestPayload.order;
 		const response: any = await dispatch(ratingFormList(requestPayload));
-		console.log('getRatingFormListDetails ===> ', response);
+		// console.log('getRatingFormListDetails ===> ', response);
 		if (response) {
 			!reviewFormList && setReviewFormList({ records: [] });
 			if (response && response.data && response.data.status === 200) {
@@ -76,6 +84,8 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 			publishType: 1,
 			finder: searchTextArray,
 			pageIndex: newPage,
+			sortingText: sortingColumn,
+			order: sortOrder,
 			pageSize: pageSize,
 		});
 	};
@@ -88,8 +98,29 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 			publishType: 1,
 			finder: searchTextArray,
 			pageIndex: 1,
+			sortingText: sortingColumn,
+			order: sortOrder,
 			pageSize: pSize,
 		});
+	};
+	const sortUserList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		if (column === sortingColumn) {
+			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+			newSortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+		} else {
+			setSortOrder('desc');
+		}
+
+		getRatingFormListDetails({
+			publishType: 1,
+			finder: searchTextArray,
+			pageIndex: 1,
+			sortingText: column,
+			order: newSortOrder,
+			pageSize: pageSize,
+		});
+		setSortingColumn(column);
 	};
 
 	const handleClose = () => {
@@ -98,12 +129,16 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className='assessment-manage-form'>
-			<Box className='drawer-input-field add-user-field'>
-				<OKRButton className='add-btn2' id={'add-member-btn'} icon={<AddIconSvg />} color='primary' />
-				<Typography variant='subtitle1'>
-					<em>{t('addForm')}</em>
-				</Typography>
-			</Box>
+			{openAssessmentForm?.ratingFormType === 'direct' ? (
+				<></>
+			) : (
+				<Box className='drawer-input-field add-user-field'>
+					<OKRButton className='add-btn2' id={'add-member-btn'} icon={<AddIconSvg />} color='primary' />
+					<Typography variant='subtitle1'>
+						<em>{t('addForm')}</em>
+					</Typography>
+				</Box>
+			)}
 			<Fragment>
 				<Box className='user-list-pagination'>
 					{totalUser ? (
@@ -128,120 +163,164 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='assessment-listing'>
 					<Fragment>
-						<Box className='okr-list-panel-head'>
-							<List component='ul' disablePadding>
-								<ListItem className='assessment-col1'>
-									<Typography
-										variant='body2'
-										className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
-										id='sort-name'
-									>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>
-												{'Template Name'} <SortingIcon />
+						{reviewFormList && reviewFormList?.records && reviewFormList?.records.length > 0 ? (
+							<Box className='okr-list-panel-head'>
+								<List component='ul' disablePadding>
+									<ListItem className='assessment-col1'>
+										<Typography
+											variant='body2'
+											onClick={(e) => sortUserList(e, 'name')}
+											className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>
+													{'Template Name'} <SortingIcon />
+												</span>
 											</span>
-										</span>
-									</Typography>
-								</ListItem>
-								<ListItem className='assessment-col2'>
-									<Typography
-										variant='body2'
-										className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
-										id='sort-email'
-									>
-										<span className={`sortable-label `}>
-											<span className='txt-wrap'>
-												{'Status'} <SortingIcon />
+										</Typography>
+									</ListItem>
+									<ListItem className='assessment-col2'>
+										<Typography
+											variant='body2'
+											onClick={(e) => sortUserList(e, 'isPublish')}
+											className={sortingColumn === 'isPublish' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										>
+											<span className={`sortable-label `}>
+												<span className='txt-wrap'>
+													{'Status'} <SortingIcon />
+												</span>
 											</span>
-										</span>
-									</Typography>
-								</ListItem>
-								<ListItem className='assessment-col3'>
-									<Typography
-										variant='body2'
-										className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
-										id='sort-email'
-									>
-										<span className={`sortable-label `}>
-											<span className='txt-wrap'>
-												{'Created'} <SortingIcon />
+										</Typography>
+									</ListItem>
+									<ListItem className='assessment-col3'>
+										<Typography
+											variant='body2'
+											onClick={(e) => sortUserList(e, 'createdOn')}
+											className={sortingColumn === 'createdOn' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										>
+											<span className={`sortable-label `}>
+												<span className='txt-wrap'>
+													{'Created'} <SortingIcon />
+												</span>
 											</span>
-										</span>
-									</Typography>
-								</ListItem>
-								<ListItem className='assessment-col4'>
-									<Typography
-										variant='body2'
-										className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
-										id='sort-email'
-									>
-										<span className={`sortable-label `}>
-											<span className='txt-wrap'>
-												{'Last Updated'} <SortingIcon />
+										</Typography>
+									</ListItem>
+									<ListItem className='assessment-col4'>
+										<Typography
+											variant='body2'
+											onClick={(e) => sortUserList(e, 'updatedOn')}
+											className={sortingColumn === 'updatedOn' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										>
+											<span className={`sortable-label `}>
+												<span className='txt-wrap'>
+													{'Last Updated'} <SortingIcon />
+												</span>
 											</span>
-										</span>
-									</Typography>
-								</ListItem>
-							</List>
-						</Box>
+										</Typography>
+									</ListItem>
+								</List>
+							</Box>
+						) : (
+							<></>
+						)}
+						{reviewFormList && reviewFormList?.records && reviewFormList?.records.length > 0 ? <></> : <></>}
 						<Box className='assessment-list-content'>
-							<List component='ul' disablePadding>
-								<ListItem className='assessment-col1'>
-									<Typography>Annual Performance Review</Typography>
-								</ListItem>
-								<ListItem className='assessment-col2'>
-									<Chip label={t('publishedLevel')} />
-								</ListItem>
-								<ListItem className='assessment-col3'>
-									<Box>
-										<Typography>April 1, 2022</Typography>
-										<Typography variant='body2'>Robert Fox</Typography>
-									</Box>
-								</ListItem>
-								<ListItem className='assessment-col4'>
-									<Box className=''>
-										<Typography>April 1, 2022</Typography>
-										<Typography variant='body2'>Robert Fox</Typography>
-									</Box>
-									<Box className={`assessment-actions ${popperMenuClicked ? 'visible' : ''}`}>
-										<OKRButton icon={<Visibility />} title={t('preview')} />
-										<OKRButton icon={<EditIcon />} title={t('editLabel')} />
-										<PopperMenu
-											popperClassName={'popper-menu manage-form-popper-menu'}
-											anchorEl={anchorEl}
-											handleClose={handleClose}
-											includeKebabMenu={true}
-											menuClicked={popperMenuClicked}
-											setPopperMenuClicked={setPopperMenuClicked}
-											{...props}
-											children={
-												<>
-													<ListItem>
-														<ListItemAvatar>
-															<EditIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('editLabel')} />
-													</ListItem>
+							{reviewFormList?.records.map((record: any) => {
+								const creatureName = getFullName(record?.createdByDetails);
+								const userFullName = getFullName(record?.updatedByDetails);
 
-													<ListItem>
-														<ListItemAvatar>
-															<CloneIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('clone')} />
-													</ListItem>
+								return (
+									<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
+										<ListItem className='assessment-col1'>
+											{record?.name && record?.name.length > 35 ? (
+												<Tooltip arrow title={record?.name || ''}>
+													<Typography>{record?.name.substring(0, 35)}...</Typography>
+												</Tooltip>
+											) : (
+												<Typography>{record?.name || ''}</Typography>
+											)}
+										</ListItem>
+										<ListItem className='assessment-col2'>
+											{record?.isPublish ? <Chip label={t('publishedLevel')} /> : <Chip label={t('draftLevel')} />}
+										</ListItem>
+										<ListItem className='assessment-col3'>
+											<Box>
+												<Typography>{getMonthDateYear(record?.createdOn)}</Typography>
+												{/* <Typography variant='body2'>{getFullName(record?.createdByDetails)}</Typography> */}
+												{creatureName && creatureName.length > maxLen ? (
+													<Tooltip arrow title={creatureName} aria-label='Email'>
+														<Typography variant='body2'>{creatureName.substring(0, maxLen)}...</Typography>
+													</Tooltip>
+												) : (
+													<Typography variant='body2'>{creatureName}</Typography>
+												)}
+											</Box>
+										</ListItem>
+										<ListItem className='assessment-col4'>
+											<Box className=''>
+												<Typography>{getMonthDateYear(record?.updatedOn)}</Typography>
+												{userFullName && userFullName.length > maxLen ? (
+													<Tooltip arrow title={userFullName} aria-label='Email'>
+														<Typography variant='body2'>{userFullName.substring(0, maxLen)}...</Typography>
+													</Tooltip>
+												) : (
+													<Typography variant='body2'>{userFullName}</Typography>
+												)}
+											</Box>
+											<Box className='assessment-actions'>
+												<OKRButton icon={<Visibility />} title={t('preview')} />
+												{openAssessmentForm?.ratingFormType === 'direct' ? (
+													<></>
+												) : (
+													<OKRButton icon={<EditIcon />} title={t('editLabel')} />
+												)}
+												{openAssessmentForm?.ratingFormType === 'direct' ? (
+													<></>
+												) : (
+													<PopperMenu
+														popperClassName={'popper-menu manage-form-popper-menu'}
+														anchorEl={anchorEl}
+														handleClose={handleClose}
+														includeKebabMenu={true}
+														menuClicked={popperMenuClicked}
+														setPopperMenuClicked={setPopperMenuClicked}
+														{...props}
+														children={
+															<>
+																<ListItem>
+																	<ListItemAvatar>
+																		<EditIcon />
+																	</ListItemAvatar>
+																	<ListItemText primary={t('editLabel')} />
+																</ListItem>
 
-													<ListItem>
-														<ListItemAvatar>
-															<DeleteIcon />
-														</ListItemAvatar>
-														<ListItemText primary={t('delete')} />
-													</ListItem>
-												</>
-											}
-										/>
-									</Box>
-								</ListItem>
-							</List>
+																<ListItem>
+																	<ListItemAvatar>
+																		<CloneIcon />
+																	</ListItemAvatar>
+																	<ListItemText primary={t('clone')} />
+																</ListItem>
+
+																<ListItem>
+																	<ListItemAvatar>
+																		<DeleteIcon />
+																	</ListItemAvatar>
+																	<ListItemText primary={t('delete')} />
+																</ListItem>
+															</>
+														}
+													/>
+												)}
+												{openAssessmentForm?.ratingFormType === 'direct' ? (
+													<OKRButton icon={<TickIcon />} title={t('moreActionsLevel')} />
+												) : (
+													<></>
+												)}
+											</Box>
+										</ListItem>
+									</List>
+								);
+							})}
 						</Box>
 					</Fragment>
 				</Box>

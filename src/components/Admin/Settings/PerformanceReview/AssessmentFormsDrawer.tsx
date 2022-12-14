@@ -5,7 +5,7 @@ import { AssessmentManageForm } from './AssessmentManageForm';
 import { AssessmentAddForm } from './AssessmentAddForm';
 
 export const AssessmentFormsDrawer: React.FC<any> = (props: any) => {
-	const { assessmentTabSelected, setAssessmentTabSelected } = props;
+	const { assessmentTabSelected, setAssessmentTabSelected, openAssessmentForm } = props;
 	const { t } = useTranslation();
 	const handleTabChange = (event: any, newValue: Number) => {
 		setAssessmentTabSelected(newValue);
@@ -16,31 +16,38 @@ export const AssessmentFormsDrawer: React.FC<any> = (props: any) => {
 			'aria-controls': `assessment-tabpanel-${index}`,
 		};
 	}
+
 	return (
 		<Fragment>
-			<Tabs
-				className='okr-tabs drawer-tabs'
-				value={assessmentTabSelected}
-				onChange={handleTabChange}
-				aria-label='Admin Tabs'
-			>
-				<Tab label={t('manageForms')} value={0} {...a11yProps(0)} />
-				<Tab label={t('addForms')} value={1} {...a11yProps(1)} />
-			</Tabs>
-			<Box className='drawer-tabs-panel'>
-				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					{assessmentTabSelected === 0 && (
-						<>
-							<AssessmentManageForm {...props} />
-						</>
-					)}
-					{assessmentTabSelected === 1 && (
-						<>
-							<AssessmentAddForm {...props} />
-						</>
-					)}
-				</form>
-			</Box>
+			{openAssessmentForm?.ratingFormType === 'direct' ? (
+				<AssessmentManageForm {...props} />
+			) : (
+				<>
+					<Tabs
+						className='okr-tabs drawer-tabs'
+						value={assessmentTabSelected}
+						onChange={handleTabChange}
+						aria-label='Admin Tabs'
+					>
+						<Tab label={t('manageForms')} value={0} {...a11yProps(0)} />
+						<Tab label={t('addForms')} value={1} {...a11yProps(1)} />
+					</Tabs>
+					<Box className='drawer-tabs-panel'>
+						<form className='drawer-form-fields' noValidate autoComplete='off'>
+							{assessmentTabSelected === 0 && (
+								<>
+									<AssessmentManageForm {...props} />
+								</>
+							)}
+							{assessmentTabSelected === 1 && (
+								<>
+									<AssessmentAddForm {...props} />
+								</>
+							)}
+						</form>
+					</Box>
+				</>
+			)}
 		</Fragment>
 	);
 };
