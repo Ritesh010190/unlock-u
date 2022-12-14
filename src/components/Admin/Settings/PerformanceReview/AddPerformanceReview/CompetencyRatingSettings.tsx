@@ -52,6 +52,8 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [openAssessmentTemplate, setOpenAssessmentTemplate] = useState<boolean>(false);
+	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>(null);
+	const [selectedCoreValueTemplateDetails, setSelectedCoreValueTemplateDetails] = useState<any>(null);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
@@ -60,11 +62,6 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 	};
 	const handleDrawerClose = (event: any, type: string) => {
 		setOpenAssessmentTemplate(false);
-	};
-	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>(null);
-	const [selectedCoreValueTemplateDetails, setSelectedCoreValueTemplateDetails] = useState<any>(null);
-	const handleTabChange = (event: any, newValue: Number) => {
-		setTabSelected(newValue);
 	};
 
 	console.log('CompetencyRatingSettings ===> ', performanceFormData);
@@ -117,7 +114,12 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 												</>
 											) : (
 												<Box>
-													<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('selectedRatingForm')} />
+													<OKRButton
+														handleClick={handleAssessmentTemplate}
+														className={'btn-link'}
+														icon={<TemplateIcon />}
+														text={t('selectedRatingForm')}
+													/>
 												</Box>
 											)}
 										</ListItem>
