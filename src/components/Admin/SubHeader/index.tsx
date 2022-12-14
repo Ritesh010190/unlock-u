@@ -27,6 +27,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		setSettingDropdownSelected,
 		setOpenAssessmentForm,
 		openAssessmentForm,
+		setAssessmentTabSelected,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -200,6 +201,7 @@ export const SubHeader: React.FC<any> = (props) => {
 											onClick={(e: any) => {
 												handleClose(e);
 												setOpenAssessmentForm(true);
+												setAssessmentTabSelected(1);
 											}}
 										>
 											<ListItemAvatar>

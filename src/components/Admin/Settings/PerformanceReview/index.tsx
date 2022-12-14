@@ -18,7 +18,15 @@ import { AssessmentFormsDrawer } from './AssessmentFormsDrawer';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	console.log('PerformanceReview ===> ', props);
-	const { openAssessmentForm, setOpenAssessmentForm, settingDropdownSelected, setSettingDropdownSelected } = props;
+	const {
+		openAssessmentForm,
+		setOpenAssessmentForm,
+		settingDropdownSelected,
+		setSettingDropdownSelected,
+		setAssessmentTabSelected,
+		assessmentTabSelected,
+	} = props;
+
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
@@ -123,6 +131,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		});
 	};
 	const handleManageReviewForm = (event: any) => {
+		setAssessmentTabSelected(0);
 		setOpenAssessmentForm(true);
 	};
 	const handleDrawerClose = (event: any, type: string) => {
@@ -403,7 +412,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					loader={ratingFormLoader}
 					children={
 						<Box className='drawer-inner-content'>
-							<AssessmentFormsDrawer {...props} setLoader={setRatingFormLoader} />
+							<AssessmentFormsDrawer
+								{...props}
+								setLoader={setRatingFormLoader}
+								setAssessmentTabSelected={setAssessmentTabSelected}
+								assessmentTabSelected={assessmentTabSelected}
+							/>
 						</Box>
 					}
 					saveButtonText={t('publishLabel')}
