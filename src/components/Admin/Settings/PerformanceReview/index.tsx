@@ -31,6 +31,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	const [ratingFormLoader, setRatingFormLoader] = useState<any>(false);
 
 	useEffect(() => {
 		setLoader(true);
@@ -399,9 +400,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					open={openAssessmentForm}
 					transitionDuration={{ enter: 500, exit: 1000 }}
 					headerTitle={t('assessmentFormsLevel')}
+					loader={ratingFormLoader}
 					children={
 						<Box className='drawer-inner-content'>
-							<AssessmentFormsDrawer {...props} />
+							<AssessmentFormsDrawer {...props} setLoader={setRatingFormLoader} />
 						</Box>
 					}
 					saveButtonText={t('publishLabel')}

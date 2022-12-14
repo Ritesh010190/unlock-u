@@ -46,7 +46,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [totalValueCount, setTotalValueCount] = useState<number>(0);
 
 	useEffect(() => {
-		dispatch(performanceRoleAssigned());
+		const queryParams = `ratingFormType=1`;
+		dispatch(performanceRoleAssigned(queryParams));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
