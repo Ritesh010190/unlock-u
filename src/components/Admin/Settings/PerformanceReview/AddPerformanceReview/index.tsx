@@ -122,7 +122,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	};
 
 	const submitPerformanceReviewCreateRequest = async () => {
-		if (validateForm()) {
+		if (validateForm() && totalValueCount === 100) {
 			setCycleDurationError({
 				error: '',
 				helperText: '',
@@ -167,6 +167,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 	const handlePerformanceReviewValueChange = (event: any) => {
 		const { value, name, checked } = event?.target;
+		const regexp = /^[0-9\\.b]+$/;
 
 		if (name === 'performanceReviewName' && value) {
 			setPerformanceReviewError({
@@ -190,6 +191,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				[name]: checked,
 				selfRatingPercentage: checked ? performanceFormData?.selfRatingPercentage : 0,
 			});
+		} else if (
+			name === 'okrProgressPercentage' ||
+			name === 'selfRatingPercentage' ||
+			name === 'managerRatingPercentage'
+		) {
+			if (value === '' || regexp.test(value)) {
+				setPerformanceFormData({ ...performanceFormData, [name]: value });
+			}
 		}
 		// else if (name === 'isManagerRatingPercentage') {
 		// 	setPerformanceFormData({ ...performanceFormData, [name]: checked });
@@ -243,7 +252,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					curCycleData={curCycleData}
 				/>
 			</Box>
-			<Box className='perform-card perform-input-stream'>
+			<Box className={`perform-card perform-input-stream ${totalValueCount === 100 ? '' : 'iserror'}`}>
 				<Box className='perform-card-head'>
 					<Typography>{t('performanceInputsStream')}</Typography>
 				</Box>

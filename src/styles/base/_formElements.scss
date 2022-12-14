@@ -20,7 +20,28 @@ body {
 			}
 		}
 	}
-
+	.MuiFormControlLabel-root {
+		&.Mui-disabled {
+			.MuiSwitch-root {
+				opacity: 0.6;
+			}
+		}
+	}
+	.MuiFormControlLabel-label {
+		&.Mui-disabled {
+			color: rgba($color-primary2, 0.5);
+		}
+	}
+	.MuiButton-root {
+		&.Mui-disabled {
+			color: rgba($color-primary2, 0.5);
+			svg {
+				path {
+					fill: rgba($color-primary2, 0.5);
+				}
+			}
+		}
+	}
 	.MuiFormLabel-root {
 		padding-bottom: 0.625em;
 		position: static;
@@ -68,6 +89,19 @@ body {
 		}
 		&.Mui-error {
 			border: 1.4px solid $color-text-info;
+		}
+	}
+
+	.MuiInputBase-root {
+		&.Mui-disabled {
+			opacity: 0.8;
+			color: rgba($color-primary2, 0.5);
+		}
+		.MuiInput-input {
+			&.Mui-disabled {
+				opacity: 0.8;
+				color: rgba($color-primary2, 0.5);
+			}
 		}
 	}
 	.MuiInput-inputMultiline {
