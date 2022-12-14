@@ -226,10 +226,17 @@
 							}
 						}
 						&:hover {
-							background: $color-secondary2;
+							//background: $color-secondary2;
 						}
 						&:last-child {
 							margin-right: 0px;
+						}
+						&.Mui-disabled {
+							svg {
+								path {
+									fill: rgba($color-primary2, 0.5);
+								}
+							}
 						}
 					}
 				}
