@@ -209,6 +209,7 @@ export const TeamMembersList: React.FC<any> = (props) => {
 					childExists = true;
 					parentId = parent.id;
 					user = element;
+					parentId = parent.id;
 					user.isAddedNew = true;
 				}
 			});
