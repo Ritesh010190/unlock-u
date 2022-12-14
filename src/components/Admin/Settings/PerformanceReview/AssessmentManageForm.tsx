@@ -161,7 +161,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 						<></>
 					)}
 				</Box>
-				<Box className='manage-form-listing'>
+				<Box className='assessment-listing'>
 					<Fragment>
 						{reviewFormList && reviewFormList?.records && reviewFormList?.records.length > 0 ? (
 							<Box className='okr-list-panel-head'>
@@ -224,14 +224,14 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 							<></>
 						)}
 						{reviewFormList && reviewFormList?.records && reviewFormList?.records.length > 0 ? <></> : <></>}
-						<Box className='manage-form-list-content'>
+						<Box className='assessment-list-content'>
 							{reviewFormList?.records.map((record: any) => {
 								const creatureName = getFullName(record?.createdByDetails);
 								const userFullName = getFullName(record?.updatedByDetails);
 
 								return (
 									<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
-										<ListItem className='manage-form-col1'>
+										<ListItem className='assessment-col1'>
 											{record?.name && record?.name.length > 35 ? (
 												<Tooltip arrow title={record?.name || ''}>
 													<Typography>{record?.name.substring(0, 35)}...</Typography>
@@ -240,10 +240,10 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 												<Typography>{record?.name || ''}</Typography>
 											)}
 										</ListItem>
-										<ListItem className='manage-form-col2'>
+										<ListItem className='assessment-col2'>
 											{record?.isPublish ? <Chip label={t('publishedLevel')} /> : <Chip label={t('draftLevel')} />}
 										</ListItem>
-										<ListItem className='manage-form-col3'>
+										<ListItem className='assessment-col3'>
 											<Box>
 												<Typography>{getMonthDateYear(record?.createdOn)}</Typography>
 												{/* <Typography variant='body2'>{getFullName(record?.createdByDetails)}</Typography> */}
@@ -256,7 +256,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 												)}
 											</Box>
 										</ListItem>
-										<ListItem className='manage-form-col4'>
+										<ListItem className='assessment-col4'>
 											<Box className=''>
 												<Typography>{getMonthDateYear(record?.updatedOn)}</Typography>
 												{userFullName && userFullName.length > maxLen ? (
@@ -267,7 +267,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 													<Typography variant='body2'>{userFullName}</Typography>
 												)}
 											</Box>
-											<Box className='manage-form-actions'>
+											<Box className='assessment-actions'>
 												<OKRButton icon={<Visibility />} title={t('preview')} />
 												{openAssessmentForm?.ratingFormType === 'direct' ? (
 													<></>

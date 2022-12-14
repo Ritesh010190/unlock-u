@@ -11,10 +11,11 @@ import {
 } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { Visibility } from '../../../../../config/svg/ProfileSvg';
+import { MainDrawer } from '../../../CommonComponent/MainDrawer';
+import { AssessmentTemplateDrawer } from '../AssessmentTemplateDrawer';
 
 export const CompetencyTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
-
 	return (
 		<Box
 			role='tabpanel'
@@ -54,8 +55,17 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const [openAssessmentTemplate, setOpenAssessmentTemplate] = useState<boolean>(false);
+	// const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>(null);
+	// const [selectedCoreValueTemplateDetails, setSelectedCoreValueTemplateDetails] = useState<any>(null);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
+	};
+	const handleAssessmentTemplate = (event: any) => {
+		setOpenAssessmentTemplate(true);
+	};
+	const handleDrawerClose = (event: any, type: string) => {
+		setOpenAssessmentTemplate(false);
 	};
 
 	// console.log('CompetencyRatingSettings ===> ', performanceFormData);
@@ -111,7 +121,8 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 											) : (
 												<Box>
 													<OKRButton
-														handleClick={(e: any) => handlePerformanceReviewRoleTemplate(e, record)}
+														// handleClick={(e: any) => handlePerformanceReviewRoleTemplate(e, record)}
+														handleClick={handleAssessmentTemplate}
 														className={'btn-link'}
 														icon={<TemplateIcon />}
 														text={t('selectedRatingForm')}
@@ -202,58 +213,27 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 						) : (
 							<></>
 						)}
-
-						{/* <Box className='perform-role-item'>
-							<List disablePadding>
-								<ListItem className='col-1'>
-									<Box>
-										<Typography>{t('allEmployees')}</Typography>
-										<Typography variant='h6'>{t('allEmployeesDes')}</Typography>
-									</Box>
-								</ListItem>
-
-								<ListItem className='col-2'>
-									<Box className='rating-form-name'>
-										<Typography>360 Performance Review</Typography>
-										<Typography variant='h6'>Rating Form</Typography>
-									</Box>
-									<Box className='action-btn-wrap'>
-										<OKRButton className='action-btn' icon={<Visibility />} title={t('preview')} id={`preview-btn`} />
-										<OKRButton
-											className='action-btn'
-											icon={<ChangeTemplateIcon />}
-											title={t('performNoTemplate')}
-											id={`perform-no-temp-btn`}
-											tooltipClassName='tooltip-layout3'
-										/>
-									</Box>
-								</ListItem>
-								<ListItem className='col-3'>
-									<Box>
-										<Typography>230</Typography>
-										<Typography variant='h6'>Assessees</Typography>
-									</Box>
-								</ListItem>
-							</List>
-						</Box> */}
-						{/* <Box className='perform-role-item before-selected-form'>
-							<List disablePadding>
-								<ListItem className='col-1'>
-									<Box>
-										<Typography>{t('allEmployees')}</Typography>
-										<Typography variant='h6'>{t('allEmployeesDes')}</Typography>
-									</Box>
-								</ListItem>
-								<ListItem className='col-2'>
-									<Box>
-										<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('selectedRatingForm')} />
-									</Box>
-								</ListItem>
-							</List>
-						</Box> */}
 					</Box>
 				</CompetencyTabPanel>
 			</Box>
+			{openAssessmentTemplate && (
+				<MainDrawer
+					open={openAssessmentTemplate}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={t('selectAssessmentTemplateLevel')}
+					children={
+						<Box className='drawer-inner-content'>
+							<AssessmentTemplateDrawer {...props} />
+						</Box>
+					}
+					saveButtonText={t('doneLevel')}
+					rightCloseBtn={false}
+					drawerClassName={'main-drawer-panel '}
+					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+				/>
+			)}
 		</Box>
 	);
 };
