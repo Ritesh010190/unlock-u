@@ -42,20 +42,35 @@ function a11yProps(index: number) {
 	};
 }
 export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
-	const { performanceFormData } = props;
+	const {
+		performanceFormData,
+		performanceReviewRoleList,
+		// performanceReviewRoleError,
+		performanceReviewCoreValueList,
+		// performanceReviewCoreValueError,
+	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [openAssessmentTemplate, setOpenAssessmentTemplate] = useState<boolean>(false);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
-	// console.log('CompetencyRatingSettings ===> ', performanceFormData);
 	const handleAssessmentTemplate = (event: any) => {
 		setOpenAssessmentTemplate(true);
 	};
 	const handleDrawerClose = (event: any, type: string) => {
 		setOpenAssessmentTemplate(false);
 	};
+	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>(null);
+	const [selectedCoreValueTemplateDetails, setSelectedCoreValueTemplateDetails] = useState<any>(null);
+	const handleTabChange = (event: any, newValue: Number) => {
+		setTabSelected(newValue);
+	};
+
+	console.log('CompetencyRatingSettings ===> ', performanceFormData);
+	console.log('CompetencyRatingSettings ===> ', performanceReviewRoleList);
+	console.log('CompetencyRatingSettings ===> ', performanceReviewCoreValueList);
+
 	return (
 		<Box className='competency-rating'>
 			<Tabs className='okr-tab-button' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
@@ -65,64 +80,123 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 			<Box className='competency-tab-panel-wrap'>
 				<CompetencyTabPanel value={tabSelected} index={0}>
 					<Box className='perform-review-role-listing'>
-						<Box className='perform-role-item'>
-							<List disablePadding>
-								<ListItem className='col-1'>
-									<Box>
-										<Typography>Middle Management Level - 2</Typography>
-										<Typography variant='h6'>{t('roleLabel')}</Typography>
-									</Box>
-								</ListItem>
-
-								<ListItem className='col-2'>
-									<Box className='rating-form-name'>
-										<Typography>360 Performance Review</Typography>
-										<Typography variant='h6'>Rating Form</Typography>
-									</Box>
-									<Box className='action-btn-wrap'>
-										<OKRButton className='action-btn' icon={<Visibility />} title={t('preview')} id={`preview-btn`} />
-										<OKRButton
-											className='action-btn'
-											icon={<ChangeTemplateIcon />}
-											title={t('performNoTemplate')}
-											id={`perform-no-temp-btn`}
-											tooltipClassName='tooltip-layout3'
-										/>
-									</Box>
-								</ListItem>
-								<ListItem className='col-3'>
-									<Box>
-										<Typography>230</Typography>
-										<Typography variant='h6'>Assessees</Typography>
-									</Box>
-								</ListItem>
-							</List>
-						</Box>
-						<Box className='perform-role-item before-selected-form'>
-							<List disablePadding>
-								<ListItem className='col-1'>
-									<Box>
-										<Typography>Middle Management Level - 2</Typography>
-										<Typography variant='h6'>{t('roleLabel')}</Typography>
-									</Box>
-								</ListItem>
-								<ListItem className='col-2'>
-									<Box>
-										<OKRButton
-											handleClick={handleAssessmentTemplate}
-											className={'btn-link'}
-											icon={<TemplateIcon />}
-											text={t('selectedRatingForm')}
-										/>
-									</Box>
-								</ListItem>
-							</List>
-						</Box>
+						{Boolean(performanceReviewRoleList) &&
+						performanceReviewRoleList?.entityList &&
+						performanceReviewRoleList?.entityList.length > 0 ? (
+							performanceReviewRoleList?.entityList.map((record: any) => (
+								<Box className='perform-role-item'>
+									<List disablePadding>
+										<ListItem className='col-1'>
+											<Box>
+												<Typography>{record?.performanceRoleName || ''}</Typography>
+												<Typography variant='h6'>{t('roleLabel')}</Typography>
+											</Box>
+										</ListItem>
+										<ListItem className='col-2'>
+											{selectedTemplateDetails ? (
+												<>
+													<Box className='rating-form-name'>
+														<Typography>360 Performance Review</Typography>
+														<Typography variant='h6'>Rating Form</Typography>
+													</Box>
+													<Box className='action-btn-wrap'>
+														<OKRButton
+															className='action-btn'
+															icon={<Visibility />}
+															title={t('preview')}
+															id={`preview-btn`}
+														/>
+														<OKRButton
+															className='action-btn'
+															icon={<ChangeTemplateIcon />}
+															title={t('performNoTemplate')}
+															id={`perform-no-temp-btn`}
+															tooltipClassName='tooltip-layout3'
+														/>
+													</Box>
+												</>
+											) : (
+												<Box>
+													<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('selectedRatingForm')} />
+												</Box>
+											)}
+										</ListItem>
+										<ListItem className='col-3'>
+											{selectedTemplateDetails ? (
+												<Box>
+													<Typography>{record?.employeeCount || ''}</Typography>
+													{record?.employeeCount ? <Typography variant='h6'>Assessees</Typography> : <></>}
+												</Box>
+											) : (
+												<></>
+											)}
+										</ListItem>
+									</List>
+								</Box>
+							))
+						) : (
+							<></>
+						)}
 					</Box>
 				</CompetencyTabPanel>
 				<CompetencyTabPanel value={tabSelected} index={1}>
 					<Box className='perform-review-role-listing'>
-						<Box className='perform-role-item'>
+						{Boolean(performanceReviewCoreValueList) && performanceReviewCoreValueList?.entityList ? (
+							<Box className='perform-role-item'>
+								<List disablePadding>
+									<ListItem className='col-1'>
+										<Box>
+											<Typography>{t('allEmployees')}</Typography>
+											<Typography variant='h6'>{t('allEmployeesDes')}</Typography>
+										</Box>
+									</ListItem>
+
+									<ListItem className='col-2'>
+										{selectedCoreValueTemplateDetails ? (
+											<>
+												<Box className='rating-form-name'>
+													<Typography>360 Performance Review</Typography>
+													<Typography variant='h6'>Rating Form</Typography>
+												</Box>
+												<Box className='action-btn-wrap'>
+													<OKRButton
+														className='action-btn'
+														icon={<Visibility />}
+														title={t('preview')}
+														id={`preview-btn`}
+													/>
+													<OKRButton
+														className='action-btn'
+														icon={<ChangeTemplateIcon />}
+														title={t('performNoTemplate')}
+														id={`perform-no-temp-btn`}
+														tooltipClassName='tooltip-layout3'
+													/>
+												</Box>
+											</>
+										) : (
+											<Box>
+												<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('selectedRatingForm')} />
+											</Box>
+										)}
+									</ListItem>
+									<ListItem className='col-3'>
+										{selectedCoreValueTemplateDetails ? (
+											<Box>
+												<Typography>230</Typography>
+												<Typography variant='h6'>Assessees</Typography>
+											</Box>
+										) : (
+											<></>
+										)}
+									</ListItem>
+								</List>
+							</Box>
+						) : (
+							<></>
+						)}
+
+						{/* <Box className='perform-role-item'>
 							<List disablePadding>
 								<ListItem className='col-1'>
 									<Box>
@@ -154,8 +228,8 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 									</Box>
 								</ListItem>
 							</List>
-						</Box>
-						<Box className='perform-role-item before-selected-form'>
+						</Box> */}
+						{/* <Box className='perform-role-item before-selected-form'>
 							<List disablePadding>
 								<ListItem className='col-1'>
 									<Box>
@@ -169,7 +243,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 									</Box>
 								</ListItem>
 							</List>
-						</Box>
+						</Box> */}
 					</Box>
 				</CompetencyTabPanel>
 			</Box>

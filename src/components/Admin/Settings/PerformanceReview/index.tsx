@@ -18,7 +18,15 @@ import { AssessmentFormsDrawer } from './AssessmentFormsDrawer';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	console.log('PerformanceReview ===> ', props);
-	const { openAssessmentForm, setOpenAssessmentForm, settingDropdownSelected, setSettingDropdownSelected } = props;
+	const {
+		openAssessmentForm,
+		setOpenAssessmentForm,
+		settingDropdownSelected,
+		setSettingDropdownSelected,
+		setAssessmentTabSelected,
+		assessmentTabSelected,
+	} = props;
+
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
@@ -31,6 +39,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	const [ratingFormLoader, setRatingFormLoader] = useState<any>(false);
 
 	useEffect(() => {
 		setLoader(true);
@@ -122,6 +131,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		});
 	};
 	const handleManageReviewForm = (event: any) => {
+		setAssessmentTabSelected(0);
 		setOpenAssessmentForm(true);
 	};
 	const handleDrawerClose = (event: any, type: string) => {
@@ -213,9 +223,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 									</ListItem>
 									<ListItem className='perform-col4'>
 										<Typography
-											onClick={(e) => sortUserList(e, 'assesseesCount')}
+											onClick={(e) => sortUserList(e, 'assessesCount')}
 											variant='body2'
-											className={sortingColumn === 'assesseesCount' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											className={sortingColumn === 'assessesCount' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 											id={'assesses'}
 										>
 											<span className='sortable-label'>
@@ -283,7 +293,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 												)}`}</Typography>
 											</ListItem>
 											<ListItem className='perform-col4'>
-												<Typography>{record?.assesseesCount || 0}</Typography>
+												<Typography>{record?.assessesCount || 0}</Typography>
 											</ListItem>
 											<ListItem className='perform-col5'>
 												<Box className='published'>
@@ -399,13 +409,20 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					open={openAssessmentForm}
 					transitionDuration={{ enter: 500, exit: 1000 }}
 					headerTitle={t('assessmentFormsLevel')}
+					loader={ratingFormLoader}
 					children={
 						<Box className='drawer-inner-content'>
-							<AssessmentFormsDrawer {...props} />
+							<AssessmentFormsDrawer
+								{...props}
+								setLoader={setRatingFormLoader}
+								setAssessmentTabSelected={setAssessmentTabSelected}
+								assessmentTabSelected={assessmentTabSelected}
+							/>
 						</Box>
 					}
 					saveButtonText={t('publishLabel')}
 					rightCloseBtn={false}
+					isSaveDraft={true}
 					drawerClassName={'main-drawer-panel '}
 					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}

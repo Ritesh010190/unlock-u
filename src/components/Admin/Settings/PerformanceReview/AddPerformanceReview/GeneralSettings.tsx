@@ -25,6 +25,8 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		setCompleteBy,
 		currentCycleDetails,
 		curCycleData,
+		cycleDurationError,
+		completeByError,
 	} = props;
 	// console.log('GeneralSettings ===>', performanceFormData);
 
@@ -54,11 +56,11 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 	return (
 		<Box className='col-full '>
 			<Box className='col-half '>
-				<Box className='perform-txt-field'>
+				<Box className='perform-txt-field helperText-bottom'>
 					<TextField
 						id='perform-review-name'
 						fullWidth
-						className='helperText-bottom'
+						className=''
 						required
 						label={
 							<Fragment>
@@ -69,78 +71,106 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						placeholder={t('reviewName')}
 						value={performanceFormData.performanceReviewName || ''}
 						name='performanceReviewName'
-						error={(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.error) || ''}
-						helperText={
-							(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText && (
-								<>
-									<ErrorIcon />
-									{performanceReviewError?.helperText}
-								</>
-							)) ||
-							''
-						}
+						// error={(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.error) || ''}
+						// helperText={
+						// 	(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText && (
+						// 		<>
+						// 			<ErrorIcon />
+						// 			{performanceReviewError?.helperText}
+						// 		</>
+						// 	)) ||
+						// 	''
+						// }
 						onChange={handlePerformanceReviewValueChange}
 						InputLabelProps={{
 							shrink: true,
 						}}
 						InputProps={{ 'aria-label': t('performanceReviewName'), disableUnderline: true }}
 					/>
+					{performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {performanceReviewError?.helperText}
+						</Typography>
+					) : (
+						<></>
+					)}
 				</Box>
+
 				<Box className='perform-txt-field drawer-date-field'>
-					<Box className='field-col-2'>
-						<FormLabel id='set-a-duration' component='legend'>
-							<CalendarIcon />
-							{t('setaDuration')}
-						</FormLabel>
-						<ReactDateRangePicker
-							type={'ContributorList'}
-							selectedCycleDetails={curCycleData || {}}
-							// startDateValue={undefined}
-							// endDateValue={undefined}
-							minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
-							maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
-							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-								range && setSelectedDateRange(range);
-							}}
-							isDateRangeTextFieldVisible={true}
-							isOnlyDueDateVisible={false}
-							allCycleDetails={[]}
-							isCycleVisible={false}
-							isEndOfMonthVisible={false}
-							numberOfCalendars={Enums.TWO}
-							selectionType={'range'}
-							selectedDateRange={selectedDateRange}
-							setSelectedDateRange={setSelectedDateRange}
-							placeholderText={t('selectedDateRange')}
-						/>
+					<Box className='field-col-2 helperText-bottom'>
+						<Box className='helperText-bottom'>
+							<FormLabel id='set-a-duration' component='legend'>
+								<CalendarIcon />
+								{t('setaDuration')}
+							</FormLabel>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								selectedCycleDetails={curCycleData || {}}
+								// startDateValue={undefined}
+								// endDateValue={undefined}
+								minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
+								maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
+								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+									range && setSelectedDateRange(range);
+								}}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.TWO}
+								selectionType={'range'}
+								selectedDateRange={selectedDateRange}
+								setSelectedDateRange={setSelectedDateRange}
+								placeholderText={t('selectedDateRange')}
+							/>
+
+							{cycleDurationError?.type === 'startDate' && cycleDurationError?.helperText ? (
+								<Typography className='error-field'>
+									<ErrorIcon /> {cycleDurationError?.helperText}
+								</Typography>
+							) : (
+								<></>
+							)}
+						</Box>
 					</Box>
-					<Box className='field-col-2'>
-						<FormLabel id='set-a-duration' component='legend'>
-							<CalendarIcon />
-							{t('completeBy')}
-						</FormLabel>
-						<ReactDateRangePicker
-							type={'ContributorList'}
-							selectedCycleDetails={curCycleData || {}}
-							// startDateValue={undefined}
-							// endDateValue={undefined}
-							minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
-							maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
-							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-								// console.log(new Date(formatDate(start)), range);
-								range && setCompleteBy(range);
-							}}
-							isDateRangeTextFieldVisible={true}
-							isOnlyDueDateVisible={false}
-							allCycleDetails={[]}
-							isCycleVisible={false}
-							isEndOfMonthVisible={false}
-							numberOfCalendars={Enums.ONE}
-							selectionType={'single'}
-							selectedDateRange={completeByDate}
-							setSelectedDateRange={setCompleteBy}
-							placeholderText={t('selectedDate')}
-						/>
+					<Box className='field-col-2 '>
+						<Box className='helperText-bottom'>
+							<FormLabel id='set-a-duration' component='legend'>
+								<CalendarIcon />
+								{t('completeBy')}
+							</FormLabel>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								selectedCycleDetails={curCycleData || {}}
+								// startDateValue={undefined}
+								// endDateValue={undefined}
+								minimumDate={selectedDateRange?.end?._d ? new Date(selectedDateRange?.end?._d) : new Date()}
+								maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
+								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+									// console.log(new Date(formatDate(start)), range);
+									range && setCompleteBy(range);
+								}}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.ONE}
+								selectionType={'single'}
+								selectedDateRange={completeByDate}
+								setSelectedDateRange={setCompleteBy}
+								placeholderText={t('selectedDate')}
+							/>
+
+							{completeByError?.type === 'reviewDate' && completeByError?.helperText ? (
+								<Typography className='error-field'>
+									<ErrorIcon /> {completeByError?.helperText}
+								</Typography>
+							) : (
+								<></>
+							)}
+						</Box>
 						<Typography variant='h6'>{t('completeByNote')}</Typography>
 					</Box>
 				</Box>
@@ -156,6 +186,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					subTitle={' '}
 					helpText={' '}
 					handleAddUserClick={handleExcludeUserClick}
+					isOnHoverVisible={false}
 					assignedUserDetails={
 						performanceFormData?.excludedUsersList &&
 						performanceFormData?.excludedUsersList.length > 0 &&
@@ -179,7 +210,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								onChange={handlePerformanceReviewValueChange}
 							/>
 						}
-						label={t('isOneToOneReview')}
+						label={t('settingRequest1on1')}
 					/>
 					<Typography variant='h6'>{t('requestDes')}</Typography>
 				</Box>

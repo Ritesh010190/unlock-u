@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from 'react';
-import { Box, FormControlLabel, Switch, TextField, Typography } from '@material-ui/core';
+import React from 'react';
+import { Box, FormControlLabel, Switch, TextField, Typography, InputAdornment } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { CommittedIcon, ManagerRatingIcon, SelfRatingIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { Enums } from '../../../../../config/enums';
+import { NumberFormatComponent } from '../../../../Common/NumberFormat';
 
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	const { performanceFormData, handlePerformanceReviewValueChange } = props;
 	const { t } = useTranslation();
-	console.log('PerformanceInputStream ===> ', performanceFormData);
 
 	return (
 		<Box className='col-full '>
@@ -20,7 +21,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<FormControlLabel
 						control={
 							<Switch
-								name='scoreConsidered'
+								name='isOkrProgressPercentage'
 								checked={Boolean(performanceFormData?.isOkrProgressPercentage)}
 								onChange={handlePerformanceReviewValueChange}
 							/>
@@ -30,18 +31,30 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<Box className='setting-des'>
 						<Typography variant='h6'>{t('scoreFinalAssessment')}</Typography>
 						<TextField
-							id='committed-okr-prg'
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
 							disabled={!performanceFormData?.isOkrProgressPercentage}
 							value={performanceFormData?.okrProgressPercentage || '0'}
-							name={t('committedOKRsPrg')}
-							onChange={(e) => {}}
+							onChange={handlePerformanceReviewValueChange}
+							name={'okrProgressPercentage'}
 							InputLabelProps={{
 								shrink: true,
 							}}
-							InputProps={{ 'aria-label': t('percentScore'), disableUnderline: true }}
+							inputProps={{
+								maxLength: Enums.FIVE,
+								inputType: 'numberFieldProgress',
+							}}
+							InputProps={{
+								inputComponent: NumberFormatComponent,
+								'aria-label': t('percentScore'),
+								disableUnderline: true,
+								endAdornment: (
+									<InputAdornment position='end'>
+										<>%</>
+									</InputAdornment>
+								),
+							}}
 						/>
 					</Box>
 				</Box>
@@ -53,24 +66,42 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='setting-user-action'>
 					<FormControlLabel
-						control={<Switch name='scoreConsidered' checked={Boolean(performanceFormData.isSelfRatingPercentage)} />}
+						control={
+							<Switch
+								name='isSelfRatingPercentage'
+								onChange={handlePerformanceReviewValueChange}
+								checked={Boolean(performanceFormData.isSelfRatingPercentage)}
+							/>
+						}
 						label={t('scoreConsidered')}
 					/>
 					<Box className='setting-des'>
 						<Typography variant='h6'>{t('scoreFinalAssessment')}</Typography>
 						<TextField
-							id='committed-okr-prg'
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
 							disabled={!performanceFormData?.isSelfRatingPercentage}
 							value={performanceFormData?.selfRatingPercentage || '0'}
-							name={t('selfRating')}
-							onChange={(e) => {}}
+							onChange={handlePerformanceReviewValueChange}
+							name={'selfRatingPercentage'}
 							InputLabelProps={{
 								shrink: true,
 							}}
-							InputProps={{ 'aria-label': t('percentScore'), disableUnderline: true }}
+							inputProps={{
+								maxLength: Enums.FIVE,
+								inputType: 'numberFieldProgress',
+							}}
+							InputProps={{
+								inputComponent: NumberFormatComponent,
+								'aria-label': t('percentScore'),
+								disableUnderline: true,
+								endAdornment: (
+									<InputAdornment position='end'>
+										<>%</>
+									</InputAdornment>
+								),
+							}}
 						/>
 					</Box>
 				</Box>
@@ -85,7 +116,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						control={
 							<Switch
 								disabled={true}
-								name='scoreConsidered'
+								name='isManagerRatingPercentage'
+								onChange={handlePerformanceReviewValueChange}
 								checked={Boolean(performanceFormData.isManagerRatingPercentage)}
 							/>
 						}
@@ -94,18 +126,30 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<Box className='setting-des'>
 						<Typography variant='h6'>{t('scoreFinalAssessment')}</Typography>
 						<TextField
-							id='manager-rating'
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
 							disabled={!performanceFormData?.isManagerRatingPercentage}
 							value={performanceFormData?.managerRatingPercentage || '0'}
-							name={t('managerRating')}
-							onChange={(e) => {}}
+							onChange={handlePerformanceReviewValueChange}
+							name={'managerRatingPercentage'}
 							InputLabelProps={{
 								shrink: true,
 							}}
-							InputProps={{ 'aria-label': t('percentScore'), disableUnderline: true }}
+							inputProps={{
+								maxLength: Enums.FIVE,
+								inputType: 'numberFieldProgress',
+							}}
+							InputProps={{
+								inputComponent: NumberFormatComponent,
+								'aria-label': t('percentScore'),
+								disableUnderline: true,
+								endAdornment: (
+									<InputAdornment position='end'>
+										<>%</>
+									</InputAdornment>
+								),
+							}}
 						/>
 					</Box>
 				</Box>

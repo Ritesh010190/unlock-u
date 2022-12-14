@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../Common/Loader';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
+import { DraftIcon } from '../../../config/svg/CommonSvg';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -32,6 +33,7 @@ interface MainDrawerProps {
 	showAddAnother?: boolean;
 	addAnotherTooltipText?: any;
 	handleAddAnother?: (event: any) => void;
+	isSaveDraft?: boolean;
 }
 
 export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
@@ -55,6 +57,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 		handleAddAnother,
 		showAddAnother,
 		addAnotherTooltipText,
+		isSaveDraft,
 	} = props;
 	const { t } = useTranslation();
 
@@ -120,6 +123,9 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 									id='add-another-option'
 								/>
 							</Tooltip>
+						)}
+						{isSaveDraft && (
+							<OKRButton icon={<DraftIcon />} className={'btn-link'} id={'btn-save-draft'} text={t('saveDraft')} />
 						)}
 						<OKRButton
 							disabled={isSaveButtonDisabled || false}

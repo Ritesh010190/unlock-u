@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { Avatar, Box, InputAdornment, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, InputAdornment, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { SearchIcon } from '../../../../../config/svg/CommonSvg';
 import { CrossIcon, SortingIcon } from '../../../../../config/svg/CommonSvgIcon';
@@ -85,7 +85,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 						onSelectedUser={onSelectedUser}
 						removeUser={removeUser}
 						addKey={''}
-						fieldLabel={t('askingForLabelPF')}
+						fieldLabel={''}
 						fetchCycleUsers={true}
 						customClass={'user-quick-search-type2'}
 						customId={'give-pf-src'}
@@ -164,7 +164,13 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 													</Box>
 												</ListItem>
 												<ListItem className='user-col2'>
-													<Typography variant='h4'>{record?.emailId || ''}</Typography>
+													{record?.emailId && record?.emailId.length > 35 ? (
+														<Tooltip arrow title={record?.emailId} aria-label='Email'>
+															<Typography variant='h4'>{record?.emailId.substring(0, 35)}...</Typography>
+														</Tooltip>
+													) : (
+														<Typography variant='h4'>{record?.emailId || ''}</Typography>
+													)}
 													<OKRButton
 														icon={<CrossIcon />}
 														handleClick={(e: any) => removeUser(e, record)}
