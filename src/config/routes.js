@@ -36,6 +36,7 @@ import {
 	FEEDBACK,
 	ENGAGE,
 	DASHBOARD,
+	PERFORM,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
@@ -59,6 +60,7 @@ import FreeTrial from '../containers/Guest/FreeTrial';
 import Feedback from '../components/Engagement/Feedback';
 import { Engagement } from '../components/Engagement';
 import Home from '../components/HomePage';
+import { Perform } from '../components/Perform';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -444,6 +446,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={INSIGHT} exact component={Insight} />
 				<PrivateRoute path={TEAM_VIEW} exact component={TeamView} />
 				<PrivateRoute path={ENGAGE} exact component={Engagement} />
+				<PrivateRoute path={PERFORM} exact component={Perform} />
 			</RenderRoute>
 		</Switch>
 	);
