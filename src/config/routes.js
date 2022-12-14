@@ -36,6 +36,7 @@ import {
 	FEEDBACK,
 	ENGAGE,
 	DASHBOARD,
+	PERFORM,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
@@ -49,7 +50,7 @@ import Forbidden from '../containers/Forbidden';
 import { InternalServerError } from '../components/InternalServerError';
 import { UnderMaintainence } from '../components/UnderMaintainence';
 import { toLower } from 'lodash';
-import { getParameterByName } from './utils';
+import { getParameterByName, GAevent, GApageView, isTrialVersion } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
 import Logout from '../components/Logout';
@@ -59,6 +60,7 @@ import FreeTrial from '../containers/Guest/FreeTrial';
 import Feedback from '../components/Engagement/Feedback';
 import { Engagement } from '../components/Engagement';
 import Home from '../components/HomePage';
+import { Perform } from '../components/Perform';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -81,11 +83,21 @@ export default function AppRoutes(props) {
 		if (type === 'admin') {
 			setLocalStorageItem('LoginAs', 'admin');
 			setLoginAs('admin');
+			if (url === ALIGNMENTMAPS) {
+				isTrialVersion() && GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
+			} else if (url === REPORTS) {
+				isTrialVersion() && GAevent('Reports', 'Clicked Reports Section', 'Reports');
+			}
 			history.push(url);
 			store.dispatch(updateRoute(url));
 		} else if (type === 'user') {
 			setLocalStorageItem('LoginAs', 'user');
 			setLoginAs('user');
+			if (url === ALIGNMENTMAPS) {
+				isTrialVersion() && GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
+			} else if (url === REPORTS) {
+				isTrialVersion() && GAevent('Reports', 'Clicked Reports Section', 'Reports');
+			}
 			store.dispatch(updateRoute(url));
 			history.push(url);
 		}
@@ -444,6 +456,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={INSIGHT} exact component={Insight} />
 				<PrivateRoute path={TEAM_VIEW} exact component={TeamView} />
 				<PrivateRoute path={ENGAGE} exact component={Engagement} />
+				<PrivateRoute path={PERFORM} exact component={Perform} />
 			</RenderRoute>
 		</Switch>
 	);

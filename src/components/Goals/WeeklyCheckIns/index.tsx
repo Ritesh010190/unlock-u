@@ -9,7 +9,14 @@ import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
-import { getCurrentUserDetails, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	getUserName,
+	objDiff,
+	GAevent,
+	isTrialVersion,
+	getCurrentUserDetails,
+	getUserDetails,
+} from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
@@ -19,6 +26,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { OKRButton } from '../../Common/OKRButton';
 import { LeftArrow } from '../../../config/svg/ArrowSvg';
 import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
+import { getKrListing } from '../../../action/myGoal';
 import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
@@ -50,6 +58,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [isFirstLoad, setIsFirstLoad] = useState<boolean>(true);
 	const [modalOpen, setModalOpen] = useState<boolean>(false);
 	const [isCheckinPermission, setIsCheckinPermission] = useState<boolean>(false);
+	const [isOldVersion, setIsOldVersion] = useState<boolean>(false);
 	// const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	// const [linkedKr, setLinkedKr] = useState<any>({});
 	const [allTasks, setAllTasks] = useState<any>([]);
@@ -201,6 +210,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		setCheckInData([]);
 
 		if (checkInDataResponse.data.status === Enums.STATUS_SUCCESS) {
+			setIsOldVersion(checkInDataResponse.data.entity.isOldVersion);
 			let data = checkInDataResponse.data.entity.checkInDetailsResponse;
 			let updateResponse = data.map((item: any) => {
 				return {
@@ -304,8 +314,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				isCheckinSubmitted();
 				getCheckInDates();
 			}
-			// process.env.REACT_APP_ENV === "trial" && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
-			// let submitCheckIn = await updateCheckInData(setCheckInDataCopy);
+			isTrialVersion() && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
+			// let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
 		} else {
 			let setCheckInDataCopy = [...checkInData];
 			let findBlankField = setCheckInDataCopy.filter(
@@ -550,6 +560,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									checkInDataCopy={checkInDataCopy}
 									showApiMsgs={showApiMsgs}
 									userDetail={userDetail}
+									isOldVersion={isOldVersion}
+									setCheckInDataCopy={setCheckInDataCopy}
 									{...props}
 								/>
 							) : (

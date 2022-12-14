@@ -10,6 +10,7 @@ import {
 	getCurrentUserDetails,
 	getOkrProgressDetails,
 	getSelectedCycle,
+	isTrialVersion,
 } from '../../config/utils';
 import { useSnackbar } from 'notistack';
 import clone from 'clone';
@@ -21,6 +22,7 @@ import { OKRButton } from '../Common/OKRButton';
 import GuidedTour from '../Common/GuidedTour';
 import { useSelector } from 'react-redux';
 import { TeamOkrListing } from './TeamOkrListing';
+import ReactGA from 'react-ga';
 
 export const Goals: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -133,6 +135,13 @@ export const Goals: React.FC<any> = (props) => {
 		});
 	}, [showAddGoal]);
 
+	useEffect(() => {
+		if (isTrialVersion()) {
+			let instanceName = window.location.hostname;
+			ReactGA.set({ userId: instanceName });
+		}
+	}, []);
+
 	const fetchDashboardProgress = () => {
 		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
@@ -227,7 +236,7 @@ export const Goals: React.FC<any> = (props) => {
 				}, 3000);
 			}
 		}
-		return () => clearTimeout();
+		return () => clearTimeout(1);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.listOkrSuccess, props.listOkrResult]);
 

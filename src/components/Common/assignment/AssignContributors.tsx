@@ -147,13 +147,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const getMetricCurrencyIcon = (value: any) => {
 		let component: string = '';
 		if (selectedMetricDetail.selectedMetric.name === 'Currency') {
-			component = (selectedMetricDetail.selectedCurrencyDetail.symbol ? selectedMetricDetail.selectedCurrencyDetail.symbol : 'Dollar') + ''+ value;
+			component = (selectedMetricDetail.selectedCurrencyDetail.symbol ? selectedMetricDetail.selectedCurrencyDetail.symbol : 'Dollar') + '' + value;
 		} else if (selectedMetricDetail.selectedMetric.name === 'Percentage') {
-			component = value+'%';
+			component = value + '%';
 		} else if (selectedMetricDetail.selectedMetric.name === 'Numbers') {
-			component = '#'+value;
+			component = '#' + value;
 		} else if (selectedMetricDetail.selectedMetric.metricId === 4 || selectedMetricDetail.selectedMetric.metricId === 5) {
-			component = selectedMetricDetail.selectedMetric.description + ' '+ value;
+			component = selectedMetricDetail.selectedMetric.description + ' ' + value;
 		}
 		return component;
 	};
@@ -214,13 +214,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 			let isMetricChanged = keyAttribute.isMetricChanged ? true : false;
 			const apiRes = await props.getOwnerTeamsData(
 				'?teamId=' +
-					teamId +
-					'&sourceId=' +
-					sourceId +
-					'&goalKeyId=' +
-					goalKeyId +
-					'&isMetricChanged=' +
-					isMetricChanged
+				teamId +
+				'&sourceId=' +
+				sourceId +
+				'&goalKeyId=' +
+				goalKeyId +
+				'&isMetricChanged=' +
+				isMetricChanged
 			);
 			setTreeNodesData(null);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
@@ -514,8 +514,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				teamId: selectedTeam.isParent
 					? selectedTeam.id
 					: selectedTeam.parentID === 'external'
-					? selectedTeam.userTeamId
-					: selectedTeam.parentID,
+						? selectedTeam.userTeamId
+						: selectedTeam.parentID,
 				teamName: selectedTeam.teamName,
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
 				colorCode: selectedTeam.teamcolorCode,
@@ -527,6 +527,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 			contData.targetValue = contData.targetValue === '' ? 0 : contData.targetValue;
 			updateContributors.push(contData);
 		});
+		console.log(updateContributors);
 		onSaveContributorDetails(updateContributors, 'team');
 	};
 
@@ -599,18 +600,18 @@ export const AssignContributors: React.FC<any> = (props) => {
 					contributorDetails && contributorDetails.length
 						? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
 						: [];
-				
-				if(updatedContributorDetails.length>0 && updatedContributorDetails[0].isKrOwner){
+
+				if (updatedContributorDetails.length > 0 && updatedContributorDetails[0].isKrOwner) {
 					updatedContributorDetails[0].targetValue = parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
 					updatedContributorDetails[0].startValue = parseInt(updatedContributorDetails[0].startValue) + parseInt(startValue);
 				}
 				if (treeNodesData) {
-					let treeNodesDataCp: any = treeNodesData.map((item: any)=> item); 
+					let treeNodesDataCp: any = treeNodesData.map((item: any) => item);
 					if (goalTypeId === 2 && treeNodesDataCp.length > 0 && treeNodesDataCp[0].isKrOwner) {
 						treeNodesDataCp[0].targetValue = parseInt(treeNodesDataCp[0].targetValue) + parseInt(targetValue);
 						treeNodesDataCp[0].startValue = parseInt(treeNodesDataCp[0].startValue) + parseInt(startValue);
-					} else if(goalTypeId === 1) {
-						if(treeNodesDataCp.length>0 && treeNodesDataCp?.children?.length>0 && treeNodesDataCp?.children[0].isKrOwner) {
+					} else if (goalTypeId === 1) {
+						if (treeNodesDataCp.length > 0 && treeNodesDataCp?.children?.length > 0 && treeNodesDataCp?.children[0].isKrOwner) {
 							treeNodesDataCp.children[0].targetValue = parseInt(treeNodesDataCp.children[0].targetValue) + parseInt(targetValue);
 							treeNodesDataCp.children[0].startValue = parseInt(treeNodesDataCp.children[0].startValue) + parseInt(startValue);
 						}
@@ -633,7 +634,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						contributorDetails && contributorDetails.length
 							? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
 							: [];
-					if(updatedContributorDetails.length>0 && updatedContributorDetails[0].isKrOwner){
+					if (updatedContributorDetails.length > 0 && updatedContributorDetails[0].isKrOwner) {
 						updatedContributorDetails[0].targetValue = parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
 					}
 					setContributorDetails(updatedContributorDetails);
@@ -688,11 +689,11 @@ export const AssignContributors: React.FC<any> = (props) => {
 				contributorDetails && contributorDetails.length
 					? isExist
 						? contributorDetails.map((item: any) => {
-								if (isExist && item.employeeId === contributorDetail.employeeId) {
-									item = contributorDetail;
-								}
-								return item;
-						  })
+							if (isExist && item.employeeId === contributorDetail.employeeId) {
+								item = contributorDetail;
+							}
+							return item;
+						})
 						: [...contributorDetails, contributorDetail]
 					: [...contributorDetails, contributorDetail];
 			setContributorDetails(updateContributors);
@@ -714,40 +715,33 @@ export const AssignContributors: React.FC<any> = (props) => {
 		const resp = await checkAlignStatus(apiData);
 		const { entity } = resp.data;
 		let isAligned = false;
-
-		if (props.isKeyResultDrawer) {
-			if (details?.contributors.find((item: any) => item.employeeId === selectedUser.employeeId)) {
-				isAligned = false;
-			}
-		} else {
-			if (entity && entity?.isAligned === false) {
-				isAligned = false;
-			} else if (entity?.isAligned && entity?.alignStatus) {
-				isAligned = true;
-				if (entity?.alignStatus === Enums.ONE) {
-					//Pending
-					enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
-						variant: 'info',
-						autoHideDuration: 3000,
-					});
-				} else if (entity?.alignStatus === Enums.THREE) {
-					//Declined
-					enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
-						variant: 'info',
-						autoHideDuration: 3000,
-					});
-				} else {
-					enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
-						variant: 'info',
-						autoHideDuration: 3000,
-					});
-				}
+		if (entity && entity?.isAligned === false) {
+			isAligned = false;
+		} else if (entity?.isAligned && entity?.alignStatus) {
+			isAligned = true;
+			if (entity?.alignStatus === Enums.ONE) {
+				//Pending
+				enqueueSnackbar(`${t('pendingUserMessage')} ${getFullName(selectedUser)}`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
+			} else if (entity?.alignStatus === Enums.THREE) {
+				//Declined
+				enqueueSnackbar(`${getFullName(selectedUser)} ${t('declinedUserMessage')}`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
 			} else {
 				enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});
 			}
+		} else {
+			enqueueSnackbar(`${getFullName(selectedUser)} ${t('alreadyAlign')}`, {
+				variant: 'info',
+				autoHideDuration: 3000,
+			});
 		}
 		return isAligned;
 	};
@@ -795,8 +789,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 			if (modalProps.type === 'underAssign') {
 				let contData = modalProps.data.contributors.map((item: any) => item);
 				if (contData && contData.length > 0 && contData[0].isKrOwner) {
-					if(modalProps.data.deviationOn){
-				        contData[0].startValue = parseInt(contData[0].startValue) + parseInt(modalProps.data.value);
+					if (modalProps.data.deviationOn) {
+						contData[0].startValue = parseInt(contData[0].startValue) + parseInt(modalProps.data.value);
 					} else {
 						contData[0].targetValue = parseInt(contData[0].targetValue) + parseInt(modalProps.data.value);
 					}
@@ -937,9 +931,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 						/>
 					) : (
 						<OKRButton
-							className={`btn-link-type1 disabled ${
-								addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
-							}`}
+							className={`btn-link-type1 disabled ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
+								}`}
 							disabled={hideDefaultButton}
 							icon={<EditIcon />}
 							text={t('manageContributor')}
@@ -1014,8 +1007,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 					open={showTeamsOkr}
 					setOpen={setShowTeamsOkr}
 					teamsLoading={teamsLoading}
-					setDataUpdated={() => {}}
-					setIsSaveDisabled={() => {}}
+					setDataUpdated={() => { }}
+					setIsSaveDisabled={() => { }}
 					totalCount={totalCount}
 					t={t}
 					selectedContributorDetails={selectedContributorDetails}
@@ -1064,8 +1057,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 					setSelectedValues={setSelectedValues}
 					treeNodesData={treeNodesData}
 					setTreeNodesData={setTreeNodesData}
-					setDataUpdated={() => {}}
-					setIsSaveDisabled={() => {}}
+					setDataUpdated={() => { }}
+					setIsSaveDisabled={() => { }}
 					totalCount={totalCount}
 					selectedContributorDetails={selectedContributorDetails}
 					keyAttribute={keyAttribute}
@@ -1106,7 +1099,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					durationCycleDetail={durationCycleDetail}
 					objectiveStartDate={objectiveStartDate}
 					objectiveEndDate={objectiveEndDate}
-					setKRContributorDetailDashboard={() => {}}
+					setKRContributorDetailDashboard={() => { }}
 					selectedContributorDetails={selectedContributorDetails}
 					onHandleCancelClick={onHandleCancelClick}
 					onSaveContributorDetailClick={onSaveContributorDetailClick}
@@ -1141,7 +1134,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					selectedContributorDetails={selectedContributorDetails}
 					setContributorDetails={setContributorDetails}
 					updateKeyAttrDetail={updateKeyAttrDetail}
-					setIsContributorUpdated={() => {}}
+					setIsContributorUpdated={() => { }}
 					dueCycle={okr?.dueCycle}
 					setCallOut={setCallOut}
 					setAnchorElCallouts={setAnchorElCallouts}

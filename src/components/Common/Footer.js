@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import ProductFruits from 'react-product-fruits';
+import { isTrialVersion } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function FooterComponent(props) {
@@ -17,7 +18,7 @@ export default function FooterComponent(props) {
 
 	return (
 		<>
-			{tenantData && !tenantData.isLicensed && userInfo?.username && (
+			{isTrialVersion() && isPFOpened && userInfo?.username && (
 				<ProductFruits projectCode='0FTIwkDiujh1BC9I' language='en' {...userInfo} />
 			)}
 		</>
