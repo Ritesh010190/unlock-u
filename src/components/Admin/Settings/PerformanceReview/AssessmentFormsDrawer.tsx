@@ -20,7 +20,16 @@ export const AssessmentFormsDrawer: React.FC<any> = (props: any) => {
 	return (
 		<Fragment>
 			{openAssessmentForm?.ratingFormType === 'direct' ? (
-				<AssessmentManageForm {...props} />
+				<>
+					<Tabs className='okr-tabs drawer-tabs' value={0} onChange={handleTabChange} aria-label='Admin Tabs'>
+						<Tab label={t('assessmentTemplateLevel')} value={0} {...a11yProps(0)} />
+					</Tabs>
+					<Box className='drawer-tabs-panel'>
+						<form className='drawer-form-fields' noValidate autoComplete='off'>
+							<AssessmentManageForm {...props} />
+						</form>
+					</Box>
+				</>
 			) : (
 				<>
 					<Tabs

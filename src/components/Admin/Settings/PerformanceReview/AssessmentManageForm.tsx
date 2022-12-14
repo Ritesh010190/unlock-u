@@ -59,9 +59,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 
 	const getRatingFormListDetails = async (requestPayload: any) => {
 		setLoader(true);
-		// delete requestPayload.order;
 		const response: any = await dispatch(ratingFormList(requestPayload));
-		// console.log('getRatingFormListDetails ===> ', response);
 		if (response) {
 			!reviewFormList && setReviewFormList({ records: [] });
 			if (response && response.data && response.data.status === 200) {
@@ -161,7 +159,13 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 						<></>
 					)}
 				</Box>
-				<Box className='assessment-listing'>
+				<Box
+					className={
+						openAssessmentForm?.ratingFormType === 'direct'
+							? 'assessment-listing assessment-template-listing'
+							: 'assessment-listing'
+					}
+				>
 					<Fragment>
 						{reviewFormList && reviewFormList?.records && reviewFormList?.records.length > 0 ? (
 							<Box className='okr-list-panel-head'>
@@ -232,6 +236,11 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 								return (
 									<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
 										<ListItem className='assessment-col1'>
+											{openAssessmentForm?.ratingFormType === 'direct' ? (
+												<OKRButton className='apply-btn' icon={<TickIcon />} title={t('applyLabel')} />
+											) : (
+												<></>
+											)}
 											{record?.name && record?.name.length > 35 ? (
 												<Tooltip arrow title={record?.name || ''}>
 													<Typography>{record?.name.substring(0, 35)}...</Typography>
@@ -312,9 +321,9 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 													/>
 												)}
 												{openAssessmentForm?.ratingFormType === 'direct' ? (
-													<OKRButton icon={<TickIcon />} title={t('moreActionsLevel')} />
-												) : (
 													<></>
+												) : (
+													<OKRButton icon={<TickIcon />} title={t('moreActionsLevel')} />
 												)}
 											</Box>
 										</ListItem>

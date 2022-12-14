@@ -20,7 +20,7 @@ import {
 import { getLocalStorageItem } from '../../../../../services/StorageService';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
-	const { setSettingDropdownSelected, type } = props;
+	const { setSettingDropdownSelected, type, handleManageReviewForm } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const {
@@ -280,7 +280,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						<Typography variant='subtitle2'>{t('competencyDes')}</Typography>
 					</Box>
 
-					<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('mngRatingForm')} />
+					<OKRButton
+						handleClick={handleManageReviewForm}
+						className={'btn-link'}
+						icon={<TemplateIcon />}
+						text={t('mngRatingForm')}
+					/>
 				</Box>
 				<CompetencyRatingSettings
 					{...props}
