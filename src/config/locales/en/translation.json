@@ -1188,5 +1188,6 @@
 	"questionLabel": "Question",
 	"addQuestion": "Add Questions",
 	"addFormNote": "You can add up to 150 questions.",
-	"performLabel": "Peform"
+	"performLabel": "Peform",
+	"accomplishmentPlaceholder": "Write your accomplishments"
 }

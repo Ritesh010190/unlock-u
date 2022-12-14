@@ -66,7 +66,7 @@ export const okrConversation = `${BaseUrl}/conversation`;
 export const okrCheckins = `${BaseUrl}/checkin`;
 
 // Trial Env Api
-export const OkrTrialEnv = `${TrialEnvApiUrl}/okrtrial`;
+export const OkrTrialEnv = `${BaseUrl}/okrtrial`;
 
 // Get about us details
 export const versionDetails = `${UserManagement}/Master`;

@@ -50,7 +50,7 @@ import Forbidden from '../containers/Forbidden';
 import { InternalServerError } from '../components/InternalServerError';
 import { UnderMaintainence } from '../components/UnderMaintainence';
 import { toLower } from 'lodash';
-import { getParameterByName } from './utils';
+import { getParameterByName, GAevent, GApageView, isTrialVersion } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
 import Logout from '../components/Logout';
@@ -83,11 +83,21 @@ export default function AppRoutes(props) {
 		if (type === 'admin') {
 			setLocalStorageItem('LoginAs', 'admin');
 			setLoginAs('admin');
+			if (url === ALIGNMENTMAPS) {
+				isTrialVersion() && GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
+			} else if (url === REPORTS) {
+				isTrialVersion() && GAevent('Reports', 'Clicked Reports Section', 'Reports');
+			}
 			history.push(url);
 			store.dispatch(updateRoute(url));
 		} else if (type === 'user') {
 			setLocalStorageItem('LoginAs', 'user');
 			setLoginAs('user');
+			if (url === ALIGNMENTMAPS) {
+				isTrialVersion() && GAevent('AlignmentMaps', 'Clicked Alignment Maps Section', 'Alignment Maps');
+			} else if (url === REPORTS) {
+				isTrialVersion() && GAevent('Reports', 'Clicked Reports Section', 'Reports');
+			}
 			store.dispatch(updateRoute(url));
 			history.push(url);
 		}
