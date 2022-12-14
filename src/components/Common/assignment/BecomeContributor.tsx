@@ -50,10 +50,10 @@ export const BecomeContributor: React.FC<any> = (props) => {
 	const [saveEnabled, setSaveEnabled] = useState<boolean>(false);
 	const [ownerData, setOwnerData] = useState<any>({});
 	useEffect(() => {
-		let kr: any = objectiveKRDetails && objectiveKRDetails.krDetails
-				? objectiveKRDetails.krDetails
-				: objectiveKRDetails.okrDetails;
-		let okr: any = objectiveKRDetails && objectiveKRDetails.okrDetails
+		let kr: any =
+			objectiveKRDetails && objectiveKRDetails.krDetails ? objectiveKRDetails.krDetails : objectiveKRDetails.okrDetails;
+		let okr: any =
+			objectiveKRDetails && objectiveKRDetails.okrDetails
 				? objectiveKRDetails.okrDetails
 				: objectiveKRDetails.krDetails;
 
@@ -99,20 +99,20 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		const myObj =
 			objectiveKRDetails && objectiveKRDetails.okrDetails
 				? {
-					objectiveName: objectiveData?.objectiveName || '',
-					goalObjectiveId: objectiveData?.goalObjectiveId,
-					goalTypeId: objectiveData.goalTypeId,
-				}
+						objectiveName: objectiveData?.objectiveName || '',
+						goalObjectiveId: objectiveData?.goalObjectiveId,
+						goalTypeId: objectiveData.goalTypeId,
+				  }
 				: {};
 		setKRContributorDetailDashboard({ ...krContributorDetailDashboard, ...myObj });
 		let contributorsList =
 			objectiveKRDetails &&
-				objectiveKRDetails.krDetails &&
-				objectiveKRDetails.krDetails.contributors &&
-				objectiveKRDetails.krDetails.contributors.length
+			objectiveKRDetails.krDetails &&
+			objectiveKRDetails.krDetails.contributors &&
+			objectiveKRDetails.krDetails.contributors.length
 				? objectiveKRDetails.krDetails.contributors
-					.slice(0, 1)
-					.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED || items.employeeId === 0)
+						.slice(0, 1)
+						.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED || items.employeeId === 0)
 				: [];
 		if (contributorsList.length > 0) {
 			setParentData(contributorsList[0]);
@@ -190,15 +190,17 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			});
 			return false;
 		}
-		formData.startValue = parseInt(!formData.startValue ? 0 : formData.startValue);
-		formData.targetValue = parseInt(!formData.targetValue ? 0 : formData.targetValue);
-		if (formData.startValue === formData.targetValue) {
-			setKRAttrDateError({
-				error: t('startCurrentSameError'),
-				helperText: t('startCurrentSameError'),
-				type: 'targetValue',
-			});
-			return false;
+		if (formData.metricName !== '' && formData.metricName !== 'Boolean' && formData.metricName !== 'NoUnits') {
+			formData.startValue = parseInt(!formData.startValue ? 0 : formData.startValue);
+			formData.targetValue = parseInt(!formData.targetValue ? 0 : formData.targetValue);
+			if (formData.startValue === formData.targetValue) {
+				setKRAttrDateError({
+					error: t('startCurrentSameError'),
+					helperText: t('startCurrentSameError'),
+					type: 'targetValue',
+				});
+				return false;
+			}
 		}
 		return true;
 	};
@@ -325,8 +327,8 @@ export const BecomeContributor: React.FC<any> = (props) => {
 									? objectiveKRDetails.krDetails
 									: objectiveKRDetails.okrDetails
 							}
-							setCallOut={() => { }}
-							setAnchorElCallouts={() => { }}
+							setCallOut={() => {}}
+							setAnchorElCallouts={() => {}}
 							hideKrConfidence={!becomeAContributor}
 						/>
 
@@ -335,9 +337,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 								<AssignmentSelection
 									{...props}
 									ownerData={ownerData}
-									keyData={
-										krContributorDetailDashboard
-									}
+									keyData={krContributorDetailDashboard}
 									kr={
 										objectiveKRDetails && objectiveKRDetails.krDetails
 											? objectiveKRDetails.krDetails

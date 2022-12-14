@@ -17,7 +17,7 @@ import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../conf
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { USER_VIEW, HOME } from '../../../config/app-url';
 import { removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
-import { getCurrentUserDetails, isCurrentCycle, GAevent } from '../../../config/utils';
+import { getCurrentUserDetails, isCurrentCycle, GAevent, isTrialVersion } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { ImportOKR } from '../../Goals/ImportOkrs';
@@ -54,6 +54,7 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	const anchorRef = useRef<HTMLButtonElement>(null);
 
 	const onHandleAddUserClick = (event: any) => {
+		isTrialVersion() && GAevent('TeamOKRCreation', 'Clicked Create Team OKR', 'Contribute to a Team or Colleague');
 		setCustomStyle(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : anchorEl || event.currentTarget);
 		setAddContributorOpen(true);
@@ -92,22 +93,19 @@ export const CreateAlignOkr: React.FC<any> = (props) => {
 	};
 
 	const scrollTo = (e: any) => {
-		//let element = document.getElementById('dashboard');
-		if (props.isFutureCycle === true) {
-			setTimeout(function () {
-				window.scroll({ top: 5, left: 0, behavior: 'smooth' });
-			}, 500);
-		} else {
-			if (myGoalList && myGoalList.length === 0) {
-				if (tabValue === 0) {
-					setTimeout(function () {
-						window.scroll({ top: 190, left: 0, behavior: 'smooth' });
-					}, 500);
-				} else {
-					setTimeout(function () {
-						window.scroll({ top: 5, left: 0, behavior: 'smooth' });
-					}, 500);
-				}
+		isTrialVersion() && GAevent('OKRCreation', 'Clicked Create OKR', 'Create a new Objective');
+		let element = document.getElementById('dashboard');
+		if (element) {
+			let eleHeight = element!.offsetHeight;
+			let topPos = element!.offsetTop;
+			let finalPos = topPos + eleHeight;
+			//topPos = topPos ? topPos - 50 : 0;
+
+			//let element = document.getElementById('dashboard');
+			if (props.isFutureCycle === true) {
+				setTimeout(function () {
+					window.scroll({ top: 90, left: 0, behavior: 'smooth' });
+				}, 500);
 			} else {
 				setTimeout(function () {
 					window.scroll({ top: 190, left: 0, behavior: 'smooth' });
