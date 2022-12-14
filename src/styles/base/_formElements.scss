@@ -96,6 +96,12 @@ body {
 		&.Mui-disabled {
 			opacity: 0.8;
 			color: rgba($color-primary2, 0.5);
+			&.MuiInputBase-adornedEnd {
+				.MuiInputAdornment-positionEnd {
+					opacity: 0.8;
+					color: rgba($color-primary2, 0.5);
+				}
+			}
 		}
 		.MuiInput-input {
 			&.Mui-disabled {
@@ -130,6 +136,10 @@ body {
 		&.MuiInputBase-adornedEnd {
 			padding-right: 12px;
 			.MuiInputAdornment-positionEnd {
+				font-weight: $font-weight-regular;
+				font-size: $font-size-h5;
+				color: $color-primary2;
+				line-height: $line-height4;
 				button {
 					svg {
 						width: 14px;

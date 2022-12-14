@@ -277,7 +277,7 @@
 		}
 		.short-des-text {
 			font-weight: normal;
-			margin-bottom: 20px;
+			margin-bottom: 40px;
 		}
 	}
 	.ques-row {
@@ -293,10 +293,108 @@
 			margin-left: 10px;
 			svg {
 				margin: 0px;
+				path {
+					fill: $color-primary1;
+				}
 			}
 		}
 	}
-	.note-text {
-		//margin-top: 20px;
+	.ques-type {
+		margin-bottom: 40px;
+		&.active {
+			.MuiFormLabel-root {
+				color: $color-primary1;
+				svg {
+					path {
+						fill: $color-primary1;
+					}
+				}
+			}
+		}
+	}
+}
+
+/**question dropdown css start here**/
+.ques-type-selection {
+	position: relative;
+	min-width: 238px;
+	max-width: 238px;
+	.dropdown-button {
+		width: 238px;
+		padding: 10px 1em;
+		font-size: $font-size-h5;
+		line-height: $line-height4;
+		border: 1.4px solid rgba($color-input-field, 0.5);
+		@include border-radius(6px);
+		@include justify-content(flex-start);
+		background: $color-white;
+		.icon {
+			order: 2;
+			@include transition-default;
+			svg {
+				width: 10px;
+				height: 10px;
+				path {
+					stroke: $color-primary2;
+				}
+			}
+		}
+		span.MuiButton-label {
+			@include justify-content(space-between);
+			@include align-items(center);
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+		&:hover {
+			background: $color-white;
+		}
+	}
+	.ques-type-dropdown {
+		background: $color-white;
+		@include border-radius(6px);
+		border: 1.4px solid $color-primary1;
+		@include box-shadow(0px 0px 5px rgba($color-primary1, 0.5));
+		z-index: 9;
+		position: absolute;
+		top: 0px;
+		left: 0px;
+		width: 100%;
+		overflow: hidden;
+		.MuiList-root {
+			@include border-radius(0 0 6px 6px);
+			overflow-y: auto;
+			max-height: 232px;
+			@include custom-scrollbar;
+			.MuiListItem-root {
+				cursor: pointer;
+				display: block;
+				border-bottom: 1.4px solid $color-hover;
+
+				.star-rating {
+					margin-top: 12px;
+					svg {
+						margin-right: 8px;
+					}
+				}
+				&:hover {
+					background-color: transparent;
+				}
+				&.active {
+					background-color: $color-secondary2;
+				}
+				&:last-child {
+					border-bottom: 0px;
+				}
+			}
+		}
+	}
+	&.active {
+		.dropdown-button {
+			.icon {
+				@include transform(rotate(180deg));
+				z-index: 99;
+			}
+		}
 	}
 }
