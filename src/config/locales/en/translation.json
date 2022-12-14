@@ -1160,6 +1160,7 @@
 	"competencyDes":"For Self and Manager Rarting",
 	"mngRatingForm":"Manage Rating Forms",
 	"performReviewRoles":"Performance Review Roles",
+	"performReviewRole":"Performance Review Role",
 	"coreValues":"Core Values",
 	"preview":"Preview",
 	"performNoTemplate":"Template can not change during running performance cycle",
@@ -1192,5 +1193,6 @@
 	"quesType":"Questions Type",
 	"saveDraft":"Save Draft",
 	"performLabel": "Peform",
-	"accomplishmentPlaceholder": "Write your accomplishments"
+	"accomplishmentPlaceholder": "Write your accomplishments",
+	"excludeCurrentCycle":"Exclude from current performance cycle"
 }
