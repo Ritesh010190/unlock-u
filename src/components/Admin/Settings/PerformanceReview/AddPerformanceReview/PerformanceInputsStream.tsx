@@ -1,8 +1,10 @@
 import React from 'react';
-import { Box, FormControlLabel, Switch, TextField, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, Switch, TextField, Typography, InputAdornment } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { CommittedIcon, ManagerRatingIcon, SelfRatingIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { Enums } from '../../../../../config/enums';
+import { NumberFormatComponent } from '../../../../Common/NumberFormat';
 
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	const { performanceFormData, handlePerformanceReviewValueChange } = props;
@@ -39,7 +41,16 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							InputLabelProps={{
 								shrink: true,
 							}}
-							InputProps={{ 'aria-label': t('percentScore'), disableUnderline: true }}
+							inputProps={{
+								maxLength: Enums.FIVE,
+								inputType: 'numberFieldProgress',
+							}}
+							InputProps={{
+								inputComponent: NumberFormatComponent,
+								'aria-label': t('percentScore'),
+								disableUnderline: true,
+								endAdornment: <InputAdornment position='end'>%</InputAdornment>,
+							}}
 						/>
 					</Box>
 				</Box>
@@ -73,7 +84,16 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							InputLabelProps={{
 								shrink: true,
 							}}
-							InputProps={{ 'aria-label': t('percentScore'), disableUnderline: true }}
+							inputProps={{
+								maxLength: Enums.FIVE,
+								inputType: 'numberFieldProgress',
+							}}
+							InputProps={{
+								inputComponent: NumberFormatComponent,
+								'aria-label': t('percentScore'),
+								disableUnderline: true,
+								endAdornment: <InputAdornment position='end'>%</InputAdornment>,
+							}}
 						/>
 					</Box>
 				</Box>
@@ -108,7 +128,16 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							InputLabelProps={{
 								shrink: true,
 							}}
-							InputProps={{ 'aria-label': t('percentScore'), disableUnderline: true }}
+							inputProps={{
+								maxLength: Enums.FIVE,
+								inputType: 'numberFieldProgress',
+							}}
+							InputProps={{
+								inputComponent: NumberFormatComponent,
+								'aria-label': t('percentScore'),
+								disableUnderline: true,
+								endAdornment: <InputAdornment position='end'>%</InputAdornment>,
+							}}
 						/>
 					</Box>
 				</Box>

@@ -17,7 +17,11 @@ export default function AssignContributor(props) {
 
 	return (
 		<Fragment>
-			<InputLabel htmlFor='employee-search'>{fieldLabel ? fieldLabel : t('assignContributor')}</InputLabel>
+			{isChipsHide ? (
+				<></>
+			) : (
+				<InputLabel htmlFor='employee-search'>{fieldLabel ? fieldLabel : t('assignContributor')}</InputLabel>
+			)}
 
 			<GlobalSearch
 				formData={goal}
