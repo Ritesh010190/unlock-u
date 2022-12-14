@@ -252,7 +252,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					curCycleData={curCycleData}
 				/>
 			</Box>
-			<Box className='perform-card perform-input-stream'>
+			<Box className={`perform-card perform-input-stream ${totalValueCount === 100 ? '' : 'iserror'}`}>
 				<Box className='perform-card-head'>
 					<Typography>{t('performanceInputsStream')}</Typography>
 				</Box>

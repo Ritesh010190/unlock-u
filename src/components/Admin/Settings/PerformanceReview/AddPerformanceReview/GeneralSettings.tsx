@@ -56,11 +56,11 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 	return (
 		<Box className='col-full '>
 			<Box className='col-half '>
-				<Box className='perform-txt-field'>
+				<Box className='perform-txt-field helperText-bottom'>
 					<TextField
 						id='perform-review-name'
 						fullWidth
-						className='helperText-bottom'
+						className=''
 						required
 						label={
 							<Fragment>
@@ -87,14 +87,16 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						}}
 						InputProps={{ 'aria-label': t('performanceReviewName'), disableUnderline: true }}
 					/>
-				</Box>
-				{performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText ? (
-					<Typography style={{ color: 'red' }}>{performanceReviewError?.helperText}</Typography>
+					{performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText ? (
+					<Typography className='error-field'><ErrorIcon /> {performanceReviewError?.helperText}</Typography>
 				) : (
 					<></>
 				)}
+				</Box>
+				
 				<Box className='perform-txt-field drawer-date-field'>
-					<Box className='field-col-2'>
+					<Box className='field-col-2 helperText-bottom'>
+					  <Box className='helperText-bottom'>
 						<FormLabel id='set-a-duration' component='legend'>
 							<CalendarIcon />
 							{t('setaDuration')}
@@ -120,13 +122,17 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							setSelectedDateRange={setSelectedDateRange}
 							placeholderText={t('selectedDateRange')}
 						/>
+						
 						{cycleDurationError?.type === 'startDate' && cycleDurationError?.helperText ? (
-							<Typography style={{ color: 'red' }}>{cycleDurationError?.helperText}</Typography>
+							<Typography className='error-field'><ErrorIcon /> {cycleDurationError?.helperText}</Typography>
 						) : (
 							<></>
 						)}
+						</Box>
+						
 					</Box>
-					<Box className='field-col-2'>
+					<Box className='field-col-2 '>
+						<Box className='helperText-bottom'>
 						<FormLabel id='set-a-duration' component='legend'>
 							<CalendarIcon />
 							{t('completeBy')}
@@ -153,12 +159,15 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							setSelectedDateRange={setCompleteBy}
 							placeholderText={t('selectedDate')}
 						/>
-						<Typography variant='h6'>{t('completeByNote')}</Typography>
+						
 						{completeByError?.type === 'reviewDate' && completeByError?.helperText ? (
-							<Typography style={{ color: 'red' }}>{completeByError?.helperText}</Typography>
+							<Typography className='error-field'><ErrorIcon /> {completeByError?.helperText}</Typography>
 						) : (
 							<></>
 						)}
+						</Box>
+						<Typography variant='h6'>{t('completeByNote')}</Typography>
+						
 					</Box>
 				</Box>
 			</Box>
@@ -196,7 +205,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								onChange={handlePerformanceReviewValueChange}
 							/>
 						}
-						label={t('isOneToOneReview')}
+						label={t('settingRequest1on1')}
 					/>
 					<Typography variant='h6'>{t('requestDes')}</Typography>
 				</Box>

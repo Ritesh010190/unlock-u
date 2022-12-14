@@ -96,6 +96,9 @@
 		input.form-control {
 			width: 100%;
 		}
+		// .error-field {
+		// 	bottom: 0px !important;
+		// }
 	}
 }
 /**setting blue box css start here**/
@@ -146,6 +149,8 @@
 					background: $color-white;
 				}
 			}
+		}
+		.Mui-disabled {
 		}
 	}
 }
