@@ -1,5 +1,14 @@
-import React, { Fragment, useState } from 'react';
-import { Box, Chip, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
+import React, { Fragment, useState, useEffect } from 'react';
+import {
+	Box,
+	Chip,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Typography,
+	TablePagination,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import {
 	AddIconSvg,
@@ -14,15 +23,79 @@ import { NoRecord } from '../../CommonComponent/NoRecord';
 import { Visibility } from '../../../../config/svg/ProfileSvg';
 import { DeleteIcon, KebabIcon } from '../../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../CommonComponent/PopperMenu';
+import { useDispatch } from 'react-redux';
+import { ratingFormList } from '../../../../action/adminSettings';
+import { Enums } from '../../../../config/enums';
 
 export const AssessmentManageForm: React.FC<any> = (props: any) => {
+	const { setLoader } = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const [reviewFormList, setReviewFormList] = useState<any>(null);
+	const [totalUser, setTotalUser] = useState(0);
+	const [pageIndex, setPageIndex] = useState<any>(0);
+	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
+
+	useEffect(() => {
+		getRatingFormListDetails({
+			publishType: 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
+			finder: searchTextArray,
+			pageIndex: 1,
+			pageSize: pageSize,
+		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	const getRatingFormListDetails = async (requestPayload: any) => {
+		setLoader(true);
+		const response: any = await dispatch(ratingFormList(requestPayload));
+		console.log('getRatingFormListDetails ===> ', response);
+		if (response) {
+			!reviewFormList && setReviewFormList({ records: [] });
+			if (response && response.data && response.data.status === 200) {
+				const { entity } = response.data;
+				const { records } = entity;
+				const updatedData = { records: records };
+				setReviewFormList(updatedData);
+				setTotalUser(entity && entity.totalRecords);
+				setLoader(false);
+			} else {
+				setLoader(false);
+			}
+		}
+		setLoader(false);
+	};
+	const handleChangePage = (event: any, newPage: number) => {
+		newPage = newPage + 1;
+		setPageIndex(newPage);
+		getRatingFormListDetails({
+			publishType: 1,
+			finder: searchTextArray,
+			pageIndex: newPage,
+			pageSize: pageSize,
+		});
+	};
+
+	const handleChangeRowsPerPage = async (event: any) => {
+		const pSize = event.target.value;
+		setPageSize(pSize);
+		setPageIndex(1);
+		getRatingFormListDetails({
+			publishType: 1,
+			finder: searchTextArray,
+			pageIndex: 1,
+			pageSize: pSize,
+		});
+	};
 
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
+
 	return (
 		<Box className='assessment-manage-form'>
 			<Box className='drawer-input-field add-user-field'>
@@ -32,6 +105,27 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 				</Typography>
 			</Box>
 			<Fragment>
+				<Box className='user-list-pagination'>
+					{totalUser ? (
+						<TablePagination
+							component='div'
+							className='user-list-pagination'
+							count={totalUser}
+							page={pageIndex > 1 ? pageIndex - 1 : 0}
+							onChangePage={handleChangePage}
+							onPageChange={handleChangePage}
+							rowsPerPage={pageSize}
+							onChangeRowsPerPage={handleChangeRowsPerPage}
+							SelectProps={{
+								MenuProps: {
+									PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+								},
+							}}
+						/>
+					) : (
+						<></>
+					)}
+				</Box>
 				<Box className='manage-form-listing'>
 					<Fragment>
 						<Box className='okr-list-panel-head'>

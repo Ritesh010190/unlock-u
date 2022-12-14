@@ -12,16 +12,23 @@ import { DeleteIcon, DraftIcon } from '../../../../../config/svg/CommonSvg';
 import { InformationMessage } from '../../../CommonComponent/InformationMessage';
 import { formatFeedbackDate } from '../../../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
-import { addPerformanceCycle, performanceRoleAssigned } from '../../../../../action/adminSettings';
+import {
+	addPerformanceCycle,
+	performanceRoleAssigned,
+	performanceRoleAssignedForCodeValue,
+} from '../../../../../action/adminSettings';
 import { getLocalStorageItem } from '../../../../../services/StorageService';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const { setSettingDropdownSelected, type } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const { performanceReviewRoleList, performanceReviewRoleError } = useSelector(
-		(state: any) => state?.adminSettingReducer
-	);
+	const {
+		performanceReviewRoleList,
+		performanceReviewRoleError,
+		performanceReviewCoreValueList,
+		performanceReviewCoreValueError,
+	} = useSelector((state: any) => state?.adminSettingReducer);
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 	const [isDraftCreated, setIsDraftCreated] = useState<boolean>(false);
@@ -46,8 +53,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [totalValueCount, setTotalValueCount] = useState<number>(0);
 
 	useEffect(() => {
-		const queryParams = `ratingFormType=1`;
-		dispatch(performanceRoleAssigned(queryParams));
+		dispatch(performanceRoleAssigned(`ratingFormType=1`));
+		dispatch(performanceRoleAssignedForCodeValue(`ratingFormType=2`));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -282,6 +289,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
 					performanceReviewRoleList={performanceReviewRoleList}
 					performanceReviewRoleError={performanceReviewRoleError}
+					performanceReviewCoreValueList={performanceReviewCoreValueList}
+					performanceReviewCoreValueError={performanceReviewCoreValueError}
 				/>
 			</Box>
 			<Box className='add-perform-action'>

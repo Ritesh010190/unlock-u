@@ -1,8 +1,15 @@
-import { PERFORMANCE_REVIEW_ROLE_LIST_FAILED, PERFORMANCE_REVIEW_ROLE_LIST_SUCCESS } from './../action/actionTypes';
+import {
+	PERFORMANCE_REVIEW_CORE_VALUE_LIST_FAILED,
+	PERFORMANCE_REVIEW_CORE_VALUE_LIST_SUCCESS,
+	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
+	PERFORMANCE_REVIEW_ROLE_LIST_SUCCESS,
+} from './../action/actionTypes';
 
 const INITIAL_STATE = {
 	performanceReviewRoleList: null,
 	performanceReviewRoleError: null,
+	performanceReviewCoreValueList: null,
+	performanceReviewCoreValueError: null,
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
@@ -18,6 +25,18 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 				...state,
 				performanceReviewRoleList: null,
 				performanceReviewRoleError: action.payload,
+			};
+		case PERFORMANCE_REVIEW_CORE_VALUE_LIST_SUCCESS:
+			return {
+				...state,
+				performanceReviewCoreValueList: action.payload || {},
+				performanceReviewRoleError: null,
+			};
+		case PERFORMANCE_REVIEW_CORE_VALUE_LIST_FAILED:
+			return {
+				...state,
+				performanceReviewCoreValueList: null,
+				performanceReviewCoreValueError: action.payload,
 			};
 		default:
 			return state;
