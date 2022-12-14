@@ -18,10 +18,22 @@ import FormControlLabel from '@material-ui/core/FormControlLabel';
 import Switch from '@material-ui/core/Switch';
 import DeleteIcon from '@material-ui/icons/Delete';
 import FilterListIcon from '@material-ui/icons/FilterList';
+import { getTeamAssessmentList } from '../../../action/perform';
 
 export const TeamsAssessment = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
+	const { teamAssessmentList } = useSelector((state: any) => state.performReducer);
 	const dispatch = useDispatch();
+
+	const getTeamAssessList = () => {
+		let data = `reportingManagerId=21&performanceCycleId=822`;
+		dispatch(getTeamAssessmentList(data));
+	};
+
+	useEffect(() => {
+		getTeamAssessList();
+	}, []);
+
 	const headCells = [
 		{ id: 'select', label: '' },
 		{ id: 'name', label: 'Name' },
@@ -68,6 +80,21 @@ export const TeamsAssessment = (props: any) => {
 							))}
 						</TableRow>
 					</TableHead>
+					<TableBody>
+						{teamAssessmentList.length > 0 &&
+							teamAssessmentList.map((user: any, index: number) => (
+								<TableRow>
+									<TableCell padding='checkbox'>
+										<Checkbox
+											// indeterminate={numSelected > 0 && numSelected < rowCount}
+											// checked={rowCount > 0 && numSelected === rowCount}
+											// onChange={onSelectAllClick}
+											inputProps={{ 'aria-label': 'select all desserts' }}
+										/>
+									</TableCell>
+								</TableRow>
+							))}
+					</TableBody>
 				</Table>
 			</TableContainer>
 		</>
