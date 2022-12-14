@@ -32,11 +32,11 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 				</Typography>
 			</Box>
 			<Fragment>
-				<Box className='manage-form-listing'>
+				<Box className='assessment-listing'>
 					<Fragment>
 						<Box className='okr-list-panel-head'>
 							<List component='ul' disablePadding>
-								<ListItem className='manage-form-col1'>
+								<ListItem className='assessment-col1'>
 									<Typography
 										variant='body2'
 										className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
@@ -49,7 +49,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 										</span>
 									</Typography>
 								</ListItem>
-								<ListItem className='manage-form-col2'>
+								<ListItem className='assessment-col2'>
 									<Typography
 										variant='body2'
 										className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
@@ -62,7 +62,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 										</span>
 									</Typography>
 								</ListItem>
-								<ListItem className='manage-form-col3'>
+								<ListItem className='assessment-col3'>
 									<Typography
 										variant='body2'
 										className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
@@ -75,7 +75,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 										</span>
 									</Typography>
 								</ListItem>
-								<ListItem className='manage-form-col4'>
+								<ListItem className='assessment-col4'>
 									<Typography
 										variant='body2'
 										className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
@@ -90,26 +90,26 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 								</ListItem>
 							</List>
 						</Box>
-						<Box className='manage-form-list-content'>
+						<Box className='assessment-list-content'>
 							<List component='ul' disablePadding>
-								<ListItem className='manage-form-col1'>
+								<ListItem className='assessment-col1'>
 									<Typography>Annual Performance Review</Typography>
 								</ListItem>
-								<ListItem className='manage-form-col2'>
+								<ListItem className='assessment-col2'>
 									<Chip label={t('publishedLevel')} />
 								</ListItem>
-								<ListItem className='manage-form-col3'>
+								<ListItem className='assessment-col3'>
 									<Box>
 										<Typography>April 1, 2022</Typography>
 										<Typography variant='body2'>Robert Fox</Typography>
 									</Box>
 								</ListItem>
-								<ListItem className='manage-form-col4'>
+								<ListItem className='assessment-col4'>
 									<Box className=''>
 										<Typography>April 1, 2022</Typography>
 										<Typography variant='body2'>Robert Fox</Typography>
 									</Box>
-									<Box className='manage-form-actions'>
+									<Box className={`assessment-actions ${popperMenuClicked ? 'visible' : ''}`}>
 										<OKRButton icon={<Visibility />} title={t('preview')} />
 										<OKRButton icon={<EditIcon />} title={t('editLabel')} />
 										<PopperMenu
@@ -145,7 +145,6 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 												</>
 											}
 										/>
-										<OKRButton icon={<TickIcon />} title={t('moreActionsLevel')} />
 									</Box>
 								</ListItem>
 							</List>

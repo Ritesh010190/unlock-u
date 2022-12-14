@@ -11,10 +11,11 @@ import {
 } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { Visibility } from '../../../../../config/svg/ProfileSvg';
+import { MainDrawer } from '../../../CommonComponent/MainDrawer';
+import { AssessmentTemplateDrawer } from '../AssessmentTemplateDrawer';
 
 export const CompetencyTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
-
 	return (
 		<Box
 			role='tabpanel'
@@ -44,11 +45,17 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 	const { performanceFormData } = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const [openAssessmentTemplate, setOpenAssessmentTemplate] = useState<boolean>(false);
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
 	};
 	// console.log('CompetencyRatingSettings ===> ', performanceFormData);
-
+	const handleAssessmentTemplate = (event: any) => {
+		setOpenAssessmentTemplate(true);
+	};
+	const handleDrawerClose = (event: any, type: string) => {
+		setOpenAssessmentTemplate(false);
+	};
 	return (
 		<Box className='competency-rating'>
 			<Tabs className='okr-tab-button' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
@@ -101,7 +108,12 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 								</ListItem>
 								<ListItem className='col-2'>
 									<Box>
-										<OKRButton className={'btn-link'} icon={<TemplateIcon />} text={t('selectedRatingForm')} />
+										<OKRButton
+											handleClick={handleAssessmentTemplate}
+											className={'btn-link'}
+											icon={<TemplateIcon />}
+											text={t('selectedRatingForm')}
+										/>
 									</Box>
 								</ListItem>
 							</List>
@@ -161,6 +173,24 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 					</Box>
 				</CompetencyTabPanel>
 			</Box>
+			{openAssessmentTemplate && (
+				<MainDrawer
+					open={openAssessmentTemplate}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={t('selectAssessmentTemplateLevel')}
+					children={
+						<Box className='drawer-inner-content'>
+							<AssessmentTemplateDrawer {...props} />
+						</Box>
+					}
+					saveButtonText={t('doneLevel')}
+					rightCloseBtn={false}
+					drawerClassName={'main-drawer-panel '}
+					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+				/>
+			)}
 		</Box>
 	);
 };
