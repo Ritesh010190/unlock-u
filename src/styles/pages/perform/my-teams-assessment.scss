@@ -121,78 +121,78 @@
 		}
 
 		/**table body row css start here**/
-		.team-assessment-row {
-			.MuiTableCell-root {
-				padding: 20px 25px;
-				border: 1.4px solid $color-border-tile;
-				border-bottom: 0px;
-				border-left: 0px;
-				min-height: 62px;
-				background: $color-white;
-				&:first-child {
-					background: none;
-					border-top: 0px;
-					border-right: 0px;
-					padding-left: 0px;
-					.cell-wrap {
-						padding-left: 11px;
-					}
-				}
-				&:nth-child(2) {
-					border-radius: 6px 0 0 6px;
-					border-left: 1.4px solid $color-border-tile;
-				}
-				&:last-child {
-					border-radius: 0px 6px 6px 0px;
-				}
-			}
-			&:nth-last-child(1) {
-				.MuiTableCell-root {
-					border-bottom: 1.4px solid $color-border-tile;
-					&:first-child {
-						border-bottom: 0px;
-					}
-				}
-			}
-			.cell-wrap {
-				@include flex;
-				@include justify-content(flex-start);
-				@include align-items(center);
-				.MuiTypography-body1 {
-					font-weight: $font-weight-bold;
-				}
-				.icon-btn {
-					margin-right: 5px;
-					&:last-child {
-						margin-right: 0px;
-					}
-				}
-				.short-text {
-					color: $color-secondary1;
-					font-size: $font-size-h6;
-					line-height: $line-height5;
-					font-weight: $font-weight-bold;
-					margin-left: 5px;
-				}
-				.btn-link {
-					height: auto;
-					font-size: $font-size-h6;
-					line-height: $line-height5;
-					font-weight: $font-weight-bold;
-				}
-				.MuiFormControlLabel-root {
-					margin-right: 10px;
-				}
-				.user-info {
-					@include align-items(center);
-					.user-img {
-						.MuiAvatar-root {
-							margin-top: 0px;
-						}
-					}
-				}
-			}
-		}
+		// .team-assessment-row {
+		// 	.MuiTableCell-root {
+		// 		padding: 20px 25px;
+		// 		border: 1.4px solid $color-border-tile;
+		// 		border-bottom: 0px;
+		// 		border-left: 0px;
+		// 		min-height: 62px;
+		// 		background: $color-white;
+		// 		&:first-child {
+		// 			background: none;
+		// 			border-top: 0px;
+		// 			border-right: 0px;
+		// 			padding-left: 0px;
+		// 			.cell-wrap {
+		// 				padding-left: 11px;
+		// 			}
+		// 		}
+		// 		&:nth-child(2) {
+		// 			border-radius: 6px 0 0 6px;
+		// 			border-left: 1.4px solid $color-border-tile;
+		// 		}
+		// 		&:last-child {
+		// 			border-radius: 0px 6px 6px 0px;
+		// 		}
+		// 	}
+		// 	&:nth-last-child(1) {
+		// 		.MuiTableCell-root {
+		// 			border-bottom: 1.4px solid $color-border-tile;
+		// 			&:first-child {
+		// 				border-bottom: 0px;
+		// 			}
+		// 		}
+		// 	}
+		// 	.cell-wrap {
+		// 		@include flex;
+		// 		@include justify-content(flex-start);
+		// 		@include align-items(center);
+		// 		.MuiTypography-body1 {
+		// 			font-weight: $font-weight-bold;
+		// 		}
+		// 		.icon-btn {
+		// 			margin-right: 5px;
+		// 			&:last-child {
+		// 				margin-right: 0px;
+		// 			}
+		// 		}
+		// 		.short-text {
+		// 			color: $color-secondary1;
+		// 			font-size: $font-size-h6;
+		// 			line-height: $line-height5;
+		// 			font-weight: $font-weight-bold;
+		// 			margin-left: 5px;
+		// 		}
+		// 		.btn-link {
+		// 			height: auto;
+		// 			font-size: $font-size-h6;
+		// 			line-height: $line-height5;
+		// 			font-weight: $font-weight-bold;
+		// 		}
+		// 		.MuiFormControlLabel-root {
+		// 			margin-right: 10px;
+		// 		}
+		// 		.user-info {
+		// 			@include align-items(center);
+		// 			.user-img {
+		// 				.MuiAvatar-root {
+		// 					margin-top: 0px;
+		// 				}
+		// 			}
+		// 		}
+		// 	}
+		// }
 	}
 }
 .MuiButton-root.icon-btn {
