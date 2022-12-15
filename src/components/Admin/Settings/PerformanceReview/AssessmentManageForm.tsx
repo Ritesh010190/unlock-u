@@ -10,6 +10,7 @@ import {
 	TablePagination,
 	Tooltip,
 } from '@material-ui/core';
+import Dialog from '@material-ui/core/Dialog';
 import { useTranslation } from 'react-i18next';
 import {
 	AddIconSvg,
@@ -22,12 +23,32 @@ import {
 import { OKRButton } from '../../../Common/OKRButton';
 import { NoRecord } from '../../CommonComponent/NoRecord';
 import { Visibility } from '../../../../config/svg/ProfileSvg';
-import { DeleteIcon, KebabIcon } from '../../../../config/svg/CommonSvg';
+import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../CommonComponent/PopperMenu';
 import { useDispatch } from 'react-redux';
 import { ratingFormList } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
 import { getFullName, getMonthDateYear } from '../../../../config/utils';
+import { CloseIcon } from '../../../../config/svg/GlobalSvg';
+import { AssessmentPreview } from './AssessmentPreview';
+
+export const AssessmentPreviewDialog: React.FC<any> = (props: any) => {
+	const { handleCloseDialog, assessmentPreview } = props;
+	const { t } = useTranslation();
+	return (
+		<Dialog
+			onClose={(e) => handleCloseDialog(e, false)}
+			aria-labelledby='simple-dialog-title'
+			open={assessmentPreview}
+			className='assessment-preview-popup'
+		>
+			<OKRButton className='close-assessment-popup' icon={<CloseIcon />} handleClick={handleCloseDialog} />
+			<Box className=''>
+				<AssessmentPreview />
+			</Box>
+		</Dialog>
+	);
+};
 
 export const AssessmentManageForm: React.FC<any> = (props: any) => {
 	const { setLoader, openAssessmentForm, setAssessmentTabSelected } = props;
@@ -44,6 +65,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
+	const [assessmentPreview, setAssessmentPreview] = useState<boolean>(false);
 
 	useEffect(() => {
 		getRatingFormListDetails({
@@ -123,6 +145,12 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 
 	const handleClose = () => {
 		setAnchorEl(null);
+	};
+	const handleOpenAssessmentPreview = () => {
+		setAssessmentPreview(true);
+	};
+	const handleCloseDialog = () => {
+		setAssessmentPreview(false);
 	};
 
 	return (
@@ -285,7 +313,11 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 												)}
 											</Box>
 											<Box className='assessment-actions'>
-												<OKRButton icon={<Visibility />} title={t('preview')} />
+												<OKRButton
+													handleClick={handleOpenAssessmentPreview}
+													icon={<Visibility />}
+													title={t('preview')}
+												/>
 												{openAssessmentForm?.ratingFormType === 'direct' ? (
 													<></>
 												) : (
@@ -341,7 +373,8 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 						</Box>
 					</Fragment>
 				</Box>
-				{/* <NoRecord noRecordMessage={t('noAssessmentTemp')} subHead={t('noAssessmentSubHead')} {...props} /> */}
+				{/* <NoRecord {...props} /> */}
+				<AssessmentPreviewDialog assessmentPreview={assessmentPreview} handleCloseDialog={handleCloseDialog} />
 			</Fragment>
 		</Box>
 	);
