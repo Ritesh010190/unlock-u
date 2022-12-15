@@ -154,7 +154,7 @@ export const TeamsAssessment = (props: any) => {
 									handleClick={(e) => handleTeamFilter(e, item)}
 									text={
 										<>
-											{item.performnaceRole}
+											{item.performanceRoleName}
 											<span className='count'> {item.employeeCount}</span>
 										</>
 									}
@@ -295,13 +295,13 @@ export const TeamsAssessment = (props: any) => {
 								<ListItem className='user-col5'>
 									{!user.isManagerAssessmentCompleted
 										? ''
-										: user.finalScore > 0
-										? `${user.finalScore} %`
+										: user.finalRatingId > 0
+										? `${user.finalScore}% ${user.finalRating}`
 										: 'Take Assessment'}
 								</ListItem>
 								<ListItem className='user-col6'>
 									<Button>show data</Button>
-									<Button>Request 1:1</Button>
+									{/* <Button>Request 1:1</Button> */}
 								</ListItem>
 							</List>
 						</Box>
