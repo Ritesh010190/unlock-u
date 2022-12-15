@@ -1,12 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import Typography from '@material-ui/core/Typography';
-import Checkbox from '@material-ui/core/Checkbox';
-import Box from '@material-ui/core/Box';
-import Button from '@material-ui/core/Button';
-import List from '@material-ui/core/List';
-import Avatar from '@material-ui/core/Avatar';
-import ListItem from '@material-ui/core/ListItem';
+import { Box, List, Typography, Avatar, ListItem, FormControlLabel, Checkbox } from '@material-ui/core';
 import { getTeamAssessmentList } from '../../../action/perform';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -18,7 +12,6 @@ import { useTranslation } from 'react-i18next';
 import { ReportingToIcon } from '../../../config/svg/formElementIcons';
 import '../../../styles/pages/perform/my-teams-assessment.scss';
 import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
-import { FormControlLabel } from '@material-ui/core';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const TeamsAssessment = (props: any) => {
@@ -300,8 +293,8 @@ export const TeamsAssessment = (props: any) => {
 										: 'Take Assessment'}
 								</ListItem>
 								<ListItem className='user-col6'>
-									<Button>show data</Button>
-									<Button>Request 1:1</Button>
+									<OKRButton text={'show data'} />
+									<OKRButton text={'Request 1:1'} />
 								</ListItem>
 							</List>
 						</Box>
