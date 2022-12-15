@@ -286,7 +286,11 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 											)}
 										</ListItem>
 										<ListItem className='assessment-col2'>
-											{record?.isPublish ? <Chip label={t('publishedLevel')} /> : <Chip label={t('draftLevel')} />}
+											{record?.isPublish ? (
+												<Chip label={t('publishedLevel')} />
+											) : (
+												<Chip className='draft-chip' label={t('draftLevel')} />
+											)}
 										</ListItem>
 										<ListItem className='assessment-col3'>
 											<Box>

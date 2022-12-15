@@ -69,6 +69,16 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	]);
 
 	useEffect(() => {
+		if (assessmentTabSelected === 1) {
+			setAssessmentFormNameError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
+		}
+	}, [assessmentTabSelected]);
+
+	useEffect(() => {
 		setLoader(true);
 		setPageIndex(1);
 		getPerformanceReviewList({
