@@ -51,7 +51,7 @@ export const AssessmentPreviewDialog: React.FC<any> = (props: any) => {
 };
 
 export const AssessmentManageForm: React.FC<any> = (props: any) => {
-	const { setLoader, openAssessmentForm } = props;
+	const { setLoader, openAssessmentForm, setAssessmentTabSelected } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const maxLen = 15;
@@ -159,7 +159,15 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 				<></>
 			) : (
 				<Box className='drawer-input-field add-user-field'>
-					<OKRButton className='add-btn2' id={'add-member-btn'} icon={<AddIconSvg />} color='primary' />
+					<OKRButton
+						handleClick={() => {
+							setAssessmentTabSelected(1);
+						}}
+						className='add-btn2'
+						id={'add-member-btn'}
+						icon={<AddIconSvg />}
+						color='primary'
+					/>
 					<Typography variant='subtitle1'>
 						<em>{t('addForm')}</em>
 					</Typography>

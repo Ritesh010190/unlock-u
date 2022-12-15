@@ -8,13 +8,7 @@ export const AssessmentPreview: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [value, setValue] = useState<any>(0);
 	const [hover, setHover] = useState<any>(-1);
-	const labels: any = {
-		1: 'Very Unsatisfied',
-		2: 'Unsatisfied',
-		3: 'Satisfied',
-		4: 'Very Satisfied',
-		5: 'Outstanding',
-	};
+
 	return (
 		<Box className='assessment-preview-area'>
 			<Box className='assessment-preview-head'>
@@ -40,11 +34,7 @@ export const AssessmentPreview: React.FC<any> = (props: any) => {
 										onChange={(event, newValue) => {
 											setValue(newValue);
 										}}
-										onChangeActive={(event, newHover) => {
-											setHover(newHover);
-										}}
 									/>
-									{value !== null && <Box ml={2}>{labels[hover !== -1 ? hover : value]}</Box>}
 								</Box>
 							</ListItem>
 						</List>
@@ -68,11 +58,7 @@ export const AssessmentPreview: React.FC<any> = (props: any) => {
 										onChange={(event, newValue) => {
 											setValue(newValue);
 										}}
-										onChangeActive={(event, newHover) => {
-											setHover(newHover);
-										}}
 									/>
-									{value !== null && <Box ml={2}>{labels[hover !== -1 ? hover : value]}</Box>}
 								</Box>
 							</ListItem>
 						</List>
@@ -96,11 +82,7 @@ export const AssessmentPreview: React.FC<any> = (props: any) => {
 										onChange={(event, newValue) => {
 											setValue(newValue);
 										}}
-										onChangeActive={(event, newHover) => {
-											setHover(newHover);
-										}}
 									/>
-									{value !== null && <Box ml={2}>{labels[hover !== -1 ? hover : value]}</Box>}
 								</Box>
 							</ListItem>
 						</List>

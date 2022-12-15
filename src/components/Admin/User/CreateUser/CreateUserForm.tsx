@@ -1,4 +1,13 @@
-import { Box, TextField, Typography, FormLabel, InputAdornment, Switch, FormControlLabel } from '@material-ui/core';
+import {
+	Box,
+	TextField,
+	Typography,
+	FormLabel,
+	InputAdornment,
+	Switch,
+	FormControlLabel,
+	Checkbox,
+} from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +20,8 @@ import {
 	ReportingToIcon,
 	TeamsIcon,
 	RolePermissionIcon,
+	BorderCheckboxIcon,
+	CheckedIcon,
 } from '../../../../config/svg/formElementIcons';
 import { EditIcon } from '../../../../config/svg/CommonSvgIcon';
 import _ from 'lodash';
@@ -24,6 +35,7 @@ import { USER_ROLE_ID } from '../../../../config/users';
 import { OKRButton } from '../../../Common/OKRButton';
 import '../../../../styles/pages/admin/users.scss';
 import { getLocalStorageItem } from '../../../../services/StorageService';
+import { PerformanceIcon } from '../../../../config/svg/CommonSvg';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -366,7 +378,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 						<Box className='drawer-input-field drawer-input-field-col2'>
 							<Autocomplete
 								freeSolo
-								className='field-col2 helperText-bottom'
+								className='field-col2 autocomplete-text helperText-bottom'
 								classes={{ popper: 'autocomplete-popper' }}
 								disableClearable
 								options={designationList}
@@ -443,6 +455,64 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									/>
 								</Box>
 							)}
+						</Box>
+						<Box className='drawer-input-field drawer-input-field-col2'>
+							<Box className='field-col2 '>
+								<Autocomplete
+									freeSolo
+									className='autocomplete-text helperText-bottom'
+									classes={{ popper: 'autocomplete-popper' }}
+									disableClearable
+									options={designationList}
+									value={getUserFieldData(userDataFields.designation)}
+									onChange={(e, newValue) => {
+										setUserFieldData(userDataFields.designation, newValue);
+									}}
+									renderInput={(params: any) => (
+										<TextField
+											{...params}
+											label={
+												<Fragment>
+													<PerformanceIcon />
+													{t('performReviewRole')}
+												</Fragment>
+											}
+											onChange={(e) => {
+												handleDesignationThrottled(e);
+												setUserFieldData(userDataFields.designation, e.target.value);
+											}}
+											error={(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+											helperText={
+												formError[userDataFields.designation] &&
+												formError[userDataFields.designation] && (
+													<>
+														<ErrorIcon />
+														{(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+													</>
+												)
+											}
+											placeholder={t('performReviewRole')}
+											InputLabelProps={{
+												shrink: true,
+											}}
+										/>
+									)}
+								/>
+								<FormControlLabel
+									control={
+										<Checkbox
+											name='exclude-current-cycle'
+											//checked={true}
+											//onChange={}
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+											id={'exclude-current-cycle'}
+										/>
+									}
+									className={'exclude-check-box'}
+									label={t('excludeCurrentCycle')}
+								/>
+							</Box>
 						</Box>
 						{(!isTrialVersion() || isEditForm === true) && (
 							<Box className={`drawer-input-field drawer-input-field-col2`}>

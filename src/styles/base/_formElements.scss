@@ -583,6 +583,13 @@ body {
 }
 
 /**autocomplete popper css**/
+.autocomplete-text {
+	.MuiInputBase-root {
+		.MuiInputBase-input {
+			border-radius: 0px !important;
+		}
+	}
+}
 .autocomplete-popper {
 	.MuiAutocomplete-paper {
 		@include default-shadow;
@@ -612,7 +619,14 @@ body {
 		}
 	}
 }
-
+.exclude-check-box {
+	.MuiTypography-body1 {
+		font-size: $font-size-h6;
+		line-height: $line-height5;
+		color: $color-secondary1;
+		font-weight: $font-weight-bold;
+	}
+}
 /**default dropdown css start here**/
 //new css for assign user dropdown by react select
 .dropdown-default-wrapper {
