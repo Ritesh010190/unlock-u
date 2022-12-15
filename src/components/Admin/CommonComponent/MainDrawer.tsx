@@ -34,6 +34,7 @@ interface MainDrawerProps {
 	addAnotherTooltipText?: any;
 	handleAddAnother?: (event: any) => void;
 	isSaveDraft?: boolean;
+	isFooterVisible?: boolean;
 }
 
 export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
@@ -58,6 +59,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 		showAddAnother,
 		addAnotherTooltipText,
 		isSaveDraft,
+		isFooterVisible = true,
 	} = props;
 	const { t } = useTranslation();
 
@@ -95,47 +97,49 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 					{/* Need to render children */}
 					{children}
 				</Box>
-				<Box className='drawer-footer-actions'>
-					<Box>
-						<OKRButton
-							icon={cancelBtnIcon}
-							disabled={isCancelButtonDisabled || false}
-							className={cancelBtnClass || 'btn-link'}
-							text={cancelBtnText || t('cancelBtn')}
-							handleClick={handleCancelClick}
-							id='cancel-btn'
-						/>
+				{isFooterVisible && (
+					<Box className='drawer-footer-actions'>
+						<Box>
+							<OKRButton
+								icon={cancelBtnIcon}
+								disabled={isCancelButtonDisabled || false}
+								className={cancelBtnClass || 'btn-link'}
+								text={cancelBtnText || t('cancelBtn')}
+								handleClick={handleCancelClick}
+								id='cancel-btn'
+							/>
+						</Box>
+						<Box>
+							{showAddAnother && (
+								<Tooltip title={addAnotherTooltipText || ''} arrow classes={{ popper: 'add-another-tooltip' }}>
+									<FormControlLabel
+										control={
+											<Checkbox
+												checked={addAnother}
+												onChange={handleAddAnother}
+												icon={<BorderCheckboxIcon />}
+												checkedIcon={<CheckedIcon />}
+											/>
+										}
+										label={t('addAnotherLabel')}
+										className='add-another-option'
+										id='add-another-option'
+									/>
+								</Tooltip>
+							)}
+							{isSaveDraft && (
+								<OKRButton icon={<DraftIcon />} className={'btn-link'} id={'btn-save-draft'} text={t('saveDraft')} />
+							)}
+							<OKRButton
+								disabled={isSaveButtonDisabled || false}
+								className='btn-primary'
+								text={saveButtonText || t('saveBtn')}
+								handleClick={handleSaveClick}
+								id='save-btn'
+							/>
+						</Box>
 					</Box>
-					<Box>
-						{showAddAnother && (
-							<Tooltip title={addAnotherTooltipText || ''} arrow classes={{ popper: 'add-another-tooltip' }}>
-								<FormControlLabel
-									control={
-										<Checkbox
-											checked={addAnother}
-											onChange={handleAddAnother}
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-										/>
-									}
-									label={t('addAnotherLabel')}
-									className='add-another-option'
-									id='add-another-option'
-								/>
-							</Tooltip>
-						)}
-						{isSaveDraft && (
-							<OKRButton icon={<DraftIcon />} className={'btn-link'} id={'btn-save-draft'} text={t('saveDraft')} />
-						)}
-						<OKRButton
-							disabled={isSaveButtonDisabled || false}
-							className='btn-primary'
-							text={saveButtonText || t('saveBtn')}
-							handleClick={handleSaveClick}
-							id='save-btn'
-						/>
-					</Box>
-				</Box>
+				)}
 			</Box>
 		</Drawer>
 	);

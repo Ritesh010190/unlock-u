@@ -403,7 +403,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					saveButtonText={t('publishLabel')}
 					rightCloseBtn={false}
 					isSaveDraft={true}
-					drawerClassName={'main-drawer-panel '}
+					isFooterVisible={assessmentTabSelected === 0 ? false : true}
+					drawerClassName={
+						assessmentTabSelected === 0 ? 'main-drawer-panel main-drawer-no-footer' : 'main-drawer-panel'
+					}
 					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
