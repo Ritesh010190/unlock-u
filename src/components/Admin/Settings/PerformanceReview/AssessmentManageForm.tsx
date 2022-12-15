@@ -341,7 +341,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 						</Box>
 					</Fragment>
 				</Box>
-				{/* <NoRecord {...props} /> */}
+				{/* <NoRecord noRecordMessage={t('noAssessmentTemp')} subHead={t('noAssessmentSubHead')} {...props} /> */}
 			</Fragment>
 		</Box>
 	);

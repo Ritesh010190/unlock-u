@@ -15,6 +15,7 @@ import { getFullName, getMonthDateYear } from '../../../../config/utils';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { AddPerformanceReview } from './AddPerformanceReview';
 import { AssessmentFormsDrawer } from './AssessmentFormsDrawer';
+import { NoRecord } from '../../CommonComponent/NoRecord';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	console.log('PerformanceReview ===> ', props);
@@ -359,10 +360,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								})}
 							</Box>
 						) : performanceReviewList ? (
-							<Box className='search-not-found'>
-								<AnimatedIcon className='' width='369' type='image/svg+xml' alt='UserImage' imagePath={UserImage} />
-								<Typography variant='h2'>{'No performance review found'}</Typography>
-							</Box>
+							<NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
 						) : (
 							<></>
 						)}
@@ -407,7 +405,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					saveButtonText={t('publishLabel')}
 					rightCloseBtn={false}
 					isSaveDraft={true}
-					drawerClassName={'main-drawer-panel '}
+					isFooterVisible={assessmentTabSelected === 0 ? false : true}
+					drawerClassName={
+						assessmentTabSelected === 0 ? 'main-drawer-panel main-drawer-no-footer' : 'main-drawer-panel'
+					}
 					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
