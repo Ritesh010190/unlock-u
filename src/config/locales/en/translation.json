@@ -1201,6 +1201,10 @@
 	"excludeCurrentCycle":"Exclude from current performance cycle",
 	"noAssessmentTemp":"No Assessment Template Found!",
 	"noAssessmentSubHead":"You can add new assessment forms using add template",
-	"noPerformanceFound":"No performance review found"
+	"noPerformanceFound":"No performance review found",
+	"selfAssessment":"Self Assessment",
+	"managerAssessment":"Manager Assessment",
+	"committedOKRs":"Committed OKRs",
+	"finalAssessment":"Final Assessment"
 	
 }
