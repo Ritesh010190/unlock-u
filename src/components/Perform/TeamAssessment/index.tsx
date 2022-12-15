@@ -7,7 +7,7 @@ import Button from '@material-ui/core/Button';
 import List from '@material-ui/core/List';
 import Avatar from '@material-ui/core/Avatar';
 import ListItem from '@material-ui/core/ListItem';
-import { getTeamAssessmentList, getEmployeeAssessment } from '../../../action/perform';
+import { getTeamAssessmentList, getEmployeeAssessment, getMultipleAssessment } from '../../../action/perform';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
@@ -54,6 +54,7 @@ export const TeamsAssessment = (props: any) => {
 
 	useEffect(() => {
 		getTeamAssessList();
+		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 	}, []);
 
 	const onSelectAllClick = (e: any) => {
@@ -143,6 +144,18 @@ export const TeamsAssessment = (props: any) => {
 		console.log(user);
 		// let data = {};
 		// let employeeAssessment = await getEmployeeAssessment(data);
+	};
+
+	const handleMultipleManagerAssessment = async () => {
+		dispatch(showLoader(true));
+		let findChecked = userList.filter((item: any) => item.isChecked && item.ratingAssessmentId);
+		let getRatingAssessmentId = findChecked.map((user: any) => user.ratingAssessmentId);
+		console.log(findChecked);
+		console.log(getRatingAssessmentId);
+		let response: any = dispatch(getMultipleAssessment(getRatingAssessmentId));
+		if (response && response.data && response.data.status === 200) {
+			console.log(response);
+		}
 	};
 
 	return (
@@ -337,7 +350,7 @@ export const TeamsAssessment = (props: any) => {
 									<OKRButton
 										icon={<ReportingToIcon />}
 										title={t('changeReportingLabel')}
-										// handleClick={() => setOpenChangeReportingTo(true)}
+										handleClick={handleMultipleManagerAssessment}
 										className='action-btn'
 									></OKRButton>
 								</List>
