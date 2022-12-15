@@ -35,6 +35,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const staticAssessMentFormData = {
 		questionsType: 1,
 	};
+	const staticErrorObject = {
+		error: '',
+		helperText: '',
+		type: '',
+	};
 
 	const [totalUser, setTotalUser] = useState(0);
 	const [loader, setLoader] = useState<any>(false);
@@ -48,11 +53,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [ratingFormLoader, setRatingFormLoader] = useState<any>(false);
 
 	const [assessmentFormData, setAssessmentFormData] = useState<any>(staticAssessMentFormData);
-	const [assessmentFormNameError, setAssessmentFormNameError] = useState<any>({
-		error: '',
-		helperText: '',
-		type: '',
-	});
+	const [assessmentFormNameError, setAssessmentFormNameError] = useState<any>(staticErrorObject);
+	const [assessmentEvaluationQuesError, setAssessmentEvaluationQuesError] = useState<any>(staticErrorObject);
+	const [assessmentFeedbackQuesError, setAssessmentFeedbackQuesError] = useState<any>(staticErrorObject);
 	const [evaluationQuestion, setEvaluationQuestion] = useState<any>([
 		{
 			listIndex: 1,
@@ -70,12 +73,25 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		if (assessmentTabSelected === 1) {
-			setAssessmentFormNameError({
-				error: '',
-				helperText: '',
-				type: '',
-			});
+			setAssessmentFormNameError(staticErrorObject);
+			setAssessmentEvaluationQuesError(staticErrorObject);
+			setAssessmentFeedbackQuesError(staticErrorObject);
+			setEvaluationQuestion([
+				{
+					listIndex: 1,
+					questionsName: '',
+					questionsType: 1,
+				},
+			]);
+			setFeedbackQuestion([
+				{
+					listIndex: 1,
+					questionsName: '',
+					questionsType: 2,
+				},
+			]);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [assessmentTabSelected]);
 
 	useEffect(() => {
@@ -197,6 +213,46 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		const { value, name } = event?.target;
 		setAssessmentFormData({ ...assessmentFormData, [name]: value });
 	};
+	const validateEvaluationQuestion = () => {
+		let count = 0;
+		const updatedEvaluationQuestion =
+			evaluationQuestion && evaluationQuestion.length > 0
+				? evaluationQuestion.map((item: any) => {
+						if (!item?.questionsName && !item?.questionsName.trim()) {
+							count = count + 1;
+							item.error = true;
+							item.helperText = 'Question field cannot be left blank';
+						} else {
+							item.error = false;
+							item.helperText = '';
+						}
+						return item;
+				  })
+				: evaluationQuestion;
+
+		setEvaluationQuestion([...updatedEvaluationQuestion]);
+		if (evaluationQuestion && evaluationQuestion.length === count) {
+			setAssessmentEvaluationQuesError({
+				error: 'Assessment Template should have atleast one rating Question',
+				helperText: 'Assessment Template should have atleast one rating Question',
+				type: 'evaluationQuestions',
+			});
+			return false;
+		} else if (count !== 0) {
+			return false;
+		} else {
+			return true;
+		}
+	};
+	const validateFeedbackQuestion = () => {
+		setAssessmentFeedbackQuesError({
+			error: '',
+			helperText: '',
+			type: '',
+		});
+
+		return true;
+	};
 	const validateAssessmentForm = () => {
 		if (!assessmentFormData?.formName) {
 			setAssessmentFormNameError({
@@ -211,41 +267,51 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	};
 	const handleSubmit = async (buttonType: string) => {
 		if (validateAssessmentForm()) {
-			setLoader(true);
-			const finalQuestionsList = [...evaluationQuestion, ...feedbackQuestion];
-			const updatedFinalQuestionsList = finalQuestionsList.map((rec: any) => {
-				delete rec.listIndex;
-				return rec;
-			});
-			const requestPayload = {
-				formName: assessmentFormData?.formName,
-				isPublish: buttonType === 'save' ? true : false,
-				formQuestionCreateRequest: updatedFinalQuestionsList,
-			};
-			const response: any = await dispatch(ratingFormCreate(requestPayload));
-			if (response) {
-				setLoader(false);
-				if (response?.data && response?.data?.status === 200) {
-					const { messageList } = response.data;
-					const keys = Object.keys(messageList);
-					const messages = keys.map((item) => messageList[item]);
-					enqueueSnackbar(messages || 'Rating form created successfully', {
-						variant: 'success',
-						autoHideDuration: 3000,
+			setAssessmentFormNameError(staticErrorObject);
+			if (validateEvaluationQuestion()) {
+				setAssessmentEvaluationQuesError(staticErrorObject);
+				if (validateFeedbackQuestion()) {
+					setAssessmentFeedbackQuesError(staticErrorObject);
+					setLoader(true);
+					const finalQuestionsList = [...evaluationQuestion, ...feedbackQuestion];
+					const updatedFinalQuestionsList = finalQuestionsList.map((rec: any) => {
+						delete rec.listIndex;
+						delete rec.error;
+						delete rec.helperText;
+						rec.questionsName = rec.questionsName ? rec.questionsName.trim() : rec.questionsName;
+						return rec;
 					});
+					const requestPayload = {
+						formName: assessmentFormData?.formName,
+						isPublish: buttonType === 'save' ? true : false,
+						formQuestionCreateRequest: updatedFinalQuestionsList.filter((item) => item?.questionsName),
+					};
+					const response: any = await dispatch(ratingFormCreate(requestPayload));
+					if (response) {
+						setLoader(false);
+						if (response?.data && response?.data?.status === 200) {
+							const { messageList } = response.data;
+							const keys = Object.keys(messageList);
+							const messages = keys.map((item) => messageList[item]);
+							enqueueSnackbar(messages || 'Rating form created successfully', {
+								variant: 'success',
+								autoHideDuration: 3000,
+							});
 
-					setAssessmentTabSelected(0);
-				} else {
-					const { messageList } = response.data;
-					const keys = Object.keys(messageList);
-					const messages = keys.map((item) => messageList[item]);
-					enqueueSnackbar(messages || 'Error occurred while adding assessment form', {
-						variant: 'error',
-						autoHideDuration: 3000,
-					});
+							setAssessmentTabSelected(0);
+						} else {
+							const { messageList } = response.data;
+							const keys = Object.keys(messageList);
+							const messages = keys.map((item) => messageList[item]);
+							enqueueSnackbar(messages || 'Error occurred while adding assessment form', {
+								variant: 'error',
+								autoHideDuration: 3000,
+							});
+						}
+					} else {
+						setLoader(false);
+					}
 				}
-			} else {
-				setLoader(false);
 			}
 		}
 	};
@@ -497,6 +563,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								assessmentFormData={assessmentFormData}
 								handleAssessmentFormChange={handleAssessmentFormChange}
 								assessmentFormNameError={assessmentFormNameError}
+								assessmentEvaluationQuesError={assessmentEvaluationQuesError}
+								assessmentFeedbackQuesError={assessmentFeedbackQuesError}
 								handleSelectQuestionType={handleSelectQuestionType}
 								evaluationQuestion={evaluationQuestion}
 								setEvaluationQuestion={setEvaluationQuestion}
