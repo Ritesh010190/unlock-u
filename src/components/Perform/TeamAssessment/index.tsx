@@ -21,6 +21,8 @@ import { SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { showLoader } from '../../../action/common';
 import { Item } from '@syncfusion/ej2-react-navigations';
 import { useTranslation } from 'react-i18next';
+import { OKRButton } from '../../Common/OKRButton';
+import { ReportingToIcon } from '../../../config/svg/formElementIcons';
 
 export const TeamsAssessment = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
@@ -48,7 +50,6 @@ export const TeamsAssessment = (props: any) => {
 			order: '',
 			finder: '',
 		};
-		// let data = `reportingManagerId=${userDetail.employeeId}&performanceCycleId=${cycleId}`;
 		dispatch(getTeamAssessmentList(data));
 		dispatch(showLoader(true));
 	};
@@ -123,6 +124,7 @@ export const TeamsAssessment = (props: any) => {
 			order: newSortOrder,
 			finder: '',
 		};
+		dispatch(showLoader(true));
 		dispatch(getTeamAssessmentList(data));
 	};
 
@@ -135,6 +137,7 @@ export const TeamsAssessment = (props: any) => {
 			order: sortOrder,
 			finder: '',
 		};
+		dispatch(showLoader(true));
 		dispatch(getTeamAssessmentList(data));
 	};
 
@@ -268,7 +271,7 @@ export const TeamsAssessment = (props: any) => {
 									<TableCell padding='checkbox'>
 										{user.isManagerAssessmentCompleted ? user.managerAssessmentScore : <Button>Take Assessment</Button>}
 									</TableCell>
-									<TableCell padding='checkbox'>{user.okrScore} %</TableCell>
+									<TableCell padding='checkbox'>{user.okrScore}%</TableCell>
 									<TableCell padding='checkbox'>
 										{!user.isManagerAssessmentCompleted
 											? ''
@@ -295,7 +298,12 @@ export const TeamsAssessment = (props: any) => {
 					</Box>
 					<Box className='bulk-user-action'>
 						<List component='ul' disablePadding>
-							hh
+							<OKRButton
+								icon={<ReportingToIcon />}
+								title={t('changeReportingLabel')}
+								// handleClick={() => setOpenChangeReportingTo(true)}
+								className='action-btn'
+							></OKRButton>
 						</List>
 					</Box>
 				</Box>
