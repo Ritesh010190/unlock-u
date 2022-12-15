@@ -17,13 +17,20 @@ import ListItem from '@material-ui/core/ListItem';
 import { getTeamAssessmentList } from '../../../action/perform';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { TickIcon } from '../../../config/svg/CommonSvgIcon';
+import { SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { showLoader } from '../../../action/common';
 import { Item } from '@syncfusion/ej2-react-navigations';
+import { OKRButton } from '../../Common/OKRButton';
+import { useTranslation } from 'react-i18next';
+import '../../../styles/pages/perform/my-teams-assessment.scss';
+import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
+import { FormControlLabel } from '@material-ui/core';
+import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 
 export const TeamsAssessment = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const { teamAssessmentResponse } = useSelector((state: any) => state.performReducer);
+	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
 	const [userList, setUserList] = useState<any>([]);
@@ -94,18 +101,132 @@ export const TeamsAssessment = (props: any) => {
 
 	return (
 		<>
-			<h2>Team Assessment</h2>
-			<Box>
-				<Typography>7 Days remaining</Typography>
-				{teamAssessmentResponse?.performnaceRoleEmployeeResponse &&
-					teamAssessmentResponse?.performnaceRoleEmployeeResponse.length &&
-					teamAssessmentResponse?.performnaceRoleEmployeeResponse.map((item: any, index: any) => (
-						<Button key={index}>
-							{item.performnaceRole} ({item.employeeCount})
-						</Button>
+			<Box className='my-teams-assessment-head'>
+				<Typography className='alert-text' variant='h6'>
+					<AlertInfoIcon /> {t('daysRemaining', { totalDays: `8` })}
+				</Typography>
+				<List disablePadding>
+					{teamAssessmentResponse?.performnaceRoleEmployeeResponse &&
+						teamAssessmentResponse?.performnaceRoleEmployeeResponse.length &&
+						teamAssessmentResponse?.performnaceRoleEmployeeResponse.map((item: any, index: any) => (
+							<ListItem key={index}>
+								<OKRButton
+									className='filter-grey-btn'
+									text={
+										<>
+											{item.performnaceRole}
+											<span className='count'> {item.employeeCount}</span>
+										</>
+									}
+								/>
+							</ListItem>
+						))}
+				</List>
+			</Box>
+			<Box className='okr-list-panel-head'>
+				<List component='ul'>
+					<ListItem className='user-col1'>
+						<FormControlLabel
+							control={
+								<Checkbox
+									icon={<BorderCheckboxIcon />}
+									checkedIcon={<CheckedIcon />}
+									indeterminateIcon={<UnCheckedIcon />}
+									indeterminate={handleIndeterminate()}
+									checked={handleAllChecked()}
+									onChange={onSelectAllClick}
+									inputProps={{ 'aria-label': 'select Name' }}
+								/>
+							}
+							label=''
+						/>
+						<Typography variant='body2' className={'sort-title asc'} id={'name'}>
+							<span className='sortable-label'>
+								<span className='txt-wrap'>{t('Name')}</span> <SortingIcon />
+							</span>
+						</Typography>
+					</ListItem>
+					<ListItem className='user-col2'>
+						<Typography variant='body2' className={'sort-title asc'} id={'self-assessment'}>
+							<span className='sortable-label'>
+								<span className='txt-wrap'>{t('Self Assessment')}</span> <SortingIcon />
+							</span>
+						</Typography>
+					</ListItem>
+					<ListItem className='user-col3'>
+						<Typography variant='body2' className={'sort-title asc'} id={'mng-assessment'}>
+							<span className='sortable-label'>
+								<span className='txt-wrap'>{t('Manager Assessment')}</span> <SortingIcon />
+							</span>
+						</Typography>
+					</ListItem>
+					<ListItem className='user-col4'>
+						<Typography variant='body2' className={'sort-title asc'} id={'committed-okr'}>
+							<span className='sortable-label'>
+								<span className='txt-wrap'>{t('Committed OKRs')}</span> <SortingIcon />
+							</span>
+						</Typography>
+					</ListItem>
+					<ListItem className='user-col5'>
+						<Typography variant='body2' className={'sort-title asc'} id={'final-assessment'}>
+							<span className='sortable-label'>
+								<span className='txt-wrap'>{t('Final Assessment')}</span> <SortingIcon />
+							</span>
+						</Typography>
+					</ListItem>
+					<ListItem className='user-col6'>
+						{/* <Typography variant='body2' className={'sort-title asc'} id={'sort-team'}></Typography> */}
+					</ListItem>
+				</List>
+			</Box>
+			<Box className='user-listing-area'>
+				{userList &&
+					userList.map((user: any, index: number) => (
+						<Box key={`userList`} className='user-listing-content' id={`user-list-`}>
+							<List component='ul'>
+								<ListItem className='user-col1'>
+									<FormControlLabel
+										control={
+											<Checkbox
+												icon={<BorderCheckboxIcon />}
+												checkedIcon={<CheckedIcon />}
+												indeterminateIcon={<UnCheckedIcon />}
+												name={'dsad' + index}
+												checked={user?.isChecked === undefined ? false : user?.isChecked}
+												onChange={(e) => onUserSelect(e, index)}
+												key={index}
+											/>
+										}
+										label=''
+									/>
+									{user.employeeDetailsResponse.imagePath ? (
+										<Avatar src={user.employeeDetailsResponse.imagePath} />
+									) : (
+										<Avatar>
+											{getUserName({
+												fullName: '',
+												firstName: user.employeeDetailsResponse.firstName,
+												lastName: user.employeeDetailsResponse.lastName,
+											})}
+										</Avatar>
+									)}
+									<Typography>
+										{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}
+									</Typography>
+								</ListItem>
+								<ListItem className='user-col2'>{user.isSelfAssessmentCompleted ? 'Done' : 'Not Done'}</ListItem>
+								<ListItem className='user-col3'>Take Assessment</ListItem>
+								<ListItem className='user-col4'>{user.okrScore} %</ListItem>
+								<ListItem className='user-col5'>{user.finalScore} %</ListItem>
+								<ListItem className='user-col6'>
+									<Button>show data</Button>
+									<Button>Request 1:1</Button>
+								</ListItem>
+							</List>
+						</Box>
 					))}
 			</Box>
-			<TableContainer>
+			{/* <TableContainer>
 				<Table>
 					<TableHead>
 						<TableRow>
@@ -165,7 +286,7 @@ export const TeamsAssessment = (props: any) => {
 							))}
 					</TableBody>
 				</Table>
-			</TableContainer>
+			</TableContainer> */}
 
 			<Box className='bulk-user-edit-bar'>
 				<Box className='bulk-user-selected'>
