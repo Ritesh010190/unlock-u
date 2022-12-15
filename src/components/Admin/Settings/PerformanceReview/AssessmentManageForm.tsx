@@ -59,9 +59,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 
 	const getRatingFormListDetails = async (requestPayload: any) => {
 		setLoader(true);
-		// delete requestPayload.order;
 		const response: any = await dispatch(ratingFormList(requestPayload));
-		// console.log('getRatingFormListDetails ===> ', response);
 		if (response) {
 			!reviewFormList && setReviewFormList({ records: [] });
 			if (response && response.data && response.data.status === 200) {
@@ -161,12 +159,18 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 						<></>
 					)}
 				</Box>
-				<Box className='assessment-listing'>
+				<Box
+					className={
+						openAssessmentForm?.ratingFormType === 'direct'
+							? 'assessment-listing assessment-template-listing'
+							: 'assessment-listing'
+					}
+				>
 					<Fragment>
 						{reviewFormList && reviewFormList?.records && reviewFormList?.records.length > 0 ? (
 							<Box className='okr-list-panel-head'>
 								<List component='ul' disablePadding>
-									<ListItem className='manage-form-col1'>
+									<ListItem className='assessment-col1'>
 										<Typography
 											variant='body2'
 											onClick={(e) => sortUserList(e, 'name')}
@@ -179,7 +183,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 											</span>
 										</Typography>
 									</ListItem>
-									<ListItem className='manage-form-col2'>
+									<ListItem className='assessment-col2'>
 										<Typography
 											variant='body2'
 											onClick={(e) => sortUserList(e, 'isPublish')}
@@ -192,7 +196,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 											</span>
 										</Typography>
 									</ListItem>
-									<ListItem className='manage-form-col3'>
+									<ListItem className='assessment-col3'>
 										<Typography
 											variant='body2'
 											onClick={(e) => sortUserList(e, 'createdOn')}
@@ -205,7 +209,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 											</span>
 										</Typography>
 									</ListItem>
-									<ListItem className='manage-form-col4'>
+									<ListItem className='assessment-col4'>
 										<Typography
 											variant='body2'
 											onClick={(e) => sortUserList(e, 'updatedOn')}
@@ -232,6 +236,11 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 								return (
 									<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
 										<ListItem className='assessment-col1'>
+											{openAssessmentForm?.ratingFormType === 'direct' ? (
+												<OKRButton className='apply-btn' icon={<TickIcon />} title={t('applyLabel')} />
+											) : (
+												<></>
+											)}
 											{record?.name && record?.name.length > 35 ? (
 												<Tooltip arrow title={record?.name || ''}>
 													<Typography>{record?.name.substring(0, 35)}...</Typography>
@@ -311,11 +320,11 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 														}
 													/>
 												)}
-												{openAssessmentForm?.ratingFormType === 'direct' ? (
-													<OKRButton icon={<TickIcon />} title={t('moreActionsLevel')} />
-												) : (
+												{/* {openAssessmentForm?.ratingFormType === 'direct' ? (
 													<></>
-												)}
+												) : (
+													<OKRButton icon={<TickIcon />} title={t('moreActionsLevel')} />
+												)} */}
 											</Box>
 										</ListItem>
 									</List>

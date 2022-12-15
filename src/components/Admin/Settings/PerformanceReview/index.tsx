@@ -142,6 +142,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>(null);
 	const [selectedCoreValueTemplateDetails, setSelectedCoreValueTemplateDetails] = useState<any>(null);
+
 	const handlePerformanceReviewRoleTemplate = (e: any, record: any) => {
 		console.log('handlePerformanceReviewRoleTemplate ===> ', record);
 		setOpenAssessmentForm({ open: true, ratingFormType: 'direct', record: record });
@@ -379,6 +380,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					setSelectedCoreValueTemplateDetails={setSelectedCoreValueTemplateDetails}
 					handlePerformanceReviewRoleTemplate={handlePerformanceReviewRoleTemplate}
 					handlePerformanceCoreValueTemplate={handlePerformanceCoreValueTemplate}
+					handleManageReviewForm={handleManageReviewForm}
 				/>
 			)}
 			{openAssessmentForm && openAssessmentForm?.open && (
@@ -386,7 +388,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					open={openAssessmentForm?.open}
 					transitionDuration={{ enter: 500, exit: 1000 }}
 					headerTitle={
-						openAssessmentForm?.ratingFormType === 'direct' ? 'Select Rating FOrm' : t('assessmentFormsLevel')
+						openAssessmentForm?.ratingFormType === 'direct'
+							? t('selectAssessmentTemplateLevel')
+							: t('assessmentFormsLevel')
 					}
 					loader={ratingFormLoader}
 					children={
