@@ -1198,6 +1198,9 @@
 	"quesType":"Questions Type",
 	"saveDraft":"Save Draft",
 	"performLabel": "Peform",
-	"excludeCurrentCycle":"Exclude from current performance cycle"
+	"excludeCurrentCycle":"Exclude from current performance cycle",
+	"noAssessmentTemp":"No Assessment Template Found!",
+	"noAssessmentSubHead":"You can add new assessment forms using add template",
+	"noPerformanceFound":"No performance review found"
 	
 }
