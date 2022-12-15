@@ -17,9 +17,10 @@ import ListItem from '@material-ui/core/ListItem';
 import { getTeamAssessmentList } from '../../../action/perform';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { TickIcon } from '../../../config/svg/CommonSvgIcon';
+import { SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { showLoader } from '../../../action/common';
 import { Item } from '@syncfusion/ej2-react-navigations';
+import { useTranslation } from 'react-i18next';
 
 export const TeamsAssessment = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
@@ -27,7 +28,10 @@ export const TeamsAssessment = (props: any) => {
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
 	const [userList, setUserList] = useState<any>([]);
-
+	const [sortOrder, setSortOrder] = useState('ASC');
+	const [sortingColumn, setSortingColumn] = useState('firstName');
+	const [showBulkOption, setShowBulkOption] = useState(false);
+	const { t } = useTranslation();
 	useEffect(() => {
 		if (teamAssessmentResponse.assessmentDetailsResponse && teamAssessmentResponse.assessmentDetailsResponse.length) {
 			dispatch(showLoader(false));
@@ -63,14 +67,24 @@ export const TeamsAssessment = (props: any) => {
 					isChecked: checked,
 				};
 			});
-		console.log(updateCheck);
 		setUserList(updateCheck);
+		if (checked) {
+			setShowBulkOption(true);
+		} else {
+			setShowBulkOption(false);
+		}
 	};
 
 	const onUserSelect = (e: any, index: number) => {
 		let { checked } = e.target;
 		let updateCheck = [...userList];
 		updateCheck[index].isChecked = checked;
+		let findChecked = updateCheck.filter((item: any) => item.isChecked).length;
+		if (findChecked > 1) {
+			setShowBulkOption(true);
+		} else {
+			setShowBulkOption(false);
+		}
 		setUserList(updateCheck);
 	};
 
@@ -92,6 +106,38 @@ export const TeamsAssessment = (props: any) => {
 		}
 	};
 
+	const sortUserList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		if (column === sortingColumn) {
+			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+			newSortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+		} else {
+			setSortOrder('desc');
+		}
+		setSortingColumn(column);
+		let data = {
+			performanceCycleId: 1,
+			performanceRoleId: 0,
+			reportingManagerId: userDetail.employeeId,
+			sortingText: column,
+			order: newSortOrder,
+			finder: '',
+		};
+		dispatch(getTeamAssessmentList(data));
+	};
+
+	const handleTeamFilter = (e: any, item: any) => {
+		let data = {
+			performanceCycleId: 1,
+			performanceRoleId: item.performanceRoleId,
+			reportingManagerId: userDetail.employeeId,
+			sortingText: sortingColumn,
+			order: sortOrder,
+			finder: '',
+		};
+		dispatch(getTeamAssessmentList(data));
+	};
+
 	return (
 		<>
 			<h2>Team Assessment</h2>
@@ -100,7 +146,7 @@ export const TeamsAssessment = (props: any) => {
 				{teamAssessmentResponse?.performnaceRoleEmployeeResponse &&
 					teamAssessmentResponse?.performnaceRoleEmployeeResponse.length &&
 					teamAssessmentResponse?.performnaceRoleEmployeeResponse.map((item: any, index: any) => (
-						<Button key={index}>
+						<Button key={index} onClick={(e) => handleTeamFilter(e, item)}>
 							{item.performnaceRole} ({item.employeeCount})
 						</Button>
 					))}
@@ -117,11 +163,70 @@ export const TeamsAssessment = (props: any) => {
 									inputProps={{ 'aria-label': 'select all desserts' }}
 								/>
 							</TableCell>
-							<TableCell padding='checkbox'>Name</TableCell>
-							<TableCell padding='checkbox'>Self Assessment</TableCell>
-							<TableCell padding='checkbox'>Manager Assessment</TableCell>
-							<TableCell padding='checkbox'>Committed okrs</TableCell>
-							<TableCell padding='checkbox'>Final Assessment</TableCell>
+							<TableCell padding='checkbox'>
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+									onClick={(e) => sortUserList(e, 'employeeDetailsResponse.firstName')}
+									id={'sort-name'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Name')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</TableCell>
+							<TableCell padding='checkbox'>
+								<Typography
+									variant='body2'
+									className={
+										sortingColumn === 'isSelfAssessmentCompleted' ? `sort-title ${sortOrder}` : 'sort-title asc'
+									}
+									onClick={(e) => sortUserList(e, 'isSelfAssessmentCompleted')}
+									id={'isSelfAssessmentCompleted'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Self Assessment')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</TableCell>
+							<TableCell padding='checkbox'>
+								<Typography
+									variant='body2'
+									className={
+										sortingColumn === 'isManagerAssessmentCompleted' ? `sort-title ${sortOrder}` : 'sort-title asc'
+									}
+									onClick={(e) => sortUserList(e, 'isManagerAssessmentCompleted')}
+									id={'sort-name'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Manager Assessment')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</TableCell>
+							<TableCell padding='checkbox'>
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'okrScore' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+									onClick={(e) => sortUserList(e, 'okrScore')}
+									id={'sort-name'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Committed okrs')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</TableCell>
+							<TableCell padding='checkbox'>
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'finalScore' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+									onClick={(e) => sortUserList(e, 'finalScore')}
+									id={'sort-name'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Final Assessment')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</TableCell>
 							<TableCell padding='checkbox'></TableCell>
 						</TableRow>
 					</TableHead>
@@ -153,10 +258,24 @@ export const TeamsAssessment = (props: any) => {
 											{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}
 										</Typography>
 									</TableCell>
-									<TableCell padding='checkbox'>{user.isSelfAssessmentCompleted ? 'Done' : 'Not Done'}</TableCell>
-									<TableCell padding='checkbox'>Take Assessment</TableCell>
+									<TableCell padding='checkbox'>
+										{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted
+											? user.selfAssessmentScore
+											: user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted
+											? 'Done'
+											: '--'}
+									</TableCell>
+									<TableCell padding='checkbox'>
+										{user.isManagerAssessmentCompleted ? user.managerAssessmentScore : <Button>Take Assessment</Button>}
+									</TableCell>
 									<TableCell padding='checkbox'>{user.okrScore} %</TableCell>
-									<TableCell padding='checkbox'>{user.finalScore} %</TableCell>
+									<TableCell padding='checkbox'>
+										{!user.isManagerAssessmentCompleted
+											? ''
+											: user.finalScore > 0
+											? `${user.finalScore} %`
+											: 'Take Assessment'}
+									</TableCell>
 									<TableCell padding='checkbox'>
 										<Button>show data</Button>
 										<Button>Request 1:1</Button>
@@ -166,20 +285,21 @@ export const TeamsAssessment = (props: any) => {
 					</TableBody>
 				</Table>
 			</TableContainer>
-
-			<Box className='bulk-user-edit-bar'>
-				<Box className='bulk-user-selected'>
-					<Typography variant='body1'>
-						<TickIcon />
-						{/* {checkedUser && checkedUser.length} {t('selectedLabel')} */}
-					</Typography>
+			{showBulkOption && (
+				<Box className='bulk-user-edit-bar'>
+					<Box className='bulk-user-selected'>
+						<Typography variant='body1'>
+							<TickIcon />
+							{/* {checkedUser && checkedUser.length} {t('selectedLabel')} */}
+						</Typography>
+					</Box>
+					<Box className='bulk-user-action'>
+						<List component='ul' disablePadding>
+							hh
+						</List>
+					</Box>
 				</Box>
-				<Box className='bulk-user-action'>
-					<List component='ul' disablePadding>
-						hh
-					</List>
-				</Box>
-			</Box>
+			)}
 		</>
 	);
 };
