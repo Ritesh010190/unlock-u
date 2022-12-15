@@ -1,123 +1,130 @@
-import React, { Fragment, useState } from 'react';
-import { Box, Chip, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
-import Dialog from '@material-ui/core/Dialog';
+import React, { useState } from 'react';
+import { Box, List, ListItem, TextareaAutosize, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { SortingIcon, TickIcon } from '../../../../config/svg/CommonSvgIcon';
-import { OKRButton } from '../../../Common/OKRButton';
-import { NoRecord } from '../../CommonComponent/NoRecord';
-import { Visibility } from '../../../../config/svg/ProfileSvg';
-import { CloseIcon } from '../../../../config/svg/GlobalSvg';
+import { Rating } from '@material-ui/lab';
+import { StarBorderIcon, StarFilledIcon } from '../../../../config/svg/RatingSvg';
 
-export const AssessmentPreviewDialog: React.FC<any> = (props: any) => {
-	const { handleCloseDialog, assessmentPreview } = props;
-	const { t } = useTranslation();
-	return (
-		<Dialog
-			onClose={(e) => assessmentPreview(e, false)}
-			aria-labelledby='simple-dialog-title'
-			open={assessmentPreview}
-			className='about-main-wrapper'
-		>
-			<OKRButton className='close-icon' icon={<CloseIcon />} handleClick={handleCloseDialog} />
-			<Box className=''>Test</Box>
-		</Dialog>
-	);
-};
 export const AssessmentPreview: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
-	const [assessmentPreview, setAssessmentPreview] = useState<boolean>(false);
-	const handleCloseDialog = () => {
-		setAssessmentPreview(false);
-	};
+	const [value, setValue] = useState<any>(0);
+	const [hover, setHover] = useState<any>(-1);
+
 	return (
-		<Box className='assessment-manage-form'>
-			<Box className='assessment-listing assessment-template-listing'>
-				<Fragment>
-					<Box className='okr-list-panel-head'>
-						<List component='ul' disablePadding>
-							<ListItem className='assessment-col1'>
-								<Typography
-									variant='body2'
-									className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
-									id='sort-name'
-								>
-									<span className='sortable-label'>
-										<span className='txt-wrap'>
-											{'Template Name'} <SortingIcon />
-										</span>
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='assessment-col2'>
-								<Typography
-									variant='body2'
-									className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
-									id='sort-email'
-								>
-									<span className={`sortable-label `}>
-										<span className='txt-wrap'>
-											{'Status'} <SortingIcon />
-										</span>
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='assessment-col3'>
-								<Typography
-									variant='body2'
-									className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
-									id='sort-email'
-								>
-									<span className={`sortable-label `}>
-										<span className='txt-wrap'>
-											{'Created'} <SortingIcon />
-										</span>
-									</span>
-								</Typography>
-							</ListItem>
-							<ListItem className='assessment-col4'>
-								<Typography
-									variant='body2'
-									className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
-									id='sort-email'
-								>
-									<span className={`sortable-label `}>
-										<span className='txt-wrap'>
-											{'Last Updated'} <SortingIcon />
-										</span>
-									</span>
-								</Typography>
-							</ListItem>
-						</List>
-					</Box>
-					<Box className='assessment-list-content'>
-						<List component='ul' disablePadding>
-							<ListItem className='assessment-col1'>
-								<OKRButton className='apply-btn' icon={<TickIcon />} title={t('applyLabel')} />
-								<Typography>Annual Performance Review</Typography>
-							</ListItem>
-							<ListItem className='assessment-col2'>
-								<Chip label={t('publishedLevel')} />
-							</ListItem>
-							<ListItem className='assessment-col3'>
-								<Box>
-									<Typography>April 1, 2022</Typography>
-									<Typography variant='body2'>Robert Fox</Typography>
-								</Box>
-							</ListItem>
-							<ListItem className='assessment-col4'>
-								<Box className=''>
-									<Typography>April 1, 2022</Typography>
-									<Typography variant='body2'>Robert Fox</Typography>
-								</Box>
-								<Box className={'assessment-actions'}>
-									<OKRButton icon={<Visibility />} title={t('preview')} />
-								</Box>
-							</ListItem>
-						</List>
-					</Box>
-				</Fragment>
+		<Box className='assessment-preview-area'>
+			<Box className='assessment-preview-head'>
+				<Typography variant='h2'>Annual Performance Review</Typography>
+				<Typography variant='body2'>Performacce Review Template</Typography>
 			</Box>
-			{/* <NoRecord {...props} /> */}
+			<Box className='assessment-preview-list'>
+				<Box className='assessment-preview-list-inner'>
+					<Typography className='assessment-preview-index'>1</Typography>
+					<Box className='assessment-preview-row'>
+						<List disablePadding>
+							<ListItem className='assessment-preview-col1'>
+								<Typography variant='h4'>Taking initiative & Responsibility</Typography>
+							</ListItem>
+							<ListItem className='assessment-preview-col2'>
+								<Box className='assessment-rating-area'>
+									<Rating
+										name='assessment-1'
+										size='large'
+										icon={<StarFilledIcon />}
+										emptyIcon={<StarBorderIcon />}
+										value={value}
+										onChange={(event, newValue) => {
+											setValue(newValue);
+										}}
+									/>
+								</Box>
+							</ListItem>
+						</List>
+					</Box>
+				</Box>
+				<Box className='assessment-preview-list-inner'>
+					<Typography className='assessment-preview-index'>2</Typography>
+					<Box className='assessment-preview-row'>
+						<List disablePadding>
+							<ListItem className='assessment-preview-col1'>
+								<Typography variant='h4'>Taking initiative & Responsibility</Typography>
+							</ListItem>
+							<ListItem className='assessment-preview-col2'>
+								<Box className='assessment-rating-area'>
+									<Rating
+										name='assessment-2'
+										size='large'
+										icon={<StarFilledIcon />}
+										emptyIcon={<StarBorderIcon />}
+										value={value}
+										onChange={(event, newValue) => {
+											setValue(newValue);
+										}}
+									/>
+								</Box>
+							</ListItem>
+						</List>
+					</Box>
+				</Box>
+				<Box className='assessment-preview-list-inner'>
+					<Typography className='assessment-preview-index'>3</Typography>
+					<Box className='assessment-preview-row'>
+						<List disablePadding>
+							<ListItem className='assessment-preview-col1'>
+								<Typography variant='h4'>Delivery Quality Results</Typography>
+							</ListItem>
+							<ListItem className='assessment-preview-col2'>
+								<Box className='assessment-rating-area'>
+									<Rating
+										name='assessment-3'
+										size='large'
+										icon={<StarFilledIcon />}
+										emptyIcon={<StarBorderIcon />}
+										value={value}
+										onChange={(event, newValue) => {
+											setValue(newValue);
+										}}
+									/>
+								</Box>
+							</ListItem>
+						</List>
+					</Box>
+				</Box>
+				<Box className='assessment-preview-list-inner'>
+					<Typography className='assessment-preview-index'>4</Typography>
+					<Box className='assessment-preview-row'>
+						<List disablePadding>
+							<ListItem className='assessment-preview-col1'>
+								<Typography variant='h4'>Delivery Quality Results</Typography>
+							</ListItem>
+							<ListItem className='assessment-preview-col2'>
+								<TextareaAutosize
+									className='response-input-field'
+									aria-label='minimum height'
+									minRows={3}
+									placeholder='Write your response'
+								/>
+							</ListItem>
+						</List>
+					</Box>
+				</Box>
+				<Box className='assessment-preview-list-inner'>
+					<Typography className='assessment-preview-index'>5</Typography>
+					<Box className='assessment-preview-row'>
+						<List disablePadding>
+							<ListItem className='assessment-preview-col1'>
+								<Typography variant='h4'>Delivery Quality Results</Typography>
+							</ListItem>
+							<ListItem className='assessment-preview-col2'>
+								<TextareaAutosize
+									className='response-input-field'
+									aria-label='minimum height'
+									minRows={3}
+									placeholder='Write your response'
+								/>
+							</ListItem>
+						</List>
+					</Box>
+				</Box>
+			</Box>
 		</Box>
 	);
 };

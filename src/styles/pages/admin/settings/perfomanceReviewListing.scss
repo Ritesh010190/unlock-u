@@ -254,6 +254,7 @@
 								margin-left: 5px;
 								@include transition(0.25s);
 								opacity: 0;
+								color: $color-primary1;
 								svg {
 									width: 14px;
 									height: 14px;
@@ -337,4 +338,110 @@
 .manage-form-popper-menu {
 	z-index: 9999;
 	width: 203px;
+}
+.assessment-preview-popup {
+	z-index: 9999 !important;
+	.close-assessment-popup {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.MuiDialog-container {
+		.MuiDialog-paper {
+			min-width: 90%;
+			background-color: $color-white;
+		}
+	}
+}
+
+/*assessment preview listing*/
+.assessment-preview-area {
+	padding: 25px 30px;
+	.assessment-preview-head {
+		.MuiTypography-h2 {
+			padding-bottom: 7px;
+		}
+		.MuiTypography-body2 {
+			color: $color-secondary1;
+		}
+	}
+	.assessment-preview-list {
+		padding: 20px 0 16px 42px;
+		.assessment-preview-list-inner {
+			min-height: 85px;
+			position: relative;
+			padding: 15px;
+			margin-bottom: 10px;
+			@include flex-direction(column);
+			align-items: unset;
+			background: $color-bg-form;
+			@include border-radius(6px);
+			.assessment-preview-index {
+				margin-right: 16px;
+				position: absolute;
+				right: 100%;
+				top: 26px;
+				width: 30px;
+				height: 30px;
+				z-index: 1;
+				background: $color-white;
+				border: 1.4px solid $color-primary1;
+				@include border-radius(100%);
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+				color: $color-primary1;
+				font-size: $font-size-h5;
+			}
+			&:after {
+				margin-right: 28px;
+				position: absolute;
+				right: 100%;
+				top: 0;
+				content: '';
+				width: 1.4px;
+				height: calc(100% + 10px);
+				background: $color-hover;
+			}
+			&:first-child {
+				&:after {
+					top: 56px;
+					height: calc(100% - 46px);
+				}
+			}
+			&:last-child {
+				&:after {
+					height: 26px;
+				}
+			}
+			.assessment-preview-row {
+				> ul {
+					@include flex;
+					@include justify-content(space-between);
+					@include align-items(center);
+					> li {
+						padding: 15px;
+						@include flex;
+						flex: auto;
+					}
+				}
+			}
+		}
+	}
+}
+.assessment-rating-area {
+	.MuiRating-root {
+		.MuiRating-label {
+			margin-right: 16px;
+			&:last-child {
+				margin-right: 0;
+			}
+		}
+	}
+}
+.response-input-field {
+	width: 100%;
+	padding: 10px 20px;
+	border: 1.4px solid rgba($color-input-field, 0.5);
+	@include border-radius(6px);
 }
