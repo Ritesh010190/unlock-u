@@ -314,3 +314,9 @@ export const PERFORMANCE_CYCLE_EMPLOYEE = `${UserManagement}/PerformanceCycleEmp
 export const RATING_FORM_LIST = `${UserManagement}/RatingForm/List`;
 export const RATING_FORM = `${UserManagement}/RatingForm`;
 export const RATING_FORM_DETAILS = `${UserManagement}/RatingForm/RatingFormDetails`;
+
+/**
+ * Perform
+ */
+
+export const GET_ASSESSMENT_TEAMLIST = `${UserManagement}/Assessment/MyTeamAssessment`;
