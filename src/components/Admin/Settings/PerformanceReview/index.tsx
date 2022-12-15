@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { DeleteIcon, EditIcon, FormIcon } from '../../../../config/svg/CommonSvg';
 import { BottomArrowIcon, CloneIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/settings/perfomanceReviewListing.scss';
-import { getPerformanceCycleList } from '../../../../action/adminSettings';
+import { getPerformanceCycleList, ratingFormCreate } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import UserImage from '../../../../images/my-user-bg.svg';
@@ -16,9 +16,9 @@ import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { AddPerformanceReview } from './AddPerformanceReview';
 import { AssessmentFormsDrawer } from './AssessmentFormsDrawer';
 import { NoRecord } from '../../CommonComponent/NoRecord';
+import { useSnackbar } from 'notistack';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
-	console.log('PerformanceReview ===> ', props);
 	const {
 		openAssessmentForm,
 		setOpenAssessmentForm,
@@ -30,7 +30,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
 	const maxLen = 15;
+	const staticAssessMentFormData = {
+		questionsType: 1,
+	};
 
 	const [totalUser, setTotalUser] = useState(0);
 	const [loader, setLoader] = useState<any>(false);
@@ -42,6 +46,27 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
 	const [ratingFormLoader, setRatingFormLoader] = useState<any>(false);
+
+	const [assessmentFormData, setAssessmentFormData] = useState<any>(staticAssessMentFormData);
+	const [assessmentFormNameError, setAssessmentFormNameError] = useState<any>({
+		error: '',
+		helperText: '',
+		type: '',
+	});
+	const [evaluationQuestion, setEvaluationQuestion] = useState<any>([
+		{
+			listIndex: 1,
+			questionsName: '',
+			questionsType: 1,
+		},
+	]);
+	const [feedbackQuestion, setFeedbackQuestion] = useState<any>([
+		{
+			listIndex: 1,
+			questionsName: '',
+			questionsType: 2,
+		},
+	]);
 
 	useEffect(() => {
 		setLoader(true);
@@ -57,7 +82,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	}, []);
 
 	const getPerformanceReviewList = async (requestPayload: any) => {
-		// reset - this will be true at time of load more
 		try {
 			const response: any = await dispatch(getPerformanceCycleList(requestPayload));
 			if (response) {
@@ -86,17 +110,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 	const sortUserList = (e: any, column: any) => {
 		let newSortOrder = 'desc';
-		// if (team) {
-		// 	newSortOrder = team;
-		// 	setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
-		// } else {
 		if (column === sortingColumn) {
 			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 			newSortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
 		} else {
 			setSortOrder('desc');
 		}
-		// }
 
 		getPerformanceReviewList({
 			pageIndex: 1,
@@ -137,8 +156,15 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setOpenAssessmentForm({ open: true, ratingFormType: 'manage' });
 	};
 	const handleDrawerClose = (event: any, type: string) => {
-		console.log('handleDrawerClose', type);
-		setOpenAssessmentForm({ open: false });
+		if (assessmentTabSelected === 1) {
+			if (type === 'save' || type === 'draft') {
+				handleSubmit(type);
+			} else {
+				setOpenAssessmentForm({ open: false });
+			}
+		} else {
+			setOpenAssessmentForm({ open: false });
+		}
 	};
 
 	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>(null);
@@ -153,8 +179,67 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setOpenAssessmentForm({ open: true, ratingFormType: 'direct', record: record });
 	};
 
-	// console.log('PerformanceReview ===> ', performanceReviewList, sortOrder, sortingColumn);
-	console.log('PerformanceReview  openAssessmentForm ==> ', openAssessmentForm);
+	/** Start Assessment Form Related details */
+	const handleSelectQuestionType = (type: number) => {
+		setAssessmentFormData({ ...assessmentFormData, questionsType: type });
+	};
+	const handleAssessmentFormChange = (event: any) => {
+		const { value, name } = event?.target;
+		setAssessmentFormData({ ...assessmentFormData, [name]: value });
+	};
+	const validateAssessmentForm = () => {
+		if (!assessmentFormData?.formName) {
+			setAssessmentFormNameError({
+				error: 'Please enter Form Name',
+				helperText: 'Please enter Form Name',
+				type: 'formName',
+			});
+			return false;
+		} else {
+			return true;
+		}
+	};
+	const handleSubmit = async (buttonType: string) => {
+		if (validateAssessmentForm()) {
+			setLoader(true);
+			const finalQuestionsList = [...evaluationQuestion, ...feedbackQuestion];
+			const updatedFinalQuestionsList = finalQuestionsList.map((rec: any) => {
+				delete rec.listIndex;
+				return rec;
+			});
+			const requestPayload = {
+				formName: assessmentFormData?.formName,
+				isPublish: buttonType === 'save' ? true : false,
+				formQuestionCreateRequest: updatedFinalQuestionsList,
+			};
+			const response: any = await dispatch(ratingFormCreate(requestPayload));
+			if (response) {
+				setLoader(false);
+				if (response?.data && response?.data?.status === 200) {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Rating form created successfully', {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+
+					setAssessmentTabSelected(0);
+				} else {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Error occurred while adding assessment form', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+			} else {
+				setLoader(false);
+			}
+		}
+	};
+	/** End Assessment Form Related details */
 
 	return (
 		<>
@@ -399,6 +484,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								setAssessmentTabSelected={setAssessmentTabSelected}
 								assessmentTabSelected={assessmentTabSelected}
 								openAssessmentForm={openAssessmentForm}
+								assessmentFormData={assessmentFormData}
+								handleAssessmentFormChange={handleAssessmentFormChange}
+								assessmentFormNameError={assessmentFormNameError}
+								handleSelectQuestionType={handleSelectQuestionType}
+								evaluationQuestion={evaluationQuestion}
+								setEvaluationQuestion={setEvaluationQuestion}
+								feedbackQuestion={feedbackQuestion}
+								setFeedbackQuestion={setFeedbackQuestion}
 							/>
 						</Box>
 					}
@@ -412,6 +505,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+					handleDraftButtonClick={(event: any) => handleDrawerClose(event, 'draft')}
 				/>
 			)}
 		</>
