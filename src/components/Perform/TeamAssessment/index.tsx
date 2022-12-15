@@ -20,16 +20,13 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { showLoader } from '../../../action/common';
 import { Item } from '@syncfusion/ej2-react-navigations';
-<<<<<<< HEAD
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/perform/my-teams-assessment.scss';
 import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
 import { FormControlLabel } from '@material-ui/core';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
-=======
 import { useTranslation } from 'react-i18next';
->>>>>>> ce9d475ebfa8056246bbad2d53b17c4cfbb5b626
 
 export const TeamsAssessment = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
