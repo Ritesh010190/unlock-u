@@ -7,69 +7,61 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 
 export const AssessmentQuesList: React.FC<any> = (props: any) => {
+	const { questionType, handleAddNewQuestion, genericQuestionList, handleQuestionNameChange, handleQuestionDelete } =
+		props;
 	const { t } = useTranslation();
+
+	const addNewQuestion = (e: any) => {
+		handleAddNewQuestion(questionType);
+	};
 
 	return (
 		<>
-			<Box className='ques-row'>
-				<TextField
-					id='question-name'
-					fullWidth
-					className='helperText-bottom'
-					label={
-						<Fragment>
-							<DocumentIcon />
-							{t('questionLabel')} 1
-							<OKRButton className={'delete-icon'} icon={<DeleteIcon />} id='delete-icon' />
-						</Fragment>
-					}
-					placeholder={t('enterQuestion')}
-					// error={}
-					// value={}
-					name='question-name'
-					// helperText={
-					// 	<Fragment>
-					// 		<ErrorIcon />
-					// 		sdfds
-					// 	</Fragment>
-					// }
-					//onChange={}
-					InputLabelProps={{
-						shrink: true,
-					}}
-					InputProps={{ 'aria-label': t('enterQuestion'), disableUnderline: true }}
-				/>
-			</Box>
-			<Box className='ques-row'>
-				<TextField
-					id='question-name2'
-					fullWidth
-					className='helperText-bottom'
-					label={
-						<Fragment>
-							<DocumentIcon />
-							{t('questionLabel')} 2
-							<OKRButton className={'delete-icon'} icon={<DeleteIcon />} id='delete-icon' />
-						</Fragment>
-					}
-					placeholder={t('enterQuestion')}
-					// error={}
-					// value={}
-					name='question-name2'
-					// helperText={
-					// 	<Fragment>
-					// 		<ErrorIcon />
-					// 	</Fragment>
-					// }
-					//onChange={}
-					InputLabelProps={{
-						shrink: true,
-					}}
-					InputProps={{ 'aria-label': t('enterQuestion'), disableUnderline: true }}
-				/>
-			</Box>
+			{genericQuestionList && genericQuestionList.length > 0 ? (
+				genericQuestionList.map((item: any, index: number) => (
+					<Box className='ques-row'>
+						<TextField
+							id='question-name'
+							fullWidth
+							className='helperText-bottom'
+							label={
+								<Fragment>
+									<DocumentIcon />
+									{`${t('questionLabel')} ${index + 1}`}
+									{genericQuestionList.length > 1 ? (
+										<OKRButton
+											handleClick={(e: any) => handleQuestionDelete(e, item, questionType, index)}
+											className={'delete-icon'}
+											icon={<DeleteIcon />}
+											id='delete-icon'
+										/>
+									) : (
+										<></>
+									)}
+								</Fragment>
+							}
+							placeholder={t('enterQuestion')}
+							value={item?.questionsName || ''}
+							onChange={(e: any) => handleQuestionNameChange(e, item, questionType, index)}
+							name={`${questionType}_${item?.listIndex || index}`}
+							InputLabelProps={{
+								shrink: true,
+							}}
+							InputProps={{ 'aria-label': t('enterQuestion'), disableUnderline: true }}
+						/>
+					</Box>
+				))
+			) : (
+				<></>
+			)}
 			<Box className='add-user-field'>
-				<OKRButton className='add-btn2' id={'add-ques-btn'} icon={<AddIconSvg />} color='primary' />
+				<OKRButton
+					handleClick={(e: any) => addNewQuestion(e)}
+					className='add-btn2'
+					id={'add-ques-btn'}
+					icon={<AddIconSvg />}
+					color='primary'
+				/>
 				<Typography variant='subtitle1'>
 					<em>{t('addQuestion')}</em>
 				</Typography>

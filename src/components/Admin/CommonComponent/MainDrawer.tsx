@@ -35,6 +35,7 @@ interface MainDrawerProps {
 	handleAddAnother?: (event: any) => void;
 	isSaveDraft?: boolean;
 	isFooterVisible?: boolean;
+	handleDraftButtonClick?: (event: any) => void;
 }
 
 export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
@@ -58,8 +59,9 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 		handleAddAnother,
 		showAddAnother,
 		addAnotherTooltipText,
-		isSaveDraft,
+		isSaveDraft = false,
 		isFooterVisible = true,
+		handleDraftButtonClick,
 	} = props;
 	const { t } = useTranslation();
 
@@ -128,7 +130,13 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 								</Tooltip>
 							)}
 							{isSaveDraft && (
-								<OKRButton icon={<DraftIcon />} className={'btn-link'} id={'btn-save-draft'} text={t('saveDraft')} />
+								<OKRButton
+									handleClick={handleDraftButtonClick}
+									icon={<DraftIcon />}
+									className={'btn-link'}
+									id={'btn-save-draft'}
+									text={t('saveDraft')}
+								/>
 							)}
 							<OKRButton
 								disabled={isSaveButtonDisabled || false}
