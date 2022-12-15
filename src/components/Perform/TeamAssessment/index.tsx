@@ -7,7 +7,7 @@ import Button from '@material-ui/core/Button';
 import List from '@material-ui/core/List';
 import Avatar from '@material-ui/core/Avatar';
 import ListItem from '@material-ui/core/ListItem';
-import { getTeamAssessmentList } from '../../../action/perform';
+import { getTeamAssessmentList, getEmployeeAssessment } from '../../../action/perform';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
@@ -31,6 +31,7 @@ export const TeamsAssessment = (props: any) => {
 	const [sortOrder, setSortOrder] = useState('ASC');
 	const [sortingColumn, setSortingColumn] = useState('firstName');
 	const [showBulkOption, setShowBulkOption] = useState(false);
+	const [showManageAssessment, setShowManageAssessment] = useState(false);
 	useEffect(() => {
 		if (teamAssessmentResponse.assessmentDetailsResponse && teamAssessmentResponse.assessmentDetailsResponse.length) {
 			dispatch(showLoader(false));
@@ -138,194 +139,214 @@ export const TeamsAssessment = (props: any) => {
 		dispatch(getTeamAssessmentList(data));
 	};
 
+	const handleManagerAssessment = async (e: any, user: any) => {
+		console.log(user);
+		// let data = {};
+		// let employeeAssessment = await getEmployeeAssessment(data);
+	};
+
 	return (
 		<>
-			<Box className='my-teams-assessment-head'>
-				<Typography className='alert-text' variant='h6'>
-					<AlertInfoIcon /> {t('daysRemaining', { totalDays: `8` })}
-				</Typography>
-				<List disablePadding>
-					{teamAssessmentResponse?.performnaceRoleEmployeeResponse &&
-						teamAssessmentResponse?.performnaceRoleEmployeeResponse.length &&
-						teamAssessmentResponse?.performnaceRoleEmployeeResponse.map((item: any, index: any) => (
-							<ListItem key={index}>
-								<OKRButton
-									className='filter-grey-btn'
-									handleClick={(e) => handleTeamFilter(e, item)}
-									text={
-										<>
-											{item.performanceRoleName}
-											<span className='count'> {item.employeeCount}</span>
-										</>
-									}
-								/>
-							</ListItem>
-						))}
-				</List>
-			</Box>
-			<Box className='okr-list-panel-head'>
-				<List component='ul'>
-					<ListItem className='user-col1'>
-						<FormControlLabel
-							control={
-								<Checkbox
-									icon={<BorderCheckboxIcon />}
-									checkedIcon={<CheckedIcon />}
-									indeterminateIcon={<UnCheckedIcon />}
-									indeterminate={handleIndeterminate()}
-									checked={handleAllChecked()}
-									onChange={onSelectAllClick}
-									inputProps={{ 'aria-label': 'select Name' }}
-								/>
-							}
-							label=''
-						/>
-						<Typography
-							variant='body2'
-							className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-							onClick={(e) => sortUserList(e, 'employeeDetailsResponse.firstName')}
-							id={'sort-name'}
-						>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Name')}</span> <SortingIcon />
-							</span>
+			{!showManageAssessment ? (
+				<Box>
+					<Box className='my-teams-assessment-head'>
+						<Typography className='alert-text' variant='h6'>
+							<AlertInfoIcon /> {t('daysRemaining', { totalDays: `8` })}
 						</Typography>
-					</ListItem>
-					<ListItem className='user-col2'>
-						<Typography
-							variant='body2'
-							className={sortingColumn === 'isSelfAssessmentCompleted' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-							onClick={(e) => sortUserList(e, 'isSelfAssessmentCompleted')}
-							id={'isSelfAssessmentCompleted'}
-						>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Self Assessment')}</span> <SortingIcon />
-							</span>
-						</Typography>
-					</ListItem>
-					<ListItem className='user-col3'>
-						<Typography
-							variant='body2'
-							className={
-								sortingColumn === 'isManagerAssessmentCompleted' ? `sort-title ${sortOrder}` : 'sort-title asc'
-							}
-							onClick={(e) => sortUserList(e, 'isManagerAssessmentCompleted')}
-							id={'sort-name'}
-						>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Manager Assessment')}</span> <SortingIcon />
-							</span>
-						</Typography>
-					</ListItem>
-					<ListItem className='user-col4'>
-						<Typography
-							variant='body2'
-							className={sortingColumn === 'okrScore' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-							onClick={(e) => sortUserList(e, 'okrScore')}
-							id={'sort-name'}
-						>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Committed okrs')}</span> <SortingIcon />
-							</span>
-						</Typography>
-					</ListItem>
-					<ListItem className='user-col5'>
-						<Typography
-							variant='body2'
-							className={sortingColumn === 'finalScore' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-							onClick={(e) => sortUserList(e, 'finalScore')}
-							id={'sort-name'}
-						>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Final Assessment')}</span> <SortingIcon />
-							</span>
-						</Typography>
-					</ListItem>
-					<ListItem className='user-col6'>
-						{/* <Typography variant='body2' className={'sort-title asc'} id={'sort-team'}></Typography> */}
-					</ListItem>
-				</List>
-			</Box>
-			<Box className='user-listing-area'>
-				{userList &&
-					userList.map((user: any, index: number) => (
-						<Box key={`userList`} className='user-listing-content' id={`user-list-`}>
-							<List component='ul'>
-								<ListItem className='user-col1'>
-									<FormControlLabel
-										control={
-											<Checkbox
-												icon={<BorderCheckboxIcon />}
-												checkedIcon={<CheckedIcon />}
-												indeterminateIcon={<UnCheckedIcon />}
-												name={'dsad' + index}
-												checked={user?.isChecked === undefined ? false : user?.isChecked}
-												onChange={(e) => onUserSelect(e, index)}
-												key={index}
-											/>
-										}
-										label=''
-									/>
-									{user.employeeDetailsResponse.imagePath ? (
-										<Avatar src={user.employeeDetailsResponse.imagePath} />
-									) : (
-										<Avatar>
-											{getUserName({
-												fullName: '',
-												firstName: user.employeeDetailsResponse.firstName,
-												lastName: user.employeeDetailsResponse.lastName,
-											})}
-										</Avatar>
-									)}
-									<Typography>
-										{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}
-									</Typography>
-								</ListItem>
-								<ListItem className='user-col2'>
-									{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted
-										? user.selfAssessmentScore
-										: user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted
-										? 'Done'
-										: '--'}
-								</ListItem>
-								<ListItem className='user-col3'>
-									{user.isManagerAssessmentCompleted ? user.managerAssessmentScore : <Button>Take Assessment</Button>}
-								</ListItem>
-								<ListItem className='user-col4'>{user.okrScore} %</ListItem>
-								<ListItem className='user-col5'>
-									{!user.isManagerAssessmentCompleted
-										? ''
-										: user.finalRatingId > 0
-										? `${user.finalScore}% ${user.finalRating}`
-										: 'Take Assessment'}
-								</ListItem>
-								<ListItem className='user-col6'>
-									<Button>show data</Button>
-									{/* <Button>Request 1:1</Button> */}
-								</ListItem>
-							</List>
-						</Box>
-					))}
-			</Box>
-			{showBulkOption && (
-				<Box className='bulk-user-edit-bar'>
-					<Box className='bulk-user-selected'>
-						<Typography variant='body1'>
-							<TickIcon />
-							{/* {checkedUser && checkedUser.length} {t('selectedLabel')} */}
-						</Typography>
-					</Box>
-					<Box className='bulk-user-action'>
-						<List component='ul' disablePadding>
-							<OKRButton
-								icon={<ReportingToIcon />}
-								title={t('changeReportingLabel')}
-								// handleClick={() => setOpenChangeReportingTo(true)}
-								className='action-btn'
-							></OKRButton>
+						<List disablePadding>
+							{teamAssessmentResponse?.performnaceRoleEmployeeResponse &&
+								teamAssessmentResponse?.performnaceRoleEmployeeResponse.length &&
+								teamAssessmentResponse?.performnaceRoleEmployeeResponse.map((item: any, index: any) => (
+									<ListItem key={index}>
+										<OKRButton
+											className='filter-grey-btn'
+											handleClick={(e) => handleTeamFilter(e, item)}
+											text={
+												<>
+													{item.performanceRoleName}
+													<span className='count'> {item.employeeCount}</span>
+												</>
+											}
+										/>
+									</ListItem>
+								))}
 						</List>
 					</Box>
+					<Box className='okr-list-panel-head'>
+						<List component='ul'>
+							<ListItem className='user-col1'>
+								<FormControlLabel
+									control={
+										<Checkbox
+											icon={<BorderCheckboxIcon />}
+											checkedIcon={<CheckedIcon />}
+											indeterminateIcon={<UnCheckedIcon />}
+											indeterminate={handleIndeterminate()}
+											checked={handleAllChecked()}
+											onChange={onSelectAllClick}
+											inputProps={{ 'aria-label': 'select Name' }}
+										/>
+									}
+									label=''
+								/>
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+									onClick={(e) => sortUserList(e, 'employeeDetailsResponse.firstName')}
+									id={'sort-name'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Name')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='user-col2'>
+								<Typography
+									variant='body2'
+									className={
+										sortingColumn === 'isSelfAssessmentCompleted' ? `sort-title ${sortOrder}` : 'sort-title asc'
+									}
+									onClick={(e) => sortUserList(e, 'isSelfAssessmentCompleted')}
+									id={'isSelfAssessmentCompleted'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Self Assessment')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='user-col3'>
+								<Typography
+									variant='body2'
+									className={
+										sortingColumn === 'isManagerAssessmentCompleted' ? `sort-title ${sortOrder}` : 'sort-title asc'
+									}
+									onClick={(e) => sortUserList(e, 'isManagerAssessmentCompleted')}
+									id={'sort-name'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Manager Assessment')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='user-col4'>
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'okrScore' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+									onClick={(e) => sortUserList(e, 'okrScore')}
+									id={'sort-name'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Committed okrs')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='user-col5'>
+								<Typography
+									variant='body2'
+									className={sortingColumn === 'finalScore' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+									onClick={(e) => sortUserList(e, 'finalScore')}
+									id={'sort-name'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('Final Assessment')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='user-col6'>
+								{/* <Typography variant='body2' className={'sort-title asc'} id={'sort-team'}></Typography> */}
+							</ListItem>
+						</List>
+					</Box>
+					<Box className='user-listing-area'>
+						{userList &&
+							userList.map((user: any, index: number) => (
+								<Box key={`userList`} className='user-listing-content' id={`user-list-`}>
+									<List component='ul'>
+										<ListItem className='user-col1'>
+											<FormControlLabel
+												control={
+													<Checkbox
+														icon={<BorderCheckboxIcon />}
+														checkedIcon={<CheckedIcon />}
+														indeterminateIcon={<UnCheckedIcon />}
+														name={'dsad' + index}
+														checked={user?.isChecked === undefined ? false : user?.isChecked}
+														onChange={(e) => onUserSelect(e, index)}
+														key={index}
+													/>
+												}
+												label=''
+											/>
+											{user.employeeDetailsResponse.imagePath ? (
+												<Avatar src={user.employeeDetailsResponse.imagePath} />
+											) : (
+												<Avatar>
+													{getUserName({
+														fullName: '',
+														firstName: user.employeeDetailsResponse.firstName,
+														lastName: user.employeeDetailsResponse.lastName,
+													})}
+												</Avatar>
+											)}
+											<Typography>
+												{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}
+											</Typography>
+										</ListItem>
+										<ListItem className='user-col2'>
+											{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted
+												? user.selfAssessmentScore
+												: user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted
+												? 'Done'
+												: '--'}
+										</ListItem>
+										<ListItem className='user-col3'>
+											{user.isManagerAssessmentCompleted ? (
+												user.managerAssessmentScore
+											) : (
+												<Button onClick={(e) => handleManagerAssessment(e, user.employeeDetailsResponse)}>
+													Take Assessment
+												</Button>
+											)}
+										</ListItem>
+										<ListItem className='user-col4'>{user.okrScore} %</ListItem>
+										<ListItem className='user-col5'>
+											{!user.isManagerAssessmentCompleted
+												? ''
+												: user.finalRatingId > 0
+												? `${user.finalScore}% ${user.finalRating}`
+												: 'Take Assessment'}
+										</ListItem>
+										<ListItem className='user-col6'>
+											<Button>show data</Button>
+											{/* <Button>Request 1:1</Button> */}
+										</ListItem>
+									</List>
+								</Box>
+							))}
+					</Box>
+					{showBulkOption && (
+						<Box className='bulk-user-edit-bar'>
+							<Box className='bulk-user-selected'>
+								<Typography variant='body1'>
+									<TickIcon />
+									{/* {checkedUser && checkedUser.length} {t('selectedLabel')} */}
+								</Typography>
+							</Box>
+							<Box className='bulk-user-action'>
+								<List component='ul' disablePadding>
+									<OKRButton
+										icon={<ReportingToIcon />}
+										title={t('changeReportingLabel')}
+										// handleClick={() => setOpenChangeReportingTo(true)}
+										className='action-btn'
+									></OKRButton>
+								</List>
+							</Box>
+						</Box>
+					)}
 				</Box>
+			) : (
+				<></>
 			)}
 		</>
 	);

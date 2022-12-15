@@ -1,10 +1,15 @@
-import { getAssessmentTeamAPI } from '../services/OkrService';
+import { getAssessmentTeamAPI, getEmployeeAssessmentAPI } from '../services/OkrService';
 import {
-    GET_ACCESS_TEAM_LIST_FAILED, GET_ACCESS_TEAM_LIST_PENDING, GET_ACCESS_TEAM_LIST_SUCCESS
+    GET_ACCESS_TEAM_LIST_FAILED,
+    GET_ACCESS_TEAM_LIST_PENDING,
+    GET_ACCESS_TEAM_LIST_SUCCESS,
+    GET_EMPLOYEE_ACCESSMENT_FAILED,
+    GET_EMPLOYEE_ACCESSMENT_PENDING,
+    GET_EMPLOYEE_ACCESSMENT_SUCCESS,
 } from './actionTypes';
 
 const getAssessTeamListPending = () => ({
-    type: GET_ACCESS_TEAM_LIST_PENDING
+    type: GET_ACCESS_TEAM_LIST_PENDING,
 });
 const getAssessTeamListCompleted = (payload) => ({
     type: GET_ACCESS_TEAM_LIST_SUCCESS,
@@ -29,5 +34,11 @@ export const getTeamAssessmentList = (data) => {
             .catch((error) => {
                 dispatch(getAssessTeamListFailed(error));
             });
+    };
+};
+
+export const getEmployeeAssessment = (data) => {
+    return () => {
+        return getEmployeeAssessmentAPI(data);
     };
 };
