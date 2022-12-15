@@ -116,7 +116,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			let total = modalProps.data.missingContributor.length;
 			let counter = 0;
 			modalProps.data.missingContributor.forEach((contributor: any) => {
-				let childId = contributor.split('_')[1];
+				let childId = parseInt(contributor.split('_')[1]);
 				let contributorIs = contributorDetails.filter((cont: any) => childId === cont.employeeId);
 				if (contributorIs.length > 0) {
 					counter++;
@@ -131,7 +131,7 @@ export const TeamsKr: React.FC<any> = (props) => {
 			let selectedTeamsData: any[] = [];
 			treeNodesData.forEach((parent: any) => {
 				parent.children.forEach((child: any) => {
-					if (modalProps.data.selectedT.indexOf(child.id.toString()) !== -1 && child.isAlreadyAligned !== true) {
+					if (modalProps.data.selectedT.indexOf(child.id.toString()) !== -1 /*&& child.isAlreadyAligned !== true*/) {
 						selectedTeamsData.push(child);
 					}
 				});

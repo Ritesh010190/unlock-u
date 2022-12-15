@@ -49,7 +49,11 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								inputComponent: NumberFormatComponent,
 								'aria-label': t('percentScore'),
 								disableUnderline: true,
-								endAdornment: <InputAdornment position='end'>%</InputAdornment>,
+								endAdornment: (
+									<InputAdornment position='end'>
+										<>%</>
+									</InputAdornment>
+								),
 							}}
 						/>
 					</Box>
@@ -92,7 +96,11 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								inputComponent: NumberFormatComponent,
 								'aria-label': t('percentScore'),
 								disableUnderline: true,
-								endAdornment: <InputAdornment position='end'>%</InputAdornment>,
+								endAdornment: (
+									<InputAdornment position='end'>
+										<>%</>
+									</InputAdornment>
+								),
 							}}
 						/>
 					</Box>
@@ -136,7 +144,11 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								inputComponent: NumberFormatComponent,
 								'aria-label': t('percentScore'),
 								disableUnderline: true,
-								endAdornment: <InputAdornment position='end'>%</InputAdornment>,
+								endAdornment: (
+									<InputAdornment position='end'>
+										<>%</>
+									</InputAdornment>
+								),
 							}}
 						/>
 					</Box>

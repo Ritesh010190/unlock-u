@@ -27,7 +27,6 @@ import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { OkrTeamDropdown } from '../../Common/OkrTeamDropdown';
 
-
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const {
 		t,
@@ -163,7 +162,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				setCallOut(calloutsData[1]);
 			}, 100);
 		} else if (currentCalloutIndex === 1) {
-			if ((loggedInUserDetail.isTeamLeader) && nature !== 0) {
+			if (loggedInUserDetail.isTeamLeader && nature !== 0) {
 				if (inputRefOkrGoalType.current) {
 					if (loggedInUserDetail.isTeamLeader) {
 						setAnchorElCallouts(inputRefOkrGoalType.current);
@@ -233,7 +232,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setAnchorElCallouts(inputRefOkrDescription.current);
 			setCallOut(calloutsData[1]);
 		} else if (currentCalloutIndex === 3) {
-			if ((loggedInUserDetail.isTeamLeader) && nature !== 0) {
+			if (loggedInUserDetail.isTeamLeader && nature !== 0) {
 				const element = document.getElementById('obj-name');
 				if (element && getLocalStorageItem('showCallouts')) {
 					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
@@ -268,7 +267,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				if (element && getLocalStorageItem('showCallouts')) {
 					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 				}
-				if ((loggedInUserDetail.isTeamLeader) && nature !== 0) {
+				if (loggedInUserDetail.isTeamLeader && nature !== 0) {
 					if (loggedInUserDetail.isTeamLeader) {
 						setAnchorElCallouts(inputRefOkrGoalType.current);
 						setCallOut({
@@ -317,7 +316,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setCurrentGoalId(goalsAttribute.goalTypeId);
 			setGaolAttrDateError({});
 			let canSetTeam = true;
-			if(goalDetail.actionType === 'editGoal' && goalsAttribute.isMyTeamOkr === false) {
+			if (goalDetail.actionType === 'editGoal' && goalsAttribute.isMyTeamOkr === false) {
 				canSetTeam = false;
 			}
 			if (goalsAttribute.goalTypeId === 1) {
@@ -331,7 +330,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							...element,
 							teamName: objectiveDetail.teamName,
 							teamLogo: objectiveDetail.teamLogo,
-							teamMembersCount: objectiveDetail.teamMembersCount
+							teamMembersCount: objectiveDetail.teamMembersCount,
 						});
 					});
 					if (canSetTeam && (selectedTeams.length === 0 || selectedTeams[0].id !== selected[0].id)) {
@@ -415,13 +414,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		}
 	}, [currentGoalId]);
 
-
 	const resetObjectiveContributor = () => {
 		let callReset: boolean = false;
 		const dataToCheck = goalDetail.actionType === 'editGoal' ? goalsAttribute : objectiveDetail;
 		if (dataToCheck && dataToCheck.myGoalsDetails) {
 			dataToCheck.myGoalsDetails.forEach((kr: any) => {
-				if (kr.contributors && kr.contributors.filter((item: any) => parseInt(item.employeeId) !== loggedInUserDetail.employeeId).length > 0) {
+				if (
+					kr.contributors &&
+					kr.contributors.filter((item: any) => parseInt(item.employeeId) !== loggedInUserDetail.employeeId).length > 0
+				) {
 					callReset = true;
 				}
 			});
@@ -442,9 +443,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 				teamId: teamData[0].id,
 				teamName: teamData[0].teamName,
 				teamLogo: teamData[0].imagePath,
-				teamMembersCount: teamData[0].membersCount
-					? teamData[0].membersCount
-					: teamData[0].teamMembersCount,
+				teamMembersCount: teamData[0].membersCount ? teamData[0].membersCount : teamData[0].teamMembersCount,
 				selectedTeamBackgroundColor: teamData[0].backGroundColorCode,
 				selectedTeamTextColor: teamData[0].colorCode,
 				isCoach: !teamData[0].isMyTeam ? true : false,
@@ -567,15 +566,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		if (goalsAttribute.goalObjectiveId) {
 			const apiRes = await props.resetObjective(
 				'employeeId=' +
-				goalsAttribute.employeeId +
-				'&goalObjectiveId=' +
-				goalsAttribute.goalObjectiveId +
-				'&goalType=' +
-				modalProps.data.goalTypeId
-
+					goalsAttribute.employeeId +
+					'&goalObjectiveId=' +
+					goalsAttribute.goalObjectiveId +
+					'&goalType=' +
+					modalProps.data.goalTypeId
 			);
 		}
-		assignmentSetter({ goalTypeId: modalProps.data.teamData.length > 0 ? 1 : 2 }, modalProps.data.teamData)
+		assignmentSetter({ goalTypeId: modalProps.data.teamData.length > 0 ? 1 : 2 }, modalProps.data.teamData);
 		if (modalProps.callReset === true) {
 			await resetCon();
 		}
@@ -776,7 +774,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					setModalProps(data);
 					resetObjectiveId(data);
 				} else {
-					setModalProps({ open: true, message: t('resetTeamsOkrAlertMessage'), data: { goalTypeId: newGoalTypeId, teamData: item }, type: '' });
+					setModalProps({
+						open: true,
+						message: t('resetTeamsOkrAlertMessage'),
+						data: { goalTypeId: newGoalTypeId, teamData: item },
+						type: '',
+					});
 				}
 			} else {
 				let callReset = resetObjectiveContributor();
@@ -797,7 +800,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 			setCurrentGoalId(newGoalTypeId);
 			assignmentSetter({ goalTypeId: newGoalTypeId }, item);
 		}
-	}
+	};
 	return (
 		<Fragment>
 			<Box className='drawer-inner-content'>
@@ -875,11 +878,13 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										treeNodesData={treeNodesData}
 										goalsAttribute={goalsAttribute}
 										handleSelectionChange={handleSelectionChange}
-										disabledBtn={false/*!(
+										disabledBtn={
+											false /*!(
 											!goalsAttribute?.goalObjectiveId ||
 											(goalsAttribute.createdBy === loggedInUserDetail.employeeId &&
 												!goalsAttribute.importedId)
-											)*/}
+											)*/
+										}
 									/>
 								</Box>
 							</Box>
@@ -888,9 +893,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						)}
 
 						<Box>
-							{(0 && selectedTeams.length > 0 &&
-								selectedTeams[0].organisationHead !== loggedInUserDetail.employeeId &&
-								!goalsAttribute.importedId) ? (
+							{0 &&
+							selectedTeams.length > 0 &&
+							selectedTeams[0].organisationHead !== loggedInUserDetail.employeeId &&
+							!goalsAttribute.importedId ? (
 								<Box className='drawer-input-field owner-box'>
 									{
 										/*!objectiveDetail.isPrivate && (*/
@@ -903,8 +909,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 													<Box className='owner-details'>
 														<Fragment>
 															<Box
-																className={`teams-listing ${goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
-																	}`}
+																className={`teams-listing ${
+																	goalsAttribute.goalTypeId === 1 && selectedTeams.length > 0 ? 'dropdown-active' : ''
+																}`}
 															>
 																<Box className='user-info'>
 																	<Box className='user-img'>
@@ -946,7 +953,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 										</Box>
 									}
 								</Box>
-							) : ''}
+							) : (
+								''
+							)}
 						</Box>
 						<Box className='drawer-input-field drawer-date-field helperText-bottom'>
 							<FormLabel id='obj-set-timeframe' component='legend'>
@@ -1014,7 +1023,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															{goalsAttribute.linkedObjective.dueCycle !== '' && (
 																<span
 																	className='objective-chip quarter-chip'
-																// title={goalsAttribute.linkedObjective.dueCycle}
+																	// title={goalsAttribute.linkedObjective.dueCycle}
 																>
 																	{' '}
 																	{goalsAttribute.linkedObjective.dueCycle}
@@ -1044,16 +1053,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 															(goalDetail.actionType === 'editGoal' &&
 																(goalsAttribute.createdBy === loggedInUserDetail.employeeId ||
 																	goalsAttribute.owner === loggedInUserDetail.employeeId))) && (
-																<span
-																	className='virtualdeleteicon'
-																	id='virtual-delete-icon'
-																	onClick={(e) => {
-																		linkSelected({ objectiveId: 0 });
-																	}}
-																>
-																	<VirtualDeleteIcon />
-																</span>
-															)}
+															<span
+																className='virtualdeleteicon'
+																id='virtual-delete-icon'
+																onClick={(e) => {
+																	linkSelected({ objectiveId: 0 });
+																}}
+															>
+																<VirtualDeleteIcon />
+															</span>
+														)}
 													</Box>
 												</li>
 											</ul>

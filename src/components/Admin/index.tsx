@@ -18,7 +18,10 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [openAddTeamDrawer, setOpenAddTeamDrawer] = useState<boolean>(false);
 	const [orgDropdownSelected, setOrgDropdownSelected] = useState<number>(0);
 	const [settingDropdownSelected, setSettingDropdownSelected] = useState<boolean>(false);
-	const [openAssessmentForm, setOpenAssessmentForm] = useState<boolean>(false);
+	const [openAssessmentForm, setOpenAssessmentForm] = useState<any>({
+		open: false,
+	});
+	const [assessmentTabSelected, setAssessmentTabSelected] = useState<Number>(0);
 
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
@@ -82,6 +85,7 @@ export const Admin: React.FC<any> = (props: any) => {
 				setSettingDropdownSelected={setSettingDropdownSelected}
 				setOpenAssessmentForm={setOpenAssessmentForm}
 				openAssessmentForm={openAssessmentForm}
+				setAssessmentTabSelected={setAssessmentTabSelected}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -136,6 +140,8 @@ export const Admin: React.FC<any> = (props: any) => {
 						setSettingDropdownSelected={setSettingDropdownSelected}
 						setOpenAssessmentForm={setOpenAssessmentForm}
 						openAssessmentForm={openAssessmentForm}
+						setAssessmentTabSelected={setAssessmentTabSelected}
+						assessmentTabSelected={assessmentTabSelected}
 					/>
 				</AdminTabPanel>
 
