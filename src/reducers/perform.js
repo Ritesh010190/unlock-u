@@ -1,7 +1,7 @@
 import * as actionTypes from '../action/actionTypes';
 
 const INITIAL_STATE = {
-    teamAssessmentList: [],
+    teamAssessmentResponse: [],
 };
 
 export default function performReducer(state = INITIAL_STATE, action) {
@@ -9,17 +9,17 @@ export default function performReducer(state = INITIAL_STATE, action) {
         case actionTypes.GET_ACCESS_TEAM_LIST_PENDING:
             return {
                 ...state,
-                teamAssessmentList: [],
+                teamAssessmentResponse: [],
             };
         case actionTypes.GET_ACCESS_TEAM_LIST_SUCCESS:
             return {
                 ...state,
-                teamAssessmentList: action.payload.entityList,
+                teamAssessmentResponse: action.payload.entity,
             };
         case actionTypes.GET_ACCESS_TEAM_LIST_FAILED:
             return {
                 ...state,
-                teamAssessmentList: action.error,
+                teamAssessmentResponse: [],
             };
         default:
             return state;

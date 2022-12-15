@@ -204,4 +204,4 @@ export const getTaskListAPI = (data) => getRequest(`${GET_TASK_LIST}?${data}`, d
 export const postCheckInImportAPI = (data) => postRequest(`${POST_TASK_IMPORT}`, data);
 
 /** Perform */
-export const getAssessmentTeamAPI = (data) => getRequest(`${GET_ASSESSMENT_TEAMLIST}?${data}`, data);
+export const getAssessmentTeamAPI = (data) => postRequest(`${GET_ASSESSMENT_TEAMLIST}`, data);
