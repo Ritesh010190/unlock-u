@@ -37,6 +37,7 @@ import {
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { RequestOneOnOneIcon } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultipleAssessment } from './MultipleAssessment';
+import { MultipleFinalAssessment } from './MultipleFinalAssessment';
 
 export const TeamsAssessment = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
@@ -187,6 +188,7 @@ export const TeamsAssessment = (props: any) => {
 
 	return (
 		<>
+			{/* <MultipleFinalAssessment {...props} /> */}
 			{showManagerAssessment ? (
 				<MultipleAssessment userDetail={userDetail} multipleAssessmentResponse={multipleAssessmentResponse} />
 			) : (
@@ -214,8 +216,8 @@ export const TeamsAssessment = (props: any) => {
 								))}
 						</List>
 					</Box>
-					<TableContainer className='roles-listing1 team-assessment-listing'>
-						<Table>
+					<TableContainer className='team-assessment-listing'>
+						<Table >
 							<TableHead>
 								<TableRow>
 									<TableCell align='center' id={`team-assessment-cell-1`} className='user-col1 '>
