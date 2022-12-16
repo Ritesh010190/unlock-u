@@ -19,5 +19,5 @@ export const ratingFormListAPI = (data) => postRequest(`${RATING_FORM_LIST}`, da
 export const cycleDateOverlapAPI = (data) => getRequest(`${PERFORMANCE_CYCLE_OVERLAP}?${data}`, data);
 export const ratingFormCreateAPI = (data) => postRequest(`${RATING_FORM}`, data);
 export const ratingFormUpdateAPI = (data) => putRequest(`${RATING_FORM}`, data);
-export const ratingFormDeleteAPI = (data) => deleteRequest(`${RATING_FORM}`, data);
+export const ratingFormDeleteAPI = (data) => deleteRequest(`${RATING_FORM}?${data}`, data);
 export const ratingFormDetailsDeleteAPI = (data) => deleteRequest(`${RATING_FORM_DETAILS}`, data);
