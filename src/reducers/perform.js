@@ -30,7 +30,7 @@ export default function performReducer(state = INITIAL_STATE, action) {
         case actionTypes.GET_MULTIPLE_ASSESSMENT_SUCCESS:
             return {
                 ...state,
-                multipleAssessmentResponse: action.payload.entity,
+                multipleAssessmentResponse: action.payload.entityList,
             };
         case actionTypes.GET_MULTIPLE_ASSESSMENT_FAILED:
             return {
