@@ -2,6 +2,8 @@ import * as actionTypes from '../action/actionTypes';
 
 const INITIAL_STATE = {
     teamAssessmentResponse: [],
+    employeeAssessmentResponse:[],
+
 };
 
 export default function performReducer(state = INITIAL_STATE, action) {
@@ -21,7 +23,24 @@ export default function performReducer(state = INITIAL_STATE, action) {
                 ...state,
                 teamAssessmentResponse: [],
             };
-        default:
+       
+            case actionTypes.GET_EMPLOYEE_ASSESSMENT_PENDING:
+                return {
+                    ...state,
+                    employeeAssessmentResponse: [],
+                };
+            case actionTypes.GET_EMPLOYEE_ASSESSMENT_SUCCESS:
+                return {
+                    ...state,
+                    employeeAssessmentResponse: action.payload.entity,
+                };
+            case actionTypes.GET_EMPLOYEE_ASSESSMENT_FAILED:
+                return {
+                    ...state,
+                    employeeAssessmentResponse: [],
+                };
+                default:
             return state;
     }
 }
+

@@ -314,3 +314,6 @@ export const PERFORMANCE_ROLE_ASSIGNED = `${UserManagement}/PerformanceRole/Assi
  */
 
 export const GET_ASSESSMENT_TEAMLIST = `${UserManagement}/Assessment/MyTeamAssessment`;
+
+ // My Assessment API Url list
+ export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetEmployeeAssessment`;
