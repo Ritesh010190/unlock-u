@@ -105,7 +105,7 @@ export const Perform = (props) => {
 					<></>
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={1}>
-					<TeamsAssessment />
+					<TeamsAssessment tabSelected={tabSelected} />
 				</PerformTabPanel>
 			</Box>
 		</>

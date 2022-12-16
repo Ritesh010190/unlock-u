@@ -33,6 +33,7 @@ import { RequestOneOnOneIcon } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultipleAssessment } from './MultipleAssessment';
 
 export const TeamsAssessment = (props: any) => {
+	const { tabSelected } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const { teamAssessmentResponse, multipleAssessmentResponse } = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
@@ -43,6 +44,11 @@ export const TeamsAssessment = (props: any) => {
 	const [sortingColumn, setSortingColumn] = useState('firstName');
 	const [showBulkOption, setShowBulkOption] = useState(false);
 	const [showManagerAssessment, setShowManagerAssessment] = useState(false);
+
+	useEffect(() => {
+		setShowManagerAssessment(false);
+	}, [tabSelected]);
+
 	useEffect(() => {
 		if (teamAssessmentResponse.assessmentDetailsResponse && teamAssessmentResponse.assessmentDetailsResponse.length) {
 			dispatch(showLoader(false));
@@ -179,10 +185,18 @@ export const TeamsAssessment = (props: any) => {
 		}
 	}, [multipleAssessmentResponse]);
 
+	const handleBack = () => {
+		setShowManagerAssessment(false);
+	};
+
 	return (
 		<>
 			{showManagerAssessment ? (
-				<MultipleAssessment userDetail={userDetail} multipleAssessmentResponse={multipleAssessmentResponse} />
+				<MultipleAssessment
+					handleBack={handleBack}
+					userDetail={userDetail}
+					multipleAssessmentResponse={multipleAssessmentResponse}
+				/>
 			) : (
 				<>
 					<Box className='my-teams-assessment-head'>

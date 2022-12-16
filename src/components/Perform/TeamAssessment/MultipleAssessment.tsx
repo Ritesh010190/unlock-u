@@ -56,7 +56,7 @@ export const MultipleAssessment = (props: any) => {
 	return (
 		<>
 			<Box>
-				<Button>Back</Button> Manager Assessment
+				<Button onClick={props.handleBack}>Back</Button> Manager Assessment
 				<Box className='employeeRow'>
 					<Box></Box>
 					{employeeList &&
