@@ -11,7 +11,6 @@ import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import { PerformTabPanel, PerformTabs } from './PerformTabs';
 import { currentEngageTabs } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
-import { SelfAssessment } from './SelfAssessment';
 import { EmployeeAssessment } from './EmployeeAssessment';
 import { getEmployeeAssessmentList, getPerfomanceCycleList } from '../../action/perform';
 
@@ -115,7 +114,6 @@ export const Perform = (props: any) => {
 			</Box>
 			<Box className='pad-container'>
 				<PerformTabPanel value={tabSelected} index={0}>
-					<SelfAssessment />
 					<EmployeeAssessment />
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={1}>
