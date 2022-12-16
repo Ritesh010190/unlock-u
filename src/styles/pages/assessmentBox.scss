@@ -37,6 +37,7 @@
 					padding-bottom: 5px;
 				}
 			}
+			&.active,
 			&:hover {
 				border: 1.4px solid $color-primary1;
 				box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
@@ -45,6 +46,7 @@
 	}
 	.assessment-area-top-right {
 		.assessment-right-box {
+			margin-bottom: 8px;
 			cursor: pointer;
 			padding: 25px;
 			background-color: $color-white;
@@ -69,6 +71,10 @@
 					font-weight: $font-weight-regular;
 				}
 			}
+			&:last-child {
+				margin-bottom: 0;
+			}
+			&.active,
 			&:hover {
 				border: 1.4px solid $color-primary1;
 				box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
