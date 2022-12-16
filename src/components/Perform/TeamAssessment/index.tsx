@@ -188,7 +188,7 @@ export const TeamsAssessment = (props: any) => {
 
 	return (
 		<>
-			<MultipleFinalAssessment {...props} />
+			{/* <MultipleFinalAssessment {...props} /> */}
 			{showManagerAssessment ? (
 				<MultipleAssessment userDetail={userDetail} multipleAssessmentResponse={multipleAssessmentResponse} />
 			) : (
