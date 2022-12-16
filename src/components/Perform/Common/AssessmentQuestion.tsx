@@ -8,19 +8,14 @@ export const AssessmentQuestion = (props: any) => {
 	const dispatch = useDispatch();
 	//let userDetail = getUserDetails();
 	//const { t } = useTranslation();
-	useEffect(() => {
-	
-	}, []);
+	useEffect(() => {}, []);
 
-	
 	return (
 		<>
 			<h2>Questions</h2>
 			<Box>
 				<Typography>7 Days remaining</Typography>
-				
 			</Box>
-		
 		</>
 	);
 };
