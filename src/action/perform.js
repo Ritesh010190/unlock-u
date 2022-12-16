@@ -1,7 +1,8 @@
-import { getAssessmentTeamAPI, getEmployeeAssessmentAPI } from '../services/OkrService';
+import { getAssessmentTeamAPI, getEmployeeAssessmentAPI, getPerformCycleAPI } from '../services/OkrService';
 import {
     GET_ACCESS_TEAM_LIST_FAILED, GET_ACCESS_TEAM_LIST_PENDING, GET_ACCESS_TEAM_LIST_SUCCESS, GET_EMPLOYEE_ASSESSMENT_PENDING, 
-    GET_EMPLOYEE_ASSESSMENT_SUCCESS, GET_EMPLOYEE_ASSESSMENT_FAILED,
+    GET_EMPLOYEE_ASSESSMENT_SUCCESS, GET_EMPLOYEE_ASSESSMENT_FAILED, GET_PERFORMANCE_CYCLE_PENDING, GET_PERFORMANCE_CYCLE_SUCCESS, 
+    GET_PERFORMANCE_CYCLE_FAILED
 } from './actionTypes';
 
 const getAssessTeamListPending = () => ({
@@ -25,6 +26,18 @@ const getEmployeeAssesmentCompleted = (payload) => ({
 });
 const getEmployeeAssesmentFailed = (error) => ({
     type: GET_EMPLOYEE_ASSESSMENT_FAILED,
+    payload: error,
+});
+
+const getPerfomanceCyclePending = () => ({
+    type: GET_PERFORMANCE_CYCLE_PENDING,
+});
+const getPerfomanceCycleCompleted = (payload) => ({
+    type: GET_PERFORMANCE_CYCLE_SUCCESS,
+    payload,
+});
+const getPerfomanceCycleFailed = (error) => ({
+    type: GET_PERFORMANCE_CYCLE_FAILED,
     payload: error,
 });
 
@@ -57,6 +70,23 @@ export const getEmployeeAssessmentList = (data) => {
             })
             .catch((error) => {
                 dispatch(getEmployeeAssesmentFailed(error));
+            });
+    };
+};
+
+export const getPerfomanceCycleList = () => {
+    return (dispatch) => {
+        dispatch(getPerfomanceCyclePending());
+        return getPerformCycleAPI()
+            .then((response) => {
+                if (response.status === 200) {
+                    dispatch(getPerfomanceCycleCompleted(response.data));
+                } else {
+                    dispatch(getPerfomanceCycleFailed('error'));
+                }
+            })
+            .catch((error) => {
+                dispatch(getPerfomanceCycleFailed(error));
             });
     };
 };

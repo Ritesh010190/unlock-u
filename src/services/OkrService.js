@@ -84,6 +84,7 @@ import {
 	UNDER_ASSIGNED,
 	GET_ASSESSMENT_TEAMLIST,
 	GET_EMPLOYEE_ASSESSMENT,
+	GET_PERFORMANCE_CYCLE,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -207,4 +208,5 @@ export const postCheckInImportAPI = (data) => postRequest(`${POST_TASK_IMPORT}`,
 /** Perform */
 export const getAssessmentTeamAPI = (data) => postRequest(`${GET_ASSESSMENT_TEAMLIST}`, data);
 export const getEmployeeAssessmentAPI = (data) => getRequest(`${GET_EMPLOYEE_ASSESSMENT}?${data}`, data);
+export const getPerformCycleAPI = () => getRequest(`${GET_PERFORMANCE_CYCLE}`);
 

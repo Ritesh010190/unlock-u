@@ -317,3 +317,4 @@ export const GET_ASSESSMENT_TEAMLIST = `${UserManagement}/Assessment/MyTeamAsses
 
  // My Assessment API Url list
  export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetEmployeeAssessment`;
+ export const GET_PERFORMANCE_CYCLE = `${UserManagement}/PerformanceCycle/Cycle`;

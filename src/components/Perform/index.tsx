@@ -12,6 +12,7 @@ import { PerformTabPanel, PerformTabs } from './EngagementTabs';
 import { currentEngageTabs } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
 import { EmployeeAssessment } from './EmployeeAssessment';
+import { getEmployeeAssessmentList, getPerfomanceCycleList } from '../../action/perform';
 
 export const Perform = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state:any) => state.commonReducer);
@@ -36,6 +37,10 @@ export const Perform = (props: any) => {
 	useEffect(() => {
 		setTabSelected(dashboardCurrentTab);
 	}, [dashboardCurrentTab]);
+
+	useEffect(() => {
+		dispatch(getPerfomanceCycleList());
+	}, []);
 
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPageHeader);
