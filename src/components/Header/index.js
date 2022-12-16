@@ -35,7 +35,13 @@ import {
 import { HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
-import { getCurrentUserDetails, getDifferenceBetweenDates, getEncryptString, openPost, signalRConnection } from '../../config/utils';
+import {
+	getCurrentUserDetails,
+	getDifferenceBetweenDates,
+	getEncryptString,
+	openPost,
+	signalRConnection,
+} from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
@@ -233,6 +239,12 @@ export default function Header(props) {
 		}
 	};
 
+	const checkSupportPermission = (moduleId) => {
+		const permission =
+			tenantData && tenantData.modules.length && tenantData.modules.filter((item) => item === moduleId);
+		return permission && permission.length > 0;
+	};
+
 	useEffect(() => {
 		window.onfocus = function () {
 			const url = getLocalStorageItem('currentRoute');
@@ -263,7 +275,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -284,7 +296,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -365,7 +377,12 @@ export default function Header(props) {
 											</Tooltip>
 										</Typography>
 									</Box>
-									<LeftTopMenu {...props} userDetail={userDetail} handleNavigateToLearning={handleNavigateToLearning} />
+									<LeftTopMenu
+										{...props}
+										userDetail={userDetail}
+										handleNavigateToLearning={handleNavigateToLearning}
+										checkSupportPermission={checkSupportPermission}
+									/>
 								</Box>
 								<Box className='left-menu-bottom'>
 									<LeftBottomMenu {...props} />
