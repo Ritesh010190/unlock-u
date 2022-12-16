@@ -34,17 +34,18 @@ import { AssessmentPreview } from './AssessmentPreview';
 
 export const AssessmentPreviewDialog: React.FC<any> = (props: any) => {
 	const { handleCloseDialog, assessmentPreview } = props;
-	const { t } = useTranslation();
+	// const { t } = useTranslation();
+
 	return (
 		<Dialog
 			onClose={(e) => handleCloseDialog(e, false)}
 			aria-labelledby='simple-dialog-title'
-			open={assessmentPreview}
+			open={assessmentPreview?.open}
 			className='assessment-preview-popup'
 		>
 			<OKRButton className='close-assessment-popup' icon={<CloseIcon />} handleClick={handleCloseDialog} />
 			<Box className=''>
-				<AssessmentPreview />
+				<AssessmentPreview assessmentPreview={assessmentPreview} />
 			</Box>
 		</Dialog>
 	);
@@ -65,7 +66,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
-	const [assessmentPreview, setAssessmentPreview] = useState<boolean>(false);
+	const [assessmentPreview, setAssessmentPreview] = useState<any>({ open: false, details: null });
 
 	useEffect(() => {
 		getRatingFormListDetails({
@@ -146,11 +147,11 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-	const handleOpenAssessmentPreview = () => {
-		setAssessmentPreview(true);
+	const handleOpenAssessmentPreview = (event: any, record: any) => {
+		setAssessmentPreview({ open: true, details: record });
 	};
 	const handleCloseDialog = () => {
-		setAssessmentPreview(false);
+		setAssessmentPreview({ open: false, details: null });
 	};
 
 	return (
@@ -286,7 +287,11 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 											)}
 										</ListItem>
 										<ListItem className='assessment-col2'>
-											{record?.isPublish ? <Chip label={t('publishedLevel')} /> : <Chip label={t('draftLevel')} />}
+											{record?.isPublish ? (
+												<Chip label={t('publishedLevel')} />
+											) : (
+												<Chip className='draft-chip' label={t('draftLevel')} />
+											)}
 										</ListItem>
 										<ListItem className='assessment-col3'>
 											<Box>
@@ -314,7 +319,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 											</Box>
 											<Box className='assessment-actions'>
 												<OKRButton
-													handleClick={handleOpenAssessmentPreview}
+													handleClick={(event: any) => handleOpenAssessmentPreview(event, record)}
 													icon={<Visibility />}
 													title={t('preview')}
 												/>
@@ -336,20 +341,18 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 														{...props}
 														children={
 															<>
-																<ListItem>
+																{/* <ListItem>
 																	<ListItemAvatar>
 																		<EditIcon />
 																	</ListItemAvatar>
 																	<ListItemText primary={t('editLabel')} />
-																</ListItem>
-
+																</ListItem> */}
 																<ListItem>
 																	<ListItemAvatar>
 																		<CloneIcon />
 																	</ListItemAvatar>
 																	<ListItemText primary={t('clone')} />
 																</ListItem>
-
 																<ListItem>
 																	<ListItemAvatar>
 																		<DeleteIcon />
