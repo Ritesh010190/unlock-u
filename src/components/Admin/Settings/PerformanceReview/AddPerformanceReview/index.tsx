@@ -12,15 +12,11 @@ import { DeleteIcon, DraftIcon } from '../../../../../config/svg/CommonSvg';
 import { InformationMessage } from '../../../CommonComponent/InformationMessage';
 import { formatFeedbackDate } from '../../../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-	addPerformanceCycle,
-	performanceRoleAssigned,
-	performanceRoleAssignedForCodeValue,
-} from '../../../../../action/adminSettings';
+import { performanceRoleAssigned, performanceRoleAssignedForCodeValue } from '../../../../../action/adminSettings';
 import { getLocalStorageItem } from '../../../../../services/StorageService';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
-	const { setSettingDropdownSelected, type, handleManageReviewForm } = props;
+	const { setSettingDropdownSelected, type, handleManageReviewForm, handlePerformanceReviewForm } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const {
@@ -156,20 +152,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				selfRatingPercentage: performanceFormData?.selfRatingPercentage || 0,
 				managerRatingPercentage: performanceFormData?.managerRatingPercentage || 0,
 				ratingFormType: 1,
-				performanceRoleLinkedFormRequest: [
-					{
-						performanceRoleLinkedFormId: 0,
-						performanceRoleId: 0,
-						ratingFormId: 0,
-						ratingFormName: '',
-					},
-				],
+				performanceRoleLinkedFormRequest: [],
 				excludedEmployeeId: performanceFormData?.excludedEmployeeId,
 			};
 
-			console.log(requestPayload);
-			// const response: any = await dispatch(addPerformanceCycle(requestPayload));
-			// if(response) {}
+			handlePerformanceReviewForm(requestPayload);
 		}
 	};
 

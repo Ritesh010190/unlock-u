@@ -1,12 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Box, Chip, List, ListItem, Typography, TablePagination, Tooltip } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { DeleteIcon, EditIcon, FormIcon } from '../../../../config/svg/CommonSvg';
 import { BottomArrowIcon, CloneIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/settings/perfomanceReviewListing.scss';
-import { getPerformanceCycleList, ratingFormCreate, ratingFormUpdate } from '../../../../action/adminSettings';
+import {
+	addPerformanceCycle,
+	getPerformanceCycleList,
+	ratingFormCreate,
+	ratingFormUpdate,
+} from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import UserImage from '../../../../images/my-user-bg.svg';
@@ -32,6 +37,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
+	// const { performanceReviewRoleList, performanceReviewCoreValueList } = useSelector(
+	// 	(state: any) => state?.adminSettingReducer
+	// );
 	const maxLen = 15;
 	const staticAssessMentFormData = {
 		questionsType: 1,
@@ -413,6 +421,74 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setAssessmentPreview({ open: false, details: null });
 	};
 
+	const handlePerformanceReviewForm = async (requestPayload: any) => {
+		setLoader(true);
+		const updatedRequestPayload = { ...requestPayload };
+		let performanceRoleLinkedFormRequest: any = [];
+		// console.log(performanceReviewRoleList, performanceReviewCoreValueList);
+		// console.log(selectedTemplateDetails, selectedCoreValueTemplateDetails);
+		if (selectedTemplateDetails && selectedTemplateDetails.length > 0) {
+			selectedTemplateDetails.forEach((item: any) => {
+				performanceRoleLinkedFormRequest.push({
+					performanceRoleLinkedFormId: 0,
+					performanceRoleId: item?.performanceRoleId || 0,
+					ratingFormId: item?.ratingFormDetails?.ratingFormId || 0,
+					ratingFormName: item?.ratingFormDetails?.name || '',
+				});
+			});
+		}
+		if (selectedCoreValueTemplateDetails && selectedCoreValueTemplateDetails.length > 0) {
+			selectedCoreValueTemplateDetails.forEach((item: any) => {
+				performanceRoleLinkedFormRequest.push({
+					performanceRoleLinkedFormId: 0,
+					performanceRoleId: item?.performanceRoleId || 0,
+					ratingFormId: item?.ratingFormDetails?.ratingFormId || 0,
+					ratingFormName: item?.ratingFormDetails?.name || '',
+				});
+			});
+		}
+		// console.log(performanceRoleLinkedFormRequest);
+		updatedRequestPayload.performanceRoleLinkedFormRequest = performanceRoleLinkedFormRequest;
+		// console.log(updatedRequestPayload);
+
+		const response: any = await dispatch(addPerformanceCycle(updatedRequestPayload));
+		setLoader(false);
+		if (response) {
+			if (response?.data && response?.data?.status === 200) {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				console.log(messages);
+				enqueueSnackbar('Performance Review created successfully', {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+
+				/**
+				 * Hide Create Performance Form and load updated list
+				 */
+				setSettingDropdownSelected(false);
+				setLoader(true);
+				setPageIndex(1);
+				getPerformanceReviewList({
+					pageIndex: 1,
+					sortingText: sortingColumn,
+					order: sortOrder,
+					finder: searchTextArray,
+					pageSize: pageSize,
+				});
+			} else {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages || 'Error occurred while adding performance review', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+		}
+	};
+
 	return (
 		<>
 			{!settingDropdownSelected ? (
@@ -586,17 +662,21 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 													<Typography>{record?.assessesCount || 0}</Typography>
 												</ListItem>
 												<ListItem className='perform-col5'>
-													<Box className='published'>
-														<Typography variant='h4'>{getMonthDateYear(record?.launchedOn)}</Typography>
-														{/* <Typography variant='body2'>{getFullName(record?.launchedByDetails)}</Typography> */}
-														{creatureName && creatureName.length > maxLen ? (
-															<Tooltip arrow title={creatureName} aria-label='Email'>
-																<Typography variant='body2'>{creatureName.substring(0, maxLen)}...</Typography>
-															</Tooltip>
-														) : (
-															<Typography variant='body2'>{creatureName}</Typography>
-														)}
-													</Box>
+													{record?.status === Enums.TWO || record?.status === Enums.THREE ? (
+														<Box className='published'>
+															<Typography variant='h4'>{getMonthDateYear(record?.launchedOn)}</Typography>
+															{/* <Typography variant='body2'>{getFullName(record?.launchedByDetails)}</Typography> */}
+															{creatureName && creatureName.length > maxLen ? (
+																<Tooltip arrow title={creatureName} aria-label='Email'>
+																	<Typography variant='body2'>{creatureName.substring(0, maxLen)}...</Typography>
+																</Tooltip>
+															) : (
+																<Typography variant='body2'>{creatureName}</Typography>
+															)}
+														</Box>
+													) : (
+														<></>
+													)}
 												</ListItem>
 												<ListItem className='perform-col6'>
 													<Box className='created'>
@@ -638,6 +718,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					handleManageReviewForm={handleManageReviewForm}
 					handlePreviewRatingFormClick={handlePreviewRatingFormClick}
 					handlePerformNoTemplateClick={handlePerformNoTemplateClick}
+					handlePerformanceReviewForm={handlePerformanceReviewForm}
 				/>
 			)}
 			{openAssessmentForm && openAssessmentForm?.open && (

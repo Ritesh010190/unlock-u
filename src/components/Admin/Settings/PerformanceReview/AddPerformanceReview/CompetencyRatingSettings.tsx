@@ -52,16 +52,18 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 		handlePerformanceCoreValueTemplate,
 		handlePreviewRatingFormClick,
 		handlePerformNoTemplateClick,
+		setSelectedCoreValueTemplateDetails,
+		setSelectedTemplateDetails,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 
 	const handleTabChange = (event: any, newValue: Number) => {
-		// if (newValue === 0) {
-		// 	setSelectedCoreValueTemplateDetails([]);
-		// } else if (newValue === 1) {
-		// 	setSelectedTemplateDetails([]);
-		// }
+		if (newValue === 0) {
+			setSelectedCoreValueTemplateDetails([]);
+		} else if (newValue === 1) {
+			setSelectedTemplateDetails([]);
+		}
 		setTabSelected(newValue);
 	};
 
