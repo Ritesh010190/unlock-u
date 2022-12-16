@@ -70,7 +70,7 @@ export const MultipleFinalAssessment = (props: any) => {
 									<TableCell className='user-col1'>
 										<Box className='cell-wrap'>
 											<Typography>Self Assessment</Typography>
-											<Typography variant='h4'>33% to be considered for final rating</Typography>
+											<Typography variant='h5'>33% to be considered for final rating</Typography>
 										</Box>
 									</TableCell>
 									<TableCell className='user-col2'>
@@ -103,7 +103,7 @@ export const MultipleFinalAssessment = (props: any) => {
 									<TableCell className='user-col1'>
 										<Box className='cell-wrap'>
 											<Typography>Manager Assessment</Typography>
-											<Typography variant='h4'>33% to be considered for final rating</Typography>
+											<Typography variant='h5'>33% to be considered for final rating</Typography>
 										</Box>
 									</TableCell>
 									<TableCell className='user-col2'>
@@ -136,7 +136,7 @@ export const MultipleFinalAssessment = (props: any) => {
 									<TableCell className='user-col1'>
 										<Box className='cell-wrap'>
 											<Typography>Committed OKRs</Typography>
-											<Typography variant='h4'>33% to be considered for final rating</Typography>
+											<Typography variant='h5'>33% to be considered for final rating</Typography>
 										</Box>
 									</TableCell>
 									<TableCell className='user-col2'>
@@ -169,7 +169,7 @@ export const MultipleFinalAssessment = (props: any) => {
 									<TableCell className='user-col1'>
 										<Box className='cell-wrap'>
 											<Typography>Final Rating</Typography>
-											<Typography variant='h4'>Overall</Typography>
+											<Typography variant='h5'>Overall</Typography>
 										</Box>
 									</TableCell>
 									<TableCell className='user-col2'>
