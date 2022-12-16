@@ -25,3 +25,11 @@ export const editExistingRole = 18;
 export const deleteRole = 19;
 export const allowCreateOkrsOnBehalfOfAnotherPerson = 20;
 export const impersonateUser = 21;
+
+export const supportModule_Align = 1;
+export const supportModule_Learn = 2;
+export const supportModule_Perform = 3;
+export const supportModule_Recognize = 4;
+export const supportModule_Engage = 5;
+
+
