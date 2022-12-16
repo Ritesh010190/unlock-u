@@ -2,6 +2,7 @@ import * as actionTypes from '../action/actionTypes';
 
 const INITIAL_STATE = {
     teamAssessmentResponse: [],
+    multipleAssessmentResponse: [],
 };
 
 export default function performReducer(state = INITIAL_STATE, action) {
@@ -20,6 +21,21 @@ export default function performReducer(state = INITIAL_STATE, action) {
             return {
                 ...state,
                 teamAssessmentResponse: [],
+            };
+        case actionTypes.GET_MULTIPLE_ASSESSMENT_PENDING:
+            return {
+                ...state,
+                multipleAssessmentResponse: [],
+            };
+        case actionTypes.GET_MULTIPLE_ASSESSMENT_SUCCESS:
+            return {
+                ...state,
+                multipleAssessmentResponse: action.payload.entityList,
+            };
+        case actionTypes.GET_MULTIPLE_ASSESSMENT_FAILED:
+            return {
+                ...state,
+                multipleAssessmentResponse: [],
             };
         default:
             return state;

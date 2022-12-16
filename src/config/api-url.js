@@ -320,3 +320,5 @@ export const RATING_FORM_DETAILS = `${UserManagement}/RatingForm/RatingFormDetai
  */
 
 export const GET_ASSESSMENT_TEAMLIST = `${UserManagement}/Assessment/MyTeamAssessment`;
+export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment`;
+export const MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetMultipleAssessment`;
