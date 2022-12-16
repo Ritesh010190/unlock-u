@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { DeleteIcon, EditIcon, FormIcon } from '../../../../config/svg/CommonSvg';
 import { BottomArrowIcon, CloneIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/settings/perfomanceReviewListing.scss';
-import { getPerformanceCycleList, ratingFormCreate } from '../../../../action/adminSettings';
+import { getPerformanceCycleList, ratingFormCreate, ratingFormUpdate } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
 import UserImage from '../../../../images/my-user-bg.svg';
@@ -17,6 +17,7 @@ import { AddPerformanceReview } from './AddPerformanceReview';
 import { AssessmentFormsDrawer } from './AssessmentFormsDrawer';
 import { NoRecord } from '../../CommonComponent/NoRecord';
 import { useSnackbar } from 'notistack';
+import { AssessmentPreviewDialog } from './AssessmentManageForm';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -70,26 +71,65 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			questionsType: 2,
 		},
 	]);
+	const [selectedRatingForm, setSelectedRatingForm] = useState<any>(null);
+	const [assessmentPreview, setAssessmentPreview] = useState<any>({ open: false, details: null });
 
 	useEffect(() => {
-		if (assessmentTabSelected === 1) {
+		if (assessmentTabSelected?.activeTab === 1) {
+			const { editDetails, cloneDetails } = assessmentTabSelected;
 			setAssessmentFormNameError(staticErrorObject);
 			setAssessmentEvaluationQuesError(staticErrorObject);
 			setAssessmentFeedbackQuesError(staticErrorObject);
-			setEvaluationQuestion([
-				{
-					listIndex: 1,
-					questionsName: '',
-					questionsType: 1,
-				},
-			]);
-			setFeedbackQuestion([
-				{
-					listIndex: 1,
-					questionsName: '',
-					questionsType: 2,
-				},
-			]);
+			if (editDetails || cloneDetails) {
+				const { name, formQuestionListRequest } = editDetails || cloneDetails || {};
+				const evaluationList: any = [];
+				const feedbackList: any = [];
+				setAssessmentFormData({ ...assessmentFormData, formName: name || '', questionsType: 1 });
+				formQuestionListRequest &&
+					formQuestionListRequest.length > 0 &&
+					formQuestionListRequest.forEach((record: any, index: number) => {
+						if (record?.questionsType === 1) {
+							evaluationList.push({ ...record, listIndex: index + 1 });
+						}
+						if (record?.questionsType === 2) {
+							feedbackList.push({ ...record, listIndex: index + 1 });
+						}
+					});
+				evaluationList && evaluationList.length > 0
+					? setEvaluationQuestion([...evaluationList])
+					: setEvaluationQuestion([
+							{
+								listIndex: 1,
+								questionsName: '',
+								questionsType: 1,
+							},
+					  ]);
+				feedbackList && feedbackList.length > 0
+					? setFeedbackQuestion([...feedbackList])
+					: setFeedbackQuestion([
+							{
+								listIndex: 1,
+								questionsName: '',
+								questionsType: 2,
+							},
+					  ]);
+			} else {
+				setAssessmentFormData({ ...assessmentFormData, formName: '', questionsType: 1 });
+				setEvaluationQuestion([
+					{
+						listIndex: 1,
+						questionsName: '',
+						questionsType: 1,
+					},
+				]);
+				setFeedbackQuestion([
+					{
+						listIndex: 1,
+						questionsName: '',
+						questionsType: 2,
+					},
+				]);
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [assessmentTabSelected]);
@@ -178,31 +218,59 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		});
 	};
 	const handleManageReviewForm = (event: any) => {
-		setAssessmentTabSelected(0);
+		setAssessmentTabSelected({ activeTab: 0 });
 		setOpenAssessmentForm({ open: true, ratingFormType: 'manage' });
 	};
 	const handleDrawerClose = (event: any, type: string) => {
-		if (assessmentTabSelected === 1) {
+		if (assessmentTabSelected?.activeTab === 1) {
 			if (type === 'save' || type === 'draft') {
 				handleSubmit(type);
 			} else {
 				setOpenAssessmentForm({ open: false });
 			}
+		} else if (openAssessmentForm?.ratingFormType === 'direct') {
+			if (type === 'save') {
+				const { performanceCompetencyRecord, record } = selectedRatingForm || {};
+				if (performanceCompetencyRecord && performanceCompetencyRecord?.isRole) {
+					const updatedSelectedTemplateDetails =
+						selectedTemplateDetails && selectedTemplateDetails.length > 0
+							? selectedTemplateDetails.map((item: any) => {
+									if (item.performanceRoleId === performanceCompetencyRecord?.performanceRoleId) {
+										item.ratingFormDetails = record;
+									}
+									return item;
+							  })
+							: selectedTemplateDetails;
+					setSelectedTemplateDetails([...updatedSelectedTemplateDetails]);
+				} else if (performanceCompetencyRecord && performanceCompetencyRecord?.isCore) {
+					const updatedSelectedCoreValueTemplateDetails =
+						selectedCoreValueTemplateDetails && selectedCoreValueTemplateDetails.length > 0
+							? selectedCoreValueTemplateDetails.map((item: any) => {
+									if (item.performanceRoleId === performanceCompetencyRecord?.performanceRoleId) {
+										item.ratingFormDetails = record;
+									}
+									return item;
+							  })
+							: selectedCoreValueTemplateDetails;
+					setSelectedCoreValueTemplateDetails([...updatedSelectedCoreValueTemplateDetails]);
+				}
+			}
+			setOpenAssessmentForm({ open: false });
 		} else {
 			setOpenAssessmentForm({ open: false });
 		}
 	};
 
-	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>(null);
-	const [selectedCoreValueTemplateDetails, setSelectedCoreValueTemplateDetails] = useState<any>(null);
+	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>([]);
+	const [selectedCoreValueTemplateDetails, setSelectedCoreValueTemplateDetails] = useState<any>([]);
 
 	const handlePerformanceReviewRoleTemplate = (e: any, record: any) => {
-		console.log('handlePerformanceReviewRoleTemplate ===> ', record);
-		setOpenAssessmentForm({ open: true, ratingFormType: 'direct', record: record });
+		setSelectedTemplateDetails([...selectedTemplateDetails, record]);
+		setOpenAssessmentForm({ open: true, ratingFormType: 'direct', record: { ...record, isRole: true } });
 	};
 	const handlePerformanceCoreValueTemplate = (e: any, record: any) => {
-		console.log('handlePerformanceCoreValueTemplate ===> ', record);
-		setOpenAssessmentForm({ open: true, ratingFormType: 'direct', record: record });
+		setSelectedCoreValueTemplateDetails([...selectedCoreValueTemplateDetails, record]);
+		setOpenAssessmentForm({ open: true, ratingFormType: 'direct', record: { ...record, isCore: true } });
 	};
 
 	/** Start Assessment Form Related details */
@@ -273,6 +341,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				if (validateFeedbackQuestion()) {
 					setAssessmentFeedbackQuesError(staticErrorObject);
 					setLoader(true);
+
+					const { editDetails } = assessmentTabSelected;
 					const finalQuestionsList = [...evaluationQuestion, ...feedbackQuestion];
 					const updatedFinalQuestionsList = finalQuestionsList.map((rec: any) => {
 						delete rec.listIndex;
@@ -286,36 +356,62 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						isPublish: buttonType === 'save' ? true : false,
 						formQuestionCreateRequest: updatedFinalQuestionsList.filter((item) => item?.questionsName),
 					};
-					const response: any = await dispatch(ratingFormCreate(requestPayload));
-					if (response) {
-						setLoader(false);
-						if (response?.data && response?.data?.status === 200) {
-							const { messageList } = response.data;
-							const keys = Object.keys(messageList);
-							const messages = keys.map((item) => messageList[item]);
-							enqueueSnackbar(messages || 'Rating form created successfully', {
-								variant: 'success',
-								autoHideDuration: 3000,
-							});
-
-							setAssessmentTabSelected(0);
-						} else {
-							const { messageList } = response.data;
-							const keys = Object.keys(messageList);
-							const messages = keys.map((item) => messageList[item]);
-							enqueueSnackbar(messages || 'Error occurred while adding assessment form', {
-								variant: 'error',
-								autoHideDuration: 3000,
-							});
-						}
+					if (editDetails && editDetails?.ratingFormId) {
+						const response: any = await dispatch(
+							ratingFormUpdate({ ...requestPayload, ratingFormId: editDetails.ratingFormId })
+						);
+						createUpdateAPIResponse(response);
 					} else {
-						setLoader(false);
+						const response: any = await dispatch(ratingFormCreate(requestPayload));
+						createUpdateAPIResponse(response);
 					}
 				}
 			}
 		}
 	};
+	const createUpdateAPIResponse = (response: any) => {
+		if (response) {
+			setLoader(false);
+			if (response?.data && response?.data?.status === 200) {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages || 'Rating form created successfully', {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+
+				setAssessmentTabSelected({ activeTab: 0 });
+			} else {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages || 'Error occurred while adding assessment form', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+		} else {
+			setLoader(false);
+		}
+	};
+	const handleSelectedManageRatingItem = (record: any, performanceCompetencyRecord: any) => {
+		setSelectedRatingForm({ record: record || '', performanceCompetencyRecord: performanceCompetencyRecord || '' });
+	};
 	/** End Assessment Form Related details */
+	const handlePreviewRatingFormClick = (e: any, details: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setAssessmentPreview({ open: true, details: details?.ratingFormDetails || null });
+	};
+	const handlePerformNoTemplateClick = (e: any, details: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		console.log('handlePerformNoTemplateClick ===> ', details);
+	};
+	const handleCloseDialog = () => {
+		setAssessmentPreview({ open: false, details: null });
+	};
 
 	return (
 		<>
@@ -540,6 +636,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					handlePerformanceReviewRoleTemplate={handlePerformanceReviewRoleTemplate}
 					handlePerformanceCoreValueTemplate={handlePerformanceCoreValueTemplate}
 					handleManageReviewForm={handleManageReviewForm}
+					handlePreviewRatingFormClick={handlePreviewRatingFormClick}
+					handlePerformNoTemplateClick={handlePerformNoTemplateClick}
 				/>
 			)}
 			{openAssessmentForm && openAssessmentForm?.open && (
@@ -561,6 +659,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								assessmentTabSelected={assessmentTabSelected}
 								openAssessmentForm={openAssessmentForm}
 								assessmentFormData={assessmentFormData}
+								setAssessmentFormData={setAssessmentFormData}
 								handleAssessmentFormChange={handleAssessmentFormChange}
 								assessmentFormNameError={assessmentFormNameError}
 								assessmentEvaluationQuesError={assessmentEvaluationQuesError}
@@ -570,21 +669,39 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								setEvaluationQuestion={setEvaluationQuestion}
 								feedbackQuestion={feedbackQuestion}
 								setFeedbackQuestion={setFeedbackQuestion}
+								handleSelectedManageRatingItem={handleSelectedManageRatingItem}
+								editDetails={assessmentTabSelected?.editDetails || null}
+								cloneDetails={assessmentTabSelected?.cloneDetails || null}
+								assessmentPreview={assessmentPreview}
+								setAssessmentPreview={setAssessmentPreview}
 							/>
 						</Box>
 					}
-					saveButtonText={t('publishLabel')}
+					saveButtonText={openAssessmentForm?.ratingFormType !== 'direct' ? t('publishLabel') : 'Done'}
 					rightCloseBtn={false}
-					isSaveDraft={true}
-					isFooterVisible={assessmentTabSelected === 0 ? false : true}
-					drawerClassName={
-						assessmentTabSelected === 0 ? 'main-drawer-panel main-drawer-no-footer' : 'main-drawer-panel'
+					isSaveDraft={assessmentTabSelected?.activeTab === 1 ? true : false}
+					isSaveButtonVisible={
+						assessmentTabSelected?.activeTab === 0 && openAssessmentForm?.ratingFormType !== 'direct' ? false : true
 					}
+					// isFooterVisible={
+					// 	assessmentTabSelected?.activeTab === 0 && openAssessmentForm?.ratingFormType !== 'direct' ? false : true
+					// }
+					// drawerClassName={
+					// 	assessmentTabSelected?.activeTab === 0 && openAssessmentForm?.ratingFormType !== 'direct'
+					// 		? 'main-drawer-panel main-drawer-no-footer'
+					// 		: 'main-drawer-panel'
+					// }
 					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
 					handleDraftButtonClick={(event: any) => handleDrawerClose(event, 'draft')}
 				/>
+			)}
+
+			{assessmentPreview && assessmentPreview?.open ? (
+				<AssessmentPreviewDialog assessmentPreview={assessmentPreview} handleCloseDialog={handleCloseDialog} />
+			) : (
+				<></>
 			)}
 		</>
 	);

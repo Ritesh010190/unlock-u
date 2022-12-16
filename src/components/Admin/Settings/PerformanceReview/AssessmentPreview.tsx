@@ -110,6 +110,8 @@ export const AssessmentPreview: React.FC<any> = (props: any) => {
 												className='response-input-field'
 												aria-label='minimum height'
 												minRows={3}
+												readOnly={true}
+												disabled={true}
 												placeholder='Write your response'
 												value={rec.questionsValue || ''}
 												onChange={(event: any) => handleQuestionValueChange(event, '', rec)}
@@ -120,6 +122,14 @@ export const AssessmentPreview: React.FC<any> = (props: any) => {
 							</Box>
 						);
 					})
+				) : (
+					<></>
+				)}
+				{evaluationQuestionList &&
+				evaluationQuestionList.length === 0 &&
+				feedbackQuestionList &&
+				feedbackQuestionList.length === 0 ? (
+					<>No Record Found</>
 				) : (
 					<></>
 				)}
