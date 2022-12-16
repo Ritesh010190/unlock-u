@@ -1,13 +1,60 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Box, List, ListItem, TextareaAutosize, Typography } from '@material-ui/core';
-import { useTranslation } from 'react-i18next';
+// import { useTranslation } from 'react-i18next';
 import { Rating } from '@material-ui/lab';
 import { StarBorderIcon, StarFilledIcon } from '../../../../config/svg/RatingSvg';
 
 export const AssessmentPreview: React.FC<any> = (props: any) => {
-	const { t } = useTranslation();
-	const [value, setValue] = useState<any>(0);
-	const [hover, setHover] = useState<any>(-1);
+	const { assessmentPreview } = props;
+	// const { t } = useTranslation();
+
+	// const [value, setValue] = useState<any>(0);
+	// const [hover, setHover] = useState<any>(-1);
+	const [evaluationQuestionList, setEvaluationQuestionList] = useState<any>([]);
+	const [feedbackQuestionList, setFeedbackQuestionList] = useState<any>([]);
+
+	useEffect(() => {
+		if (assessmentPreview && assessmentPreview?.details) {
+			const { formQuestionListRequest } = assessmentPreview?.details;
+			if (formQuestionListRequest && formQuestionListRequest.length > 0) {
+				const evaluationList: any = [];
+				const feedbackList: any = [];
+				formQuestionListRequest.map((record: any) => {
+					if (record?.questionsType === 1) {
+						evaluationList.push(record);
+					}
+					if (record?.questionsType === 2) {
+						feedbackList.push(record);
+					}
+					return record;
+				});
+				setEvaluationQuestionList([...evaluationList]);
+				setFeedbackQuestionList([...feedbackList]);
+			}
+		}
+	}, [assessmentPreview]);
+
+	const handleQuestionValueChange = (e: any, newValue: any, item: any) => {
+		const { value } = e?.target;
+
+		if (item?.questionsType === 1) {
+			const updatedEvaluationQuestion = evaluationQuestionList.map((rec: any) => {
+				if (rec?.ratingFormDetailsId === item?.ratingFormDetailsId) {
+					rec.questionsValue = newValue;
+				}
+				return rec;
+			});
+			setEvaluationQuestionList([...updatedEvaluationQuestion]);
+		} else if (item?.questionsType === 2) {
+			const updatedFeedbackQuestion = feedbackQuestionList.map((rec: any) => {
+				if (rec?.ratingFormDetailsId === item?.ratingFormDetailsId) {
+					rec.questionsValue = value;
+				}
+				return rec;
+			});
+			setFeedbackQuestionList([...updatedFeedbackQuestion]);
+		}
+	};
 
 	return (
 		<Box className='assessment-preview-area'>
@@ -16,7 +63,67 @@ export const AssessmentPreview: React.FC<any> = (props: any) => {
 				<Typography variant='body2'>Performacce Review Template</Typography>
 			</Box>
 			<Box className='assessment-preview-list'>
-				<Box className='assessment-preview-list-inner'>
+				{evaluationQuestionList && evaluationQuestionList.length ? (
+					evaluationQuestionList.map((rec: any, index: number) => (
+						<Box className='assessment-preview-list-inner' key={`evaluation_rating_${rec?.ratingFormDetailsId}`}>
+							<Typography className='assessment-preview-index'>{index + 1}</Typography>
+							<Box className='assessment-preview-row'>
+								<List disablePadding>
+									<ListItem className='assessment-preview-col1'>
+										<Typography variant='h4'>{rec?.questionsName || ''}</Typography>
+									</ListItem>
+									<ListItem className='assessment-preview-col2'>
+										<Box className='assessment-rating-area'>
+											<Rating
+												name={`evaluation_rating_name_${index + 1}`}
+												size='large'
+												icon={<StarFilledIcon />}
+												emptyIcon={<StarBorderIcon />}
+												value={rec.questionsValue || 0}
+												onChange={(event: any, newValue: any) => {
+													handleQuestionValueChange(event, newValue, rec);
+												}}
+											/>
+										</Box>
+									</ListItem>
+								</List>
+							</Box>
+						</Box>
+					))
+				) : (
+					<></>
+				)}
+				{feedbackQuestionList && feedbackQuestionList.length ? (
+					feedbackQuestionList.map((rec: any, index: number) => {
+						const lastIndex = evaluationQuestionList && evaluationQuestionList.length;
+
+						return (
+							<Box className='assessment-preview-list-inner' key={`feedback_rating_${rec?.ratingFormDetailsId}`}>
+								<Typography className='assessment-preview-index'>{lastIndex + index + 1}</Typography>
+								<Box className='assessment-preview-row'>
+									<List disablePadding>
+										<ListItem className='assessment-preview-col1'>
+											<Typography variant='h4'>{rec?.questionsName || ''}</Typography>
+										</ListItem>
+										<ListItem className='assessment-preview-col2'>
+											<TextareaAutosize
+												className='response-input-field'
+												aria-label='minimum height'
+												minRows={3}
+												placeholder='Write your response'
+												value={rec.questionsValue || ''}
+												onChange={(event: any) => handleQuestionValueChange(event, '', rec)}
+											/>
+										</ListItem>
+									</List>
+								</Box>
+							</Box>
+						);
+					})
+				) : (
+					<></>
+				)}
+				{/* <Box className='assessment-preview-list-inner'>
 					<Typography className='assessment-preview-index'>1</Typography>
 					<Box className='assessment-preview-row'>
 						<List disablePadding>
@@ -123,7 +230,7 @@ export const AssessmentPreview: React.FC<any> = (props: any) => {
 							</ListItem>
 						</List>
 					</Box>
-				</Box>
+				</Box> */}
 			</Box>
 		</Box>
 	);

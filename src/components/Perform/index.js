@@ -11,6 +11,7 @@ import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import { PerformTabPanel, PerformTabs } from './PerformTabs';
 import { currentEngageTabs } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
+import { SelfAssessment } from './SelfAssessment';
 
 export const Perform = (props) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state) => state.commonReducer);
@@ -102,7 +103,7 @@ export const Perform = (props) => {
 			</Box>
 			<Box className='pad-container'>
 				<PerformTabPanel value={tabSelected} index={0}>
-					<></>
+					<SelfAssessment />
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={1}>
 					<TeamsAssessment />
