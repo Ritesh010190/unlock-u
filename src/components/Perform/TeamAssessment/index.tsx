@@ -27,7 +27,13 @@ import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { ReportingToIcon } from '../../../config/svg/formElementIcons';
 import '../../../styles/pages/perform/my-teams-assessment.scss';
-import { AlertInfoIcon, PerformUserMgtIcon, UserMgtIcon } from '../../../config/svg/CommonSvg';
+import {
+	AlertInfoIcon,
+	DirectReportReviewIcon,
+	FinalAssessmentIcon,
+	PerformUserMgtIcon,
+	UserMgtIcon,
+} from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { RequestOneOnOneIcon } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultipleAssessment } from './MultipleAssessment';
@@ -442,23 +448,37 @@ export const TeamsAssessment = (props: any) => {
 							</TableBody>
 						</Table>
 					</TableContainer>
-
+					<Box className='user-note'>
+						<Box className='note-box'>
+							<Typography variant='h6'>{t('teamAssessmentNote')}</Typography>
+						</Box>
+					</Box>
 					{showBulkOption && (
-						<Box className='bulk-user-edit-bar'>
+						<Box className='bulk-user-edit-bar bulk-user-edit-bar-type1'>
 							<Box className='bulk-user-selected'>
 								<Typography variant='body1'>
 									<TickIcon />
-									{/* {checkedUser && checkedUser.length} {t('selectedLabel')} */}
+									{/* {checkedUser && checkedUser.length} */} {t('selectedLabel')} 
 								</Typography>
 							</Box>
 							<Box className='bulk-user-action'>
 								<List component='ul' disablePadding>
-									<OKRButton
-										icon={<ReportingToIcon />}
-										title={t('changeReportingLabel')}
-										handleClick={handleMultipleManagerAssessment}
-										className='action-btn'
-									></OKRButton>
+									<ListItem>
+										<OKRButton
+											icon={<DirectReportReviewIcon />}
+											title={t('takeManagerAssessment')}
+											handleClick={() => handleMultipleManagerAssessment}
+											className='action-btn'
+										></OKRButton>
+									</ListItem>
+									<ListItem>
+										<OKRButton
+											icon={<FinalAssessmentIcon />}
+											title={t('takeFinalAssessment')}
+											// handleClick={() => setOpenChangeReportingTo(true)}
+											className='action-btn'
+										></OKRButton>
+									</ListItem>
 								</List>
 							</Box>
 						</Box>
