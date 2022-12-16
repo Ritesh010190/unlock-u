@@ -27,7 +27,13 @@ import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { ReportingToIcon } from '../../../config/svg/formElementIcons';
 import '../../../styles/pages/perform/my-teams-assessment.scss';
-import { AlertInfoIcon, PerformUserMgtIcon, UserMgtIcon } from '../../../config/svg/CommonSvg';
+import {
+	AlertInfoIcon,
+	DirectReportReviewIcon,
+	FinalAssessmentIcon,
+	PerformUserMgtIcon,
+	UserMgtIcon,
+} from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { RequestOneOnOneIcon } from '../../../config/svg/PersonalFeedbackSvg';
 
@@ -316,7 +322,7 @@ export const TeamsAssessment = (props: any) => {
 					))}
 			</Box> */}
 
-			<TableContainer className='roles-listing1 team-assessment-listing'>
+			<TableContainer className='team-assessment-listing'>
 				<Table>
 					<TableHead>
 						<TableRow>
@@ -415,6 +421,8 @@ export const TeamsAssessment = (props: any) => {
 						{userList &&
 							userList.map((user: any, index: number) => (
 								<Fragment key={`permission`}>
+									{/* add class highlight-column in table row for highlight */}
+									{/* add class disable-row in table row for disable row */}
 									<TableRow className='team-assessment-row'>
 										<TableCell className='user-col1'>
 											<Box className='cell-wrap'>
@@ -447,28 +455,26 @@ export const TeamsAssessment = (props: any) => {
 														)}
 													</Box>
 													<Box className='user-info-details'>
-														<Typography variant='h4'>
-															{(user.employeeDetailsResponse.firstName + user.employeeDetailsResponse.lastName).length >
-															14 ? (
-																<Tooltip
-																	title={
-																		user.employeeDetailsResponse.firstName + ' ' + user.employeeDetailsResponse.lastName
-																	}
-																	arrow
-																>
-																	<Typography variant='h4'>
-																		{(
-																			user.employeeDetailsResponse.firstName +
-																			' ' +
-																			user.employeeDetailsResponse.lastName
-																		).substring(0, 14)}
-																		...
-																	</Typography>
-																</Tooltip>
-															) : (
-																<Typography variant='h4'>{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}</Typography>
-															)}
-														</Typography>
+														{(user.employeeDetailsResponse.firstName + user.employeeDetailsResponse.lastName).length >
+														14 ? (
+															<Tooltip
+																title={
+																	user.employeeDetailsResponse.firstName + ' ' + user.employeeDetailsResponse.lastName
+																}
+																arrow
+															>
+																<Typography variant='h4'>
+																	{(
+																		user.employeeDetailsResponse.firstName +
+																		' ' +
+																		user.employeeDetailsResponse.lastName
+																	).substring(0, 14)}
+																	...
+																</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='h4'>{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}</Typography>
+														)}
 													</Box>
 												</Box>
 											</Box>
@@ -493,12 +499,12 @@ export const TeamsAssessment = (props: any) => {
 												)}
 											</Box>
 										</TableCell>
-										<TableCell className='user-col4'>
+										<TableCell className='user-col4 blue-color-column'>
 											<Box className='cell-wrap'>
 												<Typography>{user.okrScore} %</Typography>
 											</Box>
 										</TableCell>
-										<TableCell className='user-col5'>
+										<TableCell className='user-col5 '>
 											<Box className='cell-wrap'>
 												{!user.isManagerAssessmentCompleted ? (
 													''
@@ -509,6 +515,7 @@ export const TeamsAssessment = (props: any) => {
 												) : (
 													<OKRButton className={'btn-link'} text={'Take Assessment'} />
 												)}
+												
 											</Box>
 										</TableCell>
 										<TableCell className='user-col6'>
@@ -529,22 +536,37 @@ export const TeamsAssessment = (props: any) => {
 				</Table>
 			</TableContainer>
 
+			<Box className='user-note'>
+				<Box className='note-box'>
+					<Typography variant='h6'>{t('teamAssessmentNote')}</Typography>
+				</Box>
+			</Box>
 			{showBulkOption && (
-				<Box className='bulk-user-edit-bar'>
+				<Box className='bulk-user-edit-bar bulk-user-edit-bar-type1'>
 					<Box className='bulk-user-selected'>
 						<Typography variant='body1'>
 							<TickIcon />
-							{/* {checkedUser && checkedUser.length} {t('selectedLabel')} */}
+							{/* {checkedUser && checkedUser.length}*/} 5 {t('selectedLabel')}
 						</Typography>
 					</Box>
 					<Box className='bulk-user-action'>
 						<List component='ul' disablePadding>
-							<OKRButton
-								icon={<ReportingToIcon />}
-								title={t('changeReportingLabel')}
-								// handleClick={() => setOpenChangeReportingTo(true)}
-								className='action-btn'
-							></OKRButton>
+							<ListItem>
+								<OKRButton
+									icon={<DirectReportReviewIcon />}
+									title={t('takeManagerAssessment')}
+									// handleClick={() => setOpenChangeReportingTo(true)}
+									className='action-btn'
+								></OKRButton>
+							</ListItem>
+							<ListItem>
+								<OKRButton
+									icon={<FinalAssessmentIcon />}
+									title={t('takeFinalAssessment')}
+									// handleClick={() => setOpenChangeReportingTo(true)}
+									className='action-btn'
+								></OKRButton>
+							</ListItem>
 						</List>
 					</Box>
 				</Box>

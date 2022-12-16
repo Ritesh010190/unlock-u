@@ -933,3 +933,37 @@
 		}
 	}
 }
+/**common icon button here**/
+.MuiButton-root.icon-btn {
+	padding: 5px !important;
+	width: 24px !important;
+	height: 24px !important;
+	@include border-radius(100%!important);
+	svg {
+		width: 14px;
+		height: 14px;
+	}
+}
+
+/**user-note-box css start here**/
+.user-note {
+	@include flex;
+	@include align-items(center);
+	@include justify-content(center);
+	margin: 20px 0;
+
+	.note-box {
+		background: $color-white;
+		@include border-radius(43px);
+		@include box-shadow(2px 0px 10px rgba($color-primary2, 0.12));
+		border: 1.4px solid $color-border-tile;
+		color: $color-secondary1;
+		padding: 5px 15px;
+		min-height: 30px;
+		@include flex;
+		@include align-items(center);
+		h6 {
+			font-weight: $font-weight-regular;
+		}
+	}
+}
