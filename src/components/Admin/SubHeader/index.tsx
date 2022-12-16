@@ -200,7 +200,7 @@ export const SubHeader: React.FC<any> = (props) => {
 											onClick={(e: any) => {
 												handleClose(e);
 												setOpenAssessmentForm({ open: true, ratingFormType: 'Add' });
-												setAssessmentTabSelected(1);
+												setAssessmentTabSelected({ activeTab: 1 });
 											}}
 										>
 											<ListItemAvatar>

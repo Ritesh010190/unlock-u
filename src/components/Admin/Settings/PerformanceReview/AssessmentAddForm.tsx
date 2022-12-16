@@ -18,6 +18,7 @@ export const AssessmentAddForm: React.FC<any> = (props: any) => {
 		feedbackQuestion,
 		setFeedbackQuestion,
 	} = props;
+
 	const { t } = useTranslation();
 
 	const [open, setOpen] = React.useState<Boolean>(false);
@@ -82,7 +83,7 @@ export const AssessmentAddForm: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			<InformationMessage messageText={t('addFormInfo')} icon={true} />
+			{/* <InformationMessage messageText={t('addFormInfo')} icon={true} /> */}
 			<Box className='assessment-add-form'>
 				<Box className='drawer-input-field'>
 					<TextField

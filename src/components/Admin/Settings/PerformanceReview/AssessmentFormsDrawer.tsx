@@ -8,7 +8,7 @@ export const AssessmentFormsDrawer: React.FC<any> = (props: any) => {
 	const { assessmentTabSelected, setAssessmentTabSelected, openAssessmentForm } = props;
 	const { t } = useTranslation();
 	const handleTabChange = (event: any, newValue: Number) => {
-		setAssessmentTabSelected(newValue);
+		setAssessmentTabSelected({ activeTab: newValue });
 	};
 	function a11yProps(index: number) {
 		return {
@@ -34,7 +34,7 @@ export const AssessmentFormsDrawer: React.FC<any> = (props: any) => {
 				<>
 					<Tabs
 						className='okr-tabs drawer-tabs'
-						value={assessmentTabSelected}
+						value={assessmentTabSelected?.activeTab || 0}
 						onChange={handleTabChange}
 						aria-label='Admin Tabs'
 					>
@@ -43,12 +43,12 @@ export const AssessmentFormsDrawer: React.FC<any> = (props: any) => {
 					</Tabs>
 					<Box className='drawer-tabs-panel'>
 						<form className='drawer-form-fields' noValidate autoComplete='off'>
-							{assessmentTabSelected === 0 && (
+							{assessmentTabSelected?.activeTab === 0 && (
 								<>
 									<AssessmentManageForm {...props} />
 								</>
 							)}
-							{assessmentTabSelected === 1 && (
+							{assessmentTabSelected?.activeTab === 1 && (
 								<>
 									<AssessmentAddForm {...props} />
 								</>
