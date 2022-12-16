@@ -217,7 +217,7 @@ export const TeamsAssessment = (props: any) => {
 						</List>
 					</Box>
 					<TableContainer className='team-assessment-listing'>
-						<Table >
+						<Table>
 							<TableHead>
 								<TableRow>
 									<TableCell align='center' id={`team-assessment-cell-1`} className='user-col1 '>
@@ -349,30 +349,28 @@ export const TeamsAssessment = (props: any) => {
 																)}
 															</Box>
 															<Box className='user-info-details'>
-																<Typography variant='h4'>
-																	{(user.employeeDetailsResponse.firstName + user.employeeDetailsResponse.lastName)
-																		.length > 14 ? (
-																		<Tooltip
-																			title={
+																{(user.employeeDetailsResponse.firstName + user.employeeDetailsResponse.lastName)
+																	.length > 14 ? (
+																	<Tooltip
+																		title={
+																			user.employeeDetailsResponse.firstName +
+																			' ' +
+																			user.employeeDetailsResponse.lastName
+																		}
+																		arrow
+																	>
+																		<Typography variant='h4'>
+																			{(
 																				user.employeeDetailsResponse.firstName +
 																				' ' +
 																				user.employeeDetailsResponse.lastName
-																			}
-																			arrow
-																		>
-																			<Typography variant='h4'>
-																				{(
-																					user.employeeDetailsResponse.firstName +
-																					' ' +
-																					user.employeeDetailsResponse.lastName
-																				).substring(0, 14)}
-																				...
-																			</Typography>
-																		</Tooltip>
-																	) : (
-																		<Typography variant='h4'>{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}</Typography>
-																	)}
-																</Typography>
+																			).substring(0, 14)}
+																			...
+																		</Typography>
+																	</Tooltip>
+																) : (
+																	<Typography variant='h4'>{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}</Typography>
+																)}
 															</Box>
 														</Box>
 													</Box>
@@ -446,7 +444,7 @@ export const TeamsAssessment = (props: any) => {
 							<Box className='bulk-user-selected'>
 								<Typography variant='body1'>
 									<TickIcon />
-									{/* {checkedUser && checkedUser.length} */} {t('selectedLabel')} 
+									{/* {checkedUser && checkedUser.length} */} {t('selectedLabel')}
 								</Typography>
 							</Box>
 							<Box className='bulk-user-action'>

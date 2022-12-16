@@ -248,32 +248,32 @@
 	}
 
 	/** final assessment css start here**/
-	&.final-assessment-listing {
-		table {
-			.cell-wrap {
-				display: block;
-				h5 {
-					//font-size: ;
-				}
-			}
-			.MuiTableCell-root {
-				&.MuiTableCell-head {
-					background-color: $color-white;
-				}
-			}
-			.team-assessment-row {
-				.MuiTableCell-root {
-					border: 1px solid $color-white;
-					background: $color-bg-form;
-					&:first-child {
-						background: $color-bg-form;
-						@include border-radius(6px 0 0 6px);
-					}
-					&:nth-child(2) {
-						border-radius: 0px;
-					}
-				}
-			}
-		}
-	}
+	// &.final-assessment-listing {
+	// 	table {
+	// 		.cell-wrap {
+	// 			display: block;
+	// 			h5 {
+	// 				//font-size: ;
+	// 			}
+	// 		}
+	// 		.MuiTableCell-root {
+	// 			&.MuiTableCell-head {
+	// 				background-color: $color-white;
+	// 			}
+	// 		}
+	// 		.team-assessment-row {
+	// 			.MuiTableCell-root {
+	// 				border: 1px solid $color-white;
+	// 				background: $color-bg-form;
+	// 				&:first-child {
+	// 					background: $color-bg-form;
+	// 					@include border-radius(6px 0 0 6px);
+	// 				}
+	// 				&:nth-child(2) {
+	// 					border-radius: 0px;
+	// 				}
+	// 			}
+	// 		}
+	// 	}
+	// }
 }

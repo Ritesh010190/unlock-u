@@ -37,31 +37,32 @@ export const MultipleFinalAssessment = (props: any) => {
 						<TableHead>
 							<TableRow>
 								<TableCell align='center' id={`team-assessment-cell-1`} className='user-col1 '>
-									<Box className='cell-wrap'>
-										<Avatar>SG</Avatar>
-									</Box>
+									<Box className='cell-wrap'></Box>
 								</TableCell>
 								<TableCell align='center' id={`team-assessment-cell-2`} className='user-col2'>
 									<Box className='cell-wrap'>
-										<Avatar>SG</Avatar>
+										<Box className='user-info'>
+											<Box className='user-img'>
+												<Avatar>SG</Avatar>
+											</Box>
+											<Box className='user-info-details'>
+												<Typography variant='h4'>{'First Name'}</Typography>
+											</Box>
+										</Box>
 									</Box>
 								</TableCell>
 								<TableCell align='center' id={`team-assessment-cell-3`} className='user-col3'>
 									<Box className='cell-wrap'>
-										<Avatar>SG</Avatar>
+										<Box className='user-info'>
+											<Box className='user-img'>
+												<Avatar>SG</Avatar>
+											</Box>
+											<Box className='user-info-details'>
+												<Typography variant='h4'>{'First Name'}</Typography>
+											</Box>
+										</Box>
 									</Box>
 								</TableCell>
-								<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4'>
-									<Box className='cell-wrap'>
-										<Avatar>SG</Avatar>
-									</Box>
-								</TableCell>
-								<TableCell align='center' id={`team-assessment-cell-5`} className='user-col5'>
-									<Box className='cell-wrap'>
-										<Avatar>SG</Avatar>
-									</Box>
-								</TableCell>
-								<TableCell align='center' id={`team-assessment-cell-6`} className='user-col6'></TableCell>
 							</TableRow>
 						</TableHead>
 						<TableBody>
@@ -79,21 +80,6 @@ export const MultipleFinalAssessment = (props: any) => {
 										</Box>
 									</TableCell>
 									<TableCell className='user-col3'>
-										<Box className='cell-wrap'>
-											<Typography>7.0</Typography>
-										</Box>
-									</TableCell>
-									<TableCell className='user-col4'>
-										<Box className='cell-wrap'>
-											<Typography>7.0</Typography>
-										</Box>
-									</TableCell>
-									<TableCell className='user-col5'>
-										<Box className='cell-wrap'>
-											<Typography>7.0</Typography>
-										</Box>
-									</TableCell>
-									<TableCell className='user-col6'>
 										<Box className='cell-wrap'>
 											<Typography>7.0</Typography>
 										</Box>
@@ -116,21 +102,6 @@ export const MultipleFinalAssessment = (props: any) => {
 											<Typography>7.0</Typography>
 										</Box>
 									</TableCell>
-									<TableCell className='user-col4'>
-										<Box className='cell-wrap'>
-											<Typography>7.0</Typography>
-										</Box>
-									</TableCell>
-									<TableCell className='user-col5'>
-										<Box className='cell-wrap'>
-											<Typography>7.0</Typography>
-										</Box>
-									</TableCell>
-									<TableCell className='user-col6'>
-										<Box className='cell-wrap'>
-											<Typography>7.0</Typography>
-										</Box>
-									</TableCell>
 								</TableRow>
 								<TableRow className='team-assessment-row'>
 									<TableCell className='user-col1'>
@@ -149,21 +120,6 @@ export const MultipleFinalAssessment = (props: any) => {
 											<Typography>7.0</Typography>
 										</Box>
 									</TableCell>
-									<TableCell className='user-col4'>
-										<Box className='cell-wrap'>
-											<Typography>7.0</Typography>
-										</Box>
-									</TableCell>
-									<TableCell className='user-col5'>
-										<Box className='cell-wrap'>
-											<Typography>7.0</Typography>
-										</Box>
-									</TableCell>
-									<TableCell className='user-col6'>
-										<Box className='cell-wrap'>
-											<Typography>7.0</Typography>
-										</Box>
-									</TableCell>
 								</TableRow>
 								<TableRow className='team-assessment-row'>
 									<TableCell className='user-col1'>
@@ -178,21 +134,6 @@ export const MultipleFinalAssessment = (props: any) => {
 										</Box>
 									</TableCell>
 									<TableCell className='user-col3'>
-										<Box className='cell-wrap'>
-											<Typography>7.0</Typography>
-										</Box>
-									</TableCell>
-									<TableCell className='user-col4'>
-										<Box className='cell-wrap'>
-											<Typography>7.0</Typography>
-										</Box>
-									</TableCell>
-									<TableCell className='user-col5'>
-										<Box className='cell-wrap'>
-											<Typography>7.0</Typography>
-										</Box>
-									</TableCell>
-									<TableCell className='user-col6'>
 										<Box className='cell-wrap'>
 											<Typography>7.0</Typography>
 										</Box>
