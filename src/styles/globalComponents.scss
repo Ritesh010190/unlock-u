@@ -952,6 +952,13 @@
 	@include justify-content(center);
 	margin: 20px 0;
 
+	position: fixed;
+	left: 50%;
+	@include transform(translateX(-50%));
+	z-index: 9999;
+	transition: 1s;
+	@include animation(slideIn 0.8s);
+	bottom: 10px;
 	.note-box {
 		background: $color-white;
 		@include border-radius(43px);
@@ -965,5 +972,8 @@
 		h6 {
 			font-weight: $font-weight-regular;
 		}
+	}
+	&.bulk-active {
+		bottom: 85px;
 	}
 }

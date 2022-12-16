@@ -434,7 +434,7 @@ export const TeamsAssessment = (props: any) => {
 							</TableBody>
 						</Table>
 					</TableContainer>
-					<Box className='user-note'>
+					<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 						<Box className='note-box'>
 							<Typography variant='h6'>{t('teamAssessmentNote')}</Typography>
 						</Box>
@@ -453,7 +453,7 @@ export const TeamsAssessment = (props: any) => {
 										<OKRButton
 											icon={<DirectReportReviewIcon />}
 											title={t('takeManagerAssessment')}
-											handleClick={() => handleMultipleManagerAssessment}
+											handleClick={handleMultipleManagerAssessment}
 											className='action-btn'
 										></OKRButton>
 									</ListItem>
