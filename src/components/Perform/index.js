@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { ResetIcon } from '../../config/svg/CommonSvgIcon';
-import { PerformTabPanel, PerformTabs } from './EngagementTabs';
+import { PerformTabPanel, PerformTabs } from './PerformTabs';
 import { currentEngageTabs } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
 import { SelfAssessment } from './SelfAssessment';

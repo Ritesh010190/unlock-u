@@ -11,8 +11,8 @@ export const PerformTabPanel: React.FC<any> = (props: any) => {
 		<Box
 			role='tabpanel'
 			hidden={value !== index}
-			id={`engagement-tabpanel-${index}`}
-			aria-labelledby={`engagement-tab-${index}`}
+			id={`perform-tabpanel-${index}`}
+			aria-labelledby={`perform-tab-${index}`}
 			{...other}
 		>
 			{value === index && <Box p={0}>{children}</Box>}
@@ -28,8 +28,8 @@ PerformTabPanel.propTypes = {
 
 function a11yProps(index: number) {
 	return {
-		id: `engagement-tab-${index}`,
-		'aria-controls': `engagement-tabpanel-${index}`,
+		id: `perform-tab-${index}`,
+		'aria-controls': `perform-tabpanel-${index}`,
 	};
 }
 
@@ -38,7 +38,7 @@ export const PerformTabs: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const { checkInData } = useSelector((state: any) => state.okrReducer);
 	return (
-		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Engagement Tabs'>
+		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='perform Tabs'>
 			<Tab value={0} label={t('myAssessment')} {...a11yProps(0)} />
 			<Tab
 				label={
