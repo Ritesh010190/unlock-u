@@ -26,10 +26,10 @@ export const deleteRole = 19;
 export const allowCreateOkrsOnBehalfOfAnotherPerson = 20;
 export const impersonateUser = 21;
 
-export const supportModule_Align = 1;
-export const supportModule_Learn = 2;
-export const supportModule_Perform = 3;
-export const supportModule_Recognize = 4;
-export const supportModule_Engage = 5;
+export const supportModuleAlign = 1;
+export const supportModuleLearn = 2;
+export const supportModulePerform = 3;
+export const supportModuleRecognize = 4;
+export const supportModuleEngage = 5;
 
 
