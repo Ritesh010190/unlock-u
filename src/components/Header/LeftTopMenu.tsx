@@ -29,7 +29,7 @@ import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { currentEngageTabs } from '../../action/common';
 import { getCurrentUserDetails } from '../../config/utils';
-import { supportModule_Align, supportModule_Engage, supportModule_Learn } from '../Admin/AdminConstant';
+import { supportModuleAlign, supportModuleEngage, supportModuleLearn } from '../Admin/AdminConstant';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr, checkSupportPermission } = props;
@@ -104,7 +104,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						className={`${props.currentRoute === DASHBOARD ? 'active' : ''}`}
 					/>
 				</ListItem>
-				{checkSupportPermission(supportModule_Align) && (
+				{checkSupportPermission(supportModuleAlign) && (
 					<ListItem>
 						<LeftMenuItem
 							btnIcon={<AlignIcon />}
@@ -200,7 +200,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						/>
 					</ListItem>
 				)}
-				{checkSupportPermission(supportModule_Engage) && (
+				{checkSupportPermission(supportModuleEngage) && (
 					<ListItem>
 						<LeftMenuItem
 							btnIcon={<EngageIcon />}
@@ -286,7 +286,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						id={'recognize-link'}
 					/>
 				</ListItem> */}
-				{checkSupportPermission(supportModule_Learn) && (
+				{checkSupportPermission(supportModuleLearn) && (
 					<>
 						{tenantData && tenantData.paidServiceTypeId > 0 && (
 							<ListItem>
