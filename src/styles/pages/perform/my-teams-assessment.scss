@@ -149,22 +149,16 @@
 				}
 			}
 		}
-		// .MuiTableHead-root {
-		// 	position: sticky;
-		// 	top: '0px';
-		// 	z-index: 3;
-		// 	.cell-wrap {
-		// 		transform: 'rotate(270deg)';
-		// 	}
-		// }
 		/**table head  css start here**/
 		.MuiTableCell-root.MuiTableCell-head {
 			padding: 7px 16px;
-			@include border-radius(6px);
+			//@include border-radius(6px);
 			border: 1.4px solid transparent;
 			border-bottom: 0px;
 			border-left: 0px;
 			background: $color-secondary2;
+			left: 0;
+			position: sticky;
 			&:first-child {
 				border-top: 0px;
 				border-right: 0px;
@@ -172,6 +166,13 @@
 			}
 			&:nth-child(2) {
 				border-left: 1.4px solid transparent;
+			}
+			.MuiCheckbox-indeterminate {
+				svg {
+					path {
+						fill: $color-white;
+					}
+				}
 			}
 		}
 
@@ -198,10 +199,10 @@
 					border-left: 1.4px solid $color-border-tile;
 				}
 				&:last-child {
-					border-radius: 0px 6px 6px 0px;
+					@include border-radius(0px 6px 6px 0px);
 				}
 				&.blue-color-column {
-					background: rgba(255, 255, 255, 0.5);
+					background: rgba($color-white, 0.5);
 				}
 			}
 			&:nth-last-child(1) {
@@ -244,5 +245,9 @@
 				}
 			}
 		}
+	}
+
+	/** final assessment css start here**/
+	.final-assessment-listing {
 	}
 }

@@ -977,3 +977,23 @@
 		bottom: 85px;
 	}
 }
+
+/**page sub head css start here**/
+.page-sub-head {
+	padding: 20px 0;
+	@include flex;
+	@include align-items(center);
+	.back-to-main {
+		padding-bottom: 0;
+		margin-right: 5px;
+	}
+}
+
+/** white box css start here**/
+.white-box {
+	background: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+	padding: 30px;
+	margin-bottom: 10px;
+}
