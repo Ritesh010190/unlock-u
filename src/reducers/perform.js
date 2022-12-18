@@ -54,6 +54,21 @@ export default function performReducer(state = INITIAL_STATE, action) {
 				...state,
 				employeeAssessmentResponse: [],
 			};
+		case actionTypes.GET_PERFORMANCE_CYCLE_PENDING:
+			return {
+				...state,
+				employeeAssessmentCycleList: [],
+			};
+		case actionTypes.GET_PERFORMANCE_CYCLE_SUCCESS:
+			return {
+				...state,
+				employeeAssessmentCycleList: action.payload.entityList,
+			};
+		case actionTypes.GET_PERFORMANCE_CYCLE_FAILED:
+			return {
+				...state,
+				employeeAssessmentCycleList: [],
+			};
 		default:
 			return state;
 	}
