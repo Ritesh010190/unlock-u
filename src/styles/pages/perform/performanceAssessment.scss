@@ -14,44 +14,44 @@
 	}
 }
 .perform-assess-content-area {
-	.assessment-ques-list {
-		table {
-			border-collapse: collapse;
-			.assessment-table-tbody {
-				padding: 25px;
-				background: $color-white;
-				border: 1.4px solid $color-border-tile;
-				@include border-radius(6px);
-				table {
+	.assessment-ques-list-area {
+		padding: 25px 30px;
+		background: $color-white;
+		border: 1.4px solid $color-border-tile;
+		@include border-radius(6px);
+		.assessment-ques-list {
+			table {
+				border-collapse: separate;
+				border-spacing: 0 10px;
+				.MuiTableCell-root {
+					padding: 0;
+					border: none;
+				}
+				.assessment-ques-row {
 					.MuiTableCell-root {
-						min-width: 300px;
-						padding: 0px;
-						border: 0px;
-						// &:first-child {
-						// 	min-width: 230px;
-						// 	left: 0;
-						// 	position: -webkit-sticky !important;
-						// 	position: sticky !important;
-						// 	z-index: 9;
-						// 	width: 330px;
-						// }
-					}
-					> tbody {
-						> tr {
-							> td {
-								&:first-child {
-									padding-left: 45px;
-									min-width: 230px;
-									left: 0;
-									position: -webkit-sticky !important;
-									position: sticky !important;
-									z-index: 9;
-									width: 330px;
-								}
-							}
+						background: $color-bg-form;
+						padding: 8px 15px;
+						&:first-child {
+							@include border-radius(6px 0 0 6px);
+						}
+						&:last-child {
+							@include border-radius(0 6px 6px 0);
 						}
 					}
 				}
+				// .MuiTableCell-root {
+				// 	min-width: 300px;
+				// 	padding: 0px;
+				// 	border: 0px;
+				// 	&:first-child {
+				// 		min-width: 230px;
+				// 		left: 0;
+				// 		position: -webkit-sticky !important;
+				// 		position: sticky !important;
+				// 		z-index: 9;
+				// 		width: 330px;
+				// 	}
+				// }
 			}
 		}
 		.assessment-ques {
@@ -73,9 +73,5 @@
 				font-size: $font-size-h5;
 			}
 		}
-	}
-
-	tr {
-		height: 50px;
 	}
 }
