@@ -55,10 +55,13 @@ export const TeamsAssessment = (props: any) => {
 	const [checkedUser, setCheckedUser] = useState(0);
 	const [openSnapshot, setOpenSnapshot] = useState(false);
 	const [selectedUser, setSelectedUser] = useState({});
+	const [showNote, setShowNote] = useState(false);
 
 	useEffect(() => {
 		if (teamAssessmentResponse.assessmentDetailsResponse && teamAssessmentResponse.assessmentDetailsResponse.length) {
 			dispatch(showLoader(false));
+			let findDisabled = teamAssessmentResponse.assessmentDetailsResponse.find((item: any) => item.finalRatingId > 0);
+			setShowNote(findDisabled);
 			setUserList(teamAssessmentResponse.assessmentDetailsResponse);
 		}
 	}, [teamAssessmentResponse]);
@@ -180,12 +183,20 @@ export const TeamsAssessment = (props: any) => {
 				userFilter.push(item.employeeDetailsResponse.employeeId);
 			}
 		});
+		let updateList = userList.map((item: any) => {
+			return {
+				...item,
+				isChecked: false,
+			};
+		});
 		let data = {
 			performanceCycleId: 1,
 			employeeIds: userFilter,
 		};
 		dispatch(getMultipleAssessment(data));
 		setShowManagerAssessment(true);
+		setUserList(updateList);
+		setShowBulkOption(false);
 	};
 
 	useEffect(() => {
@@ -210,7 +221,7 @@ export const TeamsAssessment = (props: any) => {
 
 	return (
 		<>
-			<MultipleFinalAssessment {...props} />
+			{/* <MultipleFinalAssessment {...props} /> */}
 			{showManagerAssessment ? (
 				<MultipleAssessment
 					handleBack={handleBack}
@@ -342,8 +353,12 @@ export const TeamsAssessment = (props: any) => {
 							<TableBody>
 								{userList &&
 									userList.map((user: any, index: number) => (
-										<Fragment key={`permission`}>
-											<TableRow className='team-assessment-row'>
+										<Fragment key={`permission${index}`}>
+											<TableRow
+												className={`${
+													user.finalRatingId > 0 ? 'disable-row team-assessment-row' : 'team-assessment-row'
+												}`}
+											>
 												<TableCell className='user-col1'>
 													<Box className='cell-wrap'>
 														<FormControlLabel
@@ -351,11 +366,11 @@ export const TeamsAssessment = (props: any) => {
 																<Checkbox
 																	icon={<BorderCheckboxIcon />}
 																	checkedIcon={<CheckedIcon />}
-																	indeterminateIcon={<UnCheckedIcon />}
 																	name={'dsad' + index}
 																	checked={user?.isChecked === undefined ? false : user?.isChecked}
 																	onChange={(e) => onUserSelect(e, index)}
 																	key={index}
+																	disabled={user.finalRatingId > 0}
 																/>
 															}
 															label=''
@@ -466,13 +481,15 @@ export const TeamsAssessment = (props: any) => {
 							</TableBody>
 						</Table>
 					</TableContainer>
-					<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
-						<Box className='note-box'>
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('teamAssessmentNote')}
-							</Typography>
+					{showNote && (
+						<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
+							<Box className='note-box'>
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('teamAssessmentNote')}
+								</Typography>
+							</Box>
 						</Box>
-					</Box>
+					)}
 
 					{showBulkOption && (
 						<Box className='bulk-user-edit-bar bulk-user-edit-bar-type1'>
