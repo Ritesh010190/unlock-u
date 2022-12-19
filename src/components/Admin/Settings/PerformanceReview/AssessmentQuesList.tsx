@@ -1,19 +1,43 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect } from 'react';
 import { Box, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { AddIconSvg, DocumentIcon, TemplateIcon } from '../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
+import { useSnackbar } from 'notistack';
 
 export const AssessmentQuesList: React.FC<any> = (props: any) => {
-	const { questionType, handleAddNewQuestion, genericQuestionList, handleQuestionNameChange, handleQuestionDelete } =
-		props;
+	const {
+		questionType,
+		handleAddNewQuestion,
+		genericQuestionList,
+		handleQuestionNameChange,
+		handleQuestionDelete,
+		assessmentEvaluationQuesError,
+		assessmentFeedbackQuesError,
+	} = props;
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 
 	const addNewQuestion = (e: any) => {
 		handleAddNewQuestion(questionType);
 	};
+	useEffect(() => {
+		if (
+			assessmentEvaluationQuesError &&
+			assessmentEvaluationQuesError?.error &&
+			assessmentEvaluationQuesError?.type === 'evaluationQuestions'
+		) {
+			enqueueSnackbar(assessmentEvaluationQuesError?.error || '', {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [assessmentEvaluationQuesError]);
+
+	// console.log('assessmentEvaluationQuesError ===> ', assessmentEvaluationQuesError);
 
 	return (
 		<>
@@ -48,6 +72,16 @@ export const AssessmentQuesList: React.FC<any> = (props: any) => {
 								shrink: true,
 							}}
 							InputProps={{ 'aria-label': t('enterQuestion'), disableUnderline: true }}
+							error={item?.error || false}
+							helperText={
+								(item?.error && (
+									<>
+										<ErrorIcon />
+										{item?.helperText || ''}
+									</>
+								)) ||
+								''
+							}
 						/>
 					</Box>
 				))

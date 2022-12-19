@@ -1,4 +1,10 @@
-import { getAssessmentTeamAPI, getEmployeeAssessmentAPI, GetMultipleAssessmentAPI, saveRatingFeedbackAPI } from '../services/OkrService';
+import {
+    getAssessmentTeamAPI,
+    getEmployeeAssessmentAPI,
+    GetMultipleAssessmentAPI,
+    getPerformCycleAPI,
+    saveRatingFeedbackAPI,
+} from '../services/OkrService';
 import {
     GET_ACCESS_TEAM_LIST_FAILED,
     GET_ACCESS_TEAM_LIST_PENDING,
@@ -9,7 +15,17 @@ import {
     GET_MULTIPLE_ASSESSMENT_FAILED,
     GET_MULTIPLE_ASSESSMENT_PENDING,
     GET_MULTIPLE_ASSESSMENT_SUCCESS,
+    GET_EMPLOYEE_ASSESSMENT_PENDING,
+    GET_EMPLOYEE_ASSESSMENT_SUCCESS,
+    GET_EMPLOYEE_ASSESSMENT_FAILED,
+    GET_PERFORMANCE_CYCLE_PENDING,
+    GET_PERFORMANCE_CYCLE_SUCCESS,
+    GET_PERFORMANCE_CYCLE_FAILED,
     RESET_TEAM_ASSESSMENT,
+    // import {
+    //     GET_ACCESS_TEAM_LIST_FAILED, GET_ACCESS_TEAM_LIST_PENDING, GET_ACCESS_TEAM_LIST_SUCCESS, GET_EMPLOYEE_ASSESSMENT_PENDING,
+    //     GET_EMPLOYEE_ASSESSMENT_SUCCESS, GET_EMPLOYEE_ASSESSMENT_FAILED, GET_PERFORMANCE_CYCLE_PENDING, GET_PERFORMANCE_CYCLE_SUCCESS,
+    //     GET_PERFORMANCE_CYCLE_FAILED
 } from './actionTypes';
 
 const getAssessTeamListPending = () => ({
@@ -21,6 +37,30 @@ const getAssessTeamListCompleted = (payload) => ({
 });
 const getAssessTeamListFailed = (error) => ({
     type: GET_ACCESS_TEAM_LIST_FAILED,
+    payload: error,
+});
+
+const getEmployeeAssesmentPending = () => ({
+    type: GET_EMPLOYEE_ASSESSMENT_PENDING,
+});
+const getEmployeeAssesmentCompleted = (payload) => ({
+    type: GET_EMPLOYEE_ASSESSMENT_SUCCESS,
+    payload,
+});
+const getEmployeeAssesmentFailed = (error) => ({
+    type: GET_EMPLOYEE_ASSESSMENT_FAILED,
+    payload: error,
+});
+
+const getPerfomanceCyclePending = () => ({
+    type: GET_PERFORMANCE_CYCLE_PENDING,
+});
+const getPerfomanceCycleCompleted = (payload) => ({
+    type: GET_PERFORMANCE_CYCLE_SUCCESS,
+    payload,
+});
+const getPerfomanceCycleFailed = (error) => ({
+    type: GET_PERFORMANCE_CYCLE_FAILED,
     payload: error,
 });
 
@@ -72,6 +112,39 @@ export const getMultipleAssessment = (data) => {
             })
             .catch((error) => {
                 dispatch(GetMultipleAssessmentFailed(error));
+            });
+    };
+};
+export const getEmployeeAssessmentList = (data) => {
+    return (dispatch) => {
+        dispatch(getEmployeeAssesmentPending());
+        return getEmployeeAssessmentAPI(data)
+            .then((response) => {
+                if (response.status === 200) {
+                    dispatch(getEmployeeAssesmentCompleted(response.data));
+                } else {
+                    dispatch(getEmployeeAssesmentFailed('error'));
+                }
+            })
+            .catch((error) => {
+                dispatch(getEmployeeAssesmentFailed(error));
+            });
+    };
+};
+
+export const getPerfomanceCycleList = () => {
+    return (dispatch) => {
+        dispatch(getPerfomanceCyclePending());
+        return getPerformCycleAPI()
+            .then((response) => {
+                if (response.status === 200) {
+                    dispatch(getPerfomanceCycleCompleted(response.data));
+                } else {
+                    dispatch(getPerfomanceCycleFailed('error'));
+                }
+            })
+            .catch((error) => {
+                dispatch(getPerfomanceCycleFailed(error));
             });
     };
 };

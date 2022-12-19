@@ -18,6 +18,7 @@ export const AssessmentAddForm: React.FC<any> = (props: any) => {
 		feedbackQuestion,
 		setFeedbackQuestion,
 	} = props;
+
 	const { t } = useTranslation();
 
 	const [open, setOpen] = React.useState<Boolean>(false);
@@ -50,7 +51,8 @@ export const AssessmentAddForm: React.FC<any> = (props: any) => {
 		const { value } = e?.target;
 		if (questionType === 'Evaluation') {
 			const updatedEvaluationQuestion = evaluationQuestion.map((rec: any, ind: number) => {
-				if (rec?.listIndex === item?.listIndex && ind === index) {
+				if (ind === index) {
+					// rec?.listIndex === item?.listIndex &&
 					rec.questionsName = value;
 				}
 				return rec;
@@ -58,7 +60,8 @@ export const AssessmentAddForm: React.FC<any> = (props: any) => {
 			setEvaluationQuestion([...updatedEvaluationQuestion]);
 		} else if (questionType === 'Feedback') {
 			const updatedFeedbackQuestion = feedbackQuestion.map((rec: any, ind: number) => {
-				if (rec?.listIndex === item?.listIndex && ind === index) {
+				if (ind === index) {
+					// rec?.listIndex === item?.listIndex &&
 					rec.questionsName = value;
 				}
 				return rec;
@@ -80,7 +83,7 @@ export const AssessmentAddForm: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			<InformationMessage messageText={t('addFormInfo')} icon={true} />
+			{/* <InformationMessage messageText={t('addFormInfo')} icon={true} /> */}
 			<Box className='assessment-add-form'>
 				<Box className='drawer-input-field'>
 					<TextField
@@ -100,14 +103,17 @@ export const AssessmentAddForm: React.FC<any> = (props: any) => {
 							shrink: true,
 						}}
 						InputProps={{ 'aria-label': t('formNamePlaceHolder'), disableUnderline: true }}
+						error={(assessmentFormNameError?.type === 'formName' && assessmentFormNameError?.error) || ''}
+						helperText={
+							(assessmentFormNameError?.type === 'formName' && assessmentFormNameError?.helperText && (
+								<>
+									<ErrorIcon />
+									{assessmentFormNameError?.helperText}
+								</>
+							)) ||
+							''
+						}
 					/>
-					{assessmentFormNameError?.type === 'formName' && assessmentFormNameError?.helperText ? (
-						<Typography className='error-field'>
-							<ErrorIcon /> {assessmentFormNameError?.helperText}
-						</Typography>
-					) : (
-						<></>
-					)}
 				</Box>
 				<Box className='drawer-blue-bg-full'>
 					<Box className='drawer-form-fields-group'>

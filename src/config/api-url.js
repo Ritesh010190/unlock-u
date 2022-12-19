@@ -320,6 +320,9 @@ export const RATING_FORM_DETAILS = `${UserManagement}/RatingForm/RatingFormDetai
  */
 
 export const GET_ASSESSMENT_TEAMLIST = `${UserManagement}/Assessment/MyTeamAssessment`;
-export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment`;
 export const MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetMultipleAssessment`;
 export const SAVE_RATING_FEEDBACK = `${UserManagement}/Assessment/Multiple`;
+
+// My Assessment API Url list
+export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetEmployeeAssessment`;
+export const GET_PERFORMANCE_CYCLE = `${UserManagement}/PerformanceCycle/Cycle`;

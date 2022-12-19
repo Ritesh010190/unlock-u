@@ -57,14 +57,16 @@
 			padding: 0px;
 			border: 0px;
 			&:first-child {
-				min-width: 200px;
+				min-width: 230px;
 				left: 0;
+				position: -webkit-sticky;
 				position: sticky;
 				z-index: 9;
-				width: 100%;
+				width: 230px;
 			}
 			&:last-child {
 				min-width: 100px;
+				width: 100px;
 				.cell-wrap {
 					@include justify-content(center);
 				}
@@ -148,68 +150,76 @@
 				}
 			}
 		}
-
 		/**table head  css start here**/
 		.MuiTableCell-root.MuiTableCell-head {
-			padding: 7px 20px;
-			@include border-radius(6px);
+			padding: 7px 16px;
+			//@include border-radius(6px);
 			border: 1.4px solid transparent;
 			border-bottom: 0px;
 			border-left: 0px;
 			background: $color-secondary2;
+			left: 0;
+			position: sticky;
 			&:first-child {
 				border-top: 0px;
-				border-right: 0px;
-				padding-left: 11px;
+				//	border-right: 0px;
+				//padding-left: 11px;
+				border-left: 1.4px solid transparent;
 			}
 			&:nth-child(2) {
-				border-left: 1.4px solid transparent;
+				//border-left: 1.4px solid transparent;
+			}
+			.MuiCheckbox-indeterminate {
+				svg {
+					path {
+						fill: $color-white;
+					}
+				}
 			}
 		}
 
 		/**table body row css start here**/
 		.team-assessment-row {
 			.MuiTableCell-root {
-				padding: 15px 20px;
+				padding: 15px 16px;
 				border: 1.4px solid $color-border-tile;
 				border-bottom: 0px;
 				border-left: 0px;
 				min-height: 62px;
 				background: $color-white;
 				&:first-child {
-					background: $color-secondary2;
-					border-top: 0px;
-					border-right: 0px;
-					padding-left: 0px;
+					//background: $color-secondary2;
+					//border-top: 0px;
+					//	border-right: 0px;
+					//padding-left: 11px;
+					border-radius: 6px 0 0 6px;
+					border-left: 1.4px solid $color-border-tile;
 					.cell-wrap {
-						padding-left: 11px;
+						//padding-left: 11px;
 					}
 				}
 				&:nth-child(2) {
-					border-radius: 6px 0 0 6px;
-					border-left: 1.4px solid $color-border-tile;
+					//border-radius: 6px 0 0 6px;
+					//border-left: 1.4px solid $color-border-tile;
 				}
 				&:last-child {
-					border-radius: 0px 6px 6px 0px;
+					@include border-radius(0px 6px 6px 0px);
 				}
 				&.blue-color-column {
-					background: rgba(255, 255, 255, 0.5);
+					background: rgba($color-white, 0.5);
 				}
 			}
 			&:nth-last-child(1) {
 				.MuiTableCell-root {
 					border-bottom: 1.4px solid $color-border-tile;
 					&:first-child {
-						border-bottom: 0px;
+						//border-bottom: 0px;
 					}
 				}
 			}
 			&.highlight-column {
 				.MuiTableCell-root {
 					background-color: $color-okr-highlighter;
-					&:first-child {
-						background-color: $color-secondary2;
-					}
 				}
 			}
 			&.disable-row {
@@ -237,6 +247,52 @@
 			}
 		}
 	}
+
+	/** final assessment css start here**/
+	&.assessment-listing-grey-bg {
+		padding-bottom: 2em;
+		table {
+			.cell-wrap {
+				display: block;
+				//padding: 0px !important;
+			}
+			.MuiTableCell-root {
+				&:first-child {
+					width: 293px;
+				}
+				&:last-child {
+					width: auto;
+				}
+			}
+			.MuiTableCell-root {
+				&.MuiTableCell-head {
+					background-color: $color-white;
+					//padding: 0px 30px 20px;
+				}
+			}
+			.team-assessment-row {
+				.MuiTableCell-root {
+					border: 1px solid $color-white;
+					background: $color-bg-form;
+					//padding: 20px 30px;
+					&:first-child {
+						background: $color-bg-form;
+						//@include border-radius(6px 0 0 6px);
+					}
+					&:nth-child(2) {
+						//border-radius: 0px;
+					}
+				}
+			}
+		}
+	}
+}
+
+/**assessment footer-action css start here**/
+.assessment-footer-action {
+	@include flex;
+	@include justify-content(space-between);
+	@include align-items(flex-start);
 }
 
 .chartContainer{

@@ -952,6 +952,13 @@
 	@include justify-content(center);
 	margin: 20px 0;
 
+	position: fixed;
+	left: 50%;
+	@include transform(translateX(-50%));
+	z-index: 9999;
+	transition: 1s;
+	@include animation(slideIn 0.8s);
+	bottom: 10px;
 	.note-box {
 		background: $color-white;
 		@include border-radius(43px);
@@ -966,4 +973,27 @@
 			font-weight: $font-weight-regular;
 		}
 	}
+	&.bulk-active {
+		bottom: 85px;
+	}
+}
+
+/**page sub head css start here**/
+.page-sub-head {
+	padding: 20px 0;
+	@include flex;
+	@include align-items(center);
+	.back-to-main {
+		padding-bottom: 0;
+		margin-right: 5px;
+	}
+}
+
+/** white box css start here**/
+.white-box {
+	background: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+	padding: 30px;
+	margin-bottom: 10px;
 }

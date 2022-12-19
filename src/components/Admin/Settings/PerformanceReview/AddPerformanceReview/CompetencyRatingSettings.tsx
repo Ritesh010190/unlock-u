@@ -50,19 +50,62 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 		selectedCoreValueTemplateDetails,
 		handlePerformanceReviewRoleTemplate,
 		handlePerformanceCoreValueTemplate,
+		handlePreviewRatingFormClick,
+		handlePerformNoTemplateClick,
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 
 	const handleTabChange = (event: any, newValue: Number) => {
+		// if (newValue === 0) {
+		// 	setSelectedCoreValueTemplateDetails([]);
+		// } else if (newValue === 1) {
+		// 	setSelectedTemplateDetails([]);
+		// }
 		setTabSelected(newValue);
 	};
 
-	// console.log('CompetencyRatingSettings ===> ', performanceFormData);
-	// console.log('CompetencyRatingSettings ===> ', performanceReviewRoleList);
-	// console.log('CompetencyRatingSettings ===> ', performanceReviewCoreValueList);
-	console.log('CompetencyRatingSettings  selectedTemplateDetails ===> ', selectedTemplateDetails);
-	console.log('CompetencyRatingSettings  selectedCoreValueTemplateDetails ===> ', selectedCoreValueTemplateDetails);
+	const checkSelectedTemplate = (type: string, record: any, returnType: string) => {
+		if (returnType === 'check') {
+			if (type === 'role') {
+				const data =
+					selectedTemplateDetails && selectedTemplateDetails.length > 0
+						? selectedTemplateDetails.find(
+								(item: any) => item.performanceRoleId === record.performanceRoleId && item?.ratingFormDetails
+						  )
+						: null;
+				return data ? true : false;
+			} else if (type === 'core') {
+				const data =
+					selectedCoreValueTemplateDetails && selectedCoreValueTemplateDetails.length > 0
+						? selectedCoreValueTemplateDetails.find(
+								(item: any) => item.performanceRoleId === record.performanceRoleId && item?.ratingFormDetails
+						  )
+						: null;
+				return data ? true : false;
+			} else {
+				return false;
+			}
+		} else if (returnType === 'data') {
+			if (type === 'role') {
+				const data =
+					selectedTemplateDetails && selectedTemplateDetails.length > 0
+						? selectedTemplateDetails.find(
+								(item: any) => item.performanceRoleId === record.performanceRoleId && item?.ratingFormDetails
+						  )
+						: null;
+				return data || {};
+			} else if (type === 'core') {
+				const data =
+					selectedCoreValueTemplateDetails && selectedCoreValueTemplateDetails.length > 0
+						? selectedCoreValueTemplateDetails.find(
+								(item: any) => item.performanceRoleId === record.performanceRoleId && item?.ratingFormDetails
+						  )
+						: null;
+				return data || {};
+			}
+		}
+	};
 
 	return (
 		<Box className='competency-rating'>
@@ -77,7 +120,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 						performanceReviewRoleList?.entityList &&
 						performanceReviewRoleList?.entityList.length > 0 ? (
 							performanceReviewRoleList?.entityList.map((record: any) => (
-								<Box className='perform-role-item'>
+								<Box className='perform-role-item' key={`performance_role_${record.performanceRoleId}`}>
 									<List disablePadding>
 										<ListItem className='col-1'>
 											<Box>
@@ -86,10 +129,12 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 											</Box>
 										</ListItem>
 										<ListItem className='col-2'>
-											{selectedTemplateDetails ? (
+											{selectedTemplateDetails && checkSelectedTemplate('role', record, 'check') ? (
 												<>
 													<Box className='rating-form-name'>
-														<Typography>360 Performance Review</Typography>
+														<Typography>
+															{checkSelectedTemplate('role', record, 'data')?.ratingFormDetails?.name || ''}
+														</Typography>
 														<Typography variant='h6'>Rating Form</Typography>
 													</Box>
 													<Box className='action-btn-wrap'>
@@ -97,14 +142,18 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 															className='action-btn'
 															icon={<Visibility />}
 															title={t('preview')}
-															id={`preview-btn`}
+															handleClick={(e: any) =>
+																handlePreviewRatingFormClick(e, checkSelectedTemplate('role', record, 'data'))
+															}
 														/>
 														<OKRButton
 															className='action-btn'
 															icon={<ChangeTemplateIcon />}
 															title={t('performNoTemplate')}
 															id={`perform-no-temp-btn`}
-															tooltipClassName='tooltip-layout3'
+															handleClick={(e: any) =>
+																handlePerformNoTemplateClick(e, checkSelectedTemplate('role', record, 'data'))
+															}
 														/>
 													</Box>
 												</>
@@ -120,7 +169,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 											)}
 										</ListItem>
 										<ListItem className='col-3'>
-											{selectedTemplateDetails ? (
+											{selectedTemplateDetails && checkSelectedTemplate('role', record, 'check') ? (
 												<Box>
 													<Typography>{record?.employeeCount || ''}</Typography>
 													{record?.employeeCount ? <Typography variant='h6'>Assessees</Typography> : <></>}
@@ -143,7 +192,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 						performanceReviewCoreValueList?.entityList &&
 						performanceReviewCoreValueList?.entityList.length > 0 ? (
 							performanceReviewCoreValueList?.entityList.map((record: any) => (
-								<Box className='perform-role-item'>
+								<Box className='perform-role-item' key={`performance_core_value_${record.performanceRoleId}`}>
 									<List disablePadding>
 										<ListItem className='col-1'>
 											<Box>
@@ -153,10 +202,12 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 										</ListItem>
 
 										<ListItem className='col-2'>
-											{selectedCoreValueTemplateDetails ? (
+											{selectedCoreValueTemplateDetails && checkSelectedTemplate('core', record, 'check') ? (
 												<>
 													<Box className='rating-form-name'>
-														<Typography>360 Performance Review</Typography>
+														<Typography>
+															{checkSelectedTemplate('core', record, 'data')?.ratingFormDetails?.name || ''}
+														</Typography>
 														<Typography variant='h6'>Rating Form</Typography>
 													</Box>
 													<Box className='action-btn-wrap'>
@@ -164,14 +215,18 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 															className='action-btn'
 															icon={<Visibility />}
 															title={t('preview')}
-															id={`preview-btn`}
+															handleClick={(e: any) =>
+																handlePreviewRatingFormClick(e, checkSelectedTemplate('role', record, 'data'))
+															}
 														/>
 														<OKRButton
 															className='action-btn'
 															icon={<ChangeTemplateIcon />}
 															title={t('performNoTemplate')}
 															id={`perform-no-temp-btn`}
-															tooltipClassName='tooltip-layout3'
+															handleClick={(e: any) =>
+																handlePerformNoTemplateClick(e, checkSelectedTemplate('role', record, 'data'))
+															}
 														/>
 													</Box>
 												</>
@@ -187,7 +242,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 											)}
 										</ListItem>
 										<ListItem className='col-3'>
-											{selectedCoreValueTemplateDetails ? (
+											{selectedCoreValueTemplateDetails && checkSelectedTemplate('core', record, 'check') ? (
 												<Box>
 													<Typography>{record?.employeeCount || ''}</Typography>
 													{record?.employeeCount ? <Typography variant='h6'>Assessees</Typography> : <></>}

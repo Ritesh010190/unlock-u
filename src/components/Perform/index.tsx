@@ -12,10 +12,14 @@ import { PerformTabPanel, PerformTabs } from './PerformTabs';
 import { currentDashboardTab, currentEngageTabs } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
 import { resetTeamAssessmentList } from '../../action/perform';
+import { EmployeeAssessment } from './EmployeeAssessment';
+import { getEmployeeAssessmentList, getPerfomanceCycleList } from '../../action/perform';
+import { CycleTab } from './CycleTab';
 
-export const Perform = (props) => {
-	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state) => state.commonReducer);
-	const { checkInData } = useSelector((state) => state.okrReducer);
+export const Perform = (props: any) => {
+	const [cycleData, setCycleData] = useState<any>(null);
+	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
+	const { checkInData } = useSelector((state: any) => state.okrReducer);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const currentDate = new Date();
@@ -26,9 +30,9 @@ export const Perform = (props) => {
 	const [tabSelected, setTabSelected] = useState(0);
 
 	const resetCalendarDate = () => {
-		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
+		//setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
 	};
-	const handleTabChange = (event, newValue) => {
+	const handleTabChange = (event: any, newValue: any) => {
 		dispatch(currentDashboardTab(newValue));
 		setTabSelected(newValue);
 		dispatch(resetTeamAssessmentList());
@@ -39,12 +43,16 @@ export const Perform = (props) => {
 	}, [dashboardCurrentTab]);
 
 	useEffect(() => {
+		dispatch(getPerfomanceCycleList());
+	}, []);
+
+	useEffect(() => {
 		window.addEventListener('scroll', scrollPageHeader);
 		return () => {
 			window.removeEventListener('scroll', scrollPageHeader);
 		};
 	});
-	const scrollPageHeader = (e) => {
+	const scrollPageHeader = (e: any) => {
 		const objElement = document.getElementById('page-engagement-subheader');
 		if (window.pageYOffset >= 88) {
 			objElement && objElement.classList.add('sticky-header');
@@ -75,7 +83,13 @@ export const Perform = (props) => {
 										endDateValue={currentDate || new Date()}
 										minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
 										maximumDate={currentDate ? new Date(currentDate) : new Date()}
-										handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
+										handleDateSelection={(
+											range: any,
+											start: any,
+											end: any,
+											selectionType: any,
+											isCycleChanged: any
+										) => {
 											range && setSelectedDateRange(range);
 										}}
 										isDateRangeTextFieldVisible={true}
@@ -99,12 +113,13 @@ export const Perform = (props) => {
 						) : (
 							<></>
 						)}
+						<CycleTab {...props} setCycleData={setCycleData} />
 					</Box>
 				</Box>
 			</Box>
 			<Box className='pad-container'>
 				<PerformTabPanel value={tabSelected} index={0}>
-					<></>
+					{cycleData && <EmployeeAssessment {...props} cycleData={cycleData} />}
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={1}>
 					<TeamsAssessment tabSelected={tabSelected} />

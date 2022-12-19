@@ -1,0 +1,84 @@
+@import '../../../styles/sass-utils/variables';
+.assessment-area-top {
+	@include flex;
+	padding: 30px 0;
+	.assessment-area-top-left {
+		margin-right: 18px;
+		@include flex;
+		.assessment-box {
+			flex: 1;
+			margin-right: 2px;
+			padding: 25px;
+			cursor: pointer;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			&.assessment-box-type-1 {
+				background-color: $color-white;
+			}
+			&.assessment-box-type-2 {
+				background-color: rgba($color-white, 0.5);
+			}
+			.box-head {
+				padding-bottom: 35px;
+				.MuiTypography-h2 {
+					font-size: 32px;
+					font-weight: $font-weight-black;
+				}
+				svg {
+					margin-right: 10px;
+				}
+			}
+			.box-content {
+				.MuiTypography-h5,
+				.MuiTypography-h6 {
+					font-weight: $font-weight-regular;
+				}
+				.MuiTypography-h5 {
+					padding-bottom: 5px;
+				}
+			}
+			&.active,
+			&:hover {
+				border: 1.4px solid $color-primary1;
+				box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
+			}
+		}
+	}
+	.assessment-area-top-right {
+		.assessment-right-box {
+			margin-bottom: 8px;
+			cursor: pointer;
+			padding: 25px;
+			background-color: $color-white;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			.box-content {
+				@include flex;
+				@include align-items(center);
+				.icon {
+					margin-right: 15px;
+					@include flex;
+					padding: 8px;
+					@include border-radius(6px);
+					&.performance-icon {
+						background: rgba($color-completed, 0.2);
+					}
+					&.request-1on1-icon {
+						background: rgba($color-bg-filterbtn, 0.7);
+					}
+				}
+				.MuiTypography-h5 {
+					font-weight: $font-weight-regular;
+				}
+			}
+			&:last-child {
+				margin-bottom: 0;
+			}
+			&.active,
+			&:hover {
+				border: 1.4px solid $color-primary1;
+				box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
+			}
+		}
+	}
+}

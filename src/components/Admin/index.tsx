@@ -21,7 +21,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [openAssessmentForm, setOpenAssessmentForm] = useState<any>({
 		open: false,
 	});
-	const [assessmentTabSelected, setAssessmentTabSelected] = useState<Number>(0);
+	const [assessmentTabSelected, setAssessmentTabSelected] = useState<any>({ activeTab: 0 });
 
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)

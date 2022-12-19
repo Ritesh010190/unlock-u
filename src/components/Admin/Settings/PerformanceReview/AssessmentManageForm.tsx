@@ -26,32 +26,43 @@ import { Visibility } from '../../../../config/svg/ProfileSvg';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../CommonComponent/PopperMenu';
 import { useDispatch } from 'react-redux';
-import { ratingFormList } from '../../../../action/adminSettings';
+import { ratingFormDelete, ratingFormList } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
 import { getFullName, getMonthDateYear } from '../../../../config/utils';
 import { CloseIcon } from '../../../../config/svg/GlobalSvg';
 import { AssessmentPreview } from './AssessmentPreview';
+import { useSnackbar } from 'notistack';
+import AlertDialog from '../../../Common/Dialog';
 
 export const AssessmentPreviewDialog: React.FC<any> = (props: any) => {
 	const { handleCloseDialog, assessmentPreview } = props;
-	const { t } = useTranslation();
+	// const { t } = useTranslation();
+
 	return (
 		<Dialog
 			onClose={(e) => handleCloseDialog(e, false)}
 			aria-labelledby='simple-dialog-title'
-			open={assessmentPreview}
+			open={assessmentPreview?.open}
 			className='assessment-preview-popup'
 		>
 			<OKRButton className='close-assessment-popup' icon={<CloseIcon />} handleClick={handleCloseDialog} />
 			<Box className=''>
-				<AssessmentPreview />
+				<AssessmentPreview assessmentPreview={assessmentPreview} />
 			</Box>
 		</Dialog>
 	);
 };
 
 export const AssessmentManageForm: React.FC<any> = (props: any) => {
-	const { setLoader, openAssessmentForm, setAssessmentTabSelected } = props;
+	const {
+		setLoader,
+		openAssessmentForm,
+		setAssessmentTabSelected,
+		handleSelectedManageRatingItem,
+		assessmentPreview,
+		setAssessmentPreview,
+	} = props;
+	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const maxLen = 15;
@@ -65,7 +76,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
-	const [assessmentPreview, setAssessmentPreview] = useState<boolean>(false);
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
 	useEffect(() => {
 		getRatingFormListDetails({
@@ -146,11 +157,93 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-	const handleOpenAssessmentPreview = () => {
-		setAssessmentPreview(true);
+	const handleOpenAssessmentPreview = (event: any, record: any) => {
+		setAssessmentPreview({ open: true, details: record });
 	};
-	const handleCloseDialog = () => {
-		setAssessmentPreview(false);
+
+	const handleSelectRatingItem = (e: any, record: any, index: number, performanceCompetencyRecord: any) => {
+		const updatedReviewFormList =
+			reviewFormList && reviewFormList?.records && reviewFormList?.records?.length
+				? reviewFormList.records.map((item: any) => {
+						if (item.ratingFormId === record.ratingFormId) {
+							item.selectedItem = true;
+						} else {
+							item.selectedItem = false;
+						}
+
+						return item;
+				  })
+				: [];
+
+		handleSelectedManageRatingItem({ ...record, selectedItem: true }, performanceCompetencyRecord);
+
+		setReviewFormList({ records: [...updatedReviewFormList] });
+	};
+
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			callDeleteRatingFormAPI();
+		} else {
+			setModalProps({ open: false, message: '', details: '' });
+		}
+	};
+	const handleDeleteRecordClick = (e: any, record: any, type: string) => {
+		e.preventDefault();
+		e.stopPropagation();
+		if (record && record.ratingFormId) {
+			if (type === 'delete') {
+				setModalProps({
+					open: true,
+					message: t('deleteConfirmationForAlignment', {
+						type: 'assessment rating form',
+					}),
+					details: record,
+				});
+			} else if (type === 'clone') {
+				setAssessmentTabSelected({ activeTab: 1, cloneDetails: record });
+			} else if (type === 'edit') {
+				setAssessmentTabSelected({ activeTab: 1, editDetails: record });
+			}
+		}
+	};
+
+	const callDeleteRatingFormAPI = async () => {
+		if (modalProps.details && modalProps.details.ratingFormId) {
+			setLoader(true);
+			const queryParams = `ratingFormId=${modalProps.details.ratingFormId}`;
+			setModalProps({ open: false, message: '', details: '' });
+			const response: any = await dispatch(ratingFormDelete(queryParams));
+			if (response) {
+				if (response && response?.data && response.data.status === 200) {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Rating form deleted successfully', {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+					getRatingFormListDetails({
+						publishType: 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
+						finder: searchTextArray,
+						pageIndex: 1,
+						sortingText: sortingColumn,
+						order: sortOrder,
+						pageSize: pageSize,
+					});
+				} else {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Error occurred while deleting assessment form', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+			} else {
+				setLoader(false);
+			}
+		}
 	};
 
 	return (
@@ -161,7 +254,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 				<Box className='drawer-input-field add-user-field'>
 					<OKRButton
 						handleClick={() => {
-							setAssessmentTabSelected(1);
+							setAssessmentTabSelected({ activeTab: 1 });
 						}}
 						className='add-btn2'
 						id={'add-member-btn'}
@@ -265,7 +358,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 						)}
 						{reviewFormList && reviewFormList?.records && reviewFormList?.records.length > 0 ? <></> : <></>}
 						<Box className='assessment-list-content'>
-							{reviewFormList?.records.map((record: any) => {
+							{reviewFormList?.records.map((record: any, index: number) => {
 								const creatureName = getFullName(record?.createdByDetails);
 								const userFullName = getFullName(record?.updatedByDetails);
 
@@ -273,7 +366,12 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 									<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
 										<ListItem className='assessment-col1'>
 											{openAssessmentForm?.ratingFormType === 'direct' ? (
-												<OKRButton className='apply-btn' icon={<TickIcon />} title={t('applyLabel')} />
+												<OKRButton
+													handleClick={(e: any) => handleSelectRatingItem(e, record, index, openAssessmentForm?.record)}
+													className={record?.selectedItem ? 'apply-btn active' : 'apply-btn'}
+													icon={<TickIcon />}
+													title={t('applyLabel')}
+												/>
 											) : (
 												<></>
 											)}
@@ -286,7 +384,11 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 											)}
 										</ListItem>
 										<ListItem className='assessment-col2'>
-											{record?.isPublish ? <Chip label={t('publishedLevel')} /> : <Chip label={t('draftLevel')} />}
+											{record?.isPublish ? (
+												<Chip label={t('publishedLevel')} />
+											) : (
+												<Chip className='draft-chip' label={t('draftLevel')} />
+											)}
 										</ListItem>
 										<ListItem className='assessment-col3'>
 											<Box>
@@ -314,14 +416,18 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 											</Box>
 											<Box className='assessment-actions'>
 												<OKRButton
-													handleClick={handleOpenAssessmentPreview}
+													handleClick={(event: any) => handleOpenAssessmentPreview(event, record)}
 													icon={<Visibility />}
 													title={t('preview')}
 												/>
 												{openAssessmentForm?.ratingFormType === 'direct' ? (
 													<></>
 												) : (
-													<OKRButton icon={<EditIcon />} title={t('editLabel')} />
+													<OKRButton
+														handleClick={(e: any) => handleDeleteRecordClick(e, record, 'edit')}
+														icon={<EditIcon />}
+														title={t('editLabel')}
+													/>
 												)}
 												{openAssessmentForm?.ratingFormType === 'direct' ? (
 													<></>
@@ -336,21 +442,13 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 														{...props}
 														children={
 															<>
-																<ListItem>
-																	<ListItemAvatar>
-																		<EditIcon />
-																	</ListItemAvatar>
-																	<ListItemText primary={t('editLabel')} />
-																</ListItem>
-
-																<ListItem>
+																<ListItem onClick={(e: any) => handleDeleteRecordClick(e, record, 'clone')}>
 																	<ListItemAvatar>
 																		<CloneIcon />
 																	</ListItemAvatar>
 																	<ListItemText primary={t('clone')} />
 																</ListItem>
-
-																<ListItem>
+																<ListItem onClick={(e: any) => handleDeleteRecordClick(e, record, 'delete')}>
 																	<ListItemAvatar>
 																		<DeleteIcon />
 																	</ListItemAvatar>
@@ -374,8 +472,17 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 					</Fragment>
 				</Box>
 				{/* <NoRecord {...props} /> */}
-				<AssessmentPreviewDialog assessmentPreview={assessmentPreview} handleCloseDialog={handleCloseDialog} />
 			</Fragment>
+
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='ratingForm'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</Box>
 	);
 };
