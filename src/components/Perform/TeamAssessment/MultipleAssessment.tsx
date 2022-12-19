@@ -4,6 +4,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Rating } from '@material-ui/lab';
 import { getUserName } from '../../../config/utils';
+import { saveRatingFeedbackAPI } from '../../../services/OkrService';
+import { useSnackbar } from 'notistack';
 
 export const MultipleAssessment = (props: any) => {
 	const { multipleAssessmentResponse } = props;
@@ -12,12 +14,14 @@ export const MultipleAssessment = (props: any) => {
 	const [questionList, setQuestionList] = useState<any>({});
 	const [multipleAssessResponse, setMultipleAssessResponse] = useState<any>([]);
 	const [employeeList, setEmployeeList] = useState<any>([]);
+	const { enqueueSnackbar } = useSnackbar();
 
 	useEffect(() => {
 		if (multipleAssessmentResponse.length) {
 			let ratingQuestions: any = [];
 			let feedbackQuestions: any = [];
-			let getRatingQuestion = multipleAssessmentResponse.filter((question: any, index: number) => {
+			let responseData = JSON.parse(JSON.stringify(multipleAssessmentResponse));
+			let getRatingQuestion = responseData.filter((question: any, index: number) => {
 				if (index === 0) {
 					question.employeeAssessmentQuestionResponse.filter((item: any) => {
 						if (item.questionsType === 1) {
@@ -31,7 +35,7 @@ export const MultipleAssessment = (props: any) => {
 				}
 				// return findQues;
 			});
-			let getEmployees = multipleAssessmentResponse.map((data: any) => {
+			let getEmployees = responseData.map((data: any) => {
 				return data.employeeDetailsResponse;
 			});
 			setEmployeeList(getEmployees);
@@ -39,18 +43,56 @@ export const MultipleAssessment = (props: any) => {
 				ratingQuestions: ratingQuestions,
 				feedbackQuestions: feedbackQuestions,
 			});
-			setMultipleAssessResponse(multipleAssessmentResponse);
+			setMultipleAssessResponse(responseData);
 		}
 	}, [multipleAssessmentResponse]);
 
-	useEffect(() => {
-		console.log(questionList);
-	}, [questionList]);
+	const handleUpdateRating = (e: any, value: any, item: any, questionIndex: number, index: number, type?: any) => {
+		let dataObj: any = [...multipleAssessResponse];
+		dataObj[questionIndex].employeeAssessmentQuestionResponse[index].ratingValue = value;
+		let empoyeeId = dataObj[questionIndex].employeeDetailsResponse.employeeId;
+		if (type === 'feedback') {
+			if (multipleAssessmentResponse[questionIndex].employeeAssessmentQuestionResponse[index].ratingValue !== value) {
+				setMultipleAssessResponse(dataObj);
+				saveRatingAndFeedback(item, empoyeeId);
+			}
+		} else {
+			setMultipleAssessResponse(dataObj);
+			saveRatingAndFeedback(item, empoyeeId);
+		}
+	};
 
-	const handleUpdateRating = (e: any, value: any, item: any, questionIndex: number, index: number) => {
+	const handleFeedbackUpdate = (e: any, value: any, item: any, questionIndex: number, index: number) => {
 		let dataObj: any = [...multipleAssessResponse];
 		dataObj[questionIndex].employeeAssessmentQuestionResponse[index].ratingValue = value;
 		setMultipleAssessResponse(dataObj);
+		// saveRatingAndFeedback(item);
+	};
+
+	const saveRatingAndFeedback = async (item: any, empoyeeId: any) => {
+		let data = {
+			ratingAssessmentId: item.ratingAssessmentId,
+			performanceRoleLinkedFormDetailsId: item.performanceRoleLinkedFormDetailsId,
+			ratingValue: item.ratingValue.toString(),
+			ratingAssessmentType: 2,
+			employeeId: empoyeeId,
+			performanceCycleId: 1,
+		};
+		let saveRatingResponse: any = await saveRatingFeedbackAPI(data);
+		if (saveRatingResponse && saveRatingResponse.data.status === 200) {
+			enqueueSnackbar(`${t('Data Saved Successfully')}`, {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+		} else {
+			const responseAPI = saveRatingResponse.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(messages, {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
 	};
 
 	return (
@@ -139,14 +181,30 @@ export const MultipleAssessment = (props: any) => {
 										</Box>
 										<Box className='employeeList'>
 											{multipleAssessResponse.length > 0 &&
-												multipleAssessResponse.map((values: any) => (
+												multipleAssessResponse.map((values: any, questionIndex: number) => (
 													<>
-														{values.employeeAssessmentQuestionResponse.map((item: any) => (
+														{values.employeeAssessmentQuestionResponse.map((item: any, indexRating: number) => (
 															<Box>
 																{question.performanceRoleLinkedFormDetailsId ===
 																	item.performanceRoleLinkedFormDetailsId && (
 																	<Box>
-																		<textarea value={item.ratingValue} />
+																		<textarea
+																			onChange={(e) =>
+																				handleFeedbackUpdate(e, e.target.value, item, questionIndex, indexRating)
+																			}
+																			onBlur={(e) =>
+																				handleUpdateRating(
+																					e,
+																					e.target.value,
+																					item,
+																					questionIndex,
+																					indexRating,
+																					'feedback'
+																				)
+																			}
+																			name={'feedback' + indexRating}
+																			value={item.ratingValue}
+																		/>
 																	</Box>
 																)}
 															</Box>

@@ -9,8 +9,9 @@ import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import { PerformTabPanel, PerformTabs } from './PerformTabs';
-import { currentEngageTabs } from '../../action/common';
+import { currentDashboardTab, currentEngageTabs } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
+import { resetTeamAssessmentList } from '../../action/perform';
 
 export const Perform = (props) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state) => state.commonReducer);
@@ -28,8 +29,9 @@ export const Perform = (props) => {
 		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
 	};
 	const handleTabChange = (event, newValue) => {
-		dispatch(currentEngageTabs(newValue));
+		dispatch(currentDashboardTab(newValue));
 		setTabSelected(newValue);
+		dispatch(resetTeamAssessmentList());
 	};
 
 	useEffect(() => {

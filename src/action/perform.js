@@ -1,4 +1,4 @@
-import { getAssessmentTeamAPI, getEmployeeAssessmentAPI, GetMultipleAssessmentAPI } from '../services/OkrService';
+import { getAssessmentTeamAPI, getEmployeeAssessmentAPI, GetMultipleAssessmentAPI, saveRatingFeedbackAPI } from '../services/OkrService';
 import {
     GET_ACCESS_TEAM_LIST_FAILED,
     GET_ACCESS_TEAM_LIST_PENDING,
@@ -9,6 +9,7 @@ import {
     GET_MULTIPLE_ASSESSMENT_FAILED,
     GET_MULTIPLE_ASSESSMENT_PENDING,
     GET_MULTIPLE_ASSESSMENT_SUCCESS,
+    RESET_TEAM_ASSESSMENT,
 } from './actionTypes';
 
 const getAssessTeamListPending = () => ({
@@ -72,5 +73,17 @@ export const getMultipleAssessment = (data) => {
             .catch((error) => {
                 dispatch(GetMultipleAssessmentFailed(error));
             });
+    };
+};
+
+export const saveRatingFeedback = (data) => {
+    return () => {
+        return saveRatingFeedbackAPI(data);
+    };
+};
+
+export const resetTeamAssessmentList = () => {
+    return {
+        type: RESET_TEAM_ASSESSMENT,
     };
 };

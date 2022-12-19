@@ -85,6 +85,7 @@ import {
 	GET_ASSESSMENT_TEAMLIST,
 	GET_EMPLOYEE_ASSESSMENT,
 	MULTIPLE_EMPLOYEE_ASSESSMENT,
+	SAVE_RATING_FEEDBACK,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -209,3 +210,4 @@ export const postCheckInImportAPI = (data) => postRequest(`${POST_TASK_IMPORT}`,
 export const getAssessmentTeamAPI = (data) => postRequest(`${GET_ASSESSMENT_TEAMLIST}`, data);
 export const getEmployeeAssessmentAPI = (data) => postRequest(`${GET_EMPLOYEE_ASSESSMENT}`, data);
 export const GetMultipleAssessmentAPI = (data) => postRequest(`${MULTIPLE_EMPLOYEE_ASSESSMENT}`, data);
+export const saveRatingFeedbackAPI = (data) => postRequest(`${SAVE_RATING_FEEDBACK}`, data);

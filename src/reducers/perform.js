@@ -10,7 +10,7 @@ export default function performReducer(state = INITIAL_STATE, action) {
         case actionTypes.GET_ACCESS_TEAM_LIST_PENDING:
             return {
                 ...state,
-                teamAssessmentResponse: [],
+                // teamAssessmentResponse: [],
             };
         case actionTypes.GET_ACCESS_TEAM_LIST_SUCCESS:
             return {
@@ -36,6 +36,11 @@ export default function performReducer(state = INITIAL_STATE, action) {
             return {
                 ...state,
                 multipleAssessmentResponse: [],
+            };
+        case actionTypes.RESET_TEAM_ASSESSMENT:
+            return {
+                ...state,
+                teamAssessmentResponse: [],
             };
         default:
             return state;

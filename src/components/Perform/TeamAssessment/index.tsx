@@ -14,7 +14,6 @@ import {
 	TableRow,
 	TableCell,
 	TableBody,
-	Button,
 	Tooltip,
 } from '@material-ui/core';
 import { getMultipleAssessment, getTeamAssessmentList } from '../../../action/perform';
@@ -37,6 +36,8 @@ import {
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { RequestOneOnOneIcon } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultipleAssessment } from './MultipleAssessment';
+import { OKRDrawer } from '../../Common/OKRDrawer';
+import { UserSnapshot } from '../Snapshot';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected } = props;
@@ -50,10 +51,9 @@ export const TeamsAssessment = (props: any) => {
 	const [sortingColumn, setSortingColumn] = useState('firstName');
 	const [showBulkOption, setShowBulkOption] = useState(false);
 	const [showManagerAssessment, setShowManagerAssessment] = useState(false);
-
-	useEffect(() => {
-		setShowManagerAssessment(false);
-	}, [tabSelected]);
+	const [checkedUser, setCheckedUser] = useState(0);
+	const [openSnapshot, setOpenSnapshot] = useState(false);
+	const [selectedUser, setSelectedUser] = useState({});
 
 	useEffect(() => {
 		if (teamAssessmentResponse.assessmentDetailsResponse && teamAssessmentResponse.assessmentDetailsResponse.length) {
@@ -91,7 +91,8 @@ export const TeamsAssessment = (props: any) => {
 				};
 			});
 		setUserList(updateCheck);
-		if (checked) {
+		setCheckedUser(updateCheck.length);
+		if (checked && userList.length >= 2) {
 			setShowBulkOption(true);
 		} else {
 			setShowBulkOption(false);
@@ -103,6 +104,7 @@ export const TeamsAssessment = (props: any) => {
 		let updateCheck = [...userList];
 		updateCheck[index].isChecked = checked;
 		let findChecked = updateCheck.filter((item: any) => item.isChecked).length;
+		setCheckedUser(findChecked);
 		if (findChecked > 1) {
 			setShowBulkOption(true);
 		} else {
@@ -182,17 +184,27 @@ export const TeamsAssessment = (props: any) => {
 			employeeIds: userFilter,
 		};
 		dispatch(getMultipleAssessment(data));
+		setShowManagerAssessment(true);
 	};
 
 	useEffect(() => {
 		if (multipleAssessmentResponse && multipleAssessmentResponse.length) {
-			setShowManagerAssessment(true);
+			// setShowManagerAssessment(true);
 			dispatch(showLoader(false));
 		}
 	}, [multipleAssessmentResponse]);
 
 	const handleBack = () => {
 		setShowManagerAssessment(false);
+	};
+
+	const handleSnapshot = (e: any, user: any) => {
+		setSelectedUser(user);
+		setOpenSnapshot(true);
+	};
+
+	const handleDrawerClose = (e: any, type: any) => {
+		setOpenSnapshot(false);
 	};
 
 	return (
@@ -210,9 +222,9 @@ export const TeamsAssessment = (props: any) => {
 							<AlertInfoIcon /> {t('daysRemaining', { totalDays: `8` })}
 						</Typography>
 						<List disablePadding>
-							{teamAssessmentResponse?.performnaceRoleEmployeeResponse &&
-								teamAssessmentResponse?.performnaceRoleEmployeeResponse.length &&
-								teamAssessmentResponse?.performnaceRoleEmployeeResponse.map((item: any, index: any) => (
+							{teamAssessmentResponse?.performanceRoleEmployeeResponse &&
+								teamAssessmentResponse?.performanceRoleEmployeeResponse.length &&
+								teamAssessmentResponse?.performanceRoleEmployeeResponse.map((item: any, index: any) => (
 									<ListItem key={index}>
 										<OKRButton
 											className='filter-grey-btn'
@@ -229,224 +241,233 @@ export const TeamsAssessment = (props: any) => {
 						</List>
 					</Box>
 					<TableContainer className='roles-listing1 team-assessment-listing'>
-						<Table>
-							<TableHead>
-								<TableRow>
-									<TableCell align='center' id={`team-assessment-cell-1`} className='user-col1 '>
-										<Box className='cell-wrap'>
-											<FormControlLabel
-												control={
-													<Checkbox
-														icon={<BorderCheckboxIcon />}
-														checkedIcon={<CheckedIcon />}
-														indeterminateIcon={<UnCheckedIcon />}
-														indeterminate={handleIndeterminate()}
-														checked={handleAllChecked()}
-														onChange={onSelectAllClick}
-														inputProps={{ 'aria-label': 'select Name' }}
-													/>
-												}
-												label=''
-											/>
-											<Typography
-												variant='body2'
-												className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-												onClick={(e) => sortUserList(e, 'employeeDetailsResponse.firstName')}
-												id={'sort-name'}
-											>
-												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
-												</span>
-											</Typography>
-										</Box>
-									</TableCell>
-									<TableCell align='center' id={`team-assessment-cell-2`} className='user-col2'>
-										<Box className='cell-wrap'>
-											<Typography
-												variant='body2'
-												className={
-													sortingColumn === 'isSelfAssessmentCompleted' ? `sort-title ${sortOrder}` : 'sort-title asc'
-												}
-												onClick={(e) => sortUserList(e, 'isSelfAssessmentCompleted')}
-												id={'isSelfAssessmentCompleted'}
-											>
-												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('selfAssessment')}</span> <SortingIcon />
-												</span>
-											</Typography>
-										</Box>
-									</TableCell>
-									<TableCell align='center' id={`team-assessment-cell-3`} className='user-col3'>
-										<Box className='cell-wrap'>
-											<Typography
-												variant='body2'
-												className={
-													sortingColumn === 'isManagerAssessmentCompleted'
-														? `sort-title ${sortOrder}`
-														: 'sort-title asc'
-												}
-												onClick={(e) => sortUserList(e, 'isManagerAssessmentCompleted')}
-												id={'sort-name'}
-											>
-												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('managerAssessment')}</span> <SortingIcon />
-												</span>
-											</Typography>
-										</Box>
-									</TableCell>
-									<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4'>
-										<Box className='cell-wrap'>
-											<Typography
-												variant='body2'
-												className={sortingColumn === 'okrScore' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-												onClick={(e) => sortUserList(e, 'okrScore')}
-												id={'sort-name'}
-											>
-												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('committedOKRs')}</span> <SortingIcon />
-												</span>
-											</Typography>
-										</Box>
-									</TableCell>
-									<TableCell align='center' id={`team-assessment-cell-5`} className='user-col5'>
-										<Box className='cell-wrap'>
-											<Typography
-												variant='body2'
-												className={sortingColumn === 'finalScore' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-												onClick={(e) => sortUserList(e, 'finalScore')}
-												id={'sort-name'}
-											>
-												<span className='sortable-label'>
-													<span className='txt-wrap'>{t('finalAssessment')}</span> <SortingIcon />
-												</span>
-											</Typography>
-										</Box>
-									</TableCell>
-									<TableCell align='center' id={`team-assessment-cell-6`} className='user-col6'></TableCell>
-								</TableRow>
-							</TableHead>
-							<TableBody>
-								{userList &&
-									userList.map((user: any, index: number) => (
-										<Fragment key={`permission`}>
-											<TableRow className='team-assessment-row'>
-												<TableCell className='user-col1'>
-													<Box className='cell-wrap'>
-														<FormControlLabel
-															control={
-																<Checkbox
-																	icon={<BorderCheckboxIcon />}
-																	checkedIcon={<CheckedIcon />}
-																	indeterminateIcon={<UnCheckedIcon />}
-																	name={'dsad' + index}
-																	checked={user?.isChecked === undefined ? false : user?.isChecked}
-																	onChange={(e) => onUserSelect(e, index)}
-																	key={index}
-																/>
-															}
-															label=''
+						{userList && userList.length > 0 && (
+							<Table>
+								<TableHead>
+									<TableRow>
+										<TableCell align='center' id={`team-assessment-cell-1`} className='user-col1 '>
+											<Box className='cell-wrap'>
+												<FormControlLabel
+													control={
+														<Checkbox
+															icon={<BorderCheckboxIcon />}
+															checkedIcon={<CheckedIcon />}
+															indeterminateIcon={<UnCheckedIcon />}
+															indeterminate={handleIndeterminate()}
+															checked={handleAllChecked()}
+															onChange={onSelectAllClick}
+															inputProps={{ 'aria-label': 'select Name' }}
 														/>
-														<Box className='user-info'>
-															<Box className='user-img'>
-																{user.employeeDetailsResponse.imagePath ? (
-																	<Avatar src={user.employeeDetailsResponse.imagePath} />
-																) : (
-																	<Avatar>
-																		{getUserName({
-																			fullName: '',
-																			firstName: user.employeeDetailsResponse.firstName,
-																			lastName: user.employeeDetailsResponse.lastName,
-																		})}
-																	</Avatar>
-																)}
-															</Box>
-															<Box className='user-info-details'>
-																<Typography variant='h4'>
-																	{(user.employeeDetailsResponse.firstName + user.employeeDetailsResponse.lastName)
-																		.length > 14 ? (
-																		<Tooltip
-																			title={
-																				user.employeeDetailsResponse.firstName +
-																				' ' +
-																				user.employeeDetailsResponse.lastName
-																			}
-																			arrow
-																		>
-																			<Typography variant='h4'>
-																				{(
+													}
+													label=''
+												/>
+												<Typography
+													variant='body2'
+													className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+													onClick={(e) => sortUserList(e, 'employeeDetailsResponse.firstName')}
+													id={'sort-name'}
+												>
+													<span className='sortable-label'>
+														<span className='txt-wrap'>{t('nameLabel')}</span> <SortingIcon />
+													</span>
+												</Typography>
+											</Box>
+										</TableCell>
+										<TableCell align='center' id={`team-assessment-cell-2`} className='user-col2'>
+											<Box className='cell-wrap'>
+												<Typography
+													variant='body2'
+													className={
+														sortingColumn === 'isSelfAssessmentCompleted' ? `sort-title ${sortOrder}` : 'sort-title asc'
+													}
+													onClick={(e) => sortUserList(e, 'isSelfAssessmentCompleted')}
+													id={'isSelfAssessmentCompleted'}
+												>
+													<span className='sortable-label'>
+														<span className='txt-wrap'>{t('selfAssessment')}</span> <SortingIcon />
+													</span>
+												</Typography>
+											</Box>
+										</TableCell>
+										<TableCell align='center' id={`team-assessment-cell-3`} className='user-col3'>
+											<Box className='cell-wrap'>
+												<Typography
+													variant='body2'
+													className={
+														sortingColumn === 'isManagerAssessmentCompleted'
+															? `sort-title ${sortOrder}`
+															: 'sort-title asc'
+													}
+													onClick={(e) => sortUserList(e, 'isManagerAssessmentCompleted')}
+													id={'sort-name'}
+												>
+													<span className='sortable-label'>
+														<span className='txt-wrap'>{t('managerAssessment')}</span> <SortingIcon />
+													</span>
+												</Typography>
+											</Box>
+										</TableCell>
+										<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4'>
+											<Box className='cell-wrap'>
+												<Typography
+													variant='body2'
+													className={sortingColumn === 'okrScore' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+													onClick={(e) => sortUserList(e, 'okrScore')}
+													id={'sort-name'}
+												>
+													<span className='sortable-label'>
+														<span className='txt-wrap'>{t('committedOKRs')}</span> <SortingIcon />
+													</span>
+												</Typography>
+											</Box>
+										</TableCell>
+										<TableCell align='center' id={`team-assessment-cell-5`} className='user-col5'>
+											<Box className='cell-wrap'>
+												<Typography
+													variant='body2'
+													className={sortingColumn === 'finalScore' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+													onClick={(e) => sortUserList(e, 'finalScore')}
+													id={'sort-name'}
+												>
+													<span className='sortable-label'>
+														<span className='txt-wrap'>{t('finalAssessment')}</span> <SortingIcon />
+													</span>
+												</Typography>
+											</Box>
+										</TableCell>
+										<TableCell align='center' id={`team-assessment-cell-6`} className='user-col6'></TableCell>
+									</TableRow>
+								</TableHead>
+								<TableBody>
+									{userList &&
+										userList.map((user: any, index: number) => (
+											<Fragment key={`permission`}>
+												<TableRow
+													className={`${
+														user.finalRatingId > 0 ? 'disable-row team-assessment-row' : 'team-assessment-row'
+													}`}
+												>
+													<TableCell className='user-col1'>
+														<Box className='cell-wrap'>
+															<FormControlLabel
+																control={
+																	<Checkbox
+																		icon={<BorderCheckboxIcon />}
+																		checkedIcon={<CheckedIcon />}
+																		indeterminateIcon={<UnCheckedIcon />}
+																		name={'checkBox' + index}
+																		checked={user?.isChecked === undefined ? false : user?.isChecked}
+																		onChange={(e) => onUserSelect(e, index)}
+																		key={index}
+																		disabled={user.finalRatingId > 0}
+																	/>
+																}
+																label=''
+															/>
+															<Box className='user-info'>
+																<Box className='user-img'>
+																	{user.employeeDetailsResponse.imagePath ? (
+																		<Avatar src={user.employeeDetailsResponse.imagePath} />
+																	) : (
+																		<Avatar>
+																			{getUserName({
+																				fullName: '',
+																				firstName: user.employeeDetailsResponse.firstName,
+																				lastName: user.employeeDetailsResponse.lastName,
+																			})}
+																		</Avatar>
+																	)}
+																</Box>
+																<Box className='user-info-details'>
+																	<Typography variant='h4'>
+																		{(user.employeeDetailsResponse.firstName + user.employeeDetailsResponse.lastName)
+																			.length > 14 ? (
+																			<Tooltip
+																				title={
 																					user.employeeDetailsResponse.firstName +
 																					' ' +
 																					user.employeeDetailsResponse.lastName
-																				).substring(0, 14)}
-																				...
-																			</Typography>
-																		</Tooltip>
-																	) : (
-																		<Typography variant='h4'>{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}</Typography>
-																	)}
-																</Typography>
+																				}
+																				arrow
+																			>
+																				<Typography variant='h4'>
+																					{(
+																						user.employeeDetailsResponse.firstName +
+																						' ' +
+																						user.employeeDetailsResponse.lastName
+																					).substring(0, 14)}
+																					...
+																				</Typography>
+																			</Tooltip>
+																		) : (
+																			<Typography variant='h4'>{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}</Typography>
+																		)}
+																	</Typography>
+																</Box>
 															</Box>
 														</Box>
-													</Box>
-												</TableCell>
-												<TableCell className='user-col2'>
-													<Box className='cell-wrap'>
-														<Typography>
-															{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted
-																? user.selfAssessmentScore
-																: user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted
-																? 'Done'
-																: '--'}
-														</Typography>
-													</Box>
-												</TableCell>
-												<TableCell className='user-col3'>
-													<Box className='cell-wrap'>
-														{user.isManagerAssessmentCompleted ? (
-															<Typography>{user.managerAssessmentScore}</Typography>
-														) : (
-															<OKRButton className={'btn-link'} text={'Take Assessment'} />
-														)}
-													</Box>
-												</TableCell>
-												<TableCell className='user-col4'>
-													<Box className='cell-wrap'>
-														<Typography>{user.okrScore} %</Typography>
-													</Box>
-												</TableCell>
-												<TableCell className='user-col5'>
-													<Box className='cell-wrap'>
-														{!user.isManagerAssessmentCompleted ? (
-															''
-														) : user.finalRatingId > 0 ? (
+													</TableCell>
+													<TableCell className='user-col2'>
+														<Box className='cell-wrap'>
 															<Typography>
-																{user.finalScore}% <span className='short-text'>{user.finalRating}</span>`
+																{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted
+																	? user.selfAssessmentScore
+																	: user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted
+																	? 'Done'
+																	: '--'}
 															</Typography>
-														) : (
-															<OKRButton className={'btn-link'} text={'Take Assessment'} />
-														)}
-													</Box>
-												</TableCell>
-												<TableCell className='user-col6'>
-													<Box className='cell-wrap'>
-														<OKRButton
-															className='icon-btn'
-															icon={<PerformUserMgtIcon />}
-															title={'View Performance Snapshot'}
-															tooltipClassName='tooltip-layout3'
-														/>
-														<OKRButton
-															className='icon-btn'
-															icon={<RequestOneOnOneIcon />}
-															title={t('requestOnetoOne')}
-														/>
-													</Box>
-												</TableCell>
-											</TableRow>
-										</Fragment>
-									))}
-							</TableBody>
-						</Table>
+														</Box>
+													</TableCell>
+													<TableCell className='user-col3'>
+														<Box className='cell-wrap'>
+															{user.isManagerAssessmentCompleted ? (
+																<Typography>{user.managerAssessmentScore}</Typography>
+															) : (
+																<OKRButton className={'btn-link'} text={'Take Assessment'} />
+															)}
+														</Box>
+													</TableCell>
+													<TableCell className='user-col4'>
+														<Box className='cell-wrap'>
+															<Typography>{user.okrScore} %</Typography>
+														</Box>
+													</TableCell>
+													<TableCell className='user-col5'>
+														<Box className='cell-wrap'>
+															{!user.isManagerAssessmentCompleted ? (
+																'--'
+															) : user.finalRatingId > 0 ? (
+																<Typography>
+																	{user.finalScore}% <span className='short-text'>{user.finalRating}</span>`
+																</Typography>
+															) : (
+																<OKRButton className={'btn-link'} text={'Take Assessment'} />
+															)}
+														</Box>
+													</TableCell>
+													<TableCell className='user-col6'>
+														<Box className='cell-wrap'>
+															<OKRButton
+																className='icon-btn'
+																icon={<PerformUserMgtIcon />}
+																title={'View Performance Snapshot'}
+																tooltipClassName='tooltip-layout3'
+																handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
+															/>
+															<OKRButton
+																disabled
+																className='icon-btn'
+																icon={<RequestOneOnOneIcon />}
+																title={t('requestOnetoOne')}
+															/>
+														</Box>
+													</TableCell>
+												</TableRow>
+											</Fragment>
+										))}
+								</TableBody>
+							</Table>
+						)}
 					</TableContainer>
 					<Box className='user-note'>
 						<Box className='note-box'>
@@ -458,7 +479,7 @@ export const TeamsAssessment = (props: any) => {
 							<Box className='bulk-user-selected'>
 								<Typography variant='body1'>
 									<TickIcon />
-									{/* {checkedUser && checkedUser.length} */} {t('selectedLabel')} 
+									{checkedUser} {t('selectedLabel')}
 								</Typography>
 							</Box>
 							<Box className='bulk-user-action'>
@@ -467,7 +488,7 @@ export const TeamsAssessment = (props: any) => {
 										<OKRButton
 											icon={<DirectReportReviewIcon />}
 											title={t('takeManagerAssessment')}
-											handleClick={() => handleMultipleManagerAssessment}
+											handleClick={handleMultipleManagerAssessment}
 											className='action-btn'
 										></OKRButton>
 									</ListItem>
@@ -485,6 +506,27 @@ export const TeamsAssessment = (props: any) => {
 					)}
 				</>
 			)}
+
+			<OKRDrawer
+				open={openSnapshot}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('Performance Snapshot')}
+				// loader={loader}
+				children={
+					<Box className='drawer-inner-content'>
+						<UserSnapshot user={selectedUser} isTeamAssessment={true} />
+					</Box>
+				}
+				// isSaveButtonDisabled={
+				// 	isSaveInProgress === true ||
+				// 	(selectedAddNewUserTab === 2 && uploadFileData.fileName === '') ||
+				// 	(selectedAddNewUserTab === 2 && uploadFileData.fileUploaded)
+				// }
+				// saveButtonText={isEditForm ? t('update') : t('saveBtn')}
+				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+			/>
 		</>
 	);
 };
