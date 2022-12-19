@@ -217,7 +217,7 @@ export const TeamsAssessment = (props: any) => {
 						</List>
 					</Box>
 					<TableContainer className='team-assessment-listing'>
-						<Table >
+						<Table>
 							<TableHead>
 								<TableRow>
 									<TableCell align='center' id={`team-assessment-cell-1`} className='user-col1 '>
@@ -446,7 +446,7 @@ export const TeamsAssessment = (props: any) => {
 							<Box className='bulk-user-selected'>
 								<Typography variant='body1'>
 									<TickIcon />
-									{/* {checkedUser && checkedUser.length} */} {t('selectedLabel')} 
+									{/* {checkedUser && checkedUser.length} */} {t('selectedLabel')}
 								</Typography>
 							</Box>
 							<Box className='bulk-user-action'>

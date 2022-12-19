@@ -5,9 +5,10 @@ import {
 	CommittedColoredIcon,
 	FinalAssessmentIcon,
 	ManagerAssessmentIcon,
+	PerformanceIcon,
 	SelfAssessmentIcon,
 } from '../../../config/svg/AssessmentSvg';
-import { PerformanceIcon } from '../../../config/svg/CommonSvg';
+import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import '../../../styles/pages/perform/assessmentHeaderBox.scss';
 
 export const AssessmentHeader = (props: any) => {
@@ -81,7 +82,7 @@ export const AssessmentHeader = (props: any) => {
 				<Box className='assessment-right-box'>
 					<Box className='box-content'>
 						<Box className='icon request-1on1-icon'>
-							<FinalAssessmentIcon />
+							<RequestOneOnOneIcon2 />
 						</Box>
 						<Typography variant='h5'>Request 1on1</Typography>
 					</Box>

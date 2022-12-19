@@ -1,0 +1,81 @@
+@import '../../sass-utils/variables';
+.perform-assess-head {
+	padding: 20px 0;
+	@include flex;
+	@include justify-content(space-between);
+	.perform-assess-head-left {
+		@include flex;
+		@include align-items(flex-end);
+		.MuiTypography-h2 {
+			margin-right: 15px;
+		}
+	}
+	.perform-assess-head-right {
+	}
+}
+.perform-assess-content-area {
+	.assessment-ques-list {
+		table {
+			border-collapse: collapse;
+			.assessment-table-tbody {
+				padding: 25px;
+				background: $color-white;
+				border: 1.4px solid $color-border-tile;
+				@include border-radius(6px);
+				table {
+					.MuiTableCell-root {
+						min-width: 300px;
+						padding: 0px;
+						border: 0px;
+						// &:first-child {
+						// 	min-width: 230px;
+						// 	left: 0;
+						// 	position: -webkit-sticky !important;
+						// 	position: sticky !important;
+						// 	z-index: 9;
+						// 	width: 330px;
+						// }
+					}
+					> tbody {
+						> tr {
+							> td {
+								&:first-child {
+									padding-left: 45px;
+									min-width: 230px;
+									left: 0;
+									position: -webkit-sticky !important;
+									position: sticky !important;
+									z-index: 9;
+									width: 330px;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		.assessment-ques {
+			.assessment-preview-index {
+				margin-left: -84px;
+				// position: absolute;
+				// right: 100%;
+				// top: 26px;
+				width: 30px;
+				height: 30px;
+				z-index: 1;
+				background: $color-white;
+				border: 1.4px solid $color-primary1;
+				@include border-radius(100%);
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+				color: $color-primary1;
+				font-size: $font-size-h5;
+			}
+		}
+	}
+
+	tr {
+		height: 50px;
+	}
+}
