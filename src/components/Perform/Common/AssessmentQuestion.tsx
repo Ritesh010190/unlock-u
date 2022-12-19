@@ -9,10 +9,10 @@ import {
 	TableContainer,
 	TableHead,
 	TableRow,
+	TextareaAutosize,
 	Typography,
 } from '@material-ui/core';
 import '../../../styles/pages/perform/performanceAssessment.scss';
-import '../../../styles/pages/perform/my-teams-assessment.scss';
 import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
@@ -176,7 +176,7 @@ export const AssessmentQuestion = (props: any) => {
 					</Table>
 				</TableContainer> */}
 				<Box className='assessment-ques-list-area'>
-					<TableContainer className='assessment-ques-list'>
+					<TableContainer>
 						<Table>
 							<TableBody>
 								<Fragment>
@@ -190,11 +190,12 @@ export const AssessmentQuestion = (props: any) => {
 											<Box className='cell-wrap'></Box>
 										</TableCell>
 									</TableRow>
-									<TableRow>
+									<TableRow className='assessment-ques-list'>
 										<TableCell colSpan={2}>
 											<TableRow className='assessment-ques-row'>
 												<TableCell>
 													<Box className='cell-wrap'>
+														<Typography className='assessment-preview-index'>1</Typography>
 														<Typography>
 															I possess and apply the expertise, experience, and background to achieve solid results.{' '}
 														</Typography>
@@ -219,7 +220,56 @@ export const AssessmentQuestion = (props: any) => {
 											<TableRow className='assessment-ques-row'>
 												<TableCell>
 													<Box className='cell-wrap'>
+														<Typography className='assessment-preview-index'>2</Typography>
 														<Typography>I work effectively and efficiently.</Typography>
+													</Box>
+												</TableCell>
+												<TableCell>
+													<Box className='cell-wrap'>
+														<Box className='assessment-rating-box'>
+															<Rating
+																name='assessment-rating'
+																size='large'
+																icon={<StarFilledIcon />}
+																emptyIcon={<StarBorderIcon />}
+															/>
+														</Box>
+													</Box>
+												</TableCell>
+											</TableRow>
+											<TableRow>
+												<TableCell colSpan={2} className='row-space'></TableCell>
+											</TableRow>
+											<TableRow className='assessment-ques-row'>
+												<TableCell>
+													<Box className='cell-wrap'>
+														<Typography className='assessment-preview-index'>3</Typography>
+														<Typography>
+															I demonstrate the aptitude and competence to carry out my job responsibilities.
+														</Typography>
+													</Box>
+												</TableCell>
+												<TableCell>
+													<Box className='cell-wrap'>
+														<Box className='assessment-rating-box'>
+															<Rating
+																name='assessment-rating'
+																size='large'
+																icon={<StarFilledIcon />}
+																emptyIcon={<StarBorderIcon />}
+															/>
+														</Box>
+													</Box>
+												</TableCell>
+											</TableRow>
+											<TableRow>
+												<TableCell colSpan={2} className='row-space'></TableCell>
+											</TableRow>
+											<TableRow className='assessment-ques-row'>
+												<TableCell>
+													<Box className='cell-wrap'>
+														<Typography className='assessment-preview-index'>4</Typography>
+														<Typography>I am flexible and receptive regarding new ideas and approaches.</Typography>
 													</Box>
 												</TableCell>
 												<TableCell>
@@ -240,13 +290,128 @@ export const AssessmentQuestion = (props: any) => {
 											</TableRow>
 										</TableCell>
 									</TableRow>
+									<TableRow className='assessment-ques-header'>
+										<TableCell>
+											<Box className='cell-wrap'>
+												<Typography variant='subtitle1'>Performance Feedback Questions</Typography>
+											</Box>
+										</TableCell>
+										<TableCell>
+											<Box className='cell-wrap'></Box>
+										</TableCell>
+									</TableRow>
+									<TableRow className='assessment-ques-list'>
+										<TableCell colSpan={2}>
+											<TableRow className='assessment-ques-row'>
+												<TableCell>
+													<Box className='cell-wrap'>
+														<Typography className='assessment-preview-index'>1</Typography>
+														<Typography>
+															What do I do that is most/least helpful for you when it comes to completing your work?
+														</Typography>
+													</Box>
+												</TableCell>
+												<TableCell>
+													<Box className='cell-wrap'>
+														<TextareaAutosize
+															className='response-input-field'
+															aria-label='minimum height'
+															minRows={3}
+															readOnly={true}
+															disabled={true}
+															placeholder='Write your response'
+														/>
+													</Box>
+												</TableCell>
+											</TableRow>
+											<TableRow>
+												<TableCell colSpan={2} className='row-space'></TableCell>
+											</TableRow>
+											<TableRow className='assessment-ques-row'>
+												<TableCell>
+													<Box className='cell-wrap'>
+														<Typography className='assessment-preview-index'>2</Typography>
+														<Typography>What can we do to improve our relationship?</Typography>
+													</Box>
+												</TableCell>
+												<TableCell>
+													<Box className='cell-wrap'>
+														<TextareaAutosize
+															className='response-input-field'
+															aria-label='minimum height'
+															minRows={3}
+															readOnly={true}
+															disabled={true}
+															placeholder='Write your response'
+														/>
+													</Box>
+												</TableCell>
+											</TableRow>
+											<TableRow>
+												<TableCell colSpan={2} className='row-space'></TableCell>
+											</TableRow>
+											<TableRow className='assessment-ques-row'>
+												<TableCell>
+													<Box className='cell-wrap'>
+														<Typography className='assessment-preview-index'>3</Typography>
+														<Typography>
+															Do you cultivate positive relationships? How willing are you to learn from others? Do you
+															recognize how personal behaviors and emotions impact others?
+														</Typography>
+													</Box>
+												</TableCell>
+												<TableCell>
+													<Box className='cell-wrap'>
+														<TextareaAutosize
+															className='response-input-field'
+															aria-label='minimum height'
+															minRows={3}
+															readOnly={true}
+															disabled={true}
+															placeholder='Write your response'
+														/>
+													</Box>
+												</TableCell>
+											</TableRow>
+											<TableRow>
+												<TableCell colSpan={2} className='row-space'></TableCell>
+											</TableRow>
+											<TableRow className='assessment-ques-row'>
+												<TableCell>
+													<Box className='cell-wrap'>
+														<Typography className='assessment-preview-index'>4</Typography>
+														<Typography>
+															Do you convey your thoughts clearly and respectfully? Do you demonstrate effective
+															listening skills?
+														</Typography>
+													</Box>
+												</TableCell>
+												<TableCell>
+													<Box className='cell-wrap'>
+														<TextareaAutosize
+															className='response-input-field'
+															aria-label='minimum height'
+															minRows={3}
+															readOnly={true}
+															disabled={true}
+															placeholder='Write your response'
+														/>
+													</Box>
+												</TableCell>
+											</TableRow>
+											<TableRow>
+												<TableCell colSpan={2} className='row-space'></TableCell>
+											</TableRow>
+										</TableCell>
+									</TableRow>
 								</Fragment>
 							</TableBody>
 						</Table>
 					</TableContainer>
 					<Box className='assessment-footer-action'>
 						<Typography variant='h6' className='font-weight-normal'>
-							Note: Your team members will be able to see final rating.
+							Note: You can modify your responses multiple before submitting. Your manager and HR will be able to see
+							your assessment responses..
 						</Typography>
 						<OKRButton className='btn-primary' id={'btn-save'} text={'Submit'} />
 					</Box>
