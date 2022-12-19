@@ -409,12 +409,10 @@
 			.dropdown-button {
 				border-color: transparent;
 				border-radius: 0px 0px 6px 6px;
-				//border: 1.4px solid #39a3fa;
-				//border-top: 1.4px solid transparent;
 			}
 		}
 		.dropdown-button {
-			z-index: 9;
+			z-index: 1;
 			transition: none;
 			&.button-placeholder {
 				color: rgba($color-primary2, 0.3);
