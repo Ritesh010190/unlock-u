@@ -5,6 +5,7 @@ const INITIAL_STATE = {
     multipleAssessmentResponse: [],
     employeeAssessmentResponse: [],
     performanceAlert: null,
+    performanceCycle: null,
 };
 
 export default function performReducer(state = INITIAL_STATE, action) {
@@ -88,6 +89,11 @@ export default function performReducer(state = INITIAL_STATE, action) {
             return {
                 ...state,
                 performanceAlert: null,
+            };
+        case actionTypes.SET_PERFORMANCE_CYCLE:
+            return {
+                ...state,
+                performanceCycle: action.payload,
             };
         default:
             return state;

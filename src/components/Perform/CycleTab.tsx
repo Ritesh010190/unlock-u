@@ -4,12 +4,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Box, MobileStepper, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
-import { getPerfomanceCycleList } from '../../action/perform';
+import { getPerfomanceCycleList, setPerformaceCurrentCycle } from '../../action/perform';
 import { DownArrowIcon, LeftArrow, RightArrow } from '../../config/svg/ArrowSvg';
 import { getMonthDateYear } from '../../config/utils';
 
 export const CycleTab = (props: any) => {
-	const { setCycleData } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { employeeAssessmentCycleList } = useSelector((state: any) => state.performReducer);
@@ -18,7 +17,7 @@ export const CycleTab = (props: any) => {
 
 	useEffect(() => {
 		if (employeeAssessmentCycleList && employeeAssessmentCycleList[activeStep]) {
-			setCycleData(employeeAssessmentCycleList[activeStep]);
+			dispatch(setPerformaceCurrentCycle(employeeAssessmentCycleList[activeStep]))
 		}
 	}, [activeStep]);
 

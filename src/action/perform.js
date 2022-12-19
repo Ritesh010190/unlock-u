@@ -25,7 +25,8 @@ import {
 	GET_PERFORMANCE_ALERT_PENDING,
 	GET_PERFORMANCE_ALERT_SUCCESS,
 	GET_PERFORMANCE_ALERT_FAILED,
-	RESET_TEAM_ASSESSMENT
+	RESET_TEAM_ASSESSMENT,
+    SET_PERFORMANCE_CYCLE,
 } from './actionTypes';
 
 const getAssessTeamListPending = () => ({
@@ -189,3 +190,9 @@ export const getPerfomanceAlert = () => {
 			});
 	};
 };
+
+
+export const setPerformaceCurrentCycle = (payload) => ({
+    type: SET_PERFORMANCE_CYCLE,
+    payload,
+});
