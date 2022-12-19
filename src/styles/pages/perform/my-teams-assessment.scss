@@ -1,7 +1,7 @@
 @import '../../sass-utils/variables';
 /**my-teams-assessment-head css start here**/
 .my-teams-assessment-head {
-	padding: 30px 0;
+	padding: 20px 0;
 	@include flex;
 	@include align-items(center);
 	.MuiTypography-root.alert-text {
@@ -47,7 +47,8 @@
 	box-shadow: none;
 	background: none;
 	@include custom-scrollbar-small-height;
-	padding-bottom: 2.5em;
+	padding-bottom: 2em;
+	max-height: calc(100vh - 150px);
 	table {
 		position: relative;
 		border-collapse: separate; /* Don't collapse */
@@ -159,12 +160,16 @@
 			border-left: 0px;
 			background: $color-secondary2;
 			left: 0;
+			top: 0px;
 			position: sticky;
+			position: -webkit-sticky;
+			z-index: 2;
 			&:first-child {
 				border-top: 0px;
 				//	border-right: 0px;
 				//padding-left: 11px;
 				border-left: 1.4px solid transparent;
+				z-index: 99;
 			}
 			&:nth-child(2) {
 				//border-left: 1.4px solid transparent;
@@ -272,6 +277,7 @@
 					background-color: $color-white;
 					//padding: 0px 30px 20px;
 					padding-top: 0px;
+					padding-bottom: 15px;
 				}
 			}
 			.team-assessment-row {
@@ -280,7 +286,7 @@
 					background: $color-bg-form;
 					//padding: 20px 30px;
 					&:first-child {
-						background: $color-bg-form;
+						//background: $color-bg-form;
 						//@include border-radius(6px 0 0 6px);
 					}
 					&:nth-child(2) {

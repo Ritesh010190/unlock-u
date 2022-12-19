@@ -27,7 +27,7 @@ export const Perform = (props: any) => {
 	const [selectedDateRange, setSelectedDateRange] = useState(null);
 	const [tabSelected, setTabSelected] = useState(0);
 
-	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
 
 	const resetCalendarDate = () => {
 		//setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
@@ -66,49 +66,14 @@ export const Perform = (props: any) => {
 						<Box className='page-subheader-title'>
 							<Typography variant='h2'>{t('performLabel')}</Typography>
 						</Box>
-						<PerformTabs tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
+						<PerformTabs
+							performanceAlert={performanceAlert}
+							tabSelected={tabSelected}
+							handleTabChange={handleTabChange}
+							{...props}
+						/>
 					</Box>
 					<Box className='page-subheader-right'>
-						{userSelectedCycle && tabSelected === 1 ? (
-							<>
-								<Box className='engage-calender'>
-									<ReactDateRangePicker
-										type={'ContributorList'}
-										selectedCycleDetails={userSelectedCycle || {}}
-										startDateValue={startDateValue || new Date()}
-										endDateValue={currentDate || new Date()}
-										minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
-										maximumDate={currentDate ? new Date(currentDate) : new Date()}
-										handleDateSelection={(
-											range: any,
-											start: any,
-											end: any,
-											selectionType: any,
-											isCycleChanged: any
-										) => {
-											range && setSelectedDateRange(range);
-										}}
-										isDateRangeTextFieldVisible={true}
-										isOnlyDueDateVisible={false}
-										allCycleDetails={[]}
-										isCycleVisible={false}
-										isEndOfMonthVisible={false}
-										numberOfCalendars={Enums.TWO}
-										selectionType={'range'}
-										selectedDateRange={selectedDateRange}
-										setSelectedDateRange={setSelectedDateRange}
-									/>
-								</Box>
-								<OKRButton
-									className='btn-circle-blue'
-									icon={<ResetIcon />}
-									title={'Reset Dates'}
-									handleClick={resetCalendarDate}
-								/>
-							</>
-						) : (
-							<></>
-						)}
 						<CycleTab {...props} />
 					</Box>
 				</Box>
@@ -118,7 +83,11 @@ export const Perform = (props: any) => {
 					{performanceCycle && <EmployeeAssessment {...props} />}
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={1}>
-					<TeamsAssessment tabSelected={tabSelected} />
+					<TeamsAssessment
+						key={performanceCycle?.performanceCycleId}
+						cycleData={performanceCycle}
+						tabSelected={tabSelected}
+					/>
 				</PerformTabPanel>
 			</Box>
 		</>

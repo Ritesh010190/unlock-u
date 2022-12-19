@@ -22,6 +22,7 @@ import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 
 export const MultipleFinalAssessment = (props: any) => {
+	const { handleBack } = props;
 	const { t } = useTranslation();
 	const [open, setOpen] = React.useState<Boolean>(false);
 
@@ -36,7 +37,7 @@ export const MultipleFinalAssessment = (props: any) => {
 			<Box className='page-sub-head'>
 				<Box className='back-to-main'>
 					<Typography variant='body2'>
-						<Link id='back-btn'>
+						<Link id='back-btn' onClick={handleBack}>
 							<BackArrow /> {t('back')}
 						</Link>
 					</Typography>
