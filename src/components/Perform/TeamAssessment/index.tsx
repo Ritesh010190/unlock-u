@@ -14,7 +14,6 @@ import {
 	TableRow,
 	TableCell,
 	TableBody,
-	Button,
 	Tooltip,
 } from '@material-ui/core';
 import { getMultipleAssessment, getTeamAssessmentList } from '../../../action/perform';
@@ -37,9 +36,12 @@ import {
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { RequestOneOnOneIcon } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultipleAssessment } from './MultipleAssessment';
+import { OKRDrawer } from '../../Common/OKRDrawer';
+import { UserSnapshot } from '../Snapshot';
 import { MultipleFinalAssessment } from './MultipleFinalAssessment';
 
 export const TeamsAssessment = (props: any) => {
+	const { tabSelected } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const { teamAssessmentResponse, multipleAssessmentResponse } = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
@@ -50,6 +52,10 @@ export const TeamsAssessment = (props: any) => {
 	const [sortingColumn, setSortingColumn] = useState('firstName');
 	const [showBulkOption, setShowBulkOption] = useState(false);
 	const [showManagerAssessment, setShowManagerAssessment] = useState(false);
+	const [checkedUser, setCheckedUser] = useState(0);
+	const [openSnapshot, setOpenSnapshot] = useState(false);
+	const [selectedUser, setSelectedUser] = useState({});
+
 	useEffect(() => {
 		if (teamAssessmentResponse.assessmentDetailsResponse && teamAssessmentResponse.assessmentDetailsResponse.length) {
 			dispatch(showLoader(false));
@@ -86,7 +92,8 @@ export const TeamsAssessment = (props: any) => {
 				};
 			});
 		setUserList(updateCheck);
-		if (checked) {
+		setCheckedUser(updateCheck.length);
+		if (checked && userList.length >= 2) {
 			setShowBulkOption(true);
 		} else {
 			setShowBulkOption(false);
@@ -98,6 +105,7 @@ export const TeamsAssessment = (props: any) => {
 		let updateCheck = [...userList];
 		updateCheck[index].isChecked = checked;
 		let findChecked = updateCheck.filter((item: any) => item.isChecked).length;
+		setCheckedUser(findChecked);
 		if (findChecked > 1) {
 			setShowBulkOption(true);
 		} else {
@@ -177,20 +185,38 @@ export const TeamsAssessment = (props: any) => {
 			employeeIds: userFilter,
 		};
 		dispatch(getMultipleAssessment(data));
+		setShowManagerAssessment(true);
 	};
 
 	useEffect(() => {
 		if (multipleAssessmentResponse && multipleAssessmentResponse.length) {
-			setShowManagerAssessment(true);
+			// setShowManagerAssessment(true);
 			dispatch(showLoader(false));
 		}
 	}, [multipleAssessmentResponse]);
+
+	const handleBack = () => {
+		setShowManagerAssessment(false);
+	};
+
+	const handleSnapshot = (e: any, user: any) => {
+		setSelectedUser(user);
+		setOpenSnapshot(true);
+	};
+
+	const handleDrawerClose = (e: any, type: any) => {
+		setOpenSnapshot(false);
+	};
 
 	return (
 		<>
 			<MultipleFinalAssessment {...props} />
 			{showManagerAssessment ? (
-				<MultipleAssessment userDetail={userDetail} multipleAssessmentResponse={multipleAssessmentResponse} />
+				<MultipleAssessment
+					handleBack={handleBack}
+					userDetail={userDetail}
+					multipleAssessmentResponse={multipleAssessmentResponse}
+				/>
 			) : (
 				<>
 					<Box className='my-teams-assessment-head'>
@@ -198,9 +224,9 @@ export const TeamsAssessment = (props: any) => {
 							<AlertInfoIcon /> {t('daysRemaining', { totalDays: `8` })}
 						</Typography>
 						<List disablePadding>
-							{teamAssessmentResponse?.performnaceRoleEmployeeResponse &&
-								teamAssessmentResponse?.performnaceRoleEmployeeResponse.length &&
-								teamAssessmentResponse?.performnaceRoleEmployeeResponse.map((item: any, index: any) => (
+							{teamAssessmentResponse?.performanceRoleEmployeeResponse &&
+								teamAssessmentResponse?.performanceRoleEmployeeResponse.length &&
+								teamAssessmentResponse?.performanceRoleEmployeeResponse.map((item: any, index: any) => (
 									<ListItem key={index}>
 										<OKRButton
 											className='filter-grey-btn'
@@ -406,10 +432,14 @@ export const TeamsAssessment = (props: any) => {
 															''
 														) : user.finalRatingId > 0 ? (
 															<Typography>
-																{user.finalScore}% <span className='short-text'>{user.finalRating}</span>`
+																{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted
+																	? user.selfAssessmentScore
+																	: user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted
+																	? 'Done'
+																	: '--'}
 															</Typography>
 														) : (
-															<OKRButton className={'btn-link'} text={'Take Assessment'} />
+															<></>
 														)}
 													</Box>
 												</TableCell>
@@ -420,8 +450,10 @@ export const TeamsAssessment = (props: any) => {
 															icon={<PerformUserMgtIcon />}
 															title={'View Performance Snapshot'}
 															tooltipClassName='tooltip-layout3'
+															handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
 														/>
 														<OKRButton
+															disabled
 															className='icon-btn'
 															icon={<RequestOneOnOneIcon />}
 															title={t('requestOnetoOne')}
@@ -447,7 +479,7 @@ export const TeamsAssessment = (props: any) => {
 							<Box className='bulk-user-selected'>
 								<Typography variant='body1'>
 									<TickIcon />
-									{/* {checkedUser && checkedUser.length} */} {t('selectedLabel')}
+									{checkedUser} {t('selectedLabel')}
 								</Typography>
 							</Box>
 							<Box className='bulk-user-action'>
@@ -474,6 +506,27 @@ export const TeamsAssessment = (props: any) => {
 					)}
 				</>
 			)}
+
+			<OKRDrawer
+				open={openSnapshot}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('Performance Snapshot')}
+				// loader={loader}
+				children={
+					<Box className='drawer-inner-content'>
+						<UserSnapshot user={selectedUser} isTeamAssessment={true} />
+					</Box>
+				}
+				// isSaveButtonDisabled={
+				// 	isSaveInProgress === true ||
+				// 	(selectedAddNewUserTab === 2 && uploadFileData.fileName === '') ||
+				// 	(selectedAddNewUserTab === 2 && uploadFileData.fileUploaded)
+				// }
+				// saveButtonText={isEditForm ? t('update') : t('saveBtn')}
+				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+			/>
 		</>
 	);
 };

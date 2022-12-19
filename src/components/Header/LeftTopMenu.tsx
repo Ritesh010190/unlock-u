@@ -263,7 +263,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					</ListItem>
 				)}
 
-				{/* <ListItem>
+				<ListItem>
 					<LeftMenuItem
 						btnIcon={<PerformanceIcon />}
 						btnTooltip={t('performanceLabel')}

@@ -9,14 +9,14 @@ import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import { PerformTabPanel, PerformTabs } from './PerformTabs';
-import { currentEngageTabs } from '../../action/common';
+import { currentDashboardTab, currentEngageTabs } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
+import { resetTeamAssessmentList } from '../../action/perform';
 import { EmployeeAssessment } from './EmployeeAssessment';
 import { getEmployeeAssessmentList, getPerfomanceCycleList } from '../../action/perform';
 import { CycleTab } from './CycleTab';
 
 export const Perform = (props: any) => {
-	
 	const [cycleData, setCycleData] = useState<any>(null);
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const { checkInData } = useSelector((state: any) => state.okrReducer);
@@ -33,8 +33,9 @@ export const Perform = (props: any) => {
 		//setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
 	};
 	const handleTabChange = (event: any, newValue: any) => {
-		dispatch(currentEngageTabs(newValue));
+		dispatch(currentDashboardTab(newValue));
 		setTabSelected(newValue);
+		dispatch(resetTeamAssessmentList());
 	};
 
 	useEffect(() => {
@@ -112,7 +113,7 @@ export const Perform = (props: any) => {
 						) : (
 							<></>
 						)}
-						<CycleTab {...props} setCycleData = {setCycleData} />
+						<CycleTab {...props} setCycleData={setCycleData} />
 					</Box>
 				</Box>
 			</Box>
@@ -121,7 +122,7 @@ export const Perform = (props: any) => {
 					{cycleData && <EmployeeAssessment {...props} cycleData={cycleData} />}
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={1}>
-					<TeamsAssessment />
+					<TeamsAssessment tabSelected={tabSelected} />
 				</PerformTabPanel>
 			</Box>
 		</>

@@ -295,3 +295,10 @@
 	@include justify-content(space-between);
 	@include align-items(flex-start);
 }
+
+.chartContainer{
+	.highcharts-container{
+		height: 100% !important;
+		width: 100% !important;
+	}
+}
