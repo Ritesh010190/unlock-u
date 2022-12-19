@@ -2,8 +2,11 @@ import {
 	Avatar,
 	Box,
 	Button,
+	ClickAwayListener,
 	FormControlLabel,
 	Link,
+	List,
+	ListItem,
 	Table,
 	TableBody,
 	TableCell,
@@ -14,13 +17,21 @@ import {
 } from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
+import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 
 export const MultipleFinalAssessment = (props: any) => {
 	const { handleBack } = props;
 	const { t } = useTranslation();
+	const [open, setOpen] = React.useState<Boolean>(false);
 
+	const handleClick = (type: number) => {
+		setOpen((prev: Boolean) => !prev);
+	};
+	const handleClickAway = () => {
+		setOpen(false);
+	};
 	return (
 		<>
 			<Box className='page-sub-head'>
@@ -145,11 +156,61 @@ export const MultipleFinalAssessment = (props: any) => {
 									<TableCell className='user-col2'>
 										<Box className='cell-wrap'>
 											<Typography>7.0</Typography>
+											<Box className={`ques-type-selection custom-type-dropdown-bottom ${open ? 'active' : ''}`}>
+												<OKRButton
+													className={'dropdown-button button-placeholder'}
+													text={'- Select -'}
+													icon={<BottomArrowIcon />}
+													handleClick={() => handleClick(0)}
+												></OKRButton>
+												{open && (
+													<ClickAwayListener onClickAway={handleClickAway}>
+														<Box className='ques-type-dropdown'>
+															<List component='div' disablePadding>
+																<ListItem component='div'>
+																	<Typography>3.0</Typography>
+																</ListItem>
+																<ListItem component='div'>
+																	<Typography>4.0</Typography>
+																</ListItem>
+																<ListItem component='div'>
+																	<Typography>5.0</Typography>
+																</ListItem>
+															</List>
+														</Box>
+													</ClickAwayListener>
+												)}
+											</Box>
 										</Box>
 									</TableCell>
 									<TableCell className='user-col3'>
 										<Box className='cell-wrap'>
 											<Typography>7.0</Typography>
+											<Box className={`ques-type-selection custom-type-dropdown-bottom ${open ? 'active' : ''}`}>
+												<OKRButton
+													className={'dropdown-button button-placeholder'}
+													text={'- Select -'}
+													icon={<BottomArrowIcon />}
+													handleClick={() => handleClick(0)}
+												></OKRButton>
+												{open && (
+													<ClickAwayListener onClickAway={handleClickAway}>
+														<Box className='ques-type-dropdown'>
+															<List component='div' disablePadding>
+																<ListItem component='div'>
+																	<Typography>3.0</Typography>
+																</ListItem>
+																<ListItem component='div'>
+																	<Typography>4.0</Typography>
+																</ListItem>
+																<ListItem component='div'>
+																	<Typography>5.0</Typography>
+																</ListItem>
+															</List>
+														</Box>
+													</ClickAwayListener>
+												)}
+											</Box>
 										</Box>
 									</TableCell>
 								</TableRow>

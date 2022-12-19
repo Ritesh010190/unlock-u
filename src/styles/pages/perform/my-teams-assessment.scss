@@ -255,6 +255,9 @@
 			.cell-wrap {
 				display: block;
 				//padding: 0px !important;
+				.custom-type-dropdown-bottom {
+					margin-top: 10px;
+				}
 			}
 			.MuiTableCell-root {
 				&:first-child {
@@ -268,6 +271,7 @@
 				&.MuiTableCell-head {
 					background-color: $color-white;
 					//padding: 0px 30px 20px;
+					padding-top: 0px;
 				}
 			}
 			.team-assessment-row {
@@ -295,8 +299,8 @@
 	@include align-items(flex-start);
 }
 
-.chartContainer{
-	.highcharts-container{
+.chartContainer {
+	.highcharts-container {
 		height: 100% !important;
 		width: 100% !important;
 	}

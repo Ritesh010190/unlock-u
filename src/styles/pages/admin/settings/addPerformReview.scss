@@ -404,4 +404,39 @@
 			}
 		}
 	}
+	&.custom-type-dropdown-bottom {
+		&.active {
+			.dropdown-button {
+				border-color: transparent;
+				border-radius: 0px 0px 6px 6px;
+				//border: 1.4px solid #39a3fa;
+				//border-top: 1.4px solid transparent;
+			}
+		}
+		.dropdown-button {
+			z-index: 9;
+			transition: none;
+			&.button-placeholder {
+				color: rgba($color-primary2, 0.3);
+			}
+		}
+		.ques-type-dropdown {
+			z-index: initial;
+			top: auto;
+			bottom: -2px;
+			padding-bottom: 41px;
+			padding-top: 0px;
+			min-width: 242px;
+			left: -2px;
+			.MuiList-root {
+				border-radius: 0px;
+				max-height: 198px;
+				.MuiListItem-root {
+					&:last-child {
+						border-bottom: 1.4px solid #efefef;
+					}
+				}
+			}
+		}
+	}
 }
