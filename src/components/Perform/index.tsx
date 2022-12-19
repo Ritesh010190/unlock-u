@@ -13,11 +13,9 @@ import { currentDashboardTab, currentEngageTabs } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
 import { resetTeamAssessmentList } from '../../action/perform';
 import { EmployeeAssessment } from './EmployeeAssessment';
-import { getEmployeeAssessmentList, getPerfomanceCycleList } from '../../action/perform';
 import { CycleTab } from './CycleTab';
 
 export const Perform = (props: any) => {
-	const [cycleData, setCycleData] = useState<any>(null);
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const { checkInData } = useSelector((state: any) => state.okrReducer);
 	const { t } = useTranslation();
@@ -28,6 +26,8 @@ export const Perform = (props: any) => {
 
 	const [selectedDateRange, setSelectedDateRange] = useState(null);
 	const [tabSelected, setTabSelected] = useState(0);
+
+	const { performanceCycle } = useSelector((state: any) => state.performReducer);
 
 	const resetCalendarDate = () => {
 		//setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
@@ -41,10 +41,6 @@ export const Perform = (props: any) => {
 	useEffect(() => {
 		setTabSelected(dashboardCurrentTab);
 	}, [dashboardCurrentTab]);
-
-	useEffect(() => {
-		dispatch(getPerfomanceCycleList());
-	}, []);
 
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPageHeader);
@@ -113,13 +109,13 @@ export const Perform = (props: any) => {
 						) : (
 							<></>
 						)}
-						<CycleTab {...props} setCycleData={setCycleData} />
+						<CycleTab {...props} />
 					</Box>
 				</Box>
 			</Box>
 			<Box className='pad-container'>
 				<PerformTabPanel value={tabSelected} index={0}>
-					{cycleData && <EmployeeAssessment {...props} cycleData={cycleData} />}
+					{performanceCycle && <EmployeeAssessment {...props} />}
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={1}>
 					<TeamsAssessment tabSelected={tabSelected} />

@@ -4,6 +4,8 @@ const INITIAL_STATE = {
     teamAssessmentResponse: [],
     multipleAssessmentResponse: [],
     employeeAssessmentResponse: [],
+    performanceAlert: null,
+    performanceCycle: null,
 };
 
 export default function performReducer(state = INITIAL_STATE, action) {
@@ -72,6 +74,26 @@ export default function performReducer(state = INITIAL_STATE, action) {
             return {
                 ...state,
                 employeeAssessmentCycleList: [],
+            };
+        case actionTypes.GET_PERFORMANCE_ALERT_PENDING:
+            return {
+                ...state,
+                performanceAlert: null,
+            };
+        case actionTypes.GET_PERFORMANCE_ALERT_SUCCESS:
+            return {
+                ...state,
+                performanceAlert: action.payload.entity,
+            };
+        case actionTypes.GET_PERFORMANCE_ALERT_FAILED:
+            return {
+                ...state,
+                performanceAlert: null,
+            };
+        case actionTypes.SET_PERFORMANCE_CYCLE:
+            return {
+                ...state,
+                performanceCycle: action.payload,
             };
         default:
             return state;
