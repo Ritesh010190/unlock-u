@@ -1208,5 +1208,6 @@
 	"finalAssessment": "Final Assessment",
 	"takeManagerAssessment": "Take Manager Assessment",
 	"teamAssessmentNote": "Note: Some team members cannot be selected because their manager assessment is pending",
-	"takeFinalAssessment": "Take Final Assessment"
+	"takeFinalAssessment": "Take Final Assessment",
+	"overallLabel":"Overall"
 }
