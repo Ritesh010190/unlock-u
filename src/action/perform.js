@@ -1,8 +1,10 @@
 import {
-	getAssessmentTeamAPI,
-	getEmployeeAssessmentAPI,
-	GetMultipleAssessmentAPI,
-	getPerformCycleAPI,
+    getAssessmentTeamAPI,
+    getEmployeeAssessmentAPI,
+    GetMultipleAssessmentAPI,
+    getPerformCycleAPI,
+    saveRatingFeedbackAPI,
+    getPerformAlertAPI,
 } from '../services/OkrService';
 import {
 	GET_ACCESS_TEAM_LIST_FAILED,
@@ -20,129 +22,177 @@ import {
 	GET_PERFORMANCE_CYCLE_PENDING,
 	GET_PERFORMANCE_CYCLE_SUCCESS,
 	GET_PERFORMANCE_CYCLE_FAILED,
-	// import {
-	//     GET_ACCESS_TEAM_LIST_FAILED, GET_ACCESS_TEAM_LIST_PENDING, GET_ACCESS_TEAM_LIST_SUCCESS, GET_EMPLOYEE_ASSESSMENT_PENDING,
-	//     GET_EMPLOYEE_ASSESSMENT_SUCCESS, GET_EMPLOYEE_ASSESSMENT_FAILED, GET_PERFORMANCE_CYCLE_PENDING, GET_PERFORMANCE_CYCLE_SUCCESS,
-	//     GET_PERFORMANCE_CYCLE_FAILED
+	GET_PERFORMANCE_ALERT_PENDING,
+	GET_PERFORMANCE_ALERT_SUCCESS,
+	GET_PERFORMANCE_ALERT_FAILED,
+	RESET_TEAM_ASSESSMENT,
+    SET_PERFORMANCE_CYCLE,
 } from './actionTypes';
 
 const getAssessTeamListPending = () => ({
-	type: GET_ACCESS_TEAM_LIST_PENDING,
+    type: GET_ACCESS_TEAM_LIST_PENDING,
 });
 const getAssessTeamListCompleted = (payload) => ({
-	type: GET_ACCESS_TEAM_LIST_SUCCESS,
-	payload,
+    type: GET_ACCESS_TEAM_LIST_SUCCESS,
+    payload,
 });
 const getAssessTeamListFailed = (error) => ({
-	type: GET_ACCESS_TEAM_LIST_FAILED,
-	payload: error,
+    type: GET_ACCESS_TEAM_LIST_FAILED,
+    payload: error,
 });
 
 const getEmployeeAssesmentPending = () => ({
-	type: GET_EMPLOYEE_ASSESSMENT_PENDING,
+    type: GET_EMPLOYEE_ASSESSMENT_PENDING,
 });
 const getEmployeeAssesmentCompleted = (payload) => ({
-	type: GET_EMPLOYEE_ASSESSMENT_SUCCESS,
-	payload,
+    type: GET_EMPLOYEE_ASSESSMENT_SUCCESS,
+    payload,
 });
 const getEmployeeAssesmentFailed = (error) => ({
-	type: GET_EMPLOYEE_ASSESSMENT_FAILED,
-	payload: error,
+    type: GET_EMPLOYEE_ASSESSMENT_FAILED,
+    payload: error,
 });
 
 const getPerfomanceCyclePending = () => ({
-	type: GET_PERFORMANCE_CYCLE_PENDING,
+    type: GET_PERFORMANCE_CYCLE_PENDING,
 });
 const getPerfomanceCycleCompleted = (payload) => ({
-	type: GET_PERFORMANCE_CYCLE_SUCCESS,
-	payload,
+    type: GET_PERFORMANCE_CYCLE_SUCCESS,
+    payload,
 });
 const getPerfomanceCycleFailed = (error) => ({
-	type: GET_PERFORMANCE_CYCLE_FAILED,
+    type: GET_PERFORMANCE_CYCLE_FAILED,
+    payload: error,
+});
+
+const getPerfomanceAlertPending = () => ({
+	type: GET_PERFORMANCE_ALERT_PENDING,
+});
+const getPerfomanceAlertCompleted = (payload) => ({
+	type: GET_PERFORMANCE_ALERT_SUCCESS,
+	payload,
+});
+const getPerfomanceAlertFailed = (error) => ({
+	type: GET_PERFORMANCE_ALERT_FAILED,
 	payload: error,
 });
 
 export const getTeamAssessmentList = (data) => {
-	return (dispatch) => {
-		dispatch(getAssessTeamListPending());
-		return getAssessmentTeamAPI(data)
-			.then((response) => {
-				if (response.status === 200) {
-					dispatch(getAssessTeamListCompleted(response.data));
-				} else {
-					dispatch(getAssessTeamListFailed('error'));
-				}
-			})
-			.catch((error) => {
-				dispatch(getAssessTeamListFailed(error));
-			});
-	};
+    return (dispatch) => {
+        dispatch(getAssessTeamListPending());
+        return getAssessmentTeamAPI(data)
+            .then((response) => {
+                if (response.status === 200) {
+                    dispatch(getAssessTeamListCompleted(response.data));
+                } else {
+                    dispatch(getAssessTeamListFailed('error'));
+                }
+            })
+            .catch((error) => {
+                dispatch(getAssessTeamListFailed(error));
+            });
+    };
 };
 
 export const getEmployeeAssessment = (data) => {
-	return () => {
-		return getEmployeeAssessmentAPI(data);
-	};
+    return () => {
+        return getEmployeeAssessmentAPI(data);
+    };
 };
 
 const GetMultipleAssessmentPending = () => ({
-	type: GET_MULTIPLE_ASSESSMENT_PENDING,
+    type: GET_MULTIPLE_ASSESSMENT_PENDING,
 });
 const GetMultipleAssessmentCompleted = (payload) => ({
-	type: GET_MULTIPLE_ASSESSMENT_SUCCESS,
-	payload,
+    type: GET_MULTIPLE_ASSESSMENT_SUCCESS,
+    payload,
 });
 const GetMultipleAssessmentFailed = (error) => ({
-	type: GET_MULTIPLE_ASSESSMENT_FAILED,
-	payload: error,
+    type: GET_MULTIPLE_ASSESSMENT_FAILED,
+    payload: error,
 });
 
 export const getMultipleAssessment = (data) => {
-	return (dispatch) => {
-		dispatch(GetMultipleAssessmentPending());
-		return GetMultipleAssessmentAPI(data)
-			.then((response) => {
-				if (response.status === 200) {
-					dispatch(GetMultipleAssessmentCompleted(response.data));
-				} else {
-					dispatch(GetMultipleAssessmentFailed('error'));
-				}
-			})
-			.catch((error) => {
-				dispatch(GetMultipleAssessmentFailed(error));
-			});
-	};
+    return (dispatch) => {
+        dispatch(GetMultipleAssessmentPending());
+        return GetMultipleAssessmentAPI(data)
+            .then((response) => {
+                if (response.status === 200) {
+                    dispatch(GetMultipleAssessmentCompleted(response.data));
+                } else {
+                    dispatch(GetMultipleAssessmentFailed('error'));
+                }
+            })
+            .catch((error) => {
+                dispatch(GetMultipleAssessmentFailed(error));
+            });
+    };
 };
 export const getEmployeeAssessmentList = (data) => {
+    return (dispatch) => {
+        dispatch(getEmployeeAssesmentPending());
+        return getEmployeeAssessmentAPI(data)
+            .then((response) => {
+                if (response.status === 200) {
+                    dispatch(getEmployeeAssesmentCompleted(response.data));
+                } else {
+                    dispatch(getEmployeeAssesmentFailed('error'));
+                }
+            })
+            .catch((error) => {
+                dispatch(getEmployeeAssesmentFailed(error));
+            });
+    };
+};
+
+export const getPerfomanceCycleList = () => {
+    return (dispatch) => {
+        dispatch(getPerfomanceCyclePending());
+        return getPerformCycleAPI()
+            .then((response) => {
+                if (response.status === 200) {
+                    dispatch(getPerfomanceCycleCompleted(response.data));
+                } else {
+                    dispatch(getPerfomanceCycleFailed('error'));
+                }
+            })
+            .catch((error) => {
+                dispatch(getPerfomanceCycleFailed(error));
+            });
+    };
+};
+
+export const saveRatingFeedback = (data) => {
+    return () => {
+        return saveRatingFeedbackAPI(data);
+    };
+};
+
+export const resetTeamAssessmentList = () => {
+    return {
+        type: RESET_TEAM_ASSESSMENT,
+    };
+};
+
+export const getPerfomanceAlert = () => {
 	return (dispatch) => {
-		dispatch(getEmployeeAssesmentPending());
-		return getEmployeeAssessmentAPI(data)
+		dispatch(getPerfomanceAlertPending());
+		return getPerformAlertAPI()
 			.then((response) => {
 				if (response.status === 200) {
-					dispatch(getEmployeeAssesmentCompleted(response.data));
+					dispatch(getPerfomanceAlertCompleted(response.data));
 				} else {
-					dispatch(getEmployeeAssesmentFailed('error'));
+					dispatch(getPerfomanceAlertFailed('error'));
 				}
 			})
 			.catch((error) => {
-				dispatch(getEmployeeAssesmentFailed(error));
+				dispatch(getPerfomanceAlertFailed(error));
 			});
 	};
 };
 
-export const getPerfomanceCycleList = () => {
-	return (dispatch) => {
-		dispatch(getPerfomanceCyclePending());
-		return getPerformCycleAPI()
-			.then((response) => {
-				if (response.status === 200) {
-					dispatch(getPerfomanceCycleCompleted(response.data));
-				} else {
-					dispatch(getPerfomanceCycleFailed('error'));
-				}
-			})
-			.catch((error) => {
-				dispatch(getPerfomanceCycleFailed(error));
-			});
-	};
-};
+
+export const setPerformaceCurrentCycle = (payload) => ({
+    type: SET_PERFORMANCE_CYCLE,
+    payload,
+});

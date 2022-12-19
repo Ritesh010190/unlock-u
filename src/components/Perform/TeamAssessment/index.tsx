@@ -14,7 +14,6 @@ import {
 	TableRow,
 	TableCell,
 	TableBody,
-	Button,
 	Tooltip,
 } from '@material-ui/core';
 import { getMultipleAssessment, getTeamAssessmentList } from '../../../action/perform';
@@ -37,9 +36,12 @@ import {
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { RequestOneOnOneIcon } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultipleAssessment } from './MultipleAssessment';
+import { OKRDrawer } from '../../Common/OKRDrawer';
+import { UserSnapshot } from '../Snapshot';
 import { MultipleFinalAssessment } from './MultipleFinalAssessment';
 
 export const TeamsAssessment = (props: any) => {
+	const { tabSelected } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const { teamAssessmentResponse, multipleAssessmentResponse } = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
@@ -50,9 +52,16 @@ export const TeamsAssessment = (props: any) => {
 	const [sortingColumn, setSortingColumn] = useState('firstName');
 	const [showBulkOption, setShowBulkOption] = useState(false);
 	const [showManagerAssessment, setShowManagerAssessment] = useState(false);
+	const [checkedUser, setCheckedUser] = useState(0);
+	const [openSnapshot, setOpenSnapshot] = useState(false);
+	const [selectedUser, setSelectedUser] = useState({});
+	const [showNote, setShowNote] = useState(false);
+
 	useEffect(() => {
 		if (teamAssessmentResponse.assessmentDetailsResponse && teamAssessmentResponse.assessmentDetailsResponse.length) {
 			dispatch(showLoader(false));
+			let findDisabled = teamAssessmentResponse.assessmentDetailsResponse.find((item: any) => item.finalRatingId > 0);
+			setShowNote(findDisabled);
 			setUserList(teamAssessmentResponse.assessmentDetailsResponse);
 		}
 	}, [teamAssessmentResponse]);
@@ -86,7 +95,8 @@ export const TeamsAssessment = (props: any) => {
 				};
 			});
 		setUserList(updateCheck);
-		if (checked) {
+		setCheckedUser(updateCheck.length);
+		if (checked && userList.length >= 2) {
 			setShowBulkOption(true);
 		} else {
 			setShowBulkOption(false);
@@ -98,6 +108,7 @@ export const TeamsAssessment = (props: any) => {
 		let updateCheck = [...userList];
 		updateCheck[index].isChecked = checked;
 		let findChecked = updateCheck.filter((item: any) => item.isChecked).length;
+		setCheckedUser(findChecked);
 		if (findChecked > 1) {
 			setShowBulkOption(true);
 		} else {
@@ -172,25 +183,51 @@ export const TeamsAssessment = (props: any) => {
 				userFilter.push(item.employeeDetailsResponse.employeeId);
 			}
 		});
+		let updateList = userList.map((item: any) => {
+			return {
+				...item,
+				isChecked: false,
+			};
+		});
 		let data = {
 			performanceCycleId: 1,
 			employeeIds: userFilter,
 		};
 		dispatch(getMultipleAssessment(data));
+		setShowManagerAssessment(true);
+		setUserList(updateList);
+		setShowBulkOption(false);
 	};
 
 	useEffect(() => {
 		if (multipleAssessmentResponse && multipleAssessmentResponse.length) {
-			setShowManagerAssessment(true);
+			// setShowManagerAssessment(true);
 			dispatch(showLoader(false));
 		}
 	}, [multipleAssessmentResponse]);
+
+	const handleBack = () => {
+		setShowManagerAssessment(false);
+	};
+
+	const handleSnapshot = (e: any, user: any) => {
+		setSelectedUser(user);
+		setOpenSnapshot(true);
+	};
+
+	const handleDrawerClose = (e: any, type: any) => {
+		setOpenSnapshot(false);
+	};
 
 	return (
 		<>
 			{/* <MultipleFinalAssessment {...props} /> */}
 			{showManagerAssessment ? (
-				<MultipleAssessment userDetail={userDetail} multipleAssessmentResponse={multipleAssessmentResponse} />
+				<MultipleAssessment
+					handleBack={handleBack}
+					userDetail={userDetail}
+					multipleAssessmentResponse={multipleAssessmentResponse}
+				/>
 			) : (
 				<>
 					<Box className='my-teams-assessment-head'>
@@ -198,9 +235,9 @@ export const TeamsAssessment = (props: any) => {
 							<AlertInfoIcon /> {t('daysRemaining', { totalDays: `8` })}
 						</Typography>
 						<List disablePadding>
-							{teamAssessmentResponse?.performnaceRoleEmployeeResponse &&
-								teamAssessmentResponse?.performnaceRoleEmployeeResponse.length &&
-								teamAssessmentResponse?.performnaceRoleEmployeeResponse.map((item: any, index: any) => (
+							{teamAssessmentResponse?.performanceRoleEmployeeResponse &&
+								teamAssessmentResponse?.performanceRoleEmployeeResponse.length &&
+								teamAssessmentResponse?.performanceRoleEmployeeResponse.map((item: any, index: any) => (
 									<ListItem key={index}>
 										<OKRButton
 											className='filter-grey-btn'
@@ -316,8 +353,12 @@ export const TeamsAssessment = (props: any) => {
 							<TableBody>
 								{userList &&
 									userList.map((user: any, index: number) => (
-										<Fragment key={`permission`}>
-											<TableRow className='team-assessment-row'>
+										<Fragment key={`permission${index}`}>
+											<TableRow
+												className={`${
+													user.finalRatingId > 0 ? 'disable-row team-assessment-row' : 'team-assessment-row'
+												}`}
+											>
 												<TableCell className='user-col1'>
 													<Box className='cell-wrap'>
 														<FormControlLabel
@@ -325,11 +366,11 @@ export const TeamsAssessment = (props: any) => {
 																<Checkbox
 																	icon={<BorderCheckboxIcon />}
 																	checkedIcon={<CheckedIcon />}
-																	indeterminateIcon={<UnCheckedIcon />}
 																	name={'dsad' + index}
 																	checked={user?.isChecked === undefined ? false : user?.isChecked}
 																	onChange={(e) => onUserSelect(e, index)}
 																	key={index}
+																	disabled={user.finalRatingId > 0}
 																/>
 															}
 															label=''
@@ -349,30 +390,28 @@ export const TeamsAssessment = (props: any) => {
 																)}
 															</Box>
 															<Box className='user-info-details'>
-																<Typography variant='h4'>
-																	{(user.employeeDetailsResponse.firstName + user.employeeDetailsResponse.lastName)
-																		.length > 14 ? (
-																		<Tooltip
-																			title={
+																{(user.employeeDetailsResponse.firstName + user.employeeDetailsResponse.lastName)
+																	.length > 14 ? (
+																	<Tooltip
+																		title={
+																			user.employeeDetailsResponse.firstName +
+																			' ' +
+																			user.employeeDetailsResponse.lastName
+																		}
+																		arrow
+																	>
+																		<Typography variant='h4'>
+																			{(
 																				user.employeeDetailsResponse.firstName +
 																				' ' +
 																				user.employeeDetailsResponse.lastName
-																			}
-																			arrow
-																		>
-																			<Typography variant='h4'>
-																				{(
-																					user.employeeDetailsResponse.firstName +
-																					' ' +
-																					user.employeeDetailsResponse.lastName
-																				).substring(0, 14)}
-																				...
-																			</Typography>
-																		</Tooltip>
-																	) : (
-																		<Typography variant='h4'>{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}</Typography>
-																	)}
-																</Typography>
+																			).substring(0, 14)}
+																			...
+																		</Typography>
+																	</Tooltip>
+																) : (
+																	<Typography variant='h4'>{`${user.employeeDetailsResponse.firstName} ${user.employeeDetailsResponse.lastName}`}</Typography>
+																)}
 															</Box>
 														</Box>
 													</Box>
@@ -397,7 +436,7 @@ export const TeamsAssessment = (props: any) => {
 														)}
 													</Box>
 												</TableCell>
-												<TableCell className='user-col4'>
+												<TableCell className='user-col4 blue-color-column'>
 													<Box className='cell-wrap'>
 														<Typography>{user.okrScore} %</Typography>
 													</Box>
@@ -408,10 +447,14 @@ export const TeamsAssessment = (props: any) => {
 															''
 														) : user.finalRatingId > 0 ? (
 															<Typography>
-																{user.finalScore}% <span className='short-text'>{user.finalRating}</span>`
+																{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted
+																	? user.selfAssessmentScore
+																	: user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted
+																	? 'Done'
+																	: '--'}
 															</Typography>
 														) : (
-															<OKRButton className={'btn-link'} text={'Take Assessment'} />
+															<></>
 														)}
 													</Box>
 												</TableCell>
@@ -422,8 +465,10 @@ export const TeamsAssessment = (props: any) => {
 															icon={<PerformUserMgtIcon />}
 															title={'View Performance Snapshot'}
 															tooltipClassName='tooltip-layout3'
+															handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
 														/>
 														<OKRButton
+															disabled
 															className='icon-btn'
 															icon={<RequestOneOnOneIcon />}
 															title={t('requestOnetoOne')}
@@ -436,17 +481,22 @@ export const TeamsAssessment = (props: any) => {
 							</TableBody>
 						</Table>
 					</TableContainer>
-					<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
-						<Box className='note-box'>
-							<Typography variant='h6'>{t('teamAssessmentNote')}</Typography>
+					{showNote && (
+						<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
+							<Box className='note-box'>
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('teamAssessmentNote')}
+								</Typography>
+							</Box>
 						</Box>
-					</Box>
+					)}
+
 					{showBulkOption && (
 						<Box className='bulk-user-edit-bar bulk-user-edit-bar-type1'>
 							<Box className='bulk-user-selected'>
 								<Typography variant='body1'>
 									<TickIcon />
-									{/* {checkedUser && checkedUser.length} */} {t('selectedLabel')}
+									{checkedUser} {t('selectedLabel')}
 								</Typography>
 							</Box>
 							<Box className='bulk-user-action'>
@@ -473,6 +523,27 @@ export const TeamsAssessment = (props: any) => {
 					)}
 				</>
 			)}
+
+			<OKRDrawer
+				open={openSnapshot}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('Performance Snapshot')}
+				// loader={loader}
+				children={
+					<Box className='drawer-inner-content'>
+						<UserSnapshot user={selectedUser} isTeamAssessment={true} />
+					</Box>
+				}
+				// isSaveButtonDisabled={
+				// 	isSaveInProgress === true ||
+				// 	(selectedAddNewUserTab === 2 && uploadFileData.fileName === '') ||
+				// 	(selectedAddNewUserTab === 2 && uploadFileData.fileUploaded)
+				// }
+				// saveButtonText={isEditForm ? t('update') : t('saveBtn')}
+				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+			/>
 		</>
 	);
 };

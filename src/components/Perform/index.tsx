@@ -9,10 +9,11 @@ import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import { PerformTabPanel, PerformTabs } from './PerformTabs';
-import { currentEngageTabs } from '../../action/common';
+import { currentDashboardTab, currentEngageTabs } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
+import { resetTeamAssessmentList } from '../../action/perform';
 import { EmployeeAssessment } from './EmployeeAssessment';
-import { getEmployeeAssessmentList, getPerfomanceCycleList } from '../../action/perform';
+import { CycleTab } from './CycleTab';
 
 export const Perform = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
@@ -26,21 +27,20 @@ export const Perform = (props: any) => {
 	const [selectedDateRange, setSelectedDateRange] = useState(null);
 	const [tabSelected, setTabSelected] = useState(0);
 
+	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+
 	const resetCalendarDate = () => {
 		//setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
 	};
 	const handleTabChange = (event: any, newValue: any) => {
-		dispatch(currentEngageTabs(newValue));
+		dispatch(currentDashboardTab(newValue));
 		setTabSelected(newValue);
+		dispatch(resetTeamAssessmentList());
 	};
 
 	useEffect(() => {
 		setTabSelected(dashboardCurrentTab);
 	}, [dashboardCurrentTab]);
-
-	useEffect(() => {
-		dispatch(getPerfomanceCycleList());
-	}, []);
 
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPageHeader);
@@ -109,15 +109,16 @@ export const Perform = (props: any) => {
 						) : (
 							<></>
 						)}
+						<CycleTab {...props} />
 					</Box>
 				</Box>
 			</Box>
 			<Box className='pad-container'>
 				<PerformTabPanel value={tabSelected} index={0}>
-					<EmployeeAssessment />
+					{performanceCycle && <EmployeeAssessment {...props} />}
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={1}>
-					<TeamsAssessment />
+					<TeamsAssessment tabSelected={tabSelected} />
 				</PerformTabPanel>
 			</Box>
 		</>

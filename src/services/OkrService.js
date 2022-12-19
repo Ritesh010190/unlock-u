@@ -92,7 +92,9 @@ import {
 	GET_ASSESSMENT_TEAMLIST,
 	GET_EMPLOYEE_ASSESSMENT,
 	MULTIPLE_EMPLOYEE_ASSESSMENT,
+	SAVE_RATING_FEEDBACK,
 	GET_PERFORMANCE_CYCLE,
+	GET_PERFORMANCE_ALERT,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -216,5 +218,7 @@ export const postCheckInImportAPI = (data) => postRequest(`${POST_TASK_IMPORT}`,
 /** Perform */
 export const getAssessmentTeamAPI = (data) => postRequest(`${GET_ASSESSMENT_TEAMLIST}`, data);
 export const GetMultipleAssessmentAPI = (data) => postRequest(`${MULTIPLE_EMPLOYEE_ASSESSMENT}`, data);
+export const saveRatingFeedbackAPI = (data) => postRequest(`${SAVE_RATING_FEEDBACK}`, data);
 export const getEmployeeAssessmentAPI = (data) => getRequest(`${GET_EMPLOYEE_ASSESSMENT}?${data}`, data);
 export const getPerformCycleAPI = () => getRequest(`${GET_PERFORMANCE_CYCLE}`);
+export const getPerformAlertAPI = () => getRequest(`${GET_PERFORMANCE_ALERT}`);
