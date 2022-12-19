@@ -436,9 +436,12 @@ export const TeamsAssessment = (props: any) => {
 					</TableContainer>
 					<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 						<Box className='note-box'>
-							<Typography variant='h6'>{t('teamAssessmentNote')}</Typography>
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('teamAssessmentNote')}
+							</Typography>
 						</Box>
 					</Box>
+
 					{showBulkOption && (
 						<Box className='bulk-user-edit-bar bulk-user-edit-bar-type1'>
 							<Box className='bulk-user-selected'>

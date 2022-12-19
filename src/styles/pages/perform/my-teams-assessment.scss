@@ -62,10 +62,11 @@
 				position: -webkit-sticky;
 				position: sticky;
 				z-index: 9;
-				//width: 100%;
+				width: 230px;
 			}
 			&:last-child {
 				min-width: 100px;
+				width: 100px;
 				.cell-wrap {
 					@include justify-content(center);
 				}
@@ -189,9 +190,9 @@
 					background: $color-secondary2;
 					border-top: 0px;
 					border-right: 0px;
-					padding-left: 0px;
+					padding-left: 11px;
 					.cell-wrap {
-						padding-left: 11px;
+						//padding-left: 11px;
 					}
 				}
 				&:nth-child(2) {
@@ -248,32 +249,48 @@
 	}
 
 	/** final assessment css start here**/
-	// &.final-assessment-listing {
-	// 	table {
-	// 		.cell-wrap {
-	// 			display: block;
-	// 			h5 {
-	// 				//font-size: ;
-	// 			}
-	// 		}
-	// 		.MuiTableCell-root {
-	// 			&.MuiTableCell-head {
-	// 				background-color: $color-white;
-	// 			}
-	// 		}
-	// 		.team-assessment-row {
-	// 			.MuiTableCell-root {
-	// 				border: 1px solid $color-white;
-	// 				background: $color-bg-form;
-	// 				&:first-child {
-	// 					background: $color-bg-form;
-	// 					@include border-radius(6px 0 0 6px);
-	// 				}
-	// 				&:nth-child(2) {
-	// 					border-radius: 0px;
-	// 				}
-	// 			}
-	// 		}
-	// 	}
-	// }
+	&.final-assessment-listing {
+		padding-bottom: 2em;
+		table {
+			.cell-wrap {
+				display: block;
+				padding: 0px !important;
+			}
+			.MuiTableCell-root {
+				&:first-child {
+					width: 293px;
+				}
+				&:last-child {
+					width: auto;
+				}
+			}
+			.MuiTableCell-root {
+				&.MuiTableCell-head {
+					background-color: $color-white;
+					padding: 0px 30px 20px;
+				}
+			}
+			.team-assessment-row {
+				.MuiTableCell-root {
+					border: 1px solid $color-white;
+					background: $color-bg-form;
+					padding: 20px 30px;
+					&:first-child {
+						background: $color-bg-form;
+						@include border-radius(6px 0 0 6px);
+					}
+					&:nth-child(2) {
+						border-radius: 0px;
+					}
+				}
+			}
+		}
+	}
+}
+
+/**assessment footer-action css start here**/
+.assessment-footer-action {
+	@include flex;
+	@include justify-content(space-between);
+	@include align-items(flex-start);
 }
