@@ -14,7 +14,7 @@ export const AssessmentQuestion = (props: any) => {
 		<>
 			<h2>Questions</h2>
 			<Box>
-				<Typography>7 Days remaining</Typography>
+				<ul><li>Questions</li></ul>
 			</Box>
 		</>
 	);

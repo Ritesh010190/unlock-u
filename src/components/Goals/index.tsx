@@ -20,9 +20,10 @@ import './style.scss';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import GuidedTour from '../Common/GuidedTour';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { TeamOkrListing } from './TeamOkrListing';
 import ReactGA from 'react-ga';
+import { getPerfomanceAlert } from '../../action/perform';
 
 export const Goals: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -78,6 +79,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [tabZeroOnTeamCreateObjecive, setTabZeroOnTeamCreateObjecive] = useState<Boolean>(false);
 	let getCycle = JSON.parse(getLocalStorageItem('otherCycleObjective') || '{}');
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
+	const { performanceAlert } = useSelector((state: any) => state.performReducer);
 
 	useEffect(() => {
 		setShowArchiveList(false);
@@ -148,6 +150,7 @@ export const Goals: React.FC<any> = (props) => {
 			props.getDashboardProgress(data);
 		}
 	};
+	const dispatch = useDispatch();
 
 	useEffect(() => {
 		const goalListUpdated = updateExpandOption(false);
@@ -168,6 +171,10 @@ export const Goals: React.FC<any> = (props) => {
 				}
 				// !currentUser && props.isCheckinSubmitted();
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+
+				if (!performanceAlert) {
+					dispatch(getPerfomanceAlert());
+				}
 
 				//==== check is highlightGoal is set and goal is exits in the list
 				removeLocalStorageItem('reloadComplete');
