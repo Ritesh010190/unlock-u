@@ -4,28 +4,29 @@ import {
     GetMultipleAssessmentAPI,
     getPerformCycleAPI,
     saveRatingFeedbackAPI,
+    getPerformAlertAPI,
 } from '../services/OkrService';
 import {
-    GET_ACCESS_TEAM_LIST_FAILED,
-    GET_ACCESS_TEAM_LIST_PENDING,
-    GET_ACCESS_TEAM_LIST_SUCCESS,
-    GET_EMPLOYEE_ACCESSMENT_FAILED,
-    GET_EMPLOYEE_ACCESSMENT_PENDING,
-    GET_EMPLOYEE_ACCESSMENT_SUCCESS,
-    GET_MULTIPLE_ASSESSMENT_FAILED,
-    GET_MULTIPLE_ASSESSMENT_PENDING,
-    GET_MULTIPLE_ASSESSMENT_SUCCESS,
-    GET_EMPLOYEE_ASSESSMENT_PENDING,
-    GET_EMPLOYEE_ASSESSMENT_SUCCESS,
-    GET_EMPLOYEE_ASSESSMENT_FAILED,
-    GET_PERFORMANCE_CYCLE_PENDING,
-    GET_PERFORMANCE_CYCLE_SUCCESS,
-    GET_PERFORMANCE_CYCLE_FAILED,
-    RESET_TEAM_ASSESSMENT,
-    // import {
-    //     GET_ACCESS_TEAM_LIST_FAILED, GET_ACCESS_TEAM_LIST_PENDING, GET_ACCESS_TEAM_LIST_SUCCESS, GET_EMPLOYEE_ASSESSMENT_PENDING,
-    //     GET_EMPLOYEE_ASSESSMENT_SUCCESS, GET_EMPLOYEE_ASSESSMENT_FAILED, GET_PERFORMANCE_CYCLE_PENDING, GET_PERFORMANCE_CYCLE_SUCCESS,
-    //     GET_PERFORMANCE_CYCLE_FAILED
+	GET_ACCESS_TEAM_LIST_FAILED,
+	GET_ACCESS_TEAM_LIST_PENDING,
+	GET_ACCESS_TEAM_LIST_SUCCESS,
+	GET_EMPLOYEE_ACCESSMENT_FAILED,
+	GET_EMPLOYEE_ACCESSMENT_PENDING,
+	GET_EMPLOYEE_ACCESSMENT_SUCCESS,
+	GET_MULTIPLE_ASSESSMENT_FAILED,
+	GET_MULTIPLE_ASSESSMENT_PENDING,
+	GET_MULTIPLE_ASSESSMENT_SUCCESS,
+	GET_EMPLOYEE_ASSESSMENT_PENDING,
+	GET_EMPLOYEE_ASSESSMENT_SUCCESS,
+	GET_EMPLOYEE_ASSESSMENT_FAILED,
+	GET_PERFORMANCE_CYCLE_PENDING,
+	GET_PERFORMANCE_CYCLE_SUCCESS,
+	GET_PERFORMANCE_CYCLE_FAILED,
+	GET_PERFORMANCE_ALERT_PENDING,
+	GET_PERFORMANCE_ALERT_SUCCESS,
+	GET_PERFORMANCE_ALERT_FAILED,
+	RESET_TEAM_ASSESSMENT,
+    SET_PERFORMANCE_CYCLE,
 } from './actionTypes';
 
 const getAssessTeamListPending = () => ({
@@ -62,6 +63,18 @@ const getPerfomanceCycleCompleted = (payload) => ({
 const getPerfomanceCycleFailed = (error) => ({
     type: GET_PERFORMANCE_CYCLE_FAILED,
     payload: error,
+});
+
+const getPerfomanceAlertPending = () => ({
+	type: GET_PERFORMANCE_ALERT_PENDING,
+});
+const getPerfomanceAlertCompleted = (payload) => ({
+	type: GET_PERFORMANCE_ALERT_SUCCESS,
+	payload,
+});
+const getPerfomanceAlertFailed = (error) => ({
+	type: GET_PERFORMANCE_ALERT_FAILED,
+	payload: error,
 });
 
 export const getTeamAssessmentList = (data) => {
@@ -160,3 +173,26 @@ export const resetTeamAssessmentList = () => {
         type: RESET_TEAM_ASSESSMENT,
     };
 };
+
+export const getPerfomanceAlert = () => {
+	return (dispatch) => {
+		dispatch(getPerfomanceAlertPending());
+		return getPerformAlertAPI()
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(getPerfomanceAlertCompleted(response.data));
+				} else {
+					dispatch(getPerfomanceAlertFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(getPerfomanceAlertFailed(error));
+			});
+	};
+};
+
+
+export const setPerformaceCurrentCycle = (payload) => ({
+    type: SET_PERFORMANCE_CYCLE,
+    payload,
+});

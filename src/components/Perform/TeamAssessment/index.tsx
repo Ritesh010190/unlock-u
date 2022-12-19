@@ -43,9 +43,8 @@ import { MultipleFinalAssessment } from './MultipleFinalAssessment';
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
-	const { teamAssessmentResponse, multipleAssessmentResponse, employeeAssessmentCycleList } = useSelector(
-		(state: any) => state.performReducer
-	);
+	const { teamAssessmentResponse, multipleAssessmentResponse, employeeAssessmentCycleList, performanceCycle } =
+		useSelector((state: any) => state.performReducer);
 	console.log(cycleData);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -73,7 +72,7 @@ export const TeamsAssessment = (props: any) => {
 
 	const getTeamAssessList = () => {
 		let data = {
-			performanceCycleId: 1,
+			performanceCycleId: performanceCycle?.performanceCycleId,
 			performanceRoleId: 0,
 			reportingManagerId: userDetail.employeeId,
 			sortingText: '',
@@ -150,7 +149,7 @@ export const TeamsAssessment = (props: any) => {
 		}
 		setSortingColumn(column);
 		let data = {
-			performanceCycleId: 1,
+			performanceCycleId: performanceCycle?.performanceCycleId,
 			performanceRoleId: 0,
 			reportingManagerId: userDetail.employeeId,
 			sortingText: column,
@@ -163,7 +162,7 @@ export const TeamsAssessment = (props: any) => {
 
 	const handleTeamFilter = (e: any, item: any) => {
 		let data = {
-			performanceCycleId: 1,
+			performanceCycleId: performanceCycle?.performanceCycleId,
 			performanceRoleId: item.performanceRoleId,
 			reportingManagerId: userDetail.employeeId,
 			sortingText: sortingColumn,
@@ -200,7 +199,7 @@ export const TeamsAssessment = (props: any) => {
 			}
 		});
 		let data = {
-			performanceCycleId: 1,
+			performanceCycleId: performanceCycle?.performanceCycleId,
 			employeeIds: userFilter,
 		};
 		dispatch(getMultipleAssessment(data));

@@ -37,19 +37,44 @@ export const PerformTabs: React.FC<any> = (props) => {
 	const { tabSelected = 0, handleTabChange } = props;
 	const { t } = useTranslation();
 	const { checkInData } = useSelector((state: any) => state.okrReducer);
+	const { performanceAlert } = useSelector((state: any) => state.performReducer);
+
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='perform Tabs'>
-			<Tab value={0} label={t('myAssessment')} {...a11yProps(0)} />
+			<Tab
+				value={0}
+				label={<>
+						{
+							performanceAlert && performanceAlert.isSelfAssessmentAlert && tabSelected !== 0 ?
+								<>
+									<Badge
+										className='badge-icon'
+										overlap='rectangular'
+										badgeContent={checkInData?.isAlert && <AlertInfoIcon />}
+									>
+										{t('myAssessment')}
+									</Badge>
+								</> :
+								t('myAssessment')
+						}
+					</>
+				} {...a11yProps(0)} />
 			<Tab
 				label={
 					<>
-						<Badge
-							className='badge-icon'
-							overlap='rectangular'
-							badgeContent={checkInData?.isAlert && <AlertInfoIcon />}
-						>
-							{t('myTeamsAssessment')}
-						</Badge>
+						{
+							performanceAlert && performanceAlert.isManagerAssessmentAlert && tabSelected !== 1 ?
+								<>
+									<Badge
+										className='badge-icon'
+										overlap='rectangular'
+										badgeContent={checkInData?.isAlert && <AlertInfoIcon />}
+									>
+										{t('myTeamsAssessment')}
+									</Badge>
+								</> :
+								t('myTeamsAssessment')
+						}
 					</>
 				}
 				value={1}
