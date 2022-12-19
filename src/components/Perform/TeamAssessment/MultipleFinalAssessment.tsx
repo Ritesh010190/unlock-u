@@ -33,7 +33,7 @@ export const MultipleFinalAssessment = (props: any) => {
 				<Typography variant='h2'>{t('finalAssessment')}</Typography>
 			</Box>
 			<Box className='white-box'>
-				<TableContainer className='team-assessment-listing final-assessment-listing'>
+				<TableContainer className='team-assessment-listing assessment-listing-grey-bg'>
 					<Table>
 						<TableHead>
 							<TableRow>

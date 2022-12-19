@@ -395,7 +395,7 @@ export const TeamsAssessment = (props: any) => {
 														)}
 													</Box>
 												</TableCell>
-												<TableCell className='user-col4'>
+												<TableCell className='user-col4 blue-color-column'>
 													<Box className='cell-wrap'>
 														<Typography>{user.okrScore} %</Typography>
 													</Box>
