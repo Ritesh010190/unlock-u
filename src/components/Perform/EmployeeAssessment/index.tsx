@@ -6,20 +6,19 @@ import { AssessmentHeader } from '../Common/AssessmentHeader';
 import { AssessmentQuestion } from '../Common/AssessmentQuestion';
 
 export const EmployeeAssessment = (props: any) => {
-	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
+	const { cycleData } = props;
 	const dispatch = useDispatch();
 	const { employeeAssessmentResponse } = useSelector((state: any) => state.performReducer);
 	let userDetail = getUserDetails();
-
+	
 	const getEmployeeList = () => {
-		let cycleId: any = 1;
+		let cycleId: any = cycleData?.performanceCycleId ? cycleData?.performanceCycleId : 1;
 		let data = `empId=${userDetail.employeeId}&performanceCycleId=${cycleId}`;
 		dispatch(getEmployeeAssessmentList(data));
-		//dispatch(showLoader(true));
 	};
 	useEffect(() => {
 		getEmployeeList();
-	}, []);
+	}, [cycleData]);
 
 	return (
 		<>
