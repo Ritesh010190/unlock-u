@@ -27,6 +27,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		curCycleData,
 		cycleDurationError,
 		completeByError,
+		handleDateOverlapCheck,
 	} = props;
 	// console.log('GeneralSettings ===>', performanceFormData);
 
@@ -111,7 +112,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
 								maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-									range && setSelectedDateRange(range);
+									range && handleDateOverlapCheck(range, start, end);
 								}}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}

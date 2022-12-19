@@ -8,9 +8,12 @@ import { BottomArrowIcon, CloneIcon, SortingIcon } from '../../../../config/svg/
 import '../../../../styles/pages/admin/settings/perfomanceReviewListing.scss';
 import {
 	addPerformanceCycle,
+	deletePerformanceCycle,
 	getPerformanceCycleList,
+	performanceCycleExcludeEmployeeList,
 	ratingFormCreate,
 	ratingFormUpdate,
+	updateCompetencyRatingSettingTabValue,
 } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
 import { AnimatedIcon } from '../../../Common/AnimatedIcon';
@@ -23,6 +26,8 @@ import { AssessmentFormsDrawer } from './AssessmentFormsDrawer';
 import { NoRecord } from '../../CommonComponent/NoRecord';
 import { useSnackbar } from 'notistack';
 import { AssessmentPreviewDialog } from './AssessmentManageForm';
+import { Visibility } from '../../../../config/svg/ProfileSvg';
+import AlertDialog from '../../../Common/Dialog';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -37,9 +42,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
-	// const { performanceReviewRoleList, performanceReviewCoreValueList } = useSelector(
-	// 	(state: any) => state?.adminSettingReducer
-	// );
+	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
 	const maxLen = 15;
 	const staticAssessMentFormData = {
 		questionsType: 1,
@@ -81,6 +84,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	]);
 	const [selectedRatingForm, setSelectedRatingForm] = useState<any>(null);
 	const [assessmentPreview, setAssessmentPreview] = useState<any>({ open: false, details: null });
+	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>([]);
+	const [selectedCoreValueTemplateDetails, setSelectedCoreValueTemplateDetails] = useState<any>([]);
+	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [editableDetails, setEditableDetails] = useState<any>(null);
 
 	useEffect(() => {
 		if (assessmentTabSelected?.activeTab === 1) {
@@ -154,6 +162,18 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	const handleClickPerformReview = () => {
+		setLoader(true);
+		setPageIndex(1);
+		getPerformanceReviewList({
+			pageIndex: 1,
+			sortingText: sortingColumn,
+			order: sortOrder,
+			finder: searchTextArray,
+			pageSize: pageSize,
+		});
+	};
 
 	const getPerformanceReviewList = async (requestPayload: any) => {
 		try {
@@ -268,10 +288,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setOpenAssessmentForm({ open: false });
 		}
 	};
-
-	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>([]);
-	const [selectedCoreValueTemplateDetails, setSelectedCoreValueTemplateDetails] = useState<any>([]);
-
 	const handlePerformanceReviewRoleTemplate = (e: any, record: any) => {
 		setSelectedTemplateDetails([...selectedTemplateDetails, record]);
 		setOpenAssessmentForm({ open: true, ratingFormType: 'direct', record: { ...record, isRole: true } });
@@ -280,7 +296,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setSelectedCoreValueTemplateDetails([...selectedCoreValueTemplateDetails, record]);
 		setOpenAssessmentForm({ open: true, ratingFormType: 'direct', record: { ...record, isCore: true } });
 	};
-
 	/** Start Assessment Form Related details */
 	const handleSelectQuestionType = (type: number) => {
 		setAssessmentFormData({ ...assessmentFormData, questionsType: type });
@@ -420,14 +435,13 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const handleCloseDialog = () => {
 		setAssessmentPreview({ open: false, details: null });
 	};
-
 	const handlePerformanceReviewForm = async (requestPayload: any) => {
 		setLoader(true);
 		const updatedRequestPayload = { ...requestPayload };
 		let performanceRoleLinkedFormRequest: any = [];
 		// console.log(performanceReviewRoleList, performanceReviewCoreValueList);
 		// console.log(selectedTemplateDetails, selectedCoreValueTemplateDetails);
-		if (selectedTemplateDetails && selectedTemplateDetails.length > 0) {
+		if (selectedTemplateDetails && selectedTemplateDetails.length > 0 && competencyRatingSettingTabValue === 0) {
 			selectedTemplateDetails.forEach((item: any) => {
 				performanceRoleLinkedFormRequest.push({
 					performanceRoleLinkedFormId: 0,
@@ -437,7 +451,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				});
 			});
 		}
-		if (selectedCoreValueTemplateDetails && selectedCoreValueTemplateDetails.length > 0) {
+		if (
+			selectedCoreValueTemplateDetails &&
+			selectedCoreValueTemplateDetails.length > 0 &&
+			competencyRatingSettingTabValue === 1
+		) {
 			selectedCoreValueTemplateDetails.forEach((item: any) => {
 				performanceRoleLinkedFormRequest.push({
 					performanceRoleLinkedFormId: 0,
@@ -488,6 +506,109 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			}
 		}
 	};
+	const handleBackButtonClick = () => {
+		setPerformanceReviewFormType('Add');
+		setEditableDetails(null);
+		setSettingDropdownSelected(false);
+		handleClickPerformReview();
+	};
+	const handlePerformanceReviewRecordAction = (e: any, record: any, type: string) => {
+		e.preventDefault();
+		e.stopPropagation();
+		// type === View || Edit || Clone || Delete
+		if (type === 'Delete') {
+			setModalProps({
+				open: true,
+				message: t('deleteConfirmationForAlignment', {
+					type: 'assessment rating form',
+				}),
+				details: record,
+			});
+		} else if (type === 'Clone') {
+			performanceCycleExcludeEmployeeListDetails(record, type);
+		} else if (type === 'Edit') {
+			performanceCycleExcludeEmployeeListDetails(record, type);
+		} else if (type === 'View') {
+			performanceCycleExcludeEmployeeListDetails(record, type);
+		}
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			callDeleteRatingFormAPI();
+		} else {
+			setModalProps({ open: false, message: '', details: '' });
+		}
+	};
+	const callDeleteRatingFormAPI = async () => {
+		if (modalProps.details && modalProps.details.performanceCycleId) {
+			setLoader(true);
+			const queryParams = `performanceCycleId=${modalProps.details.performanceCycleId}`;
+			setModalProps({ open: false, message: '', details: '' });
+			const response: any = await dispatch(deletePerformanceCycle(queryParams));
+			if (response) {
+				if (response && response?.data && response.data.status === 200) {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Performance review form deleted successfully', {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+
+					handleClickPerformReview();
+				} else {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Error occurred while deleting performance review record', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+			} else {
+				setLoader(false);
+			}
+		}
+	};
+
+	const performanceCycleExcludeEmployeeListDetails = async (cycleDetails: any, type: string) => {
+		const requestPayload = {
+			performanceCycleId: cycleDetails?.performanceCycleId || 0,
+			isExcludedFromCycle: true,
+			pageIndex: 1,
+			pageSize: 9999999,
+			sortingText: '',
+			order: sortOrder || 'asc',
+			finder: '',
+		};
+		const response: any = await dispatch(performanceCycleExcludeEmployeeList(requestPayload));
+		if (response) {
+			if (response?.data && response?.data?.status === 200) {
+				const { records } = response?.data?.entity || {}; // pageIndex, pageSize, totalPages, totalRecords
+				cycleDetails.excludedUsersList = records || [];
+				cycleDetails.excludedEmployeeId =
+					records && records.length > 0 ? records.map((item: any) => item.employeeId) : [];
+
+				setEditableDetails(cycleDetails);
+				setPerformanceReviewFormType(type);
+				setSettingDropdownSelected(true);
+				const tabDefaultValue =
+					cycleDetails?.performanceRoleLinkedFormList && cycleDetails?.performanceRoleLinkedFormList?.length > 0
+						? cycleDetails.performanceRoleLinkedFormList.find((item: any) => item.performanceRoleId === 0)
+						: null;
+				dispatch(updateCompetencyRatingSettingTabValue(tabDefaultValue ? 0 : 1));
+			} else {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages || 'Error occurred while fetching detail', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+		}
+	};
 
 	return (
 		<>
@@ -498,7 +619,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 							<Box className='admin-tabpanel-head-left'>
 								<Box className='setting-header-actions'>
 									<OKRButton className='settings-grey-btn' text={t('organizationOkrsLevel')} />
-									<OKRButton className='settings-grey-btn' text={t('performReviewLevel')} />
+									<OKRButton
+										handleClick={handleClickPerformReview}
+										className='settings-grey-btn'
+										text={t('performReviewLevel')}
+									/>
 									<OKRButton
 										handleClick={handleManageReviewForm}
 										className='btn-link'
@@ -624,9 +749,29 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 														)}
 													</Box>
 													<Box className='perform-review-actions'>
-														<OKRButton icon={<CloneIcon />} title={t('clone')} />
-														<OKRButton icon={<EditIcon />} title={t('editLabel')} />
-														<OKRButton icon={<DeleteIcon />} title={t('delete')} />
+														<OKRButton
+															handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Clone')}
+															icon={<CloneIcon />}
+															title={t('clone')}
+														/>
+														{record?.status === Enums.THREE ? (
+															<OKRButton
+																handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'View')}
+																icon={<Visibility />}
+																title={'View'}
+															/>
+														) : (
+															<OKRButton
+																handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Edit')}
+																icon={<EditIcon />}
+																title={t('editLabel')}
+															/>
+														)}
+														<OKRButton
+															handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Delete')}
+															icon={<DeleteIcon />}
+															title={t('delete')}
+														/>
 													</Box>
 												</ListItem>
 												<ListItem className='perform-col2'>
@@ -706,7 +851,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			) : (
 				<AddPerformanceReview
 					{...props}
-					type={'Add'}
+					type={performanceReviewFormType || 'Add'}
 					settingDropdownSelected={settingDropdownSelected}
 					setSettingDropdownSelected={setSettingDropdownSelected}
 					selectedTemplateDetails={selectedTemplateDetails}
@@ -719,6 +864,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					handlePreviewRatingFormClick={handlePreviewRatingFormClick}
 					handlePerformNoTemplateClick={handlePerformNoTemplateClick}
 					handlePerformanceReviewForm={handlePerformanceReviewForm}
+					handleBackButtonClick={handleBackButtonClick}
+					editableDetails={editableDetails}
 				/>
 			)}
 			{openAssessmentForm && openAssessmentForm?.open && (
@@ -783,6 +930,16 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				<AssessmentPreviewDialog assessmentPreview={assessmentPreview} handleCloseDialog={handleCloseDialog} />
 			) : (
 				<></>
+			)}
+
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
 			)}
 		</>
 	);

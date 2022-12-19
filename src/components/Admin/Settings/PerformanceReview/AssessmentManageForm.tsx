@@ -77,10 +77,11 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const publishType = openAssessmentForm?.ratingFormType === 'direct' ? 2 : 1;
 
 	useEffect(() => {
 		getRatingFormListDetails({
-			publishType: 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
+			publishType: publishType || 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
 			finder: searchTextArray,
 			pageIndex: 1,
 			sortingText: sortingColumn,
@@ -112,7 +113,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 		newPage = newPage + 1;
 		setPageIndex(newPage);
 		getRatingFormListDetails({
-			publishType: 1,
+			publishType: publishType || 1,
 			finder: searchTextArray,
 			pageIndex: newPage,
 			sortingText: sortingColumn,
@@ -126,7 +127,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 		setPageSize(pSize);
 		setPageIndex(1);
 		getRatingFormListDetails({
-			publishType: 1,
+			publishType: publishType || 1,
 			finder: searchTextArray,
 			pageIndex: 1,
 			sortingText: sortingColumn,
@@ -144,7 +145,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 		}
 
 		getRatingFormListDetails({
-			publishType: 1,
+			publishType: publishType || 1,
 			finder: searchTextArray,
 			pageIndex: 1,
 			sortingText: column,
@@ -224,7 +225,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 						autoHideDuration: 3000,
 					});
 					getRatingFormListDetails({
-						publishType: 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
+						publishType: publishType || 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
 						finder: searchTextArray,
 						pageIndex: 1,
 						sortingText: sortingColumn,

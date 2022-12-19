@@ -1,6 +1,9 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Link, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
+import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../../../config/svg/GlobalSvg';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { GeneralSettings } from './GeneralSettings';
@@ -10,14 +13,20 @@ import { InformationIcon, TemplateIcon } from '../../../../../config/svg/CommonS
 import { CompetencyRatingSettings } from './CompetencyRatingSettings';
 import { DeleteIcon, DraftIcon } from '../../../../../config/svg/CommonSvg';
 import { InformationMessage } from '../../../CommonComponent/InformationMessage';
-import { formatFeedbackDate } from '../../../../../config/utils';
+import { formatDate, formatFeedbackDate } from '../../../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
-import { performanceRoleAssigned, performanceRoleAssignedForCodeValue } from '../../../../../action/adminSettings';
+import {
+	cycleDateOverlap,
+	performanceRoleAssigned,
+	performanceRoleAssignedForCodeValue,
+} from '../../../../../action/adminSettings';
 import { getLocalStorageItem } from '../../../../../services/StorageService';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
-	const { setSettingDropdownSelected, type, handleManageReviewForm, handlePerformanceReviewForm } = props;
+	const { type, editableDetails, handleManageReviewForm, handlePerformanceReviewForm, handleBackButtonClick } = props;
+	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const {
 		performanceReviewRoleList,
@@ -69,9 +78,20 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				managerRatingPercentage: 33.33,
 			});
 			setIsDraftCreated(false);
-		} else if (type === 'edit') {
+		} else if (type === 'Clone') {
+			// console.log('editableDetails ===> ', editableDetails);
+			performanceCycleExcludeEmployeeListDetails(editableDetails);
+			setIsDraftCreated(true);
+		} else if (type === 'Edit') {
+			// console.log('editableDetails ===> ', editableDetails);
+			performanceCycleExcludeEmployeeListDetails(editableDetails);
+			setIsDraftCreated(true);
+		} else if (type === 'View') {
+			// console.log('editableDetails ===> ', editableDetails);
+			performanceCycleExcludeEmployeeListDetails(editableDetails);
 			setIsDraftCreated(true);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [type]);
 
 	useEffect(() => {
@@ -88,6 +108,69 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		totalValue = Math.round(totalValue);
 		setTotalValueCount(totalValue);
 	}, [performanceFormData]);
+
+	// console.log('performanceFormData ===> ', performanceFormData);
+	const performanceCycleExcludeEmployeeListDetails = async (cycleDetails: any) => {
+		// console.log('performanceCycleExcludeEmployeeListDetails ===> ', cycleDetails);
+		setPerformanceFormData({
+			performanceReviewName: cycleDetails?.name || '',
+			excludedUsersList: cycleDetails?.excludedUsersList || [],
+			excludedEmployeeId: cycleDetails?.excludedEmployeeId || [],
+			isOneToOneReview: cycleDetails?.isOneToOneReview || true,
+			isOkrProgressPercentage: cycleDetails?.isOkrProgressPercentage || true,
+			okrProgressPercentage: cycleDetails?.okrProgressPercentage || 33.33,
+			isSelfRatingPercentage: cycleDetails?.isSelfRatingPercentage || true,
+			selfRatingPercentage: cycleDetails?.selfRatingPercentage || 33.33,
+			isManagerRatingPercentage: true,
+			managerRatingPercentage: cycleDetails?.managerRatingPercentage || 33.33,
+		});
+		setSelectedDateRange(
+			cycleDetails?.startDate && cycleDetails?.endDate
+				? moment().range(new Date(cycleDetails?.startDate), new Date(cycleDetails?.endDate))
+				: null
+		);
+		setCompleteBy(cycleDetails?.reviewDate ? moment(new Date(cycleDetails?.reviewDate)) : null);
+	};
+	const handleDateOverlapCheck = async (range: any, start: any, end: any) => {
+		if (range && start && end) {
+			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}`; // 12-02-2222 12-02-2222
+			const response: any = await dispatch(cycleDateOverlap(queryParams));
+			if (response) {
+				if (response?.data && response?.data?.status === 200) {
+					const { entity, isSuccess } = response?.data || {};
+					if (entity && isSuccess) {
+						range && setSelectedDateRange(range);
+					} else {
+						const { messageList } = response.data;
+						const keys = Object.keys(messageList);
+						const messages = keys.map((item) => messageList[item]);
+						enqueueSnackbar(messages || 'Error occurred while fetching detail', {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+					}
+				} else {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Error occurred while fetching detail', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+					// setCycleDurationError({
+					// 	error: 'Please enter Cycle Duration Date',
+					// 	helperText: 'Please enter Cycle Duration Date',
+					// 	type: 'startDate',
+					// });
+				}
+			} else {
+				enqueueSnackbar('Error occurred while fetching detail', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+		}
+	};
 
 	const validateForm = () => {
 		if (!performanceFormData?.performanceReviewName) {
@@ -119,10 +202,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		} else {
 			return true;
 		}
-	};
-
-	const handleBackButtonClick = () => {
-		setSettingDropdownSelected(false);
 	};
 
 	const submitPerformanceReviewCreateRequest = async () => {
@@ -224,7 +303,15 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							</Link>
 						</Typography>
 					</Box>
-					<Typography variant='h2'>{t('addPerformReview')}</Typography>
+					<Typography variant='h2'>
+						{type === 'Add'
+							? t('addPerformReview')
+							: type === 'Edit'
+							? t('editPerformReview')
+							: type === 'Clone'
+							? t('clonePerformReview')
+							: t('viewPerformReview')}
+					</Typography>
 				</Box>
 			</Box>
 			<Box className='perform-card'>
@@ -241,6 +328,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
 					selectedDateRange={selectedDateRange}
 					setSelectedDateRange={setSelectedDateRange}
+					handleDateOverlapCheck={handleDateOverlapCheck}
 					completeByDate={completeByDate}
 					setCompleteBy={setCompleteBy}
 					currentCycleDetails={currentCycleDetails}

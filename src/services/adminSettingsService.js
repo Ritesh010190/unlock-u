@@ -2,18 +2,28 @@ import { deleteRequest, getRequest, postRequest, putRequest } from '../config/au
 import {
 	ADD_PERFORMANCE_CYCLE,
 	PERFORMANCE_CYCLE_EMPLOYEE,
+	PERFORMANCE_CYCLE_LINKED_FORM,
 	PERFORMANCE_CYCLE_LIST,
 	PERFORMANCE_CYCLE_OVERLAP,
 	PERFORMANCE_ROLE_ASSIGNED,
+	PUBLISH_PERFORMANCE_CYCLE,
 	RATING_FORM,
 	RATING_FORM_DETAILS,
 	RATING_FORM_LIST,
+	PERFORMANCE_CYCLE_CYCLE,
+	PERFORMANCE_CYCLE_ACTIVE_CYCLE,
 } from '../config/api-url';
 
 export const performanceCycleListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LIST}`, data);
 export const addPerformanceCycleAPI = (data) => postRequest(`${ADD_PERFORMANCE_CYCLE}`, data);
+export const updatePerformanceCycleAPI = (data) => putRequest(`${ADD_PERFORMANCE_CYCLE}`, data);
+export const deletePerformanceCycleAPI = (data) => deleteRequest(`${ADD_PERFORMANCE_CYCLE}?${data}`, data);
 export const performanceRoleAssignedAPI = (data) => getRequest(`${PERFORMANCE_ROLE_ASSIGNED}?${data}`, data);
 export const performanceCycleExcludeEmployeeListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_EMPLOYEE}`, data);
+export const performanceCycleLinkedFormAPI = (data) => getRequest(`${PERFORMANCE_CYCLE_LINKED_FORM}?${data}`, data);
+export const publishPerformanceCycleAPI = (data) => putRequest(`${PUBLISH_PERFORMANCE_CYCLE}`, data);
+export const performanceCycleCycleAPI = (data) => getRequest(`${PERFORMANCE_CYCLE_CYCLE}`, data);
+export const performanceCycleActiveCycleAPI = (data) => getRequest(`${PERFORMANCE_CYCLE_ACTIVE_CYCLE}`, data);
 
 export const ratingFormListAPI = (data) => postRequest(`${RATING_FORM_LIST}`, data);
 export const cycleDateOverlapAPI = (data) => getRequest(`${PERFORMANCE_CYCLE_OVERLAP}?${data}`, data);

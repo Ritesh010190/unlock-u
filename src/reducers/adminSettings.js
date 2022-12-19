@@ -3,6 +3,7 @@ import {
 	PERFORMANCE_REVIEW_CORE_VALUE_LIST_SUCCESS,
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
 	PERFORMANCE_REVIEW_ROLE_LIST_SUCCESS,
+	UPDATE_COMPETENCY_RATING_TAB_VALUE,
 } from './../action/actionTypes';
 
 const INITIAL_STATE = {
@@ -10,6 +11,7 @@ const INITIAL_STATE = {
 	performanceReviewRoleError: null,
 	performanceReviewCoreValueList: null,
 	performanceReviewCoreValueError: null,
+	competencyRatingSettingTabValue: 0,
 };
 
 export default function adminSettingReducer(state = INITIAL_STATE, action) {
@@ -38,6 +40,12 @@ export default function adminSettingReducer(state = INITIAL_STATE, action) {
 				performanceReviewCoreValueList: null,
 				performanceReviewCoreValueError: action.payload,
 			};
+		case UPDATE_COMPETENCY_RATING_TAB_VALUE:
+			return {
+				...state,
+				competencyRatingSettingTabValue: action.payload,
+			};
+
 		default:
 			return state;
 	}
