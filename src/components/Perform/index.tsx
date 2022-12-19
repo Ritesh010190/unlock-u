@@ -73,46 +73,6 @@ export const Perform = (props: any) => {
 						<PerformTabs tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
 					</Box>
 					<Box className='page-subheader-right'>
-						{userSelectedCycle && tabSelected === 1 ? (
-							<>
-								<Box className='engage-calender'>
-									<ReactDateRangePicker
-										type={'ContributorList'}
-										selectedCycleDetails={userSelectedCycle || {}}
-										startDateValue={startDateValue || new Date()}
-										endDateValue={currentDate || new Date()}
-										minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
-										maximumDate={currentDate ? new Date(currentDate) : new Date()}
-										handleDateSelection={(
-											range: any,
-											start: any,
-											end: any,
-											selectionType: any,
-											isCycleChanged: any
-										) => {
-											range && setSelectedDateRange(range);
-										}}
-										isDateRangeTextFieldVisible={true}
-										isOnlyDueDateVisible={false}
-										allCycleDetails={[]}
-										isCycleVisible={false}
-										isEndOfMonthVisible={false}
-										numberOfCalendars={Enums.TWO}
-										selectionType={'range'}
-										selectedDateRange={selectedDateRange}
-										setSelectedDateRange={setSelectedDateRange}
-									/>
-								</Box>
-								<OKRButton
-									className='btn-circle-blue'
-									icon={<ResetIcon />}
-									title={'Reset Dates'}
-									handleClick={resetCalendarDate}
-								/>
-							</>
-						) : (
-							<></>
-						)}
 						<CycleTab {...props} setCycleData={setCycleData} />
 					</Box>
 				</Box>
@@ -122,7 +82,7 @@ export const Perform = (props: any) => {
 					{cycleData && <EmployeeAssessment {...props} cycleData={cycleData} />}
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={1}>
-					<TeamsAssessment tabSelected={tabSelected} />
+					<TeamsAssessment key={cycleData?.performanceCycleId} cycleData={cycleData} tabSelected={tabSelected} />
 				</PerformTabPanel>
 			</Box>
 		</>
