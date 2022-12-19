@@ -13,8 +13,11 @@ import { currentEngageTabs } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
 import { EmployeeAssessment } from './EmployeeAssessment';
 import { getEmployeeAssessmentList, getPerfomanceCycleList } from '../../action/perform';
+import { CycleTab } from './CycleTab';
 
 export const Perform = (props: any) => {
+	
+	const [cycleData, setCycleData] = useState<any>(null);
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const { checkInData } = useSelector((state: any) => state.okrReducer);
 	const { t } = useTranslation();
@@ -109,12 +112,13 @@ export const Perform = (props: any) => {
 						) : (
 							<></>
 						)}
+						<CycleTab {...props} setCycleData = {setCycleData} />
 					</Box>
 				</Box>
 			</Box>
 			<Box className='pad-container'>
 				<PerformTabPanel value={tabSelected} index={0}>
-					<EmployeeAssessment />
+					{cycleData && <EmployeeAssessment {...props} cycleData={cycleData} />}
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={1}>
 					<TeamsAssessment />

@@ -11,6 +11,7 @@ import { PerformanceIcon } from '../../../config/svg/CommonSvg';
 import '../../../styles/pages/perform/assessmentHeaderBox.scss';
 
 export const AssessmentHeader = (props: any) => {
+	const { employeeAssessmentResponse } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const { teamAssessmentResponse } = useSelector((state: any) => state.performReducer);
 	const dispatch = useDispatch();
@@ -25,7 +26,7 @@ export const AssessmentHeader = (props: any) => {
 					<Box className='box-head'>
 						<Typography variant='h2'>
 							<SelfAssessmentIcon />
-							4.0
+							{employeeAssessmentResponse.selfAssessmentScore ? employeeAssessmentResponse.selfAssessmentScore : '- -'}
 						</Typography>
 					</Box>
 					<Box className='box-content'>
@@ -37,7 +38,7 @@ export const AssessmentHeader = (props: any) => {
 					<Box className='box-head'>
 						<Typography variant='h2'>
 							<ManagerAssessmentIcon />
-							3.0
+							{employeeAssessmentResponse.managerAssessmentScore ? employeeAssessmentResponse.managerAssessmentScore : '- -'}
 						</Typography>
 					</Box>
 					<Box className='box-content'>
@@ -49,7 +50,7 @@ export const AssessmentHeader = (props: any) => {
 					<Box className='box-head'>
 						<Typography variant='h2'>
 							<CommittedColoredIcon />
-							75%
+							{employeeAssessmentResponse.okrScore ? employeeAssessmentResponse.okrScore : '- -'}
 						</Typography>
 					</Box>
 					<Box className='box-content'>
@@ -60,7 +61,7 @@ export const AssessmentHeader = (props: any) => {
 				<Box className='assessment-box assessment-box-type-2'>
 					<Box className='box-head'>
 						<Typography variant='h2'>
-							<FinalAssessmentIcon />_ _
+							<FinalAssessmentIcon />{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : '- -'}
 						</Typography>
 					</Box>
 					<Box className='box-content'>
