@@ -4,21 +4,24 @@ import { Box, Chip, List, ListItem, Typography, TablePagination, Tooltip } from 
 import { OKRButton } from '../../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { DeleteIcon, EditIcon, FormIcon } from '../../../../config/svg/CommonSvg';
-import { BottomArrowIcon, CloneIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
+import { CloneIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/settings/perfomanceReviewListing.scss';
 import {
 	addPerformanceCycle,
 	deletePerformanceCycle,
 	getPerformanceCycleList,
 	performanceCycleExcludeEmployeeList,
+	performanceCycleLinkedForm,
+	publishPerformanceCycle,
 	ratingFormCreate,
 	ratingFormUpdate,
 	updateCompetencyRatingSettingTabValue,
+	updatePerformanceCycle,
 } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
-import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import UserImage from '../../../../images/my-user-bg.svg';
-import LinearLoader from '../../../Common/Loader';
+// import { AnimatedIcon } from '../../../Common/AnimatedIcon';
+// import UserImage from '../../../../images/my-user-bg.svg';
+// import LinearLoader from '../../../Common/Loader';
 import { getFullName, getMonthDateYear } from '../../../../config/utils';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { AddPerformanceReview } from './AddPerformanceReview';
@@ -54,6 +57,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	};
 
 	const [totalUser, setTotalUser] = useState(0);
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [loader, setLoader] = useState<any>(false);
 	const [pageIndex, setPageIndex] = useState<any>(0);
 	// const [showLoadMore, setShowLoadMore] = useState<boolean>(false);
@@ -61,6 +65,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
 	const [ratingFormLoader, setRatingFormLoader] = useState<any>(false);
 
@@ -435,12 +440,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const handleCloseDialog = () => {
 		setAssessmentPreview({ open: false, details: null });
 	};
-	const handlePerformanceReviewForm = async (requestPayload: any) => {
+	const handlePerformanceReviewForm = async (requestPayload: any, type: string) => {
 		setLoader(true);
 		const updatedRequestPayload = { ...requestPayload };
 		let performanceRoleLinkedFormRequest: any = [];
-		// console.log(performanceReviewRoleList, performanceReviewCoreValueList);
-		// console.log(selectedTemplateDetails, selectedCoreValueTemplateDetails);
 		if (selectedTemplateDetails && selectedTemplateDetails.length > 0 && competencyRatingSettingTabValue === 0) {
 			selectedTemplateDetails.forEach((item: any) => {
 				performanceRoleLinkedFormRequest.push({
@@ -465,11 +468,18 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				});
 			});
 		}
-		// console.log(performanceRoleLinkedFormRequest);
 		updatedRequestPayload.performanceRoleLinkedFormRequest = performanceRoleLinkedFormRequest;
-		// console.log(updatedRequestPayload);
+		let response: any = null;
+		if (type === 'Edit') {
+			if (updatedRequestPayload.status === 1) {
+				response = await dispatch(updatePerformanceCycle(updatedRequestPayload));
+			} else if (updatedRequestPayload.status === 2) {
+				response = await dispatch(publishPerformanceCycle(updatedRequestPayload));
+			}
+		} else {
+			response = await dispatch(addPerformanceCycle(updatedRequestPayload));
+		}
 
-		const response: any = await dispatch(addPerformanceCycle(updatedRequestPayload));
 		setLoader(false);
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
@@ -511,6 +521,21 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setEditableDetails(null);
 		setSettingDropdownSelected(false);
 		handleClickPerformReview();
+	};
+	const handleDeletePerformanceReviewForm = (
+		performanceFormDataValue: any,
+		editableDetailsValue: any,
+		typeValue: any
+	) => {
+		if (typeValue === 'Edit' && editableDetailsValue) {
+			setModalProps({
+				open: true,
+				message: t('deleteConfirmationForAlignment', {
+					type: 'assessment rating form',
+				}),
+				details: editableDetailsValue,
+			});
+		}
 	};
 	const handlePerformanceReviewRecordAction = (e: any, record: any, type: string) => {
 		e.preventDefault();
@@ -573,40 +598,125 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	};
 
 	const performanceCycleExcludeEmployeeListDetails = async (cycleDetails: any, type: string) => {
-		const requestPayload = {
-			performanceCycleId: cycleDetails?.performanceCycleId || 0,
-			isExcludedFromCycle: true,
-			pageIndex: 1,
-			pageSize: 9999999,
-			sortingText: '',
-			order: sortOrder || 'asc',
-			finder: '',
-		};
-		const response: any = await dispatch(performanceCycleExcludeEmployeeList(requestPayload));
-		if (response) {
-			if (response?.data && response?.data?.status === 200) {
-				const { records } = response?.data?.entity || {}; // pageIndex, pageSize, totalPages, totalRecords
-				cycleDetails.excludedUsersList = records || [];
-				cycleDetails.excludedEmployeeId =
-					records && records.length > 0 ? records.map((item: any) => item.employeeId) : [];
+		try {
+			const requestPayload = {
+				performanceCycleId: cycleDetails?.performanceCycleId || 0,
+				isExcludedFromCycle: true,
+				pageIndex: 1,
+				pageSize: 9999999,
+				sortingText: '',
+				order: sortOrder || 'asc',
+				finder: '',
+			};
+			const response: any = await dispatch(performanceCycleExcludeEmployeeList(requestPayload));
+			if (response) {
+				if (response?.data && response?.data?.status === 200) {
+					const { records } = response?.data?.entity || {}; // pageIndex, pageSize, totalPages, totalRecords
 
-				setEditableDetails(cycleDetails);
-				setPerformanceReviewFormType(type);
-				setSettingDropdownSelected(true);
+					getAllLinkedFormDetails(cycleDetails, type, records);
+				} else {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Error occurred while fetching detail', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const getAllLinkedFormDetails = async (cycleDetails: any, type: string, records: any) => {
+		try {
+			if (cycleDetails?.performanceRoleLinkedFormList && cycleDetails?.performanceRoleLinkedFormList?.length > 0) {
+				const formIds = cycleDetails?.performanceRoleLinkedFormList.map(
+					(item: any) => item.performanceRoleLinkedFormId
+				);
+				const requestPayload = {
+					cycleStatus: 0,
+					performanceRoleLinkedFormIds: formIds || [],
+				};
+				const response: any = await dispatch(performanceCycleLinkedForm(requestPayload));
+				if (response) {
+					if (response?.data && response?.data?.status === 200) {
+						const { entityList } = response?.data || {};
+						const linkedFormDetails: any = [];
+						entityList &&
+							entityList.length > 0 &&
+							entityList.forEach((item: any) => {
+								if (item?.performanceRoleLinkedFormId) {
+									const rec =
+										cycleDetails?.performanceRoleLinkedFormList &&
+										cycleDetails?.performanceRoleLinkedFormList?.length > 0
+											? cycleDetails?.performanceRoleLinkedFormList.find(
+													(record: any) => record?.performanceRoleLinkedFormId === item?.performanceRoleLinkedFormId
+											  )
+											: null;
+									const updatedData = {
+										performanceRoleId: rec?.performanceRoleId || 0,
+										performanceRoleName: rec?.performanceRoleName || '',
+										employeeCount: 0,
+										performanceRoleLinkedFormId: rec?.performanceRoleLinkedFormId || 0,
+										ratingFormDetails: {
+											selectedItem: true,
+											isPublish: true,
+											ratingFormId: rec?.ratingFormId,
+											name: rec?.ratingFormName,
+											formQuestionListRequest:
+												item?.linkedFormDetailsResponse && item?.linkedFormDetailsResponse.length > 0
+													? item?.linkedFormDetailsResponse.map((node: any) => {
+															node.ratingFormDetailsId = node?.performanceRoleLinkedFormDetailsId || 0;
+															delete node.performanceRoleLinkedFormDetailsId;
+															return node;
+													  })
+													: [],
+										},
+									};
+									linkedFormDetails.push(updatedData);
+								}
+							});
+						updateOtherEditableDetails(cycleDetails, type, records, linkedFormDetails);
+					}
+				}
+			} else {
+				updateOtherEditableDetails(cycleDetails, type, records, []);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const updateOtherEditableDetails = (cycleDetails: any, type: string, records: any, ratingFormDetails: any) => {
+		try {
+			if (cycleDetails && cycleDetails?.performanceCycleId) {
 				const tabDefaultValue =
 					cycleDetails?.performanceRoleLinkedFormList && cycleDetails?.performanceRoleLinkedFormList?.length > 0
 						? cycleDetails.performanceRoleLinkedFormList.find((item: any) => item.performanceRoleId === 0)
 						: null;
-				dispatch(updateCompetencyRatingSettingTabValue(tabDefaultValue ? 0 : 1));
+				cycleDetails.excludedUsersList = records || [];
+				cycleDetails.excludedEmployeeId =
+					records && records.length > 0 ? records.map((item: any) => item.employeeId) : [];
+
+				if (ratingFormDetails && ratingFormDetails.length > 0) {
+					if (tabDefaultValue) {
+						// Core Values
+						setSelectedCoreValueTemplateDetails([...ratingFormDetails]);
+					} else {
+						// Performance Review Roles
+						setSelectedTemplateDetails([...ratingFormDetails]);
+					}
+				}
+				dispatch(updateCompetencyRatingSettingTabValue(tabDefaultValue ? 1 : 0));
+				setEditableDetails(cycleDetails);
+				setPerformanceReviewFormType(type);
+				setSettingDropdownSelected(true);
 			} else {
-				const { messageList } = response.data;
-				const keys = Object.keys(messageList);
-				const messages = keys.map((item) => messageList[item]);
-				enqueueSnackbar(messages || 'Error occurred while fetching detail', {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+				//
 			}
+		} catch (error) {
+			console.error(error);
 		}
 	};
 
@@ -866,6 +976,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					handlePerformanceReviewForm={handlePerformanceReviewForm}
 					handleBackButtonClick={handleBackButtonClick}
 					editableDetails={editableDetails}
+					handleDeletePerformanceReviewForm={handleDeletePerformanceReviewForm}
 				/>
 			)}
 			{openAssessmentForm && openAssessmentForm?.open && (

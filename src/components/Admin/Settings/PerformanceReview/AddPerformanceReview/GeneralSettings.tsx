@@ -7,7 +7,7 @@ import { UserAvatarGroup } from '../../../CommonComponent/UserAvatarGroup';
 import { RequestOneOnOneIcon } from '../../../../../config/svg/PersonalFeedbackSvg';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { Enums } from '../../../../../config/enums';
-import { formatDate, formatFeedbackDate } from '../../../../../config/utils';
+// import { formatDate, formatFeedbackDate } from '../../../../../config/utils';
 // import { getLocalStorageItem } from '../../../../../services/StorageService';
 // import { addPerformanceCycle } from '../../../../../action/adminSettings';
 import { MainDrawer } from '../../../CommonComponent/MainDrawer';
@@ -23,7 +23,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		setSelectedDateRange,
 		completeByDate,
 		setCompleteBy,
-		currentCycleDetails,
+		// currentCycleDetails,
 		curCycleData,
 		cycleDurationError,
 		completeByError,

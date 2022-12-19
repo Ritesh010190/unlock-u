@@ -9,7 +9,7 @@ import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { GeneralSettings } from './GeneralSettings';
 import { PerformanceInputStream } from './PerformanceInputsStream';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { InformationIcon, TemplateIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { TemplateIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { CompetencyRatingSettings } from './CompetencyRatingSettings';
 import { DeleteIcon, DraftIcon } from '../../../../../config/svg/CommonSvg';
 import { InformationMessage } from '../../../CommonComponent/InformationMessage';
@@ -23,7 +23,14 @@ import {
 import { getLocalStorageItem } from '../../../../../services/StorageService';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
-	const { type, editableDetails, handleManageReviewForm, handlePerformanceReviewForm, handleBackButtonClick } = props;
+	const {
+		type,
+		editableDetails,
+		handleManageReviewForm,
+		handlePerformanceReviewForm,
+		handleBackButtonClick,
+		handleDeletePerformanceReviewForm,
+	} = props;
 	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -204,7 +211,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 
-	const submitPerformanceReviewCreateRequest = async () => {
+	const submitPerformanceReviewCreateRequest = async (statusType: number) => {
 		if (validateForm() && totalValueCount === 100) {
 			setCycleDurationError({
 				error: '',
@@ -219,7 +226,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			const startDate = selectedDateRange?.start?._d || new Date();
 			const endDate = selectedDateRange?.end?._d || new Date();
 			const reviewDate = completeByDate?._d || new Date();
-			const requestPayload = {
+			const requestPayload: any = {
 				name: performanceFormData?.performanceReviewName ? performanceFormData.performanceReviewName.trim() : '',
 				startDate: formatFeedbackDate(startDate),
 				endDate: formatFeedbackDate(endDate),
@@ -234,8 +241,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				performanceRoleLinkedFormRequest: [],
 				excludedEmployeeId: performanceFormData?.excludedEmployeeId,
 			};
+			if (type === 'Edit' && editableDetails) {
+				requestPayload.status = statusType;
+				requestPayload.performanceCycleId = editableDetails?.performanceCycleId || 0;
+			}
 
-			handlePerformanceReviewForm(requestPayload);
+			handlePerformanceReviewForm(requestPayload, type);
 		}
 	};
 
@@ -283,14 +294,17 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	};
 	const savePerformanceAsDraft = (e: any) => {
 		console.log('Draft ===> ', performanceFormData);
-		submitPerformanceReviewCreateRequest();
+		submitPerformanceReviewCreateRequest(1);
 	};
 	const savePerformanceAsPublish = (e: any) => {
 		console.log('Publish ===> ', performanceFormData);
+		submitPerformanceReviewCreateRequest(2);
 	};
 	const deletePerformance = (e: any) => {
 		console.log('Delete ===> ', performanceFormData);
+		handleDeletePerformanceReviewForm(performanceFormData, editableDetails, type);
 	};
+	// console.log('performanceFormData ===> ', performanceFormData, editableDetails, type);
 
 	return (
 		<Box className='add-perform-review'>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Box, List, ListItem, Tab, Tabs, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
@@ -41,9 +41,10 @@ function a11yProps(index: number) {
 		'aria-controls': `competency-tabpanel-${index}`,
 	};
 }
+
 export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 	const {
-		performanceFormData,
+		// performanceFormData,
 		performanceReviewRoleList,
 		// performanceReviewRoleError,
 		performanceReviewCoreValueList,
@@ -53,9 +54,9 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 		handlePerformanceReviewRoleTemplate,
 		handlePerformanceCoreValueTemplate,
 		handlePreviewRatingFormClick,
-		handlePerformNoTemplateClick,
-		setSelectedCoreValueTemplateDetails,
-		setSelectedTemplateDetails,
+		// handlePerformNoTemplateClick,
+		// setSelectedCoreValueTemplateDetails,
+		// setSelectedTemplateDetails,
 		type,
 		editableDetails,
 	} = props;
