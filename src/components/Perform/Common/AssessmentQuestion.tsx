@@ -213,6 +213,9 @@ export const AssessmentQuestion = (props: any) => {
 													</Box>
 												</TableCell>
 											</TableRow>
+											<TableRow>
+												<TableCell colSpan={2} className='row-space'></TableCell>
+											</TableRow>
 											<TableRow className='assessment-ques-row'>
 												<TableCell>
 													<Box className='cell-wrap'>
@@ -231,6 +234,9 @@ export const AssessmentQuestion = (props: any) => {
 														</Box>
 													</Box>
 												</TableCell>
+											</TableRow>
+											<TableRow>
+												<TableCell colSpan={2} className='row-space'></TableCell>
 											</TableRow>
 										</TableCell>
 									</TableRow>

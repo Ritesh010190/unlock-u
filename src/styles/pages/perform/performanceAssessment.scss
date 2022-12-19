@@ -21,18 +21,41 @@
 		@include border-radius(6px);
 		.assessment-ques-list {
 			table {
-				border-collapse: separate;
-				border-spacing: 0 10px;
+				border-collapse: collapse;
 				.MuiTableCell-root {
 					padding: 0;
 					border: none;
+					&.row-space {
+						padding: 5px;
+					}
+				}
+				.assessment-ques-header {
+					.MuiTableCell-root {
+						padding-bottom: 10px;
+						width: 100%;
+						&:first-child {
+							min-width: 630px;
+							width: 630px;
+							left: 0;
+							position: -webkit-sticky !important;
+							position: sticky !important;
+							z-index: 9;
+						}
+					}
 				}
 				.assessment-ques-row {
 					.MuiTableCell-root {
 						background: $color-bg-form;
-						padding: 8px 15px;
+						padding: 10px 20px;
+						width: 100%;
 						&:first-child {
 							@include border-radius(6px 0 0 6px);
+							min-width: 630px;
+							width: 630px;
+							left: 0;
+							position: -webkit-sticky !important;
+							position: sticky !important;
+							z-index: 9;
 						}
 						&:last-child {
 							@include border-radius(0 6px 6px 0);
