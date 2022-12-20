@@ -3,6 +3,8 @@ import {
 	Avatar,
 	Box,
 	Button,
+	Link,
+	Typography,
 	Table,
 	TableBody,
 	TableCell,
@@ -10,7 +12,6 @@ import {
 	TableHead,
 	TableRow,
 	TextareaAutosize,
-	Typography,
 } from '@material-ui/core';
 import '../../../styles/pages/perform/performanceAssessment.scss';
 import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
@@ -19,250 +20,308 @@ import { OKRButton } from '../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import { Rating } from '@material-ui/lab';
 import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
+import { useSnackbar } from 'notistack';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { getUserName } from '../../../config/utils';
+import { useDispatch, useSelector } from 'react-redux';
+import { showLoader } from '../../../action/common';
+import { Enums } from '../../../config/enums';
+import { saveSelfAssessment } from '../../../action/perform';
 
 export const AssessmentQuestion = (props: any) => {
 	const { t } = useTranslation();
+	const { employeeAssessmentResponse } = props;
+	const [questionList, setQuestionList] = useState<any>({});
+	const [multipleAssessResponse, setMultipleAssessResponse] = useState<any>([]);
+	const [employeeList, setEmployeeList] = useState<any>([]);
+	const { enqueueSnackbar } = useSnackbar();
+	const dispatch = useDispatch();
+	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
+	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+
+	useEffect(() => {
+		if (employeeAssessmentResponse) {
+			let ratingQuestions: any = [];
+			let feedbackQuestions: any = [];
+			let responseData = JSON.parse(JSON.stringify(employeeAssessmentResponse));
+			let getRatingQuestion = responseData.filter((question: any, index: number) => {
+				if (index === 0) {
+					question.employeeAssessmentQuestions.filter((item: any) => {
+						if (item.questionsType === 1) {
+							ratingQuestions.push(item);
+							return item;
+						} else if (item.questionsType === 2) {
+							feedbackQuestions.push(item);
+							return item;
+						}
+					});
+				}
+				// return findQues;
+			});
+			setQuestionList({
+				ratingQuestions: ratingQuestions,
+				feedbackQuestions: feedbackQuestions,
+			});
+			setMultipleAssessResponse(responseData);
+		}
+	}, [employeeAssessmentResponse]);
+
+	const handleUpdateRating = (
+		e: any,
+		value: any,
+		item: any,
+		questionIndex: number,
+		indexRating: number,
+		type?: any
+	) => {
+		let dataObj: any = [...multipleAssessResponse];
+		dataObj[questionIndex].employeeAssessmentQuestions[indexRating].ratingValue = value;
+		//let empoyeeId = dataObj[questionIndex].employeeDetailsResponse.employeeId;
+		if (type === 'feedback') {
+			if (employeeAssessmentResponse[questionIndex].employeeAssessmentQuestions[indexRating].ratingValue !== value) {
+				setMultipleAssessResponse(dataObj);
+				//saveRatingAndFeedback(item, empoyeeId);
+			}
+		} else {
+			setMultipleAssessResponse(dataObj);
+			//saveRatingAndFeedback(item, empoyeeId);
+		}
+	};
+
+	const handleFeedbackUpdate = (e: any, value: any, item: any, questionIndex: number, index: number) => {
+		let dataObj: any = [...multipleAssessResponse];
+		dataObj[questionIndex].employeeAssessmentQuestions[index].ratingValue = value;
+		setMultipleAssessResponse(dataObj);
+		// saveRatingAndFeedback(item);
+	};
+
+	const saveRating = async () => {
+		dispatch(showLoader(true));
+		let data = {
+			ratingAssessmentId: employeeAssessmentResponse[0].ratingAssessmentId,
+			employeeId: employeeAssessmentResponse[0].employeeId,
+			reportingTo: 0,
+			performanceCycleId: performanceCycle?.performanceCycleId,
+			isRequestOneToOneDone: employeeAssessmentResponse[0].isRequestOneToOne,
+			isSelfAssessmentDone: employeeAssessmentResponse[0].isSelfAssessmentDone,
+			selfAssessmentScore: employeeAssessmentResponse[0].selfAssessmentScore,
+			isManagerAssessmentDone: employeeAssessmentResponse[0].isManagerAssessmentDone,
+			managerSelfAssessmentScore: employeeAssessmentResponse[0].managerAssessmentScore,
+			commitedOkrScore: employeeAssessmentResponse[0].okrScore,
+			finalRatingId: employeeAssessmentResponse[0].finalRatingId,
+			finalScore: employeeAssessmentResponse[0].finalScore,
+			status: employeeAssessmentResponse[0].status,
+			selfRatingAssessmentDetailRequest: multipleAssessResponse[0].employeeAssessmentQuestions.map((item: any) => {
+				return {
+					...item,
+					ratingValue: item.ratingValue + '',
+				};
+			}),
+		};
+		let response: any = await dispatch(saveSelfAssessment(data));
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			dispatch(showLoader(false));
+			//handleBack();
+		}
+	};
+
 	return (
 		<>
-			<Box className='perform-assess-head'>
-				<Box className='perform-assess-head-left'>
-					<Typography variant='h2'>Self Assessment</Typography>
-					<Typography className='alert-text' variant='h6'>
-						<AlertInfoIcon /> {t('daysRemaining', { totalDays: `7` })}
-					</Typography>
-				</Box>
-				<Box className='perform-assess-head-right'></Box>
+			<Box className='page-sub-head'>
+				{/*<Box className='back-to-main'>
+				<Typography variant='body2'>
+					<Link id='back-btn' onClick={props.handleBack}>
+						<BackArrow /> {t('back')}
+					</Link>
+				</Typography>
+			</Box>*/}
+				<Typography variant='h2'>{t('selfAssessment')}</Typography>
 			</Box>
 			<Box className='perform-assess-content-area'>
 				<Box className='assessment-ques-list-area'>
 					<TableContainer>
-						<Table>
+						<Table stickyHeader>
+							<TableHead>
+								<TableRow className='assessment-table-head'>
+									<TableCell>
+										<Box className='cell-wrap'>
+											<Typography variant='subtitle1'></Typography>
+										</Box>
+									</TableCell>
+									{employeeList &&
+										employeeList.length > 0 &&
+										employeeList.map((user: any, index: number) => (
+											<TableCell key={index}>
+												<Box className='cell-wrap'>
+													<Box className='user-info'>
+														<Box className='user-img'>
+															{user?.imagePath ? (
+																<Avatar src={user?.imagePath} />
+															) : (
+																<Avatar>
+																	{getUserName({
+																		fullName: '',
+																		firstName: user?.firstName,
+																		lastName: user?.lastName,
+																	})}
+																</Avatar>
+															)}
+														</Box>
+														<Box className='user-info-details'>
+															<Typography>{`${user?.firstName} ${user?.lastName}`}</Typography>
+														</Box>
+													</Box>
+												</Box>
+											</TableCell>
+										))}
+								</TableRow>
+							</TableHead>
 							<TableBody>
 								<Fragment>
 									<TableRow className='assessment-ques-header'>
-										<TableCell>
-											<Box className='cell-wrap'>
-												<Typography variant='subtitle1'>Performance Evaluation Questions</Typography>
-											</Box>
-										</TableCell>
-										<TableCell>
-											<Box className='cell-wrap'></Box>
-										</TableCell>
-									</TableRow>
-									<TableRow className='assessment-ques-list'>
-										<TableCell colSpan={2}>
-											<TableRow className='assessment-ques-row'>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<Typography className='assessment-preview-index'>1</Typography>
-														<Typography>
-															I possess and apply the expertise, experience, and background to achieve solid results.{' '}
-														</Typography>
-													</Box>
-												</TableCell>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<Box className='assessment-rating-box'>
-															<Rating
-																name='assessment-rating'
-																size='large'
-																icon={<StarFilledIcon />}
-																emptyIcon={<StarBorderIcon />}
-															/>
-														</Box>
-													</Box>
-												</TableCell>
-											</TableRow>
+										<TableCell colSpan={employeeList.length + 1}>
 											<TableRow>
-												<TableCell colSpan={2} className='row-space'></TableCell>
-											</TableRow>
-											<TableRow className='assessment-ques-row'>
 												<TableCell>
 													<Box className='cell-wrap'>
-														<Typography className='assessment-preview-index'>2</Typography>
-														<Typography>I work effectively and efficiently.</Typography>
-													</Box>
-												</TableCell>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<Box className='assessment-rating-box'>
-															<Rating
-																name='assessment-rating'
-																size='large'
-																icon={<StarFilledIcon />}
-																emptyIcon={<StarBorderIcon />}
-															/>
-														</Box>
+														<Typography variant='subtitle1'>Performance Evaluation Questions</Typography>
 													</Box>
 												</TableCell>
 											</TableRow>
-											<TableRow>
-												<TableCell colSpan={2} className='row-space'></TableCell>
-											</TableRow>
-											<TableRow className='assessment-ques-row'>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<Typography className='assessment-preview-index'>3</Typography>
-														<Typography>
-															I demonstrate the aptitude and competence to carry out my job responsibilities.
-														</Typography>
-													</Box>
-												</TableCell>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<Box className='assessment-rating-box'>
-															<Rating
-																name='assessment-rating'
-																size='large'
-																icon={<StarFilledIcon />}
-																emptyIcon={<StarBorderIcon />}
-															/>
-														</Box>
-													</Box>
-												</TableCell>
-											</TableRow>
-											<TableRow>
-												<TableCell colSpan={2} className='row-space'></TableCell>
-											</TableRow>
-											<TableRow className='assessment-ques-row'>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<Typography className='assessment-preview-index'>4</Typography>
-														<Typography>I am flexible and receptive regarding new ideas and approaches.</Typography>
-													</Box>
-												</TableCell>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<Box className='assessment-rating-box'>
-															<Rating
-																name='assessment-rating'
-																size='large'
-																icon={<StarFilledIcon />}
-																emptyIcon={<StarBorderIcon />}
-															/>
-														</Box>
-													</Box>
-												</TableCell>
-											</TableRow>
-											<TableRow>
-												<TableCell colSpan={2} className='row-space'></TableCell>
-											</TableRow>
-										</TableCell>
-									</TableRow>
-									<TableRow className='assessment-ques-header'>
-										<TableCell>
-											<Box className='cell-wrap'>
-												<Typography variant='subtitle1'>Performance Feedback Questions</Typography>
-											</Box>
-										</TableCell>
-										<TableCell>
-											<Box className='cell-wrap'></Box>
 										</TableCell>
 									</TableRow>
 									<TableRow className='assessment-ques-list'>
-										<TableCell colSpan={2}>
-											<TableRow className='assessment-ques-row'>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<Typography className='assessment-preview-index'>1</Typography>
-														<Typography>
-															What do I do that is most/least helpful for you when it comes to completing your work?
-														</Typography>
-													</Box>
-												</TableCell>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<TextareaAutosize
-															className='response-input-field'
-															aria-label='minimum height'
-															minRows={3}
-															readOnly={true}
-															disabled={true}
-															placeholder='Write your response'
-														/>
-													</Box>
-												</TableCell>
-											</TableRow>
-											<TableRow>
-												<TableCell colSpan={2} className='row-space'></TableCell>
-											</TableRow>
-											<TableRow className='assessment-ques-row'>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<Typography className='assessment-preview-index'>2</Typography>
-														<Typography>What can we do to improve our relationship?</Typography>
-													</Box>
-												</TableCell>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<TextareaAutosize
-															className='response-input-field'
-															aria-label='minimum height'
-															minRows={3}
-															readOnly={true}
-															disabled={true}
-															placeholder='Write your response'
-														/>
-													</Box>
-												</TableCell>
-											</TableRow>
-											<TableRow>
-												<TableCell colSpan={2} className='row-space'></TableCell>
-											</TableRow>
-											<TableRow className='assessment-ques-row'>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<Typography className='assessment-preview-index'>3</Typography>
-														<Typography>
-															Do you cultivate positive relationships? How willing are you to learn from others? Do you
-															recognize how personal behaviors and emotions impact others?
-														</Typography>
-													</Box>
-												</TableCell>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<TextareaAutosize
-															className='response-input-field'
-															aria-label='minimum height'
-															minRows={3}
-															readOnly={true}
-															disabled={true}
-															placeholder='Write your response'
-														/>
-													</Box>
-												</TableCell>
-											</TableRow>
-											<TableRow>
-												<TableCell colSpan={2} className='row-space'></TableCell>
-											</TableRow>
-											<TableRow className='assessment-ques-row'>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<Typography className='assessment-preview-index'>4</Typography>
-														<Typography>
-															Do you convey your thoughts clearly and respectfully? Do you demonstrate effective
-															listening skills?
-														</Typography>
-													</Box>
-												</TableCell>
-												<TableCell>
-													<Box className='cell-wrap'>
-														<TextareaAutosize
-															className='response-input-field'
-															aria-label='minimum height'
-															minRows={3}
-															readOnly={true}
-															disabled={true}
-															placeholder='Write your response'
-														/>
-													</Box>
-												</TableCell>
-											</TableRow>
-											<TableRow>
-												<TableCell colSpan={2} className='row-space'></TableCell>
-											</TableRow>
+										<TableCell colSpan={employeeList.length + 1}>
+											<Table style={{ width: '100%' }}>
+												{questionList?.ratingQuestions &&
+													questionList?.ratingQuestions.length &&
+													questionList.ratingQuestions.map((question: any, index: number) => (
+														<>
+															<TableRow key={index} className='assessment-ques-row'>
+																<TableCell>
+																	<Box className='cell-wrap'>
+																		<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																		<Typography>{question.question}</Typography>
+																	</Box>
+																</TableCell>
+
+																{multipleAssessResponse.length > 0 &&
+																	multipleAssessResponse.map((values: any, questionIndex: number) => (
+																		<TableCell>
+																			<Box className='cell-wrap'>
+																				{values.employeeAssessmentQuestions.map(
+																					(item: any, indexRating: number) =>
+																						question.performanceRoleLinkedFormDetailsId ===
+																							item.performanceRoleLinkedFormDetailsId && (
+																							<Box className='assessment-rating-box'>
+																								<Rating
+																									name={
+																										'rating' + item.ratingAssessmentId + indexRating + questionIndex
+																									}
+																									// defaultValue={0}
+																									value={item.ratingValue}
+																									precision={1}
+																									size='large'
+																									icon={<StarFilledIcon />}
+																									emptyIcon={<StarBorderIcon />}
+																									onChange={(e, value) => {
+																										handleUpdateRating(e, value, item, questionIndex, indexRating);
+																									}}
+																								/>
+																							</Box>
+																						)
+																				)}
+																			</Box>
+																		</TableCell>
+																	))}
+															</TableRow>
+															<TableRow>
+																<TableCell colSpan={employeeList.length + 1} className='row-space'></TableCell>
+															</TableRow>
+														</>
+													))}
+											</Table>
 										</TableCell>
 									</TableRow>
+									{questionList?.feedbackQuestions && questionList?.feedbackQuestions.length > 0 && (
+										<>
+											<TableRow className='assessment-ques-header'>
+												<TableCell colSpan={employeeList.length + 1}>
+													<TableRow>
+														<TableCell>
+															<Box className='cell-wrap'>
+																<Typography variant='subtitle1'>Performance Feedback Questions</Typography>
+															</Box>
+														</TableCell>
+													</TableRow>
+												</TableCell>
+											</TableRow>
+											<TableRow className='assessment-ques-list'>
+												<TableCell colSpan={employeeList.length + 1}>
+													<Table style={{ width: '100%' }}>
+														{questionList?.feedbackQuestions &&
+															questionList?.feedbackQuestions.length &&
+															questionList?.feedbackQuestions.map((question: any, index: number) => (
+																<>
+																	<TableRow key={index} className='assessment-ques-row'>
+																		<TableCell>
+																			<Box className='cell-wrap'>
+																				<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																				<Typography>{question.question}</Typography>
+																			</Box>
+																		</TableCell>
+																		{multipleAssessResponse.length > 0 &&
+																			multipleAssessResponse.map((values: any, questionIndex: number) => (
+																				<TableCell>
+																					<Box className='cell-wrap'>
+																						{values.employeeAssessmentQuestions.map(
+																							(item: any, indexRating: number) =>
+																								question.performanceRoleLinkedFormDetailsId ===
+																									item.performanceRoleLinkedFormDetailsId && (
+																									<TextareaAutosize
+																										className='response-input-field'
+																										aria-label='minimum height'
+																										minRows={3}
+																										//readOnly={true}
+																										//disabled={true}
+																										placeholder='Write your response'
+																										onChange={(e) =>
+																											handleFeedbackUpdate(
+																												e,
+																												e.target.value,
+																												item,
+																												questionIndex,
+																												indexRating
+																											)
+																										}
+																										onBlur={(e) => {
+																											/* handleUpdateRating(
+																											e,
+																											e.target.value,
+																											item,
+																											questionIndex,
+																											indexRating,
+																											'feedback'
+																										) */
+																										}}
+																										name={'feedback' + indexRating}
+																										value={item.ratingValue}
+																									/>
+																								)
+																						)}
+																					</Box>
+																				</TableCell>
+																			))}
+																	</TableRow>
+																	<TableRow>
+																		<TableCell colSpan={employeeList.length + 1} className='row-space'></TableCell>
+																	</TableRow>
+																</>
+															))}
+													</Table>
+												</TableCell>
+											</TableRow>
+										</>
+									)}
 								</Fragment>
 							</TableBody>
 						</Table>
@@ -275,7 +334,20 @@ export const AssessmentQuestion = (props: any) => {
 							</Typography>
 						</Box>
 						<Box className='assessment-footer-action'>
-							<OKRButton className='btn-primary' id={'btn-save'} text={'Submit'} />
+							<OKRButton className='btn-primary' id={'btn-save-later'} text={'Submit-Later'} />
+							<OKRButton
+								className='btn-primary'
+								id={'btn-save'}
+								text={'Submit'}
+								handleClick={saveRating}
+								disabled={
+									multipleAssessResponse &&
+									multipleAssessResponse.length > 0 &&
+									multipleAssessResponse[0].employeeAssessmentQuestions.filter((item: any) => {
+										return !item.ratingValue || (item.questionsType === 1 && item.ratingValue === '0');
+									}).length
+								}
+							/>
 						</Box>
 					</Box>
 				</Box>

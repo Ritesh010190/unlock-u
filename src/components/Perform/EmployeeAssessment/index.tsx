@@ -27,7 +27,7 @@ export const EmployeeAssessment = (props: any) => {
 	return (
 		<>
 			<Box className='page-sub-head no-pad-bottom'>
-				<Box className='back-to-main'>
+				{/* <Box className='back-to-main'>
 					<Typography variant='body2'>
 						<Link id='back-btn'>
 							<BackArrow /> {t('back')}
@@ -41,10 +41,14 @@ export const EmployeeAssessment = (props: any) => {
 					<Box className='user-info-details'>
 						<Typography variant='h4'>First Last Name</Typography>
 					</Box>
-				</Box>
+				</Box> */}
 			</Box>
-			<AssessmentHeader employeeAssessmentResponse={employeeAssessmentResponse} />
-			<AssessmentQuestion employeeAssessmentResponse={employeeAssessmentResponse} />
+			{employeeAssessmentResponse && (
+				<>
+					<AssessmentHeader employeeAssessmentResponse={employeeAssessmentResponse} />
+					<AssessmentQuestion employeeAssessmentResponse={[employeeAssessmentResponse]} />
+				</>
+			)}
 		</>
 	);
 };

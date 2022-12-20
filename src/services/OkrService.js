@@ -98,6 +98,7 @@ import {
 	GET_FINAL_RATING,
 	GET_EMPLOYEES_FINAL_RATING,
 	SAVE_EMPLOYEES_FINAL_RATING,
+	SAVE_SELF_ASSESSMENT,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -228,3 +229,4 @@ export const getPerformAlertAPI = () => getRequest(`${GET_PERFORMANCE_ALERT}`);
 export const getFinalRatingMasterDataAPI = () => getRequest(`${GET_FINAL_RATING}`);
 export const getEmployeesFinalRatingAPI = (data) => postRequest(`${GET_EMPLOYEES_FINAL_RATING}`, data);
 export const updateEmployeesFinalRatingAPI = (data) => postRequest(`${SAVE_EMPLOYEES_FINAL_RATING}`, data);
+export const saveSelfAssessmentAPI = (data) => postRequest(`${SAVE_SELF_ASSESSMENT}`, data);
