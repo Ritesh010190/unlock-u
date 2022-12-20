@@ -21,7 +21,8 @@ export const deletePerformanceCycleAPI = (data) => deleteRequest(`${ADD_PERFORMA
 export const performanceRoleAssignedAPI = (data) => getRequest(`${PERFORMANCE_ROLE_ASSIGNED}?${data}`, data);
 export const performanceCycleExcludeEmployeeListAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_EMPLOYEE}`, data);
 export const performanceCycleLinkedFormAPI = (data) => postRequest(`${PERFORMANCE_CYCLE_LINKED_FORM}`, data);
-export const publishPerformanceCycleAPI = (data) => putRequest(`${PUBLISH_PERFORMANCE_CYCLE}`, data);
+export const publishPerformanceCycleAPI = (data, queryParams) =>
+	putRequest(`${PUBLISH_PERFORMANCE_CYCLE}?${queryParams}`, data);
 export const performanceCycleCycleAPI = (data) => getRequest(`${PERFORMANCE_CYCLE_CYCLE}`, data);
 export const performanceCycleActiveCycleAPI = (data) => getRequest(`${PERFORMANCE_CYCLE_ACTIVE_CYCLE}`, data);
 

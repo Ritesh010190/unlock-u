@@ -30,6 +30,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		handlePerformanceReviewForm,
 		handleBackButtonClick,
 		handleDeletePerformanceReviewForm,
+		setLoader,
 	} = props;
 	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
@@ -140,6 +141,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	};
 	const handleDateOverlapCheck = async (range: any, start: any, end: any) => {
 		if (range && start && end) {
+			setLoader(true);
 			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}`; // 12-02-2222 12-02-2222
 			const response: any = await dispatch(cycleDateOverlap(queryParams));
 			if (response) {
@@ -176,6 +178,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					autoHideDuration: 3000,
 				});
 			}
+			setLoader(false);
 		}
 	};
 

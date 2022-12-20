@@ -42,9 +42,9 @@ export const updatePerformanceCycle = (data) => {
 	};
 };
 
-export const publishPerformanceCycle = (data) => {
+export const publishPerformanceCycle = (data, queryParams) => {
 	return () => {
-		return publishPerformanceCycleAPI(data);
+		return publishPerformanceCycleAPI(data, queryParams);
 	};
 };
 

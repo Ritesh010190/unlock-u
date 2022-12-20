@@ -470,12 +470,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			});
 		}
 		updatedRequestPayload.performanceRoleLinkedFormRequest = performanceRoleLinkedFormRequest;
+		updatedRequestPayload.ratingFormType = competencyRatingSettingTabValue === 0 ? 1 : 2;
 		let response: any = null;
 		if (type === 'Edit') {
 			if (updatedRequestPayload.status === 1) {
 				response = await dispatch(updatePerformanceCycle(updatedRequestPayload));
 			} else if (updatedRequestPayload.status === 2) {
-				response = await dispatch(publishPerformanceCycle(updatedRequestPayload));
+				const queryParams = `performanceCycleId=${updatedRequestPayload?.performanceCycleId || 0}`;
+				response = await dispatch(publishPerformanceCycle(updatedRequestPayload, queryParams));
 			}
 		} else {
 			response = await dispatch(addPerformanceCycle(updatedRequestPayload));
@@ -488,10 +490,20 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				if (isSuccess) {
 					const keys = Object.keys(messageList);
 					const messages = keys.map((item) => messageList[item]);
-					enqueueSnackbar(messages || 'Performance Review created successfully', {
-						variant: 'success',
-						autoHideDuration: 3000,
-					});
+					console.log('messages ===> ', messages);
+					enqueueSnackbar(
+						`Performance Review ${
+							type === 'Edit' && updatedRequestPayload.status === 2
+								? 'published'
+								: type === 'Edit'
+								? 'updated'
+								: 'created'
+						} successfully`,
+						{
+							variant: 'success',
+							autoHideDuration: 3000,
+						}
+					);
 
 					/**
 					 * Hide Create Performance Form and load updated list
@@ -509,7 +521,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				} else {
 					const keys = Object.keys(messageList);
 					const messages = keys.map((item) => messageList[item]);
-					console.log(messages);
 					enqueueSnackbar(messages || 'Error occurred while adding performance review', {
 						variant: 'error',
 						autoHideDuration: 3000,
@@ -529,6 +540,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const handleBackButtonClick = () => {
 		setPerformanceReviewFormType('Add');
 		setEditableDetails(null);
+		setSelectedTemplateDetails([]);
+		setSelectedCoreValueTemplateDetails([]);
 		setSettingDropdownSelected(false);
 		handleClickPerformReview();
 	};
@@ -609,6 +622,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 	const performanceCycleExcludeEmployeeListDetails = async (cycleDetails: any, type: string) => {
 		try {
+			setLoader(true);
 			const requestPayload = {
 				performanceCycleId: cycleDetails?.performanceCycleId || 0,
 				isExcludedFromCycle: true,
@@ -632,10 +646,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
+					setLoader(false);
 				}
 			}
 		} catch (error) {
 			console.error(error);
+			setLoader(false);
 		}
 	};
 
@@ -689,13 +705,18 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								}
 							});
 						updateOtherEditableDetails(cycleDetails, type, records, linkedFormDetails);
+					} else {
+						setLoader(false);
 					}
+				} else {
+					setLoader(false);
 				}
 			} else {
 				updateOtherEditableDetails(cycleDetails, type, records, []);
 			}
 		} catch (error) {
 			console.error(error);
+			setLoader(false);
 		}
 	};
 	const updateOtherEditableDetails = (cycleDetails: any, type: string, records: any, ratingFormDetails: any) => {
@@ -722,11 +743,13 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				setEditableDetails(cycleDetails);
 				setPerformanceReviewFormType(type);
 				setSettingDropdownSelected(true);
+				setLoader(false);
 			} else {
-				//
+				setLoader(false);
 			}
 		} catch (error) {
 			console.error(error);
+			setLoader(false);
 		}
 	};
 
@@ -976,6 +999,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			) : (
 				<AddPerformanceReview
 					{...props}
+					loader={loader}
+					setLoader={setLoader}
 					type={performanceReviewFormType || 'Add'}
 					settingDropdownSelected={settingDropdownSelected}
 					setSettingDropdownSelected={setSettingDropdownSelected}
