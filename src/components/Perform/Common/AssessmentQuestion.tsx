@@ -267,12 +267,16 @@ export const AssessmentQuestion = (props: any) => {
 							</TableBody>
 						</Table>
 					</TableContainer>
-					<Box className='assessment-footer-action'>
-						<Typography variant='h6' className='font-weight-normal'>
-							Note: You can modify your responses multiple before submitting. Your manager and HR will be able to see
-							your assessment responses..
-						</Typography>
-						<OKRButton className='btn-primary' id={'btn-save'} text={'Submit'} />
+					<Box className='assessment-table-footer'>
+						<Box className='assessment-notes-txt'>
+							<Typography variant='h6' className='font-weight-normal'>
+								Note: You can modify your responses multiple before submitting. Your manager and HR will be able to see
+								your assessment responses..
+							</Typography>
+						</Box>
+						<Box className='assessment-footer-action'>
+							<OKRButton className='btn-primary' id={'btn-save'} text={'Submit'} />
+						</Box>
 					</Box>
 				</Box>
 			</Box>

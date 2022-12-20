@@ -2,7 +2,6 @@ import { Avatar, Box, Typography } from '@material-ui/core';
 import HighchartsReact from 'highcharts-react-official';
 import React, { useState, useEffect, Fragment } from 'react';
 import { getUserName } from '../../../config/utils';
-import * as Highcharts from 'highcharts';
 import { ReportsGaugeChart } from '../../Reports/HighchartReports/ReportsGaugeChart';
 import '../../../styles/pages/perform/performanceSnapshot.scss';
 import {
@@ -70,40 +69,9 @@ export const UserSnapshot = (props: any) => {
 		],
 	};
 
-	const barChartData = {
-		chart: {
-			renderTo: 'container',
-			type: 'column',
-		},
-		xAxis: {
-			categories: ['Arsenal', 'Chelsea', 'Liverpool', 'Manchester United'],
-		},
-		series: [
-			{
-				name: 'BPL',
-				data: [3, 5, 1, 13],
-			},
-			{
-				name: 'FA Cup',
-				data: [14, 8, 8, 12],
-			},
-			{
-				name: 'CL',
-				data: [0, 2, 6, 3],
-			},
-		],
-		title: {
-			text: 'sdsd',
-		},
-		plotOptions: {
-			column: {
-				stacking: 'normal',
-				dataLabels: {
-					enabled: true,
-				},
-			},
-		},
-	};
+	useEffect(() => {
+		// Call snapshot API
+	}, []);
 
 	return (
 		<Box className='drawer-content-panel'>
@@ -138,7 +106,7 @@ export const UserSnapshot = (props: any) => {
 						<Typography>Q4, 2022</Typography>
 					</Box>
 					<Box className='snapshot-chart-box radial-chart'>
-						<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
+						{/* <HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} /> */}
 					</Box>
 					{/* <Box>
 						<HighchartsReact highcharts={Highcharts} options={barChartData} />

@@ -6,6 +6,8 @@ const INITIAL_STATE = {
     employeeAssessmentResponse: [],
     performanceAlert: null,
     performanceCycle: null,
+    finalRatingMastreData: [],
+    employeeFinalRatingData: [],
 };
 
 export default function performReducer(state = INITIAL_STATE, action) {
@@ -94,6 +96,36 @@ export default function performReducer(state = INITIAL_STATE, action) {
             return {
                 ...state,
                 performanceCycle: action.payload,
+            };
+        case actionTypes.GET_FINAL_RATING_MASTER_PENDING:
+            return {
+                ...state,
+                finalRatingMastreData: null,
+            };
+        case actionTypes.GET_FINAL_RATING_MASTER_SUCCESS:
+            return {
+                ...state,
+                finalRatingMastreData: action.payload.entityList,
+            };
+        case actionTypes.GET_FINAL_RATING_MASTER_FAILED:
+            return {
+                ...state,
+                finalRatingMastreData: null,
+            };
+        case actionTypes.GET_EMPLOYEE_FINAL_RATING_PENDING:
+            return {
+                ...state,
+                employeeFinalRatingData: null,
+            };
+        case actionTypes.GET_EMPLOYEE_FINAL_RATING_SUCCESS:
+            return {
+                ...state,
+                employeeFinalRatingData: action.payload.entityList,
+            };
+        case actionTypes.GET_EMPLOYEE_FINAL_RATING_FAILED:
+            return {
+                ...state,
+                employeeFinalRatingData: null,
             };
         default:
             return state;

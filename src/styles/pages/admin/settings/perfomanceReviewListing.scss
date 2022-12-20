@@ -427,21 +427,21 @@
 			}
 		}
 	}
-}
-.assessment-rating-area {
-	.MuiRating-root {
-		.MuiRating-label {
-			margin-right: 16px;
-			&:last-child {
-				margin-right: 0;
+	.assessment-rating-area {
+		.MuiRating-root {
+			.MuiRating-label {
+				margin-right: 16px;
+				&:last-child {
+					margin-right: 0;
+				}
 			}
 		}
 	}
-}
-.response-input-field {
-	width: 100%;
-	padding: 10px 20px;
-	background: $color-white;
-	border: 1.4px solid rgba($color-input-field, 0.5);
-	@include border-radius(6px);
+	.response-input-field {
+		width: 100%;
+		padding: 10px 20px;
+		background: $color-white;
+		border: 1.4px solid rgba($color-input-field, 0.5);
+		@include border-radius(6px);
+	}
 }
