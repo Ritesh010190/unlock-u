@@ -33,8 +33,28 @@
 					padding: 5px;
 				}
 			}
+			.assessment-table-head {
+				.MuiTableCell-root {
+					min-width: 280px;
+					width: 100%;
+					background-color: $color-white;
+					&:first-child {
+						min-width: 580px;
+						width: 580px;
+						left: 0;
+						position: -webkit-sticky !important;
+						position: sticky !important;
+						z-index: 9;
+						.cell-wrap {
+							@include flex;
+							@include align-items(flex-start);
+						}
+					}
+				}
+			}
 			.assessment-ques-header {
 				.MuiTableCell-root {
+					min-width: 280px;
 					padding-bottom: 10px;
 					width: 100%;
 					&:first-child {
@@ -49,6 +69,7 @@
 			}
 			.assessment-ques-row {
 				.MuiTableCell-root {
+					min-width: 280px;
 					background: $color-bg-form;
 					padding: 15px 30px;
 					width: 100%;

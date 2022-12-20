@@ -138,7 +138,7 @@ export const MultipleAssessment = (props: any) => {
 						<TableContainer>
 							<Table>
 								<TableHead>
-									<TableRow className='assessment-ques-header'>
+									<TableRow className='assessment-table-head'>
 										<TableCell>
 											<Box className='cell-wrap'>
 												<Typography variant='subtitle1'></Typography>
@@ -148,18 +148,20 @@ export const MultipleAssessment = (props: any) => {
 											employeeList.length > 0 &&
 											employeeList.map((user: any, index: number) => (
 												<TableCell key={index}>
-													{user?.imagePath ? (
-														<Avatar src={user?.imagePath} />
-													) : (
-														<Avatar>
-															{getUserName({
-																fullName: '',
-																firstName: user?.firstName,
-																lastName: user?.lastName,
-															})}
-														</Avatar>
-													)}
-													{`${user?.firstName} ${user?.lastName}`}
+													<Box className='cell-wrap'>
+														{user?.imagePath ? (
+															<Avatar src={user?.imagePath} />
+														) : (
+															<Avatar>
+																{getUserName({
+																	fullName: '',
+																	firstName: user?.firstName,
+																	lastName: user?.lastName,
+																})}
+															</Avatar>
+														)}
+														{`${user?.firstName} ${user?.lastName}`}
+													</Box>
 												</TableCell>
 											))}
 									</TableRow>
@@ -167,17 +169,18 @@ export const MultipleAssessment = (props: any) => {
 								<TableBody>
 									<Fragment>
 										<TableRow className='assessment-ques-header'>
-											<TableCell>
-												<Box className='cell-wrap'>
-													<Typography variant='subtitle1'>Performance Evaluation Questions</Typography>
-												</Box>
-											</TableCell>
-											<TableCell>
-												<Box className='cell-wrap'></Box>
+											<TableCell colSpan={employeeList.length + 1}>
+												<TableRow>
+													<TableCell>
+														<Box className='cell-wrap'>
+															<Typography variant='subtitle1'>Performance Evaluation Questions</Typography>
+														</Box>
+													</TableCell>
+												</TableRow>
 											</TableCell>
 										</TableRow>
 										<TableRow className='assessment-ques-list'>
-											<TableCell colSpan={questionList.length}>
+											<TableCell colSpan={employeeList.length + 1}>
 												{questionList?.ratingQuestions &&
 													questionList?.ratingQuestions.length &&
 													questionList.ratingQuestions.map((question: any, index: number) => (
