@@ -3,7 +3,7 @@ import * as actionTypes from '../action/actionTypes';
 const INITIAL_STATE = {
     teamAssessmentResponse: [],
     multipleAssessmentResponse: [],
-    employeeAssessmentResponse: [],
+    employeeAssessmentResponse: null,
     performanceAlert: null,
     performanceCycle: null,
     finalRatingMastreData: [],
@@ -50,7 +50,7 @@ export default function performReducer(state = INITIAL_STATE, action) {
         case actionTypes.GET_EMPLOYEE_ASSESSMENT_PENDING:
             return {
                 ...state,
-                employeeAssessmentResponse: [],
+                employeeAssessmentResponse: null,
             };
         case actionTypes.GET_EMPLOYEE_ASSESSMENT_SUCCESS:
             return {
@@ -60,7 +60,7 @@ export default function performReducer(state = INITIAL_STATE, action) {
         case actionTypes.GET_EMPLOYEE_ASSESSMENT_FAILED:
             return {
                 ...state,
-                employeeAssessmentResponse: [],
+                employeeAssessmentResponse: null,
             };
         case actionTypes.GET_PERFORMANCE_CYCLE_PENDING:
             return {
