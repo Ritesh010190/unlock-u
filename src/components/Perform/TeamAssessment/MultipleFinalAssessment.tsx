@@ -229,6 +229,7 @@ export const MultipleFinalAssessment = (props: any) => {
 																					<ListItem
 																						component='div'
 																						onClick={(e: any) => handleSelectFinalRating(e, index, rating)}
+																						className={item.ratingName === rating.name ? 'active' : ''}
 																					>
 																						<Typography>{rating.name}</Typography>
 																					</ListItem>
