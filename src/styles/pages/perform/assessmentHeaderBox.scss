@@ -63,11 +63,12 @@
 				}
 			}
 			.box-head {
-				padding-bottom: 35px;
+				padding-bottom: 25px;
 				@include flex;
 				@include align-items(flex-start);
 				.MuiTypography-h2 {
 					font-size: 32px;
+					line-height: 32px;
 					font-weight: $font-weight-black;
 				}
 				svg {
@@ -79,11 +80,22 @@
 					font-size: $font-size-h6;
 					line-height: $line-height5;
 					font-weight: $font-weight-regular;
-					margin-top: 5px;
+
 					display: block;
 				}
+				sub.final-rating-text {
+					font-size: $font-size-h6;
+					line-height: $line-height5;
+					font-weight: $font-weight-bold;
+					color: $color-secondary1;
+					margin-left: 7px;
+				}
+			}
+			.box-setting-des {
+				padding-bottom: 8px;
 			}
 			.box-content {
+				margin-top: 10px;
 				.MuiTypography-h5,
 				.MuiTypography-h6 {
 					font-weight: $font-weight-regular;
