@@ -242,7 +242,11 @@ export default function Header(props) {
 	const checkSupportPermission = (moduleId) => {
 		const permission =
 			tenantData && tenantData.modules.length && tenantData.modules.filter((item) => item === moduleId);
-		return permission && permission.length > 0;
+		if (permission.length) {
+			return true;
+		} else {
+			return false;
+		}
 	};
 
 	useEffect(() => {
