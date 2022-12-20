@@ -16,7 +16,7 @@ import {
 	TableBody,
 	Tooltip,
 } from '@material-ui/core';
-import { getMultipleAssessment, getTeamAssessmentList } from '../../../action/perform';
+import { getEmployeesFinalRating, getMultipleAssessment, getTeamAssessmentList } from '../../../action/perform';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
@@ -43,9 +43,13 @@ import { MultipleFinalAssessment } from './MultipleFinalAssessment';
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
-	const { teamAssessmentResponse, multipleAssessmentResponse, employeeAssessmentCycleList, performanceCycle } =
-		useSelector((state: any) => state.performReducer);
-	console.log(cycleData);
+	const {
+		teamAssessmentResponse,
+		multipleAssessmentResponse,
+		employeeAssessmentCycleList,
+		performanceCycle,
+		performanceAlert,
+	} = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
@@ -62,7 +66,7 @@ export const TeamsAssessment = (props: any) => {
 	const [showTeamAssessment, setShowTeamAssessment] = useState(true);
 
 	useEffect(() => {
-		if (teamAssessmentResponse.assessmentDetailsResponse && teamAssessmentResponse.assessmentDetailsResponse.length) {
+		if (teamAssessmentResponse?.assessmentDetailsResponse && teamAssessmentResponse?.assessmentDetailsResponse.length) {
 			dispatch(showLoader(false));
 			let findDisabled = teamAssessmentResponse.assessmentDetailsResponse.find((item: any) => item.finalRatingId > 0);
 			setShowNote(findDisabled);
@@ -221,10 +225,23 @@ export const TeamsAssessment = (props: any) => {
 		setShowMultipleFinalAssessment(false);
 	};
 
-	const handleMultipleFinalAssessment = () => {
+	const handleMultipleFinalAssessment = (e: any) => {
+		dispatch(showLoader(true));
+		let userFilter: any = [];
+		let empData = userList.filter((item: any) => {
+			if (item.isChecked) {
+				userFilter.push(item.employeeDetailsResponse.employeeId);
+			}
+		});
+		let data = {
+			performanceCycleId: performanceCycle?.performanceCycleId,
+			employeeId: userFilter,
+		};
+		dispatch(getEmployeesFinalRating(data));
 		setShowMultipleFinalAssessment(true);
 		setShowManagerAssessment(false);
 		setShowTeamAssessment(false);
+		resetCheckList();
 	};
 
 	const handleSnapshot = (e: any, user: any) => {
@@ -235,6 +252,8 @@ export const TeamsAssessment = (props: any) => {
 	const handleDrawerClose = (e: any, type: any) => {
 		setOpenSnapshot(false);
 	};
+
+	const employeesFinalRating = async () => {};
 
 	return (
 		<>
@@ -251,16 +270,25 @@ export const TeamsAssessment = (props: any) => {
 					) : (
 						<>
 							<Box className='my-teams-assessment-head'>
-								<Typography className='alert-text' variant='h6'>
-									<AlertInfoIcon /> {t('daysRemaining', { totalDays: `8` })}
-								</Typography>
+								{performanceAlert?.isAlert ? (
+									<Typography className='alert-text' variant='h6'>
+										{performanceAlert.remainingDaysMessage && (
+											<>
+												<AlertInfoIcon />{' '}
+												{t('daysRemaining', { totalDays: `${performanceAlert.remainingDaysMessage}` })}
+											</>
+										)}
+									</Typography>
+								) : (
+									<></>
+								)}
 								<List disablePadding>
 									{teamAssessmentResponse?.performanceRoleEmployeeResponse &&
 										teamAssessmentResponse?.performanceRoleEmployeeResponse.length &&
 										teamAssessmentResponse?.performanceRoleEmployeeResponse.map((item: any, index: any) => (
 											<ListItem key={index}>
 												<OKRButton
-													className='filter-grey-btn'
+													className='filter-grey-btn active'
 													handleClick={(e) => handleTeamFilter(e, item)}
 													text={
 														<>
@@ -539,7 +567,7 @@ export const TeamsAssessment = (props: any) => {
 												<OKRButton
 													icon={<FinalAssessmentIcon />}
 													title={t('takeFinalAssessment')}
-													handleClick={handleMultipleFinalAssessment}
+													handleClick={(e) => handleMultipleFinalAssessment(e)}
 													className='action-btn'
 												></OKRButton>
 											</ListItem>

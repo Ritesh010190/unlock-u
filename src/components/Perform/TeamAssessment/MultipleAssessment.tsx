@@ -47,12 +47,21 @@ export const MultipleAssessment = (props: any) => {
 		}
 	}, [multipleAssessmentResponse]);
 
-	const handleUpdateRating = (e: any, value: any, item: any, questionIndex: number, index: number, type?: any) => {
+	const handleUpdateRating = (
+		e: any,
+		value: any,
+		item: any,
+		questionIndex: number,
+		indexRating: number,
+		type?: any
+	) => {
 		let dataObj: any = [...multipleAssessResponse];
-		dataObj[questionIndex].employeeAssessmentQuestionResponse[index].ratingValue = value;
+		dataObj[questionIndex].employeeAssessmentQuestionResponse[indexRating].ratingValue = value;
 		let empoyeeId = dataObj[questionIndex].employeeDetailsResponse.employeeId;
 		if (type === 'feedback') {
-			if (multipleAssessmentResponse[questionIndex].employeeAssessmentQuestionResponse[index].ratingValue !== value) {
+			if (
+				multipleAssessmentResponse[questionIndex].employeeAssessmentQuestionResponse[indexRating].ratingValue !== value
+			) {
 				setMultipleAssessResponse(dataObj);
 				saveRatingAndFeedback(item, empoyeeId);
 			}
@@ -100,7 +109,6 @@ export const MultipleAssessment = (props: any) => {
 			<Box>
 				<Button onClick={props.handleBack}>Back</Button> Manager Assessment
 				<Box className='employeeRow'>
-					<Box></Box>
 					{employeeList &&
 						employeeList.length > 0 &&
 						employeeList.map((user: any, index: number) => (
@@ -131,31 +139,25 @@ export const MultipleAssessment = (props: any) => {
 							questionList.ratingQuestions.map((question: any, index: number) => (
 								<>
 									<Box key={index} className='questions'>
-										<Box key={index}>{question.question}</Box>
+										<Box>{question.question}</Box>
 									</Box>
 									<Box className='employeeList'>
 										{multipleAssessResponse.length > 0 &&
 											multipleAssessResponse.map((values: any, questionIndex: number) => (
-												<Box key={questionIndex}>
+												<Box>
 													{values.employeeAssessmentQuestionResponse.map((item: any, indexRating: number) => (
-														<Box key={indexRating}>
+														<Box>
 															{question.performanceRoleLinkedFormDetailsId ===
 																item.performanceRoleLinkedFormDetailsId && (
 																<Box>
 																	<Rating
-																		key={questionIndex}
-																		name={'name' + questionIndex}
-																		defaultValue={0}
+																		name={'rating' + item.ratingAssessmentId + indexRating + questionIndex}
+																		// defaultValue={0}
 																		value={item.ratingValue}
-																		// getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
 																		precision={1}
-																		onChange={(e, value) =>
-																			handleUpdateRating(e, value, item, questionIndex, indexRating)
-																		}
-																		// disabled={disable}
-																		// onChangeActive={(_event, newHover) => {
-																		// 	setHover(newHover);
-																		// }}
+																		onChange={(e, value) => {
+																			handleUpdateRating(e, value, item, questionIndex, indexRating);
+																		}}
 																	/>
 																</Box>
 															)}

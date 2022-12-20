@@ -327,3 +327,6 @@ export const SAVE_RATING_FEEDBACK = `${UserManagement}/Assessment/Multiple`;
 export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetEmployeeAssessment`;
 export const GET_PERFORMANCE_CYCLE = `${UserManagement}/PerformanceCycle/Cycle`;
 export const GET_PERFORMANCE_ALERT = `${UserManagement}/PerformanceAlert`;
+export const GET_FINAL_RATING = `${UserManagement}/FinalRating`;
+export const GET_EMPLOYEES_FINAL_RATING = `${UserManagement}/FinalRating/GetEmployeeFinalRating`;
+export const SAVE_EMPLOYEES_FINAL_RATING = `${UserManagement}/FinalRating/FinalRating`;

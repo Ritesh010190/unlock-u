@@ -5,28 +5,38 @@ import {
     getPerformCycleAPI,
     saveRatingFeedbackAPI,
     getPerformAlertAPI,
+    getFinalRatingMasterDataAPI,
+    getEmployeesFinalRatingAPI,
+    updateEmployeesFinalRatingAPI,
 } from '../services/OkrService';
 import {
-	GET_ACCESS_TEAM_LIST_FAILED,
-	GET_ACCESS_TEAM_LIST_PENDING,
-	GET_ACCESS_TEAM_LIST_SUCCESS,
-	GET_EMPLOYEE_ACCESSMENT_FAILED,
-	GET_EMPLOYEE_ACCESSMENT_PENDING,
-	GET_EMPLOYEE_ACCESSMENT_SUCCESS,
-	GET_MULTIPLE_ASSESSMENT_FAILED,
-	GET_MULTIPLE_ASSESSMENT_PENDING,
-	GET_MULTIPLE_ASSESSMENT_SUCCESS,
-	GET_EMPLOYEE_ASSESSMENT_PENDING,
-	GET_EMPLOYEE_ASSESSMENT_SUCCESS,
-	GET_EMPLOYEE_ASSESSMENT_FAILED,
-	GET_PERFORMANCE_CYCLE_PENDING,
-	GET_PERFORMANCE_CYCLE_SUCCESS,
-	GET_PERFORMANCE_CYCLE_FAILED,
-	GET_PERFORMANCE_ALERT_PENDING,
-	GET_PERFORMANCE_ALERT_SUCCESS,
-	GET_PERFORMANCE_ALERT_FAILED,
-	RESET_TEAM_ASSESSMENT,
+    GET_ACCESS_TEAM_LIST_FAILED,
+    GET_ACCESS_TEAM_LIST_PENDING,
+    GET_ACCESS_TEAM_LIST_SUCCESS,
+    GET_EMPLOYEE_ACCESSMENT_FAILED,
+    GET_EMPLOYEE_ACCESSMENT_PENDING,
+    GET_EMPLOYEE_ACCESSMENT_SUCCESS,
+    GET_MULTIPLE_ASSESSMENT_FAILED,
+    GET_MULTIPLE_ASSESSMENT_PENDING,
+    GET_MULTIPLE_ASSESSMENT_SUCCESS,
+    GET_EMPLOYEE_ASSESSMENT_PENDING,
+    GET_EMPLOYEE_ASSESSMENT_SUCCESS,
+    GET_EMPLOYEE_ASSESSMENT_FAILED,
+    GET_PERFORMANCE_CYCLE_PENDING,
+    GET_PERFORMANCE_CYCLE_SUCCESS,
+    GET_PERFORMANCE_CYCLE_FAILED,
+    GET_PERFORMANCE_ALERT_PENDING,
+    GET_PERFORMANCE_ALERT_SUCCESS,
+    GET_PERFORMANCE_ALERT_FAILED,
+    RESET_TEAM_ASSESSMENT,
     SET_PERFORMANCE_CYCLE,
+    GET_FINAL_RATING_MASTER_PENDING,
+    GET_FINAL_RATING_MASTER_FAILED,
+    GET_FINAL_RATING_MASTER_SUCCESS,
+    GET_EMPLOYEES_FINAL_RATING,
+    GET_EMPLOYEE_FINAL_RATING_FAILED,
+    GET_EMPLOYEE_FINAL_RATING_SUCCESS,
+    GET_EMPLOYEE_FINAL_RATING_PENDING,
 } from './actionTypes';
 
 const getAssessTeamListPending = () => ({
@@ -66,15 +76,15 @@ const getPerfomanceCycleFailed = (error) => ({
 });
 
 const getPerfomanceAlertPending = () => ({
-	type: GET_PERFORMANCE_ALERT_PENDING,
+    type: GET_PERFORMANCE_ALERT_PENDING,
 });
 const getPerfomanceAlertCompleted = (payload) => ({
-	type: GET_PERFORMANCE_ALERT_SUCCESS,
-	payload,
+    type: GET_PERFORMANCE_ALERT_SUCCESS,
+    payload,
 });
 const getPerfomanceAlertFailed = (error) => ({
-	type: GET_PERFORMANCE_ALERT_FAILED,
-	payload: error,
+    type: GET_PERFORMANCE_ALERT_FAILED,
+    payload: error,
 });
 
 export const getTeamAssessmentList = (data) => {
@@ -175,24 +185,87 @@ export const resetTeamAssessmentList = () => {
 };
 
 export const getPerfomanceAlert = () => {
-	return (dispatch) => {
-		dispatch(getPerfomanceAlertPending());
-		return getPerformAlertAPI()
-			.then((response) => {
-				if (response.status === 200) {
-					dispatch(getPerfomanceAlertCompleted(response.data));
-				} else {
-					dispatch(getPerfomanceAlertFailed('error'));
-				}
-			})
-			.catch((error) => {
-				dispatch(getPerfomanceAlertFailed(error));
-			});
-	};
+    return (dispatch) => {
+        dispatch(getPerfomanceAlertPending());
+        return getPerformAlertAPI()
+            .then((response) => {
+                if (response.status === 200) {
+                    dispatch(getPerfomanceAlertCompleted(response.data));
+                } else {
+                    dispatch(getPerfomanceAlertFailed('error'));
+                }
+            })
+            .catch((error) => {
+                dispatch(getPerfomanceAlertFailed(error));
+            });
+    };
 };
-
 
 export const setPerformaceCurrentCycle = (payload) => ({
     type: SET_PERFORMANCE_CYCLE,
     payload,
 });
+
+const getFinalRatingMasterDataPending = () => ({
+    type: GET_FINAL_RATING_MASTER_PENDING,
+});
+const getFinalRatingMasterDataCompleted = (payload) => ({
+    type: GET_FINAL_RATING_MASTER_SUCCESS,
+    payload,
+});
+const getFinalRatingMasterDataFailed = (error) => ({
+    type: GET_FINAL_RATING_MASTER_FAILED,
+    payload: error,
+});
+
+export const getFinalRatingMasterData = () => {
+    return (dispatch) => {
+        dispatch(getFinalRatingMasterDataPending());
+        return getFinalRatingMasterDataAPI()
+            .then((response) => {
+                if (response.status === 200) {
+                    dispatch(getFinalRatingMasterDataCompleted(response.data));
+                } else {
+                    dispatch(getFinalRatingMasterDataFailed('error'));
+                }
+            })
+            .catch((error) => {
+                dispatch(getFinalRatingMasterDataFailed(error));
+            });
+    };
+};
+
+const getEmployeeFinalRatingPending = () => ({
+    type: GET_EMPLOYEE_FINAL_RATING_PENDING,
+});
+const getEmployeeFinalRatingCompleted = (payload) => ({
+    type: GET_EMPLOYEE_FINAL_RATING_SUCCESS,
+    payload,
+});
+const getEmployeeFinalRatingFailed = (error) => ({
+    type: GET_EMPLOYEE_FINAL_RATING_FAILED,
+    payload: error,
+});
+
+export const getEmployeesFinalRating = (data) => {
+    return (dispatch) => {
+        dispatch(getEmployeeFinalRatingPending());
+        return getEmployeesFinalRatingAPI(data)
+            .then((response) => {
+                if (response.status === 200) {
+                    dispatch(getEmployeeFinalRatingCompleted(response.data));
+                } else {
+                    dispatch(getEmployeeFinalRatingFailed('error'));
+                }
+            })
+            .catch((error) => {
+                dispatch(getEmployeeFinalRatingFailed(error));
+            });
+    };
+};
+
+export const saveEmployeesFinalRating = (data) => {
+    return () => {
+        return updateEmployeesFinalRatingAPI(data);
+    };
+};
