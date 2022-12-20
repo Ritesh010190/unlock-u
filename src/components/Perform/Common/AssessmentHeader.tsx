@@ -48,6 +48,11 @@ export const AssessmentHeader = (props: any) => {
 							{employeeAssessmentResponse.selfAssessmentScore ? employeeAssessmentResponse.selfAssessmentScore : '- -'}
 						</Typography>
 					</Box>
+					<Box className='box-setting-des'>
+						<Typography variant='h6' className='font-weight-normal'>
+							{t('20% to be considered for final rating')}
+						</Typography>
+					</Box>
 					<Box className='box-content'>
 						<Typography variant='h5'>{t('selfAssessment')}</Typography>
 						<Typography variant='h6'>{t('selfAssessmentDes')}</Typography>
@@ -62,6 +67,11 @@ export const AssessmentHeader = (props: any) => {
 								: '- -'}
 						</Typography>
 					</Box>
+					<Box className='box-setting-des'>
+						<Typography variant='h6' className='font-weight-normal'>
+							{t('20% to be considered for final rating')}
+						</Typography>
+					</Box>
 					<Box className='box-content'>
 						<Typography variant='h5'>{t('managerAssessment')}</Typography>
 						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
@@ -72,6 +82,11 @@ export const AssessmentHeader = (props: any) => {
 						<CommittedColoredIcon />
 						<Typography variant='h2'>
 							{employeeAssessmentResponse.okrScore ? employeeAssessmentResponse.okrScore : '- -'}
+						</Typography>
+					</Box>
+					<Box className='box-setting-des'>
+						<Typography variant='h6' className='font-weight-normal'>
+							{t('20% to be considered for final rating')}
 						</Typography>
 					</Box>
 					<Box className='box-content'>
@@ -89,6 +104,12 @@ export const AssessmentHeader = (props: any) => {
 								<FinalAssessmentIcon />
 								<Typography variant='h2'>
 									{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : '- -'}
+									<sub className='final-rating-text'>Outstanding</sub>
+								</Typography>
+							</Box>
+							<Box className='box-setting-des'>
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('20% to be considered for final rating')}
 								</Typography>
 							</Box>
 							<Box className='box-content'>
