@@ -28,6 +28,8 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		cycleDurationError,
 		completeByError,
 		handleDateOverlapCheck,
+		type,
+		editableDetails,
 	} = props;
 	// console.log('GeneralSettings ===>', performanceFormData);
 
@@ -37,9 +39,51 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		raisedForId: [],
 	};
 
-	const [excludedUseList, setExcludedUseList] = useState<any>(staticData);
-	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
+	const [excludedUseList, setExcludedUseList] = useState<any>(
+		type !== 'Add' && editableDetails
+			? {
+					selectedUser:
+						editableDetails?.excludedUsersList && editableDetails?.excludedUsersList.length > 0
+							? [...editableDetails?.excludedUsersList]
+							: [],
+					raisedForId:
+						editableDetails?.excludedEmployeeId && editableDetails?.excludedEmployeeId.length > 0
+							? [...editableDetails?.excludedEmployeeId]
+							: [],
+			  }
+			: staticData
+	);
+	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '' });
+	/*
+	useEffect(() => {
+		if (type !== 'Add' && editableDetails) {
+			console.log('Setting default user list ...', excludedUseList, editableDetails);
 
+			const userCombinedList =
+				editableDetails?.excludedUsersList && editableDetails?.excludedUsersList.length > 0
+					? [...editableDetails?.excludedUsersList, ...excludedUseList?.selectedUser]
+					: [];
+			const updatedUserList = userCombinedList.filter(
+				(a: any, i: number) => userCombinedList.findIndex((s: any) => a.employeeId === s.employeeId) === i
+			);
+			const userCombinedIds =
+				editableDetails?.excludedEmployeeId && editableDetails?.excludedEmployeeId.length > 0
+					? [...editableDetails?.excludedEmployeeId, ...excludedUseList?.raisedForId]
+					: [];
+			const updatedUserIds = userCombinedIds.filter(
+				(a: any, i: number) => userCombinedIds.findIndex((s: any) => a === s) === i
+			);
+			setExcludedUseList(() => ({
+				...excludedUseList,
+				selectedUser:
+					updatedUserList && updatedUserList.length > 0 ? [...updatedUserList] : [...excludedUseList?.selectedUser],
+				raisedForId:
+					updatedUserIds && updatedUserIds.length > 0 ? [...updatedUserIds] : [...excludedUseList?.raisedForId],
+			}));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	*/
 	const handleDrawerClose = (event: any, type: string) => {
 		if (type === 'exclude') {
 			setPerformanceFormData({
@@ -48,10 +92,14 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 				excludedUsersList: excludedUseList?.selectedUser,
 			});
 		}
-		setOpenUserDrawer(false);
+		setOpenUserDrawer({ open: false, type: '' });
 	};
 	const handleExcludeUserClick = (event: any) => {
-		setOpenUserDrawer(true);
+		setOpenUserDrawer({ open: true, type: 'AddEdit' });
+	};
+
+	const handleUserAvatarClick = (event: any) => {
+		setOpenUserDrawer({ open: true, type: 'View' });
 	};
 
 	return (
@@ -72,16 +120,6 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						placeholder={t('reviewName')}
 						value={performanceFormData.performanceReviewName || ''}
 						name='performanceReviewName'
-						// error={(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.error) || ''}
-						// helperText={
-						// 	(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText && (
-						// 		<>
-						// 			<ErrorIcon />
-						// 			{performanceReviewError?.helperText}
-						// 		</>
-						// 	)) ||
-						// 	''
-						// }
 						onChange={handlePerformanceReviewValueChange}
 						InputLabelProps={{
 							shrink: true,
@@ -189,11 +227,20 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					handleAddUserClick={handleExcludeUserClick}
 					isOnHoverVisible={false}
 					assignedUserDetails={
-						performanceFormData?.excludedUsersList &&
-						performanceFormData?.excludedUsersList.length > 0 &&
-						performanceFormData?.excludedUsersList.map((item: any, index: number) => item)
+						// type !== 'Add' && editableDetails
+						// 	?
+						excludedUseList && excludedUseList?.selectedUser && excludedUseList?.selectedUser.length > 0
+							? excludedUseList?.selectedUser.map((item: any) => item)
+							: performanceFormData?.excludedUsersList && performanceFormData?.excludedUsersList.length > 0
+							? performanceFormData?.excludedUsersList.map((item: any) => item)
+							: []
+						// : performanceFormData?.excludedUsersList &&
+						//   performanceFormData?.excludedUsersList.length > 0 &&
+						//   performanceFormData?.excludedUsersList.map((item: any) => item)
 					}
 					max={6}
+					isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+					handleUserAvatarClick={handleUserAvatarClick}
 				/>
 				<Typography variant='h6'>{t('excludeUsersNote')}</Typography>
 			</Box>
@@ -216,15 +263,20 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					<Typography variant='h6'>{t('requestDes')}</Typography>
 				</Box>
 			</Box>
-			{openUserDrawer && (
+			{openUserDrawer && openUserDrawer?.open && (
 				<MainDrawer
-					open={openUserDrawer}
+					open={openUserDrawer?.open || false}
 					transitionDuration={{ enter: 500, exit: 1000 }}
 					headerTitle={t('excludeUsers')}
 					// loader={loader}
 					children={
 						<Box className='drawer-inner-content'>
-							<ExcludeUserDrawer {...props} excludedUseList={excludedUseList} setExcludedUseList={setExcludedUseList} />
+							<ExcludeUserDrawer
+								{...props}
+								excludedUseList={excludedUseList}
+								setExcludedUseList={setExcludedUseList}
+								drawerType={openUserDrawer?.type || 'AddEdit'}
+							/>
 						</Box>
 					}
 					saveButtonText={t('excludeLabel')}

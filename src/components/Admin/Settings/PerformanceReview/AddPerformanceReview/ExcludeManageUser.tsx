@@ -1,7 +1,7 @@
-import React, { Fragment, useState } from 'react';
-import { Avatar, Box, InputAdornment, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
+import React, { Fragment } from 'react';
+import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { SearchIcon } from '../../../../../config/svg/CommonSvg';
+// import { SearchIcon } from '../../../../../config/svg/CommonSvg';
 import { CrossIcon, SortingIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { NoRecord } from '../../../CommonComponent/NoRecord';
@@ -12,7 +12,7 @@ import { getUserById, updatePage } from '../../../../../action/common';
 import { getFullName, getUserName } from '../../../../../config/utils';
 
 export const ExcludeManageUser: React.FC<any> = (props: any) => {
-	const { excludedUseList, setExcludedUseList } = props;
+	const { excludedUseList, setExcludedUseList, drawerType } = props;
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -63,8 +63,9 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 	return (
 		<Box className='manage-user-drawer'>
 			<Fragment>
-				<Box className='drawer-input-field drawer-user-search-field'>
-					{/* <TextField
+				{drawerType === 'AddEdit' ? (
+					<Box className='drawer-input-field drawer-user-search-field'>
+						{/* <TextField
 						className='user-search-field'
 						id='user-src-field'
 						placeholder={t('searchPeopleText')}
@@ -79,27 +80,30 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 							),
 						}}
 					/> */}
-					<AssignContributor
-						{...props}
-						goal={excludedUseList}
-						onSelectedUser={onSelectedUser}
-						removeUser={removeUser}
-						addKey={''}
-						fieldLabel={''}
-						fetchCycleUsers={true}
-						customClass={'user-quick-search-type2'}
-						customId={'give-pf-src'}
-						multiple={false}
-						defaultValue={null}
-						defaultFocus={null}
-						placeHolderText={null}
-						searchEmployee={searchCustomEmployee}
-						updatePage={updateCustomPage}
-						globalSearchAPIWithTeam={globalSearchWithTeam}
-						getUserById={getCustomUserById}
-						isChipsHide={true}
-					/>
-				</Box>
+						<AssignContributor
+							{...props}
+							goal={excludedUseList}
+							onSelectedUser={onSelectedUser}
+							removeUser={removeUser}
+							addKey={''}
+							fieldLabel={''}
+							fetchCycleUsers={true}
+							customClass={'user-quick-search-type2'}
+							customId={'give-pf-src'}
+							multiple={false}
+							defaultValue={null}
+							defaultFocus={null}
+							placeHolderText={null}
+							searchEmployee={searchCustomEmployee}
+							updatePage={updateCustomPage}
+							globalSearchAPIWithTeam={globalSearchWithTeam}
+							getUserById={getCustomUserById}
+							isChipsHide={true}
+						/>
+					</Box>
+				) : (
+					<></>
+				)}
 				<Box className='users-listing'>
 					<Box className='userCount'>
 						<Typography variant='subtitle2'>{`(${

@@ -483,28 +483,37 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setLoader(false);
 		if (response) {
 			if (response?.data && response?.data?.status === 200) {
-				const { messageList } = response.data;
-				const keys = Object.keys(messageList);
-				const messages = keys.map((item) => messageList[item]);
-				console.log(messages);
-				enqueueSnackbar('Performance Review created successfully', {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+				const { messageList, isSuccess } = response.data;
+				if (isSuccess) {
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Performance Review created successfully', {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
 
-				/**
-				 * Hide Create Performance Form and load updated list
-				 */
-				setSettingDropdownSelected(false);
-				setLoader(true);
-				setPageIndex(1);
-				getPerformanceReviewList({
-					pageIndex: 1,
-					sortingText: sortingColumn,
-					order: sortOrder,
-					finder: searchTextArray,
-					pageSize: pageSize,
-				});
+					/**
+					 * Hide Create Performance Form and load updated list
+					 */
+					setSettingDropdownSelected(false);
+					setLoader(true);
+					setPageIndex(1);
+					getPerformanceReviewList({
+						pageIndex: 1,
+						sortingText: sortingColumn,
+						order: sortOrder,
+						finder: searchTextArray,
+						pageSize: pageSize,
+					});
+				} else {
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					console.log(messages);
+					enqueueSnackbar(messages || 'Error occurred while adding performance review', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
 			} else {
 				const { messageList } = response.data;
 				const keys = Object.keys(messageList);
