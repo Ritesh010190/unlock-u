@@ -110,6 +110,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						id='perform-review-name'
 						fullWidth
 						className=''
+						disabled={type === 'View' ? true : false}
 						required
 						label={
 							<Fragment>
@@ -162,6 +163,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								selectedDateRange={selectedDateRange}
 								setSelectedDateRange={setSelectedDateRange}
 								placeholderText={t('selectedDateRange')}
+								isDatePickerDisable={type === 'View' ? true : false}
 							/>
 
 							{cycleDurationError?.type === 'startDate' && cycleDurationError?.helperText ? (
@@ -200,6 +202,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								selectedDateRange={completeByDate}
 								setSelectedDateRange={setCompleteBy}
 								placeholderText={t('selectedDate')}
+								isDatePickerDisable={type === 'View' ? true : false}
 							/>
 
 							{completeByError?.type === 'reviewDate' && completeByError?.helperText ? (
@@ -241,6 +244,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					max={6}
 					isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
 					handleUserAvatarClick={handleUserAvatarClick}
+					isDisabled={type === 'View' ? true : false}
 				/>
 				<Typography variant='h6'>{t('excludeUsersNote')}</Typography>
 			</Box>
@@ -254,6 +258,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						control={
 							<Switch
 								name='isOneToOneReview'
+								disabled={type === 'View' ? true : false}
 								checked={Boolean(performanceFormData.isOneToOneReview)}
 								onChange={handlePerformanceReviewValueChange}
 							/>
@@ -282,6 +287,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					saveButtonText={t('excludeLabel')}
 					rightCloseBtn={false}
 					drawerClassName={'main-drawer-panel '}
+					isSaveButtonVisible={type !== 'View' ? true : false}
 					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'exclude')}
 					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}

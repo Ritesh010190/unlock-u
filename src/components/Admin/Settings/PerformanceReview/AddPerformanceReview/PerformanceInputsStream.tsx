@@ -7,7 +7,7 @@ import { Enums } from '../../../../../config/enums';
 import { NumberFormatComponent } from '../../../../Common/NumberFormat';
 
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
-	const { performanceFormData, handlePerformanceReviewValueChange } = props;
+	const { performanceFormData, handlePerformanceReviewValueChange, type } = props;
 	const { t } = useTranslation();
 
 	return (
@@ -22,6 +22,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						control={
 							<Switch
 								name='isOkrProgressPercentage'
+								disabled={type === 'View' ? true : false}
 								checked={Boolean(performanceFormData?.isOkrProgressPercentage)}
 								onChange={handlePerformanceReviewValueChange}
 							/>
@@ -34,7 +35,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
-							disabled={!performanceFormData?.isOkrProgressPercentage}
+							disabled={!performanceFormData?.isOkrProgressPercentage || type === 'View' ? true : false}
 							value={performanceFormData?.okrProgressPercentage || '0'}
 							onChange={handlePerformanceReviewValueChange}
 							name={'okrProgressPercentage'}
@@ -69,6 +70,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						control={
 							<Switch
 								name='isSelfRatingPercentage'
+								disabled={type === 'View' ? true : false}
 								onChange={handlePerformanceReviewValueChange}
 								checked={Boolean(performanceFormData.isSelfRatingPercentage)}
 							/>
@@ -81,7 +83,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
-							disabled={!performanceFormData?.isSelfRatingPercentage}
+							disabled={!performanceFormData?.isSelfRatingPercentage || type === 'View' ? true : false}
 							value={performanceFormData?.selfRatingPercentage || '0'}
 							onChange={handlePerformanceReviewValueChange}
 							name={'selfRatingPercentage'}
@@ -129,7 +131,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
-							disabled={!performanceFormData?.isManagerRatingPercentage}
+							disabled={!performanceFormData?.isManagerRatingPercentage || type === 'View' ? true : false}
 							value={performanceFormData?.managerRatingPercentage || '0'}
 							onChange={handlePerformanceReviewValueChange}
 							name={'managerRatingPercentage'}

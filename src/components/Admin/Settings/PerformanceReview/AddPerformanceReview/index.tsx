@@ -370,6 +370,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					</Box>
 
 					<OKRButton
+						disabled={type === 'View' ? true : false}
 						handleClick={handleManageReviewForm}
 						className={'btn-link'}
 						icon={<TemplateIcon />}
@@ -399,13 +400,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				<Box>
 					<OKRButton
 						icon={<DraftIcon />}
+						disabled={type === 'View' ? true : false}
 						handleClick={savePerformanceAsDraft}
 						className={'btn-link'}
 						id={'btn-save-draft'}
 						text={t('saveDraft')}
 					/>
 					<OKRButton
-						disabled={!isDraftCreated}
+						disabled={!isDraftCreated || type === 'View' ? true : false}
 						handleClick={savePerformanceAsPublish}
 						className={'btn-primary'}
 						id={'btn-publish'}

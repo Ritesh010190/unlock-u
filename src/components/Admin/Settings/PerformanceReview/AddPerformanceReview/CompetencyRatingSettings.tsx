@@ -126,8 +126,20 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 				onChange={handleTabChange}
 				aria-label='Admin Tabs'
 			>
-				<Tab icon={<PerformReviewRolesIcon />} label={t('performReviewRoles')} value={0} {...a11yProps(0)} />
-				<Tab icon={<CoreValuesIcon />} label={t('coreValues')} value={1} {...a11yProps(1)} />
+				<Tab
+					icon={<PerformReviewRolesIcon />}
+					disabled={type === 'View' ? true : false}
+					label={t('performReviewRoles')}
+					value={0}
+					{...a11yProps(0)}
+				/>
+				<Tab
+					icon={<CoreValuesIcon />}
+					disabled={type === 'View' ? true : false}
+					label={t('coreValues')}
+					value={1}
+					{...a11yProps(1)}
+				/>
 			</Tabs>
 			<Box className='competency-tab-panel-wrap'>
 				<CompetencyTabPanel value={competencyRatingSettingTabValue} index={0}>
@@ -166,6 +178,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 															className='action-btn'
 															icon={<ChangeTemplateIcon />}
 															disabled={type === 'Edit' && editableDetails?.status === 1 ? false : true}
+															buttonType={'disableButtonTooltip'}
 															title={
 																type === 'Edit' && editableDetails?.status === 1
 																	? t('changeRatingForm')
@@ -178,6 +191,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 											) : (
 												<Box>
 													<OKRButton
+														disabled={type === 'View' ? true : false}
 														handleClick={(e: any) => handlePerformanceReviewRoleTemplate(e, record)}
 														className={'btn-link'}
 														icon={<TemplateIcon />}

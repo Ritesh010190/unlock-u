@@ -31,6 +31,7 @@ import { useSnackbar } from 'notistack';
 import { AssessmentPreviewDialog } from './AssessmentManageForm';
 import { Visibility } from '../../../../config/svg/ProfileSvg';
 import AlertDialog from '../../../Common/Dialog';
+import LinearLoader from '../../../Common/Loader';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -731,6 +732,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 	return (
 		<>
+			{loader && (
+				<Box className='loader-wrap'>
+					<LinearLoader data={true} />
+				</Box>
+			)}
 			{!settingDropdownSelected ? (
 				<Box className='settings-page-area'>
 					<Box className='admin-tabpanel-inner'>

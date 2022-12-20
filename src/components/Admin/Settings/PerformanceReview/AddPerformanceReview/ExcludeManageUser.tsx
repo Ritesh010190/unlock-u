@@ -12,7 +12,7 @@ import { getUserById, updatePage } from '../../../../../action/common';
 import { getFullName, getUserName } from '../../../../../config/utils';
 
 export const ExcludeManageUser: React.FC<any> = (props: any) => {
-	const { excludedUseList, setExcludedUseList, drawerType } = props;
+	const { excludedUseList, setExcludedUseList, drawerType, type } = props;
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -175,11 +175,15 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 													) : (
 														<Typography variant='h4'>{record?.emailId || ''}</Typography>
 													)}
-													<OKRButton
-														icon={<CrossIcon />}
-														handleClick={(e: any) => removeUser(e, record)}
-														className={'btn-cross'}
-													/>
+													{type !== 'View' ? (
+														<OKRButton
+															icon={<CrossIcon />}
+															handleClick={(e: any) => removeUser(e, record)}
+															className={'btn-cross'}
+														/>
+													) : (
+														<></>
+													)}
 												</ListItem>
 											</List>
 										</Box>
