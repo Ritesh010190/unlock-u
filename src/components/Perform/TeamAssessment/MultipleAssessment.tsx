@@ -1,4 +1,4 @@
-import { Avatar, Box, Button, Typography } from '@material-ui/core';
+import { Avatar, Box, Button, Link, Typography } from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -6,6 +6,7 @@ import { Rating } from '@material-ui/lab';
 import { getUserName } from '../../../config/utils';
 import { saveRatingFeedbackAPI } from '../../../services/OkrService';
 import { useSnackbar } from 'notistack';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
 
 export const MultipleAssessment = (props: any) => {
 	const { multipleAssessmentResponse } = props;
@@ -98,7 +99,16 @@ export const MultipleAssessment = (props: any) => {
 	return (
 		<>
 			<Box>
-				<Button onClick={props.handleBack}>Back</Button> Manager Assessment
+				<Box className='page-sub-head'>
+					<Box className='back-to-main'>
+						<Typography variant='body2'>
+							<Link id='back-btn' onClick={props.handleBack}>
+								<BackArrow /> {t('back')}
+							</Link>
+						</Typography>
+					</Box>
+					<Typography variant='h2'>{t('managerAssessment')}</Typography>
+				</Box>
 				<Box className='employeeRow'>
 					<Box></Box>
 					{employeeList &&
