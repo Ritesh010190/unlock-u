@@ -89,7 +89,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		} else if (type === 'Clone') {
 			// console.log('editableDetails ===> ', editableDetails);
 			performanceCycleExcludeEmployeeListDetails(editableDetails);
-			setIsDraftCreated(true);
+			setIsDraftCreated(false);
 		} else if (type === 'Edit') {
 			// console.log('editableDetails ===> ', editableDetails);
 			performanceCycleExcludeEmployeeListDetails(editableDetails);
@@ -124,13 +124,13 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			performanceReviewName: cycleDetails?.name || '',
 			excludedUsersList: cycleDetails?.excludedUsersList || [],
 			excludedEmployeeId: cycleDetails?.excludedEmployeeId || [],
-			isOneToOneReview: cycleDetails?.isOneToOneReview || true,
-			isOkrProgressPercentage: cycleDetails?.isOkrProgressPercentage || true,
-			okrProgressPercentage: cycleDetails?.okrProgressPercentage || 33.33,
-			isSelfRatingPercentage: cycleDetails?.isSelfRatingPercentage || true,
-			selfRatingPercentage: cycleDetails?.selfRatingPercentage || 33.33,
+			isOneToOneReview: cycleDetails?.isOneToOneReview || false,
+			isOkrProgressPercentage: cycleDetails?.isOkrProgressPercentage || false,
+			okrProgressPercentage: cycleDetails?.okrProgressPercentage || 0,
+			isSelfRatingPercentage: cycleDetails?.isSelfRatingPercentage || false,
+			selfRatingPercentage: cycleDetails?.selfRatingPercentage || 0,
 			isManagerRatingPercentage: true,
-			managerRatingPercentage: cycleDetails?.managerRatingPercentage || 33.33,
+			managerRatingPercentage: cycleDetails?.managerRatingPercentage || 100,
 		});
 		setSelectedDateRange(
 			cycleDetails?.startDate && cycleDetails?.endDate
@@ -236,10 +236,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				reviewDate: formatFeedbackDate(reviewDate),
 				isOneToOneReview: performanceFormData?.isOneToOneReview || false,
 				isOkrProgressPercentage: performanceFormData?.isOkrProgressPercentage || false,
-				okrProgressPercentage: performanceFormData?.okrProgressPercentage || 0,
-				isSelfRatingPercentage: performanceFormData?.isSelfRatingPercentage || true,
-				selfRatingPercentage: performanceFormData?.selfRatingPercentage || 0,
-				managerRatingPercentage: performanceFormData?.managerRatingPercentage || 0,
+				okrProgressPercentage: parseFloat(performanceFormData?.okrProgressPercentage) || 0,
+				isSelfRatingPercentage: performanceFormData?.isSelfRatingPercentage || false,
+				selfRatingPercentage: parseFloat(performanceFormData?.selfRatingPercentage) || 0,
+				managerRatingPercentage: parseFloat(performanceFormData?.managerRatingPercentage) || 0,
 				ratingFormType: 1,
 				performanceRoleLinkedFormRequest: [],
 				excludedEmployeeId: performanceFormData?.excludedEmployeeId,
@@ -296,15 +296,15 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 	const savePerformanceAsDraft = (e: any) => {
-		console.log('Draft ===> ', performanceFormData);
+		// console.log('Draft ===> ', performanceFormData);
 		submitPerformanceReviewCreateRequest(1);
 	};
 	const savePerformanceAsPublish = (e: any) => {
-		console.log('Publish ===> ', performanceFormData);
+		// console.log('Publish ===> ', performanceFormData);
 		submitPerformanceReviewCreateRequest(2);
 	};
 	const deletePerformance = (e: any) => {
-		console.log('Delete ===> ', performanceFormData);
+		// console.log('Delete ===> ', performanceFormData);
 		handleDeletePerformanceReviewForm(performanceFormData, editableDetails, type);
 	};
 	// console.log('performanceFormData ===> ', performanceFormData, editableDetails, type);

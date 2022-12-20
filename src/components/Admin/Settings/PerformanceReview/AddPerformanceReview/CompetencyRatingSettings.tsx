@@ -177,10 +177,18 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 														<OKRButton
 															className='action-btn'
 															icon={<ChangeTemplateIcon />}
-															disabled={type === 'Edit' && editableDetails?.status === 1 ? false : true}
+															disabled={
+																type === 'Edit' && editableDetails?.status === 1
+																	? false
+																	: type === 'Clone'
+																	? false
+																	: true
+															}
 															buttonType={'disableButtonTooltip'}
 															title={
 																type === 'Edit' && editableDetails?.status === 1
+																	? t('changeRatingForm')
+																	: type === 'Clone'
 																	? t('changeRatingForm')
 																	: t('performNoTemplate')
 															}

@@ -163,7 +163,9 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								selectedDateRange={selectedDateRange}
 								setSelectedDateRange={setSelectedDateRange}
 								placeholderText={t('selectedDateRange')}
-								isDatePickerDisable={type === 'View' ? true : false}
+								isDatePickerDisable={
+									type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
+								}
 							/>
 
 							{cycleDurationError?.type === 'startDate' && cycleDurationError?.helperText ? (
@@ -258,7 +260,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						control={
 							<Switch
 								name='isOneToOneReview'
-								disabled={type === 'View' ? true : false}
+								disabled={type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false}
 								checked={Boolean(performanceFormData.isOneToOneReview)}
 								onChange={handlePerformanceReviewValueChange}
 							/>

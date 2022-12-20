@@ -534,15 +534,16 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				if (isSuccess) {
 					const keys = Object.keys(messageList);
 					const messages = keys.map((item) => messageList[item]);
-					console.log('messages ===> ', messages);
 					enqueueSnackbar(
-						`Performance Review ${
-							type === 'Edit' && updatedRequestPayload.status === 2
-								? 'published'
-								: type === 'Edit'
-								? 'updated'
-								: 'created'
-						} successfully`,
+						messages && messages.length > 0
+							? messages
+							: `Performance Review ${
+									type === 'Edit' && updatedRequestPayload.status === 2
+										? 'published'
+										: type === 'Edit'
+										? 'updated'
+										: 'created'
+							  } successfully`,
 						{
 							variant: 'success',
 							autoHideDuration: 3000,

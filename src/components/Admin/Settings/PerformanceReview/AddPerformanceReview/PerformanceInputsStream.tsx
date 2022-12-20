@@ -7,7 +7,7 @@ import { Enums } from '../../../../../config/enums';
 import { NumberFormatComponent } from '../../../../Common/NumberFormat';
 
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
-	const { performanceFormData, handlePerformanceReviewValueChange, type } = props;
+	const { performanceFormData, handlePerformanceReviewValueChange, type, editableDetails } = props;
 	const { t } = useTranslation();
 
 	return (
@@ -22,7 +22,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						control={
 							<Switch
 								name='isOkrProgressPercentage'
-								disabled={type === 'View' ? true : false}
+								disabled={type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false}
 								checked={Boolean(performanceFormData?.isOkrProgressPercentage)}
 								onChange={handlePerformanceReviewValueChange}
 							/>
@@ -70,7 +70,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						control={
 							<Switch
 								name='isSelfRatingPercentage'
-								disabled={type === 'View' ? true : false}
+								disabled={type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false}
 								onChange={handlePerformanceReviewValueChange}
 								checked={Boolean(performanceFormData.isSelfRatingPercentage)}
 							/>
