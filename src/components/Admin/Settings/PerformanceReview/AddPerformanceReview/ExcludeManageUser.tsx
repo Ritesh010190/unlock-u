@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 // import { SearchIcon } from '../../../../../config/svg/CommonSvg';
@@ -10,19 +10,23 @@ import { useDispatch } from 'react-redux';
 import { globalSearchAPIWithTeam, searchEmployee } from '../../../../../action/search';
 import { getUserById, updatePage } from '../../../../../action/common';
 import { getFullName, getUserName } from '../../../../../config/utils';
+import { Enums } from '../../../../../config/enums';
+import AlertDialog from '../../../../Common/Dialog';
 
 export const ExcludeManageUser: React.FC<any> = (props: any) => {
-	const { excludedUseList, setExcludedUseList, drawerType, type } = props;
+	const { excludedUseList, setExcludedUseList, drawerType, type, editableDetails } = props;
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
 	const onSelectedUser = async (selected: any) => {
 		const isExist =
 			excludedUseList.selectedUser &&
 			excludedUseList.selectedUser.find((item: any) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
-			const allUser = [...excludedUseList.selectedUser, { ...excludedUseList.selectedUser, ...selected[0] }];
+			const allUser = [...excludedUseList.selectedUser, { ...selected[0], newRecord: true }];
 			const allUserIds = allUser.map((item) => item.employeeId);
 
 			setExcludedUseList(() => ({
@@ -35,6 +39,19 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 	const removeUser = async (e: any, record: any) => {
 		e.preventDefault();
 		e.stopPropagation();
+		if (type === 'Edit' && editableDetails && editableDetails?.status === Enums.TWO && !record?.newRecord) {
+			setModalProps({
+				open: true,
+				message: t('deleteConfirmationForAlignment', {
+					type: 'user',
+				}),
+				details: record,
+			});
+		} else {
+			removeSelectedUser(record);
+		}
+	};
+	const removeSelectedUser = (record: any) => {
 		const { employeeId } = record || {};
 		const user = excludedUseList.selectedUser.filter((item: any) => item.employeeId !== employeeId);
 		const userIds = excludedUseList.selectedUser.filter((item: any) => item.employeeId !== employeeId);
@@ -58,7 +75,19 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 		return dispatch(getUserById(data));
 	};
 
-	// console.log(excludedUseList);
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps && modalProps?.details) {
+				// Need to make API call to remove user from performance cycle
+				removeSelectedUser(modalProps.details);
+			}
+		} else {
+			setModalProps({ open: false, message: '', details: '' });
+		}
+	};
+
+	console.log('excludedUseList ===> ', excludedUseList);
 
 	return (
 		<Box className='manage-user-drawer'>
@@ -204,6 +233,15 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 					<></>
 				)}
 			</Fragment>
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</Box>
 	);
 };

@@ -227,7 +227,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		} else {
 			setSortOrder('desc');
 		}
-
+		setLoader(true);
 		getPerformanceReviewList({
 			pageIndex: 1,
 			sortingText: column,
@@ -251,6 +251,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const handleSearch = (value: any) => {
 		setPageIndex(1);
 		setSearchTextArray(value);
+		setLoader(true);
 		getPerformanceReviewList({
 			pageIndex: 1,
 			sortingText: '',
@@ -262,6 +263,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const clearSearch = () => {
 		setPageIndex(1);
 		setSearchTextArray('');
+		setLoader(true);
 		getPerformanceReviewList({
 			pageIndex: 1,
 			sortingText: '',
@@ -274,6 +276,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const handleChangePage = (event: any, newPage: number) => {
 		newPage = newPage + 1;
 		setPageIndex(newPage);
+		setLoader(true);
 		getPerformanceReviewList({
 			pageIndex: newPage,
 			sortingText: sortingColumn,
@@ -287,6 +290,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		const pSize = event.target.value;
 		setPageSize(pSize);
 		setPageIndex(1);
+		setLoader(true);
 		getPerformanceReviewList({
 			pageIndex: 1,
 			sortingText: sortingColumn,
@@ -595,11 +599,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		editableDetailsValue: any,
 		typeValue: any
 	) => {
-		if (typeValue === 'Edit' && editableDetailsValue) {
+		if ((typeValue === 'Edit' || typeValue === 'View') && editableDetailsValue) {
 			setModalProps({
 				open: true,
 				message: t('deleteConfirmationForAlignment', {
-					type: 'assessment rating form',
+					type: 'performance review cycle',
 				}),
 				details: editableDetailsValue,
 			});
@@ -613,7 +617,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setModalProps({
 				open: true,
 				message: t('deleteConfirmationForAlignment', {
-					type: 'assessment rating form',
+					type: 'performance review cycle',
 				}),
 				details: record,
 			});
@@ -649,6 +653,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						autoHideDuration: 3000,
 					});
 
+					if ((performanceReviewFormType === 'Edit' || performanceReviewFormType === 'View') && editableDetails) {
+						setSettingDropdownSelected(false);
+					}
 					handleClickPerformReview();
 				} else {
 					const { messageList } = response.data;
@@ -659,6 +666,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						autoHideDuration: 3000,
 					});
 				}
+				setLoader(false);
 			} else {
 				setLoader(false);
 			}
@@ -1045,7 +1053,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 													)}`}</Typography>
 												</ListItem>
 												<ListItem className='perform-col4'>
-													<Typography>{record?.assessesCount || 0}</Typography>
+													<Typography>{record?.assessesCount || ''}</Typography>
 												</ListItem>
 												<ListItem className='perform-col5'>
 													{record?.status === Enums.TWO || record?.status === Enums.THREE ? (
@@ -1135,6 +1143,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								handleAssessmentFormChange={handleAssessmentFormChange}
 								assessmentFormNameError={assessmentFormNameError}
 								assessmentEvaluationQuesError={assessmentEvaluationQuesError}
+								setAssessmentEvaluationQuesError={setAssessmentEvaluationQuesError}
 								assessmentFeedbackQuesError={assessmentFeedbackQuesError}
 								handleSelectQuestionType={handleSelectQuestionType}
 								evaluationQuestion={evaluationQuestion}

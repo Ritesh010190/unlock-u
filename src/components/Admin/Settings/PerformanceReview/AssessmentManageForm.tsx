@@ -15,13 +15,13 @@ import { useTranslation } from 'react-i18next';
 import {
 	AddIconSvg,
 	CloneIcon,
-	CrossIcon,
+	// CrossIcon,
 	EditIcon,
 	SortingIcon,
 	TickIcon,
 } from '../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
-import { NoRecord } from '../../CommonComponent/NoRecord';
+// import { NoRecord } from '../../CommonComponent/NoRecord';
 import { Visibility } from '../../../../config/svg/ProfileSvg';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../CommonComponent/PopperMenu';
@@ -59,7 +59,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 		openAssessmentForm,
 		setAssessmentTabSelected,
 		handleSelectedManageRatingItem,
-		assessmentPreview,
+		// assessmentPreview,
 		setAssessmentPreview,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
@@ -72,6 +72,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 	const [reviewFormList, setReviewFormList] = useState<any>(null);
 	const [totalUser, setTotalUser] = useState(0);
 	const [pageIndex, setPageIndex] = useState<any>(0);
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
@@ -358,12 +359,12 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 							<></>
 						)}
 						{reviewFormList && reviewFormList?.records && reviewFormList?.records.length > 0 ? <></> : <></>}
-						<Box className='assessment-list-content'>
-							{reviewFormList?.records.map((record: any, index: number) => {
-								const creatureName = getFullName(record?.createdByDetails);
-								const userFullName = getFullName(record?.updatedByDetails);
+						{reviewFormList?.records.map((record: any, index: number) => {
+							const creatureName = getFullName(record?.createdByDetails);
+							const userFullName = getFullName(record?.updatedByDetails);
 
-								return (
+							return (
+								<Box className='assessment-list-content'>
 									<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
 										<ListItem className='assessment-col1'>
 											{openAssessmentForm?.ratingFormType === 'direct' ? (
@@ -467,9 +468,9 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 											</Box>
 										</ListItem>
 									</List>
-								);
-							})}
-						</Box>
+								</Box>
+							);
+						})}
 					</Fragment>
 				</Box>
 				{/* <NoRecord {...props} /> */}
