@@ -48,8 +48,8 @@ export const AssessmentHeader = (props: any) => {
 						</Typography>
 					</Box>
 					<Box className='box-content'>
-						<Typography variant='h5'>Self Assessment</Typography>
-						<Typography variant='h6'>Gives you a more in-depth understanding of your strengths</Typography>
+						<Typography variant='h5'>{t('selfAssessment')}</Typography>
+						<Typography variant='h6'>{t('selfAssessmentDes')}</Typography>
 					</Box>
 				</Box>
 				<Box className='assessment-box assessment-box-type-1'>
@@ -62,8 +62,8 @@ export const AssessmentHeader = (props: any) => {
 						</Typography>
 					</Box>
 					<Box className='box-content'>
-						<Typography variant='h5'>Manager Assessment</Typography>
-						<Typography variant='h6'>Score is based on your strengths, weekness, and performance</Typography>
+						<Typography variant='h5'>{t('managerAssessment')}</Typography>
+						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
 					</Box>
 				</Box>
 				<Box className='assessment-box assessment-box-type-2'>
@@ -74,8 +74,8 @@ export const AssessmentHeader = (props: any) => {
 						</Typography>
 					</Box>
 					<Box className='box-content'>
-						<Typography variant='h5'>Committed OKRs</Typography>
-						<Typography variant='h6'>Number of committed team objectives completed</Typography>
+						<Typography variant='h5'>{t('committedOKRs')}</Typography>
+						<Typography variant='h6'>{t('committedOKRsDes')}</Typography>
 					</Box>
 				</Box>
 				<ClickAwayListener onClickAway={handleClickAway}>
@@ -91,8 +91,8 @@ export const AssessmentHeader = (props: any) => {
 								</Typography>
 							</Box>
 							<Box className='box-content'>
-								<Typography variant='h5'>Final Rating</Typography>
-								<Typography variant='h6'>Review helps you identify potential areas of improvement</Typography>
+								<Typography variant='h5'>{t('finalRating')}</Typography>
+								<Typography variant='h6'>{t('finalRatingDes1')}</Typography>
 							</Box>
 						</Box>
 						{open && (
@@ -101,11 +101,11 @@ export const AssessmentHeader = (props: any) => {
 									<FinalAssessmentIcon />
 									<Typography variant='h2'>
 										{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : '- -'}
-										{open && <span className='overall-txt'>Overall</span>}
+										{open && <span className='overall-txt'>{t('overallLabel')}</span>}
 									</Typography>
 								</Box>
 								<Box className='box-content'>
-									<Typography variant='h5'>Final Rating</Typography>
+									<Typography variant='h5'>{t('finalRating')}</Typography>
 									<Box className='final-assessment-selection-box'>
 										<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
 											<OKRButton
@@ -132,10 +132,10 @@ export const AssessmentHeader = (props: any) => {
 												</ClickAwayListener>
 											)}
 										</Box>
-										<Typography variant='h6'>Review will be based on all the parameters</Typography>
+										<Typography variant='h6'>{t('finalRatingDes')}</Typography>
 										<Box className='final-rating-action'>
-											<OKRButton className={'btn-link'} text={t('Cancel')} />
-											<OKRButton className='btn-primary' text={t('Submit')} />
+											<OKRButton className={'btn-link'} text={t('cancelBtn')} />
+											<OKRButton className='btn-primary' text={t('submit')} />
 										</Box>
 									</Box>
 								</Box>
@@ -150,7 +150,7 @@ export const AssessmentHeader = (props: any) => {
 						<Box className='icon performance-icon'>
 							<PerformanceIcon />
 						</Box>
-						<Typography variant='h5'>Performance Snapshot</Typography>
+						<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
 					</Box>
 				</Box>
 				<Box className='assessment-right-box'>
@@ -158,7 +158,7 @@ export const AssessmentHeader = (props: any) => {
 						<Box className='icon request-1on1-icon'>
 							<FinalAssessmentIcon />
 						</Box>
-						<Typography variant='h5'>Request 1on1</Typography>
+						<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
 					</Box>
 				</Box>
 			</Box>
