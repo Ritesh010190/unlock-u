@@ -478,7 +478,7 @@ export const TeamsAssessment = (props: any) => {
 																	</Typography>
 																</Box>
 															</TableCell>
-															<TableCell className='user-col3'>
+															<TableCell className='user-col3 manage-assessment-col'>
 																<Box className='cell-wrap'>
 																	{user.isManagerAssessmentCompleted ? (
 																		<>
