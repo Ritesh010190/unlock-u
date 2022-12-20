@@ -19,44 +19,51 @@
 		background: $color-white;
 		border: 1.4px solid $color-border-tile;
 		@include border-radius(6px);
+		.MuiTableContainer-root {
+			max-height: calc(100vh - 250px);
+			overflow-y: scroll;
+		}
 		.assessment-ques-list {
 			> .MuiTableCell-root {
 				padding-bottom: 40px;
 			}
 		}
 		table {
-			border-collapse: collapse;
 			.MuiTableCell-root {
 				padding: 0;
 				border: 1px solid $color-white;
 				&.row-space {
-					padding: 5px;
+					padding: 3px;
 				}
 			}
 			.assessment-table-head {
 				.MuiTableCell-root {
-					min-width: 280px;
-					width: 100%;
+					min-width: 260px;
+					padding: 0 30px 15px;
 					background-color: $color-white;
+					z-index: 99;
 					&:first-child {
 						min-width: 580px;
 						width: 580px;
 						left: 0;
 						position: -webkit-sticky !important;
 						position: sticky !important;
-						z-index: 9;
+						z-index: 100;
 						.cell-wrap {
 							@include flex;
 							@include align-items(flex-start);
 						}
 					}
+					.user-info {
+						@include align-items(center);
+					}
 				}
 			}
 			.assessment-ques-header {
-				.MuiTableCell-root {
-					min-width: 280px;
+				> .MuiTableCell-root {
 					padding-bottom: 10px;
-					width: 100%;
+				}
+				.MuiTableCell-root {
 					&:first-child {
 						min-width: 580px;
 						width: 580px;
@@ -69,19 +76,15 @@
 			}
 			.assessment-ques-row {
 				.MuiTableCell-root {
-					min-width: 280px;
+					min-width: 260px;
 					background: $color-bg-form;
 					padding: 15px 30px;
-					width: 100%;
 					.cell-wrap {
 						.MuiTypography-root {
 							font-weight: $font-weight-bold;
 						}
 						.assessment-preview-index {
 							margin-right: 10px;
-							// position: absolute;
-							// right: 100%;
-							// top: 26px;
 							min-width: 30px;
 							width: 30px;
 							height: 30px;
@@ -123,6 +126,13 @@
 								}
 							}
 						}
+					}
+					.response-input-field {
+						width: 100%;
+						padding: 10px 20px;
+						background: $color-white;
+						border: 1.4px solid rgba($color-input-field, 0.5);
+						@include border-radius(6px);
 					}
 				}
 			}

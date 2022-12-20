@@ -299,10 +299,15 @@
 }
 
 /**assessment footer-action css start here**/
-.assessment-footer-action {
+.assessment-table-footer {
+	padding-top: 30px;
 	@include flex;
 	@include justify-content(space-between);
 	@include align-items(flex-start);
+	.assessment-notes-txt {
+		padding-left: 42px;
+		max-width: 402px;
+	}
 }
 
 .chartContainer {

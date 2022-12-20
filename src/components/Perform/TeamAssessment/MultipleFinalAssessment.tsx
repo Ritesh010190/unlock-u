@@ -127,7 +127,7 @@ export const MultipleFinalAssessment = (props: any) => {
 															)}
 														</Box>
 														<Box className='user-info-details'>
-															<Typography variant='h4' className='font-weight-normal'>
+															<Typography>
 																{`${item.employeeDetails.firstName} ${item.employeeDetails.lastName}`}
 															</Typography>
 														</Box>
@@ -246,17 +246,21 @@ export const MultipleFinalAssessment = (props: any) => {
 							</TableBody>
 						</Table>
 					</TableContainer>
-					<Box className='assessment-footer-action'>
-						<Typography variant='h6' className='font-weight-normal'>
-							Note: Your team members will be able to see final rating.
-						</Typography>
-						<OKRButton
-							disabled={!isFormEdited}
-							handleClick={saveRating}
-							className='btn-primary'
-							id={'btn-save'}
-							text={'Submit'}
-						/>
+					<Box className='assessment-table-footer'>
+						<Box className='assessment-notes-txt'>
+							<Typography variant='h6' className='font-weight-normal'>
+								Note: Your team members will be able to see final rating.
+							</Typography>
+						</Box>
+						<Box className='assessment-footer-action'>
+							<OKRButton
+								disabled={!isFormEdited}
+								handleClick={saveRating}
+								className='btn-primary'
+								id={'btn-save'}
+								text={'Submit'}
+							/>
+						</Box>
 					</Box>
 				</Box>
 			)}
