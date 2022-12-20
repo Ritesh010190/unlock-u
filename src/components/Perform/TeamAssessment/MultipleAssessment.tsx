@@ -1,4 +1,17 @@
-import { Avatar, Box, Button, Link, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	Button,
+	Link,
+	Typography,
+	Table,
+	TableBody,
+	TableCell,
+	TableContainer,
+	TableHead,
+	TableRow,
+	TextareaAutosize,
+} from '@material-ui/core';
 import React, { useState, useEffect, Fragment } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +20,8 @@ import { getUserName } from '../../../config/utils';
 import { saveRatingFeedbackAPI } from '../../../services/OkrService';
 import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const MultipleAssessment = (props: any) => {
 	const { multipleAssessmentResponse } = props;
@@ -118,7 +133,112 @@ export const MultipleAssessment = (props: any) => {
 					</Box>
 					<Typography variant='h2'>{t('managerAssessment')}</Typography>
 				</Box>
-				<Box className='employeeRow'>
+				<Box className='perform-assess-content-area'>
+					<Box className='assessment-ques-list-area'>
+						<TableContainer>
+							<Table>
+								<TableHead>
+									<TableRow className='assessment-ques-header'>
+										<TableCell>
+											<Box className='cell-wrap'>
+												<Typography variant='subtitle1'></Typography>
+											</Box>
+										</TableCell>
+										{employeeList &&
+											employeeList.length > 0 &&
+											employeeList.map((user: any, index: number) => (
+												<TableCell key={index}>
+													{user?.imagePath ? (
+														<Avatar src={user?.imagePath} />
+													) : (
+														<Avatar>
+															{getUserName({
+																fullName: '',
+																firstName: user?.firstName,
+																lastName: user?.lastName,
+															})}
+														</Avatar>
+													)}
+													{`${user?.firstName} ${user?.lastName}`}
+												</TableCell>
+											))}
+									</TableRow>
+								</TableHead>
+								<TableBody>
+									<Fragment>
+										<TableRow className='assessment-ques-header'>
+											<TableCell>
+												<Box className='cell-wrap'>
+													<Typography variant='subtitle1'>Performance Evaluation Questions</Typography>
+												</Box>
+											</TableCell>
+											<TableCell>
+												<Box className='cell-wrap'></Box>
+											</TableCell>
+										</TableRow>
+										<TableRow className='assessment-ques-list'>
+											<TableCell colSpan={questionList.length}>
+												{questionList?.ratingQuestions &&
+													questionList?.ratingQuestions.length &&
+													questionList.ratingQuestions.map((question: any, index: number) => (
+														<>
+															<TableRow key={index} className='assessment-ques-row'>
+																<TableCell>
+																	<Box className='cell-wrap'>
+																		<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																		<Typography>{question.question}</Typography>
+																	</Box>
+																</TableCell>
+																{multipleAssessResponse.length > 0 &&
+																	multipleAssessResponse.map((values: any, questionIndex: number) => (
+																		<TableCell>
+																			{values.employeeAssessmentQuestionResponse.map(
+																				(item: any, indexRating: number) => (
+																					<Box className='cell-wrap'>
+																						{question.performanceRoleLinkedFormDetailsId ===
+																							item.performanceRoleLinkedFormDetailsId && (
+																							<Box className='assessment-rating-box'>
+																								<Rating
+																									name={
+																										'rating' + item.ratingAssessmentId + indexRating + questionIndex
+																									}
+																									// defaultValue={0}
+																									value={item.ratingValue}
+																									precision={1}
+																									size='large'
+																									icon={<StarFilledIcon />}
+																									emptyIcon={<StarBorderIcon />}
+																									onChange={(e, value) => {
+																										handleUpdateRating(e, value, item, questionIndex, indexRating);
+																									}}
+																								/>
+																							</Box>
+																						)}
+																					</Box>
+																				)
+																			)}
+																		</TableCell>
+																	))}
+															</TableRow>
+														</>
+													))}
+											</TableCell>
+										</TableRow>
+									</Fragment>
+								</TableBody>
+							</Table>
+						</TableContainer>
+						{/* <Box className='assessment-footer-action'>
+                            <Typography variant='h6' className='font-weight-normal'>
+                                Note: You can modify your responses multiple before submitting. Your manager and HR will be able to see
+                                your assessment responses..
+                            </Typography>
+                            <OKRButton className='btn-primary' id={'btn-save'} text={'Submit'} />
+                        </Box> */}
+					</Box>
+				</Box>
+
+				{/* <Box className='employeeRow'>
 					{employeeList &&
 						employeeList.length > 0 &&
 						employeeList.map((user: any, index: number) => (
@@ -137,10 +257,10 @@ export const MultipleAssessment = (props: any) => {
 								{`${user?.firstName} ${user?.lastName}`}
 							</Box>
 						))}
-				</Box>
+				</Box> */}
 			</Box>
 
-			<Box className='assessmentQuestion'>
+			{/* <Box className='assessmentQuestion'>
 				<Box>
 					<Typography>Performance Evaculation questions</Typography>
 					<Box className='evaculationQUestions'>
@@ -231,7 +351,7 @@ export const MultipleAssessment = (props: any) => {
 				) : (
 					<></>
 				)}
-			</Box>
+			</Box> */}
 		</>
 	);
 };
