@@ -107,11 +107,7 @@ export const AssessmentHeader = (props: any) => {
 									<sub className='final-rating-text'>Outstanding</sub>
 								</Typography>
 							</Box>
-							<Box className='box-setting-des'>
-								<Typography variant='h6' className='font-weight-normal'>
-									{t('20% to be considered for final rating')}
-								</Typography>
-							</Box>
+
 							<Box className='box-content'>
 								<Typography variant='h5'>{t('finalRating')}</Typography>
 								<Typography variant='h6'>{t('finalRatingDes1')}</Typography>

@@ -430,8 +430,11 @@
 				border-radius: 0px;
 				max-height: 198px;
 				.MuiListItem-root {
-					&:last-child {
-						border-bottom: 1.4px solid $color-hover;
+					&:hover {
+						background: $color-hover;
+					}
+					&.active {
+						background: $color-secondary2;
 					}
 				}
 			}
@@ -464,8 +467,11 @@
 				border-radius: 0px;
 				max-height: 196px;
 				.MuiListItem-root {
-					&:last-child {
-						border-bottom: 1.4px solid $color-hover;
+					&:hover {
+						background: $color-hover;
+					}
+					&.active {
+						background: $color-secondary2;
 					}
 				}
 			}
