@@ -1219,5 +1219,6 @@
 	"committedOKRsDes":"Number of committed team objectives completed",
 	"managerAssessmentDes":"Score is based on your strengths, weakness, and performance",
 	"selfAssessmentDes":"Gives you a more in-depth understanding of your strengths",
-	"performanceSnapshot":"Performance Snapshot"
+	"performanceSnapshot":"Performance Snapshot",
+	"takeAssessment":"Take Assessment"
 }

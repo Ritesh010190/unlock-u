@@ -415,7 +415,7 @@
 			z-index: 1;
 			transition: none;
 			&.button-placeholder {
-				color: rgba($color-primary2, 0.3);
+				//color: rgba($color-primary2, 0.3);
 			}
 		}
 		.ques-type-dropdown {
@@ -436,6 +436,13 @@
 					&.active {
 						background: $color-secondary2;
 					}
+					&:last-child {
+						border-bottom: 1.4px solid $color-hover;
+					}
+					p {
+						font-weight: normal;
+						font-size: $font-size-h5;
+					}
 				}
 			}
 		}
@@ -453,7 +460,7 @@
 			z-index: 1;
 			transition: none;
 			&.button-placeholder {
-				color: rgba($color-primary2, 0.3);
+				//color: rgba($color-primary2, 0.3);
 			}
 		}
 		.ques-type-dropdown {
@@ -472,6 +479,13 @@
 					}
 					&.active {
 						background: $color-secondary2;
+					}
+					&:last-child {
+						border-bottom: 1.4px solid $color-hover;
+					}
+					p {
+						font-weight: normal;
+						font-size: $font-size-h5;
 					}
 				}
 			}

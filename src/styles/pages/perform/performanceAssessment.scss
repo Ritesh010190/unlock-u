@@ -21,7 +21,8 @@
 		@include border-radius(6px);
 		.MuiTableContainer-root {
 			max-height: calc(100vh - 250px);
-			overflow-y: scroll;
+			overflow-y: auto;
+			@include custom-scrollbar-small-height;
 		}
 		.assessment-ques-list {
 			> .MuiTableCell-root {

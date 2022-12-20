@@ -138,7 +138,12 @@
 				font-size: $font-size-h6;
 				line-height: $line-height5;
 				font-weight: $font-weight-bold;
+				&.edit-button {
+					margin-left: 10px !important;
+					margin-right: 10px !important;
+				}
 			}
+
 			.MuiFormControlLabel-root {
 				margin-right: 10px;
 			}
@@ -148,6 +153,9 @@
 					.MuiAvatar-root {
 						margin-top: 0px;
 					}
+				}
+				.MuiTypography-body1 {
+					font-weight: normal;
 				}
 			}
 		}
@@ -305,7 +313,7 @@
 	@include justify-content(space-between);
 	@include align-items(flex-start);
 	.assessment-notes-txt {
-		padding-left: 42px;
+		//padding-left: 42px;
 		max-width: 402px;
 	}
 }
