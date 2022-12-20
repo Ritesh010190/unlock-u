@@ -368,9 +368,8 @@
 	.assessment-preview-list {
 		padding: 20px 0 16px 42px;
 		.assessment-preview-list-inner {
-			min-height: 85px;
+			min-height: 70px;
 			position: relative;
-			padding: 15px;
 			margin-bottom: 10px;
 			@include flex-direction(column);
 			align-items: unset;
@@ -420,7 +419,7 @@
 					@include justify-content(space-between);
 					@include align-items(center);
 					> li {
-						padding: 15px;
+						padding: 15px 30px;
 						@include flex;
 						flex: auto;
 					}
@@ -442,6 +441,7 @@
 .response-input-field {
 	width: 100%;
 	padding: 10px 20px;
+	background: $color-white;
 	border: 1.4px solid rgba($color-input-field, 0.5);
 	@include border-radius(6px);
 }

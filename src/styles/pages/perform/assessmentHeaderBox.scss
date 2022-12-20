@@ -121,6 +121,10 @@
 					&.request-1on1-icon {
 						background: rgba($color-bg-filterbtn, 0.7);
 					}
+					svg {
+						width: 16px;
+						height: 16px;
+					}
 				}
 				.MuiTypography-h5 {
 					font-weight: $font-weight-regular;
