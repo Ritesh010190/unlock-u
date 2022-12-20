@@ -22,12 +22,20 @@ export const AssessmentHeader = (props: any) => {
 	const { t } = useTranslation();
 	useEffect(() => {}, []);
 	const [open, setOpen] = React.useState<Boolean>(false);
+	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
 
 	const handleClick = (type: number) => {
-		setOpen((prev: Boolean) => !prev);
+		setOpen(true);
 	};
 	const handleClickAway = () => {
 		setOpen(false);
+		setOpenFinalRating(false);
+	};
+	const handleRatingDropdown = () => {
+		setOpenFinalRating((prev: Boolean) => !prev);
+	};
+	const handleRatingClickAway = () => {
+		setOpenFinalRating(false);
 	};
 	return (
 		<Box className='assessment-area-top'>
@@ -75,52 +83,64 @@ export const AssessmentHeader = (props: any) => {
 						className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''}`}
 						onClick={(e: any) => handleClick(e)}
 					>
-						<Box className='box-head'>
-							<FinalAssessmentIcon />
-							<Typography variant='h2'>
-								{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : '- -'}
-								{open && <span className='overall-txt'>Overall</span>}
-							</Typography>
+						<Box className='default-final-rating'>
+							<Box className='box-head'>
+								<FinalAssessmentIcon />
+								<Typography variant='h2'>
+									{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : '- -'}
+								</Typography>
+							</Box>
+							<Box className='box-content'>
+								<Typography variant='h5'>Final Rating</Typography>
+								<Typography variant='h6'>Review helps you identify potential areas of improvement</Typography>
+							</Box>
 						</Box>
-
-						<Box className='box-content'>
-							<Typography variant='h5'>Final Rating</Typography>
-							{!open && <Typography variant='h6'>Review helps you identify potential areas of improvement</Typography>}
-							{open && (
-								<Box className='final-assessment-selection-box'>
-									<Box className={`ques-type-selection custom-type-dropdown-top ${open ? 'active' : ''}`}>
-										<OKRButton
-											className={'dropdown-button button-placeholder'}
-											text={'- Select -'}
-											icon={<BottomArrowIcon />}
-											handleClick={() => handleClick(0)}
-										></OKRButton>
-										{/* {open && (
-										<ClickAwayListener onClickAway={handleClickAway}>
-											<Box className='ques-type-dropdown'>
-												<List component='div' disablePadding>
-													<ListItem component='div'>
-														<Typography>3.0</Typography>
-													</ListItem>
-													<ListItem component='div'>
-														<Typography>4.0</Typography>
-													</ListItem>
-													<ListItem component='div'>
-														<Typography>5.0</Typography>
-													</ListItem>
-												</List>
-											</Box>
-										</ClickAwayListener>
-									)} */}
-									</Box>
-									<Typography variant='h6'>Review will be based on all the parameters</Typography>
-									<Box className='final-rating-action'>
-										<OKRButton className={'btn-link'} text={t('Cancel')} />
-										<OKRButton className='btn-primary' text={t('Submit')} />
+						{open && (
+							<Box className='expand-final-rating'>
+								<Box className='box-head'>
+									<FinalAssessmentIcon />
+									<Typography variant='h2'>
+										{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : '- -'}
+										{open && <span className='overall-txt'>Overall</span>}
+									</Typography>
+								</Box>
+								<Box className='box-content'>
+									<Typography variant='h5'>Final Rating</Typography>
+									<Box className='final-assessment-selection-box'>
+										<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
+											<OKRButton
+												className={'dropdown-button button-placeholder'}
+												text={'- Select -'}
+												icon={<BottomArrowIcon />}
+												handleClick={() => handleRatingDropdown()}
+											></OKRButton>
+											{openFinalRating && (
+												<ClickAwayListener onClickAway={handleRatingClickAway}>
+													<Box className='ques-type-dropdown'>
+														<List component='div' disablePadding>
+															<ListItem component='div'>
+																<Typography>3.0</Typography>
+															</ListItem>
+															<ListItem component='div'>
+																<Typography>4.0</Typography>
+															</ListItem>
+															<ListItem component='div'>
+																<Typography>5.0</Typography>
+															</ListItem>
+														</List>
+													</Box>
+												</ClickAwayListener>
+											)}
+										</Box>
+										<Typography variant='h6'>Review will be based on all the parameters</Typography>
+										<Box className='final-rating-action'>
+											<OKRButton className={'btn-link'} text={t('Cancel')} />
+											<OKRButton className='btn-primary' text={t('Submit')} />
+										</Box>
 									</Box>
 								</Box>
-							)}
-						</Box>
+							</Box>
+						)}
 					</Box>
 				</ClickAwayListener>
 			</Box>

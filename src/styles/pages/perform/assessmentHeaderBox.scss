@@ -1,10 +1,9 @@
 @import '../../../styles/sass-utils/variables';
 .assessment-area-top {
 	@include flex;
-	padding: 30px 0;
+	padding: 20px 0;
 	.assessment-area-top-left {
-		margin-right: 18px;
-		@include align-items(flex-start);
+		margin-right: 6px;
 		@include flex;
 		.assessment-box {
 			flex: 1;
@@ -18,10 +17,48 @@
 			}
 			&.assessment-box-type-2 {
 				background-color: rgba($color-white, 0.5);
+				position: relative;
 				&.open-final-rating {
-					background-color: $color-white;
 					.box-head {
 						padding-bottom: 16px;
+					}
+					&.default-final-rating {
+						opacity: 0;
+					}
+				}
+				.expand-final-rating {
+					position: absolute;
+					left: -1.4px;
+					top: -1.4px;
+					padding: 25px;
+					background: $color-white;
+					border: 1.4px solid $color-primary1;
+					box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
+					@include border-radius(6px);
+					width: calc(100% + 2.8px);
+					&:hover,
+					&.active {
+						border: 1.4px solid $color-primary1;
+						box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
+					}
+					.final-assessment-selection-box {
+						.custom-type-dropdown-top {
+							margin-bottom: 16px;
+							min-width: 100%;
+							max-width: 100%;
+							.dropdown-button {
+								width: 100%;
+							}
+						}
+						.final-rating-action {
+							margin-top: 30px;
+							@include flex;
+							@include align-items(center);
+							@include justify-content(flex-end);
+							.btn-primary {
+								margin-left: 8px;
+							}
+						}
 					}
 				}
 			}
@@ -35,6 +72,8 @@
 				}
 				svg {
 					margin-right: 10px;
+					width: 24px;
+					height: 24px;
 				}
 				.overall-txt {
 					font-size: $font-size-h6;
@@ -57,25 +96,6 @@
 			&:hover {
 				border: 1.4px solid $color-primary1;
 				box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
-			}
-			.final-assessment-selection-box {
-				.custom-type-dropdown-top {
-					margin-bottom: 16px;
-					min-width: 100%;
-					max-width: 100%;
-					.dropdown-button {
-						width: 100%;
-					}
-				}
-				.final-rating-action {
-					margin-top: 30px;
-					@include flex;
-					@include align-items(center);
-					@include justify-content(flex-end);
-					.btn-primary {
-						margin-left: 8px;
-					}
-				}
 			}
 		}
 	}

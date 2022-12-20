@@ -4,7 +4,7 @@ import { getUserDetails, getUserName } from '../../../config/utils';
 import { getEmployeeAssessmentList } from '../../../action/perform';
 import { AssessmentHeader } from '../Common/AssessmentHeader';
 import { AssessmentQuestion } from '../Common/AssessmentQuestion';
-import { Box, Link, Typography } from '@material-ui/core';
+import { Avatar, Box, Link, Typography } from '@material-ui/core';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { useTranslation } from 'react-i18next';
 
@@ -26,7 +26,7 @@ export const EmployeeAssessment = (props: any) => {
 
 	return (
 		<>
-			{/* <Box className='page-sub-head'>
+			<Box className='page-sub-head no-pad-bottom'>
 				<Box className='back-to-main'>
 					<Typography variant='body2'>
 						<Link id='back-btn'>
@@ -34,8 +34,15 @@ export const EmployeeAssessment = (props: any) => {
 						</Link>
 					</Typography>
 				</Box>
-				<Box>user info</Box>
-			</Box> */}
+				<Box className='user-info'>
+					<Box className='user-img'>
+						<Avatar className='avatar-default'>SG</Avatar>
+					</Box>
+					<Box className='user-info-details'>
+						<Typography variant='h4'>First Last Name</Typography>
+					</Box>
+				</Box>
+			</Box>
 			<AssessmentHeader employeeAssessmentResponse={employeeAssessmentResponse} />
 			<AssessmentQuestion employeeAssessmentResponse={employeeAssessmentResponse} />
 		</>
