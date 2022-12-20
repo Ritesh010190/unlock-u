@@ -1220,5 +1220,6 @@
 	"managerAssessmentDes": "Score is based on your strengths, weakness, and performance",
 	"selfAssessmentDes": "Gives you a more in-depth understanding of your strengths",
 	"performanceSnapshot": "Performance Snapshot",
-	"teamAssessStatus": "Status will update for One or more user. Do you wish to continue?"
+	"teamAssessStatus": "Status will update for One or more user. Do you wish to continue?",
+	"takeAssessment": "Take Assessment"
 }

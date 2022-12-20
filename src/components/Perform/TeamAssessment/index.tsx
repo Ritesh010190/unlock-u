@@ -481,11 +481,12 @@ export const TeamsAssessment = (props: any) => {
 															<TableCell className='user-col3'>
 																<Box className='cell-wrap'>
 																	{user.isManagerAssessmentCompleted ? (
-																		<Typography>
-																			{user.managerAssessmentScore} <OKRButton text='Edit' />
-																		</Typography>
+																		<>
+																			<Typography>{user.managerAssessmentScore}</Typography>
+																			<OKRButton className={'btn-link edit-button'} text={t('editLabel')} />
+																		</>
 																	) : (
-																		<OKRButton className={'btn-link'} text={'Take Assessment'} />
+																		<OKRButton className={'btn-link'} text={t('takeAssessment')} />
 																	)}
 																</Box>
 															</TableCell>
