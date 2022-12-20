@@ -987,6 +987,17 @@
 		padding-bottom: 0;
 		margin-right: 5px;
 	}
+	.user-info {
+		@include align-items(center);
+		.user-img {
+			.MuiAvatar-root {
+				margin-top: 0px;
+			}
+		}
+	}
+	&.no-pad-bottom {
+		padding-bottom: 0px;
+	}
 }
 
 /** white box css start here**/
