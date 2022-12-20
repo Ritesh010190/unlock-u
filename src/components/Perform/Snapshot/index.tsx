@@ -106,7 +106,7 @@ export const UserSnapshot = (props: any) => {
 						<Typography>Q4, 2022</Typography>
 					</Box>
 					<Box className='snapshot-chart-box radial-chart'>
-						<HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} />
+						{/* <HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} /> */}
 					</Box>
 					{/* <Box>
 						<HighchartsReact highcharts={Highcharts} options={barChartData} />

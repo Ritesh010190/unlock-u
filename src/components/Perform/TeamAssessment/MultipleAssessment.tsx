@@ -227,134 +227,91 @@ export const MultipleAssessment = (props: any) => {
 													))}
 											</TableCell>
 										</TableRow>
+										{questionList?.feedbackQuestions && questionList?.feedbackQuestions.length > 0 && (
+											<>
+												<TableRow className='assessment-ques-header'>
+													<TableCell>
+														<Box className='cell-wrap'>
+															<Typography variant='subtitle1'>Performance Feedback Questions</Typography>
+														</Box>
+													</TableCell>
+													<TableCell>
+														<Box className='cell-wrap'></Box>
+													</TableCell>
+												</TableRow>
+												<TableRow className='assessment-ques-list'>
+													<TableCell colSpan={employeeList.length + 1}>
+														{questionList?.feedbackQuestions &&
+															questionList?.feedbackQuestions.length &&
+															questionList?.feedbackQuestions.map((question: any, index: number) => (
+																<>
+																	<TableRow key={index} className='assessment-ques-row'>
+																		<TableCell>
+																			<Box className='cell-wrap'>
+																				<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																				<Typography>{question.question}</Typography>
+																			</Box>
+																		</TableCell>
+																		{multipleAssessResponse.length > 0 &&
+																			multipleAssessResponse.map((values: any, questionIndex: number) => (
+																				<TableCell>
+																					{values.employeeAssessmentQuestionResponse.map(
+																						(item: any, indexRating: number) => (
+																							<Box className='cell-wrap'>
+																								{question.performanceRoleLinkedFormDetailsId ===
+																									item.performanceRoleLinkedFormDetailsId && (
+																									<Box className='assessment-rating-box'>
+																										<textarea
+																											onChange={(e) =>
+																												handleFeedbackUpdate(
+																													e,
+																													e.target.value,
+																													item,
+																													questionIndex,
+																													indexRating
+																												)
+																											}
+																											onBlur={(e) =>
+																												handleUpdateRating(
+																													e,
+																													e.target.value,
+																													item,
+																													questionIndex,
+																													indexRating,
+																													'feedback'
+																												)
+																											}
+																											name={'feedback' + indexRating}
+																											value={item.ratingValue}
+																										/>
+																									</Box>
+																								)}
+																							</Box>
+																						)
+																					)}
+																				</TableCell>
+																			))}
+																	</TableRow>
+																</>
+															))}
+													</TableCell>
+												</TableRow>
+											</>
+										)}
 									</Fragment>
 								</TableBody>
 							</Table>
 						</TableContainer>
-						{/* <Box className='assessment-footer-action'>
-                            <Typography variant='h6' className='font-weight-normal'>
-                                Note: You can modify your responses multiple before submitting. Your manager and HR will be able to see
-                                your assessment responses..
-                            </Typography>
-                            <OKRButton className='btn-primary' id={'btn-save'} text={'Submit'} />
-                        </Box> */}
-					</Box>
-				</Box>
-
-				{/* <Box className='employeeRow'>
-					{employeeList &&
-						employeeList.length > 0 &&
-						employeeList.map((user: any, index: number) => (
-							<Box key={index}>
-								{user?.imagePath ? (
-									<Avatar src={user?.imagePath} />
-								) : (
-									<Avatar>
-										{getUserName({
-											fullName: '',
-											firstName: user?.firstName,
-											lastName: user?.lastName,
-										})}
-									</Avatar>
-								)}
-								{`${user?.firstName} ${user?.lastName}`}
-							</Box>
-						))}
-				</Box> */}
-			</Box>
-
-			{/* <Box className='assessmentQuestion'>
-				<Box>
-					<Typography>Performance Evaculation questions</Typography>
-					<Box className='evaculationQUestions'>
-						{questionList?.ratingQuestions &&
-							questionList?.ratingQuestions.length &&
-							questionList.ratingQuestions.map((question: any, index: number) => (
-								<>
-									<Box key={index} className='questions'>
-										<Box>{question.question}</Box>
-									</Box>
-									<Box className='employeeList'>
-										{multipleAssessResponse.length > 0 &&
-											multipleAssessResponse.map((values: any, questionIndex: number) => (
-												<Box>
-													{values.employeeAssessmentQuestionResponse.map((item: any, indexRating: number) => (
-														<Box>
-															{question.performanceRoleLinkedFormDetailsId ===
-																item.performanceRoleLinkedFormDetailsId && (
-																<Box>
-																	<Rating
-																		name={'rating' + item.ratingAssessmentId + indexRating + questionIndex}
-																		// defaultValue={0}
-																		value={item.ratingValue}
-																		precision={1}
-																		onChange={(e, value) => {
-																			handleUpdateRating(e, value, item, questionIndex, indexRating);
-																		}}
-																	/>
-																</Box>
-															)}
-														</Box>
-													))}
-												</Box>
-											))}
-									</Box>
-								</>
-							))}
-					</Box>
-				</Box>
-				{questionList?.feedbackQuestions?.length > 0 ? (
-					<Box>
-						<Typography>Performance Feedback questions</Typography>
-						<Box className='evaculationQUestions'>
-							{questionList?.feedbackQuestions &&
-								questionList?.feedbackQuestions.length &&
-								questionList.feedbackQuestions.map((question: any, index: number) => (
-									<>
-										<Box key={index} className='questions'>
-											<Box key={index}>{question.question}</Box>
-										</Box>
-										<Box className='employeeList'>
-											{multipleAssessResponse.length > 0 &&
-												multipleAssessResponse.map((values: any, questionIndex: number) => (
-													<>
-														{values.employeeAssessmentQuestionResponse.map((item: any, indexRating: number) => (
-															<Box>
-																{question.performanceRoleLinkedFormDetailsId ===
-																	item.performanceRoleLinkedFormDetailsId && (
-																	<Box>
-																		<textarea
-																			onChange={(e) =>
-																				handleFeedbackUpdate(e, e.target.value, item, questionIndex, indexRating)
-																			}
-																			onBlur={(e) =>
-																				handleUpdateRating(
-																					e,
-																					e.target.value,
-																					item,
-																					questionIndex,
-																					indexRating,
-																					'feedback'
-																				)
-																			}
-																			name={'feedback' + indexRating}
-																			value={item.ratingValue}
-																		/>
-																	</Box>
-																)}
-															</Box>
-														))}
-													</>
-												))}
-										</Box>
-									</>
-								))}
+						<Box className='assessment-footer-action'>
+							<Typography variant='h6' className='font-weight-normal'>
+								Note: You can modify your responses multiple before submitting. Your manager and HR will be able to see
+								your assessment responses..
+							</Typography>
+							<OKRButton className='btn-primary' id={'btn-save'} text={'Submit'} />
 						</Box>
 					</Box>
-				) : (
-					<></>
-				)}
-			</Box> */}
+				</Box>
+			</Box>
 		</>
 	);
 };
