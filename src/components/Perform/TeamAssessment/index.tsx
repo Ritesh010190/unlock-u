@@ -257,7 +257,7 @@ export const TeamsAssessment = (props: any) => {
 
 	return (
 		<>
-			{showMultipleFinalAssessment && <MultipleFinalAssessment handleBack={handleBack} {...props} />}
+			{/* {showMultipleFinalAssessment && <MultipleFinalAssessment handleBack={handleBack} {...props} />} */}
 
 			{showTeamAssessment && (
 				<>

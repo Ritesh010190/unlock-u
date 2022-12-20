@@ -1212,12 +1212,13 @@
 	"takeManagerAssessment": "Take Manager Assessment",
 	"teamAssessmentNote": "Note: Some team members cannot be selected because their manager assessment is pending",
 	"takeFinalAssessment": "Take Final Assessment",
-	"overallLabel":"Overall",
-	"finalRating":"Final Rating",
-	"finalRatingDes":"Review will be based on all the parameters",
-	"finalRatingDes1":"Review helps you identify potential areas of improvement",
-	"committedOKRsDes":"Number of committed team objectives completed",
-	"managerAssessmentDes":"Score is based on your strengths, weakness, and performance",
-	"selfAssessmentDes":"Gives you a more in-depth understanding of your strengths",
-	"performanceSnapshot":"Performance Snapshot"
+	"overallLabel": "Overall",
+	"finalRating": "Final Rating",
+	"finalRatingDes": "Review will be based on all the parameters",
+	"finalRatingDes1": "Review helps you identify potential areas of improvement",
+	"committedOKRsDes": "Number of committed team objectives completed",
+	"managerAssessmentDes": "Score is based on your strengths, weakness, and performance",
+	"selfAssessmentDes": "Gives you a more in-depth understanding of your strengths",
+	"performanceSnapshot": "Performance Snapshot",
+	"teamAssessStatus": "Status will update for One or more user. Do you wish to continue?"
 }

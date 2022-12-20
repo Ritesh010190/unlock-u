@@ -22,6 +22,7 @@ import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 import { OKRButton } from '../../Common/OKRButton';
+import AlertDialog from '../../Common/Dialog';
 
 export const MultipleAssessment = (props: any) => {
 	const { multipleAssessmentResponse } = props;
@@ -30,6 +31,11 @@ export const MultipleAssessment = (props: any) => {
 	const [questionList, setQuestionList] = useState<any>({});
 	const [multipleAssessResponse, setMultipleAssessResponse] = useState<any>([]);
 	const [employeeList, setEmployeeList] = useState<any>([]);
+	const [modalProps, setModalProps] = useState<any>({
+		open: false,
+		message: '',
+	});
+	const [isFormEdited, setIsFormEdited] = useState<any>(false);
 	const { enqueueSnackbar } = useSnackbar();
 
 	useEffect(() => {
@@ -73,23 +79,26 @@ export const MultipleAssessment = (props: any) => {
 	) => {
 		let dataObj: any = [...multipleAssessResponse];
 		dataObj[questionIndex].employeeAssessmentQuestionResponse[indexRating].ratingValue = value;
-		let empoyeeId = dataObj[questionIndex].employeeDetailsResponse.employeeId;
-		if (type === 'feedback') {
-			if (
-				multipleAssessmentResponse[questionIndex].employeeAssessmentQuestionResponse[indexRating].ratingValue !== value
-			) {
-				setMultipleAssessResponse(dataObj);
-				saveRatingAndFeedback(item, empoyeeId);
-			}
-		} else {
-			setMultipleAssessResponse(dataObj);
-			saveRatingAndFeedback(item, empoyeeId);
-		}
+		// let empoyeeId = dataObj[questionIndex].employeeDetailsResponse.employeeId;
+		setIsFormEdited(true);
+		setMultipleAssessResponse(dataObj);
+		// if (type === 'feedback') {
+		// 	if (
+		// 		multipleAssessmentResponse[questionIndex].employeeAssessmentQuestionResponse[indexRating].ratingValue !== value
+		// 	) {
+		// 		setMultipleAssessResponse(dataObj);
+		// 		saveRatingAndFeedback(item, empoyeeId);
+		// 	}
+		// } else {
+		// 	setMultipleAssessResponse(dataObj);
+		// 	saveRatingAndFeedback(item, empoyeeId);
+		// }
 	};
 
 	const handleFeedbackUpdate = (e: any, value: any, item: any, questionIndex: number, index: number) => {
 		let dataObj: any = [...multipleAssessResponse];
 		dataObj[questionIndex].employeeAssessmentQuestionResponse[index].ratingValue = value;
+		setIsFormEdited(true);
 		setMultipleAssessResponse(dataObj);
 		// saveRatingAndFeedback(item);
 	};
@@ -120,13 +129,67 @@ export const MultipleAssessment = (props: any) => {
 		}
 	};
 
+	const handleUnsavedCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (modalProps.module === 'submitTeamAssessment') {
+			if (type === 1) {
+				handleSubmit();
+			}
+		} else {
+			if (type === 1) {
+				props.handleBack();
+			}
+		}
+		setModalProps({
+			open: false,
+			message: '',
+		});
+	};
+
+	const handleBackButton = () => {
+		if (isFormEdited) {
+			setModalProps({
+				open: true,
+				message: t('unSavedItemAlert'),
+			});
+		} else {
+			props.handleBack();
+		}
+	};
+
+	const handleSubmit = () => {
+		console.log('Submit called');
+	};
+
+	const handleSubmitAssessment = () => {
+		let findStatusRecord = multipleAssessResponse.filter((item: any, index: any) => {
+			if (item.employeeAssessmentQuestionResponse[0].ratingValue === '5') {
+				//Summitted
+				return item.employeeDetailsResponse;
+			}
+		});
+		if (findStatusRecord.length) {
+			setModalProps({
+				open: true,
+				message: t('teamAssessStatus'),
+				module: 'submitTeamAssessment',
+			});
+		} else {
+			handleSubmit();
+		}
+	};
+
+	const handleSaveSubmitLater = () => {
+		console.log('handleSaveSubmitLater');
+	};
+
 	return (
 		<>
 			<Box>
 				<Box className='page-sub-head'>
 					<Box className='back-to-main'>
 						<Typography variant='body2'>
-							<Link id='back-btn' onClick={props.handleBack}>
+							<Link id='back-btn' onClick={handleBackButton}>
 								<BackArrow /> {t('back')}
 							</Link>
 						</Typography>
@@ -205,7 +268,6 @@ export const MultipleAssessment = (props: any) => {
 																									name={
 																										'rating' + item.ratingAssessmentId + indexRating + questionIndex
 																									}
-																									// defaultValue={0}
 																									value={item.ratingValue}
 																									precision={1}
 																									size='large'
@@ -307,11 +369,33 @@ export const MultipleAssessment = (props: any) => {
 								Note: You can modify your responses multiple before submitting. Your manager and HR will be able to see
 								your assessment responses..
 							</Typography>
-							<OKRButton className='btn-primary' id={'btn-save'} text={'Submit'} />
+							<OKRButton
+								disabled={!isFormEdited}
+								handleClick={handleSubmitAssessment}
+								className='btn-primary'
+								id={'btn-save'}
+								text={'Submit'}
+							/>
+							<OKRButton
+								disabled={!isFormEdited}
+								handleClick={handleSaveSubmitLater}
+								className='btn-primary'
+								id={'btn-save'}
+								text={'Save and Submit Later'}
+							/>
 						</Box>
 					</Box>
 				</Box>
 			</Box>
+
+			{modalProps.open && (
+				<AlertDialog
+					module='organization'
+					message={modalProps.message}
+					handleCloseModal={handleUnsavedCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</>
 	);
 };
