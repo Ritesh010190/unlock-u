@@ -1,10 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, Chip, List, ListItem, Typography, TablePagination, Tooltip } from '@material-ui/core';
+import {
+	Box,
+	Chip,
+	List,
+	ListItem,
+	Typography,
+	TablePagination,
+	Tooltip,
+	TextField,
+	InputAdornment,
+} from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon, EditIcon, FormIcon } from '../../../../config/svg/CommonSvg';
-import { CloneIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, EditIcon, FormIcon, SearchIcon } from '../../../../config/svg/CommonSvg';
+import { CloneIcon, CrossIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/settings/perfomanceReviewListing.scss';
 import {
 	addPerformanceCycle,
@@ -95,6 +105,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [editableDetails, setEditableDetails] = useState<any>(null);
+	const [searchValue, setSearchValue] = useState<string>('');
 
 	useEffect(() => {
 		if (assessmentTabSelected?.activeTab === 1) {
@@ -225,6 +236,39 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			pageSize: pageSize,
 		});
 		setSortingColumn(column);
+	};
+	const handleChange = (e: any) => {
+		setSearchValue(e.target.value);
+	};
+	const searchClicked = (e: any) => {
+		if (e.key === 'Enter') {
+			if (e.target.value && e.target.value.trim() !== '') {
+				handleSearch(e.target.value);
+			}
+			setSearchValue('');
+		}
+	};
+	const handleSearch = (value: any) => {
+		setPageIndex(1);
+		setSearchTextArray(value);
+		getPerformanceReviewList({
+			pageIndex: 1,
+			sortingText: '',
+			order: '',
+			finder: value,
+			pageSize: pageSize,
+		});
+	};
+	const clearSearch = () => {
+		setPageIndex(1);
+		setSearchTextArray('');
+		getPerformanceReviewList({
+			pageIndex: 1,
+			sortingText: '',
+			order: '',
+			finder: '',
+			pageSize: pageSize,
+		});
 	};
 
 	const handleChangePage = (event: any, newPage: number) => {
@@ -802,7 +846,55 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 										<></>
 									)}
 								</Box>
-								<Box className='user-search'></Box>
+								<Box className='user-search'>
+									<TextField
+										className='search-text-field'
+										id='user-src-field'
+										placeholder={t('searchPeople')}
+										fullWidth
+										value={searchValue}
+										onChange={(e) => handleChange(e)}
+										onKeyDown={(e) => searchClicked(e)}
+										InputProps={{
+											startAdornment: (
+												<InputAdornment position='start'>
+													<SearchIcon />
+												</InputAdornment>
+											),
+										}}
+									/>
+									{searchTextArray && (
+										<Box className='user-search-chip'>
+											<List>
+												<ListItem>
+													{searchTextArray.length > 20 ? (
+														<Tooltip title={searchTextArray} arrow>
+															<Chip
+																label={searchTextArray.substring(0, 20) + '...'}
+																onDelete={clearSearch}
+																deleteIcon={
+																	<span>
+																		<CrossIcon />
+																	</span>
+																}
+															/>
+														</Tooltip>
+													) : (
+														<Chip
+															label={searchTextArray}
+															onDelete={clearSearch}
+															deleteIcon={
+																<span>
+																	<CrossIcon />
+																</span>
+															}
+														/>
+													)}
+												</ListItem>
+											</List>
+										</Box>
+									)}
+								</Box>
 							</Box>
 						</Box>
 						{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
