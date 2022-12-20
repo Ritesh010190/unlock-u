@@ -20,80 +20,90 @@
 		border: 1.4px solid $color-border-tile;
 		@include border-radius(6px);
 		.assessment-ques-list {
-			table {
-				border-collapse: collapse;
-				.MuiTableCell-root {
-					padding: 0;
-					border: none;
-					&.row-space {
-						padding: 5px;
-					}
-				}
-				.assessment-ques-header {
-					.MuiTableCell-root {
-						padding-bottom: 10px;
-						width: 100%;
-						&:first-child {
-							min-width: 630px;
-							width: 630px;
-							left: 0;
-							position: -webkit-sticky !important;
-							position: sticky !important;
-							z-index: 9;
-						}
-					}
-				}
-				.assessment-ques-row {
-					.MuiTableCell-root {
-						background: $color-bg-form;
-						padding: 10px 20px;
-						width: 100%;
-						&:first-child {
-							@include border-radius(6px 0 0 6px);
-							min-width: 630px;
-							width: 630px;
-							left: 0;
-							position: -webkit-sticky !important;
-							position: sticky !important;
-							z-index: 9;
-						}
-						&:last-child {
-							@include border-radius(0 6px 6px 0);
-						}
-					}
-				}
-				// .MuiTableCell-root {
-				// 	min-width: 300px;
-				// 	padding: 0px;
-				// 	border: 0px;
-				// 	&:first-child {
-				// 		min-width: 230px;
-				// 		left: 0;
-				// 		position: -webkit-sticky !important;
-				// 		position: sticky !important;
-				// 		z-index: 9;
-				// 		width: 330px;
-				// 	}
-				// }
+			> .MuiTableCell-root {
+				padding-bottom: 40px;
 			}
 		}
-		.assessment-ques {
-			.assessment-preview-index {
-				margin-left: -84px;
-				// position: absolute;
-				// right: 100%;
-				// top: 26px;
-				width: 30px;
-				height: 30px;
-				z-index: 1;
-				background: $color-white;
-				border: 1.4px solid $color-primary1;
-				@include border-radius(100%);
-				@include flex;
-				@include align-items(center);
-				@include justify-content(center);
-				color: $color-primary1;
-				font-size: $font-size-h5;
+		table {
+			border-collapse: collapse;
+			.MuiTableCell-root {
+				padding: 0;
+				border: 1px solid $color-white;
+				&.row-space {
+					padding: 5px;
+				}
+			}
+			.assessment-ques-header {
+				.MuiTableCell-root {
+					padding-bottom: 10px;
+					width: 100%;
+					&:first-child {
+						min-width: 580px;
+						width: 580px;
+						left: 0;
+						position: -webkit-sticky !important;
+						position: sticky !important;
+						z-index: 9;
+					}
+				}
+			}
+			.assessment-ques-row {
+				.MuiTableCell-root {
+					background: $color-bg-form;
+					padding: 15px 30px;
+					width: 100%;
+					.cell-wrap {
+						.MuiTypography-root {
+							font-weight: $font-weight-bold;
+						}
+						.assessment-preview-index {
+							margin-right: 10px;
+							// position: absolute;
+							// right: 100%;
+							// top: 26px;
+							min-width: 30px;
+							width: 30px;
+							height: 30px;
+							z-index: 1;
+							background: $color-white;
+							border: 1.4px solid $color-primary1;
+							@include border-radius(100%);
+							@include flex;
+							@include align-items(center);
+							@include justify-content(center);
+							color: $color-primary1;
+							font-size: $font-size-h5;
+							font-weight: $font-weight-regular;
+						}
+					}
+					&:first-child {
+						@include border-radius(6px 0 0 6px);
+						min-width: 580px;
+						width: 580px;
+						left: 0;
+						position: -webkit-sticky !important;
+						position: sticky !important;
+						z-index: 9;
+						.cell-wrap {
+							@include flex;
+							@include align-items(flex-start);
+						}
+					}
+					&:last-child {
+						@include border-radius(0 6px 6px 0);
+					}
+					.assessment-rating-box {
+						max-width: 230px;
+						.MuiRating-root {
+							.MuiRating-label {
+								margin-right: 20px;
+								&[for='assessment-rating-5'] {
+									margin-right: 0;
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 	}
