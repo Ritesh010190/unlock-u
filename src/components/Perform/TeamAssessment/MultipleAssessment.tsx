@@ -23,6 +23,10 @@ import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import AlertDialog from '../../Common/Dialog';
+import { resetTeamAssessmentList, saveMultipleEmployeesRating } from '../../../action/perform';
+import { showLoader } from '../../../action/common';
+import { Enums } from '../../../config/enums';
+import _ from 'lodash';
 
 export const MultipleAssessment = (props: any) => {
 	const { multipleAssessmentResponse } = props;
@@ -36,6 +40,7 @@ export const MultipleAssessment = (props: any) => {
 		message: '',
 	});
 	const [isFormEdited, setIsFormEdited] = useState<any>(false);
+	const [submitMode, setSubmitMode] = useState<any>(null);
 	const { enqueueSnackbar } = useSnackbar();
 
 	useEffect(() => {
@@ -65,6 +70,17 @@ export const MultipleAssessment = (props: any) => {
 				ratingQuestions: ratingQuestions,
 				feedbackQuestions: feedbackQuestions,
 			});
+			let statuses: any = [];
+			let findStatusRecord = multipleAssessmentResponse.filter((item: any, index: any) => {
+				if (item.employeeAssessmentQuestionResponse[0].status) {
+					statuses.push(item.employeeAssessmentQuestionResponse[0].status);
+				}
+			});
+			if (statuses.includes(1)) {
+				setSubmitMode(false);
+			} else {
+				setSubmitMode(true);
+			}
 			setMultipleAssessResponse(responseData);
 		}
 	}, [multipleAssessmentResponse]);
@@ -133,7 +149,7 @@ export const MultipleAssessment = (props: any) => {
 		e.preventDefault();
 		if (modalProps.module === 'submitTeamAssessment') {
 			if (type === 1) {
-				handleSubmit();
+				handleSubmit('submit');
 			}
 		} else {
 			if (type === 1) {
@@ -157,25 +173,72 @@ export const MultipleAssessment = (props: any) => {
 		}
 	};
 
-	const handleSubmit = () => {
-		console.log('Submit called');
-	};
-
-	const handleSubmitAssessment = () => {
-		let findStatusRecord = multipleAssessResponse.filter((item: any, index: any) => {
-			if (item.employeeAssessmentQuestionResponse[0].ratingValue === '5') {
-				//Summitted
-				return item.employeeDetailsResponse;
-			}
+	const handleSubmit = async (type: string) => {
+		dispatch(showLoader(true));
+		let copyData = [...multipleAssessResponse];
+		let saveDataObj = copyData.map((item: any, index: number) => {
+			let questionData = item.employeeAssessmentQuestionResponse.map((ques: any) => {
+				return {
+					...ques,
+					status: type === 'submit' ? 2 : 1,
+					employeeId: item.employeeDetailsResponse.employeeId,
+					ratingAssessmentType: 2,
+					ratingValue: ques.ratingValue.toString(),
+					performanceCycleId: props.performanceCycleId,
+				};
+			});
+			return questionData;
 		});
-		if (findStatusRecord.length) {
-			setModalProps({
-				open: true,
-				message: t('teamAssessStatus'),
-				module: 'submitTeamAssessment',
+		let flatArray = _.flatten(saveDataObj);
+		let response: any = await dispatch(saveMultipleEmployeesRating(flatArray));
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			dispatch(showLoader(false));
+			dispatch(resetTeamAssessmentList());
+			props.handleBack();
+			props.getTeamAssessList();
+			enqueueSnackbar(`${t('Data Saved Successfully')}`, {
+				variant: 'success',
+				autoHideDuration: 5000,
 			});
 		} else {
-			handleSubmit();
+			if (response?.data?.messageList) {
+				if (response?.data?.messageList.message) {
+					enqueueSnackbar(`${response?.data?.messageList.message}`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				} else {
+					const responseAPI = response?.data?.messageList;
+					const keys = Object.keys(responseAPI);
+					const messages = keys.map((item) => responseAPI[item]);
+					enqueueSnackbar(`${messages}`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
+			}
+		}
+	};
+
+	const handleSubmitAssessment = (type: any) => {
+		// let findStatusRecord = multipleAssessResponse.filter((item: any, index: any) => {
+		// 	if (item.employeeAssessmentQuestionResponse[0].status === 2) {
+		// 		//if already Summitted
+		// 		return item.employeeDetailsResponse;
+		// 	}
+		// });
+		// if (findStatusRecord.length) {
+		// 	setModalProps({
+		// 		open: true,
+		// 		message: t('teamAssessStatus'),
+		// 		module: 'submitTeamAssessment',
+		// 	});
+		// } else {
+		// }
+		if (type === 'save') {
+			handleSubmit('save');
+		} else {
+			handleSubmit('submit');
 		}
 	};
 
@@ -389,20 +452,24 @@ export const MultipleAssessment = (props: any) => {
 							</Typography>
 						</Box>
 						<Box className='assessment-footer-action'>
-							<OKRButton
-								disabled={!isFormEdited}
-								handleClick={handleSubmitAssessment}
-								className='btn-primary'
-								id={'btn-save'}
-								text={'Submit'}
-							/>
-							<OKRButton
-								disabled={!isFormEdited}
-								handleClick={handleSaveSubmitLater}
-								className='btn-primary'
-								id={'btn-save'}
-								text={'Save and Submit Later'}
-							/>
+							{submitMode ? (
+								<OKRButton
+									disabled={!isFormEdited}
+									handleClick={(e) => handleSubmitAssessment('submit')}
+									className='btn-primary'
+									id={'btn-save'}
+									text={'Submit'}
+								/>
+							) : (
+								<OKRButton
+									disabled={!isFormEdited}
+									// handleClick={handleSaveSubmitLater}
+									handleClick={(e) => handleSubmitAssessment('save')}
+									className='btn-primary'
+									id={'btn-save'}
+									text={'Save and Submit Later'}
+								/>
+							)}
 						</Box>
 					</Box>
 				</Box>
