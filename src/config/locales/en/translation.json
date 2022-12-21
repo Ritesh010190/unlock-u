@@ -1221,5 +1221,6 @@
 	"selfAssessmentDes": "Gives you a more in-depth understanding of your strengths",
 	"performanceSnapshot": "Performance Snapshot",
 	"teamAssessStatus": "Status will update for One or more user. Do you wish to continue?",
-	"takeAssessment": "Take Assessment"
+	"takeAssessment": "Take Assessment",
+	"keyResultStatus":"Key Result’s Status"
 }
