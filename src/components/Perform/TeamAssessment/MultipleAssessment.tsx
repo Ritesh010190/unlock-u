@@ -27,6 +27,7 @@ import { resetTeamAssessmentList, saveMultipleEmployeesRating } from '../../../a
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import _ from 'lodash';
+import { DraftIcon } from '../../../config/svg/CommonSvg';
 
 export const MultipleAssessment = (props: any) => {
 	const { multipleAssessmentResponse } = props;
@@ -463,9 +464,9 @@ export const MultipleAssessment = (props: any) => {
 							) : (
 								<OKRButton
 									disabled={!isFormEdited}
-									// handleClick={handleSaveSubmitLater}
 									handleClick={(e) => handleSubmitAssessment('save')}
-									className='btn-primary'
+									className='btn-link'
+									icon={<DraftIcon />}
 									id={'btn-save'}
 									text={'Save and Submit Later'}
 								/>
