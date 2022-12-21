@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import {
 	AddIconSvg,
 	CloneIcon,
+	CrossIcon,
 	// CrossIcon,
 	EditIcon,
 	SortingIcon,
@@ -45,7 +46,7 @@ export const AssessmentPreviewDialog: React.FC<any> = (props: any) => {
 			open={assessmentPreview?.open}
 			className='assessment-preview-popup'
 		>
-			<OKRButton className='close-assessment-popup' icon={<CloseIcon />} handleClick={handleCloseDialog} />
+			<OKRButton className='close-assessment-popup' icon={<CrossIcon />} handleClick={handleCloseDialog} />
 			<Box className=''>
 				<AssessmentPreview assessmentPreview={assessmentPreview} />
 			</Box>
@@ -250,26 +251,26 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className='assessment-manage-form'>
-			{openAssessmentForm?.ratingFormType === 'direct' ? (
-				<></>
-			) : (
-				<Box className='drawer-input-field add-user-field'>
-					<OKRButton
-						handleClick={() => {
-							setAssessmentTabSelected({ activeTab: 1 });
-						}}
-						className='add-btn2'
-						id={'add-member-btn'}
-						icon={<AddIconSvg />}
-						color='primary'
-					/>
-					<Typography variant='subtitle1'>
-						<em>{t('addForm')}</em>
-					</Typography>
-				</Box>
-			)}
-			<Fragment>
-				<Box className='user-list-pagination'>
+			<Box className='drawer-input-field sub-head-button'>
+				{openAssessmentForm?.ratingFormType === 'direct' ? (
+					<></>
+				) : (
+					<Box className='add-user-field'>
+						<OKRButton
+							handleClick={() => {
+								setAssessmentTabSelected({ activeTab: 1 });
+							}}
+							className='add-btn2'
+							id={'add-member-btn'}
+							icon={<AddIconSvg />}
+							color='primary'
+						/>
+						<Typography variant='subtitle1'>
+							<em>{t('addForm')}</em>
+						</Typography>
+					</Box>
+				)}
+				<>
 					{totalUser ? (
 						<TablePagination
 							component='div'
@@ -289,7 +290,9 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)}
-				</Box>
+				</>
+			</Box>
+			<Fragment>
 				<Box
 					className={
 						openAssessmentForm?.ratingFormType === 'direct'

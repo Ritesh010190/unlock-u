@@ -136,7 +136,11 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 
-				<Box className='perform-txt-field drawer-date-field'>
+				<Box
+					className={`perform-txt-field drawer-date-field ${
+						type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? 'disabled-field' : ''
+					}`}
+				>
 					<Box className='field-col-2 helperText-bottom'>
 						<Box className='helperText-bottom'>
 							<FormLabel id='set-a-duration' component='legend'>
