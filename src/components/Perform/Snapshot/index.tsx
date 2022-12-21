@@ -11,6 +11,7 @@ import {
 	ViewFeedback,
 } from '../../../config/svg/PersonalFeedbackSvg';
 import { useTranslation } from 'react-i18next';
+import { Enums } from '../../../config/enums';
 
 export const UserSnapshot = (props: any) => {
 	const { user, isTeamAssessment } = props;
@@ -101,16 +102,24 @@ export const UserSnapshot = (props: any) => {
 
 				<Box className='snapshot-chart-area drawer-horizontal-space'>
 					{/* <HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} /> */}
-					{/* <ReportsGaugeChart /> */}
 					<Box className='quarter-info-txt'>
 						<Typography>Q4, 2022</Typography>
 					</Box>
 					<Box className='snapshot-chart-box radial-chart'>
-						{/* <HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} /> */}
+						<ReportsGaugeChart
+							isOrgReport={true}
+							// progress={orgData?.entity?.teamProgress}
+							// memberCount={orgData?.entity?.memberCount}
+							// okrCount={orgData?.entity?.okrCount}
+							// krCount={orgData?.entity?.krCount}
+							opacity={0.5}
+							radialCount={Enums.ONE}
+							colors={['#E3E0AF']}
+							labels={['Performance']}
+							chartHight={'140'}
+							paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
+						/>
 					</Box>
-					{/* <Box>
-						<HighchartsReact highcharts={Highcharts} options={barChartData} />
-					</Box> */}
 				</Box>
 				<Box className='feedback-states-area drawer-horizontal-space'>
 					<Box className={`feedback-state-box active`}>

@@ -332,3 +332,4 @@ export const GET_EMPLOYEES_FINAL_RATING = `${UserManagement}/FinalRating/GetEmpl
 export const SAVE_EMPLOYEES_FINAL_RATING = `${UserManagement}/FinalRating/FinalRating`;
 export const SAVE_SELF_ASSESSMENT = `${UserManagement}/Assessment`;
 
+export const SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT = `${UserManagement}/Assessment/Multiple`;

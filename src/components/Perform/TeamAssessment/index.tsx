@@ -64,6 +64,8 @@ export const TeamsAssessment = (props: any) => {
 	const [showNote, setShowNote] = useState(false);
 	const [showMultipleFinalAssessment, setShowMultipleFinalAssessment] = useState(false);
 	const [showTeamAssessment, setShowTeamAssessment] = useState(true);
+	const [performanceRoleId, setPerformanceRoleId] = useState(1);
+	const [showFinalAssessmentBtn, setShowFinalAssessmentBtn] = useState(false);
 
 	useEffect(() => {
 		if (teamAssessmentResponse?.assessmentDetailsResponse && teamAssessmentResponse?.assessmentDetailsResponse.length) {
@@ -73,6 +75,17 @@ export const TeamsAssessment = (props: any) => {
 			setUserList(teamAssessmentResponse.assessmentDetailsResponse);
 		}
 	}, [teamAssessmentResponse]);
+
+	useEffect(() => {
+		if (userList.length > 0) {
+			let findStatus: any = userList.find((user: any) => user.isChecked && !user.isManagerAssessmentCompleted);
+			if (findStatus) {
+				setShowFinalAssessmentBtn(false);
+			} else {
+				setShowFinalAssessmentBtn(true);
+			}
+		}
+	}, [userList]);
 
 	const getTeamAssessList = () => {
 		let data = {
@@ -173,14 +186,9 @@ export const TeamsAssessment = (props: any) => {
 			order: sortOrder,
 			finder: '',
 		};
+		setPerformanceRoleId(item.performanceRoleId);
 		dispatch(showLoader(true));
 		dispatch(getTeamAssessmentList(data));
-	};
-
-	const handleManagerAssessment = async (e: any, user: any) => {
-		console.log(user);
-		// let data = {};
-		// let employeeAssessment = await getEmployeeAssessment(data);
 	};
 
 	const resetCheckList = () => {
@@ -253,8 +261,6 @@ export const TeamsAssessment = (props: any) => {
 		setOpenSnapshot(false);
 	};
 
-	const employeesFinalRating = async () => {};
-
 	return (
 		<>
 			{showMultipleFinalAssessment && <MultipleFinalAssessment handleBack={handleBack} {...props} />}
@@ -266,6 +272,8 @@ export const TeamsAssessment = (props: any) => {
 							handleBack={handleBack}
 							userDetail={userDetail}
 							multipleAssessmentResponse={multipleAssessmentResponse}
+							performanceCycleId={performanceCycle?.performanceCycleId}
+							getTeamAssessList={getTeamAssessList}
 						/>
 					) : (
 						<>
@@ -288,6 +296,7 @@ export const TeamsAssessment = (props: any) => {
 										teamAssessmentResponse?.performanceRoleEmployeeResponse.map((item: any, index: any) => (
 											<ListItem key={index}>
 												<OKRButton
+													disabled={performanceRoleId === item.performanceRoleId}
 													className='filter-grey-btn active'
 													handleClick={(e) => handleTeamFilter(e, item)}
 													text={
@@ -492,7 +501,7 @@ export const TeamsAssessment = (props: any) => {
 															</TableCell>
 															<TableCell className='user-col4 blue-color-column'>
 																<Box className='cell-wrap'>
-																	<Typography>{user.okrScore} %</Typography>
+																	<Typography>{user.okrScore}%</Typography>
 																</Box>
 															</TableCell>
 															<TableCell className='user-col5'>
@@ -508,7 +517,7 @@ export const TeamsAssessment = (props: any) => {
 																				: '--'}
 																		</Typography>
 																	) : (
-																		<></>
+																		<OKRButton className={'btn-link'} text={t('takeAssessment')} />
 																	)}
 																</Box>
 															</TableCell>
@@ -567,12 +576,16 @@ export const TeamsAssessment = (props: any) => {
 												></OKRButton>
 											</ListItem>
 											<ListItem>
-												<OKRButton
-													icon={<FinalAssessmentIcon />}
-													title={t('takeFinalAssessment')}
-													handleClick={(e) => handleMultipleFinalAssessment(e)}
-													className='action-btn'
-												></OKRButton>
+												{showFinalAssessmentBtn ? (
+													<OKRButton
+														icon={<FinalAssessmentIcon />}
+														title={t('takeFinalAssessment')}
+														handleClick={(e) => handleMultipleFinalAssessment(e)}
+														className='action-btn'
+													></OKRButton>
+												) : (
+													<></>
+												)}
 											</ListItem>
 										</List>
 									</Box>
