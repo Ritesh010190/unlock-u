@@ -457,6 +457,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						delete rec.listIndex;
 						delete rec.error;
 						delete rec.helperText;
+						if (!editDetails && rec?.ratingFormDetailsId) {
+							delete rec.ratingFormDetailsId;
+						}
 						rec.questionsName = rec.questionsName ? rec.questionsName.trim() : rec.questionsName;
 						return rec;
 					});
@@ -853,10 +856,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						<Box className='admin-tabpanel-head'>
 							<Box className='admin-tabpanel-head-left'>
 								<Box className='setting-header-actions'>
-									<OKRButton className='settings-grey-btn' text={t('organizationOkrsLevel')} />
+									<OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} />
 									<OKRButton
 										handleClick={handleClickPerformReview}
-										className='settings-grey-btn'
+										className='settings-grey-btn active'
 										text={t('performReviewLevel')}
 									/>
 									<OKRButton

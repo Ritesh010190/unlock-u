@@ -1,5 +1,5 @@
-import React, { Fragment, useState } from 'react';
-import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import React, { Fragment, useEffect, useState } from 'react';
+import { Avatar, Box, List, ListItem, TablePagination, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 // import { SearchIcon } from '../../../../../config/svg/CommonSvg';
 import { CrossIcon, SortingIcon } from '../../../../../config/svg/CommonSvgIcon';
@@ -23,6 +23,24 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [totalUser, setTotalUser] = useState(0);
+	const [pageIndex, setPageIndex] = useState<any>(0);
+	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
+	const [sortOrder, setSortOrder] = useState<string>('asc');
+	const [sortingColumn, setSortingColumn] = useState<string>('');
+	const [localArrList, setLocalArrList] = useState<any>([]);
+
+	useEffect(() => {
+		if (excludedUseList && excludedUseList.selectedUser && excludedUseList.selectedUser.length) {
+			const updatedEmpList = dataPerPage(excludedUseList?.selectedUser, pageIndex + 1, pageSize);
+			setTotalUser(excludedUseList.selectedUser.length);
+			setLocalArrList({
+				selectedUser: [...updatedEmpList],
+				raisedForId: [...updatedEmpList].map((item: any) => item.employeeId),
+			});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [excludedUseList]);
 
 	const onSelectedUser = async (selected: any) => {
 		const isExist =
@@ -77,7 +95,6 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 	const getCustomUserById = (data: any) => {
 		return dispatch(getUserById(data));
 	};
-
 	const handleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -115,8 +132,65 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 			setModalProps({ open: false, message: '', details: '' });
 		}
 	};
+	const handleChangePage = (event: any, newPage: number) => {
+		newPage = newPage + 1;
+		setPageIndex(newPage);
+		const updatedEmpList = dataPerPage(excludedUseList?.selectedUser, newPage, pageSize);
+		setLocalArrList({
+			selectedUser: [...updatedEmpList],
+			raisedForId: [...updatedEmpList].map((item: any) => item.employeeId),
+		});
+	};
+	const handleChangeRowsPerPage = async (event: any) => {
+		const pSize = event.target.value;
+		setPageSize(pSize);
+		setPageIndex(1);
+		const updatedEmpList = dataPerPage(excludedUseList?.selectedUser, 1, pSize);
+		setLocalArrList({
+			selectedUser: [...updatedEmpList],
+			raisedForId: [...updatedEmpList].map((item: any) => item.employeeId),
+		});
+	};
+	const sortUserList = (e: any, column: any) => {
+		let newSortOrder = 'desc';
+		if (column === sortingColumn) {
+			setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+			newSortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+		} else {
+			setSortOrder('desc');
+		}
+		let updatedEmpList = sortArrayByKey(excludedUseList?.selectedUser, column, newSortOrder);
+		updatedEmpList = dataPerPage(updatedEmpList, 1, pageSize);
+		setSortingColumn(column);
+		setLocalArrList({
+			selectedUser: [...updatedEmpList],
+			raisedForId: [...updatedEmpList].map((item: any) => item.employeeId),
+		});
+	};
+	const sortArrayByKey = (arrayList: any, keyName: string, sortingType: string) => {
+		arrayList.sort(function (a: any, b: any) {
+			const keyA = a[keyName];
+			const keyB = b[keyName];
+			if (sortingType === 'asc') {
+				if (keyA < keyB) return -1;
+				if (keyA > keyB) return 1;
+			} else if (sortingType === 'desc') {
+				if (keyA > keyB) return -1;
+				if (keyA < keyB) return 1;
+			}
+			return 0;
+		});
 
-	console.log('excludedUseList ===> ', excludedUseList);
+		return arrayList;
+	};
+	const dataPerPage = (arrayList: any, currPage: any, pageSizeValue: any) => {
+		const startIndex = currPage - 1;
+		const updatedList = arrayList.slice(startIndex * pageSizeValue, pageSizeValue * currPage);
+
+		return updatedList;
+	};
+
+	// console.log('excludedUseList ===> ', excludedUseList, localArrList);
 
 	return (
 		<Box className='manage-user-drawer'>
@@ -165,18 +239,40 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 				<Box className='users-listing'>
 					<Box className='userCount'>
 						<Typography variant='subtitle2'>{`(${
-							excludedUseList?.selectedUser ? excludedUseList?.selectedUser.length : 0
+							localArrList && localArrList?.selectedUser ? localArrList?.selectedUser.length : 0
 						} ${t('membersLabel')})`}</Typography>
+						<>
+							{totalUser ? (
+								<TablePagination
+									component='div'
+									className='user-list-pagination'
+									count={totalUser}
+									page={pageIndex > 1 ? pageIndex - 1 : 0}
+									onChangePage={handleChangePage}
+									onPageChange={handleChangePage}
+									rowsPerPage={pageSize}
+									onRowsPerPageChange={handleChangeRowsPerPage}
+									// onChangeRowsPerPage={handleChangeRowsPerPage}
+									SelectProps={{
+										MenuProps: {
+											PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+										},
+									}}
+								/>
+							) : (
+								<></>
+							)}
+						</>
 					</Box>
-
 					<Fragment>
-						{excludedUseList && excludedUseList?.selectedUser && excludedUseList?.selectedUser.length > 0 ? (
+						{localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length > 0 ? (
 							<Box className='okr-list-panel-head'>
 								<List component='ul' disablePadding>
 									<ListItem className='user-col1'>
 										<Typography
+											onClick={(e) => sortUserList(e, 'firstName')}
 											variant='body2'
-											className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
+											className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 											id='sort-name'
 										>
 											<span className='sortable-label'>
@@ -188,8 +284,9 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 									</ListItem>
 									<ListItem className='user-col2'>
 										<Typography
+											onClick={(e) => sortUserList(e, 'emailId')}
 											variant='body2'
-											className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
+											className={sortingColumn === 'emailId' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 											id='sort-email'
 										>
 											<span className={`sortable-label `}>
@@ -206,8 +303,8 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 						)}
 						<Box className='users-list-content'>
 							<Fragment>
-								{excludedUseList && excludedUseList?.selectedUser && excludedUseList?.selectedUser.length > 0 ? (
-									excludedUseList?.selectedUser.map((record: any) => (
+								{localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length > 0 ? (
+									localArrList?.selectedUser.map((record: any) => (
 										<Box className='users-list-row' key={record.employeeId}>
 											<List component='ul' disablePadding>
 												<ListItem className='user-col1'>
@@ -256,7 +353,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 						</Box>
 					</Fragment>
 				</Box>
-				{excludedUseList && excludedUseList?.selectedUser && excludedUseList?.selectedUser.length === 0 ? (
+				{localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length === 0 ? (
 					<NoRecord noRecordMessage={t('noExcludeMainHead')} subHead={t('noExcludeSubHead')} {...props} />
 				) : (
 					<></>
