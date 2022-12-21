@@ -5,9 +5,11 @@ import {
 	performanceCycleActiveCycleAPI,
 	performanceCycleCycleAPI,
 	performanceCycleExcludeEmployeeListAPI,
+	performanceCycleIncludeEmployeeAPI,
 	performanceCycleLinkedFormAPI,
 	performanceCycleListAPI,
 	performanceRoleAssignedAPI,
+	performanceRoleDetailAPI,
 	publishPerformanceCycleAPI,
 	ratingFormCreateAPI,
 	ratingFormDeleteAPI,
@@ -127,6 +129,18 @@ export const performanceRoleAssignedForCodeValue = (data) => {
 export const performanceCycleExcludeEmployeeList = (data) => {
 	return () => {
 		return performanceCycleExcludeEmployeeListAPI(data);
+	};
+};
+
+export const performanceCycleIncludeEmployee = (data) => {
+	return () => {
+		return performanceCycleIncludeEmployeeAPI(data);
+	};
+};
+
+export const performanceRoleDetail = (data) => {
+	return () => {
+		return performanceRoleDetailAPI(data);
 	};
 };
 

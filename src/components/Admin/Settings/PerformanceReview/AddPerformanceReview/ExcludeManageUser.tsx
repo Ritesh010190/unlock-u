@@ -12,12 +12,15 @@ import { getUserById, updatePage } from '../../../../../action/common';
 import { getFullName, getUserName } from '../../../../../config/utils';
 import { Enums } from '../../../../../config/enums';
 import AlertDialog from '../../../../Common/Dialog';
+import { performanceCycleIncludeEmployee } from '../../../../../action/adminSettings';
+import { useSnackbar } from 'notistack';
 
 export const ExcludeManageUser: React.FC<any> = (props: any) => {
 	const { excludedUseList, setExcludedUseList, drawerType, type, editableDetails } = props;
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
 
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
@@ -79,8 +82,34 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalProps && modalProps?.details) {
-				// Need to make API call to remove user from performance cycle
-				removeSelectedUser(modalProps.details);
+				const { employeeId } = modalProps?.details;
+				const requestPayload = {
+					performanceCycleId: editableDetails?.performanceCycleId || 0,
+					employeeIds: [employeeId],
+				};
+				const response: any = await dispatch(performanceCycleIncludeEmployee(requestPayload));
+				if (response) {
+					if (response?.data && response?.data.status === 200) {
+						const { messageList } = response.data;
+						const keys = Object.keys(messageList);
+						const messages = keys.map((item) => messageList[item]);
+						enqueueSnackbar(messages || 'Employee included in current cycle successfully', {
+							variant: 'success',
+							autoHideDuration: 3000,
+						});
+						// Remove User from local state
+						removeSelectedUser(modalProps.details);
+					} else {
+						const { messageList } = response.data;
+						const keys = Object.keys(messageList);
+						const messages = keys.map((item) => messageList[item]);
+						enqueueSnackbar(messages || 'Error occurred while including employee in current cycle', {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+					}
+				}
+				setModalProps({ open: false, message: '', details: '' });
 			}
 		} else {
 			setModalProps({ open: false, message: '', details: '' });

@@ -313,8 +313,10 @@ export const PERFORMANCE_CYCLE_LINKED_FORM = `${UserManagement}/PerformanceCycle
 export const PERFORMANCE_CYCLE_CYCLE = `${UserManagement}/PerformanceCycle/Cycle`;
 export const PERFORMANCE_CYCLE_ACTIVE_CYCLE = `${UserManagement}/PerformanceCycle/ActiveCycle`;
 // Performance Role API url list
+export const PERFORMANCE_ROLE_DETAIL = `${UserManagement}/PerformanceRole`;
 export const PERFORMANCE_ROLE_ASSIGNED = `${UserManagement}/PerformanceRole/Assigned`;
 export const PERFORMANCE_CYCLE_EMPLOYEE = `${UserManagement}/PerformanceCycleEmployee/List`;
+export const PERFORMANCE_CYCLE_EMPLOYEE_INCLUDE = `${UserManagement}/PerformanceCycleEmployee/Include`;
 // Rating Form API Url list
 export const RATING_FORM_LIST = `${UserManagement}/RatingForm/List`;
 export const RATING_FORM = `${UserManagement}/RatingForm`;
