@@ -79,11 +79,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				excludedEmployeeId: [],
 				isOneToOneReview: true,
 				isOkrProgressPercentage: true,
-				okrProgressPercentage: 33.33,
+				okrProgressPercentage: 0,
 				isSelfRatingPercentage: true,
-				selfRatingPercentage: 33.33,
+				selfRatingPercentage: 0,
 				isManagerRatingPercentage: true,
-				managerRatingPercentage: 33.33,
+				managerRatingPercentage: 0,
 			});
 			setIsDraftCreated(false);
 		} else if (type === 'Clone') {
@@ -149,6 +149,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					const { entity, isSuccess } = response?.data || {};
 					if (entity && isSuccess) {
 						range && setSelectedDateRange(range);
+						setCompleteBy(null);
 					} else {
 						const { messageList } = response.data;
 						const keys = Object.keys(messageList);

@@ -343,11 +343,43 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 	const handlePerformanceReviewRoleTemplate = (e: any, record: any) => {
-		setSelectedTemplateDetails([...selectedTemplateDetails, record]);
+		const updatedSelectedTemplateDetails =
+			selectedTemplateDetails && selectedTemplateDetails.length > 0
+				? [...selectedTemplateDetails].filter((item: any) => item.performanceRoleId !== record.performanceRoleId)
+				: [];
+		let updatedSelectedTemplateDetailsN =
+			selectedTemplateDetails && selectedTemplateDetails.length > 0
+				? [...selectedTemplateDetails].filter((item: any) => item.performanceRoleId === record.performanceRoleId)
+				: [record];
+		updatedSelectedTemplateDetailsN =
+			updatedSelectedTemplateDetailsN && updatedSelectedTemplateDetailsN.length > 0
+				? updatedSelectedTemplateDetailsN
+				: [record];
+		const finalData =
+			updatedSelectedTemplateDetails && updatedSelectedTemplateDetails.length > 0
+				? [...updatedSelectedTemplateDetails, ...updatedSelectedTemplateDetailsN]
+				: [...updatedSelectedTemplateDetails, record];
+		setSelectedTemplateDetails([...finalData]);
 		setOpenAssessmentForm({ open: true, ratingFormType: 'direct', record: { ...record, isRole: true } });
 	};
 	const handlePerformanceCoreValueTemplate = (e: any, record: any) => {
-		setSelectedCoreValueTemplateDetails([...selectedCoreValueTemplateDetails, record]);
+		const updatedSelectedCoreValueTemplateDetails =
+			selectedCoreValueTemplateDetails && selectedCoreValueTemplateDetails.length > 0
+				? selectedCoreValueTemplateDetails.filter((item: any) => item.performanceRoleId !== record.performanceRoleId)
+				: [];
+		let updatedSelectedCoreValueTemplateDetailsN =
+			selectedCoreValueTemplateDetails && selectedCoreValueTemplateDetails.length > 0
+				? selectedCoreValueTemplateDetails.filter((item: any) => item.performanceRoleId === record.performanceRoleId)
+				: [record];
+		updatedSelectedCoreValueTemplateDetailsN =
+			updatedSelectedCoreValueTemplateDetailsN && updatedSelectedCoreValueTemplateDetailsN.length > 0
+				? updatedSelectedCoreValueTemplateDetailsN
+				: [record];
+		const finalData =
+			updatedSelectedCoreValueTemplateDetails && updatedSelectedCoreValueTemplateDetails.length > 0
+				? [...updatedSelectedCoreValueTemplateDetails, ...updatedSelectedCoreValueTemplateDetailsN]
+				: [...updatedSelectedCoreValueTemplateDetails, record];
+		setSelectedCoreValueTemplateDetails([...finalData]);
 		setOpenAssessmentForm({ open: true, ratingFormType: 'direct', record: { ...record, isCore: true } });
 	};
 	/** Start Assessment Form Related details */
@@ -496,7 +528,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		if (selectedTemplateDetails && selectedTemplateDetails.length > 0 && competencyRatingSettingTabValue === 0) {
 			selectedTemplateDetails.forEach((item: any) => {
 				performanceRoleLinkedFormRequest.push({
-					performanceRoleLinkedFormId: 0,
+					performanceRoleLinkedFormId: item?.performanceRoleLinkedFormId || 0,
 					performanceRoleId: item?.performanceRoleId || 0,
 					ratingFormId: item?.ratingFormDetails?.ratingFormId || 0,
 					ratingFormName: item?.ratingFormDetails?.name || '',
@@ -510,7 +542,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		) {
 			selectedCoreValueTemplateDetails.forEach((item: any) => {
 				performanceRoleLinkedFormRequest.push({
-					performanceRoleLinkedFormId: 0,
+					performanceRoleLinkedFormId: item?.performanceRoleLinkedFormId || 0,
 					performanceRoleId: item?.performanceRoleId || 0,
 					ratingFormId: item?.ratingFormDetails?.ratingFormId || 0,
 					ratingFormName: item?.ratingFormDetails?.name || '',
@@ -692,14 +724,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 
 					getAllLinkedFormDetails(cycleDetails, type, records);
 				} else {
-					const { messageList } = response.data;
-					const keys = Object.keys(messageList);
-					const messages = keys.map((item) => messageList[item]);
-					enqueueSnackbar(messages || 'Error occurred while fetching detail', {
-						variant: 'error',
-						autoHideDuration: 3000,
-					});
-					setLoader(false);
+					// const { messageList } = response.data;
+					// const keys = Object.keys(messageList);
+					// const messages = keys.map((item) => messageList[item]);
+					// enqueueSnackbar(messages || 'Error occurred while fetching detail', {
+					// 	variant: 'error',
+					// 	autoHideDuration: 3000,
+					// });
+					getAllLinkedFormDetails(cycleDetails, type, []);
 				}
 			}
 		} catch (error) {
@@ -759,10 +791,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 							});
 						updateOtherEditableDetails(cycleDetails, type, records, linkedFormDetails);
 					} else {
-						setLoader(false);
+						updateOtherEditableDetails(cycleDetails, type, records, []);
+						// setLoader(false);
 					}
 				} else {
-					setLoader(false);
+					updateOtherEditableDetails(cycleDetails, type, records, []);
+					// setLoader(false);
 				}
 			} else {
 				updateOtherEditableDetails(cycleDetails, type, records, []);
