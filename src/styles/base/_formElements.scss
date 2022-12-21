@@ -20,6 +20,22 @@ body {
 			}
 		}
 	}
+
+	.disabled-field {
+		.MuiFormLabel-root {
+			color: rgba($color-primary2, 0.5);
+			svg {
+				path {
+					fill: rgba($color-primary2, 0.5);
+				}
+			}
+		}
+		input[disabled] {
+			opacity: 0.8;
+			color: rgba($color-primary2, 0.5);
+			background-color: $color-white;
+		}
+	}
 	.MuiFormControlLabel-root {
 		&.Mui-disabled {
 			.MuiSwitch-root {
@@ -67,6 +83,14 @@ body {
 		}
 		&.label-des {
 			padding-bottom: 3px;
+		}
+		&.Mui-disabled {
+			color: rgba($color-primary2, 0.5);
+			svg {
+				path {
+					fill: rgba($color-primary2, 0.5);
+				}
+			}
 		}
 	}
 	.MuiAutocomplete-inputRoot[class*='MuiInput-root'] {
