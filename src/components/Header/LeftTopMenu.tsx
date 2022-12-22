@@ -30,6 +30,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { currentEngageTabs } from '../../action/common';
 import { getCurrentUserDetails } from '../../config/utils';
 import { supportModuleAlign, supportModuleEngage, supportModuleLearn } from '../Admin/AdminConstant';
+import { getPerfomanceAlert } from '../../action/perform';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr, checkSupportPermission } = props;
@@ -69,6 +70,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 		const path = location && location.pathname ? location.pathname : '';
 		resetOkr();
 		updateRoute(path);
+		
+		if (!performanceAlert) {
+			dispatch(getPerfomanceAlert());
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 

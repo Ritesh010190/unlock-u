@@ -4,8 +4,6 @@ import { getUserDetails, getUserName } from '../../../config/utils';
 import { getEmployeeAssessmentList } from '../../../action/perform';
 import { AssessmentHeader } from '../Common/AssessmentHeader';
 import { AssessmentQuestion } from '../Common/AssessmentQuestion';
-import { Avatar, Box, Link, Typography } from '@material-ui/core';
-import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { useTranslation } from 'react-i18next';
 
 export const EmployeeAssessment = (props: any) => {
@@ -13,24 +11,79 @@ export const EmployeeAssessment = (props: any) => {
 	const dispatch = useDispatch();
 	const { employeeAssessmentResponse } = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
+	const [showManagerEvaluation, setShowManagerEvaluation] = React.useState<boolean>(false);
+	const [assesmentData, setAssesmentData] = React.useState<any[]>([]);
+
+	useEffect(() => {
+		if (employeeAssessmentResponse) {
+			if (!props.fromTeamAssessment) {
+				if (showManagerEvaluation) {
+					setAssesmentData([
+						...assesmentData,
+						{ employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions },
+					]);
+				} else {
+					setAssesmentData([
+						{
+							...employeeAssessmentResponse,
+							employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions,
+						},
+					]);
+				}
+			} else {
+				if (showManagerEvaluation) {
+					setAssesmentData([
+						...assesmentData,
+						{ employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions },
+					]);
+				} else {
+					setAssesmentData([
+						{
+							...employeeAssessmentResponse,
+							employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
+						},
+					]);
+				}
+			}
+		} else {
+			setAssesmentData([]);
+		}
+	}, [showManagerEvaluation, employeeAssessmentResponse]);
 
 	const getEmployeeList = () => {
+		if (!props.fromTeamAssessment) {
+			fetchEmployee();
+		} else {
+			props.backClicked(true);
+		}
+	};
+
+	const fetchEmployee = () => {
 		let cycleId: any = performanceCycle?.performanceCycleId ? performanceCycle?.performanceCycleId : 1;
 		let data = `empId=${props.employeeId}&performanceCycleId=${cycleId}`;
 		dispatch(getEmployeeAssessmentList(data));
 	};
+
 	useEffect(() => {
-		getEmployeeList();
+		fetchEmployee();
 	}, [performanceCycle]);
 
 	return (
 		<>
-			{employeeAssessmentResponse && (
+			{assesmentData.length > 0 && employeeAssessmentResponse && (
 				<>
-					<AssessmentHeader employeeAssessmentResponse={employeeAssessmentResponse} />
+					<AssessmentHeader
+						employeeAssessmentResponse={employeeAssessmentResponse}
+						showManagerEvaluation={showManagerEvaluation}
+						setShowManagerEvaluation={setShowManagerEvaluation}
+						fromTeamAssessment={props.fromTeamAssessment}
+					/>
 					<AssessmentQuestion
-						employeeAssessmentResponse={[employeeAssessmentResponse]}
+						employeeAssessmentResponse={employeeAssessmentResponse}
+						employeeAssessment={assesmentData}
 						getEmployeeList={getEmployeeList}
+						fromTeamAssessment={props.fromTeamAssessment}
+						finalSubmitted={employeeAssessmentResponse?.status === 2 && !props.fromTeamAssessment}
 					/>
 				</>
 			)}

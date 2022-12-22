@@ -12,12 +12,13 @@ export const CycleTab = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { employeeAssessmentCycleList } = useSelector((state: any) => state.performReducer);
-	const maxSteps = employeeAssessmentCycleList ? employeeAssessmentCycleList.length : 0;
-	const [activeStep, setActiveStep] = useState(employeeAssessmentCycleList && employeeAssessmentCycleList.length > 0 ? employeeAssessmentCycleList.findIndex((item: any) => item.status === 3) : {});
+	const [activeStep, setActiveStep] = useState(employeeAssessmentCycleList && employeeAssessmentCycleList.length > 0 ? employeeAssessmentCycleList.findIndex((item: any) => item.status === 2) : {});
+	const [cycleData, setCycleData] = useState<any[]>([]);
+	const [maxSteps, setMaxSteps] = useState<number>(0);
 
 	useEffect(() => {
-		if (employeeAssessmentCycleList && employeeAssessmentCycleList[activeStep]) {
-			dispatch(setPerformaceCurrentCycle(employeeAssessmentCycleList[activeStep]))
+		if (cycleData && cycleData[activeStep]) {
+			dispatch(setPerformaceCurrentCycle(cycleData[activeStep]))
 		}
 	}, [activeStep]);
 
@@ -27,7 +28,10 @@ export const CycleTab = (props: any) => {
 
 	useEffect(() => {
 		if (employeeAssessmentCycleList && employeeAssessmentCycleList.length > 0) {
-			setActiveStep(employeeAssessmentCycleList.findIndex((item: any) => item.status === 3));
+			let data: any[] = employeeAssessmentCycleList.filter((item:any) => item.status === 2);
+			setActiveStep(data.findIndex((item: any) => item.status === 2));
+			setCycleData(data);
+			setMaxSteps(data.length);
 		}
 	}, [employeeAssessmentCycleList]);
 
@@ -41,7 +45,7 @@ export const CycleTab = (props: any) => {
 
 	return (
 		<>
-			{(employeeAssessmentCycleList && employeeAssessmentCycleList.length > 0) && <Box className='tenure-navigation'>
+			{(cycleData && cycleData.length > 0) && <Box className='tenure-navigation'>
 				<Box
 					className={`tenure-stepper not-current-cycle`}
 				>
@@ -52,7 +56,7 @@ export const CycleTab = (props: any) => {
 								? t('pastCycle')
 								: t('currentCycle')
 							}`}
-						text={employeeAssessmentCycleList[activeStep] ? (getMonthDateYear(employeeAssessmentCycleList[activeStep].startDate) + ' - ' + getMonthDateYear(employeeAssessmentCycleList[activeStep].endDate)) : ''}
+						text={cycleData[activeStep] ? (getMonthDateYear(cycleData[activeStep].startDate) + ' - ' + getMonthDateYear(cycleData[activeStep].endDate)) : ''}
 						className='tenure-stepper-text'
 						handleClick={() => {
 						}}
