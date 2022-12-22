@@ -264,6 +264,17 @@
 /**exclude manage user drawer css start here**/
 .exclude-mng-user {
 	padding-top: 10px;
+	.userCount {
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		.user-list-pagination {
+			margin: 0px;
+			.MuiTablePagination-toolbar {
+				margin-top: 0px;
+			}
+		}
+	}
 }
 .load-more-box {
 	@include flex;

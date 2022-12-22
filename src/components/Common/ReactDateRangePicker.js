@@ -83,6 +83,7 @@ export default function ReactDateRangePicker(props) {
 		setEditModee,
 		showBottomText,
 		placeholderText,
+		isDatePickerDisable,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -300,6 +301,7 @@ export default function ReactDateRangePicker(props) {
 					type='text'
 					className='form-control'
 					readOnly={true}
+					disabled={isDatePickerDisable || false}
 					value={
 						selectionType === 'range'
 							? selectedDateRange && selectedDateRange.start && selectedDateRange.end
@@ -316,6 +318,7 @@ export default function ReactDateRangePicker(props) {
 				<Box className='timeline-field'>
 					<Box className='calendar-btn'>
 						<OKRButton
+							disabled={isDatePickerDisable || false}
 							title={
 								props.isCreationFlow
 									? t('blankSelection')

@@ -13,6 +13,8 @@ export const userDataFields = {
 	roleId: 'roleId',
 	teamId: 'teamId',
 	isEmailSend: 'isEmailSend',
+	performanceRoleName: 'performanceRoleName',
+	isExcludeFromCurrentPerformanceCycle: 'isExcludeFromCurrentPerformanceCycle',
 };
 
 export interface UserDataProps {
@@ -26,6 +28,8 @@ export interface UserDataProps {
 	teamId: number[];
 	employeeId?: number;
 	isEmailSend?: any;
+	performanceRoleName?: '';
+	isExcludeFromCurrentPerformanceCycle?: false;
 }
 
 /** users section default values */
@@ -39,9 +43,11 @@ export const defaultUserData: UserDataProps = {
 	roleId: 0,
 	teamId: [],
 	isEmailSend: false,
+	performanceRoleName: '',
+	isExcludeFromCurrentPerformanceCycle: false,
 };
 export const freeTrialsRequiredFields = ['firstName', 'lastName', 'emailId'];
-export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId'];
+export const userDataRequiredFields = ['firstName', 'lastName', 'emailId', 'roleId', 'teamId', 'performanceRoleName'];
 export const userDataRequiredFieldsErrorMsg: any = {
 	firstName: 'firstNameRequired',
 	firstNameInvalid: 'firstNameInvalid',
@@ -51,6 +57,7 @@ export const userDataRequiredFieldsErrorMsg: any = {
 	emailId: 'emailRequired',
 	designation: 'designationRequired',
 	teamId: 'organizationRequired',
+	performanceRoleName: 'performanceRoleName',
 };
 
 /**
@@ -83,7 +90,8 @@ export const isFieldValid = (field: string, fieldValue: any, t: any): string => 
 		case userDataFields.teamId:
 		case userDataFields.roleId:
 			return fieldValue === 0 || fieldValue.length === 0 ? t(userDataRequiredFieldsErrorMsg[field]) : '';
-			break;
+		case userDataFields.performanceRoleName:
+			return fieldValue.trim() === '' ? t(userDataRequiredFieldsErrorMsg[field]) : '';
 		default:
 			return '';
 	}
@@ -98,6 +106,8 @@ export const prepareApiPayload = (payload: any): UserDataProps => {
 	createUserPayload.designation = payload.designation;
 	createUserPayload.roleId = payload.roleId;
 	createUserPayload.isEmailSend = payload.isEmailSend;
+	createUserPayload.performanceRoleName = payload.performanceRoleName || '';
+	createUserPayload.isExcludeFromCurrentPerformanceCycle = payload.isExcludeFromCurrentPerformanceCycle || false;
 	if (payload.roleId && payload.roleId.length > 0) {
 		createUserPayload.roleId = payload.roleId[0].value;
 	}
@@ -127,6 +137,8 @@ export const prepareEditUserFormData = (userData: any) => {
 	formDefaultData.emailId = userData.emailId;
 	formDefaultData.employeeCode = userData.employeeCode;
 	formDefaultData.designation = userData.designation;
+	formDefaultData.performanceRoleName = userData.performanceRoleName || '';
+	formDefaultData.isExcludeFromCurrentPerformanceCycle = userData.isExcludeFromCurrentPerformanceCycle || false;
 	if (userData.reportingManagerResponse.reportingManagerId) {
 		formDefaultData.reportingTo = [
 			{

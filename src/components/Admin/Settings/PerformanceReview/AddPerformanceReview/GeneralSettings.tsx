@@ -7,7 +7,7 @@ import { UserAvatarGroup } from '../../../CommonComponent/UserAvatarGroup';
 import { RequestOneOnOneIcon } from '../../../../../config/svg/PersonalFeedbackSvg';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { Enums } from '../../../../../config/enums';
-import { formatDate, formatFeedbackDate } from '../../../../../config/utils';
+// import { formatDate, formatFeedbackDate } from '../../../../../config/utils';
 // import { getLocalStorageItem } from '../../../../../services/StorageService';
 // import { addPerformanceCycle } from '../../../../../action/adminSettings';
 import { MainDrawer } from '../../../CommonComponent/MainDrawer';
@@ -23,10 +23,13 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		setSelectedDateRange,
 		completeByDate,
 		setCompleteBy,
-		currentCycleDetails,
+		// currentCycleDetails,
 		curCycleData,
 		cycleDurationError,
 		completeByError,
+		handleDateOverlapCheck,
+		type,
+		editableDetails,
 	} = props;
 	// console.log('GeneralSettings ===>', performanceFormData);
 
@@ -36,9 +39,51 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		raisedForId: [],
 	};
 
-	const [excludedUseList, setExcludedUseList] = useState<any>(staticData);
-	const [openUserDrawer, setOpenUserDrawer] = useState<boolean>(false);
+	const [excludedUseList, setExcludedUseList] = useState<any>(
+		type !== 'Add' && editableDetails
+			? {
+					selectedUser:
+						editableDetails?.excludedUsersList && editableDetails?.excludedUsersList.length > 0
+							? [...editableDetails?.excludedUsersList]
+							: [],
+					raisedForId:
+						editableDetails?.excludedEmployeeId && editableDetails?.excludedEmployeeId.length > 0
+							? [...editableDetails?.excludedEmployeeId]
+							: [],
+			  }
+			: staticData
+	);
+	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '' });
+	/*
+	useEffect(() => {
+		if (type !== 'Add' && editableDetails) {
+			console.log('Setting default user list ...', excludedUseList, editableDetails);
 
+			const userCombinedList =
+				editableDetails?.excludedUsersList && editableDetails?.excludedUsersList.length > 0
+					? [...editableDetails?.excludedUsersList, ...excludedUseList?.selectedUser]
+					: [];
+			const updatedUserList = userCombinedList.filter(
+				(a: any, i: number) => userCombinedList.findIndex((s: any) => a.employeeId === s.employeeId) === i
+			);
+			const userCombinedIds =
+				editableDetails?.excludedEmployeeId && editableDetails?.excludedEmployeeId.length > 0
+					? [...editableDetails?.excludedEmployeeId, ...excludedUseList?.raisedForId]
+					: [];
+			const updatedUserIds = userCombinedIds.filter(
+				(a: any, i: number) => userCombinedIds.findIndex((s: any) => a === s) === i
+			);
+			setExcludedUseList(() => ({
+				...excludedUseList,
+				selectedUser:
+					updatedUserList && updatedUserList.length > 0 ? [...updatedUserList] : [...excludedUseList?.selectedUser],
+				raisedForId:
+					updatedUserIds && updatedUserIds.length > 0 ? [...updatedUserIds] : [...excludedUseList?.raisedForId],
+			}));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	*/
 	const handleDrawerClose = (event: any, type: string) => {
 		if (type === 'exclude') {
 			setPerformanceFormData({
@@ -47,10 +92,14 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 				excludedUsersList: excludedUseList?.selectedUser,
 			});
 		}
-		setOpenUserDrawer(false);
+		setOpenUserDrawer({ open: false, type: '' });
 	};
 	const handleExcludeUserClick = (event: any) => {
-		setOpenUserDrawer(true);
+		setOpenUserDrawer({ open: true, type: 'AddEdit' });
+	};
+
+	const handleUserAvatarClick = (event: any) => {
+		setOpenUserDrawer({ open: true, type: 'View' });
 	};
 
 	return (
@@ -61,6 +110,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						id='perform-review-name'
 						fullWidth
 						className=''
+						disabled={type === 'View' ? true : false}
 						required
 						label={
 							<Fragment>
@@ -71,16 +121,6 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						placeholder={t('reviewName')}
 						value={performanceFormData.performanceReviewName || ''}
 						name='performanceReviewName'
-						// error={(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.error) || ''}
-						// helperText={
-						// 	(performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText && (
-						// 		<>
-						// 			<ErrorIcon />
-						// 			{performanceReviewError?.helperText}
-						// 		</>
-						// 	)) ||
-						// 	''
-						// }
 						onChange={handlePerformanceReviewValueChange}
 						InputLabelProps={{
 							shrink: true,
@@ -96,7 +136,11 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 
-				<Box className='perform-txt-field drawer-date-field'>
+				<Box
+					className={`perform-txt-field drawer-date-field ${
+						type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? 'disabled-field' : ''
+					}`}
+				>
 					<Box className='field-col-2 helperText-bottom'>
 						<Box className='helperText-bottom'>
 							<FormLabel id='set-a-duration' component='legend'>
@@ -111,7 +155,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
 								maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-									range && setSelectedDateRange(range);
+									range && handleDateOverlapCheck(range, start, end);
 								}}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
@@ -123,6 +167,9 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								selectedDateRange={selectedDateRange}
 								setSelectedDateRange={setSelectedDateRange}
 								placeholderText={t('selectedDateRange')}
+								isDatePickerDisable={
+									type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
+								}
 							/>
 
 							{cycleDurationError?.type === 'startDate' && cycleDurationError?.helperText ? (
@@ -161,6 +208,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								selectedDateRange={completeByDate}
 								setSelectedDateRange={setCompleteBy}
 								placeholderText={t('selectedDate')}
+								isDatePickerDisable={type === 'View' ? true : false}
 							/>
 
 							{completeByError?.type === 'reviewDate' && completeByError?.helperText ? (
@@ -188,11 +236,21 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					handleAddUserClick={handleExcludeUserClick}
 					isOnHoverVisible={false}
 					assignedUserDetails={
-						performanceFormData?.excludedUsersList &&
-						performanceFormData?.excludedUsersList.length > 0 &&
-						performanceFormData?.excludedUsersList.map((item: any, index: number) => item)
+						// type !== 'Add' && editableDetails
+						// 	?
+						excludedUseList && excludedUseList?.selectedUser && excludedUseList?.selectedUser.length > 0
+							? excludedUseList?.selectedUser.map((item: any) => item)
+							: performanceFormData?.excludedUsersList && performanceFormData?.excludedUsersList.length > 0
+							? performanceFormData?.excludedUsersList.map((item: any) => item)
+							: []
+						// : performanceFormData?.excludedUsersList &&
+						//   performanceFormData?.excludedUsersList.length > 0 &&
+						//   performanceFormData?.excludedUsersList.map((item: any) => item)
 					}
 					max={6}
+					isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+					handleUserAvatarClick={handleUserAvatarClick}
+					isDisabled={type === 'View' ? true : false}
 				/>
 				<Typography variant='h6'>{t('excludeUsersNote')}</Typography>
 			</Box>
@@ -206,6 +264,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						control={
 							<Switch
 								name='isOneToOneReview'
+								disabled={type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false}
 								checked={Boolean(performanceFormData.isOneToOneReview)}
 								onChange={handlePerformanceReviewValueChange}
 							/>
@@ -215,20 +274,26 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 					<Typography variant='h6'>{t('requestDes')}</Typography>
 				</Box>
 			</Box>
-			{openUserDrawer && (
+			{openUserDrawer && openUserDrawer?.open && (
 				<MainDrawer
-					open={openUserDrawer}
+					open={openUserDrawer?.open || false}
 					transitionDuration={{ enter: 500, exit: 1000 }}
 					headerTitle={t('excludeUsers')}
 					// loader={loader}
 					children={
 						<Box className='drawer-inner-content'>
-							<ExcludeUserDrawer {...props} excludedUseList={excludedUseList} setExcludedUseList={setExcludedUseList} />
+							<ExcludeUserDrawer
+								{...props}
+								excludedUseList={excludedUseList}
+								setExcludedUseList={setExcludedUseList}
+								drawerType={openUserDrawer?.type || 'AddEdit'}
+							/>
 						</Box>
 					}
 					saveButtonText={t('excludeLabel')}
 					rightCloseBtn={false}
 					drawerClassName={'main-drawer-panel '}
+					isSaveButtonVisible={type !== 'View' ? true : false}
 					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'exclude')}
 					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}

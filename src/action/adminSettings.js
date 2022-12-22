@@ -1,20 +1,29 @@
 import {
 	addPerformanceCycleAPI,
 	cycleDateOverlapAPI,
+	deletePerformanceCycleAPI,
+	performanceCycleActiveCycleAPI,
+	performanceCycleCycleAPI,
 	performanceCycleExcludeEmployeeListAPI,
+	performanceCycleIncludeEmployeeAPI,
+	performanceCycleLinkedFormAPI,
 	performanceCycleListAPI,
 	performanceRoleAssignedAPI,
+	performanceRoleDetailAPI,
+	publishPerformanceCycleAPI,
 	ratingFormCreateAPI,
 	ratingFormDeleteAPI,
 	ratingFormDetailsDeleteAPI,
 	ratingFormListAPI,
 	ratingFormUpdateAPI,
+	updatePerformanceCycleAPI,
 } from '../services/adminSettingsService';
 import {
 	PERFORMANCE_REVIEW_ROLE_LIST_FAILED,
 	PERFORMANCE_REVIEW_ROLE_LIST_SUCCESS,
 	PERFORMANCE_REVIEW_CORE_VALUE_LIST_SUCCESS,
 	PERFORMANCE_REVIEW_CORE_VALUE_LIST_FAILED,
+	UPDATE_COMPETENCY_RATING_TAB_VALUE,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -26,6 +35,42 @@ export const getPerformanceCycleList = (data) => {
 export const addPerformanceCycle = (data) => {
 	return () => {
 		return addPerformanceCycleAPI(data);
+	};
+};
+
+export const updatePerformanceCycle = (data) => {
+	return () => {
+		return updatePerformanceCycleAPI(data);
+	};
+};
+
+export const publishPerformanceCycle = (data, queryParams) => {
+	return () => {
+		return publishPerformanceCycleAPI(data, queryParams);
+	};
+};
+
+export const deletePerformanceCycle = (data) => {
+	return () => {
+		return deletePerformanceCycleAPI(data);
+	};
+};
+
+export const performanceCycleLinkedForm = (data) => {
+	return () => {
+		return performanceCycleLinkedFormAPI(data);
+	};
+};
+
+export const performanceCycleCycle = (data) => {
+	return () => {
+		return performanceCycleCycleAPI(data);
+	};
+};
+
+export const performanceCycleActiveCycle = (data) => {
+	return () => {
+		return performanceCycleActiveCycleAPI(data);
 	};
 };
 
@@ -87,6 +132,18 @@ export const performanceCycleExcludeEmployeeList = (data) => {
 	};
 };
 
+export const performanceCycleIncludeEmployee = (data) => {
+	return () => {
+		return performanceCycleIncludeEmployeeAPI(data);
+	};
+};
+
+export const performanceRoleDetail = (data) => {
+	return () => {
+		return performanceRoleDetailAPI(data);
+	};
+};
+
 export const ratingFormList = (data) => {
 	return () => {
 		return ratingFormListAPI(data);
@@ -122,3 +179,8 @@ export const ratingFormDetailsDelete = (data) => {
 		return ratingFormDetailsDeleteAPI(data);
 	};
 };
+
+export const updateCompetencyRatingSettingTabValue = (payload) => ({
+	type: UPDATE_COMPETENCY_RATING_TAB_VALUE,
+	payload,
+});

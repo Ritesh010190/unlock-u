@@ -1,16 +1,34 @@
 import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { Box, Chip, List, ListItem, Typography, TablePagination, Tooltip } from '@material-ui/core';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+	Box,
+	Chip,
+	List,
+	ListItem,
+	Typography,
+	TablePagination,
+	Tooltip,
+	TextField,
+	InputAdornment,
+} from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import { DeleteIcon, EditIcon, FormIcon } from '../../../../config/svg/CommonSvg';
-import { BottomArrowIcon, CloneIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
+import { DeleteIcon, EditIcon, FormIcon, SearchIcon } from '../../../../config/svg/CommonSvg';
+import { CloneIcon, CrossIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/settings/perfomanceReviewListing.scss';
-import { getPerformanceCycleList, ratingFormCreate, ratingFormUpdate } from '../../../../action/adminSettings';
+import {
+	addPerformanceCycle,
+	deletePerformanceCycle,
+	getPerformanceCycleList,
+	performanceCycleExcludeEmployeeList,
+	performanceCycleLinkedForm,
+	publishPerformanceCycle,
+	ratingFormCreate,
+	ratingFormUpdate,
+	updateCompetencyRatingSettingTabValue,
+	updatePerformanceCycle,
+} from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
-import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-import UserImage from '../../../../images/my-user-bg.svg';
-import LinearLoader from '../../../Common/Loader';
 import { getFullName, getMonthDateYear } from '../../../../config/utils';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { AddPerformanceReview } from './AddPerformanceReview';
@@ -18,6 +36,9 @@ import { AssessmentFormsDrawer } from './AssessmentFormsDrawer';
 import { NoRecord } from '../../CommonComponent/NoRecord';
 import { useSnackbar } from 'notistack';
 import { AssessmentPreviewDialog } from './AssessmentManageForm';
+import { Visibility } from '../../../../config/svg/ProfileSvg';
+import AlertDialog from '../../../Common/Dialog';
+import LinearLoader from '../../../Common/Loader';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -32,6 +53,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
+	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
 	const maxLen = 15;
 	const staticAssessMentFormData = {
 		questionsType: 1,
@@ -41,38 +63,44 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		helperText: '',
 		type: '',
 	};
+	const staticEvaluationQuesData = [
+		{
+			listIndex: 1,
+			questionsName: '',
+			questionsType: 1,
+		},
+	];
+	const staticFeedbackQuesData = [
+		{
+			listIndex: 1,
+			questionsName: '',
+			questionsType: 2,
+		},
+	];
 
 	const [totalUser, setTotalUser] = useState(0);
 	const [loader, setLoader] = useState<any>(false);
 	const [pageIndex, setPageIndex] = useState<any>(0);
-	// const [showLoadMore, setShowLoadMore] = useState<boolean>(false);
 	const [performanceReviewList, setPerformanceReviewList] = useState<any>(null);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
 	const [ratingFormLoader, setRatingFormLoader] = useState<any>(false);
-
 	const [assessmentFormData, setAssessmentFormData] = useState<any>(staticAssessMentFormData);
 	const [assessmentFormNameError, setAssessmentFormNameError] = useState<any>(staticErrorObject);
 	const [assessmentEvaluationQuesError, setAssessmentEvaluationQuesError] = useState<any>(staticErrorObject);
 	const [assessmentFeedbackQuesError, setAssessmentFeedbackQuesError] = useState<any>(staticErrorObject);
-	const [evaluationQuestion, setEvaluationQuestion] = useState<any>([
-		{
-			listIndex: 1,
-			questionsName: '',
-			questionsType: 1,
-		},
-	]);
-	const [feedbackQuestion, setFeedbackQuestion] = useState<any>([
-		{
-			listIndex: 1,
-			questionsName: '',
-			questionsType: 2,
-		},
-	]);
+	const [evaluationQuestion, setEvaluationQuestion] = useState<any>(staticEvaluationQuesData);
+	const [feedbackQuestion, setFeedbackQuestion] = useState<any>(staticFeedbackQuesData);
 	const [selectedRatingForm, setSelectedRatingForm] = useState<any>(null);
 	const [assessmentPreview, setAssessmentPreview] = useState<any>({ open: false, details: null });
+	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>([]);
+	const [selectedCoreValueTemplateDetails, setSelectedCoreValueTemplateDetails] = useState<any>([]);
+	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [editableDetails, setEditableDetails] = useState<any>(null);
+	const [searchValue, setSearchValue] = useState<string>('');
 
 	useEffect(() => {
 		if (assessmentTabSelected?.activeTab === 1) {
@@ -97,38 +125,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					});
 				evaluationList && evaluationList.length > 0
 					? setEvaluationQuestion([...evaluationList])
-					: setEvaluationQuestion([
-							{
-								listIndex: 1,
-								questionsName: '',
-								questionsType: 1,
-							},
-					  ]);
+					: setEvaluationQuestion(staticEvaluationQuesData);
 				feedbackList && feedbackList.length > 0
 					? setFeedbackQuestion([...feedbackList])
-					: setFeedbackQuestion([
-							{
-								listIndex: 1,
-								questionsName: '',
-								questionsType: 2,
-							},
-					  ]);
+					: setFeedbackQuestion(staticFeedbackQuesData);
 			} else {
 				setAssessmentFormData({ ...assessmentFormData, formName: '', questionsType: 1 });
-				setEvaluationQuestion([
-					{
-						listIndex: 1,
-						questionsName: '',
-						questionsType: 1,
-					},
-				]);
-				setFeedbackQuestion([
-					{
-						listIndex: 1,
-						questionsName: '',
-						questionsType: 2,
-					},
-				]);
+				setEvaluationQuestion(staticEvaluationQuesData);
+				setFeedbackQuestion(staticFeedbackQuesData);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -146,6 +150,18 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	const handleClickPerformReview = () => {
+		setLoader(true);
+		setPageIndex(1);
+		getPerformanceReviewList({
+			pageIndex: 1,
+			sortingText: sortingColumn,
+			order: sortOrder,
+			finder: searchTextArray,
+			pageSize: pageSize,
+		});
+	};
 
 	const getPerformanceReviewList = async (requestPayload: any) => {
 		try {
@@ -182,7 +198,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		} else {
 			setSortOrder('desc');
 		}
-
+		setLoader(true);
 		getPerformanceReviewList({
 			pageIndex: 1,
 			sortingText: column,
@@ -192,10 +208,46 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		});
 		setSortingColumn(column);
 	};
+	const handleChange = (e: any) => {
+		setSearchValue(e.target.value);
+	};
+	const searchClicked = (e: any) => {
+		if (e.key === 'Enter') {
+			if (e.target.value && e.target.value.trim() !== '') {
+				handleSearch(e.target.value);
+			}
+			setSearchValue('');
+		}
+	};
+	const handleSearch = (value: any) => {
+		setPageIndex(1);
+		setSearchTextArray(value);
+		setLoader(true);
+		getPerformanceReviewList({
+			pageIndex: 1,
+			sortingText: '',
+			order: '',
+			finder: value,
+			pageSize: pageSize,
+		});
+	};
+	const clearSearch = () => {
+		setPageIndex(1);
+		setSearchTextArray('');
+		setLoader(true);
+		getPerformanceReviewList({
+			pageIndex: 1,
+			sortingText: '',
+			order: '',
+			finder: '',
+			pageSize: pageSize,
+		});
+	};
 
 	const handleChangePage = (event: any, newPage: number) => {
 		newPage = newPage + 1;
 		setPageIndex(newPage);
+		setLoader(true);
 		getPerformanceReviewList({
 			pageIndex: newPage,
 			sortingText: sortingColumn,
@@ -209,6 +261,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		const pSize = event.target.value;
 		setPageSize(pSize);
 		setPageIndex(1);
+		setLoader(true);
 		getPerformanceReviewList({
 			pageIndex: 1,
 			sortingText: sortingColumn,
@@ -260,19 +313,46 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			setOpenAssessmentForm({ open: false });
 		}
 	};
-
-	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>([]);
-	const [selectedCoreValueTemplateDetails, setSelectedCoreValueTemplateDetails] = useState<any>([]);
-
 	const handlePerformanceReviewRoleTemplate = (e: any, record: any) => {
-		setSelectedTemplateDetails([...selectedTemplateDetails, record]);
+		const updatedSelectedTemplateDetails =
+			selectedTemplateDetails && selectedTemplateDetails.length > 0
+				? [...selectedTemplateDetails].filter((item: any) => item.performanceRoleId !== record.performanceRoleId)
+				: [];
+		let updatedSelectedTemplateDetailsN =
+			selectedTemplateDetails && selectedTemplateDetails.length > 0
+				? [...selectedTemplateDetails].filter((item: any) => item.performanceRoleId === record.performanceRoleId)
+				: [record];
+		updatedSelectedTemplateDetailsN =
+			updatedSelectedTemplateDetailsN && updatedSelectedTemplateDetailsN.length > 0
+				? updatedSelectedTemplateDetailsN
+				: [record];
+		const finalData =
+			updatedSelectedTemplateDetails && updatedSelectedTemplateDetails.length > 0
+				? [...updatedSelectedTemplateDetails, ...updatedSelectedTemplateDetailsN]
+				: [...updatedSelectedTemplateDetails, record];
+		setSelectedTemplateDetails([...finalData]);
 		setOpenAssessmentForm({ open: true, ratingFormType: 'direct', record: { ...record, isRole: true } });
 	};
 	const handlePerformanceCoreValueTemplate = (e: any, record: any) => {
-		setSelectedCoreValueTemplateDetails([...selectedCoreValueTemplateDetails, record]);
+		const updatedSelectedCoreValueTemplateDetails =
+			selectedCoreValueTemplateDetails && selectedCoreValueTemplateDetails.length > 0
+				? selectedCoreValueTemplateDetails.filter((item: any) => item.performanceRoleId !== record.performanceRoleId)
+				: [];
+		let updatedSelectedCoreValueTemplateDetailsN =
+			selectedCoreValueTemplateDetails && selectedCoreValueTemplateDetails.length > 0
+				? selectedCoreValueTemplateDetails.filter((item: any) => item.performanceRoleId === record.performanceRoleId)
+				: [record];
+		updatedSelectedCoreValueTemplateDetailsN =
+			updatedSelectedCoreValueTemplateDetailsN && updatedSelectedCoreValueTemplateDetailsN.length > 0
+				? updatedSelectedCoreValueTemplateDetailsN
+				: [record];
+		const finalData =
+			updatedSelectedCoreValueTemplateDetails && updatedSelectedCoreValueTemplateDetails.length > 0
+				? [...updatedSelectedCoreValueTemplateDetails, ...updatedSelectedCoreValueTemplateDetailsN]
+				: [...updatedSelectedCoreValueTemplateDetails, record];
+		setSelectedCoreValueTemplateDetails([...finalData]);
 		setOpenAssessmentForm({ open: true, ratingFormType: 'direct', record: { ...record, isCore: true } });
 	};
-
 	/** Start Assessment Form Related details */
 	const handleSelectQuestionType = (type: number) => {
 		setAssessmentFormData({ ...assessmentFormData, questionsType: type });
@@ -348,6 +428,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						delete rec.listIndex;
 						delete rec.error;
 						delete rec.helperText;
+						if (!editDetails && rec?.ratingFormDetailsId) {
+							delete rec.ratingFormDetailsId;
+						}
 						rec.questionsName = rec.questionsName ? rec.questionsName.trim() : rec.questionsName;
 						return rec;
 					});
@@ -412,17 +495,342 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const handleCloseDialog = () => {
 		setAssessmentPreview({ open: false, details: null });
 	};
+	const handlePerformanceReviewForm = async (requestPayload: any, type: string) => {
+		setLoader(true);
+		const updatedRequestPayload = { ...requestPayload };
+		let performanceRoleLinkedFormRequest: any = [];
+		if (selectedTemplateDetails && selectedTemplateDetails.length > 0 && competencyRatingSettingTabValue === 0) {
+			selectedTemplateDetails.forEach((item: any) => {
+				performanceRoleLinkedFormRequest.push({
+					performanceRoleLinkedFormId: item?.performanceRoleLinkedFormId || 0,
+					performanceRoleId: item?.performanceRoleId || 0,
+					ratingFormId: item?.ratingFormDetails?.ratingFormId || 0,
+					ratingFormName: item?.ratingFormDetails?.name || '',
+				});
+			});
+		}
+		if (
+			selectedCoreValueTemplateDetails &&
+			selectedCoreValueTemplateDetails.length > 0 &&
+			competencyRatingSettingTabValue === 1
+		) {
+			selectedCoreValueTemplateDetails.forEach((item: any) => {
+				performanceRoleLinkedFormRequest.push({
+					performanceRoleLinkedFormId: item?.performanceRoleLinkedFormId || 0,
+					performanceRoleId: item?.performanceRoleId || 0,
+					ratingFormId: item?.ratingFormDetails?.ratingFormId || 0,
+					ratingFormName: item?.ratingFormDetails?.name || '',
+				});
+			});
+		}
+		updatedRequestPayload.performanceRoleLinkedFormRequest = performanceRoleLinkedFormRequest;
+		updatedRequestPayload.ratingFormType = competencyRatingSettingTabValue === 0 ? 1 : 2;
+		let response: any = null;
+		if (type === 'Edit') {
+			if (updatedRequestPayload.status === 1) {
+				response = await dispatch(updatePerformanceCycle(updatedRequestPayload));
+			} else if (updatedRequestPayload.status === 2) {
+				const queryParams = `performanceCycleId=${updatedRequestPayload?.performanceCycleId || 0}`;
+				response = await dispatch(publishPerformanceCycle(updatedRequestPayload, queryParams));
+			}
+		} else {
+			response = await dispatch(addPerformanceCycle(updatedRequestPayload));
+		}
+
+		setLoader(false);
+		if (response) {
+			if (response?.data && response?.data?.status === 200) {
+				const { messageList, isSuccess } = response.data;
+				if (isSuccess) {
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(
+						messages && messages.length > 0
+							? messages
+							: `Performance Review ${
+									type === 'Edit' && updatedRequestPayload.status === 2
+										? 'published'
+										: type === 'Edit'
+										? 'updated'
+										: 'created'
+							  } successfully`,
+						{
+							variant: 'success',
+							autoHideDuration: 3000,
+						}
+					);
+
+					/**
+					 * Hide Create Performance Form and load updated list
+					 */
+					setSettingDropdownSelected(false);
+					setLoader(true);
+					setPageIndex(1);
+					getPerformanceReviewList({
+						pageIndex: 1,
+						sortingText: sortingColumn,
+						order: sortOrder,
+						finder: searchTextArray,
+						pageSize: pageSize,
+					});
+				} else {
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Error occurred while adding performance review', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+			} else {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages || 'Error occurred while adding performance review', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+		}
+	};
+	const handleBackButtonClick = () => {
+		setPerformanceReviewFormType('Add');
+		setEditableDetails(null);
+		setSelectedTemplateDetails([]);
+		setSelectedCoreValueTemplateDetails([]);
+		setSettingDropdownSelected(false);
+		handleClickPerformReview();
+	};
+	const handleDeletePerformanceReviewForm = (
+		performanceFormDataValue: any,
+		editableDetailsValue: any,
+		typeValue: any
+	) => {
+		if ((typeValue === 'Edit' || typeValue === 'View') && editableDetailsValue) {
+			setModalProps({
+				open: true,
+				message: t('deleteConfirmationForAlignment', {
+					type: 'performance review cycle',
+				}),
+				details: editableDetailsValue,
+			});
+		}
+	};
+	const handlePerformanceReviewRecordAction = (e: any, record: any, type: string) => {
+		e.preventDefault();
+		e.stopPropagation();
+		// type === View || Edit || Clone || Delete
+		if (type === 'Delete') {
+			setModalProps({
+				open: true,
+				message: t('deleteConfirmationForAlignment', {
+					type: 'performance review cycle',
+				}),
+				details: record,
+			});
+		} else if (type === 'Clone') {
+			performanceCycleExcludeEmployeeListDetails(record, type);
+		} else if (type === 'Edit') {
+			performanceCycleExcludeEmployeeListDetails(record, type);
+		} else if (type === 'View') {
+			performanceCycleExcludeEmployeeListDetails(record, type);
+		}
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			callDeleteRatingFormAPI();
+		} else {
+			setModalProps({ open: false, message: '', details: '' });
+		}
+	};
+	const callDeleteRatingFormAPI = async () => {
+		if (modalProps.details && modalProps.details.performanceCycleId) {
+			setLoader(true);
+			const queryParams = `performanceCycleId=${modalProps.details.performanceCycleId}`;
+			setModalProps({ open: false, message: '', details: '' });
+			const response: any = await dispatch(deletePerformanceCycle(queryParams));
+			if (response) {
+				if (response && response?.data && response.data.status === 200) {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Performance review form deleted successfully', {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+
+					if ((performanceReviewFormType === 'Edit' || performanceReviewFormType === 'View') && editableDetails) {
+						setSettingDropdownSelected(false);
+					}
+					handleClickPerformReview();
+				} else {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Error occurred while deleting performance review record', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+				setLoader(false);
+			} else {
+				setLoader(false);
+			}
+		}
+	};
+
+	const performanceCycleExcludeEmployeeListDetails = async (cycleDetails: any, type: string) => {
+		try {
+			setLoader(true);
+			const requestPayload = {
+				performanceCycleId: cycleDetails?.performanceCycleId || 0,
+				isExcludedFromCycle: true,
+				pageIndex: 1,
+				pageSize: 9999999,
+				sortingText: '',
+				order: sortOrder || 'asc',
+				finder: '',
+			};
+			const response: any = await dispatch(performanceCycleExcludeEmployeeList(requestPayload));
+			if (response) {
+				if (response?.data && response?.data?.status === 200) {
+					const { records } = response?.data?.entity || {}; // pageIndex, pageSize, totalPages, totalRecords
+
+					getAllLinkedFormDetails(cycleDetails, type, records);
+				} else {
+					// const { messageList } = response.data;
+					// const keys = Object.keys(messageList);
+					// const messages = keys.map((item) => messageList[item]);
+					// enqueueSnackbar(messages || 'Error occurred while fetching detail', {
+					// 	variant: 'error',
+					// 	autoHideDuration: 3000,
+					// });
+					getAllLinkedFormDetails(cycleDetails, type, []);
+				}
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+
+	const getAllLinkedFormDetails = async (cycleDetails: any, type: string, records: any) => {
+		try {
+			if (cycleDetails?.performanceRoleLinkedFormList && cycleDetails?.performanceRoleLinkedFormList?.length > 0) {
+				const formIds = cycleDetails?.performanceRoleLinkedFormList.map(
+					(item: any) => item.performanceRoleLinkedFormId
+				);
+				const requestPayload = {
+					cycleStatus: 0,
+					performanceRoleLinkedFormIds: formIds || [],
+				};
+				const response: any = await dispatch(performanceCycleLinkedForm(requestPayload));
+				if (response) {
+					if (response?.data && response?.data?.status === 200) {
+						const { entityList } = response?.data || {};
+						const linkedFormDetails: any = [];
+						entityList &&
+							entityList.length > 0 &&
+							entityList.forEach((item: any) => {
+								if (item?.performanceRoleLinkedFormId) {
+									const rec =
+										cycleDetails?.performanceRoleLinkedFormList &&
+										cycleDetails?.performanceRoleLinkedFormList?.length > 0
+											? cycleDetails?.performanceRoleLinkedFormList.find(
+													(record: any) => record?.performanceRoleLinkedFormId === item?.performanceRoleLinkedFormId
+											  )
+											: null;
+									const updatedData = {
+										performanceRoleId: rec?.performanceRoleId || 0,
+										performanceRoleName: rec?.performanceRoleName || '',
+										employeeCount: 0,
+										performanceRoleLinkedFormId: rec?.performanceRoleLinkedFormId || 0,
+										ratingFormDetails: {
+											selectedItem: true,
+											isPublish: true,
+											ratingFormId: rec?.ratingFormId,
+											name: rec?.ratingFormName,
+											formQuestionListRequest:
+												item?.linkedFormDetailsResponse && item?.linkedFormDetailsResponse.length > 0
+													? item?.linkedFormDetailsResponse.map((node: any) => {
+															node.ratingFormDetailsId = node?.performanceRoleLinkedFormDetailsId || 0;
+															delete node.performanceRoleLinkedFormDetailsId;
+															return node;
+													  })
+													: [],
+										},
+									};
+									linkedFormDetails.push(updatedData);
+								}
+							});
+						updateOtherEditableDetails(cycleDetails, type, records, linkedFormDetails);
+					} else {
+						updateOtherEditableDetails(cycleDetails, type, records, []);
+					}
+				} else {
+					updateOtherEditableDetails(cycleDetails, type, records, []);
+				}
+			} else {
+				updateOtherEditableDetails(cycleDetails, type, records, []);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
+	const updateOtherEditableDetails = (cycleDetails: any, type: string, records: any, ratingFormDetails: any) => {
+		try {
+			if (cycleDetails && cycleDetails?.performanceCycleId) {
+				const tabDefaultValue =
+					cycleDetails?.performanceRoleLinkedFormList && cycleDetails?.performanceRoleLinkedFormList?.length > 0
+						? cycleDetails.performanceRoleLinkedFormList.find((item: any) => item.performanceRoleId === 0)
+						: null;
+				cycleDetails.excludedUsersList = records || [];
+				cycleDetails.excludedEmployeeId =
+					records && records.length > 0 ? records.map((item: any) => item.employeeId) : [];
+
+				if (ratingFormDetails && ratingFormDetails.length > 0) {
+					if (tabDefaultValue) {
+						// Core Values
+						setSelectedCoreValueTemplateDetails([...ratingFormDetails]);
+					} else {
+						// Performance Review Roles
+						setSelectedTemplateDetails([...ratingFormDetails]);
+					}
+				}
+				dispatch(updateCompetencyRatingSettingTabValue(tabDefaultValue ? 1 : 0));
+				setEditableDetails(cycleDetails);
+				setPerformanceReviewFormType(type);
+				setSettingDropdownSelected(true);
+				setLoader(false);
+			} else {
+				setLoader(false);
+			}
+		} catch (error) {
+			console.error(error);
+			setLoader(false);
+		}
+	};
 
 	return (
 		<>
+			{loader && (
+				<Box className='loader-wrap'>
+					<LinearLoader data={true} />
+				</Box>
+			)}
 			{!settingDropdownSelected ? (
 				<Box className='settings-page-area'>
 					<Box className='admin-tabpanel-inner'>
 						<Box className='admin-tabpanel-head'>
 							<Box className='admin-tabpanel-head-left'>
 								<Box className='setting-header-actions'>
-									<OKRButton className='settings-grey-btn' text={t('organizationOkrsLevel')} />
-									<OKRButton className='settings-grey-btn' text={t('performReviewLevel')} />
+									<OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} />
+									<OKRButton
+										handleClick={handleClickPerformReview}
+										className='settings-grey-btn active'
+										text={t('performReviewLevel')}
+									/>
 									<OKRButton
 										handleClick={handleManageReviewForm}
 										className='btn-link'
@@ -453,7 +861,55 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 										<></>
 									)}
 								</Box>
-								<Box className='user-search'></Box>
+								<Box className='user-search'>
+									<TextField
+										className='search-text-field'
+										id='user-src-field'
+										placeholder={t('searchPeople')}
+										fullWidth
+										value={searchValue}
+										onChange={(e) => handleChange(e)}
+										onKeyDown={(e) => searchClicked(e)}
+										InputProps={{
+											startAdornment: (
+												<InputAdornment position='start'>
+													<SearchIcon />
+												</InputAdornment>
+											),
+										}}
+									/>
+									{searchTextArray && (
+										<Box className='user-search-chip'>
+											<List>
+												<ListItem>
+													{searchTextArray.length > 20 ? (
+														<Tooltip title={searchTextArray} arrow>
+															<Chip
+																label={searchTextArray.substring(0, 20) + '...'}
+																onDelete={clearSearch}
+																deleteIcon={
+																	<span>
+																		<CrossIcon />
+																	</span>
+																}
+															/>
+														</Tooltip>
+													) : (
+														<Chip
+															label={searchTextArray}
+															onDelete={clearSearch}
+															deleteIcon={
+																<span>
+																	<CrossIcon />
+																</span>
+															}
+														/>
+													)}
+												</ListItem>
+											</List>
+										</Box>
+									)}
+								</Box>
 							</Box>
 						</Box>
 						{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
@@ -548,9 +1004,29 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 														)}
 													</Box>
 													<Box className='perform-review-actions'>
-														<OKRButton icon={<CloneIcon />} title={t('clone')} />
-														<OKRButton icon={<EditIcon />} title={t('editLabel')} />
-														<OKRButton icon={<DeleteIcon />} title={t('delete')} />
+														<OKRButton
+															handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Clone')}
+															icon={<CloneIcon />}
+															title={t('clone')}
+														/>
+														{record?.status === Enums.THREE ? (
+															<OKRButton
+																handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'View')}
+																icon={<Visibility />}
+																title={'View'}
+															/>
+														) : (
+															<OKRButton
+																handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Edit')}
+																icon={<EditIcon />}
+																title={t('editLabel')}
+															/>
+														)}
+														<OKRButton
+															handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Delete')}
+															icon={<DeleteIcon />}
+															title={t('delete')}
+														/>
 													</Box>
 												</ListItem>
 												<ListItem className='perform-col2'>
@@ -583,20 +1059,24 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 													)}`}</Typography>
 												</ListItem>
 												<ListItem className='perform-col4'>
-													<Typography>{record?.assessesCount || 0}</Typography>
+													<Typography>{record?.assessesCount || ''}</Typography>
 												</ListItem>
 												<ListItem className='perform-col5'>
-													<Box className='published'>
-														<Typography variant='h4'>{getMonthDateYear(record?.launchedOn)}</Typography>
-														{/* <Typography variant='body2'>{getFullName(record?.launchedByDetails)}</Typography> */}
-														{creatureName && creatureName.length > maxLen ? (
-															<Tooltip arrow title={creatureName} aria-label='Email'>
-																<Typography variant='body2'>{creatureName.substring(0, maxLen)}...</Typography>
-															</Tooltip>
-														) : (
-															<Typography variant='body2'>{creatureName}</Typography>
-														)}
-													</Box>
+													{record?.status === Enums.TWO || record?.status === Enums.THREE ? (
+														<Box className='published'>
+															<Typography variant='h4'>{getMonthDateYear(record?.launchedOn)}</Typography>
+															{/* <Typography variant='body2'>{getFullName(record?.launchedByDetails)}</Typography> */}
+															{creatureName && creatureName.length > maxLen ? (
+																<Tooltip arrow title={creatureName} aria-label='Email'>
+																	<Typography variant='body2'>{creatureName.substring(0, maxLen)}...</Typography>
+																</Tooltip>
+															) : (
+																<Typography variant='body2'>{creatureName}</Typography>
+															)}
+														</Box>
+													) : (
+														<></>
+													)}
 												</ListItem>
 												<ListItem className='perform-col6'>
 													<Box className='created'>
@@ -626,7 +1106,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			) : (
 				<AddPerformanceReview
 					{...props}
-					type={'Add'}
+					loader={loader}
+					setLoader={setLoader}
+					type={performanceReviewFormType || 'Add'}
 					settingDropdownSelected={settingDropdownSelected}
 					setSettingDropdownSelected={setSettingDropdownSelected}
 					selectedTemplateDetails={selectedTemplateDetails}
@@ -638,6 +1120,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					handleManageReviewForm={handleManageReviewForm}
 					handlePreviewRatingFormClick={handlePreviewRatingFormClick}
 					handlePerformNoTemplateClick={handlePerformNoTemplateClick}
+					handlePerformanceReviewForm={handlePerformanceReviewForm}
+					handleBackButtonClick={handleBackButtonClick}
+					editableDetails={editableDetails}
+					handleDeletePerformanceReviewForm={handleDeletePerformanceReviewForm}
 				/>
 			)}
 			{openAssessmentForm && openAssessmentForm?.open && (
@@ -663,6 +1149,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								handleAssessmentFormChange={handleAssessmentFormChange}
 								assessmentFormNameError={assessmentFormNameError}
 								assessmentEvaluationQuesError={assessmentEvaluationQuesError}
+								setAssessmentEvaluationQuesError={setAssessmentEvaluationQuesError}
 								assessmentFeedbackQuesError={assessmentFeedbackQuesError}
 								handleSelectQuestionType={handleSelectQuestionType}
 								evaluationQuestion={evaluationQuestion}
@@ -691,6 +1178,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					// 		? 'main-drawer-panel main-drawer-no-footer'
 					// 		: 'main-drawer-panel'
 					// }
+					isSaveButtonDisabled={loader}
+					isDraftButtonDisabled={loader}
 					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
@@ -702,6 +1191,16 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				<AssessmentPreviewDialog assessmentPreview={assessmentPreview} handleCloseDialog={handleCloseDialog} />
 			) : (
 				<></>
+			)}
+
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
 			)}
 		</>
 	);

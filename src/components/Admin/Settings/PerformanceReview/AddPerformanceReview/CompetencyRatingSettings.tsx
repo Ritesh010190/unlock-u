@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Box, List, ListItem, Tab, Tabs, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
@@ -11,6 +11,8 @@ import {
 } from '../../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../../Common/OKRButton';
 import { Visibility } from '../../../../../config/svg/ProfileSvg';
+import { useDispatch, useSelector } from 'react-redux';
+import { updateCompetencyRatingSettingTabValue } from '../../../../../action/adminSettings';
 
 export const CompetencyTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -39,9 +41,10 @@ function a11yProps(index: number) {
 		'aria-controls': `competency-tabpanel-${index}`,
 	};
 }
+
 export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 	const {
-		performanceFormData,
+		// performanceFormData,
 		performanceReviewRoleList,
 		// performanceReviewRoleError,
 		performanceReviewCoreValueList,
@@ -51,10 +54,17 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 		handlePerformanceReviewRoleTemplate,
 		handlePerformanceCoreValueTemplate,
 		handlePreviewRatingFormClick,
-		handlePerformNoTemplateClick,
+		// handlePerformNoTemplateClick,
+		// setSelectedCoreValueTemplateDetails,
+		// setSelectedTemplateDetails,
+		type,
+		editableDetails,
 	} = props;
 	const { t } = useTranslation();
-	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const dispatch = useDispatch();
+	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
+
+	// const [tabSelected, setTabSelected] = useState<Number>(competencyRatingSettingTabValue);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		// if (newValue === 0) {
@@ -62,7 +72,8 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 		// } else if (newValue === 1) {
 		// 	setSelectedTemplateDetails([]);
 		// }
-		setTabSelected(newValue);
+		dispatch(updateCompetencyRatingSettingTabValue(newValue));
+		// setTabSelected(newValue);
 	};
 
 	const checkSelectedTemplate = (type: string, record: any, returnType: string) => {
@@ -109,12 +120,29 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className='competency-rating'>
-			<Tabs className='okr-tab-button' value={tabSelected} onChange={handleTabChange} aria-label='Admin Tabs'>
-				<Tab icon={<PerformReviewRolesIcon />} label={t('performReviewRoles')} value={0} {...a11yProps(0)} />
-				<Tab icon={<CoreValuesIcon />} label={t('coreValues')} value={1} {...a11yProps(1)} />
+			<Tabs
+				className='okr-tab-button'
+				value={competencyRatingSettingTabValue}
+				onChange={handleTabChange}
+				aria-label='Admin Tabs'
+			>
+				<Tab
+					icon={<PerformReviewRolesIcon />}
+					disabled={type === 'View' ? true : false}
+					label={t('performReviewRoles')}
+					value={0}
+					{...a11yProps(0)}
+				/>
+				<Tab
+					icon={<CoreValuesIcon />}
+					disabled={type === 'View' ? true : false}
+					label={t('coreValues')}
+					value={1}
+					{...a11yProps(1)}
+				/>
 			</Tabs>
 			<Box className='competency-tab-panel-wrap'>
-				<CompetencyTabPanel value={tabSelected} index={0}>
+				<CompetencyTabPanel value={competencyRatingSettingTabValue} index={0}>
 					<Box className='perform-review-role-listing'>
 						{Boolean(performanceReviewRoleList) &&
 						performanceReviewRoleList?.entityList &&
@@ -149,17 +177,29 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 														<OKRButton
 															className='action-btn'
 															icon={<ChangeTemplateIcon />}
-															title={t('performNoTemplate')}
-															id={`perform-no-temp-btn`}
-															handleClick={(e: any) =>
-																handlePerformNoTemplateClick(e, checkSelectedTemplate('role', record, 'data'))
+															disabled={
+																type === 'Edit' && editableDetails?.status === 1
+																	? false
+																	: type === 'Clone'
+																	? false
+																	: true
 															}
+															buttonType={'disableButtonTooltip'}
+															title={
+																type === 'Edit' && editableDetails?.status === 1
+																	? t('changeRatingForm')
+																	: type === 'Clone'
+																	? t('changeRatingForm')
+																	: t('performNoTemplate')
+															}
+															handleClick={(e: any) => handlePerformanceReviewRoleTemplate(e, record)}
 														/>
 													</Box>
 												</>
 											) : (
 												<Box>
 													<OKRButton
+														disabled={type === 'View' ? true : false}
 														handleClick={(e: any) => handlePerformanceReviewRoleTemplate(e, record)}
 														className={'btn-link'}
 														icon={<TemplateIcon />}
@@ -186,7 +226,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 						)}
 					</Box>
 				</CompetencyTabPanel>
-				<CompetencyTabPanel value={tabSelected} index={1}>
+				<CompetencyTabPanel value={competencyRatingSettingTabValue} index={1}>
 					<Box className='perform-review-role-listing'>
 						{Boolean(performanceReviewCoreValueList) &&
 						performanceReviewCoreValueList?.entityList &&
@@ -222,11 +262,13 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 														<OKRButton
 															className='action-btn'
 															icon={<ChangeTemplateIcon />}
-															title={t('performNoTemplate')}
-															id={`perform-no-temp-btn`}
-															handleClick={(e: any) =>
-																handlePerformNoTemplateClick(e, checkSelectedTemplate('role', record, 'data'))
+															disabled={type === 'Edit' && editableDetails?.status === 1 ? false : true}
+															title={
+																type === 'Edit' && editableDetails?.status === 1
+																	? t('changeRatingForm')
+																	: t('performNoTemplate')
 															}
+															handleClick={(e: any) => handlePerformanceCoreValueTemplate(e, record)}
 														/>
 													</Box>
 												</>
