@@ -41,7 +41,14 @@ export const AssessmentHeader = (props: any) => {
 	return (
 		<Box className='assessment-area-top'>
 			<Box className='assessment-area-top-left'>
-				<Box className='assessment-box assessment-box-type-1 active'>
+				<Box
+					className={`assessment-box assessment-box-type-1 ${
+						!props.fromTeamAssessment || (props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
+					}`}
+					onClick={() => {
+						employeeAssessmentResponse.isSelfAssessmentDone && props.setShowManagerEvaluation(!props.showManagerEvaluation);
+					}}
+				>
 					<Box className='box-head'>
 						<SelfAssessmentIcon />
 						<Typography variant='h2'>
@@ -58,7 +65,14 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h6'>{t('selfAssessmentDes')}</Typography>
 					</Box>
 				</Box>
-				<Box className='assessment-box assessment-box-type-1'>
+				<Box
+					className={`assessment-box assessment-box-type-1 ${
+						props.fromTeamAssessment || (!props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
+					}`}
+					onClick={() => {
+						employeeAssessmentResponse.isManagerAssessmentDone && props.setShowManagerEvaluation(!props.showManagerEvaluation);
+					}}
+				>
 					<Box className='box-head'>
 						<ManagerAssessmentIcon />
 						<Typography variant='h2'>
