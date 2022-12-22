@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkPermission } from '../../../config/rolePermission';
 import { AddIconSvg, DashIcon } from '../../../config/svg/CommonSvg';
-import { addNewRole, addNewUsers, createTeams } from '../AdminConstant';
+import { addNewRole, addNewUsers, createTeams, supportModulePerform } from '../AdminConstant';
 import { AdminListingTabs } from '../AdminListingTabs';
 import { PopperMenu } from '../CommonComponent/PopperMenu';
 import {
@@ -15,6 +15,7 @@ import {
 	ReviewTempIcon,
 } from '../../../config/svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
+import { checkSupportPermissionType } from '../../../config/utils';
 
 export const SubHeader: React.FC<any> = (props) => {
 	const {
@@ -166,7 +167,7 @@ export const SubHeader: React.FC<any> = (props) => {
 							)}
 						</>
 					)}
-					{props.tabSelected === 3 && (
+					{props.tabSelected === 3 && checkSupportPermissionType(supportModulePerform) && (
 						<>
 							<Button
 								className={open ? 'add-btn active' : 'add-btn'}
