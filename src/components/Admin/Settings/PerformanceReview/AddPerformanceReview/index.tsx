@@ -31,38 +31,35 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		handleBackButtonClick,
 		handleDeletePerformanceReviewForm,
 		setLoader,
+		loader,
 	} = props;
+
 	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
+
 	const {
 		performanceReviewRoleList,
 		performanceReviewRoleError,
 		performanceReviewCoreValueList,
 		performanceReviewCoreValueError,
 	} = useSelector((state: any) => state?.adminSettingReducer);
+
+	const staticErrorObj = {
+		error: '',
+		helperText: '',
+		type: '',
+	};
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 	const [isDraftCreated, setIsDraftCreated] = useState<boolean>(false);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const [performanceFormData, setPerformanceFormData] = useState<any>({});
-	const [performanceReviewError, setPerformanceReviewError] = useState<any>({
-		error: '',
-		helperText: '',
-		type: '',
-	});
-	const [cycleDurationError, setCycleDurationError] = useState<any>({
-		error: '',
-		helperText: '',
-		type: '',
-	});
-	const [completeByError, setCompleteByError] = useState<any>({
-		error: '',
-		helperText: '',
-		type: '',
-	});
+	const [performanceReviewError, setPerformanceReviewError] = useState<any>(staticErrorObj);
+	const [cycleDurationError, setCycleDurationError] = useState<any>(staticErrorObj);
+	const [completeByError, setCompleteByError] = useState<any>(staticErrorObj);
 	const [totalValueCount, setTotalValueCount] = useState<number>(0);
 
 	useEffect(() => {
@@ -87,15 +84,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			});
 			setIsDraftCreated(false);
 		} else if (type === 'Clone') {
-			// console.log('editableDetails ===> ', editableDetails);
 			performanceCycleExcludeEmployeeListDetails(editableDetails);
 			setIsDraftCreated(false);
 		} else if (type === 'Edit') {
-			// console.log('editableDetails ===> ', editableDetails);
 			performanceCycleExcludeEmployeeListDetails(editableDetails);
 			setIsDraftCreated(true);
 		} else if (type === 'View') {
-			// console.log('editableDetails ===> ', editableDetails);
 			performanceCycleExcludeEmployeeListDetails(editableDetails);
 			setIsDraftCreated(true);
 		}
@@ -117,7 +111,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		setTotalValueCount(totalValue);
 	}, [performanceFormData]);
 
-	// console.log('performanceFormData ===> ', performanceFormData);
 	const performanceCycleExcludeEmployeeListDetails = async (cycleDetails: any) => {
 		// console.log('performanceCycleExcludeEmployeeListDetails ===> ', cycleDetails);
 		setPerformanceFormData({
@@ -182,7 +175,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setLoader(false);
 		}
 	};
-
 	const validateForm = () => {
 		if (!performanceFormData?.performanceReviewName) {
 			setPerformanceReviewError({
@@ -214,9 +206,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			return true;
 		}
 	};
-
 	const submitPerformanceReviewCreateRequest = async (statusType: number) => {
 		if (validateForm() && totalValueCount === 100) {
+			setLoader(true);
 			setCycleDurationError({
 				error: '',
 				helperText: '',
@@ -253,7 +245,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			handlePerformanceReviewForm(requestPayload, type);
 		}
 	};
-
 	const handlePerformanceReviewValueChange = (event: any) => {
 		const { value, name, checked } = event?.target;
 		const regexp = /^[0-9\\.b]+$/;
@@ -297,18 +288,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 	const savePerformanceAsDraft = (e: any) => {
-		// console.log('Draft ===> ', performanceFormData);
-		submitPerformanceReviewCreateRequest(1);
+		!loader && submitPerformanceReviewCreateRequest(1);
 	};
 	const savePerformanceAsPublish = (e: any) => {
-		// console.log('Publish ===> ', performanceFormData);
-		submitPerformanceReviewCreateRequest(2);
+		!loader && submitPerformanceReviewCreateRequest(2);
 	};
 	const deletePerformance = (e: any) => {
-		// console.log('Delete ===> ', performanceFormData);
-		handleDeletePerformanceReviewForm(performanceFormData, editableDetails, type);
+		!loader && handleDeletePerformanceReviewForm(performanceFormData, editableDetails, type);
 	};
-	// console.log('performanceFormData ===> ', performanceFormData, editableDetails, type);
 
 	return (
 		<Box className='add-perform-review'>
@@ -394,7 +381,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='add-perform-action'>
 				<OKRButton
-					disabled={!isDraftCreated}
+					disabled={!isDraftCreated || loader}
 					icon={<DeleteIcon />}
 					handleClick={deletePerformance}
 					className={'btn-link'}
@@ -404,14 +391,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				<Box>
 					<OKRButton
 						icon={<DraftIcon />}
-						disabled={type === 'View' ? true : false}
+						disabled={type === 'View' || loader ? true : false}
 						handleClick={savePerformanceAsDraft}
 						className={'btn-link'}
 						id={'btn-save-draft'}
 						text={t('saveDraft')}
 					/>
 					<OKRButton
-						disabled={!isDraftCreated || type === 'View' ? true : false}
+						disabled={!isDraftCreated || type === 'View' || loader ? true : false}
 						handleClick={savePerformanceAsPublish}
 						className={'btn-primary'}
 						id={'btn-publish'}

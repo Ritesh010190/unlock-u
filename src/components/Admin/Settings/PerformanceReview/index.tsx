@@ -29,9 +29,6 @@ import {
 	updatePerformanceCycle,
 } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
-// import { AnimatedIcon } from '../../../Common/AnimatedIcon';
-// import UserImage from '../../../../images/my-user-bg.svg';
-// import LinearLoader from '../../../Common/Loader';
 import { getFullName, getMonthDateYear } from '../../../../config/utils';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { AddPerformanceReview } from './AddPerformanceReview';
@@ -66,38 +63,36 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		helperText: '',
 		type: '',
 	};
-
-	const [totalUser, setTotalUser] = useState(0);
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const [loader, setLoader] = useState<any>(false);
-	const [pageIndex, setPageIndex] = useState<any>(0);
-	// const [showLoadMore, setShowLoadMore] = useState<boolean>(false);
-	const [performanceReviewList, setPerformanceReviewList] = useState<any>(null);
-	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
-	const [sortOrder, setSortOrder] = useState<string>('asc');
-	const [sortingColumn, setSortingColumn] = useState<string>('');
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const [searchTextArray, setSearchTextArray] = useState<string>('');
-	const [ratingFormLoader, setRatingFormLoader] = useState<any>(false);
-
-	const [assessmentFormData, setAssessmentFormData] = useState<any>(staticAssessMentFormData);
-	const [assessmentFormNameError, setAssessmentFormNameError] = useState<any>(staticErrorObject);
-	const [assessmentEvaluationQuesError, setAssessmentEvaluationQuesError] = useState<any>(staticErrorObject);
-	const [assessmentFeedbackQuesError, setAssessmentFeedbackQuesError] = useState<any>(staticErrorObject);
-	const [evaluationQuestion, setEvaluationQuestion] = useState<any>([
+	const staticEvaluationQuesData = [
 		{
 			listIndex: 1,
 			questionsName: '',
 			questionsType: 1,
 		},
-	]);
-	const [feedbackQuestion, setFeedbackQuestion] = useState<any>([
+	];
+	const staticFeedbackQuesData = [
 		{
 			listIndex: 1,
 			questionsName: '',
 			questionsType: 2,
 		},
-	]);
+	];
+
+	const [totalUser, setTotalUser] = useState(0);
+	const [loader, setLoader] = useState<any>(false);
+	const [pageIndex, setPageIndex] = useState<any>(0);
+	const [performanceReviewList, setPerformanceReviewList] = useState<any>(null);
+	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
+	const [sortOrder, setSortOrder] = useState<string>('asc');
+	const [sortingColumn, setSortingColumn] = useState<string>('');
+	const [searchTextArray, setSearchTextArray] = useState<string>('');
+	const [ratingFormLoader, setRatingFormLoader] = useState<any>(false);
+	const [assessmentFormData, setAssessmentFormData] = useState<any>(staticAssessMentFormData);
+	const [assessmentFormNameError, setAssessmentFormNameError] = useState<any>(staticErrorObject);
+	const [assessmentEvaluationQuesError, setAssessmentEvaluationQuesError] = useState<any>(staticErrorObject);
+	const [assessmentFeedbackQuesError, setAssessmentFeedbackQuesError] = useState<any>(staticErrorObject);
+	const [evaluationQuestion, setEvaluationQuestion] = useState<any>(staticEvaluationQuesData);
+	const [feedbackQuestion, setFeedbackQuestion] = useState<any>(staticFeedbackQuesData);
 	const [selectedRatingForm, setSelectedRatingForm] = useState<any>(null);
 	const [assessmentPreview, setAssessmentPreview] = useState<any>({ open: false, details: null });
 	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>([]);
@@ -130,38 +125,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					});
 				evaluationList && evaluationList.length > 0
 					? setEvaluationQuestion([...evaluationList])
-					: setEvaluationQuestion([
-							{
-								listIndex: 1,
-								questionsName: '',
-								questionsType: 1,
-							},
-					  ]);
+					: setEvaluationQuestion(staticEvaluationQuesData);
 				feedbackList && feedbackList.length > 0
 					? setFeedbackQuestion([...feedbackList])
-					: setFeedbackQuestion([
-							{
-								listIndex: 1,
-								questionsName: '',
-								questionsType: 2,
-							},
-					  ]);
+					: setFeedbackQuestion(staticFeedbackQuesData);
 			} else {
 				setAssessmentFormData({ ...assessmentFormData, formName: '', questionsType: 1 });
-				setEvaluationQuestion([
-					{
-						listIndex: 1,
-						questionsName: '',
-						questionsType: 1,
-					},
-				]);
-				setFeedbackQuestion([
-					{
-						listIndex: 1,
-						questionsName: '',
-						questionsType: 2,
-					},
-				]);
+				setEvaluationQuestion(staticEvaluationQuesData);
+				setFeedbackQuestion(staticFeedbackQuesData);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -795,11 +766,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						updateOtherEditableDetails(cycleDetails, type, records, linkedFormDetails);
 					} else {
 						updateOtherEditableDetails(cycleDetails, type, records, []);
-						// setLoader(false);
 					}
 				} else {
 					updateOtherEditableDetails(cycleDetails, type, records, []);
-					// setLoader(false);
 				}
 			} else {
 				updateOtherEditableDetails(cycleDetails, type, records, []);
@@ -1209,6 +1178,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					// 		? 'main-drawer-panel main-drawer-no-footer'
 					// 		: 'main-drawer-panel'
 					// }
+					isSaveButtonDisabled={loader}
+					isDraftButtonDisabled={loader}
 					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
