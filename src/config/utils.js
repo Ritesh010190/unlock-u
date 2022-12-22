@@ -1082,3 +1082,15 @@ export const getRatingDetails = (indexValue) => {
 
 	return indexValue ? ratingLabels[indexValue] : '';
 };
+
+export const checkSupportPermissionType = (moduleId) => {
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const { modules } = tenantData || {};
+	const permission = modules && modules?.length ? modules.filter((item) => item === moduleId) : [];
+	// console.log('checkSupportPermissionType ===> ', modules, moduleId, permission);
+	if (permission.length) {
+		return true;
+	} else {
+		return false;
+	}
+};

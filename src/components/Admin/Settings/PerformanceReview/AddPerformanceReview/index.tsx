@@ -13,7 +13,7 @@ import { TemplateIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { CompetencyRatingSettings } from './CompetencyRatingSettings';
 import { DeleteIcon, DraftIcon } from '../../../../../config/svg/CommonSvg';
 import { InformationMessage } from '../../../CommonComponent/InformationMessage';
-import { formatDate, formatFeedbackDate } from '../../../../../config/utils';
+import { checkSupportPermissionType, formatDate, formatFeedbackDate } from '../../../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	cycleDateOverlap,
@@ -21,6 +21,7 @@ import {
 	performanceRoleAssignedForCodeValue,
 } from '../../../../../action/adminSettings';
 import { getLocalStorageItem } from '../../../../../services/StorageService';
+import { supportModuleAlign } from '../../../AdminConstant';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -98,8 +99,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		let totalValue = 0;
-		if (performanceFormData?.isOkrProgressPercentage) {
-			totalValue = totalValue + parseFloat(performanceFormData?.okrProgressPercentage);
+		if (checkSupportPermissionType(supportModuleAlign)) {
+			if (performanceFormData?.isOkrProgressPercentage) {
+				totalValue = totalValue + parseFloat(performanceFormData?.okrProgressPercentage);
+			}
 		}
 		if (performanceFormData?.isSelfRatingPercentage) {
 			totalValue = totalValue + parseFloat(performanceFormData?.selfRatingPercentage);
@@ -118,8 +121,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			excludedUsersList: cycleDetails?.excludedUsersList || [],
 			excludedEmployeeId: cycleDetails?.excludedEmployeeId || [],
 			isOneToOneReview: cycleDetails?.isOneToOneReview || false,
-			isOkrProgressPercentage: cycleDetails?.isOkrProgressPercentage || false,
-			okrProgressPercentage: cycleDetails?.okrProgressPercentage || 0,
+			isOkrProgressPercentage: checkSupportPermissionType(supportModuleAlign)
+				? cycleDetails?.isOkrProgressPercentage || false
+				: false,
+			okrProgressPercentage: checkSupportPermissionType(supportModuleAlign)
+				? cycleDetails?.okrProgressPercentage || 0
+				: 0,
 			isSelfRatingPercentage: cycleDetails?.isSelfRatingPercentage || false,
 			selfRatingPercentage: cycleDetails?.selfRatingPercentage || 0,
 			isManagerRatingPercentage: true,

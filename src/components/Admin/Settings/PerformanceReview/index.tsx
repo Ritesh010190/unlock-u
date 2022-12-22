@@ -29,7 +29,7 @@ import {
 	updatePerformanceCycle,
 } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
-import { getFullName, getMonthDateYear } from '../../../../config/utils';
+import { checkSupportPermissionType, getFullName, getMonthDateYear } from '../../../../config/utils';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { AddPerformanceReview } from './AddPerformanceReview';
 import { AssessmentFormsDrawer } from './AssessmentFormsDrawer';
@@ -39,6 +39,7 @@ import { AssessmentPreviewDialog } from './AssessmentManageForm';
 import { Visibility } from '../../../../config/svg/ProfileSvg';
 import AlertDialog from '../../../Common/Dialog';
 import LinearLoader from '../../../Common/Loader';
+import { supportModulePerform } from '../../AdminConstant';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -139,15 +140,17 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	}, [assessmentTabSelected]);
 
 	useEffect(() => {
-		setLoader(true);
-		setPageIndex(1);
-		getPerformanceReviewList({
-			pageIndex: 1,
-			sortingText: sortingColumn,
-			order: sortOrder,
-			finder: searchTextArray,
-			pageSize: pageSize,
-		});
+		if (checkSupportPermissionType(supportModulePerform)) {
+			setLoader(true);
+			setPageIndex(1);
+			getPerformanceReviewList({
+				pageIndex: 1,
+				sortingText: sortingColumn,
+				order: sortOrder,
+				finder: searchTextArray,
+				pageSize: pageSize,
+			});
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -812,7 +815,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 
-	return (
+	return checkSupportPermissionType(supportModulePerform) ? (
 		<>
 			{loader && (
 				<Box className='loader-wrap'>
@@ -826,17 +829,23 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 							<Box className='admin-tabpanel-head-left'>
 								<Box className='setting-header-actions'>
 									<OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} />
-									<OKRButton
-										handleClick={handleClickPerformReview}
-										className='settings-grey-btn active'
-										text={t('performReviewLevel')}
-									/>
-									<OKRButton
-										handleClick={handleManageReviewForm}
-										className='btn-link'
-										text={t('manageRatingFormsLevel')}
-										icon={<FormIcon />}
-									/>
+									{checkSupportPermissionType(supportModulePerform) ? (
+										<>
+											<OKRButton
+												handleClick={handleClickPerformReview}
+												className='settings-grey-btn active'
+												text={t('performReviewLevel')}
+											/>
+											<OKRButton
+												handleClick={handleManageReviewForm}
+												className='btn-link'
+												text={t('manageRatingFormsLevel')}
+												icon={<FormIcon />}
+											/>
+										</>
+									) : (
+										<></>
+									)}
 								</Box>
 							</Box>
 							<Box className='admin-tabpanel-head-right'>
@@ -1203,5 +1212,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				/>
 			)}
 		</>
+	) : (
+		<></>
 	);
 };
