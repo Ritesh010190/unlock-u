@@ -270,6 +270,11 @@ export const MultipleAssessment = (props: any) => {
 											<Typography variant='subtitle1'></Typography>
 										</Box>
 									</TableCell>
+									<TableCell>
+										<Box className='cell-wrap'>
+											<Typography variant='subtitle1'></Typography>
+										</Box>
+									</TableCell>
 									{employeeList &&
 										employeeList.length > 0 &&
 										employeeList.map((user: any, index: number) => (
@@ -301,7 +306,7 @@ export const MultipleAssessment = (props: any) => {
 							<TableBody>
 								<Fragment>
 									<TableRow className='assessment-ques-header'>
-										<TableCell colSpan={employeeList.length + 1}>
+										<TableCell colSpan={employeeList.length + 2}>
 											<TableRow>
 												<TableCell>
 													<Box className='cell-wrap'>
@@ -312,13 +317,18 @@ export const MultipleAssessment = (props: any) => {
 										</TableCell>
 									</TableRow>
 									<TableRow className='assessment-ques-list'>
-										<TableCell colSpan={employeeList.length + 1}>
+										<TableCell colSpan={employeeList.length + 2}>
 											<Table style={{ width: '100%' }}>
 												{questionList?.ratingQuestions &&
 													questionList?.ratingQuestions.length &&
 													questionList.ratingQuestions.map((question: any, index: number) => (
 														<>
 															<TableRow key={index} className='assessment-ques-row'>
+																<TableCell>
+																	<Box className='cell-wrap'>
+																		<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																	</Box>
+																</TableCell>
 																<TableCell>
 																	<Box className='cell-wrap'>
 																		<Typography className='assessment-preview-index'>{index + 1}</Typography>
@@ -356,7 +366,7 @@ export const MultipleAssessment = (props: any) => {
 																	))}
 															</TableRow>
 															<TableRow>
-																<TableCell colSpan={employeeList.length + 1} className='row-space'></TableCell>
+																<TableCell colSpan={employeeList.length + 2} className='row-space'></TableCell>
 															</TableRow>
 														</>
 													))}
@@ -366,7 +376,7 @@ export const MultipleAssessment = (props: any) => {
 									{questionList?.feedbackQuestions && questionList?.feedbackQuestions.length > 0 && (
 										<>
 											<TableRow className='assessment-ques-header'>
-												<TableCell colSpan={employeeList.length + 1}>
+												<TableCell colSpan={employeeList.length + 2}>
 													<TableRow>
 														<TableCell>
 															<Box className='cell-wrap'>
@@ -377,13 +387,18 @@ export const MultipleAssessment = (props: any) => {
 												</TableCell>
 											</TableRow>
 											<TableRow className='assessment-ques-list'>
-												<TableCell colSpan={employeeList.length + 1}>
+												<TableCell colSpan={employeeList.length + 2}>
 													<Table style={{ width: '100%' }}>
 														{questionList?.feedbackQuestions &&
 															questionList?.feedbackQuestions.length &&
 															questionList?.feedbackQuestions.map((question: any, index: number) => (
 																<>
 																	<TableRow key={index} className='assessment-ques-row'>
+																		<TableCell>
+																			<Box className='cell-wrap'>
+																				<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																			</Box>
+																		</TableCell>
 																		<TableCell>
 																			<Box className='cell-wrap'>
 																				<Typography className='assessment-preview-index'>{index + 1}</Typography>
@@ -432,7 +447,7 @@ export const MultipleAssessment = (props: any) => {
 																			))}
 																	</TableRow>
 																	<TableRow>
-																		<TableCell colSpan={employeeList.length + 1} className='row-space'></TableCell>
+																		<TableCell colSpan={employeeList.length + 2} className='row-space'></TableCell>
 																	</TableRow>
 																</>
 															))}
