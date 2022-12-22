@@ -37,6 +37,7 @@ interface MainDrawerProps {
 	isFooterVisible?: boolean;
 	handleDraftButtonClick?: (event: any) => void;
 	isSaveButtonVisible?: boolean;
+	isDraftButtonDisabled?: boolean;
 }
 
 export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
@@ -64,6 +65,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 		isFooterVisible = true,
 		handleDraftButtonClick,
 		isSaveButtonVisible = true,
+		isDraftButtonDisabled,
 	} = props;
 	const { t } = useTranslation();
 
@@ -133,6 +135,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 							)}
 							{isSaveDraft && (
 								<OKRButton
+									disabled={isDraftButtonDisabled || false}
 									handleClick={handleDraftButtonClick}
 									icon={<DraftIcon />}
 									className={'btn-link'}

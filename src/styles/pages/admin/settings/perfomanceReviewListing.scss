@@ -11,6 +11,9 @@
 					color: $color-white;
 					background: $color-secondary1;
 					@include border-radius(3px);
+					&.active {
+						@include box-shadow(1px 6px 10px rgba($color-primary2, 0.16));
+					}
 				}
 				&.btn-link {
 					height: auto;
@@ -319,7 +322,8 @@
 										fill: rgba($color-input-field, 0.5);
 									}
 								}
-								&:hover {
+								&:hover,
+								&.active {
 									border: 1.4px solid $color-primary1;
 									svg {
 										path {
@@ -334,6 +338,16 @@
 			}
 		}
 	}
+	.user-list-pagination {
+		@include justify-content(flex-end);
+		margin: 0px;
+		flex: 1;
+	}
+	.sub-head-button {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+	}
 }
 .manage-form-popper-menu {
 	z-index: 9999;
@@ -343,13 +357,26 @@
 	z-index: 9999 !important;
 	.close-assessment-popup {
 		position: absolute;
-		right: 0;
-		top: 0;
+		right: 20px;
+		top: 18px;
+		padding: 0px;
+		width: 30px;
+		height: 30px;
+		@include border-radius(100%);
+		z-index: 9;
+		svg {
+			width: 14px;
+			height: 14px;
+			path {
+				fill: $color-primary1;
+			}
+		}
 	}
 	.MuiDialog-container {
 		.MuiDialog-paper {
 			min-width: 90%;
 			background-color: $color-white;
+			@include custom-scrollbar;
 		}
 	}
 }
@@ -419,7 +446,7 @@
 					@include justify-content(space-between);
 					@include align-items(center);
 					> li {
-						padding: 15px 30px;
+						padding: 22px 30px;
 						@include flex;
 						flex: auto;
 					}

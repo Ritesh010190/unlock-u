@@ -16,12 +16,13 @@ import {
 	AddIconSvg,
 	CloneIcon,
 	CrossIcon,
+	// CrossIcon,
 	EditIcon,
 	SortingIcon,
 	TickIcon,
 } from '../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
-import { NoRecord } from '../../CommonComponent/NoRecord';
+// import { NoRecord } from '../../CommonComponent/NoRecord';
 import { Visibility } from '../../../../config/svg/ProfileSvg';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 import { PopperMenu } from '../../CommonComponent/PopperMenu';
@@ -45,7 +46,7 @@ export const AssessmentPreviewDialog: React.FC<any> = (props: any) => {
 			open={assessmentPreview?.open}
 			className='assessment-preview-popup'
 		>
-			<OKRButton className='close-assessment-popup' icon={<CloseIcon />} handleClick={handleCloseDialog} />
+			<OKRButton className='close-assessment-popup' icon={<CrossIcon />} handleClick={handleCloseDialog} />
 			<Box className=''>
 				<AssessmentPreview assessmentPreview={assessmentPreview} />
 			</Box>
@@ -59,7 +60,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 		openAssessmentForm,
 		setAssessmentTabSelected,
 		handleSelectedManageRatingItem,
-		assessmentPreview,
+		// assessmentPreview,
 		setAssessmentPreview,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
@@ -72,15 +73,17 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 	const [reviewFormList, setReviewFormList] = useState<any>(null);
 	const [totalUser, setTotalUser] = useState(0);
 	const [pageIndex, setPageIndex] = useState<any>(0);
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const publishType = openAssessmentForm?.ratingFormType === 'direct' ? 2 : 1;
 
 	useEffect(() => {
 		getRatingFormListDetails({
-			publishType: 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
+			publishType: publishType || 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
 			finder: searchTextArray,
 			pageIndex: 1,
 			sortingText: sortingColumn,
@@ -112,7 +115,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 		newPage = newPage + 1;
 		setPageIndex(newPage);
 		getRatingFormListDetails({
-			publishType: 1,
+			publishType: publishType || 1,
 			finder: searchTextArray,
 			pageIndex: newPage,
 			sortingText: sortingColumn,
@@ -126,7 +129,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 		setPageSize(pSize);
 		setPageIndex(1);
 		getRatingFormListDetails({
-			publishType: 1,
+			publishType: publishType || 1,
 			finder: searchTextArray,
 			pageIndex: 1,
 			sortingText: sortingColumn,
@@ -144,7 +147,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 		}
 
 		getRatingFormListDetails({
-			publishType: 1,
+			publishType: publishType || 1,
 			finder: searchTextArray,
 			pageIndex: 1,
 			sortingText: column,
@@ -224,7 +227,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 						autoHideDuration: 3000,
 					});
 					getRatingFormListDetails({
-						publishType: 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
+						publishType: publishType || 1, // 1 = ALL, 2 = Published, 3 = Unpublished || Draft
 						finder: searchTextArray,
 						pageIndex: 1,
 						sortingText: sortingColumn,
@@ -248,26 +251,26 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className='assessment-manage-form'>
-			{openAssessmentForm?.ratingFormType === 'direct' ? (
-				<></>
-			) : (
-				<Box className='drawer-input-field add-user-field'>
-					<OKRButton
-						handleClick={() => {
-							setAssessmentTabSelected({ activeTab: 1 });
-						}}
-						className='add-btn2'
-						id={'add-member-btn'}
-						icon={<AddIconSvg />}
-						color='primary'
-					/>
-					<Typography variant='subtitle1'>
-						<em>{t('addForm')}</em>
-					</Typography>
-				</Box>
-			)}
-			<Fragment>
-				<Box className='user-list-pagination'>
+			<Box className='drawer-input-field sub-head-button'>
+				{openAssessmentForm?.ratingFormType === 'direct' ? (
+					<></>
+				) : (
+					<Box className='add-user-field'>
+						<OKRButton
+							handleClick={() => {
+								setAssessmentTabSelected({ activeTab: 1 });
+							}}
+							className='add-btn2'
+							id={'add-member-btn'}
+							icon={<AddIconSvg />}
+							color='primary'
+						/>
+						<Typography variant='subtitle1'>
+							<em>{t('addForm')}</em>
+						</Typography>
+					</Box>
+				)}
+				<>
 					{totalUser ? (
 						<TablePagination
 							component='div'
@@ -287,7 +290,9 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 					) : (
 						<></>
 					)}
-				</Box>
+				</>
+			</Box>
+			<Fragment>
 				<Box
 					className={
 						openAssessmentForm?.ratingFormType === 'direct'
@@ -357,12 +362,12 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 							<></>
 						)}
 						{reviewFormList && reviewFormList?.records && reviewFormList?.records.length > 0 ? <></> : <></>}
-						<Box className='assessment-list-content'>
-							{reviewFormList?.records.map((record: any, index: number) => {
-								const creatureName = getFullName(record?.createdByDetails);
-								const userFullName = getFullName(record?.updatedByDetails);
+						{reviewFormList?.records.map((record: any, index: number) => {
+							const creatureName = getFullName(record?.createdByDetails);
+							const userFullName = getFullName(record?.updatedByDetails);
 
-								return (
+							return (
+								<Box className='assessment-list-content'>
 									<List component='ul' disablePadding key={`review-form-list-${record?.ratingFormId}`}>
 										<ListItem className='assessment-col1'>
 											{openAssessmentForm?.ratingFormType === 'direct' ? (
@@ -466,9 +471,9 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 											</Box>
 										</ListItem>
 									</List>
-								);
-							})}
-						</Box>
+								</Box>
+							);
+						})}
 					</Fragment>
 				</Box>
 				{/* <NoRecord {...props} /> */}

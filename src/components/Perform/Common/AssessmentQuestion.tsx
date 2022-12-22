@@ -22,7 +22,7 @@ import { Rating } from '@material-ui/lab';
 import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { getUserName } from '../../../config/utils';
+import { getRatingDetails, getUserName } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
@@ -126,17 +126,6 @@ export const AssessmentQuestion = (props: any) => {
 			props.getEmployeeList();
 		}
 	};
-	const labels: any = {
-		1: 'Poor',
-		2: 'Unsatisfied',
-		3: 'Satisfied',
-		4: 'Very Satisfied',
-		5: 'Outstanding',
-	};
-	const IconContainer = (props: any) => {
-		const { value, ...other } = props;
-		return <span {...other} />;
-	};
 
 	return (
 		<>
@@ -151,10 +140,10 @@ export const AssessmentQuestion = (props: any) => {
 				<Typography variant='h2'>{t('selfAssessment')}</Typography>
 			</Box>
 			<Box className='perform-assess-content-area'>
-				<Box className='assessment-ques-list-area'>
+				<Box className='assessment-ques-list-area self-assessment-list'>
 					<TableContainer>
 						<Table stickyHeader>
-							<TableHead>
+							{/* <TableHead>
 								<TableRow className='assessment-table-head'>
 									<TableCell>
 										<Box className='cell-wrap'>
@@ -188,11 +177,11 @@ export const AssessmentQuestion = (props: any) => {
 											</TableCell>
 										))}
 								</TableRow>
-							</TableHead>
+							</TableHead> */}
 							<TableBody>
 								<Fragment>
 									<TableRow className='assessment-ques-header'>
-										<TableCell colSpan={employeeList.length + 1}>
+										<TableCell colSpan={3}>
 											<TableRow>
 												<TableCell>
 													<Box className='cell-wrap'>
@@ -203,7 +192,7 @@ export const AssessmentQuestion = (props: any) => {
 										</TableCell>
 									</TableRow>
 									<TableRow className='assessment-ques-list'>
-										<TableCell colSpan={employeeList.length + 1}>
+										<TableCell colSpan={3}>
 											<Table style={{ width: '100%' }}>
 												{questionList?.ratingQuestions &&
 													questionList?.ratingQuestions.length &&
@@ -211,8 +200,12 @@ export const AssessmentQuestion = (props: any) => {
 														<>
 															<TableRow key={index} className='assessment-ques-row'>
 																<TableCell>
-																	<Box className='cell-wrap'>
+																	<Box className='cell-wrap cell-wrap-number'>
 																		<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																	</Box>
+																</TableCell>
+																<TableCell>
+																	<Box className='cell-wrap'>
 																		<Typography>{question.question}</Typography>
 																	</Box>
 																</TableCell>
@@ -239,14 +232,10 @@ export const AssessmentQuestion = (props: any) => {
 																									onChange={(e, value) => {
 																										handleUpdateRating(e, value, item, questionIndex, indexRating);
 																									}}
-																									onChangeActive={(event, newHover) => {
-																										setHover(newHover);
-																									}}
-																									IconContainerComponent={IconContainer}
 																								/>
 																								{item.ratingValue !== null && (
 																									<Typography variant='h6'>
-																										{labels[hover !== -1 ? hover : item.ratingValue]}
+																										{getRatingDetails(item.ratingValue)}
 																									</Typography>
 																								)}
 																							</Box>
@@ -267,7 +256,7 @@ export const AssessmentQuestion = (props: any) => {
 									{questionList?.feedbackQuestions && questionList?.feedbackQuestions.length > 0 && (
 										<>
 											<TableRow className='assessment-ques-header'>
-												<TableCell colSpan={employeeList.length + 1}>
+												<TableCell colSpan={3}>
 													<TableRow>
 														<TableCell>
 															<Box className='cell-wrap'>
@@ -278,7 +267,7 @@ export const AssessmentQuestion = (props: any) => {
 												</TableCell>
 											</TableRow>
 											<TableRow className='assessment-ques-list'>
-												<TableCell colSpan={employeeList.length + 1}>
+												<TableCell colSpan={3}>
 													<Table style={{ width: '100%' }}>
 														{questionList?.feedbackQuestions &&
 															questionList?.feedbackQuestions.length &&
@@ -286,8 +275,12 @@ export const AssessmentQuestion = (props: any) => {
 																<>
 																	<TableRow key={index} className='assessment-ques-row'>
 																		<TableCell>
-																			<Box className='cell-wrap'>
+																			<Box className='cell-wrap cell-wrap-number'>
 																				<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																			</Box>
+																		</TableCell>
+																		<TableCell>
+																			<Box className='cell-wrap'>
 																				<Typography>{question.question}</Typography>
 																			</Box>
 																		</TableCell>
