@@ -72,6 +72,14 @@ export const labels = {
 	5: 'Extraordinary',
 };
 
+export const ratingLabels = {
+	1: 'Poor',
+	2: 'Unsatisfied',
+	3: 'Satisfied',
+	4: 'Very Satisfied',
+	5: 'Outstanding',
+};
+
 export const AdUserDomain = '@msdnincsysinc.onmicrosoft.com';
 export const DefaultOrigin = 'https://dev.unlockokr.com';
 export const WithoutHttpDefaultOrigin = 'dev.unlockokr.com';

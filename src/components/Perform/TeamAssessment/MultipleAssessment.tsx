@@ -29,6 +29,7 @@ import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import _ from 'lodash';
 import { DraftIcon } from '../../../config/svg/CommonSvg';
+import { ratingLabels } from '../../../config/constant';
 
 export const MultipleAssessment = (props: any) => {
 	const { multipleAssessmentResponse } = props;
@@ -41,18 +42,12 @@ export const MultipleAssessment = (props: any) => {
 		open: false,
 		message: '',
 	});
+	const ratingLabelsData: any = ratingLabels;
 	const [isFormEdited, setIsFormEdited] = useState<any>(false);
 	const [submitMode, setSubmitMode] = useState<any>(null);
 	const [validData, setValidData] = useState<any>(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [hover, setHover] = React.useState<number>(-1);
-	const labels: any = {
-		1: 'Poor',
-		2: 'Unsatisfied',
-		3: 'Satisfied',
-		4: 'Very Satisfied',
-		5: 'Outstanding',
-	};
 
 	useEffect(() => {
 		if (multipleAssessmentResponse.length) {
@@ -400,7 +395,7 @@ export const MultipleAssessment = (props: any) => {
 																									/>
 																									{item.ratingValue !== null && (
 																										<Typography variant='h6'>
-																											{labels[hover !== -1 ? hover : item.ratingValue]}
+																											{ratingLabelsData[hover !== -1 ? hover : item.ratingValue]}
 																										</Typography>
 																									)}
 																								</Box>

@@ -37,11 +37,10 @@ import {
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { RequestOneOnOneIcon, RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultipleAssessment } from './MultipleAssessment';
-import { OKRDrawer } from '../../Common/OKRDrawer';
-import { UserSnapshot } from '../Snapshot';
 import { MultipleFinalAssessment } from './MultipleFinalAssessment';
 import { EmployeeAssessment } from '../EmployeeAssessment';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData } = props;
@@ -272,7 +271,6 @@ export const TeamsAssessment = (props: any) => {
 		setOpenSnapshot(false);
 	};
 	const teamTakeAssessment = (e: any, user: any) => {
-		console.log(user);
 		setSelectedUserAssessment(user);
 		setShowAssessment(true);
 	};
@@ -663,30 +661,12 @@ export const TeamsAssessment = (props: any) => {
 					)}
 				</>
 			)}
-
-			<OKRDrawer
-				open={openSnapshot}
-				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('Performance Snapshot')}
-				// loader={loader}
-				children={
-					<Box className='drawer-inner-content'>
-						<UserSnapshot
-							user={selectedUser}
-							isTeamAssessment={true}
-							performanceCycleId={performanceCycle?.performanceCycleId}
-						/>
-					</Box>
-				}
-				// isSaveButtonDisabled={
-				// 	isSaveInProgress === true ||
-				// 	(selectedAddNewUserTab === 2 && uploadFileData.fileName === '') ||
-				// 	(selectedAddNewUserTab === 2 && uploadFileData.fileUploaded)
-				// }
-				// saveButtonText={isEditForm ? t('update') : t('saveBtn')}
-				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+			<UserSnapshotDrawer
+				openSnapshot={openSnapshot}
+				selectedUser={selectedUser}
+				performanceCycle={performanceCycle}
+				handleDrawerClose={handleDrawerClose}
+				isTeamAssessment={true}
 			/>
 		</>
 	);
