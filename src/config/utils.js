@@ -1070,3 +1070,15 @@ export const isTrialVersion = () => {
 	}
 	return false;
 };
+
+export const getRatingDetails = (indexValue) => {
+	const ratingLabels = {
+		1: 'Poor',
+		2: 'Unsatisfied',
+		3: 'Satisfied',
+		4: 'Very Satisfied',
+		5: 'Outstanding',
+	};
+
+	return indexValue ? ratingLabels[indexValue] : '';
+};

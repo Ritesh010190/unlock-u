@@ -3,6 +3,7 @@ import { Box, List, ListItem, TextareaAutosize, Typography } from '@material-ui/
 // import { useTranslation } from 'react-i18next';
 import { Rating } from '@material-ui/lab';
 import { StarBorderIcon, StarFilledIcon } from '../../../../config/svg/RatingSvg';
+import { getRatingDetails } from '../../../../config/utils';
 
 export const AssessmentPreview: React.FC<any> = (props: any) => {
 	const { assessmentPreview } = props;
@@ -83,7 +84,13 @@ export const AssessmentPreview: React.FC<any> = (props: any) => {
 												onChange={(event: any, newValue: any) => {
 													handleQuestionValueChange(event, newValue, rec);
 												}}
+												// onChangeActive={(event: any, newHover: any) => {
+												// 	setHover(newHover);
+												// }}
 											/>
+											{rec.questionsValue !== null && (
+												<Typography variant='h6'>{getRatingDetails(rec.questionsValue)}</Typography>
+											)}
 										</Box>
 									</ListItem>
 								</List>
