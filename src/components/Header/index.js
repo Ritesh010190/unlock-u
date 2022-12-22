@@ -240,8 +240,8 @@ export default function Header(props) {
 	};
 
 	const checkSupportPermission = (moduleId) => {
-		const permission =
-			tenantData && tenantData.modules.length && tenantData.modules.filter((item) => item === moduleId);
+		const { modules } = tenantData || {};
+		const permission = modules && modules?.length ? modules.filter((item) => item === moduleId) : [];
 		if (permission.length) {
 			return true;
 		} else {
