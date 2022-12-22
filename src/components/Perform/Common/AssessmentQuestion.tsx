@@ -101,7 +101,7 @@ export const AssessmentQuestion = (props: any) => {
 		let data = {
 			ratingAssessmentId: employeeAssessmentResponse[0].ratingAssessmentId,
 			employeeId: employeeAssessmentResponse[0].employeeId,
-			reportingTo: 0,
+			reportingTo: employeeAssessmentResponse[0].reportingTo,
 			performanceCycleId: performanceCycle?.performanceCycleId,
 			isRequestOneToOneDone: employeeAssessmentResponse[0].isRequestOneToOne,
 			isSelfAssessmentDone: employeeAssessmentResponse[0].isSelfAssessmentDone,
@@ -115,6 +115,7 @@ export const AssessmentQuestion = (props: any) => {
 			selfRatingAssessmentDetailRequest: multipleAssessResponse[0].employeeAssessmentQuestions.map((item: any) => {
 				return {
 					...item,
+					ratingAssessmentType: 1,
 					ratingValue: item.ratingValue + '',
 				};
 			}),
@@ -122,7 +123,7 @@ export const AssessmentQuestion = (props: any) => {
 		let response: any = await dispatch(saveSelfAssessment(data));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			dispatch(showLoader(false));
-			//handleBack();
+			props.getEmployeeList();
 		}
 	};
 	const labels: any = {
