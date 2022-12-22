@@ -56,6 +56,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		licenseDetails,
 		getLicenseDetails,
 		licenseDetailsStatus,
+		isExcludeFromCurrentPerformanceCycleShow,
 	} = props;
 	const [designationList, setDesignationList] = useState<string[]>([]);
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
@@ -531,23 +532,27 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										/>
 									)}
 								/>
-								<FormControlLabel
-									control={
-										<Checkbox
-											name='exclude-current-cycle'
-											checked={getUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle)}
-											onChange={(e: any) => {
-												const { checked } = e?.target;
-												setUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle, checked || false);
-											}}
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-											id={'exclude-current-cycle'}
-										/>
-									}
-									className={'exclude-check-box'}
-									label={t('excludeCurrentCycle')}
-								/>
+								{isExcludeFromCurrentPerformanceCycleShow ? (
+									<FormControlLabel
+										control={
+											<Checkbox
+												name='exclude-current-cycle'
+												checked={getUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle)}
+												onChange={(e: any) => {
+													const { checked } = e?.target;
+													setUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle, checked || false);
+												}}
+												icon={<BorderCheckboxIcon />}
+												checkedIcon={<CheckedIcon />}
+												id={'exclude-current-cycle'}
+											/>
+										}
+										className={'exclude-check-box'}
+										label={t('excludeCurrentCycle')}
+									/>
+								) : (
+									<></>
+								)}
 							</Box>
 						</Box>
 						{(!isTrialVersion() || isEditForm === true) && (

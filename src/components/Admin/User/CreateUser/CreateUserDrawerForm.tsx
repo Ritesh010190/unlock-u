@@ -88,7 +88,7 @@ export const CreateUserDrawerForm: React.FC<any> = (props) => {
 						setErrorLogMessage={setErrorLogMessage}
 						formError={formError}
 					/>
-				)} 
+				)}
 			</Box>
 		</Fragment>
 	);

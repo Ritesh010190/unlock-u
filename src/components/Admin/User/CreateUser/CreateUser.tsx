@@ -19,11 +19,14 @@ import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { USER_ROLE_ID } from '../../../../config/users';
 import { getUserDetails, GAevent, isTrialVersion } from '../../../../config/utils';
 import { getLocalStorageItem } from '../../../../services/StorageService';
+import { useDispatch } from 'react-redux';
+import { performanceCycleActiveCycle } from '../../../../action/adminSettings';
 
 export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus, isEditForm, editUserDetails, editUsers } =
 		props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [userFormData, setUserFormData] = useState<any>(defaultUserData);
@@ -43,6 +46,13 @@ export const CreateUser: React.FC<any> = (props) => {
 	const [isInviteUser, setIsInviteUser] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
+	const [isExcludeFromCurrentPerformanceCycleShow, setIsExcludeFromCurrentPerformanceCycleShow] =
+		useState<boolean>(false);
+
+	useEffect(() => {
+		checkPerformanceCycleIsActive();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	useEffect(() => {
 		if (isEditForm === true && editUserDetails) {
@@ -50,6 +60,15 @@ export const CreateUser: React.FC<any> = (props) => {
 		}
 	}, [editUserDetails]);
 
+	const checkPerformanceCycleIsActive = async () => {
+		const response: any = await dispatch(performanceCycleActiveCycle());
+		if (response && response?.data && response?.data?.status === 200) {
+			const { entity } = response?.data;
+			setIsExcludeFromCurrentPerformanceCycleShow(entity || false);
+		} else {
+			setIsExcludeFromCurrentPerformanceCycleShow(false);
+		}
+	};
 	/**
 	 * Handle drawer actions
 	 */
@@ -338,6 +357,7 @@ export const CreateUser: React.FC<any> = (props) => {
 							setLoader={setLoader}
 							setIsInviteUser={setIsInviteUser}
 							isInviteUser={isInviteUser}
+							isExcludeFromCurrentPerformanceCycleShow={isExcludeFromCurrentPerformanceCycleShow}
 						/>
 					</Box>
 				}
