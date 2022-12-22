@@ -1,0 +1,304 @@
+import React, { Fragment, useState } from 'react';
+import { Box, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
+import { CalendarIcon, EmailIdIcon, ErrorIcon, NameIcon } from '../../../../../config/svg/formElementIcons';
+import { UserAvatarGroup } from '../../../CommonComponent/UserAvatarGroup';
+import { RequestOneOnOneIcon } from '../../../../../config/svg/PersonalFeedbackSvg';
+import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
+import { Enums } from '../../../../../config/enums';
+// import { formatDate, formatFeedbackDate } from '../../../../../config/utils';
+// import { getLocalStorageItem } from '../../../../../services/StorageService';
+// import { addPerformanceCycle } from '../../../../../action/adminSettings';
+import { MainDrawer } from '../../../CommonComponent/MainDrawer';
+import { ExcludeUserDrawer } from './ExcludeUserDrawer';
+
+export const GeneralSettings: React.FC<any> = (props: any) => {
+	const {
+		performanceFormData,
+		setPerformanceFormData,
+		performanceReviewError,
+		handlePerformanceReviewValueChange,
+		selectedDateRange,
+		setSelectedDateRange,
+		completeByDate,
+		setCompleteBy,
+		// currentCycleDetails,
+		curCycleData,
+		cycleDurationError,
+		completeByError,
+		handleDateOverlapCheck,
+		type,
+		editableDetails,
+	} = props;
+	// console.log('GeneralSettings ===>', performanceFormData);
+
+	const { t } = useTranslation();
+	const staticData = {
+		selectedUser: [],
+		raisedForId: [],
+	};
+
+	const [excludedUseList, setExcludedUseList] = useState<any>(
+		type !== 'Add' && editableDetails
+			? {
+					selectedUser:
+						editableDetails?.excludedUsersList && editableDetails?.excludedUsersList.length > 0
+							? [...editableDetails?.excludedUsersList]
+							: [],
+					raisedForId:
+						editableDetails?.excludedEmployeeId && editableDetails?.excludedEmployeeId.length > 0
+							? [...editableDetails?.excludedEmployeeId]
+							: [],
+			  }
+			: staticData
+	);
+	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '' });
+	/*
+	useEffect(() => {
+		if (type !== 'Add' && editableDetails) {
+			console.log('Setting default user list ...', excludedUseList, editableDetails);
+
+			const userCombinedList =
+				editableDetails?.excludedUsersList && editableDetails?.excludedUsersList.length > 0
+					? [...editableDetails?.excludedUsersList, ...excludedUseList?.selectedUser]
+					: [];
+			const updatedUserList = userCombinedList.filter(
+				(a: any, i: number) => userCombinedList.findIndex((s: any) => a.employeeId === s.employeeId) === i
+			);
+			const userCombinedIds =
+				editableDetails?.excludedEmployeeId && editableDetails?.excludedEmployeeId.length > 0
+					? [...editableDetails?.excludedEmployeeId, ...excludedUseList?.raisedForId]
+					: [];
+			const updatedUserIds = userCombinedIds.filter(
+				(a: any, i: number) => userCombinedIds.findIndex((s: any) => a === s) === i
+			);
+			setExcludedUseList(() => ({
+				...excludedUseList,
+				selectedUser:
+					updatedUserList && updatedUserList.length > 0 ? [...updatedUserList] : [...excludedUseList?.selectedUser],
+				raisedForId:
+					updatedUserIds && updatedUserIds.length > 0 ? [...updatedUserIds] : [...excludedUseList?.raisedForId],
+			}));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+	*/
+	const handleDrawerClose = (event: any, type: string) => {
+		if (type === 'exclude') {
+			setPerformanceFormData({
+				...performanceFormData,
+				excludedEmployeeId: excludedUseList?.raisedForId,
+				excludedUsersList: excludedUseList?.selectedUser,
+			});
+		}
+		setOpenUserDrawer({ open: false, type: '' });
+	};
+	const handleExcludeUserClick = (event: any) => {
+		setOpenUserDrawer({ open: true, type: 'AddEdit' });
+	};
+
+	const handleUserAvatarClick = (event: any) => {
+		setOpenUserDrawer({ open: true, type: 'View' });
+	};
+
+	return (
+		<Box className='col-full '>
+			<Box className='col-half '>
+				<Box className='perform-txt-field helperText-bottom'>
+					<TextField
+						id='perform-review-name'
+						fullWidth
+						className=''
+						disabled={type === 'View' ? true : false}
+						required
+						label={
+							<Fragment>
+								<EmailIdIcon />
+								{t('performanceReviewName')}
+							</Fragment>
+						}
+						placeholder={t('reviewName')}
+						value={performanceFormData.performanceReviewName || ''}
+						name='performanceReviewName'
+						onChange={handlePerformanceReviewValueChange}
+						InputLabelProps={{
+							shrink: true,
+						}}
+						InputProps={{ 'aria-label': t('performanceReviewName'), disableUnderline: true }}
+					/>
+					{performanceReviewError?.type === 'performanceReviewName' && performanceReviewError?.helperText ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {performanceReviewError?.helperText}
+						</Typography>
+					) : (
+						<></>
+					)}
+				</Box>
+
+				<Box
+					className={`perform-txt-field drawer-date-field ${
+						type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? 'disabled-field' : ''
+					}`}
+				>
+					<Box className='field-col-2 helperText-bottom'>
+						<Box className='helperText-bottom'>
+							<FormLabel id='set-a-duration' component='legend'>
+								<CalendarIcon />
+								{t('setaDuration')}
+							</FormLabel>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								selectedCycleDetails={curCycleData || {}}
+								// startDateValue={undefined}
+								// endDateValue={undefined}
+								minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
+								maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
+								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+									range && handleDateOverlapCheck(range, start, end);
+								}}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.TWO}
+								selectionType={'range'}
+								selectedDateRange={selectedDateRange}
+								setSelectedDateRange={setSelectedDateRange}
+								placeholderText={t('selectedDateRange')}
+								isDatePickerDisable={
+									type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
+								}
+							/>
+
+							{cycleDurationError?.type === 'startDate' && cycleDurationError?.helperText ? (
+								<Typography className='error-field'>
+									<ErrorIcon /> {cycleDurationError?.helperText}
+								</Typography>
+							) : (
+								<></>
+							)}
+						</Box>
+					</Box>
+					<Box className='field-col-2 '>
+						<Box className='helperText-bottom'>
+							<FormLabel id='set-a-duration' component='legend'>
+								<CalendarIcon />
+								{t('completeBy')}
+							</FormLabel>
+							<ReactDateRangePicker
+								type={'ContributorList'}
+								selectedCycleDetails={curCycleData || {}}
+								// startDateValue={undefined}
+								// endDateValue={undefined}
+								minimumDate={selectedDateRange?.end?._d ? new Date(selectedDateRange?.end?._d) : new Date()}
+								maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
+								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+									// console.log(new Date(formatDate(start)), range);
+									range && setCompleteBy(range);
+								}}
+								isDateRangeTextFieldVisible={true}
+								isOnlyDueDateVisible={false}
+								allCycleDetails={[]}
+								isCycleVisible={false}
+								isEndOfMonthVisible={false}
+								numberOfCalendars={Enums.ONE}
+								selectionType={'single'}
+								selectedDateRange={completeByDate}
+								setSelectedDateRange={setCompleteBy}
+								placeholderText={t('selectedDate')}
+								isDatePickerDisable={type === 'View' ? true : false}
+							/>
+
+							{completeByError?.type === 'reviewDate' && completeByError?.helperText ? (
+								<Typography className='error-field'>
+									<ErrorIcon /> {completeByError?.helperText}
+								</Typography>
+							) : (
+								<></>
+							)}
+						</Box>
+						<Typography variant='h6'>{t('completeByNote')}</Typography>
+					</Box>
+				</Box>
+			</Box>
+
+			<Box className='setting-blue-box'>
+				<Box className='setting-blue-box-head'>
+					<NameIcon />
+					<Typography>{t('excludeUsers')}</Typography>
+				</Box>
+				<UserAvatarGroup
+					{...props}
+					subTitle={' '}
+					helpText={' '}
+					handleAddUserClick={handleExcludeUserClick}
+					isOnHoverVisible={false}
+					assignedUserDetails={
+						// type !== 'Add' && editableDetails
+						// 	?
+						excludedUseList && excludedUseList?.selectedUser && excludedUseList?.selectedUser.length > 0
+							? excludedUseList?.selectedUser.map((item: any) => item)
+							: performanceFormData?.excludedUsersList && performanceFormData?.excludedUsersList.length > 0
+							? performanceFormData?.excludedUsersList.map((item: any) => item)
+							: []
+						// : performanceFormData?.excludedUsersList &&
+						//   performanceFormData?.excludedUsersList.length > 0 &&
+						//   performanceFormData?.excludedUsersList.map((item: any) => item)
+					}
+					max={6}
+					isUserAvatarClick={type !== 'Add' && editableDetails ? true : false}
+					handleUserAvatarClick={handleUserAvatarClick}
+					isDisabled={type === 'View' ? true : false}
+				/>
+				<Typography variant='h6'>{t('excludeUsersNote')}</Typography>
+			</Box>
+			<Box className='setting-blue-box'>
+				<Box className='setting-blue-box-head'>
+					<RequestOneOnOneIcon />
+					<Typography>{t('requestOnetoOne')}</Typography>
+				</Box>
+				<Box className='setting-user-action'>
+					<FormControlLabel
+						control={
+							<Switch
+								name='isOneToOneReview'
+								disabled={type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false}
+								checked={Boolean(performanceFormData.isOneToOneReview)}
+								onChange={handlePerformanceReviewValueChange}
+							/>
+						}
+						label={t('settingRequest1on1')}
+					/>
+					<Typography variant='h6'>{t('requestDes')}</Typography>
+				</Box>
+			</Box>
+			{openUserDrawer && openUserDrawer?.open && (
+				<MainDrawer
+					open={openUserDrawer?.open || false}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={t('excludeUsers')}
+					// loader={loader}
+					children={
+						<Box className='drawer-inner-content'>
+							<ExcludeUserDrawer
+								{...props}
+								excludedUseList={excludedUseList}
+								setExcludedUseList={setExcludedUseList}
+								drawerType={openUserDrawer?.type || 'AddEdit'}
+							/>
+						</Box>
+					}
+					saveButtonText={t('excludeLabel')}
+					rightCloseBtn={false}
+					drawerClassName={'main-drawer-panel '}
+					isSaveButtonVisible={type !== 'View' ? true : false}
+					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+					handleSaveClick={(event: any) => handleDrawerClose(event, 'exclude')}
+					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+				/>
+			)}
+		</Box>
+	);
+};

@@ -1,0 +1,418 @@
+@import '../../../sass-utils/variables';
+.add-perform-review {
+	.admin-tabpanel-inner {
+		.admin-tabpanel-head {
+			@include justify-content(flex-start);
+			padding-bottom: 20px;
+			padding-top: 10px;
+			min-height: auto;
+			.back-to-main {
+				padding-bottom: 0px;
+				a {
+					margin-right: 14px;
+				}
+			}
+		}
+	}
+}
+/**perform card css start here**/
+.perform-card {
+	background: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+	padding: 30px;
+	margin-bottom: 10px;
+	.perform-card-head {
+		margin-bottom: 30px;
+		@include flex;
+		@include align-items(flex-start);
+		@include justify-content(space-between);
+		.btn-link {
+			margin-right: 0px;
+			height: auto;
+			font-size: $font-size-h5;
+			line-height: $line-height4;
+		}
+		h6 {
+			text-transform: initial !important;
+		}
+	}
+	.col-full {
+		width: 100%;
+		@include flex;
+
+		.col-half {
+			width: calc(50% - 40px);
+			&:first-child {
+				margin-right: 40px;
+			}
+		}
+	}
+	&.perform-input-stream {
+		position: relative;
+		.setting-blue-box {
+			margin-right: 10px;
+			&:last-child {
+				margin-right: 0px;
+			}
+		}
+		.information-message {
+			top: 66px;
+			padding: 5px 30px;
+			@include flex;
+			@include align-items(center);
+		}
+		&.iserror {
+			.perform-card-head {
+				margin-bottom: 60px;
+			}
+		}
+	}
+}
+/**perform text field css start here**/
+.perform-txt-field {
+	@include flex;
+	@include justify-content(space-between);
+	margin-bottom: 25px;
+	.MuiFormLabel-root {
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 5px;
+			vertical-align: middle;
+		}
+	}
+	.field-col-2 {
+		width: calc(100% - 30px);
+		margin-right: 30px;
+		&:last-child {
+			margin-right: 0px;
+		}
+	}
+	&:last-child {
+		margin-bottom: 0px;
+	}
+	&.drawer-date-field {
+		input.form-control {
+			width: 100%;
+		}
+		// .error-field {
+		// 	bottom: 0px !important;
+		// }
+	}
+}
+/**setting blue box css start here**/
+.setting-blue-box {
+	background: $color-bg-form;
+	padding: 25px;
+	@include border-radius(6px);
+	width: 25%;
+	min-width: 25%;
+	margin-right: 5px;
+	.setting-blue-box-head {
+		@include flex;
+		@include align-items(center);
+		margin-bottom: 20px;
+		svg {
+			width: 14px;
+			height: 14px;
+			margin-right: 10px;
+		}
+	}
+	&:last-child {
+		margin-right: 0px;
+	}
+	.setting-user-action {
+		.MuiFormControlLabel-root {
+			margin: 0px 0 6px;
+			@include flex;
+			@include align-items(flex-start);
+			.MuiFormControlLabel-label {
+				font-size: $font-size-h5;
+				line-height: $line-height4;
+				margin-left: 10px;
+			}
+			.MuiSwitch-root {
+				margin-top: 3px;
+			}
+		}
+		h6 {
+			padding-left: 34px;
+		}
+		.setting-des {
+			padding-left: 34px;
+			h6 {
+				padding: 0px 0 15px 0;
+			}
+			.MuiTextField-root {
+				.MuiInput-root {
+					background: $color-white;
+				}
+			}
+		}
+		.Mui-disabled {
+		}
+	}
+}
+.competency-tab-panel-wrap {
+	margin-top: 10px;
+}
+.add-perform-action {
+	@include flex;
+	@include justify-content(space-between);
+	@include align-items(center);
+	margin-top: 34px;
+	.btn-link {
+		height: auto;
+		line-height: 22px;
+		svg {
+			margin-right: 10px;
+		}
+	}
+}
+.perform-review-role-listing {
+	.perform-role-item {
+		min-height: 78px;
+		position: relative;
+		padding: 1em 0;
+		margin-bottom: -1px;
+		transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+		transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+		background-color: $color-white;
+		border: 1.4px solid $color-border-tile;
+		@include border-radius(6px);
+		ul {
+			@include flex;
+			@include align-items(flex-start);
+			padding: 0;
+			li {
+				padding: 0 0.75em 0 1.25em;
+				flex: auto;
+				width: 33.33%;
+				@include align-items(flex-start);
+
+				p {
+					font-size: $font-size-h5;
+					line-height: $line-height2;
+				}
+				h6 {
+					font-weight: normal;
+				}
+				.rating-form-name {
+					width: 65%;
+					margin-right: 10px;
+				}
+				.btn-link {
+					margin-right: 0px;
+					height: auto;
+					font-size: $font-size-h6;
+					line-height: $line-height2;
+				}
+				.action-btn-wrap {
+					opacity: 0;
+					@include transition(0.3s);
+					button {
+						width: 24px;
+						height: 24px;
+						@include border-radius(100%);
+						padding: 0px;
+						margin-right: 5px;
+						svg {
+							width: 14px;
+							height: 14px;
+							path {
+								fill: $color-primary1;
+							}
+						}
+						&:hover {
+							//background: $color-secondary2;
+						}
+						&:last-child {
+							margin-right: 0px;
+						}
+						&.Mui-disabled {
+							svg {
+								path {
+									fill: rgba($color-primary2, 0.5);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		&:hover {
+			box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
+			z-index: 1;
+			.action-btn-wrap {
+				opacity: 1;
+			}
+		}
+		&.before-selected-form {
+			ul {
+				li {
+					&.col-2 {
+						width: 66.33%;
+					}
+				}
+			}
+		}
+	}
+}
+
+/**exclude manage user drawer css start here**/
+.exclude-mng-user {
+	padding-top: 10px;
+	.userCount {
+		@include flex;
+		@include justify-content(space-between);
+		@include align-items(center);
+		.user-list-pagination {
+			margin: 0px;
+			.MuiTablePagination-toolbar {
+				margin-top: 0px;
+			}
+		}
+	}
+}
+.load-more-box {
+	@include flex;
+	@include justify-content(center);
+	width: 100%;
+	margin-top: 20px;
+}
+
+/**assessment add form css start here**/
+.assessment-add-form {
+	.short-des-text {
+		font-weight: normal !important;
+	}
+	.drawer-blue-bg-full {
+		h5 {
+			margin-bottom: 20px;
+			color: $color-secondary1;
+		}
+		.short-des-text {
+			font-weight: normal;
+			margin-bottom: 40px;
+		}
+	}
+	.ques-row {
+		margin-bottom: 20px;
+		.helperText-bottom {
+			.MuiFormHelperText-root {
+				bottom: -20px !important;
+			}
+		}
+		.delete-icon {
+			@include border-radius(100%);
+			padding: 4px;
+			margin-left: 10px;
+			svg {
+				margin: 0px;
+				path {
+					fill: $color-primary1;
+				}
+			}
+		}
+	}
+	.ques-type {
+		margin-bottom: 40px;
+		&.active {
+			.MuiFormLabel-root {
+				color: $color-primary1;
+				svg {
+					path {
+						fill: $color-primary1;
+					}
+				}
+			}
+		}
+	}
+}
+
+/**question dropdown css start here**/
+.ques-type-selection {
+	position: relative;
+	min-width: 238px;
+	max-width: 238px;
+	.dropdown-button {
+		width: 238px;
+		padding: 10px 1em;
+		font-size: $font-size-h5;
+		line-height: $line-height4;
+		border: 1.4px solid rgba($color-input-field, 0.5);
+		@include border-radius(6px);
+		@include justify-content(flex-start);
+		background: $color-white;
+		.icon {
+			order: 2;
+			@include transition-default;
+			svg {
+				width: 10px;
+				height: 10px;
+				path {
+					stroke: $color-primary2;
+				}
+			}
+		}
+		span.MuiButton-label {
+			@include justify-content(space-between);
+			@include align-items(center);
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+		&:hover {
+			background: $color-white;
+		}
+	}
+	.ques-type-dropdown {
+		background: $color-white;
+		@include border-radius(6px);
+		border: 1.4px solid $color-primary1;
+		@include box-shadow(0px 0px 5px rgba($color-primary1, 0.5));
+		z-index: 9;
+		position: absolute;
+		top: 0px;
+		left: 0px;
+		width: 100%;
+		overflow: hidden;
+		.MuiList-root {
+			@include border-radius(0 0 6px 6px);
+			overflow-y: auto;
+			max-height: 232px;
+			@include custom-scrollbar;
+			.MuiListItem-root {
+				cursor: pointer;
+				display: block;
+				border-bottom: 1.4px solid $color-hover;
+
+				.star-rating {
+					margin-top: 12px;
+					svg {
+						margin-right: 8px;
+					}
+				}
+				&:hover {
+					background-color: transparent;
+				}
+				&.active {
+					background-color: $color-secondary2;
+				}
+				&:last-child {
+					border-bottom: 0px;
+				}
+			}
+		}
+	}
+	&.active {
+		.dropdown-button {
+			.icon {
+				@include transform(rotate(180deg));
+				z-index: 99;
+			}
+		}
+	}
+}

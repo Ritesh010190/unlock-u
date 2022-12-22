@@ -1,0 +1,474 @@
+@import '../../../../styles/sass-utils/variables.scss';
+.admin-tabpanel-head {
+	.admin-tabpanel-head-left {
+		.setting-header-actions {
+			padding-top: 15px;
+			button {
+				font-size: $font-size-h5 !important;
+				&.settings-grey-btn {
+					margin-right: 20px;
+					padding: 4px 10px;
+					color: $color-white;
+					background: $color-secondary1;
+					@include border-radius(3px);
+					&.active {
+						@include box-shadow(1px 6px 10px rgba($color-primary2, 0.16));
+					}
+				}
+				&.btn-link {
+					height: auto;
+					line-height: 1;
+				}
+			}
+		}
+	}
+	.admin-tabpanel-head-right {
+	}
+}
+.performance-listing-content {
+	min-height: 92px;
+	position: relative;
+	padding: 1em 0;
+	margin-bottom: -1px;
+	transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+	transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+	transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+	background-color: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+	ul {
+		@include flex;
+		@include align-items(center);
+		padding: 0;
+		li {
+			padding: 0 0.75em 0 1.25em;
+			flex: auto;
+			&.perform-col1 {
+				@include flex;
+				@include justify-content(space-between);
+				.perform-review-name {
+					width: 75%;
+				}
+				.perform-review-actions {
+					@include flex;
+					@include align-items(center);
+					button {
+						padding: 0;
+						min-width: auto;
+						width: 24px;
+						height: 24px;
+						@include border-radius(100%);
+						margin-left: 0.5em;
+						@include transition(0.25s);
+						opacity: 0;
+						svg {
+							width: 14px;
+							height: 14px;
+							path {
+								fill: $color-primary1;
+							}
+						}
+					}
+				}
+			}
+			&.perform-col2 {
+				.performance-review-status {
+					@include flex;
+					@include align-items(center);
+					.status {
+						width: 14px;
+						height: 14px;
+						min-width: 14px;
+						min-height: 14px;
+						border-radius: 100px;
+						border: 1.4px solid $color-primary1;
+						background: $color-white;
+						margin-right: 5px;
+						&.published {
+							background: $color-completed;
+							border-color: $color-completed;
+						}
+						&.no-status {
+							background: transparent;
+							border-color: transparent;
+						}
+					}
+					.MuiChip-root {
+						padding: 0 7px;
+						color: rgba($color-primary2, 0.7);
+						line-height: 1;
+						border: 1px solid $color-bg-tag;
+						&.draft-chip {
+							color: $color-tags;
+							border: 1px solid #fdd4bd;
+							background-color: $color-okr-highlighter;
+						}
+					}
+				}
+			}
+			&.perform-col3 {
+				.MuiTypography-body1 {
+					font-size: $font-size-h5;
+				}
+			}
+			&.perform-col5,
+			&.perform-col6 {
+				.MuiTypography-h4 {
+					font-weight: $font-weight-regular;
+				}
+				.MuiTypography-body2 {
+					color: $color-secondary1;
+					font-weight: $font-weight-regular;
+					line-height: $line-height2;
+				}
+				svg {
+					path {
+						stroke: $color-primary2;
+					}
+				}
+			}
+		}
+	}
+	&:hover {
+		box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
+		z-index: 1;
+		li {
+			&.perform-col1 {
+				.perform-review-actions {
+					button {
+						opacity: 1;
+					}
+				}
+			}
+		}
+	}
+}
+.okr-list-panel-head,
+.performance-listing-content {
+	ul {
+		li {
+			&.perform-col1 {
+				width: 28%;
+			}
+			&.perform-col2 {
+				width: 14%;
+			}
+			&.perform-col3 {
+				width: 18%;
+			}
+			&.perform-col4 {
+				width: 10%;
+			}
+			&.perform-col5 {
+				width: 15%;
+			}
+			&.perform-col6 {
+				width: 15%;
+			}
+		}
+	}
+}
+
+/**assessment manage form**/
+.assessment-manage-form {
+	padding: 0 3.75em 1.875em;
+	.drawer-input-field {
+		padding: 0 0 1.875em !important;
+	}
+	.assessment-listing {
+		.okr-list-panel-head,
+		.assessment-list-content {
+			ul {
+				li {
+					padding: 0 10px;
+					&.assessment-col1 {
+						width: 32.5%;
+						padding: 0 10px 0 0;
+					}
+					&.assessment-col2 {
+						width: 17.5%;
+					}
+					&.assessment-col3 {
+						width: 17.5%;
+					}
+					&.assessment-col4 {
+						width: 32.5%;
+					}
+				}
+			}
+		}
+		.okr-list-panel-head {
+			ul {
+				li {
+					&:before {
+						bottom: auto;
+						top: 11px;
+					}
+				}
+			}
+		}
+		.assessment-list-content {
+			padding: 0.6875em 0;
+			cursor: pointer;
+			@include transition(0.3s);
+			border-bottom: 1px solid $color-hover;
+			ul {
+				@include flex;
+				@include align-items(center);
+				padding: 0;
+				li {
+					flex: auto;
+					&.assessment-col1 {
+						padding: 0 10px;
+					}
+					&.assessment-col2 {
+						.MuiChip-root {
+							padding: 0 7px;
+							color: $color-primary2;
+							line-height: 1;
+							border: 1px solid $color-bg-tag;
+							&.draft-chip {
+								color: $color-tags;
+								border: 1px solid #fdd4bd;
+								background-color: $color-okr-highlighter;
+							}
+						}
+					}
+					&.assessment-col3,
+					&.assessment-col4 {
+						.MuiTypography-body2 {
+							color: $color-secondary1;
+							font-weight: $font-weight-regular;
+							line-height: $line-height2;
+						}
+					}
+					&.assessment-col4 {
+						@include flex;
+						@include justify-content(space-between);
+						.assessment-actions {
+							@include flex;
+							@include align-items(center);
+							button {
+								padding: 0;
+								min-width: auto;
+								width: 24px;
+								height: 24px;
+								@include border-radius(100%);
+								margin-left: 5px;
+								@include transition(0.25s);
+								opacity: 0;
+								color: $color-primary1;
+								svg {
+									width: 14px;
+									height: 14px;
+									path {
+										fill: $color-primary1;
+									}
+								}
+							}
+							&.visible {
+								opacity: 1;
+							}
+						}
+					}
+				}
+			}
+			&:hover {
+				background: rgba($color-hover, 0.5);
+				li {
+					&.assessment-col4 {
+						.assessment-actions {
+							button {
+								opacity: 1;
+							}
+						}
+					}
+				}
+			}
+		}
+		&.assessment-template-listing {
+			.okr-list-panel-head,
+			.assessment-list-content {
+				ul {
+					li {
+						padding: 0 10px;
+						&.assessment-col1 {
+							width: 40%;
+							padding: 0 10px 0 0;
+						}
+						&.assessment-col4 {
+							width: 25%;
+						}
+					}
+				}
+			}
+			.assessment-list-content {
+				ul {
+					li {
+						&.assessment-col1 {
+							padding: 0 10px;
+							.apply-btn {
+								margin-right: 10px;
+								width: 30px;
+								height: 30px;
+								background-color: $color-white;
+								border: 1.4px solid rgba($color-input-field, 0.5);
+								@include border-radius(100px);
+								color: $color-primary1;
+								svg {
+									width: 14px;
+									height: 14px;
+									path {
+										fill: rgba($color-input-field, 0.5);
+									}
+								}
+								&:hover,
+								&.active {
+									border: 1.4px solid $color-primary1;
+									svg {
+										path {
+											fill: $color-primary1;
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	.user-list-pagination {
+		@include justify-content(flex-end);
+		margin: 0px;
+		flex: 1;
+	}
+	.sub-head-button {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+	}
+}
+.manage-form-popper-menu {
+	z-index: 9999;
+	width: 203px;
+}
+.assessment-preview-popup {
+	z-index: 9999 !important;
+	.close-assessment-popup {
+		position: absolute;
+		right: 20px;
+		top: 18px;
+		padding: 0px;
+		width: 30px;
+		height: 30px;
+		@include border-radius(100%);
+		z-index: 9;
+		svg {
+			width: 14px;
+			height: 14px;
+			path {
+				fill: $color-primary1;
+			}
+		}
+	}
+	.MuiDialog-container {
+		.MuiDialog-paper {
+			min-width: 90%;
+			background-color: $color-white;
+			@include custom-scrollbar;
+		}
+	}
+}
+
+/*assessment preview listing*/
+.assessment-preview-area {
+	padding: 25px 30px;
+	.assessment-preview-head {
+		.MuiTypography-h2 {
+			padding-bottom: 7px;
+		}
+		.MuiTypography-body2 {
+			color: $color-secondary1;
+		}
+	}
+	.assessment-preview-list {
+		padding: 20px 0 16px 42px;
+		.assessment-preview-list-inner {
+			min-height: 85px;
+			position: relative;
+			padding: 15px;
+			margin-bottom: 10px;
+			@include flex-direction(column);
+			align-items: unset;
+			background: $color-bg-form;
+			@include border-radius(6px);
+			.assessment-preview-index {
+				margin-right: 16px;
+				position: absolute;
+				right: 100%;
+				top: 26px;
+				width: 30px;
+				height: 30px;
+				z-index: 1;
+				background: $color-white;
+				border: 1.4px solid $color-primary1;
+				@include border-radius(100%);
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+				color: $color-primary1;
+				font-size: $font-size-h5;
+			}
+			&:after {
+				margin-right: 28px;
+				position: absolute;
+				right: 100%;
+				top: 0;
+				content: '';
+				width: 1.4px;
+				height: calc(100% + 10px);
+				background: $color-hover;
+			}
+			&:first-child {
+				&:after {
+					top: 56px;
+					height: calc(100% - 46px);
+				}
+			}
+			&:last-child {
+				&:after {
+					height: 26px;
+				}
+			}
+			.assessment-preview-row {
+				> ul {
+					@include flex;
+					@include justify-content(space-between);
+					@include align-items(center);
+					> li {
+						padding: 15px;
+						@include flex;
+						flex: auto;
+					}
+				}
+			}
+		}
+	}
+}
+.assessment-rating-area {
+	.MuiRating-root {
+		.MuiRating-label {
+			margin-right: 16px;
+			&:last-child {
+				margin-right: 0;
+			}
+		}
+	}
+}
+.response-input-field {
+	width: 100%;
+	padding: 10px 20px;
+	border: 1.4px solid rgba($color-input-field, 0.5);
+	@include border-radius(6px);
+}

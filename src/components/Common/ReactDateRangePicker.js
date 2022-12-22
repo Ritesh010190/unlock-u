@@ -82,6 +82,8 @@ export default function ReactDateRangePicker(props) {
 		editModee,
 		setEditModee,
 		showBottomText,
+		placeholderText,
+		isDatePickerDisable,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -129,9 +131,11 @@ export default function ReactDateRangePicker(props) {
 
 	useEffect(() => {
 		setSelectedDateRange(
-			selectionType === 'range'
+			selectionType === 'range' && startDateValue && endDateValue
 				? moment().range(new Date(startDateValue), new Date(endDateValue))
-				: moment(new Date(startDateValue))
+				: startDateValue
+				? moment(new Date(startDateValue))
+				: null
 		);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -293,9 +297,11 @@ export default function ReactDateRangePicker(props) {
 			{type !== 'WeeklyTrend' && isDateRangeTextFieldVisible && (
 				<input
 					id='date-range-inputfield'
+					placeholder={placeholderText ? placeholderText : ''}
 					type='text'
 					className='form-control'
 					readOnly={true}
+					disabled={isDatePickerDisable || false}
 					value={
 						selectionType === 'range'
 							? selectedDateRange && selectedDateRange.start && selectedDateRange.end
@@ -312,6 +318,7 @@ export default function ReactDateRangePicker(props) {
 				<Box className='timeline-field'>
 					<Box className='calendar-btn'>
 						<OKRButton
+							disabled={isDatePickerDisable || false}
 							title={
 								props.isCreationFlow
 									? t('blankSelection')
