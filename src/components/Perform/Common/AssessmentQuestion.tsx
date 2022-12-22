@@ -14,7 +14,7 @@ import {
 	TextareaAutosize,
 } from '@material-ui/core';
 import '../../../styles/pages/perform/performanceAssessment.scss';
-import { AlertInfoIcon } from '../../../config/svg/CommonSvg';
+import { AlertInfoIcon, DraftIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
@@ -356,7 +356,7 @@ export const AssessmentQuestion = (props: any) => {
 							</Typography>
 						</Box>
 						<Box className='assessment-footer-action'>
-							<OKRButton className='btn-primary' id={'btn-save-later'} text={'Submit-Later'} />
+							<OKRButton className='btn-link' icon={<DraftIcon />} id={'btn-save-later'} text={'Submit-Later'} />
 							<OKRButton
 								className='btn-primary'
 								id={'btn-save'}

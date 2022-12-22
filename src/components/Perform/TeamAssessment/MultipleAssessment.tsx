@@ -22,6 +22,12 @@ import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 import { OKRButton } from '../../Common/OKRButton';
+import AlertDialog from '../../Common/Dialog';
+import { resetTeamAssessmentList, saveMultipleEmployeesRating } from '../../../action/perform';
+import { showLoader } from '../../../action/common';
+import { Enums } from '../../../config/enums';
+import _ from 'lodash';
+import { DraftIcon } from '../../../config/svg/CommonSvg';
 
 export const MultipleAssessment = (props: any) => {
 	const { multipleAssessmentResponse } = props;
@@ -30,6 +36,12 @@ export const MultipleAssessment = (props: any) => {
 	const [questionList, setQuestionList] = useState<any>({});
 	const [multipleAssessResponse, setMultipleAssessResponse] = useState<any>([]);
 	const [employeeList, setEmployeeList] = useState<any>([]);
+	const [modalProps, setModalProps] = useState<any>({
+		open: false,
+		message: '',
+	});
+	const [isFormEdited, setIsFormEdited] = useState<any>(false);
+	const [submitMode, setSubmitMode] = useState<any>(null);
 	const { enqueueSnackbar } = useSnackbar();
 
 	useEffect(() => {
@@ -59,6 +71,17 @@ export const MultipleAssessment = (props: any) => {
 				ratingQuestions: ratingQuestions,
 				feedbackQuestions: feedbackQuestions,
 			});
+			let statuses: any = [];
+			let findStatusRecord = multipleAssessmentResponse.filter((item: any, index: any) => {
+				if (item.employeeAssessmentQuestionResponse[0].status) {
+					statuses.push(item.employeeAssessmentQuestionResponse[0].status);
+				}
+			});
+			if (statuses.includes(1)) {
+				setSubmitMode(false);
+			} else {
+				setSubmitMode(true);
+			}
 			setMultipleAssessResponse(responseData);
 		}
 	}, [multipleAssessmentResponse]);
@@ -73,23 +96,26 @@ export const MultipleAssessment = (props: any) => {
 	) => {
 		let dataObj: any = [...multipleAssessResponse];
 		dataObj[questionIndex].employeeAssessmentQuestionResponse[indexRating].ratingValue = value;
-		let empoyeeId = dataObj[questionIndex].employeeDetailsResponse.employeeId;
-		if (type === 'feedback') {
-			if (
-				multipleAssessmentResponse[questionIndex].employeeAssessmentQuestionResponse[indexRating].ratingValue !== value
-			) {
-				setMultipleAssessResponse(dataObj);
-				saveRatingAndFeedback(item, empoyeeId);
-			}
-		} else {
-			setMultipleAssessResponse(dataObj);
-			saveRatingAndFeedback(item, empoyeeId);
-		}
+		// let empoyeeId = dataObj[questionIndex].employeeDetailsResponse.employeeId;
+		setIsFormEdited(true);
+		setMultipleAssessResponse(dataObj);
+		// if (type === 'feedback') {
+		// 	if (
+		// 		multipleAssessmentResponse[questionIndex].employeeAssessmentQuestionResponse[indexRating].ratingValue !== value
+		// 	) {
+		// 		setMultipleAssessResponse(dataObj);
+		// 		saveRatingAndFeedback(item, empoyeeId);
+		// 	}
+		// } else {
+		// 	setMultipleAssessResponse(dataObj);
+		// 	saveRatingAndFeedback(item, empoyeeId);
+		// }
 	};
 
 	const handleFeedbackUpdate = (e: any, value: any, item: any, questionIndex: number, index: number) => {
 		let dataObj: any = [...multipleAssessResponse];
 		dataObj[questionIndex].employeeAssessmentQuestionResponse[index].ratingValue = value;
+		setIsFormEdited(true);
 		setMultipleAssessResponse(dataObj);
 		// saveRatingAndFeedback(item);
 	};
@@ -120,6 +146,107 @@ export const MultipleAssessment = (props: any) => {
 		}
 	};
 
+	const handleUnsavedCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (modalProps.module === 'submitTeamAssessment') {
+			if (type === 1) {
+				handleSubmit('submit');
+			}
+		} else {
+			if (type === 1) {
+				props.handleBack();
+			}
+		}
+		setModalProps({
+			open: false,
+			message: '',
+		});
+	};
+
+	const handleBackButton = () => {
+		if (isFormEdited) {
+			setModalProps({
+				open: true,
+				message: t('unSavedItemAlert'),
+			});
+		} else {
+			props.handleBack();
+		}
+	};
+
+	const handleSubmit = async (type: string) => {
+		dispatch(showLoader(true));
+		let copyData = [...multipleAssessResponse];
+		let saveDataObj = copyData.map((item: any, index: number) => {
+			let questionData = item.employeeAssessmentQuestionResponse.map((ques: any) => {
+				return {
+					...ques,
+					status: type === 'submit' ? 2 : 1,
+					employeeId: item.employeeDetailsResponse.employeeId,
+					ratingAssessmentType: 2,
+					ratingValue: ques.ratingValue.toString(),
+					performanceCycleId: props.performanceCycleId,
+				};
+			});
+			return questionData;
+		});
+		let flatArray = _.flatten(saveDataObj);
+		let response: any = await dispatch(saveMultipleEmployeesRating(flatArray));
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			dispatch(showLoader(false));
+			dispatch(resetTeamAssessmentList());
+			props.handleBack();
+			props.getTeamAssessList();
+			enqueueSnackbar(`${t('Data Saved Successfully')}`, {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+		} else {
+			if (response?.data?.messageList) {
+				if (response?.data?.messageList.message) {
+					enqueueSnackbar(`${response?.data?.messageList.message}`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				} else {
+					const responseAPI = response?.data?.messageList;
+					const keys = Object.keys(responseAPI);
+					const messages = keys.map((item) => responseAPI[item]);
+					enqueueSnackbar(`${messages}`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
+			}
+		}
+	};
+
+	const handleSubmitAssessment = (type: any) => {
+		// let findStatusRecord = multipleAssessResponse.filter((item: any, index: any) => {
+		// 	if (item.employeeAssessmentQuestionResponse[0].status === 2) {
+		// 		//if already Summitted
+		// 		return item.employeeDetailsResponse;
+		// 	}
+		// });
+		// if (findStatusRecord.length) {
+		// 	setModalProps({
+		// 		open: true,
+		// 		message: t('teamAssessStatus'),
+		// 		module: 'submitTeamAssessment',
+		// 	});
+		// } else {
+		// }
+		if (type === 'save') {
+			handleSubmit('save');
+		} else {
+			handleSubmit('submit');
+		}
+	};
+
+	const handleSaveSubmitLater = () => {
+		console.log('handleSaveSubmitLater');
+	};
+
 	return (
 		<>
 			<Box className='page-sub-head'>
@@ -138,6 +265,11 @@ export const MultipleAssessment = (props: any) => {
 						<Table stickyHeader>
 							<TableHead>
 								<TableRow className='assessment-table-head'>
+									<TableCell>
+										<Box className='cell-wrap'>
+											<Typography variant='subtitle1'></Typography>
+										</Box>
+									</TableCell>
 									<TableCell>
 										<Box className='cell-wrap'>
 											<Typography variant='subtitle1'></Typography>
@@ -174,7 +306,7 @@ export const MultipleAssessment = (props: any) => {
 							<TableBody>
 								<Fragment>
 									<TableRow className='assessment-ques-header'>
-										<TableCell colSpan={employeeList.length + 1}>
+										<TableCell colSpan={employeeList.length + 2}>
 											<TableRow>
 												<TableCell>
 													<Box className='cell-wrap'>
@@ -185,13 +317,18 @@ export const MultipleAssessment = (props: any) => {
 										</TableCell>
 									</TableRow>
 									<TableRow className='assessment-ques-list'>
-										<TableCell colSpan={employeeList.length + 1}>
+										<TableCell colSpan={employeeList.length + 2}>
 											<Table style={{ width: '100%' }}>
 												{questionList?.ratingQuestions &&
 													questionList?.ratingQuestions.length &&
 													questionList.ratingQuestions.map((question: any, index: number) => (
 														<>
 															<TableRow key={index} className='assessment-ques-row'>
+																<TableCell>
+																	<Box className='cell-wrap'>
+																		<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																	</Box>
+																</TableCell>
 																<TableCell>
 																	<Box className='cell-wrap'>
 																		<Typography className='assessment-preview-index'>{index + 1}</Typography>
@@ -212,7 +349,6 @@ export const MultipleAssessment = (props: any) => {
 																									name={
 																										'rating' + item.ratingAssessmentId + indexRating + questionIndex
 																									}
-																									// defaultValue={0}
 																									value={item.ratingValue}
 																									precision={1}
 																									size='large'
@@ -230,7 +366,7 @@ export const MultipleAssessment = (props: any) => {
 																	))}
 															</TableRow>
 															<TableRow>
-																<TableCell colSpan={employeeList.length + 1} className='row-space'></TableCell>
+																<TableCell colSpan={employeeList.length + 2} className='row-space'></TableCell>
 															</TableRow>
 														</>
 													))}
@@ -240,7 +376,7 @@ export const MultipleAssessment = (props: any) => {
 									{questionList?.feedbackQuestions && questionList?.feedbackQuestions.length > 0 && (
 										<>
 											<TableRow className='assessment-ques-header'>
-												<TableCell colSpan={employeeList.length + 1}>
+												<TableCell colSpan={employeeList.length + 2}>
 													<TableRow>
 														<TableCell>
 															<Box className='cell-wrap'>
@@ -251,13 +387,18 @@ export const MultipleAssessment = (props: any) => {
 												</TableCell>
 											</TableRow>
 											<TableRow className='assessment-ques-list'>
-												<TableCell colSpan={employeeList.length + 1}>
+												<TableCell colSpan={employeeList.length + 2}>
 													<Table style={{ width: '100%' }}>
 														{questionList?.feedbackQuestions &&
 															questionList?.feedbackQuestions.length &&
 															questionList?.feedbackQuestions.map((question: any, index: number) => (
 																<>
 																	<TableRow key={index} className='assessment-ques-row'>
+																		<TableCell>
+																			<Box className='cell-wrap'>
+																				<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																			</Box>
+																		</TableCell>
 																		<TableCell>
 																			<Box className='cell-wrap'>
 																				<Typography className='assessment-preview-index'>{index + 1}</Typography>
@@ -276,8 +417,6 @@ export const MultipleAssessment = (props: any) => {
 																										className='response-input-field'
 																										aria-label='minimum height'
 																										minRows={3}
-																										readOnly={true}
-																										disabled={true}
 																										placeholder='Write your response'
 																										onChange={(e) =>
 																											handleFeedbackUpdate(
@@ -308,7 +447,7 @@ export const MultipleAssessment = (props: any) => {
 																			))}
 																	</TableRow>
 																	<TableRow>
-																		<TableCell colSpan={employeeList.length + 1} className='row-space'></TableCell>
+																		<TableCell colSpan={employeeList.length + 2} className='row-space'></TableCell>
 																	</TableRow>
 																</>
 															))}
@@ -329,11 +468,37 @@ export const MultipleAssessment = (props: any) => {
 							</Typography>
 						</Box>
 						<Box className='assessment-footer-action'>
-							<OKRButton className='btn-primary' id={'btn-save'} text={'Submit'} />
+							{submitMode ? (
+								<OKRButton
+									disabled={!isFormEdited}
+									handleClick={(e) => handleSubmitAssessment('submit')}
+									className='btn-primary'
+									id={'btn-save'}
+									text={'Submit'}
+								/>
+							) : (
+								<OKRButton
+									disabled={!isFormEdited}
+									handleClick={(e) => handleSubmitAssessment('save')}
+									className='btn-link'
+									icon={<DraftIcon />}
+									id={'btn-save'}
+									text={'Save and Submit Later'}
+								/>
+							)}
 						</Box>
 					</Box>
 				</Box>
 			</Box>
+
+			{modalProps.open && (
+				<AlertDialog
+					module='organization'
+					message={modalProps.message}
+					handleCloseModal={handleUnsavedCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</>
 	);
 };
