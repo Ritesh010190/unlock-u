@@ -35,7 +35,7 @@ import {
 	UserMgtIcon,
 } from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
-import { RequestOneOnOneIcon } from '../../../config/svg/PersonalFeedbackSvg';
+import { RequestOneOnOneIcon, RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultipleAssessment } from './MultipleAssessment';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { UserSnapshot } from '../Snapshot';
@@ -88,7 +88,7 @@ export const TeamsAssessment = (props: any) => {
 	useEffect(() => {
 		if (userList.length > 0) {
 			let findStatus: any = userList.find(
-				(user: any) => user.isChecked && user.isManagerAssessmentCompleted && !user.isSelfAssessmentCompleted
+				(user: any) => user.isChecked && user.isManagerAssessmentCompleted && user.isSelfAssessmentCompleted
 			);
 			if (findStatus) {
 				setShowFinalAssessmentBtn(true);
@@ -600,7 +600,7 @@ export const TeamsAssessment = (props: any) => {
 																	<OKRButton
 																		disabled
 																		className='icon-btn'
-																		icon={<RequestOneOnOneIcon />}
+																		icon={<RequestOneOnOneIcon2 />}
 																		title={t('requestOnetoOne')}
 																	/>
 																</Box>
@@ -642,18 +642,19 @@ export const TeamsAssessment = (props: any) => {
 													className='action-btn'
 												></OKRButton>
 											</ListItem>
-											<ListItem>
-												{showFinalAssessmentBtn ? (
+
+											{showFinalAssessmentBtn ? (
+												<ListItem>
 													<OKRButton
 														icon={<FinalAssessmentIcon />}
 														title={t('takeFinalAssessment')}
 														handleClick={(e) => handleMultipleFinalAssessment(e)}
 														className='action-btn'
 													></OKRButton>
-												) : (
-													<></>
-												)}
-											</ListItem>
+												</ListItem>
+											) : (
+												<></>
+											)}
 										</List>
 									</Box>
 								</Box>

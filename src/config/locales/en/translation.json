@@ -1224,5 +1224,6 @@
 	"takeAssessment": "Take Assessment",
 	"validateAssessment": "All answers are mandatory before submitting",
 	"managerAssessmentSaved": "Manager assessment submitted successfully",
-	"dataSavedSuccess": "Data Saved Successfully"
+	"dataSavedSuccess": "Data Saved Successfully",
+	"keyResultStatus": "Key Result’s Status"
 }

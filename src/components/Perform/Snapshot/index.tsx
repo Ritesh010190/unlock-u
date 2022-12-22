@@ -15,6 +15,7 @@ import { Enums } from '../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { getSnapShotData } from '../../../action/perform';
 import { showLoader } from '../../../action/common';
+import { OkrStatus } from '../../Common/OkrStatus';
 
 export const UserSnapshot = (props: any) => {
 	const { user, isTeamAssessment, performanceCycleId } = props;
@@ -40,7 +41,7 @@ export const UserSnapshot = (props: any) => {
 	};
 
 	return (
-		<Box className='drawer-content-panel'>
+		<Box className='drawer-content-panel snapshot-content-panel'>
 			<Box className='snapshot-drawer-content'>
 				{isTeamAssessment && (
 					<Box className='snapshot-user-info drawer-horizontal-space'>
@@ -76,20 +77,24 @@ export const UserSnapshot = (props: any) => {
 										{item.cycle}, {item.year}
 									</Typography>
 								</Box>
-								<Box className='snapshot-chart-box radial-chart'>
-									<ReportsGaugeChart
-										isOrgReport={true}
-										// progress={orgData?.entity?.teamProgress}
-										// memberCount={orgData?.entity?.memberCount}
-										// okrCount={orgData?.entity?.okrCount}
-										// krCount={orgData?.entity?.krCount}
-										opacity={0.5}
-										radialCount={Enums.ONE}
-										colors={['#E3E0AF']}
-										labels={['Performance']}
-										chartHight={'140'}
-										paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
-									/>
+								<Box className='snapshot-chart-box radial-chart-box'>
+									<Box>
+										<Typography variant='h6'>{t('myProgressLabel')}</Typography>
+										<ReportsGaugeChart
+											isOrgReport={true}
+											// progress={orgData?.entity?.teamProgress}
+											// memberCount={orgData?.entity?.memberCount}
+											// okrCount={orgData?.entity?.okrCount}
+											// krCount={orgData?.entity?.krCount}
+											opacity={0.5}
+											radialCount={Enums.ONE}
+											colors={['#E3E0AF']}
+											labels={['Performance']}
+											chartHight={'140'}
+											paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
+										/>
+										<OkrStatus {...props} />
+									</Box>
 								</Box>
 							</Box>
 						))}
@@ -98,26 +103,32 @@ export const UserSnapshot = (props: any) => {
 					<></>
 				)}
 				<Box className='feedback-states-area drawer-horizontal-space'>
-					<Box className={`feedback-state-box active`}>
+					<Box className={`feedback-state-box`}>
 						<Typography variant='h2' className='feedback-state-title'>
 							<ViewFeedback />1
 						</Typography>
 						<Typography variant='h5'>{t('feedbacksReceived')}</Typography>
-						<Typography variant='h6'>{t('feedbackReceivedNumbers')}</Typography>
+						<Typography variant='h6' className='font-weight-normal'>
+							{t('feedbackReceivedNumbers')}
+						</Typography>
 					</Box>
 					<Box className={`feedback-state-box`}>
 						<Typography variant='h2' className='feedback-state-title'>
 							<GiveFeedbackIcon />3
 						</Typography>
 						<Typography variant='h5'>{t('feedbacksGiven')}</Typography>
-						<Typography variant='h6'>{t('feedbackGivenNumbers')}</Typography>
+						<Typography variant='h6' className='font-weight-normal'>
+							{t('feedbackGivenNumbers')}
+						</Typography>
 					</Box>
 					<Box className={`feedback-state-box`}>
 						<Typography variant='h2' className='feedback-state-title'>
 							<RequestOneOnOneIcon2 />2
 						</Typography>
 						<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
-						<Typography variant='h6'>{t('feedbackRequestOneOnOneNumbers')}</Typography>
+						<Typography variant='h6' className='font-weight-normal'>
+							{t('feedbackRequestOneOnOneNumbers')}
+						</Typography>
 					</Box>
 				</Box>
 			</Box>

@@ -45,6 +45,14 @@ export const MultipleAssessment = (props: any) => {
 	const [submitMode, setSubmitMode] = useState<any>(null);
 	const [validData, setValidData] = useState<any>(false);
 	const { enqueueSnackbar } = useSnackbar();
+	const [hover, setHover] = React.useState<number>(-1);
+	const labels: any = {
+		1: 'Poor',
+		2: 'Unsatisfied',
+		3: 'Satisfied',
+		4: 'Very Satisfied',
+		5: 'Outstanding',
+	};
 
 	useEffect(() => {
 		if (multipleAssessmentResponse.length) {
@@ -291,6 +299,11 @@ export const MultipleAssessment = (props: any) => {
 												<Typography variant='subtitle1'></Typography>
 											</Box>
 										</TableCell>
+										<TableCell>
+											<Box className='cell-wrap'>
+												<Typography variant='subtitle1'></Typography>
+											</Box>
+										</TableCell>
 										{employeeList &&
 											employeeList.length > 0 &&
 											employeeList.map((user: any, index: number) => (
@@ -332,7 +345,7 @@ export const MultipleAssessment = (props: any) => {
 								<TableBody>
 									<Fragment>
 										<TableRow className='assessment-ques-header'>
-											<TableCell colSpan={employeeList.length + 1}>
+											<TableCell colSpan={employeeList.length + 2}>
 												<TableRow>
 													<TableCell>
 														<Box className='cell-wrap'>
@@ -343,7 +356,7 @@ export const MultipleAssessment = (props: any) => {
 											</TableCell>
 										</TableRow>
 										<TableRow className='assessment-ques-list'>
-											<TableCell colSpan={employeeList.length + 1}>
+											<TableCell colSpan={employeeList.length + 2}>
 												<Table style={{ width: '100%' }}>
 													{questionList?.ratingQuestions &&
 														questionList?.ratingQuestions.length &&
@@ -353,6 +366,12 @@ export const MultipleAssessment = (props: any) => {
 																	<TableCell>
 																		<Box className='cell-wrap'>
 																			<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																			{/* <Typography>{question.question}</Typography> */}
+																		</Box>
+																	</TableCell>
+																	<TableCell>
+																		<Box className='cell-wrap'>
+																			{/* <Typography className='assessment-preview-index'>{index + 1}</Typography> */}
 																			<Typography>{question.question}</Typography>
 																		</Box>
 																	</TableCell>
@@ -379,6 +398,11 @@ export const MultipleAssessment = (props: any) => {
 																											handleUpdateRating(e, value, item, questionIndex, indexRating);
 																										}}
 																									/>
+																									{item.ratingValue !== null && (
+																										<Typography variant='h6'>
+																											{labels[hover !== -1 ? hover : item.ratingValue]}
+																										</Typography>
+																									)}
 																								</Box>
 																							)
 																					)}
@@ -387,7 +411,7 @@ export const MultipleAssessment = (props: any) => {
 																		))}
 																</TableRow>
 																<TableRow>
-																	<TableCell colSpan={employeeList.length + 1} className='row-space'></TableCell>
+																	<TableCell colSpan={employeeList.length + 2} className='row-space'></TableCell>
 																</TableRow>
 															</>
 														))}
@@ -397,7 +421,7 @@ export const MultipleAssessment = (props: any) => {
 										{questionList?.feedbackQuestions && questionList?.feedbackQuestions.length > 0 && (
 											<>
 												<TableRow className='assessment-ques-header'>
-													<TableCell colSpan={employeeList.length + 1}>
+													<TableCell colSpan={employeeList.length + 2}>
 														<TableRow>
 															<TableCell>
 																<Box className='cell-wrap'>
@@ -408,7 +432,7 @@ export const MultipleAssessment = (props: any) => {
 													</TableCell>
 												</TableRow>
 												<TableRow className='assessment-ques-list'>
-													<TableCell colSpan={employeeList.length + 1}>
+													<TableCell colSpan={employeeList.length + 2}>
 														<Table style={{ width: '100%' }}>
 															{questionList?.feedbackQuestions &&
 																questionList?.feedbackQuestions.length &&
@@ -418,6 +442,12 @@ export const MultipleAssessment = (props: any) => {
 																			<TableCell>
 																				<Box className='cell-wrap'>
 																					<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																					{/* <Typography>{question.question}</Typography> */}
+																				</Box>
+																			</TableCell>
+																			<TableCell>
+																				<Box className='cell-wrap'>
+																					{/* <Typography className='assessment-preview-index'>{index + 1}</Typography> */}
 																					<Typography>{question.question}</Typography>
 																				</Box>
 																			</TableCell>
@@ -463,7 +493,7 @@ export const MultipleAssessment = (props: any) => {
 																				))}
 																		</TableRow>
 																		<TableRow>
-																			<TableCell colSpan={employeeList.length + 1} className='row-space'></TableCell>
+																			<TableCell colSpan={employeeList.length + 2} className='row-space'></TableCell>
 																		</TableRow>
 																	</>
 																))}

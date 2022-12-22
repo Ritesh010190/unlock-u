@@ -231,6 +231,7 @@ export const getPerformAlertAPI = () => getRequest(`${GET_PERFORMANCE_ALERT}`);
 export const getFinalRatingMasterDataAPI = () => getRequest(`${GET_FINAL_RATING}`);
 export const getEmployeesFinalRatingAPI = (data) => postRequest(`${GET_EMPLOYEES_FINAL_RATING}`, data);
 export const updateEmployeesFinalRatingAPI = (data) => postRequest(`${SAVE_EMPLOYEES_FINAL_RATING}`, data);
+
 export const multipleEmployeesManagerRatingAPI = (data) => postRequest(`${SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT}`, data);
 export const getSnapshotDataAPI = (data) => postRequest(`${GET_SNAPSHOT_DATA}`, data);
 export const saveSelfAssessmentAPI = (data) => postRequest(`${SAVE_SELF_ASSESSMENT}`, data);
