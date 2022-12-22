@@ -45,7 +45,6 @@ export const MultipleAssessment = (props: any) => {
 	const [submitMode, setSubmitMode] = useState<any>(null);
 	const [validData, setValidData] = useState<any>(false);
 	const { enqueueSnackbar } = useSnackbar();
-	const [hover, setHover] = React.useState<number>(-1);
 	const labels: any = {
 		1: 'Poor',
 		2: 'Unsatisfied',
@@ -399,9 +398,7 @@ export const MultipleAssessment = (props: any) => {
 																										}}
 																									/>
 																									{item.ratingValue !== null && (
-																										<Typography variant='h6'>
-																											{labels[hover !== -1 ? hover : item.ratingValue]}
-																										</Typography>
+																										<Typography variant='h6'>{labels[item.ratingValue]}</Typography>
 																									)}
 																								</Box>
 																							)
