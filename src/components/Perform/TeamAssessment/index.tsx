@@ -73,6 +73,10 @@ export const TeamsAssessment = (props: any) => {
 	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
 
 	useEffect(() => {
+		handleBack();
+	}, [performanceCycle]);
+
+	useEffect(() => {
 		if (teamAssessmentResponse?.assessmentDetailsResponse && teamAssessmentResponse?.assessmentDetailsResponse.length) {
 			dispatch(showLoader(false));
 			let findDisabled = teamAssessmentResponse.assessmentDetailsResponse.find((item: any) => item.finalRatingId > 0);
@@ -83,11 +87,13 @@ export const TeamsAssessment = (props: any) => {
 
 	useEffect(() => {
 		if (userList.length > 0) {
-			let findStatus: any = userList.find((user: any) => user.isChecked && !user.isManagerAssessmentCompleted);
+			let findStatus: any = userList.find(
+				(user: any) => user.isChecked && user.isManagerAssessmentCompleted && user.isSelfAssessmentCompleted
+			);
 			if (findStatus) {
-				setShowFinalAssessmentBtn(false);
-			} else {
 				setShowFinalAssessmentBtn(true);
+			} else {
+				setShowFinalAssessmentBtn(false);
 			}
 		}
 	}, [userList]);
@@ -278,7 +284,9 @@ export const TeamsAssessment = (props: any) => {
 
 	return (
 		<>
-			{!showAssessment && showMultipleFinalAssessment && <MultipleFinalAssessment handleBack={handleBack} {...props} />}
+			{!showAssessment && showMultipleFinalAssessment && (
+				<MultipleFinalAssessment getTeamAssessList={getTeamAssessList} handleBack={handleBack} {...props} />
+			)}
 			{showAssessment && (
 				<>
 					<Box className='page-sub-head no-pad-bottom'>
@@ -544,7 +552,9 @@ export const TeamsAssessment = (props: any) => {
 																	{user.isManagerAssessmentCompleted ? (
 																		<>
 																			<Typography>{user.managerAssessmentScore}</Typography>
-																			<OKRButton className={'btn-link edit-button'} text={t('editLabel')} />
+																			{user.finalRatingId === 0 && (
+																				<OKRButton className={'btn-link edit-button'} text={t('editLabel')} />
+																			)}
 																		</>
 																	) : (
 																		<OKRButton
@@ -564,18 +574,16 @@ export const TeamsAssessment = (props: any) => {
 															</TableCell>
 															<TableCell className='user-col5'>
 																<Box className='cell-wrap'>
-																	{!user.isManagerAssessmentCompleted ? (
-																		''
-																	) : user.finalRatingId > 0 ? (
-																		<Typography>
-																			{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted
-																				? user.selfAssessmentScore
-																				: user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted
-																				? 'Done'
-																				: '--'}
-																		</Typography>
+																	{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
+																		user.finalRatingId <= 0 ? (
+																			<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+																		) : (
+																			<>
+																				{user.finalScore} {user.finalRating}
+																			</>
+																		)
 																	) : (
-																		<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+																		''
 																	)}
 																</Box>
 															</TableCell>
@@ -586,6 +594,7 @@ export const TeamsAssessment = (props: any) => {
 																		icon={<PerformUserMgtIcon />}
 																		title={'View Performance Snapshot'}
 																		tooltipClassName='tooltip-layout3'
+																		disabled={user.finalRatingId > 0}
 																		handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
 																	/>
 																	<OKRButton
@@ -662,7 +671,11 @@ export const TeamsAssessment = (props: any) => {
 				// loader={loader}
 				children={
 					<Box className='drawer-inner-content'>
-						<UserSnapshot user={selectedUser} isTeamAssessment={true} />
+						<UserSnapshot
+							user={selectedUser}
+							isTeamAssessment={true}
+							performanceCycleId={performanceCycle?.performanceCycleId}
+						/>
 					</Box>
 				}
 				// isSaveButtonDisabled={

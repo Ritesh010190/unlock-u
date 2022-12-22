@@ -12,68 +12,33 @@ import {
 } from '../../../config/svg/PersonalFeedbackSvg';
 import { useTranslation } from 'react-i18next';
 import { Enums } from '../../../config/enums';
+import { useDispatch, useSelector } from 'react-redux';
+import { getSnapShotData } from '../../../action/perform';
+import { showLoader } from '../../../action/common';
 import { OkrStatus } from '../../Common/OkrStatus';
 
 export const UserSnapshot = (props: any) => {
-	const { user, isTeamAssessment } = props;
+	const { user, isTeamAssessment, performanceCycleId } = props;
 	const { t } = useTranslation();
-	console.log(user);
-	const columnWithGroupedChartData = {
-		chart: {
-			renderTo: 'container',
-			type: 'pie',
-		},
-		title: {
-			text: 'sdsd',
-		},
-		plotOptions: {
-			// pie: {
-			// 	shadow: false,
-			// 	colors: ['#50B432', '#ED561B', '#DDDF00'],
-			// },
-			pie: {
-				innerSize: 100,
-				depth: 45,
-				dataLabels: {
-					enabled: true,
-					format: '<b></b><br>{point.percentage:.1f} %',
-					distance: -50,
-					filter: {
-						property: 'percentage',
-						operator: '>',
-						value: 4,
-					},
-				},
-			},
-		},
-		series: [
-			{
-				name: 'OKRs',
-				size: '100%',
-				innerSize: '85%',
-				showInLegend: false,
-				dataLabels: {
-					enabled: false,
-				},
-				data: [
-					{
-						name: 'Red slice',
-						y: 70,
-						color: 'green',
-					},
-					{
-						name: 'Green slice',
-						y: 20,
-						color: '#E1E1E1',
-					},
-				],
-			},
-		],
-	};
-
+	const dispatch = useDispatch();
+	const [snapshotData, setSnapshotData] = useState<any>({});
 	useEffect(() => {
 		// Call snapshot API
+		getData();
 	}, []);
+
+	const getData = async () => {
+		let data = {
+			performanceCycleId: performanceCycleId,
+			employeeId: user.employeeId,
+		};
+		dispatch(showLoader(false));
+		let response: any = await dispatch(getSnapShotData(data));
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			dispatch(showLoader(false));
+			setSnapshotData(response.data.entity);
+		}
+	};
 
 	return (
 		<Box className='drawer-content-panel snapshot-content-panel'>
@@ -100,33 +65,43 @@ export const UserSnapshot = (props: any) => {
 						</Box>
 					</Box>
 				)}
-
-				<Box className='snapshot-chart-area drawer-horizontal-space'>
+				{snapshotData &&
+				snapshotData.allPerformanceOkrProgressResponse &&
+				snapshotData.allPerformanceOkrProgressResponse.length > 0 ? (
 					<>
-						<Box className='quarter-info-txt'>
-							<Typography>Q4, 2022</Typography>
-						</Box>
-						<Box className='snapshot-chart-box radial-chart-box'>
-							<Box className=''>
-								<Typography variant='h6'>{t('myProgressLabel')}</Typography>
-								<ReportsGaugeChart
-									isOrgReport={true}
-									// progress={orgData?.entity?.teamProgress}
-									// memberCount={orgData?.entity?.memberCount}
-									// okrCount={orgData?.entity?.okrCount}
-									// krCount={orgData?.entity?.krCount}
-									opacity={0.5}
-									radialCount={Enums.ONE}
-									colors={['#E3E0AF']}
-									labels={['Performance']}
-									chartHight={'140'}
-									paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
-								/>
+						{snapshotData.allPerformanceOkrProgressResponse.map((item: any, index: number) => (
+							<Box key={index} className='snapshot-chart-area drawer-horizontal-space'>
+								{/* <HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} /> */}
+								<Box className='quarter-info-txt'>
+									<Typography>
+										{item.cycle}, {item.year}
+									</Typography>
+								</Box>
+								<Box className='snapshot-chart-box radial-chart-box'>
+									<Box>
+										<Typography variant='h6'>{t('myProgressLabel')}</Typography>
+										<ReportsGaugeChart
+											isOrgReport={true}
+											// progress={orgData?.entity?.teamProgress}
+											// memberCount={orgData?.entity?.memberCount}
+											// okrCount={orgData?.entity?.okrCount}
+											// krCount={orgData?.entity?.krCount}
+											opacity={0.5}
+											radialCount={Enums.ONE}
+											colors={['#E3E0AF']}
+											labels={['Performance']}
+											chartHight={'140'}
+											paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
+										/>
+										<OkrStatus {...props} />
+									</Box>
+								</Box>
 							</Box>
-							<OkrStatus {...props} />
-						</Box>
+						))}
 					</>
-				</Box>
+				) : (
+					<></>
+				)}
 				<Box className='feedback-states-area drawer-horizontal-space'>
 					<Box className={`feedback-state-box`}>
 						<Typography variant='h2' className='feedback-state-title'>
