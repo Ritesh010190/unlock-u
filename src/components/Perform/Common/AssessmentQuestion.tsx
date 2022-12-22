@@ -38,6 +38,7 @@ export const AssessmentQuestion = (props: any) => {
 	const dispatch = useDispatch();
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
 	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+	const [hover, setHover] = React.useState<number>(-1);
 
 	useEffect(() => {
 		if (employeeAssessmentResponse) {
@@ -123,6 +124,17 @@ export const AssessmentQuestion = (props: any) => {
 			dispatch(showLoader(false));
 			//handleBack();
 		}
+	};
+	const labels: any = {
+		1: 'Poor',
+		2: 'Unsatisfied',
+		3: 'Satisfied',
+		4: 'Very Satisfied',
+		5: 'Outstanding',
+	};
+	const IconContainer = (props: any) => {
+		const { value, ...other } = props;
+		return <span {...other} />;
 	};
 
 	return (
@@ -226,7 +238,16 @@ export const AssessmentQuestion = (props: any) => {
 																									onChange={(e, value) => {
 																										handleUpdateRating(e, value, item, questionIndex, indexRating);
 																									}}
+																									onChangeActive={(event, newHover) => {
+																										setHover(newHover);
+																									}}
+																									IconContainerComponent={IconContainer}
 																								/>
+																								{item.ratingValue !== null && (
+																									<Typography variant='h6'>
+																										{labels[hover !== -1 ? hover : item.ratingValue]}
+																									</Typography>
+																								)}
 																							</Box>
 																						)
 																				)}

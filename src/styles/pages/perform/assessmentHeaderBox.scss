@@ -63,9 +63,9 @@
 				}
 			}
 			.box-head {
-				padding-bottom: 25px;
+				padding-bottom: 15px;
 				@include flex;
-				@include align-items(flex-start);
+				@include align-items(baseline);
 				.MuiTypography-h2 {
 					font-size: 32px;
 					line-height: 32px;
