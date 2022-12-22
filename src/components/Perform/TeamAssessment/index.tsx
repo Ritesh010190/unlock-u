@@ -87,7 +87,7 @@ export const TeamsAssessment = (props: any) => {
 	useEffect(() => {
 		if (userList.length > 0) {
 			let findStatus: any = userList.find(
-				(user: any) => user.isChecked && user.isManagerAssessmentCompleted && user.isSelfAssessmentCompleted
+				(user: any) => user.isChecked && user.isManagerAssessmentCompleted && !user.isSelfAssessmentCompleted
 			);
 			if (findStatus) {
 				setShowFinalAssessmentBtn(true);
@@ -473,9 +473,7 @@ export const TeamsAssessment = (props: any) => {
 												userList.map((user: any, index: number) => (
 													<Fragment key={`permission${index}`}>
 														<TableRow
-															className={`${
-																user.finalRatingId > 0 ? 'disable-row team-assessment-row' : 'team-assessment-row'
-															}`}
+															className={`${user.finalRatingId > 0 ? 'team-assessment-row' : 'team-assessment-row'}`}
 														>
 															<TableCell className='user-col1'>
 																<Box className='cell-wrap'>
@@ -577,7 +575,9 @@ export const TeamsAssessment = (props: any) => {
 																			<OKRButton className={'btn-link'} text={t('takeAssessment')} />
 																		) : (
 																			<>
-																				{user.finalScore} {user.finalRating}
+																				<Typography>
+																					{user.finalScore}% <span className='short-text'>{user.finalRating}</span>
+																				</Typography>
 																			</>
 																		)
 																	) : (
@@ -592,7 +592,7 @@ export const TeamsAssessment = (props: any) => {
 																		icon={<PerformUserMgtIcon />}
 																		title={'View Performance Snapshot'}
 																		tooltipClassName='tooltip-layout3'
-																		disabled={user.finalRatingId > 0}
+																		// disabled={user.finalRatingId > 0}
 																		handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
 																	/>
 																	<OKRButton
