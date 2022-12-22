@@ -22,7 +22,7 @@ import { Rating } from '@material-ui/lab';
 import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { getUserName } from '../../../config/utils';
+import { getRatingDetails, getUserName } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
@@ -125,13 +125,6 @@ export const AssessmentQuestion = (props: any) => {
 			dispatch(showLoader(false));
 			props.getEmployeeList();
 		}
-	};
-	const labels: any = {
-		1: 'Poor',
-		2: 'Unsatisfied',
-		3: 'Satisfied',
-		4: 'Very Satisfied',
-		5: 'Outstanding',
 	};
 
 	return (
@@ -241,7 +234,9 @@ export const AssessmentQuestion = (props: any) => {
 																									}}
 																								/>
 																								{item.ratingValue !== null && (
-																									<Typography variant='h6'>{labels[item.ratingValue]}</Typography>
+																									<Typography variant='h6'>
+																										{getRatingDetails(item.ratingValue)}
+																									</Typography>
 																								)}
 																							</Box>
 																						)
