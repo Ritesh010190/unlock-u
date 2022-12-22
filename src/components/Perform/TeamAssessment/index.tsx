@@ -15,6 +15,7 @@ import {
 	TableCell,
 	TableBody,
 	Tooltip,
+	Link,
 } from '@material-ui/core';
 import { getEmployeesFinalRating, getMultipleAssessment, getTeamAssessmentList } from '../../../action/perform';
 import { getUserDetails, getUserName } from '../../../config/utils';
@@ -39,6 +40,8 @@ import { MultipleAssessment } from './MultipleAssessment';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { UserSnapshot } from '../Snapshot';
 import { MultipleFinalAssessment } from './MultipleFinalAssessment';
+import { EmployeeAssessment } from '../EmployeeAssessment';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData } = props;
@@ -66,6 +69,8 @@ export const TeamsAssessment = (props: any) => {
 	const [showTeamAssessment, setShowTeamAssessment] = useState(true);
 	const [performanceRoleId, setPerformanceRoleId] = useState(1);
 	const [showFinalAssessmentBtn, setShowFinalAssessmentBtn] = useState(false);
+	const [showAssessment, setShowAssessment] = useState(false);
+	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
 
 	useEffect(() => {
 		if (teamAssessmentResponse?.assessmentDetailsResponse && teamAssessmentResponse?.assessmentDetailsResponse.length) {
@@ -260,12 +265,59 @@ export const TeamsAssessment = (props: any) => {
 	const handleDrawerClose = (e: any, type: any) => {
 		setOpenSnapshot(false);
 	};
+	const teamTakeAssessment = (e: any, user: any) => {
+		console.log(user);
+		setSelectedUserAssessment(user);
+		setShowAssessment(true);
+	};
+
+	const backClicked = () => {
+		setSelectedUserAssessment({});
+		setShowAssessment(false);
+	};
 
 	return (
 		<>
-			{showMultipleFinalAssessment && <MultipleFinalAssessment handleBack={handleBack} {...props} />}
+			{!showAssessment && showMultipleFinalAssessment && <MultipleFinalAssessment handleBack={handleBack} {...props} />}
+			{showAssessment && (
+				<>
+					<Box className='page-sub-head no-pad-bottom'>
+						<Box className='back-to-main'>
+							<Typography variant='body2' onClick={backClicked}>
+								<Link id='back-btn'>
+									<BackArrow /> {t('back')}
+								</Link>
+							</Typography>
+						</Box>
+						<Box className='user-info'>
+							<Box className='user-img'>
+								<Avatar
+									className='avatar-default'
+									key={`user-icon-${selectedUserAssessment.employeeDetailsResponse.employeeId}`}
+									src={selectedUserAssessment.employeeDetailsResponse.imagePath || ''}
+								>
+									{getUserName({
+										firstName: selectedUserAssessment.employeeDetailsResponse.firstName || '',
+										lastName: selectedUserAssessment.employeeDetailsResponse.lastName || '',
+										fullName: selectedUserAssessment.employeeDetailsResponse.label || '',
+									})}
+								</Avatar>
+							</Box>
 
-			{showTeamAssessment && (
+							<Box className='user-info-details'>
+								<Typography variant='h4'>
+									{selectedUserAssessment.employeeDetailsResponse.firstName +
+										' ' +
+										selectedUserAssessment.employeeDetailsResponse.lastName}
+								</Typography>
+							</Box>
+						</Box>
+					</Box>
+					<EmployeeAssessment {...props} employeeId={selectedUserAssessment.employeeDetailsResponse.employeeId} />
+				</>
+			)}
+
+			{!showAssessment && showTeamAssessment && (
 				<>
 					{showManagerAssessment ? (
 						<MultipleAssessment
@@ -495,7 +547,13 @@ export const TeamsAssessment = (props: any) => {
 																			<OKRButton className={'btn-link edit-button'} text={t('editLabel')} />
 																		</>
 																	) : (
-																		<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+																		<OKRButton
+																			className={'btn-link'}
+																			text={t('takeAssessment')}
+																			handleClick={(e: any) => {
+																				teamTakeAssessment(e, user);
+																			}}
+																		/>
 																	)}
 																</Box>
 															</TableCell>
