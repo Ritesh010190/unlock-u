@@ -1220,6 +1220,9 @@
 	"managerAssessmentDes": "Score is based on your strengths, weakness, and performance",
 	"selfAssessmentDes": "Gives you a more in-depth understanding of your strengths",
 	"performanceSnapshot": "Performance Snapshot",
-	"teamAssessStatus": "Status will update for One or more user. Do you wish to continue?",
-	"takeAssessment": "Take Assessment"
+	"teamAssessStatus": "One or more users manager assessment was previously submitted, the latest responses would be updated for them.",
+	"takeAssessment": "Take Assessment",
+	"validateAssessment": "All answers are mandatory before submitting",
+	"managerAssessmentSaved": "Manager assessment submitted successfully",
+	"dataSavedSuccess": "Data Saved Successfully"
 }

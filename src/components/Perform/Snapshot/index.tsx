@@ -12,67 +12,23 @@ import {
 } from '../../../config/svg/PersonalFeedbackSvg';
 import { useTranslation } from 'react-i18next';
 import { Enums } from '../../../config/enums';
+import { useDispatch, useSelector } from 'react-redux';
+import { getSnapShotData } from '../../../action/perform';
 
 export const UserSnapshot = (props: any) => {
 	const { user, isTeamAssessment } = props;
 	const { t } = useTranslation();
-	console.log(user);
-	const columnWithGroupedChartData = {
-		chart: {
-			renderTo: 'container',
-			type: 'pie',
-		},
-		title: {
-			text: 'sdsd',
-		},
-		plotOptions: {
-			// pie: {
-			// 	shadow: false,
-			// 	colors: ['#50B432', '#ED561B', '#DDDF00'],
-			// },
-			pie: {
-				innerSize: 100,
-				depth: 45,
-				dataLabels: {
-					enabled: true,
-					format: '<b></b><br>{point.percentage:.1f} %',
-					distance: -50,
-					filter: {
-						property: 'percentage',
-						operator: '>',
-						value: 4,
-					},
-				},
-			},
-		},
-		series: [
-			{
-				name: 'OKRs',
-				size: '100%',
-				innerSize: '85%',
-				showInLegend: false,
-				dataLabels: {
-					enabled: false,
-				},
-				data: [
-					{
-						name: 'Red slice',
-						y: 70,
-						color: 'green',
-					},
-					{
-						name: 'Green slice',
-						y: 20,
-						color: '#E1E1E1',
-					},
-				],
-			},
-		],
-	};
-
+	const dispatch = useDispatch();
+	const [snapshotData, setSnapshotData] = useState([]);
 	useEffect(() => {
 		// Call snapshot API
+		getData();
 	}, []);
+
+	const getData = async () => {
+		let data = {};
+		let response = await dispatch(getSnapShotData(data));
+	};
 
 	return (
 		<Box className='drawer-content-panel'>

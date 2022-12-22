@@ -330,4 +330,4 @@ export const GET_PERFORMANCE_ALERT = `${UserManagement}/PerformanceAlert`;
 export const GET_FINAL_RATING = `${UserManagement}/FinalRating`;
 export const GET_EMPLOYEES_FINAL_RATING = `${UserManagement}/FinalRating/GetEmployeeFinalRating`;
 export const SAVE_EMPLOYEES_FINAL_RATING = `${UserManagement}/FinalRating/FinalRating`;
-export const SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT = `${UserManagement}/Assessment/Multiple`;
+export const SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT = `${UserManagement}/PerformanceCycleEmployee/AllPerformanceCycleOkr`;
