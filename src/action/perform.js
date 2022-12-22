@@ -10,6 +10,7 @@ import {
     updateEmployeesFinalRatingAPI,
     multipleEmployeesManagerRatingAPI,
     getSnapshotDataAPI,
+    saveSelfAssessmentAPI,
 } from '../services/OkrService';
 import {
     GET_ACCESS_TEAM_LIST_FAILED,
@@ -269,6 +270,12 @@ export const getEmployeesFinalRating = (data) => {
 export const saveEmployeesFinalRating = (data) => {
     return () => {
         return updateEmployeesFinalRatingAPI(data);
+    };
+};
+
+export const saveSelfAssessment = (data) => {
+    return () => {
+        return saveSelfAssessmentAPI(data);
     };
 };
 

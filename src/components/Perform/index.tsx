@@ -14,6 +14,7 @@ import { TeamsAssessment } from './TeamAssessment';
 import { resetTeamAssessmentList } from '../../action/perform';
 import { EmployeeAssessment } from './EmployeeAssessment';
 import { CycleTab } from './CycleTab';
+import { getUserDetails } from '../../config/utils';
 
 export const Perform = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
@@ -22,6 +23,7 @@ export const Perform = (props: any) => {
 	const dispatch = useDispatch();
 	const currentDate = new Date();
 	const startDateValue = new Date();
+	let userDetail = getUserDetails();
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
 
 	const [selectedDateRange, setSelectedDateRange] = useState(null);
@@ -80,7 +82,7 @@ export const Perform = (props: any) => {
 			</Box>
 			<Box className='pad-container'>
 				<PerformTabPanel value={tabSelected} index={0}>
-					{performanceCycle && <EmployeeAssessment {...props} />}
+					{performanceCycle && <EmployeeAssessment {...props} employeeId={userDetail.employeeId} />}
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={1}>
 					<TeamsAssessment

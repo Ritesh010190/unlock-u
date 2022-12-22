@@ -14,20 +14,29 @@ import { useTranslation } from 'react-i18next';
 import { Enums } from '../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { getSnapShotData } from '../../../action/perform';
+import { showLoader } from '../../../action/common';
 
 export const UserSnapshot = (props: any) => {
-	const { user, isTeamAssessment } = props;
+	const { user, isTeamAssessment, performanceCycleId } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const [snapshotData, setSnapshotData] = useState([]);
+	const [snapshotData, setSnapshotData] = useState<any>({});
 	useEffect(() => {
 		// Call snapshot API
 		getData();
 	}, []);
 
 	const getData = async () => {
-		let data = {};
-		let response = await dispatch(getSnapShotData(data));
+		let data = {
+			performanceCycleId: performanceCycleId,
+			employeeId: user.employeeId,
+		};
+		dispatch(showLoader(false));
+		let response: any = await dispatch(getSnapShotData(data));
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			dispatch(showLoader(false));
+			setSnapshotData(response.data.entity);
+		}
 	};
 
 	return (
@@ -55,28 +64,39 @@ export const UserSnapshot = (props: any) => {
 						</Box>
 					</Box>
 				)}
-
-				<Box className='snapshot-chart-area drawer-horizontal-space'>
-					{/* <HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} /> */}
-					<Box className='quarter-info-txt'>
-						<Typography>Q4, 2022</Typography>
-					</Box>
-					<Box className='snapshot-chart-box radial-chart'>
-						<ReportsGaugeChart
-							isOrgReport={true}
-							// progress={orgData?.entity?.teamProgress}
-							// memberCount={orgData?.entity?.memberCount}
-							// okrCount={orgData?.entity?.okrCount}
-							// krCount={orgData?.entity?.krCount}
-							opacity={0.5}
-							radialCount={Enums.ONE}
-							colors={['#E3E0AF']}
-							labels={['Performance']}
-							chartHight={'140'}
-							paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
-						/>
-					</Box>
-				</Box>
+				{snapshotData &&
+				snapshotData.allPerformanceOkrProgressResponse &&
+				snapshotData.allPerformanceOkrProgressResponse.length > 0 ? (
+					<>
+						{snapshotData.allPerformanceOkrProgressResponse.map((item: any, index: number) => (
+							<Box key={index} className='snapshot-chart-area drawer-horizontal-space'>
+								{/* <HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} /> */}
+								<Box className='quarter-info-txt'>
+									<Typography>
+										{item.cycle}, {item.year}
+									</Typography>
+								</Box>
+								<Box className='snapshot-chart-box radial-chart'>
+									<ReportsGaugeChart
+										isOrgReport={true}
+										// progress={orgData?.entity?.teamProgress}
+										// memberCount={orgData?.entity?.memberCount}
+										// okrCount={orgData?.entity?.okrCount}
+										// krCount={orgData?.entity?.krCount}
+										opacity={0.5}
+										radialCount={Enums.ONE}
+										colors={['#E3E0AF']}
+										labels={['Performance']}
+										chartHight={'140'}
+										paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
+									/>
+								</Box>
+							</Box>
+						))}
+					</>
+				) : (
+					<></>
+				)}
 				<Box className='feedback-states-area drawer-horizontal-space'>
 					<Box className={`feedback-state-box active`}>
 						<Typography variant='h2' className='feedback-state-title'>
