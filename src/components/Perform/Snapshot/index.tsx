@@ -88,7 +88,7 @@ export const Snapshot = (props: any) => {
 												krCount={item?.keyResultCount}
 												opacity={0.5}
 												radialCount={Enums.ONE}
-												colors={['#E3E0AF']}
+												colors={[`#${item.progressCode}`]}
 												labels={['Performance']}
 												chartHight={'140'}
 												paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
