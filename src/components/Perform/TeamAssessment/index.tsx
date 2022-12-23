@@ -72,7 +72,7 @@ export const TeamsAssessment = (props: any) => {
 	const [showNote, setShowNote] = useState(false);
 	const [showMultipleFinalAssessment, setShowMultipleFinalAssessment] = useState(false);
 	const [showTeamAssessment, setShowTeamAssessment] = useState(true);
-	const [performanceRoleId, setPerformanceRoleId] = useState(1);
+	const [performanceRoleId, setPerformanceRoleId] = useState(0);
 	const [showFinalAssessmentBtn, setShowFinalAssessmentBtn] = useState(false);
 	const [showAssessment, setShowAssessment] = useState(false);
 	const [isFinalRating, setIsFinalRating] = useState(false);
@@ -96,6 +96,7 @@ export const TeamsAssessment = (props: any) => {
 			dispatch(showLoader(false));
 			let findDisabled = teamAssessmentResponse.assessmentDetailsResponse.find((item: any) => item.finalRatingId > 0);
 			setShowNote(findDisabled);
+			setPerformanceRoleId(teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId);
 			setUserList(teamAssessmentResponse.assessmentDetailsResponse);
 		}
 	}, [teamAssessmentResponse]);
@@ -572,7 +573,7 @@ export const TeamsAssessment = (props: any) => {
 																		</Box>
 																		<Box className='user-info-details'>
 																			{(user.employeeDetailsResponse.firstName + user.employeeDetailsResponse.lastName)
-																				.length > 14 ? (
+																				.length > 10 ? (
 																				<Tooltip
 																					title={
 																						user.employeeDetailsResponse.firstName +
@@ -586,7 +587,7 @@ export const TeamsAssessment = (props: any) => {
 																							user.employeeDetailsResponse.firstName +
 																							' ' +
 																							user.employeeDetailsResponse.lastName
-																						).substring(0, 14)}
+																						).substring(0, 10)}
 																						...
 																					</Typography>
 																				</Tooltip>

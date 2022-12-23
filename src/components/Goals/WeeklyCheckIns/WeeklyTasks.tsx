@@ -256,6 +256,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		if (Boolean(response) && response.data.status === 200) {
 			showApiMsgs(t('taskAdded'), 'success');
 			setTaskText('');
+			props.isCheckinSubmitted();
 			props.fetchCheckInData();
 		} else {
 			const responseAPI = response.data.messageList;
