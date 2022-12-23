@@ -68,7 +68,23 @@ export const EmployeeAssessment = (props: any) => {
 					}
 				}
 			} else {
-				setAssesmentData([]);
+				if (showManagerEvaluation) {
+					setAssesmentData([
+						...assesmentData,
+						{
+							employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions,
+							employeeDetailsResponse: employeeAssessmentResponse.employeeDetailsResponse,
+						},
+					]);
+				} else {
+					setAssesmentData([
+						{
+							...employeeAssessmentResponse,
+							employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
+							employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse,
+						},
+					]);
+				}
 			}
 		}
 	}, [showManagerEvaluation, employeeAssessmentResponse, userExluded]);
