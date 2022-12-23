@@ -9,6 +9,7 @@ import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import assessmentNodata from '../../../images/assessment-no-data.svg';
+import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import '../../../styles/pages/perform/assessmentHeaderBox.scss';
 import '../../../styles/pages/perform/performanceAssessment.scss';
 
@@ -93,17 +94,26 @@ export const EmployeeAssessment = (props: any) => {
 					/>
 				</>
 			) : (
-				<Box className='assessment-no-record'>
-					<Box className='no-record-message'>
-						<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
-						<Typography>{t('assessmentNoData2')}</Typography>
-						<Box className='request1on1-messg'>
-							<OKRButton icon={<RequestOneOnOneIcon2 />} text={'Request 1on1'} />
-							<Typography>{t('assessmentNoDataRequest1on1')}</Typography>
+				<>
+					<Box className='assessment-no-record'>
+						<Box className='no-record-message'>
+							<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
+							<Typography>{t('assessmentNoData2')}</Typography>
+							<Box className='request1on1-messg'>
+								<OKRButton icon={<RequestOneOnOneIcon2 />} text={'Request 1on1'} />
+								<Typography>{t('assessmentNoDataRequest1on1')}</Typography>
+							</Box>
+							<img width='485' alt={t('assessmentNoData1')} src={assessmentNodata} />
 						</Box>
-						<img width='485' alt={t('assessmentNoData1')} src={assessmentNodata} />
 					</Box>
-				</Box>
+					<Box className='assessment-no-record'>
+						<Box className='no-record-message'>
+							<Typography variant='h2'>{t('assessmentYetToBegin1')}</Typography>
+							<Typography>{t('assessmentYetToBegin2')}</Typography>
+							<img width='470' alt={t('assessmentYetToBegin1')} src={assessmentYetToBegin} />
+						</Box>
+					</Box>
+				</>
 			)}
 		</>
 	);
