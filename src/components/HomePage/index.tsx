@@ -1,22 +1,55 @@
 import React from 'react';
-import { Box, Typography } from '@material-ui/core';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import { getUserDetails } from '../../config/utils';
+import '../../styles/pages/landing/landing-page.scss';
+import { RecognizeBadges } from '../Common/RecognizeBadges';
+import { RockstarIcon, TeamPlayerIcon, ThankYouIcon } from '../../config/svg/BadgeSvg';
+import { OKRButton } from '../Common/OKRButton';
+import { useTranslation } from 'react-i18next';
+import { CheckinWidget } from './CheckinWidget';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
+	const { t } = useTranslation();
 	return (
-		<Box className='page-subheader page-subheader-home'>
-			<Box className='page-subheader-inner'>
-				<Box className='page-subheader-left'>
-					<Box className='page-subheader-title'>
+		<>
+			<Box className='page-subheader page-subheader-home'>
+				<Box className='page-subheader-inner'>
+					<Box className='page-subheader-left'>
+						{/* <Box className='page-subheader-title'>
+							<Typography variant='h2'>{`Welcome, ${userDetail?.firstName} ${userDetail?.lastName}`}</Typography>
+						</Box> */}
+					</Box>
+					<Box className='page-subheader-right'></Box>
+				</Box>
+			</Box>
+			<Box className='landing-container pad-container'>
+				<Box className='landing-subheader'>
+					<Box className='landing-subheader-left'>
 						<Typography variant='h2'>{`Welcome, ${userDetail?.firstName} ${userDetail?.lastName}`}</Typography>
+						<Typography>We are happy to see you again.</Typography>
+					</Box>
+					<Box className='landing-subheader-right'>
+						<Box className='badge-list'>
+							<RecognizeBadges {...props} icon={<RockstarIcon />} text={'Rockstar'} />
+							<RecognizeBadges {...props} icon={<ThankYouIcon />} text={'Thank you'} />
+							<RecognizeBadges {...props} icon={<TeamPlayerIcon />} text={'Team Player'} />
+							<Box className='recognize-badge-box recognize-badge-view-all'>
+								<OKRButton className={'btn-link'} text={t('viewAll')} />
+							</Box>
+						</Box>
 					</Box>
 				</Box>
-				<Box className='page-subheader-right'></Box>
+				<Box className='landing-page-box'>
+					<Box className='landing-progress-section white-box'></Box>
+					<Box className='landing-checkin-section'>
+						<CheckinWidget {...props} />
+					</Box>
+				</Box>
 			</Box>
-		</Box>
+		</>
 	);
 };
 
