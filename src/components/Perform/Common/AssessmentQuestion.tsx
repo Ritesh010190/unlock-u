@@ -267,7 +267,7 @@ export const AssessmentQuestion = (props: any) => {
 							<TableBody>
 								<Fragment>
 									<TableRow className='assessment-ques-header'>
-										<TableCell colSpan={3}>
+										<TableCell colSpan={employeeList.length + 2}>
 											<TableRow>
 												<TableCell>
 													<Box className='cell-wrap'>
@@ -278,7 +278,7 @@ export const AssessmentQuestion = (props: any) => {
 										</TableCell>
 									</TableRow>
 									<TableRow className='assessment-ques-list'>
-										<TableCell colSpan={3}>
+										<TableCell colSpan={employeeList.length + 2}>
 											<Table style={{ width: '100%' }}>
 												{questionList?.ratingQuestions &&
 													questionList?.ratingQuestions.length &&
@@ -334,7 +334,7 @@ export const AssessmentQuestion = (props: any) => {
 																	))}
 															</TableRow>
 															<TableRow>
-																<TableCell colSpan={employeeList.length + 1} className='row-space'></TableCell>
+																<TableCell colSpan={employeeList.length + 2} className='row-space'></TableCell>
 															</TableRow>
 														</>
 													))}
@@ -344,7 +344,7 @@ export const AssessmentQuestion = (props: any) => {
 									{questionList?.feedbackQuestions && questionList?.feedbackQuestions.length > 0 && (
 										<>
 											<TableRow className='assessment-ques-header'>
-												<TableCell colSpan={3}>
+												<TableCell colSpan={employeeList.length + 2}>
 													<TableRow>
 														<TableCell>
 															<Box className='cell-wrap'>
@@ -355,7 +355,7 @@ export const AssessmentQuestion = (props: any) => {
 												</TableCell>
 											</TableRow>
 											<TableRow className='assessment-ques-list'>
-												<TableCell colSpan={3}>
+												<TableCell colSpan={employeeList.length + 2}>
 													<Table style={{ width: '100%' }}>
 														{questionList?.feedbackQuestions &&
 															questionList?.feedbackQuestions.length &&
@@ -420,7 +420,7 @@ export const AssessmentQuestion = (props: any) => {
 																			))}
 																	</TableRow>
 																	<TableRow>
-																		<TableCell colSpan={employeeList.length + 1} className='row-space'></TableCell>
+																		<TableCell colSpan={employeeList.length + 2} className='row-space'></TableCell>
 																	</TableRow>
 																</>
 															))}

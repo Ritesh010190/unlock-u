@@ -71,6 +71,10 @@ export const EmployeeAssessment = (props: any) => {
 							employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse,
 						},
 					]);
+
+					if (employeeAssessmentResponse?.isSelfAssessmentDone) {
+						setShowManagerEvaluation(true);
+					}
 				}
 			}
 		} else {
