@@ -5,7 +5,6 @@ import { getEmployeeAssessmentList, getIsUserExluded } from '../../../action/per
 import { AssessmentHeader } from '../Common/AssessmentHeader';
 import { AssessmentQuestion } from '../Common/AssessmentQuestion';
 import { useTranslation } from 'react-i18next';
-import { Enums } from '../../../config/enums';
 import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
@@ -13,6 +12,7 @@ import assessmentNodata from '../../../images/assessment-no-data.svg';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import '../../../styles/pages/perform/assessmentHeaderBox.scss';
 import '../../../styles/pages/perform/performanceAssessment.scss';
+import { Enums } from '../../../config/enums';
 
 export const EmployeeAssessment = (props: any) => {
 	const { performanceCycle } = useSelector((state: any) => state.performReducer);
@@ -93,10 +93,8 @@ export const EmployeeAssessment = (props: any) => {
 	};
 
 	useEffect(() => {
-		if (userExluded === false) {
-			fetchEmployee();
-		}
-	}, [performanceCycle, userExluded]);
+		fetchEmployee();
+	}, [performanceCycle]);
 
 	return (
 		<>
@@ -123,13 +121,17 @@ export const EmployeeAssessment = (props: any) => {
 										showManagerEvaluation={showManagerEvaluation}
 										setShowManagerEvaluation={setShowManagerEvaluation}
 										fromTeamAssessment={props.fromTeamAssessment}
+										isFinalRating={props.isFinalRating}
 									/>
 									<AssessmentQuestion
 										employeeAssessmentResponse={employeeAssessmentResponse}
 										employeeAssessment={assesmentData}
 										getEmployeeList={getEmployeeList}
 										fromTeamAssessment={props.fromTeamAssessment}
-										finalSubmitted={employeeAssessmentResponse?.status === 2 && !props.fromTeamAssessment}
+										finalSubmitted={
+											(employeeAssessmentResponse?.isSelfAssessmentDone && !props.fromTeamAssessment) ||
+											(employeeAssessmentResponse?.isManagerAssessmentDone && props.fromTeamAssessment)
+										}
 									/>
 								</>
 							)}

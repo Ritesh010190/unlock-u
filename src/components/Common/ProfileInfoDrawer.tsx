@@ -73,6 +73,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			removeLocalStorageItem('globalBackUrl');
 			props.getEmployeePermission(undefined, history);
 			props.currentDashboardTab(0);
+			props.addAlignmentFilter([]);
 			props.resetOkr();
 			history.push(HOME);
 			props.updateRoute(HOME);
@@ -111,6 +112,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			props.getEmployeePermission(undefined, history);
 			handleClose();
 			props.resetOkr();
+			props.addAlignmentFilter([]);
 			setLocalStorageItem('currentRoute', HOME);
 			props.currentDashboardTab(0);
 			history.push(HOME);
