@@ -221,7 +221,7 @@ export const AssessmentHeader = (props: any) => {
 				selectedUser={selectedUser}
 				performanceCycle={performanceCycle}
 				handleDrawerClose={handleDrawerClose}
-				isTeamAssessment={false}
+				isTeamAssessment={props.fromTeamAssessment ? true : false}
 			/>
 		</Box>
 	);

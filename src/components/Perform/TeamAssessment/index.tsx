@@ -81,8 +81,8 @@ export const TeamsAssessment = (props: any) => {
 
 	useEffect(() => {
 		handleBack();
-		dispatch(resetTeamAssessmentList());
-		getTeamAssessList();
+		// dispatch(resetTeamAssessmentList());
+		// getTeamAssessList();
 	}, [performanceCycle]);
 
 	useEffect(() => {
