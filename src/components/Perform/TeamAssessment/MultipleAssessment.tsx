@@ -109,7 +109,6 @@ export const MultipleAssessment = (props: any) => {
 						}
 					});
 				});
-				console.log(ratingBlank);
 				if (ratingBlank.length) {
 					setValidData(false);
 				} else {

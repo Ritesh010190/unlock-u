@@ -72,6 +72,7 @@ export const Perform = (props: any) => {
 							performanceAlert={performanceAlert}
 							tabSelected={tabSelected}
 							handleTabChange={handleTabChange}
+							userDetail={userDetail}
 							{...props}
 						/>
 					</Box>
@@ -85,11 +86,13 @@ export const Perform = (props: any) => {
 					{performanceCycle && <EmployeeAssessment {...props} employeeId={userDetail.employeeId} />}
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={1}>
-					<TeamsAssessment
-						key={performanceCycle?.performanceCycleId}
-						cycleData={performanceCycle}
-						tabSelected={tabSelected}
-					/>
+					{userDetail?.directReports && (
+						<TeamsAssessment
+							key={performanceCycle?.performanceCycleId}
+							cycleData={performanceCycle}
+							tabSelected={tabSelected}
+						/>
+					)}
 				</PerformTabPanel>
 			</Box>
 		</>

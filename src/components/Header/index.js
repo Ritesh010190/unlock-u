@@ -32,7 +32,7 @@ import {
 	setLocalStorageItem,
 	removeLocalStorageItem,
 } from '../../services/StorageService';
-import { HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { DASHBOARD, HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
 import {
@@ -229,8 +229,11 @@ export default function Header(props) {
 	const navigateToHomePage = () => {
 		removeLocalStorageItem('currentUser');
 		props.resetOkr();
-		history.push(HOME);
-		props.updateRoute(HOME);
+		// history.push(HOME);
+		// props.updateRoute(HOME);
+		props.currentDashboardTab(0);
+		props.updateRoute('/dashboard');
+		history.push(DASHBOARD);
 	};
 
 	const checkDrawer = () => {
@@ -279,7 +282,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -300,7 +303,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) {}
+			} catch (err) { }
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
