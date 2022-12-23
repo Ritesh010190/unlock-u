@@ -1094,3 +1094,9 @@ export const checkSupportPermissionType = (moduleId) => {
 		return false;
 	}
 };
+
+export const sortArrayOnDate = (array, keyName) => {
+	return array.sort(function (a, b) {
+		return new Date(a[keyName]) - new Date(b[keyName]);
+	});
+};
