@@ -75,6 +75,7 @@ export const TeamsAssessment = (props: any) => {
 	const [performanceRoleId, setPerformanceRoleId] = useState(1);
 	const [showFinalAssessmentBtn, setShowFinalAssessmentBtn] = useState(false);
 	const [showAssessment, setShowAssessment] = useState(false);
+	const [isFinalRating, setIsFinalRating] = useState(false);
 	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
@@ -314,9 +315,10 @@ export const TeamsAssessment = (props: any) => {
 	const handleDrawerClose = (e: any, type: any) => {
 		setOpenSnapshot(false);
 	};
-	const teamTakeAssessment = (e: any, user: any) => {
+	const teamTakeAssessment = (e: any, user: any, finalRating = false) => {
 		setSelectedUserAssessment(user);
 		setShowAssessment(true);
+		setIsFinalRating(finalRating);
 	};
 
 	const backClicked = (resetData = false) => {
@@ -377,6 +379,7 @@ export const TeamsAssessment = (props: any) => {
 						employeeId={selectedUserAssessment?.employeeDetailsResponse?.employeeId}
 						fromTeamAssessment={true}
 						backClicked={backClicked}
+						isFinalRating={isFinalRating}
 					/>
 				</>
 			)}
@@ -620,7 +623,13 @@ export const TeamsAssessment = (props: any) => {
 																				<>
 																					<Typography>{user.managerAssessmentScore}</Typography>
 																					{user.finalRatingId === 0 && (
-																						<OKRButton className={'btn-link edit-button'} text={t('editLabel')} />
+																						<OKRButton
+																							className={'btn-link edit-button'}
+																							text={t('editLabel')}
+																							handleClick={(e: any) => {
+																								teamTakeAssessment(e, user);
+																							}}
+																						/>
 																					)}
 																				</>
 																			) : (
@@ -648,9 +657,22 @@ export const TeamsAssessment = (props: any) => {
 																<Box className='cell-wrap'>
 																	{teamAssessmentResponse?.isSelfRatingPercentage ? (
 																		<>
+																			<OKRButton
+																				className={'btn-link'}
+																				text={t('takeAssessment')}
+																				handleClick={(e: any) => {
+																					teamTakeAssessment(e, user, true);
+																				}}
+																			/>
 																			{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
 																				user.finalRatingId <= 0 ? (
-																					<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+																					<OKRButton
+																						className={'btn-link'}
+																						text={t('takeAssessment')}
+																						handleClick={(e: any) => {
+																							teamTakeAssessment(e, user);
+																						}}
+																					/>
 																				) : (
 																					<>
 																						<Typography>
