@@ -17,7 +17,12 @@ import {
 	Tooltip,
 	Link,
 } from '@material-ui/core';
-import { getEmployeesFinalRating, getMultipleAssessment, getTeamAssessmentList } from '../../../action/perform';
+import {
+	getEmployeesFinalRating,
+	getMultipleAssessment,
+	getTeamAssessmentList,
+	resetTeamAssessmentList,
+} from '../../../action/perform';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
@@ -75,7 +80,15 @@ export const TeamsAssessment = (props: any) => {
 
 	useEffect(() => {
 		handleBack();
+		dispatch(resetTeamAssessmentList());
+		getTeamAssessList();
 	}, [performanceCycle]);
+
+	useEffect(() => {
+		return () => {
+			dispatch(resetTeamAssessmentList());
+		};
+	}, []);
 
 	useEffect(() => {
 		if (teamAssessmentResponse?.assessmentDetailsResponse && teamAssessmentResponse?.assessmentDetailsResponse.length) {
@@ -88,30 +101,33 @@ export const TeamsAssessment = (props: any) => {
 
 	useEffect(() => {
 		if (userList.length > 0) {
-			// if (user.isManagerAssessmentCompleted) {
-			if (teamAssessmentResponse.isSelfRatingPercentage) {
-				let findStatus: any = userList.find(
-					(user: any) => user.isChecked && user.isManagerAssessmentCompleted && user.isSelfAssessmentCompleted
-				);
-				if (findStatus) {
-					setShowFinalAssessmentBtn(true);
-				} else {
-					setShowFinalAssessmentBtn(false);
-				}
-			} else {
-				let findChecked = userList.filter((item: any) => item.isChecked);
-				let findStatus = userList.filter((user: any) => {
-					if (user.isChecked && user.isManagerAssessmentCompleted) {
-						return user;
+			let findChecked = userList.filter((item: any) => item.isChecked);
+			if (findChecked.length > 1) {
+				if (teamAssessmentResponse.isSelfRatingPercentage) {
+					let findStatus: any = userList.filter((user: any) => {
+						if (user.isChecked && user.isManagerAssessmentCompleted && user.isSelfAssessmentCompleted) {
+							return user;
+						}
+					});
+					if (findStatus.length === findChecked.length) {
+						setShowFinalAssessmentBtn(true);
+					} else {
+						setShowFinalAssessmentBtn(false);
 					}
-				});
-				if (findStatus.length === findChecked.length) {
-					setShowFinalAssessmentBtn(true);
 				} else {
-					setShowFinalAssessmentBtn(false);
+					let findChecked = userList.filter((item: any) => item.isChecked);
+					let findStatus = userList.filter((user: any) => {
+						if (user.isChecked && user.isManagerAssessmentCompleted) {
+							return user;
+						}
+					});
+					if (findStatus.length === findChecked.length) {
+						setShowFinalAssessmentBtn(true);
+					} else {
+						setShowFinalAssessmentBtn(false);
+					}
 				}
 			}
-			// }
 		}
 	}, [userList]);
 
@@ -314,7 +330,13 @@ export const TeamsAssessment = (props: any) => {
 	return (
 		<>
 			{!showAssessment && showMultipleFinalAssessment && (
-				<MultipleFinalAssessment getTeamAssessList={getTeamAssessList} handleBack={handleBack} {...props} />
+				<MultipleFinalAssessment
+					teamAssessmentResponse={teamAssessmentResponse}
+					getTeamAssessList={getTeamAssessList}
+					handleBack={handleBack}
+					checkSupportPermission={checkSupportPermission}
+					{...props}
+				/>
 			)}
 			{showAssessment && (
 				<>

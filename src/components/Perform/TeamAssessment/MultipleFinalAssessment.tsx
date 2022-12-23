@@ -25,9 +25,10 @@ import { getFinalRatingMasterData, saveEmployeesFinalRating } from '../../../act
 import { getUserName } from '../../../config/utils';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
+import { supportModuleAlign } from '../../Admin/AdminConstant';
 
 export const MultipleFinalAssessment = (props: any) => {
-	const { handleBack } = props;
+	const { handleBack, checkSupportPermission } = props;
 	const { finalRatingMastreData, employeeFinalRatingData } = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
@@ -140,24 +141,26 @@ export const MultipleFinalAssessment = (props: any) => {
 							</TableHead>
 							<TableBody>
 								<Fragment>
-									<TableRow className='team-assessment-row'>
-										<TableCell className='user-col1'>
-											<Box className='cell-wrap'>
-												<Typography>Self Assessment</Typography>
-												<Typography variant='h6' className='font-weight-normal'>
-													{finalRatingList[0].selfRatingPercentage}% to be considered for final rating
-												</Typography>
-											</Box>
-										</TableCell>
-										{finalRatingList.length &&
-											finalRatingList.map((item: any, index: number) => (
-												<TableCell key={index} className='user-col2'>
-													<Box className='cell-wrap'>
-														<Typography>{item.selfAssessmentScore}</Typography>
-													</Box>
-												</TableCell>
-											))}
-									</TableRow>
+									{props.teamAssessmentResponse?.isSelfRatingPercentage && (
+										<TableRow className='team-assessment-row'>
+											<TableCell className='user-col1'>
+												<Box className='cell-wrap'>
+													<Typography>Self Assessment</Typography>
+													<Typography variant='h6' className='font-weight-normal'>
+														{finalRatingList[0].selfRatingPercentage}% to be considered for final rating
+													</Typography>
+												</Box>
+											</TableCell>
+											{finalRatingList.length &&
+												finalRatingList.map((item: any, index: number) => (
+													<TableCell key={index} className='user-col2'>
+														<Box className='cell-wrap'>
+															<Typography>{item.selfAssessmentScore}</Typography>
+														</Box>
+													</TableCell>
+												))}
+										</TableRow>
+									)}
 									<TableRow className='team-assessment-row'>
 										<TableCell className='user-col1'>
 											<Box className='cell-wrap'>
@@ -176,24 +179,26 @@ export const MultipleFinalAssessment = (props: any) => {
 												</TableCell>
 											))}
 									</TableRow>
-									<TableRow className='team-assessment-row'>
-										<TableCell className='user-col1'>
-											<Box className='cell-wrap'>
-												<Typography>Committed OKRs</Typography>
-												<Typography variant='h6' className='font-weight-normal'>
-													{finalRatingList[0].okrProgressPercentage}% to be considered for final rating
-												</Typography>
-											</Box>
-										</TableCell>
-										{finalRatingList.length &&
-											finalRatingList.map((item: any, index: number) => (
-												<TableCell key={index} className='user-col2'>
-													<Box className='cell-wrap'>
-														<Typography>{item.okrScore}</Typography>
-													</Box>
-												</TableCell>
-											))}
-									</TableRow>
+									{checkSupportPermission(supportModuleAlign) && props.teamAssessmentResponse.isOkrProgressPercentage && (
+										<TableRow className='team-assessment-row'>
+											<TableCell className='user-col1'>
+												<Box className='cell-wrap'>
+													<Typography>Committed OKRs</Typography>
+													<Typography variant='h6' className='font-weight-normal'>
+														{finalRatingList[0].okrProgressPercentage}% to be considered for final rating
+													</Typography>
+												</Box>
+											</TableCell>
+											{finalRatingList.length &&
+												finalRatingList.map((item: any, index: number) => (
+													<TableCell key={index} className='user-col2'>
+														<Box className='cell-wrap'>
+															<Typography>{item.okrScore}</Typography>
+														</Box>
+													</TableCell>
+												))}
+										</TableRow>
+									)}
 									<TableRow className='team-assessment-row'>
 										<TableCell className='user-col1'>
 											<Box className='cell-wrap'>
