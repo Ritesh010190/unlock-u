@@ -95,23 +95,39 @@ export const EmployeeAssessment = (props: any) => {
 
 	return (
 		<>
-			{userExluded ? (
+			{!userExluded ? (
 				<>
-					{assesmentData.length > 0 && employeeAssessmentResponse && (
+					{employeeAssessmentResponse && !employeeAssessmentResponse?.isSelfRatingPercentage ? (
+						<Box className='assessment-no-record'>
+							<Box className='no-record-message'>
+								<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
+								<Typography>{t('assessmentNoData2')}</Typography>
+								<Box className='request1on1-messg'>
+									<OKRButton icon={<RequestOneOnOneIcon2 />} text={'Request 1on1'} />
+									<Typography>{t('assessmentNoDataRequest1on1')}</Typography>
+								</Box>
+								<img width='485' alt={t('assessmentNoData1')} src={assessmentNodata} />
+							</Box>
+						</Box>
+					) : (
 						<>
-							<AssessmentHeader
-								employeeAssessmentResponse={employeeAssessmentResponse}
-								showManagerEvaluation={showManagerEvaluation}
-								setShowManagerEvaluation={setShowManagerEvaluation}
-								fromTeamAssessment={props.fromTeamAssessment}
-							/>
-							<AssessmentQuestion
-								employeeAssessmentResponse={employeeAssessmentResponse}
-								employeeAssessment={assesmentData}
-								getEmployeeList={getEmployeeList}
-								fromTeamAssessment={props.fromTeamAssessment}
-								finalSubmitted={employeeAssessmentResponse?.status === 2 && !props.fromTeamAssessment}
-							/>
+							{assesmentData.length > 0 && employeeAssessmentResponse && (
+								<>
+									<AssessmentHeader
+										employeeAssessmentResponse={employeeAssessmentResponse}
+										showManagerEvaluation={showManagerEvaluation}
+										setShowManagerEvaluation={setShowManagerEvaluation}
+										fromTeamAssessment={props.fromTeamAssessment}
+									/>
+									<AssessmentQuestion
+										employeeAssessmentResponse={employeeAssessmentResponse}
+										employeeAssessment={assesmentData}
+										getEmployeeList={getEmployeeList}
+										fromTeamAssessment={props.fromTeamAssessment}
+										finalSubmitted={employeeAssessmentResponse?.status === 2 && !props.fromTeamAssessment}
+									/>
+								</>
+							)}
 						</>
 					)}
 				</>
@@ -119,22 +135,11 @@ export const EmployeeAssessment = (props: any) => {
 				<>
 					<Box className='assessment-no-record'>
 						<Box className='no-record-message'>
-							<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
-							<Typography>{t('assessmentNoData2')}</Typography>
-							<Box className='request1on1-messg'>
-								<OKRButton icon={<RequestOneOnOneIcon2 />} text={'Request 1on1'} />
-								<Typography>{t('assessmentNoDataRequest1on1')}</Typography>
-							</Box>
-							<img width='485' alt={t('assessmentNoData1')} src={assessmentNodata} />
-						</Box>
-					</Box>
-					{/* <Box className='assessment-no-record'>
-						<Box className='no-record-message'>
 							<Typography variant='h2'>{t('assessmentYetToBegin1')}</Typography>
 							<Typography>{t('assessmentYetToBegin2')}</Typography>
 							<img width='470' alt={t('assessmentYetToBegin1')} src={assessmentYetToBegin} />
 						</Box>
-					</Box> */}
+					</Box>
 				</>
 			)}
 		</>
