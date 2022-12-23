@@ -23,7 +23,11 @@ export const AssessmentHeader = (props: any) => {
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
 	const { t } = useTranslation();
-	useEffect(() => {}, []);
+	useEffect(() => {
+		if(props.isFinalRating){
+			setOpen(true);
+		}
+	}, [props.isFinalRating]);
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
 	const [openSnapshot, setOpenSnapshot] = useState(false);
@@ -58,7 +62,7 @@ export const AssessmentHeader = (props: any) => {
 						!props.fromTeamAssessment || (props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
 					}`}
 					onClick={() => {
-						employeeAssessmentResponse.isSelfAssessmentDone &&
+						props.fromTeamAssessment && employeeAssessmentResponse.isSelfAssessmentDone &&
 							props.setShowManagerEvaluation(!props.showManagerEvaluation);
 					}}
 				>
@@ -83,7 +87,7 @@ export const AssessmentHeader = (props: any) => {
 						props.fromTeamAssessment || (!props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
 					}`}
 					onClick={() => {
-						employeeAssessmentResponse.isManagerAssessmentDone &&
+						!props.fromTeamAssessment && employeeAssessmentResponse.isManagerAssessmentDone &&
 							props.setShowManagerEvaluation(!props.showManagerEvaluation);
 					}}
 				>

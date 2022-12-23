@@ -20,7 +20,10 @@ export const EmployeeAssessment = (props: any) => {
 				if (showManagerEvaluation) {
 					setAssesmentData([
 						...assesmentData,
-						{ employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions },
+						{ 
+							employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
+							employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse
+						},
 					]);
 				} else {
 					setAssesmentData([
@@ -34,13 +37,17 @@ export const EmployeeAssessment = (props: any) => {
 				if (showManagerEvaluation) {
 					setAssesmentData([
 						...assesmentData,
-						{ employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions },
+						{ 
+							employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions,
+							employeeDetailsResponse: employeeAssessmentResponse.employeeDetailsResponse
+						},
 					]);
 				} else {
 					setAssesmentData([
 						{
 							...employeeAssessmentResponse,
 							employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
+							employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse
 						},
 					]);
 				}
@@ -77,13 +84,14 @@ export const EmployeeAssessment = (props: any) => {
 						showManagerEvaluation={showManagerEvaluation}
 						setShowManagerEvaluation={setShowManagerEvaluation}
 						fromTeamAssessment={props.fromTeamAssessment}
+						isFinalRating={props.isFinalRating}
 					/>
 					<AssessmentQuestion
 						employeeAssessmentResponse={employeeAssessmentResponse}
 						employeeAssessment={assesmentData}
 						getEmployeeList={getEmployeeList}
 						fromTeamAssessment={props.fromTeamAssessment}
-						finalSubmitted={employeeAssessmentResponse?.status === 2 && !props.fromTeamAssessment}
+						finalSubmitted={(employeeAssessmentResponse?.isSelfAssessmentDone && !props.fromTeamAssessment) || (employeeAssessmentResponse?.isManagerAssessmentDone && props.fromTeamAssessment)}
 					/>
 				</>
 			)}
