@@ -176,6 +176,20 @@
 			}
 		}
 	}
+
+	/**admin main drawer no footer css start here**/
+	&.main-drawer-no-footer {
+		.drawer-area {
+			.drawer-content {
+				.drawer-inner-content {
+					.drawer-tabs-panel {
+						max-height: calc(100vh - 120px);
+						min-height: calc(100vh - 120px);
+					}
+				}
+			}
+		}
+	}
 	/**main drawer sub panel css start here**/
 	&.main-drawer-subpanel {
 		.MuiDrawer-paper {

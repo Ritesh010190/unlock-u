@@ -101,7 +101,7 @@ body.admin-body-class {
 		width: 100%;
 		left: 0;
 		top: 0;
-		padding: 0.3125em 3.75em;
+		padding: 3px 3.75em;
 		background: $color-bg-info;
 		@include animation(slideUp 0.8s);
 		.MuiTypography-h6 {

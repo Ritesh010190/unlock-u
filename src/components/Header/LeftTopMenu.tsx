@@ -19,7 +19,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { LeftMenuItem } from './LeftMenuItem';
 import { CheckInsIcon, DirectReportsIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
-import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS, DASHBOARD, FEEDBACK, ENGAGE } from '../../config/app-url';
+import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS, DASHBOARD, FEEDBACK, ENGAGE, PERFORM } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
@@ -50,6 +50,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			dispatch(currentEngageTabs(tabToOpen));
 			props.updateRoute(ENGAGE);
 			props.switchUser(e, 'user', ENGAGE);
+		} else if (routeToOpen === PERFORM) {
+			props.currentDashboardTab(tabToOpen);
+			props.updateRoute(PERFORM);
+			props.switchUser(e, 'user', PERFORM);
 		} else {
 			removeLocalStorageItem('backUrl');
 			props.currentDashboardTab(tabToOpen);
@@ -264,20 +268,31 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 						btnIcon={<PerformanceIcon />}
 						btnTooltip={t('performanceLabel')}
 						btnId={'perform-link'}
+						isActive={props.currentRoute === PERFORM}
 						children={
 							<List className='left-sub-menu' disablePadding>
-								<ListItem id='my-assessment-link'>
+								<ListItem
+									className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 0 ? 'active' : ''}`}
+									id='my-assessment-link'
+									onClick={(e) => handleMenuClick(e, 0, PERFORM)}
+								>
 									<SelfReviewIcon />
 									<Typography variant='h5'>{t('myAssessment')}</Typography>
 								</ListItem>
-								<ListItem id='my-team-assessment-link'>
-									<TeamReviewIcon />
-									<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
-								</ListItem>
+								{props?.userDetail?.directReports && (
+									<ListItem
+										id='my-team-assessment-link'
+										className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 1 ? 'active' : ''}`}
+										onClick={(e) => handleMenuClick(e, 1, PERFORM)}
+									>
+										<TeamReviewIcon />
+										<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
+									</ListItem>
+								)}
 							</List>
 						}
 					/>
-				</ListItem> */}
+				</ListItem>
 				{/* <ListItem>
 					<OKRButton
 						icon={<RewardsIcon />}

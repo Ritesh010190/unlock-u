@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import LinearLoader from '../../Common/Loader';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
+import { DraftIcon } from '../../../config/svg/CommonSvg';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -32,6 +33,11 @@ interface MainDrawerProps {
 	showAddAnother?: boolean;
 	addAnotherTooltipText?: any;
 	handleAddAnother?: (event: any) => void;
+	isSaveDraft?: boolean;
+	isFooterVisible?: boolean;
+	handleDraftButtonClick?: (event: any) => void;
+	isSaveButtonVisible?: boolean;
+	isDraftButtonDisabled?: boolean;
 }
 
 export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
@@ -55,6 +61,11 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 		handleAddAnother,
 		showAddAnother,
 		addAnotherTooltipText,
+		isSaveDraft = false,
+		isFooterVisible = true,
+		handleDraftButtonClick,
+		isSaveButtonVisible = true,
+		isDraftButtonDisabled,
 	} = props;
 	const { t } = useTranslation();
 
@@ -92,44 +103,60 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 					{/* Need to render children */}
 					{children}
 				</Box>
-				<Box className='drawer-footer-actions'>
-					<Box>
-						<OKRButton
-							icon={cancelBtnIcon}
-							disabled={isCancelButtonDisabled || false}
-							className={cancelBtnClass || 'btn-link'}
-							text={cancelBtnText || t('cancelBtn')}
-							handleClick={handleCancelClick}
-							id='cancel-btn'
-						/>
-					</Box>
-					<Box>
-						{showAddAnother && (
-							<Tooltip title={addAnotherTooltipText || ''} arrow classes={{ popper: 'add-another-tooltip' }}>
-								<FormControlLabel
-									control={
-										<Checkbox
-											checked={addAnother}
-											onChange={handleAddAnother}
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-										/>
-									}
-									label={t('addAnotherLabel')}
-									className='add-another-option'
-									id='add-another-option'
+				{isFooterVisible && (
+					<Box className='drawer-footer-actions'>
+						<Box>
+							<OKRButton
+								icon={cancelBtnIcon}
+								disabled={isCancelButtonDisabled || false}
+								className={cancelBtnClass || 'btn-link'}
+								text={cancelBtnText || t('cancelBtn')}
+								handleClick={handleCancelClick}
+								id='cancel-btn'
+							/>
+						</Box>
+						<Box>
+							{showAddAnother && (
+								<Tooltip title={addAnotherTooltipText || ''} arrow classes={{ popper: 'add-another-tooltip' }}>
+									<FormControlLabel
+										control={
+											<Checkbox
+												checked={addAnother}
+												onChange={handleAddAnother}
+												icon={<BorderCheckboxIcon />}
+												checkedIcon={<CheckedIcon />}
+											/>
+										}
+										label={t('addAnotherLabel')}
+										className='add-another-option'
+										id='add-another-option'
+									/>
+								</Tooltip>
+							)}
+							{isSaveDraft && (
+								<OKRButton
+									disabled={isDraftButtonDisabled || false}
+									handleClick={handleDraftButtonClick}
+									icon={<DraftIcon />}
+									className={'btn-link'}
+									id={'btn-save-draft'}
+									text={t('saveDraft')}
 								/>
-							</Tooltip>
-						)}
-						<OKRButton
-							disabled={isSaveButtonDisabled || false}
-							className='btn-primary'
-							text={saveButtonText || t('saveBtn')}
-							handleClick={handleSaveClick}
-							id='save-btn'
-						/>
+							)}
+							{isSaveButtonVisible ? (
+								<OKRButton
+									disabled={isSaveButtonDisabled || false}
+									className='btn-primary'
+									text={saveButtonText || t('saveBtn')}
+									handleClick={handleSaveClick}
+									id='save-btn'
+								/>
+							) : (
+								<></>
+							)}
+						</Box>
 					</Box>
-				</Box>
+				)}
 			</Box>
 		</Drawer>
 	);
