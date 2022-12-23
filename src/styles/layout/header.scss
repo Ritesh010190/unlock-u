@@ -803,7 +803,7 @@ body {
 	}
 	&.sticky-header {
 		background: $color-secondary2;
-		z-index: 99;
+		z-index: 999;
 		box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25) !important;
 		.page-subheader-right-inner {
 			display: none;

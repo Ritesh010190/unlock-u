@@ -1,4 +1,11 @@
-import { getRequest, postRequest, deleteRequest, putRequest, postRequestFreeTrial, downloadXLSFile } from '../config/auth';
+import {
+	getRequest,
+	postRequest,
+	deleteRequest,
+	putRequest,
+	postRequestFreeTrial,
+	downloadXLSFile,
+} from '../config/auth';
 import {
 	OKR_LISTING,
 	ADD_GOALS,
@@ -82,6 +89,18 @@ import {
 	POST_TASK_IMPORT,
 	STATUS_REPORT_ENGAGEMENT,
 	UNDER_ASSIGNED,
+	GET_ASSESSMENT_TEAMLIST,
+	GET_EMPLOYEE_ASSESSMENT,
+	MULTIPLE_EMPLOYEE_ASSESSMENT,
+	SAVE_RATING_FEEDBACK,
+	GET_PERFORMANCE_CYCLE,
+	GET_PERFORMANCE_ALERT,
+	GET_FINAL_RATING,
+	GET_EMPLOYEES_FINAL_RATING,
+	SAVE_EMPLOYEES_FINAL_RATING,
+	SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT,
+	SAVE_SELF_ASSESSMENT,
+	GET_SNAPSHOT_DATA,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -201,3 +220,18 @@ export const postRecognitionApi = (data) => postRequest(`${POST_RECOGNITION}?${d
 
 export const getTaskListAPI = (data) => getRequest(`${GET_TASK_LIST}?${data}`, data);
 export const postCheckInImportAPI = (data) => postRequest(`${POST_TASK_IMPORT}`, data);
+
+/** Perform */
+export const getAssessmentTeamAPI = (data) => postRequest(`${GET_ASSESSMENT_TEAMLIST}`, data);
+export const GetMultipleAssessmentAPI = (data) => postRequest(`${MULTIPLE_EMPLOYEE_ASSESSMENT}`, data);
+export const saveRatingFeedbackAPI = (data) => postRequest(`${SAVE_RATING_FEEDBACK}`, data);
+export const getEmployeeAssessmentAPI = (data) => getRequest(`${GET_EMPLOYEE_ASSESSMENT}?${data}`, data);
+export const getPerformCycleAPI = () => getRequest(`${GET_PERFORMANCE_CYCLE}`);
+export const getPerformAlertAPI = () => getRequest(`${GET_PERFORMANCE_ALERT}`);
+export const getFinalRatingMasterDataAPI = () => getRequest(`${GET_FINAL_RATING}`);
+export const getEmployeesFinalRatingAPI = (data) => postRequest(`${GET_EMPLOYEES_FINAL_RATING}`, data);
+export const updateEmployeesFinalRatingAPI = (data) => postRequest(`${SAVE_EMPLOYEES_FINAL_RATING}`, data);
+
+export const multipleEmployeesManagerRatingAPI = (data) => postRequest(`${SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT}`, data);
+export const getSnapshotDataAPI = (data) => postRequest(`${GET_SNAPSHOT_DATA}`, data);
+export const saveSelfAssessmentAPI = (data) => postRequest(`${SAVE_SELF_ASSESSMENT}`, data);

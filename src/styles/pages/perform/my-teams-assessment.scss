@@ -1,0 +1,307 @@
+@import '../../sass-utils/variables';
+/**my-teams-assessment-head css start here**/
+.my-teams-assessment-head {
+	padding: 20px 0;
+	@include flex;
+	@include align-items(center);
+	.MuiTypography-root.alert-text {
+		margin-right: 40px;
+	}
+	ul {
+		li {
+			padding: 0px;
+			margin-right: 20px;
+			.filter-grey-btn {
+				background: $color-secondary1;
+				font-size: $font-size-h5;
+				line-height: $line-height2;
+				font-weight: $font-weight-regular;
+				color: $color-white;
+				padding: 0px 0px 0 10px;
+				@include border-radius(3px);
+				.count {
+					padding: 5px 10px;
+					border-left: 1px solid rgba($color-secondary2, 0.5);
+					margin-left: 10px;
+				}
+				&.active {
+					@include box-shadow((1px 6px 10px rgba($color-primary2, 0.16)));
+				}
+			}
+		}
+	}
+}
+/**alert text css start here**/
+.alert-text {
+	@include flex;
+	@include align-items(center);
+	color: $color-tags !important;
+
+	svg {
+		margin-right: 5px;
+	}
+}
+
+/**team assessment listing css start here**/
+.team-assessment-listing {
+	box-shadow: none;
+	background: none;
+	@include custom-scrollbar-small-height;
+	padding-bottom: 2em;
+	max-height: calc(100vh - 150px);
+	table {
+		position: relative;
+		border-collapse: separate; /* Don't collapse */
+		border-spacing: 0;
+		.MuiTableCell-root {
+			min-width: 200px;
+			padding: 0px;
+			border: 0px;
+			&:first-child {
+				min-width: 230px;
+				left: 0;
+				position: -webkit-sticky;
+				position: sticky;
+				z-index: 9;
+				width: 230px;
+			}
+			&:last-child {
+				min-width: 100px;
+				width: 100px;
+				.cell-wrap {
+					@include justify-content(center);
+				}
+			}
+			&.manage-assessment-col {
+				&:hover {
+					.edit-button {
+						opacity: 1;
+					}
+				}
+			}
+		}
+		.cell-wrap {
+			@include flex;
+			@include align-items(center);
+			@include justify-content(flex-start);
+			.sort-title {
+				.sortable-label {
+					@include flex;
+					@include align-items(center);
+					cursor: pointer;
+					> span {
+						padding-right: 4px;
+					}
+					svg {
+						width: 10px;
+						height: 10px;
+						margin-top: 0px;
+						@include transition-rotate;
+					}
+				}
+				&.asc {
+					.sortable-label {
+						svg {
+							@include transform(rotate(-180deg));
+						}
+					}
+				}
+				&.desc {
+					.sortable-label {
+						svg {
+							@include transform(rotate(0deg));
+						}
+					}
+				}
+			}
+			.txt-wrap {
+				font-weight: $font-weight-bold;
+				color: $color-secondary1;
+				font-size: $font-size-h6;
+				line-height: $line-height3;
+				text-transform: uppercase;
+			}
+			.MuiFormControlLabel-root {
+				margin-right: 10px;
+			}
+			.MuiTypography-body1 {
+				font-weight: $font-weight-bold;
+			}
+			.icon-btn {
+				margin-right: 5px;
+				&:last-child {
+					margin-right: 0px;
+				}
+			}
+			.short-text {
+				color: $color-secondary1;
+				font-size: $font-size-h6;
+				line-height: $line-height5;
+				font-weight: $font-weight-bold;
+				margin-left: 5px;
+			}
+			.btn-link {
+				height: auto;
+				font-size: $font-size-h6;
+				line-height: $line-height5;
+				font-weight: $font-weight-bold;
+				&.edit-button {
+					margin-left: 10px !important;
+					margin-right: 10px !important;
+					opacity: 0;
+					@include transition(0.3s);
+				}
+			}
+
+			.MuiFormControlLabel-root {
+				margin-right: 10px;
+			}
+			.user-info {
+				@include align-items(center);
+				.user-img {
+					.MuiAvatar-root {
+						margin-top: 0px;
+					}
+				}
+				.MuiTypography-body1 {
+					font-weight: normal;
+				}
+			}
+		}
+		/**table head  css start here**/
+		.MuiTableCell-root.MuiTableCell-head {
+			padding: 7px 16px;
+			border: 1.4px solid transparent;
+			border-bottom: 0px;
+			border-left: 0px;
+			background: $color-secondary2;
+			left: 0;
+			top: 0px;
+			position: sticky;
+			position: -webkit-sticky;
+			z-index: 2;
+			&:first-child {
+				border-top: 0px;
+				border-left: 1.4px solid transparent;
+				z-index: 99;
+			}
+
+			.MuiCheckbox-indeterminate {
+				svg {
+					path {
+						fill: $color-white;
+					}
+				}
+			}
+		}
+
+		/**table body row css start here**/
+		.team-assessment-row {
+			.MuiTableCell-root {
+				padding: 15px 16px;
+				border: 1.4px solid $color-border-tile;
+				border-bottom: 0px;
+				border-left: 0px;
+				min-height: 62px;
+				background: $color-white;
+				&:first-child {
+					border-radius: 6px 0 0 6px;
+					border-left: 1.4px solid $color-border-tile;
+				}
+
+				&:last-child {
+					@include border-radius(0px 6px 6px 0px);
+				}
+				&.blue-color-column {
+					background: rgba($color-white, 0.5);
+				}
+			}
+			&:nth-last-child(1) {
+				.MuiTableCell-root {
+					border-bottom: 1.4px solid $color-border-tile;
+				}
+			}
+			&.highlight-column {
+				.MuiTableCell-root {
+					background-color: $color-okr-highlighter;
+				}
+			}
+			&.disable-row {
+				opacity: 0.4;
+				.cell-wrap {
+					.MuiTypography-body1 {
+						color: rgba($color-primary2, 0.6);
+					}
+					.btn-link {
+						color: rgba($color-primary2, 0.6);
+					}
+					.icon-btn {
+						svg {
+							path {
+								fill: rgba($color-primary2, 0.6);
+							}
+						}
+					}
+					.user-info {
+						h4 {
+							color: rgba($color-primary2, 0.6);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	/** final assessment css start here**/
+	&.assessment-listing-grey-bg {
+		padding-bottom: 2em;
+		table {
+			.cell-wrap {
+				display: block;
+				.custom-type-dropdown-bottom {
+					margin-top: 10px;
+				}
+			}
+			.MuiTableCell-root {
+				&:first-child {
+					width: 293px;
+				}
+				&:last-child {
+					width: auto;
+				}
+			}
+			.MuiTableCell-root {
+				&.MuiTableCell-head {
+					background-color: $color-white;
+					padding-top: 0px;
+					padding-bottom: 15px;
+				}
+			}
+			.team-assessment-row {
+				.MuiTableCell-root {
+					border: 1px solid $color-white;
+					background: $color-bg-form;
+				}
+			}
+		}
+	}
+}
+
+/**assessment footer-action css start here**/
+.assessment-table-footer {
+	padding-top: 30px;
+	@include flex;
+	@include justify-content(space-between);
+	@include align-items(flex-start);
+	.assessment-notes-txt {
+		//padding-left: 42px;
+		max-width: 402px;
+	}
+}
+
+.chartContainer {
+	.highcharts-container {
+		height: 100% !important;
+		width: 100% !important;
+	}
+}
