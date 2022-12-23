@@ -10,7 +10,6 @@ import {
 } from '../../../config/svg/AssessmentSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
-import '../../../styles/pages/perform/assessmentHeaderBox.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';

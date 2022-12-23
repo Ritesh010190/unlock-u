@@ -131,7 +131,7 @@ body.admin-body-class {
 				max-width: 100%;
 				@include flex;
 				@include align-items(center);
-				flex-direction: column;
+				@include flex-direction(column);
 				text-align: center;
 				@include animation(fade-in 1.8s);
 				svg {

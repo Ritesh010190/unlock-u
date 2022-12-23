@@ -1229,5 +1229,10 @@
 	"managerAssessmentSaved": "Manager assessment submitted successfully",
 	"selfAssessmentSaved": "Self assessment submitted successfully",
 	"dataSavedSuccess": "Data Saved Successfully",
-	"keyResultStatus": "Key Result’s Status"
+	"keyResultStatus": "Key Result’s Status",
+	"assessmentNoData1":"Manager Assessment can help you succeed.",
+	"assessmentNoData2":"Manager Assessment has not yet been completed.",
+	"assessmentNoDataRequest1on1":"to speak with your manager about your performance.",
+	"assessmentYetToBegin1":"Hang On! Your Assessments is yet to begin.",
+	"assessmentYetToBegin2":"The time has not come yet for an assessment."
 }
