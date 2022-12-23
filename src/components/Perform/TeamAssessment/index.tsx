@@ -37,11 +37,11 @@ import {
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
 import { RequestOneOnOneIcon, RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import { MultipleAssessment } from './MultipleAssessment';
-import { OKRDrawer } from '../../Common/OKRDrawer';
-import { UserSnapshot } from '../Snapshot';
 import { MultipleFinalAssessment } from './MultipleFinalAssessment';
 import { EmployeeAssessment } from '../EmployeeAssessment';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
+import { supportModuleAlign } from '../../Admin/AdminConstant';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData } = props;
@@ -71,6 +71,7 @@ export const TeamsAssessment = (props: any) => {
 	const [showFinalAssessmentBtn, setShowFinalAssessmentBtn] = useState(false);
 	const [showAssessment, setShowAssessment] = useState(false);
 	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
 		handleBack();
@@ -87,16 +88,42 @@ export const TeamsAssessment = (props: any) => {
 
 	useEffect(() => {
 		if (userList.length > 0) {
-			let findStatus: any = userList.find(
-				(user: any) => user.isChecked && user.isManagerAssessmentCompleted && user.isSelfAssessmentCompleted
-			);
-			if (findStatus) {
-				setShowFinalAssessmentBtn(true);
+			// if (user.isManagerAssessmentCompleted) {
+			if (teamAssessmentResponse.isSelfRatingPercentage) {
+				let findStatus: any = userList.find(
+					(user: any) => user.isChecked && user.isManagerAssessmentCompleted && user.isSelfAssessmentCompleted
+				);
+				if (findStatus) {
+					setShowFinalAssessmentBtn(true);
+				} else {
+					setShowFinalAssessmentBtn(false);
+				}
 			} else {
-				setShowFinalAssessmentBtn(false);
+				let findChecked = userList.filter((item: any) => item.isChecked);
+				let findStatus = userList.filter((user: any) => {
+					if (user.isChecked && user.isManagerAssessmentCompleted) {
+						return user;
+					}
+				});
+				if (findStatus.length === findChecked.length) {
+					setShowFinalAssessmentBtn(true);
+				} else {
+					setShowFinalAssessmentBtn(false);
+				}
 			}
+			// }
 		}
 	}, [userList]);
+
+	const checkSupportPermission = (moduleId: any) => {
+		const permission =
+			tenantData && tenantData.modules.length && tenantData.modules.filter((item: any) => item === moduleId);
+		if (permission.length) {
+			return true;
+		} else {
+			return false;
+		}
+	};
 
 	const getTeamAssessList = () => {
 		let data = {
@@ -410,24 +437,26 @@ export const TeamsAssessment = (props: any) => {
 														</Typography>
 													</Box>
 												</TableCell>
-												<TableCell align='center' id={`team-assessment-cell-2`} className='user-col2'>
-													<Box className='cell-wrap'>
-														<Typography
-															variant='body2'
-															className={
-																sortingColumn === 'isSelfAssessmentCompleted'
-																	? `sort-title ${sortOrder}`
-																	: 'sort-title asc'
-															}
-															onClick={(e) => sortUserList(e, 'isSelfAssessmentCompleted')}
-															id={'isSelfAssessmentCompleted'}
-														>
-															<span className='sortable-label'>
-																<span className='txt-wrap'>{t('selfAssessment')}</span> <SortingIcon />
-															</span>
-														</Typography>
-													</Box>
-												</TableCell>
+												{teamAssessmentResponse?.isSelfRatingPercentage && (
+													<TableCell align='center' id={`team-assessment-cell-2`} className='user-col2'>
+														<Box className='cell-wrap'>
+															<Typography
+																variant='body2'
+																className={
+																	sortingColumn === 'isSelfAssessmentCompleted'
+																		? `sort-title ${sortOrder}`
+																		: 'sort-title asc'
+																}
+																onClick={(e) => sortUserList(e, 'isSelfAssessmentCompleted')}
+																id={'isSelfAssessmentCompleted'}
+															>
+																<span className='sortable-label'>
+																	<span className='txt-wrap'>{t('selfAssessment')}</span> <SortingIcon />
+																</span>
+															</Typography>
+														</Box>
+													</TableCell>
+												)}
 												<TableCell align='center' id={`team-assessment-cell-3`} className='user-col3'>
 													<Box className='cell-wrap'>
 														<Typography
@@ -446,20 +475,22 @@ export const TeamsAssessment = (props: any) => {
 														</Typography>
 													</Box>
 												</TableCell>
-												<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4'>
-													<Box className='cell-wrap'>
-														<Typography
-															variant='body2'
-															className={sortingColumn === 'okrScore' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-															onClick={(e) => sortUserList(e, 'okrScore')}
-															id={'sort-name'}
-														>
-															<span className='sortable-label'>
-																<span className='txt-wrap'>{t('committedOKRs')}</span> <SortingIcon />
-															</span>
-														</Typography>
-													</Box>
-												</TableCell>
+												{checkSupportPermission(supportModuleAlign) && teamAssessmentResponse.isOkrProgressPercentage && (
+													<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4'>
+														<Box className='cell-wrap'>
+															<Typography
+																variant='body2'
+																className={sortingColumn === 'okrScore' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+																onClick={(e) => sortUserList(e, 'okrScore')}
+																id={'sort-name'}
+															>
+																<span className='sortable-label'>
+																	<span className='txt-wrap'>{t('committedOKRs')}</span> <SortingIcon />
+																</span>
+															</Typography>
+														</Box>
+													</TableCell>
+												)}
 												<TableCell align='center' id={`team-assessment-cell-5`} className='user-col5'>
 													<Box className='cell-wrap'>
 														<Typography
@@ -482,9 +513,7 @@ export const TeamsAssessment = (props: any) => {
 												userList.map((user: any, index: number) => (
 													<Fragment key={`permission${index}`}>
 														<TableRow
-															className={`${
-																user.finalRatingId > 0 ? 'disable-row team-assessment-row' : 'team-assessment-row'
-															}`}
+															className={`${user.finalRatingId > 0 ? 'team-assessment-row' : 'team-assessment-row'}`}
 														>
 															<TableCell className='user-col1'>
 																<Box className='cell-wrap'>
@@ -543,60 +572,90 @@ export const TeamsAssessment = (props: any) => {
 																	</Box>
 																</Box>
 															</TableCell>
-															<TableCell className='user-col2'>
-																<Box className='cell-wrap'>
-																	<Typography>
-																		{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted
-																			? user.selfAssessmentScore
-																			: user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted
-																			? 'Done'
-																			: '--'}
-																	</Typography>
-																</Box>
-															</TableCell>
+															{teamAssessmentResponse?.isSelfRatingPercentage && (
+																<TableCell className='user-col2'>
+																	<Box className='cell-wrap'>
+																		<Typography>
+																			{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted
+																				? user.selfAssessmentScore
+																				: user.isSelfAssessmentCompleted && !user.isManagerAssessmentCompleted
+																				? 'Done'
+																				: '--'}
+																		</Typography>
+																	</Box>
+																</TableCell>
+															)}
 															<TableCell className='user-col3 manage-assessment-col'>
 																<Box className='cell-wrap'>
-																	{user.isManagerAssessmentCompleted ? (
+																	{user.finalRatingId > 0 ? (
 																		<>
 																			<Typography>{user.managerAssessmentScore}</Typography>
-																			{user.finalRatingId === 0 && (
+																			<OKRButton className={'btn-link edit-button'} text={t('showBtn')} />
+																		</>
+																	) : (
+																		<>
+																			{user.isManagerAssessmentCompleted ? (
+																				<>
+																					<Typography>{user.managerAssessmentScore}</Typography>
+																					{user.finalRatingId === 0 && (
+																						<OKRButton className={'btn-link edit-button'} text={t('editLabel')} />
+																					)}
+																				</>
+																			) : (
 																				<OKRButton
-																					className={'btn-link edit-button'}
-																					text={t('editLabel')}
+																					className={'btn-link'}
+																					text={t('takeAssessment')}
 																					handleClick={(e: any) => {
 																						teamTakeAssessment(e, user);
 																					}}
 																				/>
 																			)}
 																		</>
-																	) : (
-																		<OKRButton
-																			className={'btn-link'}
-																			text={t('takeAssessment')}
-																			handleClick={(e: any) => {
-																				teamTakeAssessment(e, user);
-																			}}
-																		/>
 																	)}
 																</Box>
 															</TableCell>
-															<TableCell className='user-col4 blue-color-column'>
-																<Box className='cell-wrap'>
-																	<Typography>{user.okrScore}%</Typography>
-																</Box>
-															</TableCell>
+															{checkSupportPermission(supportModuleAlign) &&
+																teamAssessmentResponse.isOkrProgressPercentage && (
+																	<TableCell className='user-col4 blue-color-column'>
+																		<Box className='cell-wrap'>
+																			<Typography>{user.okrScore}%</Typography>
+																		</Box>
+																	</TableCell>
+																)}
 															<TableCell className='user-col5'>
 																<Box className='cell-wrap'>
-																	{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
-																		user.finalRatingId <= 0 ? (
-																			<OKRButton className={'btn-link'} text={t('takeAssessment')} />
-																		) : (
-																			<>
-																				{user.finalScore} {user.finalRating}
-																			</>
-																		)
+																	{teamAssessmentResponse?.isSelfRatingPercentage ? (
+																		<>
+																			{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
+																				user.finalRatingId <= 0 ? (
+																					<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+																				) : (
+																					<>
+																						<Typography>
+																							{user.finalScore}% <span className='short-text'>{user.finalRating}</span>
+																						</Typography>
+																					</>
+																				)
+																			) : (
+																				''
+																			)}
+																		</>
 																	) : (
-																		''
+																		<>
+																			{user.isManagerAssessmentCompleted ? (
+																				user.finalRatingId <= 0 ? (
+																					<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+																				) : (
+																					<>
+																						<Typography>
+																							{user.finalScore}% <span className='short-text'>{user.finalRating}</span>
+																						</Typography>
+																					</>
+																				)
+																			) : (
+																				''
+																			)}
+																		</>
 																	)}
 																</Box>
 															</TableCell>
@@ -607,7 +666,7 @@ export const TeamsAssessment = (props: any) => {
 																		icon={<PerformUserMgtIcon />}
 																		title={'View Performance Snapshot'}
 																		tooltipClassName='tooltip-layout3'
-																		disabled={user.finalRatingId > 0}
+																		// disabled={user.finalRatingId > 0}
 																		handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
 																	/>
 																	<OKRButton
@@ -676,30 +735,12 @@ export const TeamsAssessment = (props: any) => {
 					)}
 				</>
 			)}
-
-			<OKRDrawer
-				open={openSnapshot}
-				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('Performance Snapshot')}
-				// loader={loader}
-				children={
-					<Box className='drawer-inner-content'>
-						<UserSnapshot
-							user={selectedUser}
-							isTeamAssessment={true}
-							performanceCycleId={performanceCycle?.performanceCycleId}
-						/>
-					</Box>
-				}
-				// isSaveButtonDisabled={
-				// 	isSaveInProgress === true ||
-				// 	(selectedAddNewUserTab === 2 && uploadFileData.fileName === '') ||
-				// 	(selectedAddNewUserTab === 2 && uploadFileData.fileUploaded)
-				// }
-				// saveButtonText={isEditForm ? t('update') : t('saveBtn')}
-				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+			<UserSnapshotDrawer
+				openSnapshot={openSnapshot}
+				selectedUser={selectedUser}
+				performanceCycle={performanceCycle}
+				handleDrawerClose={handleDrawerClose}
+				isTeamAssessment={true}
 			/>
 		</>
 	);

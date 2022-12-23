@@ -13,17 +13,20 @@ import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import '../../../styles/pages/perform/assessmentHeaderBox.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
+import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
+import { getUserDetails } from '../../../config/utils';
 
 export const AssessmentHeader = (props: any) => {
 	const { employeeAssessmentResponse } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
-	const { teamAssessmentResponse } = useSelector((state: any) => state.performReducer);
+	const { teamAssessmentResponse, performanceCycle } = useSelector((state: any) => state.performReducer);
 	const dispatch = useDispatch();
-	//let userDetail = getUserDetails();
+	let userDetail = getUserDetails();
 	const { t } = useTranslation();
 	useEffect(() => {}, []);
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
+	const [openSnapshot, setOpenSnapshot] = useState(false);
 
 	const handleClick = (type: number) => {
 		setOpen(true);
@@ -38,6 +41,15 @@ export const AssessmentHeader = (props: any) => {
 	const handleRatingClickAway = () => {
 		setOpenFinalRating(false);
 	};
+
+	const handleSnapshot = (e: any) => {
+		setOpenSnapshot(true);
+	};
+
+	const handleDrawerClose = (e: any, type: any) => {
+		setOpenSnapshot(false);
+	};
+
 	return (
 		<Box className='assessment-area-top'>
 			<Box className='assessment-area-top-left'>
@@ -46,7 +58,8 @@ export const AssessmentHeader = (props: any) => {
 						!props.fromTeamAssessment || (props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
 					}`}
 					onClick={() => {
-						employeeAssessmentResponse.isSelfAssessmentDone && props.setShowManagerEvaluation(!props.showManagerEvaluation);
+						employeeAssessmentResponse.isSelfAssessmentDone &&
+							props.setShowManagerEvaluation(!props.showManagerEvaluation);
 					}}
 				>
 					<Box className='box-head'>
@@ -70,7 +83,8 @@ export const AssessmentHeader = (props: any) => {
 						props.fromTeamAssessment || (!props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
 					}`}
 					onClick={() => {
-						employeeAssessmentResponse.isManagerAssessmentDone && props.setShowManagerEvaluation(!props.showManagerEvaluation);
+						employeeAssessmentResponse.isManagerAssessmentDone &&
+							props.setShowManagerEvaluation(!props.showManagerEvaluation);
 					}}
 				>
 					<Box className='box-head'>
@@ -178,7 +192,7 @@ export const AssessmentHeader = (props: any) => {
 			</Box>
 			<Box className='assessment-area-top-right'>
 				<Box className='assessment-right-box'>
-					<Box className='box-content'>
+					<Box className='box-content' onClick={handleSnapshot}>
 						<Box className='icon performance-icon'>
 							<PerformanceIcon />
 						</Box>
@@ -194,6 +208,14 @@ export const AssessmentHeader = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
+
+			<UserSnapshotDrawer
+				openSnapshot={openSnapshot}
+				selectedUser={userDetail}
+				performanceCycle={performanceCycle}
+				handleDrawerClose={handleDrawerClose}
+				isTeamAssessment={false}
+			/>
 		</Box>
 	);
 };
