@@ -89,7 +89,7 @@ export const TeamsAssessment = (props: any) => {
 	useEffect(() => {
 		if (userList.length > 0) {
 			// if (user.isManagerAssessmentCompleted) {
-			if (!teamAssessmentResponse.isSelfRatingPercentage) {
+			if (teamAssessmentResponse.isSelfRatingPercentage) {
 				let findStatus: any = userList.find(
 					(user: any) => user.isChecked && user.isManagerAssessmentCompleted && user.isSelfAssessmentCompleted
 				);
@@ -99,7 +99,6 @@ export const TeamsAssessment = (props: any) => {
 					setShowFinalAssessmentBtn(false);
 				}
 			} else {
-				debugger;
 				let findChecked = userList.filter((item: any) => item.isChecked);
 				let findStatus = userList.filter((user: any) => {
 					if (user.isChecked && user.isManagerAssessmentCompleted) {
@@ -580,21 +579,30 @@ export const TeamsAssessment = (props: any) => {
 															)}
 															<TableCell className='user-col3 manage-assessment-col'>
 																<Box className='cell-wrap'>
-																	{user.isManagerAssessmentCompleted ? (
+																	{user.finalRatingId > 0 ? (
 																		<>
 																			<Typography>{user.managerAssessmentScore}</Typography>
-																			{user.finalRatingId === 0 && (
-																				<OKRButton className={'btn-link edit-button'} text={t('editLabel')} />
-																			)}
+																			<OKRButton className={'btn-link edit-button'} text={t('showBtn')} />
 																		</>
 																	) : (
-																		<OKRButton
-																			className={'btn-link'}
-																			text={t('takeAssessment')}
-																			handleClick={(e: any) => {
-																				teamTakeAssessment(e, user);
-																			}}
-																		/>
+																		<>
+																			{user.isManagerAssessmentCompleted ? (
+																				<>
+																					<Typography>{user.managerAssessmentScore}</Typography>
+																					{user.finalRatingId === 0 && (
+																						<OKRButton className={'btn-link edit-button'} text={t('editLabel')} />
+																					)}
+																				</>
+																			) : (
+																				<OKRButton
+																					className={'btn-link'}
+																					text={t('takeAssessment')}
+																					handleClick={(e: any) => {
+																						teamTakeAssessment(e, user);
+																					}}
+																				/>
+																			)}
+																		</>
 																	)}
 																</Box>
 															</TableCell>
@@ -608,18 +616,38 @@ export const TeamsAssessment = (props: any) => {
 																)}
 															<TableCell className='user-col5'>
 																<Box className='cell-wrap'>
-																	{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
-																		user.finalRatingId <= 0 ? (
-																			<OKRButton className={'btn-link'} text={t('takeAssessment')} />
-																		) : (
-																			<>
-																				<Typography>
-																					{user.finalScore}% <span className='short-text'>{user.finalRating}</span>
-																				</Typography>
-																			</>
-																		)
+																	{teamAssessmentResponse?.isSelfRatingPercentage ? (
+																		<>
+																			{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
+																				user.finalRatingId <= 0 ? (
+																					<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+																				) : (
+																					<>
+																						<Typography>
+																							{user.finalScore}% <span className='short-text'>{user.finalRating}</span>
+																						</Typography>
+																					</>
+																				)
+																			) : (
+																				''
+																			)}
+																		</>
 																	) : (
-																		''
+																		<>
+																			{user.isManagerAssessmentCompleted ? (
+																				user.finalRatingId <= 0 ? (
+																					<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+																				) : (
+																					<>
+																						<Typography>
+																							{user.finalScore}% <span className='short-text'>{user.finalRating}</span>
+																						</Typography>
+																					</>
+																				)
+																			) : (
+																				''
+																			)}
+																		</>
 																	)}
 																</Box>
 															</TableCell>

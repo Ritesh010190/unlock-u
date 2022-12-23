@@ -14,14 +14,14 @@ import { useTranslation } from 'react-i18next';
 import { Enums } from '../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { getSnapShotData } from '../../../action/perform';
-import { showLoader } from '../../../action/common';
 import { OkrStatus } from '../../Common/OkrStatus';
 
 export const Snapshot = (props: any) => {
-	const { user, isTeamAssessment, performanceCycleId, setLoader } = props;
+	const { user, isTeamAssessment, performanceCycleId, setLoader, loader } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [snapshotData, setSnapshotData] = useState<any>({});
+	const [dataLoaded, setDataLoaded] = useState<any>(false);
 	useEffect(() => {
 		// Call snapshot API
 		getData();
@@ -36,6 +36,7 @@ export const Snapshot = (props: any) => {
 		let response: any = await dispatch(getSnapShotData(data));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			setLoader(false);
+			setDataLoaded(true);
 			setSnapshotData(response.data.entity);
 		}
 	};
@@ -65,44 +66,53 @@ export const Snapshot = (props: any) => {
 						</Box>
 					</Box>
 				)}
-				<Box className='snapshot-chart-area drawer-horizontal-space'>
-					{snapshotData &&
-					snapshotData.allPerformanceOkrProgressResponse &&
-					snapshotData.allPerformanceOkrProgressResponse.length > 0 ? (
-						<>
-							{snapshotData.allPerformanceOkrProgressResponse.map((item: any, index: number) => (
-								<>
-									<Box className='quarter-info-txt'>
-										<Typography>
-											{item.cycle}, {item.year}
-										</Typography>
-									</Box>
-									<Box className='snapshot-chart-box radial-chart-box'>
-										<Box>
-											<Typography variant='h6'>{t('myProgressLabel')}</Typography>
-											<ReportsGaugeChart
-												isOrgReport={true}
-												progress={item?.score}
-												// memberCount={orgData?.entity?.memberCount}
-												okrCount={item?.objectiveCount}
-												krCount={item?.keyResultCount}
-												opacity={0.5}
-												radialCount={Enums.ONE}
-												colors={[`#${item.progressCode}`]}
-												labels={['Performance']}
-												chartHight={'140'}
-												paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
-											/>
+
+				{dataLoaded && (
+					<Box className='snapshot-chart-area drawer-horizontal-space'>
+						{snapshotData &&
+						snapshotData.allPerformanceOkrProgressResponse &&
+						snapshotData.allPerformanceOkrProgressResponse.length > 0 ? (
+							<>
+								{snapshotData.allPerformanceOkrProgressResponse.map((item: any, index: number) => (
+									<>
+										<Box className='quarter-info-txt'>
+											<Typography>
+												{item.cycle}, {item.year}
+											</Typography>
 										</Box>
-										<OkrStatus {...props} data={item} />
-									</Box>
-								</>
-							))}
-						</>
-					) : (
-						<></>
-					)}
-				</Box>
+										<Box className='snapshot-chart-box radial-chart-box'>
+											{item?.objectiveCount ? (
+												<>
+													<Box>
+														<Typography variant='h6'>{t('myProgressLabel')}</Typography>
+														<ReportsGaugeChart
+															isOrgReport={true}
+															progress={item?.score}
+															// memberCount={orgData?.entity?.memberCount}
+															okrCount={item?.objectiveCount}
+															krCount={item?.keyResultCount}
+															opacity={0.5}
+															radialCount={Enums.ONE}
+															colors={[`#${item.progressCode}`]}
+															labels={['Performance']}
+															chartHight={'140'}
+															paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
+														/>
+													</Box>
+													<OkrStatus {...props} data={item} />
+												</>
+											) : (
+												<>No okr in cycle</>
+											)}
+										</Box>
+									</>
+								))}
+							</>
+						) : (
+							<>No Okr record found</>
+						)}
+					</Box>
+				)}
 				<Box className='feedback-states-area drawer-horizontal-space'>
 					<Box className={`feedback-state-box`}>
 						<Typography variant='h2' className='feedback-state-title'>

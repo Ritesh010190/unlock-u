@@ -1,55 +1,66 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Link, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
+import * as Moment from 'moment';
+import { extendMoment } from 'moment-range';
+import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../../../config/svg/GlobalSvg';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
 import { GeneralSettings } from './GeneralSettings';
 import { PerformanceInputStream } from './PerformanceInputsStream';
 import { OKRButton } from '../../../../Common/OKRButton';
-import { InformationIcon, TemplateIcon } from '../../../../../config/svg/CommonSvgIcon';
+import { TemplateIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { CompetencyRatingSettings } from './CompetencyRatingSettings';
 import { DeleteIcon, DraftIcon } from '../../../../../config/svg/CommonSvg';
 import { InformationMessage } from '../../../CommonComponent/InformationMessage';
-import { formatFeedbackDate } from '../../../../../config/utils';
+import { checkSupportPermissionType, formatDate, formatFeedbackDate } from '../../../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import {
-	addPerformanceCycle,
+	cycleDateOverlap,
 	performanceRoleAssigned,
 	performanceRoleAssignedForCodeValue,
 } from '../../../../../action/adminSettings';
 import { getLocalStorageItem } from '../../../../../services/StorageService';
+import { supportModuleAlign } from '../../../AdminConstant';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
-	const { setSettingDropdownSelected, type, handleManageReviewForm } = props;
+	const {
+		type,
+		editableDetails,
+		handleManageReviewForm,
+		handlePerformanceReviewForm,
+		handleBackButtonClick,
+		handleDeletePerformanceReviewForm,
+		setLoader,
+		loader,
+	} = props;
+
+	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
+
 	const {
 		performanceReviewRoleList,
 		performanceReviewRoleError,
 		performanceReviewCoreValueList,
 		performanceReviewCoreValueError,
 	} = useSelector((state: any) => state?.adminSettingReducer);
+
+	const staticErrorObj = {
+		error: '',
+		helperText: '',
+		type: '',
+	};
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 	const [isDraftCreated, setIsDraftCreated] = useState<boolean>(false);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const [performanceFormData, setPerformanceFormData] = useState<any>({});
-	const [performanceReviewError, setPerformanceReviewError] = useState<any>({
-		error: '',
-		helperText: '',
-		type: '',
-	});
-	const [cycleDurationError, setCycleDurationError] = useState<any>({
-		error: '',
-		helperText: '',
-		type: '',
-	});
-	const [completeByError, setCompleteByError] = useState<any>({
-		error: '',
-		helperText: '',
-		type: '',
-	});
+	const [performanceReviewError, setPerformanceReviewError] = useState<any>(staticErrorObj);
+	const [cycleDurationError, setCycleDurationError] = useState<any>(staticErrorObj);
+	const [completeByError, setCompleteByError] = useState<any>(staticErrorObj);
 	const [totalValueCount, setTotalValueCount] = useState<number>(0);
 
 	useEffect(() => {
@@ -66,22 +77,32 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				excludedEmployeeId: [],
 				isOneToOneReview: true,
 				isOkrProgressPercentage: true,
-				okrProgressPercentage: 33.33,
+				okrProgressPercentage: 0,
 				isSelfRatingPercentage: true,
-				selfRatingPercentage: 33.33,
+				selfRatingPercentage: 0,
 				isManagerRatingPercentage: true,
-				managerRatingPercentage: 33.33,
+				managerRatingPercentage: 0,
 			});
 			setIsDraftCreated(false);
-		} else if (type === 'edit') {
+		} else if (type === 'Clone') {
+			performanceCycleExcludeEmployeeListDetails(editableDetails);
+			setIsDraftCreated(false);
+		} else if (type === 'Edit') {
+			performanceCycleExcludeEmployeeListDetails(editableDetails);
+			setIsDraftCreated(true);
+		} else if (type === 'View') {
+			performanceCycleExcludeEmployeeListDetails(editableDetails);
 			setIsDraftCreated(true);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [type]);
 
 	useEffect(() => {
 		let totalValue = 0;
-		if (performanceFormData?.isOkrProgressPercentage) {
-			totalValue = totalValue + parseFloat(performanceFormData?.okrProgressPercentage);
+		if (checkSupportPermissionType(supportModuleAlign)) {
+			if (performanceFormData?.isOkrProgressPercentage) {
+				totalValue = totalValue + parseFloat(performanceFormData?.okrProgressPercentage);
+			}
 		}
 		if (performanceFormData?.isSelfRatingPercentage) {
 			totalValue = totalValue + parseFloat(performanceFormData?.selfRatingPercentage);
@@ -93,6 +114,74 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		setTotalValueCount(totalValue);
 	}, [performanceFormData]);
 
+	const performanceCycleExcludeEmployeeListDetails = async (cycleDetails: any) => {
+		// console.log('performanceCycleExcludeEmployeeListDetails ===> ', cycleDetails);
+		setPerformanceFormData({
+			performanceReviewName: cycleDetails?.name || '',
+			excludedUsersList: cycleDetails?.excludedUsersList || [],
+			excludedEmployeeId: cycleDetails?.excludedEmployeeId || [],
+			isOneToOneReview: cycleDetails?.isOneToOneReview || false,
+			isOkrProgressPercentage: checkSupportPermissionType(supportModuleAlign)
+				? cycleDetails?.isOkrProgressPercentage || false
+				: false,
+			okrProgressPercentage: checkSupportPermissionType(supportModuleAlign)
+				? cycleDetails?.okrProgressPercentage || 0
+				: 0,
+			isSelfRatingPercentage: cycleDetails?.isSelfRatingPercentage || false,
+			selfRatingPercentage: cycleDetails?.selfRatingPercentage || 0,
+			isManagerRatingPercentage: true,
+			managerRatingPercentage: cycleDetails?.managerRatingPercentage || 100,
+		});
+		setSelectedDateRange(
+			cycleDetails?.startDate && cycleDetails?.endDate
+				? moment().range(new Date(cycleDetails?.startDate), new Date(cycleDetails?.endDate))
+				: null
+		);
+		setCompleteBy(cycleDetails?.reviewDate ? moment(new Date(cycleDetails?.reviewDate)) : null);
+	};
+	const handleDateOverlapCheck = async (range: any, start: any, end: any) => {
+		if (range && start && end) {
+			setLoader(true);
+			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}`; // 12-02-2222 12-02-2222
+			const response: any = await dispatch(cycleDateOverlap(queryParams));
+			if (response) {
+				if (response?.data && response?.data?.status === 200) {
+					const { entity, isSuccess } = response?.data || {};
+					if (entity && isSuccess) {
+						range && setSelectedDateRange(range);
+						setCompleteBy(null);
+					} else {
+						const { messageList } = response.data;
+						const keys = Object.keys(messageList);
+						const messages = keys.map((item) => messageList[item]);
+						enqueueSnackbar(messages || 'Error occurred while fetching detail', {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+					}
+				} else {
+					const { messageList } = response.data;
+					const keys = Object.keys(messageList);
+					const messages = keys.map((item) => messageList[item]);
+					enqueueSnackbar(messages || 'Error occurred while fetching detail', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+					// setCycleDurationError({
+					// 	error: 'Please enter Cycle Duration Date',
+					// 	helperText: 'Please enter Cycle Duration Date',
+					// 	type: 'startDate',
+					// });
+				}
+			} else {
+				enqueueSnackbar('Error occurred while fetching detail', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+			setLoader(false);
+		}
+	};
 	const validateForm = () => {
 		if (!performanceFormData?.performanceReviewName) {
 			setPerformanceReviewError({
@@ -124,13 +213,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			return true;
 		}
 	};
-
-	const handleBackButtonClick = () => {
-		setSettingDropdownSelected(false);
-	};
-
-	const submitPerformanceReviewCreateRequest = async () => {
+	const submitPerformanceReviewCreateRequest = async (statusType: number) => {
 		if (validateForm() && totalValueCount === 100) {
+			setLoader(true);
 			setCycleDurationError({
 				error: '',
 				helperText: '',
@@ -144,35 +229,29 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			const startDate = selectedDateRange?.start?._d || new Date();
 			const endDate = selectedDateRange?.end?._d || new Date();
 			const reviewDate = completeByDate?._d || new Date();
-			const requestPayload = {
+			const requestPayload: any = {
 				name: performanceFormData?.performanceReviewName ? performanceFormData.performanceReviewName.trim() : '',
 				startDate: formatFeedbackDate(startDate),
 				endDate: formatFeedbackDate(endDate),
 				reviewDate: formatFeedbackDate(reviewDate),
 				isOneToOneReview: performanceFormData?.isOneToOneReview || false,
 				isOkrProgressPercentage: performanceFormData?.isOkrProgressPercentage || false,
-				okrProgressPercentage: performanceFormData?.okrProgressPercentage || 0,
-				isSelfRatingPercentage: performanceFormData?.isSelfRatingPercentage || true,
-				selfRatingPercentage: performanceFormData?.selfRatingPercentage || 0,
-				managerRatingPercentage: performanceFormData?.managerRatingPercentage || 0,
+				okrProgressPercentage: parseFloat(performanceFormData?.okrProgressPercentage) || 0,
+				isSelfRatingPercentage: performanceFormData?.isSelfRatingPercentage || false,
+				selfRatingPercentage: parseFloat(performanceFormData?.selfRatingPercentage) || 0,
+				managerRatingPercentage: parseFloat(performanceFormData?.managerRatingPercentage) || 0,
 				ratingFormType: 1,
-				performanceRoleLinkedFormRequest: [
-					{
-						performanceRoleLinkedFormId: 0,
-						performanceRoleId: 0,
-						ratingFormId: 0,
-						ratingFormName: '',
-					},
-				],
+				performanceRoleLinkedFormRequest: [],
 				excludedEmployeeId: performanceFormData?.excludedEmployeeId,
 			};
+			if (type === 'Edit' && editableDetails) {
+				requestPayload.status = statusType;
+				requestPayload.performanceCycleId = editableDetails?.performanceCycleId || 0;
+			}
 
-			console.log(requestPayload);
-			// const response: any = await dispatch(addPerformanceCycle(requestPayload));
-			// if(response) {}
+			handlePerformanceReviewForm(requestPayload, type);
 		}
 	};
-
 	const handlePerformanceReviewValueChange = (event: any) => {
 		const { value, name, checked } = event?.target;
 		const regexp = /^[0-9\\.b]+$/;
@@ -216,14 +295,13 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 	const savePerformanceAsDraft = (e: any) => {
-		console.log('Draft ===> ', performanceFormData);
-		submitPerformanceReviewCreateRequest();
+		!loader && submitPerformanceReviewCreateRequest(1);
 	};
 	const savePerformanceAsPublish = (e: any) => {
-		console.log('Publish ===> ', performanceFormData);
+		!loader && submitPerformanceReviewCreateRequest(2);
 	};
 	const deletePerformance = (e: any) => {
-		console.log('Delete ===> ', performanceFormData);
+		!loader && handleDeletePerformanceReviewForm(performanceFormData, editableDetails, type);
 	};
 
 	return (
@@ -237,7 +315,15 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							</Link>
 						</Typography>
 					</Box>
-					<Typography variant='h2'>{t('addPerformReview')}</Typography>
+					<Typography variant='h2'>
+						{type === 'Add'
+							? t('addPerformReview')
+							: type === 'Edit'
+							? t('editPerformReview')
+							: type === 'Clone'
+							? t('clonePerformReview')
+							: t('viewPerformReview')}
+					</Typography>
 				</Box>
 			</Box>
 			<Box className='perform-card'>
@@ -254,6 +340,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
 					selectedDateRange={selectedDateRange}
 					setSelectedDateRange={setSelectedDateRange}
+					handleDateOverlapCheck={handleDateOverlapCheck}
 					completeByDate={completeByDate}
 					setCompleteBy={setCompleteBy}
 					currentCycleDetails={currentCycleDetails}
@@ -281,6 +368,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					</Box>
 
 					<OKRButton
+						disabled={type === 'View' ? true : false}
 						handleClick={handleManageReviewForm}
 						className={'btn-link'}
 						icon={<TemplateIcon />}
@@ -300,7 +388,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='add-perform-action'>
 				<OKRButton
-					disabled={!isDraftCreated}
+					disabled={!isDraftCreated || loader}
 					icon={<DeleteIcon />}
 					handleClick={deletePerformance}
 					className={'btn-link'}
@@ -310,13 +398,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				<Box>
 					<OKRButton
 						icon={<DraftIcon />}
+						disabled={type === 'View' || loader ? true : false}
 						handleClick={savePerformanceAsDraft}
 						className={'btn-link'}
 						id={'btn-save-draft'}
 						text={t('saveDraft')}
 					/>
 					<OKRButton
-						disabled={!isDraftCreated}
+						disabled={!isDraftCreated || type === 'View' || loader ? true : false}
 						handleClick={savePerformanceAsPublish}
 						className={'btn-primary'}
 						id={'btn-publish'}

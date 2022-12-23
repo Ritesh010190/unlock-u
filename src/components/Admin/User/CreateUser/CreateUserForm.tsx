@@ -36,6 +36,8 @@ import { OKRButton } from '../../../Common/OKRButton';
 import '../../../../styles/pages/admin/users.scss';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { PerformanceIcon } from '../../../../config/svg/CommonSvg';
+import { useDispatch } from 'react-redux';
+import { performanceRoleDetail } from '../../../../action/adminSettings';
 
 export const CreateUserForm: React.FC<any> = (props) => {
 	const {
@@ -54,6 +56,7 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		licenseDetails,
 		getLicenseDetails,
 		licenseDetailsStatus,
+		isExcludeFromCurrentPerformanceCycleShow,
 	} = props;
 	const [designationList, setDesignationList] = useState<string[]>([]);
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
@@ -64,6 +67,9 @@ export const CreateUserForm: React.FC<any> = (props) => {
 		team: false,
 		roleId: false,
 	});
+	const [performanceRoleNameList, setPerformanceRoleName] = useState<string[]>([]);
+
+	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const [isEditField, setIsEditField] = useState<boolean>(false);
 	useEffect(() => {
@@ -148,6 +154,28 @@ export const CreateUserForm: React.FC<any> = (props) => {
 			let resp = await getDesignation(`designation=${value}`);
 			if (resp.data.status === 200) {
 				setDesignationList(resp.data.entityList);
+			}
+		}
+	};
+	const handlePerformanceRoleNameThrottled = (e: any) => {
+		e.preventDefault();
+		const { value } = e.target;
+		delayedPerformanceRoleNameQuery(value);
+	};
+	const delayedPerformanceRoleNameQuery = useCallback(
+		_.debounce((q) => onPerformanceRoleChange(q), 500),
+		[]
+	);
+	const onPerformanceRoleChange = async (value: string) => {
+		if (value) {
+			const resp: any = await dispatch(performanceRoleDetail(`performanceRole=${value}`));
+			if (resp && resp?.data && resp?.data?.status === 200) {
+				const { entityList } = resp.data || {};
+				let roleName = [];
+				if (entityList && entityList.length > 0) {
+					roleName = entityList.map((item: any) => item.performanceRoleName);
+				}
+				setPerformanceRoleName(roleName || []);
 			}
 		}
 	};
@@ -463,10 +491,10 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									className='autocomplete-text helperText-bottom'
 									classes={{ popper: 'autocomplete-popper' }}
 									disableClearable
-									options={designationList}
-									value={getUserFieldData(userDataFields.designation)}
+									options={performanceRoleNameList}
+									value={getUserFieldData(userDataFields.performanceRoleName)}
 									onChange={(e, newValue) => {
-										setUserFieldData(userDataFields.designation, newValue);
+										setUserFieldData(userDataFields.performanceRoleName, newValue);
 									}}
 									renderInput={(params: any) => (
 										<TextField
@@ -478,16 +506,22 @@ export const CreateUserForm: React.FC<any> = (props) => {
 												</Fragment>
 											}
 											onChange={(e) => {
-												handleDesignationThrottled(e);
-												setUserFieldData(userDataFields.designation, e.target.value);
+												handlePerformanceRoleNameThrottled(e);
+												setUserFieldData(userDataFields.performanceRoleName, e.target.value);
 											}}
-											error={(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+											error={
+												(formError[userDataFields.performanceRoleName] &&
+													formError[userDataFields.performanceRoleName]) ||
+												''
+											}
 											helperText={
-												formError[userDataFields.designation] &&
-												formError[userDataFields.designation] && (
+												formError[userDataFields.performanceRoleName] &&
+												formError[userDataFields.performanceRoleName] && (
 													<>
 														<ErrorIcon />
-														{(formError[userDataFields.designation] && formError[userDataFields.designation]) || ''}
+														{(formError[userDataFields.performanceRoleName] &&
+															formError[userDataFields.performanceRoleName]) ||
+															''}
 													</>
 												)
 											}
@@ -498,20 +532,27 @@ export const CreateUserForm: React.FC<any> = (props) => {
 										/>
 									)}
 								/>
-								<FormControlLabel
-									control={
-										<Checkbox
-											name='exclude-current-cycle'
-											//checked={true}
-											//onChange={}
-											icon={<BorderCheckboxIcon />}
-											checkedIcon={<CheckedIcon />}
-											id={'exclude-current-cycle'}
-										/>
-									}
-									className={'exclude-check-box'}
-									label={t('excludeCurrentCycle')}
-								/>
+								{isExcludeFromCurrentPerformanceCycleShow ? (
+									<FormControlLabel
+										control={
+											<Checkbox
+												name='exclude-current-cycle'
+												checked={getUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle)}
+												onChange={(e: any) => {
+													const { checked } = e?.target;
+													setUserFieldData(userDataFields.isExcludeFromCurrentPerformanceCycle, checked || false);
+												}}
+												icon={<BorderCheckboxIcon />}
+												checkedIcon={<CheckedIcon />}
+												id={'exclude-current-cycle'}
+											/>
+										}
+										className={'exclude-check-box'}
+										label={t('excludeCurrentCycle')}
+									/>
+								) : (
+									<></>
+								)}
 							</Box>
 						</Box>
 						{(!isTrialVersion() || isEditForm === true) && (

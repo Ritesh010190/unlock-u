@@ -22,6 +22,7 @@ export const UserSnapshotDrawer = (props: any) => {
 						isTeamAssessment={isTeamAssessment}
 						performanceCycleId={performanceCycle?.performanceCycleId}
 						setLoader={setLoader}
+						loader={loader}
 					/>
 				</Box>
 			}

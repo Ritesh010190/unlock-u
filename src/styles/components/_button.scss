@@ -254,6 +254,15 @@ body {
 		svg {
 			width: 14px;
 		}
+		&.Mui-disabled {
+			animation: none;
+			opacity: 0.6;
+			svg {
+				path {
+					fill: $color-white;
+				}
+			}
+		}
 	}
 	///////  from old base.scss
 	.drawer-close-btn {

@@ -15,7 +15,8 @@ export const AssessmentQuesList: React.FC<any> = (props: any) => {
 		handleQuestionNameChange,
 		handleQuestionDelete,
 		assessmentEvaluationQuesError,
-		assessmentFeedbackQuesError,
+		// assessmentFeedbackQuesError,
+		setAssessmentEvaluationQuesError,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -33,6 +34,13 @@ export const AssessmentQuesList: React.FC<any> = (props: any) => {
 				variant: 'error',
 				autoHideDuration: 5000,
 			});
+			setTimeout(() => {
+				setAssessmentEvaluationQuesError({
+					error: '',
+					helperText: '',
+					type: '',
+				});
+			}, 3000);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [assessmentEvaluationQuesError]);
