@@ -148,7 +148,7 @@
 			@include align-items(flex-start);
 		}
 		.import-obj-col {
-			flex-direction: column;
+			@include flex-direction(column);
 		}
 		.import-obj-col,
 		.import-kr-col {

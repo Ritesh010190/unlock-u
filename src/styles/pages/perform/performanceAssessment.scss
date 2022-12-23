@@ -201,3 +201,33 @@
 		}
 	}
 }
+.assessment-no-record {
+	padding-top: 100px;
+	@include flex;
+	@include justify-content(center);
+	text-align: center;
+	.request1on1-messg {
+		padding: 25px 0;
+		@include flex;
+		button {
+			margin-right: 5px;
+			padding: 0;
+			color: $color-primary1;
+			line-height: $line-height2;
+			svg {
+				margin-right: 5px;
+				width: 14px;
+				height: 14px;
+				path {
+					fill: $color-primary1;
+				}
+			}
+			&:hover {
+				background-color: transparent;
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
+		}
+	}
+}
