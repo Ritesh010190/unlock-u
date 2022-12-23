@@ -17,7 +17,7 @@ import React, { useState, useEffect, Fragment } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Rating } from '@material-ui/lab';
-import { getUserName } from '../../../config/utils';
+import { getRatingDetails, getUserName } from '../../../config/utils';
 import { saveRatingFeedbackAPI } from '../../../services/OkrService';
 import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
@@ -47,7 +47,6 @@ export const MultipleAssessment = (props: any) => {
 	const [submitMode, setSubmitMode] = useState<any>(null);
 	const [validData, setValidData] = useState<any>(false);
 	const { enqueueSnackbar } = useSnackbar();
-	const [hover, setHover] = React.useState<number>(-1);
 
 	useEffect(() => {
 		if (multipleAssessmentResponse.length) {
@@ -395,7 +394,7 @@ export const MultipleAssessment = (props: any) => {
 																									/>
 																									{item.ratingValue !== null && (
 																										<Typography variant='h6'>
-																											{ratingLabelsData[hover !== -1 ? hover : item.ratingValue]}
+																											{getRatingDetails(item.ratingValue)}
 																										</Typography>
 																									)}
 																								</Box>

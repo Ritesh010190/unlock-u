@@ -22,15 +22,16 @@ import { Rating } from '@material-ui/lab';
 import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { getUserName } from '../../../config/utils';
+import { getRatingDetails, getUserName } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
-import { saveSelfAssessment } from '../../../action/perform';
+import { resetTeamAssessmentList, saveMultipleEmployeesRating, saveSelfAssessment } from '../../../action/perform';
+import _ from 'lodash';
 
 export const AssessmentQuestion = (props: any) => {
 	const { t } = useTranslation();
-	const { employeeAssessmentResponse } = props;
+	const { employeeAssessmentResponse, employeeAssessment } = props;
 	const [questionList, setQuestionList] = useState<any>({});
 	const [multipleAssessResponse, setMultipleAssessResponse] = useState<any>([]);
 	const [employeeList, setEmployeeList] = useState<any>([]);
@@ -41,13 +42,13 @@ export const AssessmentQuestion = (props: any) => {
 	const [hover, setHover] = React.useState<number>(-1);
 
 	useEffect(() => {
-		if (employeeAssessmentResponse) {
+		if (employeeAssessment) {
 			let ratingQuestions: any = [];
 			let feedbackQuestions: any = [];
-			let responseData = JSON.parse(JSON.stringify(employeeAssessmentResponse));
+			let responseData = JSON.parse(JSON.stringify(employeeAssessment));
 			let getRatingQuestion = responseData.filter((question: any, index: number) => {
 				if (index === 0) {
-					question.employeeAssessmentQuestions.filter((item: any) => {
+					question.employeeQuestions.filter((item: any) => {
 						if (item.questionsType === 1) {
 							ratingQuestions.push(item);
 							return item;
@@ -65,7 +66,7 @@ export const AssessmentQuestion = (props: any) => {
 			});
 			setMultipleAssessResponse(responseData);
 		}
-	}, [employeeAssessmentResponse]);
+	}, [employeeAssessment]);
 
 	const handleUpdateRating = (
 		e: any,
@@ -76,10 +77,10 @@ export const AssessmentQuestion = (props: any) => {
 		type?: any
 	) => {
 		let dataObj: any = [...multipleAssessResponse];
-		dataObj[questionIndex].employeeAssessmentQuestions[indexRating].ratingValue = value;
+		dataObj[questionIndex].employeeQuestions[indexRating].ratingValue = value;
 		//let empoyeeId = dataObj[questionIndex].employeeDetailsResponse.employeeId;
 		if (type === 'feedback') {
-			if (employeeAssessmentResponse[questionIndex].employeeAssessmentQuestions[indexRating].ratingValue !== value) {
+			if (employeeAssessment[questionIndex].employeeQuestions[indexRating].ratingValue !== value) {
 				setMultipleAssessResponse(dataObj);
 				//saveRatingAndFeedback(item, empoyeeId);
 			}
@@ -91,51 +92,102 @@ export const AssessmentQuestion = (props: any) => {
 
 	const handleFeedbackUpdate = (e: any, value: any, item: any, questionIndex: number, index: number) => {
 		let dataObj: any = [...multipleAssessResponse];
-		dataObj[questionIndex].employeeAssessmentQuestions[index].ratingValue = value;
+		dataObj[questionIndex].employeeQuestions[index].ratingValue = value;
 		setMultipleAssessResponse(dataObj);
 		// saveRatingAndFeedback(item);
 	};
 
-	const saveRating = async () => {
+	const saveRating = async (saveLater: boolean) => {
 		dispatch(showLoader(true));
-		let data = {
-			ratingAssessmentId: employeeAssessmentResponse[0].ratingAssessmentId,
-			employeeId: employeeAssessmentResponse[0].employeeId,
-			reportingTo: employeeAssessmentResponse[0].reportingTo,
-			performanceCycleId: performanceCycle?.performanceCycleId,
-			isRequestOneToOneDone: employeeAssessmentResponse[0].isRequestOneToOne,
-			isSelfAssessmentDone: employeeAssessmentResponse[0].isSelfAssessmentDone,
-			selfAssessmentScore: employeeAssessmentResponse[0].selfAssessmentScore,
-			isManagerAssessmentDone: employeeAssessmentResponse[0].isManagerAssessmentDone,
-			managerSelfAssessmentScore: employeeAssessmentResponse[0].managerAssessmentScore,
-			commitedOkrScore: employeeAssessmentResponse[0].okrScore,
-			finalRatingId: employeeAssessmentResponse[0].finalRatingId,
-			finalScore: employeeAssessmentResponse[0].finalScore,
-			status: employeeAssessmentResponse[0].status,
-			selfRatingAssessmentDetailRequest: multipleAssessResponse[0].employeeAssessmentQuestions.map((item: any) => {
-				return {
-					...item,
-					ratingAssessmentType: 1,
-					ratingValue: item.ratingValue + '',
-				};
-			}),
-		};
-		let response: any = await dispatch(saveSelfAssessment(data));
-		if (response.data.status === Enums.STATUS_SUCCESS) {
-			dispatch(showLoader(false));
-			props.getEmployeeList();
+		if (props.fromTeamAssessment) {
+			handleSubmit(saveLater);
+		} else {
+			let data = {
+				ratingAssessmentId: employeeAssessmentResponse.ratingAssessmentId,
+				employeeId: employeeAssessmentResponse.employeeId,
+				reportingTo: employeeAssessmentResponse.reportingTo,
+				performanceCycleId: performanceCycle?.performanceCycleId,
+				isRequestOneToOneDone: employeeAssessmentResponse.isRequestOneToOne,
+				isSelfAssessmentDone: employeeAssessmentResponse.isSelfAssessmentDone,
+				selfAssessmentScore: employeeAssessmentResponse.selfAssessmentScore,
+				isManagerAssessmentDone: employeeAssessmentResponse.isManagerAssessmentDone,
+				managerSelfAssessmentScore: employeeAssessmentResponse.managerAssessmentScore,
+				commitedOkrScore: employeeAssessmentResponse.okrScore,
+				finalRatingId: employeeAssessmentResponse.finalRatingId,
+				finalScore: employeeAssessmentResponse.finalScore,
+				status: saveLater ? 1 : 2,
+				ratingAssessmentType: 1,
+				selfRatingAssessmentDetailRequest: multipleAssessResponse[0].employeeQuestions.map((item: any) => {
+					return {
+						...item,
+						ratingAssessmentType: 1,
+						ratingValue: item.ratingValue + '',
+					};
+				}),
+			};
+			let response: any = await dispatch(saveSelfAssessment(data));
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				dispatch(showLoader(false));
+				if (!saveLater) {
+					enqueueSnackbar(`${t('selfAssessmentSaved')}`, {
+						variant: 'success',
+						autoHideDuration: 5000,
+					});
+				} else {
+					enqueueSnackbar(`${t('dataSavedSuccess')}`, {
+						variant: 'success',
+						autoHideDuration: 5000,
+					});
+				}
+				props.getEmployeeList();
+			}
 		}
 	};
-	const labels: any = {
-		1: 'Poor',
-		2: 'Unsatisfied',
-		3: 'Satisfied',
-		4: 'Very Satisfied',
-		5: 'Outstanding',
-	};
-	const IconContainer = (props: any) => {
-		const { value, ...other } = props;
-		return <span {...other} />;
+	const handleSubmit = async (saveLater: boolean) => {
+		dispatch(showLoader(true));
+		let saveDataObj = multipleAssessResponse[0].employeeQuestions.map((ques: any) => {
+			return {
+				...ques,
+				status: saveLater ? 1 : 2,
+				employeeId: employeeAssessmentResponse.employeeId,
+				ratingAssessmentType: 2,
+				ratingValue: ques.ratingValue.toString(),
+				performanceCycleId: performanceCycle.performanceCycleId,
+			};
+		});
+		let flatArray = _.flatten(saveDataObj);
+		let response: any = await dispatch(saveMultipleEmployeesRating(flatArray));
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			props.getEmployeeList();
+			if (!saveLater) {
+				enqueueSnackbar(`${t('managerAssessmentSaved')}`, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+			} else {
+				enqueueSnackbar(`${t('dataSavedSuccess')}`, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+			}
+		} else {
+			if (response?.data?.messageList) {
+				if (response?.data?.messageList.message) {
+					enqueueSnackbar(`${response?.data?.messageList.message}`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				} else {
+					const responseAPI = response?.data?.messageList;
+					const keys = Object.keys(responseAPI);
+					const messages = keys.map((item) => responseAPI[item]);
+					enqueueSnackbar(`${messages}`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
+			}
+		}
 	};
 
 	return (
@@ -151,10 +203,10 @@ export const AssessmentQuestion = (props: any) => {
 				<Typography variant='h2'>{t('selfAssessment')}</Typography>
 			</Box>
 			<Box className='perform-assess-content-area'>
-				<Box className='assessment-ques-list-area'>
+				<Box className='assessment-ques-list-area self-assessment-list'>
 					<TableContainer>
 						<Table stickyHeader>
-							<TableHead>
+							{/* <TableHead>
 								<TableRow className='assessment-table-head'>
 									<TableCell>
 										<Box className='cell-wrap'>
@@ -188,11 +240,11 @@ export const AssessmentQuestion = (props: any) => {
 											</TableCell>
 										))}
 								</TableRow>
-							</TableHead>
+							</TableHead> */}
 							<TableBody>
 								<Fragment>
 									<TableRow className='assessment-ques-header'>
-										<TableCell colSpan={employeeList.length + 1}>
+										<TableCell colSpan={3}>
 											<TableRow>
 												<TableCell>
 													<Box className='cell-wrap'>
@@ -203,7 +255,7 @@ export const AssessmentQuestion = (props: any) => {
 										</TableCell>
 									</TableRow>
 									<TableRow className='assessment-ques-list'>
-										<TableCell colSpan={employeeList.length + 1}>
+										<TableCell colSpan={3}>
 											<Table style={{ width: '100%' }}>
 												{questionList?.ratingQuestions &&
 													questionList?.ratingQuestions.length &&
@@ -211,8 +263,12 @@ export const AssessmentQuestion = (props: any) => {
 														<>
 															<TableRow key={index} className='assessment-ques-row'>
 																<TableCell>
-																	<Box className='cell-wrap'>
+																	<Box className='cell-wrap cell-wrap-number'>
 																		<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																	</Box>
+																</TableCell>
+																<TableCell>
+																	<Box className='cell-wrap'>
 																		<Typography>{question.question}</Typography>
 																	</Box>
 																</TableCell>
@@ -221,32 +277,30 @@ export const AssessmentQuestion = (props: any) => {
 																	multipleAssessResponse.map((values: any, questionIndex: number) => (
 																		<TableCell>
 																			<Box className='cell-wrap'>
-																				{values.employeeAssessmentQuestions.map(
+																				{values.employeeQuestions.map(
 																					(item: any, indexRating: number) =>
 																						question.performanceRoleLinkedFormDetailsId ===
 																							item.performanceRoleLinkedFormDetailsId && (
 																							<Box className='assessment-rating-box'>
-																								<Rating
-																									name={
-																										'rating' + item.ratingAssessmentId + indexRating + questionIndex
-																									}
-																									// defaultValue={0}
-																									value={item.ratingValue}
-																									precision={1}
-																									size='large'
-																									icon={<StarFilledIcon />}
-																									emptyIcon={<StarBorderIcon />}
-																									onChange={(e, value) => {
-																										handleUpdateRating(e, value, item, questionIndex, indexRating);
-																									}}
-																									onChangeActive={(event, newHover) => {
-																										setHover(newHover);
-																									}}
-																									IconContainerComponent={IconContainer}
-																								/>
+																								{!props.finalSubmitted && questionIndex == 0 && (
+																										<Rating
+																											name={
+																												'rating' + item.ratingAssessmentId + indexRating + questionIndex
+																											}
+																											// defaultValue={0}
+																											value={item.ratingValue}
+																											precision={1}
+																											size='large'
+																											icon={<StarFilledIcon />}
+																											emptyIcon={<StarBorderIcon />}
+																											onChange={(e, value) => {
+																												handleUpdateRating(e, value, item, questionIndex, indexRating);
+																											}}
+																										/>
+																									)}
 																								{item.ratingValue !== null && (
 																									<Typography variant='h6'>
-																										{labels[hover !== -1 ? hover : item.ratingValue]}
+																										{getRatingDetails(item.ratingValue)}
 																									</Typography>
 																								)}
 																							</Box>
@@ -267,7 +321,7 @@ export const AssessmentQuestion = (props: any) => {
 									{questionList?.feedbackQuestions && questionList?.feedbackQuestions.length > 0 && (
 										<>
 											<TableRow className='assessment-ques-header'>
-												<TableCell colSpan={employeeList.length + 1}>
+												<TableCell colSpan={3}>
 													<TableRow>
 														<TableCell>
 															<Box className='cell-wrap'>
@@ -278,7 +332,7 @@ export const AssessmentQuestion = (props: any) => {
 												</TableCell>
 											</TableRow>
 											<TableRow className='assessment-ques-list'>
-												<TableCell colSpan={employeeList.length + 1}>
+												<TableCell colSpan={3}>
 													<Table style={{ width: '100%' }}>
 														{questionList?.feedbackQuestions &&
 															questionList?.feedbackQuestions.length &&
@@ -286,8 +340,12 @@ export const AssessmentQuestion = (props: any) => {
 																<>
 																	<TableRow key={index} className='assessment-ques-row'>
 																		<TableCell>
-																			<Box className='cell-wrap'>
+																			<Box className='cell-wrap cell-wrap-number'>
 																				<Typography className='assessment-preview-index'>{index + 1}</Typography>
+																			</Box>
+																		</TableCell>
+																		<TableCell>
+																			<Box className='cell-wrap'>
 																				<Typography>{question.question}</Typography>
 																			</Box>
 																		</TableCell>
@@ -295,28 +353,28 @@ export const AssessmentQuestion = (props: any) => {
 																			multipleAssessResponse.map((values: any, questionIndex: number) => (
 																				<TableCell>
 																					<Box className='cell-wrap'>
-																						{values.employeeAssessmentQuestions.map(
+																						{values.employeeQuestions.map(
 																							(item: any, indexRating: number) =>
 																								question.performanceRoleLinkedFormDetailsId ===
 																									item.performanceRoleLinkedFormDetailsId && (
-																									<TextareaAutosize
-																										className='response-input-field'
-																										aria-label='minimum height'
-																										minRows={3}
-																										//readOnly={true}
-																										//disabled={true}
-																										placeholder='Write your response'
-																										onChange={(e) =>
-																											handleFeedbackUpdate(
-																												e,
-																												e.target.value,
-																												item,
-																												questionIndex,
-																												indexRating
-																											)
-																										}
-																										onBlur={(e) => {
-																											/* handleUpdateRating(
+																									<>
+																										{!props.finalSubmitted  && questionIndex == 0 ? (
+																											<TextareaAutosize
+																												className='response-input-field'
+																												aria-label='minimum height'
+																												minRows={3}
+																												placeholder='Write your response'
+																												onChange={(e) =>
+																													handleFeedbackUpdate(
+																														e,
+																														e.target.value,
+																														item,
+																														questionIndex,
+																														indexRating
+																													)
+																												}
+																												onBlur={(e) => {
+																													/* handleUpdateRating(
 																											e,
 																											e.target.value,
 																											item,
@@ -324,10 +382,14 @@ export const AssessmentQuestion = (props: any) => {
 																											indexRating,
 																											'feedback'
 																										) */
-																										}}
-																										name={'feedback' + indexRating}
-																										value={item.ratingValue}
-																									/>
+																												}}
+																												name={'feedback' + indexRating}
+																												value={item.ratingValue}
+																											/>
+																										) : (
+																											<span>{item.ratingValue}</span>
+																										)}
+																									</>
 																								)
 																						)}
 																					</Box>
@@ -355,22 +417,30 @@ export const AssessmentQuestion = (props: any) => {
 								your assessment responses..
 							</Typography>
 						</Box>
-						<Box className='assessment-footer-action'>
-							<OKRButton className='btn-link' icon={<DraftIcon />} id={'btn-save-later'} text={'Submit-Later'} />
-							<OKRButton
-								className='btn-primary'
-								id={'btn-save'}
-								text={'Submit'}
-								handleClick={saveRating}
-								disabled={
-									multipleAssessResponse &&
-									multipleAssessResponse.length > 0 &&
-									multipleAssessResponse[0].employeeAssessmentQuestions.filter((item: any) => {
-										return !item.ratingValue || (item.questionsType === 1 && item.ratingValue === '0');
-									}).length
-								}
-							/>
-						</Box>
+						{!props.finalSubmitted && (
+							<Box className='assessment-footer-action'>
+								<OKRButton
+									className='btn-link'
+									icon={<DraftIcon />}
+									id={'btn-save-later'}
+									text={'Submit-Later'}
+									handleClick={() => saveRating(true)}
+								/>
+								<OKRButton
+									className='btn-primary'
+									id={'btn-save'}
+									text={'Submit'}
+									handleClick={() => saveRating(false)}
+									disabled={
+										multipleAssessResponse &&
+										multipleAssessResponse.length > 0 &&
+										multipleAssessResponse[0].employeeQuestions.filter((item: any) => {
+											return !item.ratingValue || (item.questionsType === 1 && item.ratingValue === '0');
+										}).length
+									}
+								/>
+							</Box>
+						)}
 					</Box>
 				</Box>
 			</Box>

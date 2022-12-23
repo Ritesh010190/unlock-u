@@ -303,9 +303,12 @@ export const TeamsAssessment = (props: any) => {
 		setShowAssessment(true);
 	};
 
-	const backClicked = () => {
+	const backClicked = (resetData = false) => {
 		setSelectedUserAssessment({});
 		setShowAssessment(false);
+		if (resetData) {
+			getTeamAssessList();
+		}
 	};
 
 	return (
@@ -317,7 +320,7 @@ export const TeamsAssessment = (props: any) => {
 				<>
 					<Box className='page-sub-head no-pad-bottom'>
 						<Box className='back-to-main'>
-							<Typography variant='body2' onClick={backClicked}>
+							<Typography variant='body2' onClick={() => backClicked(false)}>
 								<Link id='back-btn'>
 									<BackArrow /> {t('back')}
 								</Link>
@@ -327,27 +330,32 @@ export const TeamsAssessment = (props: any) => {
 							<Box className='user-img'>
 								<Avatar
 									className='avatar-default'
-									key={`user-icon-${selectedUserAssessment.employeeDetailsResponse.employeeId}`}
-									src={selectedUserAssessment.employeeDetailsResponse.imagePath || ''}
+									key={`user-icon-${selectedUserAssessment?.employeeDetailsResponse?.employeeId}`}
+									src={selectedUserAssessment?.employeeDetailsResponse?.imagePath || ''}
 								>
 									{getUserName({
-										firstName: selectedUserAssessment.employeeDetailsResponse.firstName || '',
-										lastName: selectedUserAssessment.employeeDetailsResponse.lastName || '',
-										fullName: selectedUserAssessment.employeeDetailsResponse.label || '',
+										firstName: selectedUserAssessment?.employeeDetailsResponse?.firstName || '',
+										lastName: selectedUserAssessment?.employeeDetailsResponse?.lastName || '',
+										fullName: selectedUserAssessment?.employeeDetailsResponse?.label || '',
 									})}
 								</Avatar>
 							</Box>
 
 							<Box className='user-info-details'>
 								<Typography variant='h4'>
-									{selectedUserAssessment.employeeDetailsResponse.firstName +
+									{selectedUserAssessment?.employeeDetailsResponse?.firstName +
 										' ' +
-										selectedUserAssessment.employeeDetailsResponse.lastName}
+										selectedUserAssessment?.employeeDetailsResponse?.lastName}
 								</Typography>
 							</Box>
 						</Box>
 					</Box>
-					<EmployeeAssessment {...props} employeeId={selectedUserAssessment.employeeDetailsResponse.employeeId} />
+					<EmployeeAssessment
+						{...props}
+						employeeId={selectedUserAssessment?.employeeDetailsResponse?.employeeId}
+						fromTeamAssessment={true}
+						backClicked={backClicked}
+					/>
 				</>
 			)}
 

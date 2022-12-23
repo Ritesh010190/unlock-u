@@ -25,6 +25,7 @@
 			@include custom-scrollbar-small-height;
 		}
 		.assessment-ques-list {
+			position: relative;
 			> .MuiTableCell-root {
 				padding-bottom: 40px;
 			}
@@ -110,7 +111,7 @@
 				.MuiTableCell-root {
 					min-width: 260px;
 					background: $color-bg-form;
-					padding: 15px 30px;
+					padding: 22px 30px;
 					.cell-wrap {
 						.MuiTypography-root {
 							font-weight: $font-weight-bold;
@@ -166,6 +167,8 @@
 					}
 					.assessment-rating-box {
 						max-width: 230px;
+						position: relative;
+						@include flex;
 						.MuiRating-root {
 							.MuiRating-label {
 								width: 45px;
@@ -173,6 +176,12 @@
 									margin-right: 0;
 								}
 							}
+						}
+						.MuiTypography-h6 {
+							position: absolute;
+							left: auto;
+							right: auto;
+							top: 100%;
 						}
 					}
 					.response-input-field {
@@ -183,6 +192,11 @@
 						@include border-radius(6px);
 					}
 				}
+			}
+		}
+		&.self-assessment-list {
+			.MuiTableContainer-root {
+				max-height: unset;
 			}
 		}
 	}
