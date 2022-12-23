@@ -5,10 +5,14 @@ import { withRouter } from 'react-router-dom';
 import { getUserDetails } from '../../config/utils';
 import '../../styles/pages/landing/landing-page.scss';
 import { RecognizeBadges } from '../Common/RecognizeBadges';
-import { RockstarIcon, TeamPlayerIcon, ThankYouIcon } from '../../config/svg/BadgeSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { CheckinWidget } from './CheckinWidget';
+import Rockstar from '../../images/rockstar.svg';
+import TeamPlayer from '../../images/team-player.svg';
+import ThankYou from '../../images/thank-you.svg';
+import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
+import { DashboardMyProgress } from './DashboardMyProgress';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
@@ -32,18 +36,20 @@ const Home: React.FC<any> = (props: any) => {
 						<Typography>We are happy to see you again.</Typography>
 					</Box>
 					<Box className='landing-subheader-right'>
-						<Box className='badge-list'>
-							<RecognizeBadges {...props} icon={<RockstarIcon />} text={'Rockstar'} />
-							<RecognizeBadges {...props} icon={<ThankYouIcon />} text={'Thank you'} />
-							<RecognizeBadges {...props} icon={<TeamPlayerIcon />} text={'Team Player'} />
+						{/* <Box className='badge-list'>
+							<RecognizeBadges {...props} icon={Rockstar} text={'Rockstar'} />
+							<RecognizeBadges {...props} icon={TeamPlayer} text={'Thank you'} />
+							<RecognizeBadges {...props} icon={ThankYou} text={'Team Player'} />
 							<Box className='recognize-badge-box recognize-badge-view-all'>
 								<OKRButton className={'btn-link'} text={t('viewAll')} />
 							</Box>
-						</Box>
+						</Box> */}
 					</Box>
 				</Box>
 				<Box className='landing-page-box'>
-					<Box className='landing-progress-section white-box'></Box>
+					<Box className='landing-progress-section white-box'>
+						<DashboardMyProgress {...props} />
+					</Box>
 					<Box className='landing-checkin-section'>
 						<CheckinWidget {...props} />
 					</Box>

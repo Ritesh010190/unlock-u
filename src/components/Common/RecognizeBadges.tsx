@@ -3,6 +3,7 @@ import { Avatar, Badge, Box, List, ListItem, Typography } from '@material-ui/cor
 import { useTranslation } from 'react-i18next';
 import { OKRPopper } from './OKRPopper';
 
+
 export const RecognizeBadges: React.FC<any> = (props) => {
 	const { icon, text } = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
@@ -34,7 +35,7 @@ export const RecognizeBadges: React.FC<any> = (props) => {
 					}}
 					className={'badge-anchor-bottom'}
 				>
-					{icon || ''}
+					<img src={icon || ''} alt='' />
 				</Badge>
 			</Box>
 			<Typography variant='h6'>{text || ''}</Typography>

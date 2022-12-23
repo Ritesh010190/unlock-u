@@ -7,41 +7,44 @@ export const CheckinWidget: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 
 	return (
-		<Box className='checkin-widget'>
+		<Box className='checkin-widget box-rectangle-info'>
 			<Box className='box-head'>
 				<Typography variant='h2'>
-					<span>2</span>Days Left
+					<span className='count-days'>2</span>Checked In
+					{/* Days Left */}
 				</Typography>
 				<Typography variant='h5' className='font-weight-normal'>
-					Fill out your Current Check-in
+				Check-in submitted for the current week. X day remaining to edit your answers
+					{/* Fill out your Current Check-in */}
 				</Typography>
 			</Box>
 
 			<Box className='box-content'>
+				<Typography variant='h6'>Status of Check-ins</Typography>
 				<List disablePadding>
 					<ListItem>
-						<Typography>
+						<Typography variant='body2'>
 							<span className='week-status checked-in'></span> Checked-in
 						</Typography>
-						<Typography>Nov 21 - Nov 25</Typography>
+						<Typography variant='h6'>Nov 21 - Nov 25</Typography>
 					</ListItem>
 					<ListItem>
-						<Typography>
-							<span className='week-status checked-in'></span> Missed
+						<Typography variant='body2'>
+							<span className='week-status checked-in-missed'></span> Missed
 						</Typography>
-						<Typography>Nov 28 - Dec 02</Typography>
+						<Typography variant='h6'>Nov 28 - Dec 02</Typography>
 					</ListItem>
 					<ListItem>
-						<Typography>
-							<span className='week-status checked-in'></span> Missed
+						<Typography variant='body2'>
+							<span className='week-status checked-no-data'></span> Missed
 						</Typography>
-						<Typography>Nov 28 - Dec 02</Typography>
+						<Typography variant='h6'>Nov 28 - Dec 02</Typography>
 					</ListItem>
 					<ListItem>
-						<Typography>
-							<span className='week-status checked-in'></span> Check-in Pending
+						<Typography variant='body2'>
+							<span className='week-status '></span> Check-in Pending
 						</Typography>
-						<Typography>Nov 28 - Dec 02</Typography>
+						<Typography variant='h6'>Nov 28 - Dec 02</Typography>
 					</ListItem>
 				</List>
 			</Box>

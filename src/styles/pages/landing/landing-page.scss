@@ -17,22 +17,69 @@
 		border: 1.4px solid #cee3ff;
 		@include border-radius(6px);
 		margin-right: 10px;
+		margin-bottom: 0px;
 		padding: 20px;
+		@include flex;
+		.my-progress-left {
+			@include flex;
+		}
+		h6 {
+			margin-bottom: 20px;
+		}
 	}
 	.landing-checkin-section {
 		width: 30%;
 	}
 }
-.checkin-widget {
-	background: #f2f7ff;
-	border: 1.4px solid #cee3ff;
-	padding: 20px;
-	background: url(../../../images/checkins.svg) right 0 no-repeat;
+
+/**box css start here**/
+.box-rectangle-info {
+	background: rgba(255, 255, 255, 0.5);
+	border: 1.4px solid $color-border-tile;
+	padding: 25px;
 	@include flex;
 	@include justify-content(space-between);
 	@include flex-direction(column);
-
+	@include border-radius(6px);
 	.box-head {
-		margin-bottom: 20px;
+		margin-bottom: 25px;
+		h2 {
+			font-size: $font-size-page-head;
+			line-height: 32px;
+			font-weight: $font-weight-black;
+			.count-days {
+				color: $color-text-info;
+				margin-right: 7px;
+			}
+		}
+	}
+	.box-content {
+		ul {
+			margin: 15px 0 0 0;
+			@include flex;
+			flex-wrap: wrap;
+			li {
+				flex: 50%;
+				display: block;
+				padding: 0px 0 15px 0;
+				.MuiTypography-body2 {
+					@include flex;
+					@include align-items(center);
+				}
+				h6 {
+					padding-left: 19px;
+				}
+			}
+		}
+	}
+}
+
+.checkin-widget {
+	background: url(../../../images/checkins.svg) right 0 no-repeat;
+	background-color: rgba(255, 255, 255, 0.5);
+	padding: 20px;
+	height: 100%;
+	h5 {
+		margin-top: 20px;
 	}
 }
