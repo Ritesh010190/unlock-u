@@ -7,6 +7,7 @@ import { ReportsGaugeChart } from '../Reports/HighchartReports/ReportsGaugeChart
 import { Enums } from '../../config/enums';
 import { ReportsLineChart } from '../Reports/HighchartReports/ReportsLineChart';
 import { CHART_COLOR } from '../../config/constant';
+import { confidenceIcon } from '../../config/utils';
 
 export const DashboardMyProgress: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -32,6 +33,35 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='col'>
 					<OkrStatus {...props} />
+					<Box className='kr-confidence-list'>
+						<Typography variant='h6'>Key Result's Confidence</Typography>
+						<List>
+							<ListItem>
+								<Typography variant='body2' className='confidence-label'>
+									{confidenceIcon(1)} {t('highLabel')}
+								</Typography>
+								<Typography variant='body2' className='count'>2</Typography>
+							</ListItem>
+							<ListItem>
+								<Typography variant='body2' className='confidence-label'>
+									{confidenceIcon(2)} {t('mediumLabel')}
+								</Typography>
+								<Typography variant='body2' className='count'>2</Typography>
+							</ListItem>
+							<ListItem>
+								<Typography variant='body2' className='confidence-label'>
+									{confidenceIcon(3)} {t('Low')}
+								</Typography>
+								<Typography variant='body2' className='count'>2</Typography>
+							</ListItem>
+							<ListItem>
+								<Typography variant='body2' className='confidence-label'>
+									{confidenceIcon(4)} {t('notSetLabel')}
+								</Typography>
+								<Typography variant='body2' className='count'>2</Typography>
+							</ListItem>
+						</List>
+					</Box>
 				</Box>
 			</Box>
 			<Box className='my-progress-right'>

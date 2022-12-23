@@ -1,6 +1,5 @@
-import React, { Fragment, useEffect, useState } from 'react';
-import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
-import { OKRButton } from '../Common/OKRButton';
+import React from 'react';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 
 export const CheckinWidget: React.FC<any> = (props: any) => {

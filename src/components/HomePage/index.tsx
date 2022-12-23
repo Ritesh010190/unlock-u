@@ -13,6 +13,8 @@ import TeamPlayer from '../../images/team-player.svg';
 import ThankYou from '../../images/thank-you.svg';
 import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { DashboardMyProgress } from './DashboardMyProgress';
+import { DashboardPillerBox } from './DashboardPillerBox';
+import { FinalAssessmentIcon, RequestColorIcon } from '../../config/svg/AssessmentSvg';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
@@ -46,13 +48,40 @@ const Home: React.FC<any> = (props: any) => {
 						</Box> */}
 					</Box>
 				</Box>
-				<Box className='landing-page-box'>
+				<Box className='landing-page-box landing-page-row-1 landing-page-row'>
 					<Box className='landing-progress-section white-box'>
 						<DashboardMyProgress {...props} />
 					</Box>
 					<Box className='landing-checkin-section'>
 						<CheckinWidget {...props} />
 					</Box>
+				</Box>
+				<Box className='landing-page-row landing-page-row-2'>
+					<DashboardPillerBox
+						icon={<RequestColorIcon />}
+						mainHead={'Feedback Request'}
+						subHead={'Pending'}
+						description={'Count of feedbacks requested but not replied yet.'}
+					/>
+					<DashboardPillerBox
+						icon={<RequestColorIcon />}
+						mainHead={'1on1'}
+						subHead={'Pending'}
+						description={'Count of 1on1 requested but not completed yet.'}
+					/>
+					<DashboardPillerBox
+						icon={<RequestColorIcon />}
+						mainHead={'Tasks Left This Week'}
+						subHead={'<Date>'}
+						description={'Count of weekly tasks yet to be completed. '}
+					/>
+					<DashboardPillerBox
+						icon={<FinalAssessmentIcon />}
+						mainHead={'Final Assessment pending'}
+						subHead={'<Date>'}
+						description={'Review helps you identify potential areas of improvement'}
+						bgColor={'white-color'}
+					/>
 				</Box>
 			</Box>
 		</>
