@@ -36,36 +36,23 @@ export const EmployeeAssessment = (props: any) => {
 	};
 
 	useEffect(() => {
-		if (userExluded === false) {
-			if (employeeAssessmentResponse) {
-				if (!props.fromTeamAssessment) {
-					if (showManagerEvaluation) {
-						setAssesmentData([
-							...assesmentData,
-							{ employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions },
-						]);
-					} else {
-						setAssesmentData([
-							{
-								...employeeAssessmentResponse,
-								employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions,
-							},
-						]);
-					}
+		if (employeeAssessmentResponse) {
+			if (!props.fromTeamAssessment) {
+				if (showManagerEvaluation) {
+					setAssesmentData([
+						...assesmentData,
+						{
+							employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
+							employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse,
+						},
+					]);
 				} else {
-					if (showManagerEvaluation) {
-						setAssesmentData([
-							...assesmentData,
-							{ employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions },
-						]);
-					} else {
-						setAssesmentData([
-							{
-								...employeeAssessmentResponse,
-								employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
-							},
-						]);
-					}
+					setAssesmentData([
+						{
+							...employeeAssessmentResponse,
+							employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions,
+						},
+					]);
 				}
 			} else {
 				if (showManagerEvaluation) {
@@ -86,8 +73,10 @@ export const EmployeeAssessment = (props: any) => {
 					]);
 				}
 			}
+		} else {
+			setAssesmentData([]);
 		}
-	}, [showManagerEvaluation, employeeAssessmentResponse, userExluded]);
+	}, [showManagerEvaluation, employeeAssessmentResponse]);
 
 	const getEmployeeList = () => {
 		if (!props.fromTeamAssessment) {
