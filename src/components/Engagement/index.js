@@ -12,6 +12,7 @@ import { EngagementTabs } from './EngagementTabs';
 import { EngagementTabPanel } from './EngagementTabs';
 import WeeklyCheckIns from '../../containers/WeeklyCheckIns';
 import { currentEngageTabs } from '../../action/common';
+import '../../styles/pages/engagement/feedback.scss';
 import { getUserDetails } from '../../config/utils';
 
 export const Engagement = (props) => {

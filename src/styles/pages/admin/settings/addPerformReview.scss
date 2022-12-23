@@ -415,4 +415,91 @@
 			}
 		}
 	}
+	&.custom-type-dropdown-bottom {
+		&.active {
+			.dropdown-button {
+				border-color: transparent;
+				@include border-radius(0px 0px 6px 6px);
+			}
+		}
+		.dropdown-button {
+			z-index: 1;
+			transition: none;
+			&.button-placeholder {
+				color: rgba($color-primary2, 0.3);
+			}
+		}
+		.ques-type-dropdown {
+			z-index: initial;
+			top: auto;
+			bottom: -2px;
+			padding-bottom: 41px;
+			padding-top: 0px;
+			min-width: 242px;
+			left: -2px;
+			.MuiList-root {
+				border-radius: 0px;
+				max-height: 198px;
+				.MuiListItem-root {
+					&:hover {
+						background: $color-hover;
+					}
+					&.active {
+						background: $color-secondary2;
+					}
+					&:last-child {
+						border-bottom: 1.4px solid $color-hover;
+					}
+					p {
+						font-weight: normal;
+						font-size: $font-size-h5;
+					}
+				}
+			}
+		}
+	}
+	&.custom-type-dropdown-top {
+		&.active {
+			.dropdown-button {
+				border-color: transparent;
+				@include border-radius(4px 4px 0px 0px);
+				z-index: 99;
+				border-bottom: 1.4px solid $color-hover;
+			}
+		}
+		.dropdown-button {
+			z-index: 1;
+			transition: none;
+			&.button-placeholder {
+				//color: rgba($color-primary2, 0.3);
+			}
+		}
+		.ques-type-dropdown {
+			z-index: 9;
+			position: absolute;
+			top: -1.4px;
+			left: -1.4px;
+			width: calc(100% + 2.8px);
+			padding-top: 40px;
+			.MuiList-root {
+				border-radius: 0px;
+				max-height: 196px;
+				.MuiListItem-root {
+					&:hover {
+						background: $color-hover;
+					}
+					&.active {
+						background: $color-secondary2;
+					}
+					&:last-child {
+						border-bottom: 1.4px solid $color-hover;
+					}
+					p {
+						font-weight: normal;
+						font-size: $font-size-h5;
+					}
+				}
+			}
+		}
+	}
 }

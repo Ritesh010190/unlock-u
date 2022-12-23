@@ -38,6 +38,7 @@
 @import './components/searchActionField';
 @import './components/selectDropdown';
 @import './components/teamDropdown';
+@import './components/okrStatus';
 
 //pages
 @import './layout/drawer';
@@ -47,7 +48,6 @@
 @import './pages/admin/noSearchRecord.scss';
 @import './pages/people/people.scss';
 @import './pages/organization-chart/orgChart.scss';
-@import './pages/engagement/feedback.scss';
 
 //other
 @import './globalComponents.scss';
@@ -781,7 +781,7 @@ body {
 			max-width: 100%;
 			@include flex;
 			@include align-items(center);
-			flex-direction: column;
+			@include flex-direction(column);
 			text-align: center;
 			@include animation(fade-in 1.8s);
 			svg {
@@ -807,7 +807,7 @@ body {
 				max-width: 100%;
 				@include flex;
 				@include align-items(center);
-				flex-direction: column;
+				@include flex-direction(column);
 				text-align: center;
 				svg {
 					margin-left: 1em;

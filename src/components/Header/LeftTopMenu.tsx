@@ -30,6 +30,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { currentEngageTabs } from '../../action/common';
 import { getCurrentUserDetails } from '../../config/utils';
 import { supportModuleAlign, supportModuleEngage, supportModuleLearn } from '../Admin/AdminConstant';
+import { getPerfomanceAlert } from '../../action/perform';
 
 export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const { currentRoute, updateRoute, location, resetOkr, checkSupportPermission } = props;
@@ -40,6 +41,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const history = useHistory();
 	const currentUser: any = getCurrentUserDetails();
 	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const { performanceAlert } = useSelector((state: any) => state.performReducer);
 
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string) => {
 		if (routeToOpen === 'REPORTS') {
@@ -68,6 +70,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 		const path = location && location.pathname ? location.pathname : '';
 		resetOkr();
 		updateRoute(path);
+		
+		if (!performanceAlert) {
+			dispatch(getPerfomanceAlert());
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -263,36 +269,38 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					</ListItem>
 				)}
 
-				{/* <ListItem>
-					<LeftMenuItem
-						btnIcon={<PerformanceIcon />}
-						btnTooltip={t('performanceLabel')}
-						btnId={'perform-link'}
-						isActive={props.currentRoute === PERFORM}
-						children={
-							<List className='left-sub-menu' disablePadding>
-								<ListItem
-									className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 0 ? 'active' : ''}`}
-									id='my-assessment-link'
-									onClick={(e) => handleMenuClick(e, 0, PERFORM)}
-								>
-									<SelfReviewIcon />
-									<Typography variant='h5'>{t('myAssessment')}</Typography>
-								</ListItem>
-								{props?.userDetail?.directReports && (
+				{
+					performanceAlert && !performanceAlert.isAlert ? <ListItem>
+						<LeftMenuItem
+							btnIcon={<PerformanceIcon />}
+							btnTooltip={t('performanceLabel')}
+							btnId={'perform-link'}
+							isActive={props.currentRoute === PERFORM}
+							children={
+								<List className='left-sub-menu' disablePadding>
 									<ListItem
-										id='my-team-assessment-link'
-										className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 1 ? 'active' : ''}`}
-										onClick={(e) => handleMenuClick(e, 1, PERFORM)}
+										className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 0 ? 'active' : ''}`}
+										id='my-assessment-link'
+										onClick={(e) => handleMenuClick(e, 0, PERFORM)}
 									>
-										<TeamReviewIcon />
-										<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
+										<SelfReviewIcon />
+										<Typography variant='h5'>{t('myAssessment')}</Typography>
 									</ListItem>
-								)}
-							</List>
-						}
-					/>
-				</ListItem>
+									{props?.userDetail?.directReports && (
+										<ListItem
+											id='my-team-assessment-link'
+											className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 1 ? 'active' : ''}`}
+											onClick={(e) => handleMenuClick(e, 1, PERFORM)}
+										>
+											<TeamReviewIcon />
+											<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
+										</ListItem>
+									)}
+								</List>
+							}
+						/>
+					</ListItem> : <></>
+				}
 				{/* <ListItem>
 					<OKRButton
 						icon={<RewardsIcon />}
