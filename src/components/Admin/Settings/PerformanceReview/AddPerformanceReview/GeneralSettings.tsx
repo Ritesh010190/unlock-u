@@ -30,8 +30,9 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		handleDateOverlapCheck,
 		type,
 		editableDetails,
+		minDateValue,
+		maxDateValue,
 	} = props;
-	// console.log('GeneralSettings ===>', performanceFormData);
 
 	const { t } = useTranslation();
 	const staticData = {
@@ -152,8 +153,8 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								selectedCycleDetails={curCycleData || {}}
 								// startDateValue={undefined}
 								// endDateValue={undefined}
-								minimumDate={curCycleData?.cycleStartDate ? new Date(curCycleData?.cycleStartDate) : new Date()}
-								maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
+								minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
+								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 									range && handleDateOverlapCheck(range, start, end);
 								}}
@@ -193,7 +194,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								// startDateValue={undefined}
 								// endDateValue={undefined}
 								minimumDate={selectedDateRange?.end?._d ? new Date(selectedDateRange?.end?._d) : new Date()}
-								maximumDate={curCycleData?.cycleEndDate ? new Date(curCycleData?.cycleEndDate) : new Date()}
+								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 									// console.log(new Date(formatDate(start)), range);
 									range && setCompleteBy(range);

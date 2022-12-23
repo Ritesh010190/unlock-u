@@ -13,10 +13,16 @@ import { TemplateIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { CompetencyRatingSettings } from './CompetencyRatingSettings';
 import { DeleteIcon, DraftIcon } from '../../../../../config/svg/CommonSvg';
 import { InformationMessage } from '../../../CommonComponent/InformationMessage';
-import { checkSupportPermissionType, formatDate, formatFeedbackDate } from '../../../../../config/utils';
+import {
+	checkSupportPermissionType,
+	formatDate,
+	formatFeedbackDate,
+	sortArrayOnDate,
+} from '../../../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	cycleDateOverlap,
+	performanceCycleCycle,
 	performanceRoleAssigned,
 	performanceRoleAssignedForCodeValue,
 } from '../../../../../action/adminSettings';
@@ -39,6 +45,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
 
 	const {
 		performanceReviewRoleList,
@@ -62,10 +70,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [cycleDurationError, setCycleDurationError] = useState<any>(staticErrorObj);
 	const [completeByError, setCompleteByError] = useState<any>(staticErrorObj);
 	const [totalValueCount, setTotalValueCount] = useState<number>(0);
+	const [minDateValue, setMinDateValue] = useState<any>(null);
 
 	useEffect(() => {
 		dispatch(performanceRoleAssigned(`ratingFormType=1`));
 		dispatch(performanceRoleAssignedForCodeValue(`ratingFormType=2`));
+		getPerformanceReviewCycle();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -113,6 +123,33 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		totalValue = Math.round(totalValue);
 		setTotalValueCount(totalValue);
 	}, [performanceFormData]);
+
+	const getPerformanceReviewCycle = async () => {
+		const minDefaultDateValue = new Date();
+		minDefaultDateValue.setMonth(minDefaultDateValue.getMonth() - 12);
+		try {
+			const response: any = await dispatch(performanceCycleCycle());
+			if (response && response?.data && response?.data?.status === 200) {
+				const { entityList } = response?.data;
+				if (entityList && entityList.length) {
+					const sortedList = sortArrayOnDate(entityList, 'startDate');
+					if (sortedList && sortedList.length > 0) {
+						const nextDay = sortedList[0].startDate ? new Date(sortedList[0].startDate) : new Date(minDefaultDateValue);
+						nextDay.setDate(nextDay.getDate() + 1);
+						setMinDateValue(nextDay);
+					} else {
+						setMinDateValue(minDefaultDateValue);
+					}
+				} else {
+					setMinDateValue(minDefaultDateValue);
+				}
+			} else {
+				setMinDateValue(minDefaultDateValue);
+			}
+		} catch (error) {
+			setMinDateValue(minDefaultDateValue);
+		}
+	};
 
 	const performanceCycleExcludeEmployeeListDetails = async (cycleDetails: any) => {
 		// console.log('performanceCycleExcludeEmployeeListDetails ===> ', cycleDetails);
@@ -345,6 +382,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					setCompleteBy={setCompleteBy}
 					currentCycleDetails={currentCycleDetails}
 					curCycleData={curCycleData}
+					minDateValue={minDateValue}
+					maxDateValue={maxDateValue}
 				/>
 			</Box>
 			<Box className={`perform-card perform-input-stream ${totalValueCount === 100 ? '' : 'iserror'}`}>

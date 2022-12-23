@@ -13,7 +13,6 @@ import {
 	TableRow,
 	TextareaAutosize,
 } from '@material-ui/core';
-import '../../../styles/pages/perform/performanceAssessment.scss';
 import { AlertInfoIcon, DraftIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
@@ -64,7 +63,7 @@ export const AssessmentQuestion = (props: any) => {
 				ratingQuestions: ratingQuestions,
 				feedbackQuestions: feedbackQuestions,
 			});
-			
+
 			let getEmployees = responseData.map((data: any) => {
 				return data.employeeDetailsResponse;
 			});
@@ -211,49 +210,60 @@ export const AssessmentQuestion = (props: any) => {
 				<Box className='assessment-ques-list-area self-assessment-list'>
 					<TableContainer>
 						<Table stickyHeader>
-							{ <TableHead>
-								<TableRow className='assessment-table-head'>
-									<TableCell>
-										<Box className='cell-wrap'>
-											<Typography variant='subtitle1'></Typography>
-										</Box>
-									</TableCell>
-									<TableCell>
-										<Box className='cell-wrap'>
-											<Typography variant='subtitle1'></Typography>
-										</Box>
-									</TableCell>
-									{employeeList &&
-										employeeList.length > 0 &&
-										employeeList.map((user: any, index: number) => (
-											<TableCell key={index}>
-												<Box className='cell-wrap'>
-													<Box className='user-info'>
-														<Box className='user-img'>
-															{user?.imagePath ? (
-																<Avatar src={user?.imagePath} />
-															) : (
-																<Avatar>
-																	{getUserName({
-																		fullName: '',
-																		firstName: user?.firstName,
-																		lastName: user?.lastName,
-																	})}
-																</Avatar>
-															)}
+							{
+								<TableHead>
+									<TableRow className='assessment-table-head'>
+										<TableCell>
+											<Box className='cell-wrap'>
+												<Typography variant='subtitle1'></Typography>
+											</Box>
+										</TableCell>
+										<TableCell>
+											<Box className='cell-wrap'>
+												<Typography variant='subtitle1'></Typography>
+											</Box>
+										</TableCell>
+										{employeeList &&
+											employeeList.length > 0 &&
+											employeeList.map((user: any, index: number) => (
+												<TableCell key={index}>
+													<Box className='cell-wrap'>
+														<Box className='user-info'>
+															<Box className='user-img'>
+																{user?.imagePath ? (
+																	<Avatar src={user?.imagePath} />
+																) : (
+																	<Avatar>
+																		{getUserName({
+																			fullName: '',
+																			firstName: user?.firstName,
+																			lastName: user?.lastName,
+																		})}
+																	</Avatar>
+																)}
+															</Box>
+															<Box className='user-info-details'>
+																<Typography>{`${user?.firstName} ${user?.lastName}`}</Typography>
+															</Box>
+															{!canEdit &&
+																employeeAssessmentResponse.isManagerAssessmentDone &&
+																props.fromTeamAssessment &&
+																index === 0 && (
+																	<span
+																		onClick={() => {
+																			setCanEdit(true);
+																		}}
+																	>
+																		Edit
+																	</span>
+																)}
 														</Box>
-														<Box className='user-info-details'>
-															<Typography>{`${user?.firstName} ${user?.lastName}`}</Typography>
-														</Box>
-														{!canEdit && employeeAssessmentResponse.isManagerAssessmentDone && props.fromTeamAssessment && index === 0 && <span onClick={() =>{
-															setCanEdit(true);
-														}}>Edit</span>}
 													</Box>
-												</Box>
-											</TableCell>
-										))}
-								</TableRow>
-							</TableHead> }
+												</TableCell>
+											))}
+									</TableRow>
+								</TableHead>
+							}
 							<TableBody>
 								<Fragment>
 									<TableRow className='assessment-ques-header'>
@@ -296,21 +306,21 @@ export const AssessmentQuestion = (props: any) => {
 																							item.performanceRoleLinkedFormDetailsId && (
 																							<Box className='assessment-rating-box'>
 																								{(!props.finalSubmitted || canEdit) && questionIndex == 0 && (
-																										<Rating
-																											name={
-																												'rating' + item.ratingAssessmentId + indexRating + questionIndex
-																											}
-																											// defaultValue={0}
-																											value={item.ratingValue}
-																											precision={1}
-																											size='large'
-																											icon={<StarFilledIcon />}
-																											emptyIcon={<StarBorderIcon />}
-																											onChange={(e, value) => {
-																												handleUpdateRating(e, value, item, questionIndex, indexRating);
-																											}}
-																										/>
-																									)}
+																									<Rating
+																										name={
+																											'rating' + item.ratingAssessmentId + indexRating + questionIndex
+																										}
+																										// defaultValue={0}
+																										value={item.ratingValue}
+																										precision={1}
+																										size='large'
+																										icon={<StarFilledIcon />}
+																										emptyIcon={<StarBorderIcon />}
+																										onChange={(e, value) => {
+																											handleUpdateRating(e, value, item, questionIndex, indexRating);
+																										}}
+																									/>
+																								)}
 																								{item.ratingValue !== null && (
 																									<Typography variant='h6'>
 																										{getRatingDetails(item.ratingValue)}
@@ -432,13 +442,15 @@ export const AssessmentQuestion = (props: any) => {
 						</Box>
 						{(!props.finalSubmitted || canEdit) && (
 							<Box className='assessment-footer-action'>
-								{!props.finalSubmitted && <OKRButton
-									className='btn-link'
-									icon={<DraftIcon />}
-									id={'btn-save-later'}
-									text={'Submit-Later'}
-									handleClick={() => saveRating(true)}
-								/>}
+								{!props.finalSubmitted && (
+									<OKRButton
+										className='btn-link'
+										icon={<DraftIcon />}
+										id={'btn-save-later'}
+										text={'Submit-Later'}
+										handleClick={() => saveRating(true)}
+									/>
+								)}
 								<OKRButton
 									className='btn-primary'
 									id={'btn-save'}

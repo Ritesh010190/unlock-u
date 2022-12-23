@@ -10,7 +10,6 @@ import {
 } from '../../../config/svg/AssessmentSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
-import '../../../styles/pages/perform/assessmentHeaderBox.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
@@ -31,6 +30,7 @@ export const AssessmentHeader = (props: any) => {
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
 	const [openSnapshot, setOpenSnapshot] = useState(false);
+	const [selectedUser, setSelectedUser] = useState<any>(userDetail);
 
 	const handleClick = (type: number) => {
 		setOpen(true);
@@ -47,6 +47,9 @@ export const AssessmentHeader = (props: any) => {
 	};
 
 	const handleSnapshot = (e: any) => {
+		if (props.fromTeamAssessment) {
+			setSelectedUser(employeeAssessmentResponse?.employeeDetailsResponse);
+		}
 		setOpenSnapshot(true);
 	};
 
@@ -195,8 +198,8 @@ export const AssessmentHeader = (props: any) => {
 				</ClickAwayListener>
 			</Box>
 			<Box className='assessment-area-top-right'>
-				<Box className='assessment-right-box'>
-					<Box className='box-content' onClick={handleSnapshot}>
+				<Box className='assessment-right-box' onClick={handleSnapshot}>
+					<Box className='box-content'>
 						<Box className='icon performance-icon'>
 							<PerformanceIcon />
 						</Box>
@@ -215,7 +218,7 @@ export const AssessmentHeader = (props: any) => {
 
 			<UserSnapshotDrawer
 				openSnapshot={openSnapshot}
-				selectedUser={userDetail}
+				selectedUser={selectedUser}
 				performanceCycle={performanceCycle}
 				handleDrawerClose={handleDrawerClose}
 				isTeamAssessment={false}
