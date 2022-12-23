@@ -43,27 +43,30 @@ export const PerformTabs: React.FC<any> = (props) => {
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='perform Tabs'>
 			<Tab
 				value={0}
-				label={<>
-						{
-							performanceAlert && performanceAlert.isSelfAssessmentAlert && tabSelected !== 0 ?
-								<>
-									<Badge
-										className='badge-icon'
-										overlap='rectangular'
-										badgeContent={checkInData?.isAlert && <AlertInfoIcon />}
-									>
-										{t('myAssessment')}
-									</Badge>
-								</> :
-								t('myAssessment')
-						}
-					</>
-				} {...a11yProps(0)} />
-			<Tab
 				label={
 					<>
-						{
-							performanceAlert && performanceAlert.isManagerAssessmentAlert && tabSelected !== 1 ?
+						{performanceAlert && performanceAlert.isSelfAssessmentAlert && tabSelected !== 0 ? (
+							<>
+								<Badge
+									className='badge-icon'
+									overlap='rectangular'
+									badgeContent={checkInData?.isAlert && <AlertInfoIcon />}
+								>
+									{t('myAssessment')}
+								</Badge>
+							</>
+						) : (
+							t('myAssessment')
+						)}
+					</>
+				}
+				{...a11yProps(0)}
+			/>
+			{props.userDetail?.directReports && (
+				<Tab
+					label={
+						<>
+							{performanceAlert && performanceAlert.isManagerAssessmentAlert && tabSelected !== 1 ? (
 								<>
 									<Badge
 										className='badge-icon'
@@ -72,14 +75,16 @@ export const PerformTabs: React.FC<any> = (props) => {
 									>
 										{t('myTeamsAssessment')}
 									</Badge>
-								</> :
+								</>
+							) : (
 								t('myTeamsAssessment')
-						}
-					</>
-				}
-				value={1}
-				{...a11yProps(1)}
-			/>
+							)}
+						</>
+					}
+					value={1}
+					{...a11yProps(1)}
+				/>
+			)}
 		</Tabs>
 	);
 };

@@ -13,7 +13,6 @@ import {
 	TableRow,
 	TextareaAutosize,
 } from '@material-ui/core';
-import '../../../styles/pages/perform/performanceAssessment.scss';
 import { AlertInfoIcon, DraftIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
@@ -283,21 +282,21 @@ export const AssessmentQuestion = (props: any) => {
 																							item.performanceRoleLinkedFormDetailsId && (
 																							<Box className='assessment-rating-box'>
 																								{!props.finalSubmitted && questionIndex == 0 && (
-																										<Rating
-																											name={
-																												'rating' + item.ratingAssessmentId + indexRating + questionIndex
-																											}
-																											// defaultValue={0}
-																											value={item.ratingValue}
-																											precision={1}
-																											size='large'
-																											icon={<StarFilledIcon />}
-																											emptyIcon={<StarBorderIcon />}
-																											onChange={(e, value) => {
-																												handleUpdateRating(e, value, item, questionIndex, indexRating);
-																											}}
-																										/>
-																									)}
+																									<Rating
+																										name={
+																											'rating' + item.ratingAssessmentId + indexRating + questionIndex
+																										}
+																										// defaultValue={0}
+																										value={item.ratingValue}
+																										precision={1}
+																										size='large'
+																										icon={<StarFilledIcon />}
+																										emptyIcon={<StarBorderIcon />}
+																										onChange={(e, value) => {
+																											handleUpdateRating(e, value, item, questionIndex, indexRating);
+																										}}
+																									/>
+																								)}
 																								{item.ratingValue !== null && (
 																									<Typography variant='h6'>
 																										{getRatingDetails(item.ratingValue)}
@@ -358,7 +357,7 @@ export const AssessmentQuestion = (props: any) => {
 																								question.performanceRoleLinkedFormDetailsId ===
 																									item.performanceRoleLinkedFormDetailsId && (
 																									<>
-																										{!props.finalSubmitted  && questionIndex == 0 ? (
+																										{!props.finalSubmitted && questionIndex == 0 ? (
 																											<TextareaAutosize
 																												className='response-input-field'
 																												aria-label='minimum height'

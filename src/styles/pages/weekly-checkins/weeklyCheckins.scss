@@ -769,7 +769,7 @@
 		}
 
 		.MuiTab-wrapper {
-			flex-direction: row;
+			@include flex-direction(row);
 		}
 		&.Mui-selected {
 			background-color: $color-white;

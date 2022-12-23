@@ -29,6 +29,7 @@ import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import _ from 'lodash';
 import { DraftIcon } from '../../../config/svg/CommonSvg';
+import { ratingLabels } from '../../../config/constant';
 
 export const MultipleAssessment = (props: any) => {
 	const { multipleAssessmentResponse } = props;
@@ -41,6 +42,7 @@ export const MultipleAssessment = (props: any) => {
 		open: false,
 		message: '',
 	});
+	const ratingLabelsData: any = ratingLabels;
 	const [isFormEdited, setIsFormEdited] = useState<any>(false);
 	const [submitMode, setSubmitMode] = useState<any>(null);
 	const [validData, setValidData] = useState<any>(false);
@@ -107,7 +109,6 @@ export const MultipleAssessment = (props: any) => {
 						}
 					});
 				});
-				console.log(ratingBlank);
 				if (ratingBlank.length) {
 					setValidData(false);
 				} else {

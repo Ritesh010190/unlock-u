@@ -14,7 +14,7 @@
 		.MuiTab-wrapper {
 			@include flex;
 			@include align-items(center);
-			flex-direction: unset;
+			@include flex-direction(unset);
 			svg {
 				width: 1em;
 				height: 1em;
@@ -141,7 +141,7 @@
 		line-height: 36px;
 		opacity: 1;
 		.MuiTab-wrapper {
-			flex-direction: inherit;
+			@include flex-direction(inherit);
 			> *:first-child {
 				margin-bottom: 0;
 			}
@@ -190,7 +190,7 @@
 		text-align: left;
 		margin-right: 10px;
 		.MuiTab-wrapper {
-			flex-direction: inherit;
+			@include flex-direction(inherit);
 			@include justify-content(flex-start);
 			> *:first-child {
 				margin-bottom: 0;
