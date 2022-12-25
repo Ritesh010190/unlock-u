@@ -14,7 +14,10 @@ import ThankYou from '../../images/thank-you.svg';
 import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { DashboardMyProgress } from './DashboardMyProgress';
 import { DashboardPillerBox } from './DashboardPillerBox';
-import { FinalAssessmentIcon, RequestColorIcon } from '../../config/svg/AssessmentSvg';
+import { FeedbackColorIcon, RequestColorIcon, TaskColorIcon } from '../../config/svg/AssessmentSvg';
+import AssessmentImg from '../../images/assessment-pending-img.svg';
+import { DashboardToDoCourses } from './DashboardToDoCourses';
+import { DashboardRecommendedCourses } from './DashboardRecommendedCourses';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
@@ -38,14 +41,14 @@ const Home: React.FC<any> = (props: any) => {
 						<Typography>We are happy to see you again.</Typography>
 					</Box>
 					<Box className='landing-subheader-right'>
-						{/* <Box className='badge-list'>
+						<Box className='badge-list'>
 							<RecognizeBadges {...props} icon={Rockstar} text={'Rockstar'} />
 							<RecognizeBadges {...props} icon={TeamPlayer} text={'Thank you'} />
 							<RecognizeBadges {...props} icon={ThankYou} text={'Team Player'} />
 							<Box className='recognize-badge-box recognize-badge-view-all'>
 								<OKRButton className={'btn-link'} text={t('viewAll')} />
 							</Box>
-						</Box> */}
+						</Box>
 					</Box>
 				</Box>
 				<Box className='landing-page-box landing-page-row-1 landing-page-row'>
@@ -58,30 +61,50 @@ const Home: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='landing-page-row landing-page-row-2'>
 					<DashboardPillerBox
-						icon={<RequestColorIcon />}
+						icon={<FeedbackColorIcon />}
 						mainHead={'Feedback Request'}
 						subHead={'Pending'}
-						description={'Count of feedbacks requested but not replied yet.'}
+						description={t('feedbackRequestBoxDes')}
 					/>
 					<DashboardPillerBox
 						icon={<RequestColorIcon />}
 						mainHead={'1on1'}
 						subHead={'Pending'}
-						description={'Count of 1on1 requested but not completed yet.'}
+						description={t('requestBoxDes')}
 					/>
 					<DashboardPillerBox
-						icon={<RequestColorIcon />}
-						mainHead={'Tasks Left This Week'}
+						icon={<TaskColorIcon />}
+						mainHead={t('taskWeekHead')}
 						subHead={'<Date>'}
-						description={'Count of weekly tasks yet to be completed. '}
+						description={t('taskWeekDes')}
 					/>
-					<DashboardPillerBox
+					{/* <DashboardPillerBox
 						icon={<FinalAssessmentIcon />}
-						mainHead={'Final Assessment pending'}
+						mainHead={t('performHead)}
 						subHead={'<Date>'}
-						description={'Review helps you identify potential areas of improvement'}
+						description={t('performDes)}
 						bgColor={'white-color'}
+					/> */}
+					<DashboardPillerBox
+						mainHead={t('finalAssessmentHead')}
+						description={t('finalAssessmentDes')}
+						bgColor={'white-color box-two-col'}
+						tileImg={AssessmentImg}
 					/>
+				</Box>
+				<Box className='landing-page-row landing-page-row-3'>
+					<Box className='recommended-courses white-box'>
+						<Typography variant='h4' className='font-weight-normal'>
+							{t('recommendedCourses')}
+						</Typography>
+						<DashboardRecommendedCourses {...props}/>
+					</Box>
+					<Box className='to-do-courses white-box'>
+						<Typography variant='h4' className='font-weight-normal'>
+							{t('toDoCourses')}
+						</Typography>
+						<DashboardToDoCourses {...props} />
+					</Box>
 				</Box>
 			</Box>
 		</>

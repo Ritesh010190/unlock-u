@@ -9,21 +9,23 @@ export const CheckinWidget: React.FC<any> = (props: any) => {
 		<Box className='checkin-widget box-rectangle-info'>
 			<Box className='box-head'>
 				<Typography variant='h2'>
-					<span className='count-days'>2</span>Checked In
-					{/* Days Left */}
+					<span className='count-days'>2</span>
+					{t('daysLeft')}
+					{/* Checked In */}
 				</Typography>
 				<Typography variant='h5' className='font-weight-normal'>
-				Check-in submitted for the current week. X day remaining to edit your answers
-					{/* Fill out your Current Check-in */}
+					{t('fillOutCheckin')}
+
+					{/*Check-in submitted for the current week. X day remaining to edit your answers */}
 				</Typography>
 			</Box>
 
 			<Box className='box-content'>
-				<Typography variant='h6'>Status of Check-ins</Typography>
+				<Typography variant='h6'>{t('statusCheckins')}</Typography>
 				<List disablePadding>
 					<ListItem>
 						<Typography variant='body2'>
-							<span className='week-status checked-in'></span> Checked-in
+							<span className='week-status checked-in'></span> {t('checkedInLabel')}
 						</Typography>
 						<Typography variant='h6'>Nov 21 - Nov 25</Typography>
 					</ListItem>
