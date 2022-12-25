@@ -11,6 +11,7 @@ import {
     multipleEmployeesManagerRatingAPI,
     getSnapshotDataAPI,
     saveSelfAssessmentAPI,
+    isUserExludedAPI,
 } from '../services/OkrService';
 import {
     GET_ACCESS_TEAM_LIST_FAILED,
@@ -288,5 +289,11 @@ export const saveMultipleEmployeesRating = (data) => {
 export const getSnapShotData = (data) => {
     return () => {
         return getSnapshotDataAPI(data);
+    };
+};
+
+export const getIsUserExluded = (data) => {
+    return () => {
+        return isUserExludedAPI(data);
     };
 };

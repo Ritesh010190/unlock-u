@@ -72,16 +72,17 @@ export const TeamsAssessment = (props: any) => {
 	const [showNote, setShowNote] = useState(false);
 	const [showMultipleFinalAssessment, setShowMultipleFinalAssessment] = useState(false);
 	const [showTeamAssessment, setShowTeamAssessment] = useState(true);
-	const [performanceRoleId, setPerformanceRoleId] = useState(1);
+	const [performanceRoleId, setPerformanceRoleId] = useState(0);
 	const [showFinalAssessmentBtn, setShowFinalAssessmentBtn] = useState(false);
 	const [showAssessment, setShowAssessment] = useState(false);
+	const [isFinalRating, setIsFinalRating] = useState(false);
 	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
 		handleBack();
-		dispatch(resetTeamAssessmentList());
-		getTeamAssessList();
+		// dispatch(resetTeamAssessmentList());
+		// getTeamAssessList();
 	}, [performanceCycle]);
 
 	useEffect(() => {
@@ -95,6 +96,7 @@ export const TeamsAssessment = (props: any) => {
 			dispatch(showLoader(false));
 			let findDisabled = teamAssessmentResponse.assessmentDetailsResponse.find((item: any) => item.finalRatingId > 0);
 			setShowNote(findDisabled);
+			setPerformanceRoleId(teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId);
 			setUserList(teamAssessmentResponse.assessmentDetailsResponse);
 		}
 	}, [teamAssessmentResponse]);
@@ -314,9 +316,10 @@ export const TeamsAssessment = (props: any) => {
 	const handleDrawerClose = (e: any, type: any) => {
 		setOpenSnapshot(false);
 	};
-	const teamTakeAssessment = (e: any, user: any) => {
+	const teamTakeAssessment = (e: any, user: any, finalRating = false) => {
 		setSelectedUserAssessment(user);
 		setShowAssessment(true);
+		setIsFinalRating(finalRating);
 	};
 
 	const backClicked = (resetData = false) => {
@@ -377,6 +380,7 @@ export const TeamsAssessment = (props: any) => {
 						employeeId={selectedUserAssessment?.employeeDetailsResponse?.employeeId}
 						fromTeamAssessment={true}
 						backClicked={backClicked}
+						isFinalRating={isFinalRating}
 					/>
 				</>
 			)}
@@ -569,7 +573,7 @@ export const TeamsAssessment = (props: any) => {
 																		</Box>
 																		<Box className='user-info-details'>
 																			{(user.employeeDetailsResponse.firstName + user.employeeDetailsResponse.lastName)
-																				.length > 14 ? (
+																				.length > 10 ? (
 																				<Tooltip
 																					title={
 																						user.employeeDetailsResponse.firstName +
@@ -583,7 +587,7 @@ export const TeamsAssessment = (props: any) => {
 																							user.employeeDetailsResponse.firstName +
 																							' ' +
 																							user.employeeDetailsResponse.lastName
-																						).substring(0, 14)}
+																						).substring(0, 10)}
 																						...
 																					</Typography>
 																				</Tooltip>
@@ -620,7 +624,13 @@ export const TeamsAssessment = (props: any) => {
 																				<>
 																					<Typography>{user.managerAssessmentScore}</Typography>
 																					{user.finalRatingId === 0 && (
-																						<OKRButton className={'btn-link edit-button'} text={t('editLabel')} />
+																						<OKRButton
+																							className={'btn-link edit-button'}
+																							text={t('editLabel')}
+																							handleClick={(e: any) => {
+																								teamTakeAssessment(e, user);
+																							}}
+																						/>
 																					)}
 																				</>
 																			) : (
@@ -648,9 +658,16 @@ export const TeamsAssessment = (props: any) => {
 																<Box className='cell-wrap'>
 																	{teamAssessmentResponse?.isSelfRatingPercentage ? (
 																		<>
+																		
 																			{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
 																				user.finalRatingId <= 0 ? (
-																					<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+																					<OKRButton
+																						className={'btn-link'}
+																						text={t('takeAssessment')}
+																						handleClick={(e: any) => {
+																							teamTakeAssessment(e, user);
+																						}}
+																					/>
 																				) : (
 																					<>
 																						<Typography>
