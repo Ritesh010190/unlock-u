@@ -57,7 +57,7 @@ export const EngagementTabs: React.FC<any> = (props) => {
 				// label={t('checkInsLabel')}
 				{...a11yProps(2)}
 			/>
-			<Tab value={3} label={t('requestOnetoOne')} {...a11yProps(3)} />
+			<Tab value={3} label={t('oneOnOne')} {...a11yProps(3)} />
 		</Tabs>
 	);
 };
