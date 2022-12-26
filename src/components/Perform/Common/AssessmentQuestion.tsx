@@ -37,7 +37,7 @@ export const AssessmentQuestion = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
-	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
 	const [canEdit, setCanEdit] = React.useState<boolean>(false);
 
 	useEffect(() => {
@@ -205,6 +205,19 @@ export const AssessmentQuestion = (props: any) => {
 				</Typography>
 			</Box>*/}
 				<Typography variant='h2'>{t('selfAssessment')}</Typography>
+				<Box className='my-teams-assessment-head self-assessment'>
+					{performanceAlert?.isAlert ? (
+						<Typography className='alert-text' variant='h6'>
+							{performanceAlert.remainingDaysMessage && (
+								<>
+									<AlertInfoIcon /> {t('daysRemaining', { totalDays: `${performanceAlert.remainingDaysMessage}` })}
+								</>
+							)}
+						</Typography>
+					) : (
+						<></>
+					)}
+				</Box>
 			</Box>
 			<Box className='perform-assess-content-area'>
 				<Box className='assessment-ques-list-area self-assessment-list'>
