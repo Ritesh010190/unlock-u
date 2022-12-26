@@ -32,6 +32,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { ReportingToIcon } from '../../../config/svg/formElementIcons';
 import '../../../styles/pages/perform/my-teams-assessment.scss';
+import '../../../styles/pages/perform/performanceAssessment.scss';
 import {
 	AlertInfoIcon,
 	DirectReportReviewIcon,
