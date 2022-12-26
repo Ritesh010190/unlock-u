@@ -72,7 +72,7 @@ export const EmployeeAssessment = (props: any) => {
 						},
 					]);
 
-					if (employeeAssessmentResponse?.isSelfAssessmentDone) {
+					if (employeeAssessmentResponse?.isSelfAssessmentDone && props.isFinalRating) {
 						setShowManagerEvaluation(true);
 					}
 				}
@@ -126,6 +126,7 @@ export const EmployeeAssessment = (props: any) => {
 										setShowManagerEvaluation={setShowManagerEvaluation}
 										fromTeamAssessment={props.fromTeamAssessment}
 										isFinalRating={props.isFinalRating}
+										getEmployeeList={getEmployeeList}
 									/>
 									<AssessmentQuestion
 										employeeAssessmentResponse={employeeAssessmentResponse}

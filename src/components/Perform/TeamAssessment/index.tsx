@@ -96,7 +96,7 @@ export const TeamsAssessment = (props: any) => {
 			dispatch(showLoader(false));
 			let findDisabled = teamAssessmentResponse.assessmentDetailsResponse.find((item: any) => item.finalRatingId > 0);
 			setShowNote(findDisabled);
-			setPerformanceRoleId(teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId);
+			setPerformanceRoleId(teamAssessmentResponse.performanceRoleEmployeeResponse.length ? teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId : 0);
 			setUserList(teamAssessmentResponse.assessmentDetailsResponse);
 		}
 	}, [teamAssessmentResponse]);
@@ -289,6 +289,15 @@ export const TeamsAssessment = (props: any) => {
 		setShowMultipleFinalAssessment(false);
 	};
 
+	const fetchFinalAssessment = (empId: number) => {
+		let userFilter: any = [empId];
+		let data = {
+			performanceCycleId: performanceCycle?.performanceCycleId,
+			employeeId: userFilter,
+		};
+		dispatch(getEmployeesFinalRating(data));
+	};
+
 	const handleMultipleFinalAssessment = (e: any) => {
 		dispatch(showLoader(true));
 		let userFilter: any = [];
@@ -320,6 +329,9 @@ export const TeamsAssessment = (props: any) => {
 		setSelectedUserAssessment(user);
 		setShowAssessment(true);
 		setIsFinalRating(finalRating);
+		if (finalRating) {
+			fetchFinalAssessment(user?.employeeDetailsResponse?.employeeId)
+		}
 	};
 
 	const backClicked = (resetData = false) => {
@@ -665,7 +677,7 @@ export const TeamsAssessment = (props: any) => {
 																						className={'btn-link'}
 																						text={t('takeAssessment')}
 																						handleClick={(e: any) => {
-																							teamTakeAssessment(e, user);
+																							teamTakeAssessment(e, user, true);
 																						}}
 																					/>
 																				) : (
