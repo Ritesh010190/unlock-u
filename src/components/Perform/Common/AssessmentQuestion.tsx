@@ -196,16 +196,9 @@ export const AssessmentQuestion = (props: any) => {
 
 	return (
 		<>
-			<Box className='page-sub-head'>
-				{/*<Box className='back-to-main'>
-				<Typography variant='body2'>
-					<Link id='back-btn' onClick={props.handleBack}>
-						<BackArrow /> {t('back')}
-					</Link>
-				</Typography>
-			</Box>*/}
-				<Typography variant='h2'>{t('selfAssessment')}</Typography>
-				<Box className='my-teams-assessment-head self-assessment'>
+			<Box className='perform-assess-head'>
+				<Box className='perform-assess-head-left'>
+					<Typography variant='h2'>{t('selfAssessment')}</Typography>
 					{performanceAlert?.isAlert ? (
 						<Typography className='alert-text' variant='h6'>
 							{performanceAlert.remainingDaysMessage && (
@@ -218,6 +211,7 @@ export const AssessmentQuestion = (props: any) => {
 						<></>
 					)}
 				</Box>
+				<Box className='perform-assess-head-right'></Box>
 			</Box>
 			<Box className='perform-assess-content-area'>
 				<Box className='assessment-ques-list-area self-assessment-list'>
