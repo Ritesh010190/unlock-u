@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
@@ -13,10 +13,33 @@ import TeamPlayer from '../../images/team-player.svg';
 import ThankYou from '../../images/thank-you.svg';
 import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { DashboardMyProgress } from './DashboardMyProgress';
+import { DashboardPillerBox } from './DashboardPillerBox';
+import { FeedbackColorIcon, RequestColorIcon, TaskColorIcon } from '../../config/svg/AssessmentSvg';
+import AssessmentImg from '../../images/assessment-pending-img.svg';
+import { DashboardToDoCourses } from './DashboardToDoCourses';
+import { DashboardRecommendedCourses } from './DashboardRecommendedCourses';
+import { useDispatch, useSelector } from 'react-redux';
+import { checkDetailsDashboard } from '../../action/myGoal';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
+	const loginUser = getUserDetails();
+	const [checkInData, setCheckInData] = useState({});
+
+	useEffect(() => {
+		getCheckinDetails();
+	}, []);
+
+	const getCheckinDetails = async () => {
+		let data = `empId=${loginUser.employeeId}`;
+		const apiRes: any = await dispatch(checkDetailsDashboard(data));
+		if (apiRes && apiRes.data.status === 200) {
+			setCheckInData(apiRes.data.entity);
+		}
+	};
+
 	return (
 		<>
 			<Box className='page-subheader page-subheader-home'>
@@ -36,22 +59,69 @@ const Home: React.FC<any> = (props: any) => {
 						<Typography>We are happy to see you again.</Typography>
 					</Box>
 					<Box className='landing-subheader-right'>
-						{/* <Box className='badge-list'>
+						<Box className='badge-list'>
 							<RecognizeBadges {...props} icon={Rockstar} text={'Rockstar'} />
 							<RecognizeBadges {...props} icon={TeamPlayer} text={'Thank you'} />
 							<RecognizeBadges {...props} icon={ThankYou} text={'Team Player'} />
 							<Box className='recognize-badge-box recognize-badge-view-all'>
 								<OKRButton className={'btn-link'} text={t('viewAll')} />
 							</Box>
-						</Box> */}
+						</Box>
 					</Box>
 				</Box>
-				<Box className='landing-page-box'>
+				<Box className='landing-page-box landing-page-row-1 landing-page-row'>
 					<Box className='landing-progress-section white-box'>
 						<DashboardMyProgress {...props} />
 					</Box>
 					<Box className='landing-checkin-section'>
-						<CheckinWidget {...props} />
+						<CheckinWidget {...props} checkInData={checkInData} />
+					</Box>
+				</Box>
+				<Box className='landing-page-row landing-page-row-2'>
+					<DashboardPillerBox
+						icon={<FeedbackColorIcon />}
+						mainHead={'Feedback Request'}
+						subHead={'Pending'}
+						description={t('feedbackRequestBoxDes')}
+					/>
+					<DashboardPillerBox
+						icon={<RequestColorIcon />}
+						mainHead={'1on1'}
+						subHead={'Pending'}
+						description={t('requestBoxDes')}
+					/>
+					<DashboardPillerBox
+						icon={<TaskColorIcon />}
+						mainHead={t('taskWeekHead')}
+						subHead={'<Date>'}
+						description={t('taskWeekDes')}
+					/>
+					{/* <DashboardPillerBox
+						icon={<FinalAssessmentIcon />}
+						mainHead={t('performHead)}
+						subHead={'<Date>'}
+						description={t('performDes)}
+						bgColor={'white-color'}
+					/> */}
+					<DashboardPillerBox
+						mainHead={t('finalAssessmentHead')}
+						description={t('finalAssessmentDes')}
+						bgColor={'white-color box-two-col'}
+						tileImg={AssessmentImg}
+					/>
+				</Box>
+				<Box className='landing-page-row landing-page-row-3'>
+					<Box className='recommended-courses white-box'>
+						<Typography variant='h4' className='font-weight-normal'>
+							{t('recommendedCourses')}
+						</Typography>
+						<DashboardRecommendedCourses {...props} />
+					</Box>
+					<Box className='to-do-courses white-box'>
+						<Typography variant='h4' className='font-weight-normal'>
+							{t('toDoCourses')}
+						</Typography>
+						<DashboardToDoCourses {...props} />
 					</Box>
 				</Box>
 			</Box>

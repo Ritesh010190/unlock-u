@@ -1,53 +1,73 @@
-import React, { Fragment, useEffect, useState } from 'react';
-import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
-import { OKRButton } from '../Common/OKRButton';
+import React, { useEffect } from 'react';
+import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
+import { useDispatch, useSelector } from 'react-redux';
+import { getUserDetails } from '../../config/utils';
+import { checkDetailsDashboard } from '../../action/myGoal';
+import { Enums } from '../../config/enums';
 
 export const CheckinWidget: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
-
+	const { checkInData } = props;
+	console.log(checkInData);
 	return (
 		<Box className='checkin-widget box-rectangle-info'>
-			<Box className='box-head'>
-				<Typography variant='h2'>
-					<span className='count-days'>2</span>Checked In
-					{/* Days Left */}
-				</Typography>
-				<Typography variant='h5' className='font-weight-normal'>
-				Check-in submitted for the current week. X day remaining to edit your answers
-					{/* Fill out your Current Check-in */}
-				</Typography>
-			</Box>
+			{checkInData && (
+				<>
+					<Box className='box-head'>
+						<Typography variant='h2'>
+							{checkInData.isAlert ? (
+								<>
+									<span className='count-days'>{checkInData.remaingDaysLeft}</span>
+									{t('daysLeft')}
+								</>
+							) : (
+								<>
+									<>{checkInData.checkInData}</>
+									{t('remainingDays', { days: checkInData.remaingDaysLeft })}
+								</>
+							)}
+						</Typography>
+						<Typography variant='h5' className='font-weight-normal'>
+							{t('fillOutCheckin')}
 
-			<Box className='box-content'>
-				<Typography variant='h6'>Status of Check-ins</Typography>
-				<List disablePadding>
-					<ListItem>
-						<Typography variant='body2'>
-							<span className='week-status checked-in'></span> Checked-in
+							{/*Check-in submitted for the current week. X day remaining to edit your answers */}
 						</Typography>
-						<Typography variant='h6'>Nov 21 - Nov 25</Typography>
-					</ListItem>
-					<ListItem>
-						<Typography variant='body2'>
-							<span className='week-status checked-in-missed'></span> Missed
-						</Typography>
-						<Typography variant='h6'>Nov 28 - Dec 02</Typography>
-					</ListItem>
-					<ListItem>
-						<Typography variant='body2'>
-							<span className='week-status checked-no-data'></span> Missed
-						</Typography>
-						<Typography variant='h6'>Nov 28 - Dec 02</Typography>
-					</ListItem>
-					<ListItem>
-						<Typography variant='body2'>
-							<span className='week-status '></span> Check-in Pending
-						</Typography>
-						<Typography variant='h6'>Nov 28 - Dec 02</Typography>
-					</ListItem>
-				</List>
-			</Box>
+					</Box>
+
+					<Box className='box-content'>
+						<Typography variant='h6'>{t('statusCheckins')}</Typography>
+						<List disablePadding>
+							{checkInData && checkInData.checkInStatus && checkInData.checkInStatus.length > 0 && (
+								<>
+									{checkInData.checkInStatus.map((item: any, index: number) => (
+										<ListItem>
+											<Typography variant='body2'>
+												{item.checkInStatusId === Enums.STATUS_CHECKED_ID ? (
+													<>
+														<span className='week-status checked-in'></span> {t('checkedInLabel')}
+													</>
+												) : item.checkInStatusId === Enums.NOT_YET_CHECKED_IN ? (
+													<>
+														<span className='week-status not-yet-checked'></span> {t('notYetCheckedInLabel')}
+													</>
+												) : item.checkInStatusId === Enums.CHECKED_IN_MISSED ? (
+													<>
+														<span className='week-status checked-in-missed'></span> {t('checkedInMissedLabel')}
+													</>
+												) : (
+													<></>
+												)}
+											</Typography>
+											<Typography variant='h6'>{item.displayDate}</Typography>
+										</ListItem>
+									))}
+								</>
+							)}
+						</List>
+					</Box>
+				</>
+			)}
 		</Box>
 	);
 };

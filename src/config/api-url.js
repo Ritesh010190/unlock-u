@@ -249,6 +249,7 @@ export const OVERALL_PERFORMANCE = `${OkrReports}/EngagementReport/MyEngagementR
 export const MY_TEAM_PROGRESS_REPORTS = `${OkrReports}/TeamOkrProgressReport`;
 export const OVERALL_TEAM_PERFORMANCE = `${OkrReports}/EngagementReport/TeamEngagementReport`;
 export const LEADING_TEAM = `${OkrReports}/MyOkrProgressReport/LeadingTeam`;
+export const GET_OKR_DETAILS_DASHOBOARD = `${OkrManagement}/Dashboard/AllOkrProgressLanding`;
 
 //CFR
 export const OBJECTIVE_TASK = `${OkrTask}/task`;
@@ -275,6 +276,7 @@ export const CHECKIN_VISIBILTY_UPDATE_DATA = `${okrCheckins}/checkIn`;
 export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;
 export const GET_TASK_LIST = `${okrCheckins}/taskList`;
 export const POST_TASK_IMPORT = `${okrCheckins}/checkIn/Import`;
+export const DASHBOARD_CHECKIN_DETAILS = `${okrCheckins}/checkIn/DashboardCheckIn`;
 
 //confidence
 export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;

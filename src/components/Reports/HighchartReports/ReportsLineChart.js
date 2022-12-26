@@ -21,6 +21,7 @@ export const ReportsLineChart = (props) => {
 		titleText,
 		xAxisText,
 		yAxisText,
+		chartHight,
 	} = props;
 	const { t } = useTranslation();
 	const [chartDetails, setChartDetails] = useState(null);
@@ -90,7 +91,7 @@ export const ReportsLineChart = (props) => {
 			const columnWithGroupedChartData = {
 				chart: {
 					type: 'areaspline',
-					height: '322',
+					height: chartHight || '322',
 				},
 				credits: {
 					enabled: false,
@@ -226,7 +227,7 @@ export const ReportsLineChart = (props) => {
 					rules: [
 						{
 							condition: {
-								maxWidth: 400,
+								maxWidth: 360,
 							},
 							chartOptions: {
 								plotOptions: {
