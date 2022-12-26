@@ -8,6 +8,7 @@
 		margin-right: 40px;
 	}
 	ul {
+		@include flex;
 		li {
 			padding: 0px;
 			margin-right: 20px;
