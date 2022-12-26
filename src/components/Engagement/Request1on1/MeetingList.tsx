@@ -1,0 +1,185 @@
+import React, { useState } from 'react';
+import {
+	Avatar,
+	Box,
+	InputAdornment,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	TextField,
+	Typography,
+} from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import '../../../styles/pages/engagement/one-on-one.scss';
+import { DeleteIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../Common/OKRButton';
+import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
+import { EditIcon, EditTemplateIcon, MissionVisionIcon } from '../../../config/svg/CommonSvg';
+
+export const MeetingList = (props: any) => {
+	const { t } = useTranslation();
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const handleClose = () => {
+		setAnchorEl(null);
+	};
+	return (
+		<Box className='meeting-listing'>
+			<Box className='okr-list-panel-head'>
+				<List component='ul'>
+					<ListItem className='meeting-col1'>
+						<Typography variant='body2' className={'sort-title'} id={'performance-review-name'}>
+							<span className='sortable-label'>
+								<span className='txt-wrap'>{t('1-on-1 With')}</span> <SortingIcon />
+							</span>
+						</Typography>
+					</ListItem>
+					<ListItem className='meeting-col2'>
+						<Typography variant='body2' className={'sort-title'} id={'performance-review-name'}>
+							<span className='sortable-label'>
+								<span className='txt-wrap'>{t('Title')}</span> <SortingIcon />
+							</span>
+						</Typography>
+					</ListItem>
+					<ListItem className='meeting-col3'>
+						<Typography variant='body2' className={'sort-title'} id={'performance-review-name'}>
+							<span className='sortable-label'>
+								<span className='txt-wrap'>{t('Requested on')}</span> <SortingIcon />
+							</span>
+						</Typography>
+					</ListItem>
+					<ListItem className='meeting-col4'>
+						<Typography variant='body2' className={'sort-title'} id={'performance-review-name'}>
+							<span className='sortable-label'>
+								<span className='txt-wrap'>{t('Last Modified')}</span> <SortingIcon />
+							</span>
+						</Typography>
+					</ListItem>
+				</List>
+			</Box>
+			<Box className='meeting-listing-area'>
+				<Box className='meeting-listing-content'>
+					<List component='ul'>
+						<ListItem className='meeting-col1'>
+							<Box className='user-info'>
+								<Box className='user-img'>
+									<Avatar className='avatar-default'>SG</Avatar>
+								</Box>
+								<Box className='user-info-details'>
+									<Typography variant='h4'>{'Esther Howard'}</Typography>
+									<Typography variant='subtitle2'>{'test@gmail.com'}</Typography>
+								</Box>
+							</Box>
+						</ListItem>
+						<ListItem className='meeting-col2'>
+							<Typography>{'This growth plan will help you r...'}</Typography>
+						</ListItem>
+						<ListItem className='meeting-col3'>
+							<Box className='date-txt'>
+								<Typography>{'Dec 22, 2022'}</Typography>
+							</Box>
+						</ListItem>
+						<ListItem className='meeting-col4'>
+							<Box className='date-txt'>
+								<Typography>{'Dec 22, 2022'}</Typography>
+							</Box>
+							<Box className='user-actions'>
+								<OKRButton
+									className='btn-link'
+									text={t('launch')}
+									icon={<MissionVisionIcon />}
+									//title={t('editUserDetailsText')}
+									id={`launch-icon`}
+								/>
+								<PopperMenu
+									className={'user-menu-btn'}
+									anchorEl={anchorEl}
+									handleClose={handleClose}
+									includeKebabMenu={true}
+									menuClicked={popperMenuClicked}
+									setPopperMenuClicked={setPopperMenuClicked}
+									btnId={`more-btn-`}
+									{...props}
+									children={
+										<>
+											<ListItem id={`edit-user`}>
+												<ListItemAvatar>
+													<EditIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('updateRequest')} />
+											</ListItem>
+											<ListItem id={`delete-user`}>
+												<ListItemAvatar>
+													<DeleteIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('delete')} />
+											</ListItem>
+										</>
+									}
+								></PopperMenu>
+							</Box>
+						</ListItem>
+					</List>
+				</Box>
+				<Box className='meeting-listing-content'>
+					<List component='ul'>
+						<ListItem className='meeting-col1'>
+							<Box className='user-info'>
+								<Box className='user-img'>
+									<Avatar className='avatar-default'>SG</Avatar>
+								</Box>
+								<Box className='user-info-details'>
+									<Typography variant='h4'>{'Esther Howard'}</Typography>
+									<Typography variant='subtitle2'>{'test@gmail.com'}</Typography>
+								</Box>
+							</Box>
+						</ListItem>
+						<ListItem className='meeting-col2'>
+							<Typography>{'This growth plan will help you r...'}</Typography>
+						</ListItem>
+						<ListItem className='meeting-col3'>
+							<Box className='date-txt'>
+								<Typography>{'Dec 22, 2022'}</Typography>
+							</Box>
+						</ListItem>
+						<ListItem className='meeting-col4'>
+							<Box className='date-txt'>
+								<Typography>{'Dec 22, 2022'}</Typography>
+							</Box>
+							<Box className='user-actions'>
+								<OKRButton
+									className='btn-link'
+									text={'Edit'}
+									icon={<EditTemplateIcon />}
+									title={t('editUserDetailsText')}
+									id={`edit-user-icon-`}
+								/>
+								<PopperMenu
+									className={'user-menu-btn'}
+									anchorEl={anchorEl}
+									handleClose={handleClose}
+									includeKebabMenu={true}
+									menuClicked={popperMenuClicked}
+									setPopperMenuClicked={setPopperMenuClicked}
+									btnId={`more-btn-`}
+									{...props}
+									children={
+										<>
+											<ListItem id={`delete-user-`}>
+												<ListItemAvatar>
+													<DeleteIcon />
+												</ListItemAvatar>
+												<ListItemText primary={t('delete')} />
+											</ListItem>
+										</>
+									}
+								></PopperMenu>
+							</Box>
+						</ListItem>
+					</List>
+				</Box>
+			</Box>
+		</Box>
+	);
+};

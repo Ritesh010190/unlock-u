@@ -1243,5 +1243,8 @@
 	"pendingMeeting":"Pending 1-on-1 Meetings",
 	"pendingMeetingDes":"Number of meetings yet to be launched",
 	"launchedMeeting":"Launched 1-on-1 Meetings",
-	"launchedMeetingDes":"Number of meetings which has been launched already"
+	"launchedMeetingDes":"Number of meetings which has been launched already",
+	"meetings":"Meetings",
+	"launch":"Launch",
+	"updateRequest":"Update Request"
 }

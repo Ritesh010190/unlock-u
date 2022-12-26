@@ -1,11 +1,13 @@
-import React from 'react';
-import { Box, Typography } from '@material-ui/core';
+import React, { useState } from 'react';
+import { Box, InputAdornment, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { FilterBox } from './FilterBox';
+import { SortingIcon } from '../../../config/svg/CommonSvgIcon';
+import { MeetingList } from './MeetingList';
 
 export const Request1on1 = (props: any) => {
 	const { t } = useTranslation();
@@ -32,7 +34,33 @@ export const Request1on1 = (props: any) => {
 				<OKRButton icon={<AddIconSvg />} className={'add-btn'} />
 			</Box>
 			<Box className='request-meeting'>
-
+				<Box className='col-left'>
+					<Box className='meeting-head'>
+						<Typography variant='h2'>{t('meetings')}</Typography>
+						<Box className='user-search'>
+							<TextField
+								className='search-text-field'
+								id='user-src-field'
+								placeholder={t('searchPeople')}
+								fullWidth
+								//value={searchValue}
+								//onChange={(e) => handleChange(e)}
+								//onKeyDown={(e) => searchClicked(e)}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											<SearchIcon />
+										</InputAdornment>
+									),
+								}}
+							/>
+						</Box>
+					</Box>
+					<MeetingList {...props} />
+				</Box>
+				<Box className='col-right'>
+					<Box className='team-member-list'></Box>
+				</Box>
 			</Box>
 			{/* No record box */}
 			<Box className={'no-records-area'}>

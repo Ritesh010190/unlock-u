@@ -72,3 +72,104 @@
 		}
 	}
 }
+
+/**request meeting listing css start here**/
+.request-meeting {
+	@include flex;
+	@include align-items(flex-start);
+	.col-left {
+		width: calc(70% - 20px);
+		margin-right: 20px;
+	}
+	.col-right {
+		width: 30%;
+	}
+	.meeting-head {
+		@include flex;
+		@include justify-content(space-between);
+		margin-bottom: 20px;
+	}
+	.team-member-list {
+		background: $color-white;
+		border: 1.4px solid #cee3ff;
+		@include border-radius(6px);
+		padding: 20px;
+	}
+}
+
+/**meeting list css start here**/
+.meeting-listing {
+	.okr-list-panel-head,
+	.meeting-listing-content {
+		ul {
+			li {
+				&.meeting-col1 {
+					width: 18%;
+				}
+				&.meeting-col2 {
+					width: 16%;
+				}
+				&.meeting-col3 {
+					width: 11%;
+				}
+				&.meeting-col4 {
+					width: 28%;
+				}
+			}
+		}
+	}
+}
+.meeting-listing-content {
+	@include flex;
+	@include align-items(center);
+	min-height: 92px;
+	position: relative;
+	padding: 1em 0;
+	margin-bottom: -1px;
+	transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+	transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+	transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+	background-color: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+	ul {
+		@include flex;
+		@include align-items(center);
+		width: 100%;
+		padding: 0;
+		li {
+			padding: 0 0.75em 0 1.25em;
+			flex: auto;
+			button.user-menu-btn {
+				padding: 0;
+				min-width: auto;
+				width: 24px;
+				height: 24px;
+				@include border-radius(100%);
+				margin-left: 0em;
+				@include transition(0.25s);
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+					}
+				}
+			}
+			.btn-link {
+				height: auto;
+				line-height: 20px;
+				font-size: $font-size-h6;
+				line-height: $line-height5;
+				font-weight: $font-weight-bold;
+			}
+			&.meeting-col4 {
+				@include justify-content(space-between);
+			}
+		}
+	}
+	&:hover {
+		box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
+		z-index: 1;
+	}
+}
