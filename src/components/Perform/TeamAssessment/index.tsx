@@ -84,11 +84,16 @@ export const TeamsAssessment = (props: any) => {
 		dispatch(resetTeamAssessmentList());
 		handleBack();
 		dispatch(showLoader(true));
-		setUserList([]);
+		// setUserList([]);
 		getTeamAssessList();
 	}, [performanceCycle]);
 
 	useEffect(() => {
+		setUserList([]);
+	}, [performanceCycle]);
+
+	useEffect(() => {
+		console.log(userList, teamAssessmentResponse);
 		if (teamAssessmentResponse?.assessmentDetailsResponse && teamAssessmentResponse?.assessmentDetailsResponse.length) {
 			// dispatch(showLoader(false));
 			let findDisabled = teamAssessmentResponse.assessmentDetailsResponse.find((item: any) => item.finalRatingId > 0);
@@ -105,6 +110,8 @@ export const TeamsAssessment = (props: any) => {
 				// setPerformanceRoleId(teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId);
 			}
 			setUserList(teamAssessmentResponse.assessmentDetailsResponse);
+		} else {
+			setUserList([]);
 		}
 	}, [teamAssessmentResponse]);
 
@@ -159,8 +166,8 @@ export const TeamsAssessment = (props: any) => {
 			order: '',
 			finder: '',
 		};
-		dispatch(getTeamAssessmentList(data));
 		dispatch(showLoader(true));
+		dispatch(getTeamAssessmentList(data));
 	};
 
 	useEffect(() => {
@@ -356,6 +363,7 @@ export const TeamsAssessment = (props: any) => {
 					getTeamAssessList={getTeamAssessList}
 					handleBack={handleBack}
 					checkSupportPermission={checkSupportPermission}
+					performanceCycle={performanceCycle}
 					{...props}
 				/>
 			)}
@@ -412,6 +420,7 @@ export const TeamsAssessment = (props: any) => {
 							multipleAssessmentResponse={multipleAssessmentResponse}
 							performanceCycleId={performanceCycle?.performanceCycleId}
 							getTeamAssessList={getTeamAssessList}
+							performanceCycle={performanceCycle}
 						/>
 					) : (
 						<>
@@ -435,7 +444,9 @@ export const TeamsAssessment = (props: any) => {
 											<ListItem key={index}>
 												<OKRButton
 													disabled={performanceRoleId === item.performanceRoleId}
-													className='filter-grey-btn active'
+													className={
+														performanceRoleId === item.performanceRoleId ? 'filter-grey-btn active' : 'filter-grey-btn'
+													}
 													handleClick={(e) => handleTeamFilter(e, item)}
 													text={
 														<>
@@ -765,7 +776,7 @@ export const TeamsAssessment = (props: any) => {
 											<ListItem>
 												<OKRButton
 													icon={<DirectReportReviewIcon />}
-													title={t('takeManagerAssessment')}
+													title={performanceCycle.status === 3 ? t('managerAssessment') : t('takeManagerAssessment')}
 													handleClick={handleMultipleManagerAssessment}
 													className='action-btn'
 												></OKRButton>
