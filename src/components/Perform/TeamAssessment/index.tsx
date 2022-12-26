@@ -32,6 +32,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { ReportingToIcon } from '../../../config/svg/formElementIcons';
 import '../../../styles/pages/perform/my-teams-assessment.scss';
+import '../../../styles/pages/perform/performanceAssessment.scss';
 import {
 	AlertInfoIcon,
 	DirectReportReviewIcon,
@@ -80,23 +81,29 @@ export const TeamsAssessment = (props: any) => {
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
+		dispatch(resetTeamAssessmentList());
 		handleBack();
-		// dispatch(resetTeamAssessmentList());
-		// getTeamAssessList();
+		dispatch(showLoader(true));
+		setUserList([]);
+		getTeamAssessList();
 	}, [performanceCycle]);
 
 	useEffect(() => {
-		return () => {
-			dispatch(resetTeamAssessmentList());
-		};
-	}, []);
-
-	useEffect(() => {
 		if (teamAssessmentResponse?.assessmentDetailsResponse && teamAssessmentResponse?.assessmentDetailsResponse.length) {
-			dispatch(showLoader(false));
+			// dispatch(showLoader(false));
 			let findDisabled = teamAssessmentResponse.assessmentDetailsResponse.find((item: any) => item.finalRatingId > 0);
 			setShowNote(findDisabled);
-			setPerformanceRoleId(teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId);
+			if (
+				teamAssessmentResponse.performanceRoleEmployeeResponse &&
+				teamAssessmentResponse.performanceRoleEmployeeResponse.length
+			) {
+				setPerformanceRoleId(
+					teamAssessmentResponse.performanceRoleEmployeeResponse.length
+						? teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId
+						: 0
+				);
+				// setPerformanceRoleId(teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId);
+			}
 			setUserList(teamAssessmentResponse.assessmentDetailsResponse);
 		}
 	}, [teamAssessmentResponse]);
@@ -157,7 +164,6 @@ export const TeamsAssessment = (props: any) => {
 	};
 
 	useEffect(() => {
-		getTeamAssessList();
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 	}, []);
 
@@ -289,6 +295,15 @@ export const TeamsAssessment = (props: any) => {
 		setShowMultipleFinalAssessment(false);
 	};
 
+	const fetchFinalAssessment = (empId: number) => {
+		let userFilter: any = [empId];
+		let data = {
+			performanceCycleId: performanceCycle?.performanceCycleId,
+			employeeId: userFilter,
+		};
+		dispatch(getEmployeesFinalRating(data));
+	};
+
 	const handleMultipleFinalAssessment = (e: any) => {
 		dispatch(showLoader(true));
 		let userFilter: any = [];
@@ -320,6 +335,9 @@ export const TeamsAssessment = (props: any) => {
 		setSelectedUserAssessment(user);
 		setShowAssessment(true);
 		setIsFinalRating(finalRating);
+		if (finalRating) {
+			fetchFinalAssessment(user?.employeeDetailsResponse?.employeeId);
+		}
 	};
 
 	const backClicked = (resetData = false) => {
@@ -412,7 +430,7 @@ export const TeamsAssessment = (props: any) => {
 								)}
 								<List disablePadding>
 									{teamAssessmentResponse?.performanceRoleEmployeeResponse &&
-										teamAssessmentResponse?.performanceRoleEmployeeResponse.length &&
+										teamAssessmentResponse?.performanceRoleEmployeeResponse.length > 0 &&
 										teamAssessmentResponse?.performanceRoleEmployeeResponse.map((item: any, index: any) => (
 											<ListItem key={index}>
 												<OKRButton
@@ -501,7 +519,7 @@ export const TeamsAssessment = (props: any) => {
 														</Typography>
 													</Box>
 												</TableCell>
-												{checkSupportPermission(supportModuleAlign) && teamAssessmentResponse.isOkrProgressPercentage && (
+												{checkSupportPermission(supportModuleAlign) && teamAssessmentResponse?.isOkrProgressPercentage && (
 													<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4'>
 														<Box className='cell-wrap'>
 															<Typography
@@ -647,7 +665,7 @@ export const TeamsAssessment = (props: any) => {
 																</Box>
 															</TableCell>
 															{checkSupportPermission(supportModuleAlign) &&
-																teamAssessmentResponse.isOkrProgressPercentage && (
+																teamAssessmentResponse?.isOkrProgressPercentage && (
 																	<TableCell className='user-col4 blue-color-column'>
 																		<Box className='cell-wrap'>
 																			<Typography>{user.okrScore}%</Typography>
@@ -658,14 +676,13 @@ export const TeamsAssessment = (props: any) => {
 																<Box className='cell-wrap'>
 																	{teamAssessmentResponse?.isSelfRatingPercentage ? (
 																		<>
-																		
 																			{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
 																				user.finalRatingId <= 0 ? (
 																					<OKRButton
 																						className={'btn-link'}
 																						text={t('takeAssessment')}
 																						handleClick={(e: any) => {
-																							teamTakeAssessment(e, user);
+																							teamTakeAssessment(e, user, true);
 																						}}
 																					/>
 																				) : (

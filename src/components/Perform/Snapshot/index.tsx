@@ -15,6 +15,8 @@ import { Enums } from '../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { getSnapShotData } from '../../../action/perform';
 import { OkrStatus } from '../../Common/OkrStatus';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import WelcomeImage from '../../../images/my-goal-bg.svg';
 
 export const Snapshot = (props: any) => {
 	const { user, isTeamAssessment, performanceCycleId, setLoader, loader } = props;
@@ -103,14 +105,36 @@ export const Snapshot = (props: any) => {
 														<OkrStatus {...props} data={item} />
 													</>
 												) : (
-													<>No okr in cycle</>
+													<Box className='welcome-content'>
+														<Box textAlign='center'>
+															<AnimatedIcon
+																className=''
+																width='300'
+																type='image/svg+xml'
+																alt='WelcomeImage'
+																imagePath={WelcomeImage}
+															/>
+															<Typography variant='h2'>{t('NoRecord')}</Typography>
+														</Box>
+													</Box>
 												)}
 											</Box>
 										</>
 									))}
 								</>
 							) : (
-								<>No Okr record found</>
+								<Box className='welcome-content'>
+									<Box textAlign='center'>
+										<AnimatedIcon
+											className=''
+											width='370'
+											type='image/svg+xml'
+											alt='WelcomeImage'
+											imagePath={WelcomeImage}
+										/>
+										<Typography variant='h2'>{t('NoRecord')}</Typography>
+									</Box>
+								</Box>
 							)}
 						</Box>
 						<Box className='feedback-states-area drawer-horizontal-space'>
