@@ -82,7 +82,7 @@ export const TeamsAssessment = (props: any) => {
 	useEffect(() => {
 		handleBack();
 		// dispatch(resetTeamAssessmentList());
-		// getTeamAssessList();
+		getTeamAssessList();
 	}, [performanceCycle]);
 
 	useEffect(() => {
@@ -96,7 +96,17 @@ export const TeamsAssessment = (props: any) => {
 			dispatch(showLoader(false));
 			let findDisabled = teamAssessmentResponse.assessmentDetailsResponse.find((item: any) => item.finalRatingId > 0);
 			setShowNote(findDisabled);
-			setPerformanceRoleId(teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId);
+			if (
+				teamAssessmentResponse.performanceRoleEmployeeResponse &&
+				teamAssessmentResponse.performanceRoleEmployeeResponse.length
+			) {
+				setPerformanceRoleId(
+					teamAssessmentResponse.performanceRoleEmployeeResponse.length
+						? teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId
+						: 0
+				);
+				// setPerformanceRoleId(teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId);
+			}
 			setUserList(teamAssessmentResponse.assessmentDetailsResponse);
 		}
 	}, [teamAssessmentResponse]);
@@ -157,7 +167,6 @@ export const TeamsAssessment = (props: any) => {
 	};
 
 	useEffect(() => {
-		getTeamAssessList();
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 	}, []);
 
@@ -289,6 +298,15 @@ export const TeamsAssessment = (props: any) => {
 		setShowMultipleFinalAssessment(false);
 	};
 
+	const fetchFinalAssessment = (empId: number) => {
+		let userFilter: any = [empId];
+		let data = {
+			performanceCycleId: performanceCycle?.performanceCycleId,
+			employeeId: userFilter,
+		};
+		dispatch(getEmployeesFinalRating(data));
+	};
+
 	const handleMultipleFinalAssessment = (e: any) => {
 		dispatch(showLoader(true));
 		let userFilter: any = [];
@@ -320,6 +338,9 @@ export const TeamsAssessment = (props: any) => {
 		setSelectedUserAssessment(user);
 		setShowAssessment(true);
 		setIsFinalRating(finalRating);
+		if (finalRating) {
+			fetchFinalAssessment(user?.employeeDetailsResponse?.employeeId);
+		}
 	};
 
 	const backClicked = (resetData = false) => {
@@ -658,14 +679,13 @@ export const TeamsAssessment = (props: any) => {
 																<Box className='cell-wrap'>
 																	{teamAssessmentResponse?.isSelfRatingPercentage ? (
 																		<>
-																		
 																			{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
 																				user.finalRatingId <= 0 ? (
 																					<OKRButton
 																						className={'btn-link'}
 																						text={t('takeAssessment')}
 																						handleClick={(e: any) => {
-																							teamTakeAssessment(e, user);
+																							teamTakeAssessment(e, user, true);
 																						}}
 																					/>
 																				) : (

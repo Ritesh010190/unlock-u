@@ -79,6 +79,7 @@ export const MultipleFinalAssessment = (props: any) => {
 		let data = {
 			finalRatingScoreRequest: finalRatingList.filter((item: any) => item.finalRatingId > 0),
 		};
+		setIsFormEdited(false);
 		let response: any = await dispatch(saveEmployeesFinalRating(data));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			dispatch(showLoader(false));
