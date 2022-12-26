@@ -83,6 +83,19 @@
 							@include flex;
 							@include align-items(center);
 						}
+						.edit-btn {
+							margin-left: 10px;
+							padding: 0;
+							color: $color-primary1;
+							svg {
+								width: 14px;
+								height: 14px;
+								margin-right: 4px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+						}
 					}
 				}
 			}

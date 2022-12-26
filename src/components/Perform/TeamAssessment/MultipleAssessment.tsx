@@ -305,20 +305,20 @@ export const MultipleAssessment = (props: any) => {
 												<TableCell key={index}>
 													<Box className='cell-wrap'>
 														<Box className='user-info'>
-															<Box className='user-img'>
-																{user?.imagePath ? (
-																	<Avatar src={user?.imagePath} />
-																) : (
-																	<Avatar>
-																		{getUserName({
-																			fullName: '',
-																			firstName: user?.firstName,
-																			lastName: user?.lastName,
-																		})}
-																	</Avatar>
-																)}
-															</Box>
 															<Box className='user-info-details'>
+																<Box className='user-img'>
+																	{user?.imagePath ? (
+																		<Avatar src={user?.imagePath} />
+																	) : (
+																		<Avatar>
+																			{getUserName({
+																				fullName: '',
+																				firstName: user?.firstName,
+																				lastName: user?.lastName,
+																			})}
+																		</Avatar>
+																	)}
+																</Box>
 																{user?.firstName &&
 																user?.lastName &&
 																`${user?.firstName} ${user?.lastName}`.length > 22 ? (
