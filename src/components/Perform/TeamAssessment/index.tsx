@@ -82,7 +82,7 @@ export const TeamsAssessment = (props: any) => {
 	useEffect(() => {
 		handleBack();
 		// dispatch(resetTeamAssessmentList());
-		// getTeamAssessList();
+		getTeamAssessList();
 	}, [performanceCycle]);
 
 	useEffect(() => {
@@ -162,7 +162,6 @@ export const TeamsAssessment = (props: any) => {
 	};
 
 	useEffect(() => {
-		getTeamAssessList();
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 	}, []);
 
