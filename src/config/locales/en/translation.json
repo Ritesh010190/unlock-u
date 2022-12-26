@@ -1240,8 +1240,8 @@
 	"statusCheckins":"Status of Check-ins",
 	"keyResultsConfidence":"Key Result's Confidence",
 	"weeksObjLabel":"4 Weeks Objectives & Key Results Progress",
-	"recommendedCourses":"Recommended Courses",
-	"toDoCourses":"To-do Courses",
+	"recommendedCourses":"Start learning with Free Courses",
+	"toDoCourses":"Trending Courses",
 	"finalAssessmentHead":"Hang on! Your performance assessment is yet to begin.",
 	"finalAssessmentDes":"You will see your performance scores here once completed by your manager.",
 	"performHead":"Final Assessment pending",
@@ -1253,4 +1253,5 @@
 	"viewCourse":"View Course",
 	"viewAllCourses":"View All Courses",
 	"performsubText":"{{performsubText}}% to be considered for final rating"
+
 }
