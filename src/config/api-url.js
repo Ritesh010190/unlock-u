@@ -321,3 +321,23 @@ export const PERFORMANCE_CYCLE_EMPLOYEE_INCLUDE = `${UserManagement}/Performance
 export const RATING_FORM_LIST = `${UserManagement}/RatingForm/List`;
 export const RATING_FORM = `${UserManagement}/RatingForm`;
 export const RATING_FORM_DETAILS = `${UserManagement}/RatingForm/RatingFormDetails`;
+
+/**
+ * Perform
+ */
+
+export const GET_ASSESSMENT_TEAMLIST = `${UserManagement}/Assessment/MyTeamAssessment`;
+export const MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetMultipleAssessment`;
+export const SAVE_RATING_FEEDBACK = `${UserManagement}/Assessment/Multiple`;
+
+// My Assessment API Url list
+export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetEmployeeAssessment`;
+export const GET_PERFORMANCE_CYCLE = `${UserManagement}/PerformanceCycle/Cycle`;
+export const GET_PERFORMANCE_ALERT = `${UserManagement}/PerformanceAlert`;
+export const GET_FINAL_RATING = `${UserManagement}/FinalRating`;
+export const GET_EMPLOYEES_FINAL_RATING = `${UserManagement}/FinalRating/GetEmployeeFinalRating`;
+export const SAVE_EMPLOYEES_FINAL_RATING = `${UserManagement}/FinalRating/FinalRating`;
+export const SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT = `${UserManagement}/Assessment/Multiple`;
+export const GET_SNAPSHOT_DATA = `${UserManagement}/PerformanceCycleEmployee/AllPerformanceCycleOkr`;
+export const SAVE_SELF_ASSESSMENT = `${UserManagement}/Assessment`;
+export const IS_USER_EXLUDED = `${UserManagement}/PerformanceCycleEmployee/IsExcluded`;

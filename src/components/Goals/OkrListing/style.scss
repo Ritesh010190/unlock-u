@@ -1309,9 +1309,9 @@
 		.MuiTypography-h5 {
 			margin-bottom: 10px;
 		}
-		.ck-editor-box{
-			.ck-editor{
-				.ck-reset_all{
+		.ck-editor-box {
+			.ck-editor {
+				.ck-reset_all {
 					display: none;
 				}
 			}
@@ -2287,7 +2287,7 @@ span.text-name {
 }
 span.external-user {
 	@include flex;
-	flex-direction: row;
+	@include flex-direction(row);
 	font-size: $font-size-h6;
 	font-weight: $font-weight-bold;
 	color: $color-primary2;

@@ -8,28 +8,36 @@ import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { ResetIcon } from '../../config/svg/CommonSvgIcon';
-import { PerformTabPanel, PerformTabs } from './EngagementTabs';
-import { currentEngageTabs } from '../../action/common';
+import { PerformTabPanel, PerformTabs } from './PerformTabs';
+import { currentDashboardTab, currentEngageTabs } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
+import { resetTeamAssessmentList } from '../../action/perform';
+import { EmployeeAssessment } from './EmployeeAssessment';
+import { CycleTab } from './CycleTab';
+import { getUserDetails } from '../../config/utils';
 
-export const Perform = (props) => {
-	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state) => state.commonReducer);
-	const { checkInData } = useSelector((state) => state.okrReducer);
+export const Perform = (props: any) => {
+	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
+	const { checkInData } = useSelector((state: any) => state.okrReducer);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const currentDate = new Date();
 	const startDateValue = new Date();
+	let userDetail = getUserDetails();
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
 
 	const [selectedDateRange, setSelectedDateRange] = useState(null);
 	const [tabSelected, setTabSelected] = useState(0);
 
+	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
+
 	const resetCalendarDate = () => {
-		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
+		//setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
 	};
-	const handleTabChange = (event, newValue) => {
-		dispatch(currentEngageTabs(newValue));
+	const handleTabChange = (event: any, newValue: any) => {
+		dispatch(currentDashboardTab(newValue));
 		setTabSelected(newValue);
+		dispatch(resetTeamAssessmentList());
 	};
 
 	useEffect(() => {
@@ -42,7 +50,7 @@ export const Perform = (props) => {
 			window.removeEventListener('scroll', scrollPageHeader);
 		};
 	});
-	const scrollPageHeader = (e) => {
+	const scrollPageHeader = (e: any) => {
 		const objElement = document.getElementById('page-engagement-subheader');
 		if (window.pageYOffset >= 88) {
 			objElement && objElement.classList.add('sticky-header');
@@ -60,52 +68,31 @@ export const Perform = (props) => {
 						<Box className='page-subheader-title'>
 							<Typography variant='h2'>{t('performLabel')}</Typography>
 						</Box>
-						<PerformTabs tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
+						<PerformTabs
+							performanceAlert={performanceAlert}
+							tabSelected={tabSelected}
+							handleTabChange={handleTabChange}
+							userDetail={userDetail}
+							{...props}
+						/>
 					</Box>
 					<Box className='page-subheader-right'>
-						{userSelectedCycle && tabSelected === 1 ? (
-							<>
-								<Box className='engage-calender'>
-									<ReactDateRangePicker
-										type={'ContributorList'}
-										selectedCycleDetails={userSelectedCycle || {}}
-										startDateValue={startDateValue || new Date()}
-										endDateValue={currentDate || new Date()}
-										minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
-										maximumDate={currentDate ? new Date(currentDate) : new Date()}
-										handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
-											range && setSelectedDateRange(range);
-										}}
-										isDateRangeTextFieldVisible={true}
-										isOnlyDueDateVisible={false}
-										allCycleDetails={[]}
-										isCycleVisible={false}
-										isEndOfMonthVisible={false}
-										numberOfCalendars={Enums.TWO}
-										selectionType={'range'}
-										selectedDateRange={selectedDateRange}
-										setSelectedDateRange={setSelectedDateRange}
-									/>
-								</Box>
-								<OKRButton
-									className='btn-circle-blue'
-									icon={<ResetIcon />}
-									title={'Reset Dates'}
-									handleClick={resetCalendarDate}
-								/>
-							</>
-						) : (
-							<></>
-						)}
+						<CycleTab {...props} />
 					</Box>
 				</Box>
 			</Box>
 			<Box className='pad-container'>
 				<PerformTabPanel value={tabSelected} index={0}>
-					<></>
+					{performanceCycle && <EmployeeAssessment {...props} employeeId={userDetail.employeeId} />}
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={1}>
-					<TeamsAssessment />
+					{userDetail?.directReports && (
+						<TeamsAssessment
+							key={performanceCycle?.performanceCycleId}
+							cycleData={performanceCycle}
+							tabSelected={tabSelected}
+						/>
+					)}
 				</PerformTabPanel>
 			</Box>
 		</>
