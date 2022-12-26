@@ -24,7 +24,7 @@ const Home: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	return (
 		<>
-			<Box className='page-subheader page-subheader-home'>
+			<Box className='page-subheader page-subheader-dashboard'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
 						{/* <Box className='page-subheader-title'>
