@@ -223,6 +223,8 @@ export const MultipleAssessment = (props: any) => {
 			return questionData;
 		});
 		let flatArray = _.flatten(saveDataObj);
+		setIsFormEdited(false);
+		setValidData(false);
 		let response: any = await dispatch(saveMultipleEmployeesRating(flatArray));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			dispatch(showLoader(false));
