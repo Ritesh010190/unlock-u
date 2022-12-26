@@ -37,7 +37,7 @@ export const AssessmentQuestion = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
-	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
 	const [canEdit, setCanEdit] = React.useState<boolean>(false);
 
 	useEffect(() => {
@@ -196,15 +196,22 @@ export const AssessmentQuestion = (props: any) => {
 
 	return (
 		<>
-			<Box className='page-sub-head'>
-				{/*<Box className='back-to-main'>
-				<Typography variant='body2'>
-					<Link id='back-btn' onClick={props.handleBack}>
-						<BackArrow /> {t('back')}
-					</Link>
-				</Typography>
-			</Box>*/}
-				<Typography variant='h2'>{t('selfAssessment')}</Typography>
+			<Box className='perform-assess-head'>
+				<Box className='perform-assess-head-left'>
+					<Typography variant='h2'>{t('selfAssessment')}</Typography>
+					{performanceAlert?.isAlert ? (
+						<Typography className='alert-text' variant='h6'>
+							{performanceAlert.remainingDaysMessage && (
+								<>
+									<AlertInfoIcon /> {t('daysRemaining', { totalDays: `${performanceAlert.remainingDaysMessage}` })}
+								</>
+							)}
+						</Typography>
+					) : (
+						<></>
+					)}
+				</Box>
+				<Box className='perform-assess-head-right'></Box>
 			</Box>
 			<Box className='perform-assess-content-area'>
 				<Box className='assessment-ques-list-area self-assessment-list'>

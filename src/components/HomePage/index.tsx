@@ -14,7 +14,7 @@ import ThankYou from '../../images/thank-you.svg';
 import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { DashboardMyProgress } from './DashboardMyProgress';
 import { DashboardPillerBox } from './DashboardPillerBox';
-import { FeedbackColorIcon, RequestColorIcon, TaskColorIcon } from '../../config/svg/AssessmentSvg';
+import { FeedbackColorIcon, FinalAssessmentIcon, RequestColorIcon, TaskColorIcon } from '../../config/svg/AssessmentSvg';
 import AssessmentImg from '../../images/assessment-pending-img.svg';
 import { DashboardToDoCourses } from './DashboardToDoCourses';
 import { DashboardRecommendedCourses } from './DashboardRecommendedCourses';
@@ -42,7 +42,7 @@ const Home: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			<Box className='page-subheader page-subheader-home'>
+			<Box className='page-subheader page-subheader-dashboard'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
 						{/* <Box className='page-subheader-title'>
@@ -80,14 +80,14 @@ const Home: React.FC<any> = (props: any) => {
 				<Box className='landing-page-row landing-page-row-2'>
 					<DashboardPillerBox
 						icon={<FeedbackColorIcon />}
-						mainHead={'Feedback Request'}
-						subHead={'Pending'}
+						mainHead={'Feedback Request Pending'}
+						//subHead={'Pending'}
 						description={t('feedbackRequestBoxDes')}
 					/>
 					<DashboardPillerBox
 						icon={<RequestColorIcon />}
-						mainHead={'1on1'}
-						subHead={'Pending'}
+						mainHead={'1on1 Pending'}
+						//subHead={'Pending'}
 						description={t('requestBoxDes')}
 					/>
 					<DashboardPillerBox
@@ -96,19 +96,19 @@ const Home: React.FC<any> = (props: any) => {
 						subHead={'<Date>'}
 						description={t('taskWeekDes')}
 					/>
-					{/* <DashboardPillerBox
-						icon={<FinalAssessmentIcon />}
-						mainHead={t('performHead)}
-						subHead={'<Date>'}
-						description={t('performDes)}
-						bgColor={'white-color'}
-					/> */}
 					<DashboardPillerBox
-						mainHead={t('finalAssessmentHead')}
-						description={t('finalAssessmentDes')}
-						bgColor={'white-color box-two-col'}
-						tileImg={AssessmentImg}
+						icon={<FinalAssessmentIcon />}
+						mainHead={t('performHead')}
+						subHead={'<Date>'}
+						description={t('performDes')}
+						bgColor={'white-color'}
 					/>
+					{/* // <DashboardPillerBox
+					// 	mainHead={t('finalAssessmentHead')}
+					// 	description={t('finalAssessmentDes')}
+					// 	bgColor={'white-color box-two-col'}
+					// 	tileImg={AssessmentImg}
+					// /> */}
 				</Box>
 				<Box className='landing-page-row landing-page-row-3'>
 					<Box className='recommended-courses white-box'>

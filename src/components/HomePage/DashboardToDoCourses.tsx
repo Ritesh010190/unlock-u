@@ -55,7 +55,7 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 					</Box>
 				</ListItem>
 			</List>
-			<OKRButton className='btn-primary view-all-courses-btn' text={t('viewAllCourses')} />
+			{/* <OKRButton className='btn-primary view-all-courses-btn' text={t('viewAllCourses')} /> */}
 		</Box>
 	);
 };

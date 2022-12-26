@@ -16,7 +16,8 @@
 .landing-page-box {
 	width: 100%;
 	.landing-progress-section {
-		width: 75%;
+		//width: 75%;
+		width: 80%;
 		background: $color-white;
 		border: 1.4px solid $color-border-tile;
 		@include border-radius(6px);
@@ -58,7 +59,8 @@
 		}
 	}
 	.landing-checkin-section {
-		width: calc(24.87% - 6px);
+		//width: calc(24.87% - 6px);
+		width: 20%;
 		margin-left: 10px;
 	}
 }
@@ -125,15 +127,18 @@
 			@include flex;
 			flex-wrap: wrap;
 			li {
-				flex: 50%;
+				//flex: 50%;
 				display: block;
-				padding: 0px 0 15px 0;
+				padding: 0px 0 12px 0;
 				.MuiTypography-body2 {
 					@include flex;
 					@include align-items(center);
 				}
 				h6 {
 					padding-left: 19px;
+				}
+				&:last-child {
+					padding-bottom: 0px;
 				}
 			}
 		}
@@ -162,6 +167,7 @@
 	}
 	.box-head {
 		display: block;
+		margin-bottom: 15px;
 	}
 }
 
@@ -288,6 +294,13 @@
 		position: absolute;
 		bottom: -1px;
 		left: 0px;
+	}
+	.course-list {
+		ul {
+			max-height: 205px;
+			overflow: auto;
+			@include custom-scrollbar;
+		}
 	}
 }
 .recommended-courses {

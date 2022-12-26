@@ -1252,5 +1252,6 @@
 	"feedbackRequestBoxDes": "Count of feedbacks requested but not replied yet.",
 	"viewCourse": "View Course",
 	"viewAllCourses": "View All Courses",
-	"remainingDays": "{{days}} days remaining for current week."
+	"remainingDays": "{{days}} days remaining for current week.",
+	"performsubText": "{{performsubText}}% to be considered for final rating"
 }
