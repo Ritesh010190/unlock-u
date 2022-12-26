@@ -267,6 +267,7 @@ export const GET_CONVERSATION_BY_ID = `${okrConversation}/conversation/IsEmploye
 export const GET_CONVERSATION = `${okrConversation}/conversation`;
 export const UPLOAD_CONVERSATION_FILES = `${okrConversation}/conversation/UploadConversation`;
 export const LIKE_CONVERSATION = `${okrConversation}/conversation/like`;
+export const WALL_OF_FAME_DASHBOARD = `${okrConversation}/recognition/mywalloffamedashboard`;
 
 //Checkins
 export const CHECKINSTATUS = `${okrCheckins}/checkIn/IsCheckInSubmitted`;

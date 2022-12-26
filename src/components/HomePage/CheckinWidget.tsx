@@ -9,7 +9,6 @@ import { Enums } from '../../config/enums';
 export const CheckinWidget: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const { checkInData } = props;
-	console.log(checkInData);
 	return (
 		<Box className='checkin-widget box-rectangle-info'>
 			{checkInData && (
@@ -23,14 +22,15 @@ export const CheckinWidget: React.FC<any> = (props: any) => {
 								</>
 							) : (
 								<>
-									<>{checkInData.checkInData}</>
-									{t('remainingDays', { days: checkInData.remaingDaysLeft })}
+									<>
+										{checkInData.remaingDaysLeft} {t('daysLeft')}
+									</>
+									{/* {t('remainingDays', { days: checkInData.remaingDaysLeft })} */}
 								</>
 							)}
 						</Typography>
 						<Typography variant='h5' className='font-weight-normal'>
 							{t('fillOutCheckin')}
-
 							{/*Check-in submitted for the current week. X day remaining to edit your answers */}
 						</Typography>
 					</Box>

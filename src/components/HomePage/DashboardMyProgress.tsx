@@ -293,6 +293,8 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 	const loginUser = getUserDetails();
 	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
 	const [okrData, setOkrData] = React.useState<any>({});
+	const [myProgress, setMyProgress] = React.useState<any>({});
+	const [fourWeeksDetails, setFourWeeksDetails] = React.useState<any>({});
 
 	useEffect(() => {
 		getMyProgress();
@@ -316,7 +318,9 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 				...apiRes.data?.entity?.myProgressDetails,
 				...apiRes.data?.entity?.myTeamMemberProgressDetails,
 			];
-			let maxVal = _.maxBy(allRecords, 'progress');
+			// let maxVal = _.maxBy(allRecords, 'progress');
+			setMyProgress(apiRes.data?.entity?.myProgressOverall);
+			setFourWeeksDetails(apiRes.data?.entity);
 			setOkrData(okrDetails.data.entity);
 		}
 	};
@@ -328,7 +332,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 					<Typography variant='h6'>{t('myProgressLabel')}</Typography>
 					<ReportsGaugeChart
 						isOrgReport={true}
-						// progress={orgData?.entity?.teamProgress}
+						progress={myProgress?.myProgress}
 						// memberCount={orgData?.entity?.memberCount}
 						okrCount={okrData?.okrCount}
 						krCount={okrData?.keyCount}
@@ -387,7 +391,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 					t={t}
 					dataLoaded={true}
 					overAllProgress={{}}
-					reportsData={staticChartData}
+					reportsData={fourWeeksDetails}
 					showLegend={true}
 					maxValueRecord={{
 						date: '2022-09-25T00:00:00',

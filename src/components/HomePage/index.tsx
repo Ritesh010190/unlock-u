@@ -14,12 +14,19 @@ import ThankYou from '../../images/thank-you.svg';
 import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { DashboardMyProgress } from './DashboardMyProgress';
 import { DashboardPillerBox } from './DashboardPillerBox';
-import { FeedbackColorIcon, FinalAssessmentIcon, RequestColorIcon, TaskColorIcon } from '../../config/svg/AssessmentSvg';
+import {
+	FeedbackColorIcon,
+	FinalAssessmentIcon,
+	RequestColorIcon,
+	TaskColorIcon,
+} from '../../config/svg/AssessmentSvg';
 import AssessmentImg from '../../images/assessment-pending-img.svg';
 import { DashboardToDoCourses } from './DashboardToDoCourses';
 import { DashboardRecommendedCourses } from './DashboardRecommendedCourses';
 import { useDispatch, useSelector } from 'react-redux';
 import { checkDetailsDashboard } from '../../action/myGoal';
+import { showLoader } from '../../action/common';
+import { getMywalloffamedashboard } from '../../action/cfr';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
@@ -27,16 +34,22 @@ const Home: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const loginUser = getUserDetails();
 	const [checkInData, setCheckInData] = useState({});
+	const [badges, setBadges] = useState([]);
 
 	useEffect(() => {
 		getCheckinDetails();
 	}, []);
 
 	const getCheckinDetails = async () => {
+		dispatch(showLoader(true));
 		let data = `empId=${loginUser.employeeId}`;
+
+		const wallOfFameResponse: any = await dispatch(getMywalloffamedashboard());
 		const apiRes: any = await dispatch(checkDetailsDashboard(data));
-		if (apiRes && apiRes.data.status === 200) {
+		if (wallOfFameResponse && wallOfFameResponse.data.status === 200 && apiRes && apiRes.data.status === 200) {
 			setCheckInData(apiRes.data.entity);
+			setBadges(wallOfFameResponse.data.entity.recognitionImageMappings);
+			dispatch(showLoader(false));
 		}
 	};
 
@@ -59,14 +72,18 @@ const Home: React.FC<any> = (props: any) => {
 						<Typography>We are happy to see you again.</Typography>
 					</Box>
 					<Box className='landing-subheader-right'>
-						<Box className='badge-list'>
-							<RecognizeBadges {...props} icon={Rockstar} text={'Rockstar'} />
-							<RecognizeBadges {...props} icon={TeamPlayer} text={'Thank you'} />
-							<RecognizeBadges {...props} icon={ThankYou} text={'Team Player'} />
-							<Box className='recognize-badge-box recognize-badge-view-all'>
-								<OKRButton className={'btn-link'} text={t('viewAll')} />
+						{badges && badges.length > 0 && (
+							<Box className='badge-list'>
+								{badges.map((item: any, index: number) => (
+									<RecognizeBadges data={item} key={index} {...props} icon={item.imageFilePath} text={item.name} />
+								))}
+								{/* <RecognizeBadges {...props} icon={TeamPlayer} text={'Thank you'} />
+								<RecognizeBadges {...props} icon={ThankYou} text={'Team Player'} /> */}
+								<Box className='recognize-badge-box recognize-badge-view-all'>
+									<OKRButton className={'btn-link'} text={t('viewAll')} />
+								</Box>
 							</Box>
-						</Box>
+						)}
 					</Box>
 				</Box>
 				<Box className='landing-page-box landing-page-row-1 landing-page-row'>
@@ -74,7 +91,7 @@ const Home: React.FC<any> = (props: any) => {
 						<DashboardMyProgress {...props} />
 					</Box>
 					<Box className='landing-checkin-section'>
-						<CheckinWidget {...props} checkInData={checkInData} />
+						{checkInData && <CheckinWidget {...props} checkInData={checkInData} />}
 					</Box>
 				</Box>
 				<Box className='landing-page-row landing-page-row-2'>
