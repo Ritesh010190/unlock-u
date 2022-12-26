@@ -1234,5 +1234,6 @@
 	"assessmentNoData2":"Manager Assessment has not yet been completed.",
 	"assessmentNoDataRequest1on1":"to speak with your manager about your performance.",
 	"assessmentYetToBegin1":"Hang On! Your Assessments is yet to begin.",
-	"assessmentYetToBegin2":"The time has not come yet for an assessment."
+	"assessmentYetToBegin2":"The time has not come yet for an assessment.",
+	"performsubText":"{{performsubText}}% to be considered for final rating"
 }
