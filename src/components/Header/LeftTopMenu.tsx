@@ -1,6 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Badge, Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
+import { supportModulePerform } from '../Admin/AdminConstant';
 import {
 	AlignIcon,
 	DashboardIcon,
@@ -270,7 +271,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				)}
 
 				{
-					performanceAlert && !performanceAlert.isAlert ? <ListItem>
+					checkSupportPermission(supportModulePerform)  ? <ListItem>
 						<LeftMenuItem
 							btnIcon={<PerformanceIcon />}
 							btnTooltip={t('performanceLabel')}

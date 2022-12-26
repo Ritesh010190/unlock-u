@@ -123,9 +123,9 @@ export const AssessmentHeader = (props: any) => {
 						</Typography>
 					</Box>
 					<Box className='box-setting-des'>
-						<Typography variant='h6' className='font-weight-normal'>
-							{t('20% to be considered for final rating')}
-						</Typography>
+					{employeeAssessmentResponse.selfRatingPercentage && <Typography variant='h6' className='font-weight-normal'>
+							{t('performsubText', {performsubText: employeeAssessmentResponse.selfRatingPercentage})}
+						</Typography>}
 					</Box>
 					<Box className='box-content'>
 						<Typography variant='h5'>{t('selfAssessment')}</Typography>
@@ -151,9 +151,9 @@ export const AssessmentHeader = (props: any) => {
 						</Typography>
 					</Box>
 					<Box className='box-setting-des'>
-						<Typography variant='h6' className='font-weight-normal'>
-							{t('20% to be considered for final rating')}
-						</Typography>
+						{employeeAssessmentResponse.managerRatingPercentage && <Typography variant='h6' className='font-weight-normal'>
+						{t('performsubText', {performsubText: employeeAssessmentResponse.managerRatingPercentage})}
+						</Typography>}
 					</Box>
 					<Box className='box-content'>
 						<Typography variant='h5'>{t('managerAssessment')}</Typography>
@@ -168,9 +168,9 @@ export const AssessmentHeader = (props: any) => {
 						</Typography>
 					</Box>
 					<Box className='box-setting-des'>
-						<Typography variant='h6' className='font-weight-normal'>
-							{t('20% to be considered for final rating')}
-						</Typography>
+					{employeeAssessmentResponse.okrProgressPercentage && <Typography variant='h6' className='font-weight-normal'>
+						{t('performsubText', {performsubText: employeeAssessmentResponse.okrProgressPercentage})}
+						</Typography>}
 					</Box>
 					<Box className='box-content'>
 						<Typography variant='h5'>{t('committedOKRs')}</Typography>
@@ -186,8 +186,7 @@ export const AssessmentHeader = (props: any) => {
 							<Box className='box-head'>
 								<FinalAssessmentIcon />
 								<Typography variant='h2'>
-									{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : '- -'}
-									<sub className='final-rating-text'>Outstanding</sub>
+								{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : '- -'}
 								</Typography>
 							</Box>
 

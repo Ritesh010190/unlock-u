@@ -1251,5 +1251,6 @@
 	"requestBoxDes":"Count of 1on1 requested but not completed yet.",
 	"feedbackRequestBoxDes":"Count of feedbacks requested but not replied yet.",
 	"viewCourse":"View Course",
-	"viewAllCourses":"View All Courses"
+	"viewAllCourses":"View All Courses",
+	"performsubText":"{{performsubText}}% to be considered for final rating"
 }

@@ -95,6 +95,13 @@
 									fill: $color-primary1;
 								}
 							}
+							&:hover {
+								background-color: transparent;
+								text-decoration: underline;
+							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
 						}
 					}
 				}
