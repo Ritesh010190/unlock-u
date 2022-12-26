@@ -74,6 +74,35 @@
 					}
 					.user-info {
 						@include align-items(center);
+						.user-img {
+							.MuiAvatar-root {
+								margin-top: 0;
+							}
+						}
+						.user-info-details {
+							@include flex;
+							@include align-items(center);
+						}
+						.edit-btn {
+							margin-left: 10px;
+							padding: 0;
+							color: $color-primary1;
+							svg {
+								width: 14px;
+								height: 14px;
+								margin-right: 4px;
+								path {
+									fill: $color-primary1;
+								}
+							}
+							&:hover {
+								background-color: transparent;
+								text-decoration: underline;
+							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
+						}
 					}
 				}
 			}
@@ -176,6 +205,9 @@
 									margin-right: 0;
 								}
 							}
+						}
+						.MuiTypography-h5 {
+							font-weight: $font-weight-regular;
 						}
 						.MuiTypography-h6 {
 							position: absolute;

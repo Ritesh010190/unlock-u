@@ -13,7 +13,7 @@ import {
 	TableRow,
 	TextareaAutosize,
 } from '@material-ui/core';
-import { AlertInfoIcon, DraftIcon } from '../../../config/svg/CommonSvg';
+import { AlertInfoIcon, DraftIcon, EditIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
@@ -37,7 +37,7 @@ export const AssessmentQuestion = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
-	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
 	const [canEdit, setCanEdit] = React.useState<boolean>(false);
 
 	useEffect(() => {
@@ -196,15 +196,22 @@ export const AssessmentQuestion = (props: any) => {
 
 	return (
 		<>
-			<Box className='page-sub-head'>
-				{/*<Box className='back-to-main'>
-				<Typography variant='body2'>
-					<Link id='back-btn' onClick={props.handleBack}>
-						<BackArrow /> {t('back')}
-					</Link>
-				</Typography>
-			</Box>*/}
-				<Typography variant='h2'>{t('selfAssessment')}</Typography>
+			<Box className='perform-assess-head'>
+				<Box className='perform-assess-head-left'>
+					<Typography variant='h2'>{t('selfAssessment')}</Typography>
+					{performanceAlert?.isAlert ? (
+						<Typography className='alert-text' variant='h6'>
+							{performanceAlert.remainingDaysMessage && (
+								<>
+									<AlertInfoIcon /> {t('daysRemaining', { totalDays: `${performanceAlert.remainingDaysMessage}` })}
+								</>
+							)}
+						</Typography>
+					) : (
+						<></>
+					)}
+				</Box>
+				<Box className='perform-assess-head-right'></Box>
 			</Box>
 			<Box className='perform-assess-content-area'>
 				<Box className='assessment-ques-list-area self-assessment-list'>
@@ -229,33 +236,34 @@ export const AssessmentQuestion = (props: any) => {
 												<TableCell key={index}>
 													<Box className='cell-wrap'>
 														<Box className='user-info'>
-															<Box className='user-img'>
-																{user?.imagePath ? (
-																	<Avatar src={user?.imagePath} />
-																) : (
-																	<Avatar>
-																		{getUserName({
-																			fullName: '',
-																			firstName: user?.firstName,
-																			lastName: user?.lastName,
-																		})}
-																	</Avatar>
-																)}
-															</Box>
 															<Box className='user-info-details'>
+																<Box className='user-img'>
+																	{user?.imagePath ? (
+																		<Avatar src={user?.imagePath} />
+																	) : (
+																		<Avatar>
+																			{getUserName({
+																				fullName: '',
+																				firstName: user?.firstName,
+																				lastName: user?.lastName,
+																			})}
+																		</Avatar>
+																	)}
+																</Box>
 																<Typography>{`${user?.firstName} ${user?.lastName}`}</Typography>
 															</Box>
 															{!canEdit &&
 																employeeAssessmentResponse.isManagerAssessmentDone &&
 																props.fromTeamAssessment &&
 																index === 0 && (
-																	<span
-																		onClick={() => {
+																	<OKRButton
+																		className='edit-btn'
+																		icon={<EditIcon />}
+																		text={t('editLabel')}
+																		handleClick={() => {
 																			setCanEdit(true);
 																		}}
-																	>
-																		Edit
-																	</span>
+																	/>
 																)}
 														</Box>
 													</Box>
@@ -305,26 +313,34 @@ export const AssessmentQuestion = (props: any) => {
 																						question.performanceRoleLinkedFormDetailsId ===
 																							item.performanceRoleLinkedFormDetailsId && (
 																							<Box className='assessment-rating-box'>
-																								{(!props.finalSubmitted || canEdit) && questionIndex == 0 && (
-																									<Rating
-																										name={
-																											'rating' + item.ratingAssessmentId + indexRating + questionIndex
-																										}
-																										// defaultValue={0}
-																										value={item.ratingValue}
-																										precision={1}
-																										size='large'
-																										icon={<StarFilledIcon />}
-																										emptyIcon={<StarBorderIcon />}
-																										onChange={(e, value) => {
-																											handleUpdateRating(e, value, item, questionIndex, indexRating);
-																										}}
-																									/>
-																								)}
-																								{item.ratingValue !== null && (
-																									<Typography variant='h6'>
-																										{getRatingDetails(item.ratingValue)}
-																									</Typography>
+																								{(!props.finalSubmitted || canEdit) && questionIndex === 0 ? (
+																									<>
+																										<Rating
+																											name={
+																												'rating' + item.ratingAssessmentId + indexRating + questionIndex
+																											}
+																											// defaultValue={0}
+																											value={item.ratingValue}
+																											precision={1}
+																											size='large'
+																											icon={<StarFilledIcon />}
+																											emptyIcon={<StarBorderIcon />}
+																											onChange={(e, value) => {
+																												handleUpdateRating(e, value, item, questionIndex, indexRating);
+																											}}
+																										/>
+																										{item.ratingValue !== null && (
+																											<Typography variant='h6'>
+																												{getRatingDetails(item.ratingValue)}
+																											</Typography>
+																										)}
+																									</>
+																								) : (
+																									item.ratingValue !== null && (
+																										<Typography variant='h5'>
+																											{getRatingDetails(item.ratingValue)}
+																										</Typography>
+																									)
 																								)}
 																							</Box>
 																						)
@@ -410,7 +426,9 @@ export const AssessmentQuestion = (props: any) => {
 																												value={item.ratingValue}
 																											/>
 																										) : (
-																											<span>{item.ratingValue}</span>
+																											<Typography variant='h5' className='font-weight-normal'>
+																												{item.ratingValue}
+																											</Typography>
 																										)}
 																									</>
 																								)
