@@ -5,7 +5,7 @@ import { OKRButton } from '../../Common/OKRButton';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 
-export default function Request1on1(props: any) {
+export const Request1on1 = (props: any) => {
 	const { t } = useTranslation();
 
 	return (
@@ -37,4 +37,4 @@ export default function Request1on1(props: any) {
 			</Box>
 		</Box>
 	);
-}
+};

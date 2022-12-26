@@ -14,7 +14,7 @@ import WeeklyCheckIns from '../../containers/WeeklyCheckIns';
 import { currentEngageTabs } from '../../action/common';
 import '../../styles/pages/engagement/feedback.scss';
 import { getUserDetails } from '../../config/utils';
-import Request1on1 from './Request1on1';
+import { Request1on1 } from './Request1on1';
 
 export const Engagement = (props) => {
 	const { userSelectedCycle, currentEngageTab } = useSelector((state) => state.commonReducer);

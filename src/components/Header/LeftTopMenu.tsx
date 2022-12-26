@@ -71,7 +71,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 		const path = location && location.pathname ? location.pathname : '';
 		resetOkr();
 		updateRoute(path);
-		
+
 		if (!performanceAlert) {
 			dispatch(getPerfomanceAlert());
 		}
@@ -264,14 +264,22 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											</Typography>
 										</ListItem>
 									)}
+									<ListItem
+										id='feedback-link'
+										className={props.currentRoute === ENGAGE && currentEngageTab === 3 ? 'active' : ''}
+										onClick={(e) => handleMenuClick(e, 3, ENGAGE)}
+									>
+										<GiveFeedbackIcon />
+										<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
+									</ListItem>
 								</List>
 							}
 						/>
 					</ListItem>
 				)}
 
-				{
-					checkSupportPermission(supportModulePerform)  ? <ListItem>
+				{checkSupportPermission(supportModulePerform) ? (
+					<ListItem>
 						<LeftMenuItem
 							btnIcon={<PerformanceIcon />}
 							btnTooltip={t('performanceLabel')}
@@ -300,8 +308,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								</List>
 							}
 						/>
-					</ListItem> : <></>
-				}
+					</ListItem>
+				) : (
+					<></>
+				)}
 				{/* <ListItem>
 					<OKRButton
 						icon={<RewardsIcon />}
