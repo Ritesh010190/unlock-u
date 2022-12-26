@@ -14,6 +14,7 @@ import WeeklyCheckIns from '../../containers/WeeklyCheckIns';
 import { currentEngageTabs } from '../../action/common';
 import '../../styles/pages/engagement/feedback.scss';
 import { getUserDetails } from '../../config/utils';
+import Request1on1 from './Request1on1';
 
 export const Engagement = (props) => {
 	const { userSelectedCycle, currentEngageTab } = useSelector((state) => state.commonReducer);
@@ -119,6 +120,9 @@ export const Engagement = (props) => {
 				</EngagementTabPanel>
 				<EngagementTabPanel value={tabSelected} index={2}>
 					<WeeklyCheckIns checkInResult={checkInData} />
+				</EngagementTabPanel>
+				<EngagementTabPanel value={tabSelected} index={3}>
+					<Request1on1 {...props} />
 				</EngagementTabPanel>
 			</Box>
 		</>

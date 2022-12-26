@@ -39,7 +39,7 @@ export const EngagementTabs: React.FC<any> = (props) => {
 	const { checkInData } = useSelector((state: any) => state.okrReducer);
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Engagement Tabs'>
-			{/* <Tab value={0} label={t('requestOnetoOne')} {...a11yProps(0)} /> */}
+			
 			<Tab value={1} label={t('feedbackLabel')} {...a11yProps(1)} />
 			<Tab
 				label={
@@ -57,6 +57,7 @@ export const EngagementTabs: React.FC<any> = (props) => {
 				// label={t('checkInsLabel')}
 				{...a11yProps(2)}
 			/>
+			<Tab value={3} label={t('requestOnetoOne')} {...a11yProps(3)} />
 		</Tabs>
 	);
 };
