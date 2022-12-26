@@ -223,6 +223,8 @@ export const MultipleAssessment = (props: any) => {
 			return questionData;
 		});
 		let flatArray = _.flatten(saveDataObj);
+		setIsFormEdited(false);
+		setValidData(false);
 		let response: any = await dispatch(saveMultipleEmployeesRating(flatArray));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			dispatch(showLoader(false));
@@ -303,20 +305,20 @@ export const MultipleAssessment = (props: any) => {
 												<TableCell key={index}>
 													<Box className='cell-wrap'>
 														<Box className='user-info'>
-															<Box className='user-img'>
-																{user?.imagePath ? (
-																	<Avatar src={user?.imagePath} />
-																) : (
-																	<Avatar>
-																		{getUserName({
-																			fullName: '',
-																			firstName: user?.firstName,
-																			lastName: user?.lastName,
-																		})}
-																	</Avatar>
-																)}
-															</Box>
 															<Box className='user-info-details'>
+																<Box className='user-img'>
+																	{user?.imagePath ? (
+																		<Avatar src={user?.imagePath} />
+																	) : (
+																		<Avatar>
+																			{getUserName({
+																				fullName: '',
+																				firstName: user?.firstName,
+																				lastName: user?.lastName,
+																			})}
+																		</Avatar>
+																	)}
+																</Box>
 																{user?.firstName &&
 																user?.lastName &&
 																`${user?.firstName} ${user?.lastName}`.length > 22 ? (

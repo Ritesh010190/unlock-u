@@ -340,3 +340,4 @@ export const SAVE_EMPLOYEES_FINAL_RATING = `${UserManagement}/FinalRating/FinalR
 export const SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT = `${UserManagement}/Assessment/Multiple`;
 export const GET_SNAPSHOT_DATA = `${UserManagement}/PerformanceCycleEmployee/AllPerformanceCycleOkr`;
 export const SAVE_SELF_ASSESSMENT = `${UserManagement}/Assessment`;
+export const IS_USER_EXLUDED = `${UserManagement}/PerformanceCycleEmployee/IsExcluded`;
