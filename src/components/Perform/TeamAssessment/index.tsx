@@ -80,20 +80,16 @@ export const TeamsAssessment = (props: any) => {
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
+		dispatch(resetTeamAssessmentList());
 		handleBack();
-		// dispatch(resetTeamAssessmentList());
+		dispatch(showLoader(true));
+		setUserList([]);
 		getTeamAssessList();
 	}, [performanceCycle]);
 
 	useEffect(() => {
-		return () => {
-			dispatch(resetTeamAssessmentList());
-		};
-	}, []);
-
-	useEffect(() => {
 		if (teamAssessmentResponse?.assessmentDetailsResponse && teamAssessmentResponse?.assessmentDetailsResponse.length) {
-			dispatch(showLoader(false));
+			// dispatch(showLoader(false));
 			let findDisabled = teamAssessmentResponse.assessmentDetailsResponse.find((item: any) => item.finalRatingId > 0);
 			setShowNote(findDisabled);
 			if (
@@ -433,7 +429,7 @@ export const TeamsAssessment = (props: any) => {
 								)}
 								<List disablePadding>
 									{teamAssessmentResponse?.performanceRoleEmployeeResponse &&
-										teamAssessmentResponse?.performanceRoleEmployeeResponse.length &&
+										teamAssessmentResponse?.performanceRoleEmployeeResponse.length > 0 &&
 										teamAssessmentResponse?.performanceRoleEmployeeResponse.map((item: any, index: any) => (
 											<ListItem key={index}>
 												<OKRButton
@@ -522,7 +518,7 @@ export const TeamsAssessment = (props: any) => {
 														</Typography>
 													</Box>
 												</TableCell>
-												{checkSupportPermission(supportModuleAlign) && teamAssessmentResponse.isOkrProgressPercentage && (
+												{checkSupportPermission(supportModuleAlign) && teamAssessmentResponse?.isOkrProgressPercentage && (
 													<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4'>
 														<Box className='cell-wrap'>
 															<Typography
@@ -668,7 +664,7 @@ export const TeamsAssessment = (props: any) => {
 																</Box>
 															</TableCell>
 															{checkSupportPermission(supportModuleAlign) &&
-																teamAssessmentResponse.isOkrProgressPercentage && (
+																teamAssessmentResponse?.isOkrProgressPercentage && (
 																	<TableCell className='user-col4 blue-color-column'>
 																		<Box className='cell-wrap'>
 																			<Typography>{user.okrScore}%</Typography>
