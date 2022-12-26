@@ -136,8 +136,8 @@
 						margin: -10px 0 0 -5px;
 						position: relative;
 						max-width: 354px;
-						display: flex;
-						flex-direction: column;
+						@include flex;
+						@include flex-direction(column);
 						.team-row {
 							display: inline-flex;
 							@include align-items(center);

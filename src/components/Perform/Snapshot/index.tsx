@@ -14,14 +14,16 @@ import { useTranslation } from 'react-i18next';
 import { Enums } from '../../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { getSnapShotData } from '../../../action/perform';
-import { showLoader } from '../../../action/common';
 import { OkrStatus } from '../../Common/OkrStatus';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import WelcomeImage from '../../../images/my-goal-bg.svg';
 
-export const UserSnapshot = (props: any) => {
-	const { user, isTeamAssessment, performanceCycleId } = props;
+export const Snapshot = (props: any) => {
+	const { user, isTeamAssessment, performanceCycleId, setLoader, loader } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [snapshotData, setSnapshotData] = useState<any>({});
+	const [dataLoaded, setDataLoaded] = useState<any>(false);
 	useEffect(() => {
 		// Call snapshot API
 		getData();
@@ -32,10 +34,11 @@ export const UserSnapshot = (props: any) => {
 			performanceCycleId: performanceCycleId,
 			employeeId: user.employeeId,
 		};
-		dispatch(showLoader(false));
+		setLoader(true);
 		let response: any = await dispatch(getSnapShotData(data));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
-			dispatch(showLoader(false));
+			setLoader(false);
+			setDataLoaded(true);
 			setSnapshotData(response.data.entity);
 		}
 	};
@@ -65,72 +68,109 @@ export const UserSnapshot = (props: any) => {
 						</Box>
 					</Box>
 				)}
-				{snapshotData &&
-				snapshotData.allPerformanceOkrProgressResponse &&
-				snapshotData.allPerformanceOkrProgressResponse.length > 0 ? (
+
+				{dataLoaded && (
 					<>
-						{snapshotData.allPerformanceOkrProgressResponse.map((item: any, index: number) => (
-							<Box key={index} className='snapshot-chart-area drawer-horizontal-space'>
-								{/* <HighchartsReact highcharts={Highcharts} options={columnWithGroupedChartData} /> */}
-								<Box className='quarter-info-txt'>
-									<Typography>
-										{item.cycle}, {item.year}
-									</Typography>
-								</Box>
-								<Box className='snapshot-chart-box radial-chart-box'>
-									<Box>
-										<Typography variant='h6'>{t('myProgressLabel')}</Typography>
-										<ReportsGaugeChart
-											isOrgReport={true}
-											// progress={orgData?.entity?.teamProgress}
-											// memberCount={orgData?.entity?.memberCount}
-											// okrCount={orgData?.entity?.okrCount}
-											// krCount={orgData?.entity?.krCount}
-											opacity={0.5}
-											radialCount={Enums.ONE}
-											colors={['#E3E0AF']}
-											labels={['Performance']}
-											chartHight={'140'}
-											paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
+						<Box className='snapshot-chart-area drawer-horizontal-space'>
+							{snapshotData &&
+							snapshotData.allPerformanceOkrProgressResponse &&
+							snapshotData.allPerformanceOkrProgressResponse.length > 0 ? (
+								<>
+									{snapshotData.allPerformanceOkrProgressResponse.map((item: any, index: number) => (
+										<>
+											<Box className='quarter-info-txt'>
+												<Typography>
+													{item.cycle}, {item.year}
+												</Typography>
+											</Box>
+											<Box className='snapshot-chart-box radial-chart-box'>
+												{item?.objectiveCount ? (
+													<>
+														<Box>
+															<Typography variant='h6'>{t('myProgressLabel')}</Typography>
+															<ReportsGaugeChart
+																isOrgReport={true}
+																progress={item?.score}
+																// memberCount={orgData?.entity?.memberCount}
+																okrCount={item?.objectiveCount}
+																krCount={item?.keyResultCount}
+																opacity={0.5}
+																radialCount={Enums.ONE}
+																colors={[`#${item.progressCode}`]}
+																labels={['Performance']}
+																chartHight={'140'}
+																paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
+															/>
+														</Box>
+														<OkrStatus {...props} data={item} />
+													</>
+												) : (
+													<Box className='welcome-content'>
+														<Box textAlign='center'>
+															<AnimatedIcon
+																className=''
+																width='300'
+																type='image/svg+xml'
+																alt='WelcomeImage'
+																imagePath={WelcomeImage}
+															/>
+															<Typography variant='h2'>{t('NoRecord')}</Typography>
+														</Box>
+													</Box>
+												)}
+											</Box>
+										</>
+									))}
+								</>
+							) : (
+								<Box className='welcome-content'>
+									<Box textAlign='center'>
+										<AnimatedIcon
+											className=''
+											width='370'
+											type='image/svg+xml'
+											alt='WelcomeImage'
+											imagePath={WelcomeImage}
 										/>
-										<OkrStatus {...props} />
+										<Typography variant='h2'>{t('NoRecord')}</Typography>
 									</Box>
 								</Box>
+							)}
+						</Box>
+						<Box className='feedback-states-area drawer-horizontal-space'>
+							<Box className={`feedback-state-box`}>
+								<Typography variant='h2' className='feedback-state-title'>
+									<ViewFeedback />
+									{snapshotData?.feedbackReceived}
+								</Typography>
+								<Typography variant='h5'>{t('feedbacksReceived')}</Typography>
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('feedbackReceivedNumbers')}
+								</Typography>
 							</Box>
-						))}
+							<Box className={`feedback-state-box`}>
+								<Typography variant='h2' className='feedback-state-title'>
+									<GiveFeedbackIcon />
+									{snapshotData?.feedbackGiven}
+								</Typography>
+								<Typography variant='h5'>{t('feedbacksGiven')}</Typography>
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('feedbackGivenNumbers')}
+								</Typography>
+							</Box>
+							<Box className={`feedback-state-box`}>
+								<Typography variant='h2' className='feedback-state-title'>
+									<RequestOneOnOneIcon2 />
+									{snapshotData?.requestOnetoOne || 0}
+								</Typography>
+								<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('feedbackRequestOneOnOneNumbers')}
+								</Typography>
+							</Box>
+						</Box>
 					</>
-				) : (
-					<></>
 				)}
-				<Box className='feedback-states-area drawer-horizontal-space'>
-					<Box className={`feedback-state-box`}>
-						<Typography variant='h2' className='feedback-state-title'>
-							<ViewFeedback />1
-						</Typography>
-						<Typography variant='h5'>{t('feedbacksReceived')}</Typography>
-						<Typography variant='h6' className='font-weight-normal'>
-							{t('feedbackReceivedNumbers')}
-						</Typography>
-					</Box>
-					<Box className={`feedback-state-box`}>
-						<Typography variant='h2' className='feedback-state-title'>
-							<GiveFeedbackIcon />3
-						</Typography>
-						<Typography variant='h5'>{t('feedbacksGiven')}</Typography>
-						<Typography variant='h6' className='font-weight-normal'>
-							{t('feedbackGivenNumbers')}
-						</Typography>
-					</Box>
-					<Box className={`feedback-state-box`}>
-						<Typography variant='h2' className='feedback-state-title'>
-							<RequestOneOnOneIcon2 />2
-						</Typography>
-						<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
-						<Typography variant='h6' className='font-weight-normal'>
-							{t('feedbackRequestOneOnOneNumbers')}
-						</Typography>
-					</Box>
-				</Box>
 			</Box>
 		</Box>
 	);

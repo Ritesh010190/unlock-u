@@ -29,6 +29,7 @@ import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import _ from 'lodash';
 import { DraftIcon } from '../../../config/svg/CommonSvg';
+import { ratingLabels } from '../../../config/constant';
 
 export const MultipleAssessment = (props: any) => {
 	const { multipleAssessmentResponse } = props;
@@ -41,6 +42,7 @@ export const MultipleAssessment = (props: any) => {
 		open: false,
 		message: '',
 	});
+	const ratingLabelsData: any = ratingLabels;
 	const [isFormEdited, setIsFormEdited] = useState<any>(false);
 	const [submitMode, setSubmitMode] = useState<any>(null);
 	const [validData, setValidData] = useState<any>(false);
@@ -107,7 +109,6 @@ export const MultipleAssessment = (props: any) => {
 						}
 					});
 				});
-				console.log(ratingBlank);
 				if (ratingBlank.length) {
 					setValidData(false);
 				} else {
@@ -222,6 +223,8 @@ export const MultipleAssessment = (props: any) => {
 			return questionData;
 		});
 		let flatArray = _.flatten(saveDataObj);
+		setIsFormEdited(false);
+		setValidData(false);
 		let response: any = await dispatch(saveMultipleEmployeesRating(flatArray));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			dispatch(showLoader(false));
@@ -302,20 +305,20 @@ export const MultipleAssessment = (props: any) => {
 												<TableCell key={index}>
 													<Box className='cell-wrap'>
 														<Box className='user-info'>
-															<Box className='user-img'>
-																{user?.imagePath ? (
-																	<Avatar src={user?.imagePath} />
-																) : (
-																	<Avatar>
-																		{getUserName({
-																			fullName: '',
-																			firstName: user?.firstName,
-																			lastName: user?.lastName,
-																		})}
-																	</Avatar>
-																)}
-															</Box>
 															<Box className='user-info-details'>
+																<Box className='user-img'>
+																	{user?.imagePath ? (
+																		<Avatar src={user?.imagePath} />
+																	) : (
+																		<Avatar>
+																			{getUserName({
+																				fullName: '',
+																				firstName: user?.firstName,
+																				lastName: user?.lastName,
+																			})}
+																		</Avatar>
+																	)}
+																</Box>
 																{user?.firstName &&
 																user?.lastName &&
 																`${user?.firstName} ${user?.lastName}`.length > 22 ? (

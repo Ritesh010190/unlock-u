@@ -101,6 +101,7 @@ import {
 	SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT,
 	SAVE_SELF_ASSESSMENT,
 	GET_SNAPSHOT_DATA,
+	IS_USER_EXLUDED,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -235,3 +236,4 @@ export const updateEmployeesFinalRatingAPI = (data) => postRequest(`${SAVE_EMPLO
 export const multipleEmployeesManagerRatingAPI = (data) => postRequest(`${SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT}`, data);
 export const getSnapshotDataAPI = (data) => postRequest(`${GET_SNAPSHOT_DATA}`, data);
 export const saveSelfAssessmentAPI = (data) => postRequest(`${SAVE_SELF_ASSESSMENT}`, data);
+export const isUserExludedAPI = (data) => getRequest(`${IS_USER_EXLUDED}?${data}`);

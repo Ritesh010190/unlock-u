@@ -11,6 +11,7 @@ import {
     multipleEmployeesManagerRatingAPI,
     getSnapshotDataAPI,
     saveSelfAssessmentAPI,
+    isUserExludedAPI,
 } from '../services/OkrService';
 import {
     GET_ACCESS_TEAM_LIST_FAILED,
@@ -41,6 +42,7 @@ import {
     GET_EMPLOYEE_FINAL_RATING_SUCCESS,
     GET_EMPLOYEE_FINAL_RATING_PENDING,
 } from './actionTypes';
+import { showLoader } from './common';
 
 const getAssessTeamListPending = () => ({
     type: GET_ACCESS_TEAM_LIST_PENDING,
@@ -100,6 +102,7 @@ export const getTeamAssessmentList = (data) => {
                 } else {
                     dispatch(getAssessTeamListFailed('error'));
                 }
+                dispatch(showLoader(false));
             })
             .catch((error) => {
                 dispatch(getAssessTeamListFailed(error));
@@ -288,5 +291,11 @@ export const saveMultipleEmployeesRating = (data) => {
 export const getSnapShotData = (data) => {
     return () => {
         return getSnapshotDataAPI(data);
+    };
+};
+
+export const getIsUserExluded = (data) => {
+    return () => {
+        return isUserExludedAPI(data);
     };
 };

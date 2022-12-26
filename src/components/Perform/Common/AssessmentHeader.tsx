@@ -10,23 +10,52 @@ import {
 } from '../../../config/svg/AssessmentSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
-import '../../../styles/pages/perform/assessmentHeaderBox.scss';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
+import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
+import { getUserDetails } from '../../../config/utils';
+import { getFinalRatingMasterData, saveEmployeesFinalRating } from '../../../action/perform';
+import { showLoader } from '../../../action/common';
+import { Enums } from '../../../config/enums';
 
 export const AssessmentHeader = (props: any) => {
 	const { employeeAssessmentResponse } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
-	const { teamAssessmentResponse } = useSelector((state: any) => state.performReducer);
+	const { finalRatingMastreData, performanceCycle, employeeFinalRatingData } = useSelector(
+		(state: any) => state.performReducer
+	);
+	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
 	const dispatch = useDispatch();
-	//let userDetail = getUserDetails();
+	let userDetail = getUserDetails();
 	const { t } = useTranslation();
-	useEffect(() => {}, []);
+	useEffect(() => {
+		if (props.isFinalRating) {
+			setOpen(true);
+		}
+	}, [props.isFinalRating]);
+
+	useEffect(() => {
+		if (props.isFinalRating && employeeFinalRatingData && employeeFinalRatingData.length) {
+			setFinalRatingList(employeeFinalRatingData);
+			dispatch(showLoader(false));
+		}
+	}, [employeeFinalRatingData]);
+
+	useEffect(() => {
+		if (props.isFinalRating && finalRatingMastreData && !finalRatingMastreData.length) {
+			dispatch(getFinalRatingMasterData());
+		}
+	}, []);
+
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
+	const [openSnapshot, setOpenSnapshot] = useState(false);
+	const [selectedUser, setSelectedUser] = useState<any>(userDetail);
 
 	const handleClick = (type: number) => {
-		setOpen(true);
+		if (props.isFinalRating) {
+			setOpen(true);
+		}
 	};
 	const handleClickAway = () => {
 		setOpen(false);
@@ -38,6 +67,42 @@ export const AssessmentHeader = (props: any) => {
 	const handleRatingClickAway = () => {
 		setOpenFinalRating(false);
 	};
+
+	const handleSnapshot = (e: any) => {
+		if (props.fromTeamAssessment) {
+			setSelectedUser(employeeAssessmentResponse?.employeeDetailsResponse);
+		}
+		setOpenSnapshot(true);
+	};
+
+	const handleDrawerClose = (e: any, type: any) => {
+		setOpenSnapshot(false);
+	};
+
+	const handleSelectFinalRating = (e: any, rating: any) => {
+		console.log(rating);
+		e.preventDefault();
+		let updateData = [...finalRatingList];
+		updateData[0].finalRatingId = rating.finalRatingId;
+		updateData[0].ratingName = rating.name;
+		updateData[0].open = false;
+		setFinalRatingList(updateData);
+		setOpenFinalRating(false);
+	};
+
+	const saveRating = async () => {
+		let data = {
+			finalRatingScoreRequest: finalRatingList.filter((item: any) => item.finalRatingId > 0),
+		};
+		if (data && data.finalRatingScoreRequest.length > 0) {
+			let response: any = await dispatch(saveEmployeesFinalRating(data));
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				dispatch(showLoader(false));
+				props.getEmployeeList();
+			}
+		}
+	};
+
 	return (
 		<Box className='assessment-area-top'>
 			<Box className='assessment-area-top-left'>
@@ -46,7 +111,9 @@ export const AssessmentHeader = (props: any) => {
 						!props.fromTeamAssessment || (props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
 					}`}
 					onClick={() => {
-						employeeAssessmentResponse.isSelfAssessmentDone && props.setShowManagerEvaluation(!props.showManagerEvaluation);
+						props.fromTeamAssessment &&
+							employeeAssessmentResponse.isSelfAssessmentDone &&
+							props.setShowManagerEvaluation(!props.showManagerEvaluation);
 					}}
 				>
 					<Box className='box-head'>
@@ -70,7 +137,9 @@ export const AssessmentHeader = (props: any) => {
 						props.fromTeamAssessment || (!props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
 					}`}
 					onClick={() => {
-						employeeAssessmentResponse.isManagerAssessmentDone && props.setShowManagerEvaluation(!props.showManagerEvaluation);
+						!props.fromTeamAssessment &&
+							employeeAssessmentResponse.isManagerAssessmentDone &&
+							props.setShowManagerEvaluation(!props.showManagerEvaluation);
 					}}
 				>
 					<Box className='box-head'>
@@ -142,7 +211,13 @@ export const AssessmentHeader = (props: any) => {
 										<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
 											<OKRButton
 												className={'dropdown-button button-placeholder'}
-												text={'- Select -'}
+												text={
+													employeeFinalRatingData &&
+													employeeFinalRatingData.length > 0 &&
+													employeeFinalRatingData[0].ratingName
+														? employeeFinalRatingData[0].ratingName
+														: '- Select -'
+												}
 												icon={<BottomArrowIcon />}
 												handleClick={() => handleRatingDropdown()}
 											></OKRButton>
@@ -150,15 +225,19 @@ export const AssessmentHeader = (props: any) => {
 												<ClickAwayListener onClickAway={handleRatingClickAway}>
 													<Box className='ques-type-dropdown'>
 														<List component='div' disablePadding>
-															<ListItem component='div'>
-																<Typography>3.0</Typography>
-															</ListItem>
-															<ListItem component='div'>
-																<Typography>4.0</Typography>
-															</ListItem>
-															<ListItem component='div'>
-																<Typography>5.0</Typography>
-															</ListItem>
+															{finalRatingMastreData &&
+																finalRatingMastreData.length > 0 &&
+																finalRatingMastreData.map((rating: any) => (
+																	<ListItem
+																		component='div'
+																		onClick={(e: any) => handleSelectFinalRating(e, rating)}
+																		className={
+																			employeeFinalRatingData?.finalRatingId === rating.finalRatingId ? 'active' : ''
+																		}
+																	>
+																		<Typography>{rating.name}</Typography>
+																	</ListItem>
+																))}
 														</List>
 													</Box>
 												</ClickAwayListener>
@@ -166,8 +245,21 @@ export const AssessmentHeader = (props: any) => {
 										</Box>
 										<Typography variant='h6'>{t('finalRatingDes')}</Typography>
 										<Box className='final-rating-action'>
-											<OKRButton className={'btn-link'} text={t('cancelBtn')} />
-											<OKRButton className='btn-primary' text={t('submit')} />
+											<OKRButton
+												className={'btn-link'}
+												text={t('cancelBtn')}
+												handleClick={() => {
+													setOpen(false);
+													setOpenFinalRating(false);
+												}}
+											/>
+											<OKRButton
+												className='btn-primary'
+												text={t('submit')}
+												handleClick={() => {
+													saveRating();
+												}}
+											/>
 										</Box>
 									</Box>
 								</Box>
@@ -177,7 +269,7 @@ export const AssessmentHeader = (props: any) => {
 				</ClickAwayListener>
 			</Box>
 			<Box className='assessment-area-top-right'>
-				<Box className='assessment-right-box'>
+				<Box className='assessment-right-box' onClick={handleSnapshot}>
 					<Box className='box-content'>
 						<Box className='icon performance-icon'>
 							<PerformanceIcon />
@@ -194,6 +286,14 @@ export const AssessmentHeader = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
+
+			<UserSnapshotDrawer
+				openSnapshot={openSnapshot}
+				selectedUser={selectedUser}
+				performanceCycle={performanceCycle}
+				handleDrawerClose={handleDrawerClose}
+				isTeamAssessment={props.fromTeamAssessment ? true : false}
+			/>
 		</Box>
 	);
 };

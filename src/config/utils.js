@@ -511,7 +511,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) {}
+	} catch (e) { }
 };
 
 const getMonths = (start, end) =>
@@ -841,7 +841,11 @@ export const signalRConnection = (topicName) => {
 		});
 		if (isCurrentUser) {
 			store.dispatch(showNotification(true));
-			if (topicName === Enums.topicUpdateKrScore || topicName === Enums.topicAddContributor) {
+			if (
+				topicName === Enums.topicUpdateKrScore ||
+				topicName === Enums.topicAddContributor ||
+				topicName === Enums.topicDeleteOKR
+			) {
 				if (store.getState()) {
 					store.dispatch(updateDashboardProgress(true));
 				}
@@ -1093,4 +1097,10 @@ export const checkSupportPermissionType = (moduleId) => {
 	} else {
 		return false;
 	}
+};
+
+export const sortArrayOnDate = (array, keyName) => {
+	return array.sort(function (a, b) {
+		return new Date(a[keyName]) - new Date(b[keyName]);
+	});
 };

@@ -13,6 +13,7 @@ import { EngagementTabPanel } from './EngagementTabs';
 import WeeklyCheckIns from '../../containers/WeeklyCheckIns';
 import { currentEngageTabs } from '../../action/common';
 import '../../styles/pages/engagement/feedback.scss';
+import { getUserDetails } from '../../config/utils';
 
 export const Engagement = (props) => {
 	const { userSelectedCycle, currentEngageTab } = useSelector((state) => state.commonReducer);
@@ -22,6 +23,8 @@ export const Engagement = (props) => {
 	const currentDate = new Date();
 	const startDateValue = new Date();
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
+
+	const userDetail = getUserDetails();
 
 	const [selectedDateRange, setSelectedDateRange] = useState(null);
 	const [tabSelected, setTabSelected] = useState(1);
@@ -72,7 +75,13 @@ export const Engagement = (props) => {
 										selectedCycleDetails={userSelectedCycle || {}}
 										startDateValue={startDateValue || new Date()}
 										endDateValue={currentDate || new Date()}
-										minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
+										minimumDate={
+											userDetail && userDetail?.organisationCreatedOnDate
+												? new Date(userDetail?.organisationCreatedOnDate)
+												: startDateValue
+												? new Date(startDateValue)
+												: new Date()
+										}
 										maximumDate={currentDate ? new Date(currentDate) : new Date()}
 										handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
 											range && setSelectedDateRange(range);

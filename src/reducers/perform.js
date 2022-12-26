@@ -1,7 +1,7 @@
 import * as actionTypes from '../action/actionTypes';
 
 const INITIAL_STATE = {
-    teamAssessmentResponse: [],
+    teamAssessmentResponse: {},
     multipleAssessmentResponse: [],
     employeeAssessmentResponse: null,
     performanceAlert: null,
@@ -15,7 +15,7 @@ export default function performReducer(state = INITIAL_STATE, action) {
         case actionTypes.GET_ACCESS_TEAM_LIST_PENDING:
             return {
                 ...state,
-                // teamAssessmentResponse: [],
+                teamAssessmentResponse: {},
             };
         case actionTypes.GET_ACCESS_TEAM_LIST_SUCCESS:
             return {
@@ -25,7 +25,7 @@ export default function performReducer(state = INITIAL_STATE, action) {
         case actionTypes.GET_ACCESS_TEAM_LIST_FAILED:
             return {
                 ...state,
-                teamAssessmentResponse: [],
+                teamAssessmentResponse: {},
             };
         case actionTypes.GET_MULTIPLE_ASSESSMENT_PENDING:
             return {
@@ -45,7 +45,7 @@ export default function performReducer(state = INITIAL_STATE, action) {
         case actionTypes.RESET_TEAM_ASSESSMENT:
             return {
                 ...state,
-                teamAssessmentResponse: [],
+                teamAssessmentResponse: {},
             };
         case actionTypes.GET_EMPLOYEE_ASSESSMENT_PENDING:
             return {
