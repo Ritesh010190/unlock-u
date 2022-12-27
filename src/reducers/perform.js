@@ -9,6 +9,8 @@ const INITIAL_STATE = {
     finalRatingMastreData: [],
     employeeFinalRatingData: [],
     isDataLoading: false,
+    teamAssessmentResponseStatus: false,
+    employeeAssessmentResponseStatus: false,
 };
 
 export default function performReducer(state = INITIAL_STATE, action) {
@@ -16,16 +18,19 @@ export default function performReducer(state = INITIAL_STATE, action) {
         case actionTypes.GET_ACCESS_TEAM_LIST_PENDING:
             return {
                 ...state,
+                teamAssessmentResponseStatus: false,
             };
         case actionTypes.GET_ACCESS_TEAM_LIST_SUCCESS:
             return {
                 ...state,
                 teamAssessmentResponse: action.payload.entity,
+                teamAssessmentResponseStatus: true,
             };
         case actionTypes.GET_ACCESS_TEAM_LIST_FAILED:
             return {
                 ...state,
                 teamAssessmentResponse: {},
+                teamAssessmentResponseStatus: false,
             };
         case actionTypes.GET_MULTIPLE_ASSESSMENT_PENDING:
             return {
@@ -51,16 +56,19 @@ export default function performReducer(state = INITIAL_STATE, action) {
             return {
                 ...state,
                 employeeAssessmentResponse: null,
+                employeeAssessmentResponseStatus: false,
             };
         case actionTypes.GET_EMPLOYEE_ASSESSMENT_SUCCESS:
             return {
                 ...state,
                 employeeAssessmentResponse: action.payload.entity,
+                employeeAssessmentResponseStatus: true,
             };
         case actionTypes.GET_EMPLOYEE_ASSESSMENT_FAILED:
             return {
                 ...state,
                 employeeAssessmentResponse: null,
+                employeeAssessmentResponseStatus: false,
             };
         case actionTypes.GET_PERFORMANCE_CYCLE_PENDING:
             return {
