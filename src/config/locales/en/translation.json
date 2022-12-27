@@ -1246,5 +1246,6 @@
 	"launchedMeetingDes":"Number of meetings which has been launched already",
 	"meetings":"Meetings",
 	"launch":"Launch",
-	"updateRequest":"Update Request"
+	"updateRequest":"Update Request",
+	"changeRatingForm":"Change Rating Form"
 }

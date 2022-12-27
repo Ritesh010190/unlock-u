@@ -32,7 +32,7 @@ import { DraftIcon } from '../../../config/svg/CommonSvg';
 import { ratingLabels } from '../../../config/constant';
 
 export const MultipleAssessment = (props: any) => {
-	const { multipleAssessmentResponse } = props;
+	const { multipleAssessmentResponse, performanceCycle } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [questionList, setQuestionList] = useState<any>({});
@@ -392,6 +392,7 @@ export const MultipleAssessment = (props: any) => {
 																										onChange={(e, value) => {
 																											handleUpdateRating(e, value, item, questionIndex, indexRating);
 																										}}
+																										disabled={performanceCycle.status === 3}
 																									/>
 																									{item.ratingValue !== null && (
 																										<Typography variant='h6'>
@@ -468,18 +469,19 @@ export const MultipleAssessment = (props: any) => {
 																													indexRating
 																												)
 																											}
-																											onBlur={(e) =>
-																												handleUpdateRating(
-																													e,
-																													e.target.value,
-																													item,
-																													questionIndex,
-																													indexRating,
-																													'feedback'
-																												)
-																											}
+																											// onBlur={(e) =>
+																											// 	handleUpdateRating(
+																											// 		e,
+																											// 		e.target.value,
+																											// 		item,
+																											// 		questionIndex,
+																											// 		indexRating,
+																											// 		'feedback'
+																											// 	)
+																											// }
 																											name={'feedback' + indexRating}
 																											value={item.ratingValue}
+																											disabled={performanceCycle.status === 3}
 																										/>
 																									)
 																							)}
