@@ -10,6 +10,7 @@ import {
 	getUserVersionAPI,
 	updateUserVersionAPI,
 	getRecommendedCoursesApi,
+	getDashboardWidgetDataApi,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -327,5 +328,11 @@ export const currentEngageTabs = (payload) => {
 export const getRecommendedCourses = (data) => {
 	return () => {
 		return getRecommendedCoursesApi(data);
+	};
+};
+
+export const getDashboardWidgetsData = (data) => {
+	return () => {
+		return getDashboardWidgetDataApi(data);
 	};
 };

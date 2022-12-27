@@ -25,7 +25,7 @@ import { DashboardToDoCourses } from './DashboardToDoCourses';
 import { DashboardRecommendedCourses } from './DashboardRecommendedCourses';
 import { useDispatch, useSelector } from 'react-redux';
 import { checkDetailsDashboard } from '../../action/myGoal';
-import { showLoader } from '../../action/common';
+import { getDashboardWidgetsData, showLoader } from '../../action/common';
 import { getMywalloffamedashboard } from '../../action/cfr';
 
 const Home: React.FC<any> = (props: any) => {
@@ -35,6 +35,7 @@ const Home: React.FC<any> = (props: any) => {
 	const loginUser = getUserDetails();
 	const [checkInData, setCheckInData] = useState({});
 	const [badges, setBadges] = useState([]);
+	const [widgetData, setWidgetData] = useState({});
 
 	useEffect(() => {
 		getCheckinDetails();
@@ -46,9 +47,11 @@ const Home: React.FC<any> = (props: any) => {
 
 		const wallOfFameResponse: any = await dispatch(getMywalloffamedashboard());
 		const apiRes: any = await dispatch(checkDetailsDashboard(data));
+		const widgetData: any = await dispatch(getDashboardWidgetsData());
 		if (wallOfFameResponse && wallOfFameResponse.data.status === 200 && apiRes && apiRes.data.status === 200) {
 			setCheckInData(apiRes.data.entity);
 			setBadges(wallOfFameResponse.data.entity.recognitionImageMappings);
+			setWidgetData(widgetData.data.entity);
 			dispatch(showLoader(false));
 		}
 	};

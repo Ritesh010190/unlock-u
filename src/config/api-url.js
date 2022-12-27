@@ -347,3 +347,4 @@ export const SAVE_SELF_ASSESSMENT = `${UserManagement}/Assessment`;
 export const IS_USER_EXLUDED = `${UserManagement}/PerformanceCycleEmployee/IsExcluded`;
 
 export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
+export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;

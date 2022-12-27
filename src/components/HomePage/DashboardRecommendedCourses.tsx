@@ -22,9 +22,11 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		data.append('wstoken', BaseUnlockUToken);
 		data.append('wsfunction', 'core_user_get_free_or_featured_courses');
 		data.append('wsrestformat', 'json');
-		data.append('username', loginUser.emailId);
+		data.append('username', 'shivsingh3122@gmail.com');
+		data.append('typeflag', 1);
 		dispatch(getRecommendedCourses());
 	}, []);
+
 	const sliderRef: any = useRef(null);
 	const settings = {
 		dots: true,

@@ -15,10 +15,17 @@ export const CheckinWidget: React.FC<any> = (props: any) => {
 				<>
 					<Box className='box-head'>
 						<Typography variant='h2'>
-							{checkInData.isAlert ? (
+							{checkInData.isAlert && !checkInData.isCheckInSubmitted ? (
 								<>
 									<span className='count-days'>{checkInData.remaingDaysLeft}</span>
 									{t('daysLeft')}
+								</>
+							) : checkInData.isCheckInSubmitted ? (
+								<>
+									<>
+										Check-in submitted for the current week. {checkInData.remaingDaysLeft} day remaining to edit your
+										answers
+									</>
 								</>
 							) : (
 								<>
