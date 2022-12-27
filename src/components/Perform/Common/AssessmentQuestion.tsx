@@ -470,8 +470,7 @@ export const AssessmentQuestion = (props: any) => {
 					<Box className='assessment-table-footer'>
 						<Box className='assessment-notes-txt'>
 							<Typography variant='h6' className='font-weight-normal'>
-								Note: You can modify your responses multiple before submitting. Your manager and HR will be able to see
-								your assessment responses..
+								{t('assessmentNoteText')}
 							</Typography>
 						</Box>
 						{(!props.finalSubmitted || canEdit) && (
@@ -481,7 +480,7 @@ export const AssessmentQuestion = (props: any) => {
 										className='btn-link'
 										icon={<DraftIcon />}
 										id={'btn-save-later'}
-										text={'Submit-Later'}
+										text={t('saveSubmitLater')}
 										handleClick={() => saveRating(true)}
 									/>
 								)}
