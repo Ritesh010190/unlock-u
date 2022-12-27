@@ -61,39 +61,37 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		<>
 			{recommendedCourses && recommendedCourses.length > 0 && (
 				<Box className='course-list'>
-					<List disablePadding>
-						<Slider {...settings}>
-							{recommendedCourses.map((course: any, index: any) => (
-								<ListItem key={index}>
-									<Box className='courses-img'>
-										<img src={course.image_path} alt={course.fullname} />
+					<Slider {...settings}>
+						{recommendedCourses.map((course: any, index: any) => (
+							<Box key={index} className='slider-row'>
+								<Box className='courses-img'>
+									<img src={course.image_path} alt={course.fullname} />
+								</Box>
+								<Box className='courses-content'>
+									<Box className='content-top'>
+										<Typography variant='h4'>{course.fullname}</Typography>
+										<Typography variant='h5' className='font-weight-normal'>
+											{course.content_description}
+										</Typography>
 									</Box>
-									<Box className='courses-content'>
-										<Box className='content-top'>
-											<Typography variant='h4'>{course.fullname}</Typography>
-											<Typography variant='h5' className='font-weight-normal'>
-												{course.content_description}
+									<Box className='content-bottom'>
+										<Box className='courses-status'>
+											<Typography variant='h6'>
+												{/* <TimeIcon /> 01:15 mins */}
+												<TimeIcon /> {course.content_duration ? course.content_duration : ''}
 											</Typography>
 										</Box>
-										<Box className='content-bottom'>
-											<Box className='courses-status'>
-												<Typography variant='h6'>
-													{/* <TimeIcon /> 01:15 mins */}
-													<TimeIcon /> {course.content_duration ? course.content_duration : ''}
-												</Typography>
-											</Box>
-											<OKRButton
-												handleClick={(e) => handleViewCourse(e, course.course_link)}
-												className='btn-link view-course-btn'
-												icon={<BackArrow />}
-												text={'View Course'}
-											/>
-										</Box>
+										<OKRButton
+											handleClick={(e) => handleViewCourse(e, course.course_link)}
+											className='btn-link view-course-btn'
+											icon={<BackArrow />}
+											text={'View Course'}
+										/>
 									</Box>
-								</ListItem>
-							))}
-						</Slider>
-					</List>
+								</Box>
+							</Box>
+						))}
+					</Slider>
 				</Box>
 			)}
 		</>
