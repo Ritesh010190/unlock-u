@@ -93,7 +93,6 @@ export const TeamsAssessment = (props: any) => {
 	}, [performanceCycle]);
 
 	useEffect(() => {
-		console.log(userList, teamAssessmentResponse);
 		if (teamAssessmentResponse?.assessmentDetailsResponse && teamAssessmentResponse?.assessmentDetailsResponse.length) {
 			// dispatch(showLoader(false));
 			let findDisabled = teamAssessmentResponse.assessmentDetailsResponse.find((item: any) => item.finalRatingId > 0);
