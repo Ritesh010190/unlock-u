@@ -29,7 +29,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		data.append('wsfunction', 'core_user_get_free_or_featured_courses');
 		data.append('wsrestformat', 'json');
 		data.append('username', 'shivsingh3122@gmail.com');
-		data.append('typeflag', 1);
+		data.append('typeflag', 0);
 		fetch(UnlockUServer, {
 			body: data,
 			method: 'post',
