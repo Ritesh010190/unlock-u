@@ -1236,5 +1236,6 @@
 	"assessmentYetToBegin1":"Hang On! Your Assessments is yet to begin.",
 	"assessmentYetToBegin2":"The time has not come yet for an assessment.",
 	"performsubText":"{{performsubText}}% to be considered for final rating",
-	"changeRatingForm":"Change Rating Form"
+	"changeRatingForm":"Change Rating Form",
+	"recognizePostPlaceholder":"Who do you want to recognize?"
 }
