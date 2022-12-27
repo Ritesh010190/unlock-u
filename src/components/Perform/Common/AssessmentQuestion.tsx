@@ -219,7 +219,7 @@ export const AssessmentQuestion = (props: any) => {
 						<Typography className='alert-text' variant='h6'>
 							{performanceAlert.remainingDaysMessage && (
 								<>
-									<AlertInfoIcon /> {t('daysRemaining', { totalDays: `${performanceAlert.remainingDaysMessage}` })}
+									<AlertInfoIcon /> {performanceAlert.remainingDaysMessage}
 								</>
 							)}
 						</Typography>
