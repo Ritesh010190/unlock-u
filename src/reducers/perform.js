@@ -8,6 +8,7 @@ const INITIAL_STATE = {
     performanceCycle: null,
     finalRatingMastreData: [],
     employeeFinalRatingData: [],
+    isDataLoading: false,
 };
 
 export default function performReducer(state = INITIAL_STATE, action) {
@@ -15,7 +16,6 @@ export default function performReducer(state = INITIAL_STATE, action) {
         case actionTypes.GET_ACCESS_TEAM_LIST_PENDING:
             return {
                 ...state,
-                teamAssessmentResponse: {},
             };
         case actionTypes.GET_ACCESS_TEAM_LIST_SUCCESS:
             return {
@@ -126,6 +126,11 @@ export default function performReducer(state = INITIAL_STATE, action) {
             return {
                 ...state,
                 employeeFinalRatingData: null,
+            };
+        case actionTypes.IS_DATA_LOADING:
+            return {
+                ...state,
+                isDataLoading: action.data,
             };
         default:
             return state;
