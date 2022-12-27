@@ -248,6 +248,7 @@ export const AssessmentQuestion = (props: any) => {
 										</TableCell>
 										{employeeList &&
 											employeeList.length > 0 &&
+											employeeList.length !== 1 &&
 											employeeList.map((user: any, index: number) => (
 												<TableCell key={index}>
 													<Box className='cell-wrap'>

@@ -117,9 +117,15 @@ export const AssessmentHeader = (props: any) => {
 				>
 					<Box className='box-head'>
 						<SelfAssessmentIcon />
-						<Typography variant='h2'>
-							{employeeAssessmentResponse.selfAssessmentScore ? employeeAssessmentResponse.selfAssessmentScore : '- -'}
-						</Typography>
+						{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone ? (
+							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+						) : (
+							<Typography variant='h2'>
+								{employeeAssessmentResponse.selfAssessmentScore
+									? employeeAssessmentResponse.selfAssessmentScore
+									: '- -'}
+							</Typography>
+						)}
 					</Box>
 					<Box className='box-setting-des'>
 						{employeeAssessmentResponse.selfRatingPercentage && (
