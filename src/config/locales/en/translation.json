@@ -1213,7 +1213,7 @@
 	"committedOKRs": "Committed OKRs",
 	"finalAssessment": "Final Assessment",
 	"takeManagerAssessment": "Take Manager Assessment",
-	"teamAssessmentNote": "Note: Some team members cannot be selected because their manager assessment is pending",
+	"teamAssessmentNote": "Note: Some team members cannot be selected because their final assessment is done",
 	"takeFinalAssessment": "Take Final Assessment",
 	"overallLabel": "Overall",
 	"finalRating": "Final Rating",
@@ -1230,11 +1230,11 @@
 	"selfAssessmentSaved": "Self assessment submitted successfully",
 	"dataSavedSuccess": "Data Saved Successfully",
 	"keyResultStatus": "Key Result’s Status",
-	"assessmentNoData1":"Manager Assessment can help you succeed.",
-	"assessmentNoData2":"Manager Assessment has not yet been completed.",
-	"assessmentNoDataRequest1on1":"to speak with your manager about your performance.",
-	"assessmentYetToBegin1":"Hang On! Your Assessments is yet to begin.",
-	"assessmentYetToBegin2":"The time has not come yet for an assessment.",
-	"performsubText":"{{performsubText}}% to be considered for final rating",
-	"changeRatingForm":"Change Rating Form"
+	"assessmentNoData1": "Manager Assessment can help you succeed.",
+	"assessmentNoData2": "Manager Assessment has not yet been completed.",
+	"assessmentNoDataRequest1on1": "to speak with your manager about your performance.",
+	"assessmentYetToBegin1": "Hang On! Your Assessments is yet to begin.",
+	"assessmentYetToBegin2": "The time has not come yet for an assessment.",
+	"performsubText": "{{performsubText}}% to be considered for final rating",
+	"changeRatingForm": "Change Rating Form"
 }
