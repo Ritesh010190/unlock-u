@@ -10,9 +10,10 @@ import { getUserName } from '../../../config/utils';
 import { DocumentIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 
 export const RequestOneOnOneForm = (props: any) => {
-	const { formData, setFormData, formDataUpdated, setFormDataUpdated, setIsFormEdited, isEdit, editableDetails } =
+	const { formData, setFormData, setIsFormEdited, isEdit, editableDetails, oneToOneTitleError, oneToOneUserError } =
 		props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -34,14 +35,14 @@ export const RequestOneOnOneForm = (props: any) => {
 				requestedTo: allUserIds,
 				isError: false,
 			}));
-			setFormDataUpdated(true);
+			// setFormDataUpdated(true);
 		} else {
 			setFormData(() => ({
 				...formData,
 				selectedUser: [],
 				raisedForId: 0,
 			}));
-			setFormDataUpdated(false);
+			// setFormDataUpdated(false);
 		}
 	};
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
@@ -58,15 +59,11 @@ export const RequestOneOnOneForm = (props: any) => {
 	};
 	const handleTitleChange = (e: any) => {
 		const { name, value } = e?.target || {};
-		console.log('handleTitleChange ===>', name, value);
 		setFormData({ ...formData, [name]: value });
 	};
 	const handleAgendaChange = (value: any) => {
-		console.log('handleAgendaChange ===> ', value);
 		setFormData({ ...formData, onetoOneRemark: value });
 	};
-
-	console.log('RequestOneOnOneForm ===> ', formData, formDataUpdated);
 
 	return (
 		<>
@@ -74,7 +71,7 @@ export const RequestOneOnOneForm = (props: any) => {
 				{!isEdit ? (
 					<Box
 						className={` drawer-field-bottom helperText-bottom ${
-							Boolean(formData) && formData.requestedTo === 0 && formData.submit ? 'error-search' : ''
+							oneToOneUserError && oneToOneUserError?.error ? 'error-search' : ''
 						} `}
 					>
 						<FormControl variant='outlined' style={{ width: '100%' }}>
@@ -95,9 +92,9 @@ export const RequestOneOnOneForm = (props: any) => {
 								globalSearchAPIWithTeam={globalSearchWithTeam}
 								getUserById={getCustomUserById}
 							/>
-							{Boolean(formData) && formData.requestedTo === 0 && formData.submit ? (
+							{oneToOneUserError && oneToOneUserError.error ? (
 								<Typography className='error-field' variant='caption' color='error'>
-									{t('selectEmployee')}
+									{oneToOneUserError?.helperText || t('selectEmployee')}
 								</Typography>
 							) : (
 								''
@@ -143,16 +140,16 @@ export const RequestOneOnOneForm = (props: any) => {
 							shrink: true,
 						}}
 						InputProps={{ 'aria-label': t('enterQuestion'), disableUnderline: true }}
-						// error={item?.error || false}
-						// helperText={
-						// 	(item?.error && (
-						// 		<>
-						// 			<ErrorIcon />
-						// 			{item?.helperText || ''}
-						// 		</>
-						// 	)) ||
-						// 	''
-						// }
+						error={oneToOneTitleError?.error || false}
+						helperText={
+							(oneToOneTitleError?.error && (
+								<>
+									<ErrorIcon />
+									{oneToOneTitleError?.helperText || ''}
+								</>
+							)) ||
+							''
+						}
 					/>
 				</Box>
 				<Box>
