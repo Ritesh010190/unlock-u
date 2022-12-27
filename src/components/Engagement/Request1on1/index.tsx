@@ -109,7 +109,7 @@ export const Request1on1 = (props: any) => {
 								<Box className='card-left'>
 									<RequestOneOnOneIcon2 />
 									<Box>
-										<Typography variant='h2'>{t('oneOnOne')}</Typography>
+										<Typography variant='h2'>{t('requestOnetoOne')}</Typography>
 										<Typography>{t('oneOnOneNoRecord')}</Typography>
 									</Box>
 								</Box>

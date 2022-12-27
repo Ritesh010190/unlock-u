@@ -167,7 +167,7 @@
 	"askFeedbackKr": "It would be really appreciated if you could share your constructive feedback on this KR. Thank you in advance!",
 	"appreciateTimeOnetoOne": "We would appreciate your time for a 1:1 session",
 	"requestFeedback": "Request Feedback",
-	"requestOnetoOne": "Request 1on1",
+	"requestOnetoOne": "1-on-1",
 	"askFeedbackFromWho": "Who are you requesting feedback from?",
 	"withWhomOnetoOne": "With whom you want to set 1 to 1 session?",
 	"selectEmployee": "Please select an employee",
@@ -1238,7 +1238,6 @@
 	"performsubText":"{{performsubText}}% to be considered for final rating",
 	"no1on1Yet":"No 1-on-1 yet",
 	"oneOnOneDes":"Be the first to send someone a 1-on-1 Request",
-	"oneOnOne":"1-on-1",
 	"oneOnOneNoRecord":"Let's arranged a 1-on-1 meeting  and assign actionable tasks.",
 	"pendingMeeting":"Pending 1-on-1 Meetings",
 	"pendingMeetingDes":"Number of meetings yet to be launched",
@@ -1247,5 +1246,6 @@
 	"meetings":"Meetings",
 	"launch":"Launch",
 	"updateRequest":"Update Request",
-	"changeRatingForm":"Change Rating Form"
+	"changeRatingForm":"Change Rating Form",
+	"requested1on1withyou":"Requested 1-on-1 with you"
 }

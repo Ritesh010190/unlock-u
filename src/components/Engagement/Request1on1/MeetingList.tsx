@@ -8,6 +8,7 @@ import {
 	ListItemAvatar,
 	ListItemText,
 	TextField,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +17,7 @@ import { DeleteIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { EditIcon, EditTemplateIcon, MissionVisionIcon } from '../../../config/svg/CommonSvg';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
 
 export const MeetingList = (props: any) => {
 	const { t } = useTranslation();
@@ -65,6 +67,11 @@ export const MeetingList = (props: any) => {
 							<Box className='user-info'>
 								<Box className='user-img'>
 									<Avatar className='avatar-default'>SG</Avatar>
+									<Tooltip title={'You Requested 1-on-1'} arrow placement='bottom-start'>
+										<span className='request-arrow arrow-left'>
+											<BackArrow />
+										</span>
+									</Tooltip>
 								</Box>
 								<Box className='user-info-details'>
 									<Typography variant='h4'>{'Esther Howard'}</Typography>
@@ -128,6 +135,11 @@ export const MeetingList = (props: any) => {
 							<Box className='user-info'>
 								<Box className='user-img'>
 									<Avatar className='avatar-default'>SG</Avatar>
+									<Tooltip title={t('requested1on1withyou')} arrow placement='bottom-start'>
+										<span className='request-arrow'>
+											<BackArrow />
+										</span>
+									</Tooltip>
 								</Box>
 								<Box className='user-info-details'>
 									<Typography variant='h4'>{'Esther Howard'}</Typography>
@@ -152,7 +164,7 @@ export const MeetingList = (props: any) => {
 									className='btn-link'
 									text={'Edit'}
 									icon={<EditTemplateIcon />}
-									title={t('editUserDetailsText')}
+									//title={t('editUserDetailsText')}
 									id={`edit-user-icon-`}
 								/>
 								<PopperMenu

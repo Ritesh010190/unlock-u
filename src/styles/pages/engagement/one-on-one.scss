@@ -148,6 +148,8 @@
 				@include border-radius(100%);
 				margin-left: 0em;
 				@include transition(0.25s);
+				opacity: 0;
+				@include transition(0.3s);
 				svg {
 					width: 14px;
 					height: 14px;
@@ -171,5 +173,40 @@
 	&:hover {
 		box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
 		z-index: 1;
+		ul {
+			li {
+				button.user-menu-btn {
+					opacity: 1;
+				}
+			}
+		}
+	}
+	.user-info {
+		.user-img {
+			position: relative;
+			.request-arrow {
+				width: 14px;
+				height: 14px;
+				@include border-radius(100%);
+				background: $color-border-tile;
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+				position: absolute;
+				bottom: -5px;
+				left: 0px;
+				svg {
+					width: 10px;
+					height: 10px;
+					path {
+						stroke: $color-primary2;
+						stroke-width: 1px;
+					}
+				}
+				&.arrow-left {
+					@include transform(rotate(180deg));
+				}
+			}
+		}
 	}
 }
