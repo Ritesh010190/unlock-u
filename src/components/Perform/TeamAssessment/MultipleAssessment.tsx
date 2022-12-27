@@ -506,8 +506,7 @@ export const MultipleAssessment = (props: any) => {
 						<Box className='assessment-table-footer'>
 							<Box className='assessment-notes-txt'>
 								<Typography variant='h6' className='font-weight-normal'>
-									Note: You can modify your responses multiple before submitting. Your manager and HR will be able to
-									see your assessment responses..
+								{t('assessmentNoteText')}
 								</Typography>
 							</Box>
 							<Box className='assessment-footer-action'>
@@ -517,7 +516,7 @@ export const MultipleAssessment = (props: any) => {
 									className='btn-link'
 									icon={<DraftIcon />}
 									id={'btn-save'}
-									text={'Save and Submit Later'}
+									text={t('saveSubmitLater')}
 								/>
 								<OKRButton
 									disabled={!validData}
