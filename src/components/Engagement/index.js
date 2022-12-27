@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { Badge, Box, IconButton, Typography, Tooltip } from '@material-ui/core';
 import moment from 'moment';
 import Feedback from './Feedback';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { Enums } from '../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import { EngagementTabs } from './EngagementTabs';
@@ -15,6 +15,9 @@ import { currentEngageTabs } from '../../action/common';
 import '../../styles/pages/engagement/feedback.scss';
 import { getUserDetails } from '../../config/utils';
 import { Request1on1 } from './Request1on1';
+import NotificationImage from '../../images/notification.svg';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
+import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
 
 export const Engagement = (props) => {
 	const { userSelectedCycle, currentEngageTab } = useSelector((state) => state.commonReducer);
@@ -68,46 +71,65 @@ export const Engagement = (props) => {
 						<EngagementTabs tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
 					</Box>
 					<Box className='page-subheader-right'>
-						{userSelectedCycle && tabSelected === 1 ? (
-							<>
-								<Box className='engage-calender'>
-									<ReactDateRangePicker
-										type={'ContributorList'}
-										selectedCycleDetails={userSelectedCycle || {}}
-										startDateValue={startDateValue || new Date()}
-										endDateValue={currentDate || new Date()}
-										minimumDate={
-											userDetail && userDetail?.organisationCreatedOnDate
-												? new Date(userDetail?.organisationCreatedOnDate)
-												: startDateValue
-												? new Date(startDateValue)
-												: new Date()
-										}
-										maximumDate={currentDate ? new Date(currentDate) : new Date()}
-										handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
-											range && setSelectedDateRange(range);
-										}}
-										isDateRangeTextFieldVisible={true}
-										isOnlyDueDateVisible={false}
-										allCycleDetails={[]}
-										isCycleVisible={false}
-										isEndOfMonthVisible={false}
-										numberOfCalendars={Enums.TWO}
-										selectionType={'range'}
-										selectedDateRange={selectedDateRange}
-										setSelectedDateRange={setSelectedDateRange}
+						<Box className='page-subheader-right-inner'>
+							{userSelectedCycle && tabSelected === 1 ? (
+								<>
+									<Box className='engage-calender'>
+										<ReactDateRangePicker
+											type={'ContributorList'}
+											selectedCycleDetails={userSelectedCycle || {}}
+											startDateValue={startDateValue || new Date()}
+											endDateValue={currentDate || new Date()}
+											minimumDate={
+												userDetail && userDetail?.organisationCreatedOnDate
+													? new Date(userDetail?.organisationCreatedOnDate)
+													: startDateValue
+													? new Date(startDateValue)
+													: new Date()
+											}
+											maximumDate={currentDate ? new Date(currentDate) : new Date()}
+											handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
+												range && setSelectedDateRange(range);
+											}}
+											isDateRangeTextFieldVisible={true}
+											isOnlyDueDateVisible={false}
+											allCycleDetails={[]}
+											isCycleVisible={false}
+											isEndOfMonthVisible={false}
+											numberOfCalendars={Enums.TWO}
+											selectionType={'range'}
+											selectedDateRange={selectedDateRange}
+											setSelectedDateRange={setSelectedDateRange}
+										/>
+									</Box>
+									<OKRButton
+										className='btn-circle-blue'
+										icon={<ResetIcon />}
+										title={'Reset Dates'}
+										handleClick={resetCalendarDate}
 									/>
-								</Box>
-								<OKRButton
-									className='btn-circle-blue'
-									icon={<ResetIcon />}
-									title={'Reset Dates'}
-									handleClick={resetCalendarDate}
-								/>
-							</>
-						) : (
-							<></>
-						)}
+								</>
+							) : (
+								<></>
+							)}
+
+							<Box className='notification-area'>
+								<Tooltip title={t('notificationLabel')} arrow>
+									<IconButton className={'notification-btn'} aria-label='open notification' id='notification-btn'>
+										<Badge variant={'dot'} className='chat-bubble' color='secondary' overlap='rectangular'>
+											<NotificationIcon />
+											{/* <AnimatedIcon
+											className=''
+											width='16'
+											type='image/svg+xml'
+											alt='UserImage'
+											imagePath={NotificationImage}
+										/> */}
+										</Badge>
+									</IconButton>
+								</Tooltip>
+							</Box>
+						</Box>
 					</Box>
 				</Box>
 			</Box>
