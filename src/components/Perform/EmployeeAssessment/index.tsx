@@ -106,7 +106,8 @@ export const EmployeeAssessment = (props: any) => {
 		<>
 			{!userExluded ? (
 				<>
-					{employeeAssessmentResponse && !employeeAssessmentResponse?.isSelfRatingPercentage ? (
+					{(employeeAssessmentResponseStatus && employeeAssessmentResponse.employeeAssessmentQuestions.length === 0) ||
+					(employeeAssessmentResponse && !employeeAssessmentResponse?.isSelfRatingPercentage) ? (
 						<Box className='assessment-no-record'>
 							<Box className='no-record-message'>
 								<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
