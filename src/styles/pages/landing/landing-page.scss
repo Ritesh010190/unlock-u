@@ -306,6 +306,12 @@
 .recommended-courses {
 	flex: 1 1;
 	margin-right: 10px;
+	.slick-slider{
+		width: 965px;
+		.slick-slide{
+			width: 50%;
+		}
+	}
 	.course-list {
 		height: calc(100% - 50px);
 		ul {
