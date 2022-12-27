@@ -14,7 +14,7 @@
 	}
 }
 .request-sub-head {
-	padding: 20px 0;
+	padding: 20px 0 40px;
 	@include flex;
 	@include align-items(flex-start);
 	@include justify-content(space-between);
@@ -99,21 +99,28 @@
 
 /**meeting list css start here**/
 .meeting-listing {
+	.okr-list-panel-head {
+		ul {
+			li {
+				padding: 0 10px 0 20px;
+			}
+		}
+	}
 	.okr-list-panel-head,
 	.meeting-listing-content {
 		ul {
 			li {
 				&.meeting-col1 {
-					width: 18%;
+					width: 24%;
 				}
 				&.meeting-col2 {
-					width: 16%;
+					width: 28%;
 				}
 				&.meeting-col3 {
-					width: 11%;
+					width: 18%;
 				}
 				&.meeting-col4 {
-					width: 28%;
+					width: 30%;
 				}
 			}
 		}
@@ -138,7 +145,7 @@
 		width: 100%;
 		padding: 0;
 		li {
-			padding: 0 0.75em 0 1.25em;
+			padding: 0 10px 0 20px;
 			flex: auto;
 			button.user-menu-btn {
 				padding: 0;
@@ -155,6 +162,14 @@
 					height: 14px;
 					path {
 						fill: $color-primary1;
+					}
+				}
+				&.active {
+					opacity: 1;
+					svg {
+						path {
+							fill: $color-primary1;
+						}
 					}
 				}
 			}
@@ -193,8 +208,8 @@
 				@include align-items(center);
 				@include justify-content(center);
 				position: absolute;
-				bottom: -5px;
-				left: 0px;
+				bottom: 0px;
+				left: -6px;
 				svg {
 					width: 10px;
 					height: 10px;
