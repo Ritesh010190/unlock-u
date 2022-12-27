@@ -21,25 +21,27 @@ export const CheckinWidget: React.FC<any> = (props: any) => {
 									{t('daysLeft')}
 								</>
 							) : checkInData.isCheckInSubmitted ? (
-								<>
-									<>
-										Check-in submitted for the current week. {checkInData.remaingDaysLeft} day remaining to edit your
-										answers
-									</>
-								</>
+								<>Checked In</>
 							) : (
 								<>
-									<>
-										{checkInData.remaingDaysLeft} {t('daysLeft')}
-									</>
-									{/* {t('remainingDays', { days: checkInData.remaingDaysLeft })} */}
+									{checkInData.remaingDaysLeft} {t('daysLeft')}
 								</>
 							)}
 						</Typography>
-						<Typography variant='h5' className='font-weight-normal'>
-							{t('fillOutCheckin')}
-							{/*Check-in submitted for the current week. X day remaining to edit your answers */}
-						</Typography>
+						{checkInData.isCheckInSubmitted ? (
+							<Typography variant='h5' className='font-weight-normal'>
+								Check-in submitted for the current week. {checkInData.remaingDaysLeft} day remaining to edit your
+								answers
+							</Typography>
+						) : checkInData.isAlert ? (
+							<Typography variant='h5' className='font-weight-normal'>
+								{t('fillOutCheckin')}
+							</Typography>
+						) : (
+							<Typography variant='h5' className='font-weight-normal'>
+								{t('fillOutCheckin')}
+							</Typography>
+						)}
 					</Box>
 
 					<Box className='box-content'>

@@ -58,84 +58,44 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	};
 
 	return (
-		<Box className='course-list'>
-			<List disablePadding>
-				{recommendedCourses && recommendedCourses.length > 0 && (
-					<Slider {...settings}>
-						{recommendedCourses.map((course: any, index: any) => (
-							<ListItem key={index}>
-								<Box className='courses-img'>
-									<img src={course.image_path} alt={course.fullname} />
-								</Box>
-								<Box className='courses-content'>
-									<Box className='content-top'>
-										<Typography variant='h4'>{course.fullname}</Typography>
-										<Typography variant='h5' className='font-weight-normal'>
-											{course.content_description}
-										</Typography>
+		<>
+			{recommendedCourses && recommendedCourses.length > 0 && (
+				<Box className='course-list'>
+					<List disablePadding>
+						<Slider {...settings}>
+							{recommendedCourses.map((course: any, index: any) => (
+								<ListItem key={index}>
+									<Box className='courses-img'>
+										<img src={course.image_path} alt={course.fullname} />
 									</Box>
-									<Box className='content-bottom'>
-										<Box className='courses-status'>
-											<Typography variant='h6'>
-												{/* <TimeIcon /> 01:15 mins */}
-												<TimeIcon /> {course.content_duration}
+									<Box className='courses-content'>
+										<Box className='content-top'>
+											<Typography variant='h4'>{course.fullname}</Typography>
+											<Typography variant='h5' className='font-weight-normal'>
+												{course.content_description}
 											</Typography>
 										</Box>
-										<OKRButton
-											handleClick={(e) => handleViewCourse(e, course.course_link)}
-											className='btn-link view-course-btn'
-											icon={<BackArrow />}
-											text={'View Course'}
-										/>
+										<Box className='content-bottom'>
+											<Box className='courses-status'>
+												<Typography variant='h6'>
+													{/* <TimeIcon /> 01:15 mins */}
+													<TimeIcon /> {course.content_duration ? course.content_duration : ''}
+												</Typography>
+											</Box>
+											<OKRButton
+												handleClick={(e) => handleViewCourse(e, course.course_link)}
+												className='btn-link view-course-btn'
+												icon={<BackArrow />}
+												text={'View Course'}
+											/>
+										</Box>
 									</Box>
-								</Box>
-							</ListItem>
-						))}
-					</Slider>
-				)}
-				{/* <ListItem>
-					<Box className='courses-img'>
-						<img src={CourseImg} alt='course-img' />
-					</Box>
-					<Box className='courses-content'>
-						<Box className='content-top'>
-							<Typography variant='h4'>Suspendisse quis aliquet praesent sit in blandit proin sed.</Typography>
-							<Typography variant='h5' className='font-weight-normal'>
-								Nibh in amet in integer etiam magna et nam natoque. Ante lectus risus aenean felis enim.
-							</Typography>
-						</Box>
-						<Box className='content-bottom'>
-							<Box className='courses-status'>
-								<Typography variant='h6'>
-									<TimeIcon /> 01:15 mins
-								</Typography>
-							</Box>
-							<OKRButton className='btn-link view-course-btn' icon={<BackArrow />} text={'View Course'} />
-						</Box>
-					</Box>
-				</ListItem>
-				<ListItem>
-					<Box className='courses-img'>
-						<img src={CourseImg} alt='course-img' />
-					</Box>
-					<Box className='courses-content'>
-						<Box className='content-top'>
-							<Typography variant='h4'>Suspendisse quis aliquet praesent sit in blandit proin sed.</Typography>
-							<Typography variant='h5' className='font-weight-normal'>
-								Nibh in amet in integer etiam magna et nam natoque. Ante lectus risus aenean felis enim.
-							</Typography>
-						</Box>
-						<Box className='content-bottom'>
-							<Box className='courses-status'>
-								<Typography variant='h6'>
-									<TimeIcon /> 01:15 mins
-								</Typography>
-							</Box>
-							<OKRButton className='btn-link view-course-btn' icon={<BackArrow />} text={t('viewCourse')} />
-						</Box>
-					</Box>
-				</ListItem> */}
-			</List>
-		</Box>
+								</ListItem>
+							))}
+						</Slider>
+					</List>
+				</Box>
+			)}
+		</>
 	);
 };
