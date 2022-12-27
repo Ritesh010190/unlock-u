@@ -13,274 +13,6 @@ import { getAllOkrProgressDetails, getOkrProgressDetails } from '../../action/re
 import { getLocalStorageItem } from '../../services/StorageService';
 import _ from 'lodash';
 
-const staticChartData = {
-	myOrgMemberProgressDetails: [
-		{
-			date: '2022-09-25T00:00:00',
-			progress: 90,
-			x: '2022-09-24T18:30:00.000Z',
-			y: 20,
-		},
-		{
-			date: '2022-09-18T00:00:00',
-			progress: 72,
-			x: '2022-09-17T18:30:00.000Z',
-			y: 2,
-		},
-		{
-			date: '2022-09-11T00:00:00',
-			progress: 77,
-			x: '2022-09-10T18:30:00.000Z',
-			y: 7,
-		},
-		{
-			date: '2022-09-04T00:00:00',
-			progress: 65,
-			x: '2022-09-03T18:30:00.000Z',
-			y: 5,
-		},
-	],
-	myProgressDetails: [
-		{
-			date: '2022-09-25T00:00:00',
-			progress: 51,
-			x: '2022-09-24T18:30:00.000Z',
-			y: 51,
-		},
-		{
-			date: '2022-09-18T00:00:00',
-			progress: 54,
-			x: '2022-09-17T18:30:00.000Z',
-			y: 54,
-		},
-		{
-			date: '2022-09-11T00:00:00',
-			progress: 44,
-			x: '2022-09-10T18:30:00.000Z',
-			y: 99,
-		},
-		{
-			date: '2022-09-04T00:00:00',
-			progress: 64,
-			x: '2022-09-03T18:30:00.000Z',
-			y: 44,
-		},
-	],
-	myTeamMemberProgressDetails: [
-		{
-			date: '2022-09-25T00:00:00',
-			progress: 22,
-			teamDetails: [
-				{
-					teamId: 541,
-					teamName: 'Alok Parhi Team12',
-					memberCount: 13,
-				},
-				{
-					teamId: 542,
-					teamName: 'Unlock Warriors',
-					memberCount: 1,
-				},
-				{
-					teamId: 543,
-					teamName: 'Team Z',
-					memberCount: 4,
-				},
-				{
-					teamId: 566,
-					teamName: 'Ritesh Team',
-					memberCount: 2,
-				},
-				{
-					teamId: 569,
-					teamName: 'Navin-Test-Team',
-					memberCount: 5,
-				},
-				{
-					teamId: 578,
-					teamName: 'Joyful Team',
-					memberCount: 6,
-				},
-				{
-					teamId: 839,
-					teamName: 'Check Team 3',
-					memberCount: 1,
-				},
-				{
-					teamId: 848,
-					teamName: 'Smrita 2',
-					memberCount: 1,
-				},
-				{
-					teamId: 849,
-					teamName: 'Smrita 3',
-					memberCount: 1,
-				},
-			],
-			x: '2022-09-24T18:30:00.000Z',
-			y: 22,
-		},
-		{
-			date: '2022-09-18T00:00:00',
-			progress: 24,
-			teamDetails: [
-				{
-					teamId: 541,
-					teamName: 'Alok Parhi Team12',
-					memberCount: 13,
-				},
-				{
-					teamId: 542,
-					teamName: 'Unlock Warriors',
-					memberCount: 1,
-				},
-				{
-					teamId: 543,
-					teamName: 'Team Z',
-					memberCount: 4,
-				},
-				{
-					teamId: 566,
-					teamName: 'Ritesh Team',
-					memberCount: 2,
-				},
-				{
-					teamId: 569,
-					teamName: 'Navin-Test-Team',
-					memberCount: 5,
-				},
-				{
-					teamId: 578,
-					teamName: 'Joyful Team',
-					memberCount: 6,
-				},
-				{
-					teamId: 839,
-					teamName: 'Check Team 3',
-					memberCount: 1,
-				},
-				{
-					teamId: 848,
-					teamName: 'Smrita 2',
-					memberCount: 1,
-				},
-				{
-					teamId: 849,
-					teamName: 'Smrita 3',
-					memberCount: 1,
-				},
-			],
-			x: '2022-09-17T18:30:00.000Z',
-			y: 24,
-		},
-		{
-			date: '2022-09-11T00:00:00',
-			progress: 23,
-			teamDetails: [
-				{
-					teamId: 541,
-					teamName: 'Alok Parhi Team12',
-					memberCount: 13,
-				},
-				{
-					teamId: 542,
-					teamName: 'Unlock Warriors',
-					memberCount: 1,
-				},
-				{
-					teamId: 543,
-					teamName: 'Team Z',
-					memberCount: 4,
-				},
-				{
-					teamId: 566,
-					teamName: 'Ritesh Team',
-					memberCount: 2,
-				},
-				{
-					teamId: 569,
-					teamName: 'Navin-Test-Team',
-					memberCount: 5,
-				},
-				{
-					teamId: 578,
-					teamName: 'Joyful Team',
-					memberCount: 6,
-				},
-				{
-					teamId: 839,
-					teamName: 'Check Team 3',
-					memberCount: 1,
-				},
-				{
-					teamId: 848,
-					teamName: 'Smrita 2',
-					memberCount: 1,
-				},
-				{
-					teamId: 849,
-					teamName: 'Smrita 3',
-					memberCount: 1,
-				},
-			],
-			x: '2022-09-10T18:30:00.000Z',
-			y: 23,
-		},
-		{
-			date: '2022-09-04T00:00:00',
-			progress: 19,
-			teamDetails: [
-				{
-					teamId: 541,
-					teamName: 'Alok Parhi Team12',
-					memberCount: 13,
-				},
-				{
-					teamId: 542,
-					teamName: 'Unlock Warriors',
-					memberCount: 1,
-				},
-				{
-					teamId: 543,
-					teamName: 'Team Z',
-					memberCount: 4,
-				},
-				{
-					teamId: 566,
-					teamName: 'Ritesh Team',
-					memberCount: 2,
-				},
-				{
-					teamId: 569,
-					teamName: 'Navin-Test-Team',
-					memberCount: 5,
-				},
-				{
-					teamId: 578,
-					teamName: 'Joyful Team',
-					memberCount: 6,
-				},
-				{
-					teamId: 839,
-					teamName: 'Check Team 3',
-					memberCount: 1,
-				},
-				{
-					teamId: 848,
-					teamName: 'Smrita 2',
-					memberCount: 1,
-				},
-				{
-					teamId: 849,
-					teamName: 'Smrita 3',
-					memberCount: 1,
-				},
-			],
-			x: '2022-09-03T18:30:00.000Z',
-			y: 19,
-		},
-	],
-};
 export const DashboardMyProgress: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -295,6 +27,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 	const [okrData, setOkrData] = React.useState<any>({});
 	const [myProgress, setMyProgress] = React.useState<any>({});
 	const [fourWeeksDetails, setFourWeeksDetails] = React.useState<any>({});
+	const [maxValueRecord, setMaxValueRecord] = React.useState<any>({});
 
 	useEffect(() => {
 		getMyProgress();
@@ -318,7 +51,8 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 				...apiRes.data?.entity?.myProgressDetails,
 				...apiRes.data?.entity?.myTeamMemberProgressDetails,
 			];
-			// let maxVal = _.maxBy(allRecords, 'progress');
+			let maxVal = _.maxBy(allRecords, 'progress');
+			setMaxValueRecord(maxVal || {});
 			setMyProgress(apiRes.data?.entity?.myProgressOverall);
 			setFourWeeksDetails(apiRes.data?.entity);
 			setOkrData(okrDetails.data.entity);
@@ -338,7 +72,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 						krCount={okrData?.keyCount}
 						opacity={0.5}
 						radialCount={Enums.ONE}
-						colors={['#E3E0AF']}
+						colors={[`#${okrData.progressCode}`]}
 						labels={['Performance']}
 						chartHight={'200'}
 						paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
@@ -393,10 +127,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 					overAllProgress={{}}
 					reportsData={fourWeeksDetails}
 					showLegend={true}
-					maxValueRecord={{
-						date: '2022-09-25T00:00:00',
-						progress: 100,
-					}}
+					maxValueRecord={maxValueRecord}
 					colors={CHART_COLOR}
 					labels={[t('meLabel'), t('myTeamsMemberLabel'), t('orgMembersLabel')]}
 					toolTipPostfix={'%'}

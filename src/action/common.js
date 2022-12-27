@@ -9,6 +9,7 @@ import {
 	getVersionDetailsAPI,
 	getUserVersionAPI,
 	updateUserVersionAPI,
+	getRecommendedCoursesApi,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -320,5 +321,11 @@ export const currentEngageTabs = (payload) => {
 	return {
 		type: actionTypes.CURRENT_ENGAGE_TAB,
 		payload,
+	};
+};
+
+export const getRecommendedCourses = (data) => {
+	return () => {
+		return getRecommendedCoursesApi(data);
 	};
 };

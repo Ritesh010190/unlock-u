@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
@@ -6,9 +6,46 @@ import CourseImg from '../../images/course-dummy-img.jpg';
 
 import { PerformReviewRolesIcon, TimeIcon } from '../../config/svg/CommonSvgIcon';
 import { BackArrow } from '../../config/svg/GlobalSvg';
+import { useDispatch, useSelector } from 'react-redux';
+import { getUserDetails } from '../../config/utils';
+import { getRecommendedCourses } from '../../action/common';
+import { BaseUnlockUToken } from '../../config/url';
+import Slider from 'react-slick';
 
 export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
+	const dispatch = useDispatch();
+	const loginUser = getUserDetails();
 	const { t } = useTranslation();
+
+	useEffect(() => {
+		let data: any = new FormData();
+		data.append('wstoken', BaseUnlockUToken);
+		data.append('wsfunction', 'core_user_get_free_or_featured_courses');
+		data.append('wsrestformat', 'json');
+		data.append('username', loginUser.emailId);
+		dispatch(getRecommendedCourses());
+	}, []);
+	const sliderRef: any = useRef(null);
+	const settings = {
+		dots: true,
+		infinite: false,
+		speed: 500,
+		slidesToShow: 1,
+		slidesToScroll: 1,
+		fade: true,
+		cssEase: 'linear',
+		// nextArrow: <NextArrow />,
+		// prevArrow: <PrevArrow />,
+		// afterChange: (props: any) => {
+		// 	if (props === 0) {
+		// 		setSelectedSlider('iKnow');
+		// 	}
+		// 	setOkrSlide(1);
+		// },
+		// beforeChange: (props: any) => {
+		// 	setOkrSlide(0);
+		// },
+	};
 
 	return (
 		<Box className='course-list'>
@@ -56,6 +93,8 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 					</Box>
 				</ListItem>
 			</List>
+
+			<Slider {...settings} ref={sliderRef}></Slider>
 		</Box>
 	);
 };

@@ -8,6 +8,7 @@ import {
 	IS_FEDERATION_USER,
 	GET_VERSION_DETAILS,
 	USER_VERSION,
+	GET_RECOMMENDED_COURSES,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -27,3 +28,5 @@ export const getVersionDetailsAPI = () => getRequest(`${GET_VERSION_DETAILS}`);
 //User Version
 export const getUserVersionAPI = () => getRequest(`${USER_VERSION}`);
 export const updateUserVersionAPI = (data) => postRequest(`${USER_VERSION}?versionId=${data}`);
+
+export const getRecommendedCoursesApi = (data) => postRequest(`${GET_RECOMMENDED_COURSES}`, data);

@@ -19,6 +19,7 @@ import {
 	okrCheckins,
 	OkrTrialEnv,
 	versionDetails,
+	UnlockUServer,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -344,3 +345,5 @@ export const SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT = `${UserManagement}/Ass
 export const GET_SNAPSHOT_DATA = `${UserManagement}/PerformanceCycleEmployee/AllPerformanceCycleOkr`;
 export const SAVE_SELF_ASSESSMENT = `${UserManagement}/Assessment`;
 export const IS_USER_EXLUDED = `${UserManagement}/PerformanceCycleEmployee/IsExcluded`;
+
+export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
