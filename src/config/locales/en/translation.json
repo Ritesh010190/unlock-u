@@ -1213,7 +1213,7 @@
 	"committedOKRs": "Committed OKRs",
 	"finalAssessment": "Final Assessment",
 	"takeManagerAssessment": "Take Manager Assessment",
-	"teamAssessmentNote": "Note: Some team members cannot be selected because their manager assessment is pending",
+	"teamAssessmentNote": "Note: Some team members cannot be selected because their final assessment is done",
 	"takeFinalAssessment": "Take Final Assessment",
 	"overallLabel": "Overall",
 	"finalRating": "Final Rating",
@@ -1239,4 +1239,5 @@
 	"changeRatingForm":"Change Rating Form",
 	"assessmentNoteText":"Note: You can modify your responses multiple times before submitting. Your manager and HR will be able to see your assessment responses.",
 	"saveSubmitLater":"Save and Submit Later"
+	
 }

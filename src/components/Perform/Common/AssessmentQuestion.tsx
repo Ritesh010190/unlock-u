@@ -132,7 +132,21 @@ export const AssessmentQuestion = (props: any) => {
 			let response: any = await dispatch(saveSelfAssessment(data));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
-				if (!saveLater) {
+				if(props.fromTeamAssessment){
+					if (!saveLater) {
+						enqueueSnackbar(`${t('managerAssessmentSaved')}`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					} else {
+						enqueueSnackbar(`${t('dataSavedSuccess')}`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					}
+
+				}else{
+	         if (!saveLater) {
 					enqueueSnackbar(`${t('selfAssessmentSaved')}`, {
 						variant: 'success',
 						autoHideDuration: 5000,
@@ -143,6 +157,8 @@ export const AssessmentQuestion = (props: any) => {
 						autoHideDuration: 5000,
 					});
 				}
+				}
+			
 				props.getEmployeeList();
 			}
 		}
