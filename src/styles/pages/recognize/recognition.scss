@@ -1,0 +1,26 @@
+@import '../../../styles/sass-utils/variables';
+.recognize-area {
+	padding: 30px 0;
+	@include flex;
+	@include justify-content(space-between);
+	.recognize-area-left {
+		width: 69%;
+		.recognize-create-post-wall {
+			@include flex;
+			@include align-items(center);
+			padding: 30px;
+			background: $color-bg-form;
+			border: 1.4px solid $color-border-tile;
+			@include border-radius(6px);
+			.recognize-user-info {
+				margin-right: 10px;
+			}
+			.recognize-create-post {
+				flex: 1;
+			}
+		}
+	}
+	.recognize-area-right {
+		width: 29%;
+	}
+}
