@@ -225,3 +225,61 @@
 		}
 	}
 }
+
+/**launch template css start here**/
+.launch-template {
+	.launch-template-row {
+		margin-bottom: 30px;
+		.MuiFormLabel-root {
+			svg {
+				width: 14px;
+				height: 14px;
+				margin-right: 5px;
+				vertical-align: middle;
+			}
+		}
+		.MuiInputBase-root {
+			background: $color-white;
+		}
+		.user-head {
+			@include flex;
+			@include align-items(flex-start);
+			.user-col {
+				width: 50%;
+				padding: 0px 20px 10px;
+			}
+			.owner-chip {
+				background: rgba($color-white, 0.5);
+				@include border-radius(100px);
+				color: $color-secondary1 !important;
+				text-transform: uppercase;
+				margin: 0 10px 0 5px;
+			}
+			.MuiTypography-h6 {
+				margin-left: 10px;
+			}
+		}
+		.user-content {
+			@include flex;
+			@include align-items(flex-start);
+			padding: 0px;
+			.user-col {
+				width: 50%;
+				padding: 20px;
+				border-right: 1.4px solid $color-secondary2;
+			}
+			.user-content-row {
+				background: $color-bg-form;
+				padding: 30px;
+				margin-bottom: 20px;
+				@include border-radius(6px);
+				h4 {
+					margin-bottom: 15px;
+				}
+				&:last-child {
+					margin-bottom: 0px;
+				}
+			}
+		}
+	}
+}

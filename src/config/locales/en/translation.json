@@ -1249,6 +1249,10 @@
 	"changeRatingForm":"Change Rating Form",
 	"requested1on1withyou":"Requested 1-on-1 with you",
 	"assessmentNoteText":"Note: You can modify your responses multiple times before submitting. Your manager and HR will be able to see your assessment responses.",
-	"saveSubmitLater":"Save and Submit Later"
+	"saveSubmitLater":"Save and Submit Later",
+	"titleLabel":"Title",
+	"agendaLabel":"Agenda",
+	"writeNotes":"Write Notes",
+	"privateNotes":"Your Private Notes"
 	
 }

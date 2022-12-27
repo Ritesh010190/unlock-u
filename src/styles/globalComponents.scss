@@ -1008,3 +1008,19 @@
 	padding: 30px;
 	margin-bottom: 10px;
 }
+/**my self chip css **/
+.owner-chip {
+	padding: 0 0.625em 0 0.625em;
+	color: $color-primary2 !important;
+	background: $color-secondary2;
+	font-size: $font-size-subtitle2 !important;
+	line-height: $line-height5 !important;
+	font-weight: $font-weight-bold !important;
+	@include border-radius(0.1875em);
+	margin-left: 0;
+	letter-spacing: 0.1px;
+	display: inline-block;
+	vertical-align: top;
+	min-width: 50px;
+	text-align: center;
+}

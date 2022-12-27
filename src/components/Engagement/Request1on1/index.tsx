@@ -11,6 +11,7 @@ import { MeetingList } from './MeetingList';
 import LinearLoader from '../../Common/Loader';
 import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
 import { RequestOneOnOneForm } from './RequestOneOnOneForm';
+import { LaunchTemplate } from './LaunchTemplate';
 
 export const Request1on1 = (props: any) => {
 	const { t } = useTranslation();
@@ -69,6 +70,7 @@ export const Request1on1 = (props: any) => {
 					</Box>
 					<OKRButton icon={<AddIconSvg />} className={'add-btn'} />
 				</Box>
+				<LaunchTemplate {...props} />
 				<Box className='request-meeting'>
 					<Box className='col-left'>
 						<Box className='meeting-head'>
