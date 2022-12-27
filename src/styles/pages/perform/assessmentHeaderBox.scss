@@ -49,6 +49,11 @@
 							.dropdown-button {
 								width: 100%;
 							}
+							.ques-type-dropdown {
+								.MuiList-root {
+									max-height: 156px;
+								}
+							}
 						}
 						.final-rating-action {
 							margin-top: 30px;
