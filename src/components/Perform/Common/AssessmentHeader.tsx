@@ -80,7 +80,6 @@ export const AssessmentHeader = (props: any) => {
 	};
 
 	const handleSelectFinalRating = (e: any, rating: any) => {
-		console.log(rating);
 		e.preventDefault();
 		let updateData = [...finalRatingList];
 		updateData[0].finalRatingId = rating.finalRatingId;
