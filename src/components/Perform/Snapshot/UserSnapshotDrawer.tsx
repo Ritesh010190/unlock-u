@@ -26,6 +26,8 @@ export const UserSnapshotDrawer = (props: any) => {
 					/>
 				</Box>
 			}
+			hideDefaultButton={true}
+			drawerClassName={'main-drawer-panel main-drawer-titlepanel drawer-no-footer'}
 			handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 			handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 			handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}

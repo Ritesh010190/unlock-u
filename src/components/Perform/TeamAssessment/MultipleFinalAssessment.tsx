@@ -28,7 +28,7 @@ import { Enums } from '../../../config/enums';
 import { supportModuleAlign } from '../../Admin/AdminConstant';
 
 export const MultipleFinalAssessment = (props: any) => {
-	const { handleBack, checkSupportPermission } = props;
+	const { handleBack, checkSupportPermission, performanceCycle } = props;
 	const { finalRatingMastreData, employeeFinalRatingData } = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
@@ -225,6 +225,7 @@ export const MultipleFinalAssessment = (props: any) => {
 																text={item.ratingName ? item.ratingName : '- Select -'}
 																icon={<BottomArrowIcon />}
 																handleClick={() => handleSelectClick(index)}
+																disabled={performanceCycle.status === 3}
 															></OKRButton>
 															{item.open && (
 																<ClickAwayListener onClickAway={handleClickAway}>
