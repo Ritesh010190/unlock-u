@@ -78,6 +78,7 @@ export const TeamsAssessment = (props: any) => {
 	const [showAssessment, setShowAssessment] = useState(false);
 	const [isFinalRating, setIsFinalRating] = useState(false);
 	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
+	const [listFilter, setListFilters] = useState<any>([]);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
@@ -93,14 +94,14 @@ export const TeamsAssessment = (props: any) => {
 	}, [performanceCycle]);
 
 	useEffect(() => {
-		console.log(userList, teamAssessmentResponse);
 		if (teamAssessmentResponse?.assessmentDetailsResponse && teamAssessmentResponse?.assessmentDetailsResponse.length) {
 			// dispatch(showLoader(false));
 			let findDisabled = teamAssessmentResponse.assessmentDetailsResponse.find((item: any) => item.finalRatingId > 0);
 			setShowNote(findDisabled);
 			if (
 				teamAssessmentResponse.performanceRoleEmployeeResponse &&
-				teamAssessmentResponse.performanceRoleEmployeeResponse.length
+				teamAssessmentResponse.performanceRoleEmployeeResponse.length &&
+				performanceRoleId === 0
 			) {
 				setPerformanceRoleId(
 					teamAssessmentResponse.performanceRoleEmployeeResponse.length
@@ -110,9 +111,11 @@ export const TeamsAssessment = (props: any) => {
 				// setPerformanceRoleId(teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId);
 			}
 			setUserList(teamAssessmentResponse.assessmentDetailsResponse);
-		} else {
-			setUserList([]);
+			setListFilters(teamAssessmentResponse?.performanceRoleEmployeeResponse);
 		}
+		// else {
+		// 	setUserList([]);
+		// }
 	}, [teamAssessmentResponse]);
 
 	useEffect(() => {
@@ -181,11 +184,12 @@ export const TeamsAssessment = (props: any) => {
 			userList?.map((item: any) => {
 				return {
 					...item,
-					isChecked: checked,
+					isChecked: item.finalRatingId > 0 ? false : checked,
 				};
 			});
 		setUserList(updateCheck);
-		setCheckedUser(updateCheck.length);
+		let checkedLength = updateCheck.filter((user: any) => user.isChecked);
+		setCheckedUser(checkedLength.length);
 		if (checked && userList.length >= 2) {
 			setShowBulkOption(true);
 		} else {
@@ -208,8 +212,9 @@ export const TeamsAssessment = (props: any) => {
 	};
 
 	const handleIndeterminate = () => {
-		let findChecked = userList.filter((item: any) => item.isChecked);
-		if (findChecked.length > 0 && findChecked.length !== userList.length) {
+		let findChecked = userList.filter((item: any) => item.isChecked && item.finalRatingId === 0);
+		let checkableItems = userList.filter((item: any) => item.finalRatingId === 1);
+		if (findChecked.length > 0 && findChecked.length !== checkableItems.length) {
 			return true;
 		} else {
 			return false;
@@ -217,8 +222,9 @@ export const TeamsAssessment = (props: any) => {
 	};
 
 	const handleAllChecked = () => {
-		let findChecked = userList.filter((item: any) => item.isChecked);
-		if (findChecked.length === userList.length) {
+		let findChecked = userList.filter((item: any) => item.isChecked && item.finalRatingId === 0);
+		let checkableItems = userList.filter((item: any) => item.finalRatingId < 1);
+		if (findChecked.length === checkableItems.length) {
 			return true;
 		} else {
 			return false;
@@ -289,7 +295,7 @@ export const TeamsAssessment = (props: any) => {
 	};
 
 	useEffect(() => {
-		if (multipleAssessmentResponse && multipleAssessmentResponse.length) {
+		if (showManagerAssessment && multipleAssessmentResponse && multipleAssessmentResponse.length) {
 			// setShowManagerAssessment(true);
 			dispatch(showLoader(false));
 		}
@@ -438,9 +444,8 @@ export const TeamsAssessment = (props: any) => {
 									<></>
 								)}
 								<List disablePadding>
-									{teamAssessmentResponse?.performanceRoleEmployeeResponse &&
-										teamAssessmentResponse?.performanceRoleEmployeeResponse.length > 0 &&
-										teamAssessmentResponse?.performanceRoleEmployeeResponse.map((item: any, index: any) => (
+									{listFilter.length > 0 &&
+										listFilter.map((item: any, index: any) => (
 											<ListItem key={index}>
 												<OKRButton
 													disabled={performanceRoleId === item.performanceRoleId}
@@ -482,7 +487,11 @@ export const TeamsAssessment = (props: any) => {
 														/>
 														<Typography
 															variant='body2'
-															className={sortingColumn === 'firstName' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+															className={
+																sortingColumn === 'employeeDetailsResponse.firstName'
+																	? `sort-title ${sortOrder}`
+																	: 'sort-title asc'
+															}
 															onClick={(e) => sortUserList(e, 'employeeDetailsResponse.firstName')}
 															id={'sort-name'}
 														>
@@ -711,7 +720,7 @@ export const TeamsAssessment = (props: any) => {
 																		<>
 																			{user.isManagerAssessmentCompleted ? (
 																				user.finalRatingId <= 0 ? (
-																					<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+																					<OKRButton className={'btn-link'} text={t('takeFinalAssessment')} />
 																				) : (
 																					<>
 																						<Typography>
