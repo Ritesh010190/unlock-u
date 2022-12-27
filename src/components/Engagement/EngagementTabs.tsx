@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import { Box, Tab, Tabs, Badge } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
@@ -39,7 +39,6 @@ export const EngagementTabs: React.FC<any> = (props) => {
 	const { checkInData } = useSelector((state: any) => state.okrReducer);
 	return (
 		<Tabs className='okr-tabs' value={tabSelected} onChange={handleTabChange} aria-label='Engagement Tabs'>
-			
 			<Tab value={1} label={t('feedbackLabel')} {...a11yProps(1)} />
 			<Tab
 				label={
