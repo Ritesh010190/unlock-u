@@ -554,7 +554,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							handleClick={handleManageReviewForm}
 							className={'btn-link'}
 							icon={<TemplateIcon />}
-							text={t('mngRatingForm')}
+							text={t('manageRatingFormsLevel')}
 						/>
 					</Box>
 					{competencyRatingFormError &&
