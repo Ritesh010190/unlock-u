@@ -89,6 +89,20 @@ const Home: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const assessmentType = (widgetData: any) => {
+		if (!widgetData.isSelfAssessmentDone) {
+			return 'Self';
+		} else if (widgetData.isSelfAssessmentDone && !widgetData.isManagerAssessmentDone) {
+			return 'Manager';
+		} else if (widgetData.isSelfAssessmentDone && widgetData.isManagerAssessmentDone && !widgetData.finalScore) {
+			return 'Final';
+		} else if (widgetData.isSelfAssessmentDone && widgetData.isManagerAssessmentDone && widgetData.finalScore) {
+			return widgetData.finalRating;
+		} else {
+			return '';
+		}
+	};
+
 	return (
 		<>
 			<Box className='page-subheader page-subheader-dashboard'>
@@ -130,7 +144,6 @@ const Home: React.FC<any> = (props: any) => {
 						{checkInData && <CheckinWidget {...props} checkInData={checkInData} />}
 					</Box>
 				</Box>
-				{console.log(widgetData)}
 				<Box
 					className={`${
 						widgetData?.isActiveCycle
@@ -167,35 +180,20 @@ const Home: React.FC<any> = (props: any) => {
 						checkInData={checkInData}
 					/>
 
-					{!widgetData?.isActiveCycle ? (
+					{widgetData?.isActiveCycle ? (
 						<>
-							{widgetData?.isSelfAssessmentDone ? (
-								<>
-									<DashboardPillerBox
-										icon={<FinalAssessmentIcon />}
-										mainHead={t('performHead')}
-										subHead={'<Date>'}
-										description={t('performDes')}
-										bgColor={'white-color'}
-										feebackData={feebackData}
-										isAssessment={true}
-										type={'assessment'}
-										widgetData={widgetData}
-									/>
-								</>
-							) : (
-								<DashboardPillerBox
-									icon={<FinalAssessmentIcon />}
-									mainHead={t('performHead')}
-									subHead={widgetData?.performanceCycleName}
-									description={t('performDes')}
-									bgColor={'white-color'}
-									feebackData={feebackData}
-									isAssessment={true}
-									type={'assessment'}
-									widgetData={widgetData}
-								/>
-							)}
+							<DashboardPillerBox
+								icon={<FinalAssessmentIcon />}
+								mainHead={t('performHead')}
+								subHead={widgetData?.performanceCycleName}
+								description={t('performDes')}
+								bgColor={'white-color'}
+								feebackData={feebackData}
+								isAssessment={true}
+								type={'assessment'}
+								widgetData={widgetData}
+								assessmentText={assessmentType(widgetData)}
+							/>
 							{widgetData?.isDirectReportees && (
 								<DashboardPillerBox
 									icon={<FinalAssessmentIcon />}

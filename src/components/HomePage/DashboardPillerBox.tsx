@@ -16,6 +16,7 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 		checkInData,
 		widgetData,
 		isDirectReports,
+		assessmentText,
 	} = props;
 	const { t } = useTranslation();
 
@@ -37,22 +38,24 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 							<>
 								{isDirectReports && widgetData?.isDirectReportees && widgetData?.isActiveCycle ? (
 									widgetData.pendingDirectReporteesCount
-								) : widgetData?.isSelfAssessmentDone ? (
-									<></>
 								) : (
-									<>Self</>
+									<>{assessmentText}</>
 								)}
 							</>
 						) : (
 							<></>
 						)}
 						{/* Days Left */}
-						{isDirectReports ? (
-							<></>
-						) : widgetData?.isSelfAssessmentDone ? (
-							<></>
-						) : (
-							<sub className='final-rating-text'>{t('assessmentPending')}</sub>
+						{isAssessment && (
+							<>
+								{isDirectReports ? (
+									<></>
+								) : widgetData?.isSelfAssessmentDone ? (
+									<></>
+								) : (
+									<sub className='final-rating-text'>{t('assessmentPending')}</sub>
+								)}
+							</>
 						)}
 					</Typography>
 				</Box>
