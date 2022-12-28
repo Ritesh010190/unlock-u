@@ -27,6 +27,7 @@ import {
 	createOneOneRequest,
 	getOneOnOneList,
 	getOneOnOneListDirect,
+	getOneOnOneTeamDetails,
 	updateOneOneRequest,
 } from '../../../action/oneOnOneRequest';
 import { Enums } from '../../../config/enums';
@@ -39,13 +40,11 @@ export const Request1on1 = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
-
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	const userDetail = getUserDetails();
-
-	const { oneOnOneRequestList, oneOnOneRequestListError, oneOnOneRequestListPending } = useSelector(
-		(state: any) => state.oneOnOneRequestReducer
-	);
+	// const { oneOnOneRequestList, oneOnOneRequestListError, oneOnOneRequestListPending } = useSelector(
+	// 	(state: any) => state.oneOnOneRequestReducer
+	// );
 	// console.log('Request1on1 ===>', oneOnOneRequestList, oneOnOneRequestListError, oneOnOneRequestListPending);
 
 	const [loader, setLoader] = useState<boolean>(false);
@@ -72,7 +71,7 @@ export const Request1on1 = (props: any) => {
 	const [oneToOneTitleError, setOneToOneTitleError] = useState<any>(staticErrorObject);
 	const [oneToOneUserError, setOneToOneUserError] = useState<any>(staticErrorObject);
 
-	const [oneOnOneList, setOneOnOneList] = useState<any>([]); // this will be null
+	const [oneOnOneList, setOneOnOneList] = useState<any>(null);
 	const [totalUser, setTotalUser] = useState(0);
 	const [pageIndex, setPageIndex] = useState<any>(0);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
@@ -101,8 +100,6 @@ export const Request1on1 = (props: any) => {
 	) => {
 		const startDate = selectedDateRange?.start?._d || new Date();
 		const endDate = selectedDateRange?.end?._d || new Date();
-		console.log('Request1on1 ==> currentUser ===>', currentUser);
-		console.log('Request1on1 ==> userDetail ===>', userDetail);
 		getOneOnOneRequestListDetails({
 			pageIndex: pgIndex || 1,
 			sortingText: sortColumnVal || sortingColumn,
@@ -128,6 +125,7 @@ export const Request1on1 = (props: any) => {
 							setOneOnOneList(updatedData);
 							setTotalUser(totalRecords || 0);
 							setFilterBoxData({ completed: completedCount || 0, notCompleted: notCompletedCount || 0 });
+							getTeamDetails();
 						} else {
 							setDefaultData();
 						}
@@ -221,7 +219,11 @@ export const Request1on1 = (props: any) => {
 			genericRequestOneOnOneGetCall(1, '', '', newArray, pageSize, 0);
 		}
 	};
+	const handleClickRequestOneOnOneEdit = (event: any, record: any) => {
+		setRequestOneOnOneDrawer({ open: true, type: 'Edit', details: record });
+	};
 	const handleClickRequestOneOnOneCreate = (event: any) => {
+		setFormData(staticData);
 		setRequestOneOnOneDrawer({ open: true, type: 'Add' });
 	};
 	const handleDrawerClose = (event: any, type: string) => {
@@ -235,13 +237,15 @@ export const Request1on1 = (props: any) => {
 		}
 	};
 	const validateDetails = () => {
-		if (!formData?.requestedTo) {
-			setOneToOneUserError({
-				error: true,
-				helperText: t('selectEmployee'),
-				type: 'requestedTo',
-			});
-			return false;
+		if (requestOneOnOneDrawer?.type !== 'Edit') {
+			if (!formData?.requestedTo) {
+				setOneToOneUserError({
+					error: true,
+					helperText: t('selectEmployee'),
+					type: 'requestedTo',
+				});
+				return false;
+			}
 		}
 
 		if (!formData?.oneToOneTitle) {
@@ -262,15 +266,17 @@ export const Request1on1 = (props: any) => {
 			const requestPayload = { ...formData };
 			delete requestPayload?.selectedUser;
 			delete requestPayload?.isError;
-			console.log('RequestOneOnOneForm ===> ', requestPayload, type);
+			// console.log('RequestOneOnOneForm ===> ', requestPayload, type);
 			let response: any = null;
 			if (requestType === 'Add') {
 				response = await dispatch(createOneOneRequest(requestPayload));
 				handleAPIResponse(response);
-			} else if (type === 'Edd') {
+			} else if (requestType === 'Edit') {
 				response = await dispatch(updateOneOneRequest(requestPayload));
 				handleAPIResponse(response);
 			} else {
+				setFormData(staticData);
+				setLoader(false);
 				console.log('No RequestType Found');
 			}
 		}
@@ -279,10 +285,10 @@ export const Request1on1 = (props: any) => {
 		if (response) {
 			setLoader(false);
 			if (response?.data && response?.data?.status === 200) {
-				const { messageList } = response.data;
-				const keys = Object.keys(messageList);
-				const messages = keys.map((item) => messageList[item]);
-				enqueueSnackbar(messages || 'Request 1-on-1 created successfully', {
+				// const { messageList } = response.data;
+				// const keys = Object.keys(messageList);
+				// const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar('Request 1-on-1 created successfully', {
 					variant: 'success',
 					autoHideDuration: 3000,
 				});
@@ -290,17 +296,19 @@ export const Request1on1 = (props: any) => {
 				// Make Get List API call
 				genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0);
 				setRequestOneOnOneDrawer({ open: false, type: '' });
+				setFormData(staticData);
 			} else {
-				const { messageList } = response.data;
-				const keys = Object.keys(messageList);
-				const messages = keys.map((item) => messageList[item]);
-				enqueueSnackbar(messages || 'Error occurred while creating request 1-on-1', {
+				// const { messageList } = response.data;
+				// const keys = Object.keys(messageList);
+				// const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar('Error occurred while creating request 1-on-1', {
 					variant: 'error',
 					autoHideDuration: 3000,
 				});
 			}
 		} else {
 			setLoader(false);
+			setFormData(staticData);
 			enqueueSnackbar('Error occurred while creating request 1-on-1', {
 				variant: 'error',
 				autoHideDuration: 3000,
@@ -316,6 +324,17 @@ export const Request1on1 = (props: any) => {
 		} else if (type === 'notCompleted') {
 			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 2);
 		}
+	};
+
+	const getTeamDetails = async () => {
+		console.log('Request1on1 ==> currentUser ===>', currentUser);
+		console.log('Request1on1 ==> userDetail ===>', userDetail);
+		// const requestParams = `employeeId=${userDetail?.employeeId || 0}`;
+		// const response: any = await dispatch(getOneOnOneTeamDetails(requestParams));
+		// debugger;
+		// if (response) {
+		// 	console.log(response?.data);
+		// }
 	};
 
 	return (
@@ -477,6 +496,7 @@ export const Request1on1 = (props: any) => {
 									sortUserList={sortUserList}
 									sortingColumn={sortingColumn}
 									sortOrder={sortOrder}
+									handleClickRequestOneOnOneEdit={handleClickRequestOneOnOneEdit}
 								/>
 							) : (
 								<></>
@@ -539,8 +559,8 @@ export const Request1on1 = (props: any) => {
 								setIsFormEdited={setIsFormEdited}
 								oneToOneTitleError={oneToOneTitleError}
 								oneToOneUserError={oneToOneUserError}
-								isEdit={false}
-								editableDetails={{}}
+								isEdit={requestOneOnOneDrawer?.type === 'Edit' ? true : false}
+								editableDetails={requestOneOnOneDrawer?.details || null}
 							/>
 						</Box>
 					}

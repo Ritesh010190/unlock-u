@@ -18,9 +18,10 @@ import { OKRButton } from '../../Common/OKRButton';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { EditIcon, EditTemplateIcon, MissionVisionIcon } from '../../../config/svg/CommonSvg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
 
 export const MeetingList = (props: any) => {
-	const { oneOnOneList, sortUserList, sortingColumn, sortOrder } = props;
+	const { oneOnOneList, sortUserList, sortingColumn, sortOrder, handleClickRequestOneOnOneEdit } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -83,76 +84,138 @@ export const MeetingList = (props: any) => {
 			</Box>
 			<Box className='meeting-listing-area'>
 				{oneOnOneList?.map((item: any, index: any) => (
-					<Box className='meeting-listing-content' key={`one_on_one_request_item_${index + 1}`}>
+					<Box
+						className='meeting-listing-content'
+						key={`one_on_one_request_item_${item?.oneToOneDetailId || index + 1}`}
+					>
 						<List component='ul'>
 							<ListItem className='meeting-col1'>
 								<Box className='user-info'>
 									<Box className='user-img'>
-										<Avatar className='avatar-default'>SG</Avatar>
-										<Tooltip title={'You Requested 1-on-1'} arrow placement='bottom-start'>
-											<span className='request-arrow arrow-left'>
-												<BackArrow />
-											</span>
-										</Tooltip>
+										{Boolean(item.imagePath) ? (
+											<Avatar alt={`${item?.firstName} ${item?.lastName}`} src={item.imagePath} />
+										) : (
+											<Avatar>{getUserName(item)}</Avatar>
+										)}
+										{item?.isReciver ? (
+											<Tooltip title={t('requested1on1withYou')} arrow placement='bottom-start'>
+												<span className='request-arrow'>
+													<BackArrow />
+												</span>
+											</Tooltip>
+										) : (
+											<Tooltip title={t('youRequested1on1')} arrow placement='bottom-start'>
+												<span className='request-arrow arrow-left'>
+													<BackArrow />
+												</span>
+											</Tooltip>
+										)}
 									</Box>
 									<Box className='user-info-details'>
-										<Typography variant='h4'>{'Esther Howard'}</Typography>
-										<Typography variant='subtitle2'>{'test@gmail.com'}</Typography>
+										<Typography variant='h4'>
+											{item?.firstName || ''} {item?.lastName || ''}
+											{/* {getFullName(item)} */}
+										</Typography>
+										{item?.emailId && item?.emailId.length > 20 ? (
+											<Tooltip arrow title={item?.emailId || ''}>
+												<Typography>{item?.emailId.substring(0, 20)}...</Typography>
+											</Tooltip>
+										) : (
+											<Typography variant='subtitle2'>{item?.emailId || ''}</Typography>
+										)}
 									</Box>
 								</Box>
 							</ListItem>
 							<ListItem className='meeting-col2'>
-								<Typography>{'This growth plan will help you r...'}</Typography>
+								{item?.title && item?.title.length > 28 ? (
+									<Tooltip arrow title={item?.title || ''}>
+										<Typography>{item?.title.substring(0, 28)}...</Typography>
+									</Tooltip>
+								) : (
+									<Typography>{item?.title || ''}</Typography>
+								)}
 							</ListItem>
 							<ListItem className='meeting-col3'>
 								<Box className='date-txt'>
-									<Typography>{'Dec 22, 2022'}</Typography>
+									<Typography>{item?.createdOn ? getMonthDateYear(item?.createdOn) : ''}</Typography>
 								</Box>
 							</ListItem>
 							<ListItem className='meeting-col4'>
 								<Box className='date-txt'>
-									<Typography>{'Dec 22, 2022'}</Typography>
+									<Typography>{item?.updatedOn ? getMonthDateYear(item?.updatedOn) : ''}</Typography>
 								</Box>
-								<Box className='user-actions'>
-									<OKRButton
-										className='btn-link'
-										text={t('launch')}
-										icon={<MissionVisionIcon />}
-										//title={t('editUserDetailsText')}
-										id={`launch-icon`}
-									/>
-									<PopperMenu
-										className={'user-menu-btn'}
-										anchorEl={anchorEl}
-										handleClose={handleClose}
-										includeKebabMenu={true}
-										menuClicked={popperMenuClicked}
-										setPopperMenuClicked={setPopperMenuClicked}
-										btnId={`more-btn-`}
-										{...props}
-										children={
-											<>
-												<ListItem id={`edit-user`}>
-													<ListItemAvatar>
-														<EditIcon />
-													</ListItemAvatar>
-													<ListItemText primary={t('updateRequest')} />
-												</ListItem>
-												<ListItem id={`delete-user`}>
-													<ListItemAvatar>
-														<DeleteIcon />
-													</ListItemAvatar>
-													<ListItemText primary={t('delete')} />
-												</ListItem>
-											</>
-										}
-									></PopperMenu>
-								</Box>
+								{item?.isReciver && item?.isLaunched ? (
+									<Box className='user-actions'>
+										<OKRButton
+											className='btn-link'
+											text={t('launch')}
+											icon={<MissionVisionIcon />}
+											//title={t('editUserDetailsText')}
+											id={`launch-icon`}
+										/>
+										<PopperMenu
+											className={'user-menu-btn'}
+											anchorEl={anchorEl}
+											handleClose={handleClose}
+											includeKebabMenu={true}
+											menuClicked={popperMenuClicked}
+											setPopperMenuClicked={setPopperMenuClicked}
+											btnId={`more-btn-`}
+											{...props}
+											children={
+												<>
+													<ListItem id={`edit-user`}>
+														<ListItemAvatar>
+															<EditIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('updateRequest')} />
+													</ListItem>
+													<ListItem id={`delete-user`}>
+														<ListItemAvatar>
+															<DeleteIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('delete')} />
+													</ListItem>
+												</>
+											}
+										></PopperMenu>
+									</Box>
+								) : (
+									<Box className='user-actions'>
+										<OKRButton
+											className='btn-link'
+											text={'Edit'}
+											icon={<EditTemplateIcon />}
+											//title={t('editUserDetailsText')}
+											handleClick={(e: any) => handleClickRequestOneOnOneEdit(e, item)}
+										/>
+										<PopperMenu
+											className={'user-menu-btn'}
+											anchorEl={anchorEl}
+											handleClose={handleClose}
+											includeKebabMenu={true}
+											menuClicked={popperMenuClicked}
+											setPopperMenuClicked={setPopperMenuClicked}
+											btnId={`more-btn-`}
+											{...props}
+											children={
+												<>
+													<ListItem id={`delete-user-`}>
+														<ListItemAvatar>
+															<DeleteIcon />
+														</ListItemAvatar>
+														<ListItemText primary={t('delete')} />
+													</ListItem>
+												</>
+											}
+										></PopperMenu>
+									</Box>
+								)}
 							</ListItem>
 						</List>
 					</Box>
 				))}
-				<Box className='meeting-listing-content'>
+				{/* <Box className='meeting-listing-content'>
 					<List component='ul'>
 						<ListItem className='meeting-col1'>
 							<Box className='user-info'>
@@ -281,7 +344,7 @@ export const MeetingList = (props: any) => {
 							</Box>
 						</ListItem>
 					</List>
-				</Box>
+				</Box> */}
 			</Box>
 		</Box>
 	) : (

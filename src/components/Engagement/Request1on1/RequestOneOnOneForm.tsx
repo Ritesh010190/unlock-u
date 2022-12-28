@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
 import { Box, Typography, FormControl, InputLabel, Avatar, TextField } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import GlobalSearch from '../../Common/GlobalSearch';
@@ -19,6 +19,20 @@ export const RequestOneOnOneForm = (props: any) => {
 	const dispatch = useDispatch();
 
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
+	// console.log('Detail===>', formData, isEdit, editableDetails);
+
+	useEffect(() => {
+		if (isEdit && editableDetails) {
+			setFormData({
+				requestId: editableDetails?.oneToOneDetailId || 0,
+				oneToOneTitle: editableDetails?.title || '',
+				onetoOneRemark: null,
+				// selectedUser: [editableDetails],
+				// requestedTo: editableDetails?.employeeId || 0,
+			});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isEdit, editableDetails]);
 
 	const onSelectedUser = async (selected: any) => {
 		const isExist =
@@ -104,10 +118,10 @@ export const RequestOneOnOneForm = (props: any) => {
 				) : (
 					<Box className='personal-feed-col1 user-info drawer-field-bottom'>
 						<Box className='user-img'>
-							{editableDetails.imagePath ? (
+							{Boolean(editableDetails?.imagePath) ? (
 								<Avatar
-									alt={`${editableDetails.firstName} ${editableDetails.lastName}`}
-									src={editableDetails.imagePath}
+									alt={`${editableDetails?.firstName} ${editableDetails?.lastName}`}
+									src={editableDetails?.imagePath}
 								/>
 							) : (
 								<Avatar>{getUserName(editableDetails)}</Avatar>
@@ -115,15 +129,14 @@ export const RequestOneOnOneForm = (props: any) => {
 						</Box>
 						<Box className='user-details'>
 							<Typography variant='h4'>
-								{editableDetails.firstName} {editableDetails.lastName}
+								{editableDetails?.firstName || ''} {editableDetails?.lastName || ''}
 							</Typography>
-							<Typography variant='subtitle2'>{editableDetails.emailId}</Typography>
+							<Typography variant='subtitle2'>{editableDetails?.emailId || ''}</Typography>
 						</Box>
 					</Box>
 				)}
 				<Box>
 					<TextField
-						id='question-name'
 						fullWidth
 						className='helperText-bottom'
 						label={
