@@ -16,7 +16,8 @@ import { performanceCycleIncludeEmployee } from '../../../../../action/adminSett
 import { useSnackbar } from 'notistack';
 
 export const ExcludeManageUser: React.FC<any> = (props: any) => {
-	const { excludedUseList, setExcludedUseList, drawerType, type, editableDetails } = props;
+	const { excludedUseList, setExcludedUseList, drawerType, type, editableDetails, localArrList, setLocalArrList } =
+		props;
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -28,7 +29,6 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
-	const [localArrList, setLocalArrList] = useState<any>([]);
 
 	useEffect(() => {
 		if (excludedUseList && excludedUseList.selectedUser && excludedUseList.selectedUser.length) {
@@ -50,11 +50,17 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 			const allUser = [...excludedUseList.selectedUser, { ...selected[0], newRecord: true }];
 			const allUserIds = allUser.map((item) => item.employeeId);
 
-			setExcludedUseList(() => ({
-				...excludedUseList,
+			setLocalArrList({
+				...localArrList,
 				selectedUser: allUser,
 				raisedForId: allUserIds,
-			}));
+			});
+
+			// setExcludedUseList(() => ({
+			// 	...excludedUseList,
+			// 	selectedUser: allUser,
+			// 	raisedForId: allUserIds,
+			// }));
 		}
 	};
 	const removeUser = async (e: any, record: any) => {
@@ -77,12 +83,19 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 		const user = excludedUseList.selectedUser.filter((item: any) => item.employeeId !== employeeId);
 		const userIds = excludedUseList.selectedUser.filter((item: any) => item.employeeId !== employeeId);
 
-		setExcludedUseList({
-			...excludedUseList,
+		setLocalArrList({
+			...localArrList,
 			selectedUser: user,
 			raisedForId: [...userIds.map((item: any) => item.employeeId)],
 		});
+
+		// setExcludedUseList({
+		// 	...excludedUseList,
+		// 	selectedUser: user,
+		// 	raisedForId: [...userIds.map((item: any) => item.employeeId)],
+		// });
 	};
+
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
 		return dispatch(searchEmployee(searchStr, page, pageSize));
 	};
@@ -237,33 +250,37 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 					<></>
 				)}
 				<Box className='users-listing'>
-					<Box className='userCount'>
-						<Typography variant='subtitle2'>{`(${
-							localArrList && localArrList?.selectedUser ? localArrList?.selectedUser.length : 0
-						} ${t('membersLabel')})`}</Typography>
-						<>
-							{totalUser ? (
-								<TablePagination
-									component='div'
-									className='user-list-pagination'
-									count={totalUser}
-									page={pageIndex > 1 ? pageIndex - 1 : 0}
-									onChangePage={handleChangePage}
-									onPageChange={handleChangePage}
-									rowsPerPage={pageSize}
-									onRowsPerPageChange={handleChangeRowsPerPage}
-									// onChangeRowsPerPage={handleChangeRowsPerPage}
-									SelectProps={{
-										MenuProps: {
-											PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-										},
-									}}
-								/>
-							) : (
-								<></>
-							)}
-						</>
-					</Box>
+					{(localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length === 0) || !localArrList ? (
+						<></>
+					) : (
+						<Box className='userCount'>
+							<Typography variant='subtitle2'>{`(${
+								localArrList && localArrList?.selectedUser ? localArrList?.selectedUser.length : 0
+							} ${t('membersLabel')})`}</Typography>
+							<>
+								{totalUser ? (
+									<TablePagination
+										component='div'
+										className='user-list-pagination'
+										count={totalUser}
+										page={pageIndex > 1 ? pageIndex - 1 : 0}
+										onChangePage={handleChangePage}
+										onPageChange={handleChangePage}
+										rowsPerPage={pageSize}
+										onRowsPerPageChange={handleChangeRowsPerPage}
+										// onChangeRowsPerPage={handleChangeRowsPerPage}
+										SelectProps={{
+											MenuProps: {
+												PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+											},
+										}}
+									/>
+								) : (
+									<></>
+								)}
+							</>
+						</Box>
+					)}
 					<Fragment>
 						{localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length > 0 ? (
 							<Box className='okr-list-panel-head'>
@@ -353,7 +370,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 						</Box>
 					</Fragment>
 				</Box>
-				{localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length === 0 ? (
+				{(localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length === 0) || !localArrList ? (
 					<NoRecord noRecordMessage={t('noExcludeMainHead')} subHead={t('noExcludeSubHead')} {...props} />
 				) : (
 					<></>

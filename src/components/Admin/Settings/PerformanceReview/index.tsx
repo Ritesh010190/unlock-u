@@ -173,10 +173,18 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				!performanceReviewList && setPerformanceReviewList({ records: [], paggingInfo: {} });
 				if (response && response.data && response.data.status === 200) {
 					const { entity } = response.data;
-					const { records } = entity;
-					const updatedData = { records: records };
-					setPerformanceReviewList(updatedData);
-					setTotalUser(entity && entity.totalRecords);
+					if (entity) {
+						const { records } = entity || {};
+						if (records && records.length) {
+							const updatedData = { records: records };
+							setPerformanceReviewList(updatedData);
+							setTotalUser(entity && entity.totalRecords);
+						} else {
+							setPerformanceReviewList({ records: [] });
+						}
+					} else {
+						setPerformanceReviewList({ records: [] });
+					}
 					setLoader(false);
 					// if (totalPages > 1 && totalPages > pageIndex) {
 					// 	setShowLoadMore(true);
@@ -185,6 +193,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					// }
 				} else {
 					setLoader(false);
+					setPerformanceReviewList({ records: [] });
 				}
 			}
 		} catch (e) {
@@ -533,8 +542,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			if (updatedRequestPayload.status === 1) {
 				response = await dispatch(updatePerformanceCycle(updatedRequestPayload));
 			} else if (updatedRequestPayload.status === 2) {
-				const queryParams = `performanceCycleId=${updatedRequestPayload?.performanceCycleId || 0}`;
-				response = await dispatch(publishPerformanceCycle(updatedRequestPayload, queryParams));
+				// const queryParams = `performanceCycleId=${updatedRequestPayload?.performanceCycleId || 0}`;
+				// response = await dispatch(publishPerformanceCycle(updatedRequestPayload, queryParams));
+				response = await dispatch(updatePerformanceCycle(updatedRequestPayload));
 			}
 		} else {
 			response = await dispatch(addPerformanceCycle(updatedRequestPayload));
@@ -631,7 +641,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				details: record,
 			});
 		} else if (type === 'Clone') {
-			performanceCycleExcludeEmployeeListDetails(record, type);
+			const updatedRecord = { ...record, name: '', endDate: null, startDate: null, reviewDate: null };
+			performanceCycleExcludeEmployeeListDetails(updatedRecord, type);
 		} else if (type === 'Edit') {
 			performanceCycleExcludeEmployeeListDetails(record, type);
 		} else if (type === 'View') {
@@ -828,7 +839,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						<Box className='admin-tabpanel-head'>
 							<Box className='admin-tabpanel-head-left'>
 								<Box className='setting-header-actions'>
-									<OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} />
+									{/* <OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} /> */}
 									{checkSupportPermissionType(supportModulePerform) ? (
 										<>
 											<OKRButton
@@ -1133,6 +1144,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					handleBackButtonClick={handleBackButtonClick}
 					editableDetails={editableDetails}
 					handleDeletePerformanceReviewForm={handleDeletePerformanceReviewForm}
+					performanceReviewList={performanceReviewList.records}
 				/>
 			)}
 			{openAssessmentForm && openAssessmentForm?.open && (
