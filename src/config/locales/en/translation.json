@@ -1238,5 +1238,9 @@
 	"performsubText":"{{performsubText}}% to be considered for final rating",
 	"changeRatingForm":"Change Rating Form",
 	"assessmentNoteText":"Note: You can modify your responses multiple times before submitting. Your manager and HR will be able to see your assessment responses.",
-	"saveSubmitLater":"Save and Submit Later"	
+	"saveSubmitLater":"Save and Submit Later",
+	"vsSelf":"Vs Self Assessment",
+	"vsManager":"Vs Manager Assessment"
+
+	
 }
