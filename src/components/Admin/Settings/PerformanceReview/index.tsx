@@ -851,7 +851,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 											<OKRButton
 												handleClick={handleManageReviewForm}
 												className='btn-link'
-												text={t('manageRatingFormsLevel')}
+												text={t('mngRatingForm')}
 												icon={<FormIcon />}
 											/>
 										</>
