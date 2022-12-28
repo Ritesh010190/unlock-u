@@ -28,7 +28,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
-	const [localArrList, setLocalArrList] = useState<any>([]);
+	const [localArrList, setLocalArrList] = useState<any>(null);
 
 	useEffect(() => {
 		if (excludedUseList && excludedUseList.selectedUser && excludedUseList.selectedUser.length) {
@@ -83,6 +83,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 			raisedForId: [...userIds.map((item: any) => item.employeeId)],
 		});
 	};
+
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
 		return dispatch(searchEmployee(searchStr, page, pageSize));
 	};
@@ -237,33 +238,37 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 					<></>
 				)}
 				<Box className='users-listing'>
-					<Box className='userCount'>
-						<Typography variant='subtitle2'>{`(${
-							localArrList && localArrList?.selectedUser ? localArrList?.selectedUser.length : 0
-						} ${t('membersLabel')})`}</Typography>
-						<>
-							{totalUser ? (
-								<TablePagination
-									component='div'
-									className='user-list-pagination'
-									count={totalUser}
-									page={pageIndex > 1 ? pageIndex - 1 : 0}
-									onChangePage={handleChangePage}
-									onPageChange={handleChangePage}
-									rowsPerPage={pageSize}
-									onRowsPerPageChange={handleChangeRowsPerPage}
-									// onChangeRowsPerPage={handleChangeRowsPerPage}
-									SelectProps={{
-										MenuProps: {
-											PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-										},
-									}}
-								/>
-							) : (
-								<></>
-							)}
-						</>
-					</Box>
+					{(localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length === 0) || !localArrList ? (
+						<></>
+					) : (
+						<Box className='userCount'>
+							<Typography variant='subtitle2'>{`(${
+								localArrList && localArrList?.selectedUser ? localArrList?.selectedUser.length : 0
+							} ${t('membersLabel')})`}</Typography>
+							<>
+								{totalUser ? (
+									<TablePagination
+										component='div'
+										className='user-list-pagination'
+										count={totalUser}
+										page={pageIndex > 1 ? pageIndex - 1 : 0}
+										onChangePage={handleChangePage}
+										onPageChange={handleChangePage}
+										rowsPerPage={pageSize}
+										onRowsPerPageChange={handleChangeRowsPerPage}
+										// onChangeRowsPerPage={handleChangeRowsPerPage}
+										SelectProps={{
+											MenuProps: {
+												PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+											},
+										}}
+									/>
+								) : (
+									<></>
+								)}
+							</>
+						</Box>
+					)}
 					<Fragment>
 						{localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length > 0 ? (
 							<Box className='okr-list-panel-head'>
@@ -353,7 +358,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 						</Box>
 					</Fragment>
 				</Box>
-				{localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length === 0 ? (
+				{(localArrList && localArrList?.selectedUser && localArrList?.selectedUser.length === 0) || !localArrList ? (
 					<NoRecord noRecordMessage={t('noExcludeMainHead')} subHead={t('noExcludeSubHead')} {...props} />
 				) : (
 					<></>
