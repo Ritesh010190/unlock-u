@@ -1248,7 +1248,6 @@
 	"viewCourse": "View Course",
 	"viewAllCourses": "View All Courses",
 	"remainingDays": "{{days}} days remaining for current week.",
-	"performsubText": "{{performsubText}}% to be considered for final rating",
 	"assessmentPending": "Assessment Pending",
 	"directReportPending": "Pending Direct Reports",
 	"performanceAssessment": "Performance Assessment",
@@ -1259,7 +1258,12 @@
 	"assessmentNoDataRequest1on1": "to speak with your manager about your performance.",
 	"assessmentYetToBegin1": "Hang On! Your Assessments is yet to begin.",
 	"assessmentYetToBegin2": "The time has not come yet for an assessment.",
+	"performsubText": "{{performsubText}}% to be considered for final rating",
 	"changeRatingForm": "Change Rating Form",
 	"assessmentNoteText": "Note: You can modify your responses multiple times before submitting. Your manager and HR will be able to see your assessment responses.",
-	"saveSubmitLater": "Save and Submit Later"
+	"saveSubmitLater": "Save and Submit Later",
+	"deletePerformanceCycle": "Deleting Performance Review Cycle?",
+	"deletePerformanceCycleSubHead": "Once deleted the content and related data would be removed from Unlock:OKR platform.",
+	"deleteAssessmentForm": "Deleting Assessment Template?",
+	"deleteAssessmentFormSubHead": "Once deleted the form will be removed from Unlock:OKR platform. However, any association of this form with current/past will not have any impact."
 }

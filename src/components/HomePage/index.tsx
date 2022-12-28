@@ -72,21 +72,21 @@ const Home: React.FC<any> = (props: any) => {
 	};
 
 	const handleCardClick = (e: any, route: any) => {
-		if (route === 'reports') {
-			dispatch(currentDashboardTab(0));
-			dispatch(updateRoute('/reports'));
-			props.switchUser(e, 'user', REPORTS);
-		} else if (route === 'myOkrs') {
-			removeLocalStorageItem('backUrl');
-			dispatch(currentDashboardTab(0));
-			dispatch(updateRoute(HOME));
-			props.switchUser(e, 'user', HOME);
-		} else if (route === 'checkins') {
-			removeLocalStorageItem('backUrl');
-			dispatch(currentEngageTabs(2));
-			dispatch(updateRoute(ENGAGE));
-			props.switchUser(e, 'user', ENGAGE);
-		}
+		// if (route === 'reports') {
+		// 	dispatch(currentDashboardTab(0));
+		// 	dispatch(updateRoute('/reports'));
+		// 	props.switchUser(e, 'user', REPORTS);
+		// } else if (route === 'myOkrs') {
+		// 	removeLocalStorageItem('backUrl');
+		// 	dispatch(currentDashboardTab(0));
+		// 	dispatch(updateRoute(HOME));
+		// 	props.switchUser(e, 'user', HOME);
+		// } else if (route === 'checkins') {
+		// 	removeLocalStorageItem('backUrl');
+		// 	dispatch(currentEngageTabs(2));
+		// 	dispatch(updateRoute(ENGAGE));
+		// 	props.switchUser(e, 'user', ENGAGE);
+		// }
 	};
 
 	const getDashboardTilesData = async () => {

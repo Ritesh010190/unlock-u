@@ -40,6 +40,7 @@ import { Visibility } from '../../../../config/svg/ProfileSvg';
 import AlertDialog from '../../../Common/Dialog';
 import LinearLoader from '../../../Common/Loader';
 import { supportModulePerform } from '../../AdminConstant';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -650,7 +651,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleCloseModal = async (e: any, type: any) => {
-		e.preventDefault();
+		// e.preventDefault();
 		if (type === 1) {
 			callDeleteRatingFormAPI();
 		} else {
@@ -1214,13 +1215,26 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				<></>
 			)}
 
-			{modalProps && modalProps.open && (
+			{/* {modalProps && modalProps.open && (
 				<AlertDialog
 					module='PerformanceReviewList'
 					isCancel={false}
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)} */}
+			{/* Delete user dialog */}
+
+			{modalProps && modalProps.open && (
+				<DialogComponent
+					module='confirmation'
+					modalOpen={modalProps.open}
+					handleCloseModal={(e: any) => handleCloseModal(e, 2)}
+					matchString={Enums.DELETE_TEXT}
+					handleConfirmClick={(e: any) => handleCloseModal(e, 1)}
+					headingText={t('deletePerformanceCycle')}
+					subHeading={t('deletePerformanceCycleSubHead')}
 				/>
 			)}
 		</>
