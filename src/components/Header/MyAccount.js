@@ -31,6 +31,7 @@ import { Link } from 'react-router-dom';
 import { CloseIcon } from '../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import Logo from '../../images/okr-logo.svg';
+import { OKRButton } from '../Common/OKRButton';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -59,9 +60,15 @@ function SimpleDialog(props) {
 			open={aboutUsOpen}
 			className='about-main-wrapper'
 		>
-			<Link id='close-icon' className='close-icon-right' onClick={(e) => openAboutUs(e, false)}>
-				<CloseIcon />
-			</Link>
+			<Box className='close-icon-right'>
+				<OKRButton
+					//id='close-icon'
+					icon={<CloseIcon />}
+					className='close-icon'
+					hanldeClick={(e) => openAboutUs(e, false)}
+				/>
+			</Box>
+
 			<div className='about-us-wrapper'>
 				<div className='logo-img'>
 					<img src={Logo} alt={t('HeaderDrawerListLogo')} />
@@ -203,7 +210,7 @@ export default function MyAccount(props) {
 					showPersonalFeedback={showPersonalFeedback}
 					userDetail={userDetail}
 					resetPFData={resetPFData}
-					setFeedbackData={() => { }}
+					setFeedbackData={() => {}}
 				/>
 			)}
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}

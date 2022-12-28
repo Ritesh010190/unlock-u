@@ -23,13 +23,16 @@
 			width: 69%;
 			.recognize-create-post-wall {
 				@include flex;
-				margin-bottom: 25px;
+				margin-bottom: 20px;
 				padding: 30px;
 				background: $color-bg-form;
 				border: 1.4px solid $color-border-tile;
 				@include border-radius(6px);
 				.recognize-create-post {
 					flex: 1;
+					.recognize-user-search {
+						margin-bottom: 15px;
+					}
 					.recognize-add-post-action {
 						margin-top: 10px;
 						@include flex;
@@ -37,8 +40,70 @@
 					}
 				}
 			}
-			.recognize-posts-list-area {
+			.my-post-filter-actions {
+				position: relative;
 				@include flex;
+				@include justify-content(flex-end);
+				&:after {
+					content: '';
+					width: 100%;
+					height: 1px;
+					position: absolute;
+					left: 0;
+					top: 12px;
+					border-bottom: 1px solid $color-expanded-tiles;
+				}
+				.my-post-switch {
+					padding-left: 20px;
+					position: relative;
+					z-index: 1;
+					background: $color-secondary2;
+					.MuiFormControlLabel-root {
+						margin: 0;
+						.MuiSwitch-root {
+							margin-left: 5px;
+							.MuiSwitch-track {
+								background: rgba($color-primary2, 0.3);
+							}
+							.Mui-checked + .MuiSwitch-track {
+								background: $color-primary1;
+							}
+						}
+						.MuiTypography-body1 {
+							font-size: $font-size-h6;
+							font-weight: $font-weight-bold;
+							color: $color-secondary1;
+						}
+					}
+				}
+			}
+			.recognize-posts-list-area {
+				margin-top: 15px;
+				.recognize-post-list {
+					@include flex;
+					.recognize-user-info {
+						margin-top: 25px;
+					}
+					.recognize-post-box {
+						flex: 1;
+						background: $color-bg-form;
+						border: 1.4px solid $color-border-tile;
+						@include border-radius(6px);
+						.recognize-post-box-inner {
+							padding: 25px 25px 15px;
+							background: $color-white;
+							@include border-radius(6px 6px 0 0);
+							.recognize-post-head {
+								margin-bottom: 15px;
+								@include flex;
+								@include justify-content(space-between);
+							}
+						}
+						.recognize-post-note {
+							padding: 5px 25px;
+						}
+					}
+				}
 			}
 		}
 		.recognize-post-right {
