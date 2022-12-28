@@ -140,6 +140,8 @@ export const EmployeeAssessment = (props: any) => {
 											(employeeAssessmentResponse?.isSelfAssessmentDone && !props.fromTeamAssessment) ||
 											(employeeAssessmentResponse?.isManagerAssessmentDone && props.fromTeamAssessment)
 										}
+										showManagerEvaluation={showManagerEvaluation}
+										setShowManagerEvaluation={setShowManagerEvaluation}
 									/>
 								</>
 							)}

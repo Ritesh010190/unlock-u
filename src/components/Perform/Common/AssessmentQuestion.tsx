@@ -27,6 +27,7 @@ import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import { resetTeamAssessmentList, saveMultipleEmployeesRating, saveSelfAssessment } from '../../../action/perform';
 import _ from 'lodash';
+import { CancelIcon } from '../../../config/svg/Action';
 
 export const AssessmentQuestion = (props: any) => {
 	const { t } = useTranslation();
@@ -272,9 +273,20 @@ export const AssessmentQuestion = (props: any) => {
 																	)}
 																</Box>
 																<Typography>{`${user?.firstName} ${user?.lastName}`}</Typography>
-																{user.employeeId === loggedInUserDetail.employeeId && <Typography component='span' className='myself-txt' variant='body2'>
-																	{t('mySelfLabel')}
-																</Typography>}
+																{user.employeeId === loggedInUserDetail.employeeId && (
+																	<Typography component='span' className='myself-txt' variant='body2'>
+																		{t('mySelfLabel')}
+																	</Typography>
+																)}
+																{user.employeeId !== loggedInUserDetail.employeeId && (
+																	<OKRButton
+																		className='cancel-btn'
+																		icon={<CancelIcon />}
+																		handleClick={() => {
+																				props.setShowManagerEvaluation(!props.showManagerEvaluation);
+																		}}
+																	/>
+																)}
 															</Box>
 															{!canEdit &&
 																employeeAssessmentResponse.isManagerAssessmentDone &&
