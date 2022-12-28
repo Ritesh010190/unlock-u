@@ -480,7 +480,7 @@ export default function Header(props) {
 				</Dialog>
 			)}
 
-			{showTrialDialog && (
+			{/* {showTrialDialog && (
 				<Dialog
 					className='search-dialog'
 					open={showTrialDialog}
@@ -499,7 +499,7 @@ export default function Header(props) {
 						</DialogContentText>
 					</DialogContent>
 				</Dialog>
-			)}
+			)} */}
 		</Fragment>
 	);
 }

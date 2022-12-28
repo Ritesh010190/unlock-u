@@ -41,6 +41,7 @@ import {
     GET_EMPLOYEE_FINAL_RATING_FAILED,
     GET_EMPLOYEE_FINAL_RATING_SUCCESS,
     GET_EMPLOYEE_FINAL_RATING_PENDING,
+    IS_DATA_LOADING,
 } from './actionTypes';
 import { showLoader } from './common';
 
@@ -299,3 +300,8 @@ export const getIsUserExluded = (data) => {
         return isUserExludedAPI(data);
     };
 };
+
+export const isDataInProgress = (data) => ({
+    type: IS_DATA_LOADING,
+    data,
+});

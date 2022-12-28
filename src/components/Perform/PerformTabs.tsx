@@ -50,7 +50,7 @@ export const PerformTabs: React.FC<any> = (props) => {
 								<Badge
 									className='badge-icon'
 									overlap='rectangular'
-									badgeContent={checkInData?.isAlert && <AlertInfoIcon />}
+									badgeContent={<AlertInfoIcon />}
 								>
 									{t('myAssessment')}
 								</Badge>
@@ -71,7 +71,7 @@ export const PerformTabs: React.FC<any> = (props) => {
 									<Badge
 										className='badge-icon'
 										overlap='rectangular'
-										badgeContent={checkInData?.isAlert && <AlertInfoIcon />}
+										badgeContent={<AlertInfoIcon />}
 									>
 										{t('myTeamsAssessment')}
 									</Badge>
