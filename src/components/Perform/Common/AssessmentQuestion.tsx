@@ -216,9 +216,15 @@ export const AssessmentQuestion = (props: any) => {
 			<Box className='perform-assess-head'>
 				<Box className='perform-assess-head-left'>
 					{props.fromTeamAssessment ? (
-						<Typography variant='h2'>{t('managerAssessment')}</Typography>
+						<Typography variant='h2'>
+							{t('managerAssessment')}{' '} 
+							{props.showManagerEvaluation && t('vsSelf')}
+						</Typography>
 					) : (
-						<Typography variant='h2'>{t('selfAssessment')}</Typography>
+						<Typography variant='h2'>
+							{t('selfAssessment')}{' '}
+							{props.showManagerEvaluation && t('vsManager')}
+						</Typography>
 					)}
 					{performanceAlert?.isAlert ? (
 						<Typography className='alert-text' variant='h6'>
@@ -283,7 +289,7 @@ export const AssessmentQuestion = (props: any) => {
 																		className='cancel-btn'
 																		icon={<CancelIcon />}
 																		handleClick={() => {
-																				props.setShowManagerEvaluation(!props.showManagerEvaluation);
+																			props.setShowManagerEvaluation(!props.showManagerEvaluation);
 																		}}
 																	/>
 																)}
