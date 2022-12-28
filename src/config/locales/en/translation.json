@@ -1185,6 +1185,8 @@
 	"assessmentFormsLevel": "Assessment Forms",
 	"manageForms": "Manage Forms",
 	"addForms": "Add Forms",
+	"cloneForms": "Clone Forms",
+	"editForms": "Edit Forms",
 	"addForm": "Add Form",
 	"moreActionsLevel": "More Actions",
 	"formName": "Form Name",
