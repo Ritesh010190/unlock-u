@@ -132,7 +132,7 @@ export const AssessmentQuestion = (props: any) => {
 			let response: any = await dispatch(saveSelfAssessment(data));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
-				if(props.fromTeamAssessment){
+				if (props.fromTeamAssessment) {
 					if (!saveLater) {
 						enqueueSnackbar(`${t('managerAssessmentSaved')}`, {
 							variant: 'success',
@@ -144,21 +144,20 @@ export const AssessmentQuestion = (props: any) => {
 							autoHideDuration: 5000,
 						});
 					}
-
-				}else{
-	         if (!saveLater) {
-					enqueueSnackbar(`${t('selfAssessmentSaved')}`, {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
 				} else {
-					enqueueSnackbar(`${t('dataSavedSuccess')}`, {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
+					if (!saveLater) {
+						enqueueSnackbar(`${t('selfAssessmentSaved')}`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					} else {
+						enqueueSnackbar(`${t('dataSavedSuccess')}`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					}
 				}
-				}
-			
+
 				props.getEmployeeList();
 			}
 		}
@@ -214,7 +213,11 @@ export const AssessmentQuestion = (props: any) => {
 		<>
 			<Box className='perform-assess-head'>
 				<Box className='perform-assess-head-left'>
-					{props.fromTeamAssessment ? <Typography variant='h2'>{t('managerAssessment')}</Typography> : <Typography variant='h2'>{t('selfAssessment')}</Typography>}
+					{props.fromTeamAssessment ? (
+						<Typography variant='h2'>{t('managerAssessment')}</Typography>
+					) : (
+						<Typography variant='h2'>{t('selfAssessment')}</Typography>
+					)}
 					{performanceAlert?.isAlert ? (
 						<Typography className='alert-text' variant='h6'>
 							{performanceAlert.remainingDaysMessage && (
@@ -268,6 +271,9 @@ export const AssessmentQuestion = (props: any) => {
 																	)}
 																</Box>
 																<Typography>{`${user?.firstName} ${user?.lastName}`}</Typography>
+																<Typography component='span' className='myself-txt' variant='body2'>
+																	{t('mySelfLabel')}
+																</Typography>
 															</Box>
 															{!canEdit &&
 																employeeAssessmentResponse.isManagerAssessmentDone &&
