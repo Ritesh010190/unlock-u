@@ -9,8 +9,10 @@ export const FilterBox: React.FC<any> = (props: any) => {
 	return (
 		<Box className={`box-rectangle-info ${bgColor ? bgColor : ''}`} onClick={handleBoxClick}>
 			<Box className='box-head'>
-				{icon || ''}
-				<Typography variant='h2'>{tileCount || 0}</Typography>
+				<Box className='box-head-title'>
+					{icon || ''}
+					<Typography variant='h2'>{tileCount || 0}</Typography>
+				</Box>
 			</Box>
 			<Box className='box-content'>
 				{mainHead && (

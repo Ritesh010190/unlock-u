@@ -118,7 +118,12 @@ export const LaunchTemplate = (props: any) => {
 							/>
 						</Box>
 					</Box>
-					<Box className='user-col'>s</Box>
+					<Box className='user-col'>
+						<Box className='no-record-meeting'>
+							<Typography variant='h2'>{t('noNotesMainHead')}</Typography>
+							<Typography>{t('noNotesDes')}</Typography>
+						</Box>
+					</Box>
 				</Box>
 			</Box>
 		</Box>

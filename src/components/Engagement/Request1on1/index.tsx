@@ -34,6 +34,7 @@ import { Enums } from '../../../config/enums';
 import { UserSearchListPopover } from '../../Common/UserSearchListPopover';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { formatOneOnOneRequestDate, getUserDetails } from '../../../config/utils';
+import { RequestColorIcon } from '../../../config/svg/AssessmentSvg';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange } = props;
@@ -332,7 +333,7 @@ export const Request1on1 = (props: any) => {
 						<Box className={'request-filter-box'}>
 							<FilterBox
 								{...props}
-								icon={<RequestOneOnOneIcon2 />}
+								icon={<RequestColorIcon />}
 								// mainHead={t('launchedMeeting')}
 								mainHead={'Not Completed'}
 								description={t('launchedMeetingDes')}
@@ -342,7 +343,7 @@ export const Request1on1 = (props: any) => {
 							/>
 							<FilterBox
 								{...props}
-								icon={<RequestOneOnOneIcon2 />}
+								icon={<RequestColorIcon />}
 								// mainHead={t('pendingMeeting')}
 								mainHead={'Completed'}
 								description={t('pendingMeetingDes')}
@@ -360,6 +361,7 @@ export const Request1on1 = (props: any) => {
 						<></>
 					)}
 				</Box>
+				{/* <LaunchTemplate {...props} /> */}
 				{oneOnOneList && oneOnOneList.length > 0 ? (
 					<Box className='request-meeting'>
 						<Box className='col-left'>
