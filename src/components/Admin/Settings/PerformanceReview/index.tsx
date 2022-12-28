@@ -542,8 +542,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			if (updatedRequestPayload.status === 1) {
 				response = await dispatch(updatePerformanceCycle(updatedRequestPayload));
 			} else if (updatedRequestPayload.status === 2) {
-				const queryParams = `performanceCycleId=${updatedRequestPayload?.performanceCycleId || 0}`;
-				response = await dispatch(publishPerformanceCycle(updatedRequestPayload, queryParams));
+				// const queryParams = `performanceCycleId=${updatedRequestPayload?.performanceCycleId || 0}`;
+				// response = await dispatch(publishPerformanceCycle(updatedRequestPayload, queryParams));
+				response = await dispatch(updatePerformanceCycle(updatedRequestPayload));
 			}
 		} else {
 			response = await dispatch(addPerformanceCycle(updatedRequestPayload));
