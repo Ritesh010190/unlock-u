@@ -17,11 +17,27 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 		widgetData,
 		isDirectReports,
 		assessmentText,
+		handleCardClick,
 	} = props;
 	const { t } = useTranslation();
 
 	return (
-		<Box className={`box-rectangle-info ${bgColor ? bgColor : ''}`}>
+		<Box
+			className={`box-rectangle-info ${bgColor ? bgColor : ''}`}
+			onClick={(e) => {
+				type === 'taskLeft'
+					? handleCardClick(e, 'checkins')
+					: type === 'requestOneOnOne'
+					? handleCardClick(e, 'requestOneOnOne')
+					: type === 'feedBackRequest'
+					? handleCardClick(e, 'feedBackRequest')
+					: type === 'assessment' && isDirectReports
+					? handleCardClick(e, 'teamAssessment')
+					: type === 'assessment' && !isDirectReports
+					? handleCardClick(e, 'assessment')
+					: handleCardClick(e, '');
+			}}
+		>
 			{tileImg ? (
 				<img src={tileImg} alt='tile-img' />
 			) : (
@@ -52,7 +68,13 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 					</Box>
 					<Typography variant='h6' className='final-rating-text'>
 						{isAssessment && (
-							<>{isDirectReports ? <></> : widgetData?.isSelfAssessmentDone ? <></> : <>{t('assessmentPending')}</>}</>
+							<>
+								{!isDirectReports && widgetData.finalScore && widgetData.finalRating ? (
+									<>{widgetData.finalRating}</>
+								) : (
+									!isDirectReports && <>{t('assessmentPending')}</>
+								)}
+							</>
 						)}
 					</Typography>
 				</Box>

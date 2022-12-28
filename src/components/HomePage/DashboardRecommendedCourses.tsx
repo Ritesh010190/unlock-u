@@ -15,6 +15,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 
 export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
+	const { setCoursesDataLoaded } = props;
 	const dispatch = useDispatch();
 	const loginUser = getUserDetails();
 	const { t } = useTranslation();
@@ -40,11 +41,13 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 			.then((coursesResponse: any) => {
 				if (coursesResponse?.length) {
 					setRecommendedCourses(coursesResponse);
+					setCoursesDataLoaded(true);
 				} else {
 					setRecommendedCourses([]);
 				}
 			});
 	};
+
 	function SampleNextArrow(props: any) {
 		const { className, style, onClick } = props;
 		return <OKRButton icon={<RightArrowIcon />} className={className} handleClick={onClick} />;

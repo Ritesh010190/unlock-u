@@ -48,6 +48,8 @@ const Home: React.FC<any> = (props: any) => {
 	const [widgetData, setWidgetData] = useState<any>({});
 	const [feebackData, setFeebackData] = useState({});
 	const [isDataLoaded, setIsDataLoaded] = useState(false);
+	const [coursesDataLoaded, setCoursesDataLoaded] = useState(false);
+	const [trendingCoursesLoaded, setTrendingCoursesLoaded] = useState(false);
 	const cycleId: any = getLocalStorageItem('cycleId') || 0;
 
 	useEffect(() => {
@@ -72,21 +74,26 @@ const Home: React.FC<any> = (props: any) => {
 	};
 
 	const handleCardClick = (e: any, route: any) => {
-		// if (route === 'reports') {
-		// 	dispatch(currentDashboardTab(0));
-		// 	dispatch(updateRoute('/reports'));
-		// 	props.switchUser(e, 'user', REPORTS);
-		// } else if (route === 'myOkrs') {
-		// 	removeLocalStorageItem('backUrl');
-		// 	dispatch(currentDashboardTab(0));
-		// 	dispatch(updateRoute(HOME));
-		// 	props.switchUser(e, 'user', HOME);
-		// } else if (route === 'checkins') {
-		// 	removeLocalStorageItem('backUrl');
-		// 	dispatch(currentEngageTabs(2));
-		// 	dispatch(updateRoute(ENGAGE));
-		// 	props.switchUser(e, 'user', ENGAGE);
-		// }
+		if (route === 'reports') {
+			dispatch(currentDashboardTab(0));
+			dispatch(updateRoute('/reports'));
+			props.switchUser(e, 'user', REPORTS);
+		} else if (route === 'myOkrs') {
+			removeLocalStorageItem('backUrl');
+			dispatch(currentDashboardTab(0));
+			dispatch(updateRoute(HOME));
+			props.switchUser(e, 'user', HOME);
+		} else if (route === 'checkins') {
+			removeLocalStorageItem('backUrl');
+			dispatch(currentEngageTabs(2));
+			dispatch(updateRoute(ENGAGE));
+			props.switchUser(e, 'user', ENGAGE);
+		} else if (route === 'feedback') {
+			removeLocalStorageItem('backUrl');
+			dispatch(currentEngageTabs(1));
+			dispatch(updateRoute(ENGAGE));
+			props.switchUser(e, 'user', ENGAGE);
+		}
 	};
 
 	const getDashboardTilesData = async () => {
@@ -104,10 +111,10 @@ const Home: React.FC<any> = (props: any) => {
 			return 'Self';
 		} else if (widgetData.isSelfAssessmentDone && !widgetData.isManagerAssessmentDone) {
 			return 'Manager';
-		} else if (widgetData.isSelfAssessmentDone && widgetData.isManagerAssessmentDone && !widgetData.finalScore) {
+		} else if (widgetData.isSelfAssessmentDone && widgetData.isManagerAssessmentDone && !widgetData.finalRating) {
 			return 'Final';
-		} else if (widgetData.isSelfAssessmentDone && widgetData.isManagerAssessmentDone && widgetData.finalScore) {
-			return widgetData.finalRating;
+		} else if (widgetData.isSelfAssessmentDone && widgetData.isManagerAssessmentDone && widgetData.finalRating) {
+			return widgetData.finalScore;
 		} else {
 			return '';
 		}
@@ -171,6 +178,7 @@ const Home: React.FC<any> = (props: any) => {
 							isAssessment={false}
 							type={'feedBackRequest'}
 							bgColor={'white-color'}
+							handleCardClick={handleCardClick}
 						/>
 						<DashboardPillerBox
 							icon={<RequestColorIcon />}
@@ -181,6 +189,7 @@ const Home: React.FC<any> = (props: any) => {
 							isAssessment={false}
 							type={'requestOneOnOne'}
 							bgColor={'white-color'}
+							handleCardClick={handleCardClick}
 						/>
 						<DashboardPillerBox
 							icon={<TaskColorIcon />}
@@ -192,6 +201,7 @@ const Home: React.FC<any> = (props: any) => {
 							type={'taskLeft'}
 							checkInData={checkInData}
 							bgColor={'white-color'}
+							handleCardClick={handleCardClick}
 						/>
 
 						{widgetData?.isActiveCycle ? (
@@ -217,6 +227,7 @@ const Home: React.FC<any> = (props: any) => {
 									type={'assessment'}
 									widgetData={widgetData}
 									assessmentText={assessmentType(widgetData)}
+									handleCardClick={handleCardClick}
 								/>
 								{widgetData?.isDirectReportees && (
 									<DashboardPillerBox
@@ -230,6 +241,7 @@ const Home: React.FC<any> = (props: any) => {
 										type={'assessment'}
 										widgetData={widgetData}
 										isDirectReports={true}
+										handleCardClick={handleCardClick}
 									/>
 								)}
 							</>
@@ -244,21 +256,23 @@ const Home: React.FC<any> = (props: any) => {
 					</Box>
 				)}
 
-				<Box className='landing-page-row landing-page-row-3'>
+				<Box
+					className='landing-page-row landing-page-row-3'
+					style={{ visibility: coursesDataLoaded && trendingCoursesLoaded ? 'visible' : 'hidden' }}
+				>
 					<Box className='recommended-courses white-box'>
 						<Box className='recommended-head'>
 							<Typography variant='h4' className='font-weight-normal'>
 								{t('recommendedCourses')}
 							</Typography>
 						</Box>
-
-						<DashboardRecommendedCourses {...props} />
+						<DashboardRecommendedCourses {...props} setCoursesDataLoaded={setCoursesDataLoaded} />
 					</Box>
 					<Box className='to-do-courses white-box'>
 						<Typography variant='h4' className='font-weight-normal'>
 							{t('toDoCourses')}
 						</Typography>
-						<DashboardToDoCourses {...props} />
+						<DashboardToDoCourses {...props} setTrendingCoursesLoaded={setTrendingCoursesLoaded} />
 					</Box>
 				</Box>
 			</Box>
