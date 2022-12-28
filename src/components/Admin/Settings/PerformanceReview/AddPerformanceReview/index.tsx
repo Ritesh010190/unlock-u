@@ -138,7 +138,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				? performanceReviewList.find((item: any) => item.status === Enums.TWO)
 				: null;
 		const reviewDate = onGoingRec?.reviewDate || new Date(); // '2022-12-26T00:00:00';
-		const diff = moment(new Date(formatDate(reviewDate))).diff(new Date(formatDate(new Date()))) >= 0;
+		const diff = onGoingRec?.reviewDate
+			? moment(new Date(formatDate(reviewDate))).diff(new Date(formatDate(new Date()))) >= 0
+			: false;
 		if (type === 'Edit' && editableDetails?.status === Enums.TWO) {
 			setIsFormFilled(true);
 		} else {
@@ -595,28 +597,44 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						/>
 					)}
 					{type !== 'View' ? (
-						<Box>
-							<OKRButton
-								icon={<DraftIcon />}
-								disabled={loader ? true : false}
-								handleClick={savePerformanceAsDraft}
-								className={'btn-link'}
-								id={'btn-save-draft'}
-								text={t('saveDraft')}
-							/>
-
-							{isFormFilled ? (
+						type === 'Edit' && editableDetails?.status === Enums.TWO ? (
+							<>
+								{isFormFilled ? (
+									<OKRButton
+										disabled={!isFormFilled || loader ? true : false}
+										handleClick={savePerformanceAsPublish}
+										className={'btn-primary'}
+										id={'btn-publish'}
+										text={t('saveBtn')}
+									/>
+								) : (
+									<></>
+								)}
+							</>
+						) : (
+							<Box>
 								<OKRButton
-									disabled={!isFormFilled || loader ? true : false}
-									handleClick={savePerformanceAsPublish}
-									className={'btn-primary'}
-									id={'btn-publish'}
-									text={t('publishLabel')}
+									icon={<DraftIcon />}
+									disabled={loader ? true : false}
+									handleClick={savePerformanceAsDraft}
+									className={'btn-link'}
+									id={'btn-save-draft'}
+									text={t('saveDraft')}
 								/>
-							) : (
-								<></>
-							)}
-						</Box>
+
+								{isFormFilled ? (
+									<OKRButton
+										disabled={!isFormFilled || loader ? true : false}
+										handleClick={savePerformanceAsPublish}
+										className={'btn-primary'}
+										id={'btn-publish'}
+										text={t('publishLabel')}
+									/>
+								) : (
+									<></>
+								)}
+							</Box>
+						)
 					) : (
 						<></>
 					)}

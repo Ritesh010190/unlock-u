@@ -13,6 +13,7 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { Visibility } from '../../../../../config/svg/ProfileSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateCompetencyRatingSettingTabValue } from '../../../../../action/adminSettings';
+import { Enums } from '../../../../../config/enums';
 
 export const CompetencyTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -128,14 +129,14 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 			>
 				<Tab
 					icon={<PerformReviewRolesIcon />}
-					disabled={type === 'View' ? true : false}
+					disabled={type === 'View' || (type === 'Edit' && editableDetails?.status === Enums.TWO) ? true : false}
 					label={t('performReviewRoles')}
 					value={0}
 					{...a11yProps(0)}
 				/>
 				<Tab
 					icon={<CoreValuesIcon />}
-					disabled={type === 'View' ? true : false}
+					disabled={type === 'View' || (type === 'Edit' && editableDetails?.status === Enums.TWO) ? true : false}
 					label={t('coreValues')}
 					value={1}
 					{...a11yProps(1)}
