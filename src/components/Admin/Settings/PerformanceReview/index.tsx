@@ -542,8 +542,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			if (updatedRequestPayload.status === 1) {
 				response = await dispatch(updatePerformanceCycle(updatedRequestPayload));
 			} else if (updatedRequestPayload.status === 2) {
-				const queryParams = `performanceCycleId=${updatedRequestPayload?.performanceCycleId || 0}`;
-				response = await dispatch(publishPerformanceCycle(updatedRequestPayload, queryParams));
+				// const queryParams = `performanceCycleId=${updatedRequestPayload?.performanceCycleId || 0}`;
+				// response = await dispatch(publishPerformanceCycle(updatedRequestPayload, queryParams));
+				response = await dispatch(updatePerformanceCycle(updatedRequestPayload));
 			}
 		} else {
 			response = await dispatch(addPerformanceCycle(updatedRequestPayload));
@@ -838,14 +839,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						<Box className='admin-tabpanel-head'>
 							<Box className='admin-tabpanel-head-left'>
 								<Box className='setting-header-actions'>
-									<OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} />
+									{/* <OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} /> */}
 									{checkSupportPermissionType(supportModulePerform) ? (
 										<>
-											{/* <OKRButton
+											<OKRButton
 												handleClick={handleClickPerformReview}
 												className='settings-grey-btn active'
 												text={t('performReviewLevel')}
-											/> */}
+											/>
 											<OKRButton
 												handleClick={handleManageReviewForm}
 												className='btn-link'

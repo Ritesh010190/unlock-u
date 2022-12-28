@@ -23,6 +23,8 @@ import {
 import { getLocalStorageItem } from '../../../../../services/StorageService';
 import { supportModuleAlign } from '../../../AdminConstant';
 import { Enums } from '../../../../../config/enums';
+import AlertDialog from '../../../../Common/Dialog';
+import { CancelIcon } from '../../../../../config/svg/Action';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -73,6 +75,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [minDateValue, setMinDateValue] = useState<any>(null);
 	const [completeByMinDateValue, setCompleteByMinDateValue] = useState<any>(new Date());
 	const [competencyRatingFormError, setCompetencyRatingFormError] = useState<any>(staticErrorObj);
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
 	useEffect(() => {
 		dispatch(performanceRoleAssigned(`ratingFormType=1`));
@@ -462,141 +465,173 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		setCompleteByError(staticErrorObj);
 		setCompetencyRatingFormError(staticErrorObj);
 		handleBackButtonClick();
+		// setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			setCycleDurationError(staticErrorObj);
+			setCompleteByError(staticErrorObj);
+			setCompetencyRatingFormError(staticErrorObj);
+			handleBackButtonClick();
+			setModalProps({ open: false, message: '', details: '' });
+		} else {
+			setModalProps({ open: false, message: '', details: '' });
+		}
 	};
 
 	return (
-		<Box className='add-perform-review'>
-			<Box className='admin-tabpanel-inner'>
-				<Box className='admin-tabpanel-head'>
-					<Box className='back-to-main'>
-						<Typography variant='body2'>
-							<Link id='back-btn' onClick={handleBackButtonOnClick}>
-								<BackArrow /> {t('back')}
-							</Link>
+		<>
+			<Box className='add-perform-review'>
+				<Box className='admin-tabpanel-inner'>
+					<Box className='admin-tabpanel-head'>
+						<Box className='back-to-main'>
+							<Typography variant='body2'>
+								<Link id='back-btn' onClick={handleBackButtonOnClick}>
+									<BackArrow /> {t('back')}
+								</Link>
+							</Typography>
+						</Box>
+						<Typography variant='h2'>
+							{type === 'Add'
+								? t('addPerformReview')
+								: type === 'Edit'
+								? t('editPerformReview')
+								: type === 'Clone'
+								? t('clonePerformReview')
+								: t('viewPerformReview')}
 						</Typography>
 					</Box>
-					<Typography variant='h2'>
-						{type === 'Add'
-							? t('addPerformReview')
-							: type === 'Edit'
-							? t('editPerformReview')
-							: type === 'Clone'
-							? t('clonePerformReview')
-							: t('viewPerformReview')}
-					</Typography>
 				</Box>
-			</Box>
-			<Box className='perform-card'>
-				<Box className='perform-card-head'>
-					<Typography>{t('generalSettings')}</Typography>
-				</Box>
-				<GeneralSettings
-					{...props}
-					performanceFormData={performanceFormData}
-					setPerformanceFormData={setPerformanceFormData}
-					performanceReviewError={performanceReviewError}
-					cycleDurationError={cycleDurationError}
-					completeByError={completeByError}
-					handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
-					selectedDateRange={selectedDateRange}
-					setSelectedDateRange={setSelectedDateRange}
-					handleDateOverlapCheck={handleDateOverlapCheck}
-					completeByDate={completeByDate}
-					setCompleteBy={setCompleteBy}
-					currentCycleDetails={currentCycleDetails}
-					curCycleData={curCycleData}
-					minDateValue={minDateValue}
-					maxDateValue={maxDateValue}
-					completeByMinDateValue={completeByMinDateValue}
-				/>
-			</Box>
-			<Box className={`perform-card perform-input-stream ${totalValueCount === 100 ? '' : 'iserror'}`}>
-				<Box className='perform-card-head'>
-					<Typography>{t('performanceInputsStream')}</Typography>
-				</Box>
-				{totalValueCount === 100 ? <></> : <InformationMessage messageText={t('totalPerformance')} icon={true} />}
-
-				<PerformanceInputStream
-					{...props}
-					performanceFormData={performanceFormData}
-					setPerformanceFormData={setPerformanceFormData}
-					handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
-				/>
-			</Box>
-			<Box className='perform-card perform-input-stream'>
-				<Box className='perform-card-head'>
-					<Box>
-						<Typography>{t('competencySettings')}</Typography>
-						<Typography variant='subtitle2'>{t('competencyDes')}</Typography>
+				<Box className='perform-card'>
+					<Box className='perform-card-head'>
+						<Typography>{t('generalSettings')}</Typography>
 					</Box>
-
-					<OKRButton
-						disabled={type === 'View' ? true : false}
-						handleClick={handleManageReviewForm}
-						className={'btn-link'}
-						icon={<TemplateIcon />}
-						text={t('mngRatingForm')}
+					<GeneralSettings
+						{...props}
+						performanceFormData={performanceFormData}
+						setPerformanceFormData={setPerformanceFormData}
+						performanceReviewError={performanceReviewError}
+						cycleDurationError={cycleDurationError}
+						completeByError={completeByError}
+						handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
+						selectedDateRange={selectedDateRange}
+						setSelectedDateRange={setSelectedDateRange}
+						handleDateOverlapCheck={handleDateOverlapCheck}
+						completeByDate={completeByDate}
+						setCompleteBy={setCompleteBy}
+						currentCycleDetails={currentCycleDetails}
+						curCycleData={curCycleData}
+						minDateValue={minDateValue}
+						maxDateValue={maxDateValue}
+						completeByMinDateValue={completeByMinDateValue}
 					/>
 				</Box>
-				{competencyRatingFormError &&
-				competencyRatingFormError?.type === 'ratingForm' &&
-				competencyRatingFormError?.helperText ? (
-					<InformationMessage messageText={competencyRatingFormError?.helperText} icon={true} />
-				) : (
-					<></>
-				)}
-				<CompetencyRatingSettings
-					{...props}
-					performanceFormData={performanceFormData}
-					setPerformanceFormData={setPerformanceFormData}
-					handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
-					performanceReviewRoleList={performanceReviewRoleList}
-					performanceReviewRoleError={performanceReviewRoleError}
-					performanceReviewCoreValueList={performanceReviewCoreValueList}
-					performanceReviewCoreValueError={performanceReviewCoreValueError}
-					competencyRatingFormError={competencyRatingFormError}
-				/>
-			</Box>
-			<Box className='add-perform-action'>
-				{!isDraftCreated || loader ? (
-					<Typography className={'btn-link'} style={{ visibility: 'hidden' }}></Typography>
-				) : (
-					<OKRButton
-						disabled={!isDraftCreated || loader}
-						icon={<DeleteIcon />}
-						handleClick={deletePerformance}
-						className={'btn-link'}
-						id={'btn-delete'}
-						text={t('delete')}
+				<Box className={`perform-card perform-input-stream ${totalValueCount === 100 ? '' : 'iserror'}`}>
+					<Box className='perform-card-head'>
+						<Typography>{t('performanceInputsStream')}</Typography>
+					</Box>
+					{totalValueCount === 100 ? <></> : <InformationMessage messageText={t('totalPerformance')} icon={true} />}
+
+					<PerformanceInputStream
+						{...props}
+						performanceFormData={performanceFormData}
+						setPerformanceFormData={setPerformanceFormData}
+						handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
 					/>
-				)}
-				{type !== 'View' ? (
-					<Box>
+				</Box>
+				<Box className='perform-card perform-input-stream'>
+					<Box className='perform-card-head'>
+						<Box>
+							<Typography>{t('competencySettings')}</Typography>
+							<Typography variant='subtitle2'>{t('competencyDes')}</Typography>
+						</Box>
+
 						<OKRButton
-							icon={<DraftIcon />}
-							disabled={loader ? true : false}
-							handleClick={savePerformanceAsDraft}
+							disabled={type === 'View' ? true : false}
+							handleClick={handleManageReviewForm}
 							className={'btn-link'}
-							id={'btn-save-draft'}
-							text={t('saveDraft')}
+							icon={<TemplateIcon />}
+							text={t('mngRatingForm')}
 						/>
-
-						{isFormFilled ? (
-							<OKRButton
-								disabled={!isFormFilled || loader ? true : false}
-								handleClick={savePerformanceAsPublish}
-								className={'btn-primary'}
-								id={'btn-publish'}
-								text={t('publishLabel')}
-							/>
-						) : (
-							<></>
-						)}
 					</Box>
-				) : (
-					<></>
-				)}
+					{competencyRatingFormError &&
+					competencyRatingFormError?.type === 'ratingForm' &&
+					competencyRatingFormError?.helperText ? (
+						<InformationMessage messageText={competencyRatingFormError?.helperText} icon={true} />
+					) : (
+						<></>
+					)}
+					<CompetencyRatingSettings
+						{...props}
+						performanceFormData={performanceFormData}
+						setPerformanceFormData={setPerformanceFormData}
+						handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
+						performanceReviewRoleList={performanceReviewRoleList}
+						performanceReviewRoleError={performanceReviewRoleError}
+						performanceReviewCoreValueList={performanceReviewCoreValueList}
+						performanceReviewCoreValueError={performanceReviewCoreValueError}
+						competencyRatingFormError={competencyRatingFormError}
+					/>
+				</Box>
+				<Box className='add-perform-action'>
+					{type !== 'Edit' ? (
+						<OKRButton
+							disabled={loader}
+							icon={<CancelIcon />}
+							handleClick={handleBackButtonOnClick}
+							className={'btn-link'}
+							id={'btn-delete'}
+							text={t('cancelBtn')}
+						/>
+					) : (
+						<OKRButton
+							disabled={!isDraftCreated || loader}
+							icon={<DeleteIcon />}
+							handleClick={deletePerformance}
+							className={'btn-link'}
+							id={'btn-delete'}
+							text={t('delete')}
+						/>
+					)}
+					{type !== 'View' ? (
+						<Box>
+							<OKRButton
+								icon={<DraftIcon />}
+								disabled={loader ? true : false}
+								handleClick={savePerformanceAsDraft}
+								className={'btn-link'}
+								id={'btn-save-draft'}
+								text={t('saveDraft')}
+							/>
+
+							{isFormFilled ? (
+								<OKRButton
+									disabled={!isFormFilled || loader ? true : false}
+									handleClick={savePerformanceAsPublish}
+									className={'btn-primary'}
+									id={'btn-publish'}
+									text={t('publishLabel')}
+								/>
+							) : (
+								<></>
+							)}
+						</Box>
+					) : (
+						<></>
+					)}
+				</Box>
 			</Box>
-		</Box>
+
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</>
 	);
 };
