@@ -92,11 +92,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				excludedEmployeeId: [],
 				isOneToOneReview: true,
 				isOkrProgressPercentage: true,
-				okrProgressPercentage: 0,
+				okrProgressPercentage: 33.33,
 				isSelfRatingPercentage: true,
-				selfRatingPercentage: 0,
+				selfRatingPercentage: 33.33,
 				isManagerRatingPercentage: true,
-				managerRatingPercentage: 0,
+				managerRatingPercentage: 33.33,
 			});
 			setIsDraftCreated(false);
 		} else if (type === 'Clone') {
