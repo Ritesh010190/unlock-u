@@ -39,7 +39,7 @@ export const AssessmentFormsDrawer: React.FC<any> = (props: any) => {
 						aria-label='Admin Tabs'
 					>
 						<Tab label={t('manageForms')} value={0} {...a11yProps(0)} />
-						<Tab label={t('addForm')} value={1} {...a11yProps(1)} />
+						<Tab label={t('addForms')} value={1} {...a11yProps(1)} />
 					</Tabs>
 					<Box className='drawer-tabs-panel'>
 						<form className='drawer-form-fields' noValidate autoComplete='off'>
