@@ -35,6 +35,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 			const updatedEmpList = dataPerPage(excludedUseList?.selectedUser, pageIndex + 1, pageSize);
 			setTotalUser(excludedUseList.selectedUser.length);
 			setLocalArrList({
+				...localArrList,
 				selectedUser: [...updatedEmpList],
 				raisedForId: [...updatedEmpList].map((item: any) => item.employeeId),
 			});
@@ -80,8 +81,8 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 	};
 	const removeSelectedUser = (record: any) => {
 		const { employeeId } = record || {};
-		const user = excludedUseList.selectedUser.filter((item: any) => item.employeeId !== employeeId);
-		const userIds = excludedUseList.selectedUser.filter((item: any) => item.employeeId !== employeeId);
+		const user = localArrList.selectedUser.filter((item: any) => item.employeeId !== employeeId);
+		const userIds = localArrList.selectedUser.filter((item: any) => item.employeeId !== employeeId);
 
 		setLocalArrList({
 			...localArrList,
@@ -203,7 +204,8 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 		return updatedList;
 	};
 
-	// console.log('excludedUseList ===> ', excludedUseList, localArrList);
+	// console.log('excludedUseList ===> ', excludedUseList);
+	// console.log('localArrList ===> ', localArrList);
 
 	return (
 		<Box className='manage-user-drawer'>

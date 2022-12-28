@@ -13,6 +13,7 @@ import { OKRButton } from '../../../../Common/OKRButton';
 import { Visibility } from '../../../../../config/svg/ProfileSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateCompetencyRatingSettingTabValue } from '../../../../../action/adminSettings';
+import { Enums } from '../../../../../config/enums';
 
 export const CompetencyTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -99,21 +100,23 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 			}
 		} else if (returnType === 'data') {
 			if (type === 'role') {
-				const data =
+				const roleData =
 					selectedTemplateDetails && selectedTemplateDetails.length > 0
 						? selectedTemplateDetails.find(
-								(item: any) => item.performanceRoleId === record.performanceRoleId && item?.ratingFormDetails
+								(roleItem: any) =>
+									roleItem.performanceRoleId === record.performanceRoleId && roleItem?.ratingFormDetails
 						  )
 						: null;
-				return data || {};
+				return roleData || {};
 			} else if (type === 'core') {
-				const data =
+				const coreData =
 					selectedCoreValueTemplateDetails && selectedCoreValueTemplateDetails.length > 0
 						? selectedCoreValueTemplateDetails.find(
-								(item: any) => item.performanceRoleId === record.performanceRoleId && item?.ratingFormDetails
+								(coreItem: any) =>
+									coreItem.performanceRoleId === record.performanceRoleId && coreItem?.ratingFormDetails
 						  )
 						: null;
-				return data || {};
+				return coreData || {};
 			}
 		}
 	};
@@ -128,14 +131,14 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 			>
 				<Tab
 					icon={<PerformReviewRolesIcon />}
-					disabled={type === 'View' ? true : false}
+					disabled={type === 'View' || (type === 'Edit' && editableDetails?.status === Enums.TWO) ? true : false}
 					label={t('performReviewRoles')}
 					value={0}
 					{...a11yProps(0)}
 				/>
 				<Tab
 					icon={<CoreValuesIcon />}
-					disabled={type === 'View' ? true : false}
+					disabled={type === 'View' || (type === 'Edit' && editableDetails?.status === Enums.TWO) ? true : false}
 					label={t('coreValues')}
 					value={1}
 					{...a11yProps(1)}
@@ -256,7 +259,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 															icon={<Visibility />}
 															title={t('preview')}
 															handleClick={(e: any) =>
-																handlePreviewRatingFormClick(e, checkSelectedTemplate('role', record, 'data'))
+																handlePreviewRatingFormClick(e, checkSelectedTemplate('core', record, 'data'))
 															}
 														/>
 														<OKRButton

@@ -102,6 +102,7 @@ import {
 	SAVE_SELF_ASSESSMENT,
 	GET_SNAPSHOT_DATA,
 	IS_USER_EXLUDED,
+	DASHBOARD_CHECKIN_DETAILS,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -221,6 +222,7 @@ export const postRecognitionApi = (data) => postRequest(`${POST_RECOGNITION}?${d
 
 export const getTaskListAPI = (data) => getRequest(`${GET_TASK_LIST}?${data}`, data);
 export const postCheckInImportAPI = (data) => postRequest(`${POST_TASK_IMPORT}`, data);
+export const checkInDetailsDashboardAPI = (data) => getRequest(`${DASHBOARD_CHECKIN_DETAILS}?${data}`);
 
 /** Perform */
 export const getAssessmentTeamAPI = (data) => postRequest(`${GET_ASSESSMENT_TEAMLIST}`, data);

@@ -413,7 +413,10 @@ export default function AppRoutes(props) {
 
 	/** render router only when user is loggedIn */
 	const PrivateRoute = ({ component: Component, ...rest }) => (
-		<Route {...rest} render={(props) => (getLocalStorageItem('userDetail') ? <Component {...props} /> : '')} />
+		<Route
+			{...rest}
+			render={(props) => (getLocalStorageItem('userDetail') ? <Component switchUser={switchUser} {...props} /> : '')}
+		/>
 	);
 
 	const SignInComponent = () => <SignIn {...props} />;

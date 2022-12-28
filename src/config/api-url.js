@@ -19,6 +19,7 @@ import {
 	okrCheckins,
 	OkrTrialEnv,
 	versionDetails,
+	UnlockUServer,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -249,6 +250,7 @@ export const OVERALL_PERFORMANCE = `${OkrReports}/EngagementReport/MyEngagementR
 export const MY_TEAM_PROGRESS_REPORTS = `${OkrReports}/TeamOkrProgressReport`;
 export const OVERALL_TEAM_PERFORMANCE = `${OkrReports}/EngagementReport/TeamEngagementReport`;
 export const LEADING_TEAM = `${OkrReports}/MyOkrProgressReport/LeadingTeam`;
+export const GET_OKR_DETAILS_DASHOBOARD = `${OkrManagement}/Dashboard/AllOkrProgressLanding`;
 
 //CFR
 export const OBJECTIVE_TASK = `${OkrTask}/task`;
@@ -266,6 +268,7 @@ export const GET_CONVERSATION_BY_ID = `${okrConversation}/conversation/IsEmploye
 export const GET_CONVERSATION = `${okrConversation}/conversation`;
 export const UPLOAD_CONVERSATION_FILES = `${okrConversation}/conversation/UploadConversation`;
 export const LIKE_CONVERSATION = `${okrConversation}/conversation/like`;
+export const WALL_OF_FAME_DASHBOARD = `${okrConversation}/recognition/mywalloffamedashboard`;
 
 //Checkins
 export const CHECKINSTATUS = `${okrCheckins}/checkIn/IsCheckInSubmitted`;
@@ -275,6 +278,7 @@ export const CHECKIN_VISIBILTY_UPDATE_DATA = `${okrCheckins}/checkIn`;
 export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;
 export const GET_TASK_LIST = `${okrCheckins}/taskList`;
 export const POST_TASK_IMPORT = `${okrCheckins}/checkIn/Import`;
+export const DASHBOARD_CHECKIN_DETAILS = `${okrCheckins}/checkIn/DashboardCheckIn`;
 
 //confidence
 export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;
@@ -341,3 +345,7 @@ export const SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT = `${UserManagement}/Ass
 export const GET_SNAPSHOT_DATA = `${UserManagement}/PerformanceCycleEmployee/AllPerformanceCycleOkr`;
 export const SAVE_SELF_ASSESSMENT = `${UserManagement}/Assessment`;
 export const IS_USER_EXLUDED = `${UserManagement}/PerformanceCycleEmployee/IsExcluded`;
+
+export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
+export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;
+export const DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/LandingFeedbackRequest1On1Count`;
