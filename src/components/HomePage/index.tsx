@@ -167,7 +167,7 @@ const Home: React.FC<any> = (props: any) => {
 						checkInData={checkInData}
 					/>
 
-					{widgetData?.isActiveCycle ? (
+					{!widgetData?.isActiveCycle ? (
 						<>
 							{widgetData?.isSelfAssessmentDone ? (
 								<>
@@ -199,8 +199,8 @@ const Home: React.FC<any> = (props: any) => {
 							{widgetData?.isDirectReportees && (
 								<DashboardPillerBox
 									icon={<FinalAssessmentIcon />}
-									mainHead={t('performHead')}
-									subHead={t('directReportPending')}
+									mainHead={t('directReportPending')}
+									subHead={t('performanceAssessment')}
 									description={t('performanceAssessment')}
 									bgColor={'white-color'}
 									feebackData={feebackData}
@@ -212,20 +212,12 @@ const Home: React.FC<any> = (props: any) => {
 							)}
 						</>
 					) : (
-						<>
-							<DashboardPillerBox
-								mainHead={t('finalAssessmentHead')}
-								description={t('finalAssessmentDes')}
-								bgColor={'white-color box-two-col'}
-								tileImg={AssessmentImg}
-							/>
-							<DashboardPillerBox
-								mainHead={t('finalAssessmentHead')}
-								description={t('finalAssessmentDes')}
-								bgColor={'white-color box-two-col'}
-								tileImg={AssessmentImg}
-							/>
-						</>
+						<DashboardPillerBox
+							mainHead={t('finalAssessmentHead')}
+							description={t('finalAssessmentDes')}
+							bgColor={'white-color box-two-col'}
+							tileImg={AssessmentImg}
+						/>
 					)}
 				</Box>
 				<Box className='landing-page-row landing-page-row-3'>
