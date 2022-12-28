@@ -1002,7 +1002,6 @@ export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 };
 
 export const openPost = (url, params) => {
-	//console.log('Encodec URL==>',url + params.requestParams);
 	window.open(url + params.requestParams, '_blank');
 };
 

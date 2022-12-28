@@ -451,9 +451,7 @@ export const FreeTrialCredentials = {
 export const LEARNING = 'https://academy.unlockokr.com/login/login.php';
 
 // Constant for UnlockU redirection ************
-//export const  = 'https://unlock-u.gnosisconnect.com/sso/login.php';
-
-export const LEARNINGU = 'http://dev.unlocku.com:81/sso/login.php';
+export const LEARNINGU = 'https://unlock-u.gnosisconnect.com/sso/login.php';
 export const UNLOCKKEY = 'UnlockWork';
 export const UNLOCKAPPNAME = 'Unlock:Work' ;
 export const UNLOCKUTOKEN = '8c06e56a98f5f531e8de75f0e368995c' ;

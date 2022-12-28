@@ -334,7 +334,6 @@ export default function Header(props) {
 
 	const handleNavigateToUnlockU = () => {
 
-		console.log(tenantData);
 		const username = unlockEncryptString(tenantData.userEmail) ;
 		const company_identifier = unlockEncryptString(tenantData.tenantId) ;
 		const static_token =  unlockEncryptString(UNLOCKUTOKEN);
