@@ -54,7 +54,6 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
 			setMaxValueRecord(maxVal || {});
-			console.log('maxVal', maxVal);
 			setMyProgress(apiRes.data?.entity?.myProgressOverall);
 			setFourWeeksDetails(apiRes.data?.entity);
 			setOkrData(okrDetails.data.entity);
