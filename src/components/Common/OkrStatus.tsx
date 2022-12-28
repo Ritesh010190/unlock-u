@@ -10,19 +10,19 @@ export const OkrStatus: React.FC<any> = (props) => {
 			<Typography variant='h6'>{t('keyResultStatus')}</Typography>
 			<List disablePadding>
 				<ListItem>
-					<Typography variant='h5'>{data.onTrack}</Typography>
+					<Typography variant='h5'>{data?.onTrack}</Typography>
 					<Chip className='chip-text on-track' label={t('InsightsCategoriesOnTrack')} />
 				</ListItem>
 				<ListItem>
-					<Typography variant='h5'>{data.atRisk}</Typography>
+					<Typography variant='h5'>{data?.atRisk}</Typography>
 					<Chip className='chip-text at-risk' label={t('InsightsCategoriesAtRisk')} />
 				</ListItem>
 				<ListItem>
-					<Typography variant='h5'>{data.lagging}</Typography>
+					<Typography variant='h5'>{data?.lagging}</Typography>
 					<Chip className='chip-text lagging' label={t('InsightsCategoriesLagging')} />
 				</ListItem>
 				<ListItem>
-					<Typography variant='h5'>{data.notStarted}</Typography>
+					<Typography variant='h5'>{data?.notStarted}</Typography>
 					<Chip className='chip-text not-started' label={t('MyGoalPdfNotStarted')} />
 				</ListItem>
 			</List>

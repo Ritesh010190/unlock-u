@@ -9,6 +9,7 @@ import {
 	getConversationAPI,
 	UpdateConversationAPI,
 	likeConversationAPI,
+	getMywalloffamedashboardAPI,
 } from '../services/cfrService';
 
 const fetchNotesPending = () => ({
@@ -119,3 +120,9 @@ export const resetNotes = (error) => ({
 	type: actionTypes.RESET_NOTES,
 	error,
 });
+
+export const getMywalloffamedashboard = () => {
+	return () => {
+		return getMywalloffamedashboardAPI();
+	};
+};
