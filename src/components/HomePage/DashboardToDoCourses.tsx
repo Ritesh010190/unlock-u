@@ -6,6 +6,7 @@ import CourseImg from '../../images/course-dummy-img.jpg';
 
 import { PerformReviewRolesIcon, TimeIcon } from '../../config/svg/CommonSvgIcon';
 import { BaseUnlockUToken, UnlockUServer } from '../../config/url';
+import { BackArrow } from '../../config/svg/GlobalSvg';
 
 export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -58,9 +59,15 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 										<Typography variant='h6'>
 											<TimeIcon /> {course.content_duration ? `${timeFormat(course.content_duration)} mins` : ''}
 										</Typography>
-										<Typography variant='h6' className='in-lagging-text'>
+										<OKRButton
+											handleClick={(e) => handleViewCourse(e, course.redirect_link)}
+											className='btn-link view-course-btn'
+											icon={<BackArrow />}
+											text={'View Course'}
+										/>
+										{/* <Typography variant='h6' className='in-lagging-text'>
 											<Box onClick={(e) => handleViewCourse(e, course.redirect_link)}>View Course</Box>
-										</Typography>
+										</Typography> */}
 									</Box>
 								</Box>
 							</Box>
