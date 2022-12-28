@@ -32,6 +32,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		editableDetails,
 		minDateValue,
 		maxDateValue,
+		completeByMinDateValue,
 	} = props;
 
 	const { t } = useTranslation();
@@ -54,6 +55,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 			  }
 			: staticData
 	);
+	const [localArrList, setLocalArrList] = useState<any>(null);
 	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '' });
 	/*
 	useEffect(() => {
@@ -87,11 +89,14 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 	*/
 	const handleDrawerClose = (event: any, type: string) => {
 		if (type === 'exclude') {
+			setExcludedUseList(localArrList);
 			setPerformanceFormData({
 				...performanceFormData,
-				excludedEmployeeId: excludedUseList?.raisedForId,
-				excludedUsersList: excludedUseList?.selectedUser,
+				excludedEmployeeId: localArrList?.raisedForId,
+				excludedUsersList: localArrList?.selectedUser,
 			});
+		} else if (type === 'cancel' || type === 'close') {
+			setExcludedUseList(excludedUseList);
 		}
 		setOpenUserDrawer({ open: false, type: '' });
 	};
@@ -151,8 +156,6 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							<ReactDateRangePicker
 								type={'ContributorList'}
 								selectedCycleDetails={curCycleData || {}}
-								// startDateValue={undefined}
-								// endDateValue={undefined}
 								minimumDate={minDateValue ? new Date(minDateValue) : new Date()}
 								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
@@ -191,12 +194,9 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							<ReactDateRangePicker
 								type={'ContributorList'}
 								selectedCycleDetails={curCycleData || {}}
-								// startDateValue={undefined}
-								// endDateValue={undefined}
-								minimumDate={selectedDateRange?.end?._d ? new Date(selectedDateRange?.end?._d) : new Date()}
+								minimumDate={completeByMinDateValue || new Date()}
 								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-									// console.log(new Date(formatDate(start)), range);
 									range && setCompleteBy(range);
 								}}
 								isDateRangeTextFieldVisible={true}
@@ -287,6 +287,8 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								{...props}
 								excludedUseList={excludedUseList}
 								setExcludedUseList={setExcludedUseList}
+								localArrList={localArrList}
+								setLocalArrList={setLocalArrList}
 								drawerType={openUserDrawer?.type || 'AddEdit'}
 							/>
 						</Box>

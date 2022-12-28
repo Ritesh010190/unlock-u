@@ -37,6 +37,7 @@ export const Engagement = (props) => {
 		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
 	};
 	const handleTabChange = (event, newValue) => {
+		resetCalendarDate();
 		dispatch(currentEngageTabs(newValue));
 		setTabSelected(newValue);
 	};
@@ -72,7 +73,7 @@ export const Engagement = (props) => {
 					</Box>
 					<Box className='page-subheader-right'>
 						<Box className='page-subheader-right-inner'>
-							{userSelectedCycle && tabSelected === 1 ? (
+							{userSelectedCycle && (tabSelected === 1 || tabSelected === 3) ? (
 								<>
 									<Box className='engage-calender'>
 										<ReactDateRangePicker
@@ -138,13 +139,13 @@ export const Engagement = (props) => {
 					<></>
 				</EngagementTabPanel>
 				<EngagementTabPanel value={tabSelected} index={1}>
-					{selectedDateRange && <Feedback {...props} selectedDateRange={selectedDateRange} />}
+					{selectedDateRange ? <Feedback {...props} selectedDateRange={selectedDateRange} /> : <></>}
 				</EngagementTabPanel>
 				<EngagementTabPanel value={tabSelected} index={2}>
 					<WeeklyCheckIns checkInResult={checkInData} />
 				</EngagementTabPanel>
 				<EngagementTabPanel value={tabSelected} index={3}>
-					<Request1on1 {...props} />
+					{selectedDateRange ? <Request1on1 {...props} selectedDateRange={selectedDateRange} /> : <></>}
 				</EngagementTabPanel>
 			</Box>
 		</>

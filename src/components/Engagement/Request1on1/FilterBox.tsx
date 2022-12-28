@@ -3,14 +3,14 @@ import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 
 export const FilterBox: React.FC<any> = (props: any) => {
-	const { icon, mainHead, subHead, description, bgColor, tileImg } = props;
+	const { icon, mainHead, subHead, description, bgColor, tileImg, tileCount, handleBoxClick } = props;
 	const { t } = useTranslation();
 
 	return (
-		<Box className={`box-rectangle-info ${bgColor ? bgColor : ''}`}>
+		<Box className={`box-rectangle-info ${bgColor ? bgColor : ''}`} onClick={handleBoxClick}>
 			<Box className='box-head'>
 				{icon || ''}
-				<Typography variant='h2'>14</Typography>
+				<Typography variant='h2'>{tileCount || 0}</Typography>
 			</Box>
 			<Box className='box-content'>
 				{mainHead && (

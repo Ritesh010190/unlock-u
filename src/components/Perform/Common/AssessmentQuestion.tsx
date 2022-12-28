@@ -214,12 +214,12 @@ export const AssessmentQuestion = (props: any) => {
 		<>
 			<Box className='perform-assess-head'>
 				<Box className='perform-assess-head-left'>
-					<Typography variant='h2'>{t('selfAssessment')}</Typography>
+					{props.fromTeamAssessment ? <Typography variant='h2'>{t('managerAssessment')}</Typography> : <Typography variant='h2'>{t('selfAssessment')}</Typography>}
 					{performanceAlert?.isAlert ? (
 						<Typography className='alert-text' variant='h6'>
 							{performanceAlert.remainingDaysMessage && (
 								<>
-									<AlertInfoIcon /> {t('daysRemaining', { totalDays: `${performanceAlert.remainingDaysMessage}` })}
+									<AlertInfoIcon /> {performanceAlert.remainingDaysMessage}
 								</>
 							)}
 						</Typography>
@@ -248,6 +248,7 @@ export const AssessmentQuestion = (props: any) => {
 										</TableCell>
 										{employeeList &&
 											employeeList.length > 0 &&
+											employeeList.length !== 1 &&
 											employeeList.map((user: any, index: number) => (
 												<TableCell key={index}>
 													<Box className='cell-wrap'>
