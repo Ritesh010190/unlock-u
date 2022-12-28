@@ -52,8 +52,8 @@ export const AssessmentHeader = (props: any) => {
 	const [openSnapshot, setOpenSnapshot] = useState(false);
 	const [selectedUser, setSelectedUser] = useState<any>(userDetail);
 
-	const handleClick = (type: number) => {
-		if (props.isFinalRating) {
+	const handleClick = (e: any) => {
+		if (props.isFinalRating && !e.target.classList.contains('MuiButton-label')) {
 			setOpen(true);
 		}
 	};
@@ -80,7 +80,6 @@ export const AssessmentHeader = (props: any) => {
 	};
 
 	const handleSelectFinalRating = (e: any, rating: any) => {
-		console.log(rating);
 		e.preventDefault();
 		let updateData = [...finalRatingList];
 		updateData[0].finalRatingId = rating.finalRatingId;
@@ -118,14 +117,22 @@ export const AssessmentHeader = (props: any) => {
 				>
 					<Box className='box-head'>
 						<SelfAssessmentIcon />
-						<Typography variant='h2'>
-							{employeeAssessmentResponse.selfAssessmentScore ? employeeAssessmentResponse.selfAssessmentScore : '- -'}
-						</Typography>
+						{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone ? (
+							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+						) : (
+							<Typography variant='h2'>
+								{employeeAssessmentResponse.selfAssessmentScore
+									? employeeAssessmentResponse.selfAssessmentScore
+									: '- -'}
+							</Typography>
+						)}
 					</Box>
 					<Box className='box-setting-des'>
-					{employeeAssessmentResponse.selfRatingPercentage && <Typography variant='h6' className='font-weight-normal'>
-							{t('performsubText', {performsubText: employeeAssessmentResponse.selfRatingPercentage})}
-						</Typography>}
+						{employeeAssessmentResponse.selfRatingPercentage && (
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('performsubText', { performsubText: employeeAssessmentResponse.selfRatingPercentage })}
+							</Typography>
+						)}
 					</Box>
 					<Box className='box-content'>
 						<Typography variant='h5'>{t('selfAssessment')}</Typography>
@@ -144,16 +151,20 @@ export const AssessmentHeader = (props: any) => {
 				>
 					<Box className='box-head'>
 						<ManagerAssessmentIcon />
-						<Typography variant='h2'>
+						{props.fromTeamAssessment && !employeeAssessmentResponse.isManagerAssessmentDone ? (
+							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+						) : (<Typography variant='h2'>
 							{employeeAssessmentResponse.managerAssessmentScore
 								? employeeAssessmentResponse.managerAssessmentScore
 								: '- -'}
-						</Typography>
+						</Typography>)}
 					</Box>
 					<Box className='box-setting-des'>
-						{employeeAssessmentResponse.managerRatingPercentage && <Typography variant='h6' className='font-weight-normal'>
-						{t('performsubText', {performsubText: employeeAssessmentResponse.managerRatingPercentage})}
-						</Typography>}
+						{employeeAssessmentResponse.managerRatingPercentage && (
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('performsubText', { performsubText: employeeAssessmentResponse.managerRatingPercentage })}
+							</Typography>
+						)}
 					</Box>
 					<Box className='box-content'>
 						<Typography variant='h5'>{t('managerAssessment')}</Typography>
@@ -168,9 +179,11 @@ export const AssessmentHeader = (props: any) => {
 						</Typography>
 					</Box>
 					<Box className='box-setting-des'>
-					{employeeAssessmentResponse.okrProgressPercentage && <Typography variant='h6' className='font-weight-normal'>
-						{t('performsubText', {performsubText: employeeAssessmentResponse.okrProgressPercentage})}
-						</Typography>}
+						{employeeAssessmentResponse.okrProgressPercentage && (
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('performsubText', { performsubText: employeeAssessmentResponse.okrProgressPercentage })}
+							</Typography>
+						)}
 					</Box>
 					<Box className='box-content'>
 						<Typography variant='h5'>{t('committedOKRs')}</Typography>
@@ -186,7 +199,12 @@ export const AssessmentHeader = (props: any) => {
 							<Box className='box-head'>
 								<FinalAssessmentIcon />
 								<Typography variant='h2'>
-								{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : '- -'}
+									{employeeAssessmentResponse.finalScore ? employeeAssessmentResponse.finalScore : '- -'}
+								</Typography>
+							</Box>
+							<Box className='box-setting-des'>
+								<Typography variant='h6' className='font-weight-normal'>
+									{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : ''}
 								</Typography>
 							</Box>
 
@@ -200,7 +218,7 @@ export const AssessmentHeader = (props: any) => {
 								<Box className='box-head'>
 									<FinalAssessmentIcon />
 									<Typography variant='h2'>
-										{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : '- -'}
+										{employeeAssessmentResponse.finalScore ? employeeAssessmentResponse.finalScore : '- -'}
 										{open && <span className='overall-txt'>{t('overallLabel')}</span>}
 									</Typography>
 								</Box>
@@ -247,9 +265,9 @@ export const AssessmentHeader = (props: any) => {
 											<OKRButton
 												className={'btn-link'}
 												text={t('cancelBtn')}
-												handleClick={() => {
-													setOpen(false);
-													setOpenFinalRating(false);
+												handleClick={(e: any) => {
+													e.preventDefault();
+													handleClickAway();
 												}}
 											/>
 											<OKRButton

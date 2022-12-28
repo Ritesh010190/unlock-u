@@ -132,7 +132,21 @@ export const AssessmentQuestion = (props: any) => {
 			let response: any = await dispatch(saveSelfAssessment(data));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
-				if (!saveLater) {
+				if(props.fromTeamAssessment){
+					if (!saveLater) {
+						enqueueSnackbar(`${t('managerAssessmentSaved')}`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					} else {
+						enqueueSnackbar(`${t('dataSavedSuccess')}`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					}
+
+				}else{
+	         if (!saveLater) {
 					enqueueSnackbar(`${t('selfAssessmentSaved')}`, {
 						variant: 'success',
 						autoHideDuration: 5000,
@@ -143,6 +157,8 @@ export const AssessmentQuestion = (props: any) => {
 						autoHideDuration: 5000,
 					});
 				}
+				}
+			
 				props.getEmployeeList();
 			}
 		}
@@ -198,12 +214,12 @@ export const AssessmentQuestion = (props: any) => {
 		<>
 			<Box className='perform-assess-head'>
 				<Box className='perform-assess-head-left'>
-					<Typography variant='h2'>{t('selfAssessment')}</Typography>
+					{props.fromTeamAssessment ? <Typography variant='h2'>{t('managerAssessment')}</Typography> : <Typography variant='h2'>{t('selfAssessment')}</Typography>}
 					{performanceAlert?.isAlert ? (
 						<Typography className='alert-text' variant='h6'>
 							{performanceAlert.remainingDaysMessage && (
 								<>
-									<AlertInfoIcon /> {t('daysRemaining', { totalDays: `${performanceAlert.remainingDaysMessage}` })}
+									<AlertInfoIcon /> {performanceAlert.remainingDaysMessage}
 								</>
 							)}
 						</Typography>
@@ -232,6 +248,7 @@ export const AssessmentQuestion = (props: any) => {
 										</TableCell>
 										{employeeList &&
 											employeeList.length > 0 &&
+											employeeList.length !== 1 &&
 											employeeList.map((user: any, index: number) => (
 												<TableCell key={index}>
 													<Box className='cell-wrap'>
@@ -454,8 +471,7 @@ export const AssessmentQuestion = (props: any) => {
 					<Box className='assessment-table-footer'>
 						<Box className='assessment-notes-txt'>
 							<Typography variant='h6' className='font-weight-normal'>
-								Note: You can modify your responses multiple before submitting. Your manager and HR will be able to see
-								your assessment responses..
+								{t('assessmentNoteText')}
 							</Typography>
 						</Box>
 						{(!props.finalSubmitted || canEdit) && (
@@ -465,7 +481,7 @@ export const AssessmentQuestion = (props: any) => {
 										className='btn-link'
 										icon={<DraftIcon />}
 										id={'btn-save-later'}
-										text={'Submit-Later'}
+										text={t('saveSubmitLater')}
 										handleClick={() => saveRating(true)}
 									/>
 								)}

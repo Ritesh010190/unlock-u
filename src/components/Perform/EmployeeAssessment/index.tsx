@@ -17,7 +17,9 @@ import { Enums } from '../../../config/enums';
 export const EmployeeAssessment = (props: any) => {
 	const { performanceCycle } = useSelector((state: any) => state.performReducer);
 	const dispatch = useDispatch();
-	const { employeeAssessmentResponse } = useSelector((state: any) => state.performReducer);
+	const { employeeAssessmentResponse, employeeAssessmentResponseStatus } = useSelector(
+		(state: any) => state.performReducer
+	);
 	const { t } = useTranslation();
 	const [showManagerEvaluation, setShowManagerEvaluation] = React.useState<boolean>(false);
 	const [assesmentData, setAssesmentData] = React.useState<any[]>([]);
@@ -104,7 +106,8 @@ export const EmployeeAssessment = (props: any) => {
 		<>
 			{!userExluded ? (
 				<>
-					{employeeAssessmentResponse && !employeeAssessmentResponse?.isSelfRatingPercentage ? (
+					{(employeeAssessmentResponseStatus && employeeAssessmentResponse.employeeAssessmentQuestions.length === 0) ||
+					(employeeAssessmentResponse && !employeeAssessmentResponse?.isSelfRatingPercentage) ? (
 						<Box className='assessment-no-record'>
 							<Box className='no-record-message'>
 								<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
