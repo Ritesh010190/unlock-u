@@ -41,7 +41,9 @@ export const getOneOnOneList = (data) => {
 			});
 	};
 };
-
+/**
+ *
+ */
 export const getOneOnOneListDirect = (data) => {
 	return () => {
 		return getOneOnOneListAPI(data);

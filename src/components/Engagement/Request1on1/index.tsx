@@ -11,6 +11,7 @@ import {
 	Chip,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
+import { useSnackbar } from 'notistack';
 import { OKRButton } from '../../Common/OKRButton';
 import { AddIconSvg, SearchIcon, DraftIcon } from '../../../config/svg/CommonSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
@@ -22,15 +23,22 @@ import LinearLoader from '../../Common/Loader';
 import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
 import { RequestOneOnOneForm } from './RequestOneOnOneForm';
 import { useDispatch, useSelector } from 'react-redux';
-import { getOneOnOneList, getOneOnOneListDirect } from '../../../action/oneOnOneRequest';
+import {
+	createOneOneRequest,
+	getOneOnOneList,
+	getOneOnOneListDirect,
+	updateOneOneRequest,
+} from '../../../action/oneOnOneRequest';
 import { Enums } from '../../../config/enums';
 import { UserSearchListPopover } from '../../Common/UserSearchListPopover';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { formatOneOnOneRequestDate, getUserDetails } from '../../../config/utils';
 
 export const Request1on1 = (props: any) => {
+	const { selectedDateRange } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
 
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	const userDetail = getUserDetails();
@@ -57,6 +65,7 @@ export const Request1on1 = (props: any) => {
 		type: '',
 	};
 
+	const [filterBoxData, setFilterBoxData] = useState<any>({ completed: 0, notCompleted: 0 });
 	const [formData, setFormData] = useState<any>(staticData);
 	const [formDataUpdated, setFormDataUpdated] = useState<any>(false);
 	const [isFormEdited, setIsFormEdited] = useState<any>(false);
@@ -78,17 +87,20 @@ export const Request1on1 = (props: any) => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
 		setLoader(true);
 		setPageIndex(1);
-		genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize);
+		genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [selectedDateRange]);
 
 	const genericRequestOneOnOneGetCall = (
 		pgIndex: number,
 		sortColumnVal: string,
 		sortOrderVal: string,
 		searchTextArrayVal: any,
-		pageSizeVal: number
+		pageSizeVal: number,
+		statusVal: number
 	) => {
+		const startDate = selectedDateRange?.start?._d || new Date();
+		const endDate = selectedDateRange?.end?._d || new Date();
 		console.log('Request1on1 ==> currentUser ===>', currentUser);
 		console.log('Request1on1 ==> userDetail ===>', userDetail);
 		getOneOnOneRequestListDetails({
@@ -98,9 +110,9 @@ export const Request1on1 = (props: any) => {
 			finder: searchTextArrayVal || searchTextArray,
 			pageSize: pageSizeVal || pageSize,
 			employeeId: 0, // userDetail?.employeeId
-			startDate: formatOneOnOneRequestDate(new Date()),
-			endDate: formatOneOnOneRequestDate(new Date()),
-			status: 0, // 0 for All, 1 for completed and 2 for not completed
+			startDate: formatOneOnOneRequestDate(startDate),
+			endDate: formatOneOnOneRequestDate(endDate),
+			status: statusVal || 0, // 0 for All, 1 for completed and 2 for not completed
 		});
 	};
 	const getOneOnOneRequestListDetails = async (requestPayload: any) => {
@@ -110,28 +122,36 @@ export const Request1on1 = (props: any) => {
 				if (response && response.data && response.data.status === 200) {
 					const { entity } = response.data;
 					if (entity) {
-						const { oneToOneDetails } = entity || {};
+						const { oneToOneDetails, completedCount, notCompletedCount, totalRecords } = entity || {};
 						if (oneToOneDetails && oneToOneDetails.length) {
 							const updatedData = oneToOneDetails;
 							setOneOnOneList(updatedData);
-							setTotalUser(entity && entity.totalRecords);
+							setTotalUser(totalRecords || 0);
+							setFilterBoxData({ completed: completedCount || 0, notCompleted: notCompletedCount || 0 });
 						} else {
-							setOneOnOneList([]);
+							setDefaultData();
 						}
 					} else {
-						setOneOnOneList([]);
+						setDefaultData();
 					}
 					setLoader(false);
 				} else {
 					setLoader(false);
-					setOneOnOneList([]);
+					setDefaultData();
 				}
 			}
 		} catch (e) {
 			setLoader(false);
+			setDefaultData();
 			console.error(e);
 		}
 	};
+	const setDefaultData = () => {
+		setOneOnOneList([]);
+		setTotalUser(0);
+		setFilterBoxData({ completed: 0, notCompleted: 0 });
+	};
+
 	const sortUserList = (e: any, column: any) => {
 		let newSortOrder = 'desc';
 		if (column === sortingColumn) {
@@ -141,39 +161,23 @@ export const Request1on1 = (props: any) => {
 			setSortOrder('desc');
 		}
 		setLoader(true);
-		getOneOnOneRequestListDetails({
-			pageIndex: 1,
-			sortingText: column,
-			order: newSortOrder,
-			finder: searchTextArray,
-			pageSize: pageSize,
-		});
+
+		genericRequestOneOnOneGetCall(1, column, newSortOrder, searchTextArray, pageSize, 0);
 		setSortingColumn(column);
 	};
 	const handleChangePage = (event: any, newPage: number) => {
 		newPage = newPage + 1;
 		setPageIndex(newPage);
 		setLoader(true);
-		getOneOnOneRequestListDetails({
-			pageIndex: newPage,
-			sortingText: sortingColumn,
-			order: sortOrder,
-			finder: searchTextArray,
-			pageSize: pageSize,
-		});
+
+		genericRequestOneOnOneGetCall(newPage, sortingColumn, sortOrder, searchTextArray, pageSize, 0);
 	};
 	const handleChangeRowsPerPage = async (event: any) => {
 		const pSize = event.target.value;
 		setPageSize(pSize);
 		setPageIndex(1);
 		setLoader(true);
-		getOneOnOneRequestListDetails({
-			pageIndex: 1,
-			sortingText: sortingColumn,
-			order: sortOrder,
-			finder: searchTextArray,
-			pageSize: pSize,
-		});
+		genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pSize, 0);
 	};
 	const handleUserOpen = (event: any) => {
 		setAnchorElUserSearch(event.currentTarget);
@@ -199,38 +203,22 @@ export const Request1on1 = (props: any) => {
 		setPageIndex(1);
 		setSearchTextArray(updatedValue);
 		setLoader(true);
-		getOneOnOneRequestListDetails({
-			pageIndex: 1,
-			sortingText: '',
-			order: '',
-			finder: updatedValue,
-			pageSize: pageSize,
-		});
+
+		genericRequestOneOnOneGetCall(1, '', '', updatedValue, pageSize, 0);
 	};
 	const clearSearch = (searchText: any) => {
 		if (searchText === 'all') {
 			setPageIndex(1);
 			setSearchTextArray([]);
 			setLoader(true);
-			getOneOnOneRequestListDetails({
-				pageIndex: 1,
-				sortingText: '',
-				order: '',
-				finder: [],
-				pageSize: pageSize,
-			});
+
+			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0);
 		} else {
 			const newArray = searchTextArray.filter((item: any) => item !== searchText);
 			setPageIndex(1);
 			setSearchTextArray(newArray);
 			setLoader(true);
-			getOneOnOneRequestListDetails({
-				pageIndex: 1,
-				sortingText: '',
-				order: '',
-				finder: newArray,
-				pageSize: pageSize,
-			});
+			genericRequestOneOnOneGetCall(1, '', '', newArray, pageSize, 0);
 		}
 	};
 	const handleClickRequestOneOnOneCreate = (event: any) => {
@@ -267,13 +255,66 @@ export const Request1on1 = (props: any) => {
 			return true;
 		}
 	};
-	const handleSubmitOneOnOneRequest = (type: string) => {
+	const handleSubmitOneOnOneRequest = async (type: string) => {
 		if (validateDetails()) {
+			setLoader(true);
+			const requestType = requestOneOnOneDrawer?.type;
 			const requestPayload = { ...formData };
 			delete requestPayload?.selectedUser;
 			delete requestPayload?.isError;
-			console.log('RequestOneOnOneForm ===> ', requestPayload);
-			// setRequestOneOnOneDrawer({ open: false, type: '' });
+			console.log('RequestOneOnOneForm ===> ', requestPayload, type);
+			let response: any = null;
+			if (requestType === 'Add') {
+				response = await dispatch(createOneOneRequest(requestPayload));
+				handleAPIResponse(response);
+			} else if (type === 'Edd') {
+				response = await dispatch(updateOneOneRequest(requestPayload));
+				handleAPIResponse(response);
+			} else {
+				console.log('No RequestType Found');
+			}
+		}
+	};
+	const handleAPIResponse = (response: any) => {
+		if (response) {
+			setLoader(false);
+			if (response?.data && response?.data?.status === 200) {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages || 'Request 1-on-1 created successfully', {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+
+				// Make Get List API call
+				genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0);
+				setRequestOneOnOneDrawer({ open: false, type: '' });
+			} else {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages || 'Error occurred while creating request 1-on-1', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+		} else {
+			setLoader(false);
+			enqueueSnackbar('Error occurred while creating request 1-on-1', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+	};
+
+	const handleBoxClick = (type: string) => {
+		console.log('handleBoxClick', type);
+		// 0 for All, 1 for completed and 2 for not completed
+		if (type === 'completed') {
+			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 1);
+		} else if (type === 'notCompleted') {
+			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 2);
 		}
 	};
 
@@ -286,22 +327,32 @@ export const Request1on1 = (props: any) => {
 			)}
 			<Box className='eng-1on1-container'>
 				<Box className='request-sub-head'>
-					<Box className={'request-filter-box'}>
-						<FilterBox
-							icon={<RequestOneOnOneIcon2 />}
-							mainHead={t('pendingMeeting')}
-							description={t('pendingMeetingDes')}
-							bgColor={'white-color'}
-							{...props}
-						/>
-						<FilterBox
-							icon={<RequestOneOnOneIcon2 />}
-							mainHead={t('launchedMeeting')}
-							description={t('launchedMeetingDes')}
-							bgColor={'white-color'}
-							{...props}
-						/>
-					</Box>
+					{oneOnOneList && oneOnOneList.length > 0 ? (
+						<Box className={'request-filter-box'}>
+							<FilterBox
+								{...props}
+								icon={<RequestOneOnOneIcon2 />}
+								// mainHead={t('launchedMeeting')}
+								mainHead={'Not Completed'}
+								description={t('launchedMeetingDes')}
+								bgColor={'white-color'}
+								tileCount={filterBoxData?.notCompleted}
+								handleBoxClick={() => handleBoxClick('notCompleted')}
+							/>
+							<FilterBox
+								{...props}
+								icon={<RequestOneOnOneIcon2 />}
+								// mainHead={t('pendingMeeting')}
+								mainHead={'Completed'}
+								description={t('pendingMeetingDes')}
+								bgColor={'white-color'}
+								tileCount={filterBoxData?.completed}
+								handleBoxClick={() => handleBoxClick('completed')}
+							/>
+						</Box>
+					) : (
+						<></>
+					)}
 					{oneOnOneList && oneOnOneList.length > 0 ? (
 						<OKRButton handleClick={handleClickRequestOneOnOneCreate} icon={<AddIconSvg />} className={'add-btn'} />
 					) : (
