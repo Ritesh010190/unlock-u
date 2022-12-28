@@ -1152,6 +1152,8 @@
 	"durationLevel": "Duration",
 	"assessesLevel": "Assesses",
 	"publishedLevel": "Published",
+	"completedLevel": "Completed",
+	"ongoingLevel": "Ongoing",
 	"draftLevel": "Draft",
 	"createdLevel": "Created",
 	"excludeUsers": "Exclude Users",
