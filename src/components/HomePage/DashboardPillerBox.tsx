@@ -25,35 +25,34 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 				<img src={tileImg} alt='tile-img' />
 			) : (
 				<Box className='box-head'>
-					{icon || ''}
-					<Typography variant='h2'>
-						{type === 'requestOneOnOne' ? (
-							<>{feebackData?.feedbackRequestPending || 0}</>
-						) : type === 'feedBackRequest' ? (
-							<>{feebackData?.request1On1 || 0}</>
-						) : type === 'taskLeft' ? (
-							<>{checkInData?.taskCount || 0}</>
-						) : isAssessment ? (
-							<>
-								{isDirectReports && widgetData?.isDirectReportees && widgetData?.isActiveCycle ? (
-									widgetData.pendingDirectReporteesCount
-								) : widgetData?.isSelfAssessmentDone ? (
-									<></>
-								) : (
-									<>Self</>
-								)}
-							</>
-						) : (
-							<></>
-						)}
-						{/* Days Left */}
-						{isDirectReports ? (
-							<></>
-						) : widgetData?.isSelfAssessmentDone ? (
-							<></>
-						) : (
-							<sub className='final-rating-text'>{t('assessmentPending')}</sub>
-						)}
+					<Box className='box-head-title'>
+						{icon || ''}
+						<Typography variant='h2'>
+							{type === 'requestOneOnOne' ? (
+								<>{feebackData?.feedbackRequestPending || 0}</>
+							) : type === 'feedBackRequest' ? (
+								<>{feebackData?.request1On1 || 0}</>
+							) : type === 'taskLeft' ? (
+								<>{checkInData?.taskCount || 0}</>
+							) : isAssessment ? (
+								<>
+									{isDirectReports && widgetData?.isDirectReportees && widgetData?.isActiveCycle ? (
+										widgetData.pendingDirectReporteesCount
+									) : widgetData?.isSelfAssessmentDone ? (
+										<></>
+									) : (
+										<>Self</>
+									)}
+								</>
+							) : (
+								<></>
+							)}
+							{/* Days Left */}
+							{isDirectReports ? <></> : widgetData?.isSelfAssessmentDone ? <></> : <></>}
+						</Typography>
+					</Box>
+					<Typography variant='h6' className='final-rating-text'>
+						{t('assessmentPending')}
 					</Typography>
 				</Box>
 			)}

@@ -15,6 +15,7 @@ import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { DashboardMyProgress } from './DashboardMyProgress';
 import { DashboardPillerBox } from './DashboardPillerBox';
 import {
+	DirectReportColorIcon,
 	FeedbackColorIcon,
 	FinalAssessmentIcon,
 	RequestColorIcon,
@@ -140,21 +141,23 @@ const Home: React.FC<any> = (props: any) => {
 				>
 					<DashboardPillerBox
 						icon={<FeedbackColorIcon />}
-						mainHead={'Feedback Request Pending'}
-						//subHead={'Pending'}
+						mainHead={'Feedback Request'}
+						subHead={'Pending'}
 						description={t('feedbackRequestBoxDes')}
 						feebackData={feebackData}
 						isAssessment={false}
 						type={'feedBackRequest'}
+						bgColor={'white-color'}
 					/>
 					<DashboardPillerBox
 						icon={<RequestColorIcon />}
-						mainHead={'1on1 Pending'}
-						//subHead={'Pending'}
+						mainHead={'1-on-1'}
+						subHead={'Pending'}
 						description={t('requestBoxDes')}
 						feebackData={feebackData}
 						isAssessment={false}
 						type={'requestOneOnOne'}
+						bgColor={'white-color'}
 					/>
 					<DashboardPillerBox
 						icon={<TaskColorIcon />}
@@ -165,9 +168,10 @@ const Home: React.FC<any> = (props: any) => {
 						isAssessment={false}
 						type={'taskLeft'}
 						checkInData={checkInData}
+						bgColor={'white-color'}
 					/>
 
-					{!widgetData?.isActiveCycle ? (
+					{widgetData?.isActiveCycle ? (
 						<>
 							{widgetData?.isSelfAssessmentDone ? (
 								<>
@@ -198,10 +202,10 @@ const Home: React.FC<any> = (props: any) => {
 							)}
 							{widgetData?.isDirectReportees && (
 								<DashboardPillerBox
-									icon={<FinalAssessmentIcon />}
+									icon={<DirectReportColorIcon />}
 									mainHead={t('directReportPending')}
 									subHead={t('performanceAssessment')}
-									description={t('performanceAssessment')}
+									description={t('directReportDes')}
 									bgColor={'white-color'}
 									feebackData={feebackData}
 									isAssessment={true}

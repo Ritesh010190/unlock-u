@@ -1256,5 +1256,6 @@
 	"performsubText": "{{performsubText}}% to be considered for final rating",
 	"assessmentPending": "Assessment Pending",
 	"directReportPending": "Pending Direct Reports",
-	"performanceAssessment": "Performance Assessment"
+	"performanceAssessment": "Performance Assessment",
+	"directReportDes":"Detailed review helps your team grow better"
 }

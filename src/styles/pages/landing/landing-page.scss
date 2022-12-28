@@ -101,7 +101,12 @@
 	.box-head {
 		margin-bottom: 25px;
 		@include flex;
-		@include align-items(center);
+		//@include align-items(center);
+		@include flex-direction(column);
+		.box-head-title {
+			@include flex;
+			@include align-items(center);
+		}
 		svg {
 			margin-right: 5px;
 			width: 24px;
@@ -162,7 +167,7 @@
 /**checkin widget css start here**/
 .checkin-widget {
 	background: url(../../../images/checkins.svg) right 0 no-repeat;
-	background-color: rgba($color-white, 0.5);
+	background-color: rgba($color-white, 1);
 	padding: 20px;
 	height: 100%;
 	h5 {
