@@ -14,10 +14,11 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import _ from 'lodash';
 
 export const DashboardMyProgress: React.FC<any> = (props: any) => {
+	const { handleCardClick } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	let userDetail = getUserDetails();
-	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
+	// let userDetail = getUserDetails();
+	// const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
@@ -53,6 +54,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 			];
 			let maxVal = _.maxBy(allRecords, 'progress');
 			setMaxValueRecord(maxVal || {});
+			console.log('maxVal', maxVal);
 			setMyProgress(apiRes.data?.entity?.myProgressOverall);
 			setFourWeeksDetails(apiRes.data?.entity);
 			setOkrData(okrDetails.data.entity);
@@ -61,7 +63,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			<Box className='my-progress-left'>
+			<Box className='my-progress-left' onClick={(e) => handleCardClick(e, 'myOkrs')}>
 				<Box className='col'>
 					<Typography variant='h6'>{t('myProgressLabel')}</Typography>
 					<ReportsGaugeChart
@@ -119,7 +121,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
-			<Box className='my-progress-right'>
+			<Box className='my-progress-right' onClick={(e) => handleCardClick(e, 'reports')}>
 				<Typography variant='h6'>{t('weeksObjLabel')}</Typography>
 				<ReportsLineChart
 					t={t}
@@ -134,7 +136,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 					//xAxisText={'Weeks'}
 					//yAxisText={'Engagement'}
 					chartHight={'260'}
-					isEngagement={true}
+					isEngagement={false}
 				/>
 			</Box>
 		</>

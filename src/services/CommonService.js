@@ -10,6 +10,7 @@ import {
 	USER_VERSION,
 	GET_RECOMMENDED_COURSES,
 	DASHBOARD_WIDGET_DATA,
+	DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -32,3 +33,4 @@ export const updateUserVersionAPI = (data) => postRequest(`${USER_VERSION}?versi
 
 export const getRecommendedCoursesApi = (data) => postRequest(`${GET_RECOMMENDED_COURSES}`, data);
 export const getDashboardWidgetDataApi = (data) => getRequest(`${DASHBOARD_WIDGET_DATA}`);
+export const getLandingFeedbackRequest1On1CountApi = (data) => getRequest(`${DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE}?employeeId=${data}`);

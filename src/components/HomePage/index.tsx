@@ -23,22 +23,32 @@ import {
 import AssessmentImg from '../../images/assessment-pending-img.svg';
 import { DashboardToDoCourses } from './DashboardToDoCourses';
 import { DashboardRecommendedCourses } from './DashboardRecommendedCourses';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { checkDetailsDashboard } from '../../action/myGoal';
-import { getDashboardWidgetsData, showLoader } from '../../action/common';
+import {
+	currentDashboardTab,
+	getDashboardWidgetsData,
+	getLandingFeedbackRequest1On1Count,
+	showLoader,
+	updateRoute,
+} from '../../action/common';
 import { getMywalloffamedashboard } from '../../action/cfr';
+import { HOME, REPORTS } from '../../config/app-url';
+import { removeLocalStorageItem } from '../../services/StorageService';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const loginUser = getUserDetails();
-	const [checkInData, setCheckInData] = useState({});
+	const [checkInData, setCheckInData] = useState<any>({});
 	const [badges, setBadges] = useState([]);
-	const [widgetData, setWidgetData] = useState({});
+	const [widgetData, setWidgetData] = useState<any>({});
+	const [feebackData, setFeebackData] = useState({});
 
 	useEffect(() => {
 		getCheckinDetails();
+		getDashboardTilesData();
 	}, []);
 
 	const getCheckinDetails = async () => {
@@ -53,6 +63,29 @@ const Home: React.FC<any> = (props: any) => {
 			setBadges(wallOfFameResponse.data.entity.recognitionImageMappings);
 			setWidgetData(widgetData.data.entity);
 			dispatch(showLoader(false));
+		}
+	};
+
+	const handleCardClick = (e: any, route: any) => {
+		if (route === 'reports') {
+			dispatch(currentDashboardTab(0));
+			dispatch(updateRoute('/reports'));
+			props.switchUser(e, 'user', REPORTS);
+		} else if (route === 'myOkrs') {
+			removeLocalStorageItem('backUrl');
+			dispatch(currentDashboardTab(0));
+			dispatch(updateRoute('/unlock-me'));
+			props.switchUser(e, 'user', HOME);
+		}
+	};
+
+	const getDashboardTilesData = async () => {
+		let data = loginUser.employeeId;
+		const requestOneOnOneResponse: any = await dispatch(getLandingFeedbackRequest1On1Count(data));
+		dispatch(showLoader(true));
+		if (requestOneOnOneResponse && requestOneOnOneResponse.data.status === 200) {
+			dispatch(showLoader(false));
+			setFeebackData(requestOneOnOneResponse.data.entity);
 		}
 	};
 
@@ -91,44 +124,109 @@ const Home: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='landing-page-box landing-page-row-1 landing-page-row'>
 					<Box className='landing-progress-section white-box'>
-						<DashboardMyProgress {...props} />
+						<DashboardMyProgress {...props} handleCardClick={handleCardClick} />
 					</Box>
 					<Box className='landing-checkin-section'>
 						{checkInData && <CheckinWidget {...props} checkInData={checkInData} />}
 					</Box>
 				</Box>
-				<Box className='landing-page-row landing-page-row-2'>
+				{console.log(widgetData)}
+				<Box
+					className={`${
+						widgetData?.isActiveCycle
+							? 'landing-page-row landing-page-row-2 activeCycle'
+							: 'landing-page-row landing-page-row-2'
+					}`}
+				>
 					<DashboardPillerBox
 						icon={<FeedbackColorIcon />}
 						mainHead={'Feedback Request Pending'}
 						//subHead={'Pending'}
 						description={t('feedbackRequestBoxDes')}
+						feebackData={feebackData}
+						isAssessment={false}
+						type={'feedBackRequest'}
 					/>
 					<DashboardPillerBox
 						icon={<RequestColorIcon />}
 						mainHead={'1on1 Pending'}
 						//subHead={'Pending'}
 						description={t('requestBoxDes')}
+						feebackData={feebackData}
+						isAssessment={false}
+						type={'requestOneOnOne'}
 					/>
 					<DashboardPillerBox
 						icon={<TaskColorIcon />}
 						mainHead={t('taskWeekHead')}
-						subHead={'<Date>'}
+						subHead={checkInData?.displayDate}
 						description={t('taskWeekDes')}
+						feebackData={feebackData}
+						isAssessment={false}
+						type={'taskLeft'}
+						checkInData={checkInData}
 					/>
-					<DashboardPillerBox
-						icon={<FinalAssessmentIcon />}
-						mainHead={t('performHead')}
-						subHead={'<Date>'}
-						description={t('performDes')}
-						bgColor={'white-color'}
-					/>
-					{/* // <DashboardPillerBox
-					// 	mainHead={t('finalAssessmentHead')}
-					// 	description={t('finalAssessmentDes')}
-					// 	bgColor={'white-color box-two-col'}
-					// 	tileImg={AssessmentImg}
-					// /> */}
+
+					{widgetData?.isActiveCycle ? (
+						<>
+							{widgetData?.isSelfAssessmentDone ? (
+								<>
+									<DashboardPillerBox
+										icon={<FinalAssessmentIcon />}
+										mainHead={t('performHead')}
+										subHead={'<Date>'}
+										description={t('performDes')}
+										bgColor={'white-color'}
+										feebackData={feebackData}
+										isAssessment={true}
+										type={'assessment'}
+										widgetData={widgetData}
+									/>
+								</>
+							) : (
+								<DashboardPillerBox
+									icon={<FinalAssessmentIcon />}
+									mainHead={t('performHead')}
+									subHead={widgetData?.performanceCycleName}
+									description={t('performDes')}
+									bgColor={'white-color'}
+									feebackData={feebackData}
+									isAssessment={true}
+									type={'assessment'}
+									widgetData={widgetData}
+								/>
+							)}
+							{widgetData?.isDirectReportees && (
+								<DashboardPillerBox
+									icon={<FinalAssessmentIcon />}
+									mainHead={t('performHead')}
+									subHead={t('directReportPending')}
+									description={t('performanceAssessment')}
+									bgColor={'white-color'}
+									feebackData={feebackData}
+									isAssessment={true}
+									type={'assessment'}
+									widgetData={widgetData}
+									isDirectReports={true}
+								/>
+							)}
+						</>
+					) : (
+						<>
+							<DashboardPillerBox
+								mainHead={t('finalAssessmentHead')}
+								description={t('finalAssessmentDes')}
+								bgColor={'white-color box-two-col'}
+								tileImg={AssessmentImg}
+							/>
+							<DashboardPillerBox
+								mainHead={t('finalAssessmentHead')}
+								description={t('finalAssessmentDes')}
+								bgColor={'white-color box-two-col'}
+								tileImg={AssessmentImg}
+							/>
+						</>
+					)}
 				</Box>
 				<Box className='landing-page-row landing-page-row-3'>
 					<Box className='recommended-courses white-box'>

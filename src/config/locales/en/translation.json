@@ -1253,5 +1253,8 @@
 	"viewCourse": "View Course",
 	"viewAllCourses": "View All Courses",
 	"remainingDays": "{{days}} days remaining for current week.",
-	"performsubText": "{{performsubText}}% to be considered for final rating"
+	"performsubText": "{{performsubText}}% to be considered for final rating",
+	"assessmentPending": "Assessment Pending",
+	"directReportPending": "Pending Direct Reports",
+	"performanceAssessment": "Performance Assessment"
 }

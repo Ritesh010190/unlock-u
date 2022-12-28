@@ -55,8 +55,8 @@ export const ReportsLineChart = (props) => {
 									y: !moment(new Date()).isAfter(new Date(date || new Date()))
 										? null
 										: progress
-										? parseInt(progress)
-										: 0,
+											? parseInt(progress)
+											: 0,
 									xLabel: xCategoryData,
 								});
 								categoriesData.push(xCategoryData);
@@ -67,8 +67,8 @@ export const ReportsLineChart = (props) => {
 									y: !moment(new Date()).isAfter(new Date(date || new Date()))
 										? null
 										: progress
-										? parseInt(progress)
-										: 0,
+											? parseInt(progress)
+											: 0,
 									xLabel: xCategoryData,
 								});
 							}
@@ -78,8 +78,8 @@ export const ReportsLineChart = (props) => {
 									y: !moment(new Date()).isAfter(new Date(date || new Date()))
 										? null
 										: progress
-										? parseInt(progress)
-										: 0,
+											? parseInt(progress)
+											: 0,
 									xLabel: xCategoryData,
 								});
 							}

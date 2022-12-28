@@ -11,6 +11,7 @@ import {
 	updateUserVersionAPI,
 	getRecommendedCoursesApi,
 	getDashboardWidgetDataApi,
+	getLandingFeedbackRequest1On1CountApi,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -334,5 +335,11 @@ export const getRecommendedCourses = (data) => {
 export const getDashboardWidgetsData = (data) => {
 	return () => {
 		return getDashboardWidgetDataApi(data);
+	};
+};
+
+export const getLandingFeedbackRequest1On1Count = (data) => {
+	return () => {
+		return getLandingFeedbackRequest1On1CountApi(data);
 	};
 };
