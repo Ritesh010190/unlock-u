@@ -45,7 +45,7 @@ export const AssessmentFormsDrawer: React.FC<any> = (props: any) => {
 									? t('cloneForms')
 									: assessmentTabSelected?.editDetails
 									? t('editForms')
-									: t('addForms')
+									: t('addForm')
 							}
 							value={1}
 							{...a11yProps(1)}

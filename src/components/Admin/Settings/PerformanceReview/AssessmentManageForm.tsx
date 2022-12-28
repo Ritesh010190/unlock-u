@@ -313,7 +313,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 										>
 											<span className='sortable-label'>
 												<span className='txt-wrap'>
-													{'Template Name'} <SortingIcon />
+													{t('formName')} <SortingIcon />
 												</span>
 											</span>
 										</Typography>
