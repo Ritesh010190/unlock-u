@@ -82,7 +82,7 @@ export const TeamsAssessment = (props: any) => {
 	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
 	const [listFilter, setListFilters] = useState<any>([]);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
-
+	console.log(performanceCycle);
 	useEffect(() => {
 		dispatch(resetTeamAssessmentList());
 		handleBack();
