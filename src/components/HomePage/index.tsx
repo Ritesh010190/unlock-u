@@ -15,6 +15,7 @@ import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { DashboardMyProgress } from './DashboardMyProgress';
 import { DashboardPillerBox } from './DashboardPillerBox';
 import {
+	DirectReportColorIcon,
 	FeedbackColorIcon,
 	FinalAssessmentIcon,
 	RequestColorIcon,
@@ -33,7 +34,7 @@ import {
 	updateRoute,
 } from '../../action/common';
 import { getMywalloffamedashboard } from '../../action/cfr';
-import { HOME, REPORTS } from '../../config/app-url';
+import { HOME, PERFORM, REPORTS } from '../../config/app-url';
 import { removeLocalStorageItem } from '../../services/StorageService';
 
 const Home: React.FC<any> = (props: any) => {
@@ -74,8 +75,13 @@ const Home: React.FC<any> = (props: any) => {
 		} else if (route === 'myOkrs') {
 			removeLocalStorageItem('backUrl');
 			dispatch(currentDashboardTab(0));
-			dispatch(updateRoute('/unlock-me'));
+			dispatch(updateRoute(HOME));
 			props.switchUser(e, 'user', HOME);
+		} else if (route === 'checkins') {
+			removeLocalStorageItem('backUrl');
+			dispatch(currentDashboardTab(1));
+			dispatch(updateRoute(PERFORM));
+			props.switchUser(e, 'user', PERFORM);
 		}
 	};
 
@@ -141,7 +147,7 @@ const Home: React.FC<any> = (props: any) => {
 						<DashboardMyProgress {...props} handleCardClick={handleCardClick} />
 					</Box>
 					<Box className='landing-checkin-section'>
-						{checkInData && <CheckinWidget {...props} checkInData={checkInData} />}
+						{checkInData && <CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />}
 					</Box>
 				</Box>
 				<Box
@@ -153,21 +159,23 @@ const Home: React.FC<any> = (props: any) => {
 				>
 					<DashboardPillerBox
 						icon={<FeedbackColorIcon />}
-						mainHead={'Feedback Request Pending'}
-						//subHead={'Pending'}
+						mainHead={'Feedback Request'}
+						subHead={'Pending'}
 						description={t('feedbackRequestBoxDes')}
 						feebackData={feebackData}
 						isAssessment={false}
 						type={'feedBackRequest'}
+						bgColor={'white-color'}
 					/>
 					<DashboardPillerBox
 						icon={<RequestColorIcon />}
-						mainHead={'1on1 Pending'}
-						//subHead={'Pending'}
+						mainHead={'1-on-1'}
+						subHead={'Pending'}
 						description={t('requestBoxDes')}
 						feebackData={feebackData}
 						isAssessment={false}
 						type={'requestOneOnOne'}
+						bgColor={'white-color'}
 					/>
 					<DashboardPillerBox
 						icon={<TaskColorIcon />}
@@ -178,13 +186,22 @@ const Home: React.FC<any> = (props: any) => {
 						isAssessment={false}
 						type={'taskLeft'}
 						checkInData={checkInData}
+						bgColor={'white-color'}
 					/>
 
 					{widgetData?.isActiveCycle ? (
 						<>
 							<DashboardPillerBox
 								icon={<FinalAssessmentIcon />}
-								mainHead={t('performHead')}
+								mainHead={
+									!widgetData.isSelfAssessmentDone || !widgetData.isManagerAssessmentDone
+										? t('performanceAssessment')
+										: widgetData.isSelfAssessmentDone && widgetData.isManagerAssessmentDone && !widgetData.finalScore
+										? t('performHead')
+										: widgetData.isSelfAssessmentDone && widgetData.isManagerAssessmentDone && widgetData.finalScore > 0
+										? t('finalPerformanceRating')
+										: ''
+								}
 								subHead={widgetData?.performanceCycleName}
 								description={t('performDes')}
 								bgColor={'white-color'}
@@ -196,10 +213,10 @@ const Home: React.FC<any> = (props: any) => {
 							/>
 							{widgetData?.isDirectReportees && (
 								<DashboardPillerBox
-									icon={<FinalAssessmentIcon />}
+									icon={<DirectReportColorIcon />}
 									mainHead={t('directReportPending')}
 									subHead={t('performanceAssessment')}
-									description={t('performanceAssessment')}
+									description={t('directReportDes')}
 									bgColor={'white-color'}
 									feebackData={feebackData}
 									isAssessment={true}

@@ -7,10 +7,12 @@ import CourseImg from '../../images/course-dummy-img.jpg';
 import { PerformReviewRolesIcon, TimeIcon } from '../../config/svg/CommonSvgIcon';
 import { BaseUnlockUToken, UnlockUServer } from '../../config/url';
 import { BackArrow } from '../../config/svg/GlobalSvg';
+import { getUserDetails } from '../../config/utils';
 
 export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [trendingCourses, setTrendingCourses] = useState([]);
+	const loginUser = getUserDetails();
 	let timeFormat = (n: any) => `0${(n / 60) ^ 0}`.slice(-2) + ':' + ('0' + (n % 60)).slice(-2);
 	useEffect(() => {
 		getTrendingCourses();
@@ -21,7 +23,7 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 		data.append('wstoken', BaseUnlockUToken);
 		data.append('wsfunction', 'core_user_get_trending_courses');
 		data.append('wsrestformat', 'json');
-		data.append('username', 'shivsingh3122@gmail.com');
+		data.append('username', loginUser.emailId);
 		//used fetch because of cors error
 		fetch(UnlockUServer, {
 			body: data,
@@ -30,7 +32,6 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 			.then((res: any) => res.json())
 			.then((coursesResponse: any) => {
 				if (coursesResponse?.length) {
-					console.log(coursesResponse);
 					setTrendingCourses(coursesResponse);
 				} else {
 					setTrendingCourses([]);

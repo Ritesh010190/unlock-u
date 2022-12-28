@@ -8,9 +8,9 @@ import { Enums } from '../../config/enums';
 
 export const CheckinWidget: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
-	const { checkInData } = props;
+	const { checkInData, handleCardClick } = props;
 	return (
-		<Box className='checkin-widget box-rectangle-info'>
+		<Box className='checkin-widget box-rectangle-info' onClick={(e) => handleCardClick(e, 'checkins')}>
 			{checkInData && (
 				<>
 					<Box className='box-head'>

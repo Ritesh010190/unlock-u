@@ -29,7 +29,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		data.append('wstoken', BaseUnlockUToken);
 		data.append('wsfunction', 'core_user_get_free_or_featured_courses');
 		data.append('wsrestformat', 'json');
-		data.append('username', 'shivsingh3122@gmail.com');
+		data.append('username', loginUser.emailId);
 		data.append('typeflag', 0);
 		fetch(UnlockUServer, {
 			body: data,
@@ -46,12 +46,12 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	};
 	function SampleNextArrow(props: any) {
 		const { className, style, onClick } = props;
-		return <OKRButton icon={<RightArrowIcon />} className={className}  handleClick={onClick} />;
+		return <OKRButton icon={<RightArrowIcon />} className={className} handleClick={onClick} />;
 	}
 
 	function SamplePrevArrow(props: any) {
 		const { className, style, onClick } = props;
-		return <OKRButton icon={<RightArrowIcon />} className={className}  handleClick={onClick} />;
+		return <OKRButton icon={<RightArrowIcon />} className={className} handleClick={onClick} />;
 	}
 	const settings = {
 		dots: false,
