@@ -838,14 +838,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						<Box className='admin-tabpanel-head'>
 							<Box className='admin-tabpanel-head-left'>
 								<Box className='setting-header-actions'>
-									<OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} />
+									{/* <OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} /> */}
 									{checkSupportPermissionType(supportModulePerform) ? (
 										<>
-											{/* <OKRButton
+											<OKRButton
 												handleClick={handleClickPerformReview}
 												className='settings-grey-btn active'
 												text={t('performReviewLevel')}
-											/> */}
+											/>
 											<OKRButton
 												handleClick={handleManageReviewForm}
 												className='btn-link'
