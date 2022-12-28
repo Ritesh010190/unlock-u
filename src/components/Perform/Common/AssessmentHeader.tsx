@@ -80,7 +80,6 @@ export const AssessmentHeader = (props: any) => {
 	};
 
 	const handleSelectFinalRating = (e: any, rating: any) => {
-		console.log(rating);
 		e.preventDefault();
 		let updateData = [...finalRatingList];
 		updateData[0].finalRatingId = rating.finalRatingId;
@@ -118,9 +117,15 @@ export const AssessmentHeader = (props: any) => {
 				>
 					<Box className='box-head'>
 						<SelfAssessmentIcon />
-						<Typography variant='h2'>
-							{employeeAssessmentResponse.selfAssessmentScore ? employeeAssessmentResponse.selfAssessmentScore : '- -'}
-						</Typography>
+						{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone ? (
+							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+						) : (
+							<Typography variant='h2'>
+								{employeeAssessmentResponse.selfAssessmentScore
+									? employeeAssessmentResponse.selfAssessmentScore
+									: '- -'}
+							</Typography>
+						)}
 					</Box>
 					<Box className='box-setting-des'>
 						{employeeAssessmentResponse.selfRatingPercentage && (
@@ -146,11 +151,13 @@ export const AssessmentHeader = (props: any) => {
 				>
 					<Box className='box-head'>
 						<ManagerAssessmentIcon />
-						<Typography variant='h2'>
+						{props.fromTeamAssessment && !employeeAssessmentResponse.isManagerAssessmentDone ? (
+							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+						) : (<Typography variant='h2'>
 							{employeeAssessmentResponse.managerAssessmentScore
 								? employeeAssessmentResponse.managerAssessmentScore
 								: '- -'}
-						</Typography>
+						</Typography>)}
 					</Box>
 					<Box className='box-setting-des'>
 						{employeeAssessmentResponse.managerRatingPercentage && (

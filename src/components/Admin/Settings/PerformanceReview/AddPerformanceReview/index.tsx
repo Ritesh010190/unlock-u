@@ -13,21 +13,16 @@ import { TemplateIcon } from '../../../../../config/svg/CommonSvgIcon';
 import { CompetencyRatingSettings } from './CompetencyRatingSettings';
 import { DeleteIcon, DraftIcon } from '../../../../../config/svg/CommonSvg';
 import { InformationMessage } from '../../../CommonComponent/InformationMessage';
-import {
-	checkSupportPermissionType,
-	formatDate,
-	formatFeedbackDate,
-	sortArrayOnDate,
-} from '../../../../../config/utils';
+import { checkSupportPermissionType, formatDate, formatFeedbackDate } from '../../../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	cycleDateOverlap,
-	performanceCycleCycle,
 	performanceRoleAssigned,
 	performanceRoleAssignedForCodeValue,
 } from '../../../../../action/adminSettings';
 import { getLocalStorageItem } from '../../../../../services/StorageService';
 import { supportModuleAlign } from '../../../AdminConstant';
+import { Enums } from '../../../../../config/enums';
 
 export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -39,8 +34,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		handleDeletePerformanceReviewForm,
 		setLoader,
 		loader,
+		selectedTemplateDetails,
+		selectedCoreValueTemplateDetails,
+		performanceReviewList,
 	} = props;
 
+	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
 	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -63,6 +62,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 	const [isDraftCreated, setIsDraftCreated] = useState<boolean>(false);
+	const [isFormFilled, setIsFormFilled] = useState<boolean>(false);
 	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const [performanceFormData, setPerformanceFormData] = useState<any>({});
@@ -71,6 +71,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [completeByError, setCompleteByError] = useState<any>(staticErrorObj);
 	const [totalValueCount, setTotalValueCount] = useState<number>(0);
 	const [minDateValue, setMinDateValue] = useState<any>(null);
+	const [completeByMinDateValue, setCompleteByMinDateValue] = useState<any>(new Date());
+	const [competencyRatingFormError, setCompetencyRatingFormError] = useState<any>(staticErrorObj);
 
 	useEffect(() => {
 		dispatch(performanceRoleAssigned(`ratingFormType=1`));
@@ -97,8 +99,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		} else if (type === 'Clone') {
 			performanceCycleExcludeEmployeeListDetails(editableDetails);
 			setIsDraftCreated(false);
+			// setIsFormFilled(true);
 		} else if (type === 'Edit') {
 			performanceCycleExcludeEmployeeListDetails(editableDetails);
+			// setIsFormFilled(true);
 			setIsDraftCreated(true);
 		} else if (type === 'View') {
 			performanceCycleExcludeEmployeeListDetails(editableDetails);
@@ -124,9 +128,90 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		setTotalValueCount(totalValue);
 	}, [performanceFormData]);
 
+	useEffect(() => {
+		const isPublish = checkIsPublishEnableOrNot();
+		const onGoingRec =
+			performanceReviewList && performanceReviewList.length > 0
+				? performanceReviewList.find((item: any) => item.status === Enums.TWO)
+				: null;
+		const reviewDate = onGoingRec?.reviewDate || new Date(); // '2022-12-26T00:00:00';
+		const diff = moment(new Date(formatDate(reviewDate))).diff(new Date(formatDate(new Date()))) >= 0;
+		if (type === 'Edit' && editableDetails?.status === Enums.TWO) {
+			setIsFormFilled(true);
+		} else {
+			setIsFormFilled(isPublish && diff === false ? true : false);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [
+		performanceFormData,
+		selectedDateRange,
+		completeByDate,
+		selectedTemplateDetails,
+		selectedCoreValueTemplateDetails,
+		competencyRatingSettingTabValue,
+	]);
+
+	const checkIsPublishEnableOrNot = () => {
+		let isPublish = false;
+		if (performanceFormData?.performanceReviewName && performanceFormData?.managerRatingPercentage) {
+			if (performanceFormData?.isOkrProgressPercentage) {
+				if (performanceFormData?.okrProgressPercentage) {
+					isPublish = true;
+				} else {
+					isPublish = false;
+				}
+			} else {
+				isPublish = true;
+			}
+
+			if (performanceFormData?.isSelfRatingPercentage) {
+				if (performanceFormData?.selfRatingPercentage) {
+					isPublish = true;
+				} else {
+					isPublish = false;
+				}
+			} else {
+				isPublish = true;
+			}
+		} else {
+			isPublish = false;
+		}
+		// ====================================
+		if (selectedDateRange) {
+			isPublish = true;
+		} else {
+			isPublish = false;
+		}
+		// ====================================
+		if (completeByDate) {
+			isPublish = true;
+		} else {
+			isPublish = false;
+		}
+		// ====================================
+		if (
+			competencyRatingSettingTabValue === 0 &&
+			selectedTemplateDetails?.map((item: any) => item?.ratingFormDetails).filter((item: any) => item).length ===
+				performanceReviewRoleList?.entityList?.length
+		) {
+			isPublish = true;
+		} else if (
+			competencyRatingSettingTabValue === 1 &&
+			selectedCoreValueTemplateDetails?.map((item: any) => item?.ratingFormDetails).filter((item: any) => item)
+				.length === performanceReviewCoreValueList?.entityList?.length
+		) {
+			isPublish = true;
+		} else {
+			isPublish = false;
+		}
+		return isPublish;
+	};
+
 	const getPerformanceReviewCycle = async () => {
 		const minDefaultDateValue = new Date();
-		minDefaultDateValue.setMonth(minDefaultDateValue.getMonth() - 12);
+		minDefaultDateValue.setMonth(minDefaultDateValue.getMonth() - 18);
+		setMinDateValue(minDefaultDateValue);
+		/*
 		try {
 			const response: any = await dispatch(performanceCycleCycle());
 			if (response && response?.data && response?.data?.status === 200) {
@@ -149,6 +234,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		} catch (error) {
 			setMinDateValue(minDefaultDateValue);
 		}
+		*/
 	};
 
 	const performanceCycleExcludeEmployeeListDetails = async (cycleDetails: any) => {
@@ -175,11 +261,19 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				: null
 		);
 		setCompleteBy(cycleDetails?.reviewDate ? moment(new Date(cycleDetails?.reviewDate)) : null);
+		const diff = moment(new Date(formatDate(cycleDetails?.endDate))).diff(new Date(formatDate(new Date()))) >= 0;
+		if (diff) {
+			setCompleteByMinDateValue(new Date(cycleDetails?.endDate));
+		} else {
+			setCompleteByMinDateValue(new Date());
+		}
 	};
 	const handleDateOverlapCheck = async (range: any, start: any, end: any) => {
 		if (range && start && end) {
 			setLoader(true);
-			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}`; // 12-02-2222 12-02-2222
+			const diff = moment(new Date(formatDate(end))).diff(new Date(formatDate(new Date()))) >= 0;
+
+			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}`;
 			const response: any = await dispatch(cycleDateOverlap(queryParams));
 			if (response) {
 				if (response?.data && response?.data?.status === 200) {
@@ -187,6 +281,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					if (entity && isSuccess) {
 						range && setSelectedDateRange(range);
 						setCompleteBy(null);
+						if (diff) {
+							setCompleteByMinDateValue(new Date(end));
+						} else {
+							setCompleteByMinDateValue(new Date());
+						}
 					} else {
 						const { messageList } = response.data;
 						const keys = Object.keys(messageList);
@@ -246,6 +345,30 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			});
 
 			return false;
+		}
+
+		if (
+			competencyRatingSettingTabValue === 0 &&
+			selectedTemplateDetails.length !== performanceReviewRoleList?.entityList?.length
+		) {
+			setCompetencyRatingFormError({
+				error: 'Please select rating form for all the roles listed',
+				helperText: 'Please select rating form for all the roles listed',
+				type: 'ratingForm',
+			});
+			return false;
+		}
+
+		if (
+			competencyRatingSettingTabValue === 1 &&
+			selectedCoreValueTemplateDetails.length !== performanceReviewCoreValueList?.entityList?.length
+		) {
+			setCompetencyRatingFormError({
+				error: 'Please select rating form for all the roles listed',
+				helperText: 'Please select rating form for all the roles listed',
+				type: 'ratingForm',
+			});
+			return false;
 		} else {
 			return true;
 		}
@@ -253,16 +376,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const submitPerformanceReviewCreateRequest = async (statusType: number) => {
 		if (validateForm() && totalValueCount === 100) {
 			setLoader(true);
-			setCycleDurationError({
-				error: '',
-				helperText: '',
-				type: '',
-			});
-			setCompleteByError({
-				error: '',
-				helperText: '',
-				type: '',
-			});
+			setCycleDurationError(staticErrorObj);
+			setCompleteByError(staticErrorObj);
+			setCompetencyRatingFormError(staticErrorObj);
+
 			const startDate = selectedDateRange?.start?._d || new Date();
 			const endDate = selectedDateRange?.end?._d || new Date();
 			const reviewDate = completeByDate?._d || new Date();
@@ -280,9 +397,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				ratingFormType: 1,
 				performanceRoleLinkedFormRequest: [],
 				excludedEmployeeId: performanceFormData?.excludedEmployeeId,
+				status: statusType,
 			};
 			if (type === 'Edit' && editableDetails) {
-				requestPayload.status = statusType;
 				requestPayload.performanceCycleId = editableDetails?.performanceCycleId || 0;
 			}
 
@@ -340,6 +457,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const deletePerformance = (e: any) => {
 		!loader && handleDeletePerformanceReviewForm(performanceFormData, editableDetails, type);
 	};
+	const handleBackButtonOnClick = () => {
+		setCycleDurationError(staticErrorObj);
+		setCompleteByError(staticErrorObj);
+		setCompetencyRatingFormError(staticErrorObj);
+		handleBackButtonClick();
+	};
 
 	return (
 		<Box className='add-perform-review'>
@@ -347,7 +470,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				<Box className='admin-tabpanel-head'>
 					<Box className='back-to-main'>
 						<Typography variant='body2'>
-							<Link id='back-btn' onClick={handleBackButtonClick}>
+							<Link id='back-btn' onClick={handleBackButtonOnClick}>
 								<BackArrow /> {t('back')}
 							</Link>
 						</Typography>
@@ -384,6 +507,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					curCycleData={curCycleData}
 					minDateValue={minDateValue}
 					maxDateValue={maxDateValue}
+					completeByMinDateValue={completeByMinDateValue}
 				/>
 			</Box>
 			<Box className={`perform-card perform-input-stream ${totalValueCount === 100 ? '' : 'iserror'}`}>
@@ -414,6 +538,13 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						text={t('mngRatingForm')}
 					/>
 				</Box>
+				{competencyRatingFormError &&
+				competencyRatingFormError?.type === 'ratingForm' &&
+				competencyRatingFormError?.helperText ? (
+					<InformationMessage messageText={competencyRatingFormError?.helperText} icon={true} />
+				) : (
+					<></>
+				)}
 				<CompetencyRatingSettings
 					{...props}
 					performanceFormData={performanceFormData}
@@ -423,34 +554,48 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					performanceReviewRoleError={performanceReviewRoleError}
 					performanceReviewCoreValueList={performanceReviewCoreValueList}
 					performanceReviewCoreValueError={performanceReviewCoreValueError}
+					competencyRatingFormError={competencyRatingFormError}
 				/>
 			</Box>
 			<Box className='add-perform-action'>
-				<OKRButton
-					disabled={!isDraftCreated || loader}
-					icon={<DeleteIcon />}
-					handleClick={deletePerformance}
-					className={'btn-link'}
-					id={'btn-delete'}
-					text={t('delete')}
-				/>
-				<Box>
+				{!isDraftCreated || loader ? (
+					<Typography className={'btn-link'} style={{ visibility: 'hidden' }}></Typography>
+				) : (
 					<OKRButton
-						icon={<DraftIcon />}
-						disabled={type === 'View' || loader ? true : false}
-						handleClick={savePerformanceAsDraft}
+						disabled={!isDraftCreated || loader}
+						icon={<DeleteIcon />}
+						handleClick={deletePerformance}
 						className={'btn-link'}
-						id={'btn-save-draft'}
-						text={t('saveDraft')}
+						id={'btn-delete'}
+						text={t('delete')}
 					/>
-					<OKRButton
-						disabled={!isDraftCreated || type === 'View' || loader ? true : false}
-						handleClick={savePerformanceAsPublish}
-						className={'btn-primary'}
-						id={'btn-publish'}
-						text={t('publishLabel')}
-					/>
-				</Box>
+				)}
+				{type !== 'View' ? (
+					<Box>
+						<OKRButton
+							icon={<DraftIcon />}
+							disabled={loader ? true : false}
+							handleClick={savePerformanceAsDraft}
+							className={'btn-link'}
+							id={'btn-save-draft'}
+							text={t('saveDraft')}
+						/>
+
+						{isFormFilled ? (
+							<OKRButton
+								disabled={!isFormFilled || loader ? true : false}
+								handleClick={savePerformanceAsPublish}
+								className={'btn-primary'}
+								id={'btn-publish'}
+								text={t('publishLabel')}
+							/>
+						) : (
+							<></>
+						)}
+					</Box>
+				) : (
+					<></>
+				)}
 			</Box>
 		</Box>
 	);
