@@ -55,6 +55,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 			  }
 			: staticData
 	);
+	const [localArrList, setLocalArrList] = useState<any>(null);
 	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '' });
 	/*
 	useEffect(() => {
@@ -88,11 +89,14 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 	*/
 	const handleDrawerClose = (event: any, type: string) => {
 		if (type === 'exclude') {
+			setExcludedUseList(localArrList);
 			setPerformanceFormData({
 				...performanceFormData,
-				excludedEmployeeId: excludedUseList?.raisedForId,
-				excludedUsersList: excludedUseList?.selectedUser,
+				excludedEmployeeId: localArrList?.raisedForId,
+				excludedUsersList: localArrList?.selectedUser,
 			});
+		} else if (type === 'cancel' || type === 'close') {
+			setExcludedUseList(excludedUseList);
 		}
 		setOpenUserDrawer({ open: false, type: '' });
 	};
@@ -283,6 +287,8 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								{...props}
 								excludedUseList={excludedUseList}
 								setExcludedUseList={setExcludedUseList}
+								localArrList={localArrList}
+								setLocalArrList={setLocalArrList}
 								drawerType={openUserDrawer?.type || 'AddEdit'}
 							/>
 						</Box>
