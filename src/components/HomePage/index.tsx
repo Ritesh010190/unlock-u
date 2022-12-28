@@ -132,9 +132,12 @@ const Home: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='landing-page-row landing-page-row-3'>
 					<Box className='recommended-courses white-box'>
-						<Typography variant='h4' className='font-weight-normal'>
-							{t('recommendedCourses')}
-						</Typography>
+						<Box className='recommended-head'>
+							<Typography variant='h4' className='font-weight-normal'>
+								{t('recommendedCourses')}
+							</Typography>
+						</Box>
+
 						<DashboardRecommendedCourses {...props} />
 					</Box>
 					<Box className='to-do-courses white-box'>

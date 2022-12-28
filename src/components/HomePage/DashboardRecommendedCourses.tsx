@@ -12,6 +12,7 @@ import { BaseUnlockUToken, UnlockUServer } from '../../config/url';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 
 export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
@@ -43,7 +44,15 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 				}
 			});
 	};
+	function SampleNextArrow(props: any) {
+		const { className, style, onClick } = props;
+		return <OKRButton icon={<RightArrowIcon />} className={className}  handleClick={onClick} />;
+	}
 
+	function SamplePrevArrow(props: any) {
+		const { className, style, onClick } = props;
+		return <OKRButton icon={<RightArrowIcon />} className={className}  handleClick={onClick} />;
+	}
 	const settings = {
 		dots: false,
 		infinite: true,
@@ -51,6 +60,8 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		slidesToShow: 2,
 		slidesToScroll: 2,
 		cssEase: 'linear',
+		nextArrow: <SampleNextArrow />,
+		prevArrow: <SamplePrevArrow />,
 	};
 
 	const handleViewCourse = (e: any, courseLink: any) => {
@@ -64,29 +75,37 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 					<Slider {...settings}>
 						{recommendedCourses.map((course: any, index: any) => (
 							<Box key={index} className='slider-row'>
-								<Box className='courses-img'>
-									<img src={course.image_path} alt={course.fullname} />
-								</Box>
-								<Box className='courses-content'>
-									<Box className='content-top'>
-										<Typography variant='h4'>{course.fullname}</Typography>
-										<Typography variant='h5' className='font-weight-normal'>
-											{course.content_description}
-										</Typography>
+								<Box className='slider-row-inner'>
+									<Box className='courses-img'>
+										<img src={course.image_path} alt={course.fullname} />
 									</Box>
-									<Box className='content-bottom'>
-										<Box className='courses-status'>
-											<Typography variant='h6'>
-												{/* <TimeIcon /> 01:15 mins */}
-												<TimeIcon /> {course.content_duration ? course.content_duration : ''}
-											</Typography>
+									<Box className='courses-content'>
+										<Box className='content-top'>
+											<Typography variant='h4'>{course.fullname}</Typography>
+											{course.content_description.length > 150 ? (
+												<Typography variant='h5' className='font-weight-normal'>
+													{course.content_description.substring(0, 150)}...
+												</Typography>
+											) : (
+												<Typography variant='h5' className='font-weight-normal'>
+													{course.content_description}
+												</Typography>
+											)}
 										</Box>
-										<OKRButton
-											handleClick={(e) => handleViewCourse(e, course.course_link)}
-											className='btn-link view-course-btn'
-											icon={<BackArrow />}
-											text={'View Course'}
-										/>
+										<Box className='content-bottom'>
+											<Box className='courses-status'>
+												<Typography variant='h6'>
+													{/* <TimeIcon /> 01:15 mins */}
+													<TimeIcon /> {course.content_duration ? course.content_duration : ''}
+												</Typography>
+											</Box>
+											<OKRButton
+												handleClick={(e) => handleViewCourse(e, course.course_link)}
+												className='btn-link view-course-btn'
+												icon={<BackArrow />}
+												text={'View Course'}
+											/>
+										</Box>
 									</Box>
 								</Box>
 							</Box>

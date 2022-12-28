@@ -70,6 +70,9 @@
 	.white-box {
 		padding: 20px;
 	}
+	.recommended-head {
+		padding-left: 10px;
+	}
 }
 .landing-page-row-2 {
 	.box-rectangle-info {
@@ -214,65 +217,69 @@
 /**course list css start here**/
 .course-list {
 	margin-top: 15px;
+	.view-course-btn {
+		margin-top: 5px;
+		height: auto;
+		font-size: $font-size-h6;
+		font-weight: $font-weight-bold;
+		line-height: $line-height3;
+		svg {
+			@include transform(rotate(180deg));
+			path {
+				stroke-width: 0.5px;
+				stroke: $color-primary1;
+			}
+		}
+	}
+	.courses-img {
+		width: calc(35% - 15px);
+		margin-right: 15px;
+		position: relative;
+
+		img,
+		svg {
+			width: 100%;
+			max-width: 100%;
+			@include border-radius(6px 0px 0 6px);
+		}
+	}
+	.courses-content {
+		width: 65%;
+		padding: 5px 0;
+		@include flex;
+		@include justify-content(space-between);
+		@include flex-direction(column);
+		.courses-status {
+			//@include flex;
+			margin-top: 5px;
+			h6 {
+				margin-right: 20px;
+				@include flex;
+				@include align-items(center);
+				&:last-child {
+					margin-right: 0px;
+				}
+				svg {
+					width: 14px;
+					height: 14px;
+					margin-right: 5px;
+					path {
+						fill: $color-secondary1;
+					}
+				}
+			}
+		}
+	}
 	ul {
 		li {
 			padding: 0px;
-			@include justify-content(space-between);
-			@include align-items(flex-start);
+			//@include justify-content(space-between);
+			@include align-items(initial);
 			background: $color-editor-bar;
 			@include border-radius(6px);
 			margin-bottom: 5px;
 			&:last-child {
 				margin-bottom: 0px;
-			}
-			.courses-img {
-				width: calc(35% - 15px);
-				margin-right: 15px;
-				position: relative;
-				//min-width: 100px;
-				height: 100%;
-				min-height: 100px;
-				img,
-				svg {
-					width: 100%;
-					max-width: 100%;
-					@include border-radius(6px 0px 0 6px);
-					position: absolute;
-					height: 100%;
-					object-fit: cover;
-					top: 0px;
-					left: 0px;
-				}
-			}
-			.courses-content {
-				width: 65%;
-
-				padding: 5px;
-				//flex: 1;
-				height: 100%;
-				@include flex;
-				@include justify-content(space-between);
-				@include flex-direction(column);
-				.courses-status {
-					@include flex;
-					margin-top: 5px;
-					h6 {
-						margin-right: 20px;
-						@include flex;
-						@include align-items(center);
-						&:last-child {
-							margin-right: 0px;
-						}
-						svg {
-							width: 14px;
-							height: 14px;
-							margin-right: 5px;
-							path {
-								fill: $color-secondary1;
-							}
-						}
-					}
-				}
 			}
 		}
 	}
@@ -283,9 +290,7 @@
 /**to do courses css start here**/
 .to-do-courses {
 	position: relative;
-	padding-bottom: 55px !important;
 	width: 30%;
-
 	.view-all-courses-btn {
 		width: calc(100% + 1.4px);
 		margin: 0px;
@@ -296,55 +301,92 @@
 		left: 0px;
 	}
 	.course-list {
+		position: relative;
+		height: calc(100% - 37px);
+		.courses-img {
+			max-width: 84px;
+		}
 		ul {
-			max-height: 205px;
+			max-height: 100%;
 			overflow: auto;
+			position: absolute;
+			width: 100%;
+			left: 0px;
+			top: 0px;
 			@include custom-scrollbar;
+			.courses-content {
+				h4 {
+					max-width: 100%;
+					text-overflow: ellipsis;
+					overflow: hidden;
+					white-space: nowrap;
+				}
+			}
 		}
 	}
 }
 .recommended-courses {
-	//flex: 1 1;
 	margin-right: 10px;
-	max-width: 70%;
-	// .slick-slider{
-	// 	width: 965px;
-	// 	.slick-slide{
-	// 		width: 50%;
-	// 	}
-	// }
-	.slider-row {
-		width: 250px;
+	max-width: calc(70% - 10px);
+	width: calc(70% - 10px);
+	padding: 20px 10px !important;
+	.slick-arrow {
+		position: absolute;
+		right: 50px;
+		width: 30px;
+		height: 30px;
+		@include border-radius(100%);
+		background: $color-bg-tabscroller;
+		left: auto;
+		top: -27px;
+		padding: 0px;
+		svg {
+			width: 14px;
+			height: 14px;
+		}
+		&.slick-next {
+			right: 10px;
+		}
+		&.slick-prev {
+			svg {
+				@include transform(rotate(180deg));
+			}
+		}
+		&::after,
+		&::before {
+			display: none;
+		}
+	}
+	.slick-slide {
+		.slider-row {
+			padding: 0 10px;
+		}
 	}
 	.course-list {
-		//height: calc(100% - 50px);
 		.courses-img {
-			img,
-			svg {
+			width: 100%;
+			margin: 0px 0 10px;
+			position: relative;
+			height: 130px;
+
+			img {
 				max-width: 100%;
 				width: 100%;
 				@include border-radius(6px);
+				position: absolute;
+				height: 100%;
+				object-fit: cover;
+				top: 0px;
+				left: 0px;
 			}
 		}
 		.courses-content {
+			width: 100%;
 			h4 {
 				margin-bottom: 10px;
 			}
 		}
-		.view-course-btn {
-			margin-top: 20px;
-			height: auto;
-			font-size: $font-size-h5;
-			font-weight: $font-weight-bold;
-			line-height: $line-height3;
-			svg {
-				@include transform(rotate(180deg));
-				path {
-					stroke-width: 0.5px;
-					stroke: $color-primary1;
-				}
-			}
-		}
+
 		.content-bottom {
 			margin-top: 15px;
 		}
@@ -374,4 +416,12 @@
 }
 .on-track-text {
 	color: $color-on-track !important;
+}
+
+@media screen and (max-width: 1400px) {
+	// .to-do-courses {
+	// 	.course-list {
+	// 		height: calc(100% - 72px);
+	// 	}
+	// }
 }
