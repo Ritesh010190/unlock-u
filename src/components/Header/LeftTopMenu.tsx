@@ -285,6 +285,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							btnTooltip={t('performanceLabel')}
 							btnId={'perform-link'}
 							isActive={props.currentRoute === PERFORM}
+							btnText={
+								<Badge
+									invisible={!performanceAlert && !performanceAlert?.isAlert}
+									variant='dot'
+									className='dot-bubble'
+									overlap='circular'
+								></Badge>
+							}
 							children={
 								<List className='left-sub-menu' disablePadding>
 									<ListItem
