@@ -35,10 +35,10 @@ export const MeetingList = (props: any) => {
 				<List component='ul'>
 					<ListItem className='meeting-col1'>
 						<Typography
-							onClick={(e) => sortUserList(e, 'name')}
-							className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+							// onClick={(e) => sortUserList(e, 'name')}
+							// className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+							className={'sort-title'}
 							variant='body2'
-							id={'performance-review-name'}
 						>
 							<span className='sortable-label'>
 								<span className='txt-wrap'>{t('1-on-1 With')}</span> <SortingIcon />
@@ -47,8 +47,9 @@ export const MeetingList = (props: any) => {
 					</ListItem>
 					<ListItem className='meeting-col2'>
 						<Typography
-							onClick={(e) => sortUserList(e, 'name')}
-							className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+							// onClick={(e) => sortUserList(e, 'name')}
+							// className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+							className={'sort-title'}
 							variant='body2'
 						>
 							<span className='sortable-label'>
@@ -58,8 +59,8 @@ export const MeetingList = (props: any) => {
 					</ListItem>
 					<ListItem className='meeting-col3'>
 						<Typography
-							onClick={(e) => sortUserList(e, 'name')}
-							className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+							onClick={(e) => sortUserList(e, 'createdOn')}
+							className={sortingColumn === 'createdOn' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 							variant='body2'
 						>
 							<span className='sortable-label'>
@@ -69,8 +70,8 @@ export const MeetingList = (props: any) => {
 					</ListItem>
 					<ListItem className='meeting-col4'>
 						<Typography
-							onClick={(e) => sortUserList(e, 'name')}
-							className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+							onClick={(e) => sortUserList(e, 'updatedOn')}
+							className={sortingColumn === 'updatedOn' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 							variant='body2'
 						>
 							<span className='sortable-label'>

@@ -25,14 +25,20 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getOneOnOneList, getOneOnOneListDirect } from '../../../action/oneOnOneRequest';
 import { Enums } from '../../../config/enums';
 import { UserSearchListPopover } from '../../Common/UserSearchListPopover';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import { formatOneOnOneRequestDate, getUserDetails } from '../../../config/utils';
 
 export const Request1on1 = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+
+	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
+	const userDetail = getUserDetails();
+
 	const { oneOnOneRequestList, oneOnOneRequestListError, oneOnOneRequestListPending } = useSelector(
 		(state: any) => state.oneOnOneRequestReducer
 	);
-	console.log('Request1on1 ===>', oneOnOneRequestList, oneOnOneRequestListError, oneOnOneRequestListPending);
+	// console.log('Request1on1 ===>', oneOnOneRequestList, oneOnOneRequestListError, oneOnOneRequestListPending);
 
 	const [loader, setLoader] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
@@ -70,18 +76,33 @@ export const Request1on1 = (props: any) => {
 
 	useEffect(() => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
-		// setLoader(true);
-		// setPageIndex(1);
-		// getOneOnOneRequestListDetails({
-		// 	pageIndex: 1,
-		// 	sortingText: sortingColumn,
-		// 	order: sortOrder,
-		// 	finder: searchTextArray,
-		// 	pageSize: pageSize,
-		// });
+		setLoader(true);
+		setPageIndex(1);
+		genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+	const genericRequestOneOnOneGetCall = (
+		pgIndex: number,
+		sortColumnVal: string,
+		sortOrderVal: string,
+		searchTextArrayVal: any,
+		pageSizeVal: number
+	) => {
+		console.log('Request1on1 ==> currentUser ===>', currentUser);
+		console.log('Request1on1 ==> userDetail ===>', userDetail);
+		getOneOnOneRequestListDetails({
+			pageIndex: pgIndex || 1,
+			sortingText: sortColumnVal || sortingColumn,
+			order: sortOrderVal || sortOrder,
+			finder: searchTextArrayVal || searchTextArray,
+			pageSize: pageSizeVal || pageSize,
+			employeeId: 0, // userDetail?.employeeId
+			startDate: formatOneOnOneRequestDate(new Date()),
+			endDate: formatOneOnOneRequestDate(new Date()),
+			status: 0, // 0 for All, 1 for completed and 2 for not completed
+		});
+	};
 	const getOneOnOneRequestListDetails = async (requestPayload: any) => {
 		try {
 			const response: any = await dispatch(getOneOnOneListDirect(requestPayload));
@@ -89,9 +110,9 @@ export const Request1on1 = (props: any) => {
 				if (response && response.data && response.data.status === 200) {
 					const { entity } = response.data;
 					if (entity) {
-						const { records } = entity || {};
-						if (records && records.length) {
-							const updatedData = { records: records };
+						const { oneToOneDetails } = entity || {};
+						if (oneToOneDetails && oneToOneDetails.length) {
+							const updatedData = oneToOneDetails;
 							setOneOnOneList(updatedData);
 							setTotalUser(entity && entity.totalRecords);
 						} else {
@@ -250,6 +271,7 @@ export const Request1on1 = (props: any) => {
 		if (validateDetails()) {
 			const requestPayload = { ...formData };
 			delete requestPayload?.selectedUser;
+			delete requestPayload?.isError;
 			console.log('RequestOneOnOneForm ===> ', requestPayload);
 			// setRequestOneOnOneDrawer({ open: false, type: '' });
 		}
