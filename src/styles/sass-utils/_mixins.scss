@@ -36,6 +36,11 @@
 	-ms-flex-flex-direction: $value;
 	flex-direction: $value;
 }
+@mixin flex-item($value) {
+	-webkit-flex: $value;
+	-ms-flex: $value;
+	flex: $value;
+}
 @mixin transition-default {
 	transition: all ease-in-out 0.25s;
 	-webkit-transition: all ease-in-out 0.25s;

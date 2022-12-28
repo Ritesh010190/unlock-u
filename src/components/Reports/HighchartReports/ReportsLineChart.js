@@ -21,6 +21,7 @@ export const ReportsLineChart = (props) => {
 		titleText,
 		xAxisText,
 		yAxisText,
+		chartHight,
 	} = props;
 	const { t } = useTranslation();
 	const [chartDetails, setChartDetails] = useState(null);
@@ -54,8 +55,8 @@ export const ReportsLineChart = (props) => {
 									y: !moment(new Date()).isAfter(new Date(date || new Date()))
 										? null
 										: progress
-										? parseInt(progress)
-										: 0,
+											? parseInt(progress)
+											: 0,
 									xLabel: xCategoryData,
 								});
 								categoriesData.push(xCategoryData);
@@ -66,8 +67,8 @@ export const ReportsLineChart = (props) => {
 									y: !moment(new Date()).isAfter(new Date(date || new Date()))
 										? null
 										: progress
-										? parseInt(progress)
-										: 0,
+											? parseInt(progress)
+											: 0,
 									xLabel: xCategoryData,
 								});
 							}
@@ -77,8 +78,8 @@ export const ReportsLineChart = (props) => {
 									y: !moment(new Date()).isAfter(new Date(date || new Date()))
 										? null
 										: progress
-										? parseInt(progress)
-										: 0,
+											? parseInt(progress)
+											: 0,
 									xLabel: xCategoryData,
 								});
 							}
@@ -90,7 +91,7 @@ export const ReportsLineChart = (props) => {
 			const columnWithGroupedChartData = {
 				chart: {
 					type: 'areaspline',
-					height: '322',
+					height: chartHight || '322',
 				},
 				credits: {
 					enabled: false,
@@ -226,7 +227,7 @@ export const ReportsLineChart = (props) => {
 					rules: [
 						{
 							condition: {
-								maxWidth: 400,
+								maxWidth: 360,
 							},
 							chartOptions: {
 								plotOptions: {

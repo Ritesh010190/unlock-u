@@ -776,6 +776,14 @@ body {
 		padding-left: 25px;
 		padding-right: 25px;
 	}
+	&.page-subheader-dashboard {
+		position: static !important;
+		.page-subheader-inner {
+			&:after {
+				display: none;
+			}
+		}
+	}
 	&.alignment-page-subheader {
 		padding: 0;
 		z-index: initial;
