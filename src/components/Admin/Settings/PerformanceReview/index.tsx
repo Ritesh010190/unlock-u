@@ -1186,9 +1186,21 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 							/>
 						</Box>
 					}
-					saveButtonText={openAssessmentForm?.ratingFormType !== 'direct' ? t('publishLabel') : 'Done'}
+					saveButtonText={
+						openAssessmentForm?.ratingFormType !== 'direct'
+							? assessmentTabSelected?.editDetails && assessmentTabSelected?.editDetails?.isPublish
+								? t('saveBtn')
+								: t('publishLabel')
+							: 'Done'
+					}
 					rightCloseBtn={false}
-					isSaveDraft={assessmentTabSelected?.activeTab === 1 ? true : false}
+					isSaveDraft={
+						assessmentTabSelected?.activeTab === 1
+							? assessmentTabSelected?.editDetails && assessmentTabSelected?.editDetails?.isPublish
+								? false
+								: true
+							: false
+					}
 					isSaveButtonVisible={
 						assessmentTabSelected?.activeTab === 0 && openAssessmentForm?.ratingFormType !== 'direct' ? false : true
 					}
