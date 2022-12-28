@@ -8,6 +8,7 @@ import { PerformReviewRolesIcon, TimeIcon } from '../../config/svg/CommonSvgIcon
 import { BaseUnlockUToken, UnlockUServer } from '../../config/url';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { getUserDetails } from '../../config/utils';
+import moment from 'moment';
 
 export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -43,6 +44,10 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 		window.open(courseLink, '_blank');
 	};
 
+	const formatInDate = (timeStamp: any) => {
+		return moment.unix(timeStamp).format('MMMM D, YYYY');
+	};
+
 	return (
 		<Box className='course-list'>
 			<List disablePadding>
@@ -57,9 +62,20 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 								<Typography variant='h4'>{course.fullname}</Typography>
 								<Box className='content-bottom'>
 									<Box className='courses-status'>
-										<Typography variant='h6'>
-											<TimeIcon /> {course.content_duration ? `${timeFormat(course.content_duration)} mins` : ''}
-										</Typography>
+										{course.batch_startdate ? (
+											<Typography variant='h6'>
+												<TimeIcon /> {formatInDate(course.batch_startdate)} /{' '}
+												{course.content_duration ? `${timeFormat(course.content_duration)} mins` : ''}
+											</Typography>
+										) : (
+											<>
+												{course.content_duration > 0 && (
+													<Typography variant='h6'>
+														<TimeIcon /> {course.content_duration ? `${timeFormat(course.content_duration)} mins` : ''}
+													</Typography>
+												)}
+											</>
+										)}
 										<OKRButton
 											handleClick={(e) => handleViewCourse(e, course.redirect_link)}
 											className='btn-link view-course-btn'

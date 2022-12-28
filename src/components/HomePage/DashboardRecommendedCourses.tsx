@@ -19,6 +19,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	const loginUser = getUserDetails();
 	const { t } = useTranslation();
 	const [recommendedCourses, setRecommendedCourses] = useState([]);
+	let timeFormat = (n: any) => `0${(n / 60) ^ 0}`.slice(-2) + ':' + ('0' + (n % 60)).slice(-2);
 
 	useEffect(() => {
 		getCourses();
@@ -95,8 +96,12 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 										<Box className='content-bottom'>
 											<Box className='courses-status'>
 												<Typography variant='h6'>
-													{/* <TimeIcon /> 01:15 mins */}
-													<TimeIcon /> {course.content_duration ? course.content_duration : ''}
+													{course.content_duration > 0 && (
+														<>
+															<TimeIcon />
+															{course.content_duration ? `${timeFormat(course.content_duration)} mins` : ''}
+														</>
+													)}
 												</Typography>
 											</Box>
 											<OKRButton
