@@ -65,7 +65,7 @@ function SimpleDialog(props) {
 					//id='close-icon'
 					icon={<CloseIcon />}
 					className='close-icon'
-					hanldeClick={(e) => openAboutUs(e, false)}
+					onClick={(e) => openAboutUs(e, false)}
 				/>
 			</Box>
 

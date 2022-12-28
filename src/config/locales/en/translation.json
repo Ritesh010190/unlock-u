@@ -1240,5 +1240,6 @@
 	"recognizePostPlaceholder":"Who do you want to recognize?",
 	"assessmentNoteText":"Note: You can modify your responses multiple times before submitting. Your manager and HR will be able to see your assessment responses.",
 	"saveSubmitLater":"Save and Submit Later",
-	"myPostsLevel":"Only My Posts"
+	"myPostsLevel":"Only My Posts",
+	"likedLevel":"Liked"
 }

@@ -1,10 +1,10 @@
 @import '../../../styles/sass-utils/variables';
-.recognize-area {
+.recog-area {
 	padding: 30px 0;
-	.recognize-user-info {
+	.recog-user-info {
 		margin-right: 10px;
 	}
-	.recognize-people-info {
+	.recog-people-info {
 		@include flex;
 		@include align-items(center);
 		padding-bottom: 20px;
@@ -16,24 +16,24 @@
 			@include align-items(center);
 		}
 	}
-	.recognize-post-area {
+	.recog-post-area {
 		@include flex;
 		@include justify-content(space-between);
-		.recognize-post-left {
+		.recog-post-left {
 			width: 69%;
-			.recognize-create-post-wall {
+			.recog-create-post-wall {
 				@include flex;
 				margin-bottom: 20px;
 				padding: 30px;
 				background: $color-bg-form;
 				border: 1.4px solid $color-border-tile;
 				@include border-radius(6px);
-				.recognize-create-post {
+				.recog-create-post {
 					flex: 1;
-					.recognize-user-search {
+					.recog-user-search {
 						margin-bottom: 15px;
 					}
-					.recognize-add-post-action {
+					.recog-add-post-action {
 						margin-top: 10px;
 						@include flex;
 						@include justify-content(flex-end);
@@ -77,36 +77,114 @@
 					}
 				}
 			}
-			.recognize-posts-list-area {
+			.recog-posts-list-area {
 				margin-top: 15px;
-				.recognize-post-list {
+				.recog-post-list {
 					@include flex;
-					.recognize-user-info {
+					.recog-user-info {
 						margin-top: 25px;
 					}
-					.recognize-post-box {
+					.recog-post-box {
 						flex: 1;
 						background: $color-bg-form;
 						border: 1.4px solid $color-border-tile;
 						@include border-radius(6px);
-						.recognize-post-box-inner {
+						.recog-post-box-inner {
 							padding: 25px 25px 15px;
 							background: $color-white;
 							@include border-radius(6px 6px 0 0);
-							.recognize-post-head {
+							.recog-post-head {
 								margin-bottom: 15px;
 								@include flex;
 								@include justify-content(space-between);
+								.recog-post-head-right {
+									button {
+										padding: 0;
+										min-width: auto;
+										width: 24px;
+										height: 24px;
+										@include border-radius(100%);
+										@include transition(0.25s);
+										svg {
+											width: 14px;
+											height: 14px;
+										}
+									}
+								}
+							}
+							.recog-post-content {
+								padding-bottom: 25px;
+							}
+							.recog-post-footer {
+								@include flex;
+								@include justify-content(space-between);
+								@include align-items(center);
+								padding-top: 15px;
+								border-top: 1.4px solid $color-hover;
+								.recog-post-actions-left {
+									button {
+										font-size: $font-size-h6;
+										font-weight: $font-weight-bold;
+										padding: 5px 10px;
+										color: $color-primary1;
+										background: $color-bg-form;
+										border: 1.4px solid rgba($color-input-field, 0.5);
+										@include border-radius(20px);
+										svg {
+											width: 14px;
+											height: 14px;
+											path {
+												fill: $color-primary1;
+											}
+										}
+										&.comment-btn {
+											margin-left: 10px;
+											svg {
+												margin-right: 8px;
+											}
+										}
+									}
+								}
+								.recog-post-actions-right {
+									.MuiList-root {
+										@include flex;
+										.MuiListItem-root {
+											width: auto;
+											padding: 0;
+											margin: 0 10px;
+											.MuiTypography-body1 {
+												font-size: $font-size-h6;
+												color: $color-secondary1;
+											}
+											&:after {
+												margin-right: -12px;
+												position: absolute;
+												right: 0;
+												content: '';
+												width: 3px;
+												height: 3px;
+												background: $color-secondary1;
+												@include border-radius(100%);
+											}
+											&:last-child {
+												margin: 0 0 0 10px;
+												&:after {
+													display: none;
+												}
+											}
+										}
+									}
+								}
 							}
 						}
-						.recognize-post-note {
+						.recog-post-note {
 							padding: 5px 25px;
 						}
 					}
 				}
 			}
 		}
-		.recognize-post-right {
+		.recog-post-right {
 			width: 29%;
 		}
 	}

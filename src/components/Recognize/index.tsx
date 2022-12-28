@@ -5,6 +5,7 @@ import {
 	Box,
 	FormControlLabel,
 	Link,
+	List,
 	ListItem,
 	ListItemAvatar,
 	ListItemText,
@@ -27,7 +28,7 @@ import { searchEmployee } from '../../action/search';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { enableTaggingWithImage } from '../Common/CkEditor/CkEditorEnums';
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
-import { DeleteIcon, EditIcon } from '../../config/svg/CommonSvg';
+import { DeleteIcon, EditIcon, LikeFilledIcon, LikeIcon, CommentIcon } from '../../config/svg/CommonSvg';
 
 export const Recognize = (props: any) => {
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
@@ -64,7 +65,7 @@ export const Recognize = (props: any) => {
 	};
 	return (
 		<>
-			<Box className='page-subheader' id='page-recognize-subheader'>
+			<Box className='page-subheader' id='page-recog-subheader'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
 						<Box className='page-subheader-title'>
@@ -122,8 +123,8 @@ export const Recognize = (props: any) => {
 				</Box>
 			</Box>
 			<Box className='pad-container'>
-				<Box className='recognize-area'>
-					<Box className='recognize-people-info'>
+				<Box className='recog-area'>
+					<Box className='recog-people-info'>
 						<Box className='back-to-main'>
 							<Typography variant='body2'>
 								<Link id='back-btn'>
@@ -140,16 +141,16 @@ export const Recognize = (props: any) => {
 							</Box>
 						</Box>
 					</Box>
-					<Box className='recognize-post-area'>
-						<Box className='recognize-post-left'>
-							<Box className='recognize-create-post-wall'>
-								<Box className='recognize-user-info'>
+					<Box className='recog-post-area'>
+						<Box className='recog-post-left'>
+							<Box className='recog-create-post-wall'>
+								<Box className='recog-user-info'>
 									<Box className='user-img'>
 										<Avatar />
 									</Box>
 								</Box>
-								<Box className='recognize-create-post'>
-									<Box className='recognize-user-search'>
+								<Box className='recog-create-post'>
+									<Box className='recog-user-search'>
 										<MultiSelect
 											isMulti={false}
 											optionsList={userNames}
@@ -179,7 +180,7 @@ export const Recognize = (props: any) => {
 											/>
 										</Box>
 									</Box>
-									<Box className='recognize-add-post-action'>
+									<Box className='recog-add-post-action'>
 										<OKRButton className='btn-link' text={'Cancel'} />
 										<OKRButton className='btn-primary' text={'Post'} />
 									</Box>
@@ -194,25 +195,25 @@ export const Recognize = (props: any) => {
 									/>
 								</Box>
 							</Box>
-							<Box className='recognize-posts-list-area'>
-								<Box className='recognize-post-list'>
-									<Box className='recognize-user-info'>
+							<Box className='recog-posts-list-area'>
+								<Box className='recog-post-list'>
+									<Box className='recog-user-info'>
 										<Box className='user-img'>
 											<Avatar />
 										</Box>
 									</Box>
-									<Box className='recognize-post-box'>
-										<Box className='recognize-post-box-inner'>
-											<Box className='recognize-post-head'>
-												<Box className='recognize-post-head-left'>
+									<Box className='recog-post-box'>
+										<Box className='recog-post-box-inner'>
+											<Box className='recog-post-head'>
+												<Box className='recog-post-head-left'>
 													<Typography>Cameron Williamson</Typography>
 													<Typography variant='h6' className='font-weight-normal'>
 														Yesterday 13:52
 													</Typography>
 												</Box>
-												<Box className='recognize-post-head-right'>
+												<Box className='recog-post-head-right'>
 													<PopperMenu
-														popperClassName={'popper-menu recognize-post-popper-menu'}
+														popperClassName={'popper-menu recog-post-popper-menu'}
 														anchorEl={anchorEl}
 														handleClose={handleClose}
 														includeKebabMenu={true}
@@ -239,18 +240,32 @@ export const Recognize = (props: any) => {
 													/>
 												</Box>
 											</Box>
-											<Box className='recognize-post-content'>
-												<Typography>
+											<Box className='recog-post-content'>
+												<Typography variant='h5' className='font-weight-normal'>
 													I want to thank you for always being willing to go the extra mile to deliver impeccable work.
 													You are always proactive, accountable for your work, and willing to support those around you
 													when needed.
 												</Typography>
 											</Box>
-											<Box className='recognize-post-footer'>
-												<Box className=''></Box>
+											<Box className='recog-post-footer'>
+												<Box className='recog-post-actions-left'>
+													<OKRButton className='like-btn' icon={<LikeIcon />} />
+													<OKRButton className='like-btn' icon={<LikeFilledIcon />} />
+													<OKRButton className='comment-btn' icon={<CommentIcon />} text={t('commentLabel')} />
+												</Box>
+												<Box className='recog-post-actions-right'>
+													<List disablePadding>
+														<ListItem>
+															<ListItemText primary={`7 ${t('likedLevel')}`} />
+														</ListItem>
+														<ListItem>
+															<ListItemText primary={`10 ${t('commentsLabel')}`} />
+														</ListItem>
+													</List>
+												</Box>
 											</Box>
 										</Box>
-										<Box className='recognize-post-note'>
+										<Box className='recog-post-note'>
 											<Typography variant='h6' className='font-weight-normal'>
 												Be the first to react
 											</Typography>
@@ -259,7 +274,7 @@ export const Recognize = (props: any) => {
 								</Box>
 							</Box>
 						</Box>
-						<Box className='recognize-post-right'></Box>
+						<Box className='recog-post-right'></Box>
 					</Box>
 				</Box>
 			</Box>
