@@ -154,6 +154,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		selectedTemplateDetails,
 		selectedCoreValueTemplateDetails,
 		competencyRatingSettingTabValue,
+		performanceReviewRoleList,
+		performanceReviewCoreValueList,
 	]);
 
 	const checkIsPublishEnableOrNot = () => {
