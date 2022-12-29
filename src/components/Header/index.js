@@ -406,24 +406,46 @@ export default function Header(props) {
 							</Box>
 						</>
 					)}
-					<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
-						<Box className='page-subheader-right-inner'>
-							<PrimarySearch {...props} />
-							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-								<Tooltip title={`${t('lockTooltipText')}`} arrow>
-									<Button
-										disabled={currentUser ? true : false}
-										className='btn-circle-white lockPurple'
-										onClick={() => props.sendUnlockRequest()}
-									>
-										<LockIcon />
-									</Button>
-								</Tooltip>
-							)}
-							<TenureNavigation {...props} handleToggle={handleToggle} />
-							<Notification {...props} />
+
+					{props.isDashboard && props.currentRoute === DASHBOARD ? (
+						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								{/* <PrimarySearch {...props} />
+								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+									<Tooltip title={`${t('lockTooltipText')}`} arrow>
+										<Button
+											disabled={currentUser ? true : false}
+											className='btn-circle-white lockPurple'
+											onClick={() => props.sendUnlockRequest()}
+										>
+											<LockIcon />
+										</Button>
+									</Tooltip>
+								)}
+								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
+								<Notification {...props} />
+							</Box>
 						</Box>
-					</Box>
+					) : (
+						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<PrimarySearch {...props} />
+								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+									<Tooltip title={`${t('lockTooltipText')}`} arrow>
+										<Button
+											disabled={currentUser ? true : false}
+											className='btn-circle-white lockPurple'
+											onClick={() => props.sendUnlockRequest()}
+										>
+											<LockIcon />
+										</Button>
+									</Tooltip>
+								)}
+								<TenureNavigation {...props} handleToggle={handleToggle} />
+								<Notification {...props} />
+							</Box>
+						</Box>
+					)}
 
 					{/* <Drawer
 						className='drawer-nav'
