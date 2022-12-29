@@ -73,10 +73,18 @@ export const RequestOneOnOneForm = (props: any) => {
 		return dispatch(getUserById(data));
 	};
 	const handleTitleChange = (e: any) => {
+		e.preventDefault();
 		const { name, value } = e?.target || {};
+		setIsFormEdited(true);
 		setFormData({ ...formData, [name]: value });
 	};
 	const handleAgendaChange = (value: any) => {
+		if (
+			(value && isEdit && value !== editableDetails?.oneToOneRemark) ||
+			(value && value !== formData?.oneToOneRemark)
+		) {
+			setIsFormEdited(true);
+		}
 		setFormData({ ...formData, onetoOneRemark: value });
 	};
 	const [select1on1Tab, setSelect1on1Tab] = useState<any>(0);
@@ -193,7 +201,6 @@ export const RequestOneOnOneForm = (props: any) => {
 								value={formData?.onetoOneRemark || ''}
 								skipBlankCheck={true}
 								handleEditorChange={(value: string) => {
-									setIsFormEdited(true);
 									handleAgendaChange(value);
 								}}
 								editorId={`requestOneOnOneAgenda`}

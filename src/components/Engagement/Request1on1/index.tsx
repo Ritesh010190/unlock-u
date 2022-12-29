@@ -26,11 +26,15 @@ import { RequestOneOnOneForm } from './RequestOneOnOneForm';
 import { LaunchTemplate } from './LaunchTemplate';
 import { useDispatch, useSelector } from 'react-redux';
 import {
+	createNotesForOneOnOne,
 	createOneOneRequest,
 	deleteOneOneRequest,
+	getNotesList,
 	getOneOnOneList,
 	getOneOnOneListDirect,
 	getOneOnOneTeamDetails,
+	launchDateOneOnOneRequest,
+	updatedNotesForOneOnOne,
 	updateOneOneRequest,
 } from '../../../action/oneOnOneRequest';
 import { Enums } from '../../../config/enums';
@@ -55,7 +59,7 @@ export const Request1on1 = (props: any) => {
 
 	const [loader, setLoader] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
-	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 
 	const staticData = {
 		requestId: 0,
@@ -89,6 +93,8 @@ export const Request1on1 = (props: any) => {
 	const [searchValue, setSearchValue] = useState('');
 	const [openUserSearch, setOpenUserSearch] = useState<any>(false);
 	const [anchorElUserSearch, setAnchorElUserSearch] = useState(null);
+
+	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
 	const [openLaunchForm, setOpenLaunchForm] = useState<any>({ open: false, type: '', details: '' });
 
 	useEffect(() => {
@@ -240,9 +246,20 @@ export const Request1on1 = (props: any) => {
 			setOneToOneTitleError(staticErrorObject);
 			setOneToOneUserError(staticErrorObject);
 			handleSubmitOneOnOneRequest(type);
+			setIsFormEdited(false);
 		} else if (type === 'launch') {
 		} else {
-			setRequestOneOnOneDrawer({ open: false, type: '' });
+			if (isFormEdited) {
+				setModalProps({
+					open: true,
+					type: 'unSaveChangeOneOnOne',
+					message: t('unSavedItemAlert'),
+					details: null,
+				});
+			} else {
+				setRequestOneOnOneDrawer({ open: false, type: '' });
+				setIsFormEdited(false);
+			}
 		}
 	};
 	const validateDetails = () => {
@@ -306,6 +323,7 @@ export const Request1on1 = (props: any) => {
 				genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0);
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setFormData(staticData);
+				setOpenLaunchForm({ open: false, type: '', details: null });
 			} else {
 				// const { messageList } = response.data;
 				// const keys = Object.keys(messageList);
@@ -326,7 +344,7 @@ export const Request1on1 = (props: any) => {
 	};
 
 	const handleBoxClick = (type: string) => {
-		console.log('handleBoxClick', type);
+		// console.log('handleBoxClick', type);
 		// 0 for All, 1 for completed and 2 for not completed
 		if (type === 'completed') {
 			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 1);
@@ -335,19 +353,127 @@ export const Request1on1 = (props: any) => {
 		}
 	};
 	const handleBackButtonOnClick = () => {
-		genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0);
-		setOpenLaunchForm({ open: false, type: '', details: '' });
+		if (isLaunchFormEdited) {
+			setModalProps({
+				open: true,
+				type: 'unSaveChange',
+				message: t('unSavedItemAlert'),
+				details: null,
+			});
+		} else {
+			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0);
+			setOpenLaunchForm({ open: false, type: '', details: '' });
+			setIsLaunchFormEdited(false);
+
+			setModalProps({ open: false, type: '', message: '', details: '' });
+		}
 	};
-	const handleClickRequestOneOnOneLaunch = (e: any, record: any) => {
-		setOpenLaunchForm({ open: true, type: 'Launch', details: record });
+	const handleClickRequestOneOnOneLaunch = async (e: any, record: any) => {
+		try {
+			if (record && record?.oneToOneDetailId) {
+				setLoader(true);
+				const requestParams = `requestId=${record?.oneToOneDetailId}`;
+				const response: any = await dispatch(launchDateOneOnOneRequest(requestParams));
+				if (response && response?.data && response?.data?.status === 200) {
+					const reqParams = `goalId=${record?.oneToOneDetailId}&goalTypeId=3&pageIndex=1&pageSize=999`;
+					const resp: any = await dispatch(getNotesList(reqParams));
+					if (resp && resp?.data && resp?.data?.status === 200) {
+						const { entityList } = resp?.data || {};
+						const requestedFromNotes =
+							entityList && entityList.length > 0
+								? entityList.filter((item: any) => item.createdBy === record?.requestedFrom)
+								: [];
+						const requestedToNotes =
+							entityList && entityList.length > 0
+								? entityList.filter((item: any) => item.createdBy === record?.requestedTo)
+								: [];
+						setLoader(false);
+						setOpenLaunchForm({
+							open: true,
+							type: 'Launch',
+							details: {
+								...record,
+								isLaunched: true,
+								notesDetails: {
+									myNotes: record?.isReciver ? requestedToNotes : requestedFromNotes,
+									otherNotes: record?.isReciver ? requestedFromNotes : requestedToNotes,
+								},
+							},
+						});
+					} else {
+						setLoader(false);
+						setOpenLaunchForm({
+							open: true,
+							type: 'Launch',
+							details: { ...record, isLaunched: true, notesDetails: null },
+						});
+					}
+				} else {
+					setLoader(false);
+					enqueueSnackbar('Error occurred while launching request 1-on-1', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				}
+			}
+		} catch (error) {
+			console.error(error);
+			setOpenLaunchForm({
+				open: true,
+				type: 'Launch',
+				details: { ...record, isLaunched: true, notesDetails: null },
+			});
+		}
 	};
-	const handleClickRequestOneOnOneEditLaunch = (e: any, record: any) => {
-		setOpenLaunchForm({ open: true, type: 'LaunchEdit', details: record });
+	const handleClickRequestOneOnOneEditLaunch = async (e: any, record: any) => {
+		try {
+			setLoader(true);
+			const reqParams = `goalId=${record?.oneToOneDetailId}&goalTypeId=3&pageIndex=1&pageSize=999`;
+			const resp: any = await dispatch(getNotesList(reqParams));
+			if (resp && resp?.data && resp?.data?.status === 200) {
+				const { entityList } = resp?.data || {};
+				const requestedFromNotes =
+					entityList && entityList.length > 0
+						? entityList.filter((item: any) => item.createdBy === record?.requestedFrom)
+						: [];
+				const requestedToNotes =
+					entityList && entityList.length > 0
+						? entityList.filter((item: any) => item.createdBy === record?.requestedTo)
+						: [];
+				setLoader(false);
+				setOpenLaunchForm({
+					open: true,
+					type: 'LaunchEdit',
+					details: {
+						...record,
+						notesDetails: {
+							myNotes: record?.isReciver ? requestedToNotes : requestedFromNotes,
+							otherNotes: record?.isReciver ? requestedFromNotes : requestedToNotes,
+						},
+					},
+				});
+			} else {
+				setLoader(false);
+				setOpenLaunchForm({
+					open: true,
+					type: 'LaunchEdit',
+					details: { ...record, notesDetails: null },
+				});
+			}
+		} catch (error) {
+			console.error(error);
+			setOpenLaunchForm({
+				open: true,
+				type: 'LaunchEdit',
+				details: { ...record, notesDetails: null },
+			});
+		}
 	};
 	const handleClickRequestOneOnOneDelete = (e: any, record: any) => {
 		if (record && record?.oneToOneDetailId) {
 			setModalProps({
 				open: true,
+				type: 'requestDelete',
 				message: 'Are you sure you want to delete the scheduled 1:1?',
 				details: record,
 			});
@@ -356,16 +482,29 @@ export const Request1on1 = (props: any) => {
 	const handleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
 		if (type === 1) {
-			setLoader(true);
-			callDeleteOneOnOneAPI();
+			if (modalProps?.type === 'requestDelete') {
+				setLoader(true);
+				callDeleteOneOnOneAPI();
+			} else if (modalProps?.type === 'unSaveChange') {
+				genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0);
+				setOpenLaunchForm({ open: false, type: '', details: '' });
+				setIsLaunchFormEdited(false);
+
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			} else if (modalProps?.type === 'unSaveChangeOneOnOne') {
+				setRequestOneOnOneDrawer({ open: false, type: '' });
+				setIsFormEdited(false);
+
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			}
 		} else {
-			setModalProps({ open: false, message: '', details: '' });
+			setModalProps({ open: false, type: '', message: '', details: '' });
 		}
 	};
 	const callDeleteOneOnOneAPI = async () => {
 		const { details } = modalProps;
 		if (details && details?.oneToOneDetailId) {
-			setModalProps({ open: false, message: '', details: '' });
+			setModalProps({ open: false, type: '', message: '', details: '' });
 			const requestParams = `requestId=${details?.oneToOneDetailId}`;
 			const response: any = await dispatch(deleteOneOneRequest(requestParams));
 			if (response && response?.data && response?.data?.status === 200) {
@@ -384,6 +523,81 @@ export const Request1on1 = (props: any) => {
 				});
 			}
 		}
+	};
+	const handleSaveLaunchEditRequestAPICall = async (e: any, requestPayload: any) => {
+		e.preventDefault();
+		setLoader(true);
+		setIsLaunchFormEdited(false);
+		// console.log('handleSaveLaunchEditRequestAPICall ===>', requestPayload);
+		if (requestPayload && requestPayload?.oneToOnePublicNotes) {
+			const publicNotesRequestPayload = {
+				noteId: requestPayload?.publicNoteId || 0,
+				description: requestPayload?.oneToOnePublicNotes || '',
+				goalTypeId: 3,
+				goalId: requestPayload?.oneToOneDetailId || 0,
+				assignedFiles: [],
+				employeeTags: [],
+				isPrivate: false,
+			};
+
+			// console.log('handleSaveLaunchEditRequestAPICall Public Notes Req Payload ===>', publicNotesRequestPayload);
+			// const respPublicNotes: any = await dispatch(createNotesForOneOnOne(publicNotesRequestPayload));
+			//
+			let respPublicNotes: any = null;
+			if (requestPayload?.publicNoteId) {
+				respPublicNotes = await dispatch(updatedNotesForOneOnOne(publicNotesRequestPayload));
+			} else {
+				respPublicNotes = await dispatch(createNotesForOneOnOne(publicNotesRequestPayload));
+			}
+			if (respPublicNotes && respPublicNotes?.data && respPublicNotes?.data?.status === 200) {
+				console.log('Public Notes Res Payload ===>', respPublicNotes?.data);
+			} else {
+				enqueueSnackbar(
+					`Error occurred while ${requestPayload?.privateNoteId ? 'updating' : 'creating'} public notes`,
+					{
+						variant: 'error',
+						autoHideDuration: 3000,
+					}
+				);
+			}
+		}
+		if (requestPayload && requestPayload?.oneToOnePrivateNotes) {
+			const privateNotesRequestPayload = {
+				noteId: requestPayload?.privateNoteId || 0,
+				description: requestPayload?.oneToOnePrivateNotes || '',
+				goalTypeId: 3,
+				goalId: requestPayload?.oneToOneDetailId || 0,
+				assignedFiles: [],
+				employeeTags: [],
+				isPrivate: true,
+			};
+
+			// console.log('handleSaveLaunchEditRequestAPICall Private Notes Req Payload ===>', privateNotesRequestPayload);
+			let respPrivateNotes: any = null;
+			if (requestPayload?.privateNoteId) {
+				respPrivateNotes = await dispatch(updatedNotesForOneOnOne(privateNotesRequestPayload));
+			} else {
+				respPrivateNotes = await dispatch(createNotesForOneOnOne(privateNotesRequestPayload));
+			}
+			if (respPrivateNotes && respPrivateNotes?.data && respPrivateNotes?.data?.status === 200) {
+				console.log('Private Notes Res Payload ===>', respPrivateNotes?.data);
+			} else {
+				enqueueSnackbar(
+					`Error occurred while ${requestPayload?.privateNoteId ? 'updating' : 'creating'} public notes`,
+					{
+						variant: 'error',
+						autoHideDuration: 3000,
+					}
+				);
+			}
+		}
+		const requestOneOneUpdate = {
+			requestId: requestPayload?.oneToOneDetailId || 0,
+			onetoOneRemark: requestPayload?.oneToOneRemark || '',
+			oneToOneTitle: requestPayload?.title || '',
+		};
+		let response: any = await dispatch(updateOneOneRequest(requestOneOneUpdate));
+		handleAPIResponse(response, 'Edit');
 	};
 
 	const getTeamDetails = async () => {
@@ -422,11 +636,24 @@ export const Request1on1 = (props: any) => {
 									) : (
 										<Avatar>{getUserName(openLaunchForm?.details)}</Avatar>
 									)}
-									<Tooltip title={t('requested1on1withYou')} arrow placement='bottom-start'>
+									{/* <Tooltip title={t('requested1on1withYou')} arrow placement='bottom-start'>
 										<span className='request-arrow'>
 											<BackArrow />
 										</span>
-									</Tooltip>
+									</Tooltip> */}
+									{openLaunchForm?.details?.isReciver ? (
+										<Tooltip title={t('requested1on1withYou')} arrow placement='bottom-start'>
+											<span className='request-arrow'>
+												<BackArrow />
+											</span>
+										</Tooltip>
+									) : (
+										<Tooltip title={t('youRequested1on1')} arrow placement='bottom-start'>
+											<span className='request-arrow arrow-left'>
+												<BackArrow />
+											</span>
+										</Tooltip>
+									)}
 								</Box>
 								<Box className='user-info-details'>
 									<Typography variant='h4'>
@@ -442,9 +669,9 @@ export const Request1on1 = (props: any) => {
 									<FilterBox
 										{...props}
 										icon={<ResendRequestColorIcon />}
-										mainHead={t('launchedMeeting')}
+										mainHead={t('pendingMeeting')}
 										//mainHead={'Not Completed'}
-										description={t('launchedMeetingDes')}
+										description={t('pendingMeetingDes')}
 										bgColor={'white-color'}
 										tileCount={filterBoxData?.notCompleted}
 										handleBoxClick={() => handleBoxClick('notCompleted')}
@@ -452,9 +679,9 @@ export const Request1on1 = (props: any) => {
 									<FilterBox
 										{...props}
 										icon={<RequestColorIcon />}
-										mainHead={t('pendingMeeting')}
+										mainHead={t('launchedMeeting')}
 										//mainHead={'Completed'}
-										description={t('pendingMeetingDes')}
+										description={t('launchedMeetingDes')}
 										bgColor={'white-color'}
 										tileCount={filterBoxData?.completed}
 										handleBoxClick={() => handleBoxClick('completed')}
@@ -481,6 +708,10 @@ export const Request1on1 = (props: any) => {
 							setOneToOneTitleLaunchError={setOneToOneTitleLaunchError}
 							userDetail={userDetail}
 							currentUser={currentUser}
+							handleBackButtonOnClick={handleBackButtonOnClick}
+							handleSaveLaunchEditRequestAPICall={handleSaveLaunchEditRequestAPICall}
+							isLaunchFormEdited={isLaunchFormEdited}
+							setIsLaunchFormEdited={setIsLaunchFormEdited}
 						/>
 					</>
 				) : (
