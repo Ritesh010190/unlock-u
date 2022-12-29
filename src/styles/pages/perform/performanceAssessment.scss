@@ -82,6 +82,7 @@
 						.user-info-details {
 							@include flex;
 							@include align-items(center);
+							margin-right: 5px;
 							.myself-txt {
 								@include flex;
 								@include align-items(center);
@@ -97,18 +98,11 @@
 								border: 1.4px solid $color-border-tile;
 							}
 						}
-
-						.edit-btn {
-							margin-left: 10px;
+						button {
 							padding: 0;
-							color: $color-primary1;
 							svg {
 								width: 14px;
 								height: 14px;
-								margin-right: 4px;
-								path {
-									fill: $color-primary1;
-								}
 							}
 							&:hover {
 								background-color: transparent;
@@ -116,6 +110,17 @@
 							}
 							.MuiTouchRipple-root {
 								display: none;
+							}
+							&.edit-btn {
+								margin-left: 10px;
+								padding: 0;
+								color: $color-primary1;
+								svg {
+									margin-right: 4px;
+									path {
+										fill: $color-primary1;
+									}
+								}
 							}
 						}
 					}
