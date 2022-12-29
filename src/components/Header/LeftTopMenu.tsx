@@ -20,7 +20,17 @@ import {
 import { useTranslation } from 'react-i18next';
 import { LeftMenuItem } from './LeftMenuItem';
 import { CheckInsIcon, DirectReportsIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
-import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS, DASHBOARD, FEEDBACK, ENGAGE, PERFORM, RECOGNIZE } from '../../config/app-url';
+import {
+	HOME,
+	ALIGNMENTMAPS,
+	ADMIN,
+	REPORTS,
+	DASHBOARD,
+	FEEDBACK,
+	ENGAGE,
+	PERFORM,
+	RECOGNIZE,
+} from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
@@ -29,7 +39,7 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../services/Stor
 import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { currentEngageTabs } from '../../action/common';
-import { getCurrentUserDetails } from '../../config/utils';
+import { getCurrentUserDetails, getUserDetails } from '../../config/utils';
 import { supportModuleAlign, supportModuleEngage, supportModuleLearn } from '../Admin/AdminConstant';
 import { getPerfomanceAlert } from '../../action/perform';
 
@@ -43,6 +53,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const currentUser: any = getCurrentUserDetails();
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const { performanceAlert } = useSelector((state: any) => state.performReducer);
+	const userDetail = getUserDetails();
 
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string) => {
 		if (routeToOpen === 'REPORTS') {
@@ -57,7 +68,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute(PERFORM);
 			props.switchUser(e, 'user', PERFORM);
-		}  else if (routeToOpen === RECOGNIZE) {
+		} else if (routeToOpen === RECOGNIZE) {
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute(RECOGNIZE);
 			props.switchUser(e, 'user', RECOGNIZE);
@@ -72,17 +83,31 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	};
 
 	useEffect(() => {
+		handleLeftMenuAlerts();
+	}, []);
+
+	useEffect(() => {
+		if (
+			props.userImpersonated &&
+			props.userImpersonated.userDetails &&
+			Object.keys(props.userImpersonated.userDetails).length
+		) {
+			const confidenceData = `cycle=${cycleId}`;
+			dispatch(getPerfomanceAlert());
+			props.isCheckinSubmitted();
+			props.getConfidenceAlertDetails(confidenceData);
+		}
+	}, [props.userImpersonated]);
+
+	const handleLeftMenuAlerts = () => {
 		const path = location && location.pathname ? location.pathname : '';
 		resetOkr();
 		updateRoute(path);
-		
+
 		if (!performanceAlert) {
 			dispatch(getPerfomanceAlert());
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
-
-	useEffect(() => {
 		if (props.checkInResult && Object.keys(props.checkInResult).length === 0) {
 			!currentUser && props.isCheckinSubmitted();
 		}
@@ -90,7 +115,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			const confidenceData = `cycle=${cycleId}`;
 			props.getConfidenceAlertDetails(confidenceData);
 		}
-	}, []);
+	};
 
 	const getActiveClassDashboard = (tab: any) => {
 		if (props.currentRoute === HOME) {
@@ -274,8 +299,8 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					</ListItem>
 				)}
 
-				{
-					checkSupportPermission(supportModulePerform)  ? <ListItem>
+				{checkSupportPermission(supportModulePerform) ? (
+					<ListItem>
 						<LeftMenuItem
 							btnIcon={<PerformanceIcon />}
 							btnTooltip={t('performanceLabel')}
@@ -312,15 +337,19 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 								</List>
 							}
 						/>
-					</ListItem> : <></>
-				}
-			 <ListItem>
+					</ListItem>
+				) : (
+					<></>
+				)}
+				<ListItem>
 					<OKRButton
 						icon={<RewardsIcon />}
 						title={t('rewardsLabel')}
 						tooltipPlacement={'right'}
 						id={'recognize-link'}
-						handleClick={(e) => { handleMenuClick(e, 1, RECOGNIZE)}}
+						handleClick={(e) => {
+							handleMenuClick(e, 1, RECOGNIZE);
+						}}
 					/>
 				</ListItem>
 				{checkSupportPermission(supportModuleLearn) && (

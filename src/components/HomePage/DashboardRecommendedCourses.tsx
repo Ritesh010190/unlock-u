@@ -1,13 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Box, List, ListItem, Typography } from '@material-ui/core';
+import React, { useEffect, useState } from 'react';
+import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import CourseImg from '../../images/course-dummy-img.jpg';
-import { PerformReviewRolesIcon, TimeIcon } from '../../config/svg/CommonSvgIcon';
+import { TimeIcon } from '../../config/svg/CommonSvgIcon';
 import { BackArrow } from '../../config/svg/GlobalSvg';
-import { useDispatch, useSelector } from 'react-redux';
 import { getUserDetails } from '../../config/utils';
-import { getRecommendedCourses } from '../../action/common';
 import { BaseUnlockUToken, UnlockUServer } from '../../config/url';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
@@ -16,7 +13,6 @@ import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 
 export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	const { setCoursesDataLoaded } = props;
-	const dispatch = useDispatch();
 	const loginUser = getUserDetails();
 	const { t } = useTranslation();
 	const [recommendedCourses, setRecommendedCourses] = useState([]);
@@ -49,12 +45,12 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	};
 
 	function SampleNextArrow(props: any) {
-		const { className, style, onClick } = props;
+		const { className, onClick } = props;
 		return <OKRButton icon={<RightArrowIcon />} className={className} handleClick={onClick} />;
 	}
 
 	function SamplePrevArrow(props: any) {
-		const { className, style, onClick } = props;
+		const { className, onClick } = props;
 		return <OKRButton icon={<RightArrowIcon />} className={className} handleClick={onClick} />;
 	}
 	const settings = {

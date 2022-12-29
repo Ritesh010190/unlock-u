@@ -1275,5 +1275,6 @@
 	"deleteAssessmentForm": "Deleting Assessment Template?",
 	"deleteAssessmentFormSubHead": "Once deleted the form will be removed from Unlock:OKR platform. However, any association of this form with current/past will not have any impact.",
 	"viewMoreComments":"View more comments",
-	"recognizePostPlaceholder":"Who do you want to recognize?"
+	"recognizePostPlaceholder":"Who do you want to recognize?",
+	"dayLeft": "Day Left"
 }

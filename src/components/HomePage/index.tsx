@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, List, ListItem, Typography } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import { getUserDetails } from '../../config/utils';
@@ -8,10 +8,6 @@ import { RecognizeBadges } from '../Common/RecognizeBadges';
 import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { CheckinWidget } from './CheckinWidget';
-import Rockstar from '../../images/rockstar.svg';
-import TeamPlayer from '../../images/team-player.svg';
-import ThankYou from '../../images/thank-you.svg';
-import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { DashboardMyProgress } from './DashboardMyProgress';
 import { DashboardPillerBox } from './DashboardPillerBox';
 import {
@@ -37,6 +33,7 @@ import {
 import { getMywalloffamedashboard } from '../../action/cfr';
 import { ENGAGE, HOME, PERFORM, REPORTS } from '../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import Header from '../../containers/Header';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
@@ -51,7 +48,6 @@ const Home: React.FC<any> = (props: any) => {
 	const [coursesDataLoaded, setCoursesDataLoaded] = useState(false);
 	const [trendingCoursesLoaded, setTrendingCoursesLoaded] = useState(false);
 	const cycleId: any = getLocalStorageItem('cycleId') || 0;
-
 	useEffect(() => {
 		getCheckinDetails();
 		getDashboardTilesData();
@@ -131,15 +127,11 @@ const Home: React.FC<any> = (props: any) => {
 	};
 
 	return (
-		<>
+		<Box key={userDetail?.emailId}>
 			<Box className='page-subheader page-subheader-dashboard'>
 				<Box className='page-subheader-inner'>
-					<Box className='page-subheader-left'>
-						{/* <Box className='page-subheader-title'>
-							<Typography variant='h2'>{`Welcome, ${userDetail?.firstName} ${userDetail?.lastName}`}</Typography>
-						</Box> */}
-					</Box>
-					<Box className='page-subheader-right'></Box>
+					<Box className='page-subheader-left'></Box>
+					<Box className='page-subheader-right'>{/* <Header {...props} fromTab={true} isDashboard={true} /> */}</Box>
 				</Box>
 			</Box>
 			<Box className='landing-container pad-container'>
@@ -154,8 +146,6 @@ const Home: React.FC<any> = (props: any) => {
 								{badges.map((item: any, index: number) => (
 									<RecognizeBadges data={item} key={index} {...props} icon={item.imageFilePath} text={item.name} />
 								))}
-								{/* <RecognizeBadges {...props} icon={TeamPlayer} text={'Thank you'} />
-								<RecognizeBadges {...props} icon={ThankYou} text={'Team Player'} /> */}
 								<Box className='recognize-badge-box recognize-badge-view-all'>
 									<OKRButton className={'btn-link'} text={t('viewAll')} />
 								</Box>
@@ -285,8 +275,11 @@ const Home: React.FC<any> = (props: any) => {
 						<DashboardToDoCourses {...props} setTrendingCoursesLoaded={setTrendingCoursesLoaded} />
 					</Box>
 				</Box>
+				<Box display={'flex'} justifyContent={'center'}>
+					{(!coursesDataLoaded || !trendingCoursesLoaded) && <>{t('loading')}</>}
+				</Box>
 			</Box>
-		</>
+		</Box>
 	);
 };
 
