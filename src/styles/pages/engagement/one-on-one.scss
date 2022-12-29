@@ -2,6 +2,8 @@
 .eng-1on1-container {
 	.no-records-area {
 		min-height: calc(100vh - 69px);
+		@include align-items(center);
+		margin-top: -40px;
 	}
 	.no-record-message {
 		.no-record-head {
@@ -10,6 +12,7 @@
 		}
 		.create-align-link-area {
 			@include flex-direction(column);
+			margin-top: 0px;
 		}
 	}
 	.user-info {
@@ -42,9 +45,9 @@
 	}
 }
 .request-sub-head {
-	padding: 20px 0 40px;
+	padding: 20px 0;
 	@include flex;
-	@include align-items(flex-start);
+	//@include align-items(flex-start);
 	@include justify-content(space-between);
 	.meeting-sub-head {
 		@include flex;
@@ -88,7 +91,8 @@
 /**request meeting listing css start here**/
 .request-meeting {
 	@include flex;
-	@include align-items(flex-start);
+	//@include align-items(flex-start);
+	margin-top: 20px;
 	.col-left {
 		width: calc(70% - 20px);
 		margin-right: 20px;
@@ -100,12 +104,9 @@
 		@include flex;
 		@include justify-content(space-between);
 		margin-bottom: 20px;
-	}
-	.team-member-list {
-		background: $color-white;
-		border: 1.4px solid #cee3ff;
-		@include border-radius(6px);
-		padding: 20px;
+		.meeting-head-right {
+			@include flex;
+		}
 	}
 }
 
@@ -214,6 +215,9 @@
 .launch-template {
 	.launch-template-row {
 		margin-bottom: 30px;
+		&:last-child {
+			margin-bottom: 0px;
+		}
 		.MuiFormLabel-root {
 			svg {
 				width: 14px;
@@ -290,4 +294,81 @@
 	@include align-items(center);
 	@include justify-content(space-between);
 	margin-top: 20px;
+}
+
+/**team list right panel css start here**/
+.white-box.team-member-box {
+	padding: 20px 15px;
+	left: 0;
+	top: 80px;
+	position: sticky;
+	position: -webkit-sticky;
+	.no-record {
+		margin-top: 2.25em;
+		text-align: center;
+		padding: 0 30px;
+		object {
+			margin-bottom: 15px;
+		}
+		h2 {
+			margin-bottom: 5px;
+		}
+	}
+}
+.team-list-right-panel {
+	.team-list-head {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(space-between);
+		.custom-dropdown {
+			width: 70%;
+		}
+	}
+	.team-member-list {
+		margin-top: 25px;
+		.team-list-head {
+			padding-bottom: 10px;
+		}
+		.team-list-area {
+			max-height: 312px;
+			overflow: auto;
+			@include custom-scrollbar;
+		}
+		.team-list-row {
+			padding: 10px 5px;
+			@include border-radius(3px);
+			cursor: pointer;
+			&:hover {
+				background: $color-hover;
+			}
+			&.active {
+				background: $color-secondary2;
+			}
+		}
+		ul {
+			padding: 0;
+			@include flex;
+			@include justify-content(space-between);
+			@include align-items(flex-start);
+			width: 100%;
+			li {
+				padding: 0 5px;
+				width: 50%;
+				&:first-child {
+					padding-left: 0px;
+				}
+				&.team-col2 {
+					padding-right: 0px;
+					text-align: right;
+					@include justify-content(flex-end);
+					h6 {
+						margin-left: 8px;
+					}
+					button {
+						margin: 0 3px;
+					}
+				}
+			}
+		}
+	}
 }

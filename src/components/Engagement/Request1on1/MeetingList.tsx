@@ -136,9 +136,9 @@ export const MeetingList = (props: any) => {
 								</Box>
 							</ListItem>
 							<ListItem className='meeting-col2'>
-								{item?.title && item?.title.length > 28 ? (
+								{item?.title && item?.title.length > 25 ? (
 									<Tooltip arrow title={item?.title || ''}>
-										<Typography>{item?.title.substring(0, 28)}...</Typography>
+										<Typography>{item?.title.substring(0, 25)}...</Typography>
 									</Tooltip>
 								) : (
 									<Typography>{item?.title || ''}</Typography>
