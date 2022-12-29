@@ -1,0 +1,92 @@
+import React, { useState } from 'react';
+import { Avatar, Badge, Box, List, ListItem, Typography } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import { OKRPopper } from './OKRPopper';
+import { getUserName } from '../../config/utils';
+
+export const RecognizeBadges: React.FC<any> = (props) => {
+	const { icon, text, data } = props;
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
+	const { t } = useTranslation();
+
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
+	return (
+		<Box
+			className='recognize-badge-box'
+			aria-owns={open ? 'mouse-over-popover' : undefined}
+			aria-haspopup='true'
+			onMouseEnter={handleOpen}
+			onMouseLeave={handleClose}
+		>
+			<Box className='recognize-badge-icon'>
+				<Badge
+					badgeContent={data.totalCount}
+					anchorOrigin={{
+						vertical: 'bottom',
+						horizontal: 'right',
+					}}
+					className={'badge-anchor-bottom'}
+				>
+					<img src={icon || ''} alt='' />
+				</Badge>
+			</Box>
+			<Typography variant='h6'>{text || ''}</Typography>
+			{data.recognitionUserDetails && data.recognitionUserDetails.length > 0 && (
+				<>
+					{open && (
+						<OKRPopper
+							{...props}
+							children={
+								<>
+									<List>
+										{data.recognitionUserDetails.map((user: any, index: number) => (
+											<ListItem>
+												<Box className='user-info'>
+													<Box className='user-img'>
+														{user.imagePath ? (
+															<Avatar className='avatar-default' src={user.imagePath} />
+														) : (
+															<Avatar className='avatar-default'>
+																{getUserName({
+																	fullName: '',
+																	firstName: user.firstName,
+																	lastName: user.lastName,
+																})}
+															</Avatar>
+														)}
+													</Box>
+													<Box className='user-info-details'>
+														<Typography variant='h4'>
+															{user.firstName} {user.lastName}
+														</Typography>
+														<Typography variant='subtitle2'>{user.emailId}</Typography>
+													</Box>
+												</Box>
+												<Box className='recognize-badge-count'>{user.count}</Box>
+											</ListItem>
+										))}
+									</List>
+								</>
+							}
+							openPopper={open}
+							anchorEl={anchorEl}
+							setOpenPopper={setOpen}
+							setAnchorEl={setAnchorEl}
+							popperContainer={true}
+							popperClassName={'recognize-badge-dropdown'}
+							handlePopperClose={handleClose}
+						/>
+					)}
+				</>
+			)}
+		</Box>
+	);
+};

@@ -121,9 +121,13 @@ export const AssessmentHeader = (props: any) => {
 							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
 						) : (
 							<Typography variant='h2'>
-								{employeeAssessmentResponse.selfAssessmentScore
-									? employeeAssessmentResponse.selfAssessmentScore
-									: '- -'}
+								{props.fromTeamAssessment && employeeAssessmentResponse.isSelfAssessmentDone ? (
+									<Typography variant='h4'>Done</Typography>
+								) : !props.fromTeamAssessment && employeeAssessmentResponse.selfAssessmentScore ? (
+									employeeAssessmentResponse.selfAssessmentScore
+								) : (
+									'- -'
+								)}
 							</Typography>
 						)}
 					</Box>
@@ -153,11 +157,17 @@ export const AssessmentHeader = (props: any) => {
 						<ManagerAssessmentIcon />
 						{props.fromTeamAssessment && !employeeAssessmentResponse.isManagerAssessmentDone ? (
 							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
-						) : (<Typography variant='h2'>
-							{employeeAssessmentResponse.managerAssessmentScore
-								? employeeAssessmentResponse.managerAssessmentScore
-								: '- -'}
-						</Typography>)}
+						) : (
+							<Typography variant='h2'>
+								{!props.fromTeamAssessment && employeeAssessmentResponse.isManagerAssessmentDone ? (
+									<Typography variant='h4'>Done</Typography>
+								) : props.fromTeamAssessment && employeeAssessmentResponse.managerAssessmentScore ? (
+									employeeAssessmentResponse.managerAssessmentScore
+								) : (
+									'- -'
+								)}
+							</Typography>
+						)}
 					</Box>
 					<Box className='box-setting-des'>
 						{employeeAssessmentResponse.managerRatingPercentage && (
@@ -198,9 +208,13 @@ export const AssessmentHeader = (props: any) => {
 						<Box className='default-final-rating'>
 							<Box className='box-head'>
 								<FinalAssessmentIcon />
-								<Typography variant='h2'>
-									{employeeAssessmentResponse.finalScore ? employeeAssessmentResponse.finalScore : '- -'}
-								</Typography>
+								{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 ? (
+									<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+								) : (
+									<Typography variant='h2'>
+										{employeeAssessmentResponse.finalScore ? employeeAssessmentResponse.finalScore : '- -'}
+									</Typography>
+								)}
 							</Box>
 							<Box className='box-setting-des'>
 								<Typography variant='h6' className='font-weight-normal'>
@@ -217,10 +231,14 @@ export const AssessmentHeader = (props: any) => {
 							<Box className='expand-final-rating'>
 								<Box className='box-head'>
 									<FinalAssessmentIcon />
-									<Typography variant='h2'>
-										{employeeAssessmentResponse.finalScore ? employeeAssessmentResponse.finalScore : '- -'}
-										{open && <span className='overall-txt'>{t('overallLabel')}</span>}
-									</Typography>
+									{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 ? (
+										<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+									) : (
+										<Typography variant='h2'>
+											{employeeAssessmentResponse.finalScore ? employeeAssessmentResponse.finalScore : '- -'}
+											{open && <span className='overall-txt'>{t('overallLabel')}</span>}
+										</Typography>
+									)}
 								</Box>
 								<Box className='box-content'>
 									<Typography variant='h5'>{t('finalRating')}</Typography>

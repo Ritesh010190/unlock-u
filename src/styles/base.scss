@@ -1515,3 +1515,26 @@ body {
 		z-index: 99;
 	}
 }
+/**status**/
+.week-status {
+	width: 14px;
+	min-width: 14px;
+	min-height: 14px;
+	height: 14px;
+	@include border-radius(100px);
+	border: 2px solid $color-primary1;
+	background: $color-white;
+	margin-right: 5px;
+	&.checked-in {
+		background: $color-completed;
+		border-color: $color-completed;
+	}
+	&.checked-in-missed {
+		background: $color-checked-in-missed;
+		border-color: $color-checked-in-missed;
+	}
+	&.checked-no-data {
+		background: $color-checked-in-missed;
+		border-color: $color-checked-in-missed;
+	}
+}

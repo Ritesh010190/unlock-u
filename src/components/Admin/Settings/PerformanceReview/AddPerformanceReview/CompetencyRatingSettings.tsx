@@ -100,21 +100,23 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 			}
 		} else if (returnType === 'data') {
 			if (type === 'role') {
-				const data =
+				const roleData =
 					selectedTemplateDetails && selectedTemplateDetails.length > 0
 						? selectedTemplateDetails.find(
-								(item: any) => item.performanceRoleId === record.performanceRoleId && item?.ratingFormDetails
+								(roleItem: any) =>
+									roleItem.performanceRoleId === record.performanceRoleId && roleItem?.ratingFormDetails
 						  )
 						: null;
-				return data || {};
+				return roleData || {};
 			} else if (type === 'core') {
-				const data =
+				const coreData =
 					selectedCoreValueTemplateDetails && selectedCoreValueTemplateDetails.length > 0
 						? selectedCoreValueTemplateDetails.find(
-								(item: any) => item.performanceRoleId === record.performanceRoleId && item?.ratingFormDetails
+								(coreItem: any) =>
+									coreItem.performanceRoleId === record.performanceRoleId && coreItem?.ratingFormDetails
 						  )
 						: null;
-				return data || {};
+				return coreData || {};
 			}
 		}
 	};
@@ -257,7 +259,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 															icon={<Visibility />}
 															title={t('preview')}
 															handleClick={(e: any) =>
-																handlePreviewRatingFormClick(e, checkSelectedTemplate('role', record, 'data'))
+																handlePreviewRatingFormClick(e, checkSelectedTemplate('core', record, 'data'))
 															}
 														/>
 														<OKRButton

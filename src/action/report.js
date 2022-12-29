@@ -15,6 +15,7 @@ import {
 	getTeamEngagementOverallProgressApi,
 	getLeadingTeamsReportsApi,
 	getMyLeadingTeamsApi,
+	getOkrDetailsDashboardAPI,
 } from '../services/ReportService';
 import * as actionTypes from './actionTypes';
 import { showLoader } from './common';
@@ -250,5 +251,11 @@ export const getMyLeadingTeamsDetails = (data) => {
 				dispatch(fetchMyLeadingTeamFailed(error));
 				dispatch(showLoader(false));
 			});
+	};
+};
+
+export const getAllOkrProgressDetails = (data) => {
+	return () => {
+		return getOkrDetailsDashboardAPI(data);
 	};
 };
