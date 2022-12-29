@@ -67,6 +67,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 		setLocalStorageItem('LoginAs', 'user');
 		let response = await props.impersonateUser(data);
 		if (response.data.status === 200) {
+			props.showLoader(false);
 			setLocalStorageItem('userDetail', JSON.stringify(response.data.entity));
 			setLocalStorageItem('currentRoute', DASHBOARD);
 			removeLocalStorageItem('currentUser');
@@ -106,6 +107,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 		props.showLoader(true);
 		let response = await props.impersonateUser(data);
 		if (response.data && response.data.status === 200) {
+			props.showLoader(false);
 			setLocalStorageItem('userDetail', JSON.stringify(response.data.entity));
 			removeLocalStorageItem('currentUser');
 			removeLocalStorageItem('globalBackUrl');
