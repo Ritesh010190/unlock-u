@@ -851,7 +851,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 											<OKRButton
 												handleClick={handleManageReviewForm}
 												className='btn-link'
-												text={t('manageRatingFormsLevel')}
+												text={t('mngRatingForm')}
 												icon={<FormIcon />}
 											/>
 										</>
@@ -861,7 +861,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='admin-tabpanel-head-right'>
-								<Box className='user-list-pagination'>
+								<Box>
 									{totalUser ? (
 										<TablePagination
 											component='div'
@@ -1053,17 +1053,17 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 												<ListItem className='perform-col2'>
 													{record?.status === Enums.TWO ? (
 														<Box className='performance-review-status'>
-															<Tooltip arrow title={'Ongoing'} aria-label='Status'>
+															<Tooltip arrow title={t('ongoingLevel')} aria-label='Status'>
 																<span className='status'></span>
 															</Tooltip>
-															<Chip label={t('publishedLevel')} />
+															<Chip label={t('ongoingLevel')} />
 														</Box>
 													) : record?.status === Enums.THREE ? (
 														<Box className='performance-review-status'>
-															<Tooltip arrow title={'Completed'} aria-label='Status'>
+															<Tooltip arrow title={t('completedLevel')} aria-label='Status'>
 																<span className='status published'></span>
 															</Tooltip>
-															<Chip label={t('publishedLevel')} />
+															<Chip label={t('completedLevel')} />
 														</Box>
 													) : (
 														<Box className='performance-review-status'>
@@ -1186,9 +1186,21 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 							/>
 						</Box>
 					}
-					saveButtonText={openAssessmentForm?.ratingFormType !== 'direct' ? t('publishLabel') : 'Done'}
+					saveButtonText={
+						openAssessmentForm?.ratingFormType !== 'direct'
+							? assessmentTabSelected?.editDetails && assessmentTabSelected?.editDetails?.isPublish
+								? t('saveBtn')
+								: t('publishLabel')
+							: 'Done'
+					}
 					rightCloseBtn={false}
-					isSaveDraft={assessmentTabSelected?.activeTab === 1 ? true : false}
+					isSaveDraft={
+						assessmentTabSelected?.activeTab === 1
+							? assessmentTabSelected?.editDetails && assessmentTabSelected?.editDetails?.isPublish
+								? false
+								: true
+							: false
+					}
 					isSaveButtonVisible={
 						assessmentTabSelected?.activeTab === 0 && openAssessmentForm?.ratingFormType !== 'direct' ? false : true
 					}
