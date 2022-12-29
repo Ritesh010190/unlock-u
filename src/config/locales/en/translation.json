@@ -1250,6 +1250,8 @@
 	"privateNotes":"Your Private Notes",
 	"requested1on1withYou":"Requested 1-on-1 with you",
 	"youRequested1on1":"You Requested 1-on-1",
+	"vsSelf": "Vs Self Assessment",
+	"vsManager": "Vs Manager Assessment",
 	"daysLeft": "Days Left",
 	"fillOutCheckin": "Fill out your Current Check-in",
 	"statusCheckins": "Status of Check-ins",
