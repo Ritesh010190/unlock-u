@@ -79,7 +79,7 @@ export const RequestOneOnOneForm = (props: any) => {
 		setFormData({ ...formData, onetoOneRemark: value });
 	};
 	const [select1on1Tab, setSelect1on1Tab] = useState<any>(0);
-	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
+	const handleTabChange = (event: any, newValue: Number) => {
 		setSelect1on1Tab(newValue);
 	};
 	function a11yProps(index: number) {

@@ -51,7 +51,7 @@ export const MeetingList = (props: any) => {
 							variant='body2'
 						>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('1-on-1 With')}</span> 
+								<span className='txt-wrap'>{t('1-on-1 With')}</span>
 							</span>
 						</Typography>
 					</ListItem>
@@ -63,7 +63,7 @@ export const MeetingList = (props: any) => {
 							variant='body2'
 						>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Title')}</span> 
+								<span className='txt-wrap'>{t('Title')}</span>
 							</span>
 						</Typography>
 					</ListItem>
