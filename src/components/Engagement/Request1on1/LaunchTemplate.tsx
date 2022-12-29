@@ -64,7 +64,15 @@ export const LaunchTemplate = (props: any) => {
 		setFormDetails({ ...formDetails, [fieldName]: value });
 	};
 	const handleSaveLaunchEditRequestClick = (event: any) => {
-		handleSaveLaunchEditRequestAPICall(event, formDetails);
+		if (formDetails?.title) {
+			handleSaveLaunchEditRequestAPICall(event, formDetails);
+		} else {
+			setOneToOneTitleLaunchError({
+				error: true,
+				helperText: 'Please enter title',
+				type: 'oneToOneLaunchTitle',
+			});
+		}
 	};
 	// console.log('LaunchTemplate', openLaunchForm, formDetails);
 	// console.log('LaunchTemplate ==> currentUser ===>', currentUser);
