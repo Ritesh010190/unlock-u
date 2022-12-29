@@ -42,7 +42,7 @@
 	}
 }
 .request-sub-head {
-	padding: 20px 0 40px;
+	padding: 20px 0;
 	@include flex;
 	@include align-items(flex-start);
 	@include justify-content(space-between);
@@ -89,6 +89,7 @@
 .request-meeting {
 	@include flex;
 	@include align-items(flex-start);
+	margin-top: 20px;
 	.col-left {
 		width: calc(70% - 20px);
 		margin-right: 20px;
@@ -100,6 +101,9 @@
 		@include flex;
 		@include justify-content(space-between);
 		margin-bottom: 20px;
+		.meeting-head-right {
+			@include flex;
+		}
 	}
 	.team-member-list {
 		background: $color-white;

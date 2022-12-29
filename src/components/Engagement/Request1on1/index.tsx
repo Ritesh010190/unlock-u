@@ -14,7 +14,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { OKRButton } from '../../Common/OKRButton';
-import { AddIconSvg, SearchIcon, DraftIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, SearchIcon, DraftIcon, MissionVisionIcon } from '../../../config/svg/CommonSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { FilterBox } from './FilterBox';
@@ -40,6 +40,7 @@ import { formatOneOnOneRequestDate, getUserDetails, getUserName } from '../../..
 import AlertDialog from '../../Common/Dialog';
 import { RequestColorIcon, ResendRequestColorIcon } from '../../../config/svg/AssessmentSvg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { TeamListRightPanel } from './TeamListRightPanel';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange } = props;
@@ -490,54 +491,66 @@ export const Request1on1 = (props: any) => {
 								<Box className='col-left'>
 									<Box className='meeting-head'>
 										<Typography variant='h2'>{t('meetings')}</Typography>
-										<Box className='user-list-pagination'>
-											{totalUser ? (
-												<TablePagination
-													component='div'
-													className='user-list-pagination'
-													count={totalUser}
-													page={pageIndex > 1 ? pageIndex - 1 : 0}
-													onChangePage={handleChangePage}
-													onPageChange={handleChangePage}
-													rowsPerPage={pageSize}
-													onChangeRowsPerPage={handleChangeRowsPerPage}
-													SelectProps={{
-														MenuProps: {
-															PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-														},
+										<Box className='meeting-head-right'>
+											<Box>
+												{totalUser ? (
+													<TablePagination
+														component='div'
+														className='user-list-pagination'
+														count={totalUser}
+														page={pageIndex > 1 ? pageIndex - 1 : 0}
+														onChangePage={handleChangePage}
+														onPageChange={handleChangePage}
+														rowsPerPage={pageSize}
+														onChangeRowsPerPage={handleChangeRowsPerPage}
+														SelectProps={{
+															MenuProps: {
+																PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+															},
+														}}
+													/>
+												) : (
+													<></>
+												)}
+											</Box>
+											<Box className='user-search'>
+												<TextField
+													className='search-text-field'
+													placeholder={t('searchPeople')}
+													fullWidth
+													value={searchValue}
+													onChange={(e) => handleChange(e)}
+													onKeyDown={(e) => searchClicked(e)}
+													InputProps={{
+														startAdornment: (
+															<InputAdornment position='start'>
+																<SearchIcon />
+															</InputAdornment>
+														),
 													}}
 												/>
-											) : (
-												<></>
-											)}
-										</Box>
-										<Box className='user-search'>
-											<TextField
-												className='search-text-field'
-												placeholder={t('searchPeople')}
-												fullWidth
-												value={searchValue}
-												onChange={(e) => handleChange(e)}
-												onKeyDown={(e) => searchClicked(e)}
-												InputProps={{
-													startAdornment: (
-														<InputAdornment position='start'>
-															<SearchIcon />
-														</InputAdornment>
-													),
-												}}
-											/>
-											{searchTextArray && searchTextArray.length > 0 && (
-												<Box className='user-search-chip'>
-													<List>
-														{searchTextArray.map((user: any, idx: any) => {
-															if (idx < 3)
-																return (
-																	<ListItem key={`user${user}${idx}`} id={`user-chip-${user}${idx}`}>
-																		{user.length > 20 ? (
-																			<Tooltip title={user} arrow>
+												{searchTextArray && searchTextArray.length > 0 && (
+													<Box className='user-search-chip'>
+														<List>
+															{searchTextArray.map((user: any, idx: any) => {
+																if (idx < 3)
+																	return (
+																		<ListItem key={`user${user}${idx}`} id={`user-chip-${user}${idx}`}>
+																			{user.length > 20 ? (
+																				<Tooltip title={user} arrow>
+																					<Chip
+																						label={user.substring(0, 20) + '...'}
+																						onDelete={(e) => clearSearch(user)}
+																						deleteIcon={
+																							<span>
+																								<CrossIcon />
+																							</span>
+																						}
+																					/>
+																				</Tooltip>
+																			) : (
 																				<Chip
-																					label={user.substring(0, 20) + '...'}
+																					label={user}
 																					onDelete={(e) => clearSearch(user)}
 																					deleteIcon={
 																						<span>
@@ -545,55 +558,45 @@ export const Request1on1 = (props: any) => {
 																						</span>
 																					}
 																				/>
-																			</Tooltip>
-																		) : (
-																			<Chip
-																				label={user}
-																				onDelete={(e) => clearSearch(user)}
-																				deleteIcon={
-																					<span>
-																						<CrossIcon />
-																					</span>
-																				}
-																			/>
-																		)}
+																			)}
+																		</ListItem>
+																	);
+															})}
+															{searchTextArray && searchTextArray.length > 3 && (
+																<>
+																	<ListItem
+																		className='search-more'
+																		id='src-more'
+																		aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
+																		aria-haspopup='true'
+																		onMouseOver={handleUserOpen}
+																		onMouseLeave={handleUserClose}
+																	>
+																		<Typography>{searchTextArray.length - 3}+</Typography>
+																		<UserSearchListPopover
+																			{...props}
+																			open={openUserSearch}
+																			setOpen={setOpenUserSearch}
+																			anchorEl={anchorElUserSearch}
+																			setAnchorEl={setAnchorElUserSearch}
+																			searchTextArray={searchTextArray}
+																			clearSearch={clearSearch}
+																		/>
 																	</ListItem>
-																);
-														})}
-														{searchTextArray && searchTextArray.length > 3 && (
-															<>
-																<ListItem
-																	className='search-more'
-																	id='src-more'
-																	aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
-																	aria-haspopup='true'
-																	onMouseOver={handleUserOpen}
-																	onMouseLeave={handleUserClose}
-																>
-																	<Typography>{searchTextArray.length - 3}+</Typography>
-																	<UserSearchListPopover
-																		{...props}
-																		open={openUserSearch}
-																		setOpen={setOpenUserSearch}
-																		anchorEl={anchorElUserSearch}
-																		setAnchorEl={setAnchorElUserSearch}
-																		searchTextArray={searchTextArray}
-																		clearSearch={clearSearch}
-																	/>
-																</ListItem>
-																<ListItem className='clear-all'>
-																	<OKRButton
-																		className='btn-link'
-																		id='clear-all'
-																		handleClick={() => clearSearch('all')}
-																		text={'Clear All'}
-																	></OKRButton>
-																</ListItem>
-															</>
-														)}
-													</List>
-												</Box>
-											)}
+																	<ListItem className='clear-all'>
+																		<OKRButton
+																			className='btn-link'
+																			id='clear-all'
+																			handleClick={() => clearSearch('all')}
+																			text={'Clear All'}
+																		></OKRButton>
+																	</ListItem>
+																</>
+															)}
+														</List>
+													</Box>
+												)}
+											</Box>
 										</Box>
 									</Box>
 									{oneOnOneList && oneOnOneList.length > 0 ? (
@@ -613,7 +616,9 @@ export const Request1on1 = (props: any) => {
 									)}
 								</Box>
 								<Box className='col-right'>
-									<Box className='team-member-list'></Box>
+									<Box className='team-member-list'>
+										<TeamListRightPanel />
+									</Box>
 								</Box>
 							</Box>
 						) : (
@@ -678,7 +683,7 @@ export const Request1on1 = (props: any) => {
 					}
 					saveButtonText={t('saveBtn')}
 					draftButtonText={'Launch'}
-					draftButtonIcon={<DraftIcon />}
+					draftButtonIcon={<MissionVisionIcon />}
 					rightCloseBtn={false}
 					isSaveDraft={true}
 					isSaveButtonVisible={true}

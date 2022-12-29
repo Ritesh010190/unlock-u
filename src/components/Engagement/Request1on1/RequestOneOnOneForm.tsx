@@ -106,6 +106,7 @@ export const RequestOneOnOneForm = (props: any) => {
 							<FormControl variant='outlined' style={{ width: '100%' }}>
 								<InputLabel htmlFor='ask-feedback-from'>
 									<RequestFeedbackAgain /> {'1-on-1 with'}
+									<sup>*</sup>
 								</InputLabel>
 								<GlobalSearch
 									{...props}
@@ -198,7 +199,7 @@ export const RequestOneOnOneForm = (props: any) => {
 								}}
 								editorId={`requestOneOnOneAgenda`}
 								removedPlugins={roleRemovePlugin}
-								placeHolderText={'Testing test....'}
+								placeHolderText={t('agendaLabel')}
 							/>
 						</Box>
 					</Box>
