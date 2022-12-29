@@ -1233,6 +1233,8 @@
 	"selfAssessmentSaved": "Self assessment submitted successfully",
 	"dataSavedSuccess": "Data Saved Successfully",
 	"keyResultStatus": "Key Result’s Status",
+	"vsSelf": "Vs Self Assessment",
+	"vsManager": "Vs Manager Assessment",
 	"daysLeft": "Days Left",
 	"fillOutCheckin": "Fill out your Current Check-in",
 	"statusCheckins": "Status of Check-ins",
