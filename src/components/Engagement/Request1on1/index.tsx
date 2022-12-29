@@ -9,6 +9,7 @@ import {
 	TablePagination,
 	Tooltip,
 	Chip,
+	Avatar,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
@@ -22,6 +23,7 @@ import { MeetingList } from './MeetingList';
 import LinearLoader from '../../Common/Loader';
 import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
 import { RequestOneOnOneForm } from './RequestOneOnOneForm';
+import { LaunchTemplate } from './LaunchTemplate';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	createOneOneRequest,
@@ -34,6 +36,8 @@ import { Enums } from '../../../config/enums';
 import { UserSearchListPopover } from '../../Common/UserSearchListPopover';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { formatOneOnOneRequestDate, getUserDetails } from '../../../config/utils';
+import { RequestColorIcon, ResendRequestColorIcon } from '../../../config/svg/AssessmentSvg';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange } = props;
@@ -346,13 +350,29 @@ export const Request1on1 = (props: any) => {
 			)}
 			<Box className='eng-1on1-container'>
 				<Box className='request-sub-head'>
+					{/* meeting template head */}
+					{/* <Box className='meeting-sub-head'>
+						<Box className='back-to-main'>
+							<OKRButton id='back-btn' icon={<BackArrow />} text={t('back')} />
+						</Box>
+						<Box className='user-info v-center'>
+							<Box className='user-img'>
+								<Avatar className='avatar-default' src={''}>
+									SG
+								</Avatar>
+							</Box>
+							<Box className='user-info-details'>
+								<Typography variant='h4'>SG</Typography>
+							</Box>
+						</Box>
+					</Box> */}
 					{oneOnOneList && oneOnOneList.length > 0 ? (
 						<Box className={'request-filter-box'}>
 							<FilterBox
 								{...props}
-								icon={<RequestOneOnOneIcon2 />}
-								// mainHead={t('launchedMeeting')}
-								mainHead={'Not Completed'}
+								icon={<ResendRequestColorIcon />}
+								mainHead={t('launchedMeeting')}
+								//mainHead={'Not Completed'}
 								description={t('launchedMeetingDes')}
 								bgColor={'white-color'}
 								tileCount={filterBoxData?.notCompleted}
@@ -360,9 +380,9 @@ export const Request1on1 = (props: any) => {
 							/>
 							<FilterBox
 								{...props}
-								icon={<RequestOneOnOneIcon2 />}
-								// mainHead={t('pendingMeeting')}
-								mainHead={'Completed'}
+								icon={<RequestColorIcon />}
+								mainHead={t('pendingMeeting')}
+								//mainHead={'Completed'}
 								description={t('pendingMeetingDes')}
 								bgColor={'white-color'}
 								tileCount={filterBoxData?.completed}
@@ -378,6 +398,7 @@ export const Request1on1 = (props: any) => {
 						<></>
 					)}
 				</Box>
+				{/* <LaunchTemplate {...props} /> */}
 				{oneOnOneList && oneOnOneList.length > 0 ? (
 					<Box className='request-meeting'>
 						<Box className='col-left'>
@@ -572,6 +593,7 @@ export const Request1on1 = (props: any) => {
 					isSaveButtonVisible={true}
 					isSaveButtonDisabled={loader}
 					isDraftButtonDisabled={loader}
+					//drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}

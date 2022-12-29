@@ -1243,6 +1243,11 @@
 	"meetings":"Meetings",
 	"launch":"Launch",
 	"updateRequest":"Update Request",
+	"requested1on1withyou":"Requested 1-on-1 with you",
+	"titleLabel":"Title",
+	"agendaLabel":"Agenda",
+	"writeNotes":"Write Notes",
+	"privateNotes":"Your Private Notes",
 	"requested1on1withYou":"Requested 1-on-1 with you",
 	"youRequested1on1":"You Requested 1-on-1",
 	"vsSelf": "Vs Self Assessment",
@@ -1282,5 +1287,8 @@
 	"deletePerformanceCycle": "Deleting Performance Review Cycle?",
 	"deletePerformanceCycleSubHead": "Once deleted the content and related data would be removed from Unlock:OKR platform.",
 	"deleteAssessmentForm": "Deleting Assessment Template?",
-	"deleteAssessmentFormSubHead": "Once deleted the form will be removed from Unlock:OKR platform. However, any association of this form with current/past will not have any impact."
+	"deleteAssessmentFormSubHead": "Once deleted the form will be removed from Unlock:OKR platform. However, any association of this form with current/past will not have any impact.",
+	"noNotesMainHead": "There are no Notes yet.",
+	"noNotesDes":"Notes will appear here, once added.",
+	"addTitle":"Add a title"
 }
