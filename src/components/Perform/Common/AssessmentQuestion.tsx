@@ -217,13 +217,11 @@ export const AssessmentQuestion = (props: any) => {
 				<Box className='perform-assess-head-left'>
 					{props.fromTeamAssessment ? (
 						<Typography variant='h2'>
-							{t('managerAssessment')}{' '} 
-							{props.showManagerEvaluation && t('vsSelf')}
+							{t('managerAssessment')} {props.showManagerEvaluation && t('vsSelf')}
 						</Typography>
 					) : (
 						<Typography variant='h2'>
-							{t('selfAssessment')}{' '}
-							{props.showManagerEvaluation && t('vsManager')}
+							{t('selfAssessment')} {props.showManagerEvaluation && t('vsManager')}
 						</Typography>
 					)}
 					{performanceAlert?.isAlert ? (
@@ -284,16 +282,17 @@ export const AssessmentQuestion = (props: any) => {
 																		{t('mySelfLabel')}
 																	</Typography>
 																)}
-																{user.employeeId !== loggedInUserDetail.employeeId && (
-																	<OKRButton
-																		className='cancel-btn'
-																		icon={<CancelIcon />}
-																		handleClick={() => {
-																			props.setShowManagerEvaluation(!props.showManagerEvaluation);
-																		}}
-																	/>
-																)}
 															</Box>
+															{user.employeeId !== loggedInUserDetail.employeeId && (
+																<OKRButton
+																	className='cancel-btn'
+																	icon={<CancelIcon />}
+																	title={t('cancelBtn')}
+																	handleClick={() => {
+																		props.setShowManagerEvaluation(!props.showManagerEvaluation);
+																	}}
+																/>
+															)}
 															{!canEdit &&
 																employeeAssessmentResponse.isManagerAssessmentDone &&
 																props.fromTeamAssessment &&
@@ -301,7 +300,7 @@ export const AssessmentQuestion = (props: any) => {
 																	<OKRButton
 																		className='edit-btn'
 																		icon={<EditIcon />}
-																		text={t('editLabel')}
+																		title={t('editLabel')}
 																		handleClick={() => {
 																			setCanEdit(true);
 																		}}
