@@ -105,6 +105,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [searchValue, setSearchValue] = useState<string>('');
 
 	useEffect(() => {
+		if (!settingDropdownSelected) {
+			setSelectedTemplateDetails([]);
+			setSelectedCoreValueTemplateDetails([]);
+		}
+	}, [settingDropdownSelected]);
+	useEffect(() => {
 		if (assessmentTabSelected?.activeTab === 1) {
 			const { editDetails, cloneDetails } = assessmentTabSelected;
 			setAssessmentFormNameError(staticErrorObject);
@@ -360,7 +366,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				? updatedSelectedCoreValueTemplateDetailsN
 				: [record];
 		const finalData =
-			updatedSelectedCoreValueTemplateDetails && updatedSelectedCoreValueTemplateDetails.length > 0
+			updatedSelectedCoreValueTemplateDetailsN && updatedSelectedCoreValueTemplateDetailsN.length > 0
 				? [...updatedSelectedCoreValueTemplateDetails, ...updatedSelectedCoreValueTemplateDetailsN]
 				: [...updatedSelectedCoreValueTemplateDetails, record];
 		setSelectedCoreValueTemplateDetails([...finalData]);
@@ -796,10 +802,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const updateOtherEditableDetails = (cycleDetails: any, type: string, records: any, ratingFormDetails: any) => {
 		try {
 			if (cycleDetails && cycleDetails?.performanceCycleId) {
-				const tabDefaultValue =
-					cycleDetails?.performanceRoleLinkedFormList && cycleDetails?.performanceRoleLinkedFormList?.length > 0
-						? cycleDetails.performanceRoleLinkedFormList.find((item: any) => item.performanceRoleId === 0)
-						: null;
+				const tabDefaultValue = cycleDetails?.ratingFormType === 1 ? 0 : 1;
+				// const tabDefaultValue =
+				// 	cycleDetails?.performanceRoleLinkedFormList && cycleDetails?.performanceRoleLinkedFormList?.length > 0
+				// 		? cycleDetails.performanceRoleLinkedFormList.find((item: any) => item.performanceRoleId === 0)
+				// 		: null;
 				cycleDetails.excludedUsersList = records || [];
 				cycleDetails.excludedEmployeeId =
 					records && records.length > 0 ? records.map((item: any) => item.employeeId) : [];
