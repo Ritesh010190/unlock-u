@@ -352,7 +352,9 @@ export const IS_USER_EXLUDED = `${UserManagement}/PerformanceCycleEmployee/IsExc
 export const GET_ONE_ON_ONE_REQUEST_LIST = `${FEEDBACK_BASE_URL}/OneToOne/OneToOne`;
 export const ONE_ON_ONE_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne`;
 export const ONE_ON_ONE_LAUNCH_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/Launch`;
+export const ONE_ON_ONE_LAUNCH_DATE_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/LaunchDate`;
 export const ONE_ON_ONE_TEAM_DETAILS = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneTeamDetails`;
+
 export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
 export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;
 export const DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/LandingFeedbackRequest1On1Count`;

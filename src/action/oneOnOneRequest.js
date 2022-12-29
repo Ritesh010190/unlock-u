@@ -1,9 +1,13 @@
 import {
+	createNotesAPI,
 	createOneOneRequestAPI,
 	deleteOneOneRequestAPI,
+	getNotesListAPI,
 	getOneOnOneListAPI,
 	getOneOnOneTeamDetailsAPI,
+	launchDateOneOnOneRequestAPI,
 	launchOneOnOneRequestAPI,
+	updateNotesAPI,
 	updateOneOneRequestAPI,
 } from '../services/oneOnOneRequestService';
 import {
@@ -77,5 +81,29 @@ export const getOneOnOneTeamDetails = (data) => {
 export const launchOneOnOneRequest = (data) => {
 	return () => {
 		return launchOneOnOneRequestAPI(data);
+	};
+};
+
+export const launchDateOneOnOneRequest = (data) => {
+	return () => {
+		return launchDateOneOnOneRequestAPI(data);
+	};
+};
+
+export const createNotesForOneOnOne = (data) => {
+	return () => {
+		return createNotesAPI(data);
+	};
+};
+
+export const updatedNotesForOneOnOne = (data) => {
+	return () => {
+		return updateNotesAPI(data);
+	};
+};
+
+export const getNotesList = (data) => {
+	return () => {
+		return getNotesListAPI(data);
 	};
 };

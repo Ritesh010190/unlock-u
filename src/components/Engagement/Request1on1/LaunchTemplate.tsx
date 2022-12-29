@@ -18,27 +18,55 @@ export const LaunchTemplate = (props: any) => {
 		setOneToOneTitleLaunchError,
 		userDetail,
 		currentUser,
+		handleBackButtonOnClick,
+		handleSaveLaunchEditRequestAPICall,
+		isLaunchFormEdited,
+		setIsLaunchFormEdited,
 	} = props;
 	const { t } = useTranslation();
 
 	const [formDetails, setFormDetails] = useState<any>();
-	const [isFormEdited, setIsFormEdited] = useState<any>(false);
 
 	useEffect(() => {
 		if (openLaunchForm && openLaunchForm?.open && openLaunchForm?.details) {
-			setFormDetails(openLaunchForm?.details || null);
+			const { myNotes, otherNotes } = openLaunchForm?.details?.notesDetails || {};
+			// console.log('notesDetails ===> ', myNotes, otherNotes);
+			const oneToOnePublicNotesData =
+				myNotes && myNotes.length > 0 ? myNotes.find((item: any) => !item.isPrivate) : null;
+			const oneToOnePrivateNotesData =
+				myNotes && myNotes.length > 0 ? myNotes.find((item: any) => item.isPrivate) : null;
+			const notesData = {
+				publicNoteId: oneToOnePublicNotesData?.noteId || 0,
+				oneToOnePublicNotes: oneToOnePublicNotesData?.description || '',
+				privateNoteId: oneToOnePrivateNotesData?.noteId || 0,
+				oneToOnePrivateNotes: oneToOnePrivateNotesData?.description || '',
+			};
+			// console.log('notesData ===> ', notesData);
+			setFormDetails({
+				...openLaunchForm?.details,
+				...notesData,
+				otherNotes: otherNotes && otherNotes.length > 0 ? otherNotes.filter((item: any) => !item?.isPrivate) : [],
+			});
 		}
 	}, [openLaunchForm]);
 
 	const handleTitleChange = (e: any) => {
+		e.preventDefault();
 		const { name, value } = e?.target || {};
+		setIsLaunchFormEdited(true);
 		setFormDetails({ ...formDetails, [name]: value });
 	};
 	const handleAgendaChange = (value: any, fieldName: string) => {
+		if (value && value !== formDetails[fieldName]) {
+			// console.log('Default Load... handleAgendaChange', value, formDetails[fieldName]);
+			setIsLaunchFormEdited(true);
+		}
 		setFormDetails({ ...formDetails, [fieldName]: value });
 	};
-
-	console.log('LaunchTemplate', openLaunchForm, formDetails);
+	const handleSaveLaunchEditRequestClick = (event: any) => {
+		handleSaveLaunchEditRequestAPICall(event, formDetails);
+	};
+	// console.log('LaunchTemplate', openLaunchForm, formDetails);
 	// console.log('LaunchTemplate ==> currentUser ===>', currentUser);
 	// console.log('LaunchTemplate ==> userDetail ===>', userDetail);
 
@@ -84,7 +112,6 @@ export const LaunchTemplate = (props: any) => {
 					value={formDetails?.oneToOneRemark || ''}
 					skipBlankCheck={true}
 					handleEditorChange={(value: string) => {
-						setIsFormEdited(true);
 						handleAgendaChange(value, 'oneToOneRemark');
 					}}
 					editorId={`requestOneOnOneAgendaOnLaunch`}
@@ -165,7 +192,6 @@ export const LaunchTemplate = (props: any) => {
 								value={formDetails?.oneToOnePublicNotes || ''}
 								skipBlankCheck={true}
 								handleEditorChange={(value: string) => {
-									setIsFormEdited(true);
 									handleAgendaChange(value, 'oneToOnePublicNotes');
 								}}
 								editorId={`oneToOnePublicNotes`}
@@ -181,7 +207,6 @@ export const LaunchTemplate = (props: any) => {
 								value={formDetails?.oneToOnePrivateNotes || ''}
 								skipBlankCheck={true}
 								handleEditorChange={(value: string) => {
-									setIsFormEdited(true);
 									handleAgendaChange(value, 'oneToOnePrivateNotes');
 								}}
 								editorId={`oneToOnePrivateNotes`}
@@ -191,27 +216,27 @@ export const LaunchTemplate = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='user-col'>
-						<Box className='no-record-meeting'>
-							<Typography variant='h2'>{t('noNotesMainHead')}</Typography>
-							<Typography>{t('noNotesDes')}</Typography>
-						</Box>
+						{formDetails && formDetails?.otherNotes && formDetails?.otherNotes?.length > 0 ? (
+							<Box>
+								<Typography variant='h3'>Notes</Typography>
+								{formDetails?.otherNotes?.map((item: any, index: number) => (
+									<Box key={`other_user_notes_${item?.noteId}`}>
+										<Typography variant='h4' dangerouslySetInnerHTML={{ __html: item?.description || '' }}></Typography>
+									</Box>
+								))}
+							</Box>
+						) : (
+							<Box className='no-record-meeting'>
+								<Typography variant='h2'>{t('noNotesMainHead')}</Typography>
+								<Typography>{t('noNotesDes')}</Typography>
+							</Box>
+						)}
 					</Box>
 				</Box>
 			</Box>
 			<Box className='launch-template-row launch-template-btn-action'>
-				<OKRButton
-					
-					//handleClick={}
-					className={'btn-link'}
-					id={'btn-delete'}
-					text={t('cancelBtn')}
-				/>
-				<OKRButton
-					//handleClick={}
-					className={'btn-primary'}
-					id={'btn-publish'}
-					text={t('saveBtn')}
-				/>
+				<OKRButton handleClick={handleBackButtonOnClick} className={'btn-link'} text={t('cancelBtn')} />
+				<OKRButton handleClick={handleSaveLaunchEditRequestClick} className={'btn-primary'} text={t('saveBtn')} />
 			</Box>
 		</Box>
 	);

@@ -86,7 +86,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 						<List>
 							<ListItem>
 								<Typography variant='body2' className='confidence-label'>
-									{confidenceIcon(1)} {t('highLabel')}
+									{confidenceIcon(3)} {t('highLabel')}
 								</Typography>
 								<Typography variant='body2' className='count'>
 									{okrData.high}
@@ -102,7 +102,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 							</ListItem>
 							<ListItem>
 								<Typography variant='body2' className='confidence-label'>
-									{confidenceIcon(3)} {t('Low')}
+									{confidenceIcon(1)} {t('Low')}
 								</Typography>
 								<Typography variant='body2' className='count'>
 									{okrData.low}
