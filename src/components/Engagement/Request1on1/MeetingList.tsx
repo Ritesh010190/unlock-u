@@ -51,7 +51,7 @@ export const MeetingList = (props: any) => {
 							variant='body2'
 						>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('1-on-1 With')}</span> <SortingIcon />
+								<span className='txt-wrap'>{t('1-on-1 With')}</span> 
 							</span>
 						</Typography>
 					</ListItem>
@@ -63,7 +63,7 @@ export const MeetingList = (props: any) => {
 							variant='body2'
 						>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Title')}</span> <SortingIcon />
+								<span className='txt-wrap'>{t('Title')}</span> 
 							</span>
 						</Typography>
 					</ListItem>
@@ -125,9 +125,9 @@ export const MeetingList = (props: any) => {
 											{item?.firstName || ''} {item?.lastName || ''}
 											{/* {getFullName(item)} */}
 										</Typography>
-										{item?.emailId && item?.emailId.length > 20 ? (
+										{item?.emailId && item?.emailId.length > 16 ? (
 											<Tooltip arrow title={item?.emailId || ''}>
-												<Typography>{item?.emailId.substring(0, 20)}...</Typography>
+												<Typography variant='subtitle2'>{item?.emailId.substring(0, 16)}...</Typography>
 											</Tooltip>
 										) : (
 											<Typography variant='subtitle2'>{item?.emailId || ''}</Typography>

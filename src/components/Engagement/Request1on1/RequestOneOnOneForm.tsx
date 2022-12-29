@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { Box, Typography, FormControl, InputLabel, Avatar, TextField } from '@material-ui/core';
+import React, { useEffect, useState } from 'react';
+import { Box, Typography, FormControl, InputLabel, Avatar, TextField, Tabs, Tab, FormLabel } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import GlobalSearch from '../../Common/GlobalSearch';
 // import { getLocalStorageItem } from '../../../services/StorageService';
@@ -10,7 +10,7 @@ import { getUserName } from '../../../config/utils';
 import { DocumentIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
-import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
 
 export const RequestOneOnOneForm = (props: any) => {
 	const { formData, setFormData, setIsFormEdited, isEdit, editableDetails, oneToOneTitleError, oneToOneUserError } =
@@ -78,109 +78,129 @@ export const RequestOneOnOneForm = (props: any) => {
 	const handleAgendaChange = (value: any) => {
 		setFormData({ ...formData, onetoOneRemark: value });
 	};
+	const [select1on1Tab, setSelect1on1Tab] = useState<any>(0);
+	const handleTabChange = (event: React.ChangeEvent<HTMLInputElement>, newValue: Number) => {
+		setSelect1on1Tab(newValue);
+	};
+	function a11yProps(index: number) {
+		return {
+			id: `1-on-1-tab-${index}`,
+			'aria-controls': `1-on-1-tabpanel-${index}`,
+		};
+	}
 
 	return (
 		<>
-			<form className='okr-form-fields personal-feedback-form' noValidate autoComplete='off'>
-				{!isEdit ? (
-					<Box
-						className={` drawer-field-bottom helperText-bottom ${
-							oneToOneUserError && oneToOneUserError?.error ? 'error-search' : ''
-						} `}
-					>
-						<FormControl variant='outlined' style={{ width: '100%' }}>
-							<InputLabel htmlFor='ask-feedback-from'>{'1-on-1 with'}</InputLabel>
-							<GlobalSearch
-								{...props}
-								module={'feedback'}
-								onSelectedUser={onSelectedUser}
-								fetchCycleUsers={true}
-								customClass={'user-quick-search-type2'}
-								customId={'give-pf-src'}
-								multiple={false}
-								defaultValue={null}
-								defaultFocus={null}
-								placeHolderText={null}
-								searchEmployee={searchCustomEmployee}
-								updatePage={updateCustomPage}
-								globalSearchAPIWithTeam={globalSearchWithTeam}
-								getUserById={getCustomUserById}
-							/>
-							{oneToOneUserError && oneToOneUserError.error ? (
-								<Typography className='error-field' variant='caption' color='error'>
-									{oneToOneUserError?.helperText || t('selectEmployee')}
-								</Typography>
-							) : (
-								''
-							)}
-						</FormControl>
-					</Box>
-				) : (
-					<Box className='personal-feed-col1 user-info drawer-field-bottom'>
-						<Box className='user-img'>
-							{Boolean(editableDetails?.imagePath) ? (
-								<Avatar
-									alt={`${editableDetails?.firstName} ${editableDetails?.lastName}`}
-									src={editableDetails?.imagePath}
+			<Tabs className='okr-tabs drawer-tabs' value={select1on1Tab} onChange={handleTabChange} aria-label='Admin Tabs'>
+				<Tab label={t('Details')} value={0} {...a11yProps(0)} />
+			</Tabs>
+			<Box className='drawer-tabs-panel'>
+				<form className='drawer-form-fields' noValidate autoComplete='off'>
+					{!isEdit ? (
+						<Box
+							className={`drawer-input-field helperText-bottom ${
+								oneToOneUserError && oneToOneUserError?.error ? 'error-search' : ''
+							} `}
+						>
+							<FormControl variant='outlined' style={{ width: '100%' }}>
+								<InputLabel htmlFor='ask-feedback-from'>{'1-on-1 with'}</InputLabel>
+								<GlobalSearch
+									{...props}
+									module={'feedback'}
+									onSelectedUser={onSelectedUser}
+									fetchCycleUsers={true}
+									customClass={'user-quick-search-type2'}
+									customId={'give-pf-src'}
+									multiple={false}
+									defaultValue={null}
+									defaultFocus={null}
+									placeHolderText={null}
+									searchEmployee={searchCustomEmployee}
+									updatePage={updateCustomPage}
+									globalSearchAPIWithTeam={globalSearchWithTeam}
+									getUserById={getCustomUserById}
 								/>
-							) : (
-								<Avatar>{getUserName(editableDetails)}</Avatar>
-							)}
+								{oneToOneUserError && oneToOneUserError.error ? (
+									<Typography className='error-field' variant='caption' color='error'>
+										{oneToOneUserError?.helperText || t('selectEmployee')}
+									</Typography>
+								) : (
+									''
+								)}
+							</FormControl>
 						</Box>
-						<Box className='user-details'>
-							<Typography variant='h4'>
-								{editableDetails?.firstName || ''} {editableDetails?.lastName || ''}
-							</Typography>
-							<Typography variant='subtitle2'>{editableDetails?.emailId || ''}</Typography>
+					) : (
+						<Box className='personal-feed-col1 user-info drawer-field-bottom'>
+							<Box className='user-img'>
+								{Boolean(editableDetails?.imagePath) ? (
+									<Avatar
+										alt={`${editableDetails?.firstName} ${editableDetails?.lastName}`}
+										src={editableDetails?.imagePath}
+									/>
+								) : (
+									<Avatar>{getUserName(editableDetails)}</Avatar>
+								)}
+							</Box>
+							<Box className='user-details'>
+								<Typography variant='h4'>
+									{editableDetails?.firstName || ''} {editableDetails?.lastName || ''}
+								</Typography>
+								<Typography variant='subtitle2'>{editableDetails?.emailId || ''}</Typography>
+							</Box>
+						</Box>
+					)}
+					<Box className='drawer-blue-bg-full'>
+						<Box className='drawer-input-field'>
+							<TextField
+								fullWidth
+								className='helperText-bottom'
+								label={
+									<>
+										<TitleIcon />
+										{t('titleLabel')}
+									</>
+								}
+								placeholder={t('addTitle')}
+								value={formData?.oneToOneTitle || ''}
+								onChange={handleTitleChange}
+								name={`oneToOneTitle`}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{ 'aria-label': t('addTitle'), disableUnderline: true }}
+								error={oneToOneTitleError?.error || false}
+								helperText={
+									(oneToOneTitleError?.error && (
+										<>
+											<ErrorIcon />
+											{oneToOneTitleError?.helperText || ''}
+										</>
+									)) ||
+									''
+								}
+							/>
+						</Box>
+						<Box className='drawer-input-field helperText-bottom'>
+							<FormLabel>
+								<DocumentIcon /> {t('agendaLabel')}
+							</FormLabel>
+							<CkEditor
+								{...props}
+								className={'inactive' || ''}
+								value={formData?.onetoOneRemark || ''}
+								skipBlankCheck={true}
+								handleEditorChange={(value: string) => {
+									setIsFormEdited(true);
+									handleAgendaChange(value);
+								}}
+								editorId={`requestOneOnOneAgenda`}
+								removedPlugins={roleRemovePlugin}
+								placeHolderText={'Testing test....'}
+							/>
 						</Box>
 					</Box>
-				)}
-				<Box>
-					<TextField
-						fullWidth
-						className='helperText-bottom'
-						label={
-							<>
-								<DocumentIcon />
-								{`Title`}
-							</>
-						}
-						placeholder={t('enterQuestion')}
-						value={formData?.oneToOneTitle || ''}
-						onChange={handleTitleChange}
-						name={`oneToOneTitle`}
-						InputLabelProps={{
-							shrink: true,
-						}}
-						InputProps={{ 'aria-label': t('enterQuestion'), disableUnderline: true }}
-						error={oneToOneTitleError?.error || false}
-						helperText={
-							(oneToOneTitleError?.error && (
-								<>
-									<ErrorIcon />
-									{oneToOneTitleError?.helperText || ''}
-								</>
-							)) ||
-							''
-						}
-					/>
-				</Box>
-				<Box>
-					<CkEditor
-						{...props}
-						className={'inactive' || ''}
-						value={formData?.onetoOneRemark || ''}
-						skipBlankCheck={true}
-						handleEditorChange={(value: string) => {
-							setIsFormEdited(true);
-							handleAgendaChange(value);
-						}}
-						editorId={`requestOneOnOneAgenda`}
-						removedPlugins={roleRemovePlugin}
-						placeHolderText={'Testing test....'}
-					/>
-				</Box>
-			</form>
+				</form>
+			</Box>
 		</>
 	);
 };
