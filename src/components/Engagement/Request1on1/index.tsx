@@ -36,7 +36,7 @@ import {
 import { Enums } from '../../../config/enums';
 import { UserSearchListPopover } from '../../Common/UserSearchListPopover';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { formatOneOnOneRequestDate, getUserDetails } from '../../../config/utils';
+import { formatOneOnOneRequestDate, getUserDetails, getUserName } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { RequestColorIcon, ResendRequestColorIcon } from '../../../config/svg/AssessmentSvg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
@@ -77,6 +77,7 @@ export const Request1on1 = (props: any) => {
 	const [isFormEdited, setIsFormEdited] = useState<any>(false);
 	const [oneToOneTitleError, setOneToOneTitleError] = useState<any>(staticErrorObject);
 	const [oneToOneUserError, setOneToOneUserError] = useState<any>(staticErrorObject);
+	const [oneToOneTitleOnLaunchError, setOneToOneTitleLaunchError] = useState<any>(staticErrorObject);
 
 	const [oneOnOneList, setOneOnOneList] = useState<any>(null);
 	const [totalUser, setTotalUser] = useState(0);
@@ -88,6 +89,7 @@ export const Request1on1 = (props: any) => {
 	const [searchValue, setSearchValue] = useState('');
 	const [openUserSearch, setOpenUserSearch] = useState<any>(false);
 	const [anchorElUserSearch, setAnchorElUserSearch] = useState(null);
+	const [openLaunchForm, setOpenLaunchForm] = useState<any>({ open: false, type: '', details: '' });
 
 	useEffect(() => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
@@ -332,8 +334,16 @@ export const Request1on1 = (props: any) => {
 			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 2);
 		}
 	};
-	const handleClickRequestOneOnOneLaunch = (e: any, record: any) => {};
-	const handleClickRequestOneOnOneEditLaunch = (e: any, record: any) => {};
+	const handleBackButtonOnClick = () => {
+		genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0);
+		setOpenLaunchForm({ open: false, type: '', details: '' });
+	};
+	const handleClickRequestOneOnOneLaunch = (e: any, record: any) => {
+		setOpenLaunchForm({ open: true, type: 'Launch', details: record });
+	};
+	const handleClickRequestOneOnOneEditLaunch = (e: any, record: any) => {
+		setOpenLaunchForm({ open: true, type: 'LaunchEdit', details: record });
+	};
 	const handleClickRequestOneOnOneDelete = (e: any, record: any) => {
 		if (record && record?.oneToOneDetailId) {
 			setModalProps({
@@ -397,46 +407,58 @@ export const Request1on1 = (props: any) => {
 			<Box className='eng-1on1-container'>
 				<Box className='request-sub-head'>
 					{/* meeting template head */}
-					{/* <Box className='meeting-sub-head'>
-						<Box className='back-to-main'>
-							<OKRButton id='back-btn' icon={<BackArrow />} text={t('back')} />
-						</Box>
-						<Box className='user-info v-center'>
-							<Box className='user-img'>
-								<Avatar className='avatar-default' src={''}>
-									SG
-								</Avatar>
+					{openLaunchForm && openLaunchForm?.open ? (
+						<Box className='meeting-sub-head'>
+							<Box className='back-to-main'>
+								<OKRButton handleClick={handleBackButtonOnClick} icon={<BackArrow />} text={t('back')} />
 							</Box>
-							<Box className='user-info-details'>
-								<Typography variant='h4'>SG</Typography>
+							<Box className='user-info v-center'>
+								<Box className='user-img'>
+									{Boolean(openLaunchForm?.details?.imagePath) ? (
+										<Avatar
+											alt={`${openLaunchForm?.details?.firstName} ${openLaunchForm?.details?.lastName}`}
+											src={openLaunchForm?.details.imagePath}
+										/>
+									) : (
+										<Avatar>{getUserName(openLaunchForm?.details)}</Avatar>
+									)}
+								</Box>
+								<Box className='user-info-details'>
+									<Typography variant='h4'>
+										{openLaunchForm?.details?.firstName || ''} {openLaunchForm?.details?.lastName || ''}
+									</Typography>
+								</Box>
 							</Box>
-						</Box>
-					</Box> */}
-					{oneOnOneList && oneOnOneList.length > 0 ? (
-						<Box className={'request-filter-box'}>
-							<FilterBox
-								{...props}
-								icon={<ResendRequestColorIcon />}
-								mainHead={t('launchedMeeting')}
-								//mainHead={'Not Completed'}
-								description={t('launchedMeetingDes')}
-								bgColor={'white-color'}
-								tileCount={filterBoxData?.notCompleted}
-								handleBoxClick={() => handleBoxClick('notCompleted')}
-							/>
-							<FilterBox
-								{...props}
-								icon={<RequestColorIcon />}
-								mainHead={t('pendingMeeting')}
-								//mainHead={'Completed'}
-								description={t('pendingMeetingDes')}
-								bgColor={'white-color'}
-								tileCount={filterBoxData?.completed}
-								handleBoxClick={() => handleBoxClick('completed')}
-							/>
 						</Box>
 					) : (
-						<></>
+						<>
+							{oneOnOneList && oneOnOneList.length > 0 ? (
+								<Box className={'request-filter-box'}>
+									<FilterBox
+										{...props}
+										icon={<ResendRequestColorIcon />}
+										mainHead={t('launchedMeeting')}
+										//mainHead={'Not Completed'}
+										description={t('launchedMeetingDes')}
+										bgColor={'white-color'}
+										tileCount={filterBoxData?.notCompleted}
+										handleBoxClick={() => handleBoxClick('notCompleted')}
+									/>
+									<FilterBox
+										{...props}
+										icon={<RequestColorIcon />}
+										mainHead={t('pendingMeeting')}
+										//mainHead={'Completed'}
+										description={t('pendingMeetingDes')}
+										bgColor={'white-color'}
+										tileCount={filterBoxData?.completed}
+										handleBoxClick={() => handleBoxClick('completed')}
+									/>
+								</Box>
+							) : (
+								<></>
+							)}
+						</>
 					)}
 					{oneOnOneList && oneOnOneList.length > 0 ? (
 						<OKRButton handleClick={handleClickRequestOneOnOneCreate} icon={<AddIconSvg />} className={'add-btn'} />
@@ -444,171 +466,186 @@ export const Request1on1 = (props: any) => {
 						<></>
 					)}
 				</Box>
-				{/* <LaunchTemplate {...props} /> */}
-				{oneOnOneList && oneOnOneList.length > 0 ? (
-					<Box className='request-meeting'>
-						<Box className='col-left'>
-							<Box className='meeting-head'>
-								<Typography variant='h2'>{t('meetings')}</Typography>
-								<Box className='user-list-pagination'>
-									{totalUser ? (
-										<TablePagination
-											component='div'
-											className='user-list-pagination'
-											count={totalUser}
-											page={pageIndex > 1 ? pageIndex - 1 : 0}
-											onChangePage={handleChangePage}
-											onPageChange={handleChangePage}
-											rowsPerPage={pageSize}
-											onChangeRowsPerPage={handleChangeRowsPerPage}
-											SelectProps={{
-												MenuProps: {
-													PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-												},
-											}}
+				{openLaunchForm && openLaunchForm?.open ? (
+					<>
+						<LaunchTemplate
+							{...props}
+							openLaunchForm={openLaunchForm}
+							setOpenLaunchForm={setOpenLaunchForm}
+							oneToOneTitleOnLaunchError={oneToOneTitleOnLaunchError}
+							setOneToOneTitleLaunchError={setOneToOneTitleLaunchError}
+							userDetail={userDetail}
+							currentUser={currentUser}
+						/>
+					</>
+				) : (
+					<>
+						{oneOnOneList && oneOnOneList.length > 0 ? (
+							<Box className='request-meeting'>
+								<Box className='col-left'>
+									<Box className='meeting-head'>
+										<Typography variant='h2'>{t('meetings')}</Typography>
+										<Box className='user-list-pagination'>
+											{totalUser ? (
+												<TablePagination
+													component='div'
+													className='user-list-pagination'
+													count={totalUser}
+													page={pageIndex > 1 ? pageIndex - 1 : 0}
+													onChangePage={handleChangePage}
+													onPageChange={handleChangePage}
+													rowsPerPage={pageSize}
+													onChangeRowsPerPage={handleChangeRowsPerPage}
+													SelectProps={{
+														MenuProps: {
+															PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+														},
+													}}
+												/>
+											) : (
+												<></>
+											)}
+										</Box>
+										<Box className='user-search'>
+											<TextField
+												className='search-text-field'
+												placeholder={t('searchPeople')}
+												fullWidth
+												value={searchValue}
+												onChange={(e) => handleChange(e)}
+												onKeyDown={(e) => searchClicked(e)}
+												InputProps={{
+													startAdornment: (
+														<InputAdornment position='start'>
+															<SearchIcon />
+														</InputAdornment>
+													),
+												}}
+											/>
+											{searchTextArray && searchTextArray.length > 0 && (
+												<Box className='user-search-chip'>
+													<List>
+														{searchTextArray.map((user: any, idx: any) => {
+															if (idx < 3)
+																return (
+																	<ListItem key={`user${user}${idx}`} id={`user-chip-${user}${idx}`}>
+																		{user.length > 20 ? (
+																			<Tooltip title={user} arrow>
+																				<Chip
+																					label={user.substring(0, 20) + '...'}
+																					onDelete={(e) => clearSearch(user)}
+																					deleteIcon={
+																						<span>
+																							<CrossIcon />
+																						</span>
+																					}
+																				/>
+																			</Tooltip>
+																		) : (
+																			<Chip
+																				label={user}
+																				onDelete={(e) => clearSearch(user)}
+																				deleteIcon={
+																					<span>
+																						<CrossIcon />
+																					</span>
+																				}
+																			/>
+																		)}
+																	</ListItem>
+																);
+														})}
+														{searchTextArray && searchTextArray.length > 3 && (
+															<>
+																<ListItem
+																	className='search-more'
+																	id='src-more'
+																	aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
+																	aria-haspopup='true'
+																	onMouseOver={handleUserOpen}
+																	onMouseLeave={handleUserClose}
+																>
+																	<Typography>{searchTextArray.length - 3}+</Typography>
+																	<UserSearchListPopover
+																		{...props}
+																		open={openUserSearch}
+																		setOpen={setOpenUserSearch}
+																		anchorEl={anchorElUserSearch}
+																		setAnchorEl={setAnchorElUserSearch}
+																		searchTextArray={searchTextArray}
+																		clearSearch={clearSearch}
+																	/>
+																</ListItem>
+																<ListItem className='clear-all'>
+																	<OKRButton
+																		className='btn-link'
+																		id='clear-all'
+																		handleClick={() => clearSearch('all')}
+																		text={'Clear All'}
+																	></OKRButton>
+																</ListItem>
+															</>
+														)}
+													</List>
+												</Box>
+											)}
+										</Box>
+									</Box>
+									{oneOnOneList && oneOnOneList.length > 0 ? (
+										<MeetingList
+											{...props}
+											oneOnOneList={oneOnOneList}
+											sortUserList={sortUserList}
+											sortingColumn={sortingColumn}
+											sortOrder={sortOrder}
+											handleClickRequestOneOnOneEdit={handleClickRequestOneOnOneEdit}
+											handleClickRequestOneOnOneDelete={handleClickRequestOneOnOneDelete}
+											handleClickRequestOneOnOneLaunch={handleClickRequestOneOnOneLaunch}
+											handleClickRequestOneOnOneEditLaunch={handleClickRequestOneOnOneEditLaunch}
 										/>
 									) : (
 										<></>
 									)}
 								</Box>
-								<Box className='user-search'>
-									<TextField
-										className='search-text-field'
-										placeholder={t('searchPeople')}
-										fullWidth
-										value={searchValue}
-										onChange={(e) => handleChange(e)}
-										onKeyDown={(e) => searchClicked(e)}
-										InputProps={{
-											startAdornment: (
-												<InputAdornment position='start'>
-													<SearchIcon />
-												</InputAdornment>
-											),
-										}}
-									/>
-									{searchTextArray && searchTextArray.length > 0 && (
-										<Box className='user-search-chip'>
-											<List>
-												{searchTextArray.map((user: any, idx: any) => {
-													if (idx < 3)
-														return (
-															<ListItem key={`user${user}${idx}`} id={`user-chip-${user}${idx}`}>
-																{user.length > 20 ? (
-																	<Tooltip title={user} arrow>
-																		<Chip
-																			label={user.substring(0, 20) + '...'}
-																			onDelete={(e) => clearSearch(user)}
-																			deleteIcon={
-																				<span>
-																					<CrossIcon />
-																				</span>
-																			}
-																		/>
-																	</Tooltip>
-																) : (
-																	<Chip
-																		label={user}
-																		onDelete={(e) => clearSearch(user)}
-																		deleteIcon={
-																			<span>
-																				<CrossIcon />
-																			</span>
-																		}
-																	/>
-																)}
-															</ListItem>
-														);
-												})}
-												{searchTextArray && searchTextArray.length > 3 && (
-													<>
-														<ListItem
-															className='search-more'
-															id='src-more'
-															aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
-															aria-haspopup='true'
-															onMouseOver={handleUserOpen}
-															onMouseLeave={handleUserClose}
-														>
-															<Typography>{searchTextArray.length - 3}+</Typography>
-															<UserSearchListPopover
-																{...props}
-																open={openUserSearch}
-																setOpen={setOpenUserSearch}
-																anchorEl={anchorElUserSearch}
-																setAnchorEl={setAnchorElUserSearch}
-																searchTextArray={searchTextArray}
-																clearSearch={clearSearch}
-															/>
-														</ListItem>
-														<ListItem className='clear-all'>
-															<OKRButton
-																className='btn-link'
-																id='clear-all'
-																handleClick={() => clearSearch('all')}
-																text={'Clear All'}
-															></OKRButton>
-														</ListItem>
-													</>
-												)}
-											</List>
-										</Box>
-									)}
+								<Box className='col-right'>
+									<Box className='team-member-list'></Box>
 								</Box>
 							</Box>
-							{oneOnOneList && oneOnOneList.length > 0 ? (
-								<MeetingList
-									{...props}
-									oneOnOneList={oneOnOneList}
-									sortUserList={sortUserList}
-									sortingColumn={sortingColumn}
-									sortOrder={sortOrder}
-									handleClickRequestOneOnOneEdit={handleClickRequestOneOnOneEdit}
-									handleClickRequestOneOnOneDelete={handleClickRequestOneOnOneDelete}
-									handleClickRequestOneOnOneLaunch={handleClickRequestOneOnOneLaunch}
-									handleClickRequestOneOnOneEditLaunch={handleClickRequestOneOnOneEditLaunch}
-								/>
-							) : (
-								<></>
-							)}
-						</Box>
-						<Box className='col-right'>
-							<Box className='team-member-list'></Box>
-						</Box>
-					</Box>
-				) : (
-					<></>
-				)}
-				{oneOnOneList && oneOnOneList.length === 0 ? (
-					<Box className={`no-records-area`}>
-						<Box className='no-record-message'>
-							<Box className='create-align-link-area'>
-								<Box className='no-record-head'>
-									<Typography variant='h2'>{t('no1on1Yet')}</Typography>
-									<Typography>{t('oneOnOneDes')}</Typography>
-								</Box>
-								<Box className='create-align-card create-new-obj-card'>
-									<Box className='card-left'>
-										<RequestOneOnOneIcon2 />
-										<Box>
-											<Typography variant='h2'>{t('requestOnetoOne')}</Typography>
-											<Typography>{t('oneOnOneNoRecord')}</Typography>
+						) : (
+							<></>
+						)}
+						{oneOnOneList && oneOnOneList.length === 0 ? (
+							<Box className={`no-records-area`}>
+								<Box className='no-record-message'>
+									<Box className='create-align-link-area'>
+										<Box className='no-record-head'>
+											<Typography variant='h2'>{t('no1on1Yet')}</Typography>
+											<Typography>{t('oneOnOneDes')}</Typography>
 										</Box>
-									</Box>
-									<Box className='card-right'>
-										<OKRButton
-											handleClick={handleClickRequestOneOnOneCreate}
-											className='add-btn-white'
-											id='one-on-one'
-											icon={<AddIconSvg />}
-										/>
+										<Box className='create-align-card create-new-obj-card'>
+											<Box className='card-left'>
+												<RequestOneOnOneIcon2 />
+												<Box>
+													<Typography variant='h2'>{t('requestOnetoOne')}</Typography>
+													<Typography>{t('oneOnOneNoRecord')}</Typography>
+												</Box>
+											</Box>
+											<Box className='card-right'>
+												<OKRButton
+													handleClick={handleClickRequestOneOnOneCreate}
+													className='add-btn-white'
+													id='one-on-one'
+													icon={<AddIconSvg />}
+												/>
+											</Box>
+										</Box>
 									</Box>
 								</Box>
 							</Box>
-						</Box>
-					</Box>
-				) : (
-					<></>
+						) : (
+							<></>
+						)}
+					</>
 				)}
 			</Box>
 
