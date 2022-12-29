@@ -11,14 +11,14 @@ export const CheckinWidget: React.FC<any> = (props: any) => {
 	const { checkInData, handleCardClick } = props;
 	return (
 		<Box className='checkin-widget box-rectangle-info' onClick={(e) => handleCardClick(e, 'checkins')}>
-			{checkInData && (
+			{checkInData && checkInData?.checkInStatus ? (
 				<>
 					<Box className='box-head'>
 						<Typography variant='h2'>
 							{checkInData.isAlert && !checkInData.isCheckInSubmitted ? (
 								<>
 									<span className='count-days'>{checkInData.remaingDaysLeft}</span>
-									{t('daysLeft')}
+									{checkInData.remaingDaysLeft > 1 ? <>{t('daysLeft')}</> : <>{t('dayLeft')}</>}
 								</>
 							) : checkInData.isCheckInSubmitted ? (
 								<>Checked In</>
@@ -76,6 +76,8 @@ export const CheckinWidget: React.FC<any> = (props: any) => {
 						</List>
 					</Box>
 				</>
+			) : (
+				<Box className='widgetLoading'>{t('loading')}</Box>
 			)}
 		</Box>
 	);

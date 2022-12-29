@@ -39,6 +39,7 @@ import {
 	getCurrentUserDetails,
 	getDifferenceBetweenDates,
 	getEncryptString,
+	unlockEncryptString,
 	openPost,
 	signalRConnection,
 } from '../../config/utils';
@@ -52,7 +53,7 @@ import { LeftTopMenu } from './LeftTopMenu';
 import LeftBottomMenu from './LeftBottomMenu';
 import jwtDecode from 'jwt-decode';
 import CryptoJS from 'crypto-js';
-import { LEARNING } from '../../config/constant';
+import { LEARNING, LEARNINGU,UNLOCKAPPNAME,UNLOCKUTOKEN } from '../../config/constant';
 
 export default function Header(props) {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -330,6 +331,20 @@ export default function Header(props) {
 		openPost(LEARNING, params);
 	};
 
+	const handleNavigateToUnlockU = () => {
+
+		const username = unlockEncryptString(tenantData.userEmail) ;
+		const company_identifier = unlockEncryptString(tenantData.tenantId) ;
+		const static_token =  unlockEncryptString(UNLOCKUTOKEN);
+		const app_name = unlockEncryptString(UNLOCKAPPNAME);
+
+		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}`;
+		const params = [];
+
+		params['requestParams'] = payloadToSend;
+		openPost(LEARNINGU, params);
+	};
+
 	return (
 		<Fragment>
 			{userDetail && (
@@ -388,6 +403,7 @@ export default function Header(props) {
 										{...props}
 										userDetail={userDetail}
 										handleNavigateToLearning={handleNavigateToLearning}
+										handleNavigateToUnlockU={handleNavigateToUnlockU}
 										checkSupportPermission={checkSupportPermission}
 									/>
 								</Box>
@@ -406,24 +422,46 @@ export default function Header(props) {
 							</Box>
 						</>
 					)}
-					<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
-						<Box className='page-subheader-right-inner'>
-							<PrimarySearch {...props} />
-							{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
-								<Tooltip title={`${t('lockTooltipText')}`} arrow>
-									<Button
-										disabled={currentUser ? true : false}
-										className='btn-circle-white lockPurple'
-										onClick={() => props.sendUnlockRequest()}
-									>
-										<LockIcon />
-									</Button>
-								</Tooltip>
-							)}
-							<TenureNavigation {...props} handleToggle={handleToggle} />
-							<Notification {...props} />
+
+					{props.isDashboard && props.currentRoute === DASHBOARD ? (
+						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								{/* <PrimarySearch {...props} />
+								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+									<Tooltip title={`${t('lockTooltipText')}`} arrow>
+										<Button
+											disabled={currentUser ? true : false}
+											className='btn-circle-white lockPurple'
+											onClick={() => props.sendUnlockRequest()}
+										>
+											<LockIcon />
+										</Button>
+									</Tooltip>
+								)}
+								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
+								<Notification {...props} />
+							</Box>
 						</Box>
-					</Box>
+					) : (
+						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<PrimarySearch {...props} />
+								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+									<Tooltip title={`${t('lockTooltipText')}`} arrow>
+										<Button
+											disabled={currentUser ? true : false}
+											className='btn-circle-white lockPurple'
+											onClick={() => props.sendUnlockRequest()}
+										>
+											<LockIcon />
+										</Button>
+									</Tooltip>
+								)}
+								<TenureNavigation {...props} handleToggle={handleToggle} />
+								<Notification {...props} />
+							</Box>
+						</Box>
+					)}
 
 					{/* <Drawer
 						className='drawer-nav'
