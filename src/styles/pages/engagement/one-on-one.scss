@@ -18,6 +18,29 @@
 	@include flex;
 	@include align-items(flex-start);
 	@include justify-content(space-between);
+	.meeting-sub-head {
+		@include flex;
+		@include align-items(center);
+		.back-to-main {
+			padding-bottom: 0px;
+			margin-right: 10px;
+			h6 {
+				@include flex;
+				@include align-items(center);
+				color: $color-primary1;
+			}
+			svg {
+				display: inline-block;
+				vertical-align: middle;
+				margin-right: 3px;
+				width: 16px;
+				height: 16px;
+				path {
+					fill: $color-primary1;
+				}
+			}
+		}
+	}
 }
 .request-filter-box {
 	@include flex;

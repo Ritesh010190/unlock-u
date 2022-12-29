@@ -1287,5 +1287,6 @@
 	"deleteAssessmentForm": "Deleting Assessment Template?",
 	"deleteAssessmentFormSubHead": "Once deleted the form will be removed from Unlock:OKR platform. However, any association of this form with current/past will not have any impact.",
 	"noNotesMainHead": "There are no Notes yet.",
-	"noNotesDes":"Notes will appear here, once added."
+	"noNotesDes":"Notes will appear here, once added.",
+	"addTitle":"Add a title"
 }
