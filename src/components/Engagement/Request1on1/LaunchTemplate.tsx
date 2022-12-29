@@ -7,6 +7,8 @@ import { DocumentIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 import { getMonthDateYear, getUserName } from '../../../config/utils';
+import { OKRButton } from '../../Common/OKRButton';
+import { CancelIcon } from '../../../config/svg/Action';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -195,6 +197,21 @@ export const LaunchTemplate = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
+			</Box>
+			<Box className='launch-template-row launch-template-btn-action'>
+				<OKRButton
+					
+					//handleClick={}
+					className={'btn-link'}
+					id={'btn-delete'}
+					text={t('cancelBtn')}
+				/>
+				<OKRButton
+					//handleClick={}
+					className={'btn-primary'}
+					id={'btn-publish'}
+					text={t('saveBtn')}
+				/>
 			</Box>
 		</Box>
 	);

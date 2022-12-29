@@ -11,6 +11,7 @@ import { DocumentIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
+import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
 
 export const RequestOneOnOneForm = (props: any) => {
 	const { formData, setFormData, setIsFormEdited, isEdit, editableDetails, oneToOneTitleError, oneToOneUserError } =
@@ -94,7 +95,7 @@ export const RequestOneOnOneForm = (props: any) => {
 			<Tabs className='okr-tabs drawer-tabs' value={select1on1Tab} onChange={handleTabChange} aria-label='Admin Tabs'>
 				<Tab label={t('Details')} value={0} {...a11yProps(0)} />
 			</Tabs>
-			<Box className='drawer-tabs-panel'>
+			<Box className='drawer-tabs-panel drawer-request-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{!isEdit ? (
 						<Box
@@ -103,7 +104,9 @@ export const RequestOneOnOneForm = (props: any) => {
 							} `}
 						>
 							<FormControl variant='outlined' style={{ width: '100%' }}>
-								<InputLabel htmlFor='ask-feedback-from'>{'1-on-1 with'}</InputLabel>
+								<InputLabel htmlFor='ask-feedback-from'>
+									<RequestFeedbackAgain /> {'1-on-1 with'}
+								</InputLabel>
 								<GlobalSearch
 									{...props}
 									module={'feedback'}
@@ -130,7 +133,7 @@ export const RequestOneOnOneForm = (props: any) => {
 							</FormControl>
 						</Box>
 					) : (
-						<Box className='personal-feed-col1 user-info drawer-field-bottom'>
+						<Box className='drawer-input-field user-info '>
 							<Box className='user-img'>
 								{Boolean(editableDetails?.imagePath) ? (
 									<Avatar

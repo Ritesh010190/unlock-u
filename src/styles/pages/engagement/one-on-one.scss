@@ -12,6 +12,34 @@
 			@include flex-direction(column);
 		}
 	}
+	.user-info {
+		.user-img {
+			position: relative;
+			.request-arrow {
+				width: 14px;
+				height: 14px;
+				@include border-radius(100%);
+				background: $color-border-tile;
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+				position: absolute;
+				bottom: 0px;
+				left: -6px;
+				svg {
+					width: 10px;
+					height: 10px;
+					path {
+						stroke: $color-primary2;
+						stroke-width: 1px;
+					}
+				}
+				&.arrow-left {
+					@include transform(rotate(180deg));
+				}
+			}
+		}
+	}
 }
 .request-sub-head {
 	padding: 20px 0 40px;
@@ -180,34 +208,6 @@
 			}
 		}
 	}
-	.user-info {
-		.user-img {
-			position: relative;
-			.request-arrow {
-				width: 14px;
-				height: 14px;
-				@include border-radius(100%);
-				background: $color-border-tile;
-				@include flex;
-				@include align-items(center);
-				@include justify-content(center);
-				position: absolute;
-				bottom: 0px;
-				left: -6px;
-				svg {
-					width: 10px;
-					height: 10px;
-					path {
-						stroke: $color-primary2;
-						stroke-width: 1px;
-					}
-				}
-				&.arrow-left {
-					@include transform(rotate(180deg));
-				}
-			}
-		}
-	}
 }
 
 /**launch template css start here**/
@@ -273,4 +273,21 @@
 		text-align: center;
 		padding: 60px 30px;
 	}
+}
+
+/**request 1-on-1 panel css start here**/
+.drawer-request-panel {
+	.drawer-form-fields {
+		.drawer-blue-bg-full {
+			padding-top: 40px;
+			padding-bottom: 10px;
+		}
+	}
+}
+
+.launch-template-btn-action {
+	@include flex;
+	@include align-items(center);
+	@include justify-content(space-between);
+	margin-top: 20px;
 }

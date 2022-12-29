@@ -422,6 +422,11 @@ export const Request1on1 = (props: any) => {
 									) : (
 										<Avatar>{getUserName(openLaunchForm?.details)}</Avatar>
 									)}
+									<Tooltip title={t('requested1on1withYou')} arrow placement='bottom-start'>
+										<span className='request-arrow'>
+											<BackArrow />
+										</span>
+									</Tooltip>
 								</Box>
 								<Box className='user-info-details'>
 									<Typography variant='h4'>
