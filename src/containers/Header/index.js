@@ -142,6 +142,7 @@ const mapStateToProps = (state) => {
 		isImpersonateToastShowed: state.usersReducer.isImpersonateToastShowed,
 		confidenceAlertData: state.okrReducer.confidenceAlertData,
 		checkInResult: state.okrReducer.checkInData,
+		userImpersonated: state.commonReducer.userImpersonated,
 	};
 };
 

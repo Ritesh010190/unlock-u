@@ -29,7 +29,7 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../services/Stor
 import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { currentEngageTabs } from '../../action/common';
-import { getCurrentUserDetails } from '../../config/utils';
+import { getCurrentUserDetails, getUserDetails } from '../../config/utils';
 import { supportModuleAlign, supportModuleEngage, supportModuleLearn } from '../Admin/AdminConstant';
 import { getPerfomanceAlert } from '../../action/perform';
 
@@ -43,6 +43,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	const currentUser: any = getCurrentUserDetails();
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const { performanceAlert } = useSelector((state: any) => state.performReducer);
+	const userDetail = getUserDetails();
 
 	const handleMenuClick = (e: any, tabToOpen: number, routeToOpen?: string) => {
 		if (routeToOpen === 'REPORTS') {
@@ -68,6 +69,23 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 	};
 
 	useEffect(() => {
+		handleLeftMenuAlerts();
+	}, []);
+
+	useEffect(() => {
+		if (
+			props.userImpersonated &&
+			props.userImpersonated.userDetails &&
+			Object.keys(props.userImpersonated.userDetails).length
+		) {
+			const confidenceData = `cycle=${cycleId}`;
+			dispatch(getPerfomanceAlert());
+			props.isCheckinSubmitted();
+			props.getConfidenceAlertDetails(confidenceData);
+		}
+	}, [props.userImpersonated]);
+
+	const handleLeftMenuAlerts = () => {
 		const path = location && location.pathname ? location.pathname : '';
 		resetOkr();
 		updateRoute(path);
@@ -76,9 +94,6 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			dispatch(getPerfomanceAlert());
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
-
-	useEffect(() => {
 		if (props.checkInResult && Object.keys(props.checkInResult).length === 0) {
 			!currentUser && props.isCheckinSubmitted();
 		}
@@ -86,7 +101,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			const confidenceData = `cycle=${cycleId}`;
 			props.getConfidenceAlertDetails(confidenceData);
 		}
-	}, []);
+	};
 
 	const getActiveClassDashboard = (tab: any) => {
 		if (props.currentRoute === HOME) {

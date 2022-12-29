@@ -127,7 +127,7 @@ const Home: React.FC<any> = (props: any) => {
 	};
 
 	return (
-		<>
+		<Box key={userDetail?.emailId}>
 			<Box className='page-subheader page-subheader-dashboard'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'></Box>
@@ -279,7 +279,7 @@ const Home: React.FC<any> = (props: any) => {
 					{(!coursesDataLoaded || !trendingCoursesLoaded) && <>{t('loading')}</>}
 				</Box>
 			</Box>
-		</>
+		</Box>
 	);
 };
 
