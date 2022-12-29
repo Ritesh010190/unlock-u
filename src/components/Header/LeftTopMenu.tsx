@@ -333,7 +333,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 									btnId={'learn-link'}
 									children={
 										<List className='left-sub-menu' disablePadding>
-											<ListItem id='academy-link' onClick={props.handleNavigateToLearning}>
+											<ListItem id='academy-link' onClick={props.handleNavigateToUnlockU}>
 												<LearningIcon />
 												<Typography variant='h5'>{t('academyLabel')}</Typography>
 											</ListItem>

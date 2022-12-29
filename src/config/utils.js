@@ -10,6 +10,9 @@ import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUp
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
 import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
+import { UNLOCKKEY } from './constant';
+import base64 from 'react-native-base64';
+
 const signalR = require('@microsoft/signalr');
 
 export const userIdentity = () => {
@@ -61,6 +64,11 @@ export const currentCycle = () => {
 	} else {
 		return currentCycleString;
 	}
+};
+
+export const unlockEncryptString = (plainText) => {
+	const result = base64.encode(base64.encode(plainText+'~'+UNLOCKKEY));
+	return result;
 };
 
 export const getEncryptString = (plainText) => {
@@ -994,7 +1002,7 @@ export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 };
 
 export const openPost = (url, params) => {
-	window.open(url + params.payload, '_blank');
+	window.open(url + params.requestParams, '_blank');
 };
 
 const getRootNodeChild = (apiData, currentItem) => {

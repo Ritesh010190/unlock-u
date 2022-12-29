@@ -21,12 +21,13 @@ import { Rating } from '@material-ui/lab';
 import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { getRatingDetails, getUserName } from '../../../config/utils';
+import { getRatingDetails, getUserDetails, getUserName } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import { resetTeamAssessmentList, saveMultipleEmployeesRating, saveSelfAssessment } from '../../../action/perform';
 import _ from 'lodash';
+import { CancelIcon } from '../../../config/svg/Action';
 
 export const AssessmentQuestion = (props: any) => {
 	const { t } = useTranslation();
@@ -37,6 +38,7 @@ export const AssessmentQuestion = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const dispatch = useDispatch();
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
+	const loggedInUserDetail = getUserDetails();
 	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
 	const [canEdit, setCanEdit] = React.useState<boolean>(false);
 
@@ -132,7 +134,7 @@ export const AssessmentQuestion = (props: any) => {
 			let response: any = await dispatch(saveSelfAssessment(data));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
-				if(props.fromTeamAssessment){
+				if (props.fromTeamAssessment) {
 					if (!saveLater) {
 						enqueueSnackbar(`${t('managerAssessmentSaved')}`, {
 							variant: 'success',
@@ -144,21 +146,20 @@ export const AssessmentQuestion = (props: any) => {
 							autoHideDuration: 5000,
 						});
 					}
-
-				}else{
-	         if (!saveLater) {
-					enqueueSnackbar(`${t('selfAssessmentSaved')}`, {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
 				} else {
-					enqueueSnackbar(`${t('dataSavedSuccess')}`, {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
+					if (!saveLater) {
+						enqueueSnackbar(`${t('selfAssessmentSaved')}`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					} else {
+						enqueueSnackbar(`${t('dataSavedSuccess')}`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					}
 				}
-				}
-			
+
 				props.getEmployeeList();
 			}
 		}
@@ -214,7 +215,15 @@ export const AssessmentQuestion = (props: any) => {
 		<>
 			<Box className='perform-assess-head'>
 				<Box className='perform-assess-head-left'>
-					{props.fromTeamAssessment ? <Typography variant='h2'>{t('managerAssessment')}</Typography> : <Typography variant='h2'>{t('selfAssessment')}</Typography>}
+					{props.fromTeamAssessment ? (
+						<Typography variant='h2'>
+							{t('managerAssessment')} {props.showManagerEvaluation && t('vsSelf')}
+						</Typography>
+					) : (
+						<Typography variant='h2'>
+							{t('selfAssessment')} {props.showManagerEvaluation && t('vsManager')}
+						</Typography>
+					)}
 					{performanceAlert?.isAlert ? (
 						<Typography className='alert-text' variant='h6'>
 							{performanceAlert.remainingDaysMessage && (
@@ -248,7 +257,7 @@ export const AssessmentQuestion = (props: any) => {
 										</TableCell>
 										{employeeList &&
 											employeeList.length > 0 &&
-											employeeList.length !== 1 &&
+											(props.fromTeamAssessment || employeeList.length !== 1) &&
 											employeeList.map((user: any, index: number) => (
 												<TableCell key={index}>
 													<Box className='cell-wrap'>
@@ -268,7 +277,22 @@ export const AssessmentQuestion = (props: any) => {
 																	)}
 																</Box>
 																<Typography>{`${user?.firstName} ${user?.lastName}`}</Typography>
+																{user.employeeId === loggedInUserDetail.employeeId && (
+																	<Typography component='span' className='myself-txt' variant='body2'>
+																		{t('mySelfLabel')}
+																	</Typography>
+																)}
 															</Box>
+															{user.employeeId !== loggedInUserDetail.employeeId && (
+																<OKRButton
+																	className='cancel-btn'
+																	icon={<CancelIcon />}
+																	title={t('cancelBtn')}
+																	handleClick={() => {
+																		props.setShowManagerEvaluation(!props.showManagerEvaluation);
+																	}}
+																/>
+															)}
 															{!canEdit &&
 																employeeAssessmentResponse.isManagerAssessmentDone &&
 																props.fromTeamAssessment &&
@@ -276,7 +300,7 @@ export const AssessmentQuestion = (props: any) => {
 																	<OKRButton
 																		className='edit-btn'
 																		icon={<EditIcon />}
-																		text={t('editLabel')}
+																		title={t('editLabel')}
 																		handleClick={() => {
 																			setCanEdit(true);
 																		}}

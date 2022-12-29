@@ -88,11 +88,21 @@ const Home: React.FC<any> = (props: any) => {
 			dispatch(currentEngageTabs(2));
 			dispatch(updateRoute(ENGAGE));
 			props.switchUser(e, 'user', ENGAGE);
-		} else if (route === 'feedback') {
+		} else if (route === 'feedBackRequest') {
 			removeLocalStorageItem('backUrl');
 			dispatch(currentEngageTabs(1));
 			dispatch(updateRoute(ENGAGE));
 			props.switchUser(e, 'user', ENGAGE);
+		} else if (route === 'assessment') {
+			removeLocalStorageItem('backUrl');
+			dispatch(currentDashboardTab(0));
+			dispatch(updateRoute(PERFORM));
+			props.switchUser(e, 'user', PERFORM);
+		} else if (route === 'teamAssessment') {
+			removeLocalStorageItem('backUrl');
+			dispatch(currentDashboardTab(1));
+			dispatch(updateRoute(PERFORM));
+			props.switchUser(e, 'user', PERFORM);
 		}
 	};
 
