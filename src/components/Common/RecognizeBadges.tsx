@@ -28,7 +28,7 @@ export const RecognizeBadges: React.FC<any> = (props) => {
 		>
 			<Box className='recognize-badge-icon'>
 				<Badge
-					badgeContent={data.totalCount}
+					badgeContent={data.totalCount || '0'}
 					anchorOrigin={{
 						vertical: 'bottom',
 						horizontal: 'right',

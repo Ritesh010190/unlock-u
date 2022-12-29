@@ -2,9 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Box, List, ListItem, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import CourseImg from '../../images/course-dummy-img.jpg';
-
-import { PerformReviewRolesIcon, TimeIcon } from '../../config/svg/CommonSvgIcon';
+import { TimeIcon } from '../../config/svg/CommonSvgIcon';
 import { BaseUnlockUToken, UnlockUServer } from '../../config/url';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { getUserDetails } from '../../config/utils';
@@ -56,7 +54,7 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 				{trendingCourses &&
 					trendingCourses.length > 0 &&
 					trendingCourses.map((course: any, index: number) => (
-						<ListItem>
+						<ListItem key={index}>
 							<Box className='courses-img'>
 								<img src={course.image_path} alt='course-img' />
 							</Box>
