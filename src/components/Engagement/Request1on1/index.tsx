@@ -397,7 +397,7 @@ export const Request1on1 = (props: any) => {
 			<Box className='eng-1on1-container'>
 				<Box className='request-sub-head'>
 					{/* meeting template head */}
-					{/* <Box className='meeting-sub-head'>
+					<Box className='meeting-sub-head'>
 						<Box className='back-to-main'>
 							<OKRButton id='back-btn' icon={<BackArrow />} text={t('back')} />
 						</Box>
@@ -406,12 +406,22 @@ export const Request1on1 = (props: any) => {
 								<Avatar className='avatar-default' src={''}>
 									SG
 								</Avatar>
+								<Tooltip title={t('requested1on1withYou')} arrow placement='bottom-start'>
+									<span className='request-arrow'>
+										<BackArrow />
+									</span>
+								</Tooltip>
+								{/* <Tooltip title={t('youRequested1on1')} arrow placement='bottom-start'>
+									<span className='request-arrow arrow-left'>
+										<BackArrow />
+									</span>
+								</Tooltip> */}
 							</Box>
 							<Box className='user-info-details'>
 								<Typography variant='h4'>SG</Typography>
 							</Box>
 						</Box>
-					</Box> */}
+					</Box>
 					{oneOnOneList && oneOnOneList.length > 0 ? (
 						<Box className={'request-filter-box'}>
 							<FilterBox
@@ -444,7 +454,7 @@ export const Request1on1 = (props: any) => {
 						<></>
 					)}
 				</Box>
-				{/* <LaunchTemplate {...props} /> */}
+				<LaunchTemplate {...props} />
 				{oneOnOneList && oneOnOneList.length > 0 ? (
 					<Box className='request-meeting'>
 						<Box className='col-left'>
