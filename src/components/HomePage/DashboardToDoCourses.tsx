@@ -11,6 +11,7 @@ import { getUserDetails } from '../../config/utils';
 import moment from 'moment';
 
 export const DashboardToDoCourses: React.FC<any> = (props: any) => {
+	const { setTrendingCoursesLoaded } = props;
 	const { t } = useTranslation();
 	const [trendingCourses, setTrendingCourses] = useState([]);
 	const loginUser = getUserDetails();
@@ -33,6 +34,7 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 			.then((res: any) => res.json())
 			.then((coursesResponse: any) => {
 				if (coursesResponse?.length) {
+					setTrendingCoursesLoaded(true);
 					setTrendingCourses(coursesResponse);
 				} else {
 					setTrendingCourses([]);
