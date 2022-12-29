@@ -316,12 +316,13 @@
 	}
 }
 .team-list-right-panel {
-	.team-list-head {
+	.team-box-head {
 		@include flex;
 		@include align-items(center);
-		@include justify-content(space-between);
+		//@include justify-content(space-between);
 		.custom-dropdown {
-			width: 70%;
+			width: calc(100% - 90px);
+			margin-left: 10px;
 		}
 	}
 	.team-member-list {

@@ -20,7 +20,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className={'team-list-right-panel'}>
-			<Box className='team-list-head'>
+			<Box className='team-box-head'>
 				<Typography variant='h5'>{t('selectTeamLabel')}:</Typography>
 				<Box className={`custom-dropdown custom-type-dropdown-top ${open ? 'active' : ''}`}>
 					<OKRButton
