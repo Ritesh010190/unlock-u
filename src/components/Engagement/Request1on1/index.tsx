@@ -25,6 +25,7 @@ import { RequestOneOnOneForm } from './RequestOneOnOneForm';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	createOneOneRequest,
+	deleteOneOneRequest,
 	getOneOnOneList,
 	getOneOnOneListDirect,
 	getOneOnOneTeamDetails,
@@ -34,6 +35,7 @@ import { Enums } from '../../../config/enums';
 import { UserSearchListPopover } from '../../Common/UserSearchListPopover';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { formatOneOnOneRequestDate, getUserDetails } from '../../../config/utils';
+import AlertDialog from '../../Common/Dialog';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange } = props;
@@ -49,6 +51,7 @@ export const Request1on1 = (props: any) => {
 
 	const [loader, setLoader] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 
 	const staticData = {
 		requestId: 0,
@@ -270,10 +273,10 @@ export const Request1on1 = (props: any) => {
 			let response: any = null;
 			if (requestType === 'Add') {
 				response = await dispatch(createOneOneRequest(requestPayload));
-				handleAPIResponse(response);
+				handleAPIResponse(response, requestType);
 			} else if (requestType === 'Edit') {
 				response = await dispatch(updateOneOneRequest(requestPayload));
-				handleAPIResponse(response);
+				handleAPIResponse(response, requestType);
 			} else {
 				setFormData(staticData);
 				setLoader(false);
@@ -281,14 +284,14 @@ export const Request1on1 = (props: any) => {
 			}
 		}
 	};
-	const handleAPIResponse = (response: any) => {
+	const handleAPIResponse = (response: any, requestType: string) => {
 		if (response) {
 			setLoader(false);
 			if (response?.data && response?.data?.status === 200) {
 				// const { messageList } = response.data;
 				// const keys = Object.keys(messageList);
 				// const messages = keys.map((item) => messageList[item]);
-				enqueueSnackbar('Request 1-on-1 created successfully', {
+				enqueueSnackbar(`'Request 1-on-1 ${requestType === 'Add' ? 'created' : 'updated'} successfully'`, {
 					variant: 'success',
 					autoHideDuration: 3000,
 				});
@@ -325,12 +328,55 @@ export const Request1on1 = (props: any) => {
 			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 2);
 		}
 	};
+	const handleClickRequestOneOnOneLaunch = (e: any, record: any) => {};
+	const handleClickRequestOneOnOneEditLaunch = (e: any, record: any) => {};
+	const handleClickRequestOneOnOneDelete = (e: any, record: any) => {
+		if (record && record?.oneToOneDetailId) {
+			setModalProps({
+				open: true,
+				message: 'Are you sure you want to delete the scheduled 1:1?',
+				details: record,
+			});
+		}
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			setLoader(true);
+			callDeleteOneOnOneAPI();
+		} else {
+			setModalProps({ open: false, message: '', details: '' });
+		}
+	};
+	const callDeleteOneOnOneAPI = async () => {
+		const { details } = modalProps;
+		if (details && details?.oneToOneDetailId) {
+			setModalProps({ open: false, message: '', details: '' });
+			const requestParams = `requestId=${details?.oneToOneDetailId}`;
+			const response: any = await dispatch(deleteOneOneRequest(requestParams));
+			if (response && response?.data && response?.data?.status === 200) {
+				setLoader(false);
+				enqueueSnackbar('Request 1-on-1 deleted successfully', {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+
+				genericRequestOneOnOneGetCall(pageIndex, sortingColumn, sortOrder, searchTextArray, pageSize, 0);
+			} else {
+				setLoader(false);
+				enqueueSnackbar('Error occurred while deleting request 1-on-1', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+		}
+	};
 
 	const getTeamDetails = async () => {
-		console.log('Request1on1 ==> currentUser ===>', currentUser);
-		console.log('Request1on1 ==> userDetail ===>', userDetail);
+		// console.log('Request1on1 ==> currentUser ===>', currentUser);
+		// console.log('Request1on1 ==> userDetail ===>', userDetail);
 		// const requestParams = `employeeId=${userDetail?.employeeId || 0}`;
-		// const response: any = await dispatch(getOneOnOneTeamDetails(requestParams));
+		// const response: any = await dispatch(getOneOnOneTeamDetails());
 		// debugger;
 		// if (response) {
 		// 	console.log(response?.data);
@@ -497,6 +543,9 @@ export const Request1on1 = (props: any) => {
 									sortingColumn={sortingColumn}
 									sortOrder={sortOrder}
 									handleClickRequestOneOnOneEdit={handleClickRequestOneOnOneEdit}
+									handleClickRequestOneOnOneDelete={handleClickRequestOneOnOneDelete}
+									handleClickRequestOneOnOneLaunch={handleClickRequestOneOnOneLaunch}
+									handleClickRequestOneOnOneEditLaunch={handleClickRequestOneOnOneEditLaunch}
 								/>
 							) : (
 								<></>
@@ -576,6 +625,16 @@ export const Request1on1 = (props: any) => {
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
 					handleDraftButtonClick={(event: any) => handleDrawerClose(event, 'launch')}
+				/>
+			)}
+
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</>

@@ -26,7 +26,7 @@ export const RequestOneOnOneForm = (props: any) => {
 			setFormData({
 				requestId: editableDetails?.oneToOneDetailId || 0,
 				oneToOneTitle: editableDetails?.title || '',
-				onetoOneRemark: null,
+				onetoOneRemark: editableDetails?.oneToOneRemark || null,
 				// selectedUser: [editableDetails],
 				// requestedTo: editableDetails?.employeeId || 0,
 			});
