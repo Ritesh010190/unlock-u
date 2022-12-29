@@ -6,29 +6,32 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../services/Stor
 import { useTranslation } from 'react-i18next';
 import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../config/app-url';
 import { PersonalFeedbackAction } from '../PersonalFeedback/PersonalFeedbackAction';
+import { useHistory } from 'react-router-dom';
 
 export const PeopleHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const { currentUser, listOkrResult, listOkrStatusResult, isTeamHeader, userDetail } = props;
+	const history: any = useHistory();
 
 	const { okrStatusDetails } = listOkrStatusResult;
 	const goBack = () => {
-		removeLocalStorageItem('currentUser');
-		removeLocalStorageItem('currentOrganisation');
-		// props.updatedOrganizationList();
-		props.resetOkr();
-		const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
-		if (props.prevRoute && props.prevRoute !== USER_VIEW) {
-			props.history.push(props.prevRoute);
-			props.updateRoute(props.prevRoute);
-		} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
-			props.currentDashboardTab(5);
-			props.history.push(HOME);
-			props.updateRoute(HOME);
-		} else {
-			props.history.push(HOME);
-			props.updateRoute(HOME);
-		}
+		history.pop();
+		// removeLocalStorageItem('currentUser');
+		// removeLocalStorageItem('currentOrganisation');
+		// // props.updatedOrganizationList();
+		// props.resetOkr();
+		// const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
+		// if (props.prevRoute && props.prevRoute !== USER_VIEW) {
+		// 	props.history.push(props.prevRoute);
+		// 	props.updateRoute(props.prevRoute);
+		// } else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
+		// 	props.currentDashboardTab(5);
+		// 	props.history.push(HOME);
+		// 	props.updateRoute(HOME);
+		// } else {
+		// 	props.history.push(HOME);
+		// 	props.updateRoute(HOME);
+		// }
 	};
 	const getStatusName = (code: any, statusName: any) => {
 		return (

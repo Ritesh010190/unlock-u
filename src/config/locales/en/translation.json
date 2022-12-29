@@ -1128,6 +1128,7 @@
 	"myAssessment": "My Assessment",
 	"myTeamsAssessment": "My Teams Assessment",
 	"academyLabel": "Academy",
+	"unlockULabel": "Unlock:U",
 	"academyPlusLabel": " Academy +",
 	"downloadableReports": "Downloadable Reports",
 	"requestOnLabel": "1-on-1's",
@@ -1270,5 +1271,6 @@
 	"deletePerformanceCycle": "Deleting Performance Review Cycle?",
 	"deletePerformanceCycleSubHead": "Once deleted the content and related data would be removed from Unlock:OKR platform.",
 	"deleteAssessmentForm": "Deleting Assessment Template?",
-	"deleteAssessmentFormSubHead": "Once deleted the form will be removed from Unlock:OKR platform. However, any association of this form with current/past will not have any impact."
+	"deleteAssessmentFormSubHead": "Once deleted the form will be removed from Unlock:OKR platform. However, any association of this form with current/past will not have any impact.",
+	"dayLeft": "Day Left"
 }
