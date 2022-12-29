@@ -21,7 +21,16 @@ import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
 
 export const MeetingList = (props: any) => {
-	const { oneOnOneList, sortUserList, sortingColumn, sortOrder, handleClickRequestOneOnOneEdit } = props;
+	const {
+		oneOnOneList,
+		sortUserList,
+		sortingColumn,
+		sortOrder,
+		handleClickRequestOneOnOneEdit,
+		handleClickRequestOneOnOneDelete,
+		handleClickRequestOneOnOneLaunch,
+		handleClickRequestOneOnOneEditLaunch,
+	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
@@ -42,7 +51,7 @@ export const MeetingList = (props: any) => {
 							variant='body2'
 						>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('1-on-1 With')}</span> 
+								<span className='txt-wrap'>{t('1-on-1 With')}</span>
 							</span>
 						</Typography>
 					</ListItem>
@@ -54,7 +63,7 @@ export const MeetingList = (props: any) => {
 							variant='body2'
 						>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('Title')}</span> 
+								<span className='txt-wrap'>{t('Title')}</span>
 							</span>
 						</Typography>
 					</ListItem>
@@ -151,7 +160,7 @@ export const MeetingList = (props: any) => {
 											text={t('launch')}
 											icon={<MissionVisionIcon />}
 											//title={t('editUserDetailsText')}
-											id={`launch-icon`}
+											handleClick={(e: any) => handleClickRequestOneOnOneLaunch(e, item)}
 										/>
 										<PopperMenu
 											className={'user-menu-btn'}
@@ -170,7 +179,7 @@ export const MeetingList = (props: any) => {
 														</ListItemAvatar>
 														<ListItemText primary={t('updateRequest')} />
 													</ListItem>
-													<ListItem id={`delete-user`}>
+													<ListItem onClick={(e: any) => handleClickRequestOneOnOneDelete(e, item)}>
 														<ListItemAvatar>
 															<DeleteIcon />
 														</ListItemAvatar>
@@ -187,7 +196,7 @@ export const MeetingList = (props: any) => {
 											text={'Edit'}
 											icon={<EditTemplateIcon />}
 											//title={t('editUserDetailsText')}
-											// handleClick={(e: any) => {}}
+											handleClick={(e: any) => handleClickRequestOneOnOneEditLaunch(e, item)}
 										/>
 										<PopperMenu
 											className={'user-menu-btn'}
@@ -200,7 +209,7 @@ export const MeetingList = (props: any) => {
 											{...props}
 											children={
 												<>
-													<ListItem id={`delete-user-`}>
+													<ListItem onClick={(e: any) => handleClickRequestOneOnOneDelete(e, item)}>
 														<ListItemAvatar>
 															<DeleteIcon />
 														</ListItemAvatar>
