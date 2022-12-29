@@ -34,6 +34,7 @@ import { CloseIcon } from '../../../../config/svg/GlobalSvg';
 import { AssessmentPreview } from './AssessmentPreview';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../../Common/Dialog';
+import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
 export const AssessmentPreviewDialog: React.FC<any> = (props: any) => {
 	const { handleCloseDialog, assessmentPreview } = props;
@@ -184,7 +185,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 	};
 
 	const handleCloseModal = async (e: any, type: any) => {
-		e.preventDefault();
+		//e.preventDefault();
 		if (type === 1) {
 			callDeleteRatingFormAPI();
 		} else {
@@ -312,7 +313,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 										>
 											<span className='sortable-label'>
 												<span className='txt-wrap'>
-													{'Template Name'} <SortingIcon />
+													{t('formName')} <SortingIcon />
 												</span>
 											</span>
 										</Typography>
@@ -476,16 +477,27 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 						})}
 					</Fragment>
 				</Box>
-				{/* <NoRecord {...props} /> */}
+				{/* <NoRecord noRecordMessage={t('noExcludeMainHead')} subHead={t('noExcludeSubHead')} {...props} /> */}
 			</Fragment>
 
-			{modalProps && modalProps.open && (
+			{/* {modalProps && modalProps.open && (
 				<AlertDialog
 					module='ratingForm'
 					isCancel={false}
 					message={modalProps?.message || ''}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)} */}
+			{modalProps && modalProps.open && (
+				<DialogComponent
+					module='confirmation'
+					modalOpen={modalProps.open}
+					handleCloseModal={(e: any) => handleCloseModal(e, 2)}
+					matchString={Enums.DELETE_TEXT}
+					handleConfirmClick={(e: any) => handleCloseModal(e, 1)}
+					headingText={t('deleteAssessmentForm')}
+					subHeading={t('deleteAssessmentFormSubHead')}
 				/>
 			)}
 		</Box>
