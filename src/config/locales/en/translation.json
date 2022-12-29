@@ -1106,5 +1106,6 @@
 	"targetEmpty": "Target cannot be zero",
 	"startTargetSame": "Start and Target value cannot be same",
 	"underAssignAlert": "You will be assigned the pending target of {{value}}. Would you rather like to assign the pending target to your contributors?",
-	"accomplishmentPlaceholder": "Write your accomplishments"
+	"accomplishmentPlaceholder": "Write your accomplishments",
+	"checkInsArrow": "Open Direct Reportees Check-ins"
 }

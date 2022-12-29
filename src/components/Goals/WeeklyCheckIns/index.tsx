@@ -1,26 +1,55 @@
 import * as React from 'react';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Avatar, Box, ClickAwayListener, Link, List, ListItem, TextField, Typography } from '@material-ui/core';
+import { useSnackbar } from 'notistack';
+import { Avatar, Box, ClickAwayListener, Link, Typography } from '@material-ui/core';
 import Select from 'react-select';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import '../../../styles/pages/weekly-checkins/weeklyCheckins.scss';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { MembersList } from './MembersList';
 import { QuesAns } from './QuesAns';
-import { getUserName, objDiff, GAevent, isTrialVersion } from '../../../config/utils';
+import {
+	getUserName,
+	objDiff,
+	GAevent,
+	isTrialVersion,
+	getCurrentUserDetails,
+	getUserDetails,
+} from '../../../config/utils';
 import { Enums } from '../../../config/enums';
 import { WeekRangeTabPanel, WeekRangeTabs } from './WeekRangeTabsScrollar';
 import { useCallback } from 'react';
 import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
 import { useDispatch, useSelector } from 'react-redux';
+import { OKRButton } from '../../Common/OKRButton';
+import { LeftArrow } from '../../../config/svg/ArrowSvg';
+import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 import { getKrListing } from '../../../action/myGoal';
 import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
-	const { userDetail, checkInResult, showApiMsgs, checkinMasterData, getCheckinMasterData } = props;
+	const {
+		// userDetail,
+		checkInResult,
+		// showApiMsgs,
+		checkinMasterData,
+		getCheckinMasterData,
+		showLoader,
+		getUserDirectEmployees,
+		getCheckInData,
+		getCheckInWeeklyDates,
+		updateCheckInData,
+		isCheckinSubmitted,
+		updateCheckInVisibilityData,
+	} = props;
+
+	const currentUser: any = getCurrentUserDetails();
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
+	const userDetail: any = getUserDetails();
+
 	const [tabSelected, setTabSelected] = React.useState<Number>(0);
 	const [checkInDates, setCheckInDates] = React.useState<any>([]);
 	const [defaultCheckInData, setDefaultCheckInData] = React.useState<any>([]);
@@ -33,7 +62,31 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	// const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	// const [linkedKr, setLinkedKr] = useState<any>({});
 	const [allTasks, setAllTasks] = useState<any>([]);
-	const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const [open, setOpen] = React.useState(false);
+	const [activeClass, setActiveClass] = React.useState(false);
+
+	const showApiMsgs = (msg: any, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 2000,
+		});
+	};
+
+	const handleClick = () => {
+		setOpen((prev) => !prev);
+	};
+
+	useEffect(() => {
+		if (!open && activeClass) {
+			setTimeout(() => {
+				setActiveClass(false);
+			}, 500);
+		}
+	}, [activeClass]);
+	const handleClickAway = () => {
+		setOpen(false);
+	};
+
 	const handleTabChange = (event: any, newValue: Number) => {
 		if (newValue !== tabSelected) {
 			setCheckInData([]);
@@ -96,18 +149,29 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setTimeout(() => {
 					setModalOpen(true);
 				}, 10);
-				props.showLoader(false);
+				showLoader(false);
 			} else if (selectedDate.checkInStatus === Enums.CHECKED_IN_MISSED && checkIfNotLoggedInUser()) {
 				setViewToShow('missed');
-				props.showLoader(false);
-			} else if (selectedDate.checkInStatus === Enums.NOT_YET_CHECKED_IN && checkIfNotLoggedInUser()) {
+				showLoader(false);
+			} else if (
+				selectedDate.checkInStatus === Enums.NOT_YET_CHECKED_IN &&
+				checkIfNotLoggedInUser() &&
+				selectedDate.checkInWeekType === 0
+			) {
 				setViewToShow('noYetChecked');
-				props.showLoader(false);
+				showLoader(false);
+			} else if (
+				selectedDate.checkInStatus === Enums.NOT_YET_CHECKED_IN &&
+				checkIfNotLoggedInUser() &&
+				selectedDate.checkInWeekType === 1
+			) {
+				setViewToShow('noYetCheckedPlanning');
+				showLoader(false);
 			} else if (selectedDate.checkInStatus === Enums.CHECKED_NO_PERMISSION && checkIfNotLoggedInUser()) {
 				setViewToShow('noPermission');
-				props.showLoader(false);
+				showLoader(false);
 			} else {
-				props.showLoader(true);
+				showLoader(true);
 				setViewToShow('');
 				fetchCheckInData();
 			}
@@ -129,7 +193,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const fetchDirectReportees = async () => {
 		setIsDataLoaded(false);
 		setCheckInData([]);
-		let directEmployeeRes = await props.getUserDirectEmployees(userDetail.employeeId);
+		let directEmployeeRes = await getUserDirectEmployees(userDetail.employeeId);
 		if (directEmployeeRes.data.status === Enums.STATUS_SUCCESS) {
 			setIsDataLoaded(() => true);
 			setDirectReporteesLoaded(true);
@@ -141,7 +205,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	const fetchCheckInData = async () => {
 		let data = `empId=${selectedUser.employeeId}&startDate=${selectedDate.startDate}&endDate=${selectedDate.endDate}`;
-		let checkInDataResponse = await props.getCheckInData(data);
+		let checkInDataResponse = await getCheckInData(data);
 		setIsDataLoaded(() => false);
 		setCheckInData([]);
 
@@ -173,7 +237,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			if (selectedDate.checkInStatus !== Enums.STATUS_CHECKED_ID) {
 				setIsDataSaving(false);
 			}
-			props.showLoader(false);
+			showLoader(false);
 		}
 	};
 
@@ -197,16 +261,16 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 
 	const getCheckInDates = async () => {
 		let empId = `empId=${selectedUser.employeeId}`;
-		props.showLoader(true);
-		let response = await props.getCheckInWeeklyDates(empId);
+		showLoader(true);
+		let response = await getCheckInWeeklyDates(empId);
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			if (response.data.entity.checkInWeeklyDatesResponse.length) {
 				let reverseDates: any = response.data.entity.checkInWeeklyDatesResponse.reverse();
 				setIsCheckinPermission(response.data.entity.isCheckinDataVisible);
 				let getLastDate;
 				if (isFirstLoad) {
-					getLastDate = reverseDates.slice(-2)[0];
-					setTabSelected(reverseDates.length - 2);
+					getLastDate = canCheckInEdit() ? reverseDates.slice(-2)[0] : reverseDates.slice(-3)[0];
+					setTabSelected(canCheckInEdit() ? reverseDates.length - 2 : reverseDates.length - 3);
 					setIsFirstLoad(false);
 					setSelectedDate(getLastDate);
 					setCurrentDate(getLastDate);
@@ -215,7 +279,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					setSelectedDate(getLastDate);
 					setCurrentDate(getLastDate);
 				}
-				props.showLoader(false);
+				showLoader(false);
 				setCheckInDates(reverseDates);
 			}
 		}
@@ -241,14 +305,13 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const handleCheckInUpdate = async (checkinRow?: any) => {
 		setIsDataSaving(true);
 		if (checkinRow) {
-			props.showLoader(true);
-			tenantData && !tenantData.isLicensed && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
-			let submitCheckIn = await props.updateCheckInData([checkinRow]);
-			props.showLoader(false);
+			showLoader(true);
+			let submitCheckIn = await updateCheckInData([checkinRow]);
+			showLoader(false);
 			if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
 				setIsDataSaving(false);
 				handleAPImessages(submitCheckIn.data.messageList, 'success');
-				props.isCheckinSubmitted();
+				isCheckinSubmitted();
 				getCheckInDates();
 			}
 			isTrialVersion() && GAevent('SubmitCheck-ins', 'Clicked Submit in Check-ins', 'Submit');
@@ -275,12 +338,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				// showApiMsgs(t('leastFieldError'), 'error');
 				setIsDataSaving(false);
 			} else {
-				props.showLoader(true);
-				let submitCheckIn = await props.updateCheckInData(setCheckInDataCopy);
-				props.showLoader(false);
+				showLoader(true);
+				let submitCheckIn = await updateCheckInData(setCheckInDataCopy);
+				showLoader(false);
 				if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
 					handleAPImessages(submitCheckIn.data.messageList, 'success');
-					props.isCheckinSubmitted();
+					isCheckinSubmitted();
 					getCheckInDates();
 				}
 			}
@@ -311,6 +374,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			setIsFirstLoad(true);
 		}
 		setIsEdit(false);
+		setOpen(false);
+		setActiveClass(true);
 	};
 
 	const handleGoBack = useCallback(() => {
@@ -341,7 +406,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const handleCheckInChange = async (selected: any) => {
 		setCheckinVisibility(selected);
 		let data = `checkInVisibilty=${selected.value}`;
-		let resp = await props.updateCheckInVisibilityData(data);
+		let resp = await updateCheckInVisibilityData(data);
 		if (resp.data.status === Enums.STATUS_SUCCESS) {
 			showApiMsgs(t('settingChangedSuccessfully'), 'success');
 		} else {
@@ -391,7 +456,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				<Box className='check-ins-head'>
 					<Box className='check-ins-head-left'>
 						<Typography variant='h2'>{t('weeklyCheckInsHead')}</Typography>
-						<Typography variant='h5' className={props.checkInResult?.isAlert ? 'red' : ''}>
+						<Typography variant='h5' className={checkInResult?.isAlert ? 'red' : ''}>
 							{checkInResult.remainingDays}
 						</Typography>
 					</Box>
@@ -429,6 +494,16 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				<Box className='check-ins-content'>
 					<Box className='col-one'>
 						<Box className='check-ins-content-head'>
+							{checkIfNotLoggedInUser() && (
+								<Box className='back-to-main'>
+									<Typography variant='body2'>
+										<Link onClick={handleGoBack} className='back-to-main-link'>
+											<BackArrow /> {t('back')}
+										</Link>
+										{t('watchingCheckins', { name: `${selectedUser.firstName} ${selectedUser.lastName}` })}
+									</Typography>
+								</Box>
+							)}
 							<Box className='user-info'>
 								<Box className='user-img'>
 									{selectedUser && selectedUser.imagePath && selectedUser.imagePath.trim() !== '' ? (
@@ -442,16 +517,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									)}
 								</Box>
 								<Box className='user-info-details'>
-									{checkIfNotLoggedInUser() && (
-										<Box className='back-to-main'>
-											<Typography variant='body2'>
-												<Link onClick={handleGoBack} className='back-to-main-link'>
-													<BackArrow /> {t('back')}
-												</Link>
-												{t('watchingCheckins', { name: `${selectedUser.firstName} ${selectedUser.lastName}` })}
-											</Typography>
-										</Box>
-									)}
 									<Typography variant='h4'>
 										{selectedUser.firstName} {selectedUser.lastName}
 									</Typography>
@@ -465,6 +530,9 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									handleTabChange={handleTabChange}
 									checkInDates={checkInDates}
 									handleSelectDate={handleSelectDate}
+									selectedUser={selectedUser}
+									showApiMsgs={showApiMsgs}
+									userDetail={userDetail}
 								/>
 							)}
 						</Box>
@@ -490,6 +558,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									fetchCheckInData={fetchCheckInData}
 									handleAPImessages={handleAPImessages}
 									checkInDataCopy={checkInDataCopy}
+									showApiMsgs={showApiMsgs}
+									userDetail={userDetail}
 									isOldVersion={isOldVersion}
 									setCheckInDataCopy={setCheckInDataCopy}
 									{...props}
@@ -501,24 +571,45 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							)}
 						</WeekRangeTabPanel>
 					</Box>
-					{/* <Box className='col-one-third'>
-						<GlobalSearch
-							{...props}
-							module={'myGoal'}
-							fetchCycleUsers={true}
-							customClass={'user-quick-search-type2'}
-							placeHolderText={t('searchPeopleText')}
-							onSelectedUser={onSelectedUser}
-							customId={'weekly-checkins-src'}
-						/>
-						<MembersList
-							{...props}
-							directReporteesLoaded={directReporteesLoaded}
-							directReportees={directReportees}
-							getUserName={getUserName}
-							handleUserClick={onSelectedUser}
-						/>
-					</Box> */}
+					<ClickAwayListener onClickAway={handleClickAway}>
+						<Box className={`check-ins-right-sidebar`}>
+							<OKRButton
+								icon={open ? <CrossIcon /> : <LeftArrow />}
+								className={`action-btn  ${open ? 'cancel-icon' : 'right-icon'} `}
+								handleClick={handleClick}
+								title={`${open ? t('closeLabel') : t('checkInsArrow')}`}
+								tooltipPlacement={`${open ? 'top' : 'right'}`}
+								tooltipClassName={`${open ? '' : 'tooltip-layout4'}`}
+							/>
+
+							<Box
+								className={`check-ins-direct-reportees ${open ? 'active' : ''} ${activeClass ? 'redirect-active' : ''}`}
+							>
+								<Box className='member-list-wrap'>
+									<GlobalSearch
+										{...props}
+										module={'myGoal'}
+										fetchCycleUsers={true}
+										customClass={'user-quick-search-type2'}
+										placeHolderText={t('searchPeopleText')}
+										onSelectedUser={onSelectedUser}
+										customId={'weekly-checkins-src'}
+										showApiMsgs={showApiMsgs}
+										userDetail={userDetail}
+									/>
+									<MembersList
+										{...props}
+										directReporteesLoaded={directReporteesLoaded}
+										directReportees={directReportees}
+										getUserName={getUserName}
+										handleUserClick={onSelectedUser}
+										showApiMsgs={showApiMsgs}
+										userDetail={userDetail}
+									/>
+								</Box>
+							</Box>
+						</Box>
+					</ClickAwayListener>
 				</Box>
 			</Box>
 
