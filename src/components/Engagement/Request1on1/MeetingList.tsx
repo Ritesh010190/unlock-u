@@ -144,7 +144,7 @@ export const MeetingList = (props: any) => {
 								<Box className='date-txt'>
 									<Typography>{item?.updatedOn ? getMonthDateYear(item?.updatedOn) : ''}</Typography>
 								</Box>
-								{item?.isReciver && item?.isLaunched ? (
+								{!item?.isLaunched ? (
 									<Box className='user-actions'>
 										<OKRButton
 											className='btn-link'
@@ -164,7 +164,7 @@ export const MeetingList = (props: any) => {
 											{...props}
 											children={
 												<>
-													<ListItem id={`edit-user`}>
+													<ListItem onClick={(e: any) => handleClickRequestOneOnOneEdit(e, item)}>
 														<ListItemAvatar>
 															<EditIcon />
 														</ListItemAvatar>
@@ -187,7 +187,7 @@ export const MeetingList = (props: any) => {
 											text={'Edit'}
 											icon={<EditTemplateIcon />}
 											//title={t('editUserDetailsText')}
-											handleClick={(e: any) => handleClickRequestOneOnOneEdit(e, item)}
+											// handleClick={(e: any) => {}}
 										/>
 										<PopperMenu
 											className={'user-menu-btn'}
