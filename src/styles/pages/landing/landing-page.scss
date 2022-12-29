@@ -78,12 +78,22 @@
 }
 .landing-page-row-2 {
 	.box-rectangle-info {
+		.final-rating-text{
+			padding-left: 29px;
+		}
 		@include flex-item(1 1);
 		margin-right: 10px;
 		&:last-child {
 			margin-right: 0px;
 		}
 	}
+}
+
+.widgetLoading{
+	display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
 }
 
 /**box css start here**/

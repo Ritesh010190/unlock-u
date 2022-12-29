@@ -21,7 +21,7 @@ import {
 	viewUserManagementPage,
 } from '../Admin/AdminConstant';
 import { useSnackbar } from 'notistack';
-import { ADMIN, HOME } from '../../config/app-url';
+import { ADMIN, DASHBOARD, HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { UnlockOkrIcon } from '../../config/svg/DrawerSvg';
 import Logo from '../../images/okr-logo.svg';
@@ -68,15 +68,15 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 		let response = await props.impersonateUser(data);
 		if (response.data.status === 200) {
 			setLocalStorageItem('userDetail', JSON.stringify(response.data.entity));
-			setLocalStorageItem('currentRoute', HOME);
+			setLocalStorageItem('currentRoute', DASHBOARD);
 			removeLocalStorageItem('currentUser');
 			removeLocalStorageItem('globalBackUrl');
 			props.getEmployeePermission(undefined, history);
 			props.currentDashboardTab(0);
 			props.addAlignmentFilter([]);
 			props.resetOkr();
-			history.push(HOME);
-			props.updateRoute(HOME);
+			history.push(DASHBOARD);
+			props.updateRoute(DASHBOARD);
 			handleClose();
 			props.isImpersonated({
 				redirection: true,
@@ -113,11 +113,11 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 			handleClose();
 			props.resetOkr();
 			props.addAlignmentFilter([]);
-			setLocalStorageItem('currentRoute', HOME);
+			setLocalStorageItem('currentRoute', DASHBOARD);
 			props.currentDashboardTab(0);
-			history.push(HOME);
-			props.updateRoute(HOME);
-			props.switchUser(e, 'user', HOME);
+			history.push(DASHBOARD);
+			props.updateRoute(DASHBOARD);
+			props.switchUser(e, 'user', DASHBOARD);
 			props.isImpersonated({
 				redirection: true,
 				tab: 0,
