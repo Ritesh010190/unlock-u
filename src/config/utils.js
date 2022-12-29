@@ -67,7 +67,7 @@ export const currentCycle = () => {
 };
 
 export const unlockEncryptString = (plainText) => {
-	var result = base64.encode(base64.encode(plainText+'~'+UNLOCKKEY));
+	const result = base64.encode(base64.encode(plainText+'~'+UNLOCKKEY));
 	return result;
 };
 

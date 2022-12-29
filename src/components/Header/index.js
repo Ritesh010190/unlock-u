@@ -54,7 +54,6 @@ import LeftBottomMenu from './LeftBottomMenu';
 import jwtDecode from 'jwt-decode';
 import CryptoJS from 'crypto-js';
 import { LEARNING, LEARNINGU,UNLOCKAPPNAME,UNLOCKUTOKEN } from '../../config/constant';
-import { any } from 'prop-types';
 
 export default function Header(props) {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
