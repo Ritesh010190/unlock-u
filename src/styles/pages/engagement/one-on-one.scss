@@ -284,3 +284,10 @@
 		}
 	}
 }
+
+.launch-template-btn-action {
+	@include flex;
+	@include align-items(center);
+	@include justify-content(space-between);
+	margin-top: 20px;
+}
