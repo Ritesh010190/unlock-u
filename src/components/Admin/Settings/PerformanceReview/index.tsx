@@ -861,7 +861,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='admin-tabpanel-head-right'>
-								<Box className='user-list-pagination'>
+								<Box>
 									{totalUser ? (
 										<TablePagination
 											component='div'
