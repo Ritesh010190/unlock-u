@@ -353,9 +353,7 @@ export const Request1on1 = (props: any) => {
 					{/* meeting template head */}
 					{/* <Box className='meeting-sub-head'>
 						<Box className='back-to-main'>
-							<Typography variant='h6'>
-								<BackArrow /> {t('back')}
-							</Typography>
+							<OKRButton id='back-btn' icon={<BackArrow />} text={t('back')} />
 						</Box>
 						<Box className='user-info v-center'>
 							<Box className='user-img'>
