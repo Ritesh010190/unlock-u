@@ -943,6 +943,13 @@
 		width: 14px;
 		height: 14px;
 	}
+	&.icon-btn-blue {
+		svg {
+			path {
+				fill: $color-primary1;
+			}
+		}
+	}
 }
 
 /**user-note-box css start here**/
@@ -1227,7 +1234,8 @@
 	}
 	&.custom-type-dropdown-top {
 		max-width: 100%;
-		min-width: 100%;
+		min-width: auto;
+		width: 100%;
 		&.active {
 			.dropdown-button {
 				border-color: transparent;

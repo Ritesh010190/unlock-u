@@ -616,7 +616,7 @@ export const Request1on1 = (props: any) => {
 									)}
 								</Box>
 								<Box className='col-right'>
-									<Box className='team-member-list'>
+									<Box className='white-box team-member-box'>
 										<TeamListRightPanel />
 									</Box>
 								</Box>
