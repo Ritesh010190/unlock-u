@@ -45,6 +45,8 @@ import AlertDialog from '../../Common/Dialog';
 import { RequestColorIcon, ResendRequestColorIcon } from '../../../config/svg/AssessmentSvg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { TeamListRightPanel } from './TeamListRightPanel';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import UserImage from '../../../images/my-user-bg.svg';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange } = props;
@@ -852,7 +854,16 @@ export const Request1on1 = (props: any) => {
 											handleClickRequestOneOnOneEditLaunch={handleClickRequestOneOnOneEditLaunch}
 										/>
 									) : (
-										<></>
+										<Box className='user-no-record'>
+											<Typography variant='h2'>{t('noMeeting')}</Typography>
+											<AnimatedIcon
+												className=''
+												width='260'
+												type='image/svg+xml'
+												alt='UserImage'
+												imagePath={UserImage}
+											/>
+										</Box>
 									)}
 								</Box>
 								<Box className='col-right'>

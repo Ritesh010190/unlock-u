@@ -1302,5 +1302,6 @@
 	"editUserPMSRoleChangeConfirmation": "The PMS role linked to the user is not configured in the ongoing performance cycle, please link a rating form to the newly created role?",
 	"dayLeft": "Day Left",
 	"launchTheMeeting":"Launch the meeting",
-	"EditMeeting":"Edit Meeting Notes"
+	"EditMeeting":"Edit Meeting Notes",
+	"noMeeting":"no meeting"
 }
