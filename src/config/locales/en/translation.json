@@ -1276,5 +1276,6 @@
 	"deleteAssessmentFormSubHead": "Once deleted the form will be removed from Unlock:OKR platform. However, any association of this form with current/past will not have any impact.",
 	"viewMoreComments":"View more comments",
 	"recognizePostPlaceholder":"Who do you want to recognize?",
+	"editUserPMSRoleChangeConfirmation": "The PMS role linked to the user is not configured in the ongoing performance cycle, please link a rating form to the newly created role?",
 	"dayLeft": "Day Left"
 }

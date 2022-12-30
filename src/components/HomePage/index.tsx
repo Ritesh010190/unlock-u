@@ -47,7 +47,7 @@ const Home: React.FC<any> = (props: any) => {
 	const [isDataLoaded, setIsDataLoaded] = useState(false);
 	const [coursesDataLoaded, setCoursesDataLoaded] = useState(false);
 	const [trendingCoursesLoaded, setTrendingCoursesLoaded] = useState(false);
-	const cycleId: any = getLocalStorageItem('cycleId') || 0;
+
 	useEffect(() => {
 		getCheckinDetails();
 		getDashboardTilesData();
@@ -131,7 +131,9 @@ const Home: React.FC<any> = (props: any) => {
 			<Box className='page-subheader page-subheader-dashboard'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'></Box>
-					<Box className='page-subheader-right'>{/* <Header {...props} fromTab={true} isDashboard={true} /> */}</Box>
+					<Box className='page-subheader-right'>
+						<Header {...props} fromTab={true} isDashboard={true} />
+					</Box>
 				</Box>
 			</Box>
 			<Box className='landing-container pad-container'>
@@ -155,7 +157,7 @@ const Home: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='landing-page-box landing-page-row-1 landing-page-row'>
 					<Box className='landing-progress-section white-box'>
-						{cycleId && <DashboardMyProgress {...props} handleCardClick={handleCardClick} />}
+						<DashboardMyProgress {...props} handleCardClick={handleCardClick} />
 					</Box>
 					<Box className='landing-checkin-section'>
 						{checkInData && <CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />}
@@ -262,14 +264,14 @@ const Home: React.FC<any> = (props: any) => {
 				>
 					<Box className='recommended-courses white-box'>
 						<Box className='recommended-head'>
-							<Typography variant='h4' className='font-weight-normal'>
+							<Typography variant='h5' className='font-weight-normal'>
 								{t('recommendedCourses')}
 							</Typography>
 						</Box>
 						<DashboardRecommendedCourses {...props} setCoursesDataLoaded={setCoursesDataLoaded} />
 					</Box>
 					<Box className='to-do-courses white-box'>
-						<Typography variant='h4' className='font-weight-normal'>
+						<Typography variant='h5' className='font-weight-normal'>
 							{t('toDoCourses')}
 						</Typography>
 						<DashboardToDoCourses {...props} setTrendingCoursesLoaded={setTrendingCoursesLoaded} />

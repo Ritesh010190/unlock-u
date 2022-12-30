@@ -31,8 +31,10 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 	const [maxValueRecord, setMaxValueRecord] = React.useState<any>({});
 
 	useEffect(() => {
-		getMyProgress();
-	}, []);
+		if (cycleId && cycleEndDate && cycleStartDate) {
+			getMyProgress();
+		}
+	}, [cycleId, cycleEndDate, cycleStartDate]);
 
 	const getMyProgress = async () => {
 		let data = {
@@ -134,7 +136,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 					toolTipPostfix={'%'}
 					//xAxisText={'Weeks'}
 					//yAxisText={'Engagement'}
-					chartHight={'260'}
+					chartHight={'264'}
 					isEngagement={false}
 				/>
 			</Box>
