@@ -6,6 +6,7 @@ import {
 	getOneOnOneListAPI,
 	getOneOnOneTeamDetailsAPI,
 	launchDateOneOnOneRequestAPI,
+	launchOneOnOneDataAPI,
 	launchOneOnOneRequestAPI,
 	updateNotesAPI,
 	updateOneOneRequestAPI,
@@ -81,6 +82,12 @@ export const getOneOnOneTeamDetails = (data) => {
 export const launchOneOnOneRequest = (data) => {
 	return () => {
 		return launchOneOnOneRequestAPI(data);
+	};
+};
+
+export const launchOneOnOneData = (data) => {
+	return () => {
+		return launchOneOnOneDataAPI(data);
 	};
 };
 

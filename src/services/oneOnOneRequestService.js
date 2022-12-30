@@ -15,6 +15,7 @@ export const updateOneOneRequestAPI = (data) => putRequest(`${ONE_ON_ONE_REQUEST
 export const deleteOneOneRequestAPI = (data) => deleteRequest(`${ONE_ON_ONE_REQUEST}?${data}`, data);
 export const getOneOnOneTeamDetailsAPI = (data) => getRequest(`${ONE_ON_ONE_TEAM_DETAILS}`, data); // ?${data}
 export const launchOneOnOneRequestAPI = (data) => postRequest(`${ONE_ON_ONE_LAUNCH_REQUEST}`, data);
+export const launchOneOnOneDataAPI = (data) => getRequest(`${ONE_ON_ONE_LAUNCH_REQUEST}?${data}`, data);
 export const launchDateOneOnOneRequestAPI = (data) => putRequest(`${ONE_ON_ONE_LAUNCH_DATE_REQUEST}?${data}`, data);
 
 export const getNotesListAPI = (data) => getRequest(`${GET_USER_NOTES}?${data}`, data);

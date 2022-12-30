@@ -36,7 +36,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 	const handleQuickLaunchClick = (event: any, empRecord: any) => {
 		event.preventDefault();
 		// console.log('handleQuickLaunchClick ==>', empRecord, selectedTeam);
-		handleQuickLaunchCall(empRecord);
+		handleQuickLaunchCall(event, empRecord);
 	};
 	const handleRequestOneOnOneClick = (event: any, empRecord: any) => {
 		event.preventDefault();
