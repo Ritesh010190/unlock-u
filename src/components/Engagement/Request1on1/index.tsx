@@ -34,6 +34,7 @@ import {
 	getOneOnOneListDirect,
 	getOneOnOneTeamDetails,
 	launchDateOneOnOneRequest,
+	launchOneOnOneData,
 	updatedNotesForOneOnOne,
 	updateOneOneRequest,
 } from '../../../action/oneOnOneRequest';
@@ -53,10 +54,6 @@ export const Request1on1 = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	const userDetail = getUserDetails();
-	// const { oneOnOneRequestList, oneOnOneRequestListError, oneOnOneRequestListPending } = useSelector(
-	// 	(state: any) => state.oneOnOneRequestReducer
-	// );
-	// console.log('Request1on1 ===>', oneOnOneRequestList, oneOnOneRequestListError, oneOnOneRequestListPending);
 
 	const [loader, setLoader] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
@@ -66,7 +63,7 @@ export const Request1on1 = (props: any) => {
 		requestId: 0,
 		requestedTo: 0,
 		onetoOneRemark: '',
-		oneToOneTitle: '',
+		oneToOneTitle: '1-on-1 Meeting',
 		isQuickLaunch: false,
 		selectedUser: [],
 	};
@@ -247,15 +244,30 @@ export const Request1on1 = (props: any) => {
 		setRequestOneOnOneDrawer({ open: true, type: 'Direct', details: '', empInfo: empRecord });
 	};
 	const handleQuickLaunchCall = (event: any, empRecord: any) => {
-		console.log('handleQuickLaunchCall ==>', empRecord);
+		const requestPayload = {
+			...formData,
+			requestId: 0,
+			requestedTo: empRecord?.employeeId || 0,
+			isQuickLaunch: true,
+			selectedUser: [empRecord],
+		};
+
+		handleSubmitOneOnOneRequest('launch', requestPayload, 'Direct');
 	};
 	const handleDrawerClose = (event: any, type: string) => {
+		event.preventDefault();
 		if (type === 'save') {
+			const requestPayload = { ...formData, isQuickLaunch: true };
 			setOneToOneTitleError(staticErrorObject);
 			setOneToOneUserError(staticErrorObject);
-			handleSubmitOneOnOneRequest(type);
+			handleSubmitOneOnOneRequest(type, requestPayload, requestOneOnOneDrawer?.type);
 			setIsFormEdited(false);
 		} else if (type === 'launch') {
+			const requestPayload = { ...formData, isQuickLaunch: true };
+			setOneToOneTitleError(staticErrorObject);
+			setOneToOneUserError(staticErrorObject);
+			handleSubmitOneOnOneRequest(type, requestPayload, requestOneOnOneDrawer?.type);
+			setIsFormEdited(false);
 		} else {
 			if (isFormEdited) {
 				setModalProps({
@@ -265,14 +277,17 @@ export const Request1on1 = (props: any) => {
 					details: null,
 				});
 			} else {
+				setOneToOneUserError(staticErrorObject);
+				setOneToOneTitleError(staticErrorObject);
+				setOneToOneTitleLaunchError(staticErrorObject);
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setIsFormEdited(false);
 			}
 		}
 	};
-	const validateDetails = () => {
+	const validateDetails = (requestPayload: any) => {
 		if (requestOneOnOneDrawer?.type !== 'Edit') {
-			if (!formData?.requestedTo) {
+			if (!requestPayload?.requestedTo) {
 				setOneToOneUserError({
 					error: true,
 					helperText: t('selectEmployee'),
@@ -282,7 +297,7 @@ export const Request1on1 = (props: any) => {
 			}
 		}
 
-		if (!formData?.oneToOneTitle) {
+		if (!requestPayload?.oneToOneTitle) {
 			setOneToOneTitleError({
 				error: true,
 				helperText: 'Please enter title',
@@ -293,21 +308,20 @@ export const Request1on1 = (props: any) => {
 			return true;
 		}
 	};
-	const handleSubmitOneOnOneRequest = async (type: string) => {
-		if (validateDetails()) {
+	const handleSubmitOneOnOneRequest = async (type: string, requestPayload: any, requestType: string) => {
+		if (validateDetails(requestPayload)) {
 			setLoader(true);
-			const requestType = requestOneOnOneDrawer?.type;
-			const requestPayload = { ...formData };
+			// const requestType = requestOneOnOneDrawer?.type;
+			// const requestPayload = { ...formData };
 			delete requestPayload?.selectedUser;
 			delete requestPayload?.isError;
-			// console.log('RequestOneOnOneForm ===> ', requestPayload, type);
 			let response: any = null;
 			if (requestType === 'Add' || requestType === 'Direct') {
 				response = await dispatch(createOneOneRequest(requestPayload));
-				handleAPIResponse(response, requestType);
+				handleAPIResponse(response, requestType, type);
 			} else if (requestType === 'Edit') {
 				response = await dispatch(updateOneOneRequest(requestPayload));
-				handleAPIResponse(response, requestType);
+				handleAPIResponse(response, requestType, type);
 			} else {
 				setFormData(staticData);
 				setLoader(false);
@@ -315,44 +329,80 @@ export const Request1on1 = (props: any) => {
 			}
 		}
 	};
-	const handleAPIResponse = (response: any, requestType: string) => {
+	const handleAPIResponse = (response: any, requestType: string, type: string) => {
 		if (response) {
-			setLoader(false);
 			if (response?.data && response?.data?.status === 200) {
 				// const { messageList } = response.data;
 				// const keys = Object.keys(messageList);
 				// const messages = keys.map((item) => messageList[item]);
-				enqueueSnackbar(`'Request 1-on-1 ${requestType === 'Add' ? 'created' : 'updated'} successfully'`, {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
 
 				// Make Get List API call
 				genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0);
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setFormData(staticData);
 				setOpenLaunchForm({ open: false, type: '', details: null });
+				if (type === 'launch') {
+					handleDirectLaunchClick(type, response?.data?.entity);
+				} else {
+					enqueueSnackbar(
+						`'Request 1-on-1 ${
+							requestType === 'Add' || requestType === 'Direct' ? 'created' : 'updated'
+						} successfully'`,
+						{
+							variant: 'success',
+							autoHideDuration: 3000,
+						}
+					);
+					setLoader(false);
+				}
 			} else {
+				setLoader(false);
 				// const { messageList } = response.data;
 				// const keys = Object.keys(messageList);
 				// const messages = keys.map((item) => messageList[item]);
-				enqueueSnackbar('Error occurred while creating request 1-on-1', {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
+				enqueueSnackbar(
+					`Error occurred while ${
+						requestType === 'Add' || requestType === 'Direct' ? 'creating' : 'updating'
+					} request 1-on-1`,
+					{
+						variant: 'error',
+						autoHideDuration: 3000,
+					}
+				);
 			}
 		} else {
 			setLoader(false);
 			setFormData(staticData);
-			enqueueSnackbar('Error occurred while creating request 1-on-1', {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
+			enqueueSnackbar(
+				`Error occurred while ${
+					requestType === 'Add' || requestType === 'Direct' ? 'creating' : 'updating'
+				} request 1-on-1`,
+				{
+					variant: 'error',
+					autoHideDuration: 3000,
+				}
+			);
+		}
+	};
+	const handleDirectLaunchClick = async (type: string, requestInfo: any) => {
+		const requestPayload = { ...requestInfo };
+		if (requestPayload?.oneToOneDetailId) {
+			const reqParams = `requestId=${requestPayload?.oneToOneDetailId}`;
+			const resp: any = await dispatch(launchOneOnOneData(reqParams));
+			if (resp && resp?.data) {
+				setLoader(false);
+				resp?.data?.entity && handleClickRequestOneOnOneLaunch({}, resp?.data?.entity);
+			} else {
+				setLoader(false);
+			}
+		} else {
+			setFormData(staticData);
+			setLoader(false);
+			console.log('No RequestType Found');
 		}
 	};
 
 	const handleBoxClick = (type: string) => {
-		// console.log('handleBoxClick', type);
 		// 0 for All, 1 for completed and 2 for not completed
 		if (type === 'completed') {
 			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 1);
@@ -494,18 +544,27 @@ export const Request1on1 = (props: any) => {
 				setLoader(true);
 				callDeleteOneOnOneAPI();
 			} else if (modalProps?.type === 'unSaveChange') {
+				setOneToOneTitleLaunchError(staticErrorObject);
+
 				genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0);
 				setOpenLaunchForm({ open: false, type: '', details: '' });
 				setIsLaunchFormEdited(false);
 
 				setModalProps({ open: false, type: '', message: '', details: '' });
 			} else if (modalProps?.type === 'unSaveChangeOneOnOne') {
+				setOneToOneUserError(staticErrorObject);
+				setOneToOneTitleError(staticErrorObject);
+
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setIsFormEdited(false);
 
 				setModalProps({ open: false, type: '', message: '', details: '' });
 			}
 		} else {
+			setOneToOneUserError(staticErrorObject);
+			setOneToOneTitleError(staticErrorObject);
+			setOneToOneTitleLaunchError(staticErrorObject);
+
 			setModalProps({ open: false, type: '', message: '', details: '' });
 		}
 	};
@@ -536,7 +595,6 @@ export const Request1on1 = (props: any) => {
 		e.preventDefault();
 		setLoader(true);
 		setIsLaunchFormEdited(false);
-		// console.log('handleSaveLaunchEditRequestAPICall ===>', requestPayload);
 		if (requestPayload && requestPayload?.oneToOnePublicNotes) {
 			const publicNotesRequestPayload = {
 				noteId: requestPayload?.publicNoteId || 0,
@@ -547,10 +605,6 @@ export const Request1on1 = (props: any) => {
 				employeeTags: [],
 				isPrivate: false,
 			};
-
-			// console.log('handleSaveLaunchEditRequestAPICall Public Notes Req Payload ===>', publicNotesRequestPayload);
-			// const respPublicNotes: any = await dispatch(createNotesForOneOnOne(publicNotesRequestPayload));
-			//
 			let respPublicNotes: any = null;
 			if (requestPayload?.publicNoteId) {
 				respPublicNotes = await dispatch(updatedNotesForOneOnOne(publicNotesRequestPayload));
@@ -580,7 +634,6 @@ export const Request1on1 = (props: any) => {
 				isPrivate: true,
 			};
 
-			// console.log('handleSaveLaunchEditRequestAPICall Private Notes Req Payload ===>', privateNotesRequestPayload);
 			let respPrivateNotes: any = null;
 			if (requestPayload?.privateNoteId) {
 				respPrivateNotes = await dispatch(updatedNotesForOneOnOne(privateNotesRequestPayload));
@@ -605,7 +658,7 @@ export const Request1on1 = (props: any) => {
 			oneToOneTitle: requestPayload?.title || '',
 		};
 		let response: any = await dispatch(updateOneOneRequest(requestOneOneUpdate));
-		handleAPIResponse(response, 'Edit');
+		handleAPIResponse(response, 'Edit', 'save');
 	};
 
 	const getTeamDetails = async () => {
@@ -931,7 +984,13 @@ export const Request1on1 = (props: any) => {
 					draftButtonText={'Launch'}
 					draftButtonIcon={<MissionVisionIcon />}
 					rightCloseBtn={false}
-					isSaveDraft={true}
+					isSaveDraft={
+						requestOneOnOneDrawer?.type === 'Edit' &&
+						requestOneOnOneDrawer?.details &&
+						requestOneOnOneDrawer?.details.isLaunched
+							? false
+							: true
+					}
 					isSaveButtonVisible={true}
 					isSaveButtonDisabled={loader}
 					isDraftButtonDisabled={loader}

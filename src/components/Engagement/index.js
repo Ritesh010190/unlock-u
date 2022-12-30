@@ -15,9 +15,7 @@ import { currentEngageTabs } from '../../action/common';
 import '../../styles/pages/engagement/feedback.scss';
 import { getUserDetails } from '../../config/utils';
 import { Request1on1 } from './Request1on1';
-import NotificationImage from '../../images/notification.svg';
-import { AnimatedIcon } from '../Common/AnimatedIcon';
-import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
+import Notification from '../../containers/Notification';
 
 export const Engagement = (props) => {
 	const { userSelectedCycle, currentEngageTab } = useSelector((state) => state.commonReducer);
@@ -118,14 +116,7 @@ export const Engagement = (props) => {
 								<Tooltip title={t('notificationLabel')} arrow>
 									<IconButton className={'notification-btn'} aria-label='open notification' id='notification-btn'>
 										<Badge variant={'dot'} className='chat-bubble' color='secondary' overlap='rectangular'>
-											<NotificationIcon />
-											{/* <AnimatedIcon
-											className=''
-											width='16'
-											type='image/svg+xml'
-											alt='UserImage'
-											imagePath={NotificationImage}
-										/> */}
+											<Notification />
 										</Badge>
 									</IconButton>
 								</Tooltip>

@@ -249,7 +249,11 @@ export const LaunchTemplate = (props: any) => {
 			</Box>
 			<Box className='launch-template-row launch-template-btn-action'>
 				<OKRButton handleClick={handleBackButtonOnClick} className={'btn-link'} text={t('cancelBtn')} />
-				<OKRButton handleClick={handleSaveLaunchEditRequestClick} className={'btn-primary'} text={t('saveBtn')} />
+				<OKRButton
+					handleClick={handleSaveLaunchEditRequestClick}
+					className={'btn-primary'}
+					text={openLaunchForm?.type === 'LaunchEdit' ? t('saveBtn') : t('update')}
+				/>
 			</Box>
 		</Box>
 	);

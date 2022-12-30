@@ -871,7 +871,7 @@ export default function Notification(props) {
 					}
 				}
 			}
-		} catch (err) { }
+		} catch (err) {}
 	};
 
 	const checkKrAssignment = (notification) => {
@@ -968,8 +968,9 @@ export default function Notification(props) {
 			personalFeedbackAcceptReject(requestData)
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
-						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
-							} successfully`;
+						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${
+							status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
+						} successfully`;
 						enqueueSnackbar(customMessage, {
 							variant: 'success',
 							autoHideDuration: 5000,
@@ -1131,20 +1132,20 @@ export default function Notification(props) {
 					const updatedData =
 						notificationData && notificationData.length
 							? [...notificationData].map((rec) => {
-								if (rec.id === ids[0]) {
-									rec.isRead = isRead;
-								}
-								return rec;
-							})
+									if (rec.id === ids[0]) {
+										rec.isRead = isRead;
+									}
+									return rec;
+							  })
 							: [];
 					setNotificationData([...updatedData]);
 				} else {
 					const updatedData =
 						notificationData && notificationData.length
 							? [...notificationData].map((rec) => {
-								rec.isRead = isRead;
-								return rec;
-							})
+									rec.isRead = isRead;
+									return rec;
+							  })
 							: [];
 					setNotificationData([...updatedData]);
 				}
@@ -1257,7 +1258,7 @@ export default function Notification(props) {
 								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
 							/>
 							<Box className='notification-actions'>
-								<Button
+								{/* <Button
 									className='btn-primary'
 									id={`accept-btn-${item.id}`}
 									color='primary'
@@ -1265,7 +1266,7 @@ export default function Notification(props) {
 									disabled={item.notificationTypeId === Enums.TWENTY_NINE || requestOneOnOne?.buttonId === item.id}
 								>
 									{t('requestOnetoOne')}
-								</Button>
+								</Button> */}
 								{/* <Button
 									className='btn-primary'
 									id={`accept-btn-${item.id}`}
@@ -1666,7 +1667,7 @@ export default function Notification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
-					setFeedback={() => { }}
+					setFeedback={() => {}}
 					feedbackOnData={feedbackData}
 				/>
 			)}
