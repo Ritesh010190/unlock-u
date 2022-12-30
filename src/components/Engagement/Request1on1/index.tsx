@@ -876,17 +876,17 @@ export const Request1on1 = (props: any) => {
 											<Typography variant='h2'>{t('no1on1Yet')}</Typography>
 											<Typography>{t('oneOnOneDes')}</Typography>
 										</Box>
-										<Box className='create-align-card create-new-obj-card'>
+										<Box className='create-align-card create-new-obj-card' onClick={handleClickRequestOneOnOneCreate}>
 											<Box className='card-left'>
-												<RequestOneOnOneIcon2 />
+												<RequestColorIcon />
 												<Box>
-													<Typography variant='h2'>{t('requestOnetoOne')}</Typography>
+													<Typography variant='h2'>{t('requestOnetoOneText')}</Typography>
 													<Typography>{t('oneOnOneNoRecord')}</Typography>
 												</Box>
 											</Box>
 											<Box className='card-right'>
 												<OKRButton
-													handleClick={handleClickRequestOneOnOneCreate}
+													//handleClick={handleClickRequestOneOnOneCreate}
 													className='add-btn-white'
 													id='one-on-one'
 													icon={<AddIconSvg />}

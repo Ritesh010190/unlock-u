@@ -47,16 +47,24 @@
 			text-transform: uppercase;
 		}
 		.radial-chart {
+			.radial-chart-area {
+				.highcharts-container {
+					margin-top: 10px;
+				}
+			}
 			.org-okr-count {
-				margin-top: 0px;
+				margin-top: 10px;
 				ul {
 					li {
-						margin-right: 5px;
+						margin-right: 3px;
 						&.member-count {
 							display: none;
 						}
 						.MuiTypography-body2 {
 							text-transform: initial;
+						}
+						&:nth-child(2) {
+							margin-right: 0px;
 						}
 					}
 				}
@@ -176,25 +184,6 @@
 			margin-right: -26px;
 			max-width: 50%;
 			width: 100%;
-		}
-	}
-}
-/**checkin widget css start here**/
-.checkin-widget {
-	background: url(../../../images/checkins.svg) right 0 no-repeat;
-	background-color: rgba($color-white, 1);
-	padding: 20px;
-	height: 100%;
-	h5 {
-		margin-top: 20px;
-	}
-	.box-head {
-		display: block;
-		margin-bottom: 15px;
-	}
-	.box-content {
-		> h6 {
-			text-transform: uppercase;
 		}
 	}
 }

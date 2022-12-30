@@ -264,14 +264,14 @@ const Home: React.FC<any> = (props: any) => {
 				>
 					<Box className='recommended-courses white-box'>
 						<Box className='recommended-head'>
-							<Typography variant='h4' className='font-weight-normal'>
+							<Typography variant='h5' className='font-weight-normal'>
 								{t('recommendedCourses')}
 							</Typography>
 						</Box>
 						<DashboardRecommendedCourses {...props} setCoursesDataLoaded={setCoursesDataLoaded} />
 					</Box>
 					<Box className='to-do-courses white-box'>
-						<Typography variant='h4' className='font-weight-normal'>
+						<Typography variant='h5' className='font-weight-normal'>
 							{t('toDoCourses')}
 						</Typography>
 						<DashboardToDoCourses {...props} setTrendingCoursesLoaded={setTrendingCoursesLoaded} />

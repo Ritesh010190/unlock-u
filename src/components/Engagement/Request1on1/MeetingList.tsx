@@ -159,7 +159,7 @@ export const MeetingList = (props: any) => {
 											className='btn-link'
 											text={t('launch')}
 											icon={<MissionVisionIcon />}
-											//title={t('editUserDetailsText')}
+											title={t('launchTheMeeting')}
 											handleClick={(e: any) => handleClickRequestOneOnOneLaunch(e, item)}
 										/>
 										<PopperMenu
@@ -193,9 +193,9 @@ export const MeetingList = (props: any) => {
 									<Box className='user-actions'>
 										<OKRButton
 											className='btn-link'
-											text={'Edit'}
+											text={t('editLabel')}
 											icon={<EditTemplateIcon />}
-											//title={t('editUserDetailsText')}
+											title={t('EditMeeting')}
 											handleClick={(e: any) => handleClickRequestOneOnOneEditLaunch(e, item)}
 										/>
 										<PopperMenu
