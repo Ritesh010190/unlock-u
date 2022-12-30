@@ -10,6 +10,7 @@ import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { FREE_COURSES_UNLOCKU_TOCKEN } from '../../config/constant';
 
 export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	const { setCoursesDataLoaded } = props;
@@ -25,7 +26,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	const getCourses = () => {
 		let data: any = new FormData();
 		data.append('wstoken', BaseUnlockUToken);
-		data.append('wsfunction', 'core_user_get_free_or_featured_courses');
+		data.append('wsfunction', FREE_COURSES_UNLOCKU_TOCKEN);
 		data.append('wsrestformat', 'json');
 		data.append('username', loginUser.emailId);
 		data.append('typeflag', 0);

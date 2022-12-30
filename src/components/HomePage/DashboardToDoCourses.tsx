@@ -7,6 +7,7 @@ import { BaseUnlockUToken, UnlockUServer } from '../../config/url';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { getUserDetails } from '../../config/utils';
 import moment from 'moment';
+import { TRENDING_COURSES_UNLOCKU_TOCKEN } from '../../config/constant';
 
 export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 	const { setTrendingCoursesLoaded } = props;
@@ -21,7 +22,7 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 	const getTrendingCourses = () => {
 		let data: any = new FormData();
 		data.append('wstoken', BaseUnlockUToken);
-		data.append('wsfunction', 'core_user_get_trending_courses');
+		data.append('wsfunction', TRENDING_COURSES_UNLOCKU_TOCKEN);
 		data.append('wsrestformat', 'json');
 		data.append('username', loginUser.emailId);
 		//used fetch because of cors error
