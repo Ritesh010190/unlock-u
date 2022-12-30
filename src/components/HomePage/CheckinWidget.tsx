@@ -30,8 +30,8 @@ export const CheckinWidget: React.FC<any> = (props: any) => {
 						</Typography>
 						{checkInData.isCheckInSubmitted ? (
 							<Typography variant='h5' className='font-weight-normal'>
-								Check-in submitted for the current week. {checkInData.remaingDaysLeft} day remaining to edit your
-								answers
+								Check-in submitted for the current week. {checkInData.remaingDaysLeft}
+								{` ${checkInData.remaingDaysLeft > 1 ? 'days' : 'day'}`} remaining to edit your answers
 							</Typography>
 						) : checkInData.isAlert ? (
 							<Typography variant='h5' className='font-weight-normal'>

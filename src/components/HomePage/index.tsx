@@ -20,7 +20,7 @@ import {
 import AssessmentImg from '../../images/assessment-pending-img.svg';
 import { DashboardToDoCourses } from './DashboardToDoCourses';
 import { DashboardRecommendedCourses } from './DashboardRecommendedCourses';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { checkDetailsDashboard } from '../../action/myGoal';
 import {
 	currentDashboardTab,
@@ -32,7 +32,7 @@ import {
 } from '../../action/common';
 import { getMywalloffamedashboard } from '../../action/cfr';
 import { ENGAGE, HOME, PERFORM, REPORTS } from '../../config/app-url';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import Header from '../../containers/Header';
 
 const Home: React.FC<any> = (props: any) => {
@@ -47,11 +47,12 @@ const Home: React.FC<any> = (props: any) => {
 	const [isDataLoaded, setIsDataLoaded] = useState(false);
 	const [coursesDataLoaded, setCoursesDataLoaded] = useState(false);
 	const [trendingCoursesLoaded, setTrendingCoursesLoaded] = useState(false);
+	const { userImpersonated } = useSelector((state: any) => state.commonReducer);
 
 	useEffect(() => {
 		getCheckinDetails();
 		getDashboardTilesData();
-	}, []);
+	}, [userImpersonated]);
 
 	const getCheckinDetails = async () => {
 		dispatch(showLoader(true));
@@ -86,6 +87,7 @@ const Home: React.FC<any> = (props: any) => {
 			props.switchUser(e, 'user', ENGAGE);
 		} else if (route === 'feedBackRequest') {
 			removeLocalStorageItem('backUrl');
+			setLocalStorageItem('activeFeedbackStateBox', 4);
 			dispatch(currentEngageTabs(1));
 			dispatch(updateRoute(ENGAGE));
 			props.switchUser(e, 'user', ENGAGE);
@@ -127,7 +129,7 @@ const Home: React.FC<any> = (props: any) => {
 	};
 
 	return (
-		<Box key={userDetail?.emailId}>
+		<Box key={userDetail?.employeeId}>
 			<Box className='page-subheader page-subheader-dashboard'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'></Box>
