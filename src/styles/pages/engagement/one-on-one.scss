@@ -271,11 +271,22 @@
 					margin-bottom: 0px;
 				}
 			}
+			.contributor-notes {
+				background: $color-white;
+				padding: 20px;
+				border: 1.4px solid rgba($color-input-field, 0.5);
+				@include border-radius(6px);
+			}
 		}
 	}
 	.no-record-meeting {
 		text-align: center;
 		padding: 60px 30px;
+	}
+	.ck.ck-editor {
+		p {
+			font-size: $font-size-h5;
+		}
 	}
 }
 
