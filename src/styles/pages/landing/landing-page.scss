@@ -47,16 +47,24 @@
 			text-transform: uppercase;
 		}
 		.radial-chart {
+			.radial-chart-area {
+				.highcharts-container {
+					margin-top: 10px;
+				}
+			}
 			.org-okr-count {
-				margin-top: 0px;
+				margin-top: 10px;
 				ul {
 					li {
-						margin-right: 5px;
+						margin-right: 3px;
 						&.member-count {
 							display: none;
 						}
 						.MuiTypography-body2 {
 							text-transform: initial;
+						}
+						&:nth-child(2) {
+							margin-right: 0px;
 						}
 					}
 				}
