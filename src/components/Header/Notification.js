@@ -32,7 +32,7 @@ import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
-import { ENGAGE, HOME, USER_VIEW } from '../../config/app-url';
+import { ENGAGE, HOME, PERFORM, USER_VIEW } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
@@ -47,6 +47,7 @@ import {
 	resetFeedbackRedirectionInfo,
 	updateFeedbackRedirectionInfo,
 } from '../../action/notification';
+import { currentDashboardTab } from '../../action/common';
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (
@@ -359,6 +360,12 @@ export default function Notification(props) {
 		setShowPersonalFeedback(type);
 	};
 
+	const handlePerformNotification = (item) => {
+		handleReadNotification(item);
+		dispatch(currentDashboardTab(0));
+		history.push(PERFORM);
+	};
+
 	const handleNotesDifferentCycleItem = async (e, item) => {
 		const cycleId = getLocalStorageItem('cycleId') || 0;
 		const itemArray = item.url && item.url.split('/');
@@ -372,14 +379,22 @@ export default function Notification(props) {
 		if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) !== parseInt(cycleId)) {
 			setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 			props.resetOkr();
-			history.push(USER_VIEW);
+			// history.push(USER_VIEW);
+			history.push({
+				pathname: USER_VIEW,
+				state: { cycle: cycleId, route: props.currentRoute },
+			});
 			removeLocalStorageItem('currentUser');
 			const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
 			const resp = await props.getUserById(data);
 			if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 				if (resp.data.entityList) {
 					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
-					history.push(USER_VIEW);
+					// history.push(USER_VIEW);
+					history.push({
+						pathname: USER_VIEW,
+						state: { cycle: cycleId, route: props.currentRoute },
+					});
 				}
 				setLocalStorageItem(
 					'notesHighlight',
@@ -411,7 +426,10 @@ export default function Notification(props) {
 						employeeId: item.notificationsBy,
 					})
 				);
-				history.push(USER_VIEW);
+				history.push({
+					pathname: USER_VIEW,
+					state: { cycle: cycleId, route: props.currentRoute },
+				});
 			}
 		}
 	};
@@ -853,7 +871,7 @@ export default function Notification(props) {
 					}
 				}
 			}
-		} catch (err) {}
+		} catch (err) { }
 	};
 
 	const checkKrAssignment = (notification) => {
@@ -923,6 +941,20 @@ export default function Notification(props) {
 		return false;
 	};
 
+	const checkPerformNotification = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			let flag = false;
+			if (notification.url && notification.url.includes('perform')) {
+				flag = true;
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
+	};
+
 	const requestOneOnOneAcceptOrReject = (_event, notification, status) => {
 		try {
 			const itemArray = notification.url && notification.url.split('/');
@@ -936,9 +968,8 @@ export default function Notification(props) {
 			personalFeedbackAcceptReject(requestData)
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
-						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${
-							status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
-						} successfully`;
+						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
+							} successfully`;
 						enqueueSnackbar(customMessage, {
 							variant: 'success',
 							autoHideDuration: 5000,
@@ -1100,20 +1131,20 @@ export default function Notification(props) {
 					const updatedData =
 						notificationData && notificationData.length
 							? [...notificationData].map((rec) => {
-									if (rec.id === ids[0]) {
-										rec.isRead = isRead;
-									}
-									return rec;
-							  })
+								if (rec.id === ids[0]) {
+									rec.isRead = isRead;
+								}
+								return rec;
+							})
 							: [];
 					setNotificationData([...updatedData]);
 				} else {
 					const updatedData =
 						notificationData && notificationData.length
 							? [...notificationData].map((rec) => {
-									rec.isRead = isRead;
-									return rec;
-							  })
+								rec.isRead = isRead;
+								return rec;
+							})
 							: [];
 					setNotificationData([...updatedData]);
 				}
@@ -1197,6 +1228,24 @@ export default function Notification(props) {
 								</Button>
 							</Box>
 							<Typography id={`created-on-${item.id}`} variant='h6'>
+								{getTime(item.updatedOn)}
+							</Typography>
+						</ListItemText>
+					) : checkPerformNotification(item) ? (
+						<ListItemText onClick={(e) => handlePerformNotification(item)}>
+							<Typography
+								id={`notification-msg-${item.id}`}
+								component='p'
+								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+							/>
+							{item.url.includes('ChangeLeader') && (
+								<Box className='notification-actions'>
+									<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+										{t('viewOkr')}
+									</Button>
+								</Box>
+							)}
+							<Typography variant='h6' id={`created-on-${item.id}`}>
 								{getTime(item.updatedOn)}
 							</Typography>
 						</ListItemText>
@@ -1617,7 +1666,7 @@ export default function Notification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
-					setFeedback={() => {}}
+					setFeedback={() => { }}
 					feedbackOnData={feedbackData}
 				/>
 			)}
