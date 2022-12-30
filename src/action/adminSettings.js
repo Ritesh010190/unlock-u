@@ -2,6 +2,7 @@ import {
 	addPerformanceCycleAPI,
 	cycleDateOverlapAPI,
 	deletePerformanceCycleAPI,
+	isNewPerformanceRoleAPI,
 	performanceCycleActiveCycleAPI,
 	performanceCycleCycleAPI,
 	performanceCycleExcludeEmployeeListAPI,
@@ -177,6 +178,12 @@ export const ratingFormDelete = (data) => {
 export const ratingFormDetailsDelete = (data) => {
 	return () => {
 		return ratingFormDetailsDeleteAPI(data);
+	};
+};
+
+export const isNewPerformanceRole = (data) => {
+	return () => {
+		return isNewPerformanceRoleAPI(data);
 	};
 };
 
