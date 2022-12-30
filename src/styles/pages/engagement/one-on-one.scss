@@ -11,8 +11,8 @@
 			margin-bottom: 30px;
 		}
 		.create-align-link-area {
-			@include flex-direction(column);
-			margin-top: 0px;
+			@include flex-direction(column!important);
+			margin-top: 0px !important;
 		}
 	}
 	.user-info {
