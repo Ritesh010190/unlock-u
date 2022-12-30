@@ -48,7 +48,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 			excludedUseList.selectedUser &&
 			excludedUseList.selectedUser.find((item: any) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
-			const allUser = [...excludedUseList.selectedUser, { ...selected[0], newRecord: true }];
+			const allUser = [...localArrList.selectedUser, { ...selected[0], newRecord: true }];
 			const allUserIds = allUser.map((item) => item.employeeId);
 
 			setLocalArrList({
