@@ -69,7 +69,7 @@ export const CreatePost = (props: any) => {
 	
 
 	return (
-		<Box className='recog-post-area'>
+	/* 	<Box className='recog-post-area'>
 			<Box className='recog-post-left'></Box>
 			<Box className='recog-create-post-wall'>
 				<Box className='recog-user-info'>
@@ -115,6 +115,64 @@ export const CreatePost = (props: any) => {
 						<OKRButton className='btn-link' text={'Cancel'} />
 						<OKRButton className='btn-primary' text={'Post'} handleClick={savePost} />
 					</Box>
+				</Box>
+			</Box>
+		</Box>
+
+ */
+
+
+
+
+
+
+
+
+
+<Box className='recog-create-post-wall'>
+			<Box className='recog-user-info'>
+				<Box className='user-img'>
+					<Avatar />
+				</Box>
+			</Box>
+			<Box className='recog-create-post'>
+			<Box className='recog-user-search'>
+						<EmployeeSearch
+							{...props}
+							searchCustomEmployee={searchCustomEmployee}
+							selectedUser={selectedUser}
+							setSelectedUser={setSelectedUser}
+						/>
+					</Box>
+{/* 			<RecognizePostBadges />
+ */}				<Box className='editior-pane'>
+				<Box className='cfr-control-section' id='rteImage'>
+							<CkEditor
+								{...props}
+								enableTagging={true}
+								focusOnLoad={true}
+								placeholder={''}
+								handleEditorChange={(value: string) => {
+									if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {
+										//setIsTaskEdited(false);
+									} else {
+										//setIsTaskEdited(true);
+										setPostText(value);
+									}
+									//setEditorText(value);
+								}}
+								value={postText}
+								//setImageList={setImageList}
+								//imageList={imageList}
+								//uploadCase={uploadCase}
+								removedPlugins={enableTaggingWithImage}
+								uploadImage={false}
+							/>
+						</Box>
+				</Box>
+				<Box className='recog-add-post-action'>
+					<OKRButton className='btn-link' text={'Cancel'} />
+					<OKRButton className='btn-primary' text={'Post'} handleClick={savePost} />
 				</Box>
 			</Box>
 		</Box>
