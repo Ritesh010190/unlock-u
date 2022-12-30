@@ -534,7 +534,7 @@ export const Request1on1 = (props: any) => {
 			setModalProps({
 				open: true,
 				type: 'requestDelete',
-				message: 'Are you sure you want to delete the scheduled 1:1?',
+				message: 'Are you sure you want to delete the scheduled 1-on-1?',
 				details: record,
 			});
 		}
