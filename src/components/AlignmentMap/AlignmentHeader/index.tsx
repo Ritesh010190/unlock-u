@@ -142,7 +142,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				// setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 			}
 		}
-		return () => clearTimeout();
+		return () => clearTimeout(undefined);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.listOkrSuccess, props.listOkrResult]);
 

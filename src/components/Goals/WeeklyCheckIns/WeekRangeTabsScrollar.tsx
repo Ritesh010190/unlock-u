@@ -50,7 +50,8 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 				}
 			});
 	};
-	useEffect(() => {
+
+	const scrollTabs = () => {
 		if (checkInDates && checkInDates.length > 0) {
 			setTimeout(() => {
 				const selectedEl = document.getElementById('week-future-tab');
@@ -59,7 +60,16 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 				}
 			}, 400);
 		}
+	};
+
+	useEffect(() => {
+		scrollTabs();
+	}, [checkInDates]);
+
+	useEffect(() => {
+		scrollTabs();
 	}, []);
+
 	return (
 		<Box className='tab-scroller'>
 			{checkWeekType && <span className='accomplished-text'>Accomplished Weeks</span>}
