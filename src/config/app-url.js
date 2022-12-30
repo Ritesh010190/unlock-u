@@ -42,6 +42,7 @@ export const USER_ROUTES = [
 	'team-view',
 	'feedback',
 	'engage',
+	'perform',
 ];
 export const VALID_ROUTES = [
 	'admin',
