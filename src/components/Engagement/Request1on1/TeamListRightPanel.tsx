@@ -89,11 +89,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 										{t('myTeamLabel')}
 									</Typography>
 								</ListItem>
-								<ListItem className='team-col2'>
-									<Typography variant='h6' id={'my-team'}>
-										{t('lastMeeting')}
-									</Typography>
-								</ListItem>
+								<ListItem className='team-col2'></ListItem>
 							</List>
 						</Box>
 						<Box className='team-list-area'>
@@ -114,12 +110,21 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 													<Typography variant='h4'>
 														{item?.firstName || ''} {item?.lastName || ''}
 													</Typography>
-													{item?.emailId && item?.emailId.length > 15 ? (
+													{item?.emailId && item?.emailId.length > 26 ? (
 														<Tooltip arrow title={item?.emailId || ''}>
-															<Typography variant='subtitle2'>{item?.emailId.substring(0, 15)}...</Typography>
+															<Typography variant='subtitle2'>{item?.emailId.substring(0, 26)}...</Typography>
 														</Tooltip>
 													) : (
 														<Typography variant='subtitle2'>{item?.emailId || ''}</Typography>
+													)}
+													{item?.lastMeetingDate ? (
+														<Typography variant='h6'>
+															<span className='last-meeting-date'>
+																{t('lastMeeting')} : {getMonthDateYear(item?.lastMeetingDate)}
+															</span>
+														</Typography>
+													) : (
+														<></>
 													)}
 												</Box>
 											</Box>
@@ -137,9 +142,6 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 												icon={<RequestFeedbackAgain />}
 												title={t('sendRequestOneOnOne')}
 											/>
-											<Typography variant='h6'>
-												{item?.lastMeetingDate ? getMonthDateYear(item?.lastMeetingDate) : ''}
-											</Typography>
 										</ListItem>
 									</List>
 								</Box>
