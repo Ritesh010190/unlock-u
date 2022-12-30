@@ -47,13 +47,24 @@
 			text-transform: uppercase;
 		}
 		.radial-chart {
+			.radial-chart-area {
+				.highcharts-container {
+					margin-top: 10px;
+				}
+			}
 			.org-okr-count {
-				margin-top: 0px;
+				margin-top: 10px;
 				ul {
 					li {
-						margin-right: 5px;
+						margin-right: 3px;
 						&.member-count {
 							display: none;
+						}
+						.MuiTypography-body2 {
+							text-transform: initial;
+						}
+						&:nth-child(2) {
+							margin-right: 0px;
 						}
 					}
 				}
@@ -78,7 +89,7 @@
 }
 .landing-page-row-2 {
 	.box-rectangle-info {
-		.final-rating-text{
+		.final-rating-text {
 			padding-left: 29px;
 		}
 		@include flex-item(1 1);
@@ -89,11 +100,11 @@
 	}
 }
 
-.widgetLoading{
+.widgetLoading {
 	display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
 }
 
 /**box css start here**/
@@ -188,6 +199,11 @@
 	.box-head {
 		display: block;
 		margin-bottom: 15px;
+	}
+	.box-content {
+		> h6 {
+			text-transform: uppercase;
+		}
 	}
 }
 

@@ -136,7 +136,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 					toolTipPostfix={'%'}
 					//xAxisText={'Weeks'}
 					//yAxisText={'Engagement'}
-					chartHight={'260'}
+					chartHight={'264'}
 					isEngagement={false}
 				/>
 			</Box>
