@@ -131,7 +131,9 @@ const Home: React.FC<any> = (props: any) => {
 			<Box className='page-subheader page-subheader-dashboard'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'></Box>
-					<Box className='page-subheader-right'>{/* <Header {...props} fromTab={true} isDashboard={true} /> */}</Box>
+					<Box className='page-subheader-right'>
+						<Header {...props} fromTab={true} isDashboard={true} />
+					</Box>
 				</Box>
 			</Box>
 			<Box className='landing-container pad-container'>
