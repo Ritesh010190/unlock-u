@@ -103,7 +103,7 @@
 	.meeting-head {
 		@include flex;
 		@include justify-content(space-between);
-		margin-bottom: 20px;
+		margin-bottom: 30px;
 		.meeting-head-right {
 			@include flex;
 		}
