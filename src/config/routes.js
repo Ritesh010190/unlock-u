@@ -260,6 +260,14 @@ export default function AppRoutes(props) {
 				);
 			}
 			// setLocalStorageItem('empId', empId);
+		} else if (urlType === 'perform') {
+			const assessmentId = Boolean(urlItem[1]) ? urlItem[1] : 0;
+			setLocalStorageItem(
+				'redirectUrl',
+				JSON.stringify({
+					url: `Organization/${assessmentId}}`,
+				})
+			);
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
@@ -338,6 +346,8 @@ export default function AppRoutes(props) {
 					history.push(USER_VIEW);
 					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
+				} else if (urlType === 'perform') {
+					history.push('/perform');
 				}
 				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
