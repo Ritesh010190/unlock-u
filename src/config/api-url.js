@@ -351,8 +351,8 @@ export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/Dashboa
 export const DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/LandingFeedbackRequest1On1Count`;
 
 //Recognize
-export const GET_ALL_RECOGNIZATION = `${okrConversation}​/recognition​/OrgRecognition`;
-export const SAVE_RECOGNIZATION = `${okrConversation}​/recognition`;
+export const GET_ALL_RECOGNIZATION = `${okrConversation}/recognition/OrgRecognition`;
+export const SAVE_RECOGNIZATION = `${okrConversation}/recognition`;
 
 
 

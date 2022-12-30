@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import moment from 'moment';
 import {
 	Avatar,
 	Box,
@@ -20,7 +21,7 @@ import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
 import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
-import { getUserDetails } from '../../config/utils';
+import { formatFeedbackDate, getUserDetails } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import PrimarySearch from '../Header/PrimarySearch';
 import GlobalSearch from '../Common/GlobalSearch';
@@ -30,9 +31,10 @@ import { enableTaggingWithImage } from '../Common/CkEditor/CkEditorEnums';
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
 import { DeleteIcon, EditIcon, LikeFilledIcon, LikeIcon, CommentIcon } from '../../config/svg/CommonSvg';
 import {
-	getAllRecognizePost
+	 getRecognizationPostListing
 } from '../../action/recognize';
 import { CreatePost } from './RecognizePost/createPost';
+import { RecognizeList } from './RecognizeListing/recognizeList';
 export const Recognize = (props: any) => {
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
 
@@ -43,20 +45,37 @@ export const Recognize = (props: any) => {
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
 	const { editorText = '', setImageList, imageList, uploadCase } = props;
 	const userDetail = getUserDetails();
-
-	const [selectedDateRange, setSelectedDateRange] = useState(null);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-	
+	const { recognizePostResponse, recognizePostResponseStatus } = useSelector(
+		(state: any) => state.recognizeReducer
+	);
 	useEffect(() => {
-		//getAllRecognizePost();
+		getAllOrgRecognize();
 	}, []);
-
+console.log(recognizePostResponse)
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
 		return dispatch(searchEmployee(searchStr, page, pageSize));
+	};
+	const resetCalendarDate = () => {
+		//setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
+	};
+	const getAllOrgRecognize = (pageIndex= 1, pageSize= 10) => {
+		
+	const startDate = selectedDateRange?.start?._d || new Date();
+	const endDate = selectedDateRange?.end?._d || new Date();
+		dispatch(getRecognizationPostListing({
+			empId: 0,
+			startDate: formatFeedbackDate(startDate),
+			endDate: formatFeedbackDate(endDate),
+			isMyPost: false,
+			pageIndex: pageIndex,
+			pageSize: pageSize
+		  }));
 	};
 	return (
 		<>
@@ -81,38 +100,38 @@ export const Recognize = (props: any) => {
 							/>
 						</div>
 						<Box className='engage-calender'>
-							<ReactDateRangePicker
-								type={'ContributorList'}
-								selectedCycleDetails={userSelectedCycle || {}}
-								startDateValue={startDateValue || new Date()}
-								endDateValue={currentDate || new Date()}
-								minimumDate={
-									userDetail && userDetail?.organisationCreatedOnDate
-										? new Date(userDetail?.organisationCreatedOnDate)
-										: startDateValue
-										? new Date(startDateValue)
-										: new Date()
-								}
-								maximumDate={currentDate ? new Date(currentDate) : new Date()}
-								//handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
-								//range && setSelectedDateRange(range);
-								//}}
-								isDateRangeTextFieldVisible={true}
-								isOnlyDueDateVisible={false}
-								allCycleDetails={[]}
-								isCycleVisible={false}
-								isEndOfMonthVisible={false}
-								numberOfCalendars={Enums.TWO}
-								selectionType={'range'}
-								selectedDateRange={selectedDateRange}
-								setSelectedDateRange={setSelectedDateRange}
-							/>
+						<ReactDateRangePicker
+										type={'ContributorList'}
+										selectedCycleDetails={userSelectedCycle || {}}
+										startDateValue={startDateValue || new Date()}
+										endDateValue={currentDate || new Date()}
+										minimumDate={
+											userDetail && userDetail?.organisationCreatedOnDate
+												? new Date(userDetail?.organisationCreatedOnDate)
+												: startDateValue
+												? new Date(startDateValue)
+												: new Date()
+										}
+										maximumDate={currentDate ? new Date(currentDate) : new Date()}
+										handleDateSelection={(range:any) => {
+											range && setSelectedDateRange(range);
+										}}
+										isDateRangeTextFieldVisible={true}
+										isOnlyDueDateVisible={false}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.TWO}
+										selectionType={'range'}
+										selectedDateRange={selectedDateRange}
+										setSelectedDateRange={setSelectedDateRange}
+									/>
 						</Box>
 						<OKRButton
 							className='btn-circle-blue'
 							icon={<ResetIcon />}
 							title={'Reset Dates'}
-							//handleClick={resetCalendarDate}
+							handleClick={resetCalendarDate}
 						/>
 					</Box>
 				</Box>
@@ -138,94 +157,8 @@ export const Recognize = (props: any) => {
 					</Box>
 					<Box className='recog-post-area'>
 						<Box className='recog-post-left'>
-							<CreatePost />
-							<Box className='my-post-filter-actions'>
-								<Box className='my-post-switch'>
-									<FormControlLabel
-										control={<Switch name='isMyPostFilter' />}
-										label={t('myPostsLevel')}
-										labelPlacement='start'
-									/>
-								</Box>
-							</Box>
-							<Box className='recog-posts-list-area'>
-								<Box className='recog-post-list'>
-									<Box className='recog-user-info'>
-										<Box className='user-img'>
-											<Avatar />
-										</Box>
-									</Box>
-									<Box className='recog-post-box'>
-										<Box className='recog-post-box-inner'>
-											<Box className='recog-post-head'>
-												<Box className='recog-post-head-left'>
-													<Typography>Cameron Williamson</Typography>
-													<Typography variant='h6' className='font-weight-normal'>
-														Yesterday 13:52
-													</Typography>
-												</Box>
-												<Box className='recog-post-head-right'>
-													<PopperMenu
-														popperClassName={'popper-menu recog-post-popper-menu'}
-														anchorEl={anchorEl}
-														handleClose={handleClose}
-														includeKebabMenu={true}
-														menuClicked={popperMenuClicked}
-														setPopperMenuClicked={setPopperMenuClicked}
-														{...props}
-														children={
-															<>
-																<ListItem>
-																	<ListItemAvatar>
-																		<EditIcon />
-																	</ListItemAvatar>
-																	<ListItemText primary={t('editLabel')} />
-																</ListItem>
-
-																<ListItem>
-																	<ListItemAvatar>
-																		<DeleteIcon />
-																	</ListItemAvatar>
-																	<ListItemText primary={t('delete')} />
-																</ListItem>
-															</>
-														}
-													/>
-												</Box>
-											</Box>
-											<Box className='recog-post-content'>
-												<Typography variant='h5' className='font-weight-normal'>
-													I want to thank you for always being willing to go the extra mile to deliver impeccable work.
-													You are always proactive, accountable for your work, and willing to support those around you
-													when needed.
-												</Typography>
-											</Box>
-											<Box className='recog-post-footer'>
-												<Box className='recog-post-actions-left'>
-													<OKRButton className='like-btn' icon={<LikeIcon />} />
-													<OKRButton className='like-btn' icon={<LikeFilledIcon />} />
-													<OKRButton className='comment-btn' icon={<CommentIcon />} text={t('commentLabel')} />
-												</Box>
-												<Box className='recog-post-actions-right'>
-													<List disablePadding>
-														<ListItem>
-															<ListItemText primary={`7 ${t('likedLevel')}`} />
-														</ListItem>
-														<ListItem>
-															<ListItemText primary={`10 ${t('commentsLabel')}`} />
-														</ListItem>
-													</List>
-												</Box>
-											</Box>
-										</Box>
-										<Box className='recog-post-note'>
-											<Typography variant='h6' className='font-weight-normal'>
-												Be the first to react
-											</Typography>
-										</Box>
-									</Box>
-								</Box>
-							</Box>
+							<CreatePost getAllOrgRecognize={getAllOrgRecognize}/>
+							<RecognizeList />
 						</Box>
 						<Box className='recog-post-right'></Box>
 					</Box>

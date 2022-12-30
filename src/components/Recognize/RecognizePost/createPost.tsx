@@ -24,62 +24,49 @@ import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { getUserDetails } from '../../../config/utils';
-import { getFinalRatingMasterData, saveEmployeesFinalRating } from '../../../action/perform';
+import { saveRecognizePost } from '../../../action/recognize';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
+import { toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
+import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
+import { searchEmployee } from '../../../action/search';
+import { EmployeeSearch } from './EmployeeSearch';
 
 export const CreatePost = (props: any) => {
-	const { employeeAssessmentResponse } = props;
-	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
-	const { finalRatingMastreData, performanceCycle, employeeFinalRatingData } = useSelector(
-		(state: any) => state.performReducer
-	);
-	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
+	const [selectedUser, setSelectedUser] = React.useState<any>([]);
+	const [postText, setPostText] = React.useState<any>('');
+
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
 	const { t } = useTranslation();
-	useEffect(() => {
-		if (props.isFinalRating) {
-			setOpen(true);
-		}
-	}, [props.isFinalRating]);
 
-	useEffect(() => {
-		if (props.isFinalRating && employeeFinalRatingData && employeeFinalRatingData.length) {
-			setFinalRatingList(employeeFinalRatingData);
-			dispatch(showLoader(false));
-		}
-	}, [employeeFinalRatingData]);
-
-	useEffect(() => {
-		if (props.isFinalRating && finalRatingMastreData && !finalRatingMastreData.length) {
-			dispatch(getFinalRatingMasterData());
-		}
-	}, []);
-    const userNames = [
-		'Oliver Hansen',
-		'Van Henry',
-		'April Tucker',
-		'Ralph Hubbard',
-		'Omar Alexander',
-		'Carlos Abbott',
-		'Miriam Wagner',
-		'Bradley Wilkerson',
-		'Virginia Andrews',
-		'Kelly Snyder',
-	];
-
-	const [open, setOpen] = React.useState<Boolean>(false);
-	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
-	const [openSnapshot, setOpenSnapshot] = useState(false);
-	const [selectedUser, setSelectedUser] = useState<any>(userDetail);
-    
-    useEffect(() => {
-		//getAllRecognizePost();
-	}, []);
+	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
+		return dispatch(searchEmployee(searchStr, page, pageSize));
+	};
+	const savePost = async () => {
+		let data = {			
+				recognitionId: 0,
+				receiverId: selectedUser[0].employeeId,
+				message: postText,
+				isAttachment: false,
+				recognitionCategoryTypeId: 0,
+				recognitionCategoryId: 0,
+				recognitionImageRequests: [
+				
+				]
+			  
+		};
+		let response: any = await dispatch(saveRecognizePost(data));
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				dispatch(showLoader(false));
+				props.getAllOrgRecognize();
+			}
+		
+	};
+	
 
 	return (
 		<Box className='recog-post-area'>
@@ -92,38 +79,41 @@ export const CreatePost = (props: any) => {
 				</Box>
 				<Box className='recog-create-post'>
 					<Box className='recog-user-search'>
-						<MultiSelect
-							isMulti={false}
-							optionsList={userNames}
-							placeHolder={t('recognizePostPlaceholder')}
-							noOptionsMessage={<NoSearchRecord />}
-							closeMenuOnSelect={true}
-							labelTemplate={'avatarLabel'}
-							selectClassName={'select-search-dropdown select-search-icon'}
-							selectClassNamePrefix={'react-select'}
+						<EmployeeSearch
+							{...props}
+							searchCustomEmployee={searchCustomEmployee}
+							selectedUser={selectedUser}
+							setSelectedUser={setSelectedUser}
 						/>
 					</Box>
 					<Box className='editior-pane'>
 						<Box className='cfr-control-section' id='rteImage'>
 							<CkEditor
 								{...props}
-								//enableTagging={true}
+								enableTagging={true}
 								focusOnLoad={true}
-								//toolbarSettings={toolbarTaggingSettings}
-								//placeholder={placeholderText}
-								handleEditorChange={(value: string) => {}}
-								//value={editorText}
+								placeholder={''}
+								handleEditorChange={(value: string) => {
+									if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {
+										//setIsTaskEdited(false);
+									} else {
+										//setIsTaskEdited(true);
+										setPostText(value);
+									}
+									//setEditorText(value);
+								}}
+								value={postText}
 								//setImageList={setImageList}
 								//imageList={imageList}
 								//uploadCase={uploadCase}
-								// removedPlugins={enableTaggingWithImage}
-								uploadImage={true}
+								removedPlugins={enableTaggingWithImage}
+								uploadImage={false}
 							/>
 						</Box>
 					</Box>
 					<Box className='recog-add-post-action'>
 						<OKRButton className='btn-link' text={'Cancel'} />
-						<OKRButton className='btn-primary' text={'Post'} />
+						<OKRButton className='btn-primary' text={'Post'} handleClick={savePost} />
 					</Box>
 				</Box>
 			</Box>

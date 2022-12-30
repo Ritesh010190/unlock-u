@@ -1,16 +1,7 @@
 import * as actionTypes from '../action/actionTypes';
 
 const INITIAL_STATE = {
-    recognizePostResponse: {},
-    multipleAssessmentResponse: [],
-    employeeAssessmentResponse: null,
-    performanceAlert: null,
-    performanceCycle: null,
-    finalRatingMastreData: [],
-    employeeFinalRatingData: [],
-    isDataLoading: false,
-    teamAssessmentResponseStatus: false,
-    employeeAssessmentResponseStatus: false,
+    recognizePostResponse: [],
 };
 
 export default function recognizeReducer(state = INITIAL_STATE, action) {
@@ -18,159 +9,20 @@ export default function recognizeReducer(state = INITIAL_STATE, action) {
         case actionTypes.GET_RECOGNIZE_LIST_PENDING:
             return {
                 ...state,
+                recognizePostResponse: [],
                 recognizePostResponseStatus: false,
             };
         case actionTypes.GET_RECOGNIZE_LIST_SUCCESS:
             return {
                 ...state,
-                recognizePostResponse: action.payload.entity,
-                //teamAssessmentResponseStatus: true,
+                recognizePostResponse: action.payload.entityList,
+                recognizePostResponseStatus: true,
             };
         case actionTypes.GET_RECOGNIZE_LIST_FAILED:
             return {
                 ...state,
-                recognizePostResponse: {},
+                recognizePostResponse: [],
                 recognizePostResponseStatus: false,
-            };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        case actionTypes.GET_MULTIPLE_ASSESSMENT_PENDING:
-            return {
-                ...state,
-                multipleAssessmentResponse: [],
-            };
-        case actionTypes.GET_MULTIPLE_ASSESSMENT_SUCCESS:
-            return {
-                ...state,
-                multipleAssessmentResponse: action.payload.entityList,
-            };
-        case actionTypes.GET_MULTIPLE_ASSESSMENT_FAILED:
-            return {
-                ...state,
-                multipleAssessmentResponse: [],
-            };
-        case actionTypes.RESET_TEAM_ASSESSMENT:
-            return {
-                ...state,
-                teamAssessmentResponse: {},
-            };
-        case actionTypes.GET_EMPLOYEE_ASSESSMENT_PENDING:
-            return {
-                ...state,
-                employeeAssessmentResponse: null,
-                employeeAssessmentResponseStatus: false,
-            };
-        case actionTypes.GET_EMPLOYEE_ASSESSMENT_SUCCESS:
-            return {
-                ...state,
-                employeeAssessmentResponse: action.payload.entity,
-                employeeAssessmentResponseStatus: true,
-            };
-        case actionTypes.GET_EMPLOYEE_ASSESSMENT_FAILED:
-            return {
-                ...state,
-                employeeAssessmentResponse: null,
-                employeeAssessmentResponseStatus: false,
-            };
-        case actionTypes.GET_PERFORMANCE_CYCLE_PENDING:
-            return {
-                ...state,
-                employeeAssessmentCycleList: [],
-            };
-        case actionTypes.GET_PERFORMANCE_CYCLE_SUCCESS:
-            return {
-                ...state,
-                employeeAssessmentCycleList: action.payload.entityList,
-            };
-        case actionTypes.GET_PERFORMANCE_CYCLE_FAILED:
-            return {
-                ...state,
-                employeeAssessmentCycleList: [],
-            };
-        case actionTypes.GET_PERFORMANCE_ALERT_PENDING:
-            return {
-                ...state,
-                performanceAlert: null,
-            };
-        case actionTypes.GET_PERFORMANCE_ALERT_SUCCESS:
-            return {
-                ...state,
-                performanceAlert: action.payload.entity,
-            };
-        case actionTypes.GET_PERFORMANCE_ALERT_FAILED:
-            return {
-                ...state,
-                performanceAlert: null,
-            };
-        case actionTypes.SET_PERFORMANCE_CYCLE:
-            return {
-                ...state,
-                performanceCycle: action.payload,
-            };
-        case actionTypes.GET_FINAL_RATING_MASTER_PENDING:
-            return {
-                ...state,
-                finalRatingMastreData: null,
-            };
-        case actionTypes.GET_FINAL_RATING_MASTER_SUCCESS:
-            return {
-                ...state,
-                finalRatingMastreData: action.payload.entityList,
-            };
-        case actionTypes.GET_FINAL_RATING_MASTER_FAILED:
-            return {
-                ...state,
-                finalRatingMastreData: null,
-            };
-        case actionTypes.GET_EMPLOYEE_FINAL_RATING_PENDING:
-            return {
-                ...state,
-                employeeFinalRatingData: null,
-            };
-        case actionTypes.GET_EMPLOYEE_FINAL_RATING_SUCCESS:
-            return {
-                ...state,
-                employeeFinalRatingData: action.payload.entityList,
-            };
-        case actionTypes.GET_EMPLOYEE_FINAL_RATING_FAILED:
-            return {
-                ...state,
-                employeeFinalRatingData: null,
-            };
-        case actionTypes.IS_DATA_LOADING:
-            return {
-                ...state,
-                isDataLoading: action.data,
             };
         default:
             return state;
