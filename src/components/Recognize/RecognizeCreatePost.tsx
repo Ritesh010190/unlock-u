@@ -7,6 +7,7 @@ import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import CkEditor from '../Common/CkEditor/CkEditor';
 import { enableTaggingWithImage } from '../Common/CkEditor/CkEditorEnums';
 import { OKRButton } from '../Common/OKRButton';
+import { RecognizePostBadges } from './RecognizePostBadges';
 
 export const RecognizeCreatePost = (props: any) => {
 	const { t } = useTranslation();
@@ -44,6 +45,7 @@ export const RecognizeCreatePost = (props: any) => {
 						selectClassNamePrefix={'react-select'}
 					/>
 				</Box>
+				<RecognizePostBadges />
 				<Box className='editior-pane'>
 					<Box className='cfr-control-section' id='rteImage'>
 						<CkEditor
