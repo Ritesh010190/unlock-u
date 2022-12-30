@@ -140,6 +140,7 @@ export const QuesAns: React.FC<any> = (props) => {
 
 	const handleImportCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
+		setImportModalProps(false);
 		if (type === 1) {
 			props.showLoader(true);
 			const importResponse = await props.checkInImport();
@@ -150,7 +151,6 @@ export const QuesAns: React.FC<any> = (props) => {
 				props.handleAPImessages(importResponse.data.messageList, 'error');
 			}
 		}
-		setImportModalProps(false);
 	};
 	return (
 		<>
