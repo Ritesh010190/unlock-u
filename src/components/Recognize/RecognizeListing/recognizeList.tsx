@@ -51,6 +51,10 @@ export const RecognizeList = (props: any) => {
 	const [open, setOpen] = useState<boolean>(false);
 	const [checked, setChecked] = useState(false);
 
+	const { recognizePostResponse, recognizePostResponseStatus } = useSelector(
+		(state: any) => state.recognizeReducer
+	);
+	console.log(recognizePostResponse)
 
 	useEffect(() => {
 		//getAllRecognizePost();
@@ -102,7 +106,8 @@ export const RecognizeList = (props: any) => {
 			</Box>
 		</Box>
 		<Box className='recog-posts-list-area'>
-			<Box className='recog-post-list'>
+			{recognizePostResponse && recognizePostResponse.length > 0 &&
+																recognizePostResponse.map((recognizeData: any) => (<Box className='recog-post-list'>
 				<Box className='recog-user-info'>
 					<Box className='user-img'>
 						<Avatar />
@@ -112,9 +117,9 @@ export const RecognizeList = (props: any) => {
 					<Box className='recog-post-box-inner'>
 						<Box className='recog-post-head'>
 							<Box className='recog-post-head-left'>
-								<Typography>Cameron Williamson</Typography>
+								<Typography dangerouslySetInnerHTML={{ __html: recognizeData.headlines }}></Typography>
 								<Typography variant='h6' className='font-weight-normal'>
-									Yesterday 13:52
+									{recognizePostResponse.createdOn}
 								</Typography>
 							</Box>
 							<Box className='recog-post-head-right'>
@@ -148,10 +153,7 @@ export const RecognizeList = (props: any) => {
 						</Box>
 						<Box className='recog-post-content'>
 							<img className='post-with-badge' alt='Rockstar' src={rockStar} />
-							<Typography variant='h5' className='font-weight-normal'>
-								I want to thank you for always being willing to go the extra mile to deliver impeccable work. You are
-								always proactive, accountable for your work, and willing to support those around you when needed.
-							</Typography>
+							<Typography variant='h5' className='font-weight-normal' dangerouslySetInnerHTML={{ __html: recognizeData.message }}></Typography>
 						</Box>
 						<Box className='recog-post-footer'>
 							<Box className='recog-post-actions-left'>
@@ -172,7 +174,7 @@ export const RecognizeList = (props: any) => {
 										onMouseOver={handleOpen}
 										onMouseLeave={handleClose}
 									>
-										<ListItemText primary={`7 ${t('likedLevel')}`} />
+										<ListItemText primary={` ${t('likedLevel')}`} />
 									</ListItem>
 									<ListItem>
 										<ListItemText primary={`10 ${t('commentsLabel')}`} />
@@ -336,7 +338,7 @@ export const RecognizeList = (props: any) => {
 						<OKRButton className='btn-small-text' text={t('viewMoreComments')} />
 					</Collapse>
 				</Box>
-			</Box>
+			</Box>))}
 			<Box className='recog-post-list'>
 				<Box className='recog-user-info'>
 					<Box className='user-img'>

@@ -51,13 +51,9 @@ export const Recognize = (props: any) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-	const { recognizePostResponse, recognizePostResponseStatus } = useSelector(
-		(state: any) => state.recognizeReducer
-	);
 	useEffect(() => {
 		getAllOrgRecognize();
 	}, []);
-console.log(recognizePostResponse)
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
 		return dispatch(searchEmployee(searchStr, page, pageSize));
 	};

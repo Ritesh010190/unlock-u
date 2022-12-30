@@ -34,6 +34,7 @@ import { toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfE
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
 import { searchEmployee } from '../../../action/search';
 import { EmployeeSearch } from './EmployeeSearch';
+import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
 
 export const CreatePost = (props: any) => {
 	const [selectedUser, setSelectedUser] = React.useState<any>([]);
@@ -47,29 +48,24 @@ export const CreatePost = (props: any) => {
 		return dispatch(searchEmployee(searchStr, page, pageSize));
 	};
 	const savePost = async () => {
-		let data = {			
-				recognitionId: 0,
-				receiverId: selectedUser[0].employeeId,
-				message: postText,
-				isAttachment: false,
-				recognitionCategoryTypeId: 0,
-				recognitionCategoryId: 0,
-				recognitionImageRequests: [
-				
-				]
-			  
+		let data = {
+			recognitionId: 0,
+			receiverId: selectedUser[0].employeeId,
+			message: postText,
+			isAttachment: false,
+			recognitionCategoryTypeId: 0,
+			recognitionCategoryId: 0,
+			recognitionImageRequests: [],
 		};
 		let response: any = await dispatch(saveRecognizePost(data));
-			if (response.data.status === Enums.STATUS_SUCCESS) {
-				dispatch(showLoader(false));
-				props.getAllOrgRecognize();
-			}
-		
+		if (response.data.status === Enums.STATUS_SUCCESS) {
+			dispatch(showLoader(false));
+			props.getAllOrgRecognize();
+		}
 	};
-	
 
 	return (
-	/* 	<Box className='recog-post-area'>
+		/* 	<Box className='recog-post-area'>
 			<Box className='recog-post-left'></Box>
 			<Box className='recog-create-post-wall'>
 				<Box className='recog-user-info'>
@@ -121,54 +117,46 @@ export const CreatePost = (props: any) => {
 
  */
 
-
-
-
-
-
-
-
-
-<Box className='recog-create-post-wall'>
+		<Box className='recog-create-post-wall'>
 			<Box className='recog-user-info'>
 				<Box className='user-img'>
 					<Avatar />
 				</Box>
 			</Box>
 			<Box className='recog-create-post'>
-			<Box className='recog-user-search'>
-						<EmployeeSearch
+				<Box className='recog-user-search'>
+					<EmployeeSearch
+						{...props}
+						searchCustomEmployee={searchCustomEmployee}
+						selectedUser={selectedUser}
+						setSelectedUser={setSelectedUser}
+					/>
+				</Box>
+				<RecognizePostBadges />
+				<Box className='editior-pane'>
+					<Box className='cfr-control-section' id='rteImage'>
+						<CkEditor
 							{...props}
-							searchCustomEmployee={searchCustomEmployee}
-							selectedUser={selectedUser}
-							setSelectedUser={setSelectedUser}
+							enableTagging={true}
+							focusOnLoad={true}
+							placeholder={''}
+							handleEditorChange={(value: string) => {
+								if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {
+									//setIsTaskEdited(false);
+								} else {
+									//setIsTaskEdited(true);
+									setPostText(value);
+								}
+								//setEditorText(value);
+							}}
+							value={postText}
+							//setImageList={setImageList}
+							//imageList={imageList}
+							//uploadCase={uploadCase}
+							removedPlugins={enableTaggingWithImage}
+							uploadImage={false}
 						/>
 					</Box>
-{/* 			<RecognizePostBadges />
- */}				<Box className='editior-pane'>
-				<Box className='cfr-control-section' id='rteImage'>
-							<CkEditor
-								{...props}
-								enableTagging={true}
-								focusOnLoad={true}
-								placeholder={''}
-								handleEditorChange={(value: string) => {
-									if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {
-										//setIsTaskEdited(false);
-									} else {
-										//setIsTaskEdited(true);
-										setPostText(value);
-									}
-									//setEditorText(value);
-								}}
-								value={postText}
-								//setImageList={setImageList}
-								//imageList={imageList}
-								//uploadCase={uploadCase}
-								removedPlugins={enableTaggingWithImage}
-								uploadImage={false}
-							/>
-						</Box>
 				</Box>
 				<Box className='recog-add-post-action'>
 					<OKRButton className='btn-link' text={'Cancel'} />
