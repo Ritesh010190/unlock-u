@@ -354,6 +354,7 @@ export const ONE_ON_ONE_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne`;
 export const ONE_ON_ONE_LAUNCH_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/Launch`;
 export const ONE_ON_ONE_LAUNCH_DATE_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/LaunchDate`;
 export const ONE_ON_ONE_TEAM_DETAILS = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneTeamDetails`;
+export const GET_USER_NOTES = `${okrNote}/notes/UserNotes`;
 
 export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
 export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;
