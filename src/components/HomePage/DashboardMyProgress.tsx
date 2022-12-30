@@ -69,7 +69,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 					<Typography variant='h6'>{t('myProgressLabel')}</Typography>
 					<ReportsGaugeChart
 						isOrgReport={true}
-						progress={myProgress?.myProgress}
+						progress={okrData?.avgScore}
 						// memberCount={orgData?.entity?.memberCount}
 						okrCount={okrData?.okrCount}
 						krCount={okrData?.keyCount}
