@@ -225,13 +225,18 @@ export const LaunchTemplate = (props: any) => {
 					</Box>
 					<Box className='user-col'>
 						{formDetails && formDetails?.otherNotes && formDetails?.otherNotes?.length > 0 ? (
-							<Box>
-								<Typography variant='h3'>Notes</Typography>
-								{formDetails?.otherNotes?.map((item: any, index: number) => (
-									<Box key={`other_user_notes_${item?.noteId}`}>
-										<Typography variant='h4' dangerouslySetInnerHTML={{ __html: item?.description || '' }}></Typography>
-									</Box>
-								))}
+							<Box className='user-content-row'>
+								<Typography variant='h4'>Notes</Typography>
+								<Box className='contributor-notes'>
+									{formDetails?.otherNotes?.map((item: any, index: number) => (
+										<Box className='long-text' key={`other_user_notes_${item?.noteId}`}>
+											<Box
+												//variant='h4'
+												dangerouslySetInnerHTML={{ __html: item?.description || '' }}
+											></Box>
+										</Box>
+									))}
+								</Box>
 							</Box>
 						) : (
 							<Box className='no-record-meeting'>
