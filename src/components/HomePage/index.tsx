@@ -47,7 +47,7 @@ const Home: React.FC<any> = (props: any) => {
 	const [isDataLoaded, setIsDataLoaded] = useState(false);
 	const [coursesDataLoaded, setCoursesDataLoaded] = useState(false);
 	const [trendingCoursesLoaded, setTrendingCoursesLoaded] = useState(false);
-	const cycleId: any = getLocalStorageItem('cycleId') || 0;
+
 	useEffect(() => {
 		getCheckinDetails();
 		getDashboardTilesData();
@@ -155,7 +155,7 @@ const Home: React.FC<any> = (props: any) => {
 				</Box>
 				<Box className='landing-page-box landing-page-row-1 landing-page-row'>
 					<Box className='landing-progress-section white-box'>
-						{cycleId && <DashboardMyProgress {...props} handleCardClick={handleCardClick} />}
+						<DashboardMyProgress {...props} handleCardClick={handleCardClick} />
 					</Box>
 					<Box className='landing-checkin-section'>
 						{checkInData && <CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />}

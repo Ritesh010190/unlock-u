@@ -1297,5 +1297,6 @@
 	"sendRequestOneOnOne":"Send 1-on-1 Request",
 	"lastMeeting":"Last Meeting",
 	"noMemberFound":"No Member Found",
+	"editUserPMSRoleChangeConfirmation": "The PMS role linked to the user is not configured in the ongoing performance cycle, please link a rating form to the newly created role?",
 	"dayLeft": "Day Left"
 }

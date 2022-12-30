@@ -31,8 +31,10 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 	const [maxValueRecord, setMaxValueRecord] = React.useState<any>({});
 
 	useEffect(() => {
-		getMyProgress();
-	}, []);
+		if (cycleId && cycleEndDate && cycleStartDate) {
+			getMyProgress();
+		}
+	}, [cycleId, cycleEndDate, cycleStartDate]);
 
 	const getMyProgress = async () => {
 		let data = {
