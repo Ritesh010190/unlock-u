@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
 	Avatar,
@@ -29,7 +29,10 @@ import CkEditor from '../Common/CkEditor/CkEditor';
 import { enableTaggingWithImage } from '../Common/CkEditor/CkEditorEnums';
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
 import { DeleteIcon, EditIcon, LikeFilledIcon, LikeIcon, CommentIcon } from '../../config/svg/CommonSvg';
-
+import {
+	getAllRecognizePost
+} from '../../action/recognize';
+import { CreatePost } from './RecognizePost/createPost';
 export const Recognize = (props: any) => {
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
 
@@ -47,18 +50,10 @@ export const Recognize = (props: any) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
-	const userNames = [
-		'Oliver Hansen',
-		'Van Henry',
-		'April Tucker',
-		'Ralph Hubbard',
-		'Omar Alexander',
-		'Carlos Abbott',
-		'Miriam Wagner',
-		'Bradley Wilkerson',
-		'Virginia Andrews',
-		'Kelly Snyder',
-	];
+	
+	useEffect(() => {
+		//getAllRecognizePost();
+	}, []);
 
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
 		return dispatch(searchEmployee(searchStr, page, pageSize));
@@ -143,49 +138,7 @@ export const Recognize = (props: any) => {
 					</Box>
 					<Box className='recog-post-area'>
 						<Box className='recog-post-left'>
-							<Box className='recog-create-post-wall'>
-								<Box className='recog-user-info'>
-									<Box className='user-img'>
-										<Avatar />
-									</Box>
-								</Box>
-								<Box className='recog-create-post'>
-									<Box className='recog-user-search'>
-										<MultiSelect
-											isMulti={false}
-											optionsList={userNames}
-											placeHolder={t('recognizePostPlaceholder')}
-											noOptionsMessage={<NoSearchRecord />}
-											closeMenuOnSelect={true}
-											labelTemplate={'avatarLabel'}
-											selectClassName={'select-search-dropdown select-search-icon'}
-											selectClassNamePrefix={'react-select'}
-										/>
-									</Box>
-									<Box className='editior-pane'>
-										<Box className='cfr-control-section' id='rteImage'>
-											<CkEditor
-												{...props}
-												//enableTagging={true}
-												focusOnLoad={true}
-												//toolbarSettings={toolbarTaggingSettings}
-												//placeholder={placeholderText}
-												handleEditorChange={(value: string) => {}}
-												//value={editorText}
-												//setImageList={setImageList}
-												//imageList={imageList}
-												//uploadCase={uploadCase}
-												removedPlugins={enableTaggingWithImage}
-												//uploadImage={true}
-											/>
-										</Box>
-									</Box>
-									<Box className='recog-add-post-action'>
-										<OKRButton className='btn-link' text={'Cancel'} />
-										<OKRButton className='btn-primary' text={'Post'} />
-									</Box>
-								</Box>
-							</Box>
+							<CreatePost />
 							<Box className='my-post-filter-actions'>
 								<Box className='my-post-switch'>
 									<FormControlLabel
