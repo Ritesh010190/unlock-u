@@ -244,7 +244,7 @@ export const RequestOneOnOneForm = (props: any) => {
 								}}
 								editorId={`requestOneOnOneAgenda`}
 								removedPlugins={roleRemovePlugin}
-								placeHolderText={t('agendaLabel')}
+								placeHolderText={t('writeAgendaLabel')}
 							/>
 						</Box>
 					</Box>

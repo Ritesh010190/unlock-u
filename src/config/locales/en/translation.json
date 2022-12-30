@@ -167,6 +167,7 @@
 	"askFeedbackKr": "It would be really appreciated if you could share your constructive feedback on this KR. Thank you in advance!",
 	"appreciateTimeOnetoOne": "We would appreciate your time for a 1:1 session",
 	"requestFeedback": "Request Feedback",
+	"requestOnetoOneText": "Request 1-on-1",
 	"requestOnetoOne": "1-on-1",
 	"askFeedbackFromWho": "Who are you requesting feedback from?",
 	"withWhomOnetoOne": "With whom you want to set 1 to 1 session?",
@@ -1247,6 +1248,7 @@
 	"requested1on1withyou":"Requested 1-on-1 with you",
 	"titleLabel":"Title",
 	"agendaLabel":"Agenda",
+	"writeAgendaLabel":"Write Agenda",
 	"writeNotes":"Write Notes",
 	"privateNotes":"Your Private Notes",
 	"requested1on1withYou":"Requested 1-on-1 with you",
@@ -1300,5 +1302,7 @@
 	"lastMeeting":"Last Meeting",
 	"noMemberFound":"No Member Found",
 	"editUserPMSRoleChangeConfirmation": "The PMS role linked to the user is not configured in the ongoing performance cycle, please link a rating form to the newly created role?",
-	"dayLeft": "Day Left"
+	"dayLeft": "Day Left",
+	"launchTheMeeting":"Launch the meeting",
+	"EditMeeting":"Edit Meeting Notes"
 }
