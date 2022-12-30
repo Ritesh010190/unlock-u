@@ -41,7 +41,20 @@
 				}
 			}
 			.recog-post-badges {
+				@include flex;
+				@include align-items(center);
 				margin: 15px 0;
+				.badges-filter-dropdown {
+					button {
+						padding: 0;
+						&:hover {
+							background-color: transparent;
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+					}
+				}
 				.recog-badges-btns {
 					button {
 						margin-right: 10px;
@@ -59,6 +72,10 @@
 							@include border-radius(100%);
 						}
 						&:hover {
+							box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
+						}
+						&.active {
+							border: 1.4px solid $color-primary1;
 							box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
 						}
 					}
@@ -297,6 +314,64 @@
 		}
 		.recog-post-right {
 			width: 29%;
+		}
+	}
+}
+/* Badges List wrapper*/
+.recognize-badge-wrapper {
+	padding: 25px;
+	width: 430px;
+	background-color: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+	.wall-of-fame-head {
+		margin-bottom: 15px;
+		@include flex;
+		@include justify-content(space-between);
+		.given-by-switch {
+			position: relative;
+			.MuiFormControlLabel-root {
+				margin: 0;
+				.MuiSwitch-root {
+					margin-right: 5px;
+					.MuiSwitch-track {
+						background: rgba($color-primary2, 0.3);
+					}
+					.Mui-checked + .MuiSwitch-track {
+						background: $color-primary1;
+					}
+				}
+				.MuiTypography-body1 {
+					font-size: $font-size-h6;
+					font-weight: $font-weight-bold;
+					color: $color-secondary1;
+				}
+			}
+		}
+	}
+	.recognize-badge-wrapper-inner {
+		@include flex;
+		flex-flow: row wrap;
+
+		.recognize-badge-box {
+			margin: 5px;
+			flex: 0 1 calc(25% - 10px);
+		}
+	}
+}
+/* Badges popper */
+.badges-list-popper {
+	margin: 0 !important;
+	.recognize-badge-wrapper {
+		.recognize-badge-box {
+			border: 1.4px solid $color-bg-form;
+			&:hover {
+				border: 1.4px solid $color-border-tile;
+				box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
+			}
+			&.active {
+				border: 1.4px solid $color-primary1;
+			}
 		}
 	}
 }

@@ -349,3 +349,10 @@ export const IS_USER_EXLUDED = `${UserManagement}/PerformanceCycleEmployee/IsExc
 export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
 export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;
 export const DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/LandingFeedbackRequest1On1Count`;
+
+//Recognize
+export const GET_ALL_RECOGNIZATION = `${okrConversation}/recognition/OrgRecognition`;
+export const SAVE_RECOGNIZATION = `${okrConversation}/recognition`;
+
+
+

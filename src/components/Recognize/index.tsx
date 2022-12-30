@@ -1,18 +1,35 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Avatar, Box, Typography } from '@material-ui/core';
+import moment from 'moment';
+import {
+	Avatar,
+	Badge,
+	Box,
+	FormControlLabel,
+	Link,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Switch,
+	Typography,
+} from '@material-ui/core';
 import '../../styles/pages/recognize/recognition.scss';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
 import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
-import { getUserDetails } from '../../config/utils';
+import { formatFeedbackDate, getUserDetails } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import GlobalSearch from '../Common/GlobalSearch';
 import { searchEmployee } from '../../action/search';
-import { RecognizeCreatePost } from './RecognizeCreatePost';
-import { RecognizePostWall } from './RecognizePostWall';
+import { getRecognizationPostListing } from '../../action/recognize';
+import { CreatePost } from './RecognizePost/createPost';
+import { RecognizeList } from './RecognizeListing/recognizeList';
+import rockStar from '../../images/rockstar.svg';
+import teamPlayer from '../../images/team-player.svg';
+import thankYou from '../../images/thank-you.svg';
 
 export const Recognize = (props: any) => {
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
@@ -23,11 +40,34 @@ export const Recognize = (props: any) => {
 	const startDateValue = new Date();
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
 	const userDetail = getUserDetails();
-
-	const [selectedDateRange, setSelectedDateRange] = useState(null);
-
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const handleClose = () => {
+		setAnchorEl(null);
+	};
+	useEffect(() => {
+		getAllOrgRecognize();
+	}, []);
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
 		return dispatch(searchEmployee(searchStr, page, pageSize));
+	};
+	const resetCalendarDate = () => {
+		//setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
+	};
+	const getAllOrgRecognize = (pageIndex = 1, pageSize = 10) => {
+		const startDate = selectedDateRange?.start?._d || new Date();
+		const endDate = selectedDateRange?.end?._d || new Date();
+		dispatch(
+			getRecognizationPostListing({
+				empId: 0,
+				startDate: formatFeedbackDate(startDate),
+				endDate: formatFeedbackDate(endDate),
+				isMyPost: false,
+				pageIndex: pageIndex,
+				pageSize: pageSize,
+			})
+		);
 	};
 	return (
 		<>
@@ -65,9 +105,9 @@ export const Recognize = (props: any) => {
 										: new Date()
 								}
 								maximumDate={currentDate ? new Date(currentDate) : new Date()}
-								//handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
-								//range && setSelectedDateRange(range);
-								//}}
+								handleDateSelection={(range: any) => {
+									range && setSelectedDateRange(range);
+								}}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}
 								allCycleDetails={[]}
@@ -83,7 +123,7 @@ export const Recognize = (props: any) => {
 							className='btn-circle-blue'
 							icon={<ResetIcon />}
 							title={'Reset Dates'}
-							//handleClick={resetCalendarDate}
+							handleClick={resetCalendarDate}
 						/>
 					</Box>
 				</Box>
@@ -105,10 +145,105 @@ export const Recognize = (props: any) => {
 					</Box>
 					<Box className='recog-post-area'>
 						<Box className='recog-post-left'>
-							<RecognizeCreatePost />
-							<RecognizePostWall />
+							<CreatePost getAllOrgRecognize={getAllOrgRecognize} />
+							<RecognizeList />
 						</Box>
-						<Box className='recog-post-right'></Box>
+						<Box className='recog-post-right'>
+							<Box className='recognize-badge-wrapper'>
+								<Box className='wall-of-fame-head'>
+									<Typography variant='subtitle2'>My Wall of Fame</Typography>
+									<Box className='given-by-switch'>
+										<FormControlLabel control={<Switch name='isMyPostFilter' />} label='Given by Managers' />
+									</Box>
+								</Box>
+								<Box className='recognize-badge-wrapper-inner'>
+									<Box className='recognize-badge-box active'>
+										<Box className='recognize-badge-icon'>
+											<Badge
+												anchorOrigin={{
+													vertical: 'bottom',
+													horizontal: 'right',
+												}}
+												className={'badge-anchor-bottom'}
+											>
+												<img src={rockStar} alt='' />
+											</Badge>
+										</Box>
+										<Typography variant='h6'>Rockstar</Typography>
+									</Box>
+									<Box className='recognize-badge-box'>
+										<Box className='recognize-badge-icon'>
+											<Badge
+												anchorOrigin={{
+													vertical: 'bottom',
+													horizontal: 'right',
+												}}
+												className={'badge-anchor-bottom'}
+											>
+												<img src={teamPlayer} alt='' />
+											</Badge>
+										</Box>
+										<Typography variant='h6'>Team Player</Typography>
+									</Box>
+									<Box className='recognize-badge-box'>
+										<Box className='recognize-badge-icon'>
+											<Badge
+												anchorOrigin={{
+													vertical: 'bottom',
+													horizontal: 'right',
+												}}
+												className={'badge-anchor-bottom'}
+											>
+												<img src={thankYou} alt='' />
+											</Badge>
+										</Box>
+										<Typography variant='h6'>Thank You</Typography>
+									</Box>
+									<Box className='recognize-badge-box'>
+										<Box className='recognize-badge-icon'>
+											<Badge
+												anchorOrigin={{
+													vertical: 'bottom',
+													horizontal: 'right',
+												}}
+												className={'badge-anchor-bottom'}
+											>
+												<img src={rockStar} alt='' />
+											</Badge>
+										</Box>
+										<Typography variant='h6'>Rockstar</Typography>
+									</Box>
+									<Box className='recognize-badge-box'>
+										<Box className='recognize-badge-icon'>
+											<Badge
+												anchorOrigin={{
+													vertical: 'bottom',
+													horizontal: 'right',
+												}}
+												className={'badge-anchor-bottom'}
+											>
+												<img src={teamPlayer} alt='' />
+											</Badge>
+										</Box>
+										<Typography variant='h6'>Team Player</Typography>
+									</Box>
+									<Box className='recognize-badge-box'>
+										<Box className='recognize-badge-icon'>
+											<Badge
+												anchorOrigin={{
+													vertical: 'bottom',
+													horizontal: 'right',
+												}}
+												className={'badge-anchor-bottom'}
+											>
+												<img src={thankYou} alt='' />
+											</Badge>
+										</Box>
+										<Typography variant='h6'>Thank You</Typography>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
 					</Box>
 				</Box>
 			</Box>

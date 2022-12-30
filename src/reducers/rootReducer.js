@@ -18,6 +18,7 @@ import cfrReducer from '../reducers/cfr';
 import signalRReducer from '../reducers/signalR';
 import adminSettingReducer from './adminSettings';
 import performReducer from '../reducers/perform';
+import recognizeReducer from '../reducers/recognize';
 
 const mainReducer = combineReducers({
 	commonReducer,
@@ -39,6 +40,7 @@ const mainReducer = combineReducers({
 	signalRReducer,
 	adminSettingReducer,
 	performReducer,
+	recognizeReducer,
 });
 
 const rootReducer = (state, action) => {
