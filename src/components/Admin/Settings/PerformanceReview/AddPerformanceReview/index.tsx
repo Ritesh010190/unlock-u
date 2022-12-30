@@ -157,6 +157,48 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		performanceReviewRoleList,
 		performanceReviewCoreValueList,
 	]);
+	const handleRatingInputStreamsCheckClick = (e: any, name: any, checked: any) => {
+		e.preventDefault();
+		if (type === 'Add') {
+			const totalValue = 100;
+			let count = 0;
+			let updatedData = { ...performanceFormData, [name]: checked };
+			if (checkSupportPermissionType(supportModuleAlign)) {
+				if (updatedData?.isOkrProgressPercentage) {
+					count = count + 1;
+				}
+			}
+			if (updatedData?.isSelfRatingPercentage) {
+				count = count + 1;
+			}
+			if (updatedData?.isManagerRatingPercentage) {
+				count = count + 1;
+			}
+			if (count !== 0) {
+				if (count === 3) {
+					updatedData.okrProgressPercentage = 33.33;
+					updatedData.selfRatingPercentage = 33.33;
+					updatedData.managerRatingPercentage = 33.33;
+				} else {
+					const values = totalValue / count;
+					if (updatedData?.isOkrProgressPercentage) {
+						updatedData.okrProgressPercentage = values;
+					} else {
+						updatedData.okrProgressPercentage = 0;
+					}
+					if (updatedData?.isSelfRatingPercentage) {
+						updatedData.selfRatingPercentage = values;
+					} else {
+						updatedData.selfRatingPercentage = 0;
+					}
+
+					updatedData.managerRatingPercentage = values;
+				}
+			}
+
+			setPerformanceFormData({ ...updatedData });
+		}
+	};
 
 	const checkIsPublishEnableOrNot = () => {
 		let isPublish = false;
@@ -325,7 +367,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setLoader(false);
 		}
 	};
-	const validateForm = () => {
+	const validateForm = (statusType: number) => {
 		if (!performanceFormData?.performanceReviewName) {
 			setPerformanceReviewError({
 				error: 'Please enter Performance Review name',
@@ -355,6 +397,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 
 		if (
+			statusType !== 1 &&
 			competencyRatingSettingTabValue === 0 &&
 			selectedTemplateDetails.length !== performanceReviewRoleList?.entityList?.length
 		) {
@@ -367,6 +410,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 
 		if (
+			statusType !== 1 &&
 			competencyRatingSettingTabValue === 1 &&
 			selectedCoreValueTemplateDetails.length !== performanceReviewCoreValueList?.entityList?.length
 		) {
@@ -381,7 +425,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 	const submitPerformanceReviewCreateRequest = async (statusType: number) => {
-		if (validateForm() && totalValueCount === 100) {
+		if (validateForm(statusType) && totalValueCount === 100) {
 			setLoader(true);
 			setCycleDurationError(staticErrorObj);
 			setCompleteByError(staticErrorObj);
@@ -428,17 +472,19 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		if (name === 'isOneToOneReview') {
 			setPerformanceFormData({ ...performanceFormData, [name]: checked });
 		} else if (name === 'isOkrProgressPercentage') {
-			setPerformanceFormData({
-				...performanceFormData,
-				[name]: checked,
-				okrProgressPercentage: checked ? performanceFormData?.okrProgressPercentage : 0,
-			});
+			// setPerformanceFormData({
+			// 	...performanceFormData,
+			// 	[name]: checked,
+			// 	// okrProgressPercentage: checked ? performanceFormData?.okrProgressPercentage : 0,
+			// });
+			handleRatingInputStreamsCheckClick(event, name, checked);
 		} else if (name === 'isSelfRatingPercentage') {
-			setPerformanceFormData({
-				...performanceFormData,
-				[name]: checked,
-				selfRatingPercentage: checked ? performanceFormData?.selfRatingPercentage : 0,
-			});
+			// setPerformanceFormData({
+			// 	...performanceFormData,
+			// 	[name]: checked,
+			// 	// selfRatingPercentage: checked ? performanceFormData?.selfRatingPercentage : 0,
+			// });
+			handleRatingInputStreamsCheckClick(event, name, checked);
 		} else if (
 			name === 'okrProgressPercentage' ||
 			name === 'selfRatingPercentage' ||

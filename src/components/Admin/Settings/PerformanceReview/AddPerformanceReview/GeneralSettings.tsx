@@ -55,7 +55,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 			  }
 			: staticData
 	);
-	const [localArrList, setLocalArrList] = useState<any>(null);
+	const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
 	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '' });
 	/*
 	useEffect(() => {

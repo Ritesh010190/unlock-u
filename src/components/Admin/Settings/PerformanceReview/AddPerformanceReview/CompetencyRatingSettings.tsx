@@ -181,7 +181,9 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 															className='action-btn'
 															icon={<ChangeTemplateIcon />}
 															disabled={
-																type === 'Edit' && editableDetails?.status === 1
+																type === 'Add'
+																	? false
+																	: type === 'Edit' && editableDetails?.status === 1
 																	? false
 																	: type === 'Clone'
 																	? false
@@ -189,7 +191,9 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 															}
 															buttonType={'disableButtonTooltip'}
 															title={
-																type === 'Edit' && editableDetails?.status === 1
+																type === 'Add'
+																	? t('changeRatingForm')
+																	: type === 'Edit' && editableDetails?.status === 1
 																	? t('changeRatingForm')
 																	: type === 'Clone'
 																	? t('changeRatingForm')
@@ -265,9 +269,13 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 														<OKRButton
 															className='action-btn'
 															icon={<ChangeTemplateIcon />}
-															disabled={type === 'Edit' && editableDetails?.status === 1 ? false : true}
+															disabled={
+																type === 'Add' ? false : type === 'Edit' && editableDetails?.status === 1 ? false : true
+															}
 															title={
-																type === 'Edit' && editableDetails?.status === 1
+																type === 'Add'
+																	? t('changeRatingForm')
+																	: type === 'Edit' && editableDetails?.status === 1
 																	? t('changeRatingForm')
 																	: t('performNoTemplate')
 															}

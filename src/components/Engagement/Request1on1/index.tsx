@@ -97,6 +97,7 @@ export const Request1on1 = (props: any) => {
 
 	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
 	const [openLaunchForm, setOpenLaunchForm] = useState<any>({ open: false, type: '', details: '' });
+	const [oneOnOneTeamList, setOneOnOneTeamList] = useState<any>(null);
 
 	useEffect(() => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
@@ -242,6 +243,12 @@ export const Request1on1 = (props: any) => {
 		setFormData(staticData);
 		setRequestOneOnOneDrawer({ open: true, type: 'Add' });
 	};
+	const handleRequestOneOnOneCall = (event: any, empRecord: any) => {
+		setRequestOneOnOneDrawer({ open: true, type: 'Direct', details: '', empInfo: empRecord });
+	};
+	const handleQuickLaunchCall = (event: any, empRecord: any) => {
+		console.log('handleQuickLaunchCall ==>', empRecord);
+	};
 	const handleDrawerClose = (event: any, type: string) => {
 		if (type === 'save') {
 			setOneToOneTitleError(staticErrorObject);
@@ -295,7 +302,7 @@ export const Request1on1 = (props: any) => {
 			delete requestPayload?.isError;
 			// console.log('RequestOneOnOneForm ===> ', requestPayload, type);
 			let response: any = null;
-			if (requestType === 'Add') {
+			if (requestType === 'Add' || requestType === 'Direct') {
 				response = await dispatch(createOneOneRequest(requestPayload));
 				handleAPIResponse(response, requestType);
 			} else if (requestType === 'Edit') {
@@ -602,14 +609,16 @@ export const Request1on1 = (props: any) => {
 	};
 
 	const getTeamDetails = async () => {
-		// console.log('Request1on1 ==> currentUser ===>', currentUser);
-		// console.log('Request1on1 ==> userDetail ===>', userDetail);
-		// const requestParams = `employeeId=${userDetail?.employeeId || 0}`;
-		// const response: any = await dispatch(getOneOnOneTeamDetails());
-		// debugger;
-		// if (response) {
-		// 	console.log(response?.data);
-		// }
+		const response: any = await dispatch(getOneOnOneTeamDetails());
+		if (response && response?.data) {
+			//  && response?.data?.status === 200
+			const { entityList } = response?.data || {};
+			if (entityList && entityList.length > 0) {
+				setOneOnOneTeamList(entityList);
+			} else {
+				setOneOnOneTeamList([]);
+			}
+		}
 	};
 
 	return (
@@ -848,7 +857,11 @@ export const Request1on1 = (props: any) => {
 								</Box>
 								<Box className='col-right'>
 									<Box className='white-box team-member-box'>
-										<TeamListRightPanel />
+										<TeamListRightPanel
+											oneOnOneTeamList={oneOnOneTeamList}
+											handleRequestOneOnOneCall={handleRequestOneOnOneCall}
+											handleQuickLaunchCall={handleQuickLaunchCall}
+										/>
 									</Box>
 								</Box>
 							</Box>
@@ -909,6 +922,8 @@ export const Request1on1 = (props: any) => {
 								oneToOneUserError={oneToOneUserError}
 								isEdit={requestOneOnOneDrawer?.type === 'Edit' ? true : false}
 								editableDetails={requestOneOnOneDrawer?.details || null}
+								isDirect={requestOneOnOneDrawer?.type === 'Direct' ? true : false}
+								directEmpDetails={requestOneOnOneDrawer?.empInfo || null}
 							/>
 						</Box>
 					}

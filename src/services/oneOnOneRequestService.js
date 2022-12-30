@@ -2,6 +2,7 @@ import { deleteRequest, getRequest, postRequest, putRequest } from '../config/au
 import {
 	GET_NOTES,
 	GET_ONE_ON_ONE_REQUEST_LIST,
+	GET_USER_NOTES,
 	ONE_ON_ONE_LAUNCH_DATE_REQUEST,
 	ONE_ON_ONE_LAUNCH_REQUEST,
 	ONE_ON_ONE_REQUEST,
@@ -16,6 +17,6 @@ export const getOneOnOneTeamDetailsAPI = (data) => getRequest(`${ONE_ON_ONE_TEAM
 export const launchOneOnOneRequestAPI = (data) => postRequest(`${ONE_ON_ONE_LAUNCH_REQUEST}`, data);
 export const launchDateOneOnOneRequestAPI = (data) => putRequest(`${ONE_ON_ONE_LAUNCH_DATE_REQUEST}?${data}`, data);
 
-export const getNotesListAPI = (data) => getRequest(`${GET_NOTES}?${data}`, data);
+export const getNotesListAPI = (data) => getRequest(`${GET_USER_NOTES}?${data}`, data);
 export const createNotesAPI = (data) => postRequest(`${GET_NOTES}`, data);
 export const updateNotesAPI = (data) => putRequest(`${GET_NOTES}`, data);

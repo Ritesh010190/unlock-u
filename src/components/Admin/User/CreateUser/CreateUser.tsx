@@ -21,6 +21,7 @@ import { getUserDetails, GAevent, isTrialVersion } from '../../../../config/util
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { useDispatch } from 'react-redux';
 import { performanceCycleActiveCycle } from '../../../../action/adminSettings';
+import AlertDialog from '../../../Common/Dialog';
 
 export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus, isEditForm, editUserDetails, editUsers } =
@@ -41,6 +42,7 @@ export const CreateUser: React.FC<any> = (props) => {
 		fileName: '',
 		fileUploaded: false,
 	});
+	const [roleChangeModalProps, setRoleChangeModalProps] = useState<any>({ open: false, type: '', message: '' });
 
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
 	const [isInviteUser, setIsInviteUser] = useState<boolean>(false);
@@ -70,6 +72,18 @@ export const CreateUser: React.FC<any> = (props) => {
 		}
 	};
 	/**
+	 * Handle Role Changes flow at the time of Update User
+	 */
+	const handleRoleChangeCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			createUser(roleChangeModalProps?.event || e);
+			setRoleChangeModalProps({ open: false, type: '', message: '' });
+		} else {
+			setRoleChangeModalProps({ open: false, type: '', message: '' });
+		}
+	};
+	/**
 	 * Handle drawer actions
 	 */
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
@@ -78,7 +92,18 @@ export const CreateUser: React.FC<any> = (props) => {
 			if (selectedAddNewUserTab === 0) {
 				// process.env.REACT_APP_ENV === "trial" && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
 				isTrialVersion() && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
-				createUser(event);
+
+				const createUserPayload: any = prepareApiPayload(userFormData);
+				if (isEditForm && createUserPayload?.performanceRoleName !== editUserDetails.performanceRoleName) {
+					setRoleChangeModalProps({
+						open: true,
+						event: event,
+						type: 'roleChanged',
+						message: t('editUserPMSRoleChangeConfirmation'),
+					});
+				} else {
+					createUser(event);
+				}
 			} else if (selectedAddNewUserTab === 1) {
 				uploadBulkUser(event);
 				setValidationInProgress(true);
@@ -373,6 +398,16 @@ export const CreateUser: React.FC<any> = (props) => {
 					setAddAnother(!addAnother);
 				}}
 			/>
+			{roleChangeModalProps && roleChangeModalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={roleChangeModalProps?.message || ''}
+					handleCloseModal={handleRoleChangeCloseModal}
+					modalOpen={roleChangeModalProps.open}
+				/>
+			)}
+
 			{modalProps.open && (
 				<DialogComponent
 					module={modalProps.module}

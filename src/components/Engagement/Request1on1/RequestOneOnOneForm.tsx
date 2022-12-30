@@ -14,8 +14,17 @@ import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
 import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
 
 export const RequestOneOnOneForm = (props: any) => {
-	const { formData, setFormData, setIsFormEdited, isEdit, editableDetails, oneToOneTitleError, oneToOneUserError } =
-		props;
+	const {
+		formData,
+		setFormData,
+		setIsFormEdited,
+		isEdit,
+		editableDetails,
+		oneToOneTitleError,
+		oneToOneUserError,
+		isDirect,
+		directEmpDetails,
+	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
@@ -31,9 +40,17 @@ export const RequestOneOnOneForm = (props: any) => {
 				// selectedUser: [editableDetails],
 				// requestedTo: editableDetails?.employeeId || 0,
 			});
+		} else if (isDirect && directEmpDetails) {
+			setFormData({
+				requestId: 0,
+				oneToOneTitle: '',
+				onetoOneRemark: null,
+				selectedUser: [directEmpDetails],
+				requestedTo: directEmpDetails?.employeeId || 0,
+			});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isEdit, editableDetails]);
+	}, [isEdit, editableDetails, isDirect, directEmpDetails]);
 
 	const onSelectedUser = async (selected: any) => {
 		const isExist =
@@ -105,7 +122,7 @@ export const RequestOneOnOneForm = (props: any) => {
 			</Tabs>
 			<Box className='drawer-tabs-panel drawer-request-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
-					{!isEdit ? (
+					{!isEdit && !isDirect ? (
 						<Box
 							className={`drawer-input-field helperText-bottom ${
 								oneToOneUserError && oneToOneUserError?.error ? 'error-search' : ''
@@ -141,7 +158,7 @@ export const RequestOneOnOneForm = (props: any) => {
 								)}
 							</FormControl>
 						</Box>
-					) : (
+					) : isEdit && editableDetails ? (
 						<Box className='drawer-input-field user-info '>
 							<Box className='user-img'>
 								{Boolean(editableDetails?.imagePath) ? (
@@ -160,6 +177,27 @@ export const RequestOneOnOneForm = (props: any) => {
 								<Typography variant='subtitle2'>{editableDetails?.emailId || ''}</Typography>
 							</Box>
 						</Box>
+					) : isDirect && directEmpDetails ? (
+						<Box className='drawer-input-field user-info '>
+							<Box className='user-img'>
+								{Boolean(directEmpDetails?.imagePath) ? (
+									<Avatar
+										alt={`${directEmpDetails?.firstName} ${directEmpDetails?.lastName}`}
+										src={directEmpDetails?.imagePath}
+									/>
+								) : (
+									<Avatar>{getUserName(directEmpDetails)}</Avatar>
+								)}
+							</Box>
+							<Box className='user-details'>
+								<Typography variant='h4'>
+									{directEmpDetails?.firstName || ''} {directEmpDetails?.lastName || ''}
+								</Typography>
+								<Typography variant='subtitle2'>{directEmpDetails?.emailId || ''}</Typography>
+							</Box>
+						</Box>
+					) : (
+						<></>
 					)}
 					<Box className='drawer-blue-bg-full'>
 						<Box className='drawer-input-field'>
