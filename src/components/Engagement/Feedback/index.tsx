@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { ViewFeedback, AskFeedbackIcon, GiveFeedbackIcon } from '../../../config/svg/PersonalFeedbackSvg';
 import LinearLoader from '../../Common/Loader';
 import { ViewPersonalFeedBackDirect } from '../ViewPersonalFeedBackDirect';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { formatFeedbackDate, getUserDetails } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { AddIconSvg, DownloadIcon } from '../../../config/svg/CommonSvg';
@@ -25,6 +25,7 @@ export default function Feedback(props: any) {
 
 	const { feedbackRedirectionDetails } = useSelector((state: any) => state.notificationReducer);
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
+	const activeFeedbackTab = getLocalStorageItem('activeFeedbackStateBox') || 0;
 	const userDetail = getUserDetails();
 
 	const [allFeedbackCount, setAllFeedbackCount] = useState<any>();
@@ -46,6 +47,16 @@ export default function Feedback(props: any) {
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);
+
+	useEffect(() => {
+		if (activeFeedbackTab) {
+			let activeFeedbackTabVal = parseInt(activeFeedbackTab);
+			if (activeFeedbackTabVal > 0) {
+				setCurrentActiveTab(activeFeedbackTabVal);
+			}
+			removeLocalStorageItem('activeFeedbackStateBox');
+		}
+	}, []);
 
 	// useEffect(() => {
 	// 	if (feedbackRedirectionDetails) {
