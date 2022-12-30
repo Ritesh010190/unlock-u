@@ -21,7 +21,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 	// const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
-	const cycleStartDate = getLocalStorageItem('cycleStartDate') || 0;
+	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
 	const year = getLocalStorageItem('year') || '';
 	const loginUser = getUserDetails();
 	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
