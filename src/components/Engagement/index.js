@@ -29,6 +29,7 @@ export const Engagement = (props) => {
 	const userDetail = getUserDetails();
 
 	const [selectedDateRange, setSelectedDateRange] = useState(null);
+	const [isDateRangeChanged, setIsDateRangeChanged] = useState(false);
 	const [tabSelected, setTabSelected] = useState(1);
 
 	const resetCalendarDate = () => {
@@ -88,6 +89,7 @@ export const Engagement = (props) => {
 											}
 											maximumDate={currentDate ? new Date(currentDate) : new Date()}
 											handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
+												range && setIsDateRangeChanged(true);
 												range && setSelectedDateRange(range);
 											}}
 											isDateRangeTextFieldVisible={true}
@@ -136,7 +138,11 @@ export const Engagement = (props) => {
 					<WeeklyCheckIns checkInResult={checkInData} />
 				</EngagementTabPanel>
 				<EngagementTabPanel value={tabSelected} index={3}>
-					{selectedDateRange ? <Request1on1 {...props} selectedDateRange={selectedDateRange} /> : <></>}
+					{selectedDateRange ? (
+						<Request1on1 {...props} selectedDateRange={selectedDateRange} isDateRangeChanged={isDateRangeChanged} />
+					) : (
+						<></>
+					)}
 				</EngagementTabPanel>
 			</Box>
 		</>

@@ -50,7 +50,7 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import UserImage from '../../../images/my-user-bg.svg';
 
 export const Request1on1 = (props: any) => {
-	const { selectedDateRange } = props;
+	const { selectedDateRange, isDateRangeChanged } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
@@ -97,14 +97,26 @@ export const Request1on1 = (props: any) => {
 	const [isLaunchFormEdited, setIsLaunchFormEdited] = useState<any>(false);
 	const [openLaunchForm, setOpenLaunchForm] = useState<any>({ open: false, type: '', details: '' });
 	const [oneOnOneTeamList, setOneOnOneTeamList] = useState<any>(null);
+	const [boxSelected, setBoxSelected] = useState<boolean>(false);
+	const [noShowAddIcon, setNoShowAddIcon] = useState<boolean>(false);
 
 	useEffect(() => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
 		setLoader(true);
 		setPageIndex(1);
-		genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0);
+		setBoxSelected(false);
+		genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);
+
+	useEffect(() => {
+		setNoShowAddIcon(false);
+	}, []);
+	useEffect(() => {
+		if (boxSelected || (searchTextArray && searchTextArray.length) || isDateRangeChanged) {
+			setNoShowAddIcon(true);
+		}
+	}, [boxSelected, searchTextArray, isDateRangeChanged]);
 
 	const genericRequestOneOnOneGetCall = (
 		pgIndex: number,
@@ -112,7 +124,8 @@ export const Request1on1 = (props: any) => {
 		sortOrderVal: string,
 		searchTextArrayVal: any,
 		pageSizeVal: number,
-		statusVal: number
+		statusVal: number,
+		employeeId: number
 	) => {
 		const startDate = selectedDateRange?.start?._d || new Date();
 		const endDate = selectedDateRange?.end?._d || new Date();
@@ -122,7 +135,7 @@ export const Request1on1 = (props: any) => {
 			order: sortOrderVal || sortOrder,
 			finder: searchTextArrayVal || searchTextArray,
 			pageSize: pageSizeVal || pageSize,
-			employeeId: 0, // userDetail?.employeeId
+			employeeId: employeeId || 0, // userDetail?.employeeId
 			startDate: formatOneOnOneRequestDate(startDate),
 			endDate: formatOneOnOneRequestDate(endDate),
 			status: statusVal || 0, // 0 for All, 1 for completed and 2 for not completed
@@ -176,7 +189,7 @@ export const Request1on1 = (props: any) => {
 		}
 		setLoader(true);
 
-		genericRequestOneOnOneGetCall(1, column, newSortOrder, searchTextArray, pageSize, 0);
+		genericRequestOneOnOneGetCall(1, column, newSortOrder, searchTextArray, pageSize, 0, 0);
 		setSortingColumn(column);
 	};
 	const handleChangePage = (event: any, newPage: number) => {
@@ -184,14 +197,14 @@ export const Request1on1 = (props: any) => {
 		setPageIndex(newPage);
 		setLoader(true);
 
-		genericRequestOneOnOneGetCall(newPage, sortingColumn, sortOrder, searchTextArray, pageSize, 0);
+		genericRequestOneOnOneGetCall(newPage, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
 	};
 	const handleChangeRowsPerPage = async (event: any) => {
 		const pSize = event.target.value;
 		setPageSize(pSize);
 		setPageIndex(1);
 		setLoader(true);
-		genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pSize, 0);
+		genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pSize, 0, 0);
 	};
 	const handleUserOpen = (event: any) => {
 		setAnchorElUserSearch(event.currentTarget);
@@ -207,18 +220,18 @@ export const Request1on1 = (props: any) => {
 	const searchClicked = (e: any) => {
 		if (e.key === 'Enter') {
 			if (e.target.value && e.target.value.trim() !== '') {
-				handleSearch(e.target.value);
+				handleSearch(e.target.value, 0);
 			}
 			setSearchValue('');
 		}
 	};
-	const handleSearch = (value: any) => {
+	const handleSearch = (value: any, empId: number) => {
 		const updatedValue: any = [...searchTextArray, value];
 		setPageIndex(1);
 		setSearchTextArray(updatedValue);
 		setLoader(true);
 
-		genericRequestOneOnOneGetCall(1, '', '', updatedValue, pageSize, 0);
+		genericRequestOneOnOneGetCall(1, '', '', updatedValue, pageSize, 0, empId || 0);
 	};
 	const clearSearch = (searchText: any) => {
 		if (searchText === 'all') {
@@ -226,13 +239,13 @@ export const Request1on1 = (props: any) => {
 			setSearchTextArray([]);
 			setLoader(true);
 
-			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0);
+			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
 		} else {
 			const newArray = searchTextArray.filter((item: any) => item !== searchText);
 			setPageIndex(1);
 			setSearchTextArray(newArray);
 			setLoader(true);
-			genericRequestOneOnOneGetCall(1, '', '', newArray, pageSize, 0);
+			genericRequestOneOnOneGetCall(1, '', '', newArray, pageSize, 0, 0);
 		}
 	};
 	const handleClickRequestOneOnOneEdit = (event: any, record: any) => {
@@ -339,7 +352,7 @@ export const Request1on1 = (props: any) => {
 				// const messages = keys.map((item) => messageList[item]);
 
 				// Make Get List API call
-				genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0);
+				genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setFormData(staticData);
 				setOpenLaunchForm({ open: false, type: '', details: null });
@@ -407,10 +420,11 @@ export const Request1on1 = (props: any) => {
 	const handleBoxClick = (type: string) => {
 		// 0 for All, 1 for completed and 2 for not completed
 		if (type === 'completed') {
-			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 1);
+			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 1, 0);
 		} else if (type === 'notCompleted') {
-			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 2);
+			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 2, 0);
 		}
+		setBoxSelected(true);
 	};
 	const handleBackButtonOnClick = () => {
 		if (isLaunchFormEdited) {
@@ -421,7 +435,7 @@ export const Request1on1 = (props: any) => {
 				details: null,
 			});
 		} else {
-			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0);
+			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
 			setOpenLaunchForm({ open: false, type: '', details: '' });
 			setIsLaunchFormEdited(false);
 
@@ -529,6 +543,11 @@ export const Request1on1 = (props: any) => {
 			});
 		}
 	};
+	const handleEmployeeClick = (e: any, record: any) => {
+		const value = record?.firstName || '';
+		const empId = 0; // record?.employeeId || 0;
+		value && handleSearch(value, empId);
+	};
 	const handleClickRequestOneOnOneDelete = (e: any, record: any) => {
 		if (record && record?.oneToOneDetailId) {
 			setModalProps({
@@ -548,7 +567,7 @@ export const Request1on1 = (props: any) => {
 			} else if (modalProps?.type === 'unSaveChange') {
 				setOneToOneTitleLaunchError(staticErrorObject);
 
-				genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0);
+				genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
 				setOpenLaunchForm({ open: false, type: '', details: '' });
 				setIsLaunchFormEdited(false);
 
@@ -583,7 +602,7 @@ export const Request1on1 = (props: any) => {
 					autoHideDuration: 3000,
 				});
 
-				genericRequestOneOnOneGetCall(pageIndex, sortingColumn, sortOrder, searchTextArray, pageSize, 0);
+				genericRequestOneOnOneGetCall(pageIndex, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
 			} else {
 				setLoader(false);
 				enqueueSnackbar('Error occurred while deleting request 1-on-1', {
@@ -729,7 +748,7 @@ export const Request1on1 = (props: any) => {
 						</Box>
 					) : (
 						<>
-							{oneOnOneList && oneOnOneList.length > 0 ? (
+							{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
 								<Box className={'request-filter-box'}>
 									<FilterBox
 										{...props}
@@ -757,7 +776,7 @@ export const Request1on1 = (props: any) => {
 							)}
 						</>
 					)}
-					{oneOnOneList && oneOnOneList.length > 0 ? (
+					{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
 						<OKRButton handleClick={handleClickRequestOneOnOneCreate} icon={<AddIconSvg />} className={'add-btn'} />
 					) : (
 						<></>
@@ -781,7 +800,7 @@ export const Request1on1 = (props: any) => {
 					</>
 				) : (
 					<>
-						{oneOnOneList && oneOnOneList.length > 0 ? (
+						{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
 							<Box className='request-meeting'>
 								<Box className='col-left'>
 									<Box className='meeting-head'>
@@ -925,6 +944,7 @@ export const Request1on1 = (props: any) => {
 											oneOnOneTeamList={oneOnOneTeamList}
 											handleRequestOneOnOneCall={handleRequestOneOnOneCall}
 											handleQuickLaunchCall={handleQuickLaunchCall}
+											handleEmployeeClick={handleEmployeeClick}
 										/>
 									</Box>
 								</Box>
@@ -932,7 +952,7 @@ export const Request1on1 = (props: any) => {
 						) : (
 							<></>
 						)}
-						{oneOnOneList && oneOnOneList.length === 0 ? (
+						{oneOnOneList && oneOnOneList.length === 0 && !noShowAddIcon ? (
 							<Box className={`no-records-area`}>
 								<Box className='no-record-message'>
 									<Box className='create-align-link-area'>
