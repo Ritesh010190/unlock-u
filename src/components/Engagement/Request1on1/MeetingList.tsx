@@ -195,7 +195,7 @@ export const MeetingList = (props: any) => {
 											className='btn-link'
 											text={t('editLabel')}
 											icon={<EditTemplateIcon />}
-											//title={t('editUserDetailsText')}
+											title={t('EditMeeting')}
 											handleClick={(e: any) => handleClickRequestOneOnOneEditLaunch(e, item)}
 										/>
 										<PopperMenu

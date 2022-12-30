@@ -187,25 +187,6 @@
 		}
 	}
 }
-/**checkin widget css start here**/
-.checkin-widget {
-	background: url(../../../images/checkins.svg) right 0 no-repeat;
-	background-color: rgba($color-white, 1);
-	padding: 20px;
-	height: 100%;
-	h5 {
-		margin-top: 20px;
-	}
-	.box-head {
-		display: block;
-		margin-bottom: 15px;
-	}
-	.box-content {
-		> h6 {
-			text-transform: uppercase;
-		}
-	}
-}
 
 /**kr-confidence css start here**/
 .kr-confidence-list {
