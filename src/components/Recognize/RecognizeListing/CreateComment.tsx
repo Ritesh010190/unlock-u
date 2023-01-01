@@ -214,7 +214,7 @@ export const CreateComment = (props: any) => {
 							handleClick={(e) => {
 								getComments(pagingInfo.pageIndex + 1 || 1, 10);
 							}}
-							className={`load-more-btn`}
+							className={`load-more-btn btn-small-text`}
 							text={t('viewMoreComments')}
 						/>
 					</ListItem>
