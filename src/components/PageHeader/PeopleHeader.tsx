@@ -18,10 +18,10 @@ export const PeopleHeader: React.FC<any> = (props) => {
 	const dispatch = useDispatch();
 	const { okrStatusDetails } = listOkrStatusResult;
 	const goBack = () => {
-		if (location?.state?.route === DASHBOARD) {
+		if (location?.state?.route) {
 			dispatch(currentDashboardTab(0));
-			props.history.push(DASHBOARD);
-			props.updateRoute(DASHBOARD);
+			props.history.push(location.state.route);
+			props.updateRoute(location.state.route);
 		} else {
 			removeLocalStorageItem('currentUser');
 			removeLocalStorageItem('currentOrganisation');
