@@ -1396,3 +1396,52 @@
 		}
 	}
 }
+
+/**redirection on on one-drawer css start here**/
+.redirection-on-on-one-drawer {
+	.redirection-on-on-one-drawer-inner {
+		padding: 0 3.75em;
+		.okr-list-panel-head,
+		.meeting-listing-content {
+			ul {
+				li {
+					&.meeting-col1 {
+						width: 60%;
+					}
+
+					&.meeting-col3 {
+						width: 20%;
+					}
+					&.meeting-col4 {
+						width: 20%;
+					}
+				}
+			}
+		}
+		.meeting-listing-content {
+			@include flex-direction(column);
+			@include align-items(flex-start);
+			@include transition(all 0.5s ease-in-out);
+			.one-on-one-tile {
+				@include align-items(center);
+				//cursor: pointer;
+				width: 100%;
+			}
+			&.active {
+				@include transform(scale(1.02));
+				@include box-shadow(0px 4px 20px rgba($color-primary2, 0.2));
+				margin-bottom: 1.5em;
+			}
+			.expanded-row {
+				padding-bottom: 20px;
+				&:last-child {
+					padding-bottom: 0px;
+				}
+			}
+		}
+		.expanded-agenda-box {
+			width: 100%;
+			padding: 27px 20px 10px;
+		}
+	}
+}
