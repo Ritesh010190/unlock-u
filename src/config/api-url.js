@@ -316,6 +316,7 @@ export const PERFORMANCE_CYCLE_OVERLAP = `${UserManagement}/PerformanceCycle/Ove
 export const PERFORMANCE_CYCLE_LINKED_FORM = `${UserManagement}/PerformanceCycle/GetLinkedForm`;
 export const PERFORMANCE_CYCLE_CYCLE = `${UserManagement}/PerformanceCycle/Cycle`;
 export const PERFORMANCE_CYCLE_ACTIVE_CYCLE = `${UserManagement}/PerformanceCycle/ActiveCycle`;
+export const IS_NEW_PERFORMANCE_ROLE = `${UserManagement}/PerformanceAlert/IsNewPerformanceRole`;
 // Performance Role API url list
 export const PERFORMANCE_ROLE_DETAIL = `${UserManagement}/PerformanceRole`;
 export const PERFORMANCE_ROLE_ASSIGNED = `${UserManagement}/PerformanceRole/Assigned`;

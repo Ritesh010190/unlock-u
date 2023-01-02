@@ -48,6 +48,7 @@ import {
 	updateFeedbackRedirectionInfo,
 } from '../../action/notification';
 import { currentDashboardTab } from '../../action/common';
+import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (
@@ -868,6 +869,17 @@ export default function Notification(props) {
 						history.push(USER_VIEW);
 					} else {
 						history.push(USER_VIEW);
+					}
+				}
+			} else if (item.url && item.url.includes('OneToOne')) {
+				const itemArray = item.url && item.url.split('/');
+				const oneToOneDetailId = itemArray[2] ? itemArray[2].trim() : 0;
+				if (oneToOneDetailId) {
+					const requestParams = `requestId=${oneToOneDetailId}`;
+					const oneOnOneDetails = await dispatch(launchOneOnOneData(requestParams));
+					if (oneOnOneDetails && oneOnOneDetails?.data && oneOnOneDetails?.data?.status === 200) {
+						const { entity } = oneOnOneDetails?.data || {};
+						console.log('1-On-1 Details', entity);
 					}
 				}
 			}
