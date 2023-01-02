@@ -1329,7 +1329,7 @@
 	@include flex-direction(column);
 	@include border-radius(6px);
 	cursor: pointer;
-	&:hover {
+	&:hover, &.active {
 		border: 1.4px solid $color-primary1;
 		@include box-shadow(2px 2px 10px rgba($color-primary2, 0.2));
 	}
