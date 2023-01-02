@@ -40,7 +40,7 @@ import {
 } from '../../../action/oneOnOneRequest';
 import { Enums } from '../../../config/enums';
 import { UserSearchListPopover } from '../../Common/UserSearchListPopover';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { formatOneOnOneRequestDate, getUserDetails, getUserName } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { RequestColorIcon, ResendRequestColorIcon } from '../../../config/svg/AssessmentSvg';
@@ -56,6 +56,7 @@ export const Request1on1 = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	const userDetail = getUserDetails();
+	const isDirectCall = getLocalStorageItem('requestOneOnOneRedirect') || null;
 
 	const [loader, setLoader] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
@@ -105,7 +106,13 @@ export const Request1on1 = (props: any) => {
 		setLoader(true);
 		setPageIndex(1);
 		setBoxSelected(false);
-		genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
+		if (isDirectCall) {
+			removeLocalStorageItem('requestOneOnOneRedirect');
+			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 2, 0);
+		} else {
+			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
+		}
+
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);
 
