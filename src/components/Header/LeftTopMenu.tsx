@@ -279,6 +279,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											</Typography>
 										</ListItem>
 									)}
+									<ListItem
+										id='one-to-one-link'
+										className={props.currentRoute === ENGAGE && currentEngageTab === 3 ? 'active' : ''}
+										onClick={(e) => handleMenuClick(e, 3, ENGAGE)}
+									>
+										<RequestOneOnOneIcon />
+										<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
+									</ListItem>
 								</List>
 							}
 						/>
