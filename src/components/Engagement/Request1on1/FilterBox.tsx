@@ -3,11 +3,11 @@ import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 
 export const FilterBox: React.FC<any> = (props: any) => {
-	const { icon, mainHead, subHead, description, bgColor, tileImg, tileCount, handleBoxClick } = props;
+	const { icon, mainHead, subHead, description, bgColor, tileImg, tileCount, handleBoxClick, classNameValue } = props;
 	const { t } = useTranslation();
 
 	return (
-		<Box className={`box-rectangle-info ${bgColor ? bgColor : ''}`} onClick={handleBoxClick}>
+		<Box className={`box-rectangle-info ${bgColor ? bgColor : ''} ${classNameValue || ''}`} onClick={handleBoxClick}>
 			<Box className='box-head'>
 				<Box className='box-head-title'>
 					{icon || ''}
