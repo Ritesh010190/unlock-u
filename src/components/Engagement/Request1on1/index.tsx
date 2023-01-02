@@ -88,7 +88,7 @@ export const Request1on1 = (props: any) => {
 	const [totalUser, setTotalUser] = useState(0);
 	const [pageIndex, setPageIndex] = useState<any>(0);
 	const [pageSize, setPageSize] = useState<any>(Enums.TEN);
-	const [sortOrder, setSortOrder] = useState<string>('asc');
+	const [sortOrder, setSortOrder] = useState<string>('');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [searchTextArray, setSearchTextArray] = useState<any>([]);
 	const [searchValue, setSearchValue] = useState('');
