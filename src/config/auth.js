@@ -1,5 +1,10 @@
 import axios from 'axios';
-import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
+import {
+	clearLocalStorage,
+	getLocalStorageItem,
+	removeLocalStorageItem,
+	setLocalStorageItem,
+} from '../services/StorageService';
 import jwtDecode from 'jwt-decode';
 import moment from 'moment';
 import { CYCLE_DETAILS, ORG_CURRENT_CYCLE } from './api-url';
@@ -329,6 +334,7 @@ const getNextCycleDetails = async () => {
 			setLocalStorageItem('cycleStartDate', cycleStartDate);
 			setLocalStorageItem('currentCycleEndDate', cycleEndDate);
 			setLocalStorageItem('cycleEndDate', cycleEndDate);
+			removeLocalStorageItem('navigationId');
 
 			const reqPayload = `organisationId=${organisationCycleId}`;
 			const getCycleDetailsResp = await getCycleDetails(reqPayload);
