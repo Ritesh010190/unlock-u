@@ -48,6 +48,8 @@ import {
 	updateFeedbackRedirectionInfo,
 } from '../../action/notification';
 import { currentDashboardTab } from '../../action/common';
+import { launchOneOnOneData } from '../../action/oneOnOneRequest';
+import { OneOnOneDrawer } from './OneOnOneDrawer';
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (
@@ -117,6 +119,8 @@ export default function Notification(props) {
 	const [isBulkDelete, setIsBulkDelete] = useState(false);
 	const [unReadMessageCount, setUnReadMessageCount] = useState(0);
 	const [requestOneOnOne, setRequestOneOnOne] = useState({});
+	const [openOneOnOneDrawer, setOpenOneOnOneDrawer] = useState(false);
+	const [oneOnOneEntity, setOneOnOneEntity] = useState({});
 
 	useEffect(() => {
 		if (notificationTabData) {
@@ -171,6 +175,11 @@ export default function Notification(props) {
 			setModalOpen({ open: false, message: null, type: null, data: null });
 		}
 	}, [deleteNotificationSuccess]);
+
+	// handle request one on one drawer css start here
+	const handleDrawerClose = (e, type) => {
+		setOpenOneOnOneDrawer(false);
+	};
 
 	const getNotificationTabId = () => {
 		return value + 1;
@@ -870,8 +879,22 @@ export default function Notification(props) {
 						history.push(USER_VIEW);
 					}
 				}
+			} else if (item.url && item.url.includes('OneToOne')) {
+				const itemArray = item.url && item.url.split('/');
+				const oneToOneDetailId = itemArray[2] ? itemArray[2].trim() : 0;
+				if (oneToOneDetailId) {
+					const requestParams = `requestId=${oneToOneDetailId}`;
+					const oneOnOneDetails = await dispatch(launchOneOnOneData(requestParams));
+					if (oneOnOneDetails && oneOnOneDetails?.data && oneOnOneDetails?.data?.status === 200) {
+						const { entity } = oneOnOneDetails?.data || {};
+						//console.log('1-On-1 Details', entity);
+						setOpenOneOnOneDrawer(true);
+						setOneOnOneEntity(entity);
+						setOpenNotification(false);
+					}
+				}
 			}
-		} catch (err) { }
+		} catch (err) {}
 	};
 
 	const checkKrAssignment = (notification) => {
@@ -968,8 +991,9 @@ export default function Notification(props) {
 			personalFeedbackAcceptReject(requestData)
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
-						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
-							} successfully`;
+						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${
+							status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
+						} successfully`;
 						enqueueSnackbar(customMessage, {
 							variant: 'success',
 							autoHideDuration: 5000,
@@ -1131,20 +1155,20 @@ export default function Notification(props) {
 					const updatedData =
 						notificationData && notificationData.length
 							? [...notificationData].map((rec) => {
-								if (rec.id === ids[0]) {
-									rec.isRead = isRead;
-								}
-								return rec;
-							})
+									if (rec.id === ids[0]) {
+										rec.isRead = isRead;
+									}
+									return rec;
+							  })
 							: [];
 					setNotificationData([...updatedData]);
 				} else {
 					const updatedData =
 						notificationData && notificationData.length
 							? [...notificationData].map((rec) => {
-								rec.isRead = isRead;
-								return rec;
-							})
+									rec.isRead = isRead;
+									return rec;
+							  })
 							: [];
 					setNotificationData([...updatedData]);
 				}
@@ -1257,7 +1281,7 @@ export default function Notification(props) {
 								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
 							/>
 							<Box className='notification-actions'>
-								<Button
+								{/* <Button
 									className='btn-primary'
 									id={`accept-btn-${item.id}`}
 									color='primary'
@@ -1265,7 +1289,7 @@ export default function Notification(props) {
 									disabled={item.notificationTypeId === Enums.TWENTY_NINE || requestOneOnOne?.buttonId === item.id}
 								>
 									{t('requestOnetoOne')}
-								</Button>
+								</Button> */}
 								{/* <Button
 									className='btn-primary'
 									id={`accept-btn-${item.id}`}
@@ -1666,7 +1690,7 @@ export default function Notification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
-					setFeedback={() => { }}
+					setFeedback={() => {}}
 					feedbackOnData={feedbackData}
 				/>
 			)}
@@ -1680,6 +1704,14 @@ export default function Notification(props) {
 					resetPFData={resetNotificationData}
 					feedbackData={feedbackData}
 					setFeedbackData={setFeedbackData}
+				/>
+			)}
+			{openOneOnOneDrawer && (
+				<OneOnOneDrawer
+					{...props}
+					openOneOnOneDrawer={openOneOnOneDrawer}
+					handleDrawerClose={handleDrawerClose}
+					oneOnOneEntity={oneOnOneEntity}
 				/>
 			)}
 		</Box>

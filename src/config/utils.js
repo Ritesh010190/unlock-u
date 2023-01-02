@@ -122,6 +122,10 @@ export const formatFeedbackDate = (date) => {
 	return moment(new Date(date)).format('YYYY-MM-DD') + 'T00:00:00.000Z';
 };
 
+export const formatOneOnOneRequestDate = (date) => {
+	return moment(new Date(date)).format('YYYY-MM-DD');
+};
+
 export const getMonthFirstDate = () => {
 	return moment().startOf('month').format('MM/DD/YYYY');
 };
@@ -519,7 +523,7 @@ export const checkSessionExpiration = () => {
 				return false;
 			}
 		}
-	} catch (e) { }
+	} catch (e) {}
 };
 
 const getMonths = (start, end) =>

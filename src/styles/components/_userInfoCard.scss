@@ -49,4 +49,15 @@
 			}
 		}
 	}
+	&.v-center {
+		.user-img {
+			.MuiAvatar-root {
+				margin-top: 0;
+			}
+		}
+	}
+}
+.v-center {
+	@include flex;
+	@include align-items(center);
 }
