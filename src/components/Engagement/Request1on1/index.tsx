@@ -777,7 +777,12 @@ export const Request1on1 = (props: any) => {
 						</>
 					)}
 					{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
-						<OKRButton handleClick={handleClickRequestOneOnOneCreate} icon={<AddIconSvg />} className={'add-btn'} />
+						<OKRButton
+							handleClick={handleClickRequestOneOnOneCreate}
+							icon={<AddIconSvg />}
+							className={'add-btn'}
+							title={t('requestOnetoOneText')}
+						/>
 					) : (
 						<></>
 					)}
