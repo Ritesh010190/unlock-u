@@ -145,7 +145,7 @@ export const Request1on1 = (props: any) => {
 			employeeId: employeeId || 0, // userDetail?.employeeId
 			startDate: formatOneOnOneRequestDate(startDate),
 			endDate: formatOneOnOneRequestDate(endDate),
-			status: statusVal || 0, // 0 for All, 1 for completed and 2 for not completed
+			statusId: statusVal || 0, // 0 for All, 1 for completed and 2 for not completed
 		});
 	};
 	const getOneOnOneRequestListDetails = async (requestPayload: any) => {
@@ -279,7 +279,7 @@ export const Request1on1 = (props: any) => {
 	const handleDrawerClose = (event: any, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
-			const requestPayload = { ...formData, isQuickLaunch: true };
+			const requestPayload = { ...formData, isQuickLaunch: false };
 			setOneToOneTitleError(staticErrorObject);
 			setOneToOneUserError(staticErrorObject);
 			handleSubmitOneOnOneRequest(type, requestPayload, requestOneOnOneDrawer?.type);
