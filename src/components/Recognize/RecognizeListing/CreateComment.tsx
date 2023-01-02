@@ -26,6 +26,7 @@ import { searchEmployee } from '../../../action/search';
 import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { useSnackbar } from 'notistack';
+import { CreateCommentForm } from './CreateCommentForm';
 
 export const CreateComment = (props: any) => {
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -42,7 +43,8 @@ export const CreateComment = (props: any) => {
 		totalPages: 1,
 		totalRecords: 0,
 	});
-	const [imageList, setImageList] = useState<any[]>([]); // test
+	const [editCommentId, setEditEditId] = useState<number>(0);
+
 	let userDetail = getUserDetails();
 
 	const handleClose = () => {
@@ -52,32 +54,8 @@ export const CreateComment = (props: any) => {
 	useEffect(() => {
 		getComments();
 	}, []);
-
-	const saveComment = async () => {
-		if (postText) {
-			let data: any = {
-				commentDetailsId: 0,
-				comments: postText,
-				moduleDetailsId: props.recognitionId,
-				recognitionImageRequests: [],
-			};
-			imageList.forEach((value: any) => {
-				if (postText.includes(value.filePath)) {
-					data.recognitionImageRequests.push({
-						fileName: value.fileName,
-						guidFileName: value.filePath.substring(value.filePath.lastIndexOf('/') + 1),
-					});
-				}
-			});
-			let response: any = await dispatch(saveCommentsPost(data));
-			if (response.data.status === Enums.STATUS_SUCCESS) {
-				dispatch(showLoader(false));
-				getComments();
-				setPostText('');
-			}
-		}
-	};
 	const getComments = async (pageIndex = 1, pageSize = 10) => {
+		setEditEditId(0);
 		const response: any = await dispatch(
 			getCommentsList(`moduleDetailsId=${props.recognitionId}&pageIndex=${pageIndex}&pageSize=${pageSize}`)
 		);
@@ -100,45 +78,21 @@ export const CreateComment = (props: any) => {
 			});
 		}
 	};
-
+	const handleEditComment = (editCommentId: any) => {
+		setEditEditId(editCommentId.commentDetailsId);
+	};
 	return (
 		<>
 			<Box>
-				{' '}
-				<Box className='editior-pane'>
-					<Box className='cfr-control-section' id='rteImage'>
-						<CkEditor
-							{...props}
-							enableTagging={true}
-							focusOnLoad={true}
-							placeholder={''}
-							handleEditorChange={(value: string) => {
-								if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {
-									setPostText('');
-								} else {
-									//setIsTaskEdited(true);
-									setPostText(value);
-								}
-								//setEditorText(value);
-							}}
-							value={postText}
-							setImageList={setImageList}
-							imageList={imageList}
-							uploadCase={'CONVERSATION'}
-							uploadType={'3'}
-							removedPlugins={enableTaggingWithImage}
-							uploadImage={true}
-						/>
-					</Box>
-				</Box>
-			</Box>
-			<Box className='recog-add-post-action'>
-				<OKRButton className='btn-link' text={'Cancel'} />
-				<OKRButton className='btn-primary' text={'Post'} handleClick={saveComment} disabled={!postText} />
+				{editCommentId === 0 && <CreateCommentForm getComments={getComments} />}
 			</Box>
 			{commentsListData.length > 0 &&
 				commentsListData.map((commentsData: any) => {
-					return (
+					return commentsData.commentDetailsId === editCommentId ? (
+						<>
+							<CreateCommentForm getComments={getComments} commentsData={commentsData} />
+						</>
+					) : (
 						<Box className='recog-post-comment-list'>
 							<Box className='recog-user-info'>
 								<Box className='user-img'>
@@ -176,7 +130,11 @@ export const CreateComment = (props: any) => {
 													{...props}
 													children={
 														<>
-															<ListItem>
+															<ListItem
+																onClick={() => {
+																	handleEditComment(commentsData);
+																}}
+															>
 																<ListItemAvatar>
 																	<EditIcon />
 																</ListItemAvatar>

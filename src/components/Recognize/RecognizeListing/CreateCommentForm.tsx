@@ -1,0 +1,103 @@
+import {
+	Box,
+	Avatar,
+	FormControlLabel,
+	Link,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Switch,
+	Typography,
+} from '@material-ui/core';
+import React, { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
+import { BottomArrowIcon, DeleteIcon, EditIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../Common/OKRButton';
+import { useTranslation } from 'react-i18next';
+import { getTime, getUserDetails, getUserName } from '../../../config/utils';
+import { getCommentsList, saveCommentsPost, saveRecognizePost } from '../../../action/recognize';
+import { showLoader } from '../../../action/common';
+import { Enums } from '../../../config/enums';
+import CkEditor from '../../Common/CkEditor/CkEditor';
+import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
+import { searchEmployee } from '../../../action/search';
+import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
+import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
+import { useSnackbar } from 'notistack';
+
+export const CreateCommentForm = (props: any) => {
+	const { t } = useTranslation();
+	const [postText, setPostText] = React.useState<any>('');
+	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
+	const [imageList, setImageList] = useState<any[]>([]);
+
+	useEffect(() => {
+		if (props.commentsData && props.commentsData.commentDetailsId) {
+			setPostText(props.commentsData.comments)
+		}
+	}, [props.commentsData]);
+	const saveComment = async () => {
+		if (postText) {
+			let data: any = {
+				commentDetailsId: props.commentsData && props.commentsData.commentDetailsId ? props.commentsData.commentDetailsId : 0,
+				comments: postText,
+				moduleDetailsId: props.recognitionId,
+				recognitionImageRequests: [],
+			};
+			imageList.forEach((value: any) => {
+				if (postText.includes(value.filePath)) {
+					data.recognitionImageRequests.push({
+						fileName: value.fileName,
+						guidFileName: value.filePath.substring(value.filePath.lastIndexOf('/') + 1),
+					});
+				}
+			});
+			let response: any = await dispatch(saveCommentsPost(data));
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				dispatch(showLoader(false));
+				props.getComments();
+				setPostText('');
+			}
+		}
+	};
+	return (
+		<>
+			<Box>
+				{' '}
+				<Box className='editior-pane'>
+					<Box className='cfr-control-section' id='rteImage'>
+						<CkEditor
+							{...props}
+							enableTagging={true}
+							focusOnLoad={true}
+							placeholder={''}
+							handleEditorChange={(value: string) => {
+								if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {
+									setPostText('');
+								} else {
+									//setIsTaskEdited(true);
+									setPostText(value);
+								}
+								//setEditorText(value);
+							}}
+							value={postText}
+							setImageList={setImageList}
+							imageList={imageList}
+							uploadCase={'CONVERSATION'}
+							uploadType={'3'}
+							removedPlugins={enableTaggingWithImage}
+							uploadImage={true}
+						/>
+					</Box>
+				</Box>
+				<Box className='recog-add-post-action'>
+					<OKRButton className='btn-link' text={'Cancel'} />
+					<OKRButton className='btn-primary' text={'Post'} handleClick={saveComment} disabled={!postText} />
+				</Box>
+			</Box>
+		</>
+	);
+};
