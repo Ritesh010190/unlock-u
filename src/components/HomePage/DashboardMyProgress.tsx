@@ -76,7 +76,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 						opacity={0.5}
 						radialCount={Enums.ONE}
 						colors={[`#${okrData.progressCode}`]}
-						labels={['Performance']}
+						labels={['My Progress']}
 						chartHight={'200'}
 						paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
 					/>
