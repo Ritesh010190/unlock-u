@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { OKRDrawer } from '../Common/OKRDrawer';
 import { useTranslation } from 'react-i18next';
-import { getMonthDateYear, getUserName } from '../../config/utils';
+import { getFullName, getMonthDateYear, getUserName } from '../../config/utils';
 
 export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 	const { openOneOnOneDrawer, handleDrawerClose, oneOnOneEntity } = props;
@@ -65,9 +65,20 @@ export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 														)}
 													</Box>
 													<Box className='user-info-details'>
-														<Typography variant='h4'>
+														{oneOnOneEntity?.firstName &&
+														getFullName(oneOnOneEntity) &&
+														getFullName(oneOnOneEntity).length > 50 ? (
+															<Tooltip arrow title={getFullName(oneOnOneEntity) || ''}>
+																<Typography variant='h4'>{getFullName(oneOnOneEntity).substring(0, 50)}...</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='h4'>
+																{oneOnOneEntity?.firstName || ''} {oneOnOneEntity?.lastName || ''}
+															</Typography>
+														)}
+														{/* <Typography variant='h4'>
 															{oneOnOneEntity?.firstName || ''} {oneOnOneEntity?.lastName || ''}
-														</Typography>
+														</Typography> */}
 														{oneOnOneEntity?.emailId && oneOnOneEntity?.emailId.length > 50 ? (
 															<Tooltip arrow title={oneOnOneEntity?.emailId || ''}>
 																<Typography variant='subtitle2'>

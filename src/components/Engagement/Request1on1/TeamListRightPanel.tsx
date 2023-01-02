@@ -94,13 +94,9 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 						</Box>
 						<Box className='team-list-area'>
 							{selectedTeam?.oneToOneTeamEmployees.map((item: any) => (
-								<Box
-									className='team-list-row'
-									onClick={(e: any) => handleEmployeeClick(e, item)}
-									key={`selected_team_employee_${item?.employeeId}`}
-								>
+								<Box className='team-list-row' key={`selected_team_employee_${item?.employeeId}`}>
 									<List component='ul' disablePadding>
-										<ListItem className='team-col1'>
+										<ListItem className='team-col1' onClick={(e: any) => handleEmployeeClick(e, item)}>
 											<Box className='user-info'>
 												<Box className='user-img'>
 													{/* <Avatar>SH</Avatar> */}

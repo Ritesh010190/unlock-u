@@ -43,7 +43,7 @@ export const RequestOneOnOneForm = (props: any) => {
 		} else if (isDirect && directEmpDetails) {
 			setFormData({
 				requestId: 0,
-				oneToOneTitle: '',
+				oneToOneTitle: '1-on-1 Meeting',
 				onetoOneRemark: null,
 				selectedUser: [directEmpDetails],
 				requestedTo: directEmpDetails?.employeeId || 0,
