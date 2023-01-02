@@ -320,11 +320,15 @@ const getNextCycleDetails = async () => {
 		if (getCycleDetailResp && getCycleDetailResp?.data?.entity) {
 			const { organisationCycleId, cycleYear } = getCycleDetailResp?.data?.entity || {};
 			// Set Current Cycle details into storage for further use
+			const { cycleEndDate, cycleStartDate } = getCycleDetailResp?.data?.entity || {};
 			setLocalStorageItem('currentCycle', JSON.stringify(getCycleDetailResp.data.entity));
 			setLocalStorageItem('cycleId', JSON.stringify(organisationCycleId));
 			setLocalStorageItem('currentCycleId', JSON.stringify(organisationCycleId));
 			setLocalStorageItem('year', cycleYear);
 			setLocalStorageItem('currentYear', cycleYear);
+			setLocalStorageItem('cycleStartDate', cycleStartDate);
+			setLocalStorageItem('currentCycleEndDate', cycleEndDate);
+			setLocalStorageItem('cycleEndDate', cycleEndDate);
 
 			const reqPayload = `organisationId=${organisationCycleId}`;
 			const getCycleDetailsResp = await getCycleDetails(reqPayload);
