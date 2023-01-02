@@ -35,6 +35,7 @@ export const CreateCommentForm = (props: any) => {
 	const [imageList, setImageList] = useState<any[]>([]);
 
 	useEffect(() => {
+		
 		if (props.commentsData && props.commentsData.commentDetailsId) {
 			setPostText(props.commentsData.comments)
 		}
