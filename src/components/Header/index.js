@@ -32,7 +32,7 @@ import {
 	setLocalStorageItem,
 	removeLocalStorageItem,
 } from '../../services/StorageService';
-import { DASHBOARD, HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { DASHBOARD, ENGAGE, HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
 import {
@@ -53,7 +53,7 @@ import { LeftTopMenu } from './LeftTopMenu';
 import LeftBottomMenu from './LeftBottomMenu';
 import jwtDecode from 'jwt-decode';
 import CryptoJS from 'crypto-js';
-import { LEARNING, LEARNINGU,UNLOCKAPPNAME,UNLOCKUTOKEN } from '../../config/constant';
+import { LEARNING, LEARNINGU, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
 
 export default function Header(props) {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -283,7 +283,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -304,7 +304,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -332,10 +332,9 @@ export default function Header(props) {
 	};
 
 	const handleNavigateToUnlockU = () => {
-
-		const username = unlockEncryptString(tenantData.userEmail) ;
-		const company_identifier = unlockEncryptString(tenantData.tenantId) ;
-		const static_token =  unlockEncryptString(UNLOCKUTOKEN);
+		const username = unlockEncryptString(tenantData.userEmail);
+		const company_identifier = unlockEncryptString(tenantData.tenantId);
+		const static_token = unlockEncryptString(UNLOCKUTOKEN);
 		const app_name = unlockEncryptString(UNLOCKAPPNAME);
 
 		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}`;
@@ -439,6 +438,12 @@ export default function Header(props) {
 									</Tooltip>
 								)}
 								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isEngage && props.currentRoute === ENGAGE ? (
+						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
 								<Notification {...props} />
 							</Box>
 						</Box>

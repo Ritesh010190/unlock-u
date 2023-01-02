@@ -1,0 +1,255 @@
+import React, { useEffect, useState } from 'react';
+import { Box, Typography, FormControl, InputLabel, Avatar, TextField, Tabs, Tab, FormLabel } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import GlobalSearch from '../../Common/GlobalSearch';
+// import { getLocalStorageItem } from '../../../services/StorageService';
+import { useDispatch } from 'react-redux';
+import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
+import { getUserById, updatePage } from '../../../action/common';
+import { getUserName } from '../../../config/utils';
+import { DocumentIcon } from '../../../config/svg/CommonSvgIcon';
+import CkEditor from '../../Common/CkEditor/CkEditor';
+import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
+import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
+import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
+
+export const RequestOneOnOneForm = (props: any) => {
+	const {
+		formData,
+		setFormData,
+		setIsFormEdited,
+		isEdit,
+		editableDetails,
+		oneToOneTitleError,
+		oneToOneUserError,
+		isDirect,
+		directEmpDetails,
+	} = props;
+	const { t } = useTranslation();
+	const dispatch = useDispatch();
+
+	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
+	// console.log('Detail===>', formData, isEdit, editableDetails);
+
+	useEffect(() => {
+		if (isEdit && editableDetails) {
+			setFormData({
+				requestId: editableDetails?.oneToOneDetailId || 0,
+				oneToOneTitle: editableDetails?.title || '',
+				onetoOneRemark: editableDetails?.oneToOneRemark || null,
+				// selectedUser: [editableDetails],
+				// requestedTo: editableDetails?.employeeId || 0,
+			});
+		} else if (isDirect && directEmpDetails) {
+			setFormData({
+				requestId: 0,
+				oneToOneTitle: '1-on-1 Meeting',
+				onetoOneRemark: null,
+				selectedUser: [directEmpDetails],
+				requestedTo: directEmpDetails?.employeeId || 0,
+			});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isEdit, editableDetails, isDirect, directEmpDetails]);
+
+	const onSelectedUser = async (selected: any) => {
+		const isExist =
+			formData.selectedUser &&
+			formData.selectedUser.find(
+				(item: any) => item.employeeId === Boolean(selected) && selected.length && selected[0].employeeId
+			);
+		if (selected.length > 0 && !isExist) {
+			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
+			const allUserIds = Boolean(allUser) && allUser.length && allUser[0].employeeId ? allUser[0].employeeId : 0;
+			setFormData(() => ({
+				...formData,
+				selectedUser: allUser,
+				requestedTo: allUserIds,
+				isError: false,
+			}));
+			// setFormDataUpdated(true);
+		} else {
+			setFormData(() => ({
+				...formData,
+				selectedUser: [],
+				raisedForId: 0,
+			}));
+			// setFormDataUpdated(false);
+		}
+	};
+	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
+		return dispatch(searchEmployee(searchStr, page, pageSize));
+	};
+	const updateCustomPage = (page: any) => {
+		return dispatch(updatePage(page));
+	};
+	const globalSearchWithTeam = (searchStr: any, page: any, pageSize: any, type: any) => {
+		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, type));
+	};
+	const getCustomUserById = (data: any) => {
+		return dispatch(getUserById(data));
+	};
+	const handleTitleChange = (e: any) => {
+		e.preventDefault();
+		const { name, value } = e?.target || {};
+		setIsFormEdited(true);
+		setFormData({ ...formData, [name]: value });
+	};
+	const handleAgendaChange = (value: any) => {
+		if (
+			(value && isEdit && value !== editableDetails?.oneToOneRemark) ||
+			(value && value !== formData?.oneToOneRemark)
+		) {
+			setIsFormEdited(true);
+		}
+		setFormData({ ...formData, onetoOneRemark: value });
+	};
+	const [select1on1Tab, setSelect1on1Tab] = useState<any>(0);
+	const handleTabChange = (event: any, newValue: Number) => {
+		setSelect1on1Tab(newValue);
+	};
+	function a11yProps(index: number) {
+		return {
+			id: `1-on-1-tab-${index}`,
+			'aria-controls': `1-on-1-tabpanel-${index}`,
+		};
+	}
+
+	return (
+		<>
+			<Tabs className='okr-tabs drawer-tabs' value={select1on1Tab} onChange={handleTabChange} aria-label='Admin Tabs'>
+				<Tab label={t('Details')} value={0} {...a11yProps(0)} />
+			</Tabs>
+			<Box className='drawer-tabs-panel drawer-request-panel'>
+				<form className='drawer-form-fields' noValidate autoComplete='off'>
+					{!isEdit && !isDirect ? (
+						<Box
+							className={`drawer-input-field helperText-bottom ${
+								oneToOneUserError && oneToOneUserError?.error ? 'error-search' : ''
+							} `}
+						>
+							<FormControl variant='outlined' style={{ width: '100%' }}>
+								<InputLabel htmlFor='ask-feedback-from'>
+									<RequestFeedbackAgain /> {'1-on-1 with'}
+									<sup>*</sup>
+								</InputLabel>
+								<GlobalSearch
+									{...props}
+									module={'feedback'}
+									onSelectedUser={onSelectedUser}
+									fetchCycleUsers={true}
+									customClass={'user-quick-search-type2'}
+									customId={'give-pf-src'}
+									multiple={false}
+									defaultValue={null}
+									defaultFocus={null}
+									placeHolderText={null}
+									searchEmployee={searchCustomEmployee}
+									updatePage={updateCustomPage}
+									globalSearchAPIWithTeam={globalSearchWithTeam}
+									getUserById={getCustomUserById}
+								/>
+								{oneToOneUserError && oneToOneUserError.error ? (
+									<Typography className='error-field' variant='caption' color='error'>
+										{oneToOneUserError?.helperText || t('selectEmployee')}
+									</Typography>
+								) : (
+									''
+								)}
+							</FormControl>
+						</Box>
+					) : isEdit && editableDetails ? (
+						<Box className='drawer-input-field user-info '>
+							<Box className='user-img'>
+								{Boolean(editableDetails?.imagePath) ? (
+									<Avatar
+										alt={`${editableDetails?.firstName} ${editableDetails?.lastName}`}
+										src={editableDetails?.imagePath}
+									/>
+								) : (
+									<Avatar>{getUserName(editableDetails)}</Avatar>
+								)}
+							</Box>
+							<Box className='user-details'>
+								<Typography variant='h4'>
+									{editableDetails?.firstName || ''} {editableDetails?.lastName || ''}
+								</Typography>
+								<Typography variant='subtitle2'>{editableDetails?.emailId || ''}</Typography>
+							</Box>
+						</Box>
+					) : isDirect && directEmpDetails ? (
+						<Box className='drawer-input-field user-info '>
+							<Box className='user-img'>
+								{Boolean(directEmpDetails?.imagePath) ? (
+									<Avatar
+										alt={`${directEmpDetails?.firstName} ${directEmpDetails?.lastName}`}
+										src={directEmpDetails?.imagePath}
+									/>
+								) : (
+									<Avatar>{getUserName(directEmpDetails)}</Avatar>
+								)}
+							</Box>
+							<Box className='user-details'>
+								<Typography variant='h4'>
+									{directEmpDetails?.firstName || ''} {directEmpDetails?.lastName || ''}
+								</Typography>
+								<Typography variant='subtitle2'>{directEmpDetails?.emailId || ''}</Typography>
+							</Box>
+						</Box>
+					) : (
+						<></>
+					)}
+					<Box className='drawer-blue-bg-full'>
+						<Box className='drawer-input-field'>
+							<TextField
+								fullWidth
+								className='helperText-bottom'
+								label={
+									<>
+										<TitleIcon />
+										{t('titleLabel')}
+									</>
+								}
+								placeholder={t('addTitle')}
+								value={formData?.oneToOneTitle || ''}
+								onChange={handleTitleChange}
+								name={`oneToOneTitle`}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{ 'aria-label': t('addTitle'), disableUnderline: true }}
+								error={oneToOneTitleError?.error || false}
+								helperText={
+									(oneToOneTitleError?.error && (
+										<>
+											<ErrorIcon />
+											{oneToOneTitleError?.helperText || ''}
+										</>
+									)) ||
+									''
+								}
+							/>
+						</Box>
+						<Box className='drawer-input-field helperText-bottom'>
+							<FormLabel>
+								<DocumentIcon /> {t('agendaLabel')}
+							</FormLabel>
+							<CkEditor
+								{...props}
+								className={'inactive' || ''}
+								value={formData?.onetoOneRemark || ''}
+								skipBlankCheck={true}
+								handleEditorChange={(value: string) => {
+									handleAgendaChange(value);
+								}}
+								editorId={`requestOneOnOneAgenda`}
+								removedPlugins={roleRemovePlugin}
+								placeHolderText={t('writeAgendaLabel')}
+							/>
+						</Box>
+					</Box>
+				</form>
+			</Box>
+		</>
+	);
+};
