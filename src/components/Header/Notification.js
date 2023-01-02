@@ -49,6 +49,7 @@ import {
 } from '../../action/notification';
 import { currentDashboardTab } from '../../action/common';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
+import { OneOnOneDrawer } from './OneOnOneDrawer';
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (
@@ -118,6 +119,8 @@ export default function Notification(props) {
 	const [isBulkDelete, setIsBulkDelete] = useState(false);
 	const [unReadMessageCount, setUnReadMessageCount] = useState(0);
 	const [requestOneOnOne, setRequestOneOnOne] = useState({});
+	const [openOneOnOneDrawer, setOpenOneOnOneDrawer] = useState(false);
+	const [oneOnOneEntity, setOneOnOneEntity] = useState({});
 
 	useEffect(() => {
 		if (notificationTabData) {
@@ -172,6 +175,11 @@ export default function Notification(props) {
 			setModalOpen({ open: false, message: null, type: null, data: null });
 		}
 	}, [deleteNotificationSuccess]);
+
+	// handle request one on one drawer css start here
+	const handleDrawerClose = (e, type) => {
+		setOpenOneOnOneDrawer(false);
+	};
 
 	const getNotificationTabId = () => {
 		return value + 1;
@@ -879,7 +887,10 @@ export default function Notification(props) {
 					const oneOnOneDetails = await dispatch(launchOneOnOneData(requestParams));
 					if (oneOnOneDetails && oneOnOneDetails?.data && oneOnOneDetails?.data?.status === 200) {
 						const { entity } = oneOnOneDetails?.data || {};
-						console.log('1-On-1 Details', entity);
+						//console.log('1-On-1 Details', entity);
+						setOpenOneOnOneDrawer(true);
+						setOneOnOneEntity(entity);
+						setOpenNotification(false);
 					}
 				}
 			}
@@ -1693,6 +1704,14 @@ export default function Notification(props) {
 					resetPFData={resetNotificationData}
 					feedbackData={feedbackData}
 					setFeedbackData={setFeedbackData}
+				/>
+			)}
+			{openOneOnOneDrawer && (
+				<OneOnOneDrawer
+					{...props}
+					openOneOnOneDrawer={openOneOnOneDrawer}
+					handleDrawerClose={handleDrawerClose}
+					oneOnOneEntity={oneOnOneEntity}
 				/>
 			)}
 		</Box>
