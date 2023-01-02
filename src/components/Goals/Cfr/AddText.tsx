@@ -138,6 +138,7 @@ export const AddText: React.FC<any> = (props) => {
 								}}
 								value={editorText}
 								setImageList={setImageList}
+								uploadType={"1"}
 								imageList={imageList}
 								uploadCase={uploadCase}
 								removedPlugins ={enableTaggingWithImage}

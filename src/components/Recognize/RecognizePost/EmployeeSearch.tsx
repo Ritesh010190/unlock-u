@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 
 export const EmployeeSearch = (props: any) => {
+	const {formErrors, onInputFocus} = props;
 	const { t } = useTranslation();
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
@@ -58,6 +60,17 @@ export const EmployeeSearch = (props: any) => {
 				labelTemplate={'avatarLabel'}
 				selectClassName={'select-search-dropdown select-search-icon'}
 				selectClassNamePrefix={'react-select'}
+				error={(formErrors['receiver'] && formErrors['receiver']) || ''}
+				helperText={
+					formErrors['receiver'] &&
+					formErrors['receiver'] && (
+						<>
+							<ErrorIcon />
+							{(formErrors['receiver'] && formErrors['receiver']) || ''}
+						</>
+					)
+				}
+				onInputFocus={onInputFocus}
 			/>
 		</>
 	);

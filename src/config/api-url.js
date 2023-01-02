@@ -354,6 +354,15 @@ export const DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE = `${FEEDBACK_BASE_URL}/Perso
 //Recognize
 export const GET_ALL_RECOGNIZATION = `${okrConversation}/recognition/OrgRecognition`;
 export const SAVE_RECOGNIZATION = `${okrConversation}/recognition`;
+export const GET_ALL_BADGES = `${okrConversation}/recognition/badges`;
+export const DELETE_RECOGNIZE_POST = `${okrConversation}/recognition`;
+export const SAVE_COMMENTS = `${okrConversation}/recognition/Comments`;
+export const GET_ALL_COMMENTS = `${okrConversation}/recognition/Comments`;
+export const DELETE_COMMENT_POST = `${okrConversation}/recognition/Comments`;
+export const UPDATE_RECOGNIZE_POST = `${okrConversation}/recognition`;
+export const GET_ALL_FAME_BADGES = `${okrConversation}/recognition/mywalloffame`;
+
+
 
 
 

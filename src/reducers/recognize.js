@@ -1,30 +1,75 @@
 import * as actionTypes from '../action/actionTypes';
 
 const INITIAL_STATE = {
-    recognizePostResponse: [],
+	recognizePostResponse: [],
+	recognizeBadges: [],
+	recognizeBadgesMapping: {},
+	recognizePagingInfo: {},
+	fameWallBadgesResponse: [],
+	fameBadgesBadgesMapping: {},
 };
 
 export default function recognizeReducer(state = INITIAL_STATE, action) {
-    switch (action.type) {
-        case actionTypes.GET_RECOGNIZE_LIST_PENDING:
-            return {
-                ...state,
-                recognizePostResponse: [],
-                recognizePostResponseStatus: false,
-            };
-        case actionTypes.GET_RECOGNIZE_LIST_SUCCESS:
-            return {
-                ...state,
-                recognizePostResponse: action.payload.entityList,
-                recognizePostResponseStatus: true,
-            };
-        case actionTypes.GET_RECOGNIZE_LIST_FAILED:
-            return {
-                ...state,
-                recognizePostResponse: [],
-                recognizePostResponseStatus: false,
-            };
-        default:
-            return state;
-    }
+	switch (action.type) {
+		case actionTypes.GET_RECOGNIZE_LIST_PENDING:
+			return {
+				...state,
+				recognizePostResponse: [],
+				recognizePagingInfo: {},
+				recognizePostResponseStatus: false,
+			};
+		case actionTypes.GET_RECOGNIZE_LIST_SUCCESS:
+			return {
+				...state,
+				recognizePostResponse: action.payload.entityList,
+				recognizePagingInfo: action.payload.pagingInfo,
+				recognizePostResponseStatus: true,
+			};
+		case actionTypes.GET_RECOGNIZE_LIST_FAILED:
+			return {
+				...state,
+				recognizePostResponse: [],
+				recognizePagingInfo: {},
+				recognizePostResponseStatus: false,
+			};
+
+		case actionTypes.GET_FAME_BADGES_PENDING:
+			return {
+				...state,
+				fameWallBadgesResponse: [],
+				fameBadgesBadgesMapping: {},
+			};
+		case actionTypes.GET_FAME_BADGES_SUCCESS:
+			return {
+				...state,
+				fameWallBadgesResponse: action.payload.entityList,
+			};
+		case actionTypes.GET_FAME_BADGES_FAILED:
+			return {
+				...state,
+				fameWallBadgesResponse: [],
+				fameBadgesBadgesMapping: {},
+			};
+
+		case actionTypes.GET_RECOGNIZE_BADGES_PENDING:
+			return {
+				...state,
+				recognizeBadges: [],
+				recognizeBadgesMapping: {},
+			};
+		case actionTypes.GET_RECOGNIZE_BADGES_SUCCESS:
+			return {
+				...state,
+				recognizeBadges: action.payload.entityList,
+				recognizeBadgesMapping: action.payload.entityMapping,
+			};
+		case actionTypes.GET_RECOGNIZE_BADGES_FAILED:
+			return {
+				...state,
+				recognizeBadges: [],
+				recognizeBadgesMapping: {},
+			};
+		default:
+			return state;
+	}
 }
