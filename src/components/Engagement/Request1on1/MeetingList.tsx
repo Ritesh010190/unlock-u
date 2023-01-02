@@ -121,9 +121,9 @@ export const MeetingList = (props: any) => {
 										)}
 									</Box>
 									<Box className='user-info-details'>
-										{item?.firstName && getFullName(item) && getFullName(item).length > 16 ? (
+										{item?.firstName && getFullName(item) && getFullName(item).length > 14 ? (
 											<Tooltip arrow title={getFullName(item) || ''}>
-												<Typography variant='h4'>{getFullName(item).substring(0, 16)}...</Typography>
+												<Typography variant='h4'>{getFullName(item).substring(0, 14)}...</Typography>
 											</Tooltip>
 										) : (
 											<Typography variant='h4'>

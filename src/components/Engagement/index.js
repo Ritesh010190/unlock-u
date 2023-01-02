@@ -16,6 +16,7 @@ import '../../styles/pages/engagement/feedback.scss';
 import { getUserDetails } from '../../config/utils';
 import { Request1on1 } from './Request1on1';
 import Notification from '../../containers/Notification';
+import Header from '../../containers/Header';
 
 export const Engagement = (props) => {
 	const { userSelectedCycle, currentEngageTab } = useSelector((state) => state.commonReducer);
@@ -62,7 +63,7 @@ export const Engagement = (props) => {
 
 	return (
 		<>
-			<Box className='page-subheader' id='page-engagement-subheader'>
+			<Box className='page-subheader page-engagement-subheader' id='page-engagement-subheader'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
 						<Box className='page-subheader-title'>
@@ -114,15 +115,7 @@ export const Engagement = (props) => {
 								<></>
 							)}
 
-							<Box className='notification-area'>
-								<Tooltip title={t('notificationLabel')} arrow>
-									<IconButton className={'notification-btn'} aria-label='open notification' id='notification-btn'>
-										<Badge variant={'dot'} className='chat-bubble' color='secondary' overlap='rectangular'>
-											<Notification />
-										</Badge>
-									</IconButton>
-								</Tooltip>
-							</Box>
+							<Header {...props} fromTab={true} isEngage={true} />
 						</Box>
 					</Box>
 				</Box>
