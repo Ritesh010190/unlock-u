@@ -35,15 +35,15 @@ export const CreateCommentForm = (props: any) => {
 	const [imageList, setImageList] = useState<any[]>([]);
 
 	useEffect(() => {
-		
 		if (props.commentsData && props.commentsData.commentDetailsId) {
-			setPostText(props.commentsData.comments)
+			setPostText(props.commentsData.comments);
 		}
 	}, [props.commentsData]);
 	const saveComment = async () => {
 		if (postText) {
 			let data: any = {
-				commentDetailsId: props.commentsData && props.commentsData.commentDetailsId ? props.commentsData.commentDetailsId : 0,
+				commentDetailsId:
+					props.commentsData && props.commentsData.commentDetailsId ? props.commentsData.commentDetailsId : 0,
 				comments: postText,
 				moduleDetailsId: props.recognitionId,
 				recognitionImageRequests: [],
@@ -66,9 +66,9 @@ export const CreateCommentForm = (props: any) => {
 	};
 	return (
 		<>
-			<Box>
+			<Box className='recog-post-box recog-post-editor-box'>
 				{' '}
-				<Box className='editior-pane'>
+				<Box className='editor-pane'>
 					<Box className='cfr-control-section' id='rteImage'>
 						<CkEditor
 							{...props}
@@ -95,7 +95,6 @@ export const CreateCommentForm = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='recog-add-post-action'>
-					<OKRButton className='btn-link' text={'Cancel'} />
 					<OKRButton className='btn-primary' text={'Post'} handleClick={saveComment} disabled={!postText} />
 				</Box>
 			</Box>

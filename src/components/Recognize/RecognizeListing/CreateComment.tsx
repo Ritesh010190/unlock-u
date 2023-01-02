@@ -43,6 +43,8 @@ export const CreateComment = (props: any) => {
 		totalPages: 1,
 		totalRecords: 0,
 	});
+	const loggedInUserDetail = getUserDetails();
+
 	const [editCommentId, setEditEditId] = useState<number>(0);
 
 	let userDetail = getUserDetails();
@@ -82,16 +84,58 @@ export const CreateComment = (props: any) => {
 		setEditEditId(editCommentId.commentDetailsId);
 	};
 	return (
-		<>
-			<Box>
-				{editCommentId === 0 && <CreateCommentForm getComments={getComments} recognitionId={props.recognitionId}/>}
-			</Box>
+		<>{editCommentId === 0 && (
+			<Box className='recog-post-comment-list'>
+				<Box className='recog-user-info'>
+					<Box className='user-img'>
+					{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+												<Avatar
+													className='avatar-default'
+													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+													src={loggedInUserDetail.imagePath}
+												/>
+											) : (
+												<Avatar className='avatar-default'>
+													{getUserName({
+														firstName: loggedInUserDetail.firstName,
+														lastName: loggedInUserDetail.lastName,
+														fullName: loggedInUserDetail.fullname,
+													})}
+												</Avatar>
+											)}
+					</Box>
+				</Box>
+				 <CreateCommentForm getComments={getComments} recognitionId={props.recognitionId} />
+			</Box>)}
 			{commentsListData.length > 0 &&
 				commentsListData.map((commentsData: any) => {
 					return commentsData.commentDetailsId === editCommentId ? (
-						<>
-							<CreateCommentForm getComments={getComments} commentsData={commentsData} recognitionId={props.recognitionId}/>
-						</>
+						<Box className='recog-post-comment-list'>
+							<Box className='recog-user-info'>
+								<Box className='user-img'>
+								{commentsData && commentsData.imagePath ? (
+												<Avatar
+													className='avatar-default'
+													alt={`${commentsData.firstName} ${commentsData.lastName}`}
+													src={commentsData.imagePath}
+												/>
+											) : (
+												<Avatar className='avatar-default'>
+													{getUserName({
+														firstName: commentsData.firstName,
+														lastName: commentsData.lastName,
+														fullName: commentsData.fullname,
+													})}
+												</Avatar>
+											)}
+								</Box>
+							</Box>
+							<CreateCommentForm
+								getComments={getComments}
+								commentsData={commentsData}
+								recognitionId={props.recognitionId}
+							/>
+						</Box>
 					) : (
 						<Box className='recog-post-comment-list'>
 							<Box className='recog-user-info'>

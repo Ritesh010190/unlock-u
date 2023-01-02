@@ -11,16 +11,16 @@ import { RecognizeBadges } from '../../Common/RecognizeBadges';
 import { useSelector } from 'react-redux';
 
 export const RecognizePostBadges = (props: any) => {
-	const {activeBadgeData, setActiveBadgeData, formErrors, setFormErrors} = props;
+	const { activeBadgeData, setActiveBadgeData, formErrors, setFormErrors } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openBadgesList, setOpenBadgesList] = useState<boolean>(false);
 	const [activeBadgeId, setActiveBadgeId] = useState<number>(0);
 
 	const { recognizeBadges } = useSelector((state: any) => state.recognizeReducer);
-	
+
 	useEffect(() => {
-		if(activeBadgeData && activeBadgeData.recognitionCategoryId) {
+		if (activeBadgeData && activeBadgeData.recognitionCategoryId) {
 			setActiveBadgeId(activeBadgeData.recognitionCategoryId);
 		}
 	}, [activeBadgeData]);
@@ -42,7 +42,7 @@ export const RecognizePostBadges = (props: any) => {
 		setFormErrors({
 			...formErrors,
 			badge: '',
-		})
+		});
 		setAnchorEl(null);
 		setOpenBadgesList(false);
 	};
@@ -133,7 +133,7 @@ export const RecognizePostBadges = (props: any) => {
 					</Grow>
 				)}
 			</Popper>
-			
+
 			<Box className='help-text'>
 				{formErrors?.badge !== '' ? <Typography className='error-text'>{formErrors.badge}</Typography> : <></>}
 			</Box>

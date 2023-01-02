@@ -108,7 +108,7 @@ export const Recognize = (props: any) => {
 								searchEmployee={searchCustomEmployee}
 							/>
 						</Box>
-						<Box className='engage-calender'>
+						<Box className='range-selector-calender'>
 							<ReactDateRangePicker
 								type={'ContributorList'}
 								selectedCycleDetails={userSelectedCycle || {}}
@@ -137,7 +137,7 @@ export const Recognize = (props: any) => {
 							/>
 						</Box>
 						<OKRButton
-							className='btn-circle-blue'
+							className='btn-circle-blue reset-btn'
 							icon={<ResetIcon />}
 							title={'Reset Dates'}
 							handleClick={resetCalendarDate}

@@ -308,6 +308,14 @@
 								text-transform: unset !important;
 							}
 						}
+						&.recog-post-editor-box {
+							background-color: transparent;
+							.recog-add-post-action {
+								margin-top: 10px;
+								@include flex;
+								@include justify-content(flex-end);
+							}
+						}
 					}
 				}
 			}

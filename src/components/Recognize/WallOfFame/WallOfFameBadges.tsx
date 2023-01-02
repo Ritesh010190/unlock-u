@@ -70,7 +70,7 @@ export const FameBadgesWall = (props: any) => {
 				</Box>
 			</Box>
 			<Box className='recognize-badge-wrapper-inner'>
-				{fameWallBadgesData.length > 0 &&
+				{fameWallBadgesData?.length > 0 &&
 					fameWallBadgesData.map((badgesData: any) => {
 						return (
 							<>

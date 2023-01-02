@@ -23,7 +23,7 @@ import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import { getUserDetails } from '../../../config/utils';
+import { getUserDetails, getUserName } from '../../../config/utils';
 import { saveRecognizePost, updateRecogPost } from '../../../action/recognize';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
@@ -44,6 +44,7 @@ export const CreatePost = (props: any) => {
 	const [formErrors, setFormErrors] = useState<any>({});
 	const [focussed, setFocussed] = React.useState<boolean>(false);
 	const [imageList, setImageList] = useState<any[]>([]); // test
+	const loggedInUserDetail = getUserDetails();
 
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
@@ -130,7 +131,21 @@ export const CreatePost = (props: any) => {
 		<Box className='recog-create-post-wall'>
 			<Box className='recog-user-info'>
 				<Box className='user-img'>
-					<Avatar />
+				{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+												<Avatar
+													className='avatar-default'
+													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+													src={loggedInUserDetail.imagePath}
+												/>
+											) : (
+												<Avatar className='avatar-default'>
+													{getUserName({
+														firstName: loggedInUserDetail.firstName,
+														lastName: loggedInUserDetail.lastName,
+														fullName: loggedInUserDetail.fullname,
+													})}
+												</Avatar>
+											)}
 				</Box>
 			</Box>
 			<Box className='recog-create-post'>
