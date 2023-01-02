@@ -50,10 +50,9 @@ export const FameBadgesWall = (props: any) => {
 		setFameWallBadgesData(fameWallBadgesResponse);
 	}, [fameWallBadgesResponse]);
 
-	
 	const toggleMyPost = (event: any) => {
 		if (event.target.checked) {
-			setFameWallBadgesData(fameWallBadgesResponse.filter((item:any) => item.isGivenByManager));
+			setFameWallBadgesData(fameWallBadgesResponse.filter((item: any) => item.isGivenByManager));
 		} else {
 			setFameWallBadgesData(fameWallBadgesResponse);
 		}
@@ -64,32 +63,38 @@ export const FameBadgesWall = (props: any) => {
 			<Box className='wall-of-fame-head'>
 				<Typography variant='subtitle2'>My Wall of Fame</Typography>
 				<Box className='given-by-switch'>
-					<FormControlLabel control={<Switch name='isMyPostFilter' onChange={toggleMyPost} />} label='Given by Managers' />
+					<FormControlLabel
+						control={<Switch name='isMyPostFilter' onChange={toggleMyPost} />}
+						label='Given by Managers'
+					/>
 				</Box>
 			</Box>
 			<Box className='recognize-badge-wrapper-inner'>
 				{fameWallBadgesData.length > 0 &&
 					fameWallBadgesData.map((badgesData: any) => {
-						return <>{badgesData.recognitionImageMappings.map((item: any) => {
-							return (
-								<Box className='recognize-badge-box active'>
-									<Box className='recognize-badge-icon'>
-										<Badge
-											anchorOrigin={{
-												vertical: 'bottom',
-												horizontal: 'right',
-											}}
-											className={'badge-anchor-bottom'}
-										>
-											<img src={item.imageFilePath} alt='' />
-										</Badge>
-									</Box>
-									<Typography variant='h6'>{item.name}</Typography>
-								</Box>
-							);
-						})}</>
+						return (
+							<>
+								{badgesData.recognitionImageMappings.map((item: any) => {
+									return (
+										<Box className='recognize-badge-box active'>
+											<Box className='recognize-badge-icon'>
+												<Badge
+													anchorOrigin={{
+														vertical: 'bottom',
+														horizontal: 'right',
+													}}
+													className={'badge-anchor-bottom'}
+												>
+													<img src={item.imageFilePath} alt='' />
+												</Badge>
+											</Box>
+											<Typography variant='h6'>{item.name}</Typography>
+										</Box>
+									);
+								})}
+							</>
+						);
 					})}
-			
 			</Box>
 		</Box>
 	);
