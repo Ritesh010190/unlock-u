@@ -100,12 +100,14 @@ export const Request1on1 = (props: any) => {
 	const [oneOnOneTeamList, setOneOnOneTeamList] = useState<any>(null);
 	const [boxSelected, setBoxSelected] = useState<boolean>(false);
 	const [noShowAddIcon, setNoShowAddIcon] = useState<boolean>(false);
+	const [activeTabBox, setActiveTabBox] = useState<string>('all');
 
 	useEffect(() => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
 		setLoader(true);
 		setPageIndex(1);
 		setBoxSelected(false);
+		setActiveTabBox('all');
 		if (isDirectCall) {
 			removeLocalStorageItem('requestOneOnOneRedirect');
 			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 2, 0);
@@ -427,8 +429,10 @@ export const Request1on1 = (props: any) => {
 	const handleBoxClick = (type: string) => {
 		// 0 for All, 1 for completed and 2 for not completed
 		if (type === 'completed') {
+			setActiveTabBox(type);
 			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 1, 0);
 		} else if (type === 'notCompleted') {
+			setActiveTabBox(type);
 			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 2, 0);
 		}
 		setBoxSelected(true);
@@ -759,22 +763,26 @@ export const Request1on1 = (props: any) => {
 								<Box className={'request-filter-box'}>
 									<FilterBox
 										{...props}
+										classNameValue={activeTabBox === 'notCompleted' ? 'active' : ''}
 										icon={<ResendRequestColorIcon />}
 										mainHead={t('pendingMeeting')}
 										//mainHead={'Not Completed'}
 										description={t('pendingMeetingDes')}
 										bgColor={'white-color'}
 										tileCount={filterBoxData?.notCompleted}
+										activeTabBox={activeTabBox}
 										handleBoxClick={() => handleBoxClick('notCompleted')}
 									/>
 									<FilterBox
 										{...props}
+										classNameValue={activeTabBox === 'completed' ? 'active' : ''}
 										icon={<RequestColorIcon />}
 										mainHead={t('launchedMeeting')}
 										//mainHead={'Completed'}
 										description={t('launchedMeetingDes')}
 										bgColor={'white-color'}
 										tileCount={filterBoxData?.completed}
+										activeTabBox={activeTabBox}
 										handleBoxClick={() => handleBoxClick('completed')}
 									/>
 								</Box>
