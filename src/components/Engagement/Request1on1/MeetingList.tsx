@@ -121,13 +121,18 @@ export const MeetingList = (props: any) => {
 										)}
 									</Box>
 									<Box className='user-info-details'>
-										<Typography variant='h4'>
-											{item?.firstName || ''} {item?.lastName || ''}
-											{/* {getFullName(item)} */}
-										</Typography>
-										{item?.emailId && item?.emailId.length > 16 ? (
+										{item?.firstName && getFullName(item) && getFullName(item).length > 16 ? (
+											<Tooltip arrow title={getFullName(item) || ''}>
+												<Typography variant='h4'>{getFullName(item).substring(0, 16)}...</Typography>
+											</Tooltip>
+										) : (
+											<Typography variant='h4'>
+												{item?.firstName || ''} {item?.lastName || ''}
+											</Typography>
+										)}
+										{item?.emailId && item?.emailId.length > 20 ? (
 											<Tooltip arrow title={item?.emailId || ''}>
-												<Typography variant='subtitle2'>{item?.emailId.substring(0, 16)}...</Typography>
+												<Typography variant='subtitle2'>{item?.emailId.substring(0, 20)}...</Typography>
 											</Tooltip>
 										) : (
 											<Typography variant='subtitle2'>{item?.emailId || ''}</Typography>
