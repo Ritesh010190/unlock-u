@@ -95,7 +95,6 @@ export const CreateCommentForm = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='recog-add-post-action'>
-					<OKRButton className='btn-link' text={'Cancel'} />
 					<OKRButton className='btn-primary' text={'Post'} handleClick={saveComment} disabled={!postText} />
 				</Box>
 			</Box>
