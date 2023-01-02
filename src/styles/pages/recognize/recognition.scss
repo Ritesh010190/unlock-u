@@ -20,7 +20,7 @@
 		@include flex;
 		@include justify-content(space-between);
 		.recog-post-left {
-			width: 69%;
+			width: calc(100% - 460px);
 			.recog-create-post-wall {
 				@include flex;
 				margin-bottom: 20px;
@@ -321,7 +321,83 @@
 			}
 		}
 		.recog-post-right {
-			width: 29%;
+			width: 430px;
+			left: 0;
+			top: 80px;
+			position: sticky;
+			position: -webkit-sticky;
+			.team-leaderboard-box {
+				margin-top: 20px;
+				padding: 25px;
+				background-color: $color-white;
+				border: 1.4px solid $color-border-tile;
+				@include border-radius(6px);
+				.no-record {
+					margin-top: 2.25em;
+					text-align: center;
+					padding: 0 30px;
+					object {
+						margin-bottom: 15px;
+					}
+					h2 {
+						margin-bottom: 5px;
+					}
+				}
+				.team-list-head {
+					@include flex;
+					@include align-items(center);
+					@include justify-content(space-between);
+					.custom-dropdown {
+						width: calc(100% - 90px);
+						min-width: auto;
+					}
+				}
+				.team-member-list {
+					margin-top: 25px;
+					.team-list-head,
+					.team-list-area {
+						.MuiListItem-root {
+							width: 70px;
+							&.team-col1 {
+								width: calc(100% - 210px);
+							}
+						}
+					}
+					.team-list-head {
+						padding-bottom: 10px;
+					}
+					.team-list-area {
+						max-height: 312px;
+						overflow: auto;
+						@include custom-scrollbar;
+					}
+					.team-list-row {
+						padding: 10px 5px;
+						@include border-radius(3px);
+						cursor: pointer;
+						&:hover {
+							background: $color-hover;
+						}
+						&.active {
+							background: $color-secondary2;
+						}
+					}
+					ul {
+						padding: 0;
+						@include flex;
+						@include justify-content(space-between);
+						@include align-items(flex-start);
+						width: 100%;
+						li {
+							padding: 0 5px;
+							width: 50%;
+							&:first-child {
+								padding-left: 0px;
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }

@@ -32,6 +32,7 @@ import rockStar from '../../images/rockstar.svg';
 import teamPlayer from '../../images/team-player.svg';
 import thankYou from '../../images/thank-you.svg';
 import { FameBadgesWall } from './WallOfFame/WallOfFameBadges';
+import { TeamLeaderBoard } from './TeamLeaderBoard/TeamLeaderBoard';
 
 export const Recognize = (props: any) => {
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
@@ -191,6 +192,7 @@ export const Recognize = (props: any) => {
 						</Box>
 						<Box className='recog-post-right'>
 							<FameBadgesWall selectedDateRange={selectedDateRange} startDateValue={startDateValue} />
+							<TeamLeaderBoard />
 						</Box>
 					</Box>
 				</Box>

@@ -3,11 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
 import {
+	Avatar,
 	Badge,
 	Box,
 	ClickAwayListener,
 	FormControlLabel,
 	Grow,
+	List,
+	ListItem,
 	Paper,
 	Popper,
 	Switch,
@@ -22,6 +25,7 @@ import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
 import { RecognizeBadges } from '../../Common/RecognizeBadges';
 import { getFameOfWallBadges, getRecognizationBadges } from '../../../action/recognize';
 import { formatFeedbackDate, getUserDetails } from '../../../config/utils';
+import { OKRPopper } from '../../Common/OKRPopper';
 
 export const FameBadgesWall = (props: any) => {
 	const { t } = useTranslation();
@@ -31,6 +35,16 @@ export const FameBadgesWall = (props: any) => {
 	const userDetail = getUserDetails();
 
 	const { fameWallBadgesResponse } = useSelector((state: any) => state.recognizeReducer);
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
+	const handleOpen = (event: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
 
 	useEffect(() => {
 		const startDate = props.selectedDateRange?.start?._d || props.startDateValue; //TODO:: fix this data
@@ -76,9 +90,16 @@ export const FameBadgesWall = (props: any) => {
 							<>
 								{badgesData.recognitionImageMappings.map((item: any) => {
 									return (
-										<Box className='recognize-badge-box active'>
+										<Box
+											className='recognize-badge-box'
+											aria-owns={open ? 'mouse-over-popover' : undefined}
+											aria-haspopup='true'
+											onMouseEnter={handleOpen}
+											onMouseLeave={handleClose}
+										>
 											<Box className='recognize-badge-icon'>
 												<Badge
+													badgeContent={4}
 													anchorOrigin={{
 														vertical: 'bottom',
 														horizontal: 'right',
@@ -92,6 +113,48 @@ export const FameBadgesWall = (props: any) => {
 										</Box>
 									);
 								})}
+								{open && (
+									<OKRPopper
+										{...props}
+										children={
+											<>
+												<List>
+													<ListItem>
+														<Box className='user-info'>
+															<Box className='user-img'>
+																<Avatar />
+															</Box>
+															<Box className='user-info-details'>
+																<Typography variant='h4'>Aashish Juyal</Typography>
+																<Typography variant='subtitle2'>test@unlockokr.com</Typography>
+															</Box>
+														</Box>
+														<Box className='recognize-badge-count'>4</Box>
+													</ListItem>
+													<ListItem>
+														<Box className='user-info'>
+															<Box className='user-img'>
+																<Avatar />
+															</Box>
+															<Box className='user-info-details'>
+																<Typography variant='h4'>Ritesh Shrivastava</Typography>
+																<Typography variant='subtitle2'>test@unlockokr.com</Typography>
+															</Box>
+														</Box>
+														<Box className='recognize-badge-count'>2</Box>
+													</ListItem>
+												</List>
+											</>
+										}
+										openPopper={open}
+										anchorEl={anchorEl}
+										setOpenPopper={setOpen}
+										setAnchorEl={setAnchorEl}
+										popperContainer={true}
+										popperClassName={'recognize-badge-dropdown'}
+										handlePopperClose={handleClose}
+									/>
+								)}
 							</>
 						);
 					})}
