@@ -86,7 +86,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 							<List component='ul' disablePadding>
 								<ListItem className='team-col1'>
 									<Typography variant='h6' id={'my-team'}>
-										{t('myTeamLabel')}
+										{t('myTeamsLabel')}
 									</Typography>
 								</ListItem>
 								<ListItem className='team-col2'></ListItem>
