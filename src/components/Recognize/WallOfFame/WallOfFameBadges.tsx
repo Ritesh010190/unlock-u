@@ -26,6 +26,7 @@ import { RecognizeBadges } from '../../Common/RecognizeBadges';
 import { getFameOfWallBadges, getRecognizationBadges } from '../../../action/recognize';
 import { formatFeedbackDate, getUserDetails } from '../../../config/utils';
 import { OKRPopper } from '../../Common/OKRPopper';
+import { Skeleton } from '@material-ui/lab';
 
 export const FameBadgesWall = (props: any) => {
 	const { t } = useTranslation();
@@ -75,7 +76,7 @@ export const FameBadgesWall = (props: any) => {
 	return (
 		<Box className='recognize-badge-wrapper'>
 			<Box className='wall-of-fame-head'>
-				<Typography variant='subtitle2'>My Wall of Fame</Typography>
+				<Typography variant='h6'>My Wall of Fame</Typography>
 				<Box className='given-by-switch'>
 					<FormControlLabel
 						control={<Switch name='isMyPostFilter' onChange={toggleMyPost} />}
@@ -158,6 +159,52 @@ export const FameBadgesWall = (props: any) => {
 							</>
 						);
 					})}
+			</Box>
+			<Box className='welcome-content'>
+				<Box textAlign='center'>
+					<Typography variant='h2'>{t('noBadgesReceived')}</Typography>
+					<Typography>{t('noBadgesReceivedSubText')}</Typography>
+					<Box className='no-recognize-badge'>
+						<Box className='recognize-badge-box'>
+							<Box className='recognize-badge-icon'>
+								<Skeleton animation={false} variant='circle' width={40} height={40}>
+									<Badge
+										anchorOrigin={{
+											vertical: 'bottom',
+											horizontal: 'right',
+										}}
+										className={'badge-anchor-bottom'}
+									></Badge>
+								</Skeleton>
+							</Box>
+							<Skeleton animation={false} width='100%'>
+								<Typography>.</Typography>
+							</Skeleton>
+							<Skeleton animation={false} width='80%'>
+								<Typography>.</Typography>
+							</Skeleton>
+						</Box>
+						<Box className='recognize-badge-box'>
+							<Box className='recognize-badge-icon'>
+								<Skeleton animation={false} variant='circle' width={40} height={40}>
+									<Badge
+										anchorOrigin={{
+											vertical: 'bottom',
+											horizontal: 'right',
+										}}
+										className={'badge-anchor-bottom'}
+									></Badge>
+								</Skeleton>
+							</Box>
+							<Skeleton animation={false} width='100%'>
+								<Typography>.</Typography>
+							</Skeleton>
+							<Skeleton animation={false} width='80%'>
+								<Typography>.</Typography>
+							</Skeleton>
+						</Box>
+					</Box>
+				</Box>
 			</Box>
 		</Box>
 	);

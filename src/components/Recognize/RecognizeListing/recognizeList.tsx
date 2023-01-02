@@ -29,6 +29,7 @@ import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 import { CreateComment } from './CreateComment';
 import { CreatePost } from '../RecognizePost/createPost';
+import noRecognitionPost from '../../../images/no-recognition-post.svg';
 
 export const RecognizeList = (props: any) => {
 	const [selectedUser, setSelectedUser] = React.useState<any>([]);
@@ -403,6 +404,7 @@ export const RecognizeList = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
+
 			{recognizePagingInfo?.totalPages > 1 && recognizePagingInfo?.totalPages !== props.pageIndex && (
 				<List className='load-more-ul' disablePadding>
 					<ListItem className='load-more'>
@@ -416,6 +418,25 @@ export const RecognizeList = (props: any) => {
 					</ListItem>
 				</List>
 			)}
+			<Box className='welcome-content'>
+				<Box textAlign='center'>
+					<Typography variant='h2'>{t('noDataYetInTheOrg')}</Typography>
+					<img width='352' alt={t('noDataYetInTheOrg')} src={noRecognitionPost} />
+				</Box>
+			</Box>
+			<Box className='welcome-content'>
+				<Box textAlign='center'>
+					<Typography variant='h2'>{t('noDataForSelfView')}</Typography>
+					<Typography>{t('noDataForSelfViewSubText')}</Typography>
+					<img width='352' alt={t('noDataForSelfView')} src={noRecognitionPost} />
+				</Box>
+			</Box>
+			<Box className='welcome-content'>
+				<Box textAlign='center'>
+					<Typography variant='h2'>{t('noDataForPeopleView')}</Typography>
+					<img width='352' alt={t('noDataForPeopleView')} src={noRecognitionPost} />
+				</Box>
+			</Box>
 			{modalProps.open && (
 				<AlertDialog
 					module='information'

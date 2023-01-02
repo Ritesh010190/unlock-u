@@ -19,7 +19,7 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 	return (
 		<Box className='team-leaderboard-box'>
 			<Box className='team-leaderboard-head'>
-				<Typography variant='subtitle2'>Team Leaderboard</Typography>
+				<Typography variant='h6'>Team Leaderboard</Typography>
 			</Box>
 			<Box className='team-list-head'>
 				<Typography variant='h5'>{t('selectTeamLabel')}:</Typography>
@@ -51,19 +51,13 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 					<List component='ul' disablePadding>
 						<ListItem className='team-col1'></ListItem>
 						<ListItem className='team-col2'>
-							<Typography variant='h6' id={'my-team'}>
-								{t('recogReceived')}
-							</Typography>
+							<Typography variant='h6'>{t('recogReceived')}</Typography>
 						</ListItem>
 						<ListItem className='team-col3'>
-							<Typography variant='h6' id={'my-team'}>
-								{t('recogGiven')}
-							</Typography>
+							<Typography variant='h6'>{t('recogGiven')}</Typography>
 						</ListItem>
 						<ListItem className='team-col4'>
-							<Typography variant='h6' id={'my-team'}>
-								{t('badgesReceived')}
-							</Typography>
+							<Typography variant='h6'>{t('badgesReceived')}</Typography>
 						</ListItem>{' '}
 					</List>
 				</Box>
@@ -81,9 +75,15 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 							</ListItem>
-							<ListItem className='team-col2'>10</ListItem>
-							<ListItem className='team-col3'>100</ListItem>
-							<ListItem className='team-col4'>50</ListItem>
+							<ListItem className='team-col2'>
+								<Box className='recognize-badge-count'>10</Box>
+							</ListItem>
+							<ListItem className='team-col3'>
+								<Box className='recognize-badge-count'>100</Box>
+							</ListItem>
+							<ListItem className='team-col4'>
+								<Box className='recognize-badge-count'>50</Box>
+							</ListItem>
 						</List>
 					</Box>
 					<Box className='team-list-row'>
@@ -99,9 +99,15 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 							</ListItem>
-							<ListItem className='team-col2'>199</ListItem>
-							<ListItem className='team-col3'>1</ListItem>
-							<ListItem className='team-col4'>50</ListItem>
+							<ListItem className='team-col2'>
+								<Box className='recognize-badge-count'>199</Box>
+							</ListItem>
+							<ListItem className='team-col3'>
+								<Box className='recognize-badge-count'>10</Box>
+							</ListItem>
+							<ListItem className='team-col4'>
+								<Box className='recognize-badge-count'>5</Box>
+							</ListItem>
 						</List>
 					</Box>
 				</Box>

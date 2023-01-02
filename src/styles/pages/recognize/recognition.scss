@@ -319,19 +319,27 @@
 					}
 				}
 			}
+			.welcome-content {
+				img {
+					margin-top: 50px;
+				}
+			}
 		}
 		.recog-post-right {
 			width: 430px;
-			left: 0;
-			top: 80px;
-			position: sticky;
-			position: -webkit-sticky;
+			position: relative;
 			.team-leaderboard-box {
 				margin-top: 20px;
 				padding: 25px;
 				background-color: $color-white;
 				border: 1.4px solid $color-border-tile;
 				@include border-radius(6px);
+				.team-leaderboard-head {
+					margin-bottom: 15px;
+					.MuiTypography-h6 {
+						text-transform: uppercase;
+					}
+				}
 				.no-record {
 					margin-top: 2.25em;
 					text-align: center;
@@ -353,16 +361,7 @@
 					}
 				}
 				.team-member-list {
-					margin-top: 25px;
-					.team-list-head,
-					.team-list-area {
-						.MuiListItem-root {
-							width: 70px;
-							&.team-col1 {
-								width: calc(100% - 210px);
-							}
-						}
-					}
+					margin-top: 20px;
 					.team-list-head {
 						padding-bottom: 10px;
 					}
@@ -390,9 +389,34 @@
 						width: 100%;
 						li {
 							padding: 0 5px;
-							width: 50%;
+							width: 65px;
 							&:first-child {
 								padding-left: 0px;
+							}
+							&.team-col1 {
+								width: calc(100% - 195px);
+							}
+							.recognize-badge-count {
+								@include flex;
+								@include align-items(center);
+								@include justify-content(center);
+								padding: 0 5px;
+								min-width: 22px;
+								height: 22px;
+								background: $color-bg-form;
+								@include border-radius(22px);
+								font-size: $font-size-h6;
+								line-height: $line-height2;
+								font-weight: $font-weight-bold;
+							}
+						}
+					}
+					.team-list-area {
+						ul {
+							li {
+								&.team-col1 {
+									width: calc(100% - 185px);
+								}
 							}
 						}
 					}
@@ -411,7 +435,11 @@
 	.wall-of-fame-head {
 		margin-bottom: 15px;
 		@include flex;
+		@include align-items(center);
 		@include justify-content(space-between);
+		.MuiTypography-h6 {
+			text-transform: uppercase;
+		}
 		.given-by-switch {
 			position: relative;
 			.MuiFormControlLabel-root {
@@ -440,6 +468,22 @@
 		.recognize-badge-box {
 			margin: 5px;
 			flex: 0 1 calc(25% - 10px);
+		}
+	}
+	.welcome-content {
+		margin-top: 0;
+		.no-recognize-badge {
+			margin-top: 14px;
+			@include flex;
+			@include justify-content(center);
+			.recognize-badge-box {
+				@include flex;
+				@include align-items(center);
+				flex-direction: column;
+			}
+			.MuiSkeleton-root {
+				background: rgba($color-input-field, 0.1);
+			}
 		}
 	}
 }
