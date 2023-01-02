@@ -69,7 +69,7 @@ export const Engagement = (props) => {
 					<Box className='page-subheader-right'>
 						{userSelectedCycle && tabSelected === 1 ? (
 							<>
-								<Box className='engage-calender'>
+								<Box className='range-selector-calender'>
 									<ReactDateRangePicker
 										type={'ContributorList'}
 										selectedCycleDetails={userSelectedCycle || {}}
@@ -98,7 +98,7 @@ export const Engagement = (props) => {
 									/>
 								</Box>
 								<OKRButton
-									className='btn-circle-blue'
+									className='btn-circle-blue reset-btn'
 									icon={<ResetIcon />}
 									title={'Reset Dates'}
 									handleClick={resetCalendarDate}

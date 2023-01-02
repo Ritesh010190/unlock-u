@@ -83,15 +83,29 @@ export const CreateComment = (props: any) => {
 	};
 	return (
 		<>
-			<Box>
-				{editCommentId === 0 && <CreateCommentForm getComments={getComments} recognitionId={props.recognitionId}/>}
+			<Box className='recog-post-comment-list'>
+				<Box className='recog-user-info'>
+					<Box className='user-img'>
+						<Avatar />
+					</Box>
+				</Box>
+				{editCommentId === 0 && <CreateCommentForm getComments={getComments} recognitionId={props.recognitionId} />}
 			</Box>
 			{commentsListData.length > 0 &&
 				commentsListData.map((commentsData: any) => {
 					return commentsData.commentDetailsId === editCommentId ? (
-						<>
-							<CreateCommentForm getComments={getComments} commentsData={commentsData} recognitionId={props.recognitionId}/>
-						</>
+						<Box className='recog-post-comment-list'>
+							<Box className='recog-user-info'>
+								<Box className='user-img'>
+									<Avatar />
+								</Box>
+							</Box>
+							<CreateCommentForm
+								getComments={getComments}
+								commentsData={commentsData}
+								recognitionId={props.recognitionId}
+							/>
+						</Box>
 					) : (
 						<Box className='recog-post-comment-list'>
 							<Box className='recog-user-info'>
