@@ -131,16 +131,16 @@ export const RecognizeList = (props: any) => {
 		);
 
 		if (Boolean(response) && response.data.status === 200) {
-			/* enqueueSnackbar(t('conversationDeleted'), {
+			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 				variant: 'success',
 				autoHideDuration: 5000,
-			}); */
+			});
 			props.getAllOrgRecognize(1, 10, props.isMyPost);
 		} else {
-			/* enqueueSnackbar(t('someErrorOccurred'), {
+			 enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
 				autoHideDuration: 5000,
-			}); */
+			}); 
 		}
 	};
 	const handleDialogCancelClick = (e: any, type: any) => {
@@ -177,7 +177,7 @@ export const RecognizeList = (props: any) => {
 				/>
 			);
 		}
-		return <img className='post-with-badge' alt='Rockstar' src={rockStar} />;
+		return <></>;
 	};
 
 	const editSubmit = () => {
