@@ -197,7 +197,7 @@ body {
 		}
 		&:hover,
 		&.Mui-selected {
-			background-color: #d5e7fd;
+			background-color: $color-expanded-tiles;
 			border-color: $color-primary1;
 			svg {
 				path {

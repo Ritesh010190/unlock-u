@@ -37,6 +37,7 @@ import {
 	ENGAGE,
 	DASHBOARD,
 	PERFORM,
+	RECOGNIZE,
 } from './app-url';
 import { updateRoute, changeCycleId } from '../action/common';
 import store from '../store/configureStore';
@@ -61,6 +62,7 @@ import Feedback from '../components/Engagement/Feedback';
 import { Engagement } from '../components/Engagement';
 import Home from '../components/HomePage';
 import { Perform } from '../components/Perform';
+import { Recognize } from '../components/Recognize';
 // import { GApageView } from './utils';
 
 export default function AppRoutes(props) {
@@ -470,6 +472,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path={TEAM_VIEW} exact component={TeamView} />
 				<PrivateRoute path={ENGAGE} exact component={Engagement} />
 				<PrivateRoute path={PERFORM} exact component={Perform} />
+				<PrivateRoute path={RECOGNIZE} exact component={Recognize} />
 			</RenderRoute>
 		</Switch>
 	);

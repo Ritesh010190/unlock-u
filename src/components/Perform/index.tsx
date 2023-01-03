@@ -31,9 +31,6 @@ export const Perform = (props: any) => {
 
 	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
 
-	const resetCalendarDate = () => {
-		//setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
-	};
 	const handleTabChange = (event: any, newValue: any) => {
 		dispatch(currentDashboardTab(newValue));
 		setTabSelected(newValue);

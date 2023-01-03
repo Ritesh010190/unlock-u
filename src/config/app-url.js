@@ -25,6 +25,7 @@ export const UNAUTHORIZED = '/unauthorized';
 export const FEEDBACK = '/feedback';
 export const ENGAGE = '/engage';
 export const PERFORM = '/perform';
+export const RECOGNIZE = '/recognize';
 export const USER_ROUTES = [
 	'admin',
 	'unlock-me',
@@ -63,4 +64,5 @@ export const VALID_ROUTES = [
 	'engage',
 	'dashboard',
 	'perform',
+	'recognize',
 ];
