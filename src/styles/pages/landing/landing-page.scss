@@ -347,6 +347,9 @@
 			left: 0px;
 			top: 0px;
 			@include custom-scrollbar;
+			li {
+				margin-bottom: 7px;
+			}
 			.courses-content {
 				h4 {
 					max-width: 100%;
@@ -390,9 +393,20 @@
 			display: none;
 		}
 	}
+	.slick-track {
+		display: flex;
+	}
 	.slick-slide {
+		height: inherit;
+		> div {
+			height: 100%;
+		}
 		.slider-row {
 			padding: 0 10px;
+			height: 100%;
+			.slider-row-inner {
+				height: 100%;
+			}
 		}
 	}
 	.course-list {
@@ -415,6 +429,8 @@
 		}
 		.courses-content {
 			width: 100%;
+			height: calc(100% - 140px);
+			padding: 0px;
 			h4 {
 				margin-bottom: 10px;
 			}
