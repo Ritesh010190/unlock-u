@@ -10,6 +10,7 @@ import {
     fameBadgesApi,
     allLikeRecognitionApi,
     getAllRecogTeamsApi,
+    getAllTeamDataApi,
 } from '../services/RecognizeService';
 import {
 	likeConversationAPI
@@ -108,6 +109,11 @@ export const getLikesList = (data) => {
 export const getTeamsByEmployeeList = (data) => {
 	return () => {
 		return getAllRecogTeamsApi(data);
+	};
+};
+export const getAllTeamData = (data) => {
+	return () => {
+		return getAllTeamDataApi(data);
 	};
 };
 export const saveCommentsPost = (data) => {
