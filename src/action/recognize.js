@@ -9,6 +9,7 @@ import {
     updateRecognizationPostAPI,
     fameBadgesApi,
     allLikeRecognitionApi,
+    getAllRecogTeamsApi,
 } from '../services/RecognizeService';
 import {
 	likeConversationAPI
@@ -102,6 +103,11 @@ export const deleteCommentsPost = (data) => {
 export const getLikesList = (data) => {
 	return () => {
 		return allLikeRecognitionApi(data);
+	};
+};
+export const getTeamsByEmployeeList = (data) => {
+	return () => {
+		return getAllRecogTeamsApi(data);
 	};
 };
 export const saveCommentsPost = (data) => {
