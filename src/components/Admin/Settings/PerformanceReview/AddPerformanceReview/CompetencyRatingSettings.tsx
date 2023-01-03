@@ -181,7 +181,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 															className='action-btn'
 															icon={<ChangeTemplateIcon />}
 															disabled={
-																type === 'Add'
+																type === 'Add' || type === 'Clone'
 																	? false
 																	: type === 'Edit' && editableDetails?.status === 1
 																	? false
@@ -191,7 +191,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 															}
 															buttonType={'disableButtonTooltip'}
 															title={
-																type === 'Add'
+																type === 'Add' || type === 'Clone'
 																	? t('changeRatingForm')
 																	: type === 'Edit' && editableDetails?.status === 1
 																	? t('changeRatingForm')
@@ -270,10 +270,14 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 															className='action-btn'
 															icon={<ChangeTemplateIcon />}
 															disabled={
-																type === 'Add' ? false : type === 'Edit' && editableDetails?.status === 1 ? false : true
+																type === 'Add' || type === 'Clone'
+																	? false
+																	: type === 'Edit' && editableDetails?.status === 1
+																	? false
+																	: true
 															}
 															title={
-																type === 'Add'
+																type === 'Add' || type === 'Clone'
 																	? t('changeRatingForm')
 																	: type === 'Edit' && editableDetails?.status === 1
 																	? t('changeRatingForm')
