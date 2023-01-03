@@ -29,8 +29,9 @@ export const getVersionDetailsAPI = () => getRequest(`${GET_VERSION_DETAILS}`);
 
 //User Version
 export const getUserVersionAPI = () => getRequest(`${USER_VERSION}`);
-export const updateUserVersionAPI = (data) => postRequest(`${USER_VERSION}?versionId=${data}`);
+export const updateUserVersionAPI = (data) => postRequest(`${USER_VERSION}?${data}`);
 
 export const getRecommendedCoursesApi = (data) => postRequest(`${GET_RECOMMENDED_COURSES}`, data);
 export const getDashboardWidgetDataApi = (data) => getRequest(`${DASHBOARD_WIDGET_DATA}`);
-export const getLandingFeedbackRequest1On1CountApi = (data) => getRequest(`${DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE}?employeeId=${data}`);
+export const getLandingFeedbackRequest1On1CountApi = (data) =>
+	getRequest(`${DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE}?employeeId=${data}`);

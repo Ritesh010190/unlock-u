@@ -148,7 +148,7 @@ export const Header: React.FC<any> = (props) => {
 					<AppBar className='app-header' position='fixed' onClick={checkDrawer}>
 						<Toolbar>
 							<Box className='header-left'>
-								{userVersion?.showTooltip ? (
+								{userVersion?.showTooltip || userVersion?.isRead ? (
 									<Tooltip
 										open={true}
 										title={
