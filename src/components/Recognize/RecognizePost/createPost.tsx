@@ -35,6 +35,7 @@ import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
 import { searchEmployee } from '../../../action/search';
 import { EmployeeSearch } from './EmployeeSearch';
 import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
+import { useSnackbar } from 'notistack';
 
 export const CreatePost = (props: any) => {
 	const { recognizeData } = props;
@@ -45,6 +46,7 @@ export const CreatePost = (props: any) => {
 	const [focussed, setFocussed] = React.useState<boolean>(false);
 	const [imageList, setImageList] = useState<any[]>([]); // test
 	const loggedInUserDetail = getUserDetails();
+	const { enqueueSnackbar } = useSnackbar();
 
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
@@ -142,6 +144,10 @@ export const CreatePost = (props: any) => {
 			 response = await dispatch(saveRecognizePost(data));
 		}
 			if (response.data.status === Enums.STATUS_SUCCESS) {
+				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
 				dispatch(showLoader(false));
 				props.getAllOrgRecognize();
 				resetForm({});
@@ -256,3 +262,4 @@ export const CreatePost = (props: any) => {
 		</Box>
 	);
 };
+
