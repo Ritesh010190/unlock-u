@@ -373,7 +373,7 @@ const GlobalSearch = (props) => {
 					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
 					selected={initial.selected}
 					labelKey={(option) => `${option.firstName} ${option.lastName}`}
-					inputProps={{ id: customId ? customId : 'src-input-field' }}
+					inputProps={{ id: customId ? customId : 'src-input-field', 'aria-label': 'search' }}
 					renderMenuItemChildren={(option, props) => {
 						if (option.length === 0) {
 							return null;
