@@ -394,7 +394,7 @@
 		}
 	}
 	.slick-track {
-		display: flex;
+		@include flex;
 	}
 	.slick-slide {
 		height: inherit;
