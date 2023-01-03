@@ -462,7 +462,7 @@
 				position: relative;
 				.MuiInputBase-input {
 					box-sizing: border-box;
-					width: calc(100% - 206px);
+					//width: calc(100% - 206px);
 					background-color: transparent;
 				}
 				&.Mui-focused {
@@ -471,10 +471,15 @@
 					}
 				}
 				.MuiInputAdornment-root {
-					height: auto;
-					position: absolute;
-					right: 10px;
-					top: 5px;
+					// height: auto;
+					// position: absolute;
+					// right: 10px;
+					// top: 5px;
+					svg {
+						path {
+							fill: $color-primary1;
+						}
+					}
 					.MuiTypography-body1 {
 						font-size: $font-size-h5;
 						color: rgba($color-primary2, 0.5);

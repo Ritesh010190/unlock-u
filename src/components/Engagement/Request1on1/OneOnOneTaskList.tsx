@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
 
 export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -16,18 +16,21 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 				fullWidth
 				className={`accomplish-answer ${props.editorText ? 'accomplish-ans-edit' : ''}`}
 				id='accomplish-answer'
-				placeholder={t('typeToLinkKrLevel')}
+				placeholder={t('Create a Task')}
 				//value={editorText}
 				//onChange={handleTaskOnChange}
-				// InputProps={{
-				// 	endAdornment: linkedKr?.keyDescription ? (
-				// 		''
-				// 	) : (
-				// 		<InputAdornment position='start'>{t('typeToLinkLevel')}</InputAdornment>
-				// 	),
-				// }}
-				//onKeyDown={handleEnterClick}
-				// onFocus={checkIfEditMode}
+				InputProps={{
+					startAdornment: (
+						<InputAdornment position='start'>
+							<AddIconSvg />
+						</InputAdornment>
+					),
+					'aria-label': t('formNamePlaceHolder'),
+					disableUnderline: true,
+				}}
+				InputLabelProps={{
+					shrink: true,
+				}}
 			/>
 			{/* {editorText && ( */}
 			<Box className='accomplish-task-actions'>
