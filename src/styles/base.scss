@@ -51,6 +51,7 @@
 
 //other
 @import './globalComponents.scss';
+@import './pages/admin/tabsHeader.scss';
 
 .wrapper-container {
 	padding: 0 0 3em;
@@ -1536,5 +1537,10 @@ body {
 	&.checked-no-data {
 		background: $color-checked-in-missed;
 		border-color: $color-checked-in-missed;
+	}
+}
+body {
+	iframe {
+		display: none !important;
 	}
 }

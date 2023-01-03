@@ -20,7 +20,7 @@ import {
 import AssessmentImg from '../../images/assessment-pending-img.svg';
 import { DashboardToDoCourses } from './DashboardToDoCourses';
 import { DashboardRecommendedCourses } from './DashboardRecommendedCourses';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { checkDetailsDashboard } from '../../action/myGoal';
 import {
 	currentDashboardTab,
@@ -32,7 +32,7 @@ import {
 } from '../../action/common';
 import { getMywalloffamedashboard } from '../../action/cfr';
 import { ENGAGE, HOME, PERFORM, REPORTS } from '../../config/app-url';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import Header from '../../containers/Header';
 
 const Home: React.FC<any> = (props: any) => {
@@ -47,11 +47,12 @@ const Home: React.FC<any> = (props: any) => {
 	const [isDataLoaded, setIsDataLoaded] = useState(false);
 	const [coursesDataLoaded, setCoursesDataLoaded] = useState(false);
 	const [trendingCoursesLoaded, setTrendingCoursesLoaded] = useState(false);
+	const { userImpersonated } = useSelector((state: any) => state.commonReducer);
 
 	useEffect(() => {
 		getCheckinDetails();
 		getDashboardTilesData();
-	}, []);
+	}, [userImpersonated]);
 
 	const getCheckinDetails = async () => {
 		dispatch(showLoader(true));
@@ -86,6 +87,7 @@ const Home: React.FC<any> = (props: any) => {
 			props.switchUser(e, 'user', ENGAGE);
 		} else if (route === 'feedBackRequest') {
 			removeLocalStorageItem('backUrl');
+			setLocalStorageItem('activeFeedbackStateBox', 4);
 			dispatch(currentEngageTabs(1));
 			dispatch(updateRoute(ENGAGE));
 			props.switchUser(e, 'user', ENGAGE);
@@ -99,6 +101,12 @@ const Home: React.FC<any> = (props: any) => {
 			dispatch(currentDashboardTab(1));
 			dispatch(updateRoute(PERFORM));
 			props.switchUser(e, 'user', PERFORM);
+		} else if (route === 'requestOneOnOne') {
+			removeLocalStorageItem('backUrl');
+			setLocalStorageItem('requestOneOnOneRedirect', 1);
+			dispatch(currentEngageTabs(3));
+			dispatch(updateRoute(ENGAGE));
+			props.switchUser(e, 'user', ENGAGE);
 		}
 	};
 
@@ -127,11 +135,13 @@ const Home: React.FC<any> = (props: any) => {
 	};
 
 	return (
-		<Box key={userDetail?.emailId}>
+		<Box key={userDetail?.employeeId}>
 			<Box className='page-subheader page-subheader-dashboard'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'></Box>
-					<Box className='page-subheader-right'>{/* <Header {...props} fromTab={true} isDashboard={true} /> */}</Box>
+					<Box className='page-subheader-right'>
+						<Header {...props} fromTab={true} isDashboard={true} />
+					</Box>
 				</Box>
 			</Box>
 			<Box className='landing-container pad-container'>
@@ -262,14 +272,14 @@ const Home: React.FC<any> = (props: any) => {
 				>
 					<Box className='recommended-courses white-box'>
 						<Box className='recommended-head'>
-							<Typography variant='h4' className='font-weight-normal'>
+							<Typography variant='h5' className='font-weight-normal'>
 								{t('recommendedCourses')}
 							</Typography>
 						</Box>
 						<DashboardRecommendedCourses {...props} setCoursesDataLoaded={setCoursesDataLoaded} />
 					</Box>
 					<Box className='to-do-courses white-box'>
-						<Typography variant='h4' className='font-weight-normal'>
+						<Typography variant='h5' className='font-weight-normal'>
 							{t('toDoCourses')}
 						</Typography>
 						<DashboardToDoCourses {...props} setTrendingCoursesLoaded={setTrendingCoursesLoaded} />

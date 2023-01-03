@@ -46,9 +46,9 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 						{icon || ''}
 						<Typography variant='h2'>
 							{type === 'requestOneOnOne' ? (
-								<>{feebackData?.feedbackRequestPending || 0}</>
-							) : type === 'feedBackRequest' ? (
 								<>{feebackData?.request1On1 || 0}</>
+							) : type === 'feedBackRequest' ? (
+								<>{feebackData?.feedbackRequestPending || 0}</>
 							) : type === 'taskLeft' ? (
 								<>{checkInData?.taskCount || 0}</>
 							) : isAssessment ? (

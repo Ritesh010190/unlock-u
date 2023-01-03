@@ -4,34 +4,42 @@ import { getFullName, getRandomBackgroundColor, getRandomColor, getUserName } fr
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
-import { ALIGNMENTMAPS, HOME, USER_VIEW } from '../../config/app-url';
+import { ALIGNMENTMAPS, DASHBOARD, HOME, USER_VIEW } from '../../config/app-url';
 import { PersonalFeedbackAction } from '../PersonalFeedback/PersonalFeedbackAction';
-import { useHistory } from 'react-router-dom';
+import { useHistory, useLocation } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { currentDashboardTab } from '../../action/common';
 
 export const PeopleHeader: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const { currentUser, listOkrResult, listOkrStatusResult, isTeamHeader, userDetail } = props;
 	const history: any = useHistory();
-
+	const location: any = useLocation();
+	const dispatch = useDispatch();
 	const { okrStatusDetails } = listOkrStatusResult;
 	const goBack = () => {
-		history.pop();
-		// removeLocalStorageItem('currentUser');
-		// removeLocalStorageItem('currentOrganisation');
-		// // props.updatedOrganizationList();
-		// props.resetOkr();
-		// const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
-		// if (props.prevRoute && props.prevRoute !== USER_VIEW) {
-		// 	props.history.push(props.prevRoute);
-		// 	props.updateRoute(props.prevRoute);
-		// } else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
-		// 	props.currentDashboardTab(5);
-		// 	props.history.push(HOME);
-		// 	props.updateRoute(HOME);
-		// } else {
-		// 	props.history.push(HOME);
-		// 	props.updateRoute(HOME);
-		// }
+		if (location?.state?.route) {
+			dispatch(currentDashboardTab(0));
+			props.history.push(location.state.route);
+			props.updateRoute(location.state.route);
+		} else {
+			removeLocalStorageItem('currentUser');
+			removeLocalStorageItem('currentOrganisation');
+			// props.updatedOrganizationList();
+			props.resetOkr();
+			const backUrl = JSON.parse(getLocalStorageItem('backUrl') || '{}');
+			if (props.prevRoute && props.prevRoute !== USER_VIEW) {
+				props.history.push(props.prevRoute);
+				props.updateRoute(props.prevRoute);
+			} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
+				props.currentDashboardTab(5);
+				props.history.push(HOME);
+				props.updateRoute(HOME);
+			} else {
+				props.history.push(HOME);
+				props.updateRoute(HOME);
+			}
+		}
 	};
 	const getStatusName = (code: any, statusName: any) => {
 		return (

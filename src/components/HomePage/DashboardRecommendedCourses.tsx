@@ -4,18 +4,21 @@ import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { TimeIcon } from '../../config/svg/CommonSvgIcon';
 import { BackArrow } from '../../config/svg/GlobalSvg';
-import { getUserDetails } from '../../config/utils';
+import { getUserDetails, openPost, unlockEncryptString } from '../../config/utils';
 import { BaseUnlockUToken, UnlockUServer } from '../../config/url';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { FREE_COURSES_UNLOCKU_TOCKEN, LEARNINGU, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	const { setCoursesDataLoaded } = props;
 	const loginUser = getUserDetails();
 	const { t } = useTranslation();
 	const [recommendedCourses, setRecommendedCourses] = useState([]);
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	let timeFormat = (n: any) => `0${(n / 60) ^ 0}`.slice(-2) + ':' + ('0' + (n % 60)).slice(-2);
 
 	useEffect(() => {
@@ -25,7 +28,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	const getCourses = () => {
 		let data: any = new FormData();
 		data.append('wstoken', BaseUnlockUToken);
-		data.append('wsfunction', 'core_user_get_free_or_featured_courses');
+		data.append('wsfunction', FREE_COURSES_UNLOCKU_TOCKEN);
 		data.append('wsrestformat', 'json');
 		data.append('username', loginUser.emailId);
 		data.append('typeflag', 0);
@@ -65,7 +68,15 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	};
 
 	const handleViewCourse = (e: any, courseLink: any) => {
-		window.open(courseLink, '_blank');
+		const username = unlockEncryptString(tenantData.userEmail);
+		const company_identifier = unlockEncryptString(tenantData.tenantId);
+		const static_token = unlockEncryptString(UNLOCKUTOKEN);
+		const app_name = unlockEncryptString(UNLOCKAPPNAME);
+		const course_accesslink = unlockEncryptString(encodeURI(courseLink));
+		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}&course_link=${course_accesslink}`;
+		const params: any = [];
+		params['requestParams'] = payloadToSend;
+		openPost(LEARNINGU, params);
 	};
 
 	return (
@@ -93,16 +104,16 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 										<Box className='content-bottom'>
-											<Box className='courses-status'>
-												<Typography variant='h6'>
-													{course.content_duration > 0 && (
+											{course.content_duration > 0 && (
+												<Box className='courses-status'>
+													<Typography variant='h6'>
 														<>
 															<TimeIcon />
 															{course.content_duration ? `${timeFormat(course.content_duration)} mins` : ''}
 														</>
-													)}
-												</Typography>
-											</Box>
+													</Typography>
+												</Box>
+											)}
 											<OKRButton
 												handleClick={(e) => handleViewCourse(e, course.course_link)}
 												className='btn-link view-course-btn'

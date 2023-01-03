@@ -20,7 +20,7 @@ import { USER_ROLE_ID } from '../../../../config/users';
 import { getUserDetails, GAevent, isTrialVersion } from '../../../../config/utils';
 import { getLocalStorageItem } from '../../../../services/StorageService';
 import { useDispatch } from 'react-redux';
-import { performanceCycleActiveCycle } from '../../../../action/adminSettings';
+import { isNewPerformanceRole, performanceCycleActiveCycle } from '../../../../action/adminSettings';
 import AlertDialog from '../../../Common/Dialog';
 
 export const CreateUser: React.FC<any> = (props) => {
@@ -83,10 +83,23 @@ export const CreateUser: React.FC<any> = (props) => {
 			setRoleChangeModalProps({ open: false, type: '', message: '' });
 		}
 	};
+	const checkChangedRoleIsNewRole = async (performanceRoleName: string) => {
+		if (performanceRoleName) {
+			const requestParams = `performanceRole=${performanceRoleName}`;
+			const resp: any = await dispatch(isNewPerformanceRole(requestParams));
+			if (resp && resp?.data && resp?.data?.status === 200) {
+				return resp?.data?.entity || false;
+			} else {
+				return false;
+			}
+		} else {
+			return false;
+		}
+	};
 	/**
 	 * Handle drawer actions
 	 */
-	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+	const handleDrawerClose = async (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
 			if (selectedAddNewUserTab === 0) {
@@ -94,7 +107,12 @@ export const CreateUser: React.FC<any> = (props) => {
 				isTrialVersion() && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
 
 				const createUserPayload: any = prepareApiPayload(userFormData);
-				if (isEditForm && createUserPayload?.performanceRoleName !== editUserDetails.performanceRoleName) {
+				const isNewPerformanceRole = await checkChangedRoleIsNewRole(createUserPayload?.performanceRoleName);
+				if (
+					isEditForm &&
+					createUserPayload?.performanceRoleName !== editUserDetails.performanceRoleName &&
+					isNewPerformanceRole
+				) {
 					setRoleChangeModalProps({
 						open: true,
 						event: event,

@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Box, List, ListItem, Typography } from '@material-ui/core';
+import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { TimeIcon } from '../../config/svg/CommonSvgIcon';
 import { BaseUnlockUToken, UnlockUServer } from '../../config/url';
 import { BackArrow } from '../../config/svg/GlobalSvg';
-import { getUserDetails } from '../../config/utils';
+import { getUserDetails, openPost, unlockEncryptString } from '../../config/utils';
 import moment from 'moment';
+import { LEARNINGU, TRENDING_COURSES_UNLOCKU_TOCKEN, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 	const { setTrendingCoursesLoaded } = props;
@@ -14,6 +16,7 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 	const [trendingCourses, setTrendingCourses] = useState([]);
 	const loginUser = getUserDetails();
 	let timeFormat = (n: any) => `0${(n / 60) ^ 0}`.slice(-2) + ':' + ('0' + (n % 60)).slice(-2);
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	useEffect(() => {
 		getTrendingCourses();
 	}, []);
@@ -21,7 +24,7 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 	const getTrendingCourses = () => {
 		let data: any = new FormData();
 		data.append('wstoken', BaseUnlockUToken);
-		data.append('wsfunction', 'core_user_get_trending_courses');
+		data.append('wsfunction', TRENDING_COURSES_UNLOCKU_TOCKEN);
 		data.append('wsrestformat', 'json');
 		data.append('username', loginUser.emailId);
 		//used fetch because of cors error
@@ -41,7 +44,15 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 	};
 
 	const handleViewCourse = (e: any, courseLink: any) => {
-		window.open(courseLink, '_blank');
+		const username = unlockEncryptString(tenantData.userEmail);
+		const company_identifier = unlockEncryptString(tenantData.tenantId);
+		const static_token = unlockEncryptString(UNLOCKUTOKEN);
+		const app_name = unlockEncryptString(UNLOCKAPPNAME);
+		const course_accesslink = unlockEncryptString(encodeURI(courseLink));
+		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}&course_link=${course_accesslink}`;
+		const params: any = [];
+		params['requestParams'] = payloadToSend;
+		openPost(LEARNINGU, params);
 	};
 
 	const formatInDate = (timeStamp: any) => {
@@ -59,7 +70,14 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 								<img src={course.image_path} alt='course-img' />
 							</Box>
 							<Box className='courses-content'>
-								<Typography variant='h4'>{course.fullname}</Typography>
+								{course.fullname.length > 22 ? (
+									<Tooltip arrow title={course.fullname} aria-label='Course Name'>
+										<Typography variant='h4'>{course.fullname.substring(0, 22)}...</Typography>
+									</Tooltip>
+								) : (
+									<Typography variant='h4'>{course.fullname}</Typography>
+								)}
+
 								<Box className='content-bottom'>
 									<Box className='courses-status'>
 										{course.batch_startdate ? (

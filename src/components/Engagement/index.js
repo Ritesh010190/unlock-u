@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { Badge, Box, IconButton, Typography, Tooltip } from '@material-ui/core';
 import moment from 'moment';
 import Feedback from './Feedback';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { Enums } from '../../config/enums';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import { EngagementTabs } from './EngagementTabs';
@@ -14,6 +14,9 @@ import WeeklyCheckIns from '../../containers/WeeklyCheckIns';
 import { currentEngageTabs } from '../../action/common';
 import '../../styles/pages/engagement/feedback.scss';
 import { getUserDetails } from '../../config/utils';
+import { Request1on1 } from './Request1on1';
+import Notification from '../../containers/Notification';
+import Header from '../../containers/Header';
 
 export const Engagement = (props) => {
 	const { userSelectedCycle, currentEngageTab } = useSelector((state) => state.commonReducer);
@@ -27,12 +30,14 @@ export const Engagement = (props) => {
 	const userDetail = getUserDetails();
 
 	const [selectedDateRange, setSelectedDateRange] = useState(null);
+	const [isDateRangeChanged, setIsDateRangeChanged] = useState(false);
 	const [tabSelected, setTabSelected] = useState(1);
 
 	const resetCalendarDate = () => {
 		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
 	};
 	const handleTabChange = (event, newValue) => {
+		resetCalendarDate();
 		dispatch(currentEngageTabs(newValue));
 		setTabSelected(newValue);
 	};
@@ -58,7 +63,7 @@ export const Engagement = (props) => {
 
 	return (
 		<>
-			<Box className='page-subheader' id='page-engagement-subheader'>
+			<Box className='page-subheader page-engagement-subheader' id='page-engagement-subheader'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
 						<Box className='page-subheader-title'>
@@ -67,46 +72,51 @@ export const Engagement = (props) => {
 						<EngagementTabs tabSelected={tabSelected} handleTabChange={handleTabChange} {...props} />
 					</Box>
 					<Box className='page-subheader-right'>
-						{userSelectedCycle && tabSelected === 1 ? (
-							<>
-								<Box className='engage-calender'>
-									<ReactDateRangePicker
-										type={'ContributorList'}
-										selectedCycleDetails={userSelectedCycle || {}}
-										startDateValue={startDateValue || new Date()}
-										endDateValue={currentDate || new Date()}
-										minimumDate={
-											userDetail && userDetail?.organisationCreatedOnDate
-												? new Date(userDetail?.organisationCreatedOnDate)
-												: startDateValue
-												? new Date(startDateValue)
-												: new Date()
-										}
-										maximumDate={currentDate ? new Date(currentDate) : new Date()}
-										handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
-											range && setSelectedDateRange(range);
-										}}
-										isDateRangeTextFieldVisible={true}
-										isOnlyDueDateVisible={false}
-										allCycleDetails={[]}
-										isCycleVisible={false}
-										isEndOfMonthVisible={false}
-										numberOfCalendars={Enums.TWO}
-										selectionType={'range'}
-										selectedDateRange={selectedDateRange}
-										setSelectedDateRange={setSelectedDateRange}
+						<Box className='page-subheader-right-inner'>
+							{userSelectedCycle && (tabSelected === 1 || tabSelected === 3) ? (
+								<>
+									<Box className='range-selector-calender'>
+										<ReactDateRangePicker
+											type={'ContributorList'}
+											selectedCycleDetails={userSelectedCycle || {}}
+											startDateValue={startDateValue || new Date()}
+											endDateValue={currentDate || new Date()}
+											minimumDate={
+												userDetail && userDetail?.organisationCreatedOnDate
+													? new Date(userDetail?.organisationCreatedOnDate)
+													: startDateValue
+													? new Date(startDateValue)
+													: new Date()
+											}
+											maximumDate={currentDate ? new Date(currentDate) : new Date()}
+											handleDateSelection={(range, start, end, selectionType, isCycleChanged) => {
+												range && setIsDateRangeChanged(true);
+												range && setSelectedDateRange(range);
+											}}
+											isDateRangeTextFieldVisible={true}
+											isOnlyDueDateVisible={false}
+											allCycleDetails={[]}
+											isCycleVisible={false}
+											isEndOfMonthVisible={false}
+											numberOfCalendars={Enums.TWO}
+											selectionType={'range'}
+											selectedDateRange={selectedDateRange}
+											setSelectedDateRange={setSelectedDateRange}
+										/>
+									</Box>
+									<OKRButton
+										className='btn-circle-blue reset-btn'
+										icon={<ResetIcon />}
+										title={'Reset Dates'}
+										handleClick={resetCalendarDate}
 									/>
-								</Box>
-								<OKRButton
-									className='btn-circle-blue'
-									icon={<ResetIcon />}
-									title={'Reset Dates'}
-									handleClick={resetCalendarDate}
-								/>
-							</>
-						) : (
-							<></>
-						)}
+								</>
+							) : (
+								<></>
+							)}
+
+							<Header {...props} fromTab={true} isEngage={true} />
+						</Box>
 					</Box>
 				</Box>
 			</Box>
@@ -115,10 +125,17 @@ export const Engagement = (props) => {
 					<></>
 				</EngagementTabPanel>
 				<EngagementTabPanel value={tabSelected} index={1}>
-					{selectedDateRange && <Feedback {...props} selectedDateRange={selectedDateRange} />}
+					{selectedDateRange ? <Feedback {...props} selectedDateRange={selectedDateRange} /> : <></>}
 				</EngagementTabPanel>
 				<EngagementTabPanel value={tabSelected} index={2}>
 					<WeeklyCheckIns checkInResult={checkInData} />
+				</EngagementTabPanel>
+				<EngagementTabPanel value={tabSelected} index={3}>
+					{selectedDateRange ? (
+						<Request1on1 {...props} selectedDateRange={selectedDateRange} isDateRangeChanged={isDateRangeChanged} />
+					) : (
+						<></>
+					)}
 				</EngagementTabPanel>
 			</Box>
 		</>

@@ -316,6 +316,7 @@ export const PERFORMANCE_CYCLE_OVERLAP = `${UserManagement}/PerformanceCycle/Ove
 export const PERFORMANCE_CYCLE_LINKED_FORM = `${UserManagement}/PerformanceCycle/GetLinkedForm`;
 export const PERFORMANCE_CYCLE_CYCLE = `${UserManagement}/PerformanceCycle/Cycle`;
 export const PERFORMANCE_CYCLE_ACTIVE_CYCLE = `${UserManagement}/PerformanceCycle/ActiveCycle`;
+export const IS_NEW_PERFORMANCE_ROLE = `${UserManagement}/PerformanceAlert/IsNewPerformanceRole`;
 // Performance Role API url list
 export const PERFORMANCE_ROLE_DETAIL = `${UserManagement}/PerformanceRole`;
 export const PERFORMANCE_ROLE_ASSIGNED = `${UserManagement}/PerformanceRole/Assigned`;
@@ -346,6 +347,34 @@ export const GET_SNAPSHOT_DATA = `${UserManagement}/PerformanceCycleEmployee/All
 export const SAVE_SELF_ASSESSMENT = `${UserManagement}/Assessment`;
 export const IS_USER_EXLUDED = `${UserManagement}/PerformanceCycleEmployee/IsExcluded`;
 
+/**
+ * Request 1-On-1 related API urls
+ */
+export const GET_ONE_ON_ONE_REQUEST_LIST = `${FEEDBACK_BASE_URL}/OneToOne/OneToOne`;
+export const ONE_ON_ONE_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne`;
+export const ONE_ON_ONE_LAUNCH_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/Launch`;
+export const ONE_ON_ONE_LAUNCH_DATE_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/LaunchDate`;
+export const ONE_ON_ONE_TEAM_DETAILS = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneTeamDetails`;
+export const GET_USER_NOTES = `${okrNote}/notes/UserNotes`;
+
 export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
 export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;
 export const DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/LandingFeedbackRequest1On1Count`;
+
+//Recognize
+export const GET_ALL_RECOGNIZATION = `${okrConversation}/recognition/OrgRecognition`;
+export const SAVE_RECOGNIZATION = `${okrConversation}/recognition`;
+export const GET_ALL_BADGES = `${okrConversation}/recognition/badges`;
+export const DELETE_RECOGNIZE_POST = `${okrConversation}/recognition`;
+export const SAVE_COMMENTS = `${okrConversation}/recognition/Comments`;
+export const GET_ALL_COMMENTS = `${okrConversation}/recognition/Comments`;
+export const DELETE_COMMENT_POST = `${okrConversation}/recognition/Comments`;
+export const UPDATE_RECOGNIZE_POST = `${okrConversation}/recognition`;
+export const GET_ALL_FAME_BADGES = `${okrConversation}/recognition/mywalloffame`;
+export const GET_LIKE_RECOGNIZE = `${okrConversation}/recognition/RecognitionLike`;
+
+
+
+
+
+

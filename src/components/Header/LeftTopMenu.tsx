@@ -20,7 +20,17 @@ import {
 import { useTranslation } from 'react-i18next';
 import { LeftMenuItem } from './LeftMenuItem';
 import { CheckInsIcon, DirectReportsIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
-import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS, DASHBOARD, FEEDBACK, ENGAGE, PERFORM } from '../../config/app-url';
+import {
+	HOME,
+	ALIGNMENTMAPS,
+	ADMIN,
+	REPORTS,
+	DASHBOARD,
+	FEEDBACK,
+	ENGAGE,
+	PERFORM,
+	RECOGNIZE,
+} from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
@@ -58,6 +68,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 			props.currentDashboardTab(tabToOpen);
 			props.updateRoute(PERFORM);
 			props.switchUser(e, 'user', PERFORM);
+		} else if (routeToOpen === RECOGNIZE) {
+			props.currentDashboardTab(tabToOpen);
+			props.updateRoute(RECOGNIZE);
+			props.switchUser(e, 'user', RECOGNIZE);
 		} else {
 			removeLocalStorageItem('backUrl');
 			props.currentDashboardTab(tabToOpen);
@@ -279,6 +293,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											</Typography>
 										</ListItem>
 									)}
+									<ListItem
+										id='one-to-one-link'
+										className={props.currentRoute === ENGAGE && currentEngageTab === 3 ? 'active' : ''}
+										onClick={(e) => handleMenuClick(e, 3, ENGAGE)}
+									>
+										<RequestOneOnOneIcon />
+										<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
+									</ListItem>
 								</List>
 							}
 						/>
@@ -327,14 +349,17 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				{/* <ListItem>
+				<ListItem>
 					<OKRButton
 						icon={<RewardsIcon />}
 						title={t('rewardsLabel')}
 						tooltipPlacement={'right'}
 						id={'recognize-link'}
+						handleClick={(e) => {
+							handleMenuClick(e, 1, RECOGNIZE);
+						}}
 					/>
-				</ListItem> */}
+				</ListItem>
 				{checkSupportPermission(supportModuleLearn) && (
 					<>
 						{tenantData && tenantData.paidServiceTypeId > 0 && (

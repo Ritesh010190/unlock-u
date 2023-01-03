@@ -82,13 +82,15 @@ export const TeamsAssessment = (props: any) => {
 	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
 	const [listFilter, setListFilters] = useState<any>([]);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
-	console.log(performanceCycle);
+
 	useEffect(() => {
-		dispatch(resetTeamAssessmentList());
-		handleBack();
-		dispatch(showLoader(true));
-		// setUserList([]);
-		getTeamAssessList();
+		if (performanceCycle?.performanceCycleId) {
+			dispatch(resetTeamAssessmentList());
+			handleBack();
+			dispatch(showLoader(true));
+			// setUserList([]);
+			getTeamAssessList();
+		}
 	}, [performanceCycle]);
 
 	useEffect(() => {
@@ -723,7 +725,7 @@ export const TeamsAssessment = (props: any) => {
 																						user.finalRatingId <= 0 ? (
 																							<OKRButton
 																								className={'btn-link'}
-																								text={t('takeAssessment')}
+																								text={t('takeFinalAssessment')}
 																								handleClick={(e: any) => {
 																									teamTakeAssessment(e, user, true);
 																								}}

@@ -69,14 +69,14 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 					<Typography variant='h6'>{t('myProgressLabel')}</Typography>
 					<ReportsGaugeChart
 						isOrgReport={true}
-						progress={myProgress?.myProgress}
+						progress={okrData?.avgScore}
 						// memberCount={orgData?.entity?.memberCount}
 						okrCount={okrData?.okrCount}
 						krCount={okrData?.keyCount}
 						opacity={0.5}
 						radialCount={Enums.ONE}
 						colors={[`#${okrData.progressCode}`]}
-						labels={['Performance']}
+						labels={['My Progress']}
 						chartHight={'200'}
 						paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
 					/>
@@ -136,7 +136,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 					toolTipPostfix={'%'}
 					//xAxisText={'Weeks'}
 					//yAxisText={'Engagement'}
-					chartHight={'260'}
+					chartHight={'264'}
 					isEngagement={false}
 				/>
 			</Box>
