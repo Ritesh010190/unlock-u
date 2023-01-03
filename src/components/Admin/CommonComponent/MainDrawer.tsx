@@ -81,6 +81,7 @@ export const MainDrawer: React.FC<MainDrawerProps> = (props) => {
 			open={open || false}
 			transitionDuration={DrawerTransitionSetting}
 			keepMounted={false}
+			disableEnforceFocus
 		>
 			{rightCloseBtn && (
 				<Button className='drawer-close-btn' id='drawer-close-btn' onClick={handleDrawerClose}>
