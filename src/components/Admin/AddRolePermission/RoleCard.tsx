@@ -118,7 +118,7 @@ export const RoleCard: React.FC<any> = (props) => {
 										id={`role-name-${roleDetail.roleId}`}
 										placeholder=''
 										fullWidth
-										inputProps={{ maxLength: Enums.MAX_LENGTH_ROLE_NAME }}
+										inputProps={{ maxLength: Enums.MAX_LENGTH_ROLE_NAME, 'aria-label': 'role' }}
 										InputLabelProps={{
 											shrink: true,
 										}}

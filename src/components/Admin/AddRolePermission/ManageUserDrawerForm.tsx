@@ -56,6 +56,9 @@ export const ManageUserDrawerForm: React.FC<any> = (props) => {
 						fullWidth
 						onChange={searchUser}
 						value={searchEmployeeText}
+						inputProps={{
+							'aria-label': 'search',
+						}}
 						InputProps={{
 							startAdornment: (
 								<InputAdornment position='start'>
