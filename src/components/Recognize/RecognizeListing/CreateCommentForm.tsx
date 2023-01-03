@@ -61,6 +61,10 @@ export const CreateCommentForm = (props: any) => {
 				dispatch(showLoader(false));
 				props.getComments();
 				setPostText('');
+				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
 			}
 		}
 	};

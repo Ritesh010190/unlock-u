@@ -8,7 +8,12 @@ import {
     deleteCommentsPostApi,
     updateRecognizationPostAPI,
     fameBadgesApi,
+    allLikeRecognitionApi,
 } from '../services/RecognizeService';
+import {
+	likeConversationAPI
+} from '../services/cfrService';
+
 import {
 	GET_RECOGNIZE_LIST_PENDING,
 	GET_RECOGNIZE_LIST_SUCCESS,
@@ -94,6 +99,11 @@ export const deleteCommentsPost = (data) => {
 		return deleteCommentsPostApi(data);
 	};
 };
+export const getLikesList = (data) => {
+	return () => {
+		return allLikeRecognitionApi(data);
+	};
+};
 export const saveCommentsPost = (data) => {
 	return () => {
 		return saveCommentsApi(data);
@@ -109,6 +119,12 @@ export const getCommentsList = (data) => {
 		return allCommentsListApi(data);
 	};
 }
+
+export const likeRecognization = (data) => {
+	return () => {
+		return likeConversationAPI(data);
+	};
+};
 
 export const deleteRecognizePost = (data) => {
 	return () => {

@@ -3,11 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Badge, Box, ClickAwayListener, Grow, Paper, Popper, Typography } from '@material-ui/core';
 import '../../../styles/pages/recognize/recognition.scss';
 import { OKRButton } from '../../Common/OKRButton';
-import rockStar from '../../../images/rockstar.svg';
-import teamPlayer from '../../../images/team-player.svg';
-import thankYou from '../../../images/thank-you.svg';
 import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
-import { RecognizeBadges } from '../../Common/RecognizeBadges';
 import { useSelector } from 'react-redux';
 
 export const RecognizePostBadges = (props: any) => {

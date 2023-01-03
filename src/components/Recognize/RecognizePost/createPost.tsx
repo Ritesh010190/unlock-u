@@ -68,6 +68,23 @@ export const CreatePost = (props: any) => {
 		}
 	}, [recognizeData]);
 
+	useEffect(() => {
+		if(!(recognizeData && recognizeData.recognitionId)){if (props.selectedUser && props.selectedUser.employeeId) {
+			let editorPrefilledData: any = {};
+			setFocussed(true);
+			editorPrefilledData.selectedUser = [{
+				label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+				value: props.selectedUser.employeeId,
+				employeeId:props.selectedUser.employeeId,
+				imagePath: props.selectedUser.imagePath,
+			}];
+			resetForm(editorPrefilledData);
+		} else{
+			setFocussed(false);
+			resetForm({});
+		}}
+	}, [props.selectedUser]);
+
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
 		return dispatch(searchEmployee(searchStr, page, pageSize));
 	};
@@ -85,6 +102,14 @@ export const CreatePost = (props: any) => {
 		setSelectedUser(data?.selectedUser ? data.selectedUser : []);
 		setActiveBadgeData(data?.activeBadgeData ? data.activeBadgeData : {});
 		setPostText(data?.message ? data.message : '');
+	};
+
+	const onSelectUser = (data: any) => {
+		if(data && data.length === 0 && props.selectedUser && props.selectedUser.employeeId){
+
+		}else{
+			setSelectedUser(data);
+		}
 	};
 	const savePost = async () => {
 		if (validateForm()) {
@@ -120,12 +145,25 @@ export const CreatePost = (props: any) => {
 				dispatch(showLoader(false));
 				props.getAllOrgRecognize();
 				resetForm({});
+				setFocussed(false);
+
 			}
 		}
 	};
 	const onInputFocus = (focus = true) => {
 		setFocussed(focus);
-		resetForm({});
+		if (props.selectedUser && props.selectedUser.employeeId) {
+			let editorPrefilledData: any = {};
+			editorPrefilledData.selectedUser = [{
+				label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+				value: props.selectedUser.employeeId,
+				employeeId:props.selectedUser.employeeId,
+				imagePath: props.selectedUser.imagePath,
+			}];
+			resetForm(editorPrefilledData);
+		} else {
+		resetForm({});}
+		props.setEditRecognizationId && props.setEditRecognizationId(0)
 	};
 	return (
 		<Box className='recog-create-post-wall'>
@@ -154,10 +192,11 @@ export const CreatePost = (props: any) => {
 						{...props}
 						searchCustomEmployee={searchCustomEmployee}
 						selectedUser={selectedUser}
-						setSelectedUser={setSelectedUser}
+						setSelectedUser={onSelectUser}
 						formErrors={formErrors}
 						setFormErrors={setFormErrors}
 						onInputFocus={onInputFocus}
+						//disabled={props.selectedUser && props.selectedUser.employeeId ? true : false}
 					/>
 				</Box>
 				{focussed && (

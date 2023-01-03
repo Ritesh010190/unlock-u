@@ -371,6 +371,8 @@ export const GET_ALL_COMMENTS = `${okrConversation}/recognition/Comments`;
 export const DELETE_COMMENT_POST = `${okrConversation}/recognition/Comments`;
 export const UPDATE_RECOGNIZE_POST = `${okrConversation}/recognition`;
 export const GET_ALL_FAME_BADGES = `${okrConversation}/recognition/mywalloffame`;
+export const GET_LIKE_RECOGNIZE = `${okrConversation}/recognition/RecognitionLike`;
+
 
 
 

@@ -71,6 +71,7 @@ export const EmployeeSearch = (props: any) => {
 					)
 				}
 				onInputFocus={onInputFocus}
+				disabled={props.disabled}
 			/>
 		</>
 	);
