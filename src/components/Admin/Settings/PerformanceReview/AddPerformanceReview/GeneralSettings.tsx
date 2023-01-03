@@ -186,6 +186,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='field-col-2 '>
+						{/* key={`complete_by_date_${new Date().getTime()}`} */}
 						<Box className='helperText-bottom'>
 							<FormLabel id='set-a-duration' component='legend'>
 								<CalendarIcon />
