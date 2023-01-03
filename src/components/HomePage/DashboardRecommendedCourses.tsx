@@ -67,16 +67,14 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		prevArrow: <SamplePrevArrow />,
 	};
 
-
 	const handleViewCourse = (e: any, courseLink: any) => {
-
-		const username = unlockEncryptString(tenantData.userEmail) ;
-		const company_identifier = unlockEncryptString(tenantData.tenantId) ;
-		const static_token =  unlockEncryptString(UNLOCKUTOKEN);
+		const username = unlockEncryptString(tenantData.userEmail);
+		const company_identifier = unlockEncryptString(tenantData.tenantId);
+		const static_token = unlockEncryptString(UNLOCKUTOKEN);
 		const app_name = unlockEncryptString(UNLOCKAPPNAME);
 		const course_accesslink = unlockEncryptString(encodeURI(courseLink));
 		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}&course_link=${course_accesslink}`;
-		const params :any = [];
+		const params: any = [];
 		params['requestParams'] = payloadToSend;
 		openPost(LEARNINGU, params);
 	};
@@ -106,16 +104,16 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 											)}
 										</Box>
 										<Box className='content-bottom'>
-											<Box className='courses-status'>
-												<Typography variant='h6'>
-													{course.content_duration > 0 && (
+											{course.content_duration > 0 && (
+												<Box className='courses-status'>
+													<Typography variant='h6'>
 														<>
 															<TimeIcon />
 															{course.content_duration ? `${timeFormat(course.content_duration)} mins` : ''}
 														</>
-													)}
-												</Typography>
-											</Box>
+													</Typography>
+												</Box>
+											)}
 											<OKRButton
 												handleClick={(e) => handleViewCourse(e, course.course_link)}
 												className='btn-link view-course-btn'
