@@ -261,6 +261,8 @@ const Home: React.FC<any> = (props: any) => {
 								description={t('finalAssessmentDes')}
 								bgColor={'white-color box-two-col'}
 								tileImg={AssessmentImg}
+								type={'assessment'}
+								handleCardClick={handleCardClick}
 							/>
 						)}
 					</Box>

@@ -78,6 +78,7 @@ export const AssessmentPreview: React.FC<any> = (props: any) => {
 											<Rating
 												name={`evaluation_rating_name_${index + 1}`}
 												size='large'
+												disabled={true}
 												icon={<StarFilledIcon />}
 												emptyIcon={<StarBorderIcon />}
 												value={rec.questionsValue || 0}
