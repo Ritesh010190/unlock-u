@@ -53,9 +53,13 @@ export const Recognize = (props: any) => {
 	const [selectedUser, setSelectedUser] = useState<any>({});
 
 	useEffect(() => {
-		getAllOrgRecognize();
+		//getAllOrgRecognize();
 		dispatch(getRecognizationBadges(`empId=${userDetail.employeeId}`));
 	}, []);
+
+	useEffect(() => {
+		getAllOrgRecognize();
+	}, [selectedDateRange]);	
 
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
 		return dispatch(searchEmployee(searchStr, page, pageSize));
@@ -175,23 +179,28 @@ export const Recognize = (props: any) => {
 									)}
 								</Box>
 								<Box className='user-info-details'>
-									<Typography variant='h4'>Hannah Feldmann</Typography>
+									<Typography variant='h4'>{selectedUser.firstName} {selectedUser.lastName}</Typography>
 								</Box>
 							</Box>
 						</Box>
 					)}
 					<Box className='recog-post-area'>
 						<Box className='recog-post-left'>
-							{selectedUser && selectedUser.employeeId ? <></> : <CreatePost getAllOrgRecognize={getAllOrgRecognize} />}
+							<CreatePost
+								getAllOrgRecognize={getAllOrgRecognize}
+								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser : null}
+							/>
 							<RecognizeList
 								getAllOrgRecognize={getAllOrgRecognize}
 								pageIndex={pageIndex}
 								isMyPost={isMyPost}
 								canEdit={selectedUser && selectedUser.employeeId ? false : true}
+								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser : null}
 							/>
 						</Box>
 						<Box className='recog-post-right'>
-							<FameBadgesWall selectedDateRange={selectedDateRange} startDateValue={startDateValue} />
+							<FameBadgesWall selectedDateRange={selectedDateRange} startDateValue={startDateValue} 	selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : null}
+ />
 							<TeamLeaderBoard />
 						</Box>
 					</Box>

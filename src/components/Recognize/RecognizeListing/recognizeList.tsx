@@ -17,7 +17,13 @@ import { DeleteIcon, EditIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { getTime, getUserDetails, getUserName } from '../../../config/utils';
-import { deleteRecognizePost, getCommentsList, saveRecognizePost } from '../../../action/recognize';
+import {
+	deleteRecognizePost,
+	getCommentsList,
+	getLikesList,
+	likeRecognization,
+	saveRecognizePost,
+} from '../../../action/recognize';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import { searchEmployee } from '../../../action/search';
@@ -30,6 +36,7 @@ import { useSnackbar } from 'notistack';
 import { CreateComment } from './CreateComment';
 import { CreatePost } from '../RecognizePost/createPost';
 import noRecognitionPost from '../../../images/no-recognition-post.svg';
+import { AnyMxRecord } from 'dns';
 
 export const RecognizeList = (props: any) => {
 	const [selectedUser, setSelectedUser] = React.useState<any>([]);
@@ -50,6 +57,8 @@ export const RecognizeList = (props: any) => {
 	const [commentRecognizationId, setCommentRecognizationId] = useState<number>(0);
 	const [editRecognizationId, setEditRecognizationId] = useState<number>(0);
 	const [recognizeListData, setRecognizeListData] = useState<any[]>([]);
+	const [likeData, setLikeData] = useState<any[]>([]);
+
 	const { recognizePostResponse, recognizeBadgesMapping, recognizePagingInfo } = useSelector(
 		(state: any) => state.recognizeReducer
 	);
@@ -66,9 +75,19 @@ export const RecognizeList = (props: any) => {
 		}
 	}, [recognizePostResponse]);
 
-	const handleOpen = (event: any) => {
+	const handleOpen = async (event: any, recognizeData: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
+		let data = `moduleDetailsId=${recognizeData.recognitionId}`;
+		const response: any = await dispatch(getLikesList(data));
+		if (Boolean(response) && response.data.status === 200) {
+			setLikeData(response.data.entity.recognitionLikeResponses);
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
 	};
 	const handleClose = () => {
 		setOpen(false);
@@ -99,6 +118,29 @@ export const RecognizeList = (props: any) => {
 				variant: 'error',
 				autoHideDuration: 5000,
 			});
+		}
+	};
+	const likeRecognizationList = async (item: any, like: any) => {
+		const response: any = await dispatch(
+			likeRecognization({
+				moduleDetailsId: item.recognitionId,
+				moduleId: 2,
+				employeeId: userDetail.employeeId,
+				isActive: like,
+			})
+		);
+
+		if (Boolean(response) && response.data.status === 200) {
+			/* enqueueSnackbar(t('conversationDeleted'), {
+				variant: 'success',
+				autoHideDuration: 5000,
+			}); */
+			props.getAllOrgRecognize(1, 10, props.isMyPost);
+		} else {
+			/* enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			}); */
 		}
 	};
 	const handleDialogCancelClick = (e: any, type: any) => {
@@ -160,11 +202,14 @@ export const RecognizeList = (props: any) => {
 				)}
 			</Box>
 			<Box className='recog-posts-list-area'>
-				{recognizeListData &&
-					recognizeListData.length > 0 &&
+				{recognizeListData && recognizeListData.length > 0 ? (
 					recognizeListData.map((recognizeData: any) =>
 						editRecognizationId === recognizeData.recognitionId ? (
-							<CreatePost getAllOrgRecognize={editSubmit} recognizeData={recognizeData} />
+							<CreatePost
+								getAllOrgRecognize={editSubmit}
+								recognizeData={recognizeData}
+								setEditRecognizationId={setEditRecognizationId}
+							/>
 						) : (
 							<Box className='recog-post-list'>
 								<Box className='recog-user-info'>
@@ -241,9 +286,21 @@ export const RecognizeList = (props: any) => {
 										<Box className='recog-post-footer'>
 											<Box className='recog-post-actions-left'>
 												{!recognizeData.isLiked ? (
-													<OKRButton className='like-btn' icon={<LikeIcon />} />
+													<OKRButton
+														className='like-btn'
+														icon={<LikeIcon />}
+														handleClick={() => {
+															likeRecognizationList(recognizeData, true);
+														}}
+													/>
 												) : (
-													<OKRButton className='like-btn' icon={<LikeFilledIcon />} />
+													<OKRButton
+														className='like-btn'
+														icon={<LikeFilledIcon />}
+														handleClick={() => {
+															likeRecognizationList(recognizeData, false);
+														}}
+													/>
 												)}
 												<OKRButton
 													className='comment-btn'
@@ -260,7 +317,9 @@ export const RecognizeList = (props: any) => {
 														<ListItem
 															aria-owns={open ? 'mouse-over-popover' : undefined}
 															aria-haspopup='true'
-															onMouseOver={handleOpen}
+															onMouseOver={(e: any) => {
+																handleOpen(e, recognizeData);
+															}}
 															onMouseLeave={handleClose}
 														>
 															<ListItemText primary={`${recognizeData.totalLikeCount} ${t('likedLevel')}`} />
@@ -276,28 +335,32 @@ export const RecognizeList = (props: any) => {
 														children={
 															<>
 																<List>
-																	<ListItem>
-																		<Box className='user-info'>
-																			<Box className='user-img'>
-																				<Avatar className='avatar-default'>RS</Avatar>
-																			</Box>
-																			<Box className='user-info-details'>
-																				<Typography>Ritesh Shrivastava</Typography>
-																				<Typography variant='h6'>Designation</Typography>
-																			</Box>
-																		</Box>
-																	</ListItem>
-																	<ListItem>
-																		<Box className='user-info'>
-																			<Box className='user-img'>
-																				<Avatar className='avatar-default'>AJ</Avatar>
-																			</Box>
-																			<Box className='user-info-details'>
-																				<Typography>Aashish Juyal</Typography>
-																				<Typography variant='h6'>Designation</Typography>
-																			</Box>
-																		</Box>
-																	</ListItem>
+																	{likeData.length > 0 &&
+																		likeData.map((likeList: any) => {
+																			return (
+																				<ListItem>
+																					<Box className='user-info'>
+																						<Box className='user-img'>
+																							{likeList?.imagePath ? (
+																								<Avatar src={likeList?.imagePath} />
+																							) : (
+																								<Avatar>
+																									{getUserName({
+																										fullName: '',
+																										firstName: likeList?.firstName,
+																										lastName: likeList?.lastName,
+																									})}
+																								</Avatar>
+																							)}
+																						</Box>
+																						<Box className='user-info-details'>
+																							<Typography>{likeList.fullName}</Typography>
+																							<Typography variant='h6'>{likeList.fullName}</Typography>
+																						</Box>
+																					</Box>
+																				</ListItem>
+																			);
+																		})}
 																</List>
 															</>
 														}
@@ -332,77 +395,30 @@ export const RecognizeList = (props: any) => {
 								</Box>
 							</Box>
 						)
-					)}
-				<Box className='recog-post-list'>
-					<Box className='recog-user-info'>
-						<Box className='user-img'>
-							<Avatar />
+					)
+				) : props.isMyPost ? (
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{t('noDataForSelfView')}</Typography>
+							<Typography>{t('noDataForSelfViewSubText')}</Typography>
+							<img width='352' alt={t('noDataForSelfView')} src={noRecognitionPost} />
 						</Box>
 					</Box>
-					<Box className='recog-post-box'>
-						<Box className='recog-post-box-inner'>
-							<Box className='recog-post-head'>
-								<Box className='recog-post-head-left'>
-									<Typography>Cameron Williamson</Typography>
-									<Typography variant='h6' className='font-weight-normal'>
-										Yesterday 13:52
-									</Typography>
-								</Box>
-								<Box className='recog-post-head-right'>
-									<PopperMenu
-										popperClassName={'popper-menu recog-post-popper-menu'}
-										anchorEl={anchorEl}
-										handleClose={handleClose}
-										includeKebabMenu={true}
-										menuClicked={popperMenuClicked}
-										setPopperMenuClicked={setPopperMenuClicked}
-										{...props}
-										children={
-											<>
-												<ListItem>
-													<ListItemAvatar>
-														<EditIcon />
-													</ListItemAvatar>
-													<ListItemText primary={t('editLabel')} />
-												</ListItem>
-
-												<ListItem>
-													<ListItemAvatar>
-														<DeleteIcon />
-													</ListItemAvatar>
-													<ListItemText primary={t('delete')} />
-												</ListItem>
-											</>
-										}
-									/>
-								</Box>
-							</Box>
-							<Box className='recog-post-content'>
-								<Typography variant='h5' className='font-weight-normal'>
-									I want to thank you for always being willing to go the extra mile to deliver impeccable work. You are
-									always proactive, accountable for your work, and willing to support those around you when needed.
-								</Typography>
-							</Box>
-							<Box className='recog-post-footer'>
-								<Box className='recog-post-actions-left'>
-									<OKRButton className='like-btn' icon={<LikeIcon />} />
-									<OKRButton className='like-btn' icon={<LikeFilledIcon />} />
-									<OKRButton className='comment-btn' icon={<CommentIcon />} text={t('commentLabel')} />
-								</Box>
-								<Box className='recog-post-actions-right'>
-									<List disablePadding>
-										<ListItem>
-											<ListItemText primary={`7 ${t('likedLevel')}`} />
-										</ListItem>
-										<ListItem>
-											<ListItemText primary={`10 ${t('commentsLabel')}`} />
-										</ListItem>
-									</List>
-								</Box>
-							</Box>
+				) : props.selectedUser && props.selectedUser?.employeeId ? (
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{t('noDataForPeopleView')}</Typography>
+							<img width='352' alt={t('noDataForPeopleView')} src={noRecognitionPost} />
 						</Box>
 					</Box>
-				</Box>
+				) : (
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{t('noDataYetInTheOrg')}</Typography>
+							<img width='352' alt={t('noDataYetInTheOrg')} src={noRecognitionPost} />
+						</Box>
+					</Box>
+				)}
 			</Box>
 
 			{recognizePagingInfo?.totalPages > 1 && recognizePagingInfo?.totalPages !== props.pageIndex && (
@@ -418,25 +434,7 @@ export const RecognizeList = (props: any) => {
 					</ListItem>
 				</List>
 			)}
-			<Box className='welcome-content'>
-				<Box textAlign='center'>
-					<Typography variant='h2'>{t('noDataYetInTheOrg')}</Typography>
-					<img width='352' alt={t('noDataYetInTheOrg')} src={noRecognitionPost} />
-				</Box>
-			</Box>
-			<Box className='welcome-content'>
-				<Box textAlign='center'>
-					<Typography variant='h2'>{t('noDataForSelfView')}</Typography>
-					<Typography>{t('noDataForSelfViewSubText')}</Typography>
-					<img width='352' alt={t('noDataForSelfView')} src={noRecognitionPost} />
-				</Box>
-			</Box>
-			<Box className='welcome-content'>
-				<Box textAlign='center'>
-					<Typography variant='h2'>{t('noDataForPeopleView')}</Typography>
-					<img width='352' alt={t('noDataForPeopleView')} src={noRecognitionPost} />
-				</Box>
-			</Box>
+
 			{modalProps.open && (
 				<AlertDialog
 					module='information'

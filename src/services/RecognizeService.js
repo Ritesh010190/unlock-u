@@ -9,6 +9,7 @@ import {
 	DELETE_COMMENT_POST,
 	UPDATE_RECOGNIZE_POST,
 	GET_ALL_FAME_BADGES,
+	GET_LIKE_RECOGNIZE,
 } from '../config/api-url';
 
 export const allRecognizeListApi = (data) => postRequest(`${GET_ALL_RECOGNIZATION}`, data);
@@ -20,8 +21,4 @@ export const allCommentsListApi = (data) => getRequest(`${GET_ALL_COMMENTS}?${da
 export const saveCommentsApi = (data) => postRequest(`${SAVE_COMMENTS}`, data);
 export const deleteCommentsPostApi = (data) => deleteRequest(`${DELETE_COMMENT_POST}?${data}`, data);
 export const updateRecognizationPostAPI = (data) => putRequest(`${UPDATE_RECOGNIZE_POST}`, data);
-/*export const updatePerformanceCycleAPI = (data) => putRequest(`${ADD_PERFORMANCE_CYCLE}`, data);
-export const deletePerformanceCycleAPI = (data) => deleteRequest(`${ADD_PERFORMANCE_CYCLE}?${data}`, data);
-export const performanceRoleAssignedAPI = (data) => getRequest(`${PERFORMANCE_ROLE_ASSIGNED}?${data}`, data);
-export const performanceRoleDetailAPI = (data) => getRequest(`${PERFORMANCE_ROLE_DETAIL}?${data}`, data);
- */
+export const allLikeRecognitionApi = (data) => getRequest(`${GET_LIKE_RECOGNIZE}?${data}`, data);

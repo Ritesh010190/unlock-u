@@ -17,12 +17,6 @@ import {
 	Typography,
 } from '@material-ui/core';
 import '../../../styles/pages/recognize/recognition.scss';
-import { OKRButton } from '../../Common/OKRButton';
-import rockStar from '../../../images/rockstar.svg';
-import teamPlayer from '../../../images/team-player.svg';
-import thankYou from '../../../images/thank-you.svg';
-import { DownFilledArrow } from '../../../config/svg/ArrowSvg';
-import { RecognizeBadges } from '../../Common/RecognizeBadges';
 import { getFameOfWallBadges, getRecognizationBadges } from '../../../action/recognize';
 import { formatFeedbackDate, getUserDetails } from '../../../config/utils';
 import { OKRPopper } from '../../Common/OKRPopper';
@@ -47,19 +41,29 @@ export const FameBadgesWall = (props: any) => {
 		setAnchorEl(null);
 	};
 
+	
 	useEffect(() => {
+		fetchBadges()
+	}, [props.selectedDateRange]);
+	
+
+	useEffect(() => {
+		props.selectedUser && fetchBadges()
+	}, [props.selectedUser]);
+	
+	const fetchBadges = () => {
 		const startDate = props.selectedDateRange?.start?._d || props.startDateValue; //TODO:: fix this data
 		const endDate = props.selectedDateRange?.end?._d || new Date();
 		dispatch(
 			getFameOfWallBadges({
 				pageIndex: 1,
 				pageSize: 10,
-				employeeId: userDetail.employeeId,
+				employeeId: props.selectedUser? props.selectedUser : userDetail.employeeId,
 				startDate: formatFeedbackDate(startDate),
 				endDate: formatFeedbackDate(endDate),
 			})
 		);
-	}, []);
+	};
 
 	useEffect(() => {
 		setFameWallBadgesData(fameWallBadgesResponse);
@@ -85,7 +89,7 @@ export const FameBadgesWall = (props: any) => {
 				</Box>
 			</Box>
 			<Box className='recognize-badge-wrapper-inner'>
-				{fameWallBadgesData?.length > 0 &&
+				{fameWallBadgesData?.length > 0 ? (
 					fameWallBadgesData.map((badgesData: any) => {
 						return (
 							<>
@@ -100,7 +104,7 @@ export const FameBadgesWall = (props: any) => {
 										>
 											<Box className='recognize-badge-icon'>
 												<Badge
-													badgeContent={4}
+													badgeContent={item.totalCount}
 													anchorOrigin={{
 														vertical: 'bottom',
 														horizontal: 'right',
@@ -132,18 +136,6 @@ export const FameBadgesWall = (props: any) => {
 														</Box>
 														<Box className='recognize-badge-count'>4</Box>
 													</ListItem>
-													<ListItem>
-														<Box className='user-info'>
-															<Box className='user-img'>
-																<Avatar />
-															</Box>
-															<Box className='user-info-details'>
-																<Typography variant='h4'>Ritesh Shrivastava</Typography>
-																<Typography variant='subtitle2'>test@unlockokr.com</Typography>
-															</Box>
-														</Box>
-														<Box className='recognize-badge-count'>2</Box>
-													</ListItem>
 												</List>
 											</>
 										}
@@ -158,53 +150,55 @@ export const FameBadgesWall = (props: any) => {
 								)}
 							</>
 						);
-					})}
-			</Box>
-			<Box className='welcome-content'>
-				<Box textAlign='center'>
-					<Typography variant='h2'>{t('noBadgesReceived')}</Typography>
-					<Typography>{t('noBadgesReceivedSubText')}</Typography>
-					<Box className='no-recognize-badge'>
-						<Box className='recognize-badge-box'>
-							<Box className='recognize-badge-icon'>
-								<Skeleton animation={false} variant='circle' width={40} height={40}>
-									<Badge
-										anchorOrigin={{
-											vertical: 'bottom',
-											horizontal: 'right',
-										}}
-										className={'badge-anchor-bottom'}
-									></Badge>
-								</Skeleton>
+					})
+				) : (
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{t('noBadgesReceived')}</Typography>
+							<Typography>{t('noBadgesReceivedSubText')}</Typography>
+							<Box className='no-recognize-badge'>
+								<Box className='recognize-badge-box'>
+									<Box className='recognize-badge-icon'>
+										<Skeleton animation={false} variant='circle' width={40} height={40}>
+											<Badge
+												anchorOrigin={{
+													vertical: 'bottom',
+													horizontal: 'right',
+												}}
+												className={'badge-anchor-bottom'}
+											></Badge>
+										</Skeleton>
+									</Box>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='80%'>
+										<Typography>.</Typography>
+									</Skeleton>
+								</Box>
+								<Box className='recognize-badge-box'>
+									<Box className='recognize-badge-icon'>
+										<Skeleton animation={false} variant='circle' width={40} height={40}>
+											<Badge
+												anchorOrigin={{
+													vertical: 'bottom',
+													horizontal: 'right',
+												}}
+												className={'badge-anchor-bottom'}
+											></Badge>
+										</Skeleton>
+									</Box>
+									<Skeleton animation={false} width='100%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='80%'>
+										<Typography>.</Typography>
+									</Skeleton>
+								</Box>
 							</Box>
-							<Skeleton animation={false} width='100%'>
-								<Typography>.</Typography>
-							</Skeleton>
-							<Skeleton animation={false} width='80%'>
-								<Typography>.</Typography>
-							</Skeleton>
-						</Box>
-						<Box className='recognize-badge-box'>
-							<Box className='recognize-badge-icon'>
-								<Skeleton animation={false} variant='circle' width={40} height={40}>
-									<Badge
-										anchorOrigin={{
-											vertical: 'bottom',
-											horizontal: 'right',
-										}}
-										className={'badge-anchor-bottom'}
-									></Badge>
-								</Skeleton>
-							</Box>
-							<Skeleton animation={false} width='100%'>
-								<Typography>.</Typography>
-							</Skeleton>
-							<Skeleton animation={false} width='80%'>
-								<Typography>.</Typography>
-							</Skeleton>
 						</Box>
 					</Box>
-				</Box>
+				)}
 			</Box>
 		</Box>
 	);

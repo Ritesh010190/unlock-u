@@ -17,7 +17,7 @@ import { BottomArrowIcon, DeleteIcon, EditIcon } from '../../../config/svg/Commo
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { getTime, getUserDetails, getUserName } from '../../../config/utils';
-import { getCommentsList, saveCommentsPost, saveRecognizePost } from '../../../action/recognize';
+import { deleteCommentsPost, getCommentsList, saveCommentsPost, saveRecognizePost } from '../../../action/recognize';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import CkEditor from '../../Common/CkEditor/CkEditor';
@@ -27,6 +27,7 @@ import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges'
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { useSnackbar } from 'notistack';
 import { CreateCommentForm } from './CreateCommentForm';
+import AlertDialog from '../../Common/Dialog';
 
 export const CreateComment = (props: any) => {
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -46,7 +47,10 @@ export const CreateComment = (props: any) => {
 	const loggedInUserDetail = getUserDetails();
 
 	const [editCommentId, setEditEditId] = useState<number>(0);
-
+	const [modalProps, setModalProps] = React.useState<any>({
+		open: false,
+		data: {},
+	});
 	let userDetail = getUserDetails();
 
 	const handleClose = () => {
@@ -62,7 +66,6 @@ export const CreateComment = (props: any) => {
 			getCommentsList(`moduleDetailsId=${props.recognitionId}&pageIndex=${pageIndex}&pageSize=${pageSize}`)
 		);
 		if (Boolean(response) && response.data.status === 200) {
-			console.log(response.data);
 			setPagingInfo(response.data.pagingInfo);
 			if (response.data.pagingInfo?.pageIndex === 1) {
 				setCommentsListData(response.data.entity.commentDetailResponses);
@@ -73,6 +76,39 @@ export const CreateComment = (props: any) => {
 					setCommentsListData([]);
 				}
 			}
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+	};
+	const handleDialogCancelClick = (e: any, type: any) => {
+		if (type === 1) {
+			handleConfirmClick();
+		}
+		setModalProps({
+			open: false,
+			data: {},
+		});
+	};
+	const handleDeleteComment = (handleDeleteComment: any) => {
+		setModalProps({
+			open: true,
+			data: handleDeleteComment,
+		});
+		handleClose();
+	};
+	const handleConfirmClick = async () => {
+		let data = `commentDetailsId=${modalProps.data.commentDetailsId}`;
+		const response: any = await dispatch(deleteCommentsPost(data));
+
+		if (Boolean(response) && response.data.status === 200) {
+			enqueueSnackbar(t('conversationDeleted'), {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+			props.getAllOrgRecognize(1, 10, props.isMyPost);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -185,7 +221,9 @@ export const CreateComment = (props: any) => {
 																<ListItemText primary={t('editLabel')} />
 															</ListItem>
 
-															<ListItem>
+															<ListItem onClick={() => {
+																		handleDeleteComment(commentsData);
+																	}}>
 																<ListItemAvatar>
 																	<DeleteIcon />
 																</ListItemAvatar>
@@ -221,6 +259,14 @@ export const CreateComment = (props: any) => {
 						/>
 					</ListItem>
 				</List>
+			)}
+			{modalProps.open && (
+				<AlertDialog
+					module='information'
+					message={t('deletePost')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={modalProps.open}
+				/>
 			)}
 			{/* <OKRButton className='btn-small-text' text={t('viewMoreComments')} /> */}
 		</>
