@@ -1060,7 +1060,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 												<ListItem className='perform-col2'>
 													{record?.status === Enums.TWO ? (
 														<Box className='performance-review-status'>
-															<Tooltip arrow title={t('ongoingLevel')} aria-label='Status'>
+															<Tooltip arrow title={'Active'} aria-label='Status'>
 																<span className='status'></span>
 															</Tooltip>
 															<Chip label={t('ongoingLevel')} />
