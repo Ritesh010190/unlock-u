@@ -230,7 +230,7 @@ export const RecognizeList = (props: any) => {
 												)}
 											</Box>
 										</Box>
-										<Box className='recog-post-content'>
+										<Box className='recog-post-content long-text'>
 											{getBadgeIcon(recognizeData)}
 											<Typography
 												variant='h5'

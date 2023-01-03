@@ -84,50 +84,52 @@ export const CreateComment = (props: any) => {
 		setEditEditId(editCommentId.commentDetailsId);
 	};
 	return (
-		<>{editCommentId === 0 && (
-			<Box className='recog-post-comment-list'>
-				<Box className='recog-user-info'>
-					<Box className='user-img'>
-					{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-												<Avatar
-													className='avatar-default'
-													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-													src={loggedInUserDetail.imagePath}
-												/>
-											) : (
-												<Avatar className='avatar-default'>
-													{getUserName({
-														firstName: loggedInUserDetail.firstName,
-														lastName: loggedInUserDetail.lastName,
-														fullName: loggedInUserDetail.fullname,
-													})}
-												</Avatar>
-											)}
+		<>
+			{editCommentId === 0 && (
+				<Box className='recog-post-comment-list'>
+					<Box className='recog-user-info'>
+						<Box className='user-img'>
+							{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+								<Avatar
+									className='avatar-default'
+									alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+									src={loggedInUserDetail.imagePath}
+								/>
+							) : (
+								<Avatar className='avatar-default'>
+									{getUserName({
+										firstName: loggedInUserDetail.firstName,
+										lastName: loggedInUserDetail.lastName,
+										fullName: loggedInUserDetail.fullname,
+									})}
+								</Avatar>
+							)}
+						</Box>
 					</Box>
+					<CreateCommentForm getComments={getComments} recognitionId={props.recognitionId} />
 				</Box>
-				 <CreateCommentForm getComments={getComments} recognitionId={props.recognitionId} />
-			</Box>)}
+			)}
 			{commentsListData.length > 0 &&
 				commentsListData.map((commentsData: any) => {
 					return commentsData.commentDetailsId === editCommentId ? (
 						<Box className='recog-post-comment-list'>
 							<Box className='recog-user-info'>
 								<Box className='user-img'>
-								{commentsData && commentsData.imagePath ? (
-												<Avatar
-													className='avatar-default'
-													alt={`${commentsData.firstName} ${commentsData.lastName}`}
-													src={commentsData.imagePath}
-												/>
-											) : (
-												<Avatar className='avatar-default'>
-													{getUserName({
-														firstName: commentsData.firstName,
-														lastName: commentsData.lastName,
-														fullName: commentsData.fullname,
-													})}
-												</Avatar>
-											)}
+									{commentsData && commentsData.imagePath ? (
+										<Avatar
+											className='avatar-default'
+											alt={`${commentsData.firstName} ${commentsData.lastName}`}
+											src={commentsData.imagePath}
+										/>
+									) : (
+										<Avatar className='avatar-default'>
+											{getUserName({
+												firstName: commentsData.firstName,
+												lastName: commentsData.lastName,
+												fullName: commentsData.fullname,
+											})}
+										</Avatar>
+									)}
 								</Box>
 							</Box>
 							<CreateCommentForm
@@ -197,7 +199,7 @@ export const CreateComment = (props: any) => {
 											)}
 										</Box>
 									</Box>
-									<Box className='recog-post-content'>
+									<Box className='recog-post-content long-text'>
 										<Typography
 											variant='h5'
 											className='font-weight-normal'

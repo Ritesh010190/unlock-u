@@ -92,7 +92,7 @@ export const Recognize = (props: any) => {
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
 						<Box className='page-subheader-title'>
-							<Typography variant='h2'>{t('rewardsLabel')}</Typography>
+							<Typography variant='h2'>{t('praiseWallLevel')}</Typography>
 						</Box>
 					</Box>
 					<Box className='page-subheader-right'>
