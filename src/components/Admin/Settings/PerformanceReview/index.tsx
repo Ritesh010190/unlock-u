@@ -602,9 +602,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					});
 				}
 			} else {
-				const { messageList } = response.data;
-				const keys = Object.keys(messageList);
-				const messages = keys.map((item) => messageList[item]);
+				// const { messageList } = response.data;
+				// const keys = Object.keys(messageList);
+				const messages = ''; //keys.map((item) => messageList[item]);
 				enqueueSnackbar(messages || 'Error occurred while adding performance review', {
 					variant: 'error',
 					autoHideDuration: 3000,
@@ -1060,10 +1060,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 												<ListItem className='perform-col2'>
 													{record?.status === Enums.TWO ? (
 														<Box className='performance-review-status'>
-															<Tooltip arrow title={t('ongoingLevel')} aria-label='Status'>
+															<Tooltip arrow title={'Active'} aria-label='Status'>
 																<span className='status'></span>
 															</Tooltip>
-															<Chip label={t('ongoingLevel')} />
+															<Chip label={'Active'} />
 														</Box>
 													) : record?.status === Enums.THREE ? (
 														<Box className='performance-review-status'>
