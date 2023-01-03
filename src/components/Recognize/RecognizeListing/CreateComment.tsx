@@ -104,7 +104,7 @@ export const CreateComment = (props: any) => {
 		const response: any = await dispatch(deleteCommentsPost(data));
 
 		if (Boolean(response) && response.data.status === 200) {
-			enqueueSnackbar(t('conversationDeleted'), {
+			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
