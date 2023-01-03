@@ -159,7 +159,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	]);
 	const handleRatingInputStreamsCheckClick = (e: any, name: any, checked: any) => {
 		e.preventDefault();
-		if (type === 'Add') {
+		if (type === 'Add' || (type === 'Edit' && editableDetails?.status === Enums.ONE)) {
 			const totalValue = 100;
 			let count = 0;
 			let updatedData = { ...performanceFormData, [name]: checked };
@@ -377,6 +377,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 			return false;
 		}
+		// statusType !== 1 &&
 		if (!selectedDateRange) {
 			setCycleDurationError({
 				error: 'Please enter Cycle Duration Date',
@@ -386,6 +387,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 			return false;
 		}
+		// statusType !== 1 &&
 		if (!completeByDate) {
 			setCompleteByError({
 				error: 'Please enter Complete By Date',
@@ -395,6 +397,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 			return false;
 		}
+
+		// if (statusType !== 1 && totalValueCount !== 100) {
+		// 	return false;
+		// }
 
 		if (
 			statusType !== 1 &&
@@ -431,14 +437,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setCompleteByError(staticErrorObj);
 			setCompetencyRatingFormError(staticErrorObj);
 
-			const startDate = selectedDateRange?.start?._d || new Date();
-			const endDate = selectedDateRange?.end?._d || new Date();
-			const reviewDate = completeByDate?._d || new Date();
+			const startDate = selectedDateRange?.start?._d || '';
+			const endDate = selectedDateRange?.end?._d || '';
+			const reviewDate = completeByDate?._d || '';
 			const requestPayload: any = {
 				name: performanceFormData?.performanceReviewName ? performanceFormData.performanceReviewName.trim() : '',
-				startDate: formatFeedbackDate(startDate),
-				endDate: formatFeedbackDate(endDate),
-				reviewDate: formatFeedbackDate(reviewDate),
+				startDate: startDate ? formatFeedbackDate(startDate) : '',
+				endDate: endDate ? formatFeedbackDate(endDate) : '',
+				reviewDate: reviewDate ? formatFeedbackDate(reviewDate) : '',
 				isOneToOneReview: performanceFormData?.isOneToOneReview || false,
 				isOkrProgressPercentage: performanceFormData?.isOkrProgressPercentage || false,
 				okrProgressPercentage: parseFloat(performanceFormData?.okrProgressPercentage) || 0,
