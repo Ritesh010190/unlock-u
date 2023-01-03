@@ -1063,7 +1063,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 															<Tooltip arrow title={'Active'} aria-label='Status'>
 																<span className='status'></span>
 															</Tooltip>
-															<Chip label={t('ongoingLevel')} />
+															<Chip label={'Active'} />
 														</Box>
 													) : record?.status === Enums.THREE ? (
 														<Box className='performance-review-status'>
