@@ -53,6 +53,17 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							? [...editableDetails?.excludedEmployeeId]
 							: [],
 			  }
+			: type === 'Add' && performanceFormData?.excludedUsersList && performanceFormData?.excludedEmployeeId
+			? {
+					selectedUser:
+						performanceFormData?.excludedUsersList && performanceFormData?.excludedUsersList.length > 0
+							? [...performanceFormData?.excludedUsersList]
+							: [],
+					raisedForId:
+						performanceFormData?.excludedEmployeeId && performanceFormData?.excludedEmployeeId.length > 0
+							? [...performanceFormData?.excludedEmployeeId]
+							: [],
+			  }
 			: staticData
 	);
 	const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });

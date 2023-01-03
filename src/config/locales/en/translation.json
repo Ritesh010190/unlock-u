@@ -1173,7 +1173,7 @@
 	"performReviewRole": "Performance Review Role",
 	"coreValues": "Core Values",
 	"preview": "Preview",
-	"performNoTemplate": "Template can not change during running performance cycle",
+	"performNoTemplate": "Form cannot be changed during an active cycle",
 	"selectedRatingForm": "Select Assessment Form",
 	"allEmployees": "All Employees",
 	"allEmployeesDes": "All Employees included in performance cycle",
