@@ -130,9 +130,9 @@ export const MeetingList = (props: any) => {
 												{item?.firstName || ''} {item?.lastName || ''}
 											</Typography>
 										)}
-										{item?.emailId && item?.emailId.length > 20 ? (
+										{item?.emailId && item?.emailId.length > 18 ? (
 											<Tooltip arrow title={item?.emailId || ''}>
-												<Typography variant='subtitle2'>{item?.emailId.substring(0, 20)}...</Typography>
+												<Typography variant='subtitle2'>{item?.emailId.substring(0, 18)}...</Typography>
 											</Tooltip>
 										) : (
 											<Typography variant='subtitle2'>{item?.emailId || ''}</Typography>
