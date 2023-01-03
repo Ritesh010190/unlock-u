@@ -406,17 +406,15 @@ export const RecognizeList = (props: any) => {
 			</Box>
 
 			{recognizePagingInfo?.totalPages > 1 && recognizePagingInfo?.totalPages !== props.pageIndex && (
-				<List className='load-more-ul' disablePadding>
-					<ListItem className='load-more'>
-						<OKRButton
-							handleClick={(e) => {
-								props.getAllOrgRecognize(props.pageIndex + 1 || 1, 10, props.isMyPost);
-							}}
-							className={`load-more-btn`}
-							text={t('loadMore')}
-						/>
-					</ListItem>
-				</List>
+				<Box className='load-more-action'>
+					<OKRButton
+						handleClick={(e) => {
+							props.getAllOrgRecognize(props.pageIndex + 1 || 1, 10, props.isMyPost);
+						}}
+						className={`load-more-btn`}
+						text={t('loadMore')}
+					/>
+				</Box>
 			)}
 			<Box className='welcome-content'>
 				<Box textAlign='center'>

@@ -324,6 +324,16 @@
 					margin-top: 50px;
 				}
 			}
+			.load-more-action {
+				@include flex;
+				@include justify-content(center);
+				button {
+					color: $color-primary1;
+					&:hover {
+						text-decoration: underline;
+					}
+				}
+			}
 		}
 		.recog-post-right {
 			width: 430px;
