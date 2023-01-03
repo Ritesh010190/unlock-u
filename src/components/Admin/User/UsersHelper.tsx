@@ -139,7 +139,7 @@ export const prepareEditUserFormData = (userData: any) => {
 	formDefaultData.designation = userData.designation;
 	formDefaultData.performanceRoleName = userData.performanceRoleName || '';
 	formDefaultData.isExcludeFromCurrentPerformanceCycle = userData.isExcludeFromCurrentPerformanceCycle || false;
-	if (userData.reportingManagerResponse.reportingManagerId) {
+	if (userData.reportingManagerResponse.reportingManagerId) { //test
 		formDefaultData.reportingTo = [
 			{
 				label: userData.reportingManagerResponse.firstName + ' ' + userData.reportingManagerResponse.lastName,

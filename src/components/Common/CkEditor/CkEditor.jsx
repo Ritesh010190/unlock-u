@@ -167,6 +167,7 @@ export default class CkEditor extends React.Component {
 							},
 							ImageUploadSuccess: {
 								onUpload: this.imageUploadSuccess,
+								uploadType: this.props.uploadType,
 							},
 							placeholder: this.props.placeHolderText || '',
 							link: {
@@ -211,7 +212,7 @@ class MyUploadAdapter {
 		return this.loader.file.then(
 			(file) =>
 				new Promise((resolve, reject) => {
-					this._initRequest();
+					this._initRequest(this.uploadSuccess);
 					this._initListeners(resolve, reject, file, this.uploadSuccess);
 					this._sendRequest(file);
 				})
@@ -225,14 +226,14 @@ class MyUploadAdapter {
 		}
 	}
 	// Initializes the XMLHttpRequest object using the URL passed to the constructor.
-	_initRequest() {
+	_initRequest(uploadSuccess) {
 		const xhr = (this.xhr = new XMLHttpRequest());
 
 		// Note that your request may look different. It is up to you and your editor
 		// integration to choose the right communication channel. This example uses
 		// a POST request with JSON as a data structure but your configuration
 		// could be different.
-		xhr.open('POST', this.uploadUrl, true);
+		xhr.open('POST', this.uploadUrl + `${uploadSuccess.uploadType ? '?type='+ uploadSuccess.uploadType : ''}`, true);
 		xhr.responseType = 'json';
 	}
 	_initListeners(resolve, reject, file, uploadSuccess) {
