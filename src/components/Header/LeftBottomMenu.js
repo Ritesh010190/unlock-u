@@ -7,9 +7,11 @@ import { OpinionIcon, WhatsNewIcon } from '../../config/svg/DrawerSvg';
 import { LeftMenuItem } from './LeftMenuItem';
 import { useDispatch, useSelector } from 'react-redux';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { updateGetUserVersion } from '../../action/common';
 
 export default function LeftBottomMenu(props) {
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const { userVersion } = useSelector((state) => state?.commonReducer);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const openJiraIssueCollector = (e) => {
@@ -19,7 +21,6 @@ export default function LeftBottomMenu(props) {
 
 		document.getElementById('atlwdg-trigger').click();
 	};
-
 
 	useEffect(() => {
 		const script = document.createElement('script');
@@ -49,6 +50,13 @@ export default function LeftBottomMenu(props) {
 		};
 	}, []);
 
+	const handleWhatsNewOnClick = () => {
+		const showTooltip = false;
+		const requestParam = `versionId=${userVersion.versionId}&isRead=${showTooltip}`;
+		dispatch(updateGetUserVersion(requestParam, showTooltip));
+		window.open(process.env.REACT_APP_WHATS_NEW, '_blank');
+	};
+
 	return (
 		<Box>
 			<List className='left-menu-links' disablePadding>
@@ -75,6 +83,8 @@ export default function LeftBottomMenu(props) {
 								>
 									<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
 								</Tooltip>
+							) : userVersion?.isRead ? (
+								<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
 							) : (
 								<></>
 							)
@@ -101,11 +111,21 @@ export default function LeftBottomMenu(props) {
 										<Typography variant='h5'>{t('glossary')}</Typography>
 									</a>
 								</ListItem>
-								<ListItem id='whats-new'>
-									<a rel='noreferrer' target='_blank' href={process.env.REACT_APP_WHATS_NEW}>
-										<WhatsNewIcon />
-										<Typography variant='h5'>
-											{/* <Tooltip
+								<ListItem
+									id='whats-new'
+									onClick={(e) => {
+										handleWhatsNewOnClick(e);
+									}}
+								>
+									{/* <a rel='noreferrer' target='_blank' href={process.env.REACT_APP_WHATS_NEW}> */}
+									<WhatsNewIcon />
+									<Typography variant='h5'>
+										{userVersion?.isRead ? (
+											<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
+										) : (
+											<></>
+										)}
+										{/* <Tooltip
 												placement='bottom'
 												arrow
 												classes={{ popper: 'custom-tooltip-icon' }}
@@ -118,9 +138,9 @@ export default function LeftBottomMenu(props) {
 											>
 												<Badge variant='dot' className='dot-bubble' overlap='circular'></Badge>
 											</Tooltip> */}
-											{t('whatsNew')}
-										</Typography>
-									</a>
+										{t('whatsNew')}
+									</Typography>
+									{/* </a> */}
 								</ListItem>
 							</List>
 						}
@@ -138,4 +158,4 @@ export default function LeftBottomMenu(props) {
 			</List>
 		</Box>
 	);
-};
+}
