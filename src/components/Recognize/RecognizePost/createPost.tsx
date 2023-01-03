@@ -145,6 +145,8 @@ export const CreatePost = (props: any) => {
 				dispatch(showLoader(false));
 				props.getAllOrgRecognize();
 				resetForm({});
+				setFocussed(false);
+
 			}
 		}
 	};
