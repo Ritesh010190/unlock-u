@@ -1,0 +1,78 @@
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
+import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
+
+export const EmployeeSearch = (props: any) => {
+	const {formErrors, onInputFocus} = props;
+	const { t } = useTranslation();
+	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
+	const [emptyRecords, setEmptyRecords] = useState<any>({
+		reportingTo: false,
+		team: false,
+		roleId: false,
+	});
+
+	const searchReportingTo = async (value: string) => {
+		if (value.length >= 3) {
+			const resp = await props.searchCustomEmployee(value, 1, 6);
+			let list = resp.data.entityList;
+			//list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
+			if (list && list.length > 0) {
+				setReportingToOptions(
+					list.map((userData: any) => {
+						return {
+							...userData,
+							label: userData.firstName + ' ' + userData.lastName,
+							value: userData.employeeId,
+							secondaryText: userData.designation,
+						};
+					})
+				);
+			} else {
+				setEmptyRecords({ ...emptyRecords, reportingTo: true });
+				setReportingToOptions([]);
+			}
+		}
+	};
+	return (
+		<>
+			<MultiSelect
+				key={'reportingTo'}
+				id='reporting-to-dropdown'
+				selectedOptions={props.selectedUser}
+				optionsList={reportingToOptions}
+				onSelectOption={(value: any) => {
+					props.setSelectedUser(value);
+					setReportingToOptions([]);
+					setEmptyRecords({ ...emptyRecords, reportingTo: false });
+				}}
+				isMulti={true}
+				customFilter={() => {}}
+				placeHolder={t('recognizePostPlaceholder')}
+				noOptionsMessage={<NoSearchRecord />}
+				showNoOptions={emptyRecords.reportingTo === true}
+				fetchAsyncData={true}
+				isSingleSelection={true}
+				performSearch={searchReportingTo}
+				closeMenuOnSelect={true}
+				labelTemplate={'avatarLabel'}
+				selectClassName={'select-search-dropdown select-search-icon'}
+				selectClassNamePrefix={'react-select'}
+				error={(formErrors['receiver'] && formErrors['receiver']) || ''}
+				helperText={
+					formErrors['receiver'] &&
+					formErrors['receiver'] && (
+						<>
+							<ErrorIcon />
+							{(formErrors['receiver'] && formErrors['receiver']) || ''}
+						</>
+					)
+				}
+				onInputFocus={onInputFocus}
+				disabled={props.disabled}
+			/>
+		</>
+	);
+};

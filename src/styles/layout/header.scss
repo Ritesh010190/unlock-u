@@ -751,7 +751,8 @@ body {
 				}
 			}
 		}
-		.engage-calender {
+		.range-selector-calender {
+			margin: 0 10px;
 			position: relative;
 			display: flex;
 			align-items: center;
@@ -769,6 +770,15 @@ body {
 				background-repeat: no-repeat;
 				background-position: 10px center;
 				background-size: 12px;
+			}
+		}
+		.reset-btn {
+			padding: 0;
+			&:hover {
+				background-color: transparent;
+			}
+			.MuiTouchRipple-root {
+				display: none;
 			}
 		}
 	}
