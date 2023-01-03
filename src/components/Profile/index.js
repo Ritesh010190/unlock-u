@@ -97,7 +97,7 @@ export default function Profile(props) {
 								<Tabs
 									value={value}
 									onChange={(e, value) => setValue(value)}
-									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
+									TabIndicatorProps={{ style: { background: '#0664B1' } }}
 									textColor='primary'
 									className='okr-tabs drawer-tabs'
 									centered

@@ -132,7 +132,7 @@ const PersonalFeedbackDrawer = (props) => {
 								<Tabs
 									value={tabValue}
 									onChange={(e, value) => changeTabValue(value)}
-									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
+									TabIndicatorProps={{ style: { background: '#0664B1' } }}
 									textColor='primary'
 									className='okr-tabs drawer-tabs'
 									centered
@@ -148,7 +148,7 @@ const PersonalFeedbackDrawer = (props) => {
 								<Tabs
 									value={tabValue}
 									onChange={(e, value) => changeTabValue(value)}
-									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
+									TabIndicatorProps={{ style: { background: '#0664B1' } }}
 									textColor='primary'
 									className='okr-tabs drawer-tabs'
 									centered

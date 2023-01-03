@@ -22,7 +22,7 @@ export const TickIcon = () => (
 );
 export const UploadIcon = () => (
 	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
-		<rect width='30' height='30' rx='15' fill='#39A3FA' />
+		<rect width='30' height='30' rx='15' fill='#0664B1' />
 		<mask id='path-2-inside-1' fill='white'>
 			<path d='M15.4547 22H13.5455C13.1942 22 12.9091 21.7007 12.9091 21.3333V18.0001H11.3181C11.1895 18.0001 11.073 17.9188 11.024 17.7941C10.975 17.6694 11.0024 17.5261 11.0928 17.4308L14.2748 14.0975C14.3989 13.9675 14.6007 13.9675 14.7248 14.0975L17.9068 17.4308C17.9978 17.5261 18.0252 17.6694 17.9755 17.7941C17.9259 17.9188 17.8107 18.0001 17.6821 18.0001H16.0911V21.3333C16.0911 21.7007 15.806 22 15.4547 22Z' />
 		</mask>
@@ -48,7 +48,7 @@ export const UploadIcon = () => (
 
 export const AddIconFilled = () => (
 	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
-		<rect width='30' height='30' rx='15' fill='#39A3FA' />
+		<rect width='30' height='30' rx='15' fill='#0664B1' />
 		<path d='M15 11.3999V18.5999' stroke='white' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' />
 		<path d='M11.4023 15H18.6023' stroke='white' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' />
 	</svg>

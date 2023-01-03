@@ -145,10 +145,10 @@
 			}
 			&.disabled {
 				pointer-events: none;
-				color: rgba($color-primary2, 0.3);
+				color: rgba($color-primary2, 0.5);
 				svg {
 					path {
-						fill: rgba($color-primary2, 0.3);
+						fill: rgba($color-primary2, 0.5);
 					}
 				}
 			}
