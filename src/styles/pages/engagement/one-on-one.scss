@@ -412,3 +412,186 @@
 		margin-left: 10px;
 	}
 }
+
+/**Request 1-on-1 css start here**/
+.one-on-one-task {
+	.ans-box {
+		position: relative;
+		margin-top: 13px;
+		.MuiFormControl-root {
+			min-width: 100%;
+		}
+		.inactive {
+			textarea {
+				background: $color-hover !important;
+			}
+		}
+		.MuiInputBase-root {
+			padding: 0;
+			//border: 1.4px solid transparent;
+			@include border-radius(6px);
+			@include transition(0.25s);
+			&:before,
+			&:after {
+				display: none;
+			}
+			.MuiInputBase-input {
+				@include transition(0.25s);
+				height: auto;
+				padding: 7px 12px;
+				font-size: $font-size-h5;
+				line-height: 1.25;
+				//border: 1.4px solid rgba($color-input-field, 0.5);
+				@include border-radius(6px);
+				background: $color-white;
+			}
+			&.Mui-focused {
+				textarea {
+					@include box-shadow(2px 2px 10px rgba($color-primary2, 0.12));
+				}
+			}
+		}
+		.MuiTypography-body2 {
+			font-size: $font-size-h5;
+			line-height: 19px;
+			color: $color-primary2;
+			font-weight: $font-weight-regular;
+		}
+		.accomplish-answer {
+			.MuiInputBase-root {
+				position: relative;
+				.MuiInputBase-input {
+					box-sizing: border-box;
+					width: calc(100% - 206px);
+					background-color: transparent;
+				}
+				&.Mui-focused {
+					.MuiInputBase-input {
+						box-shadow: none;
+					}
+				}
+				.MuiInputAdornment-root {
+					height: auto;
+					position: absolute;
+					right: 10px;
+					top: 5px;
+					.MuiTypography-body1 {
+						font-size: $font-size-h5;
+						color: rgba($color-primary2, 0.5);
+					}
+				}
+			}
+			&.accomplish-ans-edit {
+				.MuiInputBase-root {
+					border: 1.4px solid $color-primary1 !important;
+					@include border-radius(6px 6px 0 6px);
+				}
+			}
+		}
+
+		.accomplish-task-actions {
+			position: absolute;
+			right: 0;
+			top: 100%;
+			z-index: 1;
+			button {
+				padding-top: 4px;
+				padding-bottom: 4px;
+				&:hover {
+					background-color: transparent;
+				}
+				&.acc-task-save-btn {
+					padding-left: 12px;
+					padding-right: 12px;
+					@include border-radius(0 0 6px 6px);
+					background-color: $color-primary1;
+					svg {
+						path {
+							fill: $color-white;
+						}
+					}
+				}
+				&.acc-task-cancel-btn {
+					background: $color-bg-form;
+					svg {
+						width: 12px;
+						height: 12px;
+						path {
+							fill: $color-primary1;
+							stroke: $color-primary1;
+						}
+					}
+				}
+				.MuiTouchRipple-root {
+					display: none;
+				}
+			}
+		}
+	}
+	.action-btn {
+		@include flex;
+		width: 100%;
+		@include justify-content(flex-end);
+		margin-top: -2px;
+		padding-right: 5px;
+		.ans-edit-actions {
+			@include flex;
+			button {
+				padding: 0.1em;
+				min-width: auto;
+				border-radius: 0px 0px 4px 4px;
+				svg {
+					width: 12px;
+					height: 12px;
+					path {
+						fill: $color-primary1;
+					}
+				}
+				&.task-edit-save {
+					background: $color-primary1;
+					svg {
+						width: 14px;
+						height: 14px;
+						path {
+							fill: $color-white;
+						}
+					}
+				}
+				&.task-edit-cancel {
+					margin-right: 2px;
+					color: rgba($color-input-field, 0.5);
+					svg {
+						path {
+							fill: rgba($color-input-field, 0.5);
+							stroke: rgba($color-input-field, 0.5);
+						}
+					}
+					&:hover {
+						background-color: transparent;
+						svg {
+							path {
+								fill: $color-primary2;
+								stroke: $color-primary2;
+							}
+						}
+					}
+				}
+			}
+		}
+		.saving-changes {
+			text-transform: uppercase;
+			font-weight: $font-weight-bold;
+			color: rgba($color-primary2, 0.5);
+			@include flex;
+			@include align-items(center);
+			padding-top: 5px;
+			svg {
+				width: 14px;
+				margin-right: 7px;
+				path {
+					fill: $color-primary2;
+				}
+			}
+		}
+	}
+}

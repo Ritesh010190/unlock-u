@@ -9,6 +9,7 @@ import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 import { getMonthDateYear, getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon } from '../../../config/svg/Action';
+import { OneOnOneTaskList } from './OneOnOneTaskList';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -192,6 +193,10 @@ export const LaunchTemplate = (props: any) => {
 				</Box>
 				<Box className='user-content white-box'>
 					<Box className='user-col'>
+						<Box className='user-content-row one-on-one-task'>
+							<Typography variant='h4'>{t('tasksLabel')}</Typography>
+							<OneOnOneTaskList {...props} />
+						</Box>
 						<Box className='user-content-row'>
 							<Typography variant='h4'>{t('notesLabel')}</Typography>
 							<CkEditor
