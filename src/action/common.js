@@ -302,6 +302,7 @@ export const updateGetUserVersion = (data, showTooltip) => {
 				if (response.status === 200) {
 					let customData = response.data;
 					customData.showTooltip = showTooltip;
+					customData.isRead = showTooltip;
 					dispatch(userVersionUpdateCompleted(customData));
 				} else {
 					dispatch(userVersionUpdateFailed('error'));

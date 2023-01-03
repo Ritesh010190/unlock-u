@@ -348,6 +348,8 @@
 				}
 				.card-toggle {
 					.btn-blue-chip {
+						color: $color-primary1;
+						background: $color-border-tile;
 						@include border-radius(100px);
 					}
 				}
@@ -643,9 +645,12 @@
 					width: 10px;
 					height: 10px;
 					path {
-						fill: $color-white;
-						stroke: $color-white;
+						fill: $color-primary1;
+						stroke: $color-primary1;
 					}
+				}
+				&:hover {
+					@include box-shadow(6px 9px 26px $color-border-tile);
 				}
 			}
 			.okr-field-actions {
