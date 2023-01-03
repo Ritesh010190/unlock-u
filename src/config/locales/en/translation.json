@@ -1294,7 +1294,7 @@
 	"deleteAssessmentForm": "Deleting Assessment Template?",
 	"deleteAssessmentFormSubHead": "Once deleted the form will be removed from Unlock:OKR platform. However, any association of this form with current/past will not have any impact.",
 	"viewMoreComments":"View more comments",
-	"recognizePostPlaceholder":"Who do you want to recognize?",
+	"recognizePostPlaceholder":"Whom do you want to recognize?",
 	"editUserPMSRoleChangeConfirmation": "The PMS role linked to the user is not configured in the ongoing performance cycle, please link a rating form to the newly created role?",
 	"dayLeft": "Day Left",
 	"deletePost": "Delete Post?<br /> Are you sure you want to permanently delete this post?",
@@ -1319,5 +1319,7 @@
 	"noDataForSelfViewSubText":"You can start by adding a Recognition for someone",
 	"noDataForPeopleView":"No recognitions received or given by this user in the selected duration",
 	"noBadgesReceived": "No badges received so far",
-	"noBadgesReceivedSubText": "Your managers did not give you a badge."
+	"noBadgesReceivedSubText": "Your managers did not give you a badge.",
+	"praiseWallLevel":"Praise Wall",
+	"givenByMyManager":"Given by My Manager"
 }

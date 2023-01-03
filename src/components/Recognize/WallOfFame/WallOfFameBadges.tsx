@@ -84,7 +84,7 @@ export const FameBadgesWall = (props: any) => {
 				<Box className='given-by-switch'>
 					<FormControlLabel
 						control={<Switch name='isMyPostFilter' onChange={toggleMyPost} />}
-						label='Given by Managers'
+						label={t('givenByMyManager')}
 					/>
 				</Box>
 			</Box>
