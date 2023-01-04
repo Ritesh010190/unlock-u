@@ -23,7 +23,7 @@ export const LineChart = (props) => {
 			title: {
 				text: 'Weeks',
 				style: {
-					color: '#738FB5',
+					color: '#416390',
 					fontSize: '10px',
 					fontWeight: '700',
 					textTransform: 'uppercase',
@@ -38,7 +38,7 @@ export const LineChart = (props) => {
 			title: {
 				text: 'Engagement Count',
 				style: {
-					color: '#738FB5',
+					color: '#416390',
 					fontSize: '10px',
 					fontWeight: '700',
 					textTransform: 'uppercase',
@@ -48,7 +48,7 @@ export const LineChart = (props) => {
 				useHTML: true,
 				format: '{value}',
 				style: {
-					color: '#738FB5',
+					color: '#416390',
 					fontSize: '10px',
 					fontWeight: '700',
 					textTransform: 'uppercase',

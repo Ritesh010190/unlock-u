@@ -31,7 +31,7 @@ export default function renderLines(config = {}) {
 			.insert('path', 'g')
 			.attr('class', 'link')
 			.attr('fill', 'none')
-			.attr('stroke', '#39A3FA')
+			.attr('stroke', '#0664B1')
 			.attr('stroke-opacity', 1)
 			.attr('stroke-width', 2)
 			.attr('d', (d) => {

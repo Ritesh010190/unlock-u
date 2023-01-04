@@ -81,6 +81,7 @@ export const RecognizeList = (props: any) => {
 		let data = `moduleDetailsId=${recognizeData.recognitionId}`;
 		const response: any = await dispatch(getLikesList(data));
 		if (Boolean(response) && response.data.status === 200) {
+			
 			setLikeData(response.data.entity.recognitionLikeResponses);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -108,7 +109,7 @@ export const RecognizeList = (props: any) => {
 		const response: any = await dispatch(deleteRecognizePost(data));
 
 		if (Boolean(response) && response.data.status === 200) {
-			enqueueSnackbar(t('conversationDeleted'), {
+			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
@@ -131,10 +132,6 @@ export const RecognizeList = (props: any) => {
 		);
 
 		if (Boolean(response) && response.data.status === 200) {
-			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});
 			props.getAllOrgRecognize(1, 10, props.isMyPost);
 		} else {
 			 enqueueSnackbar(t('someErrorOccurred'), {

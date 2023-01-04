@@ -113,7 +113,7 @@ export const EmployeeAssessment = (props: any) => {
 								<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
 								<Typography>{t('assessmentNoData2')}</Typography>
 								<Box className='request1on1-messg'>
-									<OKRButton icon={<RequestOneOnOneIcon2 />} text={'Request 1on1'} />
+									<OKRButton icon={<RequestOneOnOneIcon2 />} text={t('requestOnetoOneText')} />
 									<Typography>{t('assessmentNoDataRequest1on1')}</Typography>
 								</Box>
 								<img width='485' alt={t('assessmentNoData1')} src={assessmentNodata} />

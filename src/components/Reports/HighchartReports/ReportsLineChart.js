@@ -55,8 +55,8 @@ export const ReportsLineChart = (props) => {
 									y: !moment(new Date()).isAfter(new Date(date || new Date()))
 										? null
 										: progress
-											? parseInt(progress)
-											: 0,
+										? parseInt(progress)
+										: 0,
 									xLabel: xCategoryData,
 								});
 								categoriesData.push(xCategoryData);
@@ -67,8 +67,8 @@ export const ReportsLineChart = (props) => {
 									y: !moment(new Date()).isAfter(new Date(date || new Date()))
 										? null
 										: progress
-											? parseInt(progress)
-											: 0,
+										? parseInt(progress)
+										: 0,
 									xLabel: xCategoryData,
 								});
 							}
@@ -78,8 +78,8 @@ export const ReportsLineChart = (props) => {
 									y: !moment(new Date()).isAfter(new Date(date || new Date()))
 										? null
 										: progress
-											? parseInt(progress)
-											: 0,
+										? parseInt(progress)
+										: 0,
 									xLabel: xCategoryData,
 								});
 							}
@@ -107,7 +107,7 @@ export const ReportsLineChart = (props) => {
 					title: {
 						text: xAxisText || null,
 						style: {
-							color: '#738FB5',
+							color: '#416390',
 							fontSize: '10px',
 							fontWeight: '700',
 							textTransform: 'uppercase',
@@ -120,7 +120,7 @@ export const ReportsLineChart = (props) => {
 							return categoriesData[detail?.value];
 						},
 						style: {
-							color: '#738FB5',
+							color: '#416390',
 							fontSize: '12px',
 							fontWeight: '700',
 							fontFamily: 'Lato',
@@ -139,7 +139,7 @@ export const ReportsLineChart = (props) => {
 					title: {
 						text: yAxisText || null,
 						style: {
-							color: '#738FB5',
+							color: '#416390',
 							fontSize: '10px',
 							fontWeight: '700',
 							fontFamily: 'Lato',
@@ -150,7 +150,7 @@ export const ReportsLineChart = (props) => {
 						useHTML: true,
 						format: `{value}${toolTipPostfix || ''}`,
 						style: {
-							color: '#738FB5',
+							color: '#416390',
 							fontSize: '12px',
 							fontWeight: '700',
 							fontFamily: 'Lato',

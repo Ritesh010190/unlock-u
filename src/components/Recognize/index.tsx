@@ -59,7 +59,7 @@ export const Recognize = (props: any) => {
 
 	useEffect(() => {
 		getAllOrgRecognize();
-	}, [selectedDateRange]);	
+	}, [selectedDateRange]);
 
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
 		return dispatch(searchEmployee(searchStr, page, pageSize));
@@ -179,7 +179,9 @@ export const Recognize = (props: any) => {
 									)}
 								</Box>
 								<Box className='user-info-details'>
-									<Typography variant='h4'>{selectedUser.firstName} {selectedUser.lastName}</Typography>
+									<Typography variant='h4'>
+										{selectedUser.firstName} {selectedUser.lastName}
+									</Typography>
 								</Box>
 							</Box>
 						</Box>
@@ -199,9 +201,16 @@ export const Recognize = (props: any) => {
 							/>
 						</Box>
 						<Box className='recog-post-right'>
-							<FameBadgesWall selectedDateRange={selectedDateRange} startDateValue={startDateValue} 	selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : null}
- />
-							<TeamLeaderBoard />
+							<FameBadgesWall
+								selectedDateRange={selectedDateRange}
+								startDateValue={startDateValue}
+								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
+								selectedUserDetail={selectedUser}
+
+							/>
+							<TeamLeaderBoard
+								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
+							/>
 						</Box>
 					</Box>
 				</Box>

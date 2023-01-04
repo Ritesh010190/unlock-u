@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Avatar, Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import NoTeamMemberImg from '../../../images/no-direct-reportees.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { useDispatch } from 'react-redux';
+import { getAllTeamData, getTeamsByEmployeeList } from '../../../action/recognize';
+import { useSnackbar } from 'notistack';
+import { getUserDetails, getUserName } from '../../../config/utils';
 
 export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -12,10 +16,62 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 	const handleClickAway = () => {
 		setOpen(false);
 	};
+	const { enqueueSnackbar } = useSnackbar();
+	const [teamDropdownData, setTeamDropdownData] = useState<any[]>([]);
+	const [selectedTeamRecog, setSelectedTeamRecog] = useState<any>({});
+	const [recognitionTeamData, setRecognitionTeamData] = useState<any[]>([]);
+
+	const dispatch = useDispatch();
+	let userDetail = getUserDetails();
+
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
 	};
 
+	useEffect(() => {
+		getTeamDetailsRecognition();
+	}, []);
+	useEffect(() => {
+		props.selectedUser && getTeamDetailsRecognition();
+	}, [props.selectedUser]);
+
+	useEffect(() => {
+		if (selectedTeamRecog && selectedTeamRecog?.teamId) {
+			getTeamSelectionData(selectedTeamRecog.teamId);
+		}
+	}, [selectedTeamRecog]);
+
+	const handleDropdownSelection = (dropdownData: any) => {
+		setSelectedTeamRecog(dropdownData);
+		handleClickAway();
+	};
+
+	const getTeamDetailsRecognition = async () => {
+		const response: any = await dispatch(getTeamsByEmployeeList(`empId=${props.selectedUser? props.selectedUser : userDetail.employeeId}`));
+		if (Boolean(response) && response.data.status === 200) {
+			setTeamDropdownData(response.data.entityList);
+			if (response.data.entityList.length > 0) {
+				setSelectedTeamRecog(response.data.entityList[0]);
+			}
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+	};
+
+	const getTeamSelectionData = async (teamId: number) => {
+		const response: any = await dispatch(getAllTeamData(`TeamId=${teamId}`));
+		if (Boolean(response) && response.data.status === 200) {
+			setRecognitionTeamData(response.data.entityList[0].recognitionEmployees);
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+	};
 	return (
 		<Box className='team-leaderboard-box'>
 			<Box className='team-leaderboard-head'>
@@ -26,7 +82,7 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 				<Box className={`custom-dropdown custom-type-dropdown-top ${open ? 'active' : ''}`}>
 					<OKRButton
 						className={'dropdown-button button-placeholder'}
-						text={'team name'}
+						text={selectedTeamRecog && selectedTeamRecog?.teamName ? selectedTeamRecog?.teamName : 'Select Team'}
 						icon={<BottomArrowIcon />}
 						handleClick={() => handleClick()}
 					></OKRButton>
@@ -34,12 +90,20 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 						<ClickAwayListener onClickAway={handleClickAway}>
 							<Box className='ques-type-dropdown'>
 								<List component='div' disablePadding>
-									<ListItem
-										component='div'
-										//className={'active'}
-									>
-										<Typography>Team Name</Typography>
-									</ListItem>
+									{teamDropdownData.length > 0 &&
+										teamDropdownData.map((dropdownData: any) => {
+											return (
+												<ListItem
+													component='div'
+													//className={'active'}
+													onClick={() => {
+														handleDropdownSelection(dropdownData);
+													}}
+												>
+													<Typography>{dropdownData.teamName}</Typography>
+												</ListItem>
+											);
+										})}
 								</List>
 							</Box>
 						</ClickAwayListener>
@@ -62,56 +126,48 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 					</List>
 				</Box>
 				<Box className='team-list-area'>
-					<Box className='team-list-row'>
-						<List component='ul' disablePadding>
-							<ListItem className='team-col1'>
-								<Box className='user-info'>
-									<Box className='user-img'>
-										<Avatar>PM</Avatar>
-									</Box>
-									<Box className='user-info-details'>
-										<Typography variant='h4'>Pankaj Madhusudan</Typography>
-										<Typography variant='subtitle2'>{'test@gmail.com'}</Typography>
-									</Box>
+					{recognitionTeamData.length > 0 ?
+						recognitionTeamData.map((dataTeamRecog: any) => {
+							return (
+								<Box className='team-list-row'>
+									<List component='ul' disablePadding>
+										<ListItem className='team-col1'>
+											<Box className='user-info'>
+												<Box className='user-img'>
+													{dataTeamRecog?.imagePath ? (
+														<Avatar src={dataTeamRecog?.imagePath} />
+													) : (
+														<Avatar>
+															{getUserName({
+																fullName: '',
+																firstName: dataTeamRecog?.firstName,
+																lastName: dataTeamRecog?.lastName,
+															})}
+														</Avatar>
+													)}
+												</Box>
+												<Box className='user-info-details'>
+													<Typography variant='h4'>
+														{dataTeamRecog.firstName} {dataTeamRecog.lastName}
+													</Typography>
+													{/* <Typography variant='subtitle2'>{'test@gmail.com'}</Typography> */}
+												</Box>
+											</Box>
+										</ListItem>
+										<ListItem className='team-col2'>
+											<Box className='recognize-badge-count'>{dataTeamRecog.totalRecognitionsReceived}</Box>
+										</ListItem>
+										<ListItem className='team-col3'>
+											<Box className='recognize-badge-count'>{dataTeamRecog.totalRecognitionsGiven}</Box>
+										</ListItem>
+										<ListItem className='team-col4'>
+											<Box className='recognize-badge-count'>{dataTeamRecog.totalBadgesReceived}</Box>
+										</ListItem>
+									</List>
 								</Box>
-							</ListItem>
-							<ListItem className='team-col2'>
-								<Box className='recognize-badge-count'>10</Box>
-							</ListItem>
-							<ListItem className='team-col3'>
-								<Box className='recognize-badge-count'>100</Box>
-							</ListItem>
-							<ListItem className='team-col4'>
-								<Box className='recognize-badge-count'>50</Box>
-							</ListItem>
-						</List>
-					</Box>
-					<Box className='team-list-row'>
-						<List component='ul' disablePadding>
-							<ListItem className='team-col1'>
-								<Box className='user-info'>
-									<Box className='user-img'>
-										<Avatar>RS</Avatar>
-									</Box>
-									<Box className='user-info-details'>
-										<Typography variant='h4'>Ritesh Shrivastava</Typography>
-										<Typography variant='subtitle2'>{'test@gmail.com'}</Typography>
-									</Box>
-								</Box>
-							</ListItem>
-							<ListItem className='team-col2'>
-								<Box className='recognize-badge-count'>199</Box>
-							</ListItem>
-							<ListItem className='team-col3'>
-								<Box className='recognize-badge-count'>10</Box>
-							</ListItem>
-							<ListItem className='team-col4'>
-								<Box className='recognize-badge-count'>5</Box>
-							</ListItem>
-						</List>
-					</Box>
-				</Box>
-				<Box className='no-record'>
+							);
+						})
+					: <Box className='no-record'>
 					<Typography variant='h2'>{t('noMemberFound')}</Typography>
 
 					<AnimatedIcon
@@ -121,7 +177,9 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 						alt={'No Conversation Available'}
 						imagePath={NoTeamMemberImg}
 					/>
+				</Box>}
 				</Box>
+				
 			</Box>
 		</Box>
 	);
