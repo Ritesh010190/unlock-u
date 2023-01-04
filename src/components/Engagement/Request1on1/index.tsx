@@ -743,13 +743,13 @@ export const Request1on1 = (props: any) => {
 										</span>
 									</Tooltip> */}
 									{openLaunchForm?.details?.isReciver ? (
-										<Tooltip title={t('youRequested1on1')} arrow placement='bottom-start'>
+										<Tooltip title={t('requested1on1withYou')} arrow placement='bottom-start'>
 											<span className='request-arrow arrow-left'>
 												<BackArrow />
 											</span>
 										</Tooltip>
 									) : (
-										<Tooltip title={t('requested1on1withYou')} arrow placement='bottom-start'>
+										<Tooltip title={t('youRequested1on1')} arrow placement='bottom-start'>
 											<span className='request-arrow'>
 												<BackArrow />
 											</span>
