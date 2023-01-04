@@ -106,7 +106,7 @@ export const MeetingList = (props: any) => {
 										) : (
 											<Avatar>{getUserName(item)}</Avatar>
 										)}
-										{item?.isReciver ? (
+										{!item?.isReciver ? (
 											<Tooltip title={t('requested1on1withYou')} arrow placement='bottom-start'>
 												<span className='request-arrow'>
 													<BackArrow />

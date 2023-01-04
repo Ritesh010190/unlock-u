@@ -239,7 +239,8 @@ export const Request1on1 = (props: any) => {
 		}
 	};
 	const handleSearch = (value: any, empId: number) => {
-		const updatedValue: any = [...searchTextArray, value];
+		const isExist = searchTextArray.find((item: any) => item === value);
+		const updatedValue: any = isExist ? [...searchTextArray] : [...searchTextArray, value];
 		setPageIndex(1);
 		setSearchTextArray(updatedValue);
 		setLoader(true);
@@ -742,14 +743,14 @@ export const Request1on1 = (props: any) => {
 										</span>
 									</Tooltip> */}
 									{openLaunchForm?.details?.isReciver ? (
-										<Tooltip title={t('requested1on1withYou')} arrow placement='bottom-start'>
-											<span className='request-arrow'>
+										<Tooltip title={t('youRequested1on1')} arrow placement='bottom-start'>
+											<span className='request-arrow arrow-left'>
 												<BackArrow />
 											</span>
 										</Tooltip>
 									) : (
-										<Tooltip title={t('youRequested1on1')} arrow placement='bottom-start'>
-											<span className='request-arrow arrow-left'>
+										<Tooltip title={t('requested1on1withYou')} arrow placement='bottom-start'>
+											<span className='request-arrow'>
 												<BackArrow />
 											</span>
 										</Tooltip>
