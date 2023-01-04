@@ -48,6 +48,7 @@ import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { TeamListRightPanel } from './TeamListRightPanel';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import UserImage from '../../../images/my-user-bg.svg';
+import NoTeamMemberImg from '../../../images/no-direct-reportees.svg';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange, isDateRangeChanged } = props;
@@ -114,6 +115,7 @@ export const Request1on1 = (props: any) => {
 		} else {
 			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
 		}
+		getTeamDetails();
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);
@@ -161,31 +163,33 @@ export const Request1on1 = (props: any) => {
 						if (oneToOneDetails && oneToOneDetails.length) {
 							const updatedData = oneToOneDetails;
 							setOneOnOneList(updatedData);
-							setTotalUser(totalRecords || 0);
-							setFilterBoxData({ completed: completedCount || 0, notCompleted: notCompletedCount || 0 });
-							getTeamDetails();
+							// getTeamDetails();
 						} else {
-							setDefaultData();
+							setDefaultData(1);
 						}
+						setTotalUser(totalRecords || 0);
+						setFilterBoxData({ completed: completedCount || 0, notCompleted: notCompletedCount || 0 });
 					} else {
-						setDefaultData();
+						setDefaultData(2);
 					}
 					setLoader(false);
 				} else {
 					setLoader(false);
-					setDefaultData();
+					setDefaultData(2);
 				}
 			}
 		} catch (e) {
 			setLoader(false);
-			setDefaultData();
+			setDefaultData(2);
 			console.error(e);
 		}
 	};
-	const setDefaultData = () => {
+	const setDefaultData = (type: number) => {
 		setOneOnOneList([]);
-		setTotalUser(0);
-		setFilterBoxData({ completed: 0, notCompleted: 0 });
+		if (type === 2) {
+			setTotalUser(0);
+			setFilterBoxData({ completed: 0, notCompleted: 0 });
+		}
 	};
 
 	const sortUserList = (e: any, column: any) => {
@@ -428,6 +432,7 @@ export const Request1on1 = (props: any) => {
 
 	const handleBoxClick = (type: string) => {
 		// 0 for All, 1 for completed and 2 for not completed
+		setSearchTextArray([]);
 		if (type === 'completed') {
 			setActiveTabBox(type);
 			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 1, 0);
@@ -961,16 +966,34 @@ export const Request1on1 = (props: any) => {
 										</Box>
 									)}
 								</Box>
-								<Box className='col-right'>
-									<Box className='white-box team-member-box'>
-										<TeamListRightPanel
-											oneOnOneTeamList={oneOnOneTeamList}
-											handleRequestOneOnOneCall={handleRequestOneOnOneCall}
-											handleQuickLaunchCall={handleQuickLaunchCall}
-											handleEmployeeClick={handleEmployeeClick}
-										/>
+								{oneOnOneTeamList && oneOnOneTeamList.length ? (
+									<Box className='col-right'>
+										<Box className='white-box team-member-box'>
+											<TeamListRightPanel
+												oneOnOneTeamList={oneOnOneTeamList}
+												handleRequestOneOnOneCall={handleRequestOneOnOneCall}
+												handleQuickLaunchCall={handleQuickLaunchCall}
+												handleEmployeeClick={handleEmployeeClick}
+											/>
+										</Box>
 									</Box>
-								</Box>
+								) : (
+									<Box className='col-right'>
+										<Box className='white-box team-member-box'>
+											<Box className='no-record'>
+												<Typography variant='h2'>{t('noTeamFound')}</Typography>
+
+												<AnimatedIcon
+													className='no-record-img'
+													width={'300'}
+													type='image/svg+xml'
+													alt={'No Conversation Available'}
+													imagePath={NoTeamMemberImg}
+												/>
+											</Box>
+										</Box>
+									</Box>
+								)}
 							</Box>
 						) : (
 							<></>
