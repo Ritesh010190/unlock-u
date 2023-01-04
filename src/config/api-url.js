@@ -356,6 +356,8 @@ export const ONE_ON_ONE_LAUNCH_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/Launch`;
 export const ONE_ON_ONE_LAUNCH_DATE_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/LaunchDate`;
 export const ONE_ON_ONE_TEAM_DETAILS = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneTeamDetails`;
 export const GET_USER_NOTES = `${okrNote}/notes/UserNotes`;
+export const GET_USER_TASKS = `${OkrTask}/task/UserTask`;
+export const ONE_ON_ONE_TASKS = `${OkrTask}/task`;
 
 export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
 export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;
@@ -374,11 +376,3 @@ export const GET_ALL_FAME_BADGES = `${okrConversation}/recognition/mywalloffame`
 export const GET_LIKE_RECOGNIZE = `${okrConversation}/recognition/RecognitionLike`;
 export const GET_TEAMS_BY_EMP = `${okrConversation}/recognition/getteamsbyempid`;
 export const GET_TEAMS_BY_RECOG = `${okrConversation}/recognition/recognitionbyteamid`;
-
-
-
-
-
-
-
-

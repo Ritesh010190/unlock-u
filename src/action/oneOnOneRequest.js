@@ -1,10 +1,13 @@
+import { deleteTaskAPI, updateTaskAPI } from '../services/OkrService';
 import {
 	createNotesAPI,
 	createOneOneRequestAPI,
+	createTaskAPI,
 	deleteOneOneRequestAPI,
 	getNotesListAPI,
 	getOneOnOneListAPI,
 	getOneOnOneTeamDetailsAPI,
+	getTasksListAPI,
 	launchDateOneOnOneRequestAPI,
 	launchOneOnOneDataAPI,
 	launchOneOnOneRequestAPI,
@@ -112,5 +115,29 @@ export const updatedNotesForOneOnOne = (data) => {
 export const getNotesList = (data) => {
 	return () => {
 		return getNotesListAPI(data);
+	};
+};
+
+export const getTasksList = (data) => {
+	return () => {
+		return getTasksListAPI(data);
+	};
+};
+
+export const createTaskForOneOnOne = (data) => {
+	return () => {
+		return createTaskAPI(data);
+	};
+};
+
+export const updatedTaskForOneOnOne = (data) => {
+	return () => {
+		return updateTaskAPI(data);
+	};
+};
+
+export const deleteTaskForOneOnOne = (data) => {
+	return () => {
+		return deleteTaskAPI(data);
 	};
 };
