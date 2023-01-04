@@ -1,11 +1,12 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import { Box, ClickAwayListener, FormLabel, List, ListItem, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ErrorIcon } from '../../../../config/svg/formElementIcons';
 import { BottomArrowIcon, RatingIcon, TemplateIcon, TickCircleIcon } from '../../../../config/svg/CommonSvgIcon';
-import { InformationMessage } from '../../CommonComponent/InformationMessage';
+// import { InformationMessage } from '../../CommonComponent/InformationMessage';
 import { AssessmentQuesList } from './AssessmentQuesList';
 import { OKRButton } from '../../../Common/OKRButton';
+import { useSnackbar } from 'notistack';
 
 export const AssessmentAddForm: React.FC<any> = (props: any) => {
 	const {
@@ -17,11 +18,35 @@ export const AssessmentAddForm: React.FC<any> = (props: any) => {
 		setEvaluationQuestion,
 		feedbackQuestion,
 		setFeedbackQuestion,
+		assessmentEvaluationQuesError,
+		setAssessmentEvaluationQuesError,
 	} = props;
 
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 
-	const [open, setOpen] = React.useState<Boolean>(false);
+	const [open, setOpen] = useState<Boolean>(false);
+
+	useEffect(() => {
+		if (
+			assessmentEvaluationQuesError &&
+			assessmentEvaluationQuesError?.error &&
+			assessmentEvaluationQuesError?.type === 'evaluationQuestions'
+		) {
+			enqueueSnackbar(assessmentEvaluationQuesError?.error || '', {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+			setTimeout(() => {
+				setAssessmentEvaluationQuesError({
+					error: '',
+					helperText: '',
+					type: '',
+				});
+			}, 3000);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [assessmentEvaluationQuesError]);
 
 	const handleClick = (type: number) => {
 		if (type !== 0) {
