@@ -197,7 +197,7 @@ export const CreateComment = (props: any) => {
 										<Box className='recog-post-head-left'>
 											<Typography>{commentsData.fullName}</Typography>
 											<Typography variant='h6' className='font-weight-normal'>
-												{getTime(commentsData.createdOn)}
+											{commentsData.updatedOn ? getTime(commentsData.updatedOn) : getTime(commentsData.createdOn)}
 											</Typography>
 										</Box>
 										<Box className='recog-post-head-right'>
@@ -265,7 +265,7 @@ export const CreateComment = (props: any) => {
 			{modalProps.open && (
 				<AlertDialog
 					module='information'
-					message={t('deletePost')}
+					message={t('commentDelete')}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={modalProps.open}
 				/>

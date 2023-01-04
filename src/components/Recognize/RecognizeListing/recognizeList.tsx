@@ -211,14 +211,14 @@ export const RecognizeList = (props: any) => {
 							<Box className='recog-post-list'>
 								<Box className='recog-user-info'>
 									<Box className='user-img'>
-										{recognizeData?.senderImagePath ? (
-											<Avatar src={recognizeData?.senderImagePath} />
+										{recognizeData?.receiverImagePath ? (
+											<Avatar src={recognizeData?.receiverImagePath} />
 										) : (
 											<Avatar>
 												{getUserName({
 													fullName: '',
-													firstName: recognizeData?.senderFirstName,
-													lastName: recognizeData?.senderLastName,
+													firstName: recognizeData?.receiverFirstName,
+													lastName: recognizeData?.receiverLastName,
 												})}
 											</Avatar>
 										)}
@@ -230,7 +230,7 @@ export const RecognizeList = (props: any) => {
 											<Box className='recog-post-head-left'>
 												<Typography dangerouslySetInnerHTML={{ __html: recognizeData.headlines }}></Typography>
 												<Typography variant='h6' className='font-weight-normal'>
-													{getTime(recognizeData.createdOn)}
+													{recognizeData.updatedOn ? getTime(recognizeData.updatedOn) : getTime(recognizeData.createdOn)}
 												</Typography>
 											</Box>
 											<Box className='recog-post-head-right'>
@@ -352,7 +352,7 @@ export const RecognizeList = (props: any) => {
 																						</Box>
 																						<Box className='user-info-details'>
 																							<Typography>{likeList.fullName}</Typography>
-																							<Typography variant='h6'>{likeList.fullName}</Typography>
+																							<Typography variant='h6'>{likeList.emailId}</Typography>
 																						</Box>
 																					</Box>
 																				</ListItem>

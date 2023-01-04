@@ -1236,7 +1236,7 @@
 	"dataSavedSuccess": "Data Saved Successfully",
 	"keyResultStatus": "Key Result’s Status",
 	"myPostsLevel":"Only My Posts",
-	"likedLevel":"Liked",
+	"likedLevel":"Likes",
 	"no1on1Yet":"No 1-on-1 Request yet",
 	"oneOnOneDes":"Be the first one to send a 1-on-1 Request",
 	"oneOnOneNoRecord":"Let's arrange a 1-on-1 meeting  and assign actionable tasks.",
@@ -1322,5 +1322,6 @@
 	"noBadgesReceivedSubText": "Your managers did not give you a badge.",
 	"praiseWallLevel":"Praise Wall",
 	"MyWallOfFame":"Wall of Fame",
-	"givenByMyManager":"Given by My Manager"
+	"givenByMyManager":"Given by My Manager",
+	"commentDelete":"Are you sure you want to delete the comment?"
 }

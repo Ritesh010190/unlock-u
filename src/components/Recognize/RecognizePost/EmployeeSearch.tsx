@@ -48,6 +48,9 @@ export const EmployeeSearch = (props: any) => {
 					setReportingToOptions([]);
 					setEmptyRecords({ ...emptyRecords, reportingTo: false });
 				}}
+				blurCalled={(value: any) => {
+					setReportingToOptions([]);
+				}}
 				isMulti={true}
 				customFilter={() => {}}
 				placeHolder={t('recognizePostPlaceholder')}
