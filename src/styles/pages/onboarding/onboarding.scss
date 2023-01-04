@@ -6,7 +6,7 @@
 	@include justify-content(center);
 	z-index: 9999 !important;
 	div[aria-hidden='true'] {
-		background: rgba($color-primary2, 0.3) !important;
+		background: rgba($color-primary2, 0.5) !important;
 	}
 	.fade {
 		opacity: 0;
@@ -454,7 +454,7 @@
 	background-repeat: no-repeat;
 	background-position: 0 bottom;
 	@include border-radius(10px);
-	@include box-shadow(0px 0px 30px rgba($color-primary2, 0.3));
+	@include box-shadow(0px 0px 30px rgba($color-primary2, 0.5));
 	border: 1px solid #abd9ff;
 	min-width: 330px;
 	max-width: 330px;
@@ -756,7 +756,7 @@
 	z-index: 9990;
 	padding: 14px;
 	background-color: $color-primary2;
-	box-shadow: 0px 30px 30px rgba(41, 41, 41, 0.3);
+	box-shadow: 0px 30px 30px rgba($color-primary2, 0.5);
 	border-radius: 10px;
 	min-width: 300px;
 	max-width: 300px;

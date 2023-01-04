@@ -312,6 +312,7 @@ export default function ReactDateRangePicker(props) {
 							: ''
 					}
 					onClick={handleCalenderToggle}
+					aria-label='CalenderDate'
 				/>
 			)}
 			{type !== 'WeeklyTrend' && isOnlyDueDateVisible && (

@@ -66,8 +66,8 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 							{/* {isDirectReports ? <></> : widgetData?.isSelfAssessmentDone ? <></> : <></>} */}
 						</Typography>
 					</Box>
-					<Typography variant='h6' className='final-rating-text'>
-						{isAssessment && (
+					{isAssessment && (
+						<Typography variant='h6' className='final-rating-text'>
 							<>
 								{!isDirectReports && widgetData.finalScore && widgetData.finalRating ? (
 									<>{widgetData.finalRating}</>
@@ -75,8 +75,8 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 									!isDirectReports && <>{t('assessmentPending')}</>
 								)}
 							</>
-						)}
-					</Typography>
+						</Typography>
+					)}
 				</Box>
 			)}
 			<Box className='box-content'>

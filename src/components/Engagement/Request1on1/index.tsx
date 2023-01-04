@@ -855,6 +855,9 @@ export const Request1on1 = (props: any) => {
 													value={searchValue}
 													onChange={(e) => handleChange(e)}
 													onKeyDown={(e) => searchClicked(e)}
+													inputProps={{
+														'aria-label': 'search',
+													}}
 													InputProps={{
 														startAdornment: (
 															<InputAdornment position='start'>

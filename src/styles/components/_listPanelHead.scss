@@ -75,7 +75,7 @@
 	@include justify-content(space-between);
 	@include align-items(center);
 	padding-bottom: 10px;
-	padding-top: 20px;
+	padding-top: 10px;
 	&.no-okr-head {
 		@include justify-content(flex-end);
 		padding-bottom: 20px;

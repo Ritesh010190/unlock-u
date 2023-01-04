@@ -45,7 +45,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 							onClick={(event) => handleOnClick(event, 'parent')}
 							opacity={1}
 						>
-							{/* <circle r='9' fill='#39A3FA' stroke='white' /> */}
+							{/* <circle r='9' fill='#0664B1' stroke='white' /> */}
 							{Boolean(nodeData.parentOpen) ? (
 								<svg width='48' height='48' viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg'>
 									<g filter='url(#filter0_d)'>
@@ -140,7 +140,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 							viewBox='0 0 11 10'
 							fill='none'
 						>
-							<ellipse stroke='none' cx='6' cy='5' rx='5.24975' ry='5' fill='#39a3fa' />
+							<ellipse stroke='none' cx='6' cy='5' rx='5.24975' ry='5' fill='#0664B1' />
 						</g>
 					)}
 					<g>
@@ -177,7 +177,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 								onClick={(event) => handleOnClick(event, 'children')}
 								opacity={1}
 							>
-								{/* <circle r='9' fill='#39A3FA' stroke='white' /> */}
+								{/* <circle r='9' fill='#0664B1' stroke='white' /> */}
 								{!nodeData['_collapsed'] ? (
 									<svg width='48' height='48' viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg'>
 										<g filter='url(#filter0_d)'>
