@@ -94,6 +94,7 @@ export const AssessmentHeader = (props: any) => {
 			finalRatingScoreRequest: finalRatingList.filter((item: any) => item.finalRatingId > 0),
 		};
 		if (data && data.finalRatingScoreRequest.length > 0) {
+			data.finalRatingScoreRequest[0].commitedOkrScore = data.finalRatingScoreRequest[0].okrScore;
 			let response: any = await dispatch(saveEmployeesFinalRating(data));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
