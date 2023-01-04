@@ -67,7 +67,7 @@ export const currentCycle = () => {
 };
 
 export const unlockEncryptString = (plainText) => {
-	const result = base64.encode(base64.encode(plainText+'~'+UNLOCKKEY));
+	const result = base64.encode(base64.encode(plainText + '~' + UNLOCKKEY));
 	return result;
 };
 
@@ -642,7 +642,7 @@ export const getRandomColor = (colorCode = null) => {
 	if (colorCode) {
 		return colorCode;
 	} else {
-		return '#cb6228';
+		return '#82401c';
 	}
 };
 

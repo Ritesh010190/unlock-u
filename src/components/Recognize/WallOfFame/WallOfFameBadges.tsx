@@ -78,7 +78,12 @@ export const FameBadgesWall = (props: any) => {
 	return (
 		<Box className='recognize-badge-wrapper'>
 			<Box className='wall-of-fame-head'>
-				<Typography variant='h6'>{props.selectedUserDetail && props.selectedUserDetail.employeeId ? props.selectedUserDetail.firstName+'\'s' : 'My'} Wall of Fame</Typography>
+				<Typography variant='h6'>
+					{props.selectedUserDetail && props.selectedUserDetail.employeeId
+						? props.selectedUserDetail.firstName + "'s"
+						: 'My'}{' '}
+					{t('MyWallOfFame')}
+				</Typography>
 				<Box className='given-by-switch'>
 					<FormControlLabel
 						control={<Switch name='isMyPostFilter' onChange={toggleMyPost} />}
@@ -86,9 +91,9 @@ export const FameBadgesWall = (props: any) => {
 					/>
 				</Box>
 			</Box>
-			<Box className='recognize-badge-wrapper-inner'>
-				{fameWallBadgesData?.length > 0 ? (
-					fameWallBadgesData.map((badgesData: any) => {
+			{fameWallBadgesData?.length > 0 ? (
+				<Box className='recognize-badge-wrapper-inner'>
+					{fameWallBadgesData.map((badgesData: any) => {
 						return (
 							<>
 								{badgesData.recognitionImageMappings.map((item: any) => {
@@ -167,56 +172,56 @@ export const FameBadgesWall = (props: any) => {
 								})}
 							</>
 						);
-					})
-				) : (
-					<Box className='welcome-content'>
-						<Box textAlign='center'>
-							<Typography variant='h2'>{t('noBadgesReceived')}</Typography>
-							<Typography>{t('noBadgesReceivedSubText')}</Typography>
-							<Box className='no-recognize-badge'>
-								<Box className='recognize-badge-box'>
-									<Box className='recognize-badge-icon'>
-										<Skeleton animation={false} variant='circle' width={40} height={40}>
-											<Badge
-												anchorOrigin={{
-													vertical: 'bottom',
-													horizontal: 'right',
-												}}
-												className={'badge-anchor-bottom'}
-											></Badge>
-										</Skeleton>
-									</Box>
-									<Skeleton animation={false} width='100%'>
-										<Typography>.</Typography>
-									</Skeleton>
-									<Skeleton animation={false} width='80%'>
-										<Typography>.</Typography>
+					})}
+				</Box>
+			) : (
+				<Box className='welcome-content'>
+					<Box textAlign='center'>
+						<Typography variant='h2'>{t('noBadgesReceived')}</Typography>
+						<Typography>{t('noBadgesReceivedSubText')}</Typography>
+						<Box className='no-recognize-badge'>
+							<Box className='recognize-badge-box'>
+								<Box className='recognize-badge-icon'>
+									<Skeleton animation={false} variant='circle' width={40} height={40}>
+										<Badge
+											anchorOrigin={{
+												vertical: 'bottom',
+												horizontal: 'right',
+											}}
+											className={'badge-anchor-bottom'}
+										></Badge>
 									</Skeleton>
 								</Box>
-								<Box className='recognize-badge-box'>
-									<Box className='recognize-badge-icon'>
-										<Skeleton animation={false} variant='circle' width={40} height={40}>
-											<Badge
-												anchorOrigin={{
-													vertical: 'bottom',
-													horizontal: 'right',
-												}}
-												className={'badge-anchor-bottom'}
-											></Badge>
-										</Skeleton>
-									</Box>
-									<Skeleton animation={false} width='100%'>
-										<Typography>.</Typography>
-									</Skeleton>
-									<Skeleton animation={false} width='80%'>
-										<Typography>.</Typography>
+								<Skeleton animation={false} width='100%'>
+									<Typography>.</Typography>
+								</Skeleton>
+								<Skeleton animation={false} width='80%'>
+									<Typography>.</Typography>
+								</Skeleton>
+							</Box>
+							<Box className='recognize-badge-box'>
+								<Box className='recognize-badge-icon'>
+									<Skeleton animation={false} variant='circle' width={40} height={40}>
+										<Badge
+											anchorOrigin={{
+												vertical: 'bottom',
+												horizontal: 'right',
+											}}
+											className={'badge-anchor-bottom'}
+										></Badge>
 									</Skeleton>
 								</Box>
+								<Skeleton animation={false} width='100%'>
+									<Typography>.</Typography>
+								</Skeleton>
+								<Skeleton animation={false} width='80%'>
+									<Typography>.</Typography>
+								</Skeleton>
 							</Box>
 						</Box>
 					</Box>
-				)}
-			</Box>
+				</Box>
+			)}
 		</Box>
 	);
 };

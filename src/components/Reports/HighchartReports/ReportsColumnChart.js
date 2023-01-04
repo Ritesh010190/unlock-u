@@ -46,7 +46,7 @@ export const ReportsColumnChart = (props) => {
 			title: {
 				text: yAxisText || null,
 				style: {
-					color: '#738FB5',
+					color: '#416390',
 					fontSize: '10px',
 					fontWeight: '700',
 					fontFamily: 'Lato',
@@ -57,7 +57,7 @@ export const ReportsColumnChart = (props) => {
 				useHTML: true,
 				// format: '{value}',
 				style: {
-					color: '#738FB5',
+					color: '#416390',
 					fontSize: '12px',
 					fontWeight: '700',
 					fontFamily: 'Lato',

@@ -45,7 +45,7 @@ export const TeamPerformanceDelta = (props) => {
 			title: {
 				text: '',
 				style: {
-					color: '#738FB5',
+					color: '#416390',
 					fontSize: '10px',
 					fontWeight: '700',
 					textTransform: 'uppercase',
@@ -69,7 +69,7 @@ export const TeamPerformanceDelta = (props) => {
 				title: {
 					text: 'OKR(s) Count',
 					style: {
-						color: '#738FB5',
+						color: '#416390',
 						fontSize: '10px',
 						fontWeight: '700',
 						textTransform: 'uppercase',
@@ -79,7 +79,7 @@ export const TeamPerformanceDelta = (props) => {
 					useHTML: true,
 					format: '{value}',
 					style: {
-						color: '#738FB5',
+						color: '#416390',
 						fontSize: '10px',
 						fontWeight: '700',
 						textTransform: 'uppercase',
@@ -105,7 +105,7 @@ export const TeamPerformanceDelta = (props) => {
 				title: {
 					text: 'Progress',
 					style: {
-						color: '#738FB5',
+						color: '#416390',
 						fontSize: '10px',
 						fontWeight: '700',
 						textTransform: 'uppercase',
@@ -114,7 +114,7 @@ export const TeamPerformanceDelta = (props) => {
 				labels: {
 					useHTML: true,
 					style: {
-						color: '#738FB5',
+						color: '#416390',
 						fontSize: '10px',
 						fontWeight: '700',
 						textTransform: 'uppercase',

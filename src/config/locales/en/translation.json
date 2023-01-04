@@ -1321,5 +1321,6 @@
 	"noBadgesReceived": "No badges received so far",
 	"noBadgesReceivedSubText": "Your managers did not give you a badge.",
 	"praiseWallLevel":"Praise Wall",
+	"MyWallOfFame":"Wall of Fame",
 	"givenByMyManager":"Given by My Manager"
 }
