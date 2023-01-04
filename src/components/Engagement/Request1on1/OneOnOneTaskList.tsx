@@ -15,7 +15,6 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 			<Box className='one-on-one-task-row task-head-row'>
 				<Box className='ans-box'>
 					<TextField
-						//inputRef={inputRef}
 						fullWidth
 						className={`accomplish-answer ${props.editorText ? 'accomplish-ans-edit' : ''}`}
 						id='accomplish-answer'
@@ -62,7 +61,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 					<Box className='calender-date'>
 						<Box className='timeline-field'>
 							<Box className='calendar-btn'>
-								<OKRButton tooltipClassName='tooltip-layout3' text={`Due Date`} icon={<CalendarIcon />} />
+								<OKRButton text={t('dueDateText')} icon={<CalendarIcon />} />
 							</Box>
 						</Box>
 					</Box>
@@ -81,7 +80,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 					</Box>
 					<Box className='no-task-content'>
 						<Typography variant='h6'>{t('noTaskCreated')}</Typography>
-						<Typography variant='h6'>Create a list of actionable items.</Typography>
+						<Typography variant='h6'>{t('noTaskDes')}</Typography>
 					</Box>
 				</Box>
 
@@ -93,8 +92,9 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 			<Box className='accomplish-task'>
 				<Box className='one-on-one-task-row'>
 					<Box className='ans-box'>
-						{/* <Box className='overlayTask'></Box> */}
-						<Box className={`accomplish-ans-box`}>
+						{/* canCheckInEdit add class 'not-editable' */}
+						<Box className={`accomplish-ans-box `}>
+							{/* task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : '' */}
 							<Box className={`accomplish-task-box`}>
 								<>
 									<Checkbox
@@ -103,6 +103,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 										checkedIcon={<CheckedIcon />}
 										aria-label='Task Checkbox'
 									/>
+									{/* `accomplish-answer ${task.isEditMode ? 'accomplish-ans-edit' : ''}` */}
 									<TextField
 										className={`accomplish-answer `}
 										id='accomplish-answer'
@@ -111,11 +112,6 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 										multiline
 									/>
 								</>
-								{/* ) : (
-									<Box>
-										<Typography>{task.taskName}</Typography>
-									</Box>
-								)} */}
 
 								<Box className='accomplish-task-actions'>
 									<OKRButton

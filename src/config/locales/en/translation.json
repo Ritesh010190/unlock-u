@@ -1322,5 +1322,7 @@
 	"noBadgesReceivedSubText": "Your managers did not give you a badge.",
 	"praiseWallLevel":"Praise Wall",
 	"MyWallOfFame":"Wall of Fame",
-	"givenByMyManager":"Given by My Manager"
+	"givenByMyManager":"Given by My Manager",
+	"dueDateText":"Due Date",
+	"noTaskDes":"Create a list of actionable items."
 }
