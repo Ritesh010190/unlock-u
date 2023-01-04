@@ -229,6 +229,10 @@ export const LaunchTemplate = (props: any) => {
 						</Box>
 					</Box>
 					<Box className='user-col'>
+						<Box className='user-content-row one-on-one-task'>
+							<Typography variant='h4'>{t('tasksLabel')}</Typography>
+							<OneOnOneTaskList {...props} />
+						</Box>
 						{formDetails && formDetails?.otherNotes && formDetails?.otherNotes?.length > 0 ? (
 							<Box className='user-content-row'>
 								<Typography variant='h4'>Notes</Typography>

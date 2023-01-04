@@ -415,9 +415,33 @@
 
 /**Request 1-on-1 css start here**/
 .one-on-one-task {
+	.one-on-one-task-row {
+		@include flex;
+		//@include align-items(center);
+		margin-top: 13px;
+		.set-timeline-area {
+			margin-top: 10px;
+			margin-left: 30px;
+			.timeline-field {
+				.calendar-btn {
+					button {
+						.MuiButton-label {
+							@include justify-content(flex-start);
+						}
+					}
+				}
+			}
+		}
+		&.task-head-row {
+			.ans-box {
+				width: calc(100% - 125px);
+				flex: initial;
+			}
+		}
+	}
 	.ans-box {
 		position: relative;
-		margin-top: 13px;
+		flex: 1 1;
 		.MuiFormControl-root {
 			min-width: 100%;
 		}
@@ -442,7 +466,7 @@
 				font-size: $font-size-h5;
 				line-height: 1.25;
 				//border: 1.4px solid rgba($color-input-field, 0.5);
-				//@include border-radius(6px);
+				@include border-radius(6px);
 				//background: $color-white;
 			}
 			&.Mui-focused {
@@ -463,8 +487,8 @@
 				background-color: transparent;
 				.MuiInputBase-input {
 					box-sizing: border-box;
-					//width: calc(100% - 206px);
 					background-color: transparent;
+					padding-left: 8px;
 				}
 				&.Mui-focused {
 					.MuiInputBase-input {
@@ -472,10 +496,8 @@
 					}
 				}
 				.MuiInputAdornment-root {
-					// height: auto;
-					// position: absolute;
-					// right: 10px;
-					// top: 5px;
+					margin-right: 0;
+					margin-left: 8px;
 					svg {
 						width: 10px;
 						height: 10px;
@@ -502,18 +524,19 @@
 			right: 0;
 			top: 100%;
 			z-index: 1;
+			@include flex;
+			@include align-items(flex-start);
 			button {
-				padding-top: 4px;
-				padding-bottom: 4px;
+				padding: 4px 5px;
 				&:hover {
 					background-color: transparent;
 				}
 				&.acc-task-save-btn {
-					padding-left: 12px;
-					padding-right: 12px;
 					@include border-radius(0 0 6px 6px);
 					background-color: $color-primary1;
 					svg {
+						width: 14px;
+						height: 14px;
 						path {
 							fill: $color-white;
 						}
@@ -521,9 +544,10 @@
 				}
 				&.acc-task-cancel-btn {
 					background: $color-bg-form;
+					margin-right: 3px;
 					svg {
 						width: 12px;
-						height: 12px;
+						height: 14px;
 						path {
 							fill: $color-primary1;
 							stroke: $color-primary1;
@@ -536,72 +560,7 @@
 			}
 		}
 	}
-	.action-btn {
-		@include flex;
-		width: 100%;
-		@include justify-content(flex-end);
-		margin-top: -2px;
-		padding-right: 5px;
-		.ans-edit-actions {
-			@include flex;
-			button {
-				padding: 0.1em;
-				min-width: auto;
-				border-radius: 0px 0px 4px 4px;
-				svg {
-					width: 12px;
-					height: 12px;
-					path {
-						fill: $color-primary1;
-					}
-				}
-				&.task-edit-save {
-					background: $color-primary1;
-					svg {
-						width: 14px;
-						height: 14px;
-						path {
-							fill: $color-white;
-						}
-					}
-				}
-				&.task-edit-cancel {
-					margin-right: 2px;
-					color: rgba($color-input-field, 0.5);
-					svg {
-						path {
-							fill: rgba($color-input-field, 0.5);
-							stroke: rgba($color-input-field, 0.5);
-						}
-					}
-					&:hover {
-						background-color: transparent;
-						svg {
-							path {
-								fill: $color-primary2;
-								stroke: $color-primary2;
-							}
-						}
-					}
-				}
-			}
-		}
-		.saving-changes {
-			text-transform: uppercase;
-			font-weight: $font-weight-bold;
-			color: rgba($color-primary2, 0.5);
-			@include flex;
-			@include align-items(center);
-			padding-top: 5px;
-			svg {
-				width: 14px;
-				margin-right: 7px;
-				path {
-					fill: $color-primary2;
-				}
-			}
-		}
-	}
+
 	.count-head {
 		.count-head-text {
 			padding: 15px 0 0;
@@ -610,6 +569,17 @@
 			padding: 18px 0 0;
 			@include flex;
 			@include justify-content(center);
+			@include align-items(center);
+			.no-task-img {
+				margin-right: 15px;
+			}
+			.no-task-content {
+				h6 {
+					&:first-child {
+						color: $color-primary2;
+					}
+				}
+			}
 		}
 	}
 	.accomplish-task {
@@ -637,6 +607,7 @@
 				}
 				.MuiInputBase-root {
 					border: 1.4px solid transparent;
+					padding-right: 104px;
 					.MuiInputBase-input {
 						padding-left: 35px;
 					}
@@ -684,10 +655,12 @@
 						display: none;
 					}
 				}
-			}
-			.timestamp {
-				margin-left: 35px;
-				margin-top: 5px;
+				.set-timeline-area {
+					position: absolute;
+					right: 0px;
+					top: 10px;
+					margin: 0px;
+				}
 			}
 		}
 	}
