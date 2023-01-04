@@ -450,7 +450,7 @@ export const TeamsAssessment = (props: any) => {
 												{performanceAlert.remainingDaysMessage && (
 													<>
 														<AlertInfoIcon />{' '}
-														{t('daysRemaining', { totalDays: `${performanceAlert.remainingDaysMessage}` })}
+														{performanceAlert.remainingDaysMessage}
 													</>
 												)}
 											</Typography>
