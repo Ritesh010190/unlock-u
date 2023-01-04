@@ -126,7 +126,7 @@ export const CreatePost = (props: any) => {
 				recognitionCategoryId: activeBadgeData?.recognitionCategoryId ? activeBadgeData?.recognitionCategoryId : 0,
 				recognitionImageRequests: [],
 			};
-
+		
 			imageList.forEach((value: any) => {
 				if (postText.includes(value.filePath)) {
 					data.recognitionImageRequests.push({
@@ -157,6 +157,20 @@ export const CreatePost = (props: any) => {
 		}
 	};
 	const onInputFocus = (focus = true) => {
+		setFocussed(focus);
+		if (props.selectedUser && props.selectedUser.employeeId) {
+			let editorPrefilledData: any = {};
+			editorPrefilledData.selectedUser = [{
+				label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+				value: props.selectedUser.employeeId,
+				employeeId:props.selectedUser.employeeId,
+				imagePath: props.selectedUser.imagePath,
+			}];
+			resetForm(editorPrefilledData);
+		} 
+		props.setEditRecognizationId && props.setEditRecognizationId(0)
+	};
+	const onCancel = (focus = true) => {
 		setFocussed(focus);
 		if (props.selectedUser && props.selectedUser.employeeId) {
 			let editorPrefilledData: any = {};
@@ -253,7 +267,7 @@ export const CreatePost = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='recog-add-post-action'>
-							<OKRButton className='btn-link' text={'Cancel'} handleClick={() => onInputFocus(false)} />
+							<OKRButton className='btn-link' text={'Cancel'} handleClick={() => onCancel(false)} />
 							<OKRButton className='btn-primary' text={'Post'} handleClick={savePost} disabled={!validateForm()} />
 						</Box>
 					</>

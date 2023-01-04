@@ -18,7 +18,7 @@ import {
 } from '@material-ui/core';
 import '../../../styles/pages/recognize/recognition.scss';
 import { getFameOfWallBadges, getRecognizationBadges } from '../../../action/recognize';
-import { formatFeedbackDate, getUserDetails } from '../../../config/utils';
+import { formatFeedbackDate, getUserDetails, getUserName } from '../../../config/utils';
 import { OKRPopper } from '../../Common/OKRPopper';
 import { Skeleton } from '@material-ui/lab';
 
@@ -78,7 +78,12 @@ export const FameBadgesWall = (props: any) => {
 	return (
 		<Box className='recognize-badge-wrapper'>
 			<Box className='wall-of-fame-head'>
-				<Typography variant='h6'>{t('MyWallOfFame')}</Typography>
+				<Typography variant='h6'>
+					{props.selectedUserDetail && props.selectedUserDetail.employeeId
+						? props.selectedUserDetail.firstName + "'s"
+						: 'My'}{' '}
+					{t('MyWallOfFame')}
+				</Typography>
 				<Box className='given-by-switch'>
 					<FormControlLabel
 						control={<Switch name='isMyPostFilter' onChange={toggleMyPost} />}
@@ -93,59 +98,78 @@ export const FameBadgesWall = (props: any) => {
 							<>
 								{badgesData.recognitionImageMappings.map((item: any) => {
 									return (
-										<Box
-											className='recognize-badge-box'
-											aria-owns={open ? 'mouse-over-popover' : undefined}
-											aria-haspopup='true'
-											onMouseEnter={handleOpen}
-											onMouseLeave={handleClose}
-										>
-											<Box className='recognize-badge-icon'>
-												<Badge
-													badgeContent={item.totalCount}
-													anchorOrigin={{
-														vertical: 'bottom',
-														horizontal: 'right',
-													}}
-													className={'badge-anchor-bottom'}
-												>
-													<img src={item.imageFilePath} alt='' />
-												</Badge>
+										<>
+											<Box
+												className='recognize-badge-box'
+												aria-owns={open ? 'mouse-over-popover' : undefined}
+												aria-haspopup='true'
+												onMouseOver={handleOpen}
+												onMouseLeave={handleClose}
+											>
+												<Box className='recognize-badge-icon'>
+													<Badge
+														badgeContent={item.totalCount}
+														anchorOrigin={{
+															vertical: 'bottom',
+															horizontal: 'right',
+														}}
+														className={'badge-anchor-bottom'}
+													>
+														<img src={item.imageFilePath} alt='' />
+													</Badge>
+												</Box>
+												<Typography variant='h6'>{item.name}</Typography>
 											</Box>
-											<Typography variant='h6'>{item.name}</Typography>
-										</Box>
+											{open && (
+												<OKRPopper
+													{...props}
+													children={
+														<>
+															<List>
+																{item.recognitionUserDetails.length > 0 &&
+																	item.recognitionUserDetails.map((fameUserData: any) => {
+																		return (
+																			<ListItem>
+																				<Box className='user-info'>
+																					<Box className='user-img'>
+																						{fameUserData?.imagePath ? (
+																							<Avatar src={fameUserData?.imagePath} />
+																						) : (
+																							<Avatar>
+																								{getUserName({
+																									fullName: '',
+																									firstName: fameUserData?.firstName,
+																									lastName: fameUserData?.lastName,
+																								})}
+																							</Avatar>
+																						)}
+																					</Box>
+																					<Box className='user-info-details'>
+																						<Typography variant='h4'>
+																							{fameUserData.firstName} {fameUserData.lastName}
+																						</Typography>
+																						<Typography variant='subtitle2'>{fameUserData.emailId}</Typography>
+																					</Box>
+																				</Box>
+																				<Box className='recognize-badge-count'>4</Box>
+																			</ListItem>
+																		);
+																	})}
+															</List>
+														</>
+													}
+													openPopper={open}
+													anchorEl={anchorEl}
+													setOpenPopper={setOpen}
+													setAnchorEl={setAnchorEl}
+													popperContainer={true}
+													popperClassName={'recognize-badge-dropdown'}
+													handlePopperClose={handleClose}
+												/>
+											)}
+										</>
 									);
 								})}
-								{open && (
-									<OKRPopper
-										{...props}
-										children={
-											<>
-												<List>
-													<ListItem>
-														<Box className='user-info'>
-															<Box className='user-img'>
-																<Avatar />
-															</Box>
-															<Box className='user-info-details'>
-																<Typography variant='h4'>Aashish Juyal</Typography>
-																<Typography variant='subtitle2'>test@unlockokr.com</Typography>
-															</Box>
-														</Box>
-														<Box className='recognize-badge-count'>4</Box>
-													</ListItem>
-												</List>
-											</>
-										}
-										openPopper={open}
-										anchorEl={anchorEl}
-										setOpenPopper={setOpen}
-										setAnchorEl={setAnchorEl}
-										popperContainer={true}
-										popperClassName={'recognize-badge-dropdown'}
-										handlePopperClose={handleClose}
-									/>
-								)}
 							</>
 						);
 					})}
