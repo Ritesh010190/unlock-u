@@ -733,7 +733,7 @@ export const TeamsAssessment = (props: any) => {
 																						) : (
 																							<>
 																								<Typography>
-																									{user.finalScore}%{' '}
+																									{user.finalScore} {' '}
 																									<span className='short-text'>{user.finalRating}</span>
 																								</Typography>
 																							</>

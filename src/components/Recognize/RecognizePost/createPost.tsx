@@ -47,7 +47,7 @@ export const CreatePost = (props: any) => {
 	const [imageList, setImageList] = useState<any[]>([]); // test
 	const loggedInUserDetail = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
-
+	const [saveClicked, setSaveClicked] = React.useState<boolean>(false);
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
 	const { t } = useTranslation();
@@ -98,8 +98,9 @@ export const CreatePost = (props: any) => {
 		if (!postText) {
 			errors.comment = 'Please enter Comment';
 		}
-		return Object.keys(errors).length === 0;
+		return Object.keys(errors).length === 0 && !saveClicked;
 	};
+
 	const resetForm = (data: any) => {
 		setSelectedUser(data?.selectedUser ? data.selectedUser : []);
 		setActiveBadgeData(data?.activeBadgeData ? data.activeBadgeData : {});
@@ -114,6 +115,7 @@ export const CreatePost = (props: any) => {
 		}
 	};
 	const savePost = async () => {
+		setSaveClicked(true)
 		if (validateForm()) {
 			let data: any = {
 				recognitionId: 0,
@@ -152,6 +154,7 @@ export const CreatePost = (props: any) => {
 				props.getAllOrgRecognize();
 				resetForm({});
 				setFocussed(false);
+				setSaveClicked(false)
 
 			}
 		}
