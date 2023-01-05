@@ -1,0 +1,156 @@
+@import '../../../sass-utils/variables';
+
+.recognize-listing-content {
+	min-height: 80px;
+	position: relative;
+	padding: 1em 0;
+	margin-bottom: -1px;
+	transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+	transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+	transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+	background-color: $color-white;
+	border: 1.4px solid $color-border-tile;
+	@include border-radius(6px);
+	ul {
+		@include flex;
+		@include align-items(center);
+		padding: 0;
+		li {
+			padding: 0 12px 0 20px;
+			flex: auto;
+			&.recognize-col1 {
+				@include flex;
+				.badge-icon {
+					margin-right: 70px;
+				}
+				.recognize-review-name {
+					width: 75%;
+				}
+				.recognize-review-actions {
+					@include flex;
+					@include align-items(center);
+					button {
+						padding: 0;
+						min-width: auto;
+						width: 24px;
+						height: 24px;
+						@include border-radius(100%);
+						margin-left: 0.5em;
+						@include transition(0.25s);
+						opacity: 0;
+						svg {
+							width: 14px;
+							height: 14px;
+							path {
+								fill: $color-primary1;
+							}
+						}
+					}
+				}
+			}
+			&.recognize-col2 {
+				.recognize-review-status {
+					@include flex;
+					@include align-items(center);
+					.status {
+						width: 14px;
+						height: 14px;
+						min-width: 14px;
+						min-height: 14px;
+						border-radius: 100px;
+						border: 1.4px solid $color-primary1;
+						background: $color-white;
+						margin-right: 5px;
+						&.published {
+							background: $color-completed;
+							border-color: $color-completed;
+						}
+						&.no-status {
+							background: transparent;
+							border-color: transparent;
+						}
+					}
+					.MuiChip-root {
+						padding: 0 7px;
+						color: rgba($color-primary2, 0.7);
+						line-height: 1;
+						border: 1px solid $color-bg-tag;
+						&.draft-chip {
+							color: $color-tags;
+							border: 1px solid #fdd4bd;
+							background-color: $color-okr-highlighter;
+						}
+					}
+				}
+			}
+			&.recognize-col3 {
+				.MuiTypography-body1 {
+					font-size: $font-size-h5;
+				}
+			}
+			&.recognize-col5,
+			&.recognize-col6 {
+				.MuiTypography-h4 {
+					font-weight: $font-weight-regular;
+				}
+				.MuiTypography-body2 {
+					color: $color-secondary1;
+					font-weight: $font-weight-regular;
+					line-height: $line-height2;
+				}
+				svg {
+					path {
+						stroke: $color-primary2;
+					}
+				}
+			}
+		}
+	}
+	&:hover {
+		box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
+		z-index: 1;
+		li {
+			&.recognize-col1 {
+				.recognize-review-actions {
+					button {
+						opacity: 1;
+					}
+				}
+			}
+		}
+	}
+}
+.okr-list-panel-head,
+.recognize-listing-content {
+	ul {
+		li {
+			&.recognize-col1 {
+				width: 28%;
+			}
+			&.recognize-col2 {
+				width: 14%;
+			}
+			&.recognize-col3 {
+				width: 18%;
+			}
+			&.recognize-col4 {
+				width: 10%;
+			}
+			&.recognize-col5 {
+				width: 15%;
+			}
+			&.recognize-col6 {
+				width: 15%;
+			}
+		}
+	}
+}
+.okr-list-panel-head {
+	ul {
+		li {
+			&.recognize-col1 {
+				padding-left: 150px;
+			}
+		}
+	}
+}

@@ -1324,5 +1324,11 @@
 	"praiseWallLevel":"Praise Wall",
 	"MyWallOfFame":"Wall of Fame",
 	"givenByMyManager":"Given by My Manager",
+	"annualPerformanceReview":"Annual Performance Review",
+	"performanceReviewForm":"Performacce Review Form",
+	"badgeName":"Badge Name",
+	"categoryLevel":"Category",
+	"allowToPostBy":"Allow To Post By",
+	"defaultLable":"Default",
 	"commentDelete":"Are you sure you want to delete the comment?"
 }
