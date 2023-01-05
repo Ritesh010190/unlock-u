@@ -151,7 +151,7 @@ export const FameBadgesWall = (props: any) => {
 																						<Typography variant='subtitle2'>{fameUserData.emailId}</Typography>
 																					</Box>
 																				</Box>
-																				<Box className='recognize-badge-count'>4</Box>
+																				<Box className='recognize-badge-count'>{fameUserData.count}</Box>
 																			</ListItem>
 																		);
 																	})}
