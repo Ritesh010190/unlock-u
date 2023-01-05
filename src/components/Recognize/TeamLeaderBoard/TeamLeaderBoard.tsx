@@ -8,7 +8,7 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { useDispatch } from 'react-redux';
 import { getAllTeamData, getTeamsByEmployeeList } from '../../../action/recognize';
 import { useSnackbar } from 'notistack';
-import { getUserDetails, getUserName } from '../../../config/utils';
+import { formatFeedbackDate, getUserDetails, getUserName } from '../../../config/utils';
 
 export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -39,7 +39,7 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 		if (selectedTeamRecog && selectedTeamRecog?.teamId) {
 			getTeamSelectionData(selectedTeamRecog.teamId);
 		}
-	}, [selectedTeamRecog]);
+	}, [selectedTeamRecog, props.selectedDateRange]);
 
 	const handleDropdownSelection = (dropdownData: any) => {
 		setSelectedTeamRecog(dropdownData);
@@ -62,7 +62,14 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 	};
 
 	const getTeamSelectionData = async (teamId: number) => {
-		const response: any = await dispatch(getAllTeamData(`TeamId=${teamId}`));
+		const startDate = props.selectedDateRange?.start?._d || props.startDateValue; //TODO:: fix this data
+		const endDate = props.selectedDateRange?.end?._d || new Date();
+		let data: any = {
+			   teamId: teamId,
+			   startDate: formatFeedbackDate(startDate),
+			   endDate: formatFeedbackDate(endDate),
+		};
+		const response: any = await dispatch(getAllTeamData(data));
 		if (Boolean(response) && response.data.status === 200) {
 			setRecognitionTeamData(response.data.entityList[0].recognitionEmployees);
 		} else {
