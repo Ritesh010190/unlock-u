@@ -378,13 +378,14 @@ export const Request1on1 = (props: any) => {
 				if (type === 'launch') {
 					handleDirectLaunchClick(type, response?.data?.entity);
 				} else {
-					enqueueSnackbar(
-						`1-on-1 ${requestType === 'Add' || requestType === 'Direct' ? 'created' : 'updated'} successfully`,
-						{
-							variant: 'success',
-							autoHideDuration: 3000,
-						}
-					);
+					const message =
+						requestType === 'Add' || requestType === 'Direct'
+							? '1-on-1 request has been sent successfully'
+							: 'Updated 1-on-1 request has been sent successfully';
+					enqueueSnackbar(message, {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
 					setLoader(false);
 				}
 			} else {
@@ -393,9 +394,7 @@ export const Request1on1 = (props: any) => {
 				// const keys = Object.keys(messageList);
 				// const messages = keys.map((item) => messageList[item]);
 				enqueueSnackbar(
-					`Error occurred while ${
-						requestType === 'Add' || requestType === 'Direct' ? 'creating' : 'updating'
-					} request 1-on-1`,
+					`Error occurred while ${requestType === 'Add' || requestType === 'Direct' ? 'sending' : 'updating'} 1-on-1`,
 					{
 						variant: 'error',
 						autoHideDuration: 3000,
@@ -406,9 +405,7 @@ export const Request1on1 = (props: any) => {
 			setLoader(false);
 			setFormData(staticData);
 			enqueueSnackbar(
-				`Error occurred while ${
-					requestType === 'Add' || requestType === 'Direct' ? 'creating' : 'updating'
-				} request 1-on-1`,
+				`Error occurred while ${requestType === 'Add' || requestType === 'Direct' ? 'sending' : 'updating'} 1-on-1`,
 				{
 					variant: 'error',
 					autoHideDuration: 3000,
