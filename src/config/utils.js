@@ -592,11 +592,13 @@ export const getCurrentQuarterAndYear = () => {
 		return {
 			year,
 			quarterSymbol: activeQuarter.symbol,
+			organisationCycleId: activeQuarter.organisationCycleId
 		};
 	} else {
 		return {
 			year,
 			quarterSymbol: '',
+			organisationCycleId:0
 		};
 	}
 };
