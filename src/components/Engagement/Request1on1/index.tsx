@@ -436,14 +436,23 @@ export const Request1on1 = (props: any) => {
 	const handleBoxClick = (type: string) => {
 		// 0 for All, 1 for completed and 2 for not completed
 		setSearchTextArray([]);
-		if (type === 'completed') {
-			setActiveTabBox(type);
-			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 1, 0);
-		} else if (type === 'notCompleted') {
-			setActiveTabBox(type);
-			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 2, 0);
+		if (activeTabBox === type) {
+			setBoxSelected(false);
+			setActiveTabBox('All');
+			setLoader(true);
+			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
+		} else {
+			if (type === 'completed') {
+				setActiveTabBox(type);
+				setLoader(true);
+				genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 1, 0);
+			} else if (type === 'notCompleted') {
+				setActiveTabBox(type);
+				setLoader(true);
+				genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 2, 0);
+			}
+			setBoxSelected(true);
 		}
-		setBoxSelected(true);
 	};
 	const handleBackButtonOnClick = () => {
 		if (isLaunchFormEdited) {
