@@ -192,9 +192,18 @@
 				font-size: $font-size-h6;
 				line-height: $line-height5;
 				font-weight: $font-weight-bold;
+				min-width: 58px;
+				@include flex;
+				@include align-items(center);
+				@include justify-content(flex-start);
+				margin-right: 10px;
 			}
 			&.meeting-col4 {
 				@include justify-content(space-between);
+				.user-actions {
+					@include flex;
+					@include justify-content(space-between);
+				}
 			}
 		}
 	}

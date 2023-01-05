@@ -1236,7 +1236,7 @@
 	"dataSavedSuccess": "Data Saved Successfully",
 	"keyResultStatus": "Key Result’s Status",
 	"myPostsLevel":"Only My Posts",
-	"likedLevel":"Liked",
+	"likedLevel":"Likes",
 	"no1on1Yet":"No 1-on-1 Request yet",
 	"oneOnOneDes":"Be the first one to send a 1-on-1 Request",
 	"oneOnOneNoRecord":"Let's arrange a 1-on-1 meeting  and assign actionable tasks.",
@@ -1300,6 +1300,7 @@
 	"deletePost": "Delete Post?<br /> Are you sure you want to permanently delete this post?",
 	"selectTeamLabel":"Select Team",
 	"noMemberFound":"No Member Found",
+	"noTeamFound":"No Team Found",
 	"recogReceived":"Recog. Received",
 	"recogGiven":"Recog. Given",
 	"badgesReceived":"Badges Received",
@@ -1313,7 +1314,7 @@
 	"lastMeeting":"Last Meeting",
 	"launchTheMeeting":"Launch the meeting",
 	"EditMeeting":"Edit Meeting Notes",
-	"noMeeting":"No Meeting",
+	"noMeeting":"No 1-on-1 meeting found",
 	"noDataYetInTheOrg":"No recognitions shared for the selected duration",
 	"noDataForSelfView":"No recognitions received or given in the selected duration",
 	"noDataForSelfViewSubText":"You can start by adding a Recognition for someone",
@@ -1328,5 +1329,6 @@
 	"badgeName":"Badge Name",
 	"categoryLevel":"Category",
 	"allowToPostBy":"Allow To Post By",
-	"defaultLable":"Default"
+	"defaultLable":"Default",
+	"commentDelete":"Are you sure you want to delete the comment?"
 }
