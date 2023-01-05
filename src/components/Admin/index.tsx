@@ -10,6 +10,7 @@ import { OrgChartWrapper } from './d3OrgChart/OrgChartWrapper';
 import { ManageOrganization } from './Organizations/ManageOrganization';
 import { PerformanceReview } from './Settings/PerformanceReview';
 import { AddPerformanceReview } from './Settings/PerformanceReview/AddPerformanceReview';
+import { Settings } from './Settings';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
@@ -134,7 +135,7 @@ export const Admin: React.FC<any> = (props: any) => {
 					)}
 				</AdminTabPanel>
 				<AdminTabPanel value={tabSelected} index={3} className='admin-role-tab'>
-					<PerformanceReview
+					<Settings
 						{...props}
 						settingDropdownSelected={settingDropdownSelected}
 						setSettingDropdownSelected={setSettingDropdownSelected}

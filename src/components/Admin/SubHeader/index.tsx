@@ -173,6 +173,14 @@ export const SubHeader: React.FC<any> = (props) => {
 								className={open ? 'add-btn active' : 'add-btn'}
 								color='primary'
 								onClick={handleClick}
+								id={'add-badge-link'}
+							>
+								<AddIconSvg />
+							</Button>
+							<Button
+								className={open ? 'add-btn active' : 'add-btn'}
+								color='primary'
+								onClick={handleClick}
 								id={'quick-link-add'}
 							>
 								<AddIconSvg />
