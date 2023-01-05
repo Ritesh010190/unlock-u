@@ -111,6 +111,7 @@ export const Request1on1 = (props: any) => {
 		setActiveTabBox('all');
 		if (isDirectCall) {
 			removeLocalStorageItem('requestOneOnOneRedirect');
+			setActiveTabBox('notCompleted');
 			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 2, 0);
 		} else {
 			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
@@ -319,7 +320,7 @@ export const Request1on1 = (props: any) => {
 			if (!requestPayload?.requestedTo) {
 				setOneToOneUserError({
 					error: true,
-					helperText: t('selectEmployee'),
+					helperText: 'Please select a user',
 					type: 'requestedTo',
 				});
 				return false;
@@ -338,6 +339,9 @@ export const Request1on1 = (props: any) => {
 		}
 	};
 	const handleSubmitOneOnOneRequest = async (type: string, requestPayload: any, requestType: string) => {
+		if (!requestPayload?.oneToOneTitle) {
+			requestPayload.oneToOneTitle = '1-on-1 Meeting';
+		}
 		if (validateDetails(requestPayload)) {
 			setLoader(true);
 			// const requestType = requestOneOnOneDrawer?.type;
@@ -374,9 +378,7 @@ export const Request1on1 = (props: any) => {
 					handleDirectLaunchClick(type, response?.data?.entity);
 				} else {
 					enqueueSnackbar(
-						`'Request 1-on-1 ${
-							requestType === 'Add' || requestType === 'Direct' ? 'created' : 'updated'
-						} successfully'`,
+						`1-on-1 ${requestType === 'Add' || requestType === 'Direct' ? 'created' : 'updated'} successfully`,
 						{
 							variant: 'success',
 							autoHideDuration: 3000,
@@ -1051,6 +1053,8 @@ export const Request1on1 = (props: any) => {
 								setIsFormEdited={setIsFormEdited}
 								oneToOneTitleError={oneToOneTitleError}
 								oneToOneUserError={oneToOneUserError}
+								setOneToOneUserError={setOneToOneUserError}
+								setOneToOneTitleError={setOneToOneTitleError}
 								isEdit={requestOneOnOneDrawer?.type === 'Edit' ? true : false}
 								editableDetails={requestOneOnOneDrawer?.details || null}
 								isDirect={requestOneOnOneDrawer?.type === 'Direct' ? true : false}
@@ -1058,7 +1062,7 @@ export const Request1on1 = (props: any) => {
 							/>
 						</Box>
 					}
-					saveButtonText={t('saveBtn')}
+					saveButtonText={requestOneOnOneDrawer?.type === 'Edit' ? t('update') : t('saveBtn')}
 					draftButtonText={'Launch'}
 					draftButtonIcon={<MissionVisionIcon />}
 					rightCloseBtn={false}
