@@ -133,7 +133,7 @@ export const AssessmentHeader = (props: any) => {
 						)}
 					</Box>
 					<Box className='box-setting-des'>
-						{employeeAssessmentResponse.selfRatingPercentage && (
+						{employeeAssessmentResponse.selfRatingPercentage && props.isFinalRating &&(
 							<Typography variant='h6' className='font-weight-normal'>
 								{t('performsubText', { performsubText: employeeAssessmentResponse.selfRatingPercentage })}
 							</Typography>
@@ -171,7 +171,7 @@ export const AssessmentHeader = (props: any) => {
 						)}
 					</Box>
 					<Box className='box-setting-des'>
-						{employeeAssessmentResponse.managerRatingPercentage && (
+						{employeeAssessmentResponse.managerRatingPercentage && props.isFinalRating && (
 							<Typography variant='h6' className='font-weight-normal'>
 								{t('performsubText', { performsubText: employeeAssessmentResponse.managerRatingPercentage })}
 							</Typography>
@@ -190,7 +190,7 @@ export const AssessmentHeader = (props: any) => {
 						</Typography>
 					</Box>
 					<Box className='box-setting-des'>
-						{employeeAssessmentResponse.okrProgressPercentage && (
+						{employeeAssessmentResponse.okrProgressPercentage && props.isFinalRating &&(
 							<Typography variant='h6' className='font-weight-normal'>
 								{t('performsubText', { performsubText: employeeAssessmentResponse.okrProgressPercentage })}
 							</Typography>
@@ -209,8 +209,12 @@ export const AssessmentHeader = (props: any) => {
 						<Box className='default-final-rating'>
 							<Box className='box-head'>
 								<FinalAssessmentIcon />
-								{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 ? (
-									<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+								{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 && props.isFinalRating ? (
+									<OKRButton className={'btn-link'} text={t('takeAssessment')} handleClick={(e: any) => {
+										if (props.isFinalRating) {
+											setOpen(true);
+										}
+									}}/>
 								) : (
 									<Typography variant='h2'>
 										{employeeAssessmentResponse.finalScore ? employeeAssessmentResponse.finalScore : '- -'}
