@@ -82,7 +82,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 			<Box className='team-member-list'>
 				{selectedTeam && selectedTeam?.oneToOneTeamEmployees && selectedTeam?.oneToOneTeamEmployees.length > 0 ? (
 					<>
-						<Box className='team-list-head'>
+						{/* <Box className='team-list-head'>
 							<List component='ul' disablePadding>
 								<ListItem className='team-col1'>
 									<Typography variant='h6' id={'my-team'}>
@@ -91,7 +91,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 								</ListItem>
 								<ListItem className='team-col2'></ListItem>
 							</List>
-						</Box>
+						</Box> */}
 						<Box className='team-list-area'>
 							{selectedTeam?.oneToOneTeamEmployees.map((item: any) => (
 								<Box className='team-list-row' key={`selected_team_employee_${item?.employeeId}`}>
