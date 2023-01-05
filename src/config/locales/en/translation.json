@@ -1322,5 +1322,11 @@
 	"noBadgesReceivedSubText": "Your managers did not give you a badge.",
 	"praiseWallLevel":"Praise Wall",
 	"MyWallOfFame":"Wall of Fame",
-	"givenByMyManager":"Given by My Manager"
+	"givenByMyManager":"Given by My Manager",
+	"annualPerformanceReview":"Annual Performance Review",
+	"performanceReviewForm":"Performacce Review Form",
+	"badgeName":"Badge Name",
+	"categoryLevel":"Category",
+	"allowToPostBy":"Allow To Post By",
+	"defaultLable":"Default"
 }

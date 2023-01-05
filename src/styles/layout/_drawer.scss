@@ -53,16 +53,16 @@
 		@include panel-shadow;
 	}
 	.drawer-close-btn {
-		width: 1.75em;
-		height: 1.75em;
+		width: 24px;
+		height: 24px;
 		position: absolute;
-		left: -0.85em;
-		top: 2.7em;
+		left: -12px;
+		top: 40px;
 		background: $color-white;
 		z-index: 2;
 		@include box-shadow(0px 4px 30px rgba(0, 0, 0, 0.15));
 		font-size: $font-size-base;
-		padding: 0.5em;
+		padding: 8px;
 		@include border-radius(50%);
 		svg {
 			path {
