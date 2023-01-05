@@ -31,7 +31,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		data.append('wsfunction', FREE_COURSES_UNLOCKU_TOCKEN);
 		data.append('wsrestformat', 'json');
 		data.append('username', loginUser.emailId);
-		data.append('typeflag', 0);
+		// data.append('typeflag', 0);
 		fetch(UnlockUServer, {
 			body: data,
 			method: 'post',
@@ -88,23 +88,23 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 							<Box key={index} className='slider-row'>
 								<Box className='slider-row-inner'>
 									<Box className='courses-img'>
-										<img src={course.image_path} alt={course.fullname} />
+										<img src={course?.image_path} alt={course?.title} />
 									</Box>
 									<Box className='courses-content'>
 										<Box className='content-top'>
-											<Typography variant='h4'>{course.fullname}</Typography>
-											{course.content_description.length > 150 ? (
+											<Typography variant='h4'>{course?.title}</Typography>
+											{course?.description.length > 150 ? (
 												<Typography variant='h5' className='font-weight-normal'>
-													{course.content_description.substring(0, 150)}...
+													{course?.description.substring(0, 150)}...
 												</Typography>
 											) : (
 												<Typography variant='h5' className='font-weight-normal'>
-													{course.content_description}
+													{course?.description}
 												</Typography>
 											)}
 										</Box>
 										<Box className='content-bottom'>
-											{course.content_duration > 0 && (
+											{/* {course.content_duration > 0 && (
 												<Box className='courses-status'>
 													<Typography variant='h6'>
 														<>
@@ -113,9 +113,9 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 														</>
 													</Typography>
 												</Box>
-											)}
+											)} */}
 											<OKRButton
-												handleClick={(e) => handleViewCourse(e, course.course_link)}
+												handleClick={(e) => handleViewCourse(e, course?.redirect_link)}
 												className='btn-link view-course-btn'
 												icon={<BackArrow />}
 												text={'View Course'}
