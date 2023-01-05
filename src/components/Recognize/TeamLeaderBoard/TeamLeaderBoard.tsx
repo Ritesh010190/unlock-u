@@ -150,7 +150,7 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 													<Typography variant='h4'>
 														{dataTeamRecog.firstName} {dataTeamRecog.lastName}
 													</Typography>
-													{/* <Typography variant='subtitle2'>{'test@gmail.com'}</Typography> */}
+												 <Typography variant='subtitle2'>{dataTeamRecog.emailId}</Typography>
 												</Box>
 											</Box>
 										</ListItem>
