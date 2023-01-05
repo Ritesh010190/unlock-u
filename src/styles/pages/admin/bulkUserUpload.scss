@@ -27,7 +27,8 @@
 		@include border-radius(6px);
 		@include flex;
 		cursor: pointer;
-		min-height: 264px;
+		min-height: 190px;
+		padding: 10px 0;
 		.upload-file-inner {
 			text-align: center;
 			.upload-img {

@@ -1330,5 +1330,7 @@
 	"categoryLevel":"Category",
 	"allowToPostBy":"Allow To Post By",
 	"defaultLable":"Default",
-	"commentDelete":"Are you sure you want to delete the comment?"
+	"commentDelete":"Are you sure you want to delete the comment?",
+	"recognition":"Recognition",
+	"addBadge":"Add Badge"
 }

@@ -28,6 +28,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		setSettingDropdownSelected,
 		setOpenAssessmentForm,
 		setAssessmentTabSelected,
+		setOpenRecognizeDrawer,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -49,6 +50,9 @@ export const SubHeader: React.FC<any> = (props) => {
 	const handleClose = (e: any) => {
 		setAnchorEl(null);
 		setOpen(false);
+	};
+	const handleClickRecognize = (event: any) => {
+		setOpenRecognizeDrawer(true);
 	};
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPageHeader);
@@ -169,12 +173,7 @@ export const SubHeader: React.FC<any> = (props) => {
 					)}
 					{props.tabSelected === 3 && checkSupportPermissionType(supportModulePerform) && (
 						<>
-							<Button
-								className={open ? 'add-btn active' : 'add-btn'}
-								color='primary'
-								onClick={handleClick}
-								id={'add-badge-link'}
-							>
+							<Button className={'add-btn'} color='primary' onClick={handleClickRecognize} id={'add-badge-link'}>
 								<AddIconSvg />
 							</Button>
 							<Button

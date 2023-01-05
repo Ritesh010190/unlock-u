@@ -11,6 +11,8 @@ export const Settings: React.FC<any> = (props: any) => {
 		openAssessmentForm,
 		setAssessmentTabSelected,
 		assessmentTabSelected,
+		setOpenRecognizeDrawer,
+		openRecognizeDrawer,
 	} = props;
 	const { t } = useTranslation();
 	return (
@@ -24,7 +26,11 @@ export const Settings: React.FC<any> = (props: any) => {
 				setAssessmentTabSelected={setAssessmentTabSelected}
 				assessmentTabSelected={assessmentTabSelected}
 			/>
-			<RecognizeSettings />
+			<RecognizeSettings
+				{...props}
+				setOpenRecognizeDrawer={setOpenRecognizeDrawer}
+				openRecognizeDrawer={openRecognizeDrawer}
+			/>
 		</>
 	);
 };

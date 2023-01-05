@@ -19,6 +19,7 @@ export const Admin: React.FC<any> = (props: any) => {
 	const [openAddTeamDrawer, setOpenAddTeamDrawer] = useState<boolean>(false);
 	const [orgDropdownSelected, setOrgDropdownSelected] = useState<number>(0);
 	const [settingDropdownSelected, setSettingDropdownSelected] = useState<boolean>(false);
+	const [openRecognizeDrawer, setOpenRecognizeDrawer] = useState<boolean>(false);
 	const [openAssessmentForm, setOpenAssessmentForm] = useState<any>({
 		open: false,
 	});
@@ -87,6 +88,8 @@ export const Admin: React.FC<any> = (props: any) => {
 				setOpenAssessmentForm={setOpenAssessmentForm}
 				openAssessmentForm={openAssessmentForm}
 				setAssessmentTabSelected={setAssessmentTabSelected}
+				setOpenRecognizeDrawer={setOpenRecognizeDrawer}
+				openRecognizeDrawer={openRecognizeDrawer}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -143,6 +146,8 @@ export const Admin: React.FC<any> = (props: any) => {
 						openAssessmentForm={openAssessmentForm}
 						setAssessmentTabSelected={setAssessmentTabSelected}
 						assessmentTabSelected={assessmentTabSelected}
+						setOpenRecognizeDrawer={setOpenRecognizeDrawer}
+						openRecognizeDrawer={openRecognizeDrawer}
 					/>
 				</AdminTabPanel>
 

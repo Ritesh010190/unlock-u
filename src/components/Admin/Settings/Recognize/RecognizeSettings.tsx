@@ -5,10 +5,16 @@ import rockStar from '../../../../images/rockstar.svg';
 import teamPlayer from '../../../../images/team-player.svg';
 import thankYou from '../../../../images/thank-you.svg';
 import { SortingIcon } from '../../../../config/svg/CommonSvgIcon';
-import '../../../../styles/pages/admin/settings/recognize.scss';
+import '../../../../styles/pages/admin/settings/recognizeSettings.scss';
+import { MainDrawer } from '../../CommonComponent/MainDrawer';
+import { RecognizeTemplateDrawer } from './RecognizeTemplateDrawer';
 
 export const RecognizeSettings: React.FC<any> = (props: any) => {
+	const { setOpenRecognizeDrawer, openRecognizeDrawer } = props;
 	const { t } = useTranslation();
+	const handleDrawerClose = (event: any, type: string) => {
+		setOpenRecognizeDrawer(false);
+	};
 	return (
 		<>
 			<Box className='okr-list-panel-head'>
@@ -102,6 +108,28 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 					</List>
 				</Box>
 			</Box>
+
+			{openRecognizeDrawer && (
+				<MainDrawer
+					open={openRecognizeDrawer}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={t('recognition')}
+					//loader={ratingFormLoader}
+					children={
+						<Box className='drawer-inner-content'>
+							<RecognizeTemplateDrawer {...props} />
+						</Box>
+					}
+					saveButtonText={t('addBtn')}
+					rightCloseBtn={false}
+					isSaveDraft={false}
+					//isSaveButtonDisabled={loader}
+					//isDraftButtonDisabled={loader}
+					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+				/>
+			)}
 		</>
 	);
 };

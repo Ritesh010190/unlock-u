@@ -1,0 +1,171 @@
+import React, { Fragment, useRef } from 'react';
+import {
+	Box,
+	Button,
+	ClickAwayListener,
+	FormControl,
+	FormControlLabel,
+	FormLabel,
+	Grid,
+	Link,
+	List,
+	ListItem,
+	Switch,
+	TextField,
+	Typography,
+} from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import { AddStatusIcon, ErrorIcon } from '../../../../config/svg/formElementIcons';
+import { DeleteIcon, RewardsIcon } from '../../../../config/svg/CommonSvg';
+import UploadIcon from '../../../../images/upload-img-new.svg';
+import { BottomArrowIcon, TickCircleIcon } from '../../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../../Common/OKRButton';
+
+export const AddBadgeForm: React.FC<any> = (props: any) => {
+	const { t } = useTranslation();
+	const [openAllowPost, setOpenAllowPost] = React.useState<Boolean>(false);
+	const inputFileRef = useRef<HTMLInputElement>(null);
+	const preventDefault = (event: any) => event.preventDefault();
+	/**
+	 * handle uploaded browse file
+	 */
+	const handleFileChange = async (e: any) => {
+		const file = e.target.files[0];
+		e.target.value = '';
+		const fSize = file.size;
+	};
+	const handleAllowPostDropdown = () => {
+		setOpenAllowPost((prev: Boolean) => !prev);
+	};
+	const handleRatingClickAway = () => {
+		setOpenAllowPost(false);
+	};
+	return (
+		<Box className='drawer-add-badge'>
+			<form className='drawer-form-fields' noValidate autoComplete='off'>
+				{/* <Box className='drawer-input-field'>
+					<Box className='role-status-field'>
+						<Grid component='label' container alignItems='center' spacing={1}>
+							<Grid item>{t('Badge')}</Grid>
+							<Grid item>
+								<Box>
+									<Switch
+										id='roleStatus'
+										name='isActive'
+										//checked={cloneObj.isActive}
+										//onChange={handleCloneForm}
+										inputProps={{ 'aria-label': 'controlled' }}
+									/>
+								</Box>
+							</Grid>
+						</Grid>
+					</Box>
+				</Box> */}
+				<Box className='drawer-input-field'>
+					<TextField
+						fullWidth
+						className='field-col1 helperText-bottom'
+						label={
+							<Fragment>
+								<RewardsIcon />
+								{t('Badge Name')}
+							</Fragment>
+						}
+						placeholder={t('Enter Name')}
+						name='formName'
+						//value={''}
+						//onChange={}
+						InputLabelProps={{
+							shrink: true,
+						}}
+						InputProps={{ 'aria-label': t('Enter Name'), disableUnderline: true }}
+						//error={ ''}
+						helperText={
+							<>
+								<ErrorIcon />
+								Please add Badge Name
+							</>
+						}
+					/>
+				</Box>
+				<Box className='drawer-input-field recognize-badge-upload'>
+					<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} />
+					<Box className='bulk-user-content'>
+						<Box
+							className='upload-file helperText-bottom'
+							onClick={(event: any) => {
+								//uploadFile(event);
+							}}
+						>
+							<Box className='upload-file-inner'>
+								<img src={UploadIcon} alt='Upload File' className='upload-img' />
+								<Typography variant='h4'>
+									<Link id={'browse-btn'} href='#' onClick={preventDefault}>
+										{t('UsersBulkUploadBrowseFile')}
+									</Link>
+								</Typography>
+							</Box>
+							<Typography className='error-field'>
+								<ErrorIcon />
+								{t('Please upload badge image')}
+							</Typography>
+						</Box>
+						<Box className='note-box'>
+							<Typography variant='body1' className='short-des-text'>
+								<strong>{t('RoleEditNote')}:</strong> {t('Transparent PNG images of 150px X 150px are acceptable.')}
+							</Typography>
+						</Box>
+					</Box>
+				</Box>
+				<Box className='drawer-input-field'>
+					<Box className='field-col1'>
+						<FormLabel>
+							<TickCircleIcon />
+							{t('Allow post by')}
+						</FormLabel>
+						<Box className={`custom-dropdown custom-type-dropdown-top ${openAllowPost ? 'active' : ''}`}>
+							<OKRButton
+								className={'dropdown-button button-placeholder'}
+								text={'- Select -'}
+								icon={<BottomArrowIcon />}
+								handleClick={() => handleAllowPostDropdown()}
+							></OKRButton>
+							{openAllowPost && (
+								<ClickAwayListener onClickAway={handleRatingClickAway}>
+									<Box className='ques-type-dropdown'>
+										<List component='div' disablePadding>
+											<ListItem component='div'>
+												<Typography>{'All'}</Typography>
+											</ListItem>
+										</List>
+									</Box>
+								</ClickAwayListener>
+							)}
+						</Box>
+					</Box>
+				</Box>
+				<Box className='drawer-input-field'>
+					<Box className='role-status-field'>
+						<Grid component='label' container alignItems='center' spacing={1}>
+							<Grid item>
+								<AddStatusIcon />
+								{t('statusLabel')}
+							</Grid>
+							<Grid item>
+								<Box>
+									<Switch
+										id='roleStatus'
+										name='isActive'
+										//checked={cloneObj.isActive}
+										//onChange={handleCloneForm}
+										inputProps={{ 'aria-label': 'controlled' }}
+									/>
+								</Box>
+							</Grid>
+						</Grid>
+					</Box>
+				</Box>
+			</form>
+		</Box>
+	);
+};
