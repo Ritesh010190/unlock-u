@@ -1130,7 +1130,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 						) : (
 							<></>
 						)}
-						<RecognizeSetting />
+						{/* <RecognizeSetting /> */}
 					</Box>
 				</Box>
 			) : (
