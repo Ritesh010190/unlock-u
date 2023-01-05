@@ -124,6 +124,7 @@ export const EmployeeAssessment = (props: any) => {
 							{assesmentData.length > 0 && employeeAssessmentResponse && (
 								<>
 									<AssessmentHeader
+										switchUser={props?.switchUser}
 										employeeAssessmentResponse={employeeAssessmentResponse}
 										showManagerEvaluation={showManagerEvaluation}
 										setShowManagerEvaluation={setShowManagerEvaluation}

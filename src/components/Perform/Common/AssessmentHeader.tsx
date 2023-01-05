@@ -15,8 +15,9 @@ import { useTranslation } from 'react-i18next';
 import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
 import { getUserDetails } from '../../../config/utils';
 import { getFinalRatingMasterData, saveEmployeesFinalRating } from '../../../action/perform';
-import { showLoader } from '../../../action/common';
+import { currentEngageTabs, showLoader, updateRoute } from '../../../action/common';
 import { Enums } from '../../../config/enums';
+import { ENGAGE } from '../../../config/app-url';
 
 export const AssessmentHeader = (props: any) => {
 	const { employeeAssessmentResponse } = props;
@@ -103,6 +104,12 @@ export const AssessmentHeader = (props: any) => {
 		}
 	};
 
+	const handleOneOnOneClick = (e: any) => {
+		dispatch(currentEngageTabs(3));
+		dispatch(updateRoute(ENGAGE));
+		props.switchUser(e, 'user', ENGAGE);
+	};
+
 	return (
 		<Box className='assessment-area-top'>
 			<Box className='assessment-area-top-left'>
@@ -133,7 +140,7 @@ export const AssessmentHeader = (props: any) => {
 						)}
 					</Box>
 					<Box className='box-setting-des'>
-						{employeeAssessmentResponse.selfRatingPercentage && props.isFinalRating &&(
+						{employeeAssessmentResponse.selfRatingPercentage && props.isFinalRating && (
 							<Typography variant='h6' className='font-weight-normal'>
 								{t('performsubText', { performsubText: employeeAssessmentResponse.selfRatingPercentage })}
 							</Typography>
@@ -190,7 +197,7 @@ export const AssessmentHeader = (props: any) => {
 						</Typography>
 					</Box>
 					<Box className='box-setting-des'>
-						{employeeAssessmentResponse.okrProgressPercentage && props.isFinalRating &&(
+						{employeeAssessmentResponse.okrProgressPercentage && props.isFinalRating && (
 							<Typography variant='h6' className='font-weight-normal'>
 								{t('performsubText', { performsubText: employeeAssessmentResponse.okrProgressPercentage })}
 							</Typography>
@@ -210,11 +217,15 @@ export const AssessmentHeader = (props: any) => {
 							<Box className='box-head'>
 								<FinalAssessmentIcon />
 								{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 && props.isFinalRating ? (
-									<OKRButton className={'btn-link'} text={t('takeAssessment')} handleClick={(e: any) => {
-										if (props.isFinalRating) {
-											setOpen(true);
-										}
-									}}/>
+									<OKRButton
+										className={'btn-link'}
+										text={t('takeAssessment')}
+										handleClick={(e: any) => {
+											if (props.isFinalRating) {
+												setOpen(true);
+											}
+										}}
+									/>
 								) : (
 									<Typography variant='h2'>
 										{employeeAssessmentResponse.finalScore ? employeeAssessmentResponse.finalScore : '- -'}
@@ -317,7 +328,7 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
 					</Box>
 				</Box>
-				<Box className='assessment-right-box'>
+				<Box className='assessment-right-box' onClick={handleOneOnOneClick}>
 					<Box className='box-content'>
 						<Box className='icon request-1on1-icon'>
 							<RequestOneOnOneIcon2 />
