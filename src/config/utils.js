@@ -642,7 +642,7 @@ export const getRandomColor = (colorCode = null) => {
 	if (colorCode) {
 		return colorCode;
 	} else {
-		return '#82401c';
+		return '#b24002';
 	}
 };
 

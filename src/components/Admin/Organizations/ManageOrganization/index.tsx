@@ -28,7 +28,15 @@ import CreateOrganization from '../CreateOrganization';
 import { EditOrganization } from '../EditOrganization/EditOrganization';
 
 export const ManageOrganization: React.FC<any> = (props: any) => {
-	const { isOnHoverVisible = true, openAddTeamDrawer, handleMenuClick, tabSelected, manageOrgResult, manageOrgPending, manageTeamBox } = props;
+	const {
+		isOnHoverVisible = true,
+		openAddTeamDrawer,
+		handleMenuClick,
+		tabSelected,
+		manageOrgResult,
+		manageOrgPending,
+		manageTeamBox,
+	} = props;
 	const { t } = useTranslation();
 	const [pageIndex, setPageIndex] = useState<number>(1);
 	const [pageSize, setPageSize] = useState<number>(10);
@@ -286,7 +294,7 @@ export const ManageOrganization: React.FC<any> = (props: any) => {
 								// onChangePage={handleChangePage}
 								onPageChange={handleChangePage}
 								rowsPerPage={pageSize}
-								onChangeRowsPerPage={handleChangeRowsPerPage}
+								onRowsPerPageChange={handleChangeRowsPerPage}
 								SelectProps={{
 									MenuProps: {
 										PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },

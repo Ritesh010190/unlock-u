@@ -28,9 +28,6 @@ import { searchEmployee } from '../../action/search';
 import { getRecognizationBadges, getRecognizationPostListing } from '../../action/recognize';
 import { CreatePost } from './RecognizePost/createPost';
 import { RecognizeList } from './RecognizeListing/recognizeList';
-import rockStar from '../../images/rockstar.svg';
-import teamPlayer from '../../images/team-player.svg';
-import thankYou from '../../images/thank-you.svg';
 import { FameBadgesWall } from './WallOfFame/WallOfFameBadges';
 import { TeamLeaderBoard } from './TeamLeaderBoard/TeamLeaderBoard';
 
@@ -206,7 +203,6 @@ export const Recognize = (props: any) => {
 								startDateValue={startDateValue}
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
 								selectedUserDetail={selectedUser}
-
 							/>
 							<TeamLeaderBoard
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
