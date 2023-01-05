@@ -91,5 +91,12 @@
 	}
 	.org-okr-count {
 		margin-top: 20px;
+		ul {
+			li {
+				.member-count {
+					display: none;
+				}
+			}
+		}
 	}
 }
