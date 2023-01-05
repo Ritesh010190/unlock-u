@@ -7,7 +7,7 @@ import thankYou from '../../../../images/thank-you.svg';
 import { SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/settings/recognize.scss';
 
-export const RecognizeList: React.FC<any> = (props: any) => {
+export const RecognizeSetting: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	return (
 		<>
