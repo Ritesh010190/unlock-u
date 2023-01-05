@@ -64,15 +64,15 @@ export const LaunchTemplate = (props: any) => {
 		setFormDetails({ ...formDetails, [fieldName]: value });
 	};
 	const handleSaveLaunchEditRequestClick = (event: any) => {
-		if (formDetails?.title) {
-			handleSaveLaunchEditRequestAPICall(event, formDetails);
-		} else {
-			setOneToOneTitleLaunchError({
-				error: true,
-				helperText: 'Please enter title',
-				type: 'oneToOneLaunchTitle',
-			});
-		}
+		// if (formDetails?.title) {
+		handleSaveLaunchEditRequestAPICall(event, formDetails);
+		// } else {
+		// 	setOneToOneTitleLaunchError({
+		// 		error: true,
+		// 		helperText: 'Please enter title',
+		// 		type: 'oneToOneLaunchTitle',
+		// 	});
+		// }
 	};
 	// console.log('LaunchTemplate', openLaunchForm, formDetails);
 	// console.log('LaunchTemplate ==> currentUser ===>', currentUser);
@@ -90,7 +90,6 @@ export const LaunchTemplate = (props: any) => {
 						</Fragment>
 					}
 					placeholder={t('addTitle')}
-					required
 					name='title'
 					value={formDetails?.title || ''}
 					onChange={handleTitleChange}

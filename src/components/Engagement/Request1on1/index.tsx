@@ -58,6 +58,7 @@ export const Request1on1 = (props: any) => {
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	const userDetail = getUserDetails();
 	const isDirectCall = getLocalStorageItem('requestOneOnOneRedirect') || null;
+	const staticTitleText = '1-on-1 Meeting';
 
 	const [loader, setLoader] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
@@ -67,7 +68,7 @@ export const Request1on1 = (props: any) => {
 		requestId: 0,
 		requestedTo: 0,
 		onetoOneRemark: '',
-		oneToOneTitle: '1-on-1 Meeting',
+		oneToOneTitle: staticTitleText,
 		isQuickLaunch: false,
 		selectedUser: [],
 	};
@@ -340,7 +341,7 @@ export const Request1on1 = (props: any) => {
 	};
 	const handleSubmitOneOnOneRequest = async (type: string, requestPayload: any, requestType: string) => {
 		if (!requestPayload?.oneToOneTitle) {
-			requestPayload.oneToOneTitle = '1-on-1 Meeting';
+			requestPayload.oneToOneTitle = staticTitleText;
 		}
 		if (validateDetails(requestPayload)) {
 			setLoader(true);
@@ -704,7 +705,7 @@ export const Request1on1 = (props: any) => {
 		const requestOneOneUpdate = {
 			requestId: requestPayload?.oneToOneDetailId || 0,
 			onetoOneRemark: requestPayload?.oneToOneRemark || '',
-			oneToOneTitle: requestPayload?.title || '',
+			oneToOneTitle: requestPayload?.title || staticTitleText,
 		};
 		let response: any = await dispatch(updateOneOneRequest(requestOneOneUpdate));
 		handleAPIResponse(response, 'Edit', 'save');
@@ -1068,6 +1069,7 @@ export const Request1on1 = (props: any) => {
 								editableDetails={requestOneOnOneDrawer?.details || null}
 								isDirect={requestOneOnOneDrawer?.type === 'Direct' ? true : false}
 								directEmpDetails={requestOneOnOneDrawer?.empInfo || null}
+								staticTitleText={staticTitleText}
 							/>
 						</Box>
 					}

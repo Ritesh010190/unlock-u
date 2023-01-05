@@ -26,6 +26,7 @@ export const RequestOneOnOneForm = (props: any) => {
 		directEmpDetails,
 		setOneToOneTitleError,
 		setOneToOneUserError,
+		staticTitleText,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -45,7 +46,7 @@ export const RequestOneOnOneForm = (props: any) => {
 		} else if (isDirect && directEmpDetails) {
 			setFormData({
 				requestId: 0,
-				oneToOneTitle: '1-on-1 Meeting',
+				oneToOneTitle: staticTitleText,
 				onetoOneRemark: null,
 				selectedUser: [directEmpDetails],
 				requestedTo: directEmpDetails?.employeeId || 0,
