@@ -386,7 +386,7 @@ export const RecognizeList = (props: any) => {
 										in={recognizeData.recognitionId === commentRecognizationId}
 									>
 										{recognizeData.recognitionId === commentRecognizationId && (
-											<CreateComment recognitionId={recognizeData.recognitionId} />
+											<CreateComment recognitionId={recognizeData.recognitionId} getAllOrgRecognize={props.getAllOrgRecognize} isMyPost={props.isMyPost}/>
 										)}
 									</Collapse>
 								</Box>
