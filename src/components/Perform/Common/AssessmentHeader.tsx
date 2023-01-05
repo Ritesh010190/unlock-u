@@ -22,7 +22,7 @@ import { ENGAGE } from '../../../config/app-url';
 export const AssessmentHeader = (props: any) => {
 	const { employeeAssessmentResponse } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
-	const { finalRatingMastreData, performanceCycle, employeeFinalRatingData } = useSelector(
+	const { finalRatingMastreData, performanceCycle, employeeFinalRatingData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
 	);
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
@@ -130,7 +130,11 @@ export const AssessmentHeader = (props: any) => {
 						) : (
 							<Typography variant='h2'>
 								{props.fromTeamAssessment && employeeAssessmentResponse.isSelfAssessmentDone ? (
-									<Typography variant='h4'>Done</Typography>
+									<Typography variant='h4'>
+										{employeeAssessmentResponse.isManagerAssessmentDone
+											? employeeAssessmentResponse.selfAssessmentScore
+											: 'Done'}
+									</Typography>
 								) : !props.fromTeamAssessment && employeeAssessmentResponse.selfAssessmentScore ? (
 									employeeAssessmentResponse.selfAssessmentScore
 								) : (
@@ -168,7 +172,11 @@ export const AssessmentHeader = (props: any) => {
 						) : (
 							<Typography variant='h2'>
 								{!props.fromTeamAssessment && employeeAssessmentResponse.isManagerAssessmentDone ? (
-									<Typography variant='h4'>Done</Typography>
+									<Typography variant='h4'>
+										{employeeAssessmentResponse.isSelfAssessmentDone
+											? employeeAssessmentResponse.managerAssessmentScore
+											: 'Done'}
+									</Typography>
 								) : props.fromTeamAssessment && employeeAssessmentResponse.managerAssessmentScore ? (
 									employeeAssessmentResponse.managerAssessmentScore
 								) : (
@@ -216,7 +224,14 @@ export const AssessmentHeader = (props: any) => {
 						<Box className='default-final-rating'>
 							<Box className='box-head'>
 								<FinalAssessmentIcon />
-								{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 && props.isFinalRating ? (
+								<Typography variant='h2'>
+									{employeeFinalRatingData &&
+									employeeFinalRatingData.length > 0 &&
+									employeeFinalRatingData[0].finalScore
+										? employeeFinalRatingData[0].finalScore
+										: '- -'}
+								</Typography>
+								{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 && props.isFinalRating && (
 									<OKRButton
 										className={'btn-link'}
 										text={t('takeAssessment')}
@@ -226,10 +241,6 @@ export const AssessmentHeader = (props: any) => {
 											}
 										}}
 									/>
-								) : (
-									<Typography variant='h2'>
-										{employeeAssessmentResponse.finalScore ? employeeAssessmentResponse.finalScore : '- -'}
-									</Typography>
 								)}
 							</Box>
 							<Box className='box-setting-des'>
@@ -247,11 +258,17 @@ export const AssessmentHeader = (props: any) => {
 							<Box className='expand-final-rating'>
 								<Box className='box-head'>
 									<FinalAssessmentIcon />
+									<Typography variant='h2'>
+										{employeeFinalRatingData &&
+										employeeFinalRatingData.length > 0 &&
+										employeeFinalRatingData[0].finalScore
+											? employeeFinalRatingData[0].finalScore
+											: '- -'}
+									</Typography>
 									{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 ? (
 										<OKRButton className={'btn-link'} text={t('takeAssessment')} />
 									) : (
 										<Typography variant='h2'>
-											{employeeAssessmentResponse.finalScore ? employeeAssessmentResponse.finalScore : '- -'}
 											{open && <span className='overall-txt'>{t('overallLabel')}</span>}
 										</Typography>
 									)}

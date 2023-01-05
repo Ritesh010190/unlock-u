@@ -295,7 +295,7 @@ export const AssessmentQuestion = (props: any) => {
 															)}
 															{!canEdit &&
 																employeeAssessmentResponse.isManagerAssessmentDone &&
-																props.fromTeamAssessment &&
+																props.fromTeamAssessment && !employeeAssessmentResponse.finalRatingId &&
 																index === 0 && (
 																	<OKRButton
 																		className='edit-btn'

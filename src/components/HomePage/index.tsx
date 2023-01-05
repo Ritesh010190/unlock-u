@@ -220,7 +220,7 @@ const Home: React.FC<any> = (props: any) => {
 							handleCardClick={handleCardClick}
 						/>
 
-						{widgetData?.isActiveCycle ? (
+						{widgetData?.isActiveCycle && widgetData?.IsSelfRatingPercentage ? (
 							<>
 								<DashboardPillerBox
 									icon={<FinalAssessmentIcon />}
@@ -245,7 +245,7 @@ const Home: React.FC<any> = (props: any) => {
 									assessmentText={assessmentType(widgetData)}
 									handleCardClick={handleCardClick}
 								/>
-								{widgetData?.isDirectReportees && (
+								{widgetData?.isDirectReportees && widgetData?.isExcludedUser && (
 									<DashboardPillerBox
 										icon={<DirectReportColorIcon />}
 										mainHead={t('directReportPending')}
