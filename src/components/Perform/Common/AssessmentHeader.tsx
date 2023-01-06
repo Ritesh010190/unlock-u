@@ -134,7 +134,7 @@ export const AssessmentHeader = (props: any) => {
 						) : !props.fromTeamAssessment && employeeAssessmentResponse.selfAssessmentScore ? (
 							<Typography variant='h2'>{employeeAssessmentResponse.selfAssessmentScore}</Typography>
 						) : (
-							<Typography variant='h2'>'- -'</Typography>
+							<Typography variant='h2'>- -</Typography>
 						)}
 					</Box>
 					<Box className='box-setting-des'>
@@ -173,7 +173,7 @@ export const AssessmentHeader = (props: any) => {
 						) : props.fromTeamAssessment && employeeAssessmentResponse.managerAssessmentScore ? (
 							<Typography variant='h2'>{employeeAssessmentResponse.managerAssessmentScore}</Typography>
 						) : (
-							<Typography variant='h2'>'- -'</Typography>
+							<Typography variant='h2'>- -</Typography>
 						)}
 					</Box>
 					<Box className='box-setting-des'>
