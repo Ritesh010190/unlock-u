@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Box, Chip, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { Box, Chip, FormControlLabel, List, ListItem, Switch, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import rockStar from '../../../../images/rockstar.svg';
 import teamPlayer from '../../../../images/team-player.svg';
@@ -8,6 +8,7 @@ import { SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/settings/recognizeSettings.scss';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { RecognizeTemplateDrawer } from './RecognizeTemplateDrawer';
+import { MultiSelect } from '../../CommonComponent/MultiSelect';
 
 export const RecognizeSettings: React.FC<any> = (props: any) => {
 	const { setOpenRecognizeDrawer, openRecognizeDrawer } = props;
@@ -34,16 +35,16 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 						</Typography>
 					</ListItem>
 					<ListItem className='recognize-col3'>
-						<Typography variant='body2' className='sort-title' id={'status'}>
+						<Typography variant='body2' className='sort-title' id={'allow-to-post-by'}>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('statusLabel')}</span> <SortingIcon />
+								<span className='txt-wrap'>{t('allowToPostBy')}</span> <SortingIcon />
 							</span>
 						</Typography>
 					</ListItem>
 					<ListItem className='recognize-col4'>
-						<Typography variant='body2' className='sort-title' id={'allow-to-post-by'}>
+						<Typography variant='body2' className='sort-title' id={'status'}>
 							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('allowToPostBy')}</span> <SortingIcon />
+								<span className='txt-wrap'>{t('statusLabel')}</span> <SortingIcon />
 							</span>
 						</Typography>
 					</ListItem>
@@ -65,8 +66,14 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 								<Chip label={t('defaultLable')} />
 							</Box>
 						</ListItem>
-						<ListItem className='recognize-col3'></ListItem>
-						<ListItem className='recognize-col4'></ListItem>
+						<ListItem className='recognize-col3'>
+							<Typography variant='subtitle1'>Managers</Typography>
+						</ListItem>
+						<ListItem className='recognize-col4'>
+							<Box className='status-switch'>
+								<FormControlLabel control={<Switch name='isMyPostFilter' />} label={''} />
+							</Box>
+						</ListItem>
 					</List>
 				</Box>
 				<Box className='recognize-listing-content'>
@@ -84,8 +91,14 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 								<Chip label={t('defaultLable')} />
 							</Box>
 						</ListItem>
-						<ListItem className='recognize-col3'></ListItem>
-						<ListItem className='recognize-col4'></ListItem>
+						<ListItem className='recognize-col3'>
+							<Typography variant='subtitle1'>All</Typography>
+						</ListItem>
+						<ListItem className='recognize-col4'>
+							<Box className='status-switch'>
+								<FormControlLabel control={<Switch name='isMyPostFilter' />} label={''} />
+							</Box>
+						</ListItem>
 					</List>
 				</Box>
 				<Box className='recognize-listing-content'>
@@ -103,8 +116,14 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 								<Chip label={t('defaultLable')} />
 							</Box>
 						</ListItem>
-						<ListItem className='recognize-col3'></ListItem>
-						<ListItem className='recognize-col4'></ListItem>
+						<ListItem className='recognize-col3'>
+							<Typography variant='subtitle1'>Managers</Typography>
+						</ListItem>
+						<ListItem className='recognize-col4'>
+							<Box className='status-switch'>
+								<FormControlLabel control={<Switch name='isMyPostFilter' />} label={''} />
+							</Box>
+						</ListItem>
 					</List>
 				</Box>
 			</Box>

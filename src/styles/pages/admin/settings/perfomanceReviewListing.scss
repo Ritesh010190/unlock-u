@@ -95,12 +95,12 @@
 					}
 					.MuiChip-root {
 						padding: 0 7px;
-						color: rgba($color-primary2, 0.7);
+						color: $color-primary2;
 						line-height: 1;
 						border: 1px solid $color-bg-tag;
 						&.draft-chip {
 							color: $color-tags;
-							border: 1px solid #fdd4bd;
+							border: 1px solid $color-tags;
 							background-color: $color-okr-highlighter;
 						}
 					}
@@ -229,7 +229,7 @@
 							border: 1px solid $color-bg-tag;
 							&.draft-chip {
 								color: $color-tags;
-								border: 1px solid #fdd4bd;
+								border: 1px solid $color-tags;
 								background-color: $color-okr-highlighter;
 							}
 						}
