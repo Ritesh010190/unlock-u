@@ -38,6 +38,11 @@
 						@include flex;
 						@include justify-content(flex-end);
 					}
+					.select-search-dropdown {
+						.react-select__control {
+							overflow-y: hidden;
+						}
+					}
 				}
 			}
 			.recog-post-badges {

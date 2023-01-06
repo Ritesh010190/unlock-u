@@ -6,7 +6,7 @@ import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 
 export const EmployeeSearch = (props: any) => {
-	const {formErrors, onInputFocus} = props;
+	const { formErrors, onInputFocus } = props;
 	const { t } = useTranslation();
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
@@ -42,7 +42,7 @@ export const EmployeeSearch = (props: any) => {
 		<>
 			<MultiSelect
 				key={'reportingTo'}
-				id='reporting-to-dropdown'
+				id='recognize-to-dropdown'
 				selectedOptions={props.selectedUser}
 				optionsList={reportingToOptions}
 				onSelectOption={(value: any) => {
