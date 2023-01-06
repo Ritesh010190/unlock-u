@@ -65,7 +65,7 @@
 				}
 			}
 			.box-head {
-				padding-bottom: 15px;
+				padding-bottom: 10px;
 				@include flex;
 				@include align-items(baseline);
 				.MuiTypography-h2 {
@@ -94,7 +94,11 @@
 				}
 			}
 			.box-setting-des {
-				padding-bottom: 8px;
+				min-height: 40px;
+				.btn-link {
+					height: auto;
+					line-height: 1;
+				}
 			}
 			.box-content {
 				margin-top: 10px;

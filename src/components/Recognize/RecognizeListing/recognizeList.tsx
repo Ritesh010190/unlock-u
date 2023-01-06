@@ -81,7 +81,6 @@ export const RecognizeList = (props: any) => {
 		let data = `moduleDetailsId=${recognizeData.recognitionId}`;
 		const response: any = await dispatch(getLikesList(data));
 		if (Boolean(response) && response.data.status === 200) {
-			
 			setLikeData(response.data.entity.recognitionLikeResponses);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -134,10 +133,10 @@ export const RecognizeList = (props: any) => {
 		if (Boolean(response) && response.data.status === 200) {
 			props.getAllOrgRecognize(1, 10, props.isMyPost);
 		} else {
-			 enqueueSnackbar(t('someErrorOccurred'), {
+			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
 				autoHideDuration: 5000,
-			}); 
+			});
 		}
 	};
 	const handleDialogCancelClick = (e: any, type: any) => {
@@ -231,13 +230,13 @@ export const RecognizeList = (props: any) => {
 											<Box className='recog-post-head-left'>
 												<Typography dangerouslySetInnerHTML={{ __html: recognizeData.headlines }}></Typography>
 												<Typography variant='h6' className='font-weight-normal'>
-													{recognizeData.updatedOn ? getTime(recognizeData.updatedOn) : getTime(recognizeData.createdOn)}
+													{recognizeData.updatedOn
+														? getTime(recognizeData.updatedOn)
+														: getTime(recognizeData.createdOn)}
 												</Typography>
 											</Box>
 											<Box className='recog-post-head-right'>
-												
 												{recognizeData.senderEmployeeId === userDetail.employeeId && (
-													
 													<PopperMenu
 														popperClassName={'popper-menu recog-post-popper-menu'}
 														anchorEl={anchorEl}
@@ -322,10 +321,14 @@ export const RecognizeList = (props: any) => {
 															}}
 															onMouseLeave={handleClose}
 														>
-															<ListItemText primary={`${recognizeData.totalLikeCount} ${recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')}`} />
+															<ListItemText
+																primary={`${recognizeData.totalLikeCount} ${
+																	recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
+																}`}
+															/>
 														</ListItem>
 													)}
-													
+
 													<ListItem>
 														<ListItemText primary={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`} />
 													</ListItem>
@@ -379,10 +382,9 @@ export const RecognizeList = (props: any) => {
 										</Box>
 									</Box>
 									{recognizeData.totalLikeCount === 0 && (
-										
 										<Box className='recog-post-note'>
 											<Typography variant='h6' className='font-weight-normal'>
-												Be the first to react
+												{t('beTheFirstToReact')}
 											</Typography>
 										</Box>
 									)}
@@ -391,7 +393,11 @@ export const RecognizeList = (props: any) => {
 										in={recognizeData.recognitionId === commentRecognizationId}
 									>
 										{recognizeData.recognitionId === commentRecognizationId && (
-											<CreateComment recognitionId={recognizeData.recognitionId} getAllOrgRecognize={props.getAllOrgRecognize} isMyPost={props.isMyPost}/>
+											<CreateComment
+												recognitionId={recognizeData.recognitionId}
+												getAllOrgRecognize={props.getAllOrgRecognize}
+												isMyPost={props.isMyPost}
+											/>
 										)}
 									</Collapse>
 								</Box>

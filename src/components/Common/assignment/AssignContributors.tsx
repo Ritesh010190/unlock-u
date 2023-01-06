@@ -54,6 +54,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 		getPermissionResult,
 		resetTeamListData,
 		isBecomeContributor,
+		checkTargetValue,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -923,7 +924,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					{contributorDetails && contributorDetails.length > 0 ? (
 						<OKRButton
 							className={`btn-link-type1 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
-							disabled={hideDefaultButton}
+							disabled={hideDefaultButton || !Boolean(checkTargetValue())}
 							icon={<EditIcon />}
 							text={t('manageContributor')}
 							handleClick={onHandleShowAllContributors}
@@ -933,7 +934,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						<OKRButton
 							className={`btn-link-type1 disabled ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
 								}`}
-							disabled={hideDefaultButton}
+							disabled={hideDefaultButton || !Boolean(checkTargetValue())}
 							icon={<EditIcon />}
 							text={t('manageContributor')}
 							id={'mng-contributor-btn'}
@@ -977,7 +978,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 									!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('AddMoreContributors') : ''
 								}
 								handleClick={onHandleAddUserClick}
-								disabled={false}
+								disabled={!Boolean(checkTargetValue()) || false}
 								id={'add-contributor-btn'}
 							/>
 						) : (
