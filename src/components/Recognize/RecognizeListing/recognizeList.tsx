@@ -312,12 +312,12 @@ export const RecognizeList = (props: any) => {
 											</Box>
 											<Box className='recog-post-actions-right'>
 												<List disablePadding>
-													{recognizeData.isLiked && (
+													{(
 														<ListItem
 															aria-owns={open ? 'mouse-over-popover' : undefined}
 															aria-haspopup='true'
 															onMouseOver={(e: any) => {
-																handleOpen(e, recognizeData);
+																recognizeData.isLiked && handleOpen(e, recognizeData);
 															}}
 															onMouseLeave={handleClose}
 														>
