@@ -234,7 +234,9 @@ export const RecognizeList = (props: any) => {
 												</Typography>
 											</Box>
 											<Box className='recog-post-head-right'>
+												
 												{recognizeData.senderEmployeeId === userDetail.employeeId && (
+													
 													<PopperMenu
 														popperClassName={'popper-menu recog-post-popper-menu'}
 														anchorEl={anchorEl}
@@ -319,7 +321,7 @@ export const RecognizeList = (props: any) => {
 															}}
 															onMouseLeave={handleClose}
 														>
-															<ListItemText primary={`${recognizeData.totalLikeCount} ${t('likedLevel')}`} />
+															<ListItemText primary={`${recognizeData.totalLikeCount} ${recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')}`} />
 														</ListItem>
 													)}
 													<ListItem>
@@ -374,7 +376,8 @@ export const RecognizeList = (props: any) => {
 											</Box>
 										</Box>
 									</Box>
-									{recognizeData.totalLikeCount.length === 0 && (
+									{recognizeData.totalLikeCount === 0 && (
+										
 										<Box className='recog-post-note'>
 											<Typography variant='h6' className='font-weight-normal'>
 												Be the first to react
@@ -386,7 +389,7 @@ export const RecognizeList = (props: any) => {
 										in={recognizeData.recognitionId === commentRecognizationId}
 									>
 										{recognizeData.recognitionId === commentRecognizationId && (
-											<CreateComment recognitionId={recognizeData.recognitionId} />
+											<CreateComment recognitionId={recognizeData.recognitionId} getAllOrgRecognize={props.getAllOrgRecognize} isMyPost={props.isMyPost}/>
 										)}
 									</Collapse>
 								</Box>

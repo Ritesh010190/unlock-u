@@ -80,7 +80,7 @@ export const EmployeeAssessment = (props: any) => {
 				}
 			}
 		} else {
-			setAssesmentData([]);
+			//setAssesmentData([]);
 		}
 	}, [showManagerEvaluation, employeeAssessmentResponse]);
 
@@ -124,6 +124,7 @@ export const EmployeeAssessment = (props: any) => {
 							{assesmentData.length > 0 && employeeAssessmentResponse && (
 								<>
 									<AssessmentHeader
+										switchUser={props?.switchUser}
 										employeeAssessmentResponse={employeeAssessmentResponse}
 										showManagerEvaluation={showManagerEvaluation}
 										setShowManagerEvaluation={setShowManagerEvaluation}
@@ -142,6 +143,7 @@ export const EmployeeAssessment = (props: any) => {
 										}
 										showManagerEvaluation={showManagerEvaluation}
 										setShowManagerEvaluation={setShowManagerEvaluation}
+										isFinalRating={props.isFinalRating}
 									/>
 								</>
 							)}

@@ -679,7 +679,9 @@ export const TeamsAssessment = (props: any) => {
 																			{user.finalRatingId > 0 ? (
 																				<>
 																					<Typography>{user.managerAssessmentScore}</Typography>
-																					<OKRButton className={'btn-link edit-button'} text={t('showBtn')} />
+																					<OKRButton className={'btn-link edit-button'} text={t('showBtn')} handleClick={(e: any) => {
+																								teamTakeAssessment(e, user);
+																							}}/>
 																				</>
 																			) : (
 																				<>
