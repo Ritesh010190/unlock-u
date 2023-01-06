@@ -376,7 +376,7 @@ export const Request1on1 = (props: any) => {
 				setFormData(staticData);
 				setOpenLaunchForm({ open: false, type: '', details: null });
 				if (type === 'launch') {
-					handleDirectLaunchClick(type, response?.data?.entity);
+					handleDirectLaunchClick(type, response?.data?.entity, requestType);
 				} else {
 					const message =
 						requestType === 'Add' || requestType === 'Direct'
@@ -413,14 +413,18 @@ export const Request1on1 = (props: any) => {
 			);
 		}
 	};
-	const handleDirectLaunchClick = async (type: string, requestInfo: any) => {
+	const handleDirectLaunchClick = async (type: string, requestInfo: any, requestType: string) => {
 		const requestPayload = { ...requestInfo };
 		if (requestPayload?.oneToOneDetailId) {
 			const reqParams = `requestId=${requestPayload?.oneToOneDetailId}`;
 			const resp: any = await dispatch(launchOneOnOneData(reqParams));
 			if (resp && resp?.data) {
 				setLoader(false);
-				resp?.data?.entity && handleClickRequestOneOnOneLaunch({}, resp?.data?.entity);
+				if (requestType === 'Direct') {
+					resp?.data?.entity && directLaunchRequestOneOnOne(resp?.data?.entity);
+				} else {
+					resp?.data?.entity && handleClickRequestOneOnOneLaunch({}, resp?.data?.entity);
+				}
 			} else {
 				setLoader(false);
 			}
@@ -475,39 +479,7 @@ export const Request1on1 = (props: any) => {
 				const requestParams = `requestId=${record?.oneToOneDetailId}`;
 				const response: any = await dispatch(launchDateOneOnOneRequest(requestParams));
 				if (response && response?.data && response?.data?.status === 200) {
-					const reqParams = `goalId=${record?.oneToOneDetailId}&goalTypeId=3&pageIndex=1&pageSize=999`;
-					const resp: any = await dispatch(getNotesList(reqParams));
-					if (resp && resp?.data && resp?.data?.status === 200) {
-						const { entityList } = resp?.data || {};
-						const requestedFromNotes =
-							entityList && entityList.length > 0
-								? entityList.filter((item: any) => item.createdBy === record?.requestedFrom)
-								: [];
-						const requestedToNotes =
-							entityList && entityList.length > 0
-								? entityList.filter((item: any) => item.createdBy === record?.requestedTo)
-								: [];
-						setLoader(false);
-						setOpenLaunchForm({
-							open: true,
-							type: 'Launch',
-							details: {
-								...record,
-								isLaunched: true,
-								notesDetails: {
-									myNotes: record?.isReciver ? requestedToNotes : requestedFromNotes,
-									otherNotes: record?.isReciver ? requestedFromNotes : requestedToNotes,
-								},
-							},
-						});
-					} else {
-						setLoader(false);
-						setOpenLaunchForm({
-							open: true,
-							type: 'Launch',
-							details: { ...record, isLaunched: true, notesDetails: null },
-						});
-					}
+					directLaunchRequestOneOnOne(record);
 				} else {
 					setLoader(false);
 					enqueueSnackbar('Error occurred while launching request 1-on-1', {
@@ -518,6 +490,41 @@ export const Request1on1 = (props: any) => {
 			}
 		} catch (error) {
 			console.error(error);
+			setOpenLaunchForm({
+				open: true,
+				type: 'Launch',
+				details: { ...record, isLaunched: true, notesDetails: null },
+			});
+		}
+	};
+	const directLaunchRequestOneOnOne = async (record: any) => {
+		const reqParams = `goalId=${record?.oneToOneDetailId}&goalTypeId=3&pageIndex=1&pageSize=999`;
+		const resp: any = await dispatch(getNotesList(reqParams));
+		if (resp && resp?.data && resp?.data?.status === 200) {
+			const { entityList } = resp?.data || {};
+			const requestedFromNotes =
+				entityList && entityList.length > 0
+					? entityList.filter((item: any) => item.createdBy === record?.requestedFrom)
+					: [];
+			const requestedToNotes =
+				entityList && entityList.length > 0
+					? entityList.filter((item: any) => item.createdBy === record?.requestedTo)
+					: [];
+			setLoader(false);
+			setOpenLaunchForm({
+				open: true,
+				type: 'Launch',
+				details: {
+					...record,
+					isLaunched: true,
+					notesDetails: {
+						myNotes: record?.isReciver ? requestedToNotes : requestedFromNotes,
+						otherNotes: record?.isReciver ? requestedFromNotes : requestedToNotes,
+					},
+				},
+			});
+		} else {
+			setLoader(false);
 			setOpenLaunchForm({
 				open: true,
 				type: 'Launch',
