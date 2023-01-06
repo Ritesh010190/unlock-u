@@ -13,6 +13,8 @@ import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import '../../../styles/pages/perform/assessmentHeaderBox.scss';
 import '../../../styles/pages/perform/performanceAssessment.scss';
 import { Enums } from '../../../config/enums';
+import { currentEngageTabs, updateRoute } from '../../../action/common';
+import { ENGAGE } from '../../../config/app-url';
 
 export const EmployeeAssessment = (props: any) => {
 	const dispatch = useDispatch();
@@ -105,6 +107,12 @@ export const EmployeeAssessment = (props: any) => {
 		fetchEmployee();
 	}, [performanceCycle]);
 
+	const handleOneOnOneClick = (e: any) => {
+		dispatch(currentEngageTabs(3));
+		dispatch(updateRoute(ENGAGE));
+		props.switchUser(e, 'user', ENGAGE);
+	};
+
 	return (
 		<>
 			{!userExluded || (employeeAssessmentCycleList || employeeAssessmentCycleList.length === 0)? (
@@ -116,7 +124,11 @@ export const EmployeeAssessment = (props: any) => {
 								<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
 								<Typography>{t('assessmentNoData2')}</Typography>
 								<Box className='request1on1-messg'>
-									<OKRButton icon={<RequestOneOnOneIcon2 />} text={t('requestOnetoOneText')} />
+									<OKRButton
+										handleClick={handleOneOnOneClick}
+										icon={<RequestOneOnOneIcon2 />}
+										text={t('requestOnetoOneText')}
+									/>
 									<Typography>{t('assessmentNoDataRequest1on1')}</Typography>
 								</Box>
 								<img width='485' alt={t('assessmentNoData1')} src={assessmentNodata} />
