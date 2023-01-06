@@ -276,6 +276,7 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 																	? false
 																	: true
 															}
+															buttonType={'disableButtonTooltip'}
 															title={
 																type === 'Add' || type === 'Clone'
 																	? t('changeRatingForm')
