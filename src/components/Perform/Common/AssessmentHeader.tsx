@@ -134,7 +134,7 @@ export const AssessmentHeader = (props: any) => {
 						) : !props.fromTeamAssessment && employeeAssessmentResponse.selfAssessmentScore ? (
 							<Typography variant='h2'>{employeeAssessmentResponse.selfAssessmentScore}</Typography>
 						) : (
-							<Typography variant='h2'>'- -'</Typography>
+							<Typography variant='h2'>- -</Typography>
 						)}
 					</Box>
 					<Box className='box-setting-des'>
@@ -173,7 +173,7 @@ export const AssessmentHeader = (props: any) => {
 						) : props.fromTeamAssessment && employeeAssessmentResponse.managerAssessmentScore ? (
 							<Typography variant='h2'>{employeeAssessmentResponse.managerAssessmentScore}</Typography>
 						) : (
-							<Typography variant='h2'>'- -'</Typography>
+							<Typography variant='h2'>- -</Typography>
 						)}
 					</Box>
 					<Box className='box-setting-des'>
@@ -195,7 +195,7 @@ export const AssessmentHeader = (props: any) => {
 					<Box className='box-head'>
 						<CommittedColoredIcon />
 						<Typography variant='h2'>
-							{employeeAssessmentResponse.okrScore ? employeeAssessmentResponse.okrScore : '- -'}
+							{employeeAssessmentResponse.okrScore ? employeeAssessmentResponse.okrScore+'%' : '- -'}
 						</Typography>
 					</Box>
 					<Box className='box-setting-des'>
@@ -224,7 +224,7 @@ export const AssessmentHeader = (props: any) => {
 									employeeFinalRatingData.length > 0 &&
 									employeeFinalRatingData[0].finalScore
 										? employeeFinalRatingData[0].finalScore
-										: '- -'}
+										: employeeAssessmentResponse.finalRatingId !== 0 ? employeeAssessmentResponse.finalScore : '- -'}
 								</Typography>
 							</Box>
 							<Box className='box-setting-des'>
@@ -259,7 +259,7 @@ export const AssessmentHeader = (props: any) => {
 										employeeFinalRatingData.length > 0 &&
 										employeeFinalRatingData[0].finalScore
 											? employeeFinalRatingData[0].finalScore
-											: '- -'}
+											: employeeAssessmentResponse.finalRatingId !== 0 ? employeeAssessmentResponse.finalScore : '- -'}
 									</Typography>
 									{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 ? (
 										<></>

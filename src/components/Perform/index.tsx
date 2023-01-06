@@ -47,6 +47,7 @@ export const Perform = (props: any) => {
 			window.removeEventListener('scroll', scrollPageHeader);
 		};
 	});
+	
 	const scrollPageHeader = (e: any) => {
 		const objElement = document.getElementById('page-engagement-subheader');
 		if (window.pageYOffset >= 88) {
@@ -85,6 +86,7 @@ export const Perform = (props: any) => {
 				<PerformTabPanel value={tabSelected} index={1}>
 					{userDetail?.directReports && (
 						<TeamsAssessment
+							{...props}
 							key={performanceCycle?.performanceCycleId}
 							cycleData={performanceCycle}
 							tabSelected={tabSelected}
