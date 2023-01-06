@@ -139,6 +139,11 @@ export const RequestOneOnOneForm = (props: any) => {
 
 	const searchReportingTo = async (value: string) => {
 		if (value.length >= 3) {
+			setOneToOneUserError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
 			const resp: any = await dispatch(searchEmployee(value, 1, 6));
 			let list = resp.data.entityList;
 			list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
