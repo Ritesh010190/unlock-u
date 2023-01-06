@@ -188,6 +188,7 @@ export const Recognize = (props: any) => {
 							<CreatePost
 								getAllOrgRecognize={getAllOrgRecognize}
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser : null}
+								isMyPost={isMyPost}
 							/>
 							<RecognizeList
 								getAllOrgRecognize={getAllOrgRecognize}
