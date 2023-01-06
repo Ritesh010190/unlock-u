@@ -774,12 +774,12 @@ export const TeamsAssessment = (props: any) => {
 																				// disabled={user.finalRatingId > 0}
 																				handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
 																			/>
-																			<OKRButton
+																			{/* <OKRButton
 																				disabled
 																				className='icon-btn'
 																				icon={<RequestOneOnOneIcon2 />}
 																				title={t('requestOnetoOne')}
-																			/>
+																			/> */}
 																		</Box>
 																	</TableCell>
 																</TableRow>
