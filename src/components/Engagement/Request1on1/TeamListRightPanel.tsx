@@ -150,7 +150,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 					</>
 				) : selectedTeam && selectedTeam?.oneToOneTeamEmployees && selectedTeam?.oneToOneTeamEmployees.length === 0 ? (
 					<Box className='no-record'>
-						<Typography variant='h2'>{t('noMemberFound')}</Typography>
+						<Typography variant='h2'>{'No members in this team'}</Typography>
 
 						<AnimatedIcon
 							className='no-record-img'
@@ -165,7 +165,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 				)}
 				{oneOnOneTeamList && oneOnOneTeamList.length === 0 ? (
 					<Box className='no-record'>
-						<Typography variant='h2'>{t('noMemberFound')}</Typography>
+						<Typography variant='h2'>{'No members in this team'}</Typography>
 
 						<AnimatedIcon
 							className='no-record-img'
