@@ -80,7 +80,7 @@ export const EmployeeAssessment = (props: any) => {
 				}
 			}
 		} else {
-			setAssesmentData([]);
+			//setAssesmentData([]);
 		}
 	}, [showManagerEvaluation, employeeAssessmentResponse]);
 
@@ -143,6 +143,7 @@ export const EmployeeAssessment = (props: any) => {
 										}
 										showManagerEvaluation={showManagerEvaluation}
 										setShowManagerEvaluation={setShowManagerEvaluation}
+										isFinalRating={props.isFinalRating}
 									/>
 								</>
 							)}

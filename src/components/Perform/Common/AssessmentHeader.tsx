@@ -225,7 +225,8 @@ export const AssessmentHeader = (props: any) => {
 							<Box className='box-head'>
 								<FinalAssessmentIcon />
 								<Typography variant='h2'>
-									{employeeFinalRatingData &&
+									{props.isFinalRating &&
+									employeeFinalRatingData &&
 									employeeFinalRatingData.length > 0 &&
 									employeeFinalRatingData[0].finalScore
 										? employeeFinalRatingData[0].finalScore
@@ -259,7 +260,8 @@ export const AssessmentHeader = (props: any) => {
 								<Box className='box-head'>
 									<FinalAssessmentIcon />
 									<Typography variant='h2'>
-										{employeeFinalRatingData &&
+										{props.isFinalRating &&
+										employeeFinalRatingData &&
 										employeeFinalRatingData.length > 0 &&
 										employeeFinalRatingData[0].finalScore
 											? employeeFinalRatingData[0].finalScore
