@@ -654,7 +654,8 @@ export const Request1on1 = (props: any) => {
 			};
 			let respPublicNotes: any = null;
 			if (requestPayload?.publicNoteId) {
-				respPublicNotes = await dispatch(updatedNotesForOneOnOne(publicNotesRequestPayload));
+				const publicNotesRequest = { ...publicNotesRequestPayload, isActive: true };
+				respPublicNotes = await dispatch(updatedNotesForOneOnOne(publicNotesRequest));
 			} else {
 				respPublicNotes = await dispatch(createNotesForOneOnOne(publicNotesRequestPayload));
 			}
@@ -1067,6 +1068,7 @@ export const Request1on1 = (props: any) => {
 								isDirect={requestOneOnOneDrawer?.type === 'Direct' ? true : false}
 								directEmpDetails={requestOneOnOneDrawer?.empInfo || null}
 								staticTitleText={staticTitleText}
+								userDetail={userDetail}
 							/>
 						</Box>
 					}
