@@ -110,6 +110,11 @@ export const AssessmentHeader = (props: any) => {
 		props.switchUser(e, 'user', ENGAGE);
 	};
 
+	console.log(
+		'employeeAssessmentResponse ===> ',
+		employeeAssessmentResponse,
+		employeeAssessmentResponse?.isOneToOneReview
+	);
 	return (
 		<Box className='assessment-area-top'>
 			<Box className='assessment-area-top-left'>
@@ -191,25 +196,29 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
 					</Box>
 				</Box>
-				<Box className='assessment-box assessment-box-type-2'>
-					<Box className='box-head'>
-						<CommittedColoredIcon />
-						<Typography variant='h2'>
-							{employeeAssessmentResponse.okrScore ? employeeAssessmentResponse.okrScore+'%' : '- -'}
-						</Typography>
-					</Box>
-					<Box className='box-setting-des'>
-						{employeeAssessmentResponse.okrProgressPercentage && props.isFinalRating && (
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('performsubText', { performsubText: employeeAssessmentResponse.okrProgressPercentage })}
+				{employeeAssessmentResponse?.isOkrProgressPercentage ? (
+					<Box className='assessment-box assessment-box-type-2'>
+						<Box className='box-head'>
+							<CommittedColoredIcon />
+							<Typography variant='h2'>
+								{employeeAssessmentResponse.okrScore ? employeeAssessmentResponse.okrScore + '%' : '- -'}
 							</Typography>
-						)}
+						</Box>
+						<Box className='box-setting-des'>
+							{employeeAssessmentResponse.okrProgressPercentage && props.isFinalRating && (
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('performsubText', { performsubText: employeeAssessmentResponse.okrProgressPercentage })}
+								</Typography>
+							)}
+						</Box>
+						<Box className='box-content'>
+							<Typography variant='h5'>{t('committedOKRs')}</Typography>
+							<Typography variant='h6'>{t('committedOKRsDes')}</Typography>
+						</Box>
 					</Box>
-					<Box className='box-content'>
-						<Typography variant='h5'>{t('committedOKRs')}</Typography>
-						<Typography variant='h6'>{t('committedOKRsDes')}</Typography>
-					</Box>
-				</Box>
+				) : (
+					<></>
+				)}
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box
 						className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''}`}
@@ -224,7 +233,9 @@ export const AssessmentHeader = (props: any) => {
 									employeeFinalRatingData.length > 0 &&
 									employeeFinalRatingData[0].finalScore
 										? employeeFinalRatingData[0].finalScore
-										: employeeAssessmentResponse.finalRatingId !== 0 ? employeeAssessmentResponse.finalScore : '- -'}
+										: employeeAssessmentResponse.finalRatingId !== 0
+										? employeeAssessmentResponse.finalScore
+										: '- -'}
 								</Typography>
 							</Box>
 							<Box className='box-setting-des'>
@@ -259,7 +270,9 @@ export const AssessmentHeader = (props: any) => {
 										employeeFinalRatingData.length > 0 &&
 										employeeFinalRatingData[0].finalScore
 											? employeeFinalRatingData[0].finalScore
-											: employeeAssessmentResponse.finalRatingId !== 0 ? employeeAssessmentResponse.finalScore : '- -'}
+											: employeeAssessmentResponse.finalRatingId !== 0
+											? employeeAssessmentResponse.finalScore
+											: '- -'}
 									</Typography>
 									{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 ? (
 										<></>
@@ -341,14 +354,18 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
 					</Box>
 				</Box>
-				<Box className='assessment-right-box' onClick={handleOneOnOneClick}>
-					<Box className='box-content'>
-						<Box className='icon request-1on1-icon'>
-							<RequestOneOnOneIcon2 />
+				{employeeAssessmentResponse?.isOneToOneReview ? (
+					<Box className='assessment-right-box' onClick={handleOneOnOneClick}>
+						<Box className='box-content'>
+							<Box className='icon request-1on1-icon'>
+								<RequestOneOnOneIcon2 />
+							</Box>
+							<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
 						</Box>
-						<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
 					</Box>
-				</Box>
+				) : (
+					<></>
+				)}
 			</Box>
 
 			<UserSnapshotDrawer
