@@ -10,8 +10,10 @@ import { getUserName } from '../../../config/utils';
 import { DocumentIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
-import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
+import { ErrorIcon, ReportingToIcon, TitleIcon } from '../../../config/svg/formElementIcons';
 import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
+import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
+import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 
 export const RequestOneOnOneForm = (props: any) => {
 	const {
@@ -27,9 +29,16 @@ export const RequestOneOnOneForm = (props: any) => {
 		setOneToOneTitleError,
 		setOneToOneUserError,
 		staticTitleText,
+		userDetail,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
+	const [emptyRecords, setEmptyRecords] = useState<any>({
+		reportingTo: false,
+		team: false,
+		roleId: false,
+	});
 
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	// console.log('Detail===>', formData, isEdit, editableDetails);
@@ -128,6 +137,42 @@ export const RequestOneOnOneForm = (props: any) => {
 		};
 	}
 
+	const searchReportingTo = async (value: string) => {
+		if (value.length >= 3) {
+			const resp: any = await dispatch(searchEmployee(value, 1, 6));
+			let list = resp.data.entityList;
+			list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
+			if (list && list.length > 0) {
+				setReportingToOptions(
+					list.map((userData: any) => {
+						return {
+							...userData,
+							label: userData.firstName + ' ' + userData.lastName,
+							value: userData.employeeId,
+							secondaryText: userData.designation,
+						};
+					})
+				);
+			} else {
+				setEmptyRecords({ ...emptyRecords, reportingTo: true });
+				setReportingToOptions([]);
+			}
+		}
+	};
+	const getUserFieldData = (field: string) => {
+		return formData[field];
+	};
+	const setUserFieldData = (field: string, value: any) => {
+		const empId = Boolean(value) && value.length && value[0].employeeId ? value[0].employeeId : 0;
+		setFormData({ ...formData, [field]: value, requestedTo: empId || 0 });
+		setIsFormEdited(true);
+		setOneToOneUserError({
+			error: '',
+			helperText: '',
+			type: '',
+		});
+	};
+
 	return (
 		<>
 			<Tabs className='okr-tabs drawer-tabs' value={select1on1Tab} onChange={handleTabChange} aria-label='Admin Tabs'>
@@ -136,41 +181,82 @@ export const RequestOneOnOneForm = (props: any) => {
 			<Box className='drawer-tabs-panel drawer-request-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>
 					{!isEdit && !isDirect ? (
-						<Box
-							className={`drawer-input-field helperText-bottom ${
-								oneToOneUserError && oneToOneUserError?.error ? 'error-search' : ''
-							} `}
-						>
-							<FormControl variant='outlined' style={{ width: '100%' }}>
-								<InputLabel htmlFor='ask-feedback-from'>
+						<>
+							{/* <Box
+								className={`drawer-input-field helperText-bottom ${
+									oneToOneUserError && oneToOneUserError?.error ? 'error-search' : ''
+								} `}
+							>
+								<FormControl variant='outlined' style={{ width: '100%' }}>
+									<InputLabel htmlFor='ask-feedback-from'>
+										<RequestFeedbackAgain /> {'1-on-1 with'}
+										<sup>*</sup>
+									</InputLabel>
+									<GlobalSearch
+										{...props}
+										module={'feedback'}
+										onSelectedUser={onSelectedUser}
+										fetchCycleUsers={true}
+										customClass={'user-quick-search-type2'}
+										customId={'give-pf-src'}
+										multiple={false}
+										defaultValue={null}
+										defaultFocus={null}
+										placeHolderText={null}
+										searchEmployee={searchCustomEmployee}
+										updatePage={updateCustomPage}
+										globalSearchAPIWithTeam={globalSearchWithTeam}
+										getUserById={getCustomUserById}
+									/>
+									{oneToOneUserError && oneToOneUserError.error ? (
+										<Typography className='error-field' variant='caption' color='error'>
+											{oneToOneUserError?.helperText || t('selectEmployee')}
+										</Typography>
+									) : (
+										''
+									)}
+								</FormControl>
+							</Box> */}
+							{/*  */}
+							<Box
+								// className={`field-col2 ${
+								// 	oneToOneUserError && oneToOneUserError.error ? 'select-error helperText-bottom ' : ''
+								// }`}
+								className={`drawer-input-field helperText-bottom ${
+									oneToOneUserError && oneToOneUserError?.error ? 'select-error helperText-bottom error-search' : ''
+								} `}
+							>
+								<FormLabel>
 									<RequestFeedbackAgain /> {'1-on-1 with'}
 									<sup>*</sup>
-								</InputLabel>
-								<GlobalSearch
-									{...props}
-									module={'feedback'}
-									onSelectedUser={onSelectedUser}
-									fetchCycleUsers={true}
-									customClass={'user-quick-search-type2'}
-									customId={'give-pf-src'}
-									multiple={false}
-									defaultValue={null}
-									defaultFocus={null}
-									placeHolderText={null}
-									searchEmployee={searchCustomEmployee}
-									updatePage={updateCustomPage}
-									globalSearchAPIWithTeam={globalSearchWithTeam}
-									getUserById={getCustomUserById}
+								</FormLabel>
+								<MultiSelect
+									key={'selectedUser'}
+									id='selectedUser-dropdown'
+									selectedOptions={getUserFieldData('selectedUser') || 0}
+									optionsList={reportingToOptions}
+									onSelectOption={(value: any) => {
+										setUserFieldData('selectedUser', value);
+										setReportingToOptions([]);
+										setEmptyRecords({ ...emptyRecords, reportingTo: false });
+									}}
+									isMulti={true}
+									customFilter={() => {}}
+									placeHolder={'Search'}
+									noOptionsMessage={<NoSearchRecord />}
+									showNoOptions={emptyRecords.reportingTo === true}
+									fetchAsyncData={true}
+									isSingleSelection={true}
+									performSearch={searchReportingTo}
+									closeMenuOnSelect={true}
+									labelTemplate={'avatarLabel'}
+									selectClassName={'select-search-dropdown select-search-icon'}
+									selectClassNamePrefix={'react-select'}
+									error={(oneToOneUserError && oneToOneUserError.error) || ''}
+									helperText={oneToOneUserError?.helperText || ''}
 								/>
-								{oneToOneUserError && oneToOneUserError.error ? (
-									<Typography className='error-field' variant='caption' color='error'>
-										{oneToOneUserError?.helperText || t('selectEmployee')}
-									</Typography>
-								) : (
-									''
-								)}
-							</FormControl>
-						</Box>
+							</Box>
+						</>
 					) : isEdit && editableDetails ? (
 						<Box className='drawer-input-field user-info '>
 							<Box className='user-img'>
