@@ -110,9 +110,9 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 													{/* <Typography variant='h4'>
 														{item?.firstName || ''} {item?.lastName || ''}
 													</Typography> */}
-													{getFullName(item) && getFullName(item).length > 26 ? (
+													{getFullName(item) && getFullName(item).length > 20 ? (
 														<Tooltip arrow title={getFullName(item) || ''}>
-															<Typography variant='h4'>{getFullName(item).substring(0, 26)}...</Typography>
+															<Typography variant='h4'>{getFullName(item).substring(0, 20)}...</Typography>
 														</Tooltip>
 													) : (
 														<Typography variant='h4'>{getFullName(item) || ''}</Typography>
