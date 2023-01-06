@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import { getUserDetails } from '../../../config/utils';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 
@@ -13,12 +14,13 @@ export const EmployeeSearch = (props: any) => {
 		team: false,
 		roleId: false,
 	});
+	let userDetail = getUserDetails();
 
 	const searchReportingTo = async (value: string) => {
 		if (value.length >= 3) {
 			const resp = await props.searchCustomEmployee(value, 1, 6);
 			let list = resp.data.entityList;
-			//list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
+			list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
 			if (list && list.length > 0) {
 				setReportingToOptions(
 					list.map((userData: any) => {
