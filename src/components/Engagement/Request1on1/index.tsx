@@ -684,7 +684,8 @@ export const Request1on1 = (props: any) => {
 
 			let respPrivateNotes: any = null;
 			if (requestPayload?.privateNoteId) {
-				respPrivateNotes = await dispatch(updatedNotesForOneOnOne(privateNotesRequestPayload));
+				const privateNotesRequest = { ...privateNotesRequestPayload, isActive: true };
+				respPrivateNotes = await dispatch(updatedNotesForOneOnOne(privateNotesRequest));
 			} else {
 				respPrivateNotes = await dispatch(createNotesForOneOnOne(privateNotesRequestPayload));
 			}
