@@ -121,13 +121,13 @@ const Home: React.FC<any> = (props: any) => {
 	};
 
 	const assessmentType = (widgetData: any) => {
-		if (!widgetData.isSelfAssessmentDone) {
+		if (!widgetData.isSelfAssessmentDone && widgetData?.isSelfRatingPercentage) {
 			return 'Self';
-		} else if (widgetData.isSelfAssessmentDone && !widgetData.isManagerAssessmentDone) {
+		} else if (!widgetData.isManagerAssessmentDone) {
 			return 'Manager';
-		} else if (widgetData.isSelfAssessmentDone && widgetData.isManagerAssessmentDone && !widgetData.finalRating) {
+		} else if (!widgetData.finalRating) {
 			return 'Final';
-		} else if (widgetData.isSelfAssessmentDone && widgetData.isManagerAssessmentDone && widgetData.finalRating) {
+		} else if (widgetData.finalRating) {
 			return widgetData.finalScore;
 		} else {
 			return '';
@@ -154,7 +154,7 @@ const Home: React.FC<any> = (props: any) => {
 				<Box className='landing-subheader'>
 					<Box className='landing-subheader-left'>
 						<Typography variant='h2'>{`Welcome, ${userDetail?.firstName} ${userDetail?.lastName}`}</Typography>
-						<Typography>We are happy to see you again.</Typography>
+						{/* <Typography>We are happy to see you again.</Typography> */}
 					</Box>
 					<Box className='landing-subheader-right'>
 						{badges && badges.length > 0 && (
@@ -220,8 +220,9 @@ const Home: React.FC<any> = (props: any) => {
 							handleCardClick={handleCardClick}
 						/>
 
-						{widgetData?.isActiveCycle && widgetData?.IsSelfRatingPercentage ? (
+						{widgetData?.isActiveCycle && !widgetData?.isExcludedUser ? (
 							<>
+								{/* {widgetData?.isSelfRatingPercentage ? ( */}
 								<DashboardPillerBox
 									icon={<FinalAssessmentIcon />}
 									mainHead={
@@ -245,7 +246,10 @@ const Home: React.FC<any> = (props: any) => {
 									assessmentText={assessmentType(widgetData)}
 									handleCardClick={handleCardClick}
 								/>
-								{widgetData?.isDirectReportees && widgetData?.isExcludedUser && (
+								{/* ) : (
+									<></>
+								)} */}
+								{widgetData?.isDirectReportees && widgetData?.isActiveCycle && (
 									<DashboardPillerBox
 										icon={<DirectReportColorIcon />}
 										mainHead={t('directReportPending')}
@@ -261,15 +265,48 @@ const Home: React.FC<any> = (props: any) => {
 									/>
 								)}
 							</>
-						) : (
+						) : !widgetData?.isActiveCycle && !widgetData?.isExcludedUser && widgetData?.performanceCycleName ? (
 							<DashboardPillerBox
-								mainHead={t('finalAssessmentHead')}
-								description={t('finalAssessmentDes')}
-								bgColor={'white-color box-two-col'}
-								tileImg={AssessmentImg}
+								icon={<FinalAssessmentIcon />}
+								mainHead={t('finalPerformanceRating') || ''}
+								subHead={widgetData?.performanceCycleName}
+								description={t('performDes')}
+								bgColor={'white-color'}
+								feebackData={feebackData}
+								isAssessment={true}
 								type={'assessment'}
+								widgetData={widgetData}
+								assessmentText={widgetData?.finalScore || 0}
 								handleCardClick={handleCardClick}
+								isDirectReports={true}
+								assessmentFinalRatingText={widgetData?.finalRating || '--'}
 							/>
+						) : (
+							<>
+								<DashboardPillerBox
+									mainHead={t('finalAssessmentHead')}
+									description={t('finalAssessmentDes')}
+									bgColor={'white-color box-two-col'}
+									tileImg={AssessmentImg}
+									type={'assessment'}
+									handleCardClick={handleCardClick}
+								/>
+								{widgetData?.isDirectReportees && widgetData?.isActiveCycle && (
+									<DashboardPillerBox
+										icon={<DirectReportColorIcon />}
+										mainHead={t('directReportPending')}
+										subHead={t('performanceAssessment')}
+										description={t('directReportDes')}
+										bgColor={'white-color'}
+										feebackData={feebackData}
+										isAssessment={true}
+										type={'assessment'}
+										widgetData={widgetData}
+										isDirectReports={true}
+										handleCardClick={handleCardClick}
+									/>
+								)}
+							</>
 						)}
 					</Box>
 				)}

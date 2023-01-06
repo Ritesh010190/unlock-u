@@ -700,10 +700,31 @@ export const Request1on1 = (props: any) => {
 				);
 			}
 		}
+
+		let isNoteAdded = false;
+		const { myNotes } = openLaunchForm?.details?.notesDetails || {};
+		const oneToOnePublicNotesData = myNotes && myNotes.length > 0 ? myNotes.find((item: any) => !item.isPrivate) : null;
+		const oneToOnePrivateNotesData = myNotes && myNotes.length > 0 ? myNotes.find((item: any) => item.isPrivate) : null;
+		if (!oneToOnePublicNotesData?.description && !requestPayload?.oneToOnePublicNotes) {
+			isNoteAdded = false;
+		} else if (!oneToOnePublicNotesData?.description && requestPayload?.oneToOnePublicNotes) {
+			isNoteAdded = true;
+		} else if (oneToOnePublicNotesData?.description !== requestPayload?.oneToOnePublicNotes) {
+			isNoteAdded = true;
+		}
+
+		if (!isNoteAdded && !oneToOnePrivateNotesData?.description && !requestPayload?.oneToOnePrivateNotes) {
+			isNoteAdded = false;
+		} else if (!isNoteAdded && !oneToOnePrivateNotesData?.description && requestPayload?.oneToOnePrivateNotes) {
+			isNoteAdded = true;
+		} else if (!isNoteAdded && oneToOnePrivateNotesData?.description !== requestPayload?.oneToOnePrivateNotes) {
+			isNoteAdded = true;
+		}
 		const requestOneOneUpdate = {
 			requestId: requestPayload?.oneToOneDetailId || 0,
 			onetoOneRemark: requestPayload?.oneToOneRemark || '',
 			oneToOneTitle: requestPayload?.title || staticTitleText,
+			isNoteAdded: isNoteAdded,
 		};
 		let response: any = await dispatch(updateOneOneRequest(requestOneOneUpdate));
 		handleAPIResponse(response, 'Edit', 'save');
