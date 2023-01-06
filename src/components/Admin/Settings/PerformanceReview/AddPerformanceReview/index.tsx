@@ -207,7 +207,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 	const handleRatingInputStreamsCheckClick = (e: any, name: any, checked: any) => {
 		e.preventDefault();
-		if (type === 'Add' || (type === 'Edit' && editableDetails?.status === Enums.ONE)) {
+		if (type === 'Add' || type === 'Clone' || (type === 'Edit' && editableDetails?.status === Enums.ONE)) {
 			const totalValue = 100;
 			let count = 0;
 			let updatedData = { ...performanceFormData, [name]: checked };
