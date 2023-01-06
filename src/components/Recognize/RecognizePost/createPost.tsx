@@ -64,7 +64,7 @@ export const CreatePost = (props: any) => {
 				imagePath: recognizeData.receiverImagePath,
 			}];
 			editorPrefilledData.activeBadgeData = {recognitionCategoryId:recognizeData.recognitionCategoryId,
-				recognitionCategoryTypeId: recognizeData.recognitionCategoryId
+				recognitionCategoryTypeId: recognizeData.recognitionCategoryTypeId
 			};
 			resetForm(editorPrefilledData);
 		}
