@@ -47,6 +47,7 @@ export const Perform = (props: any) => {
 			window.removeEventListener('scroll', scrollPageHeader);
 		};
 	});
+	
 	const scrollPageHeader = (e: any) => {
 		const objElement = document.getElementById('page-engagement-subheader');
 		if (window.pageYOffset >= 88) {
