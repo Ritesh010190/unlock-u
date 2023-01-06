@@ -150,6 +150,9 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 		setCurrentGoalId(newGoalTypeId);
 		setSelectedTeams(item);
 	}
+	const checkTargetValue = () => {
+		return true;
+	};
 	return (
 		<Box className='okr-assign-btn-grp'>
 			{loggedInUserDetail.isTeamLeader === true && (
@@ -215,6 +218,7 @@ export const AssignmentSelection: React.FC<any> = (props) => {
 					resetTeamListData={resetTeamsListingData}
 					userSelectedCycle={props.userSelectedCycle}
 					underAssign={props.underAssign}
+					checkTargetValue={checkTargetValue}
 				/>
 			) : (
 				<></>
