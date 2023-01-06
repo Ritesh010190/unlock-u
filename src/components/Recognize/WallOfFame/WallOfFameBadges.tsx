@@ -24,7 +24,7 @@ import { Skeleton } from '@material-ui/lab';
 
 export const FameBadgesWall = (props: any) => {
 	const { t } = useTranslation();
-	const [fameWallBadgesData, setFameWallBadgesData] = useState<any[]>([]);
+	const [fameWallBadgesData, setFameWallBadgesData] = useState<any>(null);
 
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
@@ -181,7 +181,7 @@ export const FameBadgesWall = (props: any) => {
 						);
 					})}
 				</Box>
-			) : (
+			) : fameWallBadgesData && fameWallBadgesData.length === 0 ? (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography variant='h2'>{t('noBadgesReceived')}</Typography>
@@ -228,6 +228,8 @@ export const FameBadgesWall = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
+			) : (
+				<></>
 			)}
 		</Box>
 	);
