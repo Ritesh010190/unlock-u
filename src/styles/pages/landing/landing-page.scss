@@ -116,6 +116,11 @@
 		&:last-child {
 			margin-right: 0px;
 		}
+		.box-content {
+			h6 {
+				min-height: 32px;
+			}
+		}
 	}
 }
 
