@@ -177,7 +177,7 @@ export const RecognizeList = (props: any) => {
 	};
 
 	const editSubmit = () => {
-		props.getAllOrgRecognize();
+		props.getAllOrgRecognize(1,10, props.isMyPost);
 		setEditRecognizationId(0);
 	};
 
@@ -205,6 +205,7 @@ export const RecognizeList = (props: any) => {
 								getAllOrgRecognize={editSubmit}
 								recognizeData={recognizeData}
 								setEditRecognizationId={setEditRecognizationId}
+								isMyPost={props.isMyPost}
 							/>
 						) : (
 							<Box className='recog-post-list'>
@@ -311,12 +312,12 @@ export const RecognizeList = (props: any) => {
 											</Box>
 											<Box className='recog-post-actions-right'>
 												<List disablePadding>
-													{recognizeData.isLiked && (
+													{(
 														<ListItem
 															aria-owns={open ? 'mouse-over-popover' : undefined}
 															aria-haspopup='true'
 															onMouseOver={(e: any) => {
-																handleOpen(e, recognizeData);
+																recognizeData.isLiked && handleOpen(e, recognizeData);
 															}}
 															onMouseLeave={handleClose}
 														>

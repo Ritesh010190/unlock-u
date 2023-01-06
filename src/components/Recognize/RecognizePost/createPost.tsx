@@ -32,7 +32,7 @@ import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
-import { searchEmployee } from '../../../action/search';
+import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
 import { EmployeeSearch } from './EmployeeSearch';
 import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
 import { useSnackbar } from 'notistack';
@@ -89,7 +89,7 @@ export const CreatePost = (props: any) => {
 	}, [props.selectedUser]);
 
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
-		return dispatch(searchEmployee(searchStr, page, pageSize));
+		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));
 	};
 	const validateForm = () => {
 		let errors: any = {};
@@ -152,7 +152,7 @@ export const CreatePost = (props: any) => {
 					autoHideDuration: 5000,
 				});
 				dispatch(showLoader(false));
-				props.getAllOrgRecognize();
+				props.getAllOrgRecognize(1, 10, props.isMyPost);
 				resetForm({});
 				setFocussed(false);
 				setSaveClicked(false)
@@ -172,7 +172,6 @@ export const CreatePost = (props: any) => {
 			}];
 			resetForm(editorPrefilledData);
 		} 
-		props.setEditRecognizationId && props.setEditRecognizationId(0)
 	};
 	const onCancel = (focus = true) => {
 		setFocussed(focus);

@@ -13,11 +13,12 @@ import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import '../../../styles/pages/perform/assessmentHeaderBox.scss';
 import '../../../styles/pages/perform/performanceAssessment.scss';
 import { Enums } from '../../../config/enums';
+import { currentEngageTabs, updateRoute } from '../../../action/common';
+import { ENGAGE } from '../../../config/app-url';
 
 export const EmployeeAssessment = (props: any) => {
-	const { performanceCycle } = useSelector((state: any) => state.performReducer);
 	const dispatch = useDispatch();
-	const { employeeAssessmentResponse, employeeAssessmentResponseStatus } = useSelector(
+	const { employeeAssessmentResponse, employeeAssessmentResponseStatus, employeeAssessmentCycleList,performanceCycle } = useSelector(
 		(state: any) => state.performReducer
 	);
 	const { t } = useTranslation();
@@ -26,7 +27,11 @@ export const EmployeeAssessment = (props: any) => {
 	const [userExluded, setUserExluded] = React.useState<any>(null);
 
 	useEffect(() => {
-		checkIsUserExcluded();
+		if(!props.fromTeamAssessment){
+			checkIsUserExcluded();
+		}else{
+			setUserExluded(false)
+		}
 	}, [performanceCycle]);
 
 	const checkIsUserExcluded = async () => {
@@ -102,18 +107,28 @@ export const EmployeeAssessment = (props: any) => {
 		fetchEmployee();
 	}, [performanceCycle]);
 
+	const handleOneOnOneClick = (e: any) => {
+		dispatch(currentEngageTabs(3));
+		dispatch(updateRoute(ENGAGE));
+		props.switchUser(e, 'user', ENGAGE);
+	};
+
 	return (
 		<>
-			{!userExluded ? (
+			{!userExluded || (employeeAssessmentCycleList || employeeAssessmentCycleList.length === 0)? (
 				<>
-					{(employeeAssessmentResponseStatus && employeeAssessmentResponse.employeeAssessmentQuestions.length === 0) ||
-					(employeeAssessmentResponse && !employeeAssessmentResponse?.isSelfRatingPercentage) ? (
+					{((employeeAssessmentResponseStatus && employeeAssessmentResponse.employeeAssessmentQuestions.length === 0) ||
+					(employeeAssessmentResponse && !employeeAssessmentResponse?.isSelfRatingPercentage)) && !props.fromTeamAssessment ? (
 						<Box className='assessment-no-record'>
 							<Box className='no-record-message'>
 								<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
 								<Typography>{t('assessmentNoData2')}</Typography>
 								<Box className='request1on1-messg'>
-									<OKRButton icon={<RequestOneOnOneIcon2 />} text={t('requestOnetoOneText')} />
+									<OKRButton
+										handleClick={handleOneOnOneClick}
+										icon={<RequestOneOnOneIcon2 />}
+										text={t('requestOnetoOneText')}
+									/>
 									<Typography>{t('assessmentNoDataRequest1on1')}</Typography>
 								</Box>
 								<img width='485' alt={t('assessmentNoData1')} src={assessmentNodata} />

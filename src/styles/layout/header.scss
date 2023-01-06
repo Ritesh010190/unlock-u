@@ -787,7 +787,7 @@ body {
 		padding-right: 25px;
 	}
 	&.page-subheader-dashboard {
-		position: static !important;
+		position: relative !important;
 		.page-subheader-inner {
 			&:after {
 				display: none;

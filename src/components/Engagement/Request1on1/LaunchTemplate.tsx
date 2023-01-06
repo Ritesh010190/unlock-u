@@ -270,7 +270,7 @@ export const LaunchTemplate = (props: any) => {
 				<OKRButton
 					handleClick={handleSaveLaunchEditRequestClick}
 					className={'btn-primary'}
-					text={openLaunchForm?.type === 'LaunchEdit' ? t('saveBtn') : t('update')}
+					text={openLaunchForm?.type !== 'LaunchEdit' ? t('saveBtn') : t('update')}
 				/>
 			</Box>
 		</Box>

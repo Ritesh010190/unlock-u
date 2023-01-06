@@ -86,6 +86,7 @@ export const Perform = (props: any) => {
 				<PerformTabPanel value={tabSelected} index={1}>
 					{userDetail?.directReports && (
 						<TeamsAssessment
+							{...props}
 							key={performanceCycle?.performanceCycleId}
 							cycleData={performanceCycle}
 							tabSelected={tabSelected}
