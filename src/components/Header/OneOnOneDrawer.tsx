@@ -116,7 +116,11 @@ export const OneOnOneDrawer: React.FC<any> = (props: any) => {
 										<Box className='expanded-row'>
 											<Typography variant='h4'>{t('agendaLabel')}</Typography>
 											<Box className='long-text'>
-												<Box dangerouslySetInnerHTML={{ __html: oneOnOneEntity?.oneToOneRemark || '' }}></Box>
+												{oneOnOneEntity?.oneToOneRemark ? (
+													<Box dangerouslySetInnerHTML={{ __html: oneOnOneEntity?.oneToOneRemark || '- -' }}></Box>
+												) : (
+													<Typography variant='h2'>- -</Typography>
+												)}
 											</Box>
 										</Box>
 									</Box>
