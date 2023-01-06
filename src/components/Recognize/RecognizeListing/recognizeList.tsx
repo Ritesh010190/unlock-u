@@ -178,7 +178,7 @@ export const RecognizeList = (props: any) => {
 	};
 
 	const editSubmit = () => {
-		props.getAllOrgRecognize();
+		props.getAllOrgRecognize(1,10, props.isMyPost);
 		setEditRecognizationId(0);
 	};
 
@@ -206,6 +206,7 @@ export const RecognizeList = (props: any) => {
 								getAllOrgRecognize={editSubmit}
 								recognizeData={recognizeData}
 								setEditRecognizationId={setEditRecognizationId}
+								isMyPost={props.isMyPost}
 							/>
 						) : (
 							<Box className='recog-post-list'>

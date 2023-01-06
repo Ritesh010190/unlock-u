@@ -143,7 +143,8 @@ export const CreateComment = (props: any) => {
 							)}
 						</Box>
 					</Box>
-					<CreateCommentForm getComments={getComments} recognitionId={props.recognitionId} getAllOrgRecognize={props.getAllOrgRecognize} isMyPost={props.isMyPost}/>
+					<CreateCommentForm getComments={getComments} recognitionId={props.recognitionId}
+					 getAllOrgRecognize={props.getAllOrgRecognize} isMyPost={props.isMyPost}/>
 				</Box>
 			)}
 			{commentsListData.length > 0 &&
@@ -173,6 +174,7 @@ export const CreateComment = (props: any) => {
 								getComments={getComments}
 								commentsData={commentsData}
 								recognitionId={props.recognitionId}
+								getAllOrgRecognize={props.getAllOrgRecognize} isMyPost={props.isMyPost}
 							/>
 						</Box>
 					) : (
