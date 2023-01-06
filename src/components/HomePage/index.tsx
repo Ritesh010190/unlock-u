@@ -154,7 +154,7 @@ const Home: React.FC<any> = (props: any) => {
 				<Box className='landing-subheader'>
 					<Box className='landing-subheader-left'>
 						<Typography variant='h2'>{`Welcome, ${userDetail?.firstName} ${userDetail?.lastName}`}</Typography>
-						<Typography>We are happy to see you again.</Typography>
+						{/* <Typography>We are happy to see you again.</Typography> */}
 					</Box>
 					<Box className='landing-subheader-right'>
 						{badges && badges.length > 0 && (
