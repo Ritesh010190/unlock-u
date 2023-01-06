@@ -110,11 +110,6 @@ export const AssessmentHeader = (props: any) => {
 		props.switchUser(e, 'user', ENGAGE);
 	};
 
-	console.log(
-		'employeeAssessmentResponse ===> ',
-		employeeAssessmentResponse,
-		employeeAssessmentResponse?.isOneToOneReview
-	);
 	return (
 		<Box className='assessment-area-top'>
 			<Box className='assessment-area-top-left'>
