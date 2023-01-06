@@ -222,39 +222,50 @@ export const RequestOneOnOneForm = (props: any) => {
 								// className={`field-col2 ${
 								// 	oneToOneUserError && oneToOneUserError.error ? 'select-error helperText-bottom ' : ''
 								// }`}
-								className={`drawer-input-field helperText-bottom ${
-									oneToOneUserError && oneToOneUserError?.error ? 'select-error helperText-bottom error-search' : ''
-								} `}
+								className={`drawer-input-field`}
 							>
-								<FormLabel>
-									<RequestFeedbackAgain /> {'1-on-1 with'}
-									<sup>*</sup>
-								</FormLabel>
-								<MultiSelect
-									key={'selectedUser'}
-									id='selectedUser-dropdown'
-									selectedOptions={getUserFieldData('selectedUser') || 0}
-									optionsList={reportingToOptions}
-									onSelectOption={(value: any) => {
-										setUserFieldData('selectedUser', value);
-										setReportingToOptions([]);
-										setEmptyRecords({ ...emptyRecords, reportingTo: false });
-									}}
-									isMulti={true}
-									customFilter={() => {}}
-									placeHolder={'Search'}
-									noOptionsMessage={<NoSearchRecord />}
-									showNoOptions={emptyRecords.reportingTo === true}
-									fetchAsyncData={true}
-									isSingleSelection={true}
-									performSearch={searchReportingTo}
-									closeMenuOnSelect={true}
-									labelTemplate={'avatarLabel'}
-									selectClassName={'select-search-dropdown select-search-icon'}
-									selectClassNamePrefix={'react-select'}
-									error={(oneToOneUserError && oneToOneUserError.error) || ''}
-									helperText={oneToOneUserError?.helperText || ''}
-								/>
+								<Box
+									className={`helperText-bottom ${
+										oneToOneUserError && oneToOneUserError?.error ? 'select-error' : ''
+									} `}
+								>
+									<FormLabel>
+										<RequestFeedbackAgain /> {'1-on-1 with'}
+										<sup>*</sup>
+									</FormLabel>
+									<MultiSelect
+										key={'selectedUser'}
+										id='team-id-dropdown'
+										selectedOptions={getUserFieldData('selectedUser') || 0}
+										optionsList={reportingToOptions}
+										onSelectOption={(value: any) => {
+											setUserFieldData('selectedUser', value);
+											setReportingToOptions([]);
+											setEmptyRecords({ ...emptyRecords, reportingTo: false });
+										}}
+										isMulti={true}
+										customFilter={() => {}}
+										placeHolder={'Search'}
+										noOptionsMessage={<NoSearchRecord />}
+										showNoOptions={emptyRecords.reportingTo === true}
+										fetchAsyncData={true}
+										isSingleSelection={true}
+										performSearch={searchReportingTo}
+										closeMenuOnSelect={true}
+										labelTemplate={'avatarLabel'}
+										selectClassName={'select-search-dropdown select-search-icon'}
+										selectClassNamePrefix={'react-select'}
+										error={(oneToOneUserError && oneToOneUserError.error) || ''}
+										helperText={
+											oneToOneUserError?.helperText && (
+												<>
+													<ErrorIcon />
+													{oneToOneUserError?.helperText || ''}
+												</>
+											)
+										}
+									/>
+								</Box>
 							</Box>
 						</>
 					) : isEdit && editableDetails ? (
