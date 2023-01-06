@@ -19,6 +19,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [recommendedCourses, setRecommendedCourses] = useState([]);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	let timeFormat = (n: any) => `0${(n / 60) ^ 0}`.slice(-2) + ':' + ('0' + (n % 60)).slice(-2);
 
 	useEffect(() => {
@@ -68,7 +69,11 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	};
 
 	const handleViewCourse = (e: any, courseLink: any) => {
-		const username = unlockEncryptString(tenantData.userEmail);
+		// const username = unlockEncryptString(tenantData.userEmail);
+		let username = unlockEncryptString(tenantData.userEmail);
+		if (userDetail?.isImpersonatedUser && userDetail?.emailId) {
+			username = unlockEncryptString(userDetail?.emailId);
+		}
 		const company_identifier = unlockEncryptString(tenantData.tenantId);
 		const static_token = unlockEncryptString(UNLOCKUTOKEN);
 		const app_name = unlockEncryptString(UNLOCKAPPNAME);

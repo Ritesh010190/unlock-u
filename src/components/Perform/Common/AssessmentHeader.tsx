@@ -15,8 +15,9 @@ import { useTranslation } from 'react-i18next';
 import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
 import { getUserDetails } from '../../../config/utils';
 import { getFinalRatingMasterData, saveEmployeesFinalRating } from '../../../action/perform';
-import { showLoader } from '../../../action/common';
+import { currentEngageTabs, showLoader, updateRoute } from '../../../action/common';
 import { Enums } from '../../../config/enums';
+import { ENGAGE } from '../../../config/app-url';
 
 export const AssessmentHeader = (props: any) => {
 	const { employeeAssessmentResponse } = props;
@@ -101,6 +102,12 @@ export const AssessmentHeader = (props: any) => {
 				props.getEmployeeList();
 			}
 		}
+	};
+
+	const handleOneOnOneClick = (e: any) => {
+		dispatch(currentEngageTabs(3));
+		dispatch(updateRoute(ENGAGE));
+		props.switchUser(e, 'user', ENGAGE);
 	};
 
 	return (
@@ -218,7 +225,8 @@ export const AssessmentHeader = (props: any) => {
 							<Box className='box-head'>
 								<FinalAssessmentIcon />
 								<Typography variant='h2'>
-									{props.isFinalRating && employeeFinalRatingData &&
+									{props.isFinalRating &&
+									employeeFinalRatingData &&
 									employeeFinalRatingData.length > 0 &&
 									employeeFinalRatingData[0].finalScore
 										? employeeFinalRatingData[0].finalScore
@@ -252,7 +260,8 @@ export const AssessmentHeader = (props: any) => {
 								<Box className='box-head'>
 									<FinalAssessmentIcon />
 									<Typography variant='h2'>
-										{props.isFinalRating && employeeFinalRatingData &&
+										{props.isFinalRating &&
+										employeeFinalRatingData &&
 										employeeFinalRatingData.length > 0 &&
 										employeeFinalRatingData[0].finalScore
 											? employeeFinalRatingData[0].finalScore
@@ -338,7 +347,7 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
 					</Box>
 				</Box>
-				<Box className='assessment-right-box'>
+				<Box className='assessment-right-box' onClick={handleOneOnOneClick}>
 					<Box className='box-content'>
 						<Box className='icon request-1on1-icon'>
 							<RequestOneOnOneIcon2 />

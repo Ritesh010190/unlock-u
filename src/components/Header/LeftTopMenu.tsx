@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Badge, Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
-import { supportModulePerform } from '../Admin/AdminConstant';
+import { supportModulePerform, supportModuleRecognize } from '../Admin/AdminConstant';
 import {
 	AlignIcon,
 	DashboardIcon,
@@ -364,17 +364,21 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				<ListItem>
-					<OKRButton
-						icon={<RewardsIcon />}
-						title={t('rewardsLabel')}
-						tooltipPlacement={'right'}
-						id={'recognize-link'}
-						handleClick={(e) => {
-							handleMenuClick(e, 1, RECOGNIZE);
-						}}
-					/>
-				</ListItem>
+				{checkSupportPermission(supportModuleRecognize) ? (
+					<ListItem>
+						<OKRButton
+							icon={<RewardsIcon />}
+							title={t('rewardsLabel')}
+							tooltipPlacement={'right'}
+							id={'recognize-link'}
+							handleClick={(e) => {
+								handleMenuClick(e, 1, RECOGNIZE);
+							}}
+						/>
+					</ListItem>
+				) : (
+					<></>
+				)}
 				{checkSupportPermission(supportModuleLearn) && (
 					<>
 						{tenantData && tenantData.paidServiceTypeId > 0 && (
