@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Badge, Box, ClickAwayListener, List, ListItem, Paper, Popper, Tooltip, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
-import { supportModulePerform } from '../Admin/AdminConstant';
+import { supportModulePerform, supportModuleRecognize } from '../Admin/AdminConstant';
 import {
 	AlignIcon,
 	DashboardIcon,
@@ -316,7 +316,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 							isActive={props.currentRoute === PERFORM}
 							btnText={
 								<Badge
-									invisible={!performanceAlert && !performanceAlert?.isAlert}
+									invisible={performanceAlert && !performanceAlert?.isAlert}
 									variant='dot'
 									className='dot-bubble'
 									overlap='circular'
@@ -330,7 +330,16 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										onClick={(e) => handleMenuClick(e, 0, PERFORM)}
 									>
 										<SelfReviewIcon />
+										
+								
+							
 										<Typography variant='h5'>{t('myAssessment')}</Typography>
+										<Badge
+									invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+									variant='dot'
+									className='dot-bubble'
+									overlap='circular'
+								></Badge>
 									</ListItem>
 									{props?.userDetail?.directReports && (
 										<ListItem
@@ -340,6 +349,12 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										>
 											<TeamReviewIcon />
 											<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
+											<Badge
+									invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+									variant='dot'
+									className='dot-bubble'
+									overlap='circular'
+								></Badge>
 										</ListItem>
 									)}
 								</List>
@@ -349,17 +364,21 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 				) : (
 					<></>
 				)}
-				<ListItem>
-					<OKRButton
-						icon={<RewardsIcon />}
-						title={t('rewardsLabel')}
-						tooltipPlacement={'right'}
-						id={'recognize-link'}
-						handleClick={(e) => {
-							handleMenuClick(e, 1, RECOGNIZE);
-						}}
-					/>
-				</ListItem>
+				{checkSupportPermission(supportModuleRecognize) ? (
+					<ListItem>
+						<OKRButton
+							icon={<RewardsIcon />}
+							title={t('rewardsLabel')}
+							tooltipPlacement={'right'}
+							id={'recognize-link'}
+							handleClick={(e) => {
+								handleMenuClick(e, 1, RECOGNIZE);
+							}}
+						/>
+					</ListItem>
+				) : (
+					<></>
+				)}
 				{checkSupportPermission(supportModuleLearn) && (
 					<>
 						{tenantData && tenantData.paidServiceTypeId > 0 && (

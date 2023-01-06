@@ -33,7 +33,12 @@ export const CycleTab = (props: any) => {
 	useEffect(() => {
 		if (employeeAssessmentCycleList && employeeAssessmentCycleList.length > 0) {
 			let data: any[] = employeeAssessmentCycleList.filter((item: any) => item.status === 2 || item.status === 3);
-			setActiveStep(data.findIndex((item: any) => item.status === 2));
+			let currentCycle : number = data.findIndex((item: any) => item.status === 2)
+			if(!currentCycle){
+		   currentCycle  = data.findIndex((item: any) => item.isLastCompletedCycle)
+
+			}
+			setActiveStep(currentCycle);
 			setCycleData(data);
 			setMaxSteps(data.length);
 		}

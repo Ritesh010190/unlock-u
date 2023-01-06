@@ -108,7 +108,8 @@ export const CreateComment = (props: any) => {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
-			props.getAllOrgRecognize(1, 10, props.isMyPost);
+			props.getAllOrgRecognize(1,10,props.isMyPost);
+			getComments();
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -142,7 +143,7 @@ export const CreateComment = (props: any) => {
 							)}
 						</Box>
 					</Box>
-					<CreateCommentForm getComments={getComments} recognitionId={props.recognitionId} />
+					<CreateCommentForm getComments={getComments} recognitionId={props.recognitionId} getAllOrgRecognize={props.getAllOrgRecognize} isMyPost={props.isMyPost}/>
 				</Box>
 			)}
 			{commentsListData.length > 0 &&

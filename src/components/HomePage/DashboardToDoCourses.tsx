@@ -17,6 +17,8 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 	const loginUser = getUserDetails();
 	let timeFormat = (n: any) => `0${(n / 60) ^ 0}`.slice(-2) + ':' + ('0' + (n % 60)).slice(-2);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+
 	useEffect(() => {
 		getTrendingCourses();
 	}, []);
@@ -44,7 +46,10 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 	};
 
 	const handleViewCourse = (e: any, courseLink: any) => {
-		const username = unlockEncryptString(tenantData.userEmail);
+		let username = unlockEncryptString(tenantData.userEmail);
+		if (userDetail?.isImpersonatedUser && userDetail?.emailId) {
+			username = unlockEncryptString(userDetail?.emailId);
+		}
 		const company_identifier = unlockEncryptString(tenantData.tenantId);
 		const static_token = unlockEncryptString(UNLOCKUTOKEN);
 		const app_name = unlockEncryptString(UNLOCKAPPNAME);
@@ -67,35 +72,36 @@ export const DashboardToDoCourses: React.FC<any> = (props: any) => {
 					trendingCourses.map((course: any, index: number) => (
 						<ListItem key={index}>
 							<Box className='courses-img'>
-								<img src={course.image_path} alt='course-img' />
+								<img src={course?.image_path} alt='course-img' />
 							</Box>
 							<Box className='courses-content'>
-								{course.fullname.length > 22 ? (
+								{course?.fullname && course?.fullname?.length > 22 ? (
 									<Tooltip arrow title={course.fullname} aria-label='Course Name'>
-										<Typography variant='h4'>{course.fullname.substring(0, 22)}...</Typography>
+										<Typography variant='h4'>{course?.fullname.substring(0, 22)}...</Typography>
 									</Tooltip>
 								) : (
-									<Typography variant='h4'>{course.fullname}</Typography>
+									<Typography variant='h4'>{course?.fullname}</Typography>
 								)}
 
 								<Box className='content-bottom'>
 									<Box className='courses-status'>
-										{course.batch_startdate ? (
+										{course?.batch_startdate ? (
 											<Typography variant='h6'>
-												<TimeIcon /> {formatInDate(course.batch_startdate)} /{' '}
-												{course.content_duration ? `${timeFormat(course.content_duration)} mins` : ''}
+												<TimeIcon /> {formatInDate(course?.batch_startdate)} /{' '}
+												{course?.content_duration ? `${timeFormat(course?.content_duration)} mins` : ''}
 											</Typography>
 										) : (
 											<>
-												{course.content_duration > 0 && (
+												{course?.content_duration > 0 && (
 													<Typography variant='h6'>
-														<TimeIcon /> {course.content_duration ? `${timeFormat(course.content_duration)} mins` : ''}
+														<TimeIcon />{' '}
+														{course?.content_duration ? `${timeFormat(course?.content_duration)} mins` : ''}
 													</Typography>
 												)}
 											</>
 										)}
 										<OKRButton
-											handleClick={(e) => handleViewCourse(e, course.redirect_link)}
+											handleClick={(e) => handleViewCourse(e, course?.redirect_link)}
 											className='btn-link view-course-btn'
 											icon={<BackArrow />}
 											text={'View Course'}

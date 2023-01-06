@@ -64,15 +64,15 @@ export const LaunchTemplate = (props: any) => {
 		setFormDetails({ ...formDetails, [fieldName]: value });
 	};
 	const handleSaveLaunchEditRequestClick = (event: any) => {
-		if (formDetails?.title) {
-			handleSaveLaunchEditRequestAPICall(event, formDetails);
-		} else {
-			setOneToOneTitleLaunchError({
-				error: true,
-				helperText: 'Please enter title',
-				type: 'oneToOneLaunchTitle',
-			});
-		}
+		// if (formDetails?.title) {
+		handleSaveLaunchEditRequestAPICall(event, formDetails);
+		// } else {
+		// 	setOneToOneTitleLaunchError({
+		// 		error: true,
+		// 		helperText: 'Please enter title',
+		// 		type: 'oneToOneLaunchTitle',
+		// 	});
+		// }
 	};
 	// console.log('LaunchTemplate', openLaunchForm, formDetails);
 	// console.log('LaunchTemplate ==> currentUser ===>', currentUser);
@@ -83,14 +83,13 @@ export const LaunchTemplate = (props: any) => {
 			<Box className='launch-template-row'>
 				<TextField
 					fullWidth
-					className='helperText-bottom'
+					className={`helperText-bottom ${openLaunchForm?.details?.isReciver ? 'disabled-title' : ''}`}
 					label={
 						<Fragment>
 							<TitleIcon /> {t('titleLabel')}
 						</Fragment>
 					}
-					placeholder={t('titleLabel')}
-					required
+					placeholder={t('addTitle')}
 					name='title'
 					value={formDetails?.title || ''}
 					onChange={handleTitleChange}
@@ -107,25 +106,44 @@ export const LaunchTemplate = (props: any) => {
 					InputLabelProps={{
 						shrink: true,
 					}}
-					InputProps={{ 'aria-label': t('titleLabel'), disableUnderline: true }}
+					InputProps={{
+						'aria-label': t('titleLabel'),
+						disableUnderline: true,
+						readOnly: openLaunchForm?.details?.isReciver,
+					}}
 				/>
 			</Box>
 			<Box className='launch-template-row'>
-				<FormLabel>
-					<DocumentIcon /> {t('agendaLabel')}
-				</FormLabel>
-				<CkEditor
-					{...props}
-					className={'inactive' || ''}
-					value={formDetails?.oneToOneRemark || ''}
-					skipBlankCheck={true}
-					handleEditorChange={(value: string) => {
-						handleAgendaChange(value, 'oneToOneRemark');
-					}}
-					editorId={`requestOneOnOneAgendaOnLaunch`}
-					removedPlugins={roleRemovePlugin}
-					placeHolderText={t('agendaLabel')}
-				/>
+				{openLaunchForm?.details?.isReciver ? (
+					<>
+						<FormLabel className='disabled-label'>
+							<DocumentIcon /> {t('agendaLabel')}
+						</FormLabel>
+						<Box className='launch-agenda-content'>
+							<Box className='long-text contributor-notes'>
+								<Box dangerouslySetInnerHTML={{ __html: formDetails?.oneToOneRemark || '' }}></Box>
+							</Box>
+						</Box>
+					</>
+				) : (
+					<>
+						<FormLabel>
+							<DocumentIcon /> {t('agendaLabel')}
+						</FormLabel>
+						<CkEditor
+							{...props}
+							className={'inactive' || ''}
+							value={formDetails?.oneToOneRemark || ''}
+							skipBlankCheck={true}
+							handleEditorChange={(value: string) => {
+								handleAgendaChange(value, 'oneToOneRemark');
+							}}
+							editorId={`requestOneOnOneAgendaOnLaunch`}
+							removedPlugins={roleRemovePlugin}
+							placeHolderText={t('writeAgendaLabel')}
+						/>
+					</>
+				)}
 			</Box>
 			<Box className='launch-template-row'>
 				<Box className='user-head'>
@@ -149,14 +167,14 @@ export const LaunchTemplate = (props: any) => {
 								</Typography>
 							</Box>
 							<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
-							<Typography variant='h6'>
+							{/* <Typography variant='h6'>
 								Last updated:{' '}
 								{formDetails?.updatedOn
 									? getMonthDateYear(formDetails?.updatedOn)
 									: formDetails?.createdOn
 									? getMonthDateYear(formDetails?.createdOn)
 									: ''}
-							</Typography>
+							</Typography> */}
 						</Box>
 					</Box>
 					<Box className='user-col'>
@@ -179,14 +197,14 @@ export const LaunchTemplate = (props: any) => {
 								</Typography>
 							</Box>
 
-							<Typography variant='h6'>
+							{/* <Typography variant='h6'>
 								Last updated:{' '}
 								{formDetails?.updatedOn
 									? getMonthDateYear(formDetails?.updatedOn)
 									: formDetails?.createdOn
 									? getMonthDateYear(formDetails?.createdOn)
 									: ''}
-							</Typography>
+							</Typography> */}
 						</Box>
 					</Box>
 				</Box>

@@ -24,7 +24,7 @@ import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { formatFeedbackDate, getUserDetails, getUserName } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import GlobalSearch from '../Common/GlobalSearch';
-import { searchEmployee } from '../../action/search';
+import { globalSearchAPIWithTeam, searchEmployee } from '../../action/search';
 import { getRecognizationBadges, getRecognizationPostListing } from '../../action/recognize';
 import { CreatePost } from './RecognizePost/createPost';
 import { RecognizeList } from './RecognizeListing/recognizeList';
@@ -59,20 +59,20 @@ export const Recognize = (props: any) => {
 	}, [selectedDateRange]);
 
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
-		return dispatch(searchEmployee(searchStr, page, pageSize));
+		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize,1));
 	};
 	const resetCalendarDate = () => {
 		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
 	};
 
-	const getAllOrgRecognize = (pageIndex = 1, pageSize = 10, isMyPost = false, employeeId = 0) => {
+	const getAllOrgRecognize = (pageIndex = 1, pageSize = 10, isMyPost = false, employeeId = 0, employeeSearch = false) => {
 		const startDate = selectedDateRange?.start?._d || startDateValue; //TODO:: fix this data
 		const endDate = selectedDateRange?.end?._d || new Date();
 		setPageIndex(pageIndex);
 		setIsMyPost(isMyPost);
 		dispatch(
 			getRecognizationPostListing({
-				empId: employeeId,
+				empId: employeeSearch ? employeeId : selectedUser?.employeeId ? selectedUser.employeeId : 0,
 				startDate: formatFeedbackDate(startDate),
 				endDate: formatFeedbackDate(endDate),
 				isMyPost: isMyPost,
@@ -84,7 +84,7 @@ export const Recognize = (props: any) => {
 
 	const onSelectedUser = (user: any) => {
 		setSelectedUser(user.length > 0 ? user[0] : {});
-		getAllOrgRecognize(1, 10, false, user.length > 0 ? user[0].employeeId : 0);
+		getAllOrgRecognize(1, 10, false, user.length > 0 ? user[0].employeeId : 0, true);
 	};
 
 	return (
@@ -206,6 +206,7 @@ export const Recognize = (props: any) => {
 							/>
 							<TeamLeaderBoard
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
+								selectedDateRange={selectedDateRange} startDateValue={startDateValue}
 							/>
 						</Box>
 					</Box>

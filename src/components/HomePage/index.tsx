@@ -31,7 +31,7 @@ import {
 	updateRoute,
 } from '../../action/common';
 import { getMywalloffamedashboard } from '../../action/cfr';
-import { ENGAGE, HOME, PERFORM, REPORTS } from '../../config/app-url';
+import { ENGAGE, HOME, PERFORM, RECOGNIZE, REPORTS } from '../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import Header from '../../containers/Header';
 
@@ -134,6 +134,12 @@ const Home: React.FC<any> = (props: any) => {
 		}
 	};
 
+	const handleBadgesViewAllClick = (e: any) => {
+		dispatch(currentDashboardTab(0));
+		dispatch(updateRoute(RECOGNIZE));
+		props.switchUser(e, 'user', RECOGNIZE);
+	};
+
 	return (
 		<Box key={userDetail?.employeeId}>
 			<Box className='page-subheader page-subheader-dashboard'>
@@ -157,7 +163,7 @@ const Home: React.FC<any> = (props: any) => {
 									<RecognizeBadges data={item} key={index} {...props} icon={item.imageFilePath} text={item.name} />
 								))}
 								<Box className='recognize-badge-box recognize-badge-view-all'>
-									<OKRButton className={'btn-link'} text={t('viewAll')} />
+									<OKRButton handleClick={handleBadgesViewAllClick} className={'btn-link'} text={t('viewAll')} />
 								</Box>
 							</Box>
 						)}
@@ -214,7 +220,7 @@ const Home: React.FC<any> = (props: any) => {
 							handleCardClick={handleCardClick}
 						/>
 
-						{widgetData?.isActiveCycle ? (
+						{widgetData?.isActiveCycle && widgetData?.IsSelfRatingPercentage ? (
 							<>
 								<DashboardPillerBox
 									icon={<FinalAssessmentIcon />}
@@ -239,7 +245,7 @@ const Home: React.FC<any> = (props: any) => {
 									assessmentText={assessmentType(widgetData)}
 									handleCardClick={handleCardClick}
 								/>
-								{widgetData?.isDirectReportees && (
+								{widgetData?.isDirectReportees && widgetData?.isExcludedUser && (
 									<DashboardPillerBox
 										icon={<DirectReportColorIcon />}
 										mainHead={t('directReportPending')}

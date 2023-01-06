@@ -168,7 +168,7 @@ export const MeetingList = (props: any) => {
 											handleClick={(e: any) => handleClickRequestOneOnOneLaunch(e, item)}
 										/>
 										<PopperMenu
-											className={'user-menu-btn'}
+											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}
 											handleClose={handleClose}
 											includeKebabMenu={true}
@@ -204,7 +204,7 @@ export const MeetingList = (props: any) => {
 											handleClick={(e: any) => handleClickRequestOneOnOneEditLaunch(e, item)}
 										/>
 										<PopperMenu
-											className={'user-menu-btn'}
+											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}
 											handleClose={handleClose}
 											includeKebabMenu={true}

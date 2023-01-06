@@ -283,7 +283,7 @@ export const AssessmentQuestion = (props: any) => {
 																	</Typography>
 																)}
 															</Box>
-															{user.employeeId !== loggedInUserDetail.employeeId && (
+															{user.employeeId !== loggedInUserDetail.employeeId && !props.isFinalRating ? (
 																<OKRButton
 																	className='cancel-btn'
 																	icon={<CancelIcon />}
@@ -292,10 +292,10 @@ export const AssessmentQuestion = (props: any) => {
 																		props.setShowManagerEvaluation(!props.showManagerEvaluation);
 																	}}
 																/>
-															)}
-															{!canEdit &&
+															) :
+															!canEdit &&
 																employeeAssessmentResponse.isManagerAssessmentDone &&
-																props.fromTeamAssessment &&
+																props.fromTeamAssessment && !props.isFinalRating &&
 																index === 0 && (
 																	<OKRButton
 																		className='edit-btn'
