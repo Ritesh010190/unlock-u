@@ -201,7 +201,7 @@ export const AssessmentHeader = (props: any) => {
 					<Box className='box-head'>
 						<CommittedColoredIcon />
 						<Typography variant='h2'>
-							{employeeAssessmentResponse.okrScore ? employeeAssessmentResponse.okrScore : '- -'}
+							{employeeAssessmentResponse.okrScore ? employeeAssessmentResponse.okrScore+'%' : '- -'}
 						</Typography>
 					</Box>
 					<Box className='box-setting-des'>

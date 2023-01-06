@@ -324,6 +324,7 @@ export const RecognizeList = (props: any) => {
 															<ListItemText primary={`${recognizeData.totalLikeCount} ${recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')}`} />
 														</ListItem>
 													)}
+													
 													<ListItem>
 														<ListItemText primary={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`} />
 													</ListItem>
