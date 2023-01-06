@@ -165,7 +165,7 @@ export const MultipleFinalAssessment = (props: any) => {
 									<TableRow className='team-assessment-row'>
 										<TableCell className='user-col1'>
 											<Box className='cell-wrap'>
-												<Typography>Manager Assessment</Typography>
+												<Typography>{t('managerAssessment')}</Typography>
 												<Typography variant='h6' className='font-weight-normal'>
 													{finalRatingList[0].managerRatingPercentage}% to be considered for final rating
 												</Typography>
@@ -184,7 +184,7 @@ export const MultipleFinalAssessment = (props: any) => {
 										<TableRow className='team-assessment-row'>
 											<TableCell className='user-col1'>
 												<Box className='cell-wrap'>
-													<Typography>Committed OKRs</Typography>
+													<Typography>{t('committedOKRs')}</Typography>
 													<Typography variant='h6' className='font-weight-normal'>
 														{finalRatingList[0].okrProgressPercentage}% to be considered for final rating
 													</Typography>
@@ -203,9 +203,9 @@ export const MultipleFinalAssessment = (props: any) => {
 									<TableRow className='team-assessment-row'>
 										<TableCell className='user-col1'>
 											<Box className='cell-wrap'>
-												<Typography>Final Rating</Typography>
+												<Typography>{t('finalRating')}</Typography>
 												<Typography variant='h6' className='font-weight-normal'>
-													Overall
+													{t('overallLabel')}
 												</Typography>
 											</Box>
 										</TableCell>
@@ -258,7 +258,7 @@ export const MultipleFinalAssessment = (props: any) => {
 					<Box className='assessment-table-footer'>
 						<Box className='assessment-notes-txt'>
 							<Typography variant='h6' className='font-weight-normal'>
-								Note: Your team members will be able to see final rating.
+								{t('finalAssessmentNote')}
 							</Typography>
 						</Box>
 						<Box className='assessment-footer-action'>
