@@ -271,7 +271,7 @@ export const CreatePost = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='recog-add-post-action'>
-							<OKRButton className='btn-link' text={'Cancel'} handleClick={() => onCancel(false)} />
+							{props.selectedUser && props.selectedUser.employeeId ? <></> : <OKRButton className='btn-link' text={'Cancel'} handleClick={() => onCancel(false)} />}
 							<OKRButton className='btn-primary' text={'Post'} handleClick={savePost} disabled={!validateForm()} />
 						</Box>
 					</>
