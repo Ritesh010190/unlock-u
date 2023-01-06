@@ -224,7 +224,7 @@ export const AssessmentHeader = (props: any) => {
 									employeeFinalRatingData.length > 0 &&
 									employeeFinalRatingData[0].finalScore
 										? employeeFinalRatingData[0].finalScore
-										: '- -'}
+										: employeeAssessmentResponse.finalRatingId !== 0 ? employeeAssessmentResponse.finalScore : '- -'}
 								</Typography>
 							</Box>
 							<Box className='box-setting-des'>
@@ -259,7 +259,7 @@ export const AssessmentHeader = (props: any) => {
 										employeeFinalRatingData.length > 0 &&
 										employeeFinalRatingData[0].finalScore
 											? employeeFinalRatingData[0].finalScore
-											: '- -'}
+											: employeeAssessmentResponse.finalRatingId !== 0 ? employeeAssessmentResponse.finalScore : '- -'}
 									</Typography>
 									{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 ? (
 										<></>
