@@ -7,7 +7,7 @@ import { MissionVisionIcon } from '../../../config/svg/CommonSvg';
 import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
 import NoTeamMemberImg from '../../../images/no-direct-reportees.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { getMonthDateYear, getUserName } from '../../../config/utils';
+import { getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
 
 export const TeamListRightPanel: React.FC<any> = (props: any) => {
 	const { oneOnOneTeamList, handleRequestOneOnOneCall, handleQuickLaunchCall, handleEmployeeClick } = props;
@@ -107,9 +107,16 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 													)}
 												</Box>
 												<Box className='user-info-details'>
-													<Typography variant='h4'>
+													{/* <Typography variant='h4'>
 														{item?.firstName || ''} {item?.lastName || ''}
-													</Typography>
+													</Typography> */}
+													{getFullName(item) && getFullName(item).length > 26 ? (
+														<Tooltip arrow title={getFullName(item) || ''}>
+															<Typography variant='h4'>{getFullName(item).substring(0, 26)}...</Typography>
+														</Tooltip>
+													) : (
+														<Typography variant='h4'>{getFullName(item) || ''}</Typography>
+													)}
 													{item?.emailId && item?.emailId.length > 26 ? (
 														<Tooltip arrow title={item?.emailId || ''}>
 															<Typography variant='subtitle2'>{item?.emailId.substring(0, 26)}...</Typography>

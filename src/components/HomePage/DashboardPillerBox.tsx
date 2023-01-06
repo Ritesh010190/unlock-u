@@ -18,6 +18,7 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 		isDirectReports,
 		assessmentText,
 		handleCardClick,
+		assessmentFinalRatingText,
 	} = props;
 	const { t } = useTranslation();
 
@@ -71,8 +72,10 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 							<>
 								{!isDirectReports && widgetData.finalScore && widgetData.finalRating ? (
 									<>{widgetData.finalRating}</>
+								) : !isDirectReports ? (
+									<>{t('assessmentPending')}</>
 								) : (
-									!isDirectReports && <>{t('assessmentPending')}</>
+									<>{assessmentFinalRatingText}</>
 								)}
 							</>
 						</Typography>

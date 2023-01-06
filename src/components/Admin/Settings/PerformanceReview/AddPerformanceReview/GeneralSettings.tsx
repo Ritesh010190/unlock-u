@@ -207,7 +207,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							</FormLabel>
 							<ReactDateRangePicker
 								type={'ContributorList'}
-								startDateValue={type !== 'Add' && editableDetails ? editableDetails?.startDate : null}
+								startDateValue={type !== 'Add' && editableDetails ? editableDetails?.reviewDate : null}
 								selectedCycleDetails={curCycleData || {}}
 								minimumDate={completeByMinDateValue || new Date()}
 								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
