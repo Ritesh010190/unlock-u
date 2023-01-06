@@ -24,6 +24,9 @@ export const RequestOneOnOneForm = (props: any) => {
 		oneToOneUserError,
 		isDirect,
 		directEmpDetails,
+		setOneToOneTitleError,
+		setOneToOneUserError,
+		staticTitleText,
 	} = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -43,7 +46,7 @@ export const RequestOneOnOneForm = (props: any) => {
 		} else if (isDirect && directEmpDetails) {
 			setFormData({
 				requestId: 0,
-				oneToOneTitle: '1-on-1 Meeting',
+				oneToOneTitle: staticTitleText,
 				onetoOneRemark: null,
 				selectedUser: [directEmpDetails],
 				requestedTo: directEmpDetails?.employeeId || 0,
@@ -67,7 +70,12 @@ export const RequestOneOnOneForm = (props: any) => {
 				requestedTo: allUserIds,
 				isError: false,
 			}));
-			// setFormDataUpdated(true);
+			setIsFormEdited(true);
+			setOneToOneUserError({
+				error: '',
+				helperText: '',
+				type: '',
+			});
 		} else {
 			setFormData(() => ({
 				...formData,
@@ -94,11 +102,16 @@ export const RequestOneOnOneForm = (props: any) => {
 		const { name, value } = e?.target || {};
 		setIsFormEdited(true);
 		setFormData({ ...formData, [name]: value });
+		setOneToOneTitleError({
+			error: '',
+			helperText: '',
+			type: '',
+		});
 	};
 	const handleAgendaChange = (value: any) => {
 		if (
 			(value && isEdit && value !== editableDetails?.oneToOneRemark) ||
-			(value && value !== formData?.oneToOneRemark)
+			(value && value !== formData?.onetoOneRemark)
 		) {
 			setIsFormEdited(true);
 		}

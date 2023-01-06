@@ -79,6 +79,7 @@ export const CreatePost = (props: any) => {
 				value: props.selectedUser.employeeId,
 				employeeId:props.selectedUser.employeeId,
 				imagePath: props.selectedUser.imagePath,
+				
 			}];
 			resetForm(editorPrefilledData);
 		} else{
@@ -219,7 +220,7 @@ export const CreatePost = (props: any) => {
 						formErrors={formErrors}
 						setFormErrors={setFormErrors}
 						onInputFocus={onInputFocus}
-						//disabled={props.selectedUser && props.selectedUser.employeeId ? true : false}
+						disabled={props.selectedUser && props.selectedUser.employeeId ? true : false}
 					/>
 				</Box>
 				{focussed && (
