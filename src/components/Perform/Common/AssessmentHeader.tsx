@@ -127,20 +127,16 @@ export const AssessmentHeader = (props: any) => {
 						<SelfAssessmentIcon />
 						{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone ? (
 							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
-						) : (
+						) : props.fromTeamAssessment && employeeAssessmentResponse.isSelfAssessmentDone ? (
 							<Typography variant='h2'>
-								{props.fromTeamAssessment && employeeAssessmentResponse.isSelfAssessmentDone ? (
-									<Typography variant='h4'>
-										{employeeAssessmentResponse.isManagerAssessmentDone
-											? employeeAssessmentResponse.selfAssessmentScore
-											: 'Done'}
-									</Typography>
-								) : !props.fromTeamAssessment && employeeAssessmentResponse.selfAssessmentScore ? (
-									employeeAssessmentResponse.selfAssessmentScore
-								) : (
-									'- -'
-								)}
+								{employeeAssessmentResponse.isManagerAssessmentDone
+									? employeeAssessmentResponse.selfAssessmentScore
+									: 'Done'}
 							</Typography>
+						) : !props.fromTeamAssessment && employeeAssessmentResponse.selfAssessmentScore ? (
+							<Typography variant='h2'>{employeeAssessmentResponse.selfAssessmentScore}</Typography>
+						) : (
+							<Typography variant='h2'>'- -'</Typography>
 						)}
 					</Box>
 					<Box className='box-setting-des'>
@@ -169,20 +165,16 @@ export const AssessmentHeader = (props: any) => {
 						<ManagerAssessmentIcon />
 						{props.fromTeamAssessment && !employeeAssessmentResponse.isManagerAssessmentDone ? (
 							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
-						) : (
+						) : !props.fromTeamAssessment && employeeAssessmentResponse.isManagerAssessmentDone ? (
 							<Typography variant='h2'>
-								{!props.fromTeamAssessment && employeeAssessmentResponse.isManagerAssessmentDone ? (
-									<Typography variant='h4'>
-										{employeeAssessmentResponse.isSelfAssessmentDone
-											? employeeAssessmentResponse.managerAssessmentScore
-											: 'Done'}
-									</Typography>
-								) : props.fromTeamAssessment && employeeAssessmentResponse.managerAssessmentScore ? (
-									employeeAssessmentResponse.managerAssessmentScore
-								) : (
-									'- -'
-								)}
+								{employeeAssessmentResponse.isSelfAssessmentDone
+									? employeeAssessmentResponse.managerAssessmentScore
+									: 'Done'}
 							</Typography>
+						) : props.fromTeamAssessment && employeeAssessmentResponse.managerAssessmentScore ? (
+							<Typography variant='h2'>{employeeAssessmentResponse.managerAssessmentScore}</Typography>
+						) : (
+							<Typography variant='h2'>'- -'</Typography>
 						)}
 					</Box>
 					<Box className='box-setting-des'>

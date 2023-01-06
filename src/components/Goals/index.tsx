@@ -883,7 +883,7 @@ export const Goals: React.FC<any> = (props) => {
 				>
 					<DialogContent>
 						<DialogContentText>
-							<Typography variant='h4'>
+							<Typography>
 								{currentUser
 									? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
 									: props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID

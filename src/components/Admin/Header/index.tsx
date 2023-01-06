@@ -233,7 +233,7 @@ export const Header: React.FC<any> = (props) => {
 				>
 					<DialogContent>
 						<DialogContentText>
-							<Typography variant='h4' className='signalR'>
+							<Typography className='signalR'>
 								{t('impersonatingUser', { name: `${userDetail?.firstName} ${userDetail?.lastName}` })}
 							</Typography>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
