@@ -810,6 +810,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		updateKeyAttrDetail('weightId', parseInt(value));
 		// setIsUpdated(true);
 	};
+	const checkTargetValue = () => {
+		return keyAttribute.targetValue
+			? keyAttribute.targetValue
+			: isTargetValueUpdated
+			? keyAttribute.targetValue
+				? keyAttribute.targetValue
+				: ''
+			: keyAttribute.targetValue || '';
+	};
 
 	return (
 		<Fragment>
@@ -1321,6 +1330,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 															? true
 															: false
 													}
+													checkTargetValue={checkTargetValue}
 												/>
 											) : (
 												<Box className='kr-assign-contributor assignee-data'>
