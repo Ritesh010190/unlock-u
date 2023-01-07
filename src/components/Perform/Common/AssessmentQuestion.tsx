@@ -41,6 +41,8 @@ export const AssessmentQuestion = (props: any) => {
 	const loggedInUserDetail = getUserDetails();
 	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
 	const [canEdit, setCanEdit] = React.useState<boolean>(false);
+	const [buttonDisabled, setButtonDisabled] = React.useState<boolean>(false);
+
 
 	useEffect(() => {
 		if (employeeAssessment) {
@@ -104,6 +106,7 @@ export const AssessmentQuestion = (props: any) => {
 	};
 
 	const saveRating = async (saveLater: boolean) => {
+		setButtonDisabled(true)
 		dispatch(showLoader(true));
 		if (0 && props.fromTeamAssessment) {
 			handleSubmit(saveLater);
@@ -161,6 +164,7 @@ export const AssessmentQuestion = (props: any) => {
 				}
 
 				props.getEmployeeList();
+				setButtonDisabled(false)
 			}
 		}
 	};
@@ -507,6 +511,7 @@ export const AssessmentQuestion = (props: any) => {
 										id={'btn-save-later'}
 										text={t('saveSubmitLater')}
 										handleClick={() => saveRating(true)}
+										disabled={buttonDisabled}
 									/>
 								)}
 								<OKRButton
@@ -515,11 +520,11 @@ export const AssessmentQuestion = (props: any) => {
 									text={'Submit'}
 									handleClick={() => saveRating(false)}
 									disabled={
-										multipleAssessResponse &&
+										(multipleAssessResponse &&
 										multipleAssessResponse.length > 0 &&
 										multipleAssessResponse[0].employeeQuestions.filter((item: any) => {
 											return !item.ratingValue || (item.questionsType === 1 && item.ratingValue === '0');
-										}).length
+										}).length) || buttonDisabled
 									}
 								/>
 							</Box>
