@@ -784,8 +784,8 @@ export const TeamsAssessment = (props: any) => {
 																			<OKRButton
 																				className='icon-btn'
 																				icon={<PerformUserMgtIcon />}
-																				title={'View Performance Snapshot'}
-																				tooltipClassName='tooltip-layout3'
+																				title={t('viewPerformanceSnapshot')}
+																				//tooltipClassName='tooltip-layout3'
 																				// disabled={user.finalRatingId > 0}
 																				handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
 																			/>
