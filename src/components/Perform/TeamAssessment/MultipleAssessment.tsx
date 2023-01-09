@@ -32,7 +32,7 @@ import { DraftIcon } from '../../../config/svg/CommonSvg';
 import { ratingLabels } from '../../../config/constant';
 
 export const MultipleAssessment = (props: any) => {
-	const { multipleAssessmentResponse, performanceCycle } = props;
+	const { multipleAssessmentResponse, performanceCycle, performanceRoleId } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [questionList, setQuestionList] = useState<any>({});
@@ -47,6 +47,7 @@ export const MultipleAssessment = (props: any) => {
 	const [submitMode, setSubmitMode] = useState<any>(null);
 	const [validData, setValidData] = useState<any>(false);
 	const { enqueueSnackbar } = useSnackbar();
+	const [modalManagerAssessmentProps, setModalManagerAssessmentProps] = useState<any>({ open: false, message: '' });
 
 	useEffect(() => {
 		if (multipleAssessmentResponse.length) {
@@ -178,6 +179,17 @@ export const MultipleAssessment = (props: any) => {
 		}
 	};
 
+	const handleMNgerRatingAlertCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			dispatch(showLoader(true));
+			handleAPICall(modalManagerAssessmentProps?.saveDataObj, modalManagerAssessmentProps?.type);
+			setModalManagerAssessmentProps({ open: false, message: '' });
+		} else {
+			setModalManagerAssessmentProps({ open: false, message: '' });
+		}
+	};
+
 	const handleUnsavedCloseModal = (e: any, type: any) => {
 		e.preventDefault();
 		if (modalProps.module === 'submitTeamAssessment') {
@@ -206,11 +218,14 @@ export const MultipleAssessment = (props: any) => {
 		}
 	};
 
-	const handleSubmit = async (type: string) => {
-		dispatch(showLoader(true));
+	const handleSubmit = (type: string) => {
 		let copyData = [...multipleAssessResponse];
+		const isShowAlert: any = [];
 		let saveDataObj = copyData.map((item: any, index: number) => {
 			let questionData = item.employeeAssessmentQuestionResponse.map((ques: any) => {
+				if (ques?.status === Enums.TWO) {
+					isShowAlert.push(item);
+				}
 				return {
 					...ques,
 					status: type === 'submit' ? 2 : 1,
@@ -222,44 +237,55 @@ export const MultipleAssessment = (props: any) => {
 			});
 			return questionData;
 		});
-		let flatArray = _.flatten(saveDataObj);
-		setIsFormEdited(false);
-		setValidData(false);
-		let response: any = await dispatch(saveMultipleEmployeesRating(flatArray));
-		if (response.data.status === Enums.STATUS_SUCCESS) {
-			dispatch(showLoader(false));
-			dispatch(resetTeamAssessmentList());
-			props.handleBack();
-			props.getTeamAssessList();
-			if (type === 'submit') {
-				enqueueSnackbar(`${t('managerAssessmentSaved')}`, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
-			} else {
-				enqueueSnackbar(`${t('dataSavedSuccess')}`, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
-			}
+		if (isShowAlert && isShowAlert.length) {
+			setModalManagerAssessmentProps({ open: true, message: t('isManagerGaveRating'), saveDataObj, type });
 		} else {
-			if (response?.data?.messageList) {
-				if (response?.data?.messageList.message) {
-					enqueueSnackbar(`${response?.data?.messageList.message}`, {
-						variant: 'error',
+			dispatch(showLoader(true));
+			handleAPICall(saveDataObj, type);
+		}
+	};
+
+	const handleAPICall = async (saveDataObj: any, type: string) => {
+		try {
+			let flatArray = _.flatten(saveDataObj);
+			setIsFormEdited(false);
+			setValidData(false);
+			let response: any = await dispatch(saveMultipleEmployeesRating(flatArray));
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				dispatch(showLoader(false));
+				dispatch(resetTeamAssessmentList());
+				props.handleBack();
+				props.getTeamAssessList(performanceRoleId);
+				if (type === 'submit') {
+					enqueueSnackbar(`${t('managerAssessmentSaved')}`, {
+						variant: 'success',
 						autoHideDuration: 5000,
 					});
 				} else {
-					const responseAPI = response?.data?.messageList;
-					const keys = Object.keys(responseAPI);
-					const messages = keys.map((item) => responseAPI[item]);
-					enqueueSnackbar(`${messages}`, {
-						variant: 'error',
+					enqueueSnackbar(`${t('dataSavedSuccess')}`, {
+						variant: 'success',
 						autoHideDuration: 5000,
 					});
 				}
+			} else {
+				if (response?.data?.messageList) {
+					if (response?.data?.messageList.message) {
+						enqueueSnackbar(`${response?.data?.messageList.message}`, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					} else {
+						const responseAPI = response?.data?.messageList;
+						const keys = Object.keys(responseAPI);
+						const messages = keys.map((item) => responseAPI[item]);
+						enqueueSnackbar(`${messages}`, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					}
+				}
 			}
-		}
+		} catch (e) {}
 	};
 
 	const handleSubmitAssessment = (type: any) => {
@@ -506,7 +532,7 @@ export const MultipleAssessment = (props: any) => {
 						<Box className='assessment-table-footer'>
 							<Box className='assessment-notes-txt'>
 								<Typography variant='h6' className='font-weight-normal'>
-								{t('assessmentNoteText')}
+									{t('assessmentNoteText')}
 								</Typography>
 							</Box>
 							<Box className='assessment-footer-action'>
@@ -539,6 +565,15 @@ export const MultipleAssessment = (props: any) => {
 					message={modalProps.message}
 					handleCloseModal={handleUnsavedCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+
+			{modalManagerAssessmentProps.open && (
+				<AlertDialog
+					module='organization'
+					message={modalManagerAssessmentProps.message}
+					handleCloseModal={handleMNgerRatingAlertCloseModal}
+					modalOpen={modalManagerAssessmentProps.open}
 				/>
 			)}
 		</>
