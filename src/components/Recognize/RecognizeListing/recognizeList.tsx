@@ -39,6 +39,7 @@ import noRecognitionPost from '../../../images/no-recognition-post.svg';
 import { AnyMxRecord } from 'dns';
 
 export const RecognizeList = (props: any) => {
+	const { setLoader } = props;
 	const [selectedUser, setSelectedUser] = React.useState<any>([]);
 	const [postText, setPostText] = React.useState<any>('');
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -56,22 +57,33 @@ export const RecognizeList = (props: any) => {
 	const [checked, setChecked] = useState(false);
 	const [commentRecognizationId, setCommentRecognizationId] = useState<number>(0);
 	const [editRecognizationId, setEditRecognizationId] = useState<number>(0);
-	const [recognizeListData, setRecognizeListData] = useState<any[]>([]);
+	const [recognizeListData, setRecognizeListData] = useState<any>(null);
 	const [likeData, setLikeData] = useState<any[]>([]);
 
-	const { recognizePostResponse, recognizeBadgesMapping, recognizePagingInfo } = useSelector(
-		(state: any) => state.recognizeReducer
-	);
+	const { recognizePostResponse, recognizeBadgesMapping, recognizePagingInfo, recognizePostResponseStatus } =
+		useSelector((state: any) => state.recognizeReducer);
 
+	useEffect(() => {
+		if (recognizePostResponseStatus) {
+			setLoader(true);
+		} else {
+			setLoader(false);
+		}
+	}, [recognizePostResponseStatus]);
 	useEffect(() => {
 		if (recognizePagingInfo?.pageIndex === 1) {
 			setRecognizeListData(recognizePostResponse);
 		} else {
 			if (recognizePostResponse) {
-				setRecognizeListData([...recognizeListData, ...recognizePostResponse]);
-			} else if (recognizePostResponse === null) {
-				setRecognizeListData([]);
+				const listData =
+					recognizeListData && recognizeListData.length
+						? [...recognizeListData, ...recognizePostResponse]
+						: [...recognizePostResponse];
+				setRecognizeListData(listData);
 			}
+			// else if (recognizePostResponse === null) {
+			// 	setRecognizeListData([]);
+			// }
 		}
 	}, [recognizePostResponse]);
 
@@ -81,7 +93,6 @@ export const RecognizeList = (props: any) => {
 		let data = `moduleDetailsId=${recognizeData.recognitionId}`;
 		const response: any = await dispatch(getLikesList(data));
 		if (Boolean(response) && response.data.status === 200) {
-			
 			setLikeData(response.data.entity.recognitionLikeResponses);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -134,10 +145,10 @@ export const RecognizeList = (props: any) => {
 		if (Boolean(response) && response.data.status === 200) {
 			props.getAllOrgRecognize(1, 10, props.isMyPost);
 		} else {
-			 enqueueSnackbar(t('someErrorOccurred'), {
+			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
 				autoHideDuration: 5000,
-			}); 
+			});
 		}
 	};
 	const handleDialogCancelClick = (e: any, type: any) => {
@@ -178,7 +189,7 @@ export const RecognizeList = (props: any) => {
 	};
 
 	const editSubmit = () => {
-		props.getAllOrgRecognize();
+		props.getAllOrgRecognize(1,10, props.isMyPost);
 		setEditRecognizationId(0);
 	};
 
@@ -206,6 +217,7 @@ export const RecognizeList = (props: any) => {
 								getAllOrgRecognize={editSubmit}
 								recognizeData={recognizeData}
 								setEditRecognizationId={setEditRecognizationId}
+								isMyPost={props.isMyPost}
 							/>
 						) : (
 							<Box className='recog-post-list'>
@@ -230,13 +242,13 @@ export const RecognizeList = (props: any) => {
 											<Box className='recog-post-head-left'>
 												<Typography dangerouslySetInnerHTML={{ __html: recognizeData.headlines }}></Typography>
 												<Typography variant='h6' className='font-weight-normal'>
-													{recognizeData.updatedOn ? getTime(recognizeData.updatedOn) : getTime(recognizeData.createdOn)}
+													{recognizeData.updatedOn
+														? getTime(recognizeData.updatedOn)
+														: getTime(recognizeData.createdOn)}
 												</Typography>
 											</Box>
 											<Box className='recog-post-head-right'>
-												
 												{recognizeData.senderEmployeeId === userDetail.employeeId && (
-													
 													<PopperMenu
 														popperClassName={'popper-menu recog-post-popper-menu'}
 														anchorEl={anchorEl}
@@ -312,18 +324,23 @@ export const RecognizeList = (props: any) => {
 											</Box>
 											<Box className='recog-post-actions-right'>
 												<List disablePadding>
-													{recognizeData.isLiked && (
+													{(
 														<ListItem
 															aria-owns={open ? 'mouse-over-popover' : undefined}
 															aria-haspopup='true'
 															onMouseOver={(e: any) => {
-																handleOpen(e, recognizeData);
+																recognizeData.isLiked && handleOpen(e, recognizeData);
 															}}
 															onMouseLeave={handleClose}
 														>
-															<ListItemText primary={`${recognizeData.totalLikeCount} ${recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')}`} />
+															<ListItemText
+																primary={`${recognizeData.totalLikeCount} ${
+																	recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
+																}`}
+															/>
 														</ListItem>
 													)}
+
 													<ListItem>
 														<ListItemText primary={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`} />
 													</ListItem>
@@ -377,10 +394,9 @@ export const RecognizeList = (props: any) => {
 										</Box>
 									</Box>
 									{recognizeData.totalLikeCount === 0 && (
-										
 										<Box className='recog-post-note'>
 											<Typography variant='h6' className='font-weight-normal'>
-												Be the first to react
+												{t('beTheFirstToReact')}
 											</Typography>
 										</Box>
 									)}
@@ -389,7 +405,11 @@ export const RecognizeList = (props: any) => {
 										in={recognizeData.recognitionId === commentRecognizationId}
 									>
 										{recognizeData.recognitionId === commentRecognizationId && (
-											<CreateComment recognitionId={recognizeData.recognitionId} getAllOrgRecognize={props.getAllOrgRecognize} isMyPost={props.isMyPost}/>
+											<CreateComment
+												recognitionId={recognizeData.recognitionId}
+												getAllOrgRecognize={props.getAllOrgRecognize}
+												isMyPost={props.isMyPost}
+											/>
 										)}
 									</Collapse>
 								</Box>
@@ -411,13 +431,15 @@ export const RecognizeList = (props: any) => {
 							<img width='352' alt={t('noDataForPeopleView')} src={noRecognitionPost} />
 						</Box>
 					</Box>
-				) : (
+				) : recognizeListData && recognizeListData.length === 0 ? (
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
 							<Typography variant='h2'>{t('noDataYetInTheOrg')}</Typography>
 							<img width='352' alt={t('noDataYetInTheOrg')} src={noRecognitionPost} />
 						</Box>
 					</Box>
+				) : (
+					<></>
 				)}
 			</Box>
 

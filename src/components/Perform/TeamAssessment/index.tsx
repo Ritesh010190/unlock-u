@@ -748,7 +748,9 @@ export const TeamsAssessment = (props: any) => {
 																				<>
 																					{user.isManagerAssessmentCompleted ? (
 																						user.finalRatingId <= 0 ? (
-																							<OKRButton className={'btn-link'} text={t('takeFinalAssessment')} />
+																							<OKRButton className={'btn-link'} text={t('takeFinalAssessment')} handleClick={(e: any) => {
+																								teamTakeAssessment(e, user, true);
+																							}}/>
 																						) : (
 																							<>
 																								<Typography>
@@ -774,12 +776,12 @@ export const TeamsAssessment = (props: any) => {
 																				// disabled={user.finalRatingId > 0}
 																				handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
 																			/>
-																			<OKRButton
+																			{/* <OKRButton
 																				disabled
 																				className='icon-btn'
 																				icon={<RequestOneOnOneIcon2 />}
 																				title={t('requestOnetoOne')}
-																			/>
+																			/> */}
 																		</Box>
 																	</TableCell>
 																</TableRow>

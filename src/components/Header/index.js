@@ -332,7 +332,10 @@ export default function Header(props) {
 	};
 
 	const handleNavigateToUnlockU = () => {
-		const username = unlockEncryptString(tenantData.userEmail);
+		let username = unlockEncryptString(tenantData.userEmail);
+		if (userDetail?.isImpersonatedUser && userDetail?.emailId) {
+			username = unlockEncryptString(userDetail?.emailId);
+		}
 		const company_identifier = unlockEncryptString(tenantData.tenantId);
 		const static_token = unlockEncryptString(UNLOCKUTOKEN);
 		const app_name = unlockEncryptString(UNLOCKAPPNAME);
@@ -514,7 +517,7 @@ export default function Header(props) {
 				>
 					<DialogContent>
 						<DialogContentText>
-							<Typography variant='h4' className='signalR'>
+							<Typography className='signalR'>
 								{t('impersonatingUser', { name: `${userDetail?.firstName} ${userDetail?.lastName}` })}
 							</Typography>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />

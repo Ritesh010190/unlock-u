@@ -30,6 +30,7 @@ import { CreatePost } from './RecognizePost/createPost';
 import { RecognizeList } from './RecognizeListing/recognizeList';
 import { FameBadgesWall } from './WallOfFame/WallOfFameBadges';
 import { TeamLeaderBoard } from './TeamLeaderBoard/TeamLeaderBoard';
+import LinearLoader from '../Common/Loader';
 
 export const Recognize = (props: any) => {
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
@@ -48,6 +49,7 @@ export const Recognize = (props: any) => {
 	const [isMyPost, setIsMyPost] = useState(false);
 	const [pageSize, setPageSize] = useState(10);
 	const [selectedUser, setSelectedUser] = useState<any>({});
+	const [loader, setLoader] = useState<boolean>(false);
 
 	useEffect(() => {
 		//getAllOrgRecognize();
@@ -89,6 +91,11 @@ export const Recognize = (props: any) => {
 
 	return (
 		<>
+			{loader && (
+				<Box className='loader-wrap'>
+					<LinearLoader data={true} />
+				</Box>
+			)}
 			<Box className='page-subheader' id='page-recog-subheader'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
@@ -188,6 +195,7 @@ export const Recognize = (props: any) => {
 							<CreatePost
 								getAllOrgRecognize={getAllOrgRecognize}
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser : null}
+								isMyPost={isMyPost}
 							/>
 							<RecognizeList
 								getAllOrgRecognize={getAllOrgRecognize}
@@ -195,6 +203,7 @@ export const Recognize = (props: any) => {
 								isMyPost={isMyPost}
 								canEdit={selectedUser && selectedUser.employeeId ? false : true}
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser : null}
+								setLoader={setLoader}
 							/>
 						</Box>
 						<Box className='recog-post-right'>
@@ -203,6 +212,7 @@ export const Recognize = (props: any) => {
 								startDateValue={startDateValue}
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
 								selectedUserDetail={selectedUser}
+								setLoader={setLoader}
 							/>
 							<TeamLeaderBoard
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
