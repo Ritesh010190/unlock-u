@@ -28,24 +28,23 @@ export const CycleTab = (props: any) => {
 
 	useEffect(() => {
 		dispatch(setPerformaceCurrentCycle(null));
-		setActiveStep(null)
+		setActiveStep(null);
 		dispatch(getPerfomanceCycleList());
 	}, []);
 
 	useEffect(() => {
 		if (employeeAssessmentCycleList && employeeAssessmentCycleList.length > 0) {
 			let data: any[] = employeeAssessmentCycleList.filter((item: any) => item.status === 2 || item.status === 3);
-			let currentCycle : number = data.findIndex((item: any) => item.status === 2)
-			if(currentCycle !== -1){
-		   currentCycle  = data.findIndex((item: any) => item.isLastCompletedCycle)
-
+			let currentCycle: number = data.findIndex((item: any) => item.status === 2);
+			if (currentCycle === -1) {
+				currentCycle = data.findIndex((item: any) => item.isLastCompletedCycle);
 			}
 			setActiveStep(currentCycle);
 			setCycleData(data);
 			setMaxSteps(data.length);
-		}else{
+		} else {
 			dispatch(setPerformaceCurrentCycle(null));
-			setActiveStep(null)	
+			setActiveStep(null);
 		}
 	}, [employeeAssessmentCycleList]);
 

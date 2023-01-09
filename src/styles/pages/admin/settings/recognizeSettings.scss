@@ -166,8 +166,9 @@
 			min-width: auto;
 			margin-right: 20px;
 			padding: 4px 10px;
-			color: $color-white;
-			background: $color-secondary1;
+			color: $color-secondary1;
+			background: $color-secondary2;
+			border: 1.4px solid $color-secondary1 !important;
 			@include border-radius(3px);
 			&.Mui-selected {
 				background: $color-secondary1;

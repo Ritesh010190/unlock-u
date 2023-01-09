@@ -60,7 +60,7 @@ export const Settings: React.FC<any> = (props: any) => {
 				aria-label='Admin Tabs'
 			>
 				<Tab label={t('performReviewLevel')} value={0} {...a11yProps(0)} />
-				<Tab label={t('recognition')} value={1} {...a11yProps(1)} />
+				{/* <Tab label={t('recognition')} value={1} {...a11yProps(1)} /> */}
 			</Tabs>
 			<Box className='competency-tab-panel-wrap'>
 				<SettingsTabPanel value={tabSelected} index={0}>
@@ -74,13 +74,13 @@ export const Settings: React.FC<any> = (props: any) => {
 						assessmentTabSelected={assessmentTabSelected}
 					/>
 				</SettingsTabPanel>
-				<SettingsTabPanel value={tabSelected} index={1}>
+				{/* <SettingsTabPanel value={tabSelected} index={1}>
 					<RecognizeSettings
 						{...props}
 						setOpenRecognizeDrawer={setOpenRecognizeDrawer}
 						openRecognizeDrawer={openRecognizeDrawer}
 					/>
-				</SettingsTabPanel>
+				</SettingsTabPanel> */}
 			</Box>
 		</Box>
 	);

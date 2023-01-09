@@ -13,7 +13,7 @@ export const UserSnapshotDrawer = (props: any) => {
 		<OKRDrawer
 			open={openSnapshot}
 			transitionDuration={{ enter: 500, exit: 1000 }}
-			headerTitle={t('Performance Snapshot')}
+			headerTitle={t('performanceSnapshot')}
 			loader={loader}
 			children={
 				<Box className='drawer-inner-content'>
