@@ -5,16 +5,6 @@
 			padding-top: 15px;
 			button {
 				font-size: $font-size-h5 !important;
-				&.settings-grey-btn {
-					margin-right: 20px;
-					padding: 4px 10px;
-					color: $color-white;
-					background: $color-secondary1;
-					@include border-radius(3px);
-					&.active {
-						@include box-shadow(1px 6px 10px rgba($color-primary2, 0.16));
-					}
-				}
 				&.btn-link {
 					height: auto;
 					line-height: 1;

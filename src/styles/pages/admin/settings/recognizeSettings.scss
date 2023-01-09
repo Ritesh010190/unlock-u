@@ -155,7 +155,24 @@
 	ul {
 		li {
 			&.recognize-col1 {
-				padding-left: 150px;
+				padding-left: 140px;
+			}
+		}
+	}
+}
+.okr-tab-button {
+	&.settings-grey-tab {
+		.MuiTab-root {
+			min-width: auto;
+			margin-right: 20px;
+			padding: 4px 10px;
+			color: $color-white;
+			background: $color-secondary1;
+			@include border-radius(3px);
+			&.Mui-selected {
+				background: $color-secondary1;
+				color: $color-white;
+				@include box-shadow(1px 6px 10px rgba($color-primary2, 0.16));
 			}
 		}
 	}

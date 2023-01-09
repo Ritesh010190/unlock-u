@@ -842,89 +842,77 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				</Box>
 			)}
 			{!settingDropdownSelected ? (
-				<Box className='settings-page-area'>
-					<Box className='admin-tabpanel-inner'>
-						<Box className='admin-tabpanel-head'>
-							<Box className='admin-tabpanel-head-left'>
-								<Box className='setting-header-actions'>
-									{/* <OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} /> */}
-									{checkSupportPermissionType(supportModulePerform) ? (
-										<>
-											<OKRButton
+				<Box className='admin-tabpanel-inner'>
+					<Box className='admin-tabpanel-head'>
+						<Box className='admin-tabpanel-head-left'>
+							<Box className='setting-header-actions'>
+								{/* <OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} /> */}
+								{checkSupportPermissionType(supportModulePerform) ? (
+									<>
+										{/* <OKRButton
 												handleClick={handleClickPerformReview}
 												className='settings-grey-btn active'
 												text={t('performReviewLevel')}
-											/>
-											<OKRButton
-												handleClick={handleManageReviewForm}
-												className='btn-link'
-												text={t('mngRatingForm')}
-												icon={<FormIcon />}
-											/>
-										</>
-									) : (
-										<></>
-									)}
-								</Box>
-							</Box>
-							<Box className='admin-tabpanel-head-right'>
-								<Box>
-									{totalUser ? (
-										<TablePagination
-											component='div'
-											className='user-list-pagination'
-											count={totalUser}
-											page={pageIndex > 1 ? pageIndex - 1 : 0}
-											onChangePage={handleChangePage}
-											onPageChange={handleChangePage}
-											rowsPerPage={pageSize}
-											onRowsPerPageChange={handleChangeRowsPerPage}
-											SelectProps={{
-												MenuProps: {
-													PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-												},
-											}}
+											/> */}
+										<OKRButton
+											handleClick={handleManageReviewForm}
+											className='btn-link'
+											text={t('mngRatingForm')}
+											icon={<FormIcon />}
 										/>
-									) : (
-										<></>
-									)}
-								</Box>
-								<Box className='user-search'>
-									<TextField
-										className='search-text-field'
-										id='user-src-field'
-										placeholder={t('searchPeople')}
-										fullWidth
-										value={searchValue}
-										onChange={(e) => handleChange(e)}
-										onKeyDown={(e) => searchClicked(e)}
-										InputProps={{
-											startAdornment: (
-												<InputAdornment position='start'>
-													<SearchIcon />
-												</InputAdornment>
-											),
+									</>
+								) : (
+									<></>
+								)}
+							</Box>
+						</Box>
+						<Box className='admin-tabpanel-head-right'>
+							<Box>
+								{totalUser ? (
+									<TablePagination
+										component='div'
+										className='user-list-pagination'
+										count={totalUser}
+										page={pageIndex > 1 ? pageIndex - 1 : 0}
+										onChangePage={handleChangePage}
+										onPageChange={handleChangePage}
+										rowsPerPage={pageSize}
+										onRowsPerPageChange={handleChangeRowsPerPage}
+										SelectProps={{
+											MenuProps: {
+												PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+											},
 										}}
 									/>
-									{searchTextArray && (
-										<Box className='user-search-chip'>
-											<List>
-												<ListItem>
-													{searchTextArray.length > 20 ? (
-														<Tooltip title={searchTextArray} arrow>
-															<Chip
-																label={searchTextArray.substring(0, 20) + '...'}
-																onDelete={clearSearch}
-																deleteIcon={
-																	<span>
-																		<CrossIcon />
-																	</span>
-																}
-															/>
-														</Tooltip>
-													) : (
+								) : (
+									<></>
+								)}
+							</Box>
+							<Box className='user-search'>
+								<TextField
+									className='search-text-field'
+									id='user-src-field'
+									placeholder={t('searchPeople')}
+									fullWidth
+									value={searchValue}
+									onChange={(e) => handleChange(e)}
+									onKeyDown={(e) => searchClicked(e)}
+									InputProps={{
+										startAdornment: (
+											<InputAdornment position='start'>
+												<SearchIcon />
+											</InputAdornment>
+										),
+									}}
+								/>
+								{searchTextArray && (
+									<Box className='user-search-chip'>
+										<List>
+											<ListItem>
+												{searchTextArray.length > 20 ? (
+													<Tooltip title={searchTextArray} arrow>
 														<Chip
-															label={searchTextArray}
+															label={searchTextArray.substring(0, 20) + '...'}
 															onDelete={clearSearch}
 															deleteIcon={
 																<span>
@@ -932,204 +920,214 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 																</span>
 															}
 														/>
-													)}
-												</ListItem>
-											</List>
-										</Box>
-									)}
-								</Box>
+													</Tooltip>
+												) : (
+													<Chip
+														label={searchTextArray}
+														onDelete={clearSearch}
+														deleteIcon={
+															<span>
+																<CrossIcon />
+															</span>
+														}
+													/>
+												)}
+											</ListItem>
+										</List>
+									</Box>
+								)}
 							</Box>
 						</Box>
-						{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
-							<Box className='okr-list-panel-head'>
-								<List component='ul'>
-									<ListItem className='perform-col1'>
-										<Typography
-											onClick={(e) => sortUserList(e, 'name')}
-											variant='body2'
-											className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-											id={'performance-review-name'}
-										>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('performanceReviewName')}</span> <SortingIcon />
-											</span>
-										</Typography>
-									</ListItem>
-									<ListItem className='perform-col2'>
-										<Typography
-											onClick={(e) => sortUserList(e, 'status')}
-											variant='body2'
-											className={sortingColumn === 'status' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-											id={'status'}
-										>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('statusLabel')}</span> <SortingIcon />
-											</span>
-										</Typography>
-									</ListItem>
-									<ListItem className='perform-col3'>
-										<Typography
-											onClick={(e) => sortUserList(e, 'startDate')}
-											variant='body2'
-											className={sortingColumn === 'startDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-											id={'duration'}
-										>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('durationLevel')}</span> <SortingIcon />
-											</span>
-										</Typography>
-									</ListItem>
-									<ListItem className='perform-col4'>
-										<Typography
-											onClick={(e) => sortUserList(e, 'assessesCount')}
-											variant='body2'
-											className={sortingColumn === 'assessesCount' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-											id={'assesses'}
-										>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('assessesLevel')}</span> <SortingIcon />
-											</span>
-										</Typography>
-									</ListItem>
-									<ListItem className='perform-col5'>
-										<Typography variant='body2' className='sort-title' id={'published-on'}>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('publishedLevel')}</span>
-												{/* <BottomArrowIcon /> */}
-											</span>
-										</Typography>
-									</ListItem>
-									<ListItem className='perform-col6'>
-										<Typography variant='body2' className='sort-title' id={'created-on'}>
-											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('createdLevel')}</span>
-												{/* <BottomArrowIcon /> */}
-											</span>
-										</Typography>
-									</ListItem>
-								</List>
-							</Box>
-						) : (
-							<></>
-						)}
-						{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
-							<Box className='performance-listing-area'>
-								{performanceReviewList.records.map((record: any, index: number) => {
-									const creatureName = getFullName(record?.launchedByDetails);
-									const userFullName = getFullName(record?.updatedByDetails);
-
-									return (
-										<Box className='performance-listing-content' key={`performance_cycle_${index + 1}`}>
-											<List component='ul'>
-												<ListItem className='perform-col1'>
-													<Box className='perform-review-name'>
-														{record?.name && record?.name.length > 35 ? (
-															<Tooltip arrow title={record?.name || ''}>
-																<Typography>{record?.name.substring(0, 35)}...</Typography>
-															</Tooltip>
-														) : (
-															<Typography>{record?.name || ''}</Typography>
-														)}
-													</Box>
-													<Box className='perform-review-actions'>
-														<OKRButton
-															handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Clone')}
-															icon={<CloneIcon />}
-															title={t('clone')}
-														/>
-														{record?.status === Enums.THREE ? (
-															<OKRButton
-																handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'View')}
-																icon={<Visibility />}
-																title={'View'}
-															/>
-														) : (
-															<OKRButton
-																handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Edit')}
-																icon={<EditIcon />}
-																title={t('editLabel')}
-															/>
-														)}
-														<OKRButton
-															handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Delete')}
-															icon={<DeleteIcon />}
-															title={t('delete')}
-														/>
-													</Box>
-												</ListItem>
-												<ListItem className='perform-col2'>
-													{record?.status === Enums.TWO ? (
-														<Box className='performance-review-status'>
-															<Tooltip arrow title={'Active'} aria-label='Status'>
-																<span className='status'></span>
-															</Tooltip>
-															<Chip label={'Active'} />
-														</Box>
-													) : record?.status === Enums.THREE ? (
-														<Box className='performance-review-status'>
-															<Tooltip arrow title={t('completedLevel')} aria-label='Status'>
-																<span className='status published'></span>
-															</Tooltip>
-															<Chip label={t('completedLevel')} />
-														</Box>
-													) : (
-														<Box className='performance-review-status'>
-															<Tooltip arrow title={'Draft'} aria-label='Status'>
-																<span className='status no-status'></span>
-															</Tooltip>
-															<Chip className='draft-chip' label={t('draftLevel')} />
-														</Box>
-													)}
-												</ListItem>
-												<ListItem className='perform-col3'>
-													<Typography>{`${getMonthDateYear(record?.startDate)} - ${getMonthDateYear(
-														record?.endDate
-													)}`}</Typography>
-												</ListItem>
-												<ListItem className='perform-col4'>
-													<Typography>{record?.assessesCount || ''}</Typography>
-												</ListItem>
-												<ListItem className='perform-col5'>
-													{record?.status === Enums.TWO || record?.status === Enums.THREE ? (
-														<Box className='published'>
-															<Typography variant='h4'>{getMonthDateYear(record?.launchedOn)}</Typography>
-															{/* <Typography variant='body2'>{getFullName(record?.launchedByDetails)}</Typography> */}
-															{creatureName && creatureName.length > maxLen ? (
-																<Tooltip arrow title={creatureName} aria-label='Email'>
-																	<Typography variant='body2'>{creatureName.substring(0, maxLen)}...</Typography>
-																</Tooltip>
-															) : (
-																<Typography variant='body2'>{creatureName}</Typography>
-															)}
-														</Box>
-													) : (
-														<></>
-													)}
-												</ListItem>
-												<ListItem className='perform-col6'>
-													<Box className='created'>
-														<Typography variant='h4'>{getMonthDateYear(record?.updatedOn)}</Typography>
-														{/* <Typography variant='body2'>{getFullName(record?.updatedByDetails)}</Typography> */}
-														{userFullName && userFullName.length > maxLen ? (
-															<Tooltip arrow title={userFullName} aria-label='Email'>
-																<Typography variant='body2'>{userFullName.substring(0, maxLen)}...</Typography>
-															</Tooltip>
-														) : (
-															<Typography variant='body2'>{userFullName}</Typography>
-														)}
-													</Box>
-												</ListItem>
-											</List>
-										</Box>
-									);
-								})}
-							</Box>
-						) : performanceReviewList ? (
-							<NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
-						) : (
-							<></>
-						)}
 					</Box>
+					{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
+						<Box className='okr-list-panel-head'>
+							<List component='ul'>
+								<ListItem className='perform-col1'>
+									<Typography
+										onClick={(e) => sortUserList(e, 'name')}
+										variant='body2'
+										className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										id={'performance-review-name'}
+									>
+										<span className='sortable-label'>
+											<span className='txt-wrap'>{t('performanceReviewName')}</span> <SortingIcon />
+										</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='perform-col2'>
+									<Typography
+										onClick={(e) => sortUserList(e, 'status')}
+										variant='body2'
+										className={sortingColumn === 'status' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										id={'status'}
+									>
+										<span className='sortable-label'>
+											<span className='txt-wrap'>{t('statusLabel')}</span> <SortingIcon />
+										</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='perform-col3'>
+									<Typography
+										onClick={(e) => sortUserList(e, 'startDate')}
+										variant='body2'
+										className={sortingColumn === 'startDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										id={'duration'}
+									>
+										<span className='sortable-label'>
+											<span className='txt-wrap'>{t('durationLevel')}</span> <SortingIcon />
+										</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='perform-col4'>
+									<Typography
+										onClick={(e) => sortUserList(e, 'assessesCount')}
+										variant='body2'
+										className={sortingColumn === 'assessesCount' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+										id={'assesses'}
+									>
+										<span className='sortable-label'>
+											<span className='txt-wrap'>{t('assessesLevel')}</span> <SortingIcon />
+										</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='perform-col5'>
+									<Typography variant='body2' className='sort-title' id={'published-on'}>
+										<span className='sortable-label'>
+											<span className='txt-wrap'>{t('publishedLevel')}</span>
+											{/* <BottomArrowIcon /> */}
+										</span>
+									</Typography>
+								</ListItem>
+								<ListItem className='perform-col6'>
+									<Typography variant='body2' className='sort-title' id={'created-on'}>
+										<span className='sortable-label'>
+											<span className='txt-wrap'>{t('createdLevel')}</span>
+											{/* <BottomArrowIcon /> */}
+										</span>
+									</Typography>
+								</ListItem>
+							</List>
+						</Box>
+					) : (
+						<></>
+					)}
+					{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
+						<Box className='performance-listing-area'>
+							{performanceReviewList.records.map((record: any, index: number) => {
+								const creatureName = getFullName(record?.launchedByDetails);
+								const userFullName = getFullName(record?.updatedByDetails);
+
+								return (
+									<Box className='performance-listing-content' key={`performance_cycle_${index + 1}`}>
+										<List component='ul'>
+											<ListItem className='perform-col1'>
+												<Box className='perform-review-name'>
+													{record?.name && record?.name.length > 35 ? (
+														<Tooltip arrow title={record?.name || ''}>
+															<Typography>{record?.name.substring(0, 35)}...</Typography>
+														</Tooltip>
+													) : (
+														<Typography>{record?.name || ''}</Typography>
+													)}
+												</Box>
+												<Box className='perform-review-actions'>
+													<OKRButton
+														handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Clone')}
+														icon={<CloneIcon />}
+														title={t('clone')}
+													/>
+													{record?.status === Enums.THREE ? (
+														<OKRButton
+															handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'View')}
+															icon={<Visibility />}
+															title={'View'}
+														/>
+													) : (
+														<OKRButton
+															handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Edit')}
+															icon={<EditIcon />}
+															title={t('editLabel')}
+														/>
+													)}
+													<OKRButton
+														handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Delete')}
+														icon={<DeleteIcon />}
+														title={t('delete')}
+													/>
+												</Box>
+											</ListItem>
+											<ListItem className='perform-col2'>
+												{record?.status === Enums.TWO ? (
+													<Box className='performance-review-status'>
+														<Tooltip arrow title={'Active'} aria-label='Status'>
+															<span className='status'></span>
+														</Tooltip>
+														<Chip label={'Active'} />
+													</Box>
+												) : record?.status === Enums.THREE ? (
+													<Box className='performance-review-status'>
+														<Tooltip arrow title={t('completedLevel')} aria-label='Status'>
+															<span className='status published'></span>
+														</Tooltip>
+														<Chip label={t('completedLevel')} />
+													</Box>
+												) : (
+													<Box className='performance-review-status'>
+														<Tooltip arrow title={'Draft'} aria-label='Status'>
+															<span className='status no-status'></span>
+														</Tooltip>
+														<Chip className='draft-chip' label={t('draftLevel')} />
+													</Box>
+												)}
+											</ListItem>
+											<ListItem className='perform-col3'>
+												<Typography>{`${getMonthDateYear(record?.startDate)} - ${getMonthDateYear(
+													record?.endDate
+												)}`}</Typography>
+											</ListItem>
+											<ListItem className='perform-col4'>
+												<Typography>{record?.assessesCount || ''}</Typography>
+											</ListItem>
+											<ListItem className='perform-col5'>
+												{record?.status === Enums.TWO || record?.status === Enums.THREE ? (
+													<Box className='published'>
+														<Typography variant='h4'>{getMonthDateYear(record?.launchedOn)}</Typography>
+														{/* <Typography variant='body2'>{getFullName(record?.launchedByDetails)}</Typography> */}
+														{creatureName && creatureName.length > maxLen ? (
+															<Tooltip arrow title={creatureName} aria-label='Email'>
+																<Typography variant='body2'>{creatureName.substring(0, maxLen)}...</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='body2'>{creatureName}</Typography>
+														)}
+													</Box>
+												) : (
+													<></>
+												)}
+											</ListItem>
+											<ListItem className='perform-col6'>
+												<Box className='created'>
+													<Typography variant='h4'>{getMonthDateYear(record?.updatedOn)}</Typography>
+													{/* <Typography variant='body2'>{getFullName(record?.updatedByDetails)}</Typography> */}
+													{userFullName && userFullName.length > maxLen ? (
+														<Tooltip arrow title={userFullName} aria-label='Email'>
+															<Typography variant='body2'>{userFullName.substring(0, maxLen)}...</Typography>
+														</Tooltip>
+													) : (
+														<Typography variant='body2'>{userFullName}</Typography>
+													)}
+												</Box>
+											</ListItem>
+										</List>
+									</Box>
+								);
+							})}
+						</Box>
+					) : performanceReviewList ? (
+						<NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
+					) : (
+						<></>
+					)}
 				</Box>
 			) : (
 				<AddPerformanceReview
