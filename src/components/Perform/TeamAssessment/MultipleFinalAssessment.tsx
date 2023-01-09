@@ -83,7 +83,7 @@ export const MultipleFinalAssessment = (props: any) => {
 		let response: any = await dispatch(saveEmployeesFinalRating(data));
 		if (response.data.status === Enums.STATUS_SUCCESS) {
 			dispatch(showLoader(false));
-			props.getTeamAssessList();
+			props.getTeamAssessList(props?.performanceRoleId);
 			handleBack();
 		}
 	};
