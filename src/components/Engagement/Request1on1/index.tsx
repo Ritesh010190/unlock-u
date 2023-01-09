@@ -1102,7 +1102,7 @@ export const Request1on1 = (props: any) => {
 						</Box>
 					}
 					saveButtonText={requestOneOnOneDrawer?.type === 'Edit' ? t('update') : t('saveBtn')}
-					draftButtonText={'Launch'}
+					draftButtonText={t('launch')}
 					draftButtonIcon={<MissionVisionIcon />}
 					rightCloseBtn={false}
 					isSaveDraft={

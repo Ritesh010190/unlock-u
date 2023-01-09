@@ -449,8 +449,7 @@ export const TeamsAssessment = (props: any) => {
 											<Typography className='alert-text' variant='h6'>
 												{performanceAlert.remainingDaysMessage && (
 													<>
-														<AlertInfoIcon />{' '}
-														{performanceAlert.remainingDaysMessage}
+														<AlertInfoIcon /> {performanceAlert.remainingDaysMessage}
 													</>
 												)}
 											</Typography>
@@ -679,9 +678,13 @@ export const TeamsAssessment = (props: any) => {
 																			{user.finalRatingId > 0 ? (
 																				<>
 																					<Typography>{user.managerAssessmentScore}</Typography>
-																					<OKRButton className={'btn-link edit-button'} text={t('showBtn')} handleClick={(e: any) => {
-																								teamTakeAssessment(e, user);
-																							}}/>
+																					<OKRButton
+																						className={'btn-link edit-button'}
+																						text={t('showBtn')}
+																						handleClick={(e: any) => {
+																							teamTakeAssessment(e, user);
+																						}}
+																					/>
 																				</>
 																			) : (
 																				<>
@@ -735,7 +738,7 @@ export const TeamsAssessment = (props: any) => {
 																						) : (
 																							<>
 																								<Typography>
-																									{user.finalScore} {' '}
+																									{user.finalScore}{' '}
 																									<span className='short-text'>{user.finalRating}</span>
 																								</Typography>
 																							</>
@@ -748,9 +751,13 @@ export const TeamsAssessment = (props: any) => {
 																				<>
 																					{user.isManagerAssessmentCompleted ? (
 																						user.finalRatingId <= 0 ? (
-																							<OKRButton className={'btn-link'} text={t('takeFinalAssessment')} handleClick={(e: any) => {
-																								teamTakeAssessment(e, user, true);
-																							}}/>
+																							<OKRButton
+																								className={'btn-link'}
+																								text={t('takeFinalAssessment')}
+																								handleClick={(e: any) => {
+																									teamTakeAssessment(e, user, true);
+																								}}
+																							/>
 																						) : (
 																							<>
 																								<Typography>
@@ -771,8 +778,8 @@ export const TeamsAssessment = (props: any) => {
 																			<OKRButton
 																				className='icon-btn'
 																				icon={<PerformUserMgtIcon />}
-																				title={'View Performance Snapshot'}
-																				tooltipClassName='tooltip-layout3'
+																				title={t('viewPerformanceSnapshot')}
+																				//tooltipClassName='tooltip-layout3'
 																				// disabled={user.finalRatingId > 0}
 																				handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
 																			/>
