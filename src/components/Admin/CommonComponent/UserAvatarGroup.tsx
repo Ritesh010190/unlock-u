@@ -28,6 +28,8 @@ interface UserAvatarGroupProps {
 	isOnHoverVisible?: Boolean;
 	isDisabled?: boolean;
 	totalMembers?: number;
+	isUserAvatarClick?: Boolean;
+	handleUserAvatarClick?: (event: any) => void;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -40,6 +42,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		isOnHoverVisible = true,
 		isDisabled,
 		totalMembers = 0,
+		isUserAvatarClick = false,
+		handleUserAvatarClick,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -72,6 +76,8 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 					aria-owns={open ? 'mouse-over-popover' : undefined}
 					onMouseOver={isOnHoverVisible && handleOpen}
 					onMouseLeave={isOnHoverVisible && handleClose}
+					onClick={isUserAvatarClick ? handleUserAvatarClick : () => {}}
+					style={isUserAvatarClick ? { cursor: 'pointer' } : {}}
 				>
 					{/**avatar for no user added **/}
 					{assignedUserDetails && assignedUserDetails.length ? (

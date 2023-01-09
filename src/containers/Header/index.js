@@ -74,7 +74,7 @@ import {
 	commentFeedback,
 	fetchFeedback,
 } from '../../action/feedback';
-import { resetAlignment, setAlignmentMapAction } from '../../action/alignment';
+import { resetAlignment, setAlignmentMapAction, addAlignmentFilter } from '../../action/alignment';
 import { showNotification, showRefreshSnackBar } from '../../action/signalR';
 import Header from '../../components/Header';
 
@@ -142,6 +142,7 @@ const mapStateToProps = (state) => {
 		isImpersonateToastShowed: state.usersReducer.isImpersonateToastShowed,
 		confidenceAlertData: state.okrReducer.confidenceAlertData,
 		checkInResult: state.okrReducer.checkInData,
+		userImpersonated: state.commonReducer.userImpersonated,
 	};
 };
 
@@ -219,6 +220,7 @@ const mapDispatchToProps = (dispatch) =>
 			getStatusReport,
 			isCheckinSubmitted,
 			getConfidenceAlertDetails,
+			addAlignmentFilter,
 		},
 		dispatch
 	);

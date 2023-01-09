@@ -42,14 +42,14 @@ export class CombinationChart extends React.Component {
 							fontWeight: '700',
 							fontStyle: 'Normal',
 							fontFamily: 'Lato',
-							color: '#738FB5',
+							color: '#416390',
 						},
 						labelStyle: {
 							size: '12px',
 							fontWeight: '700',
 							fontStyle: 'Normal',
 							fontFamily: 'Lato',
-							color: '#738FB5',
+							color: '#416390',
 						},
 					}}
 					height={'245'}

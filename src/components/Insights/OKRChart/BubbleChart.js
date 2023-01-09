@@ -188,7 +188,7 @@ const BubbleChart = ({
 					minSize: '22%',
 					maxSize: '52%',
 					dataLabels: {
-						color: '#39a3fa',
+						color: '#0664B1',
 					},
 					events: {
 						click: (options) => {
@@ -202,7 +202,7 @@ const BubbleChart = ({
 							}
 						},
 					},
-					color: '#39a3fa',
+					color: '#0664B1',
 					marker: {
 						fillOpacity: 0.5,
 						fillColor: 'white',
@@ -316,7 +316,7 @@ const BubbleChart = ({
 					},
 					color: 'white',
 					marker: {
-						fillColor: '#39a3fa',
+						fillColor: '#0664B1',
 						lineWidth: 2,
 					},
 				},

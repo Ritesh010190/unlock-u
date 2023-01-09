@@ -95,6 +95,7 @@ export const AdminListingTabs: React.FC<any> = (props) => {
 						{...a11yProps(2)}
 					/>
 				)}
+				<Tab label={t('settingsLabel')} value={3} {...a11yProps(3)} />
 				{/* {checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) && (
 					<Tab icon={<OrgIcon />} label={'Org Chart POC'} value={3} {...a11yProps(3)} />
 				)} */}

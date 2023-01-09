@@ -9,6 +9,9 @@ import {
 	getVersionDetailsAPI,
 	getUserVersionAPI,
 	updateUserVersionAPI,
+	getRecommendedCoursesApi,
+	getDashboardWidgetDataApi,
+	getLandingFeedbackRequest1On1CountApi,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -299,6 +302,7 @@ export const updateGetUserVersion = (data, showTooltip) => {
 				if (response.status === 200) {
 					let customData = response.data;
 					customData.showTooltip = showTooltip;
+					customData.isRead = showTooltip;
 					dispatch(userVersionUpdateCompleted(customData));
 				} else {
 					dispatch(userVersionUpdateFailed('error'));
@@ -320,5 +324,23 @@ export const currentEngageTabs = (payload) => {
 	return {
 		type: actionTypes.CURRENT_ENGAGE_TAB,
 		payload,
+	};
+};
+
+export const getRecommendedCourses = (data) => {
+	return () => {
+		return getRecommendedCoursesApi(data);
+	};
+};
+
+export const getDashboardWidgetsData = (data) => {
+	return () => {
+		return getDashboardWidgetDataApi(data);
+	};
+};
+
+export const getLandingFeedbackRequest1On1Count = (data) => {
+	return () => {
+		return getLandingFeedbackRequest1On1CountApi(data);
 	};
 };

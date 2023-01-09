@@ -14,7 +14,7 @@
 			&:before {
 				content: '';
 				width: 2px;
-				height: 0.8125em;
+				height: 13px;
 				background: linear-gradient(to bottom, rgba(41, 41, 41, 0.2) 0%, #292929 100%);
 				opacity: 0.2;
 				position: absolute;
@@ -75,7 +75,7 @@
 	@include justify-content(space-between);
 	@include align-items(center);
 	padding-bottom: 10px;
-	padding-top: 20px;
+	padding-top: 10px;
 	&.no-okr-head {
 		@include justify-content(flex-end);
 		padding-bottom: 20px;

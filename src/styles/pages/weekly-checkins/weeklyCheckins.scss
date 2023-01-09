@@ -29,6 +29,9 @@
 				margin-right: 10px;
 				opacity: 1;
 			}
+			.okr-select-dropdown {
+				z-index: 99;
+			}
 		}
 	}
 	/**checkin content css start here**/
@@ -89,7 +92,7 @@
 					vertical-align: middle;
 					margin-top: -2px;
 					path {
-						fill: #39a3fa;
+						fill: $color-primary1;
 					}
 				}
 			}
@@ -195,29 +198,6 @@
 		.loading-center {
 			min-height: 300px;
 		}
-	}
-}
-/**status**/
-.week-status {
-	width: 14px;
-	min-width: 14px;
-	min-height: 14px;
-	height: 14px;
-	@include border-radius(100px);
-	border: 2px solid $color-primary1;
-	background: $color-white;
-	margin-right: 5px;
-	&.checked-in {
-		background: $color-completed;
-		border-color: $color-completed;
-	}
-	&.checked-in-missed {
-		background: $color-checked-in-missed;
-		border-color: $color-checked-in-missed;
-	}
-	&.checked-no-data {
-		background: $color-checked-in-missed;
-		border-color: $color-checked-in-missed;
 	}
 }
 
@@ -756,7 +736,7 @@
 		font-size: $font-size-subtitle2;
 		line-height: 12px;
 		font-weight: $font-weight-bold;
-		color: rgba($color-primary2, 0.3);
+		color: rgba($color-primary2, 0.5);
 		text-transform: uppercase;
 	}
 
@@ -792,7 +772,7 @@
 		}
 
 		.MuiTab-wrapper {
-			flex-direction: row;
+			@include flex-direction(row);
 		}
 		&.Mui-selected {
 			background-color: $color-white;
@@ -839,7 +819,7 @@
 				font-size: $font-size-subtitle2;
 				line-height: 12px;
 				font-weight: $font-weight-bold;
-				color: rgba($color-primary2, 0.3);
+				color: rgba($color-primary2, 0.5);
 				text-transform: uppercase;
 				margin-top: 6px;
 			}

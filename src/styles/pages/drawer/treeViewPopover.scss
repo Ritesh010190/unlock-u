@@ -81,7 +81,7 @@
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 	p.team-tag-popover {
 		@include flex;
-		flex-direction: row;
+		@include flex-direction(row);
 		font-size: $font-size-h6;
 		font-weight: $font-weight-bold;
 		color: $color-primary2;
@@ -125,8 +125,7 @@
 			display: block;
 			.k-mid {
 				@include flex;
-				-ms-flex-direction: row;
-				flex-direction: row;
+				@include flex-direction(row);
 				-ms-flex-align: center;
 				align-items: center;
 				-ms-flex-line-pack: center;

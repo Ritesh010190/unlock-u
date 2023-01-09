@@ -31,6 +31,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		disableSearch,
 		id,
 		disabled,
+		onInputFocus,
 	} = props;
 	const { t } = useTranslation();
 
@@ -275,6 +276,10 @@ export const MultiSelect: React.FC<any> = (props) => {
 				isSearchable={!disableSearch}
 				inputId={`${id || 'input-id'}`}
 				instanceId={`${id || 'input-placeholder'}`}
+				onFocus={()=> {
+					console.log('test');
+					onInputFocus && onInputFocus()
+				}}
 
 			//menuIsOpen={true}
 			/>

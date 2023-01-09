@@ -5,7 +5,7 @@
 }
 .progress-cards {
 	@include flex;
-	padding: 1.375em 0 1.875em;
+	padding: 1.375em 0;
 	margin-top: 0.5em;
 	.progress-cards-dashboard {
 		@include flex;

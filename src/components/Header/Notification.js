@@ -32,7 +32,7 @@ import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
-import { ENGAGE, HOME, USER_VIEW } from '../../config/app-url';
+import { ENGAGE, HOME, PERFORM, USER_VIEW } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
@@ -47,6 +47,9 @@ import {
 	resetFeedbackRedirectionInfo,
 	updateFeedbackRedirectionInfo,
 } from '../../action/notification';
+import { currentDashboardTab } from '../../action/common';
+import { launchOneOnOneData } from '../../action/oneOnOneRequest';
+import { OneOnOneDrawer } from './OneOnOneDrawer';
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
 	return (
@@ -116,6 +119,8 @@ export default function Notification(props) {
 	const [isBulkDelete, setIsBulkDelete] = useState(false);
 	const [unReadMessageCount, setUnReadMessageCount] = useState(0);
 	const [requestOneOnOne, setRequestOneOnOne] = useState({});
+	const [openOneOnOneDrawer, setOpenOneOnOneDrawer] = useState(false);
+	const [oneOnOneEntity, setOneOnOneEntity] = useState({});
 
 	useEffect(() => {
 		if (notificationTabData) {
@@ -170,6 +175,11 @@ export default function Notification(props) {
 			setModalOpen({ open: false, message: null, type: null, data: null });
 		}
 	}, [deleteNotificationSuccess]);
+
+	// handle request one on one drawer css start here
+	const handleDrawerClose = (e, type) => {
+		setOpenOneOnOneDrawer(false);
+	};
 
 	const getNotificationTabId = () => {
 		return value + 1;
@@ -359,6 +369,12 @@ export default function Notification(props) {
 		setShowPersonalFeedback(type);
 	};
 
+	const handlePerformNotification = (item) => {
+		handleReadNotification(item);
+		dispatch(currentDashboardTab(0));
+		history.push(PERFORM);
+	};
+
 	const handleNotesDifferentCycleItem = async (e, item) => {
 		const cycleId = getLocalStorageItem('cycleId') || 0;
 		const itemArray = item.url && item.url.split('/');
@@ -372,14 +388,22 @@ export default function Notification(props) {
 		if (item?.url.toLowerCase().includes('notes') && parseInt(notesCycleId) !== parseInt(cycleId)) {
 			setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 			props.resetOkr();
-			history.push(USER_VIEW);
+			// history.push(USER_VIEW);
+			history.push({
+				pathname: USER_VIEW,
+				state: { cycle: cycleId, route: props.currentRoute },
+			});
 			removeLocalStorageItem('currentUser');
 			const data = `empId=${employeeId ? employeeId : item.notificationsBy}`;
 			const resp = await props.getUserById(data);
 			if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
 				if (resp.data.entityList) {
 					setLocalStorageItem('currentUser', JSON.stringify(resp.data.entityList[0]));
-					history.push(USER_VIEW);
+					// history.push(USER_VIEW);
+					history.push({
+						pathname: USER_VIEW,
+						state: { cycle: cycleId, route: props.currentRoute },
+					});
 				}
 				setLocalStorageItem(
 					'notesHighlight',
@@ -411,7 +435,10 @@ export default function Notification(props) {
 						employeeId: item.notificationsBy,
 					})
 				);
-				history.push(USER_VIEW);
+				history.push({
+					pathname: USER_VIEW,
+					state: { cycle: cycleId, route: props.currentRoute },
+				});
 			}
 		}
 	};
@@ -852,6 +879,20 @@ export default function Notification(props) {
 						history.push(USER_VIEW);
 					}
 				}
+			} else if (item.url && item.url.includes('OneToOne')) {
+				const itemArray = item.url && item.url.split('/');
+				const oneToOneDetailId = itemArray[2] ? itemArray[2].trim() : 0;
+				if (oneToOneDetailId) {
+					const requestParams = `requestId=${oneToOneDetailId}`;
+					const oneOnOneDetails = await dispatch(launchOneOnOneData(requestParams));
+					if (oneOnOneDetails && oneOnOneDetails?.data && oneOnOneDetails?.data?.status === 200) {
+						const { entity } = oneOnOneDetails?.data || {};
+						//console.log('1-On-1 Details', entity);
+						setOpenOneOnOneDrawer(true);
+						setOneOnOneEntity(entity);
+						setOpenNotification(false);
+					}
+				}
 			}
 		} catch (err) {}
 	};
@@ -915,6 +956,20 @@ export default function Notification(props) {
 				} else {
 					flag = false;
 				}
+			} else {
+				flag = false;
+			}
+			return flag;
+		}
+		return false;
+	};
+
+	const checkPerformNotification = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			let flag = false;
+			if (notification.url && notification.url.includes('perform')) {
+				flag = true;
 			} else {
 				flag = false;
 			}
@@ -1200,6 +1255,24 @@ export default function Notification(props) {
 								{getTime(item.updatedOn)}
 							</Typography>
 						</ListItemText>
+					) : checkPerformNotification(item) ? (
+						<ListItemText onClick={(e) => handlePerformNotification(item)}>
+							<Typography
+								id={`notification-msg-${item.id}`}
+								component='p'
+								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+							/>
+							{item.url.includes('ChangeLeader') && (
+								<Box className='notification-actions'>
+									<Button className='btn-primary' color='primary' id={`view-okr-${item.id}`}>
+										{t('viewOkr')}
+									</Button>
+								</Box>
+							)}
+							<Typography variant='h6' id={`created-on-${item.id}`}>
+								{getTime(item.updatedOn)}
+							</Typography>
+						</ListItemText>
 					) : checkKrAssignment(item) && !isLocked ? (
 						<ListItemText onClick={(e) => readNotifications(e, item)}>
 							<Typography
@@ -1208,7 +1281,7 @@ export default function Notification(props) {
 								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
 							/>
 							<Box className='notification-actions'>
-								<Button
+								{/* <Button
 									className='btn-primary'
 									id={`accept-btn-${item.id}`}
 									color='primary'
@@ -1216,7 +1289,7 @@ export default function Notification(props) {
 									disabled={item.notificationTypeId === Enums.TWENTY_NINE || requestOneOnOne?.buttonId === item.id}
 								>
 									{t('requestOnetoOne')}
-								</Button>
+								</Button> */}
 								{/* <Button
 									className='btn-primary'
 									id={`accept-btn-${item.id}`}
@@ -1631,6 +1704,14 @@ export default function Notification(props) {
 					resetPFData={resetNotificationData}
 					feedbackData={feedbackData}
 					setFeedbackData={setFeedbackData}
+				/>
+			)}
+			{openOneOnOneDrawer && (
+				<OneOnOneDrawer
+					{...props}
+					openOneOnOneDrawer={openOneOnOneDrawer}
+					handleDrawerClose={handleDrawerClose}
+					oneOnOneEntity={oneOnOneEntity}
 				/>
 			)}
 		</Box>

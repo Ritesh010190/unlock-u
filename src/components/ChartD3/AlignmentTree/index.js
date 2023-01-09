@@ -172,7 +172,7 @@ class Tree extends React.Component {
 				el.classList.remove('highlight-node');
 			});
 			element1.forEach((el) => {
-				el.style.stroke = '#39A3FA';
+				el.style.stroke = '#0664B1';
 				el.style.strokeWidth = '2.0px';
 			});
 		}
@@ -780,7 +780,7 @@ class Tree extends React.Component {
 										styles={
 											linkData.source.showKr
 												? {
-														stroke: '#39a3fa',
+														stroke: '#0664B1',
 														strokeWidth: 1,
 												  }
 												: styles.links

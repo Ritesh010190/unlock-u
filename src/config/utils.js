@@ -10,6 +10,9 @@ import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUp
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
 import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
+import { UNLOCKKEY } from './constant';
+import base64 from 'react-native-base64';
+
 const signalR = require('@microsoft/signalr');
 
 export const userIdentity = () => {
@@ -63,6 +66,11 @@ export const currentCycle = () => {
 	}
 };
 
+export const unlockEncryptString = (plainText) => {
+	const result = base64.encode(base64.encode(plainText + '~' + UNLOCKKEY));
+	return result;
+};
+
 export const getEncryptString = (plainText) => {
 	var key = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_Key);
 	var iv = CryptoJS.enc.Utf8.parse(process.env.REACT_APP_AES_IV);
@@ -112,6 +120,10 @@ export const formatDate = (date) => {
 
 export const formatFeedbackDate = (date) => {
 	return moment(new Date(date)).format('YYYY-MM-DD') + 'T00:00:00.000Z';
+};
+
+export const formatOneOnOneRequestDate = (date) => {
+	return moment(new Date(date)).format('YYYY-MM-DD');
 };
 
 export const getMonthFirstDate = () => {
@@ -580,11 +592,13 @@ export const getCurrentQuarterAndYear = () => {
 		return {
 			year,
 			quarterSymbol: activeQuarter.symbol,
+			organisationCycleId: activeQuarter.organisationCycleId
 		};
 	} else {
 		return {
 			year,
 			quarterSymbol: '',
+			organisationCycleId:0
 		};
 	}
 };
@@ -630,7 +644,7 @@ export const getRandomColor = (colorCode = null) => {
 	if (colorCode) {
 		return colorCode;
 	} else {
-		return '#cb6228';
+		return '#b24002';
 	}
 };
 
@@ -841,7 +855,11 @@ export const signalRConnection = (topicName) => {
 		});
 		if (isCurrentUser) {
 			store.dispatch(showNotification(true));
-			if (topicName === Enums.topicUpdateKrScore || topicName === Enums.topicAddContributor) {
+			if (
+				topicName === Enums.topicUpdateKrScore ||
+				topicName === Enums.topicAddContributor ||
+				topicName === Enums.topicDeleteOKR
+			) {
 				if (store.getState()) {
 					store.dispatch(updateDashboardProgress(true));
 				}
@@ -990,7 +1008,7 @@ export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 };
 
 export const openPost = (url, params) => {
-	window.open(url + params.payload, '_blank');
+	window.open(url + params.requestParams, '_blank');
 };
 
 const getRootNodeChild = (apiData, currentItem) => {
@@ -1069,4 +1087,34 @@ export const isTrialVersion = () => {
 		return true;
 	}
 	return false;
+};
+
+export const getRatingDetails = (indexValue) => {
+	const ratingLabels = {
+		1: 'Poor',
+		2: 'Unsatisfied',
+		3: 'Satisfied',
+		4: 'Very Satisfied',
+		5: 'Outstanding',
+	};
+
+	return indexValue ? ratingLabels[indexValue] : '';
+};
+
+export const checkSupportPermissionType = (moduleId) => {
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const { modules } = tenantData || {};
+	const permission = modules && modules?.length ? modules.filter((item) => item === moduleId) : [];
+	// console.log('checkSupportPermissionType ===> ', modules, moduleId, permission);
+	if (permission.length) {
+		return true;
+	} else {
+		return false;
+	}
+};
+
+export const sortArrayOnDate = (array, keyName) => {
+	return array.sort(function (a, b) {
+		return new Date(a[keyName]) - new Date(b[keyName]);
+	});
 };

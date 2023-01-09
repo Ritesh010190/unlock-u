@@ -38,6 +38,7 @@
 @import './components/searchActionField';
 @import './components/selectDropdown';
 @import './components/teamDropdown';
+@import './components/okrStatus';
 
 //pages
 @import './layout/drawer';
@@ -47,10 +48,10 @@
 @import './pages/admin/noSearchRecord.scss';
 @import './pages/people/people.scss';
 @import './pages/organization-chart/orgChart.scss';
-@import './pages/engagement/feedback.scss';
 
 //other
 @import './globalComponents.scss';
+@import './pages/admin/tabsHeader.scss';
 
 .wrapper-container {
 	padding: 0 0 3em;
@@ -781,7 +782,7 @@ body {
 			max-width: 100%;
 			@include flex;
 			@include align-items(center);
-			flex-direction: column;
+			@include flex-direction(column);
 			text-align: center;
 			@include animation(fade-in 1.8s);
 			svg {
@@ -807,7 +808,7 @@ body {
 				max-width: 100%;
 				@include flex;
 				@include align-items(center);
-				flex-direction: column;
+				@include flex-direction(column);
 				text-align: center;
 				svg {
 					margin-left: 1em;
@@ -1463,7 +1464,7 @@ body {
 	}
 	.guided-tour-popper {
 		background-color: rgba($color-primary2, 0.5);
-		box-shadow: 0px 30px 30px rgba($color-primary2, 0.3);
+		box-shadow: 0px 30px 30px rgba($color-primary2, 0.5);
 		.MuiList-root {
 			padding: 0;
 			li[data-value='0'] {
@@ -1513,5 +1514,28 @@ body {
 		top: 0px;
 		left: 0px;
 		z-index: 99;
+	}
+}
+/**status**/
+.week-status {
+	width: 14px;
+	min-width: 14px;
+	min-height: 14px;
+	height: 14px;
+	@include border-radius(100px);
+	border: 2px solid $color-primary1;
+	background: $color-white;
+	margin-right: 5px;
+	&.checked-in {
+		background: $color-completed;
+		border-color: $color-completed;
+	}
+	&.checked-in-missed {
+		background: $color-checked-in-missed;
+		border-color: $color-checked-in-missed;
+	}
+	&.checked-no-data {
+		background: $color-checked-in-missed;
+		border-color: $color-checked-in-missed;
 	}
 }

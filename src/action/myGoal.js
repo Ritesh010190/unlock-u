@@ -80,6 +80,7 @@ import {
 	postCheckInImportAPI,
 	fetchEngagementReportAPI,
 	underAssignAPI,
+	checkInDetailsDashboardAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -1267,3 +1268,10 @@ export const checkInImport = (data) => {
 		return postCheckInImportAPI(data);
 	};
 };
+
+export const checkDetailsDashboard = (data) => {
+	return () => {
+		return checkInDetailsDashboardAPI(data);
+	};
+};
+

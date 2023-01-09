@@ -1,0 +1,375 @@
+import { Box, Button, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
+import React, { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+	CommittedColoredIcon,
+	FinalAssessmentIcon,
+	ManagerAssessmentIcon,
+	PerformanceIcon,
+	SelfAssessmentIcon,
+} from '../../../config/svg/AssessmentSvg';
+import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
+import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../Common/OKRButton';
+import { useTranslation } from 'react-i18next';
+import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
+import { getUserDetails } from '../../../config/utils';
+import { getFinalRatingMasterData, saveEmployeesFinalRating } from '../../../action/perform';
+import { currentEngageTabs, showLoader, updateRoute } from '../../../action/common';
+import { Enums } from '../../../config/enums';
+import { ENGAGE } from '../../../config/app-url';
+
+export const AssessmentHeader = (props: any) => {
+	const { employeeAssessmentResponse } = props;
+	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
+	const { finalRatingMastreData, performanceCycle, employeeFinalRatingData, teamAssessmentResponse } = useSelector(
+		(state: any) => state.performReducer
+	);
+	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
+	const dispatch = useDispatch();
+	let userDetail = getUserDetails();
+	const { t } = useTranslation();
+	useEffect(() => {
+		if (props.isFinalRating) {
+			setOpen(true);
+		}
+	}, [props.isFinalRating]);
+
+	useEffect(() => {
+		if (props.isFinalRating && employeeFinalRatingData && employeeFinalRatingData.length) {
+			setFinalRatingList(employeeFinalRatingData);
+			dispatch(showLoader(false));
+		}
+	}, [employeeFinalRatingData]);
+
+	useEffect(() => {
+		if (props.isFinalRating && finalRatingMastreData && !finalRatingMastreData.length) {
+			dispatch(getFinalRatingMasterData());
+		}
+	}, []);
+
+	const [open, setOpen] = React.useState<Boolean>(false);
+	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
+	const [openSnapshot, setOpenSnapshot] = useState(false);
+	const [selectedUser, setSelectedUser] = useState<any>(userDetail);
+
+	const handleClick = (e: any) => {
+		if (props.isFinalRating && !e.target.classList.contains('MuiButton-label')) {
+			setOpen(true);
+		}
+	};
+	const handleClickAway = () => {
+		setOpen(false);
+		setOpenFinalRating(false);
+	};
+	const handleRatingDropdown = () => {
+		setOpenFinalRating((prev: Boolean) => !prev);
+	};
+	const handleRatingClickAway = () => {
+		setOpenFinalRating(false);
+	};
+
+	const handleSnapshot = (e: any) => {
+		if (props.fromTeamAssessment) {
+			setSelectedUser(employeeAssessmentResponse?.employeeDetailsResponse);
+		}
+		setOpenSnapshot(true);
+	};
+
+	const handleDrawerClose = (e: any, type: any) => {
+		setOpenSnapshot(false);
+	};
+
+	const handleSelectFinalRating = (e: any, rating: any) => {
+		e.preventDefault();
+		let updateData = [...finalRatingList];
+		updateData[0].finalRatingId = rating.finalRatingId;
+		updateData[0].ratingName = rating.name;
+		updateData[0].open = false;
+		setFinalRatingList(updateData);
+		setOpenFinalRating(false);
+	};
+
+	const saveRating = async () => {
+		let data = {
+			finalRatingScoreRequest: finalRatingList.filter((item: any) => item.finalRatingId > 0),
+		};
+		if (data && data.finalRatingScoreRequest.length > 0) {
+			data.finalRatingScoreRequest[0].commitedOkrScore = data.finalRatingScoreRequest[0].okrScore;
+			let response: any = await dispatch(saveEmployeesFinalRating(data));
+			if (response.data.status === Enums.STATUS_SUCCESS) {
+				dispatch(showLoader(false));
+				props.getEmployeeList();
+			}
+		}
+	};
+
+	const handleOneOnOneClick = (e: any) => {
+		dispatch(currentEngageTabs(3));
+		dispatch(updateRoute(ENGAGE));
+		props.switchUser(e, 'user', ENGAGE);
+	};
+
+	return (
+		<Box className='assessment-area-top'>
+			<Box className='assessment-area-top-left'>
+				<Box
+					className={`assessment-box assessment-box-type-1 ${
+						!props.fromTeamAssessment || (props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
+					}`}
+					onClick={() => {
+						props.fromTeamAssessment &&
+							employeeAssessmentResponse.isSelfAssessmentDone &&
+							props.setShowManagerEvaluation(!props.showManagerEvaluation);
+					}}
+				>
+					<Box className='box-head'>
+						<SelfAssessmentIcon />
+						{props.fromTeamAssessment && employeeAssessmentResponse.isSelfAssessmentDone ? (
+							<Typography variant='h2'>
+								{employeeAssessmentResponse.isManagerAssessmentDone
+									? employeeAssessmentResponse.selfAssessmentScore
+									: 'Done'}
+							</Typography>
+						) : !props.fromTeamAssessment && employeeAssessmentResponse.selfAssessmentScore ? (
+							<Typography variant='h2'>{employeeAssessmentResponse.selfAssessmentScore}</Typography>
+						) : (
+							<Typography variant='h2'>- -</Typography>
+						)}
+					</Box>
+					<Box className='box-setting-des'>
+						{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone && (
+							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+						)}
+						{employeeAssessmentResponse.selfRatingPercentage && props.isFinalRating && (
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('performsubText', { performsubText: employeeAssessmentResponse.selfRatingPercentage })}
+							</Typography>
+						)}
+					</Box>
+					<Box className='box-content'>
+						<Typography variant='h5'>{t('selfAssessment')}</Typography>
+						<Typography variant='h6'>{t('selfAssessmentDes')}</Typography>
+					</Box>
+				</Box>
+				<Box
+					className={`assessment-box assessment-box-type-1 ${
+						props.fromTeamAssessment || (!props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
+					}`}
+					onClick={() => {
+						!props.fromTeamAssessment &&
+							employeeAssessmentResponse.isManagerAssessmentDone &&
+							props.setShowManagerEvaluation(!props.showManagerEvaluation);
+					}}
+				>
+					<Box className='box-head'>
+						<ManagerAssessmentIcon />
+						{!props.fromTeamAssessment && employeeAssessmentResponse.isManagerAssessmentDone ? (
+							<Typography variant='h2'>
+								{employeeAssessmentResponse.isSelfAssessmentDone
+									? employeeAssessmentResponse.managerAssessmentScore
+									: 'Done'}
+							</Typography>
+						) : props.fromTeamAssessment && employeeAssessmentResponse.managerAssessmentScore ? (
+							<Typography variant='h2'>{employeeAssessmentResponse.managerAssessmentScore}</Typography>
+						) : (
+							<Typography variant='h2'>- -</Typography>
+						)}
+					</Box>
+					<Box className='box-setting-des'>
+						{props.fromTeamAssessment && !employeeAssessmentResponse.isManagerAssessmentDone && (
+							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+						)}
+						{employeeAssessmentResponse.managerRatingPercentage && props.isFinalRating && (
+							<Typography variant='h6' className='font-weight-normal'>
+								{t('performsubText', { performsubText: employeeAssessmentResponse.managerRatingPercentage })}
+							</Typography>
+						)}
+					</Box>
+					<Box className='box-content'>
+						<Typography variant='h5'>{t('managerAssessment')}</Typography>
+						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
+					</Box>
+				</Box>
+				{employeeAssessmentResponse?.isOkrProgressPercentage ? (
+					<Box className='assessment-box assessment-box-type-2'>
+						<Box className='box-head'>
+							<CommittedColoredIcon />
+							<Typography variant='h2'>
+								{employeeAssessmentResponse.okrScore ? employeeAssessmentResponse.okrScore + '%' : '- -'}
+							</Typography>
+						</Box>
+						<Box className='box-setting-des'>
+							{employeeAssessmentResponse.okrProgressPercentage && props.isFinalRating && (
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('performsubText', { performsubText: employeeAssessmentResponse.okrProgressPercentage })}
+								</Typography>
+							)}
+						</Box>
+						<Box className='box-content'>
+							<Typography variant='h5'>{t('committedOKRs')}</Typography>
+							<Typography variant='h6'>{t('committedOKRsDes')}</Typography>
+						</Box>
+					</Box>
+				) : (
+					<></>
+				)}
+				<ClickAwayListener onClickAway={handleClickAway}>
+					<Box
+						className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''}`}
+						onClick={(e: any) => handleClick(e)}
+					>
+						<Box className='default-final-rating'>
+							<Box className='box-head'>
+								<FinalAssessmentIcon />
+								<Typography variant='h2'>
+									{props.isFinalRating &&
+									employeeFinalRatingData &&
+									employeeFinalRatingData.length > 0 &&
+									employeeFinalRatingData[0].finalScore
+										? employeeFinalRatingData[0].finalScore
+										: employeeAssessmentResponse.finalRatingId !== 0
+										? employeeAssessmentResponse.finalScore
+										: '- -'}
+								</Typography>
+							</Box>
+							<Box className='box-setting-des'>
+								{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 && props.isFinalRating && (
+									<OKRButton
+										className={'btn-link'}
+										text={t('takeAssessment')}
+										handleClick={(e: any) => {
+											if (props.isFinalRating) {
+												setOpen(true);
+											}
+										}}
+									/>
+								)}
+								<Typography variant='h6' className='font-weight-normal'>
+									{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : ''}
+								</Typography>
+							</Box>
+
+							<Box className='box-content'>
+								<Typography variant='h5'>{t('finalRating')}</Typography>
+								<Typography variant='h6'>{t('finalRatingDes1')}</Typography>
+							</Box>
+						</Box>
+						{open && (
+							<Box className='expand-final-rating'>
+								<Box className='box-head'>
+									<FinalAssessmentIcon />
+									<Typography variant='h2'>
+										{props.isFinalRating &&
+										employeeFinalRatingData &&
+										employeeFinalRatingData.length > 0 &&
+										employeeFinalRatingData[0].finalScore
+											? employeeFinalRatingData[0].finalScore
+											: employeeAssessmentResponse.finalRatingId !== 0
+											? employeeAssessmentResponse.finalScore
+											: '- -'}
+									</Typography>
+									{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 ? (
+										<></>
+									) : (
+										<Typography variant='h2'>
+											{open && <span className='overall-txt'>{t('overallLabel')}</span>}
+										</Typography>
+									)}
+								</Box>
+								<Box className='box-content'>
+									<Typography variant='h5'>{t('finalRating')}</Typography>
+									<Box className='final-assessment-selection-box'>
+										<Box className={`ques-type-selection custom-type-dropdown-top ${openFinalRating ? 'active' : ''}`}>
+											<OKRButton
+												className={'dropdown-button button-placeholder'}
+												text={
+													employeeFinalRatingData &&
+													employeeFinalRatingData.length > 0 &&
+													employeeFinalRatingData[0].ratingName
+														? employeeFinalRatingData[0].ratingName
+														: '- Select -'
+												}
+												icon={<BottomArrowIcon />}
+												handleClick={() => handleRatingDropdown()}
+											></OKRButton>
+											{openFinalRating && (
+												<ClickAwayListener onClickAway={handleRatingClickAway}>
+													<Box className='ques-type-dropdown'>
+														<List component='div' disablePadding>
+															{finalRatingMastreData &&
+																finalRatingMastreData.length > 0 &&
+																finalRatingMastreData.map((rating: any) => (
+																	<ListItem
+																		component='div'
+																		onClick={(e: any) => handleSelectFinalRating(e, rating)}
+																		className={
+																			employeeFinalRatingData?.finalRatingId === rating.finalRatingId ? 'active' : ''
+																		}
+																	>
+																		<Typography>{rating.name}</Typography>
+																	</ListItem>
+																))}
+														</List>
+													</Box>
+												</ClickAwayListener>
+											)}
+										</Box>
+										<Typography variant='h6'>{t('finalRatingDes')}</Typography>
+										<Box className='final-rating-action'>
+											<OKRButton
+												className={'btn-link'}
+												text={t('cancelBtn')}
+												handleClick={(e: any) => {
+													e.preventDefault();
+													handleClickAway();
+												}}
+											/>
+											<OKRButton
+												className='btn-primary'
+												text={t('submit')}
+												handleClick={() => {
+													saveRating();
+												}}
+											/>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
+						)}
+					</Box>
+				</ClickAwayListener>
+			</Box>
+			<Box className='assessment-area-top-right'>
+				<Box className='assessment-right-box' onClick={handleSnapshot}>
+					<Box className='box-content'>
+						<Box className='icon performance-icon'>
+							<PerformanceIcon />
+						</Box>
+						<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
+					</Box>
+				</Box>
+				{employeeAssessmentResponse?.isOneToOneReview ? (
+					<Box className='assessment-right-box' onClick={handleOneOnOneClick}>
+						<Box className='box-content'>
+							<Box className='icon request-1on1-icon'>
+								<RequestOneOnOneIcon2 />
+							</Box>
+							<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
+						</Box>
+					</Box>
+				) : (
+					<></>
+				)}
+			</Box>
+
+			<UserSnapshotDrawer
+				openSnapshot={openSnapshot}
+				selectedUser={selectedUser}
+				performanceCycle={performanceCycle}
+				handleDrawerClose={handleDrawerClose}
+				isTeamAssessment={props.fromTeamAssessment ? true : false}
+			/>
+		</Box>
+	);
+};

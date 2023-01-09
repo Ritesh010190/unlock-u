@@ -1,5 +1,10 @@
 import axios from 'axios';
-import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
+import {
+	clearLocalStorage,
+	getLocalStorageItem,
+	removeLocalStorageItem,
+	setLocalStorageItem,
+} from '../services/StorageService';
 import jwtDecode from 'jwt-decode';
 import moment from 'moment';
 import { CYCLE_DETAILS, ORG_CURRENT_CYCLE } from './api-url';
@@ -320,11 +325,16 @@ const getNextCycleDetails = async () => {
 		if (getCycleDetailResp && getCycleDetailResp?.data?.entity) {
 			const { organisationCycleId, cycleYear } = getCycleDetailResp?.data?.entity || {};
 			// Set Current Cycle details into storage for further use
+			const { cycleEndDate, cycleStartDate } = getCycleDetailResp?.data?.entity || {};
 			setLocalStorageItem('currentCycle', JSON.stringify(getCycleDetailResp.data.entity));
 			setLocalStorageItem('cycleId', JSON.stringify(organisationCycleId));
 			setLocalStorageItem('currentCycleId', JSON.stringify(organisationCycleId));
 			setLocalStorageItem('year', cycleYear);
 			setLocalStorageItem('currentYear', cycleYear);
+			setLocalStorageItem('cycleStartDate', cycleStartDate);
+			setLocalStorageItem('currentCycleEndDate', cycleEndDate);
+			setLocalStorageItem('cycleEndDate', cycleEndDate);
+			removeLocalStorageItem('navigationId');
 
 			const reqPayload = `organisationId=${organisationCycleId}`;
 			const getCycleDetailsResp = await getCycleDetails(reqPayload);

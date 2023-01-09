@@ -50,7 +50,8 @@ export const WhatsNewAlert: React.FC<any> = (props) => {
 			window.open(process.env.REACT_APP_WHATS_NEW, '_blank');
 		}
 		setShowWhatsNew(false);
-		dispatch(updateGetUserVersion(userVersion.versionId, showTooltip));
+		const requestParam = `versionId=${userVersion.versionId}&isRead=${showTooltip}`;
+		dispatch(updateGetUserVersion(requestParam, showTooltip));
 	};
 
 	return (

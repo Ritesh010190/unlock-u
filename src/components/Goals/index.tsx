@@ -20,9 +20,10 @@ import './style.scss';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import GuidedTour from '../Common/GuidedTour';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { TeamOkrListing } from './TeamOkrListing';
 import ReactGA from 'react-ga';
+import { getPerfomanceAlert } from '../../action/perform';
 
 export const Goals: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -350,7 +351,7 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 	/** fetch Okr */
-	const fetchOkr = (isLoader: boolean) => {
+	const fetchOkr = (isLoader: boolean, type?: any) => {
 		setGoalDetail({});
 		setShowAddGoal(false);
 		if (props.showRefreshSnackBar) {
@@ -377,7 +378,8 @@ export const Goals: React.FC<any> = (props) => {
 				props.okrType === 'team' ||
 				props.okrType === 'directReports' ||
 				props.okrType === 'checkIns' ||
-				props.okrType === 'organisation'
+				props.okrType === 'organisation' ||
+				type === 'DirectTabClick'
 			) {
 				props.getDashboardDetail(data, isLoader);
 			}
@@ -882,7 +884,7 @@ export const Goals: React.FC<any> = (props) => {
 				>
 					<DialogContent>
 						<DialogContentText>
-							<Typography variant='h4'>
+							<Typography>
 								{currentUser
 									? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
 									: props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID

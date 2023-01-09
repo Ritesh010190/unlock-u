@@ -1,0 +1,236 @@
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useDispatch, useSelector } from 'react-redux';
+
+import {
+	Avatar,
+	Badge,
+	Box,
+	ClickAwayListener,
+	FormControlLabel,
+	Grow,
+	List,
+	ListItem,
+	Paper,
+	Popper,
+	Switch,
+	Typography,
+} from '@material-ui/core';
+import '../../../styles/pages/recognize/recognition.scss';
+import { getFameOfWallBadges, getRecognizationBadges } from '../../../action/recognize';
+import { formatFeedbackDate, getUserDetails, getUserName } from '../../../config/utils';
+import { OKRPopper } from '../../Common/OKRPopper';
+import { Skeleton } from '@material-ui/lab';
+
+export const FameBadgesWall = (props: any) => {
+	const { t } = useTranslation();
+	const [fameWallBadgesData, setFameWallBadgesData] = useState<any>(null);
+
+	const dispatch = useDispatch();
+	const userDetail = getUserDetails();
+
+	const { fameWallBadgesResponse } = useSelector((state: any) => state.recognizeReducer);
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [open, setOpen] = useState<boolean>(false);
+	const [badgeUser, setBadgeUser] = useState<any[]>([]);
+
+
+	const handleOpen = (event: any, users:any[]) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+		setBadgeUser(users)
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+		setBadgeUser([])
+	};
+
+	useEffect(() => {
+		fetchBadges();
+	}, [props.selectedDateRange]);
+
+	useEffect(() => {
+		props.selectedUser && fetchBadges();
+	}, [props.selectedUser]);
+
+	const fetchBadges = () => {
+		const startDate = props.selectedDateRange?.start?._d || props.startDateValue; //TODO:: fix this data
+		const endDate = props.selectedDateRange?.end?._d || new Date();
+		dispatch(
+			getFameOfWallBadges({
+				pageIndex: 1,
+				pageSize: 10,
+				employeeId: props.selectedUser ? props.selectedUser : userDetail.employeeId,
+				startDate: formatFeedbackDate(startDate),
+				endDate: formatFeedbackDate(endDate),
+			})
+		);
+	};
+
+	useEffect(() => {
+		setFameWallBadgesData(fameWallBadgesResponse);
+	}, [fameWallBadgesResponse]);
+
+	const toggleMyPost = (event: any) => {
+		if (event.target.checked) {
+			setFameWallBadgesData(fameWallBadgesResponse.filter((item: any) => item.isGivenByManager));
+		} else {
+			setFameWallBadgesData(fameWallBadgesResponse);
+		}
+	};
+
+	return (
+		<Box className='recognize-badge-wrapper'>
+			<Box className='wall-of-fame-head'>
+				<Typography variant='h6'>
+					{props.selectedUserDetail && props.selectedUserDetail.employeeId
+						? props.selectedUserDetail.firstName + "'s"
+						: 'My'}{' '}
+					{t('MyWallOfFame')}
+				</Typography>
+				<Box className='given-by-switch'>
+					<FormControlLabel
+						control={<Switch name='isMyPostFilter' onChange={toggleMyPost} />}
+						label={t('givenByMyManager')}
+					/>
+				</Box>
+			</Box>
+			{fameWallBadgesData?.length > 0 ? (
+				<Box className='recognize-badge-wrapper-inner'>
+					{fameWallBadgesData.map((badgesData: any) => {
+						return (
+							<>
+								{badgesData.recognitionImageMappings.map((item: any) => {
+									return (
+										<>
+											<Box
+												className='recognize-badge-box'
+												aria-owns={open ? 'mouse-over-popover' : undefined}
+												aria-haspopup='true'
+												onMouseOver={(e: any) => {
+													handleOpen(e, item.recognitionUserDetails);
+												}}
+												onMouseLeave={handleClose}
+											>
+												<Box className='recognize-badge-icon'>
+													<Badge
+														badgeContent={item.totalCount}
+														anchorOrigin={{
+															vertical: 'bottom',
+															horizontal: 'right',
+														}}
+														className={'badge-anchor-bottom'}
+													>
+														<img src={item.imageFilePath} alt='' />
+													</Badge>
+												</Box>
+												<Typography variant='h6'>{item.name}</Typography>
+											</Box>
+											{open && (
+												<OKRPopper
+													{...props}
+													children={
+														<>
+															<List>
+																{badgeUser.length > 0 &&
+																	badgeUser.map((fameUserData: any) => {
+																		return (
+																			<ListItem>
+																				<Box className='user-info'>
+																					<Box className='user-img'>
+																						{fameUserData?.imagePath ? (
+																							<Avatar src={fameUserData?.imagePath} />
+																						) : (
+																							<Avatar>
+																								{getUserName({
+																									fullName: '',
+																									firstName: fameUserData?.firstName,
+																									lastName: fameUserData?.lastName,
+																								})}
+																							</Avatar>
+																						)}
+																					</Box>
+																					<Box className='user-info-details'>
+																						<Typography variant='h4'>
+																							{fameUserData.firstName} {fameUserData.lastName}
+																						</Typography>
+																						<Typography variant='subtitle2'>{fameUserData.emailId}</Typography>
+																					</Box>
+																				</Box>
+																				<Box className='recognize-badge-count'>{fameUserData.count}</Box>
+																			</ListItem>
+																		);
+																	})}
+															</List>
+														</>
+													}
+													openPopper={open}
+													anchorEl={anchorEl}
+													setOpenPopper={setOpen}
+													setAnchorEl={setAnchorEl}
+													popperContainer={true}
+													popperClassName={'recognize-badge-dropdown'}
+													handlePopperClose={handleClose}
+												/>
+											)}
+										</>
+									);
+								})}
+							</>
+						);
+					})}
+				</Box>
+			) : fameWallBadgesData && fameWallBadgesData.length === 0 ? (
+				<Box className='welcome-content'>
+					<Box textAlign='center'>
+						<Typography variant='h2'>{t('noBadgesReceived')}</Typography>
+						<Typography>{t('noBadgesReceivedSubText')}</Typography>
+						<Box className='no-recognize-badge'>
+							<Box className='recognize-badge-box'>
+								<Box className='recognize-badge-icon'>
+									<Skeleton animation={false} variant='circle' width={40} height={40}>
+										<Badge
+											anchorOrigin={{
+												vertical: 'bottom',
+												horizontal: 'right',
+											}}
+											className={'badge-anchor-bottom'}
+										></Badge>
+									</Skeleton>
+								</Box>
+								<Skeleton animation={false} width='100%'>
+									<Typography>.</Typography>
+								</Skeleton>
+								<Skeleton animation={false} width='80%'>
+									<Typography>.</Typography>
+								</Skeleton>
+							</Box>
+							<Box className='recognize-badge-box'>
+								<Box className='recognize-badge-icon'>
+									<Skeleton animation={false} variant='circle' width={40} height={40}>
+										<Badge
+											anchorOrigin={{
+												vertical: 'bottom',
+												horizontal: 'right',
+											}}
+											className={'badge-anchor-bottom'}
+										></Badge>
+									</Skeleton>
+								</Box>
+								<Skeleton animation={false} width='100%'>
+									<Typography>.</Typography>
+								</Skeleton>
+								<Skeleton animation={false} width='80%'>
+									<Typography>.</Typography>
+								</Skeleton>
+							</Box>
+						</Box>
+					</Box>
+				</Box>
+			) : (
+				<></>
+			)}
+		</Box>
+	);
+};

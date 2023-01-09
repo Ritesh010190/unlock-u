@@ -24,6 +24,8 @@ export const ADMIN_ROUTES = ['admin', 'forbidden'];
 export const UNAUTHORIZED = '/unauthorized';
 export const FEEDBACK = '/feedback';
 export const ENGAGE = '/engage';
+export const PERFORM = '/perform';
+export const RECOGNIZE = '/recognize';
 export const USER_ROUTES = [
 	'admin',
 	'unlock-me',
@@ -41,6 +43,7 @@ export const USER_ROUTES = [
 	'team-view',
 	'feedback',
 	'engage',
+	'perform',
 ];
 export const VALID_ROUTES = [
 	'admin',
@@ -60,4 +63,6 @@ export const VALID_ROUTES = [
 	'feedback',
 	'engage',
 	'dashboard',
+	'perform',
+	'recognize',
 ];

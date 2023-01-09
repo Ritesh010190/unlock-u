@@ -232,7 +232,7 @@ const OkrProgressChart = (props) => {
 		series: [
 			{
 				name: t('InsightsHighest'),
-				color: '#39A3FA',
+				color: '#0664B1',
 				marker: {
 					symbol: 'circle',
 				},

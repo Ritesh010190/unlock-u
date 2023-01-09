@@ -2,7 +2,7 @@
 
 .profile-user-info {
 	@include flex;
-	flex-direction: row;
+	@include flex-direction(row);
 
 	.profile-image-wrapper {
 		position: relative;
