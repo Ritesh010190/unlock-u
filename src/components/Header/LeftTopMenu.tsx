@@ -330,16 +330,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										onClick={(e) => handleMenuClick(e, 0, PERFORM)}
 									>
 										<SelfReviewIcon />
-										
-								
-							
+
 										<Typography variant='h5'>{t('myAssessment')}</Typography>
 										<Badge
-									invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
-									variant='dot'
-									className='dot-bubble'
-									overlap='circular'
-								></Badge>
+											invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+											variant='dot'
+											className='dot-bubble'
+											overlap='circular'
+										></Badge>
 									</ListItem>
 									{props?.userDetail?.directReports && (
 										<ListItem
@@ -350,11 +348,11 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											<TeamReviewIcon />
 											<Typography variant='h5'>{t('myTeamsAssessment')}</Typography>
 											<Badge
-									invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
-									variant='dot'
-									className='dot-bubble'
-									overlap='circular'
-								></Badge>
+												invisible={performanceAlert && !performanceAlert?.isSelfAssessmentAlert}
+												variant='dot'
+												className='dot-bubble'
+												overlap='circular'
+											></Badge>
 										</ListItem>
 									)}
 								</List>
