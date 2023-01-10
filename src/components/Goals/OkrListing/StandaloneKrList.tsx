@@ -142,23 +142,28 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 							<Box className='okr-keys card-toggle'>
 								<OKRButton className='btn-gray-chip' icon={<LinkIcon />} text={'Key Result'} />
-								{okr.teamName && okr.teamName.length > 0 ? (
+								{(okr.teamName && okr.teamName.length > 0) ||
+								(okr.parentTeamDetail && okr.parentTeamDetail.teamName) ? (
 									<Box className='teams-chips'>
-										<Tooltip title={okr.teamName} arrow>
-											<Chip
-												style={{
-													backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
-													color: getRandomColor(okr?.colorCode),
-												}}
-												//label={okr.teamName}
-												label={getUserName({
-													firstName: '',
-													lastName: '',
-													fullName: okr.teamName || '',
-												})}
-											/>
-										</Tooltip>
-										{okr.parentTeamDetail && okr.parentTeamDetail.teamName && (
+										{okr.teamName && okr.teamName.length > 0 ? (
+											<Tooltip title={okr.teamName} arrow>
+												<Chip
+													style={{
+														backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
+														color: getRandomColor(okr?.colorCode),
+													}}
+													//label={okr.teamName}
+													label={getUserName({
+														firstName: '',
+														lastName: '',
+														fullName: okr.teamName || '',
+													})}
+												/>
+											</Tooltip>
+										) : (
+											<></>
+										)}
+										{okr.parentTeamDetail && okr.parentTeamDetail.teamName ? (
 											<Tooltip title={okr.parentTeamDetail.teamName} arrow>
 												<Chip
 													style={{
@@ -202,6 +207,8 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 													})}
 												/>
 											</Tooltip>
+										) : (
+											<></>
 										)}
 									</Box>
 								) : (
@@ -229,8 +236,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								) : (
 									''
 								)}
-								{
-									!isLocked &&
+								{!isLocked &&
 									!currentUser &&
 									okr?.goalStatusId !== Enums.THREE &&
 									okr.teamId === Enums.ZERO &&
@@ -252,9 +258,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								{...props}
 								contributorDetails={
 									okr.contributors && okr.contributors.length
-										? okr.contributors.filter(
-												(item: any) => !item.isSource
-										  )
+										? okr.contributors.filter((item: any) => !item.isSource)
 										: []
 								}
 								addButtonClassName='add-btn'
@@ -276,8 +280,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
 								<Box className='calender-date'>
-									{
-									!isLocked &&
+									{!isLocked &&
 									!currentUser &&
 									okr?.goalStatusId !== Enums.THREE &&
 									okr.teamId === Enums.ZERO &&
