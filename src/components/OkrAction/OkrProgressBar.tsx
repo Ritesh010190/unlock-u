@@ -1096,7 +1096,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							)} */}
 							<Box className='progress-confidence-area'>
 								<Typography variant='h5' className='popper-progress-title'>
-									{t('updateConfidence')}
+									{t('confidenceLevel')}
 								</Typography>
 								<Box className='progress-confidence-box'>
 									<KrConfidence

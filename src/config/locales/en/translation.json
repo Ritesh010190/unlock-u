@@ -1230,7 +1230,7 @@
 	"managerAssessmentDes": "Score is based on your strengths, weakness, and performance",
 	"selfAssessmentDes": "Gives you a more in-depth understanding of your strengths",
 	"performanceSnapshot": "Snapshot",
-	"viewPerformSnapshotLevel":"View Snapshot",
+	"viewPerformanceSnapshot": "View Snapshot",
 	"teamAssessStatus": "One or more users manager assessment was previously submitted, the latest responses would be updated for them.",
 	"takeAssessment": "Take Assessment",
 	"validateAssessment": "All answers are mandatory before submitting",
@@ -1246,7 +1246,7 @@
 	"pendingMeeting":"Pending 1-on-1 Meetings",
 	"pendingMeetingDes":"The number of meetings yet to be started",
 	"launchedMeeting":"Completed 1-on-1 Meetings",
-	"launchedMeetingDes":"The number of meetings which have been completed already",
+	"launchedMeetingDes":"The number of meetings which has been completed already",
 	"meetings":"Meetings",
 	"launch":"Start",
 	"updateRequest":"Update Request",
@@ -1337,5 +1337,6 @@
 	"recognition":"Recognition",
 	"addBadge":"Add Badge",
 	"likeLevel":"Like",
-	"beTheFirstToReact":"Be the first one to react"
+	"beTheFirstToReact":"Be the first one to react",
+	"isManagerGaveRating": "One or more users manager assessment was previously submitted, the latest responses would be updated for them"
 }

@@ -51,7 +51,7 @@ import { supportModuleAlign } from '../../Admin/AdminConstant';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 
 export const TeamsAssessment = (props: any) => {
-	const { tabSelected, cycleData } = props;
+	const { tabSelected, cycleData, handleOneOnOneClick } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const {
 		teamAssessmentResponse,
@@ -112,7 +112,6 @@ export const TeamsAssessment = (props: any) => {
 						? teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId
 						: 0
 				);
-				// setPerformanceRoleId(teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId);
 			}
 			setUserList(teamAssessmentResponse.assessmentDetailsResponse);
 			setListFilters(teamAssessmentResponse?.performanceRoleEmployeeResponse);
@@ -164,10 +163,10 @@ export const TeamsAssessment = (props: any) => {
 		}
 	};
 
-	const getTeamAssessList = () => {
+	const getTeamAssessList = (performId?: any) => {
 		let data = {
 			performanceCycleId: performanceCycle?.performanceCycleId,
-			performanceRoleId: 0,
+			performanceRoleId: performId || 0,
 			reportingManagerId: userDetail.employeeId,
 			sortingText: '',
 			order: '',
@@ -257,17 +256,19 @@ export const TeamsAssessment = (props: any) => {
 	};
 
 	const handleTeamFilter = (e: any, item: any) => {
-		let data = {
-			performanceCycleId: performanceCycle?.performanceCycleId,
-			performanceRoleId: item.performanceRoleId,
-			reportingManagerId: userDetail.employeeId,
-			sortingText: sortingColumn,
-			order: sortOrder,
-			finder: '',
-		};
-		setPerformanceRoleId(item.performanceRoleId);
-		dispatch(showLoader(true));
-		dispatch(getTeamAssessmentList(data));
+		if (item.performanceRoleId !== performanceRoleId) {
+			let data = {
+				performanceCycleId: performanceCycle?.performanceCycleId,
+				performanceRoleId: item.performanceRoleId,
+				reportingManagerId: userDetail.employeeId,
+				sortingText: sortingColumn,
+				order: sortOrder,
+				finder: '',
+			};
+			setPerformanceRoleId(item.performanceRoleId);
+			dispatch(showLoader(true));
+			dispatch(getTeamAssessmentList(data));
+		}
 	};
 
 	const resetCheckList = () => {
@@ -361,7 +362,7 @@ export const TeamsAssessment = (props: any) => {
 		setSelectedUserAssessment({});
 		setShowAssessment(false);
 		if (resetData) {
-			getTeamAssessList();
+			getTeamAssessList(performanceRoleId);
 		}
 	};
 
@@ -374,6 +375,7 @@ export const TeamsAssessment = (props: any) => {
 					handleBack={handleBack}
 					checkSupportPermission={checkSupportPermission}
 					performanceCycle={performanceCycle}
+					performanceRoleId={performanceRoleId}
 					{...props}
 				/>
 			)}
@@ -417,6 +419,9 @@ export const TeamsAssessment = (props: any) => {
 						fromTeamAssessment={true}
 						backClicked={backClicked}
 						isFinalRating={isFinalRating}
+						handleOneOnOneClick={handleOneOnOneClick}
+						performanceRoleId={performanceRoleId}
+						getTeamAssessList={getTeamAssessList}
 					/>
 				</>
 			)}
@@ -431,6 +436,7 @@ export const TeamsAssessment = (props: any) => {
 							performanceCycleId={performanceCycle?.performanceCycleId}
 							getTeamAssessList={getTeamAssessList}
 							performanceCycle={performanceCycle}
+							performanceRoleId={performanceRoleId}
 						/>
 					) : (
 						<>
@@ -778,17 +784,27 @@ export const TeamsAssessment = (props: any) => {
 																			<OKRButton
 																				className='icon-btn'
 																				icon={<PerformUserMgtIcon />}
-																				title={t('viewPerformSnapshotLevel')}
-																				tooltipClassName='tooltip-layout3'
+																				title={t('viewPerformanceSnapshot')}
+																				//tooltipClassName='tooltip-layout3'
 																				// disabled={user.finalRatingId > 0}
 																				handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
 																			/>
-																			{/* <OKRButton
-																				disabled
-																				className='icon-btn'
-																				icon={<RequestOneOnOneIcon2 />}
-																				title={t('requestOnetoOne')}
-																			/> */}
+																			{teamAssessmentResponse && teamAssessmentResponse?.isOneToOneReview ? (
+																				<OKRButton
+																					className='icon-btn'
+																					icon={<RequestOneOnOneIcon2 />}
+																					title={t('requestOnetoOne')}
+																					handleClick={(e) =>
+																						handleOneOnOneClick(
+																							e,
+																							'MyAssessmentList',
+																							user?.employeeDetailsResponse?.employeeId
+																						)
+																					}
+																				/>
+																			) : (
+																				<></>
+																			)}
 																		</Box>
 																	</TableCell>
 																</TableRow>
