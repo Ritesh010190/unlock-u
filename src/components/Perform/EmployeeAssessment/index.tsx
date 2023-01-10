@@ -13,24 +13,27 @@ import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import '../../../styles/pages/perform/assessmentHeaderBox.scss';
 import '../../../styles/pages/perform/performanceAssessment.scss';
 import { Enums } from '../../../config/enums';
-import { currentEngageTabs, updateRoute } from '../../../action/common';
-import { ENGAGE } from '../../../config/app-url';
 
 export const EmployeeAssessment = (props: any) => {
+	const { handleOneOnOneClick } = props;
 	const dispatch = useDispatch();
-	const { employeeAssessmentResponse, employeeAssessmentResponseStatus, employeeAssessmentCycleList,performanceCycle } = useSelector(
-		(state: any) => state.performReducer
-	);
+	const {
+		employeeAssessmentResponse,
+		employeeAssessmentResponseStatus,
+		employeeAssessmentCycleList,
+		performanceCycle,
+	} = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
+
 	const [showManagerEvaluation, setShowManagerEvaluation] = React.useState<boolean>(false);
 	const [assesmentData, setAssesmentData] = React.useState<any[]>([]);
 	const [userExluded, setUserExluded] = React.useState<any>(null);
 
 	useEffect(() => {
-		if(!props.fromTeamAssessment){
+		if (!props.fromTeamAssessment) {
 			checkIsUserExcluded();
-		}else{
-			setUserExluded(false)
+		} else {
+			setUserExluded(false);
 		}
 	}, [performanceCycle]);
 
@@ -107,25 +110,20 @@ export const EmployeeAssessment = (props: any) => {
 		fetchEmployee();
 	}, [performanceCycle]);
 
-	const handleOneOnOneClick = (e: any) => {
-		dispatch(currentEngageTabs(3));
-		dispatch(updateRoute(ENGAGE));
-		props.switchUser(e, 'user', ENGAGE);
-	};
-
 	return (
 		<>
-			{!userExluded || (employeeAssessmentCycleList || employeeAssessmentCycleList.length === 0)? (
+			{!userExluded || employeeAssessmentCycleList || employeeAssessmentCycleList.length === 0 ? (
 				<>
 					{((employeeAssessmentResponseStatus && employeeAssessmentResponse.employeeAssessmentQuestions.length === 0) ||
-					(employeeAssessmentResponse && !employeeAssessmentResponse?.isSelfRatingPercentage)) && !props.fromTeamAssessment ? (
+						(employeeAssessmentResponse && !employeeAssessmentResponse?.isSelfRatingPercentage)) &&
+					!props.fromTeamAssessment ? (
 						<Box className='assessment-no-record'>
 							<Box className='no-record-message'>
 								<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
 								<Typography>{t('assessmentNoData2')}</Typography>
 								<Box className='request1on1-messg'>
 									<OKRButton
-										handleClick={handleOneOnOneClick}
+										handleClick={(e: any) => handleOneOnOneClick(e, 'MyAssessMentTab', 0)}
 										icon={<RequestOneOnOneIcon2 />}
 										text={t('requestOnetoOneText')}
 									/>
@@ -139,13 +137,13 @@ export const EmployeeAssessment = (props: any) => {
 							{assesmentData.length > 0 && employeeAssessmentResponse && (
 								<>
 									<AssessmentHeader
-										switchUser={props?.switchUser}
 										employeeAssessmentResponse={employeeAssessmentResponse}
 										showManagerEvaluation={showManagerEvaluation}
 										setShowManagerEvaluation={setShowManagerEvaluation}
 										fromTeamAssessment={props.fromTeamAssessment}
 										isFinalRating={props.isFinalRating}
 										getEmployeeList={getEmployeeList}
+										handleOneOnOneClick={handleOneOnOneClick}
 									/>
 									<AssessmentQuestion
 										employeeAssessmentResponse={employeeAssessmentResponse}

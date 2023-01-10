@@ -774,7 +774,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 								<Typography variant='h5' className='popper-progress-title'>
 									{t('updateCommentlevel')}
 								</Typography>
-								<CkEditor									{...props}
+								<CkEditor
+									{...props}
 									key={okr.krId}
 									enableTagging={true}
 									placeHolderText={t('progressNotePlaceholdarText')}
@@ -782,9 +783,8 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 										setNotesContent(value);
 									}}
 									value={notesContent}
-									extraConfig={{toolbar:'Custom',
-									toolbar_Custom: [],}}
-								removedPlugins ={progressRemovePlugin}
+									extraConfig={{ toolbar: 'Custom', toolbar_Custom: [] }}
+									removedPlugins={progressRemovePlugin}
 
 									// isDisabled={!showNotes}
 								/>
@@ -1096,7 +1096,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							)} */}
 							<Box className='progress-confidence-area'>
 								<Typography variant='h5' className='popper-progress-title'>
-									{t('updateConfidence')}
+									{t('confidenceLevel')}
 								</Typography>
 								<Box className='progress-confidence-box'>
 									<KrConfidence
@@ -1133,13 +1133,12 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 									{...props}
 									key={okr.krId}
 									enableTagging={true}
-									removedPlugins ={progressRemovePlugin}
+									removedPlugins={progressRemovePlugin}
 									placeHolderText={t('progressNotePlaceholdarText')}
 									handleEditorChange={(value: string) => {
 										setNotesContent(value);
 									}}
-									extraConfig={{toolbar:'Custom',
-									toolbar_Custom: [],}}
+									extraConfig={{ toolbar: 'Custom', toolbar_Custom: [] }}
 									value={notesContent}
 									// isDisabled={!showNotes}
 								/>

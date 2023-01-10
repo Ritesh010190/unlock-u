@@ -1,4 +1,4 @@
-import { Box, Button, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -15,12 +15,11 @@ import { useTranslation } from 'react-i18next';
 import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
 import { getUserDetails } from '../../../config/utils';
 import { getFinalRatingMasterData, saveEmployeesFinalRating } from '../../../action/perform';
-import { currentEngageTabs, showLoader, updateRoute } from '../../../action/common';
+import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
-import { ENGAGE } from '../../../config/app-url';
 
 export const AssessmentHeader = (props: any) => {
-	const { employeeAssessmentResponse } = props;
+	const { employeeAssessmentResponse, handleOneOnOneClick } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const { finalRatingMastreData, performanceCycle, employeeFinalRatingData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
@@ -104,10 +103,14 @@ export const AssessmentHeader = (props: any) => {
 		}
 	};
 
-	const handleOneOnOneClick = (e: any) => {
-		dispatch(currentEngageTabs(3));
-		dispatch(updateRoute(ENGAGE));
-		props.switchUser(e, 'user', ENGAGE);
+	const handleOneOnOneRedirection = (e: any) => {
+		let clickType = 'MyAssessMentTab';
+		let employeeId = 0;
+		if (props?.fromTeamAssessment) {
+			employeeId = props?.employeeId || 0;
+			clickType = 'MyAssessmentList';
+		}
+		handleOneOnOneClick(e, clickType, employeeId);
 	};
 
 	return (
@@ -350,7 +353,7 @@ export const AssessmentHeader = (props: any) => {
 					</Box>
 				</Box>
 				{employeeAssessmentResponse?.isOneToOneReview ? (
-					<Box className='assessment-right-box' onClick={handleOneOnOneClick}>
+					<Box className='assessment-right-box' onClick={handleOneOnOneRedirection}>
 						<Box className='box-content'>
 							<Box className='icon request-1on1-icon'>
 								<RequestOneOnOneIcon2 />

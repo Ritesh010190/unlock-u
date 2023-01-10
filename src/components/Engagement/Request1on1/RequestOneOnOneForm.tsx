@@ -144,7 +144,8 @@ export const RequestOneOnOneForm = (props: any) => {
 				helperText: '',
 				type: '',
 			});
-			const resp: any = await dispatch(searchEmployee(value, 1, 6));
+			// const resp: any = await dispatch(searchEmployee(value, 1, 6));
+			const resp: any = await dispatch(globalSearchAPIWithTeam(value, 1, 6, 1));
 			let list = resp.data.entityList;
 			list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
 			if (list && list.length > 0) {
