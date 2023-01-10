@@ -9,6 +9,8 @@ import '../../../../styles/pages/admin/settings/recognizeSettings.scss';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { RecognizeTemplateDrawer } from './RecognizeTemplateDrawer';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
+import { OKRButton } from '../../../Common/OKRButton';
+import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 
 export const RecognizeSettings: React.FC<any> = (props: any) => {
 	const { setOpenRecognizeDrawer, openRecognizeDrawer } = props;
@@ -54,11 +56,17 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 				<Box className='recognize-listing-content'>
 					<List component='ul'>
 						<ListItem className='recognize-col1'>
-							<Box className='badge-icon'>
-								<img src={rockStar} alt='Thank You' />
+							<Box className='recognize-badge-details'>
+								<Box className='badge-icon'>
+									<img src={rockStar} alt='Thank You' />
+								</Box>
+								<Box className='badge-name'>
+									<Typography>Rockstar</Typography>
+								</Box>
 							</Box>
-							<Box className='badge-name'>
-								<Typography>Rockstar</Typography>
+							<Box className='recognize-badge-actions'>
+								<OKRButton icon={<EditIcon />} title={t('editLabel')} />
+								<OKRButton icon={<DeleteIcon />} title={t('delete')} />
 							</Box>
 						</ListItem>
 						<ListItem className='recognize-col2'>
@@ -79,11 +87,17 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 				<Box className='recognize-listing-content'>
 					<List component='ul'>
 						<ListItem className='recognize-col1'>
-							<Box className='badge-icon'>
-								<img src={thankYou} alt='Thank You' />
+							<Box className='recognize-badge-details'>
+								<Box className='badge-icon'>
+									<img src={thankYou} alt='Thank You' />
+								</Box>
+								<Box className='badge-name'>
+									<Typography>Thank You</Typography>
+								</Box>
 							</Box>
-							<Box className='badge-name'>
-								<Typography>Thank You</Typography>
+							<Box className='recognize-badge-actions'>
+								<OKRButton icon={<EditIcon />} title={t('editLabel')} />
+								<OKRButton icon={<DeleteIcon />} title={t('delete')} />
 							</Box>
 						</ListItem>
 						<ListItem className='recognize-col2'>
@@ -104,11 +118,17 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 				<Box className='recognize-listing-content'>
 					<List component='ul'>
 						<ListItem className='recognize-col1'>
-							<Box className='badge-icon'>
-								<img src={teamPlayer} alt='Thank You' />
+							<Box className='recognize-badge-details'>
+								<Box className='badge-icon'>
+									<img src={teamPlayer} alt='Thank You' />
+								</Box>
+								<Box className='badge-name'>
+									<Typography>Team Player</Typography>
+								</Box>
 							</Box>
-							<Box className='badge-name'>
-								<Typography>Team Player</Typography>
+							<Box className='recognize-badge-actions'>
+								<OKRButton icon={<EditIcon />} title={t('editLabel')} />
+								<OKRButton icon={<DeleteIcon />} title={t('delete')} />
 							</Box>
 						</ListItem>
 						<ListItem className='recognize-col2'>

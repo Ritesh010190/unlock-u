@@ -20,13 +20,19 @@
 			flex: auto;
 			&.recognize-col1 {
 				@include flex;
+				@include align-items(center);
+				@include justify-content(space-between);
+				.recognize-badge-details {
+					@include flex;
+					@include align-items(center);
+				}
 				.badge-icon {
 					margin-right: 70px;
 				}
 				.recognize-review-name {
 					width: 75%;
 				}
-				.recognize-review-actions {
+				.recognize-badge-actions {
 					@include flex;
 					@include align-items(center);
 					button {
@@ -117,7 +123,7 @@
 		z-index: 1;
 		li {
 			&.recognize-col1 {
-				.recognize-review-actions {
+				.recognize-badge-actions {
 					button {
 						opacity: 1;
 					}
