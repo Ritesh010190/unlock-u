@@ -39,7 +39,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								fullWidth
 								className='helperText-bottom'
 								placeholder={t('percentScore')}
-								disabled={!performanceFormData?.isOkrProgressPercentage || type === 'View' ? true : false}
+								disabled={
+									!performanceFormData?.isOkrProgressPercentage ||
+									type === 'View' ||
+									(type === 'Edit' && editableDetails.status === Enums.TWO)
+										? true
+										: false
+								}
 								value={performanceFormData?.okrProgressPercentage || '0'}
 								onChange={handlePerformanceReviewValueChange}
 								name={'okrProgressPercentage'}
@@ -90,7 +96,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
-							disabled={!performanceFormData?.isSelfRatingPercentage || type === 'View' ? true : false}
+							disabled={
+								!performanceFormData?.isSelfRatingPercentage ||
+								type === 'View' ||
+								(type === 'Edit' && editableDetails.status === Enums.TWO)
+									? true
+									: false
+							}
 							value={performanceFormData?.selfRatingPercentage || '0'}
 							onChange={handlePerformanceReviewValueChange}
 							name={'selfRatingPercentage'}
@@ -138,7 +150,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
-							disabled={!performanceFormData?.isManagerRatingPercentage || type === 'View' ? true : false}
+							disabled={
+								!performanceFormData?.isManagerRatingPercentage ||
+								type === 'View' ||
+								(type === 'Edit' && editableDetails.status === Enums.TWO)
+									? true
+									: false
+							}
 							value={performanceFormData?.managerRatingPercentage || '0'}
 							onChange={handlePerformanceReviewValueChange}
 							name={'managerRatingPercentage'}
