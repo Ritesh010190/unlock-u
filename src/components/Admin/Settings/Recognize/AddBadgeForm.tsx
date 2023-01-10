@@ -1,5 +1,6 @@
 import React, { Fragment, useRef } from 'react';
 import {
+	Badge,
 	Box,
 	Button,
 	ClickAwayListener,
@@ -20,6 +21,7 @@ import { DeleteIcon, RewardsIcon } from '../../../../config/svg/CommonSvg';
 import UploadIcon from '../../../../images/upload-img-new.svg';
 import { BottomArrowIcon, TickCircleIcon } from '../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
+import { Skeleton } from '@material-ui/lab';
 
 export const AddBadgeForm: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -98,7 +100,35 @@ export const AddBadgeForm: React.FC<any> = (props: any) => {
 							}}
 						>
 							<Box className='upload-file-inner'>
-								<img src={UploadIcon} alt='Upload File' className='upload-img' />
+								<Box className='recognize-badge-box'>
+									<Box className='recognize-badge-icon'>
+										<Skeleton animation={false} variant='circle' width={100} height={100}>
+											<Badge
+												anchorOrigin={{
+													vertical: 'bottom',
+													horizontal: 'right',
+												}}
+												className={'badge-anchor-bottom'}
+											></Badge>
+										</Skeleton>
+									</Box>
+									<Skeleton animation={false} width='60%'>
+										<Typography>.</Typography>
+									</Skeleton>
+									<Skeleton animation={false} width='40%'>
+										<Typography>.</Typography>
+									</Skeleton>
+								</Box>
+								<Box className='recognize-badge-box'>
+									<img
+										src={
+											'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/RecognitionImage/8e2c7729-806e-49a6-9360-a392229e2466.svg'
+										}
+										alt='Upload File'
+										className='upload-img'
+									/>
+								</Box>
+
 								<Typography variant='h4'>
 									<Link id={'browse-btn'} href='#' onClick={preventDefault}>
 										{t('UsersBulkUploadBrowseFile')}
@@ -136,6 +166,9 @@ export const AddBadgeForm: React.FC<any> = (props: any) => {
 										<List component='div' disablePadding>
 											<ListItem component='div'>
 												<Typography>{'All'}</Typography>
+											</ListItem>
+											<ListItem component='div'>
+												<Typography>{'Manager'}</Typography>
 											</ListItem>
 										</List>
 									</Box>
