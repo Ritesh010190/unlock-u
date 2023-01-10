@@ -476,7 +476,7 @@ export const Request1on1 = (props: any) => {
 				details: null,
 			});
 		} else {
-			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
+			getOneOnOneListOnBackClick();
 			setOpenLaunchForm({ open: false, type: '', details: '' });
 			setIsLaunchFormEdited(false);
 
@@ -611,7 +611,7 @@ export const Request1on1 = (props: any) => {
 			} else if (modalProps?.type === 'unSaveChange') {
 				setOneToOneTitleLaunchError(staticErrorObject);
 
-				genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
+				getOneOnOneListOnBackClick();
 				setOpenLaunchForm({ open: false, type: '', details: '' });
 				setIsLaunchFormEdited(false);
 
@@ -779,6 +779,15 @@ export const Request1on1 = (props: any) => {
 			handleClickRequestOneOnOneCreate({});
 		}
 	};
+	const getOneOnOneListOnBackClick = () => {
+		if (activeTabBox === 'completed') {
+			setLoader(true);
+			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 1, 0);
+		} else if (activeTabBox === 'notCompleted') {
+			setLoader(true);
+			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 2, 0);
+		}
+	};
 
 	return (
 		<>
@@ -833,7 +842,10 @@ export const Request1on1 = (props: any) => {
 						</Box>
 					) : (
 						<>
-							{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+							{(oneOnOneList && oneOnOneList.length > 0) ||
+							noShowAddIcon ||
+							filterBoxData?.completed ||
+							filterBoxData?.notCompleted ? (
 								<Box className={'request-filter-box'}>
 									<FilterBox
 										{...props}
@@ -894,7 +906,10 @@ export const Request1on1 = (props: any) => {
 					</>
 				) : (
 					<>
-						{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+						{(oneOnOneList && oneOnOneList.length > 0) ||
+						noShowAddIcon ||
+						filterBoxData?.completed ||
+						filterBoxData?.notCompleted ? (
 							<Box className='request-meeting'>
 								<Box className='col-left'>
 									<Box className='meeting-head'>
@@ -1067,7 +1082,11 @@ export const Request1on1 = (props: any) => {
 						) : (
 							<></>
 						)}
-						{oneOnOneList && oneOnOneList.length === 0 && !noShowAddIcon ? (
+						{oneOnOneList &&
+						oneOnOneList.length === 0 &&
+						!noShowAddIcon &&
+						!filterBoxData?.completed &&
+						!filterBoxData?.notCompleted ? (
 							<Box className={`no-records-area`}>
 								<Box className='no-record-message'>
 									<Box className='create-align-link-area'>
