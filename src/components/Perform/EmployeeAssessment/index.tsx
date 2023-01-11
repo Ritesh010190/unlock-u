@@ -144,6 +144,7 @@ export const EmployeeAssessment = (props: any) => {
 										isFinalRating={props.isFinalRating}
 										getEmployeeList={getEmployeeList}
 										handleOneOnOneClick={handleOneOnOneClick}
+										employeeId={props.employeeId}
 									/>
 									<AssessmentQuestion
 										employeeAssessmentResponse={employeeAssessmentResponse}
