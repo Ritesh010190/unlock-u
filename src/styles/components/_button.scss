@@ -266,11 +266,11 @@ body {
 	}
 	///////  from old base.scss
 	.drawer-close-btn {
-		width: 28px;
-		height: 28px;
+		width: 24px;
+		height: 24px;
 		position: absolute;
-		left: -14px;
-		top: 46px;
+		left: -12px;
+		top: 42px;
 		background: $color-white;
 		z-index: 1;
 		@include box-shadow(0px 4px 30px rgba(0, 0, 0, 0.15));

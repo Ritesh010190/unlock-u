@@ -65,7 +65,7 @@
 				}
 			}
 			.box-head {
-				padding-bottom: 15px;
+				padding-bottom: 10px;
 				@include flex;
 				@include align-items(baseline);
 				.MuiTypography-h2 {
@@ -94,7 +94,11 @@
 				}
 			}
 			.box-setting-des {
-				padding-bottom: 8px;
+				min-height: 40px;
+				.btn-link {
+					height: auto;
+					line-height: 1;
+				}
 			}
 			.box-content {
 				margin-top: 10px;
@@ -114,7 +118,12 @@
 		}
 	}
 	.assessment-area-top-right {
+		@include flex;
+		flex-flow: row wrap;
 		.assessment-right-box {
+			@include flex;
+			@include align-items(center);
+			width: 100%;
 			margin-bottom: 8px;
 			cursor: pointer;
 			padding: 25px;

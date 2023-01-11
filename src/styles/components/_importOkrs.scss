@@ -108,12 +108,16 @@
 			font-size: $font-size-subtitle2;
 			text-transform: uppercase !important;
 			border-radius: 20px;
+			color: $color-primary1;
+			background: $color-border-tile;
 			svg {
 				margin-right: 5px;
 				width: 7px;
 				height: 7px;
 				path {
 					stroke-width: 3px;
+					fill: $color-primary1;
+					stroke: $color-primary1;
 				}
 			}
 		}

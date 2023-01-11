@@ -49,6 +49,8 @@ import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { TeamListRightPanel } from './TeamListRightPanel';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import UserImage from '../../../images/my-user-bg.svg';
+import NoTeamMemberImg from '../../../images/no-direct-reportees.svg';
+import { globalSearchAPIWithTeam } from '../../../action/search';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange, isDateRangeChanged } = props;
@@ -57,7 +59,10 @@ export const Request1on1 = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	const userDetail = getUserDetails();
-	const isDirectCall = getLocalStorageItem('requestOneOnOneRedirect') || null;
+	const isDirectCall = getLocalStorageItem('requestOneOnOneRedirect')
+		? JSON.parse(getLocalStorageItem('requestOneOnOneRedirect') || '')
+		: null;
+	const staticTitleText = '1-on-1 Meeting';
 
 	const [loader, setLoader] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
@@ -67,7 +72,7 @@ export const Request1on1 = (props: any) => {
 		requestId: 0,
 		requestedTo: 0,
 		onetoOneRemark: '',
-		oneToOneTitle: '1-on-1 Meeting',
+		oneToOneTitle: staticTitleText,
 		isQuickLaunch: false,
 		selectedUser: [],
 	};
@@ -109,12 +114,22 @@ export const Request1on1 = (props: any) => {
 		setPageIndex(1);
 		setBoxSelected(false);
 		setActiveTabBox('all');
-		if (isDirectCall) {
-			removeLocalStorageItem('requestOneOnOneRedirect');
-			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 2, 0);
+		if (isDirectCall && isDirectCall?.redirectFrom) {
+			if (isDirectCall?.redirectFrom === 'Dashboard') {
+				removeLocalStorageItem('requestOneOnOneRedirect');
+				setActiveTabBox('notCompleted');
+				genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 2, 0);
+			} else if (isDirectCall?.redirectFrom === 'Assessment') {
+				const directCallData = { ...isDirectCall };
+				// employeeInfo, employeeId, redirectFrom === Assessment
+				genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
+				getRedirectedEmployeeData(directCallData);
+				removeLocalStorageItem('requestOneOnOneRedirect');
+			}
 		} else {
 			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
 		}
+		getTeamDetails();
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);
@@ -162,31 +177,33 @@ export const Request1on1 = (props: any) => {
 						if (oneToOneDetails && oneToOneDetails.length) {
 							const updatedData = oneToOneDetails;
 							setOneOnOneList(updatedData);
-							setTotalUser(totalRecords || 0);
-							setFilterBoxData({ completed: completedCount || 0, notCompleted: notCompletedCount || 0 });
-							getTeamDetails();
+							// getTeamDetails();
 						} else {
-							setDefaultData();
+							setDefaultData(1);
 						}
+						setTotalUser(totalRecords || 0);
+						setFilterBoxData({ completed: completedCount || 0, notCompleted: notCompletedCount || 0 });
 					} else {
-						setDefaultData();
+						setDefaultData(2);
 					}
 					setLoader(false);
 				} else {
 					setLoader(false);
-					setDefaultData();
+					setDefaultData(2);
 				}
 			}
 		} catch (e) {
 			setLoader(false);
-			setDefaultData();
+			setDefaultData(2);
 			console.error(e);
 		}
 	};
-	const setDefaultData = () => {
+	const setDefaultData = (type: number) => {
 		setOneOnOneList([]);
-		setTotalUser(0);
-		setFilterBoxData({ completed: 0, notCompleted: 0 });
+		if (type === 2) {
+			setTotalUser(0);
+			setFilterBoxData({ completed: 0, notCompleted: 0 });
+		}
 	};
 
 	const sortUserList = (e: any, column: any) => {
@@ -236,7 +253,8 @@ export const Request1on1 = (props: any) => {
 		}
 	};
 	const handleSearch = (value: any, empId: number) => {
-		const updatedValue: any = [...searchTextArray, value];
+		const isExist = searchTextArray.find((item: any) => item === value);
+		const updatedValue: any = isExist ? [...searchTextArray] : [...searchTextArray, value];
 		setPageIndex(1);
 		setSearchTextArray(updatedValue);
 		setLoader(true);
@@ -315,7 +333,7 @@ export const Request1on1 = (props: any) => {
 			if (!requestPayload?.requestedTo) {
 				setOneToOneUserError({
 					error: true,
-					helperText: t('selectEmployee'),
+					helperText: 'Please select a user',
 					type: 'requestedTo',
 				});
 				return false;
@@ -334,6 +352,9 @@ export const Request1on1 = (props: any) => {
 		}
 	};
 	const handleSubmitOneOnOneRequest = async (type: string, requestPayload: any, requestType: string) => {
+		if (!requestPayload?.oneToOneTitle) {
+			requestPayload.oneToOneTitle = staticTitleText;
+		}
 		if (validateDetails(requestPayload)) {
 			setLoader(true);
 			// const requestType = requestOneOnOneDrawer?.type;
@@ -367,17 +388,16 @@ export const Request1on1 = (props: any) => {
 				setFormData(staticData);
 				setOpenLaunchForm({ open: false, type: '', details: null });
 				if (type === 'launch') {
-					handleDirectLaunchClick(type, response?.data?.entity);
+					handleDirectLaunchClick(type, response?.data?.entity, requestType);
 				} else {
-					enqueueSnackbar(
-						`'Request 1-on-1 ${
-							requestType === 'Add' || requestType === 'Direct' ? 'created' : 'updated'
-						} successfully'`,
-						{
-							variant: 'success',
-							autoHideDuration: 3000,
-						}
-					);
+					const message =
+						requestType === 'Add' || requestType === 'Direct'
+							? '1-on-1 request has been sent successfully'
+							: 'Updated 1-on-1 request has been sent successfully';
+					enqueueSnackbar(message, {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
 					setLoader(false);
 				}
 			} else {
@@ -386,9 +406,7 @@ export const Request1on1 = (props: any) => {
 				// const keys = Object.keys(messageList);
 				// const messages = keys.map((item) => messageList[item]);
 				enqueueSnackbar(
-					`Error occurred while ${
-						requestType === 'Add' || requestType === 'Direct' ? 'creating' : 'updating'
-					} request 1-on-1`,
+					`Error occurred while ${requestType === 'Add' || requestType === 'Direct' ? 'sending' : 'updating'} 1-on-1`,
 					{
 						variant: 'error',
 						autoHideDuration: 3000,
@@ -399,9 +417,7 @@ export const Request1on1 = (props: any) => {
 			setLoader(false);
 			setFormData(staticData);
 			enqueueSnackbar(
-				`Error occurred while ${
-					requestType === 'Add' || requestType === 'Direct' ? 'creating' : 'updating'
-				} request 1-on-1`,
+				`Error occurred while ${requestType === 'Add' || requestType === 'Direct' ? 'sending' : 'updating'} 1-on-1`,
 				{
 					variant: 'error',
 					autoHideDuration: 3000,
@@ -409,14 +425,18 @@ export const Request1on1 = (props: any) => {
 			);
 		}
 	};
-	const handleDirectLaunchClick = async (type: string, requestInfo: any) => {
+	const handleDirectLaunchClick = async (type: string, requestInfo: any, requestType: string) => {
 		const requestPayload = { ...requestInfo };
 		if (requestPayload?.oneToOneDetailId) {
 			const reqParams = `requestId=${requestPayload?.oneToOneDetailId}`;
 			const resp: any = await dispatch(launchOneOnOneData(reqParams));
 			if (resp && resp?.data) {
 				setLoader(false);
-				resp?.data?.entity && handleClickRequestOneOnOneLaunch({}, resp?.data?.entity);
+				if (requestType === 'Direct') {
+					resp?.data?.entity && directLaunchRequestOneOnOne(resp?.data?.entity);
+				} else {
+					resp?.data?.entity && handleClickRequestOneOnOneLaunch({}, resp?.data?.entity);
+				}
 			} else {
 				setLoader(false);
 			}
@@ -429,14 +449,24 @@ export const Request1on1 = (props: any) => {
 
 	const handleBoxClick = (type: string) => {
 		// 0 for All, 1 for completed and 2 for not completed
-		if (type === 'completed') {
-			setActiveTabBox(type);
-			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 1, 0);
-		} else if (type === 'notCompleted') {
-			setActiveTabBox(type);
-			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 2, 0);
+		setSearchTextArray([]);
+		if (activeTabBox === type) {
+			setBoxSelected(false);
+			setActiveTabBox('All');
+			setLoader(true);
+			genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
+		} else {
+			if (type === 'completed') {
+				setActiveTabBox(type);
+				setLoader(true);
+				genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 1, 0);
+			} else if (type === 'notCompleted') {
+				setActiveTabBox(type);
+				setLoader(true);
+				genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 2, 0);
+			}
+			setBoxSelected(true);
 		}
-		setBoxSelected(true);
 	};
 	const handleBackButtonOnClick = () => {
 		if (isLaunchFormEdited) {
@@ -447,7 +477,7 @@ export const Request1on1 = (props: any) => {
 				details: null,
 			});
 		} else {
-			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
+			getOneOnOneListOnBackClick();
 			setOpenLaunchForm({ open: false, type: '', details: '' });
 			setIsLaunchFormEdited(false);
 
@@ -512,49 +542,7 @@ export const Request1on1 = (props: any) => {
 				const requestParams = `requestId=${record?.oneToOneDetailId}`;
 				const response: any = await dispatch(launchDateOneOnOneRequest(requestParams));
 				if (response && response?.data && response?.data?.status === 200) {
-					const details = await getNotesAndTaskDetails(record);
-					console.log('handleClickRequestOneOnOneLaunch ==> details ===> ', details);
-					setLoader(false);
-					setOpenLaunchForm({
-						open: true,
-						type: 'Launch',
-						details: { ...details },
-					});
-					/*
-					const reqParams = `goalId=${record?.oneToOneDetailId}&goalTypeId=3&pageIndex=1&pageSize=999`;
-					const resp: any = await dispatch(getNotesList(reqParams));
-					if (resp && resp?.data && resp?.data?.status === 200) {
-						const { entityList } = resp?.data || {};
-						const requestedFromNotes =
-							entityList && entityList.length > 0
-								? entityList.filter((item: any) => item.createdBy === record?.requestedFrom)
-								: [];
-						const requestedToNotes =
-							entityList && entityList.length > 0
-								? entityList.filter((item: any) => item.createdBy === record?.requestedTo)
-								: [];
-						setLoader(false);
-						setOpenLaunchForm({
-							open: true,
-							type: 'Launch',
-							details: {
-								...record,
-								isLaunched: true,
-								notesDetails: {
-									myNotes: record?.isReciver ? requestedToNotes : requestedFromNotes,
-									otherNotes: record?.isReciver ? requestedFromNotes : requestedToNotes,
-								},
-							},
-						});
-					} else {
-						setLoader(false);
-						setOpenLaunchForm({
-							open: true,
-							type: 'Launch',
-							details: { ...record, isLaunched: true, notesDetails: null },
-						});
-					}
-					*/
+					directLaunchRequestOneOnOne(record);
 				} else {
 					setLoader(false);
 					enqueueSnackbar('Error occurred while launching request 1-on-1', {
@@ -569,6 +557,41 @@ export const Request1on1 = (props: any) => {
 				open: true,
 				type: 'Launch',
 				details: { ...record, isLaunched: true, notesDetails: null, tasksDetails: null },
+			});
+		}
+	};
+	const directLaunchRequestOneOnOne = async (record: any) => {
+		const reqParams = `goalId=${record?.oneToOneDetailId}&goalTypeId=3&pageIndex=1&pageSize=999`;
+		const resp: any = await dispatch(getNotesList(reqParams));
+		if (resp && resp?.data && resp?.data?.status === 200) {
+			const { entityList } = resp?.data || {};
+			const requestedFromNotes =
+				entityList && entityList.length > 0
+					? entityList.filter((item: any) => item.createdBy === record?.requestedFrom)
+					: [];
+			const requestedToNotes =
+				entityList && entityList.length > 0
+					? entityList.filter((item: any) => item.createdBy === record?.requestedTo)
+					: [];
+			setLoader(false);
+			setOpenLaunchForm({
+				open: true,
+				type: 'Launch',
+				details: {
+					...record,
+					isLaunched: true,
+					notesDetails: {
+						myNotes: record?.isReciver ? requestedToNotes : requestedFromNotes,
+						otherNotes: record?.isReciver ? requestedFromNotes : requestedToNotes,
+					},
+				},
+			});
+		} else {
+			setLoader(false);
+			setOpenLaunchForm({
+				open: true,
+				type: 'Launch',
+				details: { ...record, isLaunched: true, notesDetails: null },
 			});
 		}
 	};
@@ -650,7 +673,7 @@ export const Request1on1 = (props: any) => {
 			} else if (modalProps?.type === 'unSaveChange') {
 				setOneToOneTitleLaunchError(staticErrorObject);
 
-				genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
+				getOneOnOneListOnBackClick();
 				setOpenLaunchForm({ open: false, type: '', details: '' });
 				setIsLaunchFormEdited(false);
 
@@ -711,7 +734,8 @@ export const Request1on1 = (props: any) => {
 			};
 			let respPublicNotes: any = null;
 			if (requestPayload?.publicNoteId) {
-				respPublicNotes = await dispatch(updatedNotesForOneOnOne(publicNotesRequestPayload));
+				const publicNotesRequest = { ...publicNotesRequestPayload, isActive: true };
+				respPublicNotes = await dispatch(updatedNotesForOneOnOne(publicNotesRequest));
 			} else {
 				respPublicNotes = await dispatch(createNotesForOneOnOne(publicNotesRequestPayload));
 			}
@@ -740,7 +764,8 @@ export const Request1on1 = (props: any) => {
 
 			let respPrivateNotes: any = null;
 			if (requestPayload?.privateNoteId) {
-				respPrivateNotes = await dispatch(updatedNotesForOneOnOne(privateNotesRequestPayload));
+				const privateNotesRequest = { ...privateNotesRequestPayload, isActive: true };
+				respPrivateNotes = await dispatch(updatedNotesForOneOnOne(privateNotesRequest));
 			} else {
 				respPrivateNotes = await dispatch(createNotesForOneOnOne(privateNotesRequestPayload));
 			}
@@ -756,10 +781,31 @@ export const Request1on1 = (props: any) => {
 				);
 			}
 		}
+
+		let isNoteAdded = false;
+		const { myNotes } = openLaunchForm?.details?.notesDetails || {};
+		const oneToOnePublicNotesData = myNotes && myNotes.length > 0 ? myNotes.find((item: any) => !item.isPrivate) : null;
+		const oneToOnePrivateNotesData = myNotes && myNotes.length > 0 ? myNotes.find((item: any) => item.isPrivate) : null;
+		if (!oneToOnePublicNotesData?.description && !requestPayload?.oneToOnePublicNotes) {
+			isNoteAdded = false;
+		} else if (!oneToOnePublicNotesData?.description && requestPayload?.oneToOnePublicNotes) {
+			isNoteAdded = true;
+		} else if (oneToOnePublicNotesData?.description !== requestPayload?.oneToOnePublicNotes) {
+			isNoteAdded = true;
+		}
+
+		if (!isNoteAdded && !oneToOnePrivateNotesData?.description && !requestPayload?.oneToOnePrivateNotes) {
+			isNoteAdded = false;
+		} else if (!isNoteAdded && !oneToOnePrivateNotesData?.description && requestPayload?.oneToOnePrivateNotes) {
+			isNoteAdded = true;
+		} else if (!isNoteAdded && oneToOnePrivateNotesData?.description !== requestPayload?.oneToOnePrivateNotes) {
+			isNoteAdded = true;
+		}
 		const requestOneOneUpdate = {
 			requestId: requestPayload?.oneToOneDetailId || 0,
 			onetoOneRemark: requestPayload?.oneToOneRemark || '',
-			oneToOneTitle: requestPayload?.title || '',
+			oneToOneTitle: requestPayload?.title || staticTitleText,
+			isNoteAdded: isNoteAdded,
 		};
 		let response: any = await dispatch(updateOneOneRequest(requestOneOneUpdate));
 		handleAPIResponse(response, 'Edit', 'save');
@@ -775,6 +821,33 @@ export const Request1on1 = (props: any) => {
 			} else {
 				setOneOnOneTeamList([]);
 			}
+		}
+	};
+	const getRedirectedEmployeeData = async (details: any) => {
+		setLoader(true);
+		const { employeeId } = details || {};
+		const resp: any = await dispatch(globalSearchAPIWithTeam(employeeId, 1, 6, 1));
+		setLoader(false);
+		if (resp && resp?.data && resp?.data?.status === 200) {
+			let list = resp?.data?.entityList;
+			list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
+			const employeeInfo = list && list.length ? list.find((rec: any) => rec?.employeeId === employeeId) : null;
+			if (employeeInfo) {
+				handleRequestOneOnOneCall({}, employeeInfo);
+			} else {
+				handleClickRequestOneOnOneCreate({});
+			}
+		} else {
+			handleClickRequestOneOnOneCreate({});
+		}
+	};
+	const getOneOnOneListOnBackClick = () => {
+		if (activeTabBox === 'completed') {
+			setLoader(true);
+			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 1, 0);
+		} else if (activeTabBox === 'notCompleted') {
+			setLoader(true);
+			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 2, 0);
 		}
 	};
 
@@ -810,13 +883,13 @@ export const Request1on1 = (props: any) => {
 									</Tooltip> */}
 									{openLaunchForm?.details?.isReciver ? (
 										<Tooltip title={t('requested1on1withYou')} arrow placement='bottom-start'>
-											<span className='request-arrow'>
+											<span className='request-arrow arrow-left'>
 												<BackArrow />
 											</span>
 										</Tooltip>
 									) : (
 										<Tooltip title={t('youRequested1on1')} arrow placement='bottom-start'>
-											<span className='request-arrow arrow-left'>
+											<span className='request-arrow'>
 												<BackArrow />
 											</span>
 										</Tooltip>
@@ -831,7 +904,10 @@ export const Request1on1 = (props: any) => {
 						</Box>
 					) : (
 						<>
-							{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+							{(oneOnOneList && oneOnOneList.length > 0) ||
+							noShowAddIcon ||
+							filterBoxData?.completed ||
+							filterBoxData?.notCompleted ? (
 								<Box className={'request-filter-box'}>
 									<FilterBox
 										{...props}
@@ -892,7 +968,10 @@ export const Request1on1 = (props: any) => {
 					</>
 				) : (
 					<>
-						{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+						{(oneOnOneList && oneOnOneList.length > 0) ||
+						noShowAddIcon ||
+						filterBoxData?.completed ||
+						filterBoxData?.notCompleted ? (
 							<Box className='request-meeting'>
 								<Box className='col-left'>
 									<Box className='meeting-head'>
@@ -908,7 +987,7 @@ export const Request1on1 = (props: any) => {
 														onChangePage={handleChangePage}
 														onPageChange={handleChangePage}
 														rowsPerPage={pageSize}
-														onChangeRowsPerPage={handleChangeRowsPerPage}
+														onRowsPerPageChange={handleChangeRowsPerPage}
 														SelectProps={{
 															MenuProps: {
 																PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
@@ -1033,21 +1112,43 @@ export const Request1on1 = (props: any) => {
 										</Box>
 									)}
 								</Box>
-								<Box className='col-right'>
-									<Box className='white-box team-member-box'>
-										<TeamListRightPanel
-											oneOnOneTeamList={oneOnOneTeamList}
-											handleRequestOneOnOneCall={handleRequestOneOnOneCall}
-											handleQuickLaunchCall={handleQuickLaunchCall}
-											handleEmployeeClick={handleEmployeeClick}
-										/>
+								{oneOnOneTeamList && oneOnOneTeamList.length ? (
+									<Box className='col-right'>
+										<Box className='white-box team-member-box'>
+											<TeamListRightPanel
+												oneOnOneTeamList={oneOnOneTeamList}
+												handleRequestOneOnOneCall={handleRequestOneOnOneCall}
+												handleQuickLaunchCall={handleQuickLaunchCall}
+												handleEmployeeClick={handleEmployeeClick}
+											/>
+										</Box>
 									</Box>
-								</Box>
+								) : (
+									<Box className='col-right'>
+										<Box className='white-box team-member-box'>
+											<Box className='no-record'>
+												<Typography variant='h2'>{t('noTeamFound')}</Typography>
+
+												<AnimatedIcon
+													className='no-record-img'
+													width={'300'}
+													type='image/svg+xml'
+													alt={'No Conversation Available'}
+													imagePath={NoTeamMemberImg}
+												/>
+											</Box>
+										</Box>
+									</Box>
+								)}
 							</Box>
 						) : (
 							<></>
 						)}
-						{oneOnOneList && oneOnOneList.length === 0 && !noShowAddIcon ? (
+						{oneOnOneList &&
+						oneOnOneList.length === 0 &&
+						!noShowAddIcon &&
+						!filterBoxData?.completed &&
+						!filterBoxData?.notCompleted ? (
 							<Box className={`no-records-area`}>
 								<Box className='no-record-message'>
 									<Box className='create-align-link-area'>
@@ -1099,15 +1200,19 @@ export const Request1on1 = (props: any) => {
 								setIsFormEdited={setIsFormEdited}
 								oneToOneTitleError={oneToOneTitleError}
 								oneToOneUserError={oneToOneUserError}
+								setOneToOneUserError={setOneToOneUserError}
+								setOneToOneTitleError={setOneToOneTitleError}
 								isEdit={requestOneOnOneDrawer?.type === 'Edit' ? true : false}
 								editableDetails={requestOneOnOneDrawer?.details || null}
 								isDirect={requestOneOnOneDrawer?.type === 'Direct' ? true : false}
 								directEmpDetails={requestOneOnOneDrawer?.empInfo || null}
+								staticTitleText={staticTitleText}
+								userDetail={userDetail}
 							/>
 						</Box>
 					}
-					saveButtonText={t('saveBtn')}
-					draftButtonText={'Launch'}
+					saveButtonText={requestOneOnOneDrawer?.type === 'Edit' ? t('update') : t('saveBtn')}
+					draftButtonText={t('launch')}
 					draftButtonIcon={<MissionVisionIcon />}
 					rightCloseBtn={false}
 					isSaveDraft={

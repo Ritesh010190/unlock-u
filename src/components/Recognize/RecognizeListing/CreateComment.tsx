@@ -108,7 +108,8 @@ export const CreateComment = (props: any) => {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
-			props.getAllOrgRecognize(1, 10, props.isMyPost);
+			props.getAllOrgRecognize(1,10,props.isMyPost);
+			getComments();
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -142,7 +143,8 @@ export const CreateComment = (props: any) => {
 							)}
 						</Box>
 					</Box>
-					<CreateCommentForm getComments={getComments} recognitionId={props.recognitionId} />
+					<CreateCommentForm getComments={getComments} recognitionId={props.recognitionId}
+					 getAllOrgRecognize={props.getAllOrgRecognize} isMyPost={props.isMyPost}/>
 				</Box>
 			)}
 			{commentsListData.length > 0 &&
@@ -172,6 +174,7 @@ export const CreateComment = (props: any) => {
 								getComments={getComments}
 								commentsData={commentsData}
 								recognitionId={props.recognitionId}
+								getAllOrgRecognize={props.getAllOrgRecognize} isMyPost={props.isMyPost}
 							/>
 						</Box>
 					) : (
@@ -197,7 +200,7 @@ export const CreateComment = (props: any) => {
 										<Box className='recog-post-head-left'>
 											<Typography>{commentsData.fullName}</Typography>
 											<Typography variant='h6' className='font-weight-normal'>
-												{getTime(commentsData.createdOn)}
+											{commentsData.updatedOn ? getTime(commentsData.updatedOn) : getTime(commentsData.createdOn)}
 											</Typography>
 										</Box>
 										<Box className='recog-post-head-right'>
@@ -265,7 +268,7 @@ export const CreateComment = (props: any) => {
 			{modalProps.open && (
 				<AlertDialog
 					module='information'
-					message={t('deletePost')}
+					message={t('commentDelete')}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={modalProps.open}
 				/>

@@ -2009,8 +2009,8 @@ export const OkrListing: React.FC<any> = (props) => {
 		showAddGoalForm(false);
 		setCardDashboard({});
 		if (newValue === 0) {
-			fetchOkr();
 			props.updateGoalType('goal');
+			fetchOkr(true, 'DirectTabClick');
 		} else if (newValue === 1) {
 			window.scrollTo({ top: 0 });
 			props.updateGoalType('team');

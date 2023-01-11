@@ -32,7 +32,7 @@ import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
-import { searchEmployee } from '../../../action/search';
+import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
 import { EmployeeSearch } from './EmployeeSearch';
 import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
 import { useSnackbar } from 'notistack';
@@ -47,7 +47,7 @@ export const CreatePost = (props: any) => {
 	const [imageList, setImageList] = useState<any[]>([]); // test
 	const loggedInUserDetail = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
-
+	const [saveClicked, setSaveClicked] = React.useState<boolean>(false);
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
 	const { t } = useTranslation();
@@ -64,7 +64,7 @@ export const CreatePost = (props: any) => {
 				imagePath: recognizeData.receiverImagePath,
 			}];
 			editorPrefilledData.activeBadgeData = {recognitionCategoryId:recognizeData.recognitionCategoryId,
-				recognitionCategoryTypeId: recognizeData.recognitionCategoryId
+				recognitionCategoryTypeId: recognizeData.recognitionCategoryTypeId
 			};
 			resetForm(editorPrefilledData);
 		}
@@ -79,6 +79,7 @@ export const CreatePost = (props: any) => {
 				value: props.selectedUser.employeeId,
 				employeeId:props.selectedUser.employeeId,
 				imagePath: props.selectedUser.imagePath,
+				
 			}];
 			resetForm(editorPrefilledData);
 		} else{
@@ -88,7 +89,7 @@ export const CreatePost = (props: any) => {
 	}, [props.selectedUser]);
 
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
-		return dispatch(searchEmployee(searchStr, page, pageSize));
+		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));
 	};
 	const validateForm = () => {
 		let errors: any = {};
@@ -98,8 +99,9 @@ export const CreatePost = (props: any) => {
 		if (!postText) {
 			errors.comment = 'Please enter Comment';
 		}
-		return Object.keys(errors).length === 0;
+		return Object.keys(errors).length === 0 && !saveClicked;
 	};
+
 	const resetForm = (data: any) => {
 		setSelectedUser(data?.selectedUser ? data.selectedUser : []);
 		setActiveBadgeData(data?.activeBadgeData ? data.activeBadgeData : {});
@@ -114,6 +116,7 @@ export const CreatePost = (props: any) => {
 		}
 	};
 	const savePost = async () => {
+		setSaveClicked(true)
 		if (validateForm()) {
 			let data: any = {
 				recognitionId: 0,
@@ -149,9 +152,10 @@ export const CreatePost = (props: any) => {
 					autoHideDuration: 5000,
 				});
 				dispatch(showLoader(false));
-				props.getAllOrgRecognize();
+				props.getAllOrgRecognize(1, 10, props.isMyPost);
 				resetForm({});
 				setFocussed(false);
+				setSaveClicked(false)
 
 			}
 		}
@@ -168,7 +172,6 @@ export const CreatePost = (props: any) => {
 			}];
 			resetForm(editorPrefilledData);
 		} 
-		props.setEditRecognizationId && props.setEditRecognizationId(0)
 	};
 	const onCancel = (focus = true) => {
 		setFocussed(focus);
@@ -216,7 +219,7 @@ export const CreatePost = (props: any) => {
 						formErrors={formErrors}
 						setFormErrors={setFormErrors}
 						onInputFocus={onInputFocus}
-						//disabled={props.selectedUser && props.selectedUser.employeeId ? true : false}
+						disabled={props.selectedUser && props.selectedUser.employeeId ? true : false}
 					/>
 				</Box>
 				{focussed && (
@@ -267,7 +270,7 @@ export const CreatePost = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='recog-add-post-action'>
-							<OKRButton className='btn-link' text={'Cancel'} handleClick={() => onCancel(false)} />
+							{props.selectedUser && props.selectedUser.employeeId ? <></> : <OKRButton className='btn-link' text={'Cancel'} handleClick={() => onCancel(false)} />}
 							<OKRButton className='btn-primary' text={'Post'} handleClick={savePost} disabled={!validateForm()} />
 						</Box>
 					</>

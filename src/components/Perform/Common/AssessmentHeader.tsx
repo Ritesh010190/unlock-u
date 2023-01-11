@@ -1,4 +1,4 @@
-import { Box, Button, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
+import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -19,9 +19,9 @@ import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 
 export const AssessmentHeader = (props: any) => {
-	const { employeeAssessmentResponse } = props;
+	const { employeeAssessmentResponse, handleOneOnOneClick } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
-	const { finalRatingMastreData, performanceCycle, employeeFinalRatingData } = useSelector(
+	const { finalRatingMastreData, performanceCycle, employeeFinalRatingData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
 	);
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
@@ -103,6 +103,16 @@ export const AssessmentHeader = (props: any) => {
 		}
 	};
 
+	const handleOneOnOneRedirection = (e: any) => {
+		let clickType = 'MyAssessMentTab';
+		let employeeId = 0;
+		if (props?.fromTeamAssessment) {
+			employeeId = props?.employeeId || 0;
+			clickType = 'MyAssessmentList';
+		}
+		handleOneOnOneClick(e, clickType, employeeId);
+	};
+
 	return (
 		<Box className='assessment-area-top'>
 			<Box className='assessment-area-top-left'>
@@ -118,22 +128,23 @@ export const AssessmentHeader = (props: any) => {
 				>
 					<Box className='box-head'>
 						<SelfAssessmentIcon />
-						{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone ? (
-							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
-						) : (
+						{props.fromTeamAssessment && employeeAssessmentResponse.isSelfAssessmentDone ? (
 							<Typography variant='h2'>
-								{props.fromTeamAssessment && employeeAssessmentResponse.isSelfAssessmentDone ? (
-									<Typography variant='h4'>Done</Typography>
-								) : !props.fromTeamAssessment && employeeAssessmentResponse.selfAssessmentScore ? (
-									employeeAssessmentResponse.selfAssessmentScore
-								) : (
-									'- -'
-								)}
+								{employeeAssessmentResponse.isManagerAssessmentDone
+									? employeeAssessmentResponse.selfAssessmentScore
+									: 'Done'}
 							</Typography>
+						) : !props.fromTeamAssessment && employeeAssessmentResponse.selfAssessmentScore ? (
+							<Typography variant='h2'>{employeeAssessmentResponse.selfAssessmentScore}</Typography>
+						) : (
+							<Typography variant='h2'>- -</Typography>
 						)}
 					</Box>
 					<Box className='box-setting-des'>
-						{employeeAssessmentResponse.selfRatingPercentage && (
+						{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone && (
+							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+						)}
+						{employeeAssessmentResponse.selfRatingPercentage && props.isFinalRating && (
 							<Typography variant='h6' className='font-weight-normal'>
 								{t('performsubText', { performsubText: employeeAssessmentResponse.selfRatingPercentage })}
 							</Typography>
@@ -156,22 +167,23 @@ export const AssessmentHeader = (props: any) => {
 				>
 					<Box className='box-head'>
 						<ManagerAssessmentIcon />
-						{props.fromTeamAssessment && !employeeAssessmentResponse.isManagerAssessmentDone ? (
-							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
-						) : (
+						{!props.fromTeamAssessment && employeeAssessmentResponse.isManagerAssessmentDone ? (
 							<Typography variant='h2'>
-								{!props.fromTeamAssessment && employeeAssessmentResponse.isManagerAssessmentDone ? (
-									<Typography variant='h4'>Done</Typography>
-								) : props.fromTeamAssessment && employeeAssessmentResponse.managerAssessmentScore ? (
-									employeeAssessmentResponse.managerAssessmentScore
-								) : (
-									'- -'
-								)}
+								{employeeAssessmentResponse.isSelfAssessmentDone
+									? employeeAssessmentResponse.managerAssessmentScore
+									: 'Done'}
 							</Typography>
+						) : props.fromTeamAssessment && employeeAssessmentResponse.managerAssessmentScore ? (
+							<Typography variant='h2'>{employeeAssessmentResponse.managerAssessmentScore}</Typography>
+						) : (
+							<Typography variant='h2'>- -</Typography>
 						)}
 					</Box>
 					<Box className='box-setting-des'>
-						{employeeAssessmentResponse.managerRatingPercentage && (
+						{props.fromTeamAssessment && !employeeAssessmentResponse.isManagerAssessmentDone && (
+							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+						)}
+						{employeeAssessmentResponse.managerRatingPercentage && props.isFinalRating && (
 							<Typography variant='h6' className='font-weight-normal'>
 								{t('performsubText', { performsubText: employeeAssessmentResponse.managerRatingPercentage })}
 							</Typography>
@@ -182,25 +194,29 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
 					</Box>
 				</Box>
-				<Box className='assessment-box assessment-box-type-2'>
-					<Box className='box-head'>
-						<CommittedColoredIcon />
-						<Typography variant='h2'>
-							{employeeAssessmentResponse.okrScore ? employeeAssessmentResponse.okrScore : '- -'}
-						</Typography>
-					</Box>
-					<Box className='box-setting-des'>
-						{employeeAssessmentResponse.okrProgressPercentage && (
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('performsubText', { performsubText: employeeAssessmentResponse.okrProgressPercentage })}
+				{employeeAssessmentResponse?.isOkrProgressPercentage ? (
+					<Box className='assessment-box assessment-box-type-2'>
+						<Box className='box-head'>
+							<CommittedColoredIcon />
+							<Typography variant='h2'>
+								{employeeAssessmentResponse.okrScore ? employeeAssessmentResponse.okrScore + '%' : '- -'}
 							</Typography>
-						)}
+						</Box>
+						<Box className='box-setting-des'>
+							{employeeAssessmentResponse.okrProgressPercentage && props.isFinalRating && (
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('performsubText', { performsubText: employeeAssessmentResponse.okrProgressPercentage })}
+								</Typography>
+							)}
+						</Box>
+						<Box className='box-content'>
+							<Typography variant='h5'>{t('committedOKRs')}</Typography>
+							<Typography variant='h6'>{t('committedOKRsDes')}</Typography>
+						</Box>
 					</Box>
-					<Box className='box-content'>
-						<Typography variant='h5'>{t('committedOKRs')}</Typography>
-						<Typography variant='h6'>{t('committedOKRsDes')}</Typography>
-					</Box>
-				</Box>
+				) : (
+					<></>
+				)}
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box
 						className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''}`}
@@ -209,15 +225,29 @@ export const AssessmentHeader = (props: any) => {
 						<Box className='default-final-rating'>
 							<Box className='box-head'>
 								<FinalAssessmentIcon />
-								{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 ? (
-									<OKRButton className={'btn-link'} text={t('takeAssessment')} />
-								) : (
-									<Typography variant='h2'>
-										{employeeAssessmentResponse.finalScore ? employeeAssessmentResponse.finalScore : '- -'}
-									</Typography>
-								)}
+								<Typography variant='h2'>
+									{props.isFinalRating &&
+									employeeFinalRatingData &&
+									employeeFinalRatingData.length > 0 &&
+									employeeFinalRatingData[0].finalScore
+										? employeeFinalRatingData[0].finalScore
+										: employeeAssessmentResponse.finalRatingId !== 0
+										? employeeAssessmentResponse.finalScore
+										: '- -'}
+								</Typography>
 							</Box>
 							<Box className='box-setting-des'>
+								{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 && props.isFinalRating && (
+									<OKRButton
+										className={'btn-link'}
+										text={t('takeAssessment')}
+										handleClick={(e: any) => {
+											if (props.isFinalRating) {
+												setOpen(true);
+											}
+										}}
+									/>
+								)}
 								<Typography variant='h6' className='font-weight-normal'>
 									{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : ''}
 								</Typography>
@@ -232,11 +262,20 @@ export const AssessmentHeader = (props: any) => {
 							<Box className='expand-final-rating'>
 								<Box className='box-head'>
 									<FinalAssessmentIcon />
+									<Typography variant='h2'>
+										{props.isFinalRating &&
+										employeeFinalRatingData &&
+										employeeFinalRatingData.length > 0 &&
+										employeeFinalRatingData[0].finalScore
+											? employeeFinalRatingData[0].finalScore
+											: employeeAssessmentResponse.finalRatingId !== 0
+											? employeeAssessmentResponse.finalScore
+											: '- -'}
+									</Typography>
 									{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 ? (
-										<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+										<></>
 									) : (
 										<Typography variant='h2'>
-											{employeeAssessmentResponse.finalScore ? employeeAssessmentResponse.finalScore : '- -'}
 											{open && <span className='overall-txt'>{t('overallLabel')}</span>}
 										</Typography>
 									)}
@@ -313,14 +352,18 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
 					</Box>
 				</Box>
-				<Box className='assessment-right-box'>
-					<Box className='box-content'>
-						<Box className='icon request-1on1-icon'>
-							<RequestOneOnOneIcon2 />
+				{employeeAssessmentResponse?.isOneToOneReview ? (
+					<Box className='assessment-right-box' onClick={handleOneOnOneRedirection}>
+						<Box className='box-content'>
+							<Box className='icon request-1on1-icon'>
+								<RequestOneOnOneIcon2 />
+							</Box>
+							<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
 						</Box>
-						<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
 					</Box>
-				</Box>
+				) : (
+					<></>
+				)}
 			</Box>
 
 			<UserSnapshotDrawer

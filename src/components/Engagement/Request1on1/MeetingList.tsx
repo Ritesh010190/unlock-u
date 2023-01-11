@@ -108,13 +108,13 @@ export const MeetingList = (props: any) => {
 										)}
 										{item?.isReciver ? (
 											<Tooltip title={t('requested1on1withYou')} arrow placement='bottom-start'>
-												<span className='request-arrow'>
+												<span className='request-arrow  arrow-left'>
 													<BackArrow />
 												</span>
 											</Tooltip>
 										) : (
 											<Tooltip title={t('youRequested1on1')} arrow placement='bottom-start'>
-												<span className='request-arrow arrow-left'>
+												<span className='request-arrow'>
 													<BackArrow />
 												</span>
 											</Tooltip>
@@ -168,7 +168,7 @@ export const MeetingList = (props: any) => {
 											handleClick={(e: any) => handleClickRequestOneOnOneLaunch(e, item)}
 										/>
 										<PopperMenu
-											className={'user-menu-btn'}
+											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}
 											handleClose={handleClose}
 											includeKebabMenu={true}
@@ -204,7 +204,7 @@ export const MeetingList = (props: any) => {
 											handleClick={(e: any) => handleClickRequestOneOnOneEditLaunch(e, item)}
 										/>
 										<PopperMenu
-											className={'user-menu-btn'}
+											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
 											anchorEl={anchorEl}
 											handleClose={handleClose}
 											includeKebabMenu={true}

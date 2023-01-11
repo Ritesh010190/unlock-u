@@ -33,6 +33,7 @@ export const CreateCommentForm = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [imageList, setImageList] = useState<any[]>([]);
+	const [saveClicked, setSaveClicked] = React.useState<boolean>(false);
 
 	useEffect(() => {
 		if (props.commentsData && props.commentsData.commentDetailsId) {
@@ -40,7 +41,9 @@ export const CreateCommentForm = (props: any) => {
 		}
 	}, [props.commentsData]);
 	const saveComment = async () => {
+		
 		if (postText) {
+			setSaveClicked(true)
 			let data: any = {
 				commentDetailsId:
 					props.commentsData && props.commentsData.commentDetailsId ? props.commentsData.commentDetailsId : 0,
@@ -59,12 +62,14 @@ export const CreateCommentForm = (props: any) => {
 			let response: any = await dispatch(saveCommentsPost(data));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
+				props.getAllOrgRecognize(1,10,props.isMyPost);
 				props.getComments();
 				setPostText('');
 				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 					variant: 'success',
 					autoHideDuration: 5000,
 				});
+				setSaveClicked(false)
 			}
 		}
 	};
@@ -81,7 +86,7 @@ export const CreateCommentForm = (props: any) => {
 							placeholder={''}
 							handleEditorChange={(value: string) => {
 								if (value && (value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')) {
-									setPostText('');
+									//setPostText('');
 								} else {
 									//setIsTaskEdited(true);
 									setPostText(value);
@@ -99,7 +104,7 @@ export const CreateCommentForm = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='recog-add-post-action'>
-					<OKRButton className='btn-primary' text={'Post'} handleClick={saveComment} disabled={!postText} />
+					<OKRButton className='btn-primary' text={'Post'} handleClick={saveComment} disabled={!postText || saveClicked ? true :false} />
 				</Box>
 			</Box>
 		</>

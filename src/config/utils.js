@@ -592,11 +592,13 @@ export const getCurrentQuarterAndYear = () => {
 		return {
 			year,
 			quarterSymbol: activeQuarter.symbol,
+			organisationCycleId: activeQuarter.organisationCycleId
 		};
 	} else {
 		return {
 			year,
 			quarterSymbol: '',
+			organisationCycleId:0
 		};
 	}
 };
@@ -642,7 +644,7 @@ export const getRandomColor = (colorCode = null) => {
 	if (colorCode) {
 		return colorCode;
 	} else {
-		return '#82401c';
+		return '#b24002';
 	}
 };
 

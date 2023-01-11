@@ -281,7 +281,7 @@ export const AssessmentManageForm: React.FC<any> = (props: any) => {
 							onChangePage={handleChangePage}
 							onPageChange={handleChangePage}
 							rowsPerPage={pageSize}
-							onChangeRowsPerPage={handleChangeRowsPerPage}
+							onRowsPerPageChange={handleChangeRowsPerPage}
 							SelectProps={{
 								MenuProps: {
 									PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },

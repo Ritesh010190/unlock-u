@@ -36,7 +36,7 @@ function a11yProps(index: number, item: any) {
 }
 
 export const WeekRangeTabs: React.FC<any> = (props) => {
-	const { handleTabChange = {}, tabSelected, checkInDates, handleSelectDate, selectedUser } = props;
+	const { handleTabChange = {}, tabSelected, checkInDates, handleSelectDate, selectedUser, totalWeeksCount } = props;
 
 	const checkWeekType: any = (checkInDates: any) => {
 		checkInDates &&
@@ -72,7 +72,7 @@ export const WeekRangeTabs: React.FC<any> = (props) => {
 
 	return (
 		<Box className='tab-scroller'>
-			{checkWeekType && <span className='accomplished-text'>Accomplished Weeks</span>}
+			{checkWeekType && totalWeeksCount > 2 && <span className='accomplished-text'>Accomplished Weeks</span>}
 
 			<Tabs
 				value={tabSelected}

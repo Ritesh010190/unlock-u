@@ -286,7 +286,6 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 										onPageChange={handleChangePage}
 										rowsPerPage={pageSize}
 										onRowsPerPageChange={handleChangeRowsPerPage}
-										// onChangeRowsPerPage={handleChangeRowsPerPage}
 										SelectProps={{
 											MenuProps: {
 												PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },

@@ -26,7 +26,7 @@
 	}
 }
 .performance-listing-content {
-	min-height: 92px;
+	min-height: 80px;
 	position: relative;
 	padding: 1em 0;
 	margin-bottom: -1px;
@@ -41,7 +41,7 @@
 		@include align-items(center);
 		padding: 0;
 		li {
-			padding: 0 0.75em 0 1.25em;
+			padding: 0 12px 0 20px;
 			flex: auto;
 			&.perform-col1 {
 				@include flex;

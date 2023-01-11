@@ -24,15 +24,13 @@ import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { formatFeedbackDate, getUserDetails, getUserName } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import GlobalSearch from '../Common/GlobalSearch';
-import { searchEmployee } from '../../action/search';
+import { globalSearchAPIWithTeam, searchEmployee } from '../../action/search';
 import { getRecognizationBadges, getRecognizationPostListing } from '../../action/recognize';
 import { CreatePost } from './RecognizePost/createPost';
 import { RecognizeList } from './RecognizeListing/recognizeList';
-import rockStar from '../../images/rockstar.svg';
-import teamPlayer from '../../images/team-player.svg';
-import thankYou from '../../images/thank-you.svg';
 import { FameBadgesWall } from './WallOfFame/WallOfFameBadges';
 import { TeamLeaderBoard } from './TeamLeaderBoard/TeamLeaderBoard';
+import LinearLoader from '../Common/Loader';
 
 export const Recognize = (props: any) => {
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
@@ -51,6 +49,7 @@ export const Recognize = (props: any) => {
 	const [isMyPost, setIsMyPost] = useState(false);
 	const [pageSize, setPageSize] = useState(10);
 	const [selectedUser, setSelectedUser] = useState<any>({});
+	const [loader, setLoader] = useState<boolean>(false);
 
 	useEffect(() => {
 		//getAllOrgRecognize();
@@ -62,20 +61,20 @@ export const Recognize = (props: any) => {
 	}, [selectedDateRange]);
 
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
-		return dispatch(searchEmployee(searchStr, page, pageSize));
+		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize,1));
 	};
 	const resetCalendarDate = () => {
 		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
 	};
 
-	const getAllOrgRecognize = (pageIndex = 1, pageSize = 10, isMyPost = false, employeeId = 0) => {
+	const getAllOrgRecognize = (pageIndex = 1, pageSize = 10, isMyPost = false, employeeId = 0, employeeSearch = false) => {
 		const startDate = selectedDateRange?.start?._d || startDateValue; //TODO:: fix this data
 		const endDate = selectedDateRange?.end?._d || new Date();
 		setPageIndex(pageIndex);
 		setIsMyPost(isMyPost);
 		dispatch(
 			getRecognizationPostListing({
-				empId: employeeId,
+				empId: employeeSearch ? employeeId : selectedUser?.employeeId ? selectedUser.employeeId : 0,
 				startDate: formatFeedbackDate(startDate),
 				endDate: formatFeedbackDate(endDate),
 				isMyPost: isMyPost,
@@ -87,11 +86,16 @@ export const Recognize = (props: any) => {
 
 	const onSelectedUser = (user: any) => {
 		setSelectedUser(user.length > 0 ? user[0] : {});
-		getAllOrgRecognize(1, 10, false, user.length > 0 ? user[0].employeeId : 0);
+		getAllOrgRecognize(1, 10, false, user.length > 0 ? user[0].employeeId : 0, true);
 	};
 
 	return (
 		<>
+			{loader && (
+				<Box className='loader-wrap'>
+					<LinearLoader data={true} />
+				</Box>
+			)}
 			<Box className='page-subheader' id='page-recog-subheader'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
@@ -191,6 +195,7 @@ export const Recognize = (props: any) => {
 							<CreatePost
 								getAllOrgRecognize={getAllOrgRecognize}
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser : null}
+								isMyPost={isMyPost}
 							/>
 							<RecognizeList
 								getAllOrgRecognize={getAllOrgRecognize}
@@ -198,6 +203,7 @@ export const Recognize = (props: any) => {
 								isMyPost={isMyPost}
 								canEdit={selectedUser && selectedUser.employeeId ? false : true}
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser : null}
+								setLoader={setLoader}
 							/>
 						</Box>
 						<Box className='recog-post-right'>
@@ -206,10 +212,11 @@ export const Recognize = (props: any) => {
 								startDateValue={startDateValue}
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
 								selectedUserDetail={selectedUser}
-
+								setLoader={setLoader}
 							/>
 							<TeamLeaderBoard
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
+								selectedDateRange={selectedDateRange} startDateValue={startDateValue}
 							/>
 						</Box>
 					</Box>

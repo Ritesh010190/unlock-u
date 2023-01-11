@@ -1,11 +1,11 @@
 import * as actionTypes from '../action/actionTypes';
 
 const INITIAL_STATE = {
-	recognizePostResponse: [],
+	recognizePostResponse: null,
 	recognizeBadges: [],
 	recognizeBadgesMapping: {},
 	recognizePagingInfo: {},
-	fameWallBadgesResponse: [],
+	fameWallBadgesResponse: null,
 	fameBadgesBadgesMapping: {},
 };
 
@@ -14,16 +14,16 @@ export default function recognizeReducer(state = INITIAL_STATE, action) {
 		case actionTypes.GET_RECOGNIZE_LIST_PENDING:
 			return {
 				...state,
-				recognizePostResponse: [],
+				recognizePostResponse: null,
 				recognizePagingInfo: {},
-				recognizePostResponseStatus: false,
+				recognizePostResponseStatus: true,
 			};
 		case actionTypes.GET_RECOGNIZE_LIST_SUCCESS:
 			return {
 				...state,
 				recognizePostResponse: action.payload.entityList,
 				recognizePagingInfo: action.payload.pagingInfo,
-				recognizePostResponseStatus: true,
+				recognizePostResponseStatus: false,
 			};
 		case actionTypes.GET_RECOGNIZE_LIST_FAILED:
 			return {
@@ -36,7 +36,7 @@ export default function recognizeReducer(state = INITIAL_STATE, action) {
 		case actionTypes.GET_FAME_BADGES_PENDING:
 			return {
 				...state,
-				fameWallBadgesResponse: [],
+				fameWallBadgesResponse: null,
 				fameBadgesBadgesMapping: {},
 			};
 		case actionTypes.GET_FAME_BADGES_SUCCESS:

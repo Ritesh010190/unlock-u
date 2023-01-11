@@ -7,7 +7,7 @@ import { ReportsGaugeChart } from '../Reports/HighchartReports/ReportsGaugeChart
 import { Enums } from '../../config/enums';
 import { ReportsLineChart } from '../Reports/HighchartReports/ReportsLineChart';
 import { CHART_COLOR } from '../../config/constant';
-import { confidenceIcon, getUserDetails } from '../../config/utils';
+import { confidenceIcon, getCurrentQuarterAndYear, getUserDetails } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllOkrProgressDetails, getOkrProgressDetails } from '../../action/report';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -22,13 +22,14 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || '';
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || '';
-	const year = getLocalStorageItem('year') || '';
+	//const year = getLocalStorageItem('year') || '';
 	const loginUser = getUserDetails();
 	const [overAllProgress, setOverAllProgress] = React.useState<any>({});
 	const [okrData, setOkrData] = React.useState<any>({});
 	const [myProgress, setMyProgress] = React.useState<any>({});
 	const [fourWeeksDetails, setFourWeeksDetails] = React.useState<any>({});
 	const [maxValueRecord, setMaxValueRecord] = React.useState<any>({});
+	const { organisationCycleId, year } = getCurrentQuarterAndYear();
 
 	useEffect(() => {
 		if (cycleId && cycleEndDate && cycleStartDate) {
@@ -38,13 +39,13 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 
 	const getMyProgress = async () => {
 		let data = {
-			cycleId: Number(cycleId) || 0,
+			cycleId: Number(organisationCycleId) || 0,
 			cycleStartDate: cycleStartDate.split('T')[0],
 			cycleEndDate: cycleEndDate.split('T')[0],
 			teamIds: [],
 			okrNatureIds: [],
 		};
-		let okrData = `empId=${loginUser.employeeId}&cycle=${cycleId}&year=${year}`;
+		let okrData = `empId=${loginUser.employeeId}&cycle=${organisationCycleId}&year=${year}`;
 		const okrDetails: any = await dispatch(getAllOkrProgressDetails(okrData));
 		const apiRes: any = await dispatch(getOkrProgressDetails(data));
 		if (okrDetails && okrDetails.data.status === 200 && apiRes && apiRes.data.status === 200) {

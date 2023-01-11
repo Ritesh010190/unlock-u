@@ -7,7 +7,7 @@ import { MissionVisionIcon } from '../../../config/svg/CommonSvg';
 import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
 import NoTeamMemberImg from '../../../images/no-direct-reportees.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { getMonthDateYear, getUserName } from '../../../config/utils';
+import { getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
 
 export const TeamListRightPanel: React.FC<any> = (props: any) => {
 	const { oneOnOneTeamList, handleRequestOneOnOneCall, handleQuickLaunchCall, handleEmployeeClick } = props;
@@ -82,7 +82,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 			<Box className='team-member-list'>
 				{selectedTeam && selectedTeam?.oneToOneTeamEmployees && selectedTeam?.oneToOneTeamEmployees.length > 0 ? (
 					<>
-						<Box className='team-list-head'>
+						{/* <Box className='team-list-head'>
 							<List component='ul' disablePadding>
 								<ListItem className='team-col1'>
 									<Typography variant='h6' id={'my-team'}>
@@ -91,7 +91,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 								</ListItem>
 								<ListItem className='team-col2'></ListItem>
 							</List>
-						</Box>
+						</Box> */}
 						<Box className='team-list-area'>
 							{selectedTeam?.oneToOneTeamEmployees.map((item: any) => (
 								<Box className='team-list-row' key={`selected_team_employee_${item?.employeeId}`}>
@@ -107,9 +107,16 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 													)}
 												</Box>
 												<Box className='user-info-details'>
-													<Typography variant='h4'>
+													{/* <Typography variant='h4'>
 														{item?.firstName || ''} {item?.lastName || ''}
-													</Typography>
+													</Typography> */}
+													{getFullName(item) && getFullName(item).length > 20 ? (
+														<Tooltip arrow title={getFullName(item) || ''}>
+															<Typography variant='h4'>{getFullName(item).substring(0, 20)}...</Typography>
+														</Tooltip>
+													) : (
+														<Typography variant='h4'>{getFullName(item) || ''}</Typography>
+													)}
 													{item?.emailId && item?.emailId.length > 26 ? (
 														<Tooltip arrow title={item?.emailId || ''}>
 															<Typography variant='subtitle2'>{item?.emailId.substring(0, 26)}...</Typography>
@@ -150,7 +157,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 					</>
 				) : selectedTeam && selectedTeam?.oneToOneTeamEmployees && selectedTeam?.oneToOneTeamEmployees.length === 0 ? (
 					<Box className='no-record'>
-						<Typography variant='h2'>{t('noMemberFound')}</Typography>
+						<Typography variant='h2'>{'No members in this team'}</Typography>
 
 						<AnimatedIcon
 							className='no-record-img'
@@ -165,7 +172,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 				)}
 				{oneOnOneTeamList && oneOnOneTeamList.length === 0 ? (
 					<Box className='no-record'>
-						<Typography variant='h2'>{t('noMemberFound')}</Typography>
+						<Typography variant='h2'>{'No members in this team'}</Typography>
 
 						<AnimatedIcon
 							className='no-record-img'

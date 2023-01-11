@@ -24,7 +24,7 @@ import { Skeleton } from '@material-ui/lab';
 
 export const FameBadgesWall = (props: any) => {
 	const { t } = useTranslation();
-	const [fameWallBadgesData, setFameWallBadgesData] = useState<any[]>([]);
+	const [fameWallBadgesData, setFameWallBadgesData] = useState<any>(null);
 
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
@@ -32,13 +32,18 @@ export const FameBadgesWall = (props: any) => {
 	const { fameWallBadgesResponse } = useSelector((state: any) => state.recognizeReducer);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
-	const handleOpen = (event: any) => {
+	const [badgeUser, setBadgeUser] = useState<any[]>([]);
+
+
+	const handleOpen = (event: any, users:any[]) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
+		setBadgeUser(users)
 	};
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
+		setBadgeUser([])
 	};
 
 	useEffect(() => {
@@ -103,7 +108,9 @@ export const FameBadgesWall = (props: any) => {
 												className='recognize-badge-box'
 												aria-owns={open ? 'mouse-over-popover' : undefined}
 												aria-haspopup='true'
-												onMouseOver={handleOpen}
+												onMouseOver={(e: any) => {
+													handleOpen(e, item.recognitionUserDetails);
+												}}
 												onMouseLeave={handleClose}
 											>
 												<Box className='recognize-badge-icon'>
@@ -126,8 +133,8 @@ export const FameBadgesWall = (props: any) => {
 													children={
 														<>
 															<List>
-																{item.recognitionUserDetails.length > 0 &&
-																	item.recognitionUserDetails.map((fameUserData: any) => {
+																{badgeUser.length > 0 &&
+																	badgeUser.map((fameUserData: any) => {
 																		return (
 																			<ListItem>
 																				<Box className='user-info'>
@@ -151,7 +158,7 @@ export const FameBadgesWall = (props: any) => {
 																						<Typography variant='subtitle2'>{fameUserData.emailId}</Typography>
 																					</Box>
 																				</Box>
-																				<Box className='recognize-badge-count'>4</Box>
+																				<Box className='recognize-badge-count'>{fameUserData.count}</Box>
 																			</ListItem>
 																		);
 																	})}
@@ -174,7 +181,7 @@ export const FameBadgesWall = (props: any) => {
 						);
 					})}
 				</Box>
-			) : (
+			) : fameWallBadgesData && fameWallBadgesData.length === 0 ? (
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography variant='h2'>{t('noBadgesReceived')}</Typography>
@@ -221,6 +228,8 @@ export const FameBadgesWall = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
+			) : (
+				<></>
 			)}
 		</Box>
 	);
