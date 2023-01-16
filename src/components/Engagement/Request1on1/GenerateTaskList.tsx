@@ -59,7 +59,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 
 							{isOther ? (
 								<></>
-							) : task?.openEditMode && task?.taskName && task?.taskName.trim() ? (
+							) : task?.isEditMode && task?.taskName && task?.taskName.trim() ? (
 								<Box className='accomplish-task-actions'>
 									<OKRButton
 										className='acc-task-cancel-btn'

@@ -172,6 +172,7 @@ export const LaunchTemplate = (props: any) => {
 		}
 	};
 
+	// Not in Use
 	const handleEditMode = (e: any, index: number, allTasks: any) => {
 		const tasksCopy = [...allTasks];
 		if (!tasksCopy[index].isCompleted) {
@@ -184,10 +185,9 @@ export const LaunchTemplate = (props: any) => {
 		const tasksCopy = [...allTasks];
 		if (tasksCopy[taskIndex].openEditMode && !tasksCopy[taskIndex].isEditMode) {
 			tasksCopy[taskIndex].openEditMode = false;
+			// console.log('handleBlurTask ===> ', tasksCopy);
+			setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 		}
-		// console.log('handleBlurTask ===> ', tasksCopy);
-		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
-		// setAllTasks(tasksCopy);
 	};
 	const handleCancelUpdate = (e: any, index: number, allTasks: any) => {
 		const { myTasks } = openLaunchForm?.details?.tasksDetails || [];
