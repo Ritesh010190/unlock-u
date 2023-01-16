@@ -6,10 +6,13 @@ import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
 import { DocumentIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
-import { getMonthDateYear, getUserName } from '../../../config/utils';
+import { formatOneOnOneRequestDate, getMonthDateYear, getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon } from '../../../config/svg/Action';
 import { OneOnOneTaskList } from './OneOnOneTaskList';
+import { Enums } from '../../../config/enums';
+import { createTaskForOneOnOne } from '../../../action/oneOnOneRequest';
+import AlertDialog from '../../Common/Dialog';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -23,32 +26,50 @@ export const LaunchTemplate = (props: any) => {
 		handleSaveLaunchEditRequestAPICall,
 		isLaunchFormEdited,
 		setIsLaunchFormEdited,
+		addUpdateTask,
+		handleCompleteTask,
+		handleConfirmDeleteTaskClick,
 	} = props;
 	const { t } = useTranslation();
+	const staticErrorObj = {
+		error: false,
+		helperText: '',
+		type: '',
+	};
 
-	const [formDetails, setFormDetails] = useState<any>();
+	const [formDetails, setFormDetails] = useState<any>({
+		taskName: '',
+		taskDueDate: null, // new Date(),
+	});
+	const [completeByDate, setCompleteBy] = useState<any>(null);
+	const [taskDueDateError, setTaskDueDateError] = useState<any>(staticErrorObj);
+	const [taskNameError, setTaskNameError] = useState<any>(staticErrorObj);
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
 
 	useEffect(() => {
 		if (openLaunchForm && openLaunchForm?.open && openLaunchForm?.details) {
-			const { myNotes, otherNotes } = openLaunchForm?.details?.notesDetails || {};
-			// console.log('notesDetails ===> ', myNotes, otherNotes);
+			const { notesDetails, tasksDetails, isTaskAddUpdated } = openLaunchForm?.details || {};
+			const { myNotes, otherNotes } = notesDetails || {};
 			const oneToOnePublicNotesData =
 				myNotes && myNotes.length > 0 ? myNotes.find((item: any) => !item.isPrivate) : null;
 			const oneToOnePrivateNotesData =
 				myNotes && myNotes.length > 0 ? myNotes.find((item: any) => item.isPrivate) : null;
-			const notesData = {
-				publicNoteId: oneToOnePublicNotesData?.noteId || 0,
-				oneToOnePublicNotes: oneToOnePublicNotesData?.description || '',
-				privateNoteId: oneToOnePrivateNotesData?.noteId || 0,
-				oneToOnePrivateNotes: oneToOnePrivateNotesData?.description || '',
-			};
-			// console.log('notesData ===> ', notesData);
+			const notesData = isTaskAddUpdated
+				? { ...formDetails, tasksDetails: { ...tasksDetails } }
+				: {
+						publicNoteId: oneToOnePublicNotesData?.noteId || 0,
+						oneToOnePublicNotes: oneToOnePublicNotesData?.description || '',
+						privateNoteId: oneToOnePrivateNotesData?.noteId || 0,
+						oneToOnePrivateNotes: oneToOnePrivateNotesData?.description || '',
+				  };
+
 			setFormDetails({
 				...openLaunchForm?.details,
 				...notesData,
 				otherNotes: otherNotes && otherNotes.length > 0 ? otherNotes.filter((item: any) => !item?.isPrivate) : [],
 			});
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openLaunchForm]);
 
 	const handleTitleChange = (e: any) => {
@@ -75,213 +96,355 @@ export const LaunchTemplate = (props: any) => {
 		// 	});
 		// }
 	};
-	// console.log('LaunchTemplate', openLaunchForm, formDetails);
-	// console.log('LaunchTemplate ==> currentUser ===>', currentUser);
-	// console.log('LaunchTemplate ==> userDetail ===>', userDetail);
+	const handleTaskOnChange = (e: any) => {
+		e.preventDefault();
+		const { name, value } = e?.target || {};
+		// setIsLaunchFormEdited(true);
+		setTaskNameError(staticErrorObj);
+		setFormDetails({ ...formDetails, [name]: value });
+	};
+	const handleAddTaskDueDateChange = (value: any) => {
+		// setIsLaunchFormEdited(true);
+		setTaskDueDateError(staticErrorObj);
+		setFormDetails({ ...formDetails, taskDueDate: value });
+	};
+	const validateCreateTask = (taskName: any, taskDueDate: any) => {
+		if (!taskName) {
+			return false;
+		} else if (taskName && !taskName.trim()) {
+			setTaskNameError({
+				error: true,
+				type: 'taskName',
+				helperText: 'Please enter task name',
+			});
+			return false;
+		}
+		if (!taskDueDate) {
+			setTaskDueDateError({
+				type: 'taskDueDate',
+				helperText: 'Please select due date',
+			});
+			return false;
+		} else {
+			return true;
+		}
+	};
+	const handleCancelTask = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setCompleteBy(null);
+		setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
+	};
+	const handleAddNewTask = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		if (validateCreateTask(formDetails?.taskName, formDetails?.taskDueDate)) {
+			setTaskDueDateError(staticErrorObj);
+			setTaskNameError(staticErrorObj);
+			const newTask = {
+				goalId: formDetails?.oneToOneDetailId || Enums.ZERO,
+				taskName: formDetails?.taskName ? formDetails?.taskName.trim() : '',
+				dueDate: formatOneOnOneRequestDate(formDetails?.taskDueDate || new Date()),
+				goalTypeId: Enums.THREE,
+				taskType: Enums.THREE,
+				isCompleted: false,
+			};
+			// console.log('newTask ===>', newTask);
+			addUpdateTask(newTask, false, openLaunchForm?.details || formDetails);
+			setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
+			setCompleteBy(null);
+		}
+	};
+
+	const handleDeleteTask = (e: any, task: any, oneOnOneDetails: any) => {
+		setOpenDeleteDialog({ open: true, details: { task, oneOnOneDetails } });
+	};
+	const handleDialogCancelClick = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 2) {
+			const { task, oneOnOneDetails } = openDeleteDialog?.details || {};
+			if (task?.taskId) {
+				setOpenDeleteDialog({ open: false, details: null });
+				handleConfirmDeleteTaskClick(e, task, oneOnOneDetails);
+			}
+		} else {
+			setOpenDeleteDialog({ open: false, details: null });
+		}
+	};
+
+	const handleEditMode = (e: any, index: number, allTasks: any) => {
+		const tasksCopy = [...allTasks];
+		if (!tasksCopy[index].isCompleted) {
+			tasksCopy[index].openEditMode = true;
+			// console.log('handleEditMode ===> ', tasksCopy);
+			setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
+		}
+	};
+	const handleBlurTask = (e: any, taskIndex: any, allTasks: any) => {
+		const tasksCopy = [...allTasks];
+		if (tasksCopy[taskIndex].openEditMode && !tasksCopy[taskIndex].isEditMode) {
+			tasksCopy[taskIndex].openEditMode = false;
+		}
+		// console.log('handleBlurTask ===> ', tasksCopy);
+		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
+		// setAllTasks(tasksCopy);
+	};
+	const handleCancelUpdate = (e: any, index: number, allTasks: any) => {
+		const { myTasks } = openLaunchForm?.details?.tasksDetails || [];
+		const tasksCopy = [...allTasks];
+		tasksCopy[index].taskName = myTasks[index].taskName;
+		tasksCopy[index].isEditMode = false;
+		tasksCopy[index].openEditMode = false;
+		tasksCopy.map((task: any) => {
+			task.disabled = false;
+		});
+		// console.log('handleCancelUpdate ===> ', tasksCopy);
+		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
+	};
+	const handleTaskChange = (e: any, index: number, allTasks: any) => {
+		const tasksCopy = [...allTasks];
+		const { value } = e.target;
+		tasksCopy[index].taskName = value;
+		tasksCopy[index].isEditMode = true;
+		tasksCopy.map((task: any) => {
+			if (!task.isEditMode) {
+				task.disabled = true;
+			}
+		});
+		// console.log('handleTaskChange ===> ', tasksCopy);
+		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
+	};
 
 	return (
-		<Box className='launch-template'>
-			<Box className='launch-template-row'>
-				<TextField
-					fullWidth
-					className={`helperText-bottom ${openLaunchForm?.details?.isReciver ? 'disabled-title' : ''}`}
-					label={
-						<Fragment>
-							<TitleIcon /> {t('titleLabel')}
-						</Fragment>
-					}
-					placeholder={t('addTitle')}
-					name='title'
-					value={formDetails?.title || ''}
-					onChange={handleTitleChange}
-					error={oneToOneTitleOnLaunchError?.error || false}
-					helperText={
-						(oneToOneTitleOnLaunchError?.error && (
-							<>
-								<ErrorIcon />
-								{oneToOneTitleOnLaunchError?.helperText || ''}
-							</>
-						)) ||
-						''
-					}
-					InputLabelProps={{
-						shrink: true,
-					}}
-					InputProps={{
-						'aria-label': t('titleLabel'),
-						disableUnderline: true,
-						readOnly: openLaunchForm?.details?.isReciver,
-					}}
-				/>
-			</Box>
-			<Box className='launch-template-row'>
-				{openLaunchForm?.details?.isReciver ? (
-					<>
-						<FormLabel className='disabled-label'>
-							<DocumentIcon /> {t('agendaLabel')}
-						</FormLabel>
-						<Box className='launch-agenda-content'>
-							<Box className='long-text contributor-notes'>
-								<Box dangerouslySetInnerHTML={{ __html: formDetails?.oneToOneRemark || '' }}></Box>
-							</Box>
-						</Box>
-					</>
-				) : (
-					<>
-						<FormLabel>
-							<DocumentIcon /> {t('agendaLabel')}
-						</FormLabel>
-						<CkEditor
-							{...props}
-							className={'inactive' || ''}
-							value={formDetails?.oneToOneRemark || ''}
-							skipBlankCheck={true}
-							handleEditorChange={(value: string) => {
-								handleAgendaChange(value, 'oneToOneRemark');
-							}}
-							editorId={`requestOneOnOneAgendaOnLaunch`}
-							removedPlugins={roleRemovePlugin}
-							placeHolderText={t('writeAgendaLabel')}
-						/>
-					</>
-				)}
-			</Box>
-			<Box className='launch-template-row'>
-				<Box className='user-head'>
-					<Box className='user-col'>
-						<Box className='user-info v-center'>
-							<Box className='user-img'>
-								{/* <Avatar className='avatar-default'>SG</Avatar> */}
-								{Boolean(userDetail?.imagePath) ? (
-									<Avatar
-										className='avatar-default'
-										alt={`${userDetail?.firstName} ${userDetail?.lastName}`}
-										src={userDetail?.imagePath}
-									/>
-								) : (
-									<Avatar>{getUserName(userDetail)}</Avatar>
-								)}
-							</Box>
-							<Box className='user-info-details'>
-								<Typography variant='h4'>
-									{userDetail?.firstName || ''} {userDetail?.lastName || ''}
-								</Typography>
-							</Box>
-							<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
-							{/* <Typography variant='h6'>
-								Last updated:{' '}
-								{formDetails?.updatedOn
-									? getMonthDateYear(formDetails?.updatedOn)
-									: formDetails?.createdOn
-									? getMonthDateYear(formDetails?.createdOn)
-									: ''}
-							</Typography> */}
-						</Box>
-					</Box>
-					<Box className='user-col'>
-						<Box className='user-info v-center'>
-							<Box className='user-img'>
-								{/* <Avatar className='avatar-default'>SG</Avatar> */}
-								{Boolean(openLaunchForm?.details?.imagePath) ? (
-									<Avatar
-										className='avatar-default'
-										alt={`${openLaunchForm?.details?.firstName} ${openLaunchForm?.details?.lastName}`}
-										src={openLaunchForm?.details.imagePath}
-									/>
-								) : (
-									<Avatar>{getUserName(openLaunchForm?.details)}</Avatar>
-								)}
-							</Box>
-							<Box className='user-info-details'>
-								<Typography variant='h4'>
-									{openLaunchForm?.details?.firstName || ''} {openLaunchForm?.details?.lastName || ''}
-								</Typography>
-							</Box>
-
-							{/* <Typography variant='h6'>
-								Last updated:{' '}
-								{formDetails?.updatedOn
-									? getMonthDateYear(formDetails?.updatedOn)
-									: formDetails?.createdOn
-									? getMonthDateYear(formDetails?.createdOn)
-									: ''}
-							</Typography> */}
-						</Box>
-					</Box>
+		<>
+			<Box className='launch-template'>
+				<Box className='launch-template-row'>
+					<TextField
+						fullWidth
+						className={`helperText-bottom ${openLaunchForm?.details?.isReciver ? 'disabled-title' : ''}`}
+						label={
+							<Fragment>
+								<TitleIcon /> {t('titleLabel')}
+							</Fragment>
+						}
+						placeholder={t('addTitle')}
+						name='title'
+						value={formDetails?.title || ''}
+						onChange={handleTitleChange}
+						error={oneToOneTitleOnLaunchError?.error || false}
+						helperText={
+							(oneToOneTitleOnLaunchError?.error && (
+								<>
+									<ErrorIcon />
+									{oneToOneTitleOnLaunchError?.helperText || ''}
+								</>
+							)) ||
+							''
+						}
+						InputLabelProps={{
+							shrink: true,
+						}}
+						InputProps={{
+							'aria-label': t('titleLabel'),
+							disableUnderline: true,
+							readOnly: openLaunchForm?.details?.isReciver,
+						}}
+					/>
 				</Box>
-				<Box className='user-content white-box'>
-					<Box className='user-col'>
-						<Box className='user-content-row one-on-one-task'>
-							<Typography variant='h4'>{t('tasksLabel')}</Typography>
-							<OneOnOneTaskList {...props} />
-						</Box>
-						<Box className='user-content-row'>
-							<Typography variant='h4'>{t('notesLabel')}</Typography>
-							<CkEditor
-								{...props}
-								className={'inactive' || ''}
-								value={formDetails?.oneToOnePublicNotes || ''}
-								skipBlankCheck={true}
-								handleEditorChange={(value: string) => {
-									handleAgendaChange(value, 'oneToOnePublicNotes');
-								}}
-								editorId={`oneToOnePublicNotes`}
-								removedPlugins={roleRemovePlugin}
-								placeHolderText={t('writeNotes')}
-							/>
-						</Box>
-						<Box className='user-content-row'>
-							<Typography variant='h4'>{t('privateNotes')}</Typography>
-							<CkEditor
-								{...props}
-								className={'inactive' || ''}
-								value={formDetails?.oneToOnePrivateNotes || ''}
-								skipBlankCheck={true}
-								handleEditorChange={(value: string) => {
-									handleAgendaChange(value, 'oneToOnePrivateNotes');
-								}}
-								editorId={`oneToOnePrivateNotes`}
-								removedPlugins={roleRemovePlugin}
-								placeHolderText={t('writeNotes')}
-							/>
-						</Box>
-					</Box>
-					<Box className='user-col'>
-						<Box className='user-content-row one-on-one-task'>
-							<Typography variant='h4'>{t('tasksLabel')}</Typography>
-							<OneOnOneTaskList {...props} />
-						</Box>
-						{formDetails && formDetails?.otherNotes && formDetails?.otherNotes?.length > 0 ? (
-							<Box className='user-content-row'>
-								<Typography variant='h4'>Notes</Typography>
-								<Box className='contributor-notes'>
-									{formDetails?.otherNotes?.map((item: any, index: number) => (
-										<Box className='long-text' key={`other_user_notes_${item?.noteId}`}>
-											<Box
-												//variant='h4'
-												dangerouslySetInnerHTML={{ __html: item?.description || '' }}
-											></Box>
-										</Box>
-									))}
+				<Box className='launch-template-row'>
+					{openLaunchForm?.details?.isReciver ? (
+						<>
+							<FormLabel className='disabled-label'>
+								<DocumentIcon /> {t('agendaLabel')}
+							</FormLabel>
+							<Box className='launch-agenda-content'>
+								<Box className='long-text contributor-notes'>
+									<Box dangerouslySetInnerHTML={{ __html: formDetails?.oneToOneRemark || '' }}></Box>
 								</Box>
 							</Box>
-						) : (
-							<Box className='no-record-meeting'>
-								<Typography variant='h2'>{t('noNotesMainHead')}</Typography>
-								<Typography>{t('noNotesDes')}</Typography>
+						</>
+					) : (
+						<>
+							<FormLabel>
+								<DocumentIcon /> {t('agendaLabel')}
+							</FormLabel>
+							<CkEditor
+								{...props}
+								className={'inactive' || ''}
+								value={formDetails?.oneToOneRemark || ''}
+								skipBlankCheck={true}
+								handleEditorChange={(value: string) => {
+									handleAgendaChange(value, 'oneToOneRemark');
+								}}
+								editorId={`requestOneOnOneAgendaOnLaunch`}
+								removedPlugins={roleRemovePlugin}
+								placeHolderText={t('writeAgendaLabel')}
+							/>
+						</>
+					)}
+				</Box>
+				<Box className='launch-template-row'>
+					<Box className='user-head'>
+						<Box className='user-col'>
+							<Box className='user-info v-center'>
+								<Box className='user-img'>
+									{/* <Avatar className='avatar-default'>SG</Avatar> */}
+									{Boolean(userDetail?.imagePath) ? (
+										<Avatar
+											className='avatar-default'
+											alt={`${userDetail?.firstName} ${userDetail?.lastName}`}
+											src={userDetail?.imagePath}
+										/>
+									) : (
+										<Avatar>{getUserName(userDetail)}</Avatar>
+									)}
+								</Box>
+								<Box className='user-info-details'>
+									<Typography variant='h4'>
+										{userDetail?.firstName || ''} {userDetail?.lastName || ''}
+									</Typography>
+								</Box>
+								<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
+								{/* <Typography variant='h6'>
+								Last updated:{' '}
+								{formDetails?.updatedOn
+									? getMonthDateYear(formDetails?.updatedOn)
+									: formDetails?.createdOn
+									? getMonthDateYear(formDetails?.createdOn)
+									: ''}
+							</Typography> */}
 							</Box>
-						)}
+						</Box>
+						<Box className='user-col'>
+							<Box className='user-info v-center'>
+								<Box className='user-img'>
+									{/* <Avatar className='avatar-default'>SG</Avatar> */}
+									{Boolean(openLaunchForm?.details?.imagePath) ? (
+										<Avatar
+											className='avatar-default'
+											alt={`${openLaunchForm?.details?.firstName} ${openLaunchForm?.details?.lastName}`}
+											src={openLaunchForm?.details.imagePath}
+										/>
+									) : (
+										<Avatar>{getUserName(openLaunchForm?.details)}</Avatar>
+									)}
+								</Box>
+								<Box className='user-info-details'>
+									<Typography variant='h4'>
+										{openLaunchForm?.details?.firstName || ''} {openLaunchForm?.details?.lastName || ''}
+									</Typography>
+								</Box>
+
+								{/* <Typography variant='h6'>
+								Last updated:{' '}
+								{formDetails?.updatedOn
+									? getMonthDateYear(formDetails?.updatedOn)
+									: formDetails?.createdOn
+									? getMonthDateYear(formDetails?.createdOn)
+									: ''}
+							</Typography> */}
+							</Box>
+						</Box>
+					</Box>
+					<Box className='user-content white-box'>
+						<Box className='user-col'>
+							<Box className='user-content-row one-on-one-task'>
+								<Typography variant='h4'>{t('tasksLabel')}</Typography>
+								<OneOnOneTaskList
+									openLaunchForm={openLaunchForm}
+									formDetails={formDetails}
+									handleTaskOnChange={handleTaskOnChange}
+									handleCancelTask={handleCancelTask}
+									handleAddNewTask={handleAddNewTask}
+									handleAddTaskDueDateChange={handleAddTaskDueDateChange}
+									completeByDate={completeByDate}
+									setCompleteBy={setCompleteBy}
+									taskDueDateError={taskDueDateError}
+									taskNameError={taskNameError}
+									handleCompleteTask={handleCompleteTask}
+									handleDeleteTask={handleDeleteTask}
+									handleEditMode={handleEditMode}
+									handleBlurTask={handleBlurTask}
+									handleTaskChange={handleTaskChange}
+									handleCancelUpdate={handleCancelUpdate}
+								/>
+							</Box>
+							<Box className='user-content-row'>
+								<Typography variant='h4'>{t('notesLabel')}</Typography>
+								<CkEditor
+									{...props}
+									className={'inactive' || ''}
+									value={formDetails?.oneToOnePublicNotes || ''}
+									skipBlankCheck={true}
+									handleEditorChange={(value: string) => {
+										handleAgendaChange(value, 'oneToOnePublicNotes');
+									}}
+									editorId={`oneToOnePublicNotes`}
+									removedPlugins={roleRemovePlugin}
+									placeHolderText={t('writeNotes')}
+								/>
+							</Box>
+							<Box className='user-content-row'>
+								<Typography variant='h4'>{t('privateNotes')}</Typography>
+								<CkEditor
+									{...props}
+									className={'inactive' || ''}
+									value={formDetails?.oneToOnePrivateNotes || ''}
+									skipBlankCheck={true}
+									handleEditorChange={(value: string) => {
+										handleAgendaChange(value, 'oneToOnePrivateNotes');
+									}}
+									editorId={`oneToOnePrivateNotes`}
+									removedPlugins={roleRemovePlugin}
+									placeHolderText={t('writeNotes')}
+								/>
+							</Box>
+						</Box>
+						<Box className='user-col'>
+							<Box className='user-content-row one-on-one-task'>
+								<Typography variant='h4'>{t('tasksLabel')}</Typography>
+								<OneOnOneTaskList openLaunchForm={openLaunchForm} formDetails={formDetails} isOther={true} />
+							</Box>
+							{formDetails && formDetails?.otherNotes && formDetails?.otherNotes?.length > 0 ? (
+								<Box className='user-content-row'>
+									<Typography variant='h4'>Notes</Typography>
+									<Box className='contributor-notes'>
+										{formDetails?.otherNotes?.map((item: any, index: number) => (
+											<Box className='long-text' key={`other_user_notes_${item?.noteId}`}>
+												<Box
+													//variant='h4'
+													dangerouslySetInnerHTML={{ __html: item?.description || '' }}
+												></Box>
+											</Box>
+										))}
+									</Box>
+								</Box>
+							) : (
+								<Box className='no-record-meeting'>
+									<Typography variant='h2'>{t('noNotesMainHead')}</Typography>
+									<Typography>{t('noNotesDes')}</Typography>
+								</Box>
+							)}
+						</Box>
 					</Box>
 				</Box>
+				<Box className='launch-template-row launch-template-btn-action'>
+					<OKRButton handleClick={handleBackButtonOnClick} className={'btn-link'} text={t('cancelBtn')} />
+					<OKRButton
+						handleClick={handleSaveLaunchEditRequestClick}
+						className={'btn-primary'}
+						text={openLaunchForm?.type !== 'LaunchEdit' ? t('saveBtn') : t('update')}
+					/>
+				</Box>
 			</Box>
-			<Box className='launch-template-row launch-template-btn-action'>
-				<OKRButton handleClick={handleBackButtonOnClick} className={'btn-link'} text={t('cancelBtn')} />
-				<OKRButton
-					handleClick={handleSaveLaunchEditRequestClick}
-					className={'btn-primary'}
-					text={openLaunchForm?.type !== 'LaunchEdit' ? t('saveBtn') : t('update')}
+			{openDeleteDialog && openDeleteDialog?.open && (
+				<AlertDialog
+					module='deleteMyObjective'
+					message={t('taskDeleteMessage')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={openDeleteDialog?.open}
 				/>
-			</Box>
-		</Box>
+			)}
+		</>
 	);
 };

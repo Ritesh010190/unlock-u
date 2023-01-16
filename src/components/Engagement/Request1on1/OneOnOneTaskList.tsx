@@ -1,153 +1,274 @@
-import React, { useState, useEffect } from 'react';
-import { Box, Checkbox, InputAdornment, TextField, Typography } from '@material-ui/core';
+import React from 'react';
+import { Box, InputAdornment, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
-import { BorderCheckboxIcon, CalendarIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
-import { AddIconSvg, DeleteIcon } from '../../../config/svg/CommonSvg';
+import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import noRecordImg from '../../../images/no-found-notes.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { Enums } from '../../../config/enums';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { GenerateTaskList } from './GenerateTaskList';
+
 export const OneOnOneTaskList: React.FC<any> = (props: any) => {
+	const {
+		isOther = false,
+		openLaunchForm,
+		formDetails,
+		handleTaskOnChange,
+		handleCancelTask,
+		handleAddNewTask,
+		handleAddTaskDueDateChange,
+		completeByDate,
+		setCompleteBy,
+		taskDueDateError,
+		taskNameError,
+		handleCompleteTask,
+		handleDeleteTask,
+		handleEditMode,
+		handleBlurTask,
+		handleTaskChange,
+		handleCancelUpdate,
+	} = props;
 	const { t } = useTranslation();
+	const currentCycleDetails = getLocalStorageItem('currentCycle');
+	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
+	const startDateValue = new Date();
+	// startDateValue.setMonth(startDateValue.getMonth() - 12);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
+
+	const handleTaskOnEnter = (e: any, task: any) => {
+		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
+			// handleTaskUpdate(task);
+		}
+	};
 
 	return (
 		<>
-			<Box className='one-on-one-task-row task-head-row'>
-				<Box className='ans-box'>
-					<TextField
-						fullWidth
-						className={`accomplish-answer ${props.editorText ? 'accomplish-ans-edit' : ''}`}
-						id='accomplish-answer'
-						placeholder={t('Create a Task')}
-						//value={editorText}
-						//onChange={handleTaskOnChange}
-						InputProps={{
-							startAdornment: (
-								<InputAdornment position='start'>
-									<AddIconSvg />
-								</InputAdornment>
-							),
-							'aria-label': t('formNamePlaceHolder'),
-							disableUnderline: true,
-						}}
-						InputLabelProps={{
-							shrink: true,
-						}}
-					/>
-					<Box className='accomplish-task-actions'>
-						<OKRButton
-							className='acc-task-cancel-btn'
-							id={'acc-task-cancel-btn'}
-							icon={<CancelIcon />}
-							handleClick={(e) => {
-								e.preventDefault();
-								e.stopPropagation();
-								//handleCancelTask();
-							}}
-						/>
-						<OKRButton
-							className={`acc-task-save-btn ${(!props.editorText || props.editorText.trim() === '') && 'btn-disabled'}`}
-							id={'acc-task-save-btn'}
-							icon={<TickIcon />}
-							// disabled={showEditor && disableBtn === true}
-							handleClick={(e: any) => {
-								//handleAddNewTask();
-							}}
-						/>
-					</Box>
-				</Box>
-
-				<Box className='set-timeline-area'>
-					<Box className='calender-date'>
-						<Box className='timeline-field'>
-							<Box className='calendar-btn'>
-								<OKRButton text={t('dueDateText')} icon={<CalendarIcon />} />
-							</Box>
-						</Box>
-					</Box>
-				</Box>
-			</Box>
-			<Box className='count-head'>
-				<Box className='count-head-no-task'>
-					<Box className='no-task-img'>
-						<AnimatedIcon
-							className='no-record-img'
-							width={'100'}
-							type='image/svg+xml'
-							alt={'No Task'}
-							imagePath={noRecordImg}
-						/>
-					</Box>
-					<Box className='no-task-content'>
-						<Typography variant='h6'>{t('noTaskCreated')}</Typography>
-						<Typography variant='h6'>{t('noTaskDes')}</Typography>
-					</Box>
-				</Box>
-
-				<Box className='count-head-text'>
-					<Typography variant='h6'>{t('taskCompletedText', { currentTask: 1, totalTask: 10 })}</Typography>
-				</Box>
-			</Box>
-
-			<Box className='accomplish-task'>
-				<Box className='one-on-one-task-row'>
+			{isOther ? (
+				<></>
+			) : (
+				<Box className='one-on-one-task-row task-head-row'>
 					<Box className='ans-box'>
-						{/* canCheckInEdit add class 'not-editable' */}
-						<Box className={`accomplish-ans-box `}>
-							{/* task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : '' */}
-							<Box className={`accomplish-task-box`}>
-								<>
-									<Checkbox
-										className='task-checkbox'
-										icon={<BorderCheckboxIcon />}
-										checkedIcon={<CheckedIcon />}
-										aria-label='Task Checkbox'
-									/>
-									{/* `accomplish-answer ${task.isEditMode ? 'accomplish-ans-edit' : ''}` */}
-									<TextField
-										className={`accomplish-answer `}
-										id='accomplish-answer'
-										placeholder={t('Add Task')}
-										//value={task.taskName}
-										multiline
-									/>
-								</>
+						<TextField
+							fullWidth
+							className={`accomplish-answer ${formDetails?.taskName ? 'accomplish-ans-edit' : ''}`}
+							name={'taskName'}
+							placeholder={t('Create a Task')}
+							value={formDetails?.taskName}
+							onChange={handleTaskOnChange}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										<AddIconSvg />
+									</InputAdornment>
+								),
+								'aria-label': t('formNamePlaceHolder'),
+								disableUnderline: true,
+							}}
+							InputLabelProps={{
+								shrink: true,
+							}}
+							error={taskNameError?.error || false}
+							helperText={
+								(taskNameError?.error && (
+									<>
+										<ErrorIcon />
+										{taskNameError?.helperText || ''}
+									</>
+								)) ||
+								''
+							}
+						/>
+						{formDetails?.taskName && formDetails?.taskName?.trim() && formDetails?.taskDueDate ? (
+							<Box className='accomplish-task-actions'>
+								<OKRButton
+									className='acc-task-cancel-btn'
+									id={'acc-task-cancel-btn'}
+									icon={<CancelIcon />}
+									handleClick={handleCancelTask}
+								/>
+								<OKRButton
+									className={`acc-task-save-btn ${
+										(!props.editorText || props.editorText.trim() === '') && 'btn-disabled'
+									}`}
+									id={'acc-task-save-btn'}
+									icon={<TickIcon />}
+									// disabled={showEditor && disableBtn === true}
+									handleClick={handleAddNewTask}
+								/>
+							</Box>
+						) : (
+							<></>
+						)}
+					</Box>
 
-								<Box className='accomplish-task-actions'>
-									<OKRButton
-										className='acc-task-cancel-btn'
-										id='acc-task-cancel-btn'
-										icon={<CancelIcon />}
-										// handleClick={(e) => {
-										// 	handleCancelUpdate(e, index);
-										// }}
+					<Box className='set-timeline-area'>
+						<Box className='calender-date'>
+							<Box className='timeline-field'>
+								<Box className='calendar-btn'>
+									<ReactDateRangePicker
+										type={'OneOnOneTask'}
+										startDateValue={null}
+										selectedCycleDetails={curCycleData || {}}
+										minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
+										// minimumDate={
+										// 	userDetail && userDetail?.organisationCreatedOnDate
+										// 		? new Date(userDetail?.organisationCreatedOnDate)
+										// 		: startDateValue
+										// 		? new Date(startDateValue)
+										// 		: new Date()
+										// }
+										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+										handleDateSelection={(
+											range: any,
+											start: any,
+											end: any,
+											selectionType: any,
+											isCycleChanged: any
+										) => {
+											range && setCompleteBy(range);
+											start && handleAddTaskDueDateChange(start);
+										}}
+										isDateRangeTextFieldVisible={true}
+										isOnlyDueDateVisible={false}
+										allCycleDetails={[]}
+										isCycleVisible={false}
+										isEndOfMonthVisible={false}
+										numberOfCalendars={Enums.ONE}
+										selectionType={'single'}
+										selectedDateRange={completeByDate}
+										setSelectedDateRange={setCompleteBy}
+										placeholderText={t('selectedDate')}
+										isDatePickerDisable={false}
 									/>
-									<OKRButton
-										className='acc-task-save-btn'
-										id='acc-task-save-btn'
-										icon={<TickIcon />}
-										// handleClick={(e) => {
-										// 	handleTaskUpdate(task);
-										// }}
-									/>
+
+									{taskDueDateError?.type === 'taskDueDate' && taskDueDateError?.helperText ? (
+										<Typography className='error-field'>
+											<ErrorIcon /> {taskDueDateError?.helperText}
+										</Typography>
+									) : (
+										<></>
+									)}
 								</Box>
 							</Box>
-
-							<Box className='set-timeline-area'>
-								<Box className='calender-date'>
-									<Box className='timeline-field'>
-										<Box className='calendar-btn'>
-											<OKRButton tooltipClassName='tooltip-layout3' text={`Jan 24,2023`} icon={<CalendarIcon />} />
-										</Box>
-									</Box>
-								</Box>
-							</Box>
-
-							<OKRButton className='delete-btn' icon={<DeleteIcon />} />
 						</Box>
 					</Box>
 				</Box>
-			</Box>
+			)}
+			{!isOther &&
+			formDetails?.tasksDetails &&
+			formDetails?.tasksDetails?.myTasks &&
+			formDetails?.tasksDetails?.myTasks.length ? (
+				<>
+					<Box className='count-head'>
+						<Box className='count-head-text'>
+							<Typography variant='h6'>
+								{t('taskCompletedText', {
+									currentTask: formDetails?.tasksDetails?.myTasks.filter((item: any) => item.isCompleted)?.length,
+									totalTask: formDetails?.tasksDetails?.myTasks.length,
+								})}
+							</Typography>
+						</Box>
+					</Box>
+					{formDetails?.tasksDetails?.myTasks.map((record: any, index: number) => (
+						<GenerateTaskList
+							t={t}
+							isOther={isOther}
+							task={record}
+							taskIndex={index}
+							handleTaskOnEnter={handleTaskOnEnter}
+							handleCancelUpdate={(e: any, taskIndex: number) =>
+								handleCancelUpdate(e, taskIndex, formDetails?.tasksDetails?.myTasks)
+							}
+							handleBlurTask={(e: any, taskIndex: number) =>
+								handleBlurTask(e, taskIndex, formDetails?.tasksDetails?.myTasks)
+							}
+							handleEditMode={(e: any, taskIndex: number) =>
+								handleEditMode(e, taskIndex, formDetails?.tasksDetails?.myTasks)
+							}
+							handleDeleteTask={(e: any) => {
+								handleDeleteTask(e, record, openLaunchForm?.details || formDetails);
+							}}
+							handleTaskChange={(e: any, taskIndex: number) =>
+								handleTaskChange(e, taskIndex, formDetails?.tasksDetails?.myTasks)
+							}
+							handleCompleteTask={(e: any) =>
+								handleCompleteTask(
+									e,
+									record,
+									formDetails?.tasksDetails?.myTasks,
+									openLaunchForm?.details || formDetails
+								)
+							}
+						/>
+					))}
+				</>
+			) : (!isOther && !formDetails?.tasksDetails) ||
+			  (!isOther && formDetails?.tasksDetails?.myTasks && formDetails?.tasksDetails?.myTasks.length === 0) ? (
+				<Box className='count-head'>
+					<Box className='count-head-no-task'>
+						<Box className='no-task-img'>
+							<AnimatedIcon
+								className='no-record-img'
+								width={'100'}
+								type='image/svg+xml'
+								alt={'No Task'}
+								imagePath={noRecordImg}
+							/>
+						</Box>
+						<Box className='no-task-content'>
+							<Typography variant='h6'>{t('noTaskCreated')}</Typography>
+							<Typography variant='h6'>{t('noTaskDes')}</Typography>
+						</Box>
+					</Box>
+				</Box>
+			) : (
+				<></>
+			)}
+			{isOther &&
+			formDetails?.tasksDetails &&
+			formDetails?.tasksDetails?.otherTasks &&
+			formDetails?.tasksDetails?.otherTasks.length ? (
+				<>
+					<Box className='count-head'>
+						<Box className='count-head-text'>
+							{t('taskCompletedText', {
+								currentTask: formDetails?.tasksDetails?.otherTasks.filter((item: any) => item.isCompleted)?.length,
+								totalTask: formDetails?.tasksDetails?.otherTasks.length,
+							})}
+							{/* <Typography variant='h6'>{t('taskCompletedText', { currentTask: 1, totalTask: 10 })}</Typography> */}
+						</Box>
+					</Box>
+					{formDetails?.tasksDetails?.otherTasks.map((record: any) => (
+						<GenerateTaskList t={t} isOther={isOther} task={record} />
+					))}
+				</>
+			) : (isOther && !formDetails?.tasksDetails) ||
+			  (isOther && formDetails?.tasksDetails?.otherTasks && formDetails?.tasksDetails?.otherTasks.length === 0) ? (
+				<Box className='count-head'>
+					<Box className='count-head-no-task'>
+						<Box className='no-task-img'>
+							<AnimatedIcon
+								className='no-record-img'
+								width={'100'}
+								type='image/svg+xml'
+								alt={'No Task'}
+								imagePath={noRecordImg}
+							/>
+						</Box>
+						<Box className='no-task-content'>
+							<Typography variant='h6'>{t('noTaskCreated')}</Typography>
+							<Typography variant='h6'>{t('noTaskDes')}</Typography>
+						</Box>
+					</Box>
+				</Box>
+			) : (
+				<></>
+			)}
 		</>
 	);
 };

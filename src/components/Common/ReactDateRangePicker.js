@@ -271,7 +271,17 @@ export default function ReactDateRangePicker(props) {
 
 	return (
 		<>
-			{type === 'WeeklyTrend' && (
+			{type === 'OneOnOneTask' && (
+				<OKRButton
+					icon={<CalendarIcon />}
+					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+					text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+					handleClick={(e) => {
+						handleCalenderToggle(e);
+					}}
+				/>
+			)}
+			{type !== 'OneOnOneTask' && type === 'WeeklyTrend' && (
 				<Box className='timeline-field wt-timeline-field'>
 					<Box className='calendar-btn'>
 						<OKRButton
@@ -294,7 +304,7 @@ export default function ReactDateRangePicker(props) {
 					</Box>
 				</Box>
 			)}
-			{type !== 'WeeklyTrend' && isDateRangeTextFieldVisible && (
+			{type !== 'OneOnOneTask' && type !== 'WeeklyTrend' && isDateRangeTextFieldVisible && (
 				<input
 					id='date-range-inputfield'
 					placeholder={placeholderText ? placeholderText : ''}
@@ -315,7 +325,7 @@ export default function ReactDateRangePicker(props) {
 					aria-label='CalenderDate'
 				/>
 			)}
-			{type !== 'WeeklyTrend' && isOnlyDueDateVisible && (
+			{type !== 'OneOnOneTask' && type !== 'WeeklyTrend' && isOnlyDueDateVisible && (
 				<Box className='timeline-field'>
 					<Box className='calendar-btn'>
 						<OKRButton

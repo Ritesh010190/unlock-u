@@ -1,5 +1,6 @@
 import { deleteTaskAPI, updateTaskAPI } from '../services/OkrService';
 import {
+	completedOneOneOneTaskAPI,
 	createNotesAPI,
 	createOneOneRequestAPI,
 	createTaskAPI,
@@ -139,5 +140,11 @@ export const updatedTaskForOneOnOne = (data) => {
 export const deleteTaskForOneOnOne = (data) => {
 	return () => {
 		return deleteTaskAPI(data);
+	};
+};
+
+export const completedOneOneOneTask = (data) => {
+	return () => {
+		return completedOneOneOneTaskAPI(data);
 	};
 };
