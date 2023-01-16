@@ -29,9 +29,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 						<Box
 							className={`accomplish-task-box ${task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : ''}`}
 						>
-							<Box
-								className={`task-box ${!isOther ? 'task-view-only' : ''} ${task.isEditMode ? 'task-is-active' : ''}`}
-							>
+							<>
 								<Checkbox
 									disabled={isOther || task.disabled}
 									className='task-checkbox'
@@ -45,17 +43,17 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 									<Typography onClick={(e) => handleEditMode(e, taskIndex)}>{task.taskName}</Typography>
 								) : (   )}*/}
 								<TextField
-									className={`accomplish-answer ${task.isEditMode || isOther ? 'accomplish-ans-edit' : ''}`}
+									className={`accomplish-answer ${task.isEditMode ? 'accomplish-ans-edit' : ''}`}
 									placeholder={t('Add Task')}
 									multiline
-									disabled={isOther}
+									disabled={isOther || task.disabled || task.isCompleted}
 									value={task.taskName}
 									inputProps={{ maxLength: 150 }}
 									onChange={(e) => handleTaskChange(e, taskIndex)}
 									onBlur={(e) => handleBlurTask(e, taskIndex)}
 									onKeyDown={(e) => handleTaskOnEnter(e, task)}
 								/>
-							</Box>
+							</>
 
 							{isOther ? (
 								<></>
@@ -88,7 +86,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 								<Box className='timeline-field'>
 									<Box className='calendar-btn'>
 										<OKRButton
-											disabled={isOther}
+											disabled={isOther || task.disabled || task.isCompleted}
 											tooltipClassName='tooltip-layout3'
 											text={task?.dueDate ? getMonthDateYear(task?.dueDate) : getMonthDateYear(new Date())}
 											icon={<CalendarIcon />}

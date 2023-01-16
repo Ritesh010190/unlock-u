@@ -55,7 +55,11 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 					<Box className='ans-box'>
 						<TextField
 							fullWidth
-							className={`accomplish-answer ${formDetails?.taskName ? 'accomplish-ans-edit' : ''}`}
+							className={`accomplish-answer ${
+								formDetails?.taskName && formDetails?.taskName?.trim() && formDetails?.taskDueDate
+									? 'accomplish-ans-edit'
+									: ''
+							}`}
 							name={'taskName'}
 							placeholder={t('Create a Task')}
 							value={formDetails?.taskName}
