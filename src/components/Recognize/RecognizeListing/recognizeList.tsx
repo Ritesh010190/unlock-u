@@ -64,7 +64,7 @@ export const RecognizeList = (props: any) => {
 		useSelector((state: any) => state.recognizeReducer);
 
 	useEffect(() => {
-		if (recognizePostResponseStatus) {
+		if (recognizePostResponseStatus === 'pending') {
 			setLoader(true);
 		} else {
 			setLoader(false);
@@ -81,9 +81,9 @@ export const RecognizeList = (props: any) => {
 						: [...recognizePostResponse];
 				setRecognizeListData(listData);
 			}
-			// else if (recognizePostResponse === null) {
-			// 	setRecognizeListData([]);
-			// }
+			else if (recognizePostResponse === null) {
+				setRecognizeListData([]);
+			}
 		}
 	}, [recognizePostResponse]);
 
@@ -431,7 +431,7 @@ export const RecognizeList = (props: any) => {
 							<img width='352' alt={t('noDataForPeopleView')} src={noRecognitionPost} />
 						</Box>
 					</Box>
-				) : recognizeListData && recognizeListData.length === 0 ? (
+				) : recognizeListData && recognizeListData.length === 0  && recognizePostResponseStatus !== 'pending' ? (
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
 							<Typography variant='h2'>{t('noDataYetInTheOrg')}</Typography>
