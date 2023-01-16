@@ -74,7 +74,7 @@
 			}
 			.user-info {
 				margin-right: 60px;
-				max-width: 330px;
+				max-width: 310px;
 				@include align-items(center);
 			}
 		}
@@ -133,12 +133,12 @@
 				border: 1.4px solid $color-primary1;
 				background: $color-primary1;
 				svg {
-					width: 10px;
-					height: 10px;
+					width: 12px;
+					height: 12px;
 					path {
 						fill: $color-white;
-						stroke: $color-white;
-						stroke-width: 2px;
+						// stroke: $color-white;
+						// stroke-width: 2px;
 					}
 				}
 			}
@@ -178,18 +178,18 @@
 					right: 0px;
 					@include box-shadow(-3px 0px 10px rgba($color-primary2, 0.12));
 				}
-				&:hover {
-					right: 0px;
-					@include box-shadow(-3px 0px 10px rgba($color-primary2, 0.12));
-					z-index: 9;
-					&.active {
-						z-index: 0;
-					}
-				}
-				&.redirect-active {
-					right: -400px;
-					box-shadow: none;
-				}
+				// &:hover {
+				// 	right: 0px;
+				// 	@include box-shadow(-3px 0px 10px rgba($color-primary2, 0.12));
+				// 	z-index: 9;
+				// 	&.active {
+				// 		z-index: 0;
+				// 	}
+				// }
+				// &.redirect-active {
+				// 	right: -400px;
+				// 	box-shadow: none;
+				// }
 				.member-list-wrap {
 					height: 100%;
 				}
@@ -712,18 +712,28 @@
 		@include justify-content(center);
 		.no-record {
 			text-align: center;
+			position: relative;
 			object {
 				margin-bottom: 15px;
+				position: relative;
 			}
 			h2 {
 				margin-bottom: 5px;
+			}
+			&::after {
+				content: '';
+				position: absolute;
+				top: 0px;
+				left: 0;
+				width: 100%;
+				height: 210px;
 			}
 		}
 	}
 }
 .tab-scroller {
 	width: auto;
-	max-width: 692px;
+	max-width: 697px;
 	margin-top: 0;
 	position: relative;
 	@include flex;
@@ -758,11 +768,11 @@
 		font-weight: $font-weight-bold;
 		line-height: $line-height5;
 		text-transform: none;
-		color: $color-primary2;
-		border: 1.4px solid $color-white;
+		color: $color-secondary1;
+		border: 1.4px solid rgba($color-secondary1, 0.3);
 		min-width: 145px;
 		min-height: 32px;
-		background-color: $color-white;
+		background: $color-secondary2;
 		@include flex;
 		@include align-items(center);
 		@include justify-content(center);
@@ -774,15 +784,19 @@
 		.MuiTab-wrapper {
 			@include flex-direction(row);
 		}
+		&:hover {
+			box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
+		}
 		&.Mui-selected {
-			background-color: $color-white;
-			color: $color-primary1;
-			@include box-shadow(-1px 5px 9px rgba($color-primary2, 0.1));
+			border: 1.4px solid $color-primary1;
+			box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
 			&.planning-tab {
-				background: $color-secondary1;
-				color: $color-white;
-				border-color: $color-white;
-				@include box-shadow(-3px 5px 9px rgba($color-secondary1, 0.3));
+				// background: $color-secondary1;
+				// color: $color-white;
+				// border-color: $color-white;
+				// @include box-shadow(-3px 5px 9px rgba($color-secondary1, 0.3));
+				border: 1.4px solid $color-primary1;
+				box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
 			}
 		}
 
@@ -797,16 +811,16 @@
 			}
 		}
 		&.planning-tab {
-			background: $color-secondary1;
-			color: $color-white;
-			border-color: $color-secondary1;
+			color: $color-secondary1;
+			background: $color-secondary2;
+			border: 1.4px solid rgba($color-secondary1, 0.3);
 			.week-status {
 				&.checked-in {
-					border-color: $color-white;
+					//border-color: $color-white;
 				}
 				&.not-yet-checked {
-					background-color: transparent;
-					border-color: $color-white;
+					//background-color: transparent;
+					//border-color: $color-primary1;
 				}
 			}
 			&::after {
@@ -833,14 +847,14 @@
 			display: none;
 		}
 		&::after {
-			content: '';
-			background: url('../../../images/tab-shadow.png') no-repeat right center #f8f9fb;
-			background-size: 15px 70px;
-			width: 15px;
-			height: 74px;
-			position: absolute;
-			right: 0px;
-			top: 0px;
+			// content: '';
+			// background: url('../../../images/tab-shadow.png') no-repeat right center #f8f9fb;
+			// background-size: 15px 70px;
+			// width: 15px;
+			// height: 74px;
+			// position: absolute;
+			// right: 0px;
+			// top: 0px;
 		}
 		svg {
 			font-size: 1.5em;
@@ -867,7 +881,9 @@
 
 	.MuiTabs-scrollable {
 		padding: 13px 0 5px !important;
+		max-width: 620px;
 		& + .MuiTabScrollButton-root {
+			margin-left: 5px;
 			&::after {
 				@include transform(rotate(180deg));
 				right: auto;

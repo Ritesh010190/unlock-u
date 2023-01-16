@@ -19,7 +19,7 @@ import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 
 export const AssessmentHeader = (props: any) => {
-	const { employeeAssessmentResponse, handleOneOnOneClick } = props;
+	const { employeeAssessmentResponse, handleOneOnOneClick, ref1, ref2 } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const { finalRatingMastreData, performanceCycle, employeeFinalRatingData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
@@ -344,23 +344,23 @@ export const AssessmentHeader = (props: any) => {
 				</ClickAwayListener>
 			</Box>
 			<Box className='assessment-area-top-right'>
-				<Box className='assessment-right-box' onClick={handleSnapshot}>
+				<div className='assessment-right-box' onClick={handleSnapshot} ref={ref1}>
 					<Box className='box-content'>
 						<Box className='icon performance-icon'>
 							<PerformanceIcon />
 						</Box>
 						<Typography variant='h5'>{t('performanceSnapshot')}</Typography>
 					</Box>
-				</Box>
+				</div>
 				{employeeAssessmentResponse?.isOneToOneReview ? (
-					<Box className='assessment-right-box' onClick={handleOneOnOneRedirection}>
+					<div className='assessment-right-box' onClick={handleOneOnOneRedirection} ref={ref2}>
 						<Box className='box-content'>
 							<Box className='icon request-1on1-icon'>
 								<RequestOneOnOneIcon2 />
 							</Box>
 							<Typography variant='h5'>{t('requestOnetoOne')}</Typography>
 						</Box>
-					</Box>
+					</div>
 				) : (
 					<></>
 				)}

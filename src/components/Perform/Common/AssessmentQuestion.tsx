@@ -102,6 +102,7 @@ export const AssessmentQuestion = (props: any) => {
 		let dataObj: any = [...multipleAssessResponse];
 		dataObj[questionIndex].employeeQuestions[index].ratingValue = value;
 		setMultipleAssessResponse(dataObj);
+		props.setIsFormEdited(true)
 		// saveRatingAndFeedback(item);
 	};
 
@@ -137,6 +138,7 @@ export const AssessmentQuestion = (props: any) => {
 			let response: any = await dispatch(saveSelfAssessment(data));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
+				props.setIsFormEdited(false)
 				if (props.fromTeamAssessment) {
 					if (!saveLater) {
 						enqueueSnackbar(`${t('managerAssessmentSaved')}`, {
@@ -372,6 +374,7 @@ export const AssessmentQuestion = (props: any) => {
 																											emptyIcon={<StarBorderIcon />}
 																											onChange={(e, value) => {
 																												handleUpdateRating(e, value, item, questionIndex, indexRating);
+																												props.setIsFormEdited(true)
 																											}}
 																										/>
 																										{item.ratingValue !== null && (

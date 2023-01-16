@@ -28,6 +28,7 @@ import { LeftArrow } from '../../../config/svg/ArrowSvg';
 import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 import { getKrListing } from '../../../action/myGoal';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { TeamIcon } from '../../../config/svg/CommonSvg';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const {
@@ -577,7 +578,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					<ClickAwayListener onClickAway={handleClickAway}>
 						<Box className={`check-ins-right-sidebar`}>
 							<OKRButton
-								icon={open ? <CrossIcon /> : <LeftArrow />}
+								icon={open ? <CrossIcon /> : <TeamIcon />}
 								className={`action-btn  ${open ? 'cancel-icon' : 'right-icon'} `}
 								handleClick={handleClick}
 								title={`${open ? t('closeLabel') : t('checkInsArrow')}`}
