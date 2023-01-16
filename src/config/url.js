@@ -16,6 +16,7 @@ export const UnlockUServer = `${BaseUnlockU}`;
 
 /** okr management  */
 export const OkrManagement = `${BaseUrl}/okr/api`;
+export const OkrDBLogin = `${BaseUrl}?/Identity?`;
 
 /** report  */
 export const Reports = 'https://okr-dev-reporting.compunnel.com/api/';

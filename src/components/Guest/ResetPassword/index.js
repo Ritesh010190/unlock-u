@@ -5,18 +5,29 @@ import Logo from '../../../images/okr-logo.svg';
 import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
 import CatWalkImage from '../../../images/login5_catwalk.svg';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/pages/login/login.scss';
-import { clearLocalStorage } from '../../../services/StorageService';
+import { clearLocalStorage,getLocalStorageItem,setLocalStorageItem } from '../../../services/StorageService';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { getDecryptString,getEncryptString } from '../../../config/utils';
+import { CREATE_PASSWORD,RESET_DB_PASSWORD } from '../../../config/api-url';
 
 export default function ResetPassword(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [isTokenExpire, setIsTokenExpire] = useState(false);
 	const { t } = useTranslation();
+
+	const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
+	const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
+	let DecForgetPass = urlParams.get('ForgetPassword')? urlParams.get('ForgetPassword') : null;
+
+	const userDetailsString = getLocalStorageItem('userDetail');
+	const userDetail = JSON.parse(userDetailsString);
+	const emailID = userDetail.emailId ? userDetail.emailId : '';
 
 	useEffect(() => {
 		let queryString = props.location.search.split('?id=');
@@ -40,6 +51,7 @@ export default function ResetPassword(props) {
 	const [formData, setFormData] = React.useState({
 		password: '',
 		rePassword: '',
+		username: '',
 		showPassword: false,
 		showRePassword: false,
 		formValid: false,
@@ -77,7 +89,7 @@ export default function ResetPassword(props) {
 			let data = {
 				newPassword: formData.password,
 			};
-			props.resetPasswordAction(data);
+			//props.resetPasswordAction(data);
 		}
 	};
 
@@ -111,6 +123,113 @@ export default function ResetPassword(props) {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.resetPasswordStatus]);
 
+	async function createPassword(){
+
+		if(formData.password && formData.rePassword && emailID){
+			if (formData.password === formData.rePassword) {
+				const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
+				const tenantId = getLocalStorageItem('TenantId');
+				//const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+				const userDetailsString = getLocalStorageItem('userDetail');
+				const subDomain = getLocalStorageItem('subDomain');
+
+		if(!tokenId){alert(t('sessionExpired')); props.history.push(SECRET_LOGIN); }
+			
+		const IsForgetPassword = DecForgetPass ? DecForgetPass : false ;
+
+			var userDetail = JSON.parse(userDetailsString);
+			var userModel = {
+				EmailId: emailID,
+				isSSO:userDetail.isSSO
+			};
+		
+		const stringifyJson = JSON.stringify(userModel);
+		const encryptData = getEncryptString(stringifyJson);
+		
+		// Custom Login API Calling...
+		let datas = {
+			userEmailId: emailID,
+			userPassword: formData.password,
+			userReEnterPassword: formData.rePassword,
+			IsForgetPassword: IsForgetPassword
+		}
+		let result = await fetch(CREATE_PASSWORD,{
+			method: 'POST',
+			headers:{
+				"Content-Type":"application/json",
+				"Accept":"application/json, text/plain, */*",
+				"Authorization": "Bearer " + tokenId,
+				"UserIdentity": encryptData,
+				"TenantId":tenantId,
+				"OriginHost":'https://'+subDomain,
+				"Access-Control-Allow-Methods":"GET,PUT,POST,DELETE,PATCH,OPTIONS",
+				"Access-Control-Allow-Origin":"*"
+			},
+			body: JSON.stringify(datas)
+		});
+		result = await result.json();
+
+			if(result.status === 200){
+				enqueueSnackbar(result.messageList.message, { variant: 'success', autoHideDuration: 5000 });
+				props.history.push('/custom-login');
+			}else{
+				enqueueSnackbar(result.messageList.message, { variant: 'error', autoHideDuration: 5000 });
+			}
+		// END ****************************
+		}
+	}
+}
+
+async function resetPasswordCall(){
+
+	if(formData.username){
+		const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
+		const tenantId = getLocalStorageItem('TenantId');
+		//const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+		const userDetailsString = getLocalStorageItem('userDetail');
+		const subDomain = getLocalStorageItem('subDomain');
+
+
+		if(!tokenId){alert(t('sessionExpired')); props.history.push(SECRET_LOGIN); }
+
+			var userDetail = JSON.parse(userDetailsString);
+			var userModel = {
+				EmailId: emailID,
+				isSSO:userDetail.isSSO
+			};
+		
+		const stringifyJson = JSON.stringify(userModel);
+		const encryptData = getEncryptString(stringifyJson);
+		
+		// Custom Login API Calling...
+		let dataForget = {
+			userEmailId: emailID
+		}
+		let resultForget = await fetch(RESET_DB_PASSWORD,{
+			method: 'POST',
+			headers:{
+				"Content-Type":"application/json",
+				"Accept":"application/json, text/plain, */*",
+				"Authorization": "Bearer " + tokenId,
+				"UserIdentity": encryptData,
+				"TenantId":tenantId,
+				"OriginHost":'https://'+subDomain,
+				"Access-Control-Allow-Methods":"GET,PUT,POST,DELETE,PATCH,OPTIONS",
+				"Access-Control-Allow-Origin":"*"
+			},
+			body: JSON.stringify(dataForget)
+		});
+		resultForget = await resultForget.json();
+
+			if(resultForget.status === 200){
+				enqueueSnackbar(resultForget.messageList.message, { variant: 'success', autoHideDuration: 5000 });
+				props.history.push('/custom-login');
+			}else{
+				enqueueSnackbar(resultForget.messageList.message, { variant: 'error', autoHideDuration: 5000 });
+			}
+		// END ****************************
+	}
+}
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
@@ -121,11 +240,12 @@ export default function ResetPassword(props) {
 							<AnimatedIcon className='' width='404' type='image/svg+xml' alt='' imagePath={CatWalkImage} />
 						</div>
 					</div>
+					{DecForgetPass == null &&
 					<div className='inner login-form-area'>
 						<div className='login-inner-wrapper reset-inner-form'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h2'>{t('createPassword')}</Typography>
-							<Typography>{t('enterNewPassword')}</Typography>
+							<Typography variant='h2' className='welcomeText'>{t('createPassword')}</Typography>
+							<Typography className='welcomeSubText'>{t('enterNewPassword')}</Typography>
 							<form className='login-inner-form reset-form' onSubmit={submitForm}>
 								{isTokenExpire && (
 									<Typography>
@@ -134,6 +254,11 @@ export default function ResetPassword(props) {
 										{t('generateNew')}
 									</Typography>
 								)}
+								  
+									<div className='hi-useremail'>
+										<span>{emailID}</span>
+									</div>
+								
 								<FormControl
 									variant='outlined'
 									style={{ width: '100%' }}
@@ -159,9 +284,9 @@ export default function ResetPassword(props) {
 											</InputAdornment>
 										}
 									/>
-									{!formData.isPasswordValid && (
+									{/* {!formData.isPasswordValid && (
 										<FormHelperText className='pass-error'>{t('strongPassword')}</FormHelperText>
-									)}
+									)} */}
 								</FormControl>
 								<FormControl
 									variant='outlined'
@@ -174,7 +299,7 @@ export default function ResetPassword(props) {
 										type={formData.showRePassword ? 'text' : 'password'}
 										value={formData.rePassword}
 										onChange={handleChange('rePassword')}
-										placeholder={t('ResetPasswordRetypePassword')}
+										placeholder='Re-enter Password'
 										className='reset-pass'
 										endAdornment={
 											<InputAdornment position='end'>
@@ -193,7 +318,7 @@ export default function ResetPassword(props) {
 									)}
 								</FormControl>
 
-								<Button type='submit' className='btn-primary login-btn'>
+								<Button type="submit" className='btn-primary login-btn' onClick={createPassword}>
 									{t('create')}
 								</Button>
 							</form>
@@ -209,6 +334,57 @@ export default function ResetPassword(props) {
 							</div>
 						</div>
 					</div>
+					}
+					{DecForgetPass == 'true' &&
+						<div className='inner login-form-area'>
+						<div className='login-inner-wrapper reset-inner-form'>
+							<img src={Logo} className='logo' alt='' />
+							<Typography variant='h2' className='welcomeText'>{t('resetyourPassword')}</Typography>
+							<form className='login-inner-form reset-form' onSubmit={submitForm}>
+								{isTokenExpire && (
+									<Typography>
+										{t('expiredToken')}
+										<Link onClick={() => generateMail()}> {t('clickHere')} </Link>
+										{t('generateNew')}
+									</Typography>
+								)}								
+								<FormControl 
+									variant='outlined' 
+									style={{ width: '100%' }}
+									error={isFormSubmit && !formData.username}
+									>
+										<Input
+											id='input-with-icon-adornment'
+											placeholder='User Email'
+											value={formData.username}
+											onChange={handleChange('username')}
+											endAdornment={
+											<InputAdornment position='end'>
+												<ProfileIcon />
+											</InputAdornment>
+											}
+										/>
+										{isFormSubmit && !formData.username && (
+										<FormHelperText>{t('enterUseremail')}</FormHelperText>
+									)}
+									</FormControl>
+								<Button type="submit" className='btn-primary login-btn' onClick={resetPasswordCall}>
+									{t('sendLink')}
+								</Button>
+							</form>
+
+							<div className='footer-content'>
+								<Typography variant='body2'>
+									&copy; {currentYear} {t('infoproRights')}
+									{' | '}
+									<Link target='_blank' to='/privacy-policy'>
+										{t('privacyPolicy')}
+									</Link>
+								</Typography>
+							</div>
+						</div>
+					</div>
+					}
 				</div>
 			</section>
 		</Fragment>

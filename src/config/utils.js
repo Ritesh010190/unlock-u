@@ -37,6 +37,7 @@ export const userIdentity = () => {
 			impersonatedById: userDetail.impersonatedById,
 			impersonatedByUserName: userDetail.impersonatedByUserName,
 			isSystemUser: userDetail.isSystemUser,
+			isSSO:userDetail.isSSO
 		};
 		var stringifyJson = JSON.stringify(userModel);
 		var encryptData = getEncryptString(stringifyJson);
