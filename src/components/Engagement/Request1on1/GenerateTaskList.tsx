@@ -41,22 +41,20 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 									checked={task.isCompleted}
 									onChange={handleCompleteTask}
 								/>
-								{!task.openEditMode && !isOther ? (
+								{/* {!task.openEditMode && !isOther ? (
 									<Typography onClick={(e) => handleEditMode(e, taskIndex)}>{task.taskName}</Typography>
-								) : (
-									<TextField
-										className={`accomplish-answer ${task.isEditMode || isOther ? 'accomplish-ans-edit' : ''}`}
-										placeholder={t('Add Task')}
-										autoFocus
-										multiline
-										disabled={isOther}
-										value={task.taskName}
-										inputProps={{ maxLength: 150 }}
-										onChange={(e) => handleTaskChange(e, taskIndex)}
-										onBlur={(e) => handleBlurTask(e, taskIndex)}
-										onKeyDown={(e) => handleTaskOnEnter(e, task)}
-									/>
-								)}
+								) : (   )}*/}
+								<TextField
+									className={`accomplish-answer ${task.isEditMode || isOther ? 'accomplish-ans-edit' : ''}`}
+									placeholder={t('Add Task')}
+									multiline
+									disabled={isOther}
+									value={task.taskName}
+									inputProps={{ maxLength: 150 }}
+									onChange={(e) => handleTaskChange(e, taskIndex)}
+									onBlur={(e) => handleBlurTask(e, taskIndex)}
+									onKeyDown={(e) => handleTaskOnEnter(e, task)}
+								/>
 							</Box>
 
 							{isOther ? (
