@@ -309,8 +309,8 @@ export default function Login(props) {
 					setLocalStorageItem('subDomain',resp.data.entity.subDomain);
 					setLocalStorageItem('userDetail', JSON.stringify({emailId:emailID,isSSO:resp.data.entity.isSSO}));
 
-					//const isAuthUserValidate = resp.data.entity.isAuthenticated ;
-					const isAuthUserValidate = false ;
+					const isAuthUserValidate = resp.data.entity.isAuthenticated ;
+					//const isAuthUserValidate = false ;
 					const isAuthUserisSSO = resp.data.entity.isSSO ;
 
 					if(impersonateUserDetail == ''){

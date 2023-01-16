@@ -201,7 +201,7 @@ export default function CustomDomain(props) {
 					<div className='inner login-screen'>
 						<div className='login-inner-wrapper custom-domain-content custom-login'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h2' className='welcomeText'>Welcome to <span>Unlock:OKR</span></Typography>
+							{/* <Typography variant='h2' className='welcomeText'>Welcome to <span>Unlock:OKR</span></Typography> */}
 							<Typography className='welcomeSubText'>Please login to your account.</Typography>
 							<form className='login-inner-form domain-form ' onSubmit={submitForm}>								
 								
@@ -254,13 +254,13 @@ export default function CustomDomain(props) {
 										<FormHelperText>{t('enterPassword')}</FormHelperText>
 									)}
 									</FormControl>
-									<FormControlLabel
+									{/* <FormControlLabel
 										value='remember_me'
 										control={<Checkbox color='primary' />}
 										label='Remember me'
 										labelPlacement='end'
 										className='rememberMe_box'
-									/>
+									/> */}
 									
 									<Button 
 									type="submit"
