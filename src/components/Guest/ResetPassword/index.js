@@ -24,6 +24,7 @@ export default function ResetPassword(props) {
 	const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
 	const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
 	let DecForgetPass = urlParams.get('ForgetPassword')? urlParams.get('ForgetPassword') : null;
+	//DecForgetPass = 'true';
 
 	const userDetailsString = getLocalStorageItem('userDetail');
 	const userDetail = JSON.parse(userDetailsString);
@@ -41,6 +42,10 @@ export default function ResetPassword(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	let { currentYear } = getQuarterStartEnd();
 
+	const handleClickShowoneTimePassword = () => {
+		setFormData({ ...formData, showoneTimePassword: !formData.showoneTimePassword });
+	};
+
 	const handleClickShowPassword = () => {
 		setFormData({ ...formData, showPassword: !formData.showPassword });
 	};
@@ -51,12 +56,15 @@ export default function ResetPassword(props) {
 	const [formData, setFormData] = React.useState({
 		password: '',
 		rePassword: '',
+		oneTimePassword: '',
 		username: '',
 		showPassword: false,
 		showRePassword: false,
+		showoneTimePassword: false,
 		formValid: false,
 		isPasswordValid: false,
 		isRePasswordValid: false,
+		isoneTimePasswordValid: false,
 		messageList: {},
 	});
 	const handleChange = (prop) => (event) => {
@@ -76,6 +84,13 @@ export default function ResetPassword(props) {
 				isRePasswordValid: formData.password === value.trim(),
 				formValid:
 					value.trim() && formData.password.trim() && formData.isPasswordValid && formData.password === value.trim(),
+			});
+		}else if (prop === 'oneTimePassword') {
+			setFormData({
+				...formData,
+				oneTimePassword: value.trim(),
+				isoneTimePasswordValid: true,
+				formValid:true,
 			});
 		} else {
 			setFormData({ ...formData, [prop]: event.target.value });
@@ -125,13 +140,13 @@ export default function ResetPassword(props) {
 
 	async function createPassword(){
 
-		if(formData.password && formData.rePassword && emailID){
-			if (formData.password === formData.rePassword) {
-				const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
-				const tenantId = getLocalStorageItem('TenantId');
-				//const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
-				const userDetailsString = getLocalStorageItem('userDetail');
-				const subDomain = getLocalStorageItem('subDomain');
+		if(formData.isPasswordValid && formData.isRePasswordValid && emailID && formData.isoneTimePasswordValid){
+
+			const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
+			const tenantId = getLocalStorageItem('TenantId');
+			//const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+			const userDetailsString = getLocalStorageItem('userDetail');
+			const subDomain = getLocalStorageItem('subDomain');
 
 		if(!tokenId){alert(t('sessionExpired')); props.history.push(SECRET_LOGIN); }
 			
@@ -151,7 +166,8 @@ export default function ResetPassword(props) {
 			userEmailId: emailID,
 			userPassword: formData.password,
 			userReEnterPassword: formData.rePassword,
-			IsForgetPassword: IsForgetPassword
+			IsForgetPassword: IsForgetPassword,
+			OTP:formData.oneTimePassword
 		}
 		let result = await fetch(CREATE_PASSWORD,{
 			method: 'POST',
@@ -176,7 +192,8 @@ export default function ResetPassword(props) {
 				enqueueSnackbar(result.messageList.message, { variant: 'error', autoHideDuration: 5000 });
 			}
 		// END ****************************
-		}
+	}else{
+		enqueueSnackbar(t('strongPassword'), { variant: 'error', autoHideDuration: 5000 });
 	}
 }
 
@@ -258,6 +275,35 @@ async function resetPasswordCall(){
 									<div className='hi-useremail'>
 										<span>{emailID}</span>
 									</div>
+									<FormControl
+									variant='outlined'
+									style={{ width: '100%' }}
+									className='pass-txtbox'
+									error={isFormSubmit && !formData.isoneTimePasswordValid}
+								>
+									<Input
+										id='standard-adornment-password'
+										type={formData.showoneTimePassword ? 'text' : 'password'}
+										value={formData.oneTimePassword}
+										onChange={handleChange('oneTimePassword')}
+										placeholder={t('oneTimePassword')}
+										className='oneTimePassword'
+										endAdornment={
+											<InputAdornment position='end'>
+												<IconButton
+													disableRipple='true'
+													aria-label={t('ResetPasswordInputAriaLabel')}
+													onClick={handleClickShowoneTimePassword}
+												>
+													{formData.showoneTimePassword ? <Visibility /> : <VisibilityOff />}
+												</IconButton>
+											</InputAdornment>
+										}
+									/>
+									{/* {!formData.isPasswordValid && (
+										<FormHelperText className='pass-error'>{t('strongPassword')}</FormHelperText>
+									)} */}
+								</FormControl>
 								
 								<FormControl
 									variant='outlined'

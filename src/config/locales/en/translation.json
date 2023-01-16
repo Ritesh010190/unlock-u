@@ -1342,5 +1342,6 @@
 	"enterUsername": "Please enter username",
 	"enterUseremail": "Please enter useremail ",
 	"enterPassword": "Please enter password",
-	"sendLink": "Send Link"
+	"sendLink": "Send Link",
+	"oneTimePassword": "One Time Password"
 }
