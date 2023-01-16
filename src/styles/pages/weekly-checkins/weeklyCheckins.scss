@@ -712,11 +712,22 @@
 		@include justify-content(center);
 		.no-record {
 			text-align: center;
+			position: relative;
 			object {
 				margin-bottom: 15px;
+				position: relative;
 			}
 			h2 {
 				margin-bottom: 5px;
+			}
+			&::after {
+				content: '';
+				position: absolute;
+				top: 0px;
+				left: 50%;
+				width: 212px;
+				height: 210px;
+				margin-left: -110px;
 			}
 		}
 	}
@@ -806,11 +817,11 @@
 			border: 1.4px solid rgba($color-secondary1, 0.3);
 			.week-status {
 				&.checked-in {
-					border-color: $color-white;
+					//border-color: $color-white;
 				}
 				&.not-yet-checked {
-					background-color: transparent;
-					border-color: $color-primary1;
+					//background-color: transparent;
+					//border-color: $color-primary1;
 				}
 			}
 			&::after {
@@ -837,14 +848,14 @@
 			display: none;
 		}
 		&::after {
-			content: '';
-			background: url('../../../images/tab-shadow.png') no-repeat right center #f8f9fb;
-			background-size: 15px 70px;
-			width: 15px;
-			height: 74px;
-			position: absolute;
-			right: 0px;
-			top: 0px;
+			// content: '';
+			// background: url('../../../images/tab-shadow.png') no-repeat right center #f8f9fb;
+			// background-size: 15px 70px;
+			// width: 15px;
+			// height: 74px;
+			// position: absolute;
+			// right: 0px;
+			// top: 0px;
 		}
 		svg {
 			font-size: 1.5em;
