@@ -74,7 +74,7 @@
 			}
 			.user-info {
 				margin-right: 60px;
-				max-width: 330px;
+				max-width: 310px;
 				@include align-items(center);
 			}
 		}
@@ -724,17 +724,16 @@
 				content: '';
 				position: absolute;
 				top: 0px;
-				left: 50%;
-				width: 212px;
+				left: 0;
+				width: 100%;
 				height: 210px;
-				margin-left: -110px;
 			}
 		}
 	}
 }
 .tab-scroller {
 	width: auto;
-	max-width: 692px;
+	max-width: 697px;
 	margin-top: 0;
 	position: relative;
 	@include flex;
@@ -882,7 +881,9 @@
 
 	.MuiTabs-scrollable {
 		padding: 13px 0 5px !important;
+		max-width: 620px;
 		& + .MuiTabScrollButton-root {
+			margin-left: 5px;
 			&::after {
 				@include transform(rotate(180deg));
 				right: auto;
