@@ -13,7 +13,7 @@ import {
 	TextareaAutosize,
 	Tooltip,
 } from '@material-ui/core';
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Rating } from '@material-ui/lab';
@@ -48,7 +48,13 @@ export const MultipleAssessment = (props: any) => {
 	const [validData, setValidData] = useState<any>(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalManagerAssessmentProps, setModalManagerAssessmentProps] = useState<any>({ open: false, message: '' });
-
+	const ref = useRef<any>(null);
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+	}, [isFormEdited]);
 	useEffect(() => {
 		if (multipleAssessmentResponse.length) {
 			let ratingQuestions: any = [];
@@ -119,6 +125,30 @@ export const MultipleAssessment = (props: any) => {
 		}
 	}, [multipleAssessResponse]);
 
+	
+	const handleClickOutside = (event: any) => {
+		if (ref.current && (!ref.current?.contains(event.target) || event.target.id === 'back-btn') && isFormEdited ) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({ open: true, event: event });
+			}
+		} else {
+		}
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			await setIsFormEdited(false);
+			const { target } = modalProps.event;
+			const clonedNativeEvent = document.createEvent('HTMLEvents');
+			clonedNativeEvent.initEvent('click', true, false);
+			target.dispatchEvent(clonedNativeEvent);
+		} else {
+		}
+		setModalProps({ open: false, event: {} });
+	};
 	const handleUpdateRating = (
 		e: any,
 		value: any,
@@ -254,6 +284,7 @@ export const MultipleAssessment = (props: any) => {
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
 				dispatch(resetTeamAssessmentList());
+				setIsFormEdited(false)
 				props.handleBack();
 				props.getTeamAssessList(performanceRoleId);
 				if (type === 'submit') {
@@ -297,7 +328,7 @@ export const MultipleAssessment = (props: any) => {
 	};
 
 	return (
-		<>
+		<><div  ref={ref}>
 			<Box className='page-sub-head'>
 				<Box className='back-to-main'>
 					<Typography variant='body2'>
@@ -417,6 +448,7 @@ export const MultipleAssessment = (props: any) => {
 																										emptyIcon={<StarBorderIcon />}
 																										onChange={(e, value) => {
 																											handleUpdateRating(e, value, item, questionIndex, indexRating);
+																											setIsFormEdited(true);
 																										}}
 																										disabled={performanceCycle.status === 3}
 																									/>
@@ -558,15 +590,14 @@ export const MultipleAssessment = (props: any) => {
 					</Box>
 				</Box>
 			)}
-
-			{modalProps.open && (
-				<AlertDialog
-					module='organization'
-					message={modalProps.message}
-					handleCloseModal={handleUnsavedCloseModal}
-					modalOpen={modalProps.open}
-				/>
-			)}
+</div>
+        {modalProps.open && (
+					<AlertDialog
+						message={t('checkinUnsavedMessage')}
+						handleCloseModal={handleCloseModal}
+						modalOpen={modalProps.open}
+					/>
+				)}
 
 			{modalManagerAssessmentProps.open && (
 				<AlertDialog
