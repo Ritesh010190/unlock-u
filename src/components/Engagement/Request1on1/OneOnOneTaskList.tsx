@@ -240,10 +240,12 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 				<>
 					<Box className='count-head'>
 						<Box className='count-head-text'>
-							{t('taskCompletedText', {
-								currentTask: formDetails?.tasksDetails?.otherTasks.filter((item: any) => item.isCompleted)?.length,
-								totalTask: formDetails?.tasksDetails?.otherTasks.length,
-							})}
+							<Typography variant='h6'>
+								{t('taskCompletedText', {
+									currentTask: formDetails?.tasksDetails?.otherTasks.filter((item: any) => item.isCompleted)?.length,
+									totalTask: formDetails?.tasksDetails?.otherTasks.length,
+								})}
+							</Typography>
 							{/* <Typography variant='h6'>{t('taskCompletedText', { currentTask: 1, totalTask: 10 })}</Typography> */}
 						</Box>
 					</Box>

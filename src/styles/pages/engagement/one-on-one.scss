@@ -464,6 +464,18 @@
 						.MuiButton-label {
 							@include justify-content(flex-start);
 						}
+						&.Mui-disabled {
+							.MuiButton-label {
+								color: rgba($color-primary2, 0.5);
+								.icon {
+									svg {
+										path {
+											fill: rgba($color-primary2, 0.5);
+										}
+									}
+								}
+							}
+						}
 					}
 				}
 			}
@@ -562,6 +574,7 @@
 			z-index: 1;
 			@include flex;
 			@include align-items(flex-start);
+			background: $color-bg-form;
 			button {
 				padding: 4px 5px;
 				&:hover {
