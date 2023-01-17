@@ -21,7 +21,7 @@ export default function ResetPassword(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [isTokenExpire, setIsTokenExpire] = useState(false);
 	const { t } = useTranslation();
-
+	const host = window.location.origin;
 	const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
 	const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
 	let DecForgetPass = urlParams.get('ForgetPassword')? urlParams.get('ForgetPassword') : null;
@@ -192,7 +192,7 @@ export default function ResetPassword(props) {
 			if(result.status === 200){
 				setLoader(false);
 				enqueueSnackbar(result.messageList.message, { variant: 'success', autoHideDuration: 5000 });
-				props.history.push('/custom-login');
+				window.location.href = window.location.href = host +"/custom-login";
 			}else{
 				setLoader(false);
 				enqueueSnackbar(result.messageList.message, { variant: 'error', autoHideDuration: 5000 });
@@ -204,8 +204,13 @@ export default function ResetPassword(props) {
 	}
 }
 
+function navigateToLogin(){
+	window.location.href = window.location.href = host +"/custom-login";
+}
+
 async function resetPasswordCall(){
 	setLoader(true);
+	//console.log(formData);
 	if(formData.username){
 		const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 		const tenantId = getLocalStorageItem('TenantId');
@@ -218,7 +223,7 @@ async function resetPasswordCall(){
 
 			var userDetail = JSON.parse(userDetailsString);
 			var userModel = {
-				EmailId: emailID,
+				EmailId: formData.username,
 				isSSO:userDetail.isSSO
 			};
 		
@@ -227,7 +232,7 @@ async function resetPasswordCall(){
 		
 		// Custom Login API Calling...
 		let dataForget = {
-			userEmailId: emailID
+			userEmailId: formData.username
 		}
 		let resultForget = await fetch(RESET_DB_PASSWORD,{
 			method: 'POST',
@@ -248,12 +253,14 @@ async function resetPasswordCall(){
 			if(resultForget.status === 200){
 				setLoader(false);
 				enqueueSnackbar(resultForget.messageList.message, { variant: 'success', autoHideDuration: 5000 });
-				props.history.push('/custom-login');
+				window.location.href = window.location.href = host +"/custom-login";
 			}else{
 				setLoader(false);
 				enqueueSnackbar(resultForget.messageList.message, { variant: 'error', autoHideDuration: 5000 });
 			}
 		// END ****************************
+	}else{
+		setLoader(false);
 	}
 }
 	return (
@@ -427,6 +434,11 @@ async function resetPasswordCall(){
 								<Button type="submit" className='btn-primary login-btn' onClick={resetPasswordCall}>
 									{t('sendLink')}
 								</Button>
+								<div className='forgotRow'>
+									<Link className='forgotLink' href="#" onClick={navigateToLogin} underline="none">
+										back to Login?
+									</Link>
+								</div>
 							</form>
 
 							<div className='footer-content'>
