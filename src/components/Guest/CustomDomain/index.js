@@ -29,7 +29,7 @@ import '../../../styles/pages/login/login.scss';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { SIGN_IN_DB,TENANT_DATA } from '../../../config/api-url';
+import { SIGN_IN_DB,TENANT_DATA,ORG_CURRENT_CYCLE } from '../../../config/api-url';
 import { SECRET_LOGIN } from '../../../config/app-url';
 
 export default function CustomDomain(props) {
@@ -143,13 +143,21 @@ export default function CustomDomain(props) {
 		result = await result.json();
 		setLocalStorageItem('CustomLogin-Connect',JSON.stringify(result));
 		if(result.status === 200){
+
+			let resultCycle = await fetch(ORG_CURRENT_CYCLE,{
+				method: 'GET',
+				headers:requestHeaderOKR
+			});
+			resultCycle = await resultCycle.json();
+			setLocalStorageItem('currentCycle', JSON.stringify(resultCycle.entity));
+
 			setLoader(false);
 			if(result.entity != null){
+
 				setLocalStorageItem('userDetail', JSON.stringify(result.entity));
 				setLocalStorageItem('isAuthenticated', true);
 				setLocalStorageItem('signInStatus', 200);
 				setLocalStorageItem('isAbleToDesign', false);
-				setLocalStorageItem('expiryAlertShown', true);
 
 				window.location.href = window.location.href = host +"/dashboard";
 			}
