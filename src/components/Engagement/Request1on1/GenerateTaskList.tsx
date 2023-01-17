@@ -27,7 +27,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 		curCycleData,
 		handleDueDateChangeInList,
 	} = props;
-	// console.log('GenerateTaskList ===> ', task);
+
 	return (
 		<Box className='accomplish-task'>
 			<Box className='one-on-one-task-row'>
@@ -119,7 +119,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 												selectionType={'single'}
 												selectedDateRange={task?.momentDueDate || null}
 												setSelectedDateRange={(range: any) => {
-													console.log('setSelectedDateRange ===>', range);
+													// console.log('setSelectedDateRange ===>', range);
 												}}
 												placeholderText={t('selectedDate')}
 												isDatePickerDisable={false}

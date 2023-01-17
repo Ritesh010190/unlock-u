@@ -584,7 +584,6 @@ export const Request1on1 = (props: any) => {
 		try {
 			setLoader(true);
 			const details = await getNotesAndTaskDetails(record);
-			// console.log('directLaunchRequestOneOnOne ==> details ===> ', details);
 			setLoader(false);
 			setOpenLaunchForm({
 				open: true,
@@ -604,7 +603,6 @@ export const Request1on1 = (props: any) => {
 		try {
 			setLoader(true);
 			const details = await getNotesAndTaskDetails(record);
-			// console.log('handleClickRequestOneOnOneEditLaunch ==> details ===> ', details);
 			setLoader(false);
 			setOpenLaunchForm({
 				open: true,
@@ -887,7 +885,6 @@ export const Request1on1 = (props: any) => {
 				}
 			});
 			const postData = { taskId: task.taskId, isCompleted: checked };
-			// console.log('handleCompleteTask ===> ', updateTask, postData);
 
 			const taskCompleteResponse: any = await dispatch(completedOneOneOneTask(postData));
 			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {

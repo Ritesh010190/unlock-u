@@ -81,7 +81,6 @@ export const LaunchTemplate = (props: any) => {
 	};
 	const handleAgendaChange = (value: any, fieldName: string) => {
 		if (value && value !== formDetails[fieldName]) {
-			// console.log('Default Load... handleAgendaChange', value, formDetails[fieldName]);
 			setIsLaunchFormEdited(true);
 		}
 		setFormDetails({ ...formDetails, [fieldName]: value });
@@ -150,7 +149,6 @@ export const LaunchTemplate = (props: any) => {
 				taskType: Enums.THREE,
 				isCompleted: false,
 			};
-			// console.log('newTask ===>', newTask);
 			addUpdateTask(newTask, false, openLaunchForm?.details || formDetails);
 			setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
 			setCompleteBy(null);
@@ -165,7 +163,6 @@ export const LaunchTemplate = (props: any) => {
 			taskType: taskDetail?.taskType || Enums.THREE,
 			dueDate: formatOneOnOneRequestDate(taskDetail?.dueDate || new Date()),
 		};
-		// console.log('handleTaskUpdate ===> ', requestParams);
 		addUpdateTask(requestParams, true, openLaunchForm?.details || formDetails);
 		setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
 		setCompleteBy(null);
@@ -192,7 +189,6 @@ export const LaunchTemplate = (props: any) => {
 		const tasksCopy = [...allTasks];
 		if (!tasksCopy[index].isCompleted) {
 			tasksCopy[index].openEditMode = true;
-			// console.log('handleEditMode ===> ', tasksCopy);
 			setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 		}
 	};
@@ -200,7 +196,6 @@ export const LaunchTemplate = (props: any) => {
 		const tasksCopy = [...allTasks];
 		if (tasksCopy[taskIndex].openEditMode && !tasksCopy[taskIndex].isEditMode) {
 			tasksCopy[taskIndex].openEditMode = false;
-			// console.log('handleBlurTask ===> ', tasksCopy);
 			setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 		}
 	};
@@ -217,7 +212,6 @@ export const LaunchTemplate = (props: any) => {
 		tasksCopy.map((task: any) => {
 			task.disabled = false;
 		});
-		// console.log('handleCancelUpdate ===> ', tasksCopy);
 		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 	};
 	const handleTaskChange = (e: any, index: number, allTasks: any) => {
@@ -230,7 +224,6 @@ export const LaunchTemplate = (props: any) => {
 				task.disabled = true;
 			}
 		});
-		// console.log('handleTaskChange ===> ', tasksCopy);
 		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 	};
 	const handleDueDateChangeInList = (value: any, index: number, dateRange: any, allTasks: any) => {
@@ -243,7 +236,6 @@ export const LaunchTemplate = (props: any) => {
 				task.disabled = true;
 			}
 		});
-		// console.log('handleDueDateChangeInList ===> ', tasksCopy);
 		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 	};
 
