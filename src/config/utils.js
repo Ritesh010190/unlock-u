@@ -1009,7 +1009,7 @@ export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 };
 
 export const openPost = (url, params) => {
-	window.open(url + params.requestParams, '_blank');
+	window.open(url + params.requestParams, 'blank');
 };
 
 const getRootNodeChild = (apiData, currentItem) => {
