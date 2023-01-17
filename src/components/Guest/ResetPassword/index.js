@@ -253,10 +253,10 @@ async function resetPasswordCall(){
 			if(resultForget.status === 200){
 				setLoader(false);
 				enqueueSnackbar(resultForget.messageList.message, { variant: 'success', autoHideDuration: 5000 });
-				window.location.href = window.location.href = host +"/custom-login";
+				// window.location.href = window.location.href = host +"/custom-login";
 			}else{
 				setLoader(false);
-				enqueueSnackbar(resultForget.messageList.message, { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar(t('emailNotValid'), { variant: 'error', autoHideDuration: 5000 });
 			}
 		// END ****************************
 	}else{
