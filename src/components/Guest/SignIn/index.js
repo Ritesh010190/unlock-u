@@ -182,7 +182,7 @@ export default function Login(props) {
 						const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
 						const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
 						const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
-						let emailID = urlParams.get('emailid') ? urlParams.get('emailid') : '';
+						let emailID = urlParams.get('emailid') ? urlParams.get('emailid') : false;
 						
 			props
 				.tenantActionOKR({
@@ -198,6 +198,7 @@ export default function Login(props) {
 					setLocalStorageItem('accessTokenId', JSON.stringify(resp.data.entity.accessToken));
 					setLocalStorageItem('isSSO',resp.data.entity.isSSO);
 					setLocalStorageItem('subDomain',resp.data.entity.subDomain);
+					setLocalStorageItem('isResetLink',emailID);
 					setLocalStorageItem('userDetail', JSON.stringify({emailId:emailID,isSSO:resp.data.entity.isSSO}));
 
 					if(impersonateUserDetail == ''){
