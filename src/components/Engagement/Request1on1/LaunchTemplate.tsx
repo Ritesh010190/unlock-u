@@ -14,6 +14,7 @@ import { Enums } from '../../../config/enums';
 import { createTaskForOneOnOne } from '../../../action/oneOnOneRequest';
 import AlertDialog from '../../Common/Dialog';
 import moment from 'moment';
+import { useSnackbar } from 'notistack';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -32,6 +33,7 @@ export const LaunchTemplate = (props: any) => {
 		handleConfirmDeleteTaskClick,
 	} = props;
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const staticErrorObj = {
 		error: false,
 		helperText: '',
@@ -96,6 +98,12 @@ export const LaunchTemplate = (props: any) => {
 		// 	});
 		// }
 	};
+	const handleTaskOnEnterCreate = (e: any) => {
+		// e.keyCode === 27 for Esc
+		if (e.keyCode === 13 && formDetails?.taskName && formDetails?.taskName.trim() !== '') {
+			handleAddNewTask(e);
+		}
+	};
 	const handleTaskOnChange = (e: any) => {
 		e.preventDefault();
 		const { name, value } = e?.target || {};
@@ -108,25 +116,55 @@ export const LaunchTemplate = (props: any) => {
 		setTaskDueDateError(staticErrorObj);
 		setFormDetails({ ...formDetails, taskDueDate: value });
 	};
-	const validateCreateTask = (taskName: any, taskDueDate: any) => {
-		if (!taskName) {
-			return false;
-		} else if (taskName && !taskName.trim()) {
-			setTaskNameError({
-				error: true,
-				type: 'taskName',
-				helperText: 'Please enter task name',
-			});
-			return false;
-		}
-		if (!taskDueDate) {
-			setTaskDueDateError({
-				type: 'taskDueDate',
-				helperText: 'Please select due date',
-			});
-			return false;
+	const validateCreateTask = (taskName: any, taskDueDate: any, isEdit: boolean) => {
+		if (!isEdit) {
+			if (!taskName) {
+				setTaskNameError({
+					error: true,
+					type: 'taskName',
+					helperText: 'Please enter task name',
+				});
+				return false;
+			} else if (taskName && !taskName.trim()) {
+				setTaskNameError({
+					error: true,
+					type: 'taskName',
+					helperText: 'Please enter task name',
+				});
+				return false;
+			}
+			if (!taskDueDate) {
+				setTaskDueDateError({
+					type: 'taskDueDate',
+					helperText: 'Please select a due date',
+				});
+				return false;
+			} else {
+				return true;
+			}
 		} else {
-			return true;
+			if (!taskName) {
+				enqueueSnackbar('Please enter task name', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				return false;
+			} else if (taskName && !taskName.trim()) {
+				enqueueSnackbar('Please enter task name', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				return false;
+			}
+			if (!taskDueDate) {
+				enqueueSnackbar('Please select a due date', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				return false;
+			} else {
+				return true;
+			}
 		}
 	};
 	const handleCancelTask = (e: any) => {
@@ -138,7 +176,7 @@ export const LaunchTemplate = (props: any) => {
 	const handleAddNewTask = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-		if (validateCreateTask(formDetails?.taskName, formDetails?.taskDueDate)) {
+		if (validateCreateTask(formDetails?.taskName, formDetails?.taskDueDate, false)) {
 			setTaskDueDateError(staticErrorObj);
 			setTaskNameError(staticErrorObj);
 			const newTask = {
@@ -152,20 +190,26 @@ export const LaunchTemplate = (props: any) => {
 			addUpdateTask(newTask, false, openLaunchForm?.details || formDetails);
 			setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
 			setCompleteBy(null);
+		} else {
+			console.log('handleAddNewTask ===> ', taskDueDateError, taskNameError);
 		}
 	};
 
 	const handleTaskUpdate = (e: any, taskDetail: any, taskIndex: number) => {
-		const requestParams = {
-			taskId: taskDetail?.taskId || 0,
-			taskName: taskDetail?.taskName.trim(),
-			goalId: taskDetail?.goalId || formDetails?.oneToOneDetailId || Enums.ZERO,
-			taskType: taskDetail?.taskType || Enums.THREE,
-			dueDate: formatOneOnOneRequestDate(taskDetail?.dueDate || new Date()),
-		};
-		addUpdateTask(requestParams, true, openLaunchForm?.details || formDetails);
-		setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
-		setCompleteBy(null);
+		if (validateCreateTask(taskDetail?.taskName, taskDetail?.dueDate, true)) {
+			const requestParams = {
+				taskId: taskDetail?.taskId || 0,
+				taskName: taskDetail?.taskName.trim(),
+				goalId: taskDetail?.goalId || formDetails?.oneToOneDetailId || Enums.ZERO,
+				taskType: taskDetail?.taskType || Enums.THREE,
+				dueDate: formatOneOnOneRequestDate(taskDetail?.dueDate || new Date()),
+			};
+			addUpdateTask(requestParams, true, openLaunchForm?.details || formDetails);
+			setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
+			setCompleteBy(null);
+		} else {
+			console.log('handleTaskUpdate ===> ', taskDetail);
+		}
 	};
 
 	const handleDeleteTask = (e: any, task: any, oneOnOneDetails: any) => {
@@ -213,6 +257,11 @@ export const LaunchTemplate = (props: any) => {
 			task.disabled = false;
 		});
 		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
+	};
+	const handleTaskOnEnterEdit = (e: any, task: any, index: number) => {
+		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
+			handleTaskUpdate(e, task, index);
+		}
 	};
 	const handleTaskChange = (e: any, index: number, allTasks: any) => {
 		const tasksCopy = [...allTasks];
@@ -378,6 +427,7 @@ export const LaunchTemplate = (props: any) => {
 									openLaunchForm={openLaunchForm}
 									formDetails={formDetails}
 									handleTaskOnChange={handleTaskOnChange}
+									handleTaskOnEnterCreate={handleTaskOnEnterCreate}
 									handleCancelTask={handleCancelTask}
 									handleAddNewTask={handleAddNewTask}
 									handleAddTaskDueDateChange={handleAddTaskDueDateChange}
@@ -390,6 +440,7 @@ export const LaunchTemplate = (props: any) => {
 									handleEditMode={handleEditMode}
 									handleBlurTask={handleBlurTask}
 									handleTaskChange={handleTaskChange}
+									handleTaskOnEnterEdit={handleTaskOnEnterEdit}
 									handleCancelUpdate={handleCancelUpdate}
 									handleTaskUpdate={handleTaskUpdate}
 									handleDueDateChangeInList={handleDueDateChangeInList}

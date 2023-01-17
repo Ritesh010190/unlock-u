@@ -18,6 +18,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 		openLaunchForm,
 		formDetails,
 		handleTaskOnChange,
+		handleTaskOnEnterCreate,
 		handleCancelTask,
 		handleAddNewTask,
 		handleAddTaskDueDateChange,
@@ -30,6 +31,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 		handleEditMode,
 		handleBlurTask,
 		handleTaskChange,
+		handleTaskOnEnterEdit,
 		handleDueDateChangeInList,
 		handleCancelUpdate,
 		handleTaskUpdate,
@@ -41,12 +43,6 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 	startDateValue.setMonth(startDateValue.getMonth() - 12);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
-
-	const handleTaskOnEnter = (e: any, task: any) => {
-		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
-			// handleTaskUpdate(task);
-		}
-	};
 
 	return (
 		<>
@@ -66,6 +62,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 							placeholder={t('Create a Task')}
 							value={formDetails?.taskName}
 							onChange={handleTaskOnChange}
+							onKeyDown={handleTaskOnEnterCreate}
 							InputProps={{
 								startAdornment: (
 									<InputAdornment position='start'>
@@ -189,7 +186,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 							startDateValue={startDateValue}
 							maxDateValue={maxDateValue}
 							curCycleData={curCycleData}
-							handleTaskOnEnter={handleTaskOnEnter}
+							handleTaskOnEnterEdit={handleTaskOnEnterEdit}
 							handleTaskUpdate={handleTaskUpdate}
 							handleCancelUpdate={(e: any, taskIndex: number) =>
 								handleCancelUpdate(e, taskIndex, formDetails?.tasksDetails?.myTasks)

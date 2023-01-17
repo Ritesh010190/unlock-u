@@ -17,7 +17,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 		handleCompleteTask,
 		handleCancelUpdate,
 		handleBlurTask,
-		handleTaskOnEnter,
+		handleTaskOnEnterEdit,
 		handleDeleteTask,
 		handleEditMode,
 		handleTaskChange,
@@ -52,13 +52,12 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 								<TextField
 									className={`accomplish-answer ${task.isEditMode ? 'accomplish-ans-edit' : ''}`}
 									placeholder={t('Add Task')}
-									multiline
 									disabled={isOther || task.disabled || task.isCompleted}
 									value={task.taskName}
 									inputProps={{ maxLength: 150 }}
 									onChange={(e) => handleTaskChange(e, taskIndex)}
 									onBlur={(e) => handleBlurTask(e, taskIndex)}
-									onKeyDown={(e) => handleTaskOnEnter(e, task)}
+									onKeyDown={(e) => handleTaskOnEnterEdit(e, task, taskIndex)}
 								/>
 							</>
 
