@@ -199,7 +199,11 @@ export default function Login(props) {
 					setLocalStorageItem('isSSO',resp.data.entity.isSSO);
 					setLocalStorageItem('subDomain',resp.data.entity.subDomain);
 					setLocalStorageItem('isResetLink',emailID);
-					setLocalStorageItem('userDetail', JSON.stringify({emailId:emailID,isSSO:resp.data.entity.isSSO}));
+					if(emailID == false){
+						setLocalStorageItem('userDetail', JSON.stringify({isSSO:resp.data.entity.isSSO}));
+					}else{
+						setLocalStorageItem('userDetail', JSON.stringify({emailId:emailID,isSSO:resp.data.entity.isSSO}));
+					}
 
 					if(impersonateUserDetail == ''){
 						if (isAuthUserValidate === false){
@@ -450,6 +454,7 @@ export default function Login(props) {
 		}
 
 		if (props.signInStatus === 200) {
+
 			setLocalStorageItem('signInStatus', props.signInStatus);
 			setLocalStorageItem('userDetail', JSON.stringify(props.entity));
 			setLocalStorageItem('isAbleToDesign', false);
@@ -464,8 +469,7 @@ export default function Login(props) {
 						props.getCycleDetails(`organisationId=${response.data.entity.organisationCycleId}`).then((resp) => {
 							setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
 						});
-					}
-					setLocalStorageItem('currentCycle', JSON.stringify(response.data.entity));
+					}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
 					setLocalStorageItem('cycleId', JSON.stringify(response.data.entity.organisationCycleId));
 					setLocalStorageItem('year', response.data.entity.cycleYear);
 					setLocalStorageItem('currentYear', response.data.entity.cycleYear);
