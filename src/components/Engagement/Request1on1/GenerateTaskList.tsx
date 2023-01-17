@@ -5,6 +5,8 @@ import { getMonthDateYear, getTime } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
+import { Enums } from '../../../config/enums';
 
 export const GenerateTaskList: React.FC<any> = (props: any) => {
 	const {
@@ -19,8 +21,13 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 		handleDeleteTask,
 		handleEditMode,
 		handleTaskChange,
+		handleTaskUpdate,
+		startDateValue,
+		maxDateValue,
+		curCycleData,
+		handleDueDateChangeInList,
 	} = props;
-
+	// console.log('GenerateTaskList ===> ', task);
 	return (
 		<Box className='accomplish-task'>
 			<Box className='one-on-one-task-row'>
@@ -57,7 +64,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 
 							{isOther ? (
 								<></>
-							) : task?.isEditMode && task?.taskName && task?.taskName.trim() ? (
+							) : task?.isEditMode ? (
 								<Box className='accomplish-task-actions'>
 									<OKRButton
 										className='acc-task-cancel-btn'
@@ -71,9 +78,10 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 										className='acc-task-save-btn'
 										id='acc-task-save-btn'
 										icon={<TickIcon />}
-										// handleClick={(e) => {
-										// 	handleTaskUpdate(task);
-										// }}
+										disabled={task?.taskName && task?.taskName.trim() && task?.dueDate ? false : true}
+										handleClick={(e: any) => {
+											handleTaskUpdate(e, task, taskIndex);
+										}}
 									/>
 								</Box>
 							) : (
@@ -85,12 +93,38 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 							<Box className='calender-date'>
 								<Box className='timeline-field'>
 									<Box className='calendar-btn'>
-										<OKRButton
-											disabled={isOther || task.disabled || task.isCompleted}
-											tooltipClassName='tooltip-layout3'
-											text={task?.dueDate ? getMonthDateYear(task?.dueDate) : getMonthDateYear(new Date())}
-											icon={<CalendarIcon />}
-										/>
+										{isOther || task.disabled || task.isCompleted ? (
+											<OKRButton
+												disabled={true}
+												tooltipClassName='tooltip-layout3'
+												text={task?.dueDate ? getMonthDateYear(task?.dueDate) : getMonthDateYear(new Date())}
+												icon={<CalendarIcon />}
+											/>
+										) : (
+											<ReactDateRangePicker
+												type={'OneOnOneTask'}
+												startDateValue={task?.dueDate || null}
+												selectedCycleDetails={curCycleData || {}}
+												minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
+												maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+												handleDateSelection={(range: any, start: any) => {
+													start && handleDueDateChangeInList(start, taskIndex, range);
+												}}
+												isDateRangeTextFieldVisible={true}
+												isOnlyDueDateVisible={false}
+												allCycleDetails={[]}
+												isCycleVisible={false}
+												isEndOfMonthVisible={false}
+												numberOfCalendars={Enums.ONE}
+												selectionType={'single'}
+												selectedDateRange={task?.momentDueDate || null}
+												setSelectedDateRange={(range: any) => {
+													console.log('setSelectedDateRange ===>', range);
+												}}
+												placeholderText={t('selectedDate')}
+												isDatePickerDisable={false}
+											/>
+										)}
 									</Box>
 								</Box>
 							</Box>

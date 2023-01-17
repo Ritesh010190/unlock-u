@@ -30,13 +30,15 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 		handleEditMode,
 		handleBlurTask,
 		handleTaskChange,
+		handleDueDateChangeInList,
 		handleCancelUpdate,
+		handleTaskUpdate,
 	} = props;
 	const { t } = useTranslation();
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 	const startDateValue = new Date();
-	// startDateValue.setMonth(startDateValue.getMonth() - 12);
+	startDateValue.setMonth(startDateValue.getMonth() - 12);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
 
@@ -184,7 +186,11 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 							isOther={isOther}
 							task={record}
 							taskIndex={index}
+							startDateValue={startDateValue}
+							maxDateValue={maxDateValue}
+							curCycleData={curCycleData}
 							handleTaskOnEnter={handleTaskOnEnter}
+							handleTaskUpdate={handleTaskUpdate}
 							handleCancelUpdate={(e: any, taskIndex: number) =>
 								handleCancelUpdate(e, taskIndex, formDetails?.tasksDetails?.myTasks)
 							}
@@ -199,6 +205,9 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 							}}
 							handleTaskChange={(e: any, taskIndex: number) =>
 								handleTaskChange(e, taskIndex, formDetails?.tasksDetails?.myTasks)
+							}
+							handleDueDateChangeInList={(e: any, taskIndex: number, dateRange: any) =>
+								handleDueDateChangeInList(e, taskIndex, dateRange, formDetails?.tasksDetails?.myTasks)
 							}
 							handleCompleteTask={(e: any) =>
 								handleCompleteTask(

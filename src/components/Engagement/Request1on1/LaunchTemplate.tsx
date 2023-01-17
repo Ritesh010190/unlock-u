@@ -13,6 +13,7 @@ import { OneOnOneTaskList } from './OneOnOneTaskList';
 import { Enums } from '../../../config/enums';
 import { createTaskForOneOnOne } from '../../../action/oneOnOneRequest';
 import AlertDialog from '../../Common/Dialog';
+import moment from 'moment';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -156,6 +157,20 @@ export const LaunchTemplate = (props: any) => {
 		}
 	};
 
+	const handleTaskUpdate = (e: any, taskDetail: any, taskIndex: number) => {
+		const requestParams = {
+			taskId: taskDetail?.taskId || 0,
+			taskName: taskDetail?.taskName.trim(),
+			goalId: taskDetail?.goalId || formDetails?.oneToOneDetailId || Enums.ZERO,
+			taskType: taskDetail?.taskType || Enums.THREE,
+			dueDate: formatOneOnOneRequestDate(taskDetail?.dueDate || new Date()),
+		};
+		// console.log('handleTaskUpdate ===> ', requestParams);
+		addUpdateTask(requestParams, true, openLaunchForm?.details || formDetails);
+		setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
+		setCompleteBy(null);
+	};
+
 	const handleDeleteTask = (e: any, task: any, oneOnOneDetails: any) => {
 		setOpenDeleteDialog({ open: true, details: { task, oneOnOneDetails } });
 	};
@@ -192,7 +207,11 @@ export const LaunchTemplate = (props: any) => {
 	const handleCancelUpdate = (e: any, index: number, allTasks: any) => {
 		const { myTasks } = openLaunchForm?.details?.tasksDetails || [];
 		const tasksCopy = [...allTasks];
-		tasksCopy[index].taskName = myTasks[index].taskName;
+		tasksCopy[index].taskName = myTasks[index].history;
+
+		tasksCopy[index].dueDate = myTasks[index].historyDate;
+		tasksCopy[index].momentDueDate = moment(new Date(myTasks[index].historyDate));
+
 		tasksCopy[index].isEditMode = false;
 		tasksCopy[index].openEditMode = false;
 		tasksCopy.map((task: any) => {
@@ -212,6 +231,19 @@ export const LaunchTemplate = (props: any) => {
 			}
 		});
 		// console.log('handleTaskChange ===> ', tasksCopy);
+		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
+	};
+	const handleDueDateChangeInList = (value: any, index: number, dateRange: any, allTasks: any) => {
+		const tasksCopy = [...allTasks];
+		tasksCopy[index].dueDate = value;
+		tasksCopy[index].momentDueDate = dateRange || moment(new Date(value));
+		tasksCopy[index].isEditMode = true;
+		tasksCopy.map((task: any) => {
+			if (!task.isEditMode) {
+				task.disabled = true;
+			}
+		});
+		// console.log('handleDueDateChangeInList ===> ', tasksCopy);
 		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 	};
 
@@ -367,6 +399,8 @@ export const LaunchTemplate = (props: any) => {
 									handleBlurTask={handleBlurTask}
 									handleTaskChange={handleTaskChange}
 									handleCancelUpdate={handleCancelUpdate}
+									handleTaskUpdate={handleTaskUpdate}
+									handleDueDateChangeInList={handleDueDateChangeInList}
 								/>
 							</Box>
 							<Box className='user-content-row'>

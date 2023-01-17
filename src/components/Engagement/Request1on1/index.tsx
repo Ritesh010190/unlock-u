@@ -55,6 +55,7 @@ import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import UserImage from '../../../images/my-user-bg.svg';
 import NoTeamMemberImg from '../../../images/no-direct-reportees.svg';
 import { globalSearchAPIWithTeam } from '../../../action/search';
+import moment from 'moment';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange, isDateRangeChanged } = props;
@@ -517,14 +518,30 @@ export const Request1on1 = (props: any) => {
 		}
 		if (tasksResp && tasksResp?.data && tasksResp?.data?.status === 200) {
 			const tasksEntityList = tasksResp?.data?.entityList || [];
-			const requestedFromTasks =
+			let requestedFromTasks =
 				tasksEntityList && tasksEntityList.length > 0
 					? tasksEntityList.filter((item: any) => item.createdBy === record?.requestedFrom)
 					: [];
-			const requestedToTasks =
+			requestedFromTasks = requestedFromTasks.map((rec: any) => {
+				return {
+					...rec,
+					momentDueDate: moment(new Date(rec?.dueDate)),
+					historyDate: rec?.dueDate,
+					history: rec.taskName,
+				};
+			});
+			let requestedToTasks =
 				tasksEntityList && tasksEntityList.length > 0
 					? tasksEntityList.filter((item: any) => item.createdBy === record?.requestedTo)
 					: [];
+			requestedToTasks = requestedToTasks.map((rec: any) => {
+				return {
+					...rec,
+					momentDueDate: moment(new Date(rec?.dueDate)),
+					historyDate: rec?.dueDate,
+					history: rec.taskName,
+				};
+			});
 
 			setLoader(false);
 			details = {
@@ -802,6 +819,9 @@ export const Request1on1 = (props: any) => {
 		} else if (activeTabBox === 'notCompleted') {
 			setLoader(true);
 			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 2, 0);
+		} else if (activeTabBox === 'all') {
+			setLoader(true);
+			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
 		}
 	};
 	/** Task Related Methods Start */
