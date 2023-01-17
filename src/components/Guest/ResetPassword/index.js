@@ -15,6 +15,7 @@ import { ClientLogo } from '../../Common/ClientLogo';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { getDecryptString,getEncryptString } from '../../../config/utils';
 import { CREATE_PASSWORD,RESET_DB_PASSWORD } from '../../../config/api-url';
+import LinearLoader from '../../Common/Loader';
 
 export default function ResetPassword(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -24,13 +25,16 @@ export default function ResetPassword(props) {
 	const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
 	const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
 	let DecForgetPass = urlParams.get('ForgetPassword')? urlParams.get('ForgetPassword') : null;
+	let isResetLink = getLocalStorageItem('isResetLink');
 	//DecForgetPass = 'true';
-
+	const [loader, setLoader] = useState(false);
 	const userDetailsString = getLocalStorageItem('userDetail');
 	const userDetail = JSON.parse(userDetailsString);
 	const emailID = userDetail.emailId ? userDetail.emailId : '';
 
 	useEffect(() => {
+		const tokenId = getLocalStorageItem('tokenId');
+		if(!tokenId){alert(t('sessionExpired')); props.history.push(SECRET_LOGIN); }
 		let queryString = props.location.search.split('?id=');
 		let id = queryString[1] ? queryString[1] : '';
 		if (id !== '') {
@@ -139,7 +143,7 @@ export default function ResetPassword(props) {
 	}, [props.resetPasswordStatus]);
 
 	async function createPassword(){
-
+		setLoader(true);
 		if(formData.isPasswordValid && formData.isRePasswordValid && emailID && formData.isoneTimePasswordValid){
 
 			const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
@@ -186,19 +190,22 @@ export default function ResetPassword(props) {
 		result = await result.json();
 
 			if(result.status === 200){
+				setLoader(false);
 				enqueueSnackbar(result.messageList.message, { variant: 'success', autoHideDuration: 5000 });
 				props.history.push('/custom-login');
 			}else{
+				setLoader(false);
 				enqueueSnackbar(result.messageList.message, { variant: 'error', autoHideDuration: 5000 });
 			}
 		// END ****************************
 	}else{
+		setLoader(false);
 		enqueueSnackbar(t('strongPassword'), { variant: 'error', autoHideDuration: 5000 });
 	}
 }
 
 async function resetPasswordCall(){
-
+	setLoader(true);
 	if(formData.username){
 		const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 		const tenantId = getLocalStorageItem('TenantId');
@@ -239,9 +246,11 @@ async function resetPasswordCall(){
 		resultForget = await resultForget.json();
 
 			if(resultForget.status === 200){
+				setLoader(false);
 				enqueueSnackbar(resultForget.messageList.message, { variant: 'success', autoHideDuration: 5000 });
 				props.history.push('/custom-login');
 			}else{
+				setLoader(false);
 				enqueueSnackbar(resultForget.messageList.message, { variant: 'error', autoHideDuration: 5000 });
 			}
 		// END ****************************
@@ -250,6 +259,7 @@ async function resetPasswordCall(){
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
+			{loader && <LinearLoader />}
 				<div className='login-screen'>
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
@@ -257,7 +267,7 @@ async function resetPasswordCall(){
 							<AnimatedIcon className='' width='404' type='image/svg+xml' alt='' imagePath={CatWalkImage} />
 						</div>
 					</div>
-					{DecForgetPass == null &&
+					{isResetLink != 'false' &&
 					<div className='inner login-form-area'>
 						<div className='login-inner-wrapper reset-inner-form'>
 							<img src={Logo} className='logo' alt='' />
@@ -381,7 +391,7 @@ async function resetPasswordCall(){
 						</div>
 					</div>
 					}
-					{DecForgetPass == 'true' &&
+					{isResetLink == 'false' &&
 						<div className='inner login-form-area'>
 						<div className='login-inner-wrapper reset-inner-form'>
 							<img src={Logo} className='logo' alt='' />

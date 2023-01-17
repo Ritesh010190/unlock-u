@@ -12,6 +12,7 @@ import {
 	Button,
 	FormHelperText,
 } from '@material-ui/core';
+import LinearLoader from '../../Common/Loader';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -41,7 +42,7 @@ export default function CustomDomain(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 	const userDetailsString = getLocalStorageItem('userDetail');
-
+	const [loader, setLoader] = useState(false);
 	if(!tokenId && !userDetailsString){ window.location.href = host + SECRET_LOGIN }
 
 	const [formData, setFormData] = useState({
@@ -82,7 +83,7 @@ export default function CustomDomain(props) {
 	}
 
 	async function logincall(event){
-		
+		setLoader(true);
 		if(formData.username && formData.password){
 
 		const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
@@ -142,6 +143,7 @@ export default function CustomDomain(props) {
 		result = await result.json();
 		setLocalStorageItem('CustomLogin-Connect',JSON.stringify(result));
 		if(result.status === 200){
+			setLoader(false);
 			if(result.entity != null){
 				setLocalStorageItem('userDetail', JSON.stringify(result.entity));
 				setLocalStorageItem('isAuthenticated', true);
@@ -152,12 +154,14 @@ export default function CustomDomain(props) {
 				window.location.href = window.location.href = host +"/dashboard";
 			}
 		}else{
+			setLoader(false);
 			enqueueSnackbar(result.messageList.message, {
 				variant: 'warning',
 				autoHideDuration: 5000,
 			});
 		}
 	}catch (err){
+		setLoader(false);
 		enqueueSnackbar(t('InternalServerErrorMsg'), {
 			variant: 'error',
 			autoHideDuration: 5000,
@@ -165,11 +169,20 @@ export default function CustomDomain(props) {
 	}
 		// END ****************************
 		}else{
-			enqueueSnackbar(t('InternalServerErrorMsg'), {
+			setLoader(false);
+			let catchMsg = t('InternalServerErrorMsg') ;
+			if(resultT.messageList.record != null){
+				catchMsg = resultT.messageList.record ;
+			}else{
+				catchMsg = resultT.messageList.emailId ;
+			}
+			enqueueSnackbar(catchMsg, {
 				variant: 'error',
-				autoHideDuration: 5000,
+				autoHideDuration: 10000,
 			});
 		}	
+	}else{
+		setLoader(false);
 	}
 }
 
@@ -189,16 +202,16 @@ export default function CustomDomain(props) {
 		<Fragment>
 			
 			<section className='sign-in-area'>
-			
+			{loader && <LinearLoader />}
 				<div className='login-screen'>
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
 							<ClientLogo className='client-logo' />
-							
 							<AnimatedIcon className='' width='348' type='image/svg+xml' alt='Login' imagePath={LoginImage} />
 						</div>
 					</div>
-					<div className='inner login-screen'>
+
+					<div className='inner login-screen'>					
 						<div className='login-inner-wrapper custom-domain-content custom-login'>
 							<img src={Logo} className='logo' alt='' />
 							{/* <Typography variant='h2' className='welcomeText'>Welcome to <span>Unlock:OKR</span></Typography> */}
@@ -277,7 +290,7 @@ export default function CustomDomain(props) {
 									</div>
 								</div>
 							</form>
-
+							
 							<div className='footer-content'>
 								<Typography variant='body2'>
 									&copy; {currentYear} {t('infoproRights')}
