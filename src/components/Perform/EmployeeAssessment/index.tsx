@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { getEmployeeAssessmentList, getIsUserExluded } from '../../../action/perform';
 import { AssessmentHeader } from '../Common/AssessmentHeader';
 import { AssessmentQuestion } from '../Common/AssessmentQuestion';
 import { useTranslation } from 'react-i18next';
-import { Box, Typography } from '@material-ui/core';
+import { Avatar, Box, Link, Typography } from '@material-ui/core';
 import { OKRButton } from '../../Common/OKRButton';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import assessmentNodata from '../../../images/assessment-no-data.svg';
@@ -13,26 +13,67 @@ import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import '../../../styles/pages/perform/assessmentHeaderBox.scss';
 import '../../../styles/pages/perform/performanceAssessment.scss';
 import { Enums } from '../../../config/enums';
-import { currentEngageTabs, updateRoute } from '../../../action/common';
-import { ENGAGE } from '../../../config/app-url';
+import AlertDialog from '../../Common/Dialog';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
 
 export const EmployeeAssessment = (props: any) => {
+	const { handleOneOnOneClick, selectedUserAssessment } = props;
 	const dispatch = useDispatch();
-	const { employeeAssessmentResponse, employeeAssessmentResponseStatus, employeeAssessmentCycleList,performanceCycle } = useSelector(
-		(state: any) => state.performReducer
-	);
+	const {
+		employeeAssessmentResponse,
+		employeeAssessmentResponseStatus,
+		employeeAssessmentCycleList,
+		performanceCycle,
+	} = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
+
 	const [showManagerEvaluation, setShowManagerEvaluation] = React.useState<boolean>(false);
 	const [assesmentData, setAssesmentData] = React.useState<any[]>([]);
 	const [userExluded, setUserExluded] = React.useState<any>(null);
-
+	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
+	const ref = useRef<any>(null);
+	const ref1 = useRef<any>(null);
+	const ref2 = useRef<any>(null);
 	useEffect(() => {
-		if(!props.fromTeamAssessment){
+		if (!props.fromTeamAssessment) {
 			checkIsUserExcluded();
-		}else{
-			setUserExluded(false)
+		} else {
+			setUserExluded(false);
 		}
 	}, [performanceCycle]);
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+	}, [isFormEdited]);
+
+	const handleClickOutside = (event: any) => {
+		if (ref.current && (ref1.current?.contains(event.target) ||
+			ref2.current?.contains(event.target) ||
+			!ref.current?.contains(event.target) || event.target.id === 'back-btn') && isFormEdited) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({ open: true, event: event });
+			}
+		} else {
+		}
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			await setIsFormEdited(false);
+			const { target } = modalProps.event;
+			const clonedNativeEvent = document.createEvent('HTMLEvents');
+			clonedNativeEvent.initEvent('click', true, false);
+			target.dispatchEvent(clonedNativeEvent);
+		} else {
+		}
+		setModalProps({ open: false, event: {} });
+	};
 
 	const checkIsUserExcluded = async () => {
 		let data = `performanceCycleId=${performanceCycle?.performanceCycleId}&employeeId=${props.employeeId}`;
@@ -107,25 +148,20 @@ export const EmployeeAssessment = (props: any) => {
 		fetchEmployee();
 	}, [performanceCycle]);
 
-	const handleOneOnOneClick = (e: any) => {
-		dispatch(currentEngageTabs(3));
-		dispatch(updateRoute(ENGAGE));
-		props.switchUser(e, 'user', ENGAGE);
-	};
-
 	return (
 		<>
-			{!userExluded || (employeeAssessmentCycleList || employeeAssessmentCycleList.length === 0)? (
+			{!userExluded || employeeAssessmentCycleList || employeeAssessmentCycleList.length === 0 ? (
 				<>
 					{((employeeAssessmentResponseStatus && employeeAssessmentResponse.employeeAssessmentQuestions.length === 0) ||
-					(employeeAssessmentResponse && !employeeAssessmentResponse?.isSelfRatingPercentage)) && !props.fromTeamAssessment ? (
+						(employeeAssessmentResponse && !employeeAssessmentResponse?.isSelfRatingPercentage)) &&
+					!props.fromTeamAssessment ? (
 						<Box className='assessment-no-record'>
 							<Box className='no-record-message'>
 								<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
 								<Typography>{t('assessmentNoData2')}</Typography>
 								<Box className='request1on1-messg'>
 									<OKRButton
-										handleClick={handleOneOnOneClick}
+										handleClick={(e: any) => handleOneOnOneClick(e, 'MyAssessMentTab', 0)}
 										icon={<RequestOneOnOneIcon2 />}
 										text={t('requestOnetoOneText')}
 									/>
@@ -135,17 +171,54 @@ export const EmployeeAssessment = (props: any) => {
 							</Box>
 						</Box>
 					) : (
-						<>
+						<div ref={ref}>
+							{props.fromTeamAssessment && (
+								<Box className='page-sub-head no-pad-bottom'>
+									<Box className='back-to-main'>
+										<Typography variant='body2' onClick={() => props.backClicked(false)}>
+											<Link id='back-btn'>
+												<BackArrow /> {t('back')}
+											</Link>
+										</Typography>
+									</Box>
+									<Box className='user-info'>
+										<Box className='user-img'>
+											<Avatar
+												className='avatar-default'
+												key={`user-icon-${selectedUserAssessment?.employeeDetailsResponse?.employeeId}`}
+												src={selectedUserAssessment?.employeeDetailsResponse?.imagePath || ''}
+											>
+												{getUserName({
+													firstName: selectedUserAssessment?.employeeDetailsResponse?.firstName || '',
+													lastName: selectedUserAssessment?.employeeDetailsResponse?.lastName || '',
+													fullName: selectedUserAssessment?.employeeDetailsResponse?.label || '',
+												})}
+											</Avatar>
+										</Box>
+
+										<Box className='user-info-details'>
+											<Typography variant='h4'>
+												{selectedUserAssessment?.employeeDetailsResponse?.firstName +
+													' ' +
+													selectedUserAssessment?.employeeDetailsResponse?.lastName}
+											</Typography>
+										</Box>
+									</Box>
+								</Box>
+							)}
 							{assesmentData.length > 0 && employeeAssessmentResponse && (
-								<>
+								<div >
 									<AssessmentHeader
-										switchUser={props?.switchUser}
 										employeeAssessmentResponse={employeeAssessmentResponse}
 										showManagerEvaluation={showManagerEvaluation}
 										setShowManagerEvaluation={setShowManagerEvaluation}
 										fromTeamAssessment={props.fromTeamAssessment}
 										isFinalRating={props.isFinalRating}
 										getEmployeeList={getEmployeeList}
+										handleOneOnOneClick={handleOneOnOneClick}
+										employeeId={props.employeeId}
+										ref1={ref1}
+										ref2={ref2}
 									/>
 									<AssessmentQuestion
 										employeeAssessmentResponse={employeeAssessmentResponse}
@@ -159,10 +232,12 @@ export const EmployeeAssessment = (props: any) => {
 										showManagerEvaluation={showManagerEvaluation}
 										setShowManagerEvaluation={setShowManagerEvaluation}
 										isFinalRating={props.isFinalRating}
+										isFormEdited={isFormEdited}
+										setIsFormEdited={setIsFormEdited}
 									/>
-								</>
+								</div>
 							)}
-						</>
+						</div>
 					)}
 				</>
 			) : (
@@ -175,6 +250,13 @@ export const EmployeeAssessment = (props: any) => {
 						</Box>
 					</Box>
 				</>
+			)}
+			{modalProps.open && (
+				<AlertDialog
+					message={t('checkinUnsavedMessage')}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
 			)}
 		</>
 	);

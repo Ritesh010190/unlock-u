@@ -49,6 +49,7 @@ import { TeamListRightPanel } from './TeamListRightPanel';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import UserImage from '../../../images/my-user-bg.svg';
 import NoTeamMemberImg from '../../../images/no-direct-reportees.svg';
+import { globalSearchAPIWithTeam } from '../../../action/search';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange, isDateRangeChanged } = props;
@@ -57,7 +58,9 @@ export const Request1on1 = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	const userDetail = getUserDetails();
-	const isDirectCall = getLocalStorageItem('requestOneOnOneRedirect') || null;
+	const isDirectCall = getLocalStorageItem('requestOneOnOneRedirect')
+		? JSON.parse(getLocalStorageItem('requestOneOnOneRedirect') || '')
+		: null;
 	const staticTitleText = '1-on-1 Meeting';
 
 	const [loader, setLoader] = useState<boolean>(false);
@@ -110,10 +113,18 @@ export const Request1on1 = (props: any) => {
 		setPageIndex(1);
 		setBoxSelected(false);
 		setActiveTabBox('all');
-		if (isDirectCall) {
-			removeLocalStorageItem('requestOneOnOneRedirect');
-			setActiveTabBox('notCompleted');
-			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 2, 0);
+		if (isDirectCall && isDirectCall?.redirectFrom) {
+			if (isDirectCall?.redirectFrom === 'Dashboard') {
+				removeLocalStorageItem('requestOneOnOneRedirect');
+				setActiveTabBox('notCompleted');
+				genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 2, 0);
+			} else if (isDirectCall?.redirectFrom === 'Assessment') {
+				const directCallData = { ...isDirectCall };
+				// employeeInfo, employeeId, redirectFrom === Assessment
+				genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
+				getRedirectedEmployeeData(directCallData);
+				removeLocalStorageItem('requestOneOnOneRedirect');
+			}
 		} else {
 			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
 		}
@@ -465,7 +476,7 @@ export const Request1on1 = (props: any) => {
 				details: null,
 			});
 		} else {
-			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
+			getOneOnOneListOnBackClick();
 			setOpenLaunchForm({ open: false, type: '', details: '' });
 			setIsLaunchFormEdited(false);
 
@@ -600,7 +611,7 @@ export const Request1on1 = (props: any) => {
 			} else if (modalProps?.type === 'unSaveChange') {
 				setOneToOneTitleLaunchError(staticErrorObject);
 
-				genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
+				getOneOnOneListOnBackClick();
 				setOpenLaunchForm({ open: false, type: '', details: '' });
 				setIsLaunchFormEdited(false);
 
@@ -750,6 +761,33 @@ export const Request1on1 = (props: any) => {
 			}
 		}
 	};
+	const getRedirectedEmployeeData = async (details: any) => {
+		setLoader(true);
+		const { employeeId } = details || {};
+		const resp: any = await dispatch(globalSearchAPIWithTeam(employeeId, 1, 6, 1));
+		setLoader(false);
+		if (resp && resp?.data && resp?.data?.status === 200) {
+			let list = resp?.data?.entityList;
+			list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
+			const employeeInfo = list && list.length ? list.find((rec: any) => rec?.employeeId === employeeId) : null;
+			if (employeeInfo) {
+				handleRequestOneOnOneCall({}, employeeInfo);
+			} else {
+				handleClickRequestOneOnOneCreate({});
+			}
+		} else {
+			handleClickRequestOneOnOneCreate({});
+		}
+	};
+	const getOneOnOneListOnBackClick = () => {
+		if (activeTabBox === 'completed') {
+			setLoader(true);
+			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 1, 0);
+		} else if (activeTabBox === 'notCompleted') {
+			setLoader(true);
+			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 2, 0);
+		}
+	};
 
 	return (
 		<>
@@ -804,7 +842,10 @@ export const Request1on1 = (props: any) => {
 						</Box>
 					) : (
 						<>
-							{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+							{(oneOnOneList && oneOnOneList.length > 0) ||
+							noShowAddIcon ||
+							filterBoxData?.completed ||
+							filterBoxData?.notCompleted ? (
 								<Box className={'request-filter-box'}>
 									<FilterBox
 										{...props}
@@ -865,7 +906,10 @@ export const Request1on1 = (props: any) => {
 					</>
 				) : (
 					<>
-						{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+						{(oneOnOneList && oneOnOneList.length > 0) ||
+						noShowAddIcon ||
+						filterBoxData?.completed ||
+						filterBoxData?.notCompleted ? (
 							<Box className='request-meeting'>
 								<Box className='col-left'>
 									<Box className='meeting-head'>
@@ -1038,7 +1082,11 @@ export const Request1on1 = (props: any) => {
 						) : (
 							<></>
 						)}
-						{oneOnOneList && oneOnOneList.length === 0 && !noShowAddIcon ? (
+						{oneOnOneList &&
+						oneOnOneList.length === 0 &&
+						!noShowAddIcon &&
+						!filterBoxData?.completed &&
+						!filterBoxData?.notCompleted ? (
 							<Box className={`no-records-area`}>
 								<Box className='no-record-message'>
 									<Box className='create-align-link-area'>
@@ -1102,7 +1150,7 @@ export const Request1on1 = (props: any) => {
 						</Box>
 					}
 					saveButtonText={requestOneOnOneDrawer?.type === 'Edit' ? t('update') : t('saveBtn')}
-					draftButtonText={'Launch'}
+					draftButtonText={t('launch')}
 					draftButtonIcon={<MissionVisionIcon />}
 					rightCloseBtn={false}
 					isSaveDraft={

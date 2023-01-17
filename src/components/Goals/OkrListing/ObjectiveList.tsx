@@ -413,7 +413,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			keyResult: '',
 			krStatusId: Enums.TWO,
 			krStatusName: t('acceptedOkr'),
-			isSelfCreation:  false,
+			isSelfCreation: false,
 			score: 0,
 			startDate: okr.startDate,
 			dueDate: okr.dueDate,
@@ -421,13 +421,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			targetValue: Enums.ZERO,
 			krAssignerMessage: '',
 			imagePath: userDetail.imagePath,
-			goalStatusId:  2,
+			goalStatusId: 2,
 			cycleId: props.userSelectedCycle?.organisationCycleId || 0,
 			year: props.userSelectedCycle?.year,
 			teamId: okr.teamId,
 			teamName: okr.teamName,
-			backGroundColorCode: okr.teamOkrRequests.length > 0 ? okr.teamOkrRequests.backGroundColorCode: '',
-			colorCode: okr.teamOkrRequests.length > 0 ? okr.teamOkrRequests.colorCode: '',
+			backGroundColorCode: okr.teamOkrRequests.length > 0 ? okr.teamOkrRequests.backGroundColorCode : '',
+			colorCode: okr.teamOkrRequests.length > 0 ? okr.teamOkrRequests.colorCode : '',
 			isTeamSelected: false,
 			selectedMetric: {},
 			isKrOwner: true,
@@ -443,7 +443,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 				startDate: okr.startDate,
 				isNewKey: false,
 				owner: userDetail?.employeeId,
-				contributors:[contData]
+				contributors: [contData],
 			},
 		]);
 	};
@@ -472,7 +472,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			filterKeyList(item.id);
 		}
 	};
-
 
 	const filterKeyList = (id: any) => {
 		let newList = newKeyList.filter((ele: any) => ele.id !== id);
@@ -1051,66 +1050,74 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											handleClick={(e) => expandKeyResult(e, okr, 'expand')}
 											id={`card-toggle-btn-${okr.goalObjectiveId}`}
 										/>
-										{okr.teamName && okr.teamName.length > 0 && !props.teamsOkr && (
-											<Box id={`obj-team-chip-${okr.teamId}`} className='teams-chips'>
-												{checkIfOkrList() &&
-												findKrStatusPending(okr) &&
-												(checkOkrOwner(okr) ||
-													checkTeamIdAndOwner(okr) ||
-													(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
-													checkTeamIdAndCreatedBy(okr)) ? (
-													<Tooltip title={okr.teamName} arrow>
-														<Chip
-															style={{
-																backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
-																color: getRandomColor(okr?.colorCode),
-																cursor: 'pointer',
-															}}
-															onClick={(e: any) => {
-																props.updateCalloutPanel('');
-																showGoalAndKrAttribute(e, okr, null, 1);
-																removeLocalStorageItem('showCallouts');
-															}}
-															label={getUserName({
-																firstName: '',
-																lastName: '',
-																fullName: okr.teamName || '',
-															})}
-														/>
-													</Tooltip>
-												) : (
-													<Tooltip title={okr.teamName} arrow>
-														<Chip
-															style={{
-																backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
-																color: getRandomColor(okr?.colorCode),
-															}}
-															label={getUserName({
-																firstName: '',
-																lastName: '',
-																fullName: okr.teamName || '',
-															})}
-														/>
-													</Tooltip>
-												)}
-												{okr.parentTeamDetail && okr.parentTeamDetail.teamName && (
-													<Tooltip title={okr.parentTeamDetail.teamName} arrow>
-														<Chip
-															style={{
-																backgroundColor: getRandomBackgroundColor(okr.parentTeamDetail.backGroundColorCode),
-																color: getRandomColor(okr.parentTeamDetail.colorCode),
-															}}
-															icon={parentTeamIcon(okr.parentTeamDetail.colorCode)}
-															label={getUserName({
-																firstName: '',
-																lastName: '',
-																fullName: okr.parentTeamDetail.teamName || '',
-															})}
-														/>
-													</Tooltip>
-												)}
-											</Box>
-										)}
+										{!props.teamsOkr &&
+											((okr.parentTeamDetail && okr.parentTeamDetail.teamName) ||
+												(okr.teamName && okr.teamName.length > 0)) && (
+												<Box id={`obj-team-chip-${okr.teamId}`} className='teams-chips'>
+													{okr.teamName &&
+													okr.teamName.length > 0 &&
+													checkIfOkrList() &&
+													findKrStatusPending(okr) &&
+													(checkOkrOwner(okr) ||
+														checkTeamIdAndOwner(okr) ||
+														(okr.teamId !== Enums.ZERO && checkCanAddKr(okr, null)) ||
+														checkTeamIdAndCreatedBy(okr)) ? (
+														<Tooltip title={okr.teamName} arrow>
+															<Chip
+																style={{
+																	backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
+																	color: getRandomColor(okr?.colorCode),
+																	cursor: 'pointer',
+																}}
+																onClick={(e: any) => {
+																	props.updateCalloutPanel('');
+																	showGoalAndKrAttribute(e, okr, null, 1);
+																	removeLocalStorageItem('showCallouts');
+																}}
+																label={getUserName({
+																	firstName: '',
+																	lastName: '',
+																	fullName: okr.teamName || '',
+																})}
+															/>
+														</Tooltip>
+													) : okr.teamName && okr.teamName.length > 0 ? (
+														<Tooltip title={okr.teamName} arrow>
+															<Chip
+																style={{
+																	backgroundColor: getRandomBackgroundColor(okr?.backGroundColorCode),
+																	color: getRandomColor(okr?.colorCode),
+																}}
+																label={getUserName({
+																	firstName: '',
+																	lastName: '',
+																	fullName: okr.teamName || '',
+																})}
+															/>
+														</Tooltip>
+													) : (
+														<></>
+													)}
+													{okr.parentTeamDetail && okr.parentTeamDetail.teamName ? (
+														<Tooltip title={okr.parentTeamDetail.teamName} arrow>
+															<Chip
+																style={{
+																	backgroundColor: getRandomBackgroundColor(okr.parentTeamDetail.backGroundColorCode),
+																	color: getRandomColor(okr.parentTeamDetail.colorCode),
+																}}
+																icon={parentTeamIcon(okr.parentTeamDetail.colorCode)}
+																label={getUserName({
+																	firstName: '',
+																	lastName: '',
+																	fullName: okr.parentTeamDetail.teamName || '',
+																})}
+															/>
+														</Tooltip>
+													) : (
+														<></>
+													)}
+												</Box>
+											)}
 										<Box className='set-timeline-area'>
 											<Box
 												className='calender-date'
@@ -1170,7 +1177,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												)}
 											</Box>
 										</Box>
-										{(isPastCycle && !props.isTeamView) && (
+										{isPastCycle && !props.isTeamView && (
 											<OkrFieldActions
 												handleListAction={handleListAction}
 												showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -1189,7 +1196,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											/>
 										)}
 
-										{!props.isTeamView && checkIfOkrList() &&
+										{!props.isTeamView &&
+										checkIfOkrList() &&
 										findKrStatusPending(okr) &&
 										(checkOkrOwner(okr) || checkTeamIdAndOwner(okr) || checkTeamIdAndCreatedBy(okr)) ? (
 											<OkrFieldActions
@@ -1209,7 +1217,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												{...props}
 											/>
 										) : (
-											!props.isTeamView && checkIfOkrList() &&
+											!props.isTeamView &&
+											checkIfOkrList() &&
 											findKrStatusPending(okr) &&
 											(checkOkrOwner(okr) ||
 												checkTeamIdAndOwner(okr) ||
@@ -1410,26 +1419,30 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																currentUser ||
 																isLocked ||
 																props.readOnlyView ||
-																
 																(props.teamsOkr && kr?.owner !== userDetail?.employeeId)
 															}
 														/>
-														{kr.teamName && kr.teamName.length > 0 && (
+														{(kr.teamName && kr.teamName.length > 0) ||
+														(kr.parentTeamDetail && kr.parentTeamDetail.teamName) ? (
 															<Box id={`kr-team-chip-${kr.teamId}`} className='teams-chips'>
-																<Tooltip title={kr.teamName} arrow>
-																	<Chip
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
-																			color: getRandomColor(kr?.colorCode),
-																		}}
-																		//label={kr.teamName}
-																		label={getUserName({
-																			firstName: '',
-																			lastName: '',
-																			fullName: kr.teamName || '',
-																		})}
-																	/>
-																</Tooltip>
+																{kr.teamName && kr.teamName.length > 0 ? (
+																	<Tooltip title={kr.teamName} arrow>
+																		<Chip
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
+																				color: getRandomColor(kr?.colorCode),
+																			}}
+																			//label={kr.teamName}
+																			label={getUserName({
+																				firstName: '',
+																				lastName: '',
+																				fullName: kr.teamName || '',
+																			})}
+																		/>
+																	</Tooltip>
+																) : (
+																	<></>
+																)}
 																{kr.parentTeamDetail && kr.parentTeamDetail.teamName && (
 																	<Tooltip title={kr.parentTeamDetail.teamName} arrow>
 																		<Chip
@@ -1449,6 +1462,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																	</Tooltip>
 																)}
 															</Box>
+														) : (
+															<></>
 														)}
 														<Box className='set-timeline-area'>
 															<Box className='calender-date' id={`cal-date-${kr.goalKeyId}`}>
@@ -1534,8 +1549,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														) : (
 															''
 														)}
-														{ (
-															!props.isTeamView && checkIfOkrList() &&
+														{!props.isTeamView &&
+															checkIfOkrList() &&
 															(kr?.owner === userDetail?.employeeId ||
 																checkTeamIdAndCreatedBy(okr) ||
 																checkCanAddKr(okr, kr)) && (
@@ -1556,8 +1571,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																			: 'settings-btn'
 																	}
 																/>
-															)
-														)}
+															)}
 														{currentUser && !isPastCycle && !props.isTeamView && (
 															<OkrFieldActions
 																peopleViewActions={true}
@@ -1613,11 +1627,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														krObj={kr}
 														addButtonClassName='grey-out-section'
 														avatarClassName=''
-														isButtonVisible={
-															!isLocked &&
-															!showArchiveList &&
-															userDetail?.employeeId === okr?.owner
-														}
+														isButtonVisible={!isLocked && !showArchiveList && userDetail?.employeeId === okr?.owner}
 														tooltipText={
 															okr?.goalTypeId === 0
 																? t('noGoalTypeContributor')
@@ -1694,26 +1704,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 																kr={kr}
 																okr={okr}
 																krIndex={krIndex}
-																type={
-																	
-																	okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE
-																		? 3
-																		: 2
-																}
+																type={okr?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE ? 3 : 2}
 																canUpdateConfidence={
-																	!currentUser &&
-																	okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE &&
-																	!props.isPastCycle
+																	!currentUser && okr?.goalStatusId !== Enums.GOAL_STATUS_ARCHIVE && !props.isPastCycle
 																}
 																currentUser={currentUser}
 																handleOpenWeeklyTrend={(event: any) =>
-																	handleOpenWeeklyTrend(
-																		event,
-																		kr,
-																		2,
-																		kr.confidenceId,
-																		okr
-																	)
+																	handleOpenWeeklyTrend(event, kr, 2, kr.confidenceId, okr)
 																}
 																confidenceValue={kr.confidenceId}
 																isTeamView={props.isTeamView}
@@ -1750,8 +1747,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													kr.contributors.length > 0 &&
 													(okr?.owner === userDetail?.employeeId ||
 														checkTeamIdAndCreatedBy(okr) ||
-														(okr.goalTypeId !== 1 &&
-															okr.myGoalsDetails)) && (
+														(okr.goalTypeId !== 1 && okr.myGoalsDetails)) && (
 														<DeltaKrPopper {...props} recentContribution={kr.recentContributorData} kr={kr} />
 													)}
 												<OkrProgressBar
@@ -1786,7 +1782,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 															isDeleteBtnVisible={props.teamsOkr && userDetail.employeeId === okr.owner ? false : true}
 														/>
 													))}
-												
 											</ListItem>
 										</List>
 									</Box>

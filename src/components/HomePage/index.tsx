@@ -103,7 +103,9 @@ const Home: React.FC<any> = (props: any) => {
 			props.switchUser(e, 'user', PERFORM);
 		} else if (route === 'requestOneOnOne') {
 			removeLocalStorageItem('backUrl');
-			setLocalStorageItem('requestOneOnOneRedirect', 1);
+			const { reportingTo } = loginUser || {};
+			const redirectInfo = { employeeId: reportingTo || 0, employeeInfo: null, redirectFrom: 'Dashboard' };
+			setLocalStorageItem('requestOneOnOneRedirect', JSON.stringify(redirectInfo));
 			dispatch(currentEngageTabs(3));
 			dispatch(updateRoute(ENGAGE));
 			props.switchUser(e, 'user', ENGAGE);

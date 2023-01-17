@@ -118,7 +118,12 @@
 		}
 	}
 	.assessment-area-top-right {
+		@include flex;
+		flex-flow: row wrap;
 		.assessment-right-box {
+			@include flex;
+			@include align-items(center);
+			width: 100%;
 			margin-bottom: 8px;
 			cursor: pointer;
 			padding: 25px;

@@ -51,7 +51,7 @@ import { supportModuleAlign } from '../../Admin/AdminConstant';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 
 export const TeamsAssessment = (props: any) => {
-	const { tabSelected, cycleData } = props;
+	const { tabSelected, cycleData, handleOneOnOneClick } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const {
 		teamAssessmentResponse,
@@ -112,7 +112,6 @@ export const TeamsAssessment = (props: any) => {
 						? teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId
 						: 0
 				);
-				// setPerformanceRoleId(teamAssessmentResponse.performanceRoleEmployeeResponse[0].performanceRoleId);
 			}
 			setUserList(teamAssessmentResponse.assessmentDetailsResponse);
 			setListFilters(teamAssessmentResponse?.performanceRoleEmployeeResponse);
@@ -164,10 +163,10 @@ export const TeamsAssessment = (props: any) => {
 		}
 	};
 
-	const getTeamAssessList = () => {
+	const getTeamAssessList = (performId?: any) => {
 		let data = {
 			performanceCycleId: performanceCycle?.performanceCycleId,
-			performanceRoleId: 0,
+			performanceRoleId: performId || 0,
 			reportingManagerId: userDetail.employeeId,
 			sortingText: '',
 			order: '',
@@ -257,17 +256,19 @@ export const TeamsAssessment = (props: any) => {
 	};
 
 	const handleTeamFilter = (e: any, item: any) => {
-		let data = {
-			performanceCycleId: performanceCycle?.performanceCycleId,
-			performanceRoleId: item.performanceRoleId,
-			reportingManagerId: userDetail.employeeId,
-			sortingText: sortingColumn,
-			order: sortOrder,
-			finder: '',
-		};
-		setPerformanceRoleId(item.performanceRoleId);
-		dispatch(showLoader(true));
-		dispatch(getTeamAssessmentList(data));
+		if (item.performanceRoleId !== performanceRoleId) {
+			let data = {
+				performanceCycleId: performanceCycle?.performanceCycleId,
+				performanceRoleId: item.performanceRoleId,
+				reportingManagerId: userDetail.employeeId,
+				sortingText: sortingColumn,
+				order: sortOrder,
+				finder: '',
+			};
+			setPerformanceRoleId(item.performanceRoleId);
+			dispatch(showLoader(true));
+			dispatch(getTeamAssessmentList(data));
+		}
 	};
 
 	const resetCheckList = () => {
@@ -361,7 +362,7 @@ export const TeamsAssessment = (props: any) => {
 		setSelectedUserAssessment({});
 		setShowAssessment(false);
 		if (resetData) {
-			getTeamAssessList();
+			getTeamAssessList(performanceRoleId);
 		}
 	};
 
@@ -374,49 +375,22 @@ export const TeamsAssessment = (props: any) => {
 					handleBack={handleBack}
 					checkSupportPermission={checkSupportPermission}
 					performanceCycle={performanceCycle}
+					performanceRoleId={performanceRoleId}
 					{...props}
 				/>
 			)}
 			{showAssessment && (
 				<>
-					<Box className='page-sub-head no-pad-bottom'>
-						<Box className='back-to-main'>
-							<Typography variant='body2' onClick={() => backClicked(false)}>
-								<Link id='back-btn'>
-									<BackArrow /> {t('back')}
-								</Link>
-							</Typography>
-						</Box>
-						<Box className='user-info'>
-							<Box className='user-img'>
-								<Avatar
-									className='avatar-default'
-									key={`user-icon-${selectedUserAssessment?.employeeDetailsResponse?.employeeId}`}
-									src={selectedUserAssessment?.employeeDetailsResponse?.imagePath || ''}
-								>
-									{getUserName({
-										firstName: selectedUserAssessment?.employeeDetailsResponse?.firstName || '',
-										lastName: selectedUserAssessment?.employeeDetailsResponse?.lastName || '',
-										fullName: selectedUserAssessment?.employeeDetailsResponse?.label || '',
-									})}
-								</Avatar>
-							</Box>
-
-							<Box className='user-info-details'>
-								<Typography variant='h4'>
-									{selectedUserAssessment?.employeeDetailsResponse?.firstName +
-										' ' +
-										selectedUserAssessment?.employeeDetailsResponse?.lastName}
-								</Typography>
-							</Box>
-						</Box>
-					</Box>
 					<EmployeeAssessment
 						{...props}
 						employeeId={selectedUserAssessment?.employeeDetailsResponse?.employeeId}
 						fromTeamAssessment={true}
 						backClicked={backClicked}
 						isFinalRating={isFinalRating}
+						handleOneOnOneClick={handleOneOnOneClick}
+						performanceRoleId={performanceRoleId}
+						getTeamAssessList={getTeamAssessList}
+						selectedUserAssessment={selectedUserAssessment}
 					/>
 				</>
 			)}
@@ -431,6 +405,7 @@ export const TeamsAssessment = (props: any) => {
 							performanceCycleId={performanceCycle?.performanceCycleId}
 							getTeamAssessList={getTeamAssessList}
 							performanceCycle={performanceCycle}
+							performanceRoleId={performanceRoleId}
 						/>
 					) : (
 						<>
@@ -449,8 +424,7 @@ export const TeamsAssessment = (props: any) => {
 											<Typography className='alert-text' variant='h6'>
 												{performanceAlert.remainingDaysMessage && (
 													<>
-														<AlertInfoIcon />{' '}
-														{performanceAlert.remainingDaysMessage}
+														<AlertInfoIcon /> {performanceAlert.remainingDaysMessage}
 													</>
 												)}
 											</Typography>
@@ -679,9 +653,13 @@ export const TeamsAssessment = (props: any) => {
 																			{user.finalRatingId > 0 ? (
 																				<>
 																					<Typography>{user.managerAssessmentScore}</Typography>
-																					<OKRButton className={'btn-link edit-button'} text={t('showBtn')} handleClick={(e: any) => {
-																								teamTakeAssessment(e, user);
-																							}}/>
+																					<OKRButton
+																						className={'btn-link edit-button'}
+																						text={t('showBtn')}
+																						handleClick={(e: any) => {
+																							teamTakeAssessment(e, user);
+																						}}
+																					/>
 																				</>
 																			) : (
 																				<>
@@ -735,7 +713,7 @@ export const TeamsAssessment = (props: any) => {
 																						) : (
 																							<>
 																								<Typography>
-																									{user.finalScore} {' '}
+																									{user.finalScore}{' '}
 																									<span className='short-text'>{user.finalRating}</span>
 																								</Typography>
 																							</>
@@ -748,9 +726,13 @@ export const TeamsAssessment = (props: any) => {
 																				<>
 																					{user.isManagerAssessmentCompleted ? (
 																						user.finalRatingId <= 0 ? (
-																							<OKRButton className={'btn-link'} text={t('takeFinalAssessment')} handleClick={(e: any) => {
-																								teamTakeAssessment(e, user, true);
-																							}}/>
+																							<OKRButton
+																								className={'btn-link'}
+																								text={t('takeFinalAssessment')}
+																								handleClick={(e: any) => {
+																									teamTakeAssessment(e, user, true);
+																								}}
+																							/>
 																						) : (
 																							<>
 																								<Typography>
@@ -771,17 +753,27 @@ export const TeamsAssessment = (props: any) => {
 																			<OKRButton
 																				className='icon-btn'
 																				icon={<PerformUserMgtIcon />}
-																				title={'View Performance Snapshot'}
-																				tooltipClassName='tooltip-layout3'
+																				title={t('viewPerformanceSnapshot')}
+																				//tooltipClassName='tooltip-layout3'
 																				// disabled={user.finalRatingId > 0}
 																				handleClick={(e) => handleSnapshot(e, user.employeeDetailsResponse)}
 																			/>
-																			{/* <OKRButton
-																				disabled
-																				className='icon-btn'
-																				icon={<RequestOneOnOneIcon2 />}
-																				title={t('requestOnetoOne')}
-																			/> */}
+																			{teamAssessmentResponse && teamAssessmentResponse?.isOneToOneReview ? (
+																				<OKRButton
+																					className='icon-btn'
+																					icon={<RequestOneOnOneIcon2 />}
+																					title={t('requestOnetoOne')}
+																					handleClick={(e) =>
+																						handleOneOnOneClick(
+																							e,
+																							'MyAssessmentList',
+																							user?.employeeDetailsResponse?.employeeId
+																						)
+																					}
+																				/>
+																			) : (
+																				<></>
+																			)}
 																		</Box>
 																	</TableCell>
 																</TableRow>
