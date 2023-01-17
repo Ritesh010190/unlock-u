@@ -315,16 +315,16 @@ export default function Login(props) {
 					const isAuthUserisSSO = resp.data.entity.isSSO ;
 
 					if(impersonateUserDetail == ''){
-						if (isAuthUserisSSO == true && DecForgetPass == null){
+						if (isAuthUserisSSO == true ){
 							props.history.push('/custom-login');
-						}else if(isAuthUserisSSO == true && DecForgetPass == 'true'){
+						}else if(isAuthUserisSSO == true){
 							props.history.push('/reset-password');
 						}else{
 							props.history.push('/custom-login');
 						}
 					}else{
 						if(Decpassword == null){
-							if (isAuthUserValidate == true){
+							if (isAuthUserValidate == true && DecForgetPass == null){
 									props.history.push('/custom-login');
 								}else{
 									props.history.push('/reset-password');
@@ -346,7 +346,7 @@ export default function Login(props) {
 	};
 
 	useEffect(() => {
-
+	
 		let queryString = props.location.search.split('?code=');
 		let id = queryString[1] ? queryString[1] : '';
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');

@@ -1343,5 +1343,6 @@
 	"enterUseremail": "Please enter useremail ",
 	"enterPassword": "Please enter password",
 	"sendLink": "Send Link",
-	"oneTimePassword": "One Time Password"
+	"oneTimePassword": "One Time Password",
+	"emailNotValid" : "Email is not valid"
 }
