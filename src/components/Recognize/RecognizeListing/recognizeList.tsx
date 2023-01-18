@@ -71,6 +71,9 @@ export const RecognizeList = (props: any) => {
 		}
 	}, [recognizePostResponseStatus]);
 	useEffect(() => {
+		setCommentRecognizationId(0);
+	}, [props.selectedUser]);
+	useEffect(() => {
 		if (recognizePagingInfo?.pageIndex === 1) {
 			setRecognizeListData(recognizePostResponse);
 		} else {
