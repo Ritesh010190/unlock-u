@@ -22,8 +22,10 @@ import UploadIcon from '../../../../images/upload-img-new.svg';
 import { BottomArrowIcon, TickCircleIcon } from '../../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../../Common/OKRButton';
 import { Skeleton } from '@material-ui/lab';
+import AvatarEditor from 'react-avatar-editor';
 
 export const AddBadgeForm: React.FC<any> = (props: any) => {
+	const { showImageEditor } = props;
 	const { t } = useTranslation();
 	const [openAllowPost, setOpenAllowPost] = React.useState<Boolean>(false);
 	const inputFileRef = useRef<HTMLInputElement>(null);
@@ -91,14 +93,9 @@ export const AddBadgeForm: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 				<Box className='drawer-input-field recognize-badge-upload'>
-					<input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} />
+					{/* <input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} /> */}
 					<Box className='bulk-user-content'>
-						<Box
-							className='upload-file helperText-bottom'
-							onClick={(event: any) => {
-								//uploadFile(event);
-							}}
-						>
+						<Box className='upload-file helperText-bottom' onClick={() => showImageEditor(true)}>
 							<Box className='upload-file-inner'>
 								<Box className='recognize-badge-box'>
 									<Box className='recognize-badge-icon'>
@@ -120,13 +117,22 @@ export const AddBadgeForm: React.FC<any> = (props: any) => {
 									</Skeleton>
 								</Box>
 								<Box className='recognize-badge-box'>
-									<img
-										src={
-											'https://unlockokrblobcdndev.azureedge.net/e648628f-f65c-40cc-8a28-c601daf26a89/RecognitionImage/8e2c7729-806e-49a6-9360-a392229e2466.svg'
+									<AvatarEditor
+										image={
+											'https://dummyimage.com/600x400/000/fff'
 										}
-										alt='Upload File'
-										className='upload-img'
+										width={150}
+										height={150}
+										border={0}
+										borderRadius={150}
+										rotate={0}
+										disableBoundaryChecks={false}
+										// @ts-expect-error
+										disableHiDPIScaling={false}
+										id='team-logo'
+										className={'upload-canvas'}
 									/>
+									
 								</Box>
 
 								<Typography variant='h4'>

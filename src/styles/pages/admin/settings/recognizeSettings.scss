@@ -28,6 +28,11 @@
 				}
 				.badge-icon {
 					margin-right: 70px;
+					img {
+						width: 50px;
+						height: 50px;
+						@include border-radius(100%);
+					}
 				}
 				.recognize-review-name {
 					width: 75%;
@@ -204,12 +209,15 @@
 				.MuiSkeleton-text {
 					//margin-left: 40px;
 				}
-				img {
+				img,
+				.upload-canvas {
 					padding: 0px;
-					//@include border-radius(100%);
-					width: 100%;
-					height: auto;
-					max-width: 150px;
+					@include border-radius(100%);
+					cursor: pointer !important;
+					pointer-events: none;
+					// width: 100%;
+					// height: auto;
+					// max-width: 150px;
 				}
 			}
 		}

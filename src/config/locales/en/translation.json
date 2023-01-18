@@ -1338,5 +1338,7 @@
 	"addBadge":"Add Badge",
 	"likeLevel":"Like",
 	"beTheFirstToReact":"Be the first one to react",
-	"isManagerGaveRating": "One or more users manager assessment was previously submitted, the latest responses would be updated for them"
+	"isManagerGaveRating": "One or more users manager assessment was previously submitted, the latest responses would be updated for them",
+	"BadgeLogoDelete": "Badge image has been deleted successfully!",
+	"uploadBadgeImage":"Upload Badge Image"
 }
