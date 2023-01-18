@@ -63,6 +63,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 							value={formDetails?.taskName}
 							onChange={handleTaskOnChange}
 							onKeyDown={handleTaskOnEnterCreate}
+							inputProps={{ maxLength: 150 }}
 							InputProps={{
 								startAdornment: (
 									<InputAdornment position='start'>
