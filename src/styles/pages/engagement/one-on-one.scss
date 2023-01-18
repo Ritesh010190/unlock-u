@@ -482,8 +482,19 @@
 		}
 		&.task-head-row {
 			.ans-box {
-				width: calc(100% - 125px);
-				flex: initial;
+				width: 100%;
+				//flex: initial;
+				.set-timeline-area {
+					position: absolute;
+					right: 0px;
+					top: 9px;
+					margin: 0px;
+					.error-field {
+						min-width: 173px;
+						left: -45px;
+						bottom: -42px;
+					}
+				}
 			}
 		}
 	}

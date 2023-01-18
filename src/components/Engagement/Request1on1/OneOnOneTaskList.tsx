@@ -50,7 +50,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 				<></>
 			) : (
 				<Box className='one-on-one-task-row task-head-row'>
-					<Box className='ans-box'>
+					<Box className='ans-box helperText-bottom'>
 						<TextField
 							fullWidth
 							className={`accomplish-answer ${
@@ -107,55 +107,55 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 						) : (
 							<></>
 						)}
-					</Box>
 
-					<Box className='set-timeline-area'>
-						<Box className='calender-date'>
-							<Box className='timeline-field'>
-								<Box className='calendar-btn'>
-									<ReactDateRangePicker
-										type={'OneOnOneTask'}
-										startDateValue={null}
-										selectedCycleDetails={curCycleData || {}}
-										minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
-										// minimumDate={
-										// 	userDetail && userDetail?.organisationCreatedOnDate
-										// 		? new Date(userDetail?.organisationCreatedOnDate)
-										// 		: startDateValue
-										// 		? new Date(startDateValue)
-										// 		: new Date()
-										// }
-										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-										handleDateSelection={(
-											range: any,
-											start: any,
-											end: any,
-											selectionType: any,
-											isCycleChanged: any
-										) => {
-											range && setCompleteBy(range);
-											start && handleAddTaskDueDateChange(start);
-										}}
-										isDateRangeTextFieldVisible={true}
-										isOnlyDueDateVisible={false}
-										allCycleDetails={[]}
-										isCycleVisible={false}
-										isEndOfMonthVisible={false}
-										numberOfCalendars={Enums.ONE}
-										selectionType={'single'}
-										selectedDateRange={completeByDate}
-										setSelectedDateRange={setCompleteBy}
-										placeholderText={t('selectedDate')}
-										isDatePickerDisable={false}
-									/>
+						<Box className='set-timeline-area'>
+							<Box className='calender-date'>
+								<Box className='timeline-field'>
+									<Box className='calendar-btn'>
+										<ReactDateRangePicker
+											type={'OneOnOneTask'}
+											startDateValue={null}
+											selectedCycleDetails={curCycleData || {}}
+											minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
+											// minimumDate={
+											// 	userDetail && userDetail?.organisationCreatedOnDate
+											// 		? new Date(userDetail?.organisationCreatedOnDate)
+											// 		: startDateValue
+											// 		? new Date(startDateValue)
+											// 		: new Date()
+											// }
+											maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+											handleDateSelection={(
+												range: any,
+												start: any,
+												end: any,
+												selectionType: any,
+												isCycleChanged: any
+											) => {
+												range && setCompleteBy(range);
+												start && handleAddTaskDueDateChange(start);
+											}}
+											isDateRangeTextFieldVisible={true}
+											isOnlyDueDateVisible={false}
+											allCycleDetails={[]}
+											isCycleVisible={false}
+											isEndOfMonthVisible={false}
+											numberOfCalendars={Enums.ONE}
+											selectionType={'single'}
+											selectedDateRange={completeByDate}
+											setSelectedDateRange={setCompleteBy}
+											placeholderText={t('selectedDate')}
+											isDatePickerDisable={false}
+										/>
 
-									{taskDueDateError?.type === 'taskDueDate' && taskDueDateError?.helperText ? (
-										<Typography className='error-field'>
-											<ErrorIcon /> {taskDueDateError?.helperText}
-										</Typography>
-									) : (
-										<></>
-									)}
+										{taskDueDateError?.type === 'taskDueDate' && taskDueDateError?.helperText ? (
+											<Typography className='error-field'>
+												<ErrorIcon /> {taskDueDateError?.helperText}
+											</Typography>
+										) : (
+											<></>
+										)}
+									</Box>
 								</Box>
 							</Box>
 						</Box>
