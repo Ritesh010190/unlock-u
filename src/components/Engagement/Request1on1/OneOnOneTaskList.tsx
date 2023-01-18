@@ -186,7 +186,9 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 							startDateValue={startDateValue}
 							maxDateValue={maxDateValue}
 							curCycleData={curCycleData}
-							handleTaskOnEnterEdit={handleTaskOnEnterEdit}
+							handleTaskOnEnterEdit={(e: any, task: any, taskIndex: number) =>
+								handleTaskOnEnterEdit(e, task, taskIndex, formDetails?.tasksDetails?.myTasks)
+							}
 							handleTaskUpdate={handleTaskUpdate}
 							handleCancelUpdate={(e: any, taskIndex: number) =>
 								handleCancelUpdate(e, taskIndex, formDetails?.tasksDetails?.myTasks)

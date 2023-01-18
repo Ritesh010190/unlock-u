@@ -102,6 +102,8 @@ export const LaunchTemplate = (props: any) => {
 		// e.keyCode === 27 for Esc
 		if (e.keyCode === 13 && formDetails?.taskName && formDetails?.taskName.trim() !== '') {
 			handleAddNewTask(e);
+		} else if (e.keyCode === 27) {
+			handleCancelTask(e);
 		}
 	};
 	const handleTaskOnChange = (e: any) => {
@@ -258,9 +260,11 @@ export const LaunchTemplate = (props: any) => {
 		});
 		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 	};
-	const handleTaskOnEnterEdit = (e: any, task: any, index: number) => {
+	const handleTaskOnEnterEdit = (e: any, task: any, index: number, allTasks: any) => {
 		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
 			handleTaskUpdate(e, task, index);
+		} else if (e.keyCode === 27) {
+			handleCancelUpdate(e, index, allTasks);
 		}
 	};
 	const handleTaskChange = (e: any, index: number, allTasks: any) => {
