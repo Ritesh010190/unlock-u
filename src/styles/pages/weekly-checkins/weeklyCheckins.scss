@@ -645,9 +645,13 @@
 							position: relative;
 							flex: 1;
 							&.completed-task {
-								text-decoration: line-through;
+								//text-decoration: line-through;
+								.MuiInputBase-root {
+									opacity: 1;
+								}
 								.MuiInputBase-input {
-									color: rgba($color-primary2, 0.5);
+									color: rgba($color-primary2, 1);
+									opacity: 1;
 								}
 							}
 						}
