@@ -200,14 +200,16 @@
 				@include flex;
 				@include align-items(center);
 				@include flex-direction(column);
+				overflow: hidden;
 				.MuiSkeleton-text {
 					//margin-left: 40px;
 				}
 				img {
 					padding: 0px;
-					@include border-radius(100%);
+					//@include border-radius(100%);
+					width: 100%;
+					height: auto;
 					max-width: 150px;
-					max-height: 150px;
 				}
 			}
 		}
