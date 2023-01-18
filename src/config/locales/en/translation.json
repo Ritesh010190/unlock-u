@@ -1318,7 +1318,7 @@
 	"launchTheMeeting":"Start the meeting",
 	"EditMeeting":"Edit Meeting Notes",
 	"noMeeting":"No 1-on-1 meeting found",
-	"noDataYetInTheOrg":"No recognitions shared for the selected duration",
+	"noDataYetInTheOrg":"No recognitions received or given in the selected duration",
 	"noDataForSelfView":"No recognitions received or given in the selected duration",
 	"noDataForSelfViewSubText":"You can start by adding a Recognition for someone",
 	"noDataForPeopleView":"No recognitions received or given by this user in the selected duration",
