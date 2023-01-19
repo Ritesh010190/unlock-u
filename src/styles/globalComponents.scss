@@ -1468,3 +1468,37 @@
 		}
 	}
 }
+
+/**direct report filter css start here**/
+.header-filter {
+	&.goal-okr-filter {
+		.btn-circle-white {
+			position: relative;
+			.more-filter-count {
+				width: 18px;
+				height: 18px;
+				@include border-radius(100%);
+				background-color: $color-primary1;
+				color: $color-white;
+				//z-index: 8 !important;
+				font-size: $font-size-subtitle2;
+				line-height: $line-height4;
+				font-weight: $font-weight-bold;
+				border: none;
+				position: absolute;
+				top: -11px;
+				right: -7px;
+			}
+		}
+		.filter-chip {
+			ul {
+				li {
+					&.clear-all {
+						padding: 0 8px;
+						min-height: 30px;
+					}
+				}
+			}
+		}
+	}
+}
