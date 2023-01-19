@@ -494,6 +494,22 @@
 						left: -45px;
 						bottom: -42px;
 					}
+					.calender-date {
+						&.calender-date-error {
+							.calendar-btn {
+								button {
+									.MuiButton-label {
+										color: $color-text-info;
+										svg {
+											path {
+												fill: $color-text-info;
+											}
+										}
+									}
+								}
+							}
+						}
+					}
 				}
 			}
 		}

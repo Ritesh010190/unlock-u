@@ -110,7 +110,11 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 						)}
 
 						<Box className='set-timeline-area'>
-							<Box className='calender-date'>
+							<Box
+								className={`calender-date ${
+									taskDueDateError?.type === 'taskDueDate' && taskDueDateError?.helperText ? 'calender-date-error' : ''
+								}`}
+							>
 								<Box className='timeline-field'>
 									<Box className='calendar-btn'>
 										<ReactDateRangePicker
