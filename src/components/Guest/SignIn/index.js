@@ -33,7 +33,7 @@ const ProfileContent = (props) => {
 		const userToken = jwtDecode(getLocalStorageItem('tokenId'));
 		try {
 			document.getElementById('loading-typo').remove();
-		} catch { }
+		} catch {}
 		try {
 			props
 				.tenantAction({
@@ -305,7 +305,8 @@ export default function Login(props) {
 									setLocalStorageItem('highlightGoal', goalId);
 									removeLocalStorageItem('redirectUrl');
 								}
-								props.history.push(HOME);
+								// props.history.push(HOME);
+								props.history.push(DASHBOARD);
 								removeLocalStorageItem('impersonateUserDetail');
 							}
 						} else {

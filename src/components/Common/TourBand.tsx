@@ -6,6 +6,7 @@ import { OKRButton } from './OKRButton';
 import ReactDOM from 'react-dom';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { useTranslation } from 'react-i18next';
+import { HOME } from '../../config/app-url';
 
 const getTourBand = (props: any, t: any) => {
 	const theme = createTheme({
@@ -22,7 +23,7 @@ const getTourBand = (props: any, t: any) => {
 			props.listOkrSuccess === 'success' &&
 			props.listOkrResult &&
 			!props.listOkrResult.isLocked &&
-			props.currentRoute === '/unlock-me' &&
+			props.currentRoute === HOME &&
 			props.dashboardCurrentTab === 0 ? (
 				<Box
 					className={`tour-band ${

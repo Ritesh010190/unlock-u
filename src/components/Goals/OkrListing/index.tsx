@@ -633,7 +633,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if (props.isAnyDrawerOpened && currentRoute === '/unlock-me') {
+		if (props.isAnyDrawerOpened && currentRoute === HOME) {
 			if (props.isProgressUpdated) {
 				if (!props.appDrawerInfo.isDrawerOpened) {
 					const selectedYear = getLocalStorageItem('year') || year;
