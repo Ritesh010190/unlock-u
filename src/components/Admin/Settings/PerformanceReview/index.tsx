@@ -57,7 +57,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
-	const maxLen = 15;
+	const maxLen = 12;
 	const staticAssessMentFormData = {
 		questionsType: 1,
 	};

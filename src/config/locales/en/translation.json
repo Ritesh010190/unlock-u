@@ -1338,5 +1338,6 @@
 	"commentDelete":"Are you sure you want to delete the comment?",
 	"likeLevel":"Like",
 	"beTheFirstToReact":"Be the first one to react",
-	"isManagerGaveRating": "One or more users manager assessment was previously submitted, the latest responses would be updated for them"
+	"isManagerGaveRating": "One or more users manager assessment was previously submitted, the latest responses would be updated for them",
+	"oneOnOneWith":"1-on-1 with"
 }

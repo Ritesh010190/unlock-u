@@ -231,13 +231,12 @@ export const RequestOneOnOneForm = (props: any) => {
 								className={`drawer-input-field`}
 							>
 								<Box
-									className={`helperText-bottom ${
+									className={`helperText-bottom one-on-one-field ${
 										oneToOneUserError && oneToOneUserError?.error ? 'select-error' : ''
 									} `}
 								>
 									<FormLabel>
-										<RequestFeedbackAgain /> {'1-on-1 with'}
-										<sup>*</sup>
+										<RequestFeedbackAgain /> {t('oneOnOneWith')} <sup> *</sup>
 									</FormLabel>
 									<MultiSelect
 										key={'selectedUser'}
