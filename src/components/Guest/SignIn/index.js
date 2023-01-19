@@ -354,7 +354,8 @@ export default function Login(props) {
 		let queryString = props.location.search.split('?code=');
 		let id = queryString[1] ? queryString[1] : '';
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
-
+		const tokenId = getLocalStorageItem('tokenId');
+		//alert(id);
 		const isImpersonateDetail = getDecryptString(id);
 		//const isImpersonateDetail = 'emailid=sunny.kushwaha@infoprolearning.com&IsSSO=false';
 		const isImpersonateDetailObj = isImpersonateDetail ? isImpersonateDetail : '';
@@ -365,6 +366,11 @@ export default function Login(props) {
 		let IsSSO = urlParams.get('IsSSO');
 
 		if(id !== ''){
+			if(isAuthenticated && tokenId){
+				setLocalStorageItem('isResetLink');
+				clearLocalStorage()
+				window.location.reload();
+			}
 			setLocalStorageItem('impersonateUserDetail', getEncryptString(isImpersonateDetail));
 		}else{
 			setLocalStorageItem('impersonateUserDetail', '');
@@ -431,7 +437,6 @@ export default function Login(props) {
 			if (!isAuthenticated) {
 
 				const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
-				const isAuthenticated = getLocalStorageItem('isAuthenticated');
 				const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
 
 				if(!urlParams.get('password')){ let password = null }
