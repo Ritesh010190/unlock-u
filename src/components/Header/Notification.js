@@ -47,7 +47,7 @@ import {
 	resetFeedbackRedirectionInfo,
 	updateFeedbackRedirectionInfo,
 } from '../../action/notification';
-import { currentDashboardTab } from '../../action/common';
+import { currentDashboardTab, updateRoute } from '../../action/common';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
 function NotificationTabPanel(props) {
@@ -372,6 +372,8 @@ export default function Notification(props) {
 	const handlePerformNotification = (item) => {
 		handleReadNotification(item);
 		dispatch(currentDashboardTab(0));
+		dispatch(updateRoute(PERFORM));
+		// dispatch(currentDashboardTab(0));
 		history.push(PERFORM);
 	};
 
