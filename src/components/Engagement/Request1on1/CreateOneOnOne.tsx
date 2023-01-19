@@ -84,7 +84,14 @@ export const CreateOneOnOne: React.FC<any> = (props) => {
 			if (response?.data && response?.data?.status === 200) {
 				setRequestOneOnOneDrawer({ open: false, type: '' });
 				setFormData(staticData);
-				const message = '1-on-1 request has been sent successfully';
+				// const message = '1-on-1 request has been sent successfully';
+				const message = (
+					<span>
+						1-on-1 Scheduled successfully!
+						<br />
+						Go to 1-on-1 to start the meeting.
+					</span>
+				);
 				enqueueSnackbar(message, {
 					variant: 'success',
 					autoHideDuration: 3000,

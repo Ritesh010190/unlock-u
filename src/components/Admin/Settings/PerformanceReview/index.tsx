@@ -1008,6 +1008,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 											</span>
 										</Typography>
 									</ListItem>
+									<ListItem className='perform-col6'>
+										<Typography variant='body2' className='sort-title' id={'created-on'}>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{'Last Updated'}</span>
+												{/* <BottomArrowIcon /> */}
+											</span>
+										</Typography>
+									</ListItem>
 								</List>
 							</Box>
 						) : (
@@ -1018,6 +1026,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								{performanceReviewList.records.map((record: any, index: number) => {
 									const creatureName = getFullName(record?.launchedByDetails);
 									const userFullName = getFullName(record?.updatedByDetails);
+									const userFullNameCreate = getFullName(record?.createdByDetails);
 
 									return (
 										<Box className='performance-listing-content' key={`performance_cycle_${index + 1}`}>
@@ -1106,6 +1115,19 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 													) : (
 														<></>
 													)}
+												</ListItem>
+												<ListItem className='perform-col6'>
+													<Box className='created'>
+														<Typography variant='h4'>{getMonthDateYear(record?.createdOn)}</Typography>
+														{/* <Typography variant='body2'>{getFullName(record?.updatedByDetails)}</Typography> */}
+														{userFullNameCreate && userFullNameCreate.length > maxLen ? (
+															<Tooltip arrow title={userFullNameCreate} aria-label='Email'>
+																<Typography variant='body2'>{userFullNameCreate.substring(0, maxLen)}...</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='body2'>{userFullNameCreate}</Typography>
+														)}
+													</Box>
 												</ListItem>
 												<ListItem className='perform-col6'>
 													<Box className='created'>
