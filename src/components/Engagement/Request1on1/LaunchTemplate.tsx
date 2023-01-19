@@ -15,6 +15,8 @@ import { createTaskForOneOnOne } from '../../../action/oneOnOneRequest';
 import AlertDialog from '../../Common/Dialog';
 import moment from 'moment';
 import { useSnackbar } from 'notistack';
+import noRecordImg from '../../../images/no-found-notes.svg';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export const LaunchTemplate = (props: any) => {
 	const {
@@ -425,7 +427,7 @@ export const LaunchTemplate = (props: any) => {
 					</Box>
 					<Box className='user-content white-box'>
 						<Box className='user-col'>
-							<Box className='user-content-row one-on-one-task'>
+							<Box className={`user-content-row one-on-one-task `}>
 								<Typography variant='h4'>{t('tasksLabel')}</Typography>
 								<OneOnOneTaskList
 									openLaunchForm={openLaunchForm}
@@ -481,7 +483,7 @@ export const LaunchTemplate = (props: any) => {
 								/>
 							</Box>
 						</Box>
-						<Box className='user-col'>
+						<Box className='user-col other-col'>
 							<Box className='user-content-row one-on-one-task'>
 								<Typography variant='h4'>{t('tasksLabel')}</Typography>
 								<OneOnOneTaskList openLaunchForm={openLaunchForm} formDetails={formDetails} isOther={true} />
@@ -501,9 +503,25 @@ export const LaunchTemplate = (props: any) => {
 									</Box>
 								</Box>
 							) : (
-								<Box className='no-record-meeting'>
-									<Typography variant='h2'>{t('noNotesMainHead')}</Typography>
-									<Typography>{t('noNotesDes')}</Typography>
+								<Box className='user-content-row one-on-one-task'>
+									<Typography variant='h4'>Notes</Typography>
+									<Box className='count-head'>
+										<Box className='count-head-no-task'>
+											<Box className='no-task-img'>
+												<AnimatedIcon
+													className='no-record-img'
+													width={'100'}
+													type='image/svg+xml'
+													alt={'No Task'}
+													imagePath={noRecordImg}
+												/>
+											</Box>
+											<Box className='no-task-content'>
+												<Typography variant='h6'>{t('noNotesMainHead')}</Typography>
+												<Typography variant='h6'>{t('noNotesDes')}</Typography>
+											</Box>
+										</Box>
+									</Box>
 								</Box>
 							)}
 						</Box>

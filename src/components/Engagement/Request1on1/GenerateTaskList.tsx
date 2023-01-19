@@ -29,9 +29,9 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 	} = props;
 
 	return (
-		<Box className='accomplish-task'>
+		<Box className={`accomplish-task ${task.isCompleted && task.disabled ? 'edit-mode' : ''}`}>
 			<Box className='one-on-one-task-row'>
-				<Box className='ans-box'>
+				<Box className={`ans-box`}>
 					<Box className={`accomplish-ans-box ${isOther ? 'not-editable' : ''}`}>
 						<Box
 							className={`accomplish-task-box ${task.isCompleted ? 'completed-task' : task.disabled ? 'disabled' : ''}`}
@@ -88,7 +88,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 							)}
 						</Box>
 
-						<Box className='set-timeline-area'>
+						<Box className={`set-timeline-area ${task.isCompleted || isOther ? 'no-cal-icon' : ''}`}>
 							<Box className='calender-date'>
 								<Box className='timeline-field'>
 									<Box className='calendar-btn'>
