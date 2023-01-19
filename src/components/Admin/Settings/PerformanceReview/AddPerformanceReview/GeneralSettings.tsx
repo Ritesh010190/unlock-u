@@ -27,6 +27,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		curCycleData,
 		cycleDurationError,
 		completeByError,
+		setCompleteByError,
 		handleDateOverlapCheck,
 		type,
 		editableDetails,
@@ -212,7 +213,14 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 								minimumDate={completeByMinDateValue || new Date()}
 								maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 								handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-									range && setCompleteBy(range);
+									if (range) {
+										setCompleteByError({
+											error: '',
+											helperText: '',
+											type: '',
+										});
+										setCompleteBy(range);
+									}
 								}}
 								isDateRangeTextFieldVisible={true}
 								isOnlyDueDateVisible={false}

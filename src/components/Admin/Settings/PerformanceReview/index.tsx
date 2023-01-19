@@ -587,6 +587,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					setSettingDropdownSelected(false);
 					setLoader(true);
 					setPageIndex(1);
+					setPerformanceReviewFormType('Add');
 					getPerformanceReviewList({
 						pageIndex: 1,
 						sortingText: sortingColumn,
