@@ -766,7 +766,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 									const updatedData = {
 										performanceRoleId: rec?.performanceRoleId || 0,
 										performanceRoleName: rec?.performanceRoleName || '',
-										employeeCount: 0,
+										employeeCount: item?.assesseesCount || 0,
 										performanceRoleLinkedFormId: rec?.performanceRoleLinkedFormId || 0,
 										ratingFormDetails: {
 											selectedItem: true,
