@@ -26,6 +26,7 @@ export default function ResetPassword(props) {
 	const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
 	let DecForgetPass = urlParams.get('ForgetPassword')? urlParams.get('ForgetPassword') : null;
 	let isResetLink = getLocalStorageItem('isResetLink');
+	if(DecForgetPass != null ){ DecForgetPass = true }
 	//DecForgetPass = 'true';
 	const [loader, setLoader] = useState(false);
 	const userDetailsString = getLocalStorageItem('userDetail');
