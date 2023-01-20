@@ -57,17 +57,25 @@ export const Recognize = (props: any) => {
 	}, []);
 
 	useEffect(() => {
-		getAllOrgRecognize();
+		if (selectedDateRange) {
+			getAllOrgRecognize();
+		}
 	}, [selectedDateRange]);
 
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
-		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize,1));
+		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));
 	};
 	const resetCalendarDate = () => {
 		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
 	};
 
-	const getAllOrgRecognize = (pageIndex = 1, pageSize = 10, isMyPost = false, employeeId = 0, employeeSearch = false) => {
+	const getAllOrgRecognize = (
+		pageIndex = 1,
+		pageSize = 10,
+		isMyPost = false,
+		employeeId = 0,
+		employeeSearch = false
+	) => {
 		const startDate = selectedDateRange?.start?._d || startDateValue; //TODO:: fix this data
 		const endDate = selectedDateRange?.end?._d || new Date();
 		setPageIndex(pageIndex);
@@ -87,6 +95,23 @@ export const Recognize = (props: any) => {
 	const onSelectedUser = (user: any) => {
 		setSelectedUser(user.length > 0 ? user[0] : {});
 		getAllOrgRecognize(1, 10, false, user.length > 0 ? user[0].employeeId : 0, true);
+	};
+
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPageHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPageHeader);
+		};
+	});
+
+	const scrollPageHeader = (e: any) => {
+		const objElement = document.getElementById('page-recog-subheader');
+		if (window.pageYOffset >= 88) {
+			objElement && objElement.classList.add('sticky-header');
+		}
+		if (window.pageYOffset < 70) {
+			objElement && objElement.classList.remove('sticky-header');
+		}
 	};
 
 	return (
@@ -216,7 +241,8 @@ export const Recognize = (props: any) => {
 							/>
 							<TeamLeaderBoard
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
-								selectedDateRange={selectedDateRange} startDateValue={startDateValue}
+								selectedDateRange={selectedDateRange}
+								startDateValue={startDateValue}
 							/>
 						</Box>
 					</Box>

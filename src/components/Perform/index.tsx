@@ -17,6 +17,9 @@ import { CycleTab } from './CycleTab';
 import { getUserDetails } from '../../config/utils';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { ENGAGE } from '../../config/app-url';
+import { globalSearchAPIWithTeam } from '../../action/search';
+import { CreateOneOnOne } from '../Engagement/Request1on1/CreateOneOnOne';
+import LinearLoader from '../Common/Loader';
 
 export const Perform = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
@@ -30,6 +33,8 @@ export const Perform = (props: any) => {
 
 	const [selectedDateRange, setSelectedDateRange] = useState(null);
 	const [tabSelected, setTabSelected] = useState(0);
+	const [loader, setLoader] = useState<boolean>(false);
+	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 
 	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
 
@@ -51,7 +56,7 @@ export const Perform = (props: any) => {
 	});
 
 	const scrollPageHeader = (e: any) => {
-		const objElement = document.getElementById('page-engagement-subheader');
+		const objElement = document.getElementById('page-perform-subheader');
 		if (window.pageYOffset >= 88) {
 			objElement && objElement.classList.add('sticky-header');
 		}
@@ -60,7 +65,7 @@ export const Perform = (props: any) => {
 		}
 	};
 
-	const handleOneOnOneClick = async (e: any, clickType: string, empId: any) => {
+	const handleOneOnOneClick = (e: any, clickType: string, empId: any) => {
 		// clickType ===  MyAssessmentList || MyAssessMentTab
 		const { reportingTo } = userDetail || {};
 		let employeeId = reportingTo || 0;
@@ -69,16 +74,48 @@ export const Perform = (props: any) => {
 		}
 		if (clickType && employeeId) {
 			const redirectInfo = { employeeId: employeeId, employeeInfo: null, redirectFrom: 'Assessment' };
+
+			// getRedirectedEmployeeData(redirectInfo);
+
 			setLocalStorageItem('requestOneOnOneRedirect', JSON.stringify(redirectInfo));
 			dispatch(currentEngageTabs(3));
 			dispatch(updateRoute(ENGAGE));
 			props.switchUser(e, 'user', ENGAGE);
 		}
 	};
+	const getRedirectedEmployeeData = async (details: any) => {
+		setLoader(true);
+		const { employeeId } = details || {};
+		const resp: any = await dispatch(globalSearchAPIWithTeam(employeeId, 1, 6, 1));
+		setLoader(false);
+		if (resp && resp?.data && resp?.data?.status === 200) {
+			let list = resp?.data?.entityList;
+			list = list && list.filter((item: any) => item.employeeId !== userDetail.employeeId);
+			const employeeInfo = list && list.length ? list.find((rec: any) => rec?.employeeId === employeeId) : null;
+			if (employeeInfo) {
+				handleRequestOneOnOneCall({}, employeeInfo);
+			} else {
+				handleClickRequestOneOnOneCreate({});
+			}
+		} else {
+			handleClickRequestOneOnOneCreate({});
+		}
+	};
+	const handleRequestOneOnOneCall = (event: any, empRecord: any) => {
+		setRequestOneOnOneDrawer({ open: true, type: 'Direct', details: '', empInfo: empRecord });
+	};
+	const handleClickRequestOneOnOneCreate = (event: any) => {
+		setRequestOneOnOneDrawer({ open: true, type: 'Add' });
+	};
 
 	return (
 		<>
-			<Box className='page-subheader' id='page-engagement-subheader'>
+			{loader && (
+				<Box className='loader-wrap'>
+					<LinearLoader data={true} />
+				</Box>
+			)}
+			<Box className='page-subheader' id='page-perform-subheader'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
 						<Box className='page-subheader-title'>
@@ -119,6 +156,15 @@ export const Perform = (props: any) => {
 					)}
 				</PerformTabPanel>
 			</Box>
+
+			{requestOneOnOneDrawer && requestOneOnOneDrawer?.open ? (
+				<CreateOneOnOne
+					requestOneOnOneDrawer={requestOneOnOneDrawer}
+					setRequestOneOnOneDrawer={setRequestOneOnOneDrawer}
+				/>
+			) : (
+				<></>
+			)}
 		</>
 	);
 };

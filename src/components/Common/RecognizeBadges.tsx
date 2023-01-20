@@ -20,7 +20,7 @@ export const RecognizeBadges: React.FC<any> = (props) => {
 	};
 	return (
 		<Box
-			className='recognize-badge-box'
+			className={`recognize-badge-box ${data.totalCount > 0 ? '' : 'zero-count'}`}
 			aria-owns={open ? 'mouse-over-popover' : undefined}
 			aria-haspopup='true'
 			onMouseEnter={handleOpen}

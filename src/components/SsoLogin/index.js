@@ -1,7 +1,7 @@
 import React, { useEffect, Fragment } from 'react';
 import { useHistory } from 'react-router-dom';
 import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { HOME, LOGIN_INITIATOR_URL, ORGANIZATIONS } from '../../config/app-url';
+import { DASHBOARD, HOME, LOGIN_INITIATOR_URL, ORGANIZATIONS } from '../../config/app-url';
 import { useTranslation } from 'react-i18next';
 
 export default function SsoLogin(props) {
@@ -66,7 +66,8 @@ export default function SsoLogin(props) {
 								setLocalStorageItem('highlightGoal', goalId);
 								removeLocalStorageItem('redirectUrl');
 							}
-							props.history.push(HOME);
+							// props.history.push(HOME);
+							props.history.push(DASHBOARD);
 						}
 					} else {
 						setLocalStorageItem('LoginAs', 'user');
@@ -75,7 +76,8 @@ export default function SsoLogin(props) {
 					removeLocalStorageItem('empId');
 				} else {
 					setLocalStorageItem('LoginAs', 'user');
-					props.history.push(HOME);
+					// props.history.push(HOME);
+					props.history.push(DASHBOARD);
 				}
 				window.location.reload();
 			} else {
