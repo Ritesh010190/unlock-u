@@ -1262,7 +1262,7 @@ export const Request1on1 = (props: any) => {
 									) : (
 										<Box className='user-no-record'>
 											{activeTabBox === 'completed' ? (
-												<Typography variant='h2'>{t('noCOmpletedMeeting')}</Typography>
+												<Typography variant='h2'>{t('noCompletedMeeting')}</Typography>
 											) : activeTabBox === 'notCompleted' ? (
 												<Typography variant='h2'>{t('noPendingMeeting')}</Typography>
 											) : activeTabBox === 'all' ? (
