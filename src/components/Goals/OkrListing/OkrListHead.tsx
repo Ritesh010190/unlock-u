@@ -7,9 +7,20 @@ import { OKRButton } from '../../Common/OKRButton';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import { checkPermission } from '../../../config/rolePermission';
 import { createOkrs } from '../../Admin/AdminConstant';
+import { SECRET_LOGIN } from '../../../config/app-url';
+import {
+	clearLocalStorage,
+	getLocalStorageItem
+} from '../../../services/StorageService';
 
 export const OkrListingHead: React.FC<any> = (props) => {
 	const { t } = useTranslation();
+	// Check whether Token is Expired or not
+	const isAuthenticated = getLocalStorageItem('isAuthenticated');
+	if(!isAuthenticated){
+		clearLocalStorage();
+		props.history.push(SECRET_LOGIN);
+	}
 	const {
 		showArchiveList,
 		isExpandAll,
