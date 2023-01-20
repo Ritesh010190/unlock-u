@@ -14,7 +14,7 @@ export default function recognizeReducer(state = INITIAL_STATE, action) {
 		case actionTypes.GET_RECOGNIZE_LIST_PENDING:
 			return {
 				...state,
-				recognizePostResponse: null,
+				recognizePostResponse: [],
 				recognizePagingInfo: {},
 				recognizePostResponseStatus: 'pending',
 			};

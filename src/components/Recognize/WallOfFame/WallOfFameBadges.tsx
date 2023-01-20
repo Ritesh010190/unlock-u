@@ -47,11 +47,17 @@ export const FameBadgesWall = (props: any) => {
 	};
 
 	useEffect(() => {
-		fetchBadges();
+		if (props.selectedDateRange) {
+			console.log(props.selectedDateRange);
+			fetchBadges();
+		}
 	}, [props.selectedDateRange]);
 
 	useEffect(() => {
-		props.selectedUser && fetchBadges();
+		if(props.selectedUser){		
+			console.log('in here',props.selectedUser);
+			fetchBadges();
+		}
 	}, [props.selectedUser]);
 
 	const fetchBadges = () => {

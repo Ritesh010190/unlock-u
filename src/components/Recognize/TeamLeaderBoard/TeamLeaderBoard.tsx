@@ -32,7 +32,9 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 		getTeamDetailsRecognition();
 	}, []);
 	useEffect(() => {
-		props.selectedUser && getTeamDetailsRecognition();
+		if(props.selectedUser) {
+			getTeamDetailsRecognition();
+		}
 	}, [props.selectedUser]);
 
 	useEffect(() => {
