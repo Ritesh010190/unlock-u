@@ -32,7 +32,7 @@ import {
 	setLocalStorageItem,
 	removeLocalStorageItem,
 } from '../../services/StorageService';
-import { DASHBOARD, ENGAGE, HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { DASHBOARD, ENGAGE, HOME, LOGIN_INITIATOR_URL, RECOGNIZE } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
 import {
@@ -445,6 +445,12 @@ export default function Header(props) {
 							</Box>
 						</Box>
 					) : props.isEngage && props.currentRoute === ENGAGE ? (
+						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isRecognize && props.currentRoute === RECOGNIZE ? (
 						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
 								<Notification {...props} />

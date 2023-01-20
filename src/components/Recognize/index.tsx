@@ -31,6 +31,7 @@ import { RecognizeList } from './RecognizeListing/recognizeList';
 import { FameBadgesWall } from './WallOfFame/WallOfFameBadges';
 import { TeamLeaderBoard } from './TeamLeaderBoard/TeamLeaderBoard';
 import LinearLoader from '../Common/Loader';
+import Header from '../../containers/Header';
 
 export const Recognize = (props: any) => {
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
@@ -96,7 +97,7 @@ export const Recognize = (props: any) => {
 					<LinearLoader data={true} />
 				</Box>
 			)}
-			<Box className='page-subheader' id='page-recog-subheader'>
+			<Box className='page-subheader page-subheader-notification' id='page-recog-subheader'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
 						<Box className='page-subheader-title'>
@@ -151,6 +152,7 @@ export const Recognize = (props: any) => {
 							title={'Reset Dates'}
 							handleClick={resetCalendarDate}
 						/>
+						<Header {...props} fromTab={true} isRecognize={true} />
 					</Box>
 				</Box>
 			</Box>
