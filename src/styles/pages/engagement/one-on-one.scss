@@ -160,6 +160,29 @@
 		li {
 			padding: 0 10px 0 20px;
 			flex: auto;
+			.user-info {
+				width: 100%;
+				.user-info-details {
+					width: calc(100% - 40px);
+					div {
+						@include flex;
+					}
+					.MuiTypography-h4,
+					.MuiTypography-subtitle2 {
+						white-space: nowrap;
+						overflow: hidden;
+						text-overflow: ellipsis;
+						max-width: 100%;
+						display: inline-block;
+					}
+				}
+			}
+			.title-name {
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 100%;
+			}
 			button.user-menu-btn {
 				padding: 0;
 				min-width: auto;
@@ -415,6 +438,23 @@
 			.icon-btn {
 				opacity: 0;
 				@include transition(0.3s);
+			}
+			.user-info {
+				width: 100%;
+				.user-info-details {
+					width: calc(100% - 40px);
+					div {
+						@include flex;
+					}
+					.MuiTypography-h4,
+					.MuiTypography-subtitle2 {
+						white-space: nowrap;
+						overflow: hidden;
+						text-overflow: ellipsis;
+						max-width: 100%;
+						display: inline-block;
+					}
+				}
 			}
 		}
 		ul {

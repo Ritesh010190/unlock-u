@@ -121,33 +121,43 @@ export const MeetingList = (props: any) => {
 										)}
 									</Box>
 									<Box className='user-info-details'>
-										{item?.firstName && getFullName(item) && getFullName(item).length > 14 ? (
+										{/* {item?.firstName && getFullName(item) && getFullName(item).length > 14 ? (
 											<Tooltip arrow title={getFullName(item) || ''}>
 												<Typography variant='h4'>{getFullName(item).substring(0, 14)}...</Typography>
 											</Tooltip>
-										) : (
-											<Typography variant='h4'>
-												{item?.firstName || ''} {item?.lastName || ''}
-											</Typography>
-										)}
-										{item?.emailId && item?.emailId.length > 18 ? (
+										) : ( */}
+										<Box>
+											<Tooltip arrow title={getFullName(item) || ''}>
+												<Typography variant='h4'>
+													{item?.firstName || ''} {item?.lastName || ''}
+												</Typography>
+											</Tooltip>
+										</Box>
+										{/* )} */}
+										{/* {item?.emailId && item?.emailId.length > 18 ? (
 											<Tooltip arrow title={item?.emailId || ''}>
 												<Typography variant='subtitle2'>{item?.emailId.substring(0, 18)}...</Typography>
 											</Tooltip>
-										) : (
-											<Typography variant='subtitle2'>{item?.emailId || ''}</Typography>
-										)}
+										) : ( */}
+										<Box>
+											<Tooltip arrow title={item?.emailId || ''}>
+												<Typography variant='subtitle2'>{item?.emailId || ''}</Typography>
+											</Tooltip>
+										</Box>
+										{/* )} */}
 									</Box>
 								</Box>
 							</ListItem>
 							<ListItem className='meeting-col2'>
-								{item?.title && item?.title.length > 25 ? (
+								{/* {item?.title && item?.title.length > 25 ? (
 									<Tooltip arrow title={item?.title || ''}>
 										<Typography>{item?.title.substring(0, 25)}...</Typography>
 									</Tooltip>
-								) : (
-									<Typography>{item?.title || ''}</Typography>
-								)}
+								) : ( */}
+								<Tooltip arrow title={item?.title || ''}>
+									<Typography className='title-name'>{item?.title || ''}</Typography>
+								</Tooltip>
+								{/* )} */}
 							</ListItem>
 							<ListItem className='meeting-col3'>
 								<Box className='date-txt'>
