@@ -1,0 +1,213 @@
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSnackbar } from 'notistack';
+import { useDispatch } from 'react-redux';
+import { Box } from '@material-ui/core';
+import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
+import { RequestOneOnOneForm } from './RequestOneOnOneForm';
+import { MissionVisionIcon } from '../../../config/svg/CommonSvg';
+import AlertDialog from '../../Common/Dialog';
+import { getUserDetails } from '../../../config/utils';
+import { createOneOneRequest } from '../../../action/oneOnOneRequest';
+
+export const CreateOneOnOne: React.FC<any> = (props) => {
+	const { requestOneOnOneDrawer, setRequestOneOnOneDrawer } = props;
+
+	const { enqueueSnackbar } = useSnackbar();
+	const dispatch = useDispatch();
+	const { t } = useTranslation();
+	const userDetail = getUserDetails();
+	const staticTitleText = '1-on-1 Meeting';
+	const staticData = {
+		requestId: 0,
+		requestedTo: 0,
+		onetoOneRemark: '',
+		oneToOneTitle: staticTitleText,
+		isQuickLaunch: false,
+		selectedUser: [],
+	};
+	const staticErrorObject = {
+		error: '',
+		helperText: '',
+		type: '',
+	};
+
+	const [loader, setLoader] = useState<boolean>(false);
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
+	const [oneToOneTitleError, setOneToOneTitleError] = useState<any>(staticErrorObject);
+	const [oneToOneUserError, setOneToOneUserError] = useState<any>(staticErrorObject);
+	const [isFormEdited, setIsFormEdited] = useState<any>(false);
+	const [formData, setFormData] = useState<any>(staticData);
+	const [formDataUpdated, setFormDataUpdated] = useState<any>(false);
+
+	const validateDetails = (requestPayload: any) => {
+		if (!requestPayload?.requestedTo) {
+			setOneToOneUserError({
+				error: true,
+				helperText: 'Please select a user',
+				type: 'requestedTo',
+			});
+			return false;
+		}
+		if (!requestPayload?.oneToOneTitle) {
+			setOneToOneTitleError({
+				error: true,
+				helperText: 'Please enter title',
+				type: 'oneToOneTitle',
+			});
+			return false;
+		} else {
+			return true;
+		}
+	};
+	const handleSubmitOneOnOneRequest = async (type: string, requestPayload: any, requestType: string) => {
+		if (!requestPayload?.oneToOneTitle) {
+			requestPayload.oneToOneTitle = staticTitleText;
+		}
+		if (validateDetails(requestPayload)) {
+			setLoader(true);
+			delete requestPayload?.selectedUser;
+			delete requestPayload?.isError;
+			let response: any = null;
+			if (requestType === 'Direct') {
+				response = await dispatch(createOneOneRequest(requestPayload));
+				handleAPIResponse(response, requestType, type);
+			} else {
+				setFormData(staticData);
+				setLoader(false);
+				console.log('No RequestType Found');
+			}
+		}
+	};
+	const handleAPIResponse = (response: any, requestType: string, type: string) => {
+		if (response) {
+			if (response?.data && response?.data?.status === 200) {
+				setRequestOneOnOneDrawer({ open: false, type: '' });
+				setFormData(staticData);
+				// const message = '1-on-1 request has been sent successfully';
+				const message = (
+					<span>
+						1-on-1 Scheduled successfully!
+						<br />
+						Go to 1-on-1 to start the meeting.
+					</span>
+				);
+				enqueueSnackbar(message, {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+				setLoader(false);
+			} else {
+				setLoader(false);
+				enqueueSnackbar(`Error occurred while sending 1-on-1`, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+		} else {
+			setLoader(false);
+			setFormData(staticData);
+			enqueueSnackbar(`Error occurred while sending 1-on-1`, {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+	};
+	const handleDrawerClose = (event: any, type: string) => {
+		event.preventDefault();
+		if (type === 'save') {
+			setOneToOneTitleError(staticErrorObject);
+			setOneToOneUserError(staticErrorObject);
+			const requestPayload = { ...formData, isQuickLaunch: false };
+			handleSubmitOneOnOneRequest(type, requestPayload, 'Direct');
+			setIsFormEdited(false);
+		} else {
+			if (isFormEdited) {
+				setModalProps({
+					open: true,
+					type: 'unSaveChangeOneOnOne',
+					message: t('unSavedItemAlert'),
+					details: null,
+				});
+			} else {
+				setOneToOneUserError(staticErrorObject);
+				setOneToOneTitleError(staticErrorObject);
+				setRequestOneOnOneDrawer({ open: false, type: '' });
+				setIsFormEdited(false);
+			}
+		}
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'unSaveChangeOneOnOne') {
+				setOneToOneUserError(staticErrorObject);
+				setOneToOneTitleError(staticErrorObject);
+
+				setRequestOneOnOneDrawer({ open: false, type: '' });
+				setIsFormEdited(false);
+
+				setModalProps({ open: false, type: '', message: '', details: '' });
+			}
+		} else {
+			setOneToOneUserError(staticErrorObject);
+			setOneToOneTitleError(staticErrorObject);
+
+			setModalProps({ open: false, type: '', message: '', details: '' });
+		}
+	};
+
+	return (
+		<>
+			<MainDrawer
+				open={requestOneOnOneDrawer?.open}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('requestOnetoOne')}
+				loader={loader}
+				children={
+					<Box className='drawer-inner-content'>
+						<RequestOneOnOneForm
+							{...props}
+							formData={formData}
+							setFormData={setFormData}
+							formDataUpdated={formDataUpdated}
+							setFormDataUpdated={setFormDataUpdated}
+							setIsFormEdited={setIsFormEdited}
+							oneToOneTitleError={oneToOneTitleError}
+							oneToOneUserError={oneToOneUserError}
+							setOneToOneUserError={setOneToOneUserError}
+							setOneToOneTitleError={setOneToOneTitleError}
+							isEdit={false}
+							editableDetails={null}
+							isDirect={true}
+							directEmpDetails={requestOneOnOneDrawer?.empInfo || null}
+							staticTitleText={staticTitleText}
+							userDetail={userDetail}
+						/>
+					</Box>
+				}
+				saveButtonText={t('saveBtn')}
+				draftButtonText={t('launch')}
+				draftButtonIcon={<MissionVisionIcon />}
+				rightCloseBtn={false}
+				isSaveDraft={false}
+				isSaveButtonVisible={true}
+				isSaveButtonDisabled={loader}
+				isDraftButtonDisabled={loader}
+				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+			/>
+
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</>
+	);
+};

@@ -412,7 +412,8 @@ export default function AppRoutes(props) {
 		if (Boolean(redirectUrl)) {
 			//=== do not check
 		} else if (getLocalStorageItem('userDetail') && (url === '' || url === SECRET_LOGIN || url === '/')) {
-			history.push(HOME);
+			// history.push(HOME);
+			history.push(DASHBOARD);
 		} else {
 			if (VALID_ROUTES.findIndex((item) => item === url) === -1) {
 				clearLocalStorage();
