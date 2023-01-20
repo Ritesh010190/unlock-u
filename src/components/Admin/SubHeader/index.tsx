@@ -25,7 +25,7 @@ export const SubHeader: React.FC<any> = (props) => {
 		licenseDetails,
 		setOrgDropdownSelected,
 		orgDropdownSelected,
-		setSettingDropdownSelected,
+		handleAddPerformanceReviewBtnClick,
 		setOpenAssessmentForm,
 		setAssessmentTabSelected,
 	} = props;
@@ -188,7 +188,7 @@ export const SubHeader: React.FC<any> = (props) => {
 											id='add-perform-tab'
 											onClick={(e: any) => {
 												handleClose(e);
-												setSettingDropdownSelected(true);
+												handleAddPerformanceReviewBtnClick(e, true);
 											}}
 										>
 											<ListItemAvatar>

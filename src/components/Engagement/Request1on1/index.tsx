@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
 	Box,
 	InputAdornment,
@@ -10,6 +10,7 @@ import {
 	Tooltip,
 	Chip,
 	Avatar,
+	Link,
 } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
@@ -46,7 +47,7 @@ import {
 import { Enums } from '../../../config/enums';
 import { UserSearchListPopover } from '../../Common/UserSearchListPopover';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
-import { formatOneOnOneRequestDate, getUserDetails, getUserName } from '../../../config/utils';
+import { formatOneOnOneRequestDate, getUserDetails, getUserName, getFullName } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { RequestColorIcon, ResendRequestColorIcon } from '../../../config/svg/AssessmentSvg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
@@ -112,6 +113,9 @@ export const Request1on1 = (props: any) => {
 	const [boxSelected, setBoxSelected] = useState<boolean>(false);
 	const [noShowAddIcon, setNoShowAddIcon] = useState<boolean>(false);
 	const [activeTabBox, setActiveTabBox] = useState<string>('all');
+	const ref = useRef<any>(null);
+	const ref1 = useRef<any>(null);
+	const ref2 = useRef<any>(null);
 
 	useEffect(() => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
@@ -147,6 +151,39 @@ export const Request1on1 = (props: any) => {
 			setNoShowAddIcon(true);
 		}
 	}, [boxSelected, searchTextArray, isDateRangeChanged]);
+
+	// useEffect(() => {
+	// 	document.addEventListener('click', handleClickOutside, true);
+	// 	return () => {
+	// 		document.removeEventListener('click', handleClickOutside, true);
+	// 	};
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [isLaunchFormEdited]);
+
+	const handleClickOutside = (event: any) => {
+		if (
+			ref.current &&
+			// (ref1.current?.contains(event.target) ||
+			// !ref2.current?.contains(event.target) ||
+			(!ref.current?.contains(event.target) || event.target.id === 'back-btn') &&
+			isLaunchFormEdited
+		) {
+			// console.log(event.target);
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalProps({
+					open: true,
+					type: 'unSaveChange',
+					message: t('unSavedItemAlert'),
+					details: null,
+					event: event,
+				});
+			}
+		} else {
+		}
+	};
 
 	const genericRequestOneOnOneGetCall = (
 		pgIndex: number,
@@ -210,7 +247,6 @@ export const Request1on1 = (props: any) => {
 			setFilterBoxData({ completed: 0, notCompleted: 0 });
 		}
 	};
-
 	const sortUserList = (e: any, column: any) => {
 		let newSortOrder = 'desc';
 		if (column === sortingColumn) {
@@ -619,7 +655,7 @@ export const Request1on1 = (props: any) => {
 		}
 	};
 	const handleEmployeeClick = (e: any, record: any) => {
-		const value = record?.firstName || '';
+		const value = getFullName(record); // ?.firstName || '';
 		const empId = 0; // record?.employeeId || 0;
 		value && handleSearch(value, empId);
 	};
@@ -645,6 +681,11 @@ export const Request1on1 = (props: any) => {
 				getOneOnOneListOnBackClick();
 				setOpenLaunchForm({ open: false, type: '', details: null });
 				setIsLaunchFormEdited(false);
+				// await setIsLaunchFormEdited(false);
+				// const { target } = modalProps?.event || {};
+				// const clonedNativeEvent = document.createEvent('HTMLEvents');
+				// clonedNativeEvent.initEvent('click', true, false);
+				// target.dispatchEvent(clonedNativeEvent);
 
 				setModalProps({ open: false, type: '', message: '', details: '' });
 			} else if (modalProps?.type === 'unSaveChangeOneOnOne') {
@@ -864,7 +905,6 @@ export const Request1on1 = (props: any) => {
 			return false;
 		}
 	};
-
 	const handleCompleteTask = async (e: any, task: any, allTasks: any, record: any) => {
 		try {
 			setLoader(true);
@@ -966,9 +1006,19 @@ export const Request1on1 = (props: any) => {
 					{openLaunchForm && openLaunchForm?.open ? (
 						<Box className='meeting-sub-head'>
 							<Box className='back-to-main'>
-								<OKRButton handleClick={handleBackButtonOnClick} icon={<BackArrow />} text={t('back')} />
+								<Typography variant='body2' onClick={handleBackButtonOnClick}>
+									<Link id='back-btn'>
+										<BackArrow /> {t('back')}
+									</Link>
+								</Typography>
+								{/* <OKRButton
+										id='back-btn'
+										handleClick={handleBackButtonOnClick}
+										icon={<BackArrow />}
+										text={t('back')}
+									/> */}
 							</Box>
-							<Box className='user-info v-center'>
+							<div className='user-info v-center' ref={ref2}>
 								<Box className='user-img'>
 									{Boolean(openLaunchForm?.details?.imagePath) ? (
 										<Avatar
@@ -1002,7 +1052,7 @@ export const Request1on1 = (props: any) => {
 										{openLaunchForm?.details?.firstName || ''} {openLaunchForm?.details?.lastName || ''}
 									</Typography>
 								</Box>
-							</Box>
+							</div>
 						</Box>
 					) : (
 						<>
@@ -1041,19 +1091,21 @@ export const Request1on1 = (props: any) => {
 							)}
 						</>
 					)}
-					{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
-						<OKRButton
-							handleClick={handleClickRequestOneOnOneCreate}
-							icon={<AddIconSvg />}
-							className={'add-btn'}
-							title={t('requestOnetoOneText')}
-						/>
-					) : (
-						<></>
-					)}
+					<div ref={ref1}>
+						{(oneOnOneList && oneOnOneList.length > 0) || noShowAddIcon ? (
+							<OKRButton
+								handleClick={handleClickRequestOneOnOneCreate}
+								icon={<AddIconSvg />}
+								className={'add-btn'}
+								title={t('requestOnetoOneText')}
+							/>
+						) : (
+							<></>
+						)}
+					</div>
 				</Box>
 				{openLaunchForm && openLaunchForm?.open ? (
-					<>
+					<div ref={ref}>
 						<LaunchTemplate
 							{...props}
 							openLaunchForm={openLaunchForm}
@@ -1070,7 +1122,7 @@ export const Request1on1 = (props: any) => {
 							handleCompleteTask={handleCompleteTask}
 							handleConfirmDeleteTaskClick={handleConfirmDeleteTaskClick}
 						/>
-					</>
+					</div>
 				) : (
 					<>
 						{(oneOnOneList && oneOnOneList.length > 0) ||

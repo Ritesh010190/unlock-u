@@ -48,9 +48,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		openAssessmentForm,
 		setOpenAssessmentForm,
 		settingDropdownSelected,
-		setSettingDropdownSelected,
+		handleAddPerformanceReviewBtnClick,
 		setAssessmentTabSelected,
 		assessmentTabSelected,
+		performanceReviewFormType,
+		setPerformanceReviewFormType,
 	} = props;
 
 	const { t } = useTranslation();
@@ -100,12 +102,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [assessmentPreview, setAssessmentPreview] = useState<any>({ open: false, details: null });
 	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>([]);
 	const [selectedCoreValueTemplateDetails, setSelectedCoreValueTemplateDetails] = useState<any>([]);
-	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [editableDetails, setEditableDetails] = useState<any>(null);
 	const [searchValue, setSearchValue] = useState<string>('');
 
 	useEffect(() => {
+		// console.log(performanceReviewFormType);
 		if (!settingDropdownSelected) {
 			setSelectedTemplateDetails([]);
 			setSelectedCoreValueTemplateDetails([]);
@@ -584,7 +586,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					/**
 					 * Hide Create Performance Form and load updated list
 					 */
-					setSettingDropdownSelected(false);
+					handleAddPerformanceReviewBtnClick({}, false);
 					setLoader(true);
 					setPageIndex(1);
 					setPerformanceReviewFormType('Add');
@@ -619,7 +621,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setEditableDetails(null);
 		setSelectedTemplateDetails([]);
 		setSelectedCoreValueTemplateDetails([]);
-		setSettingDropdownSelected(false);
+		handleAddPerformanceReviewBtnClick({}, false);
 		handleClickPerformReview();
 	};
 	const handleDeletePerformanceReviewForm = (
@@ -683,7 +685,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					});
 
 					if ((performanceReviewFormType === 'Edit' || performanceReviewFormType === 'View') && editableDetails) {
-						setSettingDropdownSelected(false);
+						handleAddPerformanceReviewBtnClick({}, false);
 					}
 					handleClickPerformReview();
 				} else {
@@ -825,7 +827,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				dispatch(updateCompetencyRatingSettingTabValue(tabDefaultValue ? 1 : 0));
 				setEditableDetails(cycleDetails);
 				setPerformanceReviewFormType(type);
-				setSettingDropdownSelected(true);
+				handleAddPerformanceReviewBtnClick({}, true);
 				setLoader(false);
 			} else {
 				setLoader(false);
@@ -1162,8 +1164,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					loader={loader}
 					setLoader={setLoader}
 					type={performanceReviewFormType || 'Add'}
-					settingDropdownSelected={settingDropdownSelected}
-					setSettingDropdownSelected={setSettingDropdownSelected}
 					selectedTemplateDetails={selectedTemplateDetails}
 					selectedCoreValueTemplateDetails={selectedCoreValueTemplateDetails}
 					setSelectedTemplateDetails={setSelectedTemplateDetails}
