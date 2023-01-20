@@ -83,8 +83,7 @@ export const RecognizeList = (props: any) => {
 						? [...recognizeListData, ...recognizePostResponse]
 						: [...recognizePostResponse];
 				setRecognizeListData(listData);
-			}
-			else if (recognizePostResponse === null) {
+			} else if (recognizePostResponse === null) {
 				setRecognizeListData([]);
 			}
 		}
@@ -192,7 +191,7 @@ export const RecognizeList = (props: any) => {
 	};
 
 	const editSubmit = () => {
-		props.getAllOrgRecognize(1,10, props.isMyPost);
+		props.getAllOrgRecognize(1, 10, props.isMyPost);
 		setEditRecognizationId(0);
 	};
 
@@ -327,12 +326,12 @@ export const RecognizeList = (props: any) => {
 											</Box>
 											<Box className='recog-post-actions-right'>
 												<List disablePadding>
-													{(
+													{
 														<ListItem
 															aria-owns={open ? 'mouse-over-popover' : undefined}
 															aria-haspopup='true'
 															onMouseOver={(e: any) => {
-																recognizeData.isLiked && handleOpen(e, recognizeData);
+																recognizeData.totalLikeCount > 1 && handleOpen(e, recognizeData);
 															}}
 															onMouseLeave={handleClose}
 														>
@@ -342,7 +341,7 @@ export const RecognizeList = (props: any) => {
 																}`}
 															/>
 														</ListItem>
-													)}
+													}
 
 													<ListItem>
 														<ListItemText primary={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`} />
@@ -434,7 +433,7 @@ export const RecognizeList = (props: any) => {
 							<img width='352' alt={t('noDataForPeopleView')} src={noRecognitionPost} />
 						</Box>
 					</Box>
-				) : recognizeListData && recognizeListData.length === 0  && recognizePostResponseStatus !== 'pending' ? (
+				) : recognizeListData && recognizeListData.length === 0 && recognizePostResponseStatus !== 'pending' ? (
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
 							<Typography variant='h2'>{t('noDataYetInTheOrg')}</Typography>
