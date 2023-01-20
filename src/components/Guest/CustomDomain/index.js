@@ -88,13 +88,14 @@ export default function CustomDomain(props) {
 
 		const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 		const tenantId = getLocalStorageItem('TenantId');
-		const userDetailsString = getLocalStorageItem('userDetail');
+		//const userDetailsString = getLocalStorageItem('userDetail');
 		const subDomain = getLocalStorageItem('subDomain');
+		const isSSO = getLocalStorageItem('isSSO') ;
 
-		const userDetail = JSON.parse(userDetailsString);
+		//const userDetail = JSON.parse(userDetailsString);
 		const userModel = {
 			EmailId: formData.username,
-			isSSO:userDetail.isSSO
+			isSSO:isSSO
 		};
 		
 		const stringifyJson = JSON.stringify(userModel);

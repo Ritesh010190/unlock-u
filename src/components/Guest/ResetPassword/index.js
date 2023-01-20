@@ -22,20 +22,28 @@ export default function ResetPassword(props) {
 	const [isTokenExpire, setIsTokenExpire] = useState(false);
 	const { t } = useTranslation();
 	const host = window.location.origin;
+	
 	const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
 	const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
+
 	let DecForgetPass = urlParams.get('ForgetPassword')? urlParams.get('ForgetPassword') : null;
+	const emailID = urlParams.get('emailid')? urlParams.get('emailid') : null;
+
+	const userDetails = {isSSO:JSON.parse(getLocalStorageItem('isSSO')) }
+	setLocalStorageItem('userDetail',JSON.stringify(userDetails))
+
 	let isResetLink = getLocalStorageItem('isResetLink');
 	if(DecForgetPass != null ){ DecForgetPass = true }
 	//DecForgetPass = 'true';
 	const [loader, setLoader] = useState(false);
-	const userDetailsString = getLocalStorageItem('userDetail');
-	const userDetail = JSON.parse(userDetailsString);
-	const emailID = userDetail.emailId ? userDetail.emailId : '';
+
+	// const userDetailsString = getLocalStorageItem('userDetail');
+	// const userDetail = JSON.parse(userDetailsString);
+	// const emailID = userDetail.emailId ? userDetail.emailId : '';
 
 	useEffect(() => {
 		const tokenId = getLocalStorageItem('tokenId');
-		if(!tokenId){alert(t('sessionExpired')); props.history.push(SECRET_LOGIN); }
+		// if(!tokenId){alert(t('sessionExpired')); props.history.push(SECRET_LOGIN); }
 		let queryString = props.location.search.split('?id=');
 		let id = queryString[1] ? queryString[1] : '';
 		if (id !== '') {
@@ -75,7 +83,7 @@ export default function ResetPassword(props) {
 	const handleChange = (prop) => (event) => {
 		const value = event.target.value;
 		if (prop === 'password') {
-			let psdValid = value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/) ? true : false;
+			let psdValid = value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!%*?&])[A-Za-z\d@#$!%*?&]{8,}$/) ? true : false;
 			setFormData({
 				...formData,
 				password: value.trim(),
@@ -150,17 +158,18 @@ export default function ResetPassword(props) {
 			const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 			const tenantId = getLocalStorageItem('TenantId');
 			//const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
-			const userDetailsString = getLocalStorageItem('userDetail');
+			// const userDetailsString = getLocalStorageItem('userDetail');
 			const subDomain = getLocalStorageItem('subDomain');
+			const isSSO = getLocalStorageItem('isSSO') ;
 
-		if(!tokenId){alert(t('sessionExpired')); props.history.push(SECRET_LOGIN); }
+		//if(!tokenId){alert(t('sessionExpired')); props.history.push(SECRET_LOGIN); }
 			
 		const IsForgetPassword = DecForgetPass ? DecForgetPass : false ;
 
-			var userDetail = JSON.parse(userDetailsString);
+			//var userDetail = JSON.parse(userDetailsString);
 			var userModel = {
 				EmailId: emailID,
-				isSSO:userDetail.isSSO
+				isSSO:isSSO
 			};
 		
 		const stringifyJson = JSON.stringify(userModel);
@@ -194,7 +203,11 @@ export default function ResetPassword(props) {
 				setLoader(false);
 				enqueueSnackbar(result.messageList.message, { variant: 'success', autoHideDuration: 5000 });
 				window.location.href = window.location.href = host +"/custom-login";
-			}else{
+			}else if(result.statusCode === 401){
+				setLoader(false);
+				enqueueSnackbar(result.message, { variant: 'error', autoHideDuration: 5000 });
+			}
+			else{
 				setLoader(false);
 				enqueueSnackbar(result.messageList.message, { variant: 'error', autoHideDuration: 5000 });
 			}
@@ -216,16 +229,17 @@ async function resetPasswordCall(){
 		const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 		const tenantId = getLocalStorageItem('TenantId');
 		//const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
-		const userDetailsString = getLocalStorageItem('userDetail');
+		//const userDetailsString = getLocalStorageItem('userDetail');
 		const subDomain = getLocalStorageItem('subDomain');
+		const isSSO = getLocalStorageItem('isSSO') ;
 
 
-		if(!tokenId){alert(t('sessionExpired')); props.history.push(SECRET_LOGIN); }
+		//if(!tokenId){alert(t('sessionExpired')); props.history.push(SECRET_LOGIN); }
 
-			var userDetail = JSON.parse(userDetailsString);
+			//var userDetail = JSON.parse(userDetailsString);
 			var userModel = {
 				EmailId: formData.username,
-				isSSO:userDetail.isSSO
+				isSSO:isSSO
 			};
 		
 		const stringifyJson = JSON.stringify(userModel);

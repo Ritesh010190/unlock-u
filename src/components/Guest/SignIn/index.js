@@ -199,11 +199,11 @@ export default function Login(props) {
 					setLocalStorageItem('isSSO',resp.data.entity.isSSO);
 					setLocalStorageItem('subDomain',resp.data.entity.subDomain);
 					setLocalStorageItem('isResetLink',emailID);
-					if(emailID == false){
-						setLocalStorageItem('userDetail', JSON.stringify({isSSO:resp.data.entity.isSSO}));
-					}else{
-						setLocalStorageItem('userDetail', JSON.stringify({emailId:emailID,isSSO:resp.data.entity.isSSO}));
-					}
+					// if(emailID == false){
+					// 	setLocalStorageItem('userDetail', JSON.stringify({isSSO:resp.data.entity.isSSO}));
+					// }else{
+					// 	setLocalStorageItem('userDetail', JSON.stringify({emailId:emailID,isSSO:resp.data.entity.isSSO}));
+					// }
 
 					if(impersonateUserDetail == ''){
 						if (isAuthUserValidate === false){
@@ -257,7 +257,7 @@ export default function Login(props) {
 								.then((resp) => {
 									//avoid multiple calls
 									console.log('respLogin=>',resp.data.entity);
-									setLocalStorageItem('userDetail', JSON.stringify(resp.data.entity));
+									//setLocalStorageItem('userDetail', JSON.stringify(resp.data.entity));
 									setLocalStorageItem('isAuthenticated', true);
 									setLocalStorageItem('signInStatus', 200);
 									setLocalStorageItem('isAbleToDesign', false);
@@ -312,7 +312,7 @@ export default function Login(props) {
 					
 					setLocalStorageItem('isSSO',resp.data.entity.isSSO);
 					setLocalStorageItem('subDomain',resp.data.entity.subDomain);
-					setLocalStorageItem('userDetail', JSON.stringify({emailId:emailID,isSSO:resp.data.entity.isSSO}));
+					//setLocalStorageItem('userDetail', JSON.stringify({emailId:emailID,isSSO:resp.data.entity.isSSO}));
 
 					const isAuthUserValidate = resp.data.entity.isAuthenticated ;
 					//const isAuthUserValidate = false ;
@@ -366,8 +366,7 @@ export default function Login(props) {
 		let IsSSO = urlParams.get('IsSSO');
 
 		if(id !== ''){
-			if(isAuthenticated && tokenId){
-				setLocalStorageItem('isResetLink');
+			if(isAuthenticated || tokenId){
 				clearLocalStorage()
 				window.location.reload();
 			}
@@ -434,6 +433,13 @@ export default function Login(props) {
 			});
 		}
 		else {
+			const isuserDetailObj = JSON.parse(getLocalStorageItem('userDetail'));
+			if(isuserDetailObj){
+				if(!isuserDetailObj.emailId){
+					localStorage.removeItem('userDetail');
+				}
+			}
+			
 			if (!isAuthenticated) {
 
 				const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
