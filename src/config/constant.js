@@ -81,8 +81,16 @@ export const ratingLabels = {
 };
 
 export const AdUserDomain = '@msdnincsysinc.onmicrosoft.com';
-export const DefaultOrigin = 'https://dev.unlockokr.com';
-export const WithoutHttpDefaultOrigin = 'dev.unlockokr.com';
+
+//**** For MS Login Regular Use****************************************** */
+// export const DefaultOrigin = 'https://dev.unlockokr.com';
+// export const WithoutHttpDefaultOrigin = 'dev.unlockokr.com';
+
+//For Checking Custom Created Instance for DB Login ********************
+export const DefaultOrigin = 'https://dbd.unlockokr.com';
+export const WithoutHttpDefaultOrigin = 'dbd.unlockokr.com';
+//********** END ******************************************************** */
+
 export const AZURE_LOGOUTURI =
 	'https://login.microsoftonline.com/common/oauth2/logout?post_logout_redirect_uri=' +
 	window.location.origin +

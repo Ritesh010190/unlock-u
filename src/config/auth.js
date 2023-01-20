@@ -265,12 +265,31 @@ export const requestFreeTrial = (path, data, method, axiosConfig) => {
 	return initiateAxiosCall(method, path, headers, data, axiosConfig);
 };
 
+export const requestOKR = async (path, data, method, axiosConfig) => {
+
+	let headers = {};
+	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
+
+		headers = {
+			'Content-Type': 'application/json',
+			OriginHost: originHost,
+			'Ocp-Apim-Subscription-Key': '706cf5900802472ba15960497eafe712',
+			token: getCryptoToken(),
+			'Access-Control-Allow-Origin': '*',
+			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
+		};
+
+		return initiateAxiosCall(method, path, headers, data, axiosConfig);
+	
+};
+
 export const postRequestFreeTrial = (path, data, axiosConfig) => requestFreeTrial(path, data, 'POST', axiosConfig);
 
 export const getRequest = (path, data, axiosConfig) => request(path, data, 'GET', axiosConfig);
 export const getRequestImage = (path, data, axiosConfig) => requestImage(path, data, 'GET', axiosConfig);
 
 export const postRequest = (path, data) => request(path, data, 'POST');
+export const postRequestOKR = (path, data) => requestOKR(path, data, 'POST');
 export const patchRequest = (path, data) => request(path, data, 'PATCH');
 export const deleteRequest = (path, data) => request(path, data, 'DELETE');
 export const putRequest = (path, data) => request(path, data, 'PUT');

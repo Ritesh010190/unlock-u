@@ -37,6 +37,7 @@ export const userIdentity = () => {
 			impersonatedById: userDetail.impersonatedById,
 			impersonatedByUserName: userDetail.impersonatedByUserName,
 			isSystemUser: userDetail.isSystemUser,
+			isSSO:userDetail.isSSO
 		};
 		var stringifyJson = JSON.stringify(userModel);
 		var encryptData = getEncryptString(stringifyJson);
@@ -1008,7 +1009,7 @@ export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 };
 
 export const openPost = (url, params) => {
-	window.open(url + params.requestParams, '_blank');
+	window.open(url + params.requestParams, 'blank');
 };
 
 const getRootNodeChild = (apiData, currentItem) => {
