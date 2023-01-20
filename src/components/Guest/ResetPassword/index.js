@@ -451,7 +451,7 @@ async function resetPasswordCall(){
 								</Button>
 								<div className='forgotRow'>
 									<Link className='forgotLink' href="#" onClick={navigateToLogin} underline="none">
-										back to Login?
+										Back to Login?
 									</Link>
 								</div>
 							</form>
@@ -459,10 +459,10 @@ async function resetPasswordCall(){
 							<div className='footer-content'>
 								<Typography variant='body2'>
 									&copy; {currentYear} {t('infoproRights')}
-									{' | '}
+									{/* {' | '}
 									<Link target='_blank' to='/privacy-policy'>
 										{t('privacyPolicy')}
-									</Link>
+									</Link> */}
 								</Typography>
 							</div>
 						</div>
