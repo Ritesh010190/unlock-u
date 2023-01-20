@@ -75,10 +75,10 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 		} else {
 			removeLocalStorageItem('backUrl');
 			props.currentDashboardTab(tabToOpen);
-			props.updateRoute('/unlock-me');
+			props.updateRoute(HOME);
 			props.switchUser(e, 'user', HOME);
 		}
-		// if (props.currentRoute !== '/unlock-me') {
+		// if (props.currentRoute !== HOME) {
 		// }
 	};
 
@@ -134,7 +134,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 					<OKRButton
 						handleClick={(e) => {
 							props.currentDashboardTab(0);
-							props.updateRoute('/dashboard');
+							props.updateRoute(DASHBOARD);
 							history.push(DASHBOARD);
 						}}
 						icon={<DashboardIcon />}

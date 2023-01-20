@@ -368,6 +368,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const handleDateOverlapCheck = async (range: any, start: any, end: any) => {
 		if (range && start && end) {
 			setLoader(true);
+			setCycleDurationError(staticErrorObj);
 			const diff = moment(new Date(formatDate(end))).diff(new Date(formatDate(new Date()))) >= 0;
 
 			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}`;
@@ -619,6 +620,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							performanceReviewError={performanceReviewError}
 							cycleDurationError={cycleDurationError}
 							completeByError={completeByError}
+							setCompleteByError={setCompleteByError}
 							handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
 							selectedDateRange={selectedDateRange}
 							setSelectedDateRange={setSelectedDateRange}

@@ -85,7 +85,7 @@ export default function Header(props) {
 
 	//SignalR implement
 	useEffect(() => {
-		if (history.location.pathname === '/unlock-me' && !props.isSignalRConnected && !props.fromTab) {
+		if (history.location.pathname === HOME && !props.isSignalRConnected && !props.fromTab) {
 			props.signalRConnectionStatus(true);
 			signalRConnection(Enums.topicNotesTag);
 			signalRConnection(Enums.topicAddContributor);
@@ -233,7 +233,7 @@ export default function Header(props) {
 		// history.push(HOME);
 		// props.updateRoute(HOME);
 		props.currentDashboardTab(0);
-		props.updateRoute('/dashboard');
+		props.updateRoute(DASHBOARD);
 		history.push(DASHBOARD);
 	};
 
@@ -484,7 +484,7 @@ export default function Header(props) {
 				</Fragment>
 			)}
 
-			{props.showRefreshOptionSnackBar && props.currentRoute === '/unlock-me' && props.okrType === 'goal' && (
+			{props.showRefreshOptionSnackBar && props.currentRoute === HOME && props.okrType === 'goal' && (
 				<Dialog
 					className='search-dialog'
 					open={openDialog}

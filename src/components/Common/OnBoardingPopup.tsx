@@ -25,6 +25,7 @@ import { VideoViewer } from './VideoViwer';
 import { Enums } from '../../config/enums';
 import { TourBand } from './TourBand';
 import { removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { HOME } from '../../config/app-url';
 
 export const OnBoardingPopup: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -46,7 +47,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 			props.listOkrSuccess === 'success' &&
 			props.listOkrResult &&
 			!props.listOkrResult.isLocked &&
-			props.currentRoute === '/unlock-me' &&
+			props.currentRoute === HOME &&
 			props.dashboardCurrentTab === 0
 		) {
 			setShowTourBand(true);

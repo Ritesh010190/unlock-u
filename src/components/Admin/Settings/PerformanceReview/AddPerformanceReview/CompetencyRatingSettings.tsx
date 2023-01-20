@@ -218,8 +218,17 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 										<ListItem className='col-3'>
 											{selectedTemplateDetails && checkSelectedTemplate('role', record, 'check') ? (
 												<Box>
-													<Typography>{record?.employeeCount || ''}</Typography>
-													{record?.employeeCount ? <Typography variant='h6'>Assessees</Typography> : <></>}
+													{type === 'Add' ? (
+														<Typography>{record?.employeeCount || ''}</Typography>
+													) : (
+														<Typography>{checkSelectedTemplate('role', record, 'data')?.employeeCount || 0}</Typography>
+													)}
+													{(record?.employeeCount && type === 'Add') ||
+													checkSelectedTemplate('role', record, 'data')?.employeeCount ? (
+														<Typography variant='h6'>Assessees</Typography>
+													) : (
+														<></>
+													)}
 												</Box>
 											) : (
 												<></>
@@ -302,8 +311,17 @@ export const CompetencyRatingSettings: React.FC<any> = (props: any) => {
 										<ListItem className='col-3'>
 											{selectedCoreValueTemplateDetails && checkSelectedTemplate('core', record, 'check') ? (
 												<Box>
-													<Typography>{record?.employeeCount || ''}</Typography>
-													{record?.employeeCount ? <Typography variant='h6'>Assessees</Typography> : <></>}
+													{type === 'Add' ? (
+														<Typography>{record?.employeeCount || ''}</Typography>
+													) : (
+														<Typography>{checkSelectedTemplate('core', record, 'data')?.employeeCount || 0}</Typography>
+													)}
+													{(record?.employeeCount && type === 'Add') ||
+													checkSelectedTemplate('core', record, 'data')?.employeeCount ? (
+														<Typography variant='h6'>Assessees</Typography>
+													) : (
+														<></>
+													)}
 												</Box>
 											) : (
 												<></>
