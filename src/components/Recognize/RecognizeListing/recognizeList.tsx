@@ -37,6 +37,8 @@ import { CreateComment } from './CreateComment';
 import { CreatePost } from '../RecognizePost/createPost';
 import noRecognitionPost from '../../../images/no-recognition-post.svg';
 import { AnyMxRecord } from 'dns';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import LikeImg from '../../../images/Like.svg';
 
 export const RecognizeList = (props: any) => {
 	const { setLoader } = props;
@@ -59,6 +61,7 @@ export const RecognizeList = (props: any) => {
 	const [editRecognizationId, setEditRecognizationId] = useState<number>(0);
 	const [recognizeListData, setRecognizeListData] = useState<any>(null);
 	const [likeData, setLikeData] = useState<any[]>([]);
+	const [likeAnimation, setLikeAnimation] = useState<number>(0);
 
 	const { recognizePostResponse, recognizeBadgesMapping, recognizePagingInfo, recognizePostResponseStatus } =
 		useSelector((state: any) => state.recognizeReducer);
@@ -83,8 +86,7 @@ export const RecognizeList = (props: any) => {
 						? [...recognizeListData, ...recognizePostResponse]
 						: [...recognizePostResponse];
 				setRecognizeListData(listData);
-			}
-			else if (recognizePostResponse === null) {
+			} else if (recognizePostResponse === null) {
 				setRecognizeListData([]);
 			}
 		}
@@ -136,6 +138,7 @@ export const RecognizeList = (props: any) => {
 		}
 	};
 	const likeRecognizationList = async (item: any, like: any) => {
+		setLikeAnimation(item.recognitionId);
 		const response: any = await dispatch(
 			likeRecognization({
 				moduleDetailsId: item.recognitionId,
@@ -192,7 +195,7 @@ export const RecognizeList = (props: any) => {
 	};
 
 	const editSubmit = () => {
-		props.getAllOrgRecognize(1,10, props.isMyPost);
+		props.getAllOrgRecognize(1, 10, props.isMyPost);
 		setEditRecognizationId(0);
 	};
 
@@ -308,13 +311,29 @@ export const RecognizeList = (props: any) => {
 														}}
 													/>
 												) : (
-													<OKRButton
-														className='like-btn'
-														icon={<LikeFilledIcon />}
-														handleClick={() => {
-															likeRecognizationList(recognizeData, false);
-														}}
-													/>
+													<Box className='like-filled-btn'>
+														{likeAnimation === recognizeData.recognitionId && (
+															<AnimatedIcon
+																className='like-animation-img'
+																width='50'
+																type='image/svg+xml'
+																alt='No user'
+																imagePath={LikeImg}
+															/>
+														)}
+														<OKRButton
+															className='like-btn'
+															icon={
+																<>
+																	<LikeFilledIcon />
+																</>
+															}
+															handleClick={() => {
+																likeRecognizationList(recognizeData, false);
+																setLikeAnimation(0);
+															}}
+														/>
+													</Box>
 												)}
 												<OKRButton
 													className='comment-btn'
@@ -327,7 +346,7 @@ export const RecognizeList = (props: any) => {
 											</Box>
 											<Box className='recog-post-actions-right'>
 												<List disablePadding>
-													{(
+													{
 														<ListItem
 															aria-owns={open ? 'mouse-over-popover' : undefined}
 															aria-haspopup='true'
@@ -342,7 +361,7 @@ export const RecognizeList = (props: any) => {
 																}`}
 															/>
 														</ListItem>
-													)}
+													}
 
 													<ListItem>
 														<ListItemText primary={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`} />
@@ -434,7 +453,7 @@ export const RecognizeList = (props: any) => {
 							<img width='352' alt={t('noDataForPeopleView')} src={noRecognitionPost} />
 						</Box>
 					</Box>
-				) : recognizeListData && recognizeListData.length === 0  && recognizePostResponseStatus !== 'pending' ? (
+				) : recognizeListData && recognizeListData.length === 0 && recognizePostResponseStatus !== 'pending' ? (
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
 							<Typography variant='h2'>{t('noDataYetInTheOrg')}</Typography>
