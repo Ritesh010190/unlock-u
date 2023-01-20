@@ -60,7 +60,7 @@ export const LaunchTemplate = (props: any) => {
 			const oneToOnePrivateNotesData =
 				myNotes && myNotes.length > 0 ? myNotes.find((item: any) => item.isPrivate) : null;
 			const notesData = isTaskAddUpdated
-				? { ...formDetails, tasksDetails: { ...tasksDetails } }
+				? { ...formDetails, tasksDetails: tasksDetails ? { ...tasksDetails } : null }
 				: {
 						publicNoteId: oneToOnePublicNotesData?.noteId || 0,
 						oneToOnePublicNotes: oneToOnePublicNotesData?.description || '',
