@@ -29,9 +29,6 @@ export default function ResetPassword(props) {
 	let DecForgetPass = urlParams.get('ForgetPassword')? urlParams.get('ForgetPassword') : null;
 	const emailID = urlParams.get('emailid')? urlParams.get('emailid') : null;
 
-	const userDetails = {isSSO:JSON.parse(getLocalStorageItem('isSSO')) }
-	setLocalStorageItem('userDetail',JSON.stringify(userDetails))
-
 	let isResetLink = getLocalStorageItem('isResetLink');
 	if(DecForgetPass != null ){ DecForgetPass = true }
 	//DecForgetPass = 'true';

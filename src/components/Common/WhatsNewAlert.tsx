@@ -38,7 +38,8 @@ export const WhatsNewAlert: React.FC<any> = (props) => {
 			!window?.location?.href?.includes('/free-trial') &&
 			!window?.location?.href?.includes('/secretlogin') &&
 			!window?.location?.href?.includes('/custom-login') &&
-			!window?.location?.href?.includes('/privacy-policy')
+			!window?.location?.href?.includes('/privacy-policy') &&
+			!window?.location?.href?.includes('/reset-password')
 		) {
 			return true;
 		}

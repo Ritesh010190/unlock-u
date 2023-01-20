@@ -331,7 +331,7 @@ export const RecognizeList = (props: any) => {
 															aria-owns={open ? 'mouse-over-popover' : undefined}
 															aria-haspopup='true'
 															onMouseOver={(e: any) => {
-																recognizeData.isLiked && handleOpen(e, recognizeData);
+																recognizeData.totalLikeCount > 1 && handleOpen(e, recognizeData);
 															}}
 															onMouseLeave={handleClose}
 														>
