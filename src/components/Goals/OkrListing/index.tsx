@@ -2211,7 +2211,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								{...props}
 							/>
 							{!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
-								<Box className='goal-okr-filter alignment-map-filter'>
+								<Box className='goal-okr-filter alignment-map-filter header-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 								</Box>
 							)}

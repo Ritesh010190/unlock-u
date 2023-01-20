@@ -122,6 +122,9 @@
 			margin: 0px;
 		}
 	}
+	&.zero-count {
+		cursor: default;
+	}
 }
 
 /**recognize badge dropdown css start here**/
