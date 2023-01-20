@@ -312,19 +312,19 @@ export const RecognizeList = (props: any) => {
 													/>
 												) : (
 													<Box className='like-filled-btn'>
-														{likeAnimation === recognizeData.recognitionId && (
-															<AnimatedIcon
-																className='like-animation-img'
-																width='50'
-																type='image/svg+xml'
-																alt='No user'
-																imagePath={LikeImg}
-															/>
-														)}
 														<OKRButton
-															className='like-btn'
+															className={`like-btn ${likeAnimation === recognizeData.recognitionId ? 'btn-anim' : ''}`}
 															icon={
 																<>
+																	{likeAnimation === recognizeData.recognitionId && (
+																		<AnimatedIcon
+																			className='like-animation-img'
+																			width='60'
+																			type='image/svg+xml'
+																			alt='No user'
+																			imagePath={LikeImg}
+																		/>
+																	)}
 																	<LikeFilledIcon />
 																</>
 															}
