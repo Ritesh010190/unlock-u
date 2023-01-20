@@ -288,14 +288,17 @@ export const Request1on1 = (props: any) => {
 	const searchClicked = (e: any) => {
 		if (e.key === 'Enter') {
 			if (e.target.value && e.target.value.trim() !== '') {
-				handleSearch(e.target.value, 0);
+				handleSearch(e.target.value, 0, 'Direct');
 			}
 			setSearchValue('');
 		}
 	};
-	const handleSearch = (value: any, empId: number) => {
+	const handleSearch = (value: any, empId: number, type: string) => {
 		const isExist = searchTextArray.find((item: any) => item === value);
-		const updatedValue: any = isExist ? [...searchTextArray] : [...searchTextArray, value];
+		let updatedValue = isExist ? [...searchTextArray] : [...searchTextArray, value];
+		if (type === 'TeamList') {
+			updatedValue = [value];
+		}
 		setPageIndex(1);
 		setSearchTextArray(updatedValue);
 		setLoader(true);
@@ -657,7 +660,7 @@ export const Request1on1 = (props: any) => {
 	const handleEmployeeClick = (e: any, record: any) => {
 		const value = getFullName(record); // ?.firstName || '';
 		const empId = 0; // record?.employeeId || 0;
-		value && handleSearch(value, empId);
+		value && handleSearch(value, empId, 'TeamList');
 	};
 	const handleClickRequestOneOnOneDelete = (e: any, record: any) => {
 		if (record && record?.oneToOneDetailId) {
@@ -1258,7 +1261,15 @@ export const Request1on1 = (props: any) => {
 										/>
 									) : (
 										<Box className='user-no-record'>
-											<Typography variant='h2'>{t('noMeeting')}</Typography>
+											{activeTabBox === 'completed' ? (
+												<Typography variant='h2'>{t('noCompletedMeeting')}</Typography>
+											) : activeTabBox === 'notCompleted' ? (
+												<Typography variant='h2'>{t('noPendingMeeting')}</Typography>
+											) : activeTabBox === 'all' ? (
+												<Typography variant='h2'>{t('noMeeting')}</Typography>
+											) : (
+												<Typography variant='h2'>{t('noMeeting')}</Typography>
+											)}
 											<AnimatedIcon
 												className=''
 												width='260'
