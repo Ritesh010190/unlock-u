@@ -277,7 +277,6 @@ export const MultiSelect: React.FC<any> = (props) => {
 				inputId={`${id || 'input-id'}`}
 				instanceId={`${id || 'input-placeholder'}`}
 				onFocus={()=> {
-					console.log('test');
 					onInputFocus && onInputFocus()
 				}}
 

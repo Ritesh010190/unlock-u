@@ -178,6 +178,7 @@
 	"backTo": "Or back to",
 	"login": "Login",
 	"createPassword": "Create password",
+	"resetyourPassword": "Reset your password",
 	"enterNewPassword": "Please enter a new password",
 	"create": "Create",
 	"expiredToken": "Your token has expired",
@@ -1339,5 +1340,12 @@
 	"likeLevel":"Like",
 	"beTheFirstToReact":"Be the first one to react",
 	"isManagerGaveRating": "One or more users manager assessment was previously submitted, the latest responses would be updated for them",
-	"oneOnOneWith":"1-on-1 with"
+	"oneOnOneWith":"1-on-1 with",
+	"loginSuccess": "User Login Successfully",
+	"enterUsername": "Please enter username",
+	"enterUseremail": "Please enter useremail ",
+	"enterPassword": "Please enter password",
+	"sendLink": "Send Link",
+	"oneTimePassword": "One Time Password",
+	"emailNotValid" : "Email is not valid"
 }

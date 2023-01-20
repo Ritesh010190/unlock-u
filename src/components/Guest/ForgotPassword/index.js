@@ -82,10 +82,10 @@ export default function ForgotPassword(props) {
 						</div>
 					</div>
 					<div className='inner login-form-area'>
-						<div className='login-inner-wrapper '>
+						<div className='login-inner-wrapper recovery-password'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h2'>{t('recoverPassword')}</Typography>
-							<Typography>{t('emailRecoverPassword')}</Typography>
+							<Typography variant='h2' className='welcomeText'>{t('recoverPassword')}</Typography>
+							<Typography className='welcomeSubText'>{t('emailRecoverPassword')}</Typography>
 							<form className='login-inner-form recover-form' onSubmit={submitForm}>
 								<FormControl variant='outlined' style={{ width: '100%' }} error={isFormSubmit && !formData.emailId}>
 									<Input

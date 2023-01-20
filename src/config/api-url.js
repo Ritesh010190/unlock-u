@@ -2,6 +2,7 @@ import {
 	NOTIFICATION_BASE_URL,
 	UserManagement,
 	OkrManagement,
+	OkrDBLogin,
 	FEEDBACK_BASE_URL,
 	AlignmentMap,
 	Tenant,
@@ -32,6 +33,9 @@ export const NOTIFICATION_ALL_LISTING = `${NOTIFICATION_BASE_URL}/AllNotificatio
 export const AZURE_SIGN_IN = `${OkrUserManagement}/Identity/userByToken`;
 export const ORG_CURRENT_CYCLE = `${TeamManagement}/cycles/currentcycle`;
 export const SIGN_IN = `${UserManagement}/User/Login`;
+export const SIGN_IN_DB = `${OkrUserManagement}/Identity/UserValidation`;
+export const CREATE_PASSWORD = `${OkrUserManagement}/Identity/CreatePassword`;
+export const RESET_DB_PASSWORD = `${OkrUserManagement}/Identity/ForgetPassword`;
 export const LOGOUT = `${UserManagement}/User/LogOut`;
 export const IS_FEDERATION_USER = `${UserManagement}/User/IsFederationUser`;
 export const SSO_LOGIN = `${UserManagement}/PassportSso/SsoAuthentication`;
@@ -200,6 +204,7 @@ export const PEOPLEVIEW_PERSONAL_FEEDBACK = `${FEEDBACK_BASE_URL}/PersonalizeFee
 
 /** Tenant */
 export const TENANT_DATA = `${Tenant}/Tenant`;
+export const TENANT_DATA_OKR = `${OkrTrialEnv}/tenantDetails`;
 export const USER_VERSION = `${Tenant}/UserVersion`;
 
 /**Guided Tour */
@@ -290,6 +295,8 @@ export const FREE_TRIAL = `${OkrTrialEnv}/bookdemo`;
 export const FREE_TRIAL_EMAILID = `${OkrTrialEnv}/check-emailid`;
 export const FREE_TRIAL_DOMAIN = `${OkrTrialEnv}/check-domain`;
 export const FREE_TRIAL_PASSWORD = `${OkrTrialEnv}/check-password`;
+export const OKR_TENANTS_DETAILS = `${OkrTrialEnv}/tenantDetails`;
+
 
 // About Us
 export const GET_VERSION_DETAILS = `${versionDetails}/Copyright`;

@@ -34,7 +34,12 @@ export const RecognizePostBadges = (props: any) => {
 		setOpenBadgesList(false);
 	};
 	const handleBadgeSelect = (item: any) => {
-		setActiveBadgeData(item);
+		if (item.recognitionCategoryId === activeBadgeData.recognitionCategoryId) {
+			setActiveBadgeData({});
+			setActiveBadgeId(0);
+		} else {
+			setActiveBadgeData(item);
+		}
 		setFormErrors({
 			...formErrors,
 			badge: '',
