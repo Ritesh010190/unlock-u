@@ -7,7 +7,7 @@ import {
 	setLocalStorageItem,
 } from '../../../services/StorageService';
 import '../../../styles/pages/login/login.scss';
-import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL, DASHBOARD } from '../../../config/app-url';
+import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL, DASHBOARD, PERFORM } from '../../../config/app-url';
 import { loginRequestForSignIn } from '../../../config/azureAuthConfig';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
 import { useTranslation } from 'react-i18next';
@@ -487,6 +487,7 @@ export default function Login(props) {
 					props.currentCycleStatus(response.data.entity);
 
 					let redirectUrl = getLocalStorageItem('redirectUrl');
+					const empId = getLocalStorageItem('empId');
 					if (Boolean(redirectUrl)) {
 						redirectUrl = JSON.parse(redirectUrl);
 						if (redirectUrl.url && redirectUrl.url.includes('/')) {
@@ -497,10 +498,11 @@ export default function Login(props) {
 							) {
 								setLocalStorageItem('LoginAs', 'admin');
 								props.history.push(ORGANIZATIONS);
+							} else if (redirectUrl.url.includes('perform') && empId && parseInt(empId) === props.entity.employeeId) {
+								history.push(PERFORM);
 							} else {
 								//== if redirect url is set and redirection
 								//== is not for login user
-								let empId = getLocalStorageItem('empId');
 								if (empId && parseInt(empId) !== props.entity.employeeId) {
 									removeLocalStorageItem('redirectUrl');
 									removeLocalStorageItem('empId');
