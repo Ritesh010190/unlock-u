@@ -52,7 +52,6 @@ export const Recognize = (props: any) => {
 	const [loader, setLoader] = useState<boolean>(false);
 
 	useEffect(() => {
-		//getAllOrgRecognize();
 		dispatch(getRecognizationBadges(`empId=${userDetail.employeeId}`));
 	}, []);
 

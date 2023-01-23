@@ -32,7 +32,7 @@ import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
-import { ENGAGE, HOME, PERFORM, USER_VIEW } from '../../config/app-url';
+import { ENGAGE, HOME, PERFORM, USER_VIEW, RECOGNIZE } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
@@ -375,6 +375,13 @@ export default function Notification(props) {
 		dispatch(updateRoute(PERFORM));
 		// dispatch(currentDashboardTab(0));
 		history.push(PERFORM);
+	};
+	const handleRecognizeNotification = (item) => {
+		handleReadNotification(item);
+		dispatch(currentDashboardTab(0));
+		dispatch(updateRoute(RECOGNIZE));
+		// dispatch(currentDashboardTab(0));
+		history.push(RECOGNIZE);
 	};
 
 	const handleNotesDifferentCycleItem = async (e, item) => {
@@ -979,6 +986,22 @@ export default function Notification(props) {
 		}
 		return false;
 	};
+	const checkRecognizeNotification = (notification) => {
+	/* 	const itemArray = notification.url && notification.url.split('/');
+		if (itemArray && itemArray.length > 1) {
+			let flag = false;
+			if (notification.url && notification.url.includes('recognize')) {
+				flag = true;
+			} else {
+				flag = false;
+			}
+			return flag;
+		} */
+		if (notification.url && notification.url.includes('recognize')) {
+			return true;
+		} 
+		return false;
+	};
 
 	const requestOneOnOneAcceptOrReject = (_event, notification, status) => {
 		try {
@@ -1271,6 +1294,17 @@ export default function Notification(props) {
 									</Button>
 								</Box>
 							)}
+							<Typography variant='h6' id={`created-on-${item.id}`}>
+								{getTime(item.updatedOn)}
+							</Typography>
+						</ListItemText>
+					): checkRecognizeNotification(item) ? (
+						<ListItemText onClick={(e) => handleRecognizeNotification(item)}>
+							<Typography
+								id={`notification-msg-${item.id}`}
+								component='p'
+								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+							/>
 							<Typography variant='h6' id={`created-on-${item.id}`}>
 								{getTime(item.updatedOn)}
 							</Typography>
