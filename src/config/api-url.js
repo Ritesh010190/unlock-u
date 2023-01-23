@@ -92,7 +92,7 @@ export const BADGES_STATUS = `${UserManagement}/Recognition/isrecognitioncategor
 
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
 export const UPLOAD_LOGO = `${TeamManagement}/teams/UploadLogo`;
-export const OKR_MASTER_DATA = `${UserManagement}/Recognition/getallcategory`;
+export const OKR_MASTER_DATA = `${UserManagement}/Master/OkrMasterData`;
 
 /** ------OkrManagement------- */
 export const OKR_LISTING = `${OkrManagement}/MyGoals/MyGoal`;

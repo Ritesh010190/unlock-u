@@ -457,8 +457,9 @@ export const RecognizeList = (props: any) => {
 				) : recognizeListData && recognizeListData.length === 0 && recognizePostResponseStatus !== 'pending' ? (
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
-							<Typography variant='h2'>{t('noDataYetInTheOrg')}</Typography>
-							<img width='352' alt={t('noDataYetInTheOrg')} src={noRecognitionPost} />
+							<Typography variant='h2'>{t('noDataForSelfView')}</Typography>
+							<Typography>{t('noDataForSelfViewSubText')}</Typography>
+							<img width='352' alt={t('noDataForSelfView')} src={noRecognitionPost} />
 						</Box>
 					</Box>
 				) : (
