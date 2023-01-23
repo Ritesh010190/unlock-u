@@ -37,6 +37,8 @@ import { CreateComment } from './CreateComment';
 import { CreatePost } from '../RecognizePost/createPost';
 import noRecognitionPost from '../../../images/no-recognition-post.svg';
 import { AnyMxRecord } from 'dns';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import LikeImg from '../../../images/Like.svg';
 
 export const RecognizeList = (props: any) => {
 	const { setLoader } = props;
@@ -59,6 +61,7 @@ export const RecognizeList = (props: any) => {
 	const [editRecognizationId, setEditRecognizationId] = useState<number>(0);
 	const [recognizeListData, setRecognizeListData] = useState<any>(null);
 	const [likeData, setLikeData] = useState<any[]>([]);
+	const [likeAnimation, setLikeAnimation] = useState<number>(0);
 
 	const { recognizePostResponse, recognizeBadgesMapping, recognizePagingInfo, recognizePostResponseStatus } =
 		useSelector((state: any) => state.recognizeReducer);
@@ -135,6 +138,7 @@ export const RecognizeList = (props: any) => {
 		}
 	};
 	const likeRecognizationList = async (item: any, like: any) => {
+		setLikeAnimation(item.recognitionId);
 		const response: any = await dispatch(
 			likeRecognization({
 				moduleDetailsId: item.recognitionId,
@@ -307,13 +311,29 @@ export const RecognizeList = (props: any) => {
 														}}
 													/>
 												) : (
-													<OKRButton
-														className='like-btn'
-														icon={<LikeFilledIcon />}
-														handleClick={() => {
-															likeRecognizationList(recognizeData, false);
-														}}
-													/>
+													<Box className='like-filled-btn'>
+														<OKRButton
+															className={`like-btn ${likeAnimation === recognizeData.recognitionId ? 'btn-anim' : ''}`}
+															icon={
+																<>
+																	{likeAnimation === recognizeData.recognitionId && (
+																		<AnimatedIcon
+																			className='like-animation-img'
+																			width='60'
+																			type='image/svg+xml'
+																			alt='No user'
+																			imagePath={LikeImg}
+																		/>
+																	)}
+																	<LikeFilledIcon />
+																</>
+															}
+															handleClick={() => {
+																likeRecognizationList(recognizeData, false);
+																setLikeAnimation(0);
+															}}
+														/>
+													</Box>
 												)}
 												<OKRButton
 													className='comment-btn'
