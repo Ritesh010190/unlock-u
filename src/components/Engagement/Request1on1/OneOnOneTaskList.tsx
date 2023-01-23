@@ -59,6 +59,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 									: ''
 							}`}
 							name={'taskName'}
+							multiline
 							placeholder={t('Create a Task')}
 							value={formDetails?.taskName}
 							onChange={handleTaskOnChange}

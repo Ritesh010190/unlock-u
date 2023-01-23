@@ -54,6 +54,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 									placeholder={t('Add Task')}
 									disabled={isOther || task.disabled || task.isCompleted}
 									value={task.taskName}
+									multiline
 									inputProps={{ maxLength: 150 }}
 									onChange={(e) => handleTaskChange(e, taskIndex)}
 									onBlur={(e) => handleBlurTask(e, taskIndex)}

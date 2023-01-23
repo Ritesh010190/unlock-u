@@ -31,7 +31,7 @@ export const KrConfidence: React.FC<any> = (props) => {
 			)}
 			<Box className='confidence-row'>
 				<List disablePadding component={'div'}>
-					{props.okrMasterData.confidences.map((item: any) =>
+					{props.okrMasterData?.confidences.map((item: any) =>
 						(item.confidenceValue !== 0 && !showOnlySelected) ||
 						(showOnlySelected && item.confidenceValue === confidenceValue) ? (
 							<ListItem component={'div'}>
