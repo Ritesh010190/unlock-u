@@ -119,9 +119,19 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 		return isValid;
 	};
 	const handleDrawerClose = (event: any, type: string) => {
-		if (validateForm()) {
+		if (type === 'save') {
+			if (validateForm()) {
+				setOpenRecognizeDrawer(false);
+				saveForm();
+			}
+		} else if (type === 'cancel' || type === 'close') {
 			setOpenRecognizeDrawer(false);
-			saveForm();
+			setBadgeFormData({
+				Name: '',
+				IsOnlyManager: false,
+				IsActive: true,
+			});
+			setImage('');
 		}
 	};
 
