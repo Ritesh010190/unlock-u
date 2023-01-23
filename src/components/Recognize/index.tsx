@@ -98,6 +98,23 @@ export const Recognize = (props: any) => {
 		getAllOrgRecognize(1, 10, false, user.length > 0 ? user[0].employeeId : 0, true);
 	};
 
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPageHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPageHeader);
+		};
+	});
+
+	const scrollPageHeader = (e: any) => {
+		const objElement = document.getElementById('page-recog-subheader');
+		if (window.pageYOffset >= 88) {
+			objElement && objElement.classList.add('sticky-header');
+		}
+		if (window.pageYOffset < 70) {
+			objElement && objElement.classList.remove('sticky-header');
+		}
+	};
+
 	return (
 		<>
 			{loader && (
