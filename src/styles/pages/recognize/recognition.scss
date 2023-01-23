@@ -173,6 +173,7 @@
 								padding-top: 15px;
 								border-top: 1.4px solid $color-hover;
 								.recog-post-actions-left {
+									@include flex;
 									button {
 										font-size: $font-size-h6;
 										font-weight: $font-weight-bold;
@@ -181,6 +182,7 @@
 										background: $color-bg-form;
 										border: 1.4px solid rgba($color-input-field, 0.5);
 										@include border-radius(20px);
+										min-height: 29px;
 										svg {
 											width: 14px;
 											height: 14px;
@@ -192,6 +194,32 @@
 											margin-left: 10px;
 											svg {
 												margin-right: 8px;
+											}
+										}
+									}
+									.like-filled-btn {
+										position: relative;
+										.like-animation-img {
+											position: absolute;
+											bottom: -8px;
+											left: -15px;
+										}
+										.like-btn {
+											position: relative;
+											&::after {
+												content: '';
+												position: absolute;
+												top: 0;
+												left: 0;
+												width: 100%;
+												height: 100%;
+											}
+											&.btn-anim {
+												.icon {
+													svg {
+														@include animation(like-anim 1s);
+													}
+												}
 											}
 										}
 									}

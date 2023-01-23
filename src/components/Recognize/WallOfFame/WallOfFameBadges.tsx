@@ -25,6 +25,7 @@ import { Skeleton } from '@material-ui/lab';
 export const FameBadgesWall = (props: any) => {
 	const { t } = useTranslation();
 	const [fameWallBadgesData, setFameWallBadgesData] = useState<any>(null);
+	const [isToggle, setIsToggle] = useState<any>(false);
 
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
@@ -46,18 +47,10 @@ export const FameBadgesWall = (props: any) => {
 	};
 
 	useEffect(() => {
-		if (props.selectedDateRange) {
-			console.log(props.selectedDateRange);
+		if (props.selectedUser && props.selectedDateRange) {
 			fetchBadges();
 		}
-	}, [props.selectedDateRange]);
-
-	useEffect(() => {
-		if(props.selectedUser){		
-			console.log('in here',props.selectedUser);
-			fetchBadges();
-		}
-	}, [props.selectedUser]);
+	}, [props.selectedUser, props.selectedDateRange]);
 
 	const fetchBadges = () => {
 		const startDate = props.selectedDateRange?.start?._d || props.startDateValue; //TODO:: fix this data
@@ -71,6 +64,7 @@ export const FameBadgesWall = (props: any) => {
 				endDate: formatFeedbackDate(endDate),
 			})
 		);
+		setIsToggle(false);
 	};
 
 	useEffect(() => {
@@ -80,8 +74,10 @@ export const FameBadgesWall = (props: any) => {
 	const toggleMyPost = (event: any) => {
 		if (event.target.checked) {
 			setFameWallBadgesData(fameWallBadgesResponse.filter((item: any) => item.isGivenByManager));
+			setIsToggle(true);
 		} else {
 			setFameWallBadgesData(fameWallBadgesResponse);
+			setIsToggle(false);
 		}
 	};
 
@@ -96,7 +92,7 @@ export const FameBadgesWall = (props: any) => {
 				</Typography>
 				<Box className='given-by-switch'>
 					<FormControlLabel
-						control={<Switch name='isMyPostFilter' onChange={toggleMyPost} />}
+						control={<Switch checked={isToggle} name='isMyPostFilter' onChange={toggleMyPost} />}
 						label={t('givenByMyManager')}
 					/>
 				</Box>

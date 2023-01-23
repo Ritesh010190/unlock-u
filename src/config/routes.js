@@ -39,7 +39,7 @@ import {
 	PERFORM,
 	RECOGNIZE,
 } from './app-url';
-import { updateRoute, changeCycleId } from '../action/common';
+import { updateRoute, changeCycleId, currentDashboardTab } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
 import Insight from '../containers/Insight';
@@ -267,9 +267,10 @@ export default function AppRoutes(props) {
 			setLocalStorageItem(
 				'redirectUrl',
 				JSON.stringify({
-					url: `Organization/${assessmentId}}`,
+					url: `perform/${assessmentId}}`,
 				})
 			);
+			setLocalStorageItem('empId', empId);
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
@@ -349,7 +350,11 @@ export default function AppRoutes(props) {
 					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				} else if (urlType === 'perform') {
-					history.push('/perform');
+					setTimeout(() => {
+						store.dispatch(currentDashboardTab(0));
+						store.dispatch(updateRoute(PERFORM));
+					}, 3000);
+					history.push(PERFORM);
 				}
 				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {

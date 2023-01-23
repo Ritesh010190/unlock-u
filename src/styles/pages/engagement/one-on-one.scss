@@ -511,7 +511,8 @@
 	.one-on-one-task-row {
 		@include flex;
 		//@include align-items(center);
-		margin-top: 13px;
+		//margin-top: 13px;
+		margin-top: 2px;
 		.set-timeline-area {
 			margin-top: 10px;
 			margin-left: 30px;
@@ -629,6 +630,7 @@
 			.MuiInputBase-root {
 				position: relative;
 				background-color: transparent;
+				padding-right: 104px;
 				.MuiInputBase-input {
 					box-sizing: border-box;
 					background-color: transparent;
@@ -719,7 +721,7 @@
 
 	.count-head {
 		.count-head-text {
-			padding: 15px 0 0;
+			padding: 15px 0 8px;
 		}
 		.count-head-no-task {
 			padding: 18px 0 0;
