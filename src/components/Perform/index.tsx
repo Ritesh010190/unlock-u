@@ -75,12 +75,12 @@ export const Perform = (props: any) => {
 		if (clickType && employeeId) {
 			const redirectInfo = { employeeId: employeeId, employeeInfo: null, redirectFrom: 'Assessment' };
 
-			// getRedirectedEmployeeData(redirectInfo);
+			getRedirectedEmployeeData(redirectInfo);
 
-			setLocalStorageItem('requestOneOnOneRedirect', JSON.stringify(redirectInfo));
-			dispatch(currentEngageTabs(3));
-			dispatch(updateRoute(ENGAGE));
-			props.switchUser(e, 'user', ENGAGE);
+			// setLocalStorageItem('requestOneOnOneRedirect', JSON.stringify(redirectInfo));
+			// dispatch(currentEngageTabs(3));
+			// dispatch(updateRoute(ENGAGE));
+			// props.switchUser(e, 'user', ENGAGE);
 		}
 	};
 	const getRedirectedEmployeeData = async (details: any) => {
