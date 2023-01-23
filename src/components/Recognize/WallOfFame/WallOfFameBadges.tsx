@@ -34,24 +34,29 @@ export const FameBadgesWall = (props: any) => {
 	const [open, setOpen] = useState<boolean>(false);
 	const [badgeUser, setBadgeUser] = useState<any[]>([]);
 
-
-	const handleOpen = (event: any, users:any[]) => {
+	const handleOpen = (event: any, users: any[]) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
-		setBadgeUser(users)
+		setBadgeUser(users);
 	};
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
-		setBadgeUser([])
+		setBadgeUser([]);
 	};
 
 	useEffect(() => {
-		fetchBadges();
+		if (props.selectedDateRange) {
+			console.log(props.selectedDateRange);
+			fetchBadges();
+		}
 	}, [props.selectedDateRange]);
 
 	useEffect(() => {
-		props.selectedUser && fetchBadges();
+		if(props.selectedUser){		
+			console.log('in here',props.selectedUser);
+			fetchBadges();
+		}
 	}, [props.selectedUser]);
 
 	const fetchBadges = () => {
@@ -185,7 +190,7 @@ export const FameBadgesWall = (props: any) => {
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography variant='h2'>{t('noBadgesReceived')}</Typography>
-						<Typography>{t('noBadgesReceivedSubText')}</Typography>
+						{/* <Typography>{t('noBadgesReceivedSubText')}</Typography> */}
 						<Box className='no-recognize-badge'>
 							<Box className='recognize-badge-box'>
 								<Box className='recognize-badge-icon'>
