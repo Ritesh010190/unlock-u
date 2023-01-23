@@ -94,7 +94,7 @@ export const addChild = (data, type) => {
 
 export const getOrganization = (data) => {
 	return () => {
-		return getManageBadgesAPI(data);
+		return getOrganizationAPI(data);
 	};
 };
 
@@ -107,7 +107,7 @@ export const addManageBadges = (data, type) => {
 
 export const getManageBadges = (data) => {
 	return () => {
-		return getOrganizationAPI(data);
+		return getManageBadgesAPI(data);
 	};
 };
 
