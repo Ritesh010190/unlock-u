@@ -56,7 +56,7 @@ export const Perform = (props: any) => {
 	});
 
 	const scrollPageHeader = (e: any) => {
-		const objElement = document.getElementById('page-engagement-subheader');
+		const objElement = document.getElementById('page-perform-subheader');
 		if (window.pageYOffset >= 88) {
 			objElement && objElement.classList.add('sticky-header');
 		}
@@ -115,7 +115,7 @@ export const Perform = (props: any) => {
 					<LinearLoader data={true} />
 				</Box>
 			)}
-			<Box className='page-subheader' id='page-engagement-subheader'>
+			<Box className='page-subheader' id='page-perform-subheader'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
 						<Box className='page-subheader-title'>
