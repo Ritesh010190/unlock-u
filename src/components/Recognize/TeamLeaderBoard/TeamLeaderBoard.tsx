@@ -29,19 +29,16 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 	};
 
 	useEffect(() => {
-		getTeamDetailsRecognition();
-	}, []);
-	useEffect(() => {
-		if(props.selectedUser) {
+		if(props.selectedUser && props.selectedDateRange) {
 			getTeamDetailsRecognition();
 		}
-	}, [props.selectedUser]);
+	}, [props.selectedUser, props.selectedDateRange]);
 
 	useEffect(() => {
 		if (selectedTeamRecog && selectedTeamRecog?.teamId) {
 			getTeamSelectionData(selectedTeamRecog.teamId);
 		}
-	}, [selectedTeamRecog, props.selectedDateRange]);
+	}, [selectedTeamRecog]);
 
 	const handleDropdownSelection = (dropdownData: any) => {
 		setSelectedTeamRecog(dropdownData);
