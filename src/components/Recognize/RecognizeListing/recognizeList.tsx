@@ -333,7 +333,7 @@ export const RecognizeList = (props: any) => {
 															onMouseOver={(e: any) => {
 																recognizeData.totalLikeCount > 1 && handleOpen(e, recognizeData);
 															}}
-															onMouseLeave={handleClose}
+															//onMouseLeave={handleClose}
 														>
 															<ListItemText
 																primary={`${recognizeData.totalLikeCount} ${
