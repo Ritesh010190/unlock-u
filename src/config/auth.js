@@ -46,7 +46,7 @@ axios.interceptors.response.use(
 		} else if (error.response.status === 403) {
 			window.location = '/forbidden';
 		} else if (error.response.status === 401 && !originalRequest._retry) {
-			if (isSSO && isSSO === 'false') {
+			if (isSSO === 'false') {
 				return new Promise(function (resolve, reject) {
 					refreshTokenDbLogin(originalRequest, 'resp', resolve, reject);
 				});
@@ -212,7 +212,7 @@ export const request = async (path, data, method, axiosConfig) => {
 	if (loginRequired && userDetail) {
 		if (!Boolean(token) || tokenExpTime <= toDate(Date.now())) {
 			try {
-				if (isSSO && isSSO === 'false') {
+				if (isSSO === 'false') {
 					const response = await refreshTokenDbLoginPreRequest();
 					if (response) {
 						const idToken = response.data.entity.accessToken ? response.data.entity.accessToken : null;
