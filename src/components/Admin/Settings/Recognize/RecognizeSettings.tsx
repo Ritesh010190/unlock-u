@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Box, Chip, FormControlLabel, List, ListItem, Switch, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import rockStar from '../../../../images/rockstar.svg';
@@ -14,102 +14,19 @@ import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import AvatarEditor from 'react-avatar-editor';
 import ImageEditor from './ImageEditor';
 import { createUUID } from '../../../../config/utils';
+import { CreateBadge } from './CreateBadge';
+import { getManageBadges } from '../../../../action/organization';
+import { useDispatch } from 'react-redux';
 
 export const RecognizeSettings: React.FC<any> = (props: any) => {
 	const { setOpenRecognizeDrawer, openRecognizeDrawer } = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 
-	const handleDrawerClose = (event: any, type: string) => {
-		setOpenRecognizeDrawer(false);
-	};
+	useEffect(() => {
+		dispatch(getManageBadges());
+	}, []);
 
-	//== ====Upload Logo Functions==== ==//
-
-	const [isImageEditor, setIsImageEditor] = useState(false);
-	const imagePath: any = '';
-	const [uploadingPic, setUploadingPic] = useState(false);
-	const avatarEditorRef = useRef<AvatarEditor>(null);
-	const [imageName, setImageName] = useState('');
-	const [image, setImage] = useState(imagePath);
-	const [formError, setFormError] = useState({});
-	const [teamData, setTeamData] = useState({ imagePath: '', imageName: '' });
-	const [uploadedImage, setUploadedImage] = useState('');
-	const [formEdited, setFormEdited] = useState<boolean>(false);
-
-	const showImageEditor = (open: any) => {
-		setIsImageEditor(open);
-	};
-	const handleFileChange = async (e: any, files: any) => {
-		setFormError({});
-		const file = files ? files : e.target.files[0];
-		const fSize = file.size;
-		const size = Math.round(fSize / 1024);
-		const fileType = file.type;
-		const format = ['image/jpg', 'image/svg+xml', 'image/png', 'image/jpeg'];
-		if (size >= 1024) {
-			setFormError({ fileSize: true });
-		} else if (!format.includes(fileType.toLowerCase())) {
-			setFormError({ fileType: true });
-		} else {
-			let fileData = { ...teamData, imageName: file.name, imagePath: file };
-			fileData = files ? fileData : { ...teamData, imagePath: file };
-			setFormError({});
-			setTeamData(fileData);
-		}
-	};
-	const updateImageDataImagePath = (formData: any, imageBase64: any) => {
-		if (formData && imageBase64) {
-			formData && setTeamData({ ...teamData, imagePath: formData });
-			imageBase64 && setUploadedImage(imageBase64);
-			setImage(imageBase64);
-		} else {
-			setTeamData({ ...teamData, imagePath: '' });
-			setUploadedImage('');
-			setImage('');
-		}
-	};
-	const updateImage = async (file: any, imageBase64: any) => {
-		if (file && imageBase64) {
-			const formData = new FormData();
-			const name = imageName && !imageName.includes('svg') ? imageName : createUUID() + '.png';
-			formData.append('formFile', file, name);
-			updateImageDataImagePath(formData, imageBase64);
-		} else {
-			updateImageDataImagePath('', '');
-		}
-	};
-	const DataURIToBlob = (dataURI: any) => {
-		const splitDataURI = dataURI.split(',');
-		const byteString = splitDataURI[0].indexOf('base64') >= 0 ? atob(splitDataURI[1]) : decodeURI(splitDataURI[1]);
-		const mimeString = splitDataURI[0].split(':')[1].split(';')[0];
-
-		const ia = new Uint8Array(byteString.length);
-		for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
-
-		return new Blob([ia], { type: mimeString });
-	};
-	const handleImageEditiorClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		if (type === 'save') {
-			setUploadingPic(true);
-			try {
-				if (image && avatarEditorRef && avatarEditorRef.current) {
-					setFormEdited(true);
-					const imageBase64 = avatarEditorRef.current?.getImageScaledToCanvas().toDataURL(image.type || 'image/png');
-					const file = DataURIToBlob(imageBase64);
-					updateImage(file, imageBase64);
-				} else {
-					updateImage('', '');
-				}
-				showImageEditor(false);
-			} catch (err) {
-				setUploadingPic(false);
-				// console.log(err);
-			}
-		} else {
-			showImageEditor(false);
-			setImage(uploadedImage);
-		}
-	};
 
 	return (
 		<>
@@ -240,54 +157,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 					</List>
 				</Box>
 			</Box>
-
-			{openRecognizeDrawer && (
-				<MainDrawer
-					open={openRecognizeDrawer}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					headerTitle={t('recognition')}
-					//loader={ratingFormLoader}
-					children={
-						<Box className='drawer-inner-content'>
-							<RecognizeTemplateDrawer showImageEditor={showImageEditor} {...props} />
-						</Box>
-					}
-					saveButtonText={t('addBtn')}
-					rightCloseBtn={false}
-					isSaveDraft={false}
-					//isSaveButtonDisabled={loader}
-					//isDraftButtonDisabled={loader}
-					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-				/>
-			)}
-			{isImageEditor && (
-				<MainDrawer
-					open={isImageEditor}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					children={
-						<Box className='drawer-inner-content'>
-							<ImageEditor
-								{...props}
-								imagePath={imagePath}
-								handleFileChange={handleFileChange}
-								removeLogo={() => {}}
-								setImage={setImage}
-								image={image}
-								avatarEditorRef={avatarEditorRef}
-								//handleDeleteLogo={handleDeleteLogo}
-							/>
-						</Box>
-					}
-					saveButtonText={t('saveBtn')}
-					rightCloseBtn={true}
-					drawerClassName={'main-drawer-panel main-drawer-subpanel'}
-					handleDrawerClose={(event: any) => handleImageEditiorClose(event, 'close')}
-					handleSaveClick={(event: any) => handleImageEditiorClose(event, 'save')}
-					handleCancelClick={(event: any) => handleImageEditiorClose(event, 'cancel')}
-				/>
-			)}
+			<CreateBadge {...props} />
 		</>
 	);
 };

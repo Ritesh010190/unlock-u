@@ -94,20 +94,19 @@ export const addChild = (data, type) => {
 
 export const getOrganization = (data) => {
 	return () => {
-		return getManageBadgesAPI(data);
+		return getOrganizationAPI(data);
 	};
 };
 
 export const addManageBadges = (data, type) => {
-	return (dispatch) => {
-		dispatch(addBadgesAPI());
-		return type === 'editChild' ? updateChildAPI(data) : addChildAPI(data);
+	return () => {
+		return addBadgesAPI(data);
 	};
 };
 
 export const getManageBadges = (data) => {
 	return () => {
-		return getOrganizationAPI(data);
+		return getManageBadgesAPI(data);
 	};
 };
 

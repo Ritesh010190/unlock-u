@@ -25,7 +25,8 @@ import { Skeleton } from '@material-ui/lab';
 import AvatarEditor from 'react-avatar-editor';
 
 export const AddBadgeForm: React.FC<any> = (props: any) => {
-	const { showImageEditor } = props;
+	const { showImageEditor, image } = props;
+	console.log(image, props)
 	const { t } = useTranslation();
 	const [openAllowPost, setOpenAllowPost] = React.useState<Boolean>(false);
 	const inputFileRef = useRef<HTMLInputElement>(null);
@@ -119,7 +120,7 @@ export const AddBadgeForm: React.FC<any> = (props: any) => {
 								<Box className='recognize-badge-box'>
 									<AvatarEditor
 										image={
-											'https://dummyimage.com/600x400/000/fff'
+											props.image ? props.image : 'https://dummyimage.com/600x400/000/fff'
 										}
 										width={150}
 										height={150}
