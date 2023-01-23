@@ -267,7 +267,7 @@ export default function AppRoutes(props) {
 			setLocalStorageItem(
 				'redirectUrl',
 				JSON.stringify({
-					url: `Organization/${assessmentId}}`,
+					url: `perform/${assessmentId}}`,
 				})
 			);
 		} else {
@@ -349,7 +349,7 @@ export default function AppRoutes(props) {
 					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				} else if (urlType === 'perform') {
-					history.push('/perform');
+					history.push(PERFORM);
 				}
 				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {

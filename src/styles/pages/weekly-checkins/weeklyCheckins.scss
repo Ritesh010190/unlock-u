@@ -315,6 +315,7 @@
 			.accomplish-ques-title {
 				@include flex;
 				@include justify-content(space-between);
+				margin-bottom: 11px;
 				.acc-task-import-btn {
 					padding: 0;
 					max-width: 140px;
@@ -355,7 +356,8 @@
 			}
 			.ans-box {
 				position: relative;
-				margin-top: 13px;
+				//margin-top: 13px;
+				margin-top: 2px;
 				.MuiFormControl-root {
 					min-width: 100%;
 				}
@@ -469,6 +471,7 @@
 					button {
 						padding-top: 4px;
 						padding-bottom: 4px;
+						min-height: 26px;
 						&:hover {
 							background-color: transparent;
 						}
@@ -589,7 +592,7 @@
 			}
 			.count-head {
 				.count-head-text {
-					padding: 15px 0 0;
+					padding: 15px 0 8px;
 				}
 				.count-head-no-task {
 					padding: 18px 0 0;

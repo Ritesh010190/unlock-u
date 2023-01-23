@@ -86,10 +86,13 @@ export const GET_ORGANIZATION = `${UserManagement}/Organisation/GetOrganisationB
 export const UPDATE_ORGANIZATION = `${UserManagement}/Organisation/EditOrganisation`;
 export const ADD_CHILD = `${UserManagement}/Organisation/AddChildOrganisation`;
 export const EDIT_CHILD = `${UserManagement}/Organisation/EditChildOrganisation`;
+export const GET_MANAGE_BADGES = `${UserManagement}/Organisation/GetOrganisationById`;
+export const ADD_BADGES = `${UserManagement}/api/Recognition`;
+
 
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
 export const UPLOAD_LOGO = `${TeamManagement}/teams/UploadLogo`;
-export const OKR_MASTER_DATA = `${UserManagement}/Master/OkrMasterData`;
+export const OKR_MASTER_DATA = `${UserManagement}/Recognition/getallcategory`;
 
 /** ------OkrManagement------- */
 export const OKR_LISTING = `${OkrManagement}/MyGoals/MyGoal`;
