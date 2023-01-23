@@ -81,8 +81,16 @@ export const ratingLabels = {
 };
 
 export const AdUserDomain = '@msdnincsysinc.onmicrosoft.com';
+
+//**** For MS Login Regular Use****************************************** */
+// export const DefaultOrigin = 'https://dev.unlockokr.com';
+// export const WithoutHttpDefaultOrigin = 'dev.unlockokr.com';
+
+//For Checking Custom Created Instance for DB Login ********************
 export const DefaultOrigin = 'https://dev.unlockokr.com';
 export const WithoutHttpDefaultOrigin = 'dev.unlockokr.com';
+//********** END ******************************************************** */
+
 export const AZURE_LOGOUTURI =
 	'https://login.microsoftonline.com/common/oauth2/logout?post_logout_redirect_uri=' +
 	window.location.origin +
@@ -451,7 +459,7 @@ export const FreeTrialCredentials = {
 export const LEARNING = 'https://academy.unlockokr.com/login/login.php';
 
 // Constant for UnlockU redirection ************
-export const LEARNINGU = 'https://unlock-u.unlocklearn.com/sso/login.php';
+export const LEARNINGU = process.env.REACT_APP_LEARNINGU; //'https://unlock-u.unlocklearn.com/sso/login.php';
 export const UNLOCKKEY = 'UnlockWork';
 export const UNLOCKAPPNAME = 'Unlock:Work';
 export const UNLOCKUTOKEN = '8c06e56a98f5f531e8de75f0e368995c';

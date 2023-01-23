@@ -25,6 +25,7 @@ import { Skeleton } from '@material-ui/lab';
 export const FameBadgesWall = (props: any) => {
 	const { t } = useTranslation();
 	const [fameWallBadgesData, setFameWallBadgesData] = useState<any>(null);
+	const [isToggle, setIsToggle] = useState<any>(false);
 
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
@@ -34,25 +35,22 @@ export const FameBadgesWall = (props: any) => {
 	const [open, setOpen] = useState<boolean>(false);
 	const [badgeUser, setBadgeUser] = useState<any[]>([]);
 
-
-	const handleOpen = (event: any, users:any[]) => {
+	const handleOpen = (event: any, users: any[]) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
-		setBadgeUser(users)
+		setBadgeUser(users);
 	};
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
-		setBadgeUser([])
+		setBadgeUser([]);
 	};
 
 	useEffect(() => {
-		fetchBadges();
-	}, [props.selectedDateRange]);
-
-	useEffect(() => {
-		props.selectedUser && fetchBadges();
-	}, [props.selectedUser]);
+		if (props.selectedUser && props.selectedDateRange) {
+			fetchBadges();
+		}
+	}, [props.selectedUser, props.selectedDateRange]);
 
 	const fetchBadges = () => {
 		const startDate = props.selectedDateRange?.start?._d || props.startDateValue; //TODO:: fix this data
@@ -66,6 +64,7 @@ export const FameBadgesWall = (props: any) => {
 				endDate: formatFeedbackDate(endDate),
 			})
 		);
+		setIsToggle(false);
 	};
 
 	useEffect(() => {
@@ -75,8 +74,10 @@ export const FameBadgesWall = (props: any) => {
 	const toggleMyPost = (event: any) => {
 		if (event.target.checked) {
 			setFameWallBadgesData(fameWallBadgesResponse.filter((item: any) => item.isGivenByManager));
+			setIsToggle(true);
 		} else {
 			setFameWallBadgesData(fameWallBadgesResponse);
+			setIsToggle(false);
 		}
 	};
 
@@ -91,7 +92,7 @@ export const FameBadgesWall = (props: any) => {
 				</Typography>
 				<Box className='given-by-switch'>
 					<FormControlLabel
-						control={<Switch name='isMyPostFilter' onChange={toggleMyPost} />}
+						control={<Switch checked={isToggle} name='isMyPostFilter' onChange={toggleMyPost} />}
 						label={t('givenByMyManager')}
 					/>
 				</Box>
@@ -185,7 +186,7 @@ export const FameBadgesWall = (props: any) => {
 				<Box className='welcome-content'>
 					<Box textAlign='center'>
 						<Typography variant='h2'>{t('noBadgesReceived')}</Typography>
-						<Typography>{t('noBadgesReceivedSubText')}</Typography>
+						{/* <Typography>{t('noBadgesReceivedSubText')}</Typography> */}
 						<Box className='no-recognize-badge'>
 							<Box className='recognize-badge-box'>
 								<Box className='recognize-badge-icon'>

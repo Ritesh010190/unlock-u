@@ -47,16 +47,18 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		openAssessmentForm,
 		setOpenAssessmentForm,
 		settingDropdownSelected,
-		setSettingDropdownSelected,
+		handleAddPerformanceReviewBtnClick,
 		setAssessmentTabSelected,
 		assessmentTabSelected,
+		performanceReviewFormType,
+		setPerformanceReviewFormType,
 	} = props;
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
-	const maxLen = 15;
+	const maxLen = 12;
 	const staticAssessMentFormData = {
 		questionsType: 1,
 	};
@@ -99,12 +101,12 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [assessmentPreview, setAssessmentPreview] = useState<any>({ open: false, details: null });
 	const [selectedTemplateDetails, setSelectedTemplateDetails] = useState<any>([]);
 	const [selectedCoreValueTemplateDetails, setSelectedCoreValueTemplateDetails] = useState<any>([]);
-	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [editableDetails, setEditableDetails] = useState<any>(null);
 	const [searchValue, setSearchValue] = useState<string>('');
 
 	useEffect(() => {
+		// console.log(performanceReviewFormType);
 		if (!settingDropdownSelected) {
 			setSelectedTemplateDetails([]);
 			setSelectedCoreValueTemplateDetails([]);
@@ -583,9 +585,10 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					/**
 					 * Hide Create Performance Form and load updated list
 					 */
-					setSettingDropdownSelected(false);
+					handleAddPerformanceReviewBtnClick({}, false);
 					setLoader(true);
 					setPageIndex(1);
+					setPerformanceReviewFormType('Add');
 					getPerformanceReviewList({
 						pageIndex: 1,
 						sortingText: sortingColumn,
@@ -617,7 +620,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setEditableDetails(null);
 		setSelectedTemplateDetails([]);
 		setSelectedCoreValueTemplateDetails([]);
-		setSettingDropdownSelected(false);
+		handleAddPerformanceReviewBtnClick({}, false);
 		handleClickPerformReview();
 	};
 	const handleDeletePerformanceReviewForm = (
@@ -681,7 +684,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					});
 
 					if ((performanceReviewFormType === 'Edit' || performanceReviewFormType === 'View') && editableDetails) {
-						setSettingDropdownSelected(false);
+						handleAddPerformanceReviewBtnClick({}, false);
 					}
 					handleClickPerformReview();
 				} else {
@@ -764,7 +767,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 									const updatedData = {
 										performanceRoleId: rec?.performanceRoleId || 0,
 										performanceRoleName: rec?.performanceRoleName || '',
-										employeeCount: 0,
+										employeeCount: item?.assesseesCount || 0,
 										performanceRoleLinkedFormId: rec?.performanceRoleLinkedFormId || 0,
 										ratingFormDetails: {
 											selectedItem: true,
@@ -823,7 +826,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				dispatch(updateCompetencyRatingSettingTabValue(tabDefaultValue ? 1 : 0));
 				setEditableDetails(cycleDetails);
 				setPerformanceReviewFormType(type);
-				setSettingDropdownSelected(true);
+				handleAddPerformanceReviewBtnClick({}, true);
 				setLoader(false);
 			} else {
 				setLoader(false);
@@ -938,6 +941,218 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 								)}
 							</Box>
 						</Box>
+						{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
+							<Box className='okr-list-panel-head'>
+								<List component='ul'>
+									<ListItem className='perform-col1'>
+										<Typography
+											onClick={(e) => sortUserList(e, 'name')}
+											variant='body2'
+											className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											id={'performance-review-name'}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('performanceReviewName')}</span> <SortingIcon />
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='perform-col2'>
+										<Typography
+											onClick={(e) => sortUserList(e, 'status')}
+											variant='body2'
+											className={sortingColumn === 'status' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											id={'status'}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('statusLabel')}</span> <SortingIcon />
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='perform-col3'>
+										<Typography
+											onClick={(e) => sortUserList(e, 'startDate')}
+											variant='body2'
+											className={sortingColumn === 'startDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											id={'duration'}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('durationLevel')}</span> <SortingIcon />
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='perform-col4'>
+										<Typography
+											onClick={(e) => sortUserList(e, 'assessesCount')}
+											variant='body2'
+											className={sortingColumn === 'assessesCount' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+											id={'assesses'}
+										>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('assessesLevel')}</span> <SortingIcon />
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='perform-col5'>
+										<Typography variant='body2' className='sort-title' id={'published-on'}>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('publishedLevel')}</span>
+												{/* <BottomArrowIcon /> */}
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='perform-col6'>
+										<Typography variant='body2' className='sort-title' id={'created-on'}>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('createdLevel')}</span>
+												{/* <BottomArrowIcon /> */}
+											</span>
+										</Typography>
+									</ListItem>
+									<ListItem className='perform-col6'>
+										<Typography variant='body2' className='sort-title' id={'created-on'}>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{'Last Updated'}</span>
+												{/* <BottomArrowIcon /> */}
+											</span>
+										</Typography>
+									</ListItem>
+								</List>
+							</Box>
+						) : (
+							<></>
+						)}
+						{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
+							<Box className='performance-listing-area'>
+								{performanceReviewList.records.map((record: any, index: number) => {
+									const creatureName = getFullName(record?.launchedByDetails);
+									const userFullName = getFullName(record?.updatedByDetails);
+									const userFullNameCreate = getFullName(record?.createdByDetails);
+
+									return (
+										<Box className='performance-listing-content' key={`performance_cycle_${index + 1}`}>
+											<List component='ul'>
+												<ListItem className='perform-col1'>
+													<Box className='perform-review-name'>
+														{record?.name && record?.name.length > 35 ? (
+															<Tooltip arrow title={record?.name || ''}>
+																<Typography>{record?.name.substring(0, 35)}...</Typography>
+															</Tooltip>
+														) : (
+															<Typography>{record?.name || ''}</Typography>
+														)}
+													</Box>
+													<Box className='perform-review-actions'>
+														<OKRButton
+															handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Clone')}
+															icon={<CloneIcon />}
+															title={t('clone')}
+														/>
+														{record?.status === Enums.THREE ? (
+															<OKRButton
+																handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'View')}
+																icon={<Visibility />}
+																title={'View'}
+															/>
+														) : (
+															<OKRButton
+																handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Edit')}
+																icon={<EditIcon />}
+																title={t('editLabel')}
+															/>
+														)}
+														<OKRButton
+															handleClick={(event: any) => handlePerformanceReviewRecordAction(event, record, 'Delete')}
+															icon={<DeleteIcon />}
+															title={t('delete')}
+														/>
+													</Box>
+												</ListItem>
+												<ListItem className='perform-col2'>
+													{record?.status === Enums.TWO ? (
+														<Box className='performance-review-status'>
+															<Tooltip arrow title={'Active'} aria-label='Status'>
+																<span className='status'></span>
+															</Tooltip>
+															<Chip label={'Active'} />
+														</Box>
+													) : record?.status === Enums.THREE ? (
+														<Box className='performance-review-status'>
+															<Tooltip arrow title={t('completedLevel')} aria-label='Status'>
+																<span className='status published'></span>
+															</Tooltip>
+															<Chip label={t('completedLevel')} />
+														</Box>
+													) : (
+														<Box className='performance-review-status'>
+															<Tooltip arrow title={'Draft'} aria-label='Status'>
+																<span className='status no-status'></span>
+															</Tooltip>
+															<Chip className='draft-chip' label={t('draftLevel')} />
+														</Box>
+													)}
+												</ListItem>
+												<ListItem className='perform-col3'>
+													<Typography>{`${getMonthDateYear(record?.startDate)} - ${getMonthDateYear(
+														record?.endDate
+													)}`}</Typography>
+												</ListItem>
+												<ListItem className='perform-col4'>
+													<Typography>{record?.assessesCount || ''}</Typography>
+												</ListItem>
+												<ListItem className='perform-col5'>
+													{record?.status === Enums.TWO || record?.status === Enums.THREE ? (
+														<Box className='published'>
+															<Typography variant='h4'>{getMonthDateYear(record?.launchedOn)}</Typography>
+															{/* <Typography variant='body2'>{getFullName(record?.launchedByDetails)}</Typography> */}
+															{creatureName && creatureName.length > maxLen ? (
+																<Tooltip arrow title={creatureName} aria-label='Email'>
+																	<Typography variant='body2'>{creatureName.substring(0, maxLen)}...</Typography>
+																</Tooltip>
+															) : (
+																<Typography variant='body2'>{creatureName}</Typography>
+															)}
+														</Box>
+													) : (
+														<></>
+													)}
+												</ListItem>
+												<ListItem className='perform-col6'>
+													<Box className='created'>
+														<Typography variant='h4'>{getMonthDateYear(record?.createdOn)}</Typography>
+														{/* <Typography variant='body2'>{getFullName(record?.updatedByDetails)}</Typography> */}
+														{userFullNameCreate && userFullNameCreate.length > maxLen ? (
+															<Tooltip arrow title={userFullNameCreate} aria-label='Email'>
+																<Typography variant='body2'>{userFullNameCreate.substring(0, maxLen)}...</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='body2'>{userFullNameCreate}</Typography>
+														)}
+													</Box>
+												</ListItem>
+												<ListItem className='perform-col6'>
+													<Box className='created'>
+														<Typography variant='h4'>{getMonthDateYear(record?.updatedOn)}</Typography>
+														{/* <Typography variant='body2'>{getFullName(record?.updatedByDetails)}</Typography> */}
+														{userFullName && userFullName.length > maxLen ? (
+															<Tooltip arrow title={userFullName} aria-label='Email'>
+																<Typography variant='body2'>{userFullName.substring(0, maxLen)}...</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='body2'>{userFullName}</Typography>
+														)}
+													</Box>
+												</ListItem>
+											</List>
+										</Box>
+									);
+								})}
+							</Box>
+						) : performanceReviewList ? (
+							<NoRecord noRecordMessage={t('noPerformanceFound')} subHead={' '} {...props} />
+						) : (
+							<></>
+						)}
+						{/* <RecognizeSetting /> */}
 					</Box>
 					{performanceReviewList && performanceReviewList.records && performanceReviewList.records.length > 0 ? (
 						<Box className='okr-list-panel-head'>
@@ -1135,8 +1350,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					loader={loader}
 					setLoader={setLoader}
 					type={performanceReviewFormType || 'Add'}
-					settingDropdownSelected={settingDropdownSelected}
-					setSettingDropdownSelected={setSettingDropdownSelected}
 					selectedTemplateDetails={selectedTemplateDetails}
 					selectedCoreValueTemplateDetails={selectedCoreValueTemplateDetails}
 					setSelectedTemplateDetails={setSelectedTemplateDetails}

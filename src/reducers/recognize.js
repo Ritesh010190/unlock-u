@@ -14,23 +14,23 @@ export default function recognizeReducer(state = INITIAL_STATE, action) {
 		case actionTypes.GET_RECOGNIZE_LIST_PENDING:
 			return {
 				...state,
-				recognizePostResponse: null,
+				recognizePostResponse: [],
 				recognizePagingInfo: {},
-				recognizePostResponseStatus: true,
+				recognizePostResponseStatus: 'pending',
 			};
 		case actionTypes.GET_RECOGNIZE_LIST_SUCCESS:
 			return {
 				...state,
 				recognizePostResponse: action.payload.entityList,
 				recognizePagingInfo: action.payload.pagingInfo,
-				recognizePostResponseStatus: false,
+				recognizePostResponseStatus: 'success',
 			};
 		case actionTypes.GET_RECOGNIZE_LIST_FAILED:
 			return {
 				...state,
 				recognizePostResponse: [],
 				recognizePagingInfo: {},
-				recognizePostResponseStatus: false,
+				recognizePostResponseStatus: 'failed',
 			};
 
 		case actionTypes.GET_FAME_BADGES_PENDING:

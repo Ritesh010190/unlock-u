@@ -1,7 +1,7 @@
 import React, { useEffect, Fragment } from 'react';
 import { useHistory } from 'react-router-dom';
 import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { HOME, LOGIN_INITIATOR_URL, ORGANIZATIONS } from '../../config/app-url';
+import { DASHBOARD, HOME, LOGIN_INITIATOR_URL, ORGANIZATIONS, PERFORM } from '../../config/app-url';
 import { useTranslation } from 'react-i18next';
 
 export default function SsoLogin(props) {
@@ -38,6 +38,7 @@ export default function SsoLogin(props) {
 				setLocalStorageItem('isAbleToDesign', false);
 
 				let redirectUrl = getLocalStorageItem('redirectUrl');
+				const empId = getLocalStorageItem('empId');
 				if (Boolean(redirectUrl)) {
 					redirectUrl = JSON.parse(redirectUrl);
 					if (redirectUrl.url && redirectUrl.url.includes('/')) {
@@ -48,10 +49,15 @@ export default function SsoLogin(props) {
 						) {
 							setLocalStorageItem('LoginAs', 'admin');
 							props.history.push(ORGANIZATIONS);
+						} else if (
+							redirectUrl.url.includes('perform') &&
+							empId &&
+							parseInt(empId) === resp.data.entity.employeeId
+						) {
+							history.push(PERFORM);
 						} else {
 							//== if redirect url is set and redirection
 							//== is not for login user
-							let empId = getLocalStorageItem('empId');
 							if (empId && parseInt(empId) !== resp.data.entity.employeeId) {
 								removeLocalStorageItem('redirectUrl');
 								removeLocalStorageItem('empId');
@@ -66,7 +72,8 @@ export default function SsoLogin(props) {
 								setLocalStorageItem('highlightGoal', goalId);
 								removeLocalStorageItem('redirectUrl');
 							}
-							props.history.push(HOME);
+							// props.history.push(HOME);
+							props.history.push(DASHBOARD);
 						}
 					} else {
 						setLocalStorageItem('LoginAs', 'user');
@@ -75,7 +82,8 @@ export default function SsoLogin(props) {
 					removeLocalStorageItem('empId');
 				} else {
 					setLocalStorageItem('LoginAs', 'user');
-					props.history.push(HOME);
+					// props.history.push(HOME);
+					props.history.push(DASHBOARD);
 				}
 				window.location.reload();
 			} else {

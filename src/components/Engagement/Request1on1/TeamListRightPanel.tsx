@@ -110,20 +110,28 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 													{/* <Typography variant='h4'>
 														{item?.firstName || ''} {item?.lastName || ''}
 													</Typography> */}
-													{getFullName(item) && getFullName(item).length > 20 ? (
+													{/* {getFullName(item) && getFullName(item).length > 20 ? (
 														<Tooltip arrow title={getFullName(item) || ''}>
 															<Typography variant='h4'>{getFullName(item).substring(0, 20)}...</Typography>
 														</Tooltip>
-													) : (
-														<Typography variant='h4'>{getFullName(item) || ''}</Typography>
-													)}
-													{item?.emailId && item?.emailId.length > 26 ? (
+													) : ( */}
+													<Box>
+														<Tooltip arrow title={getFullName(item) || ''}>
+															<Typography variant='h4'>{getFullName(item) || ''}</Typography>
+														</Tooltip>
+													</Box>
+													{/* )} */}
+													{/* {item?.emailId && item?.emailId.length > 26 ? (
 														<Tooltip arrow title={item?.emailId || ''}>
 															<Typography variant='subtitle2'>{item?.emailId.substring(0, 26)}...</Typography>
 														</Tooltip>
-													) : (
-														<Typography variant='subtitle2'>{item?.emailId || ''}</Typography>
-													)}
+													) : ( */}
+													<Box>
+														<Tooltip arrow title={item?.emailId || ''}>
+															<Typography variant='subtitle2'>{item?.emailId || ''}</Typography>
+														</Tooltip>
+													</Box>
+													{/* )} */}
 													{item?.lastMeetingDate ? (
 														<Typography variant='h6'>
 															<span className='last-meeting-date'>

@@ -381,38 +381,6 @@ export const TeamsAssessment = (props: any) => {
 			)}
 			{showAssessment && (
 				<>
-					<Box className='page-sub-head no-pad-bottom'>
-						<Box className='back-to-main'>
-							<Typography variant='body2' onClick={() => backClicked(false)}>
-								<Link id='back-btn'>
-									<BackArrow /> {t('back')}
-								</Link>
-							</Typography>
-						</Box>
-						<Box className='user-info'>
-							<Box className='user-img'>
-								<Avatar
-									className='avatar-default'
-									key={`user-icon-${selectedUserAssessment?.employeeDetailsResponse?.employeeId}`}
-									src={selectedUserAssessment?.employeeDetailsResponse?.imagePath || ''}
-								>
-									{getUserName({
-										firstName: selectedUserAssessment?.employeeDetailsResponse?.firstName || '',
-										lastName: selectedUserAssessment?.employeeDetailsResponse?.lastName || '',
-										fullName: selectedUserAssessment?.employeeDetailsResponse?.label || '',
-									})}
-								</Avatar>
-							</Box>
-
-							<Box className='user-info-details'>
-								<Typography variant='h4'>
-									{selectedUserAssessment?.employeeDetailsResponse?.firstName +
-										' ' +
-										selectedUserAssessment?.employeeDetailsResponse?.lastName}
-								</Typography>
-							</Box>
-						</Box>
-					</Box>
 					<EmployeeAssessment
 						{...props}
 						employeeId={selectedUserAssessment?.employeeDetailsResponse?.employeeId}
@@ -422,6 +390,7 @@ export const TeamsAssessment = (props: any) => {
 						handleOneOnOneClick={handleOneOnOneClick}
 						performanceRoleId={performanceRoleId}
 						getTeamAssessList={getTeamAssessList}
+						selectedUserAssessment={selectedUserAssessment}
 					/>
 				</>
 			)}

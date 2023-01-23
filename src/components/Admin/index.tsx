@@ -27,6 +27,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		open: false,
 	});
 	const [assessmentTabSelected, setAssessmentTabSelected] = useState<any>({ activeTab: 0 });
+	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
 
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
@@ -49,6 +50,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		props.currentDashboardTab(newValue);
 		setSettingDropdownSelected(false);
 		dispatch(updateCurrenTabSelection(newValue));
+		handleAddPerformanceReviewBtnClick(event, false);
 	};
 
 	useEffect(() => {
@@ -80,6 +82,10 @@ export const Admin: React.FC<any> = (props: any) => {
 			setOpenRolePermissionDrawer((prevState) => !prevState);
 		}
 	};
+	const handleAddPerformanceReviewBtnClick = (e: any, flag: boolean) => {
+		// console.log('handleAddPerformanceReviewBtnClick ===> ', settingDropdownSelected, performanceReviewFormType);
+		setSettingDropdownSelected(flag);
+	};
 
 	return (
 		<Fragment>
@@ -90,7 +96,7 @@ export const Admin: React.FC<any> = (props: any) => {
 				openCreateUserDrawer={openCreateUserDrawer}
 				setOrgDropdownSelected={setOrgDropdownSelected}
 				orgDropdownSelected={orgDropdownSelected}
-				setSettingDropdownSelected={setSettingDropdownSelected}
+				handleAddPerformanceReviewBtnClick={handleAddPerformanceReviewBtnClick}
 				setOpenAssessmentForm={setOpenAssessmentForm}
 				openAssessmentForm={openAssessmentForm}
 				setAssessmentTabSelected={setAssessmentTabSelected}
@@ -147,13 +153,15 @@ export const Admin: React.FC<any> = (props: any) => {
 					<Settings
 						{...props}
 						settingDropdownSelected={settingDropdownSelected}
-						setSettingDropdownSelected={setSettingDropdownSelected}
+						handleAddPerformanceReviewBtnClick={handleAddPerformanceReviewBtnClick}
 						setOpenAssessmentForm={setOpenAssessmentForm}
 						openAssessmentForm={openAssessmentForm}
 						setAssessmentTabSelected={setAssessmentTabSelected}
 						assessmentTabSelected={assessmentTabSelected}
 						setOpenRecognizeDrawer={setOpenRecognizeDrawer}
 						openRecognizeDrawer={openRecognizeDrawer}
+						performanceReviewFormType={performanceReviewFormType}
+						setPerformanceReviewFormType={setPerformanceReviewFormType}
 					/>
 				</AdminTabPanel>
 

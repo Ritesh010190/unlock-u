@@ -1,8 +1,9 @@
 import * as actionTypes from '../action/actionTypes';
+import { HOME } from '../config/app-url';
 
 const INITIAL_STATE = {
 	loaderStatus: false,
-	currentRoute: '/unlock-me',
+	currentRoute: HOME,
 	prevRoute: '',
 	globalSearchPage: 1,
 	listMasterDataPending: false,

@@ -34,6 +34,9 @@
 		background: $color-bg-form;
 		.quarter-info-txt {
 			padding-bottom: 10px;
+			p {
+				font-weight: $font-weight-bold;
+			}
 		}
 		.snapshot-chart-box {
 			padding: 30px;

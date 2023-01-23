@@ -141,19 +141,19 @@
 				width: 28%;
 			}
 			&.perform-col2 {
-				width: 14%;
+				width: 12%;
 			}
 			&.perform-col3 {
-				width: 18%;
+				width: 19%;
 			}
 			&.perform-col4 {
 				width: 10%;
 			}
 			&.perform-col5 {
-				width: 15%;
+				width: 12%;
 			}
 			&.perform-col6 {
-				width: 15%;
+				width: 12%;
 			}
 		}
 	}
@@ -230,6 +230,7 @@
 							color: $color-secondary1;
 							font-weight: $font-weight-regular;
 							line-height: $line-height2;
+							min-height: 22px;
 						}
 					}
 					&.assessment-col4 {
