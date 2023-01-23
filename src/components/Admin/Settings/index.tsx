@@ -5,6 +5,8 @@ import { PerformanceReview } from './PerformanceReview';
 import { RecognizeSettings } from './Recognize/RecognizeSettings';
 import PropTypes from 'prop-types';
 import { CoreValuesIcon, PerformReviewRolesIcon } from '../../../config/svg/CommonSvgIcon';
+import { updateCurrenTabSelection } from '../../../action/adminSettings';
+import { useDispatch } from 'react-redux';
 
 export const SettingsTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -48,8 +50,11 @@ export const Settings: React.FC<any> = (props: any) => {
 	} = props;
 	const { t } = useTranslation();
 	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const dispatch = useDispatch();
+
 	const handleTabChange = (event: any, newValue: Number) => {
 		setTabSelected(newValue);
+		dispatch(updateCurrenTabSelection(newValue === 1 ? 'recognize' : 'performReview'));
 	};
 	return (
 		<Box className='settings-page-area'>

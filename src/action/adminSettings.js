@@ -25,6 +25,7 @@ import {
 	PERFORMANCE_REVIEW_CORE_VALUE_LIST_SUCCESS,
 	PERFORMANCE_REVIEW_CORE_VALUE_LIST_FAILED,
 	UPDATE_COMPETENCY_RATING_TAB_VALUE,
+	CURRENT_TAB_SELECTION,
 } from './actionTypes';
 
 export const getPerformanceCycleList = (data) => {
@@ -189,5 +190,10 @@ export const isNewPerformanceRole = (data) => {
 
 export const updateCompetencyRatingSettingTabValue = (payload) => ({
 	type: UPDATE_COMPETENCY_RATING_TAB_VALUE,
+	payload,
+});
+
+export const updateCurrenTabSelection = (payload) => ({
+	type: CURRENT_TAB_SELECTION,
 	payload,
 });

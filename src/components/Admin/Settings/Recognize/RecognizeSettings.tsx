@@ -13,6 +13,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import AvatarEditor from 'react-avatar-editor';
 import ImageEditor from './ImageEditor';
+import { createUUID } from '../../../../config/utils';
 
 export const RecognizeSettings: React.FC<any> = (props: any) => {
 	const { setOpenRecognizeDrawer, openRecognizeDrawer } = props;

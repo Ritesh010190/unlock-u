@@ -11,9 +11,12 @@ import { ManageOrganization } from './Organizations/ManageOrganization';
 import { PerformanceReview } from './Settings/PerformanceReview';
 import { AddPerformanceReview } from './Settings/PerformanceReview/AddPerformanceReview';
 import { Settings } from './Settings';
+import { updateCurrenTabSelection } from '../../action/adminSettings';
+import { useDispatch } from 'react-redux';
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const dispatch = useDispatch();
 	const [openRolePermissionDrawer, setOpenRolePermissionDrawer] = useState<boolean>(false);
 	const [openCreateUserDrawer, setOpenCreateUserDrawer] = useState<boolean>(false);
 	const [openAddTeamDrawer, setOpenAddTeamDrawer] = useState<boolean>(false);
@@ -33,6 +36,8 @@ export const Admin: React.FC<any> = (props: any) => {
 			: checkPermission(props.getPermissionResult?.employeePermissions, viewOrganizationManagementPage)
 			? 2
 			: 3;
+
+		dispatch(updateCurrenTabSelection(tabValue));
 		setTabSelected(tabValue);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.getPermissionResult?.employeePermissions]);
@@ -43,6 +48,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		setOrgDropdownSelected(0);
 		props.currentDashboardTab(newValue);
 		setSettingDropdownSelected(false);
+		dispatch(updateCurrenTabSelection(newValue));
 	};
 
 	useEffect(() => {
