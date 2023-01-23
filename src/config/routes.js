@@ -270,6 +270,7 @@ export default function AppRoutes(props) {
 					url: `perform/${assessmentId}}`,
 				})
 			);
+			setLocalStorageItem('empId', empId);
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
