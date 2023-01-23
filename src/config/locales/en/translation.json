@@ -1353,5 +1353,6 @@
 	"enterPassword": "Please enter password",
 	"sendLink": "Send Link",
 	"oneTimePassword": "One Time Password",
-	"emailNotValid" : "Email is not valid"
+	"emailNotValid" : "Email is not valid",
+	"addedByAdmin" : "Added by Admin"
 }

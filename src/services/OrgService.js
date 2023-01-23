@@ -22,7 +22,8 @@ import {
 	MANAGE_LIST_ORG,
 	ADD_BULK_TEAM,
 	GET_MANAGE_BADGES,
-	ADD_BADGES
+	ADD_BADGES,
+	BADGES_STATUS
 
 } from '../config/api-url';
 
@@ -48,5 +49,6 @@ export const assignedEmployeeTeamAPI = (data) => getRequest(`${ASSIGNED_EMPLOYEE
 export const getCheckinMasterDataAPI = (data) => getRequest(`${CHECKIN_MASTER_DATA}`);
 export const getManageOrgListAPI = (data) => postRequest(`${MANAGE_LIST_ORG}`, data);
 export const addBulkTeamUploadAPI = (data) => postRequest(`${ADD_BULK_TEAM}`, data);
-export const getManageBadgesAPI = (data) => getRequest(`${GET_MANAGE_BADGES}`, data);
+export const getManageBadgesAPI = (data) => getRequest(`${GET_MANAGE_BADGES}?${data}`, data);
 export const addBadgesAPI = (data) => postRequest(`${ADD_BADGES}`, data);
+export const badgesStatusApi = (data) => postRequest(`${BADGES_STATUS}`, data);
