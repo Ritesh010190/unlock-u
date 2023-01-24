@@ -1,7 +1,7 @@
 import React, { useEffect, Fragment } from 'react';
 import { useHistory } from 'react-router-dom';
 import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { DASHBOARD, HOME, LOGIN_INITIATOR_URL, ORGANIZATIONS, PERFORM } from '../../config/app-url';
+import { DASHBOARD, HOME, LOGIN_INITIATOR_URL, ORGANIZATIONS, PERFORM, RECOGNIZE } from '../../config/app-url';
 import { useTranslation } from 'react-i18next';
 
 export default function SsoLogin(props) {
@@ -55,6 +55,12 @@ export default function SsoLogin(props) {
 							parseInt(empId) === resp.data.entity.employeeId
 						) {
 							history.push(PERFORM);
+						} else if (
+							redirectUrl.url.includes('recognize') &&
+							empId &&
+							parseInt(empId) === resp.data.entity.employeeId
+						) {
+							history.push(RECOGNIZE);
 						} else {
 							//== if redirect url is set and redirection
 							//== is not for login user

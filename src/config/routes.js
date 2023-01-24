@@ -271,6 +271,15 @@ export default function AppRoutes(props) {
 				})
 			);
 			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'recognize') {
+			//const assessmentId = Boolean(urlItem[1]) ? urlItem[1] : 0;
+			setLocalStorageItem(
+				'redirectUrl',
+				JSON.stringify({
+					url: `recognize`,
+				})
+			);
+			setLocalStorageItem('empId', empId);
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
@@ -355,6 +364,12 @@ export default function AppRoutes(props) {
 						store.dispatch(updateRoute(PERFORM));
 					}, 3000);
 					history.push(PERFORM);
+				} else if (urlType === 'recognize') {
+					setTimeout(() => {
+						store.dispatch(currentDashboardTab(0));
+						store.dispatch(updateRoute(RECOGNIZE));
+					}, 3000);
+					history.push(RECOGNIZE);
 				}
 				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
