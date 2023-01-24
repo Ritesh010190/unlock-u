@@ -40,6 +40,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		selectedTemplateDetails,
 		selectedCoreValueTemplateDetails,
 		performanceReviewList,
+		setIsPerformanceFormEdited,
+		isPerformanceFormEdited,
+		refObject,
 	} = props;
 
 	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
@@ -100,6 +103,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		if (type === 'Add') {
+			setSelectedDateRange(null);
+			setCompleteBy(null);
 			performanceCycleExcludeEmployeeListDetailsForAdd(type);
 		} else if (type === 'Clone') {
 			performanceCycleExcludeEmployeeListDetails(editableDetails);
@@ -113,6 +118,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			performanceCycleExcludeEmployeeListDetails(editableDetails);
 			setIsDraftCreated(true);
 		}
+		// console.log('useEffect ==> setIsPerformanceFormEdited ===> ');
+		setIsPerformanceFormEdited(false);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [type]);
 
@@ -167,7 +174,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			// 	performanceReviewList && performanceReviewList.length > 0
 			// 		? performanceReviewList.find((item: any) => item.status === Enums.TWO)
 			// 		: null;
-			// console.log('AddPerformanceReview ==> performanceCycleExcludeEmployeeListDetailsForAdd ===> ', onGoingRec);
 			const requestPayload = {
 				performanceCycleId: 0,
 				isExcludedFromCycle: true,
@@ -384,6 +390,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						} else {
 							setCompleteByMinDateValue(new Date());
 						}
+						setIsPerformanceFormEdited(true);
 					} else {
 						const { messageList } = response.data;
 						const keys = Object.keys(messageList);
@@ -525,6 +532,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 
 		if (name === 'isOneToOneReview') {
+			setIsPerformanceFormEdited(true);
 			setPerformanceFormData({ ...performanceFormData, [name]: checked });
 		} else if (name === 'isOkrProgressPercentage') {
 			// setPerformanceFormData({
@@ -532,6 +540,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			// 	[name]: checked,
 			// 	// okrProgressPercentage: checked ? performanceFormData?.okrProgressPercentage : 0,
 			// });
+			setIsPerformanceFormEdited(true);
 			handleRatingInputStreamsCheckClick(event, name, checked);
 		} else if (name === 'isSelfRatingPercentage') {
 			// setPerformanceFormData({
@@ -539,6 +548,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			// 	[name]: checked,
 			// 	// selfRatingPercentage: checked ? performanceFormData?.selfRatingPercentage : 0,
 			// });
+			setIsPerformanceFormEdited(true);
 			handleRatingInputStreamsCheckClick(event, name, checked);
 		} else if (
 			name === 'okrProgressPercentage' ||
@@ -546,6 +556,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			name === 'managerRatingPercentage'
 		) {
 			if (value === '' || regexp.test(value)) {
+				setIsPerformanceFormEdited(true);
 				setPerformanceFormData({ ...performanceFormData, [name]: value });
 			}
 		}
@@ -553,6 +564,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		// 	setPerformanceFormData({ ...performanceFormData, [name]: checked });
 		// }
 		else {
+			setIsPerformanceFormEdited(true);
 			setPerformanceFormData({ ...performanceFormData, [name]: value });
 		}
 	};
@@ -566,11 +578,16 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		!loader && handleDeletePerformanceReviewForm(performanceFormData, editableDetails, type);
 	};
 	const handleBackButtonOnClick = () => {
-		setCycleDurationError(staticErrorObj);
-		setCompleteByError(staticErrorObj);
-		setCompetencyRatingFormError(staticErrorObj);
-		handleBackButtonClick();
-		// setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+		// console.log('handleBackButtonOnClick ===>', isPerformanceFormEdited);
+		if (isPerformanceFormEdited) {
+			setModalProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+		} else {
+			setCycleDurationError(staticErrorObj);
+			setCompleteByError(staticErrorObj);
+			setCompetencyRatingFormError(staticErrorObj);
+			setIsPerformanceFormEdited(false);
+			handleBackButtonClick();
+		}
 	};
 	const handleCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
@@ -578,6 +595,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setCycleDurationError(staticErrorObj);
 			setCompleteByError(staticErrorObj);
 			setCompetencyRatingFormError(staticErrorObj);
+			setIsPerformanceFormEdited(false);
 			handleBackButtonClick();
 			setModalProps({ open: false, message: '', details: '' });
 		} else {
@@ -587,167 +605,170 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			{performanceFormData ? (
-				<Box className='add-perform-review'>
-					<Box className='admin-tabpanel-inner'>
-						<Box className='admin-tabpanel-head'>
-							<Box className='back-to-main'>
-								<Typography variant='body2'>
-									<Link id='back-btn' onClick={handleBackButtonOnClick}>
-										<BackArrow /> {t('back')}
-									</Link>
+			<div ref={refObject}>
+				{performanceFormData ? (
+					<Box className='add-perform-review'>
+						<Box className='admin-tabpanel-inner'>
+							<Box className='admin-tabpanel-head'>
+								<Box className='back-to-main'>
+									<Typography variant='body2'>
+										<Link id='back-btn' onClick={handleBackButtonOnClick}>
+											<BackArrow /> {t('back')}
+										</Link>
+									</Typography>
+								</Box>
+								<Typography variant='h2'>
+									{type === 'Add'
+										? t('addPerformReview')
+										: type === 'Edit'
+										? t('editPerformReview')
+										: type === 'Clone'
+										? t('clonePerformReview')
+										: t('viewPerformReview')}
 								</Typography>
 							</Box>
-							<Typography variant='h2'>
-								{type === 'Add'
-									? t('addPerformReview')
-									: type === 'Edit'
-									? t('editPerformReview')
-									: type === 'Clone'
-									? t('clonePerformReview')
-									: t('viewPerformReview')}
-							</Typography>
 						</Box>
-					</Box>
-					<Box className='perform-card'>
-						<Box className='perform-card-head'>
-							<Typography>{t('generalSettings')}</Typography>
-						</Box>
-						<GeneralSettings
-							{...props}
-							performanceFormData={performanceFormData}
-							setPerformanceFormData={setPerformanceFormData}
-							performanceReviewError={performanceReviewError}
-							cycleDurationError={cycleDurationError}
-							completeByError={completeByError}
-							setCompleteByError={setCompleteByError}
-							handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
-							selectedDateRange={selectedDateRange}
-							setSelectedDateRange={setSelectedDateRange}
-							handleDateOverlapCheck={handleDateOverlapCheck}
-							completeByDate={completeByDate}
-							setCompleteBy={setCompleteBy}
-							currentCycleDetails={currentCycleDetails}
-							curCycleData={curCycleData}
-							minDateValue={minDateValue}
-							maxDateValue={maxDateValue}
-							completeByMinDateValue={completeByMinDateValue}
-						/>
-					</Box>
-					<Box className={`perform-card perform-input-stream ${totalValueCount === 100 ? '' : 'iserror'}`}>
-						<Box className='perform-card-head'>
-							<Typography>{t('performanceInputsStream')}</Typography>
-						</Box>
-						{totalValueCount === 100 ? <></> : <InformationMessage messageText={t('totalPerformance')} icon={true} />}
-
-						<PerformanceInputStream
-							{...props}
-							performanceFormData={performanceFormData}
-							setPerformanceFormData={setPerformanceFormData}
-							handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
-						/>
-					</Box>
-					<Box className='perform-card perform-input-stream'>
-						<Box className='perform-card-head'>
-							<Box>
-								<Typography>{t('competencySettings')}</Typography>
-								<Typography variant='subtitle2'>{t('competencyDes')}</Typography>
+						<Box className='perform-card'>
+							<Box className='perform-card-head'>
+								<Typography>{t('generalSettings')}</Typography>
 							</Box>
-
-							<OKRButton
-								disabled={type === 'View' ? true : false}
-								handleClick={handleManageReviewForm}
-								className={'btn-link'}
-								icon={<TemplateIcon />}
-								text={t('mngRatingForm')}
+							<GeneralSettings
+								{...props}
+								performanceFormData={performanceFormData}
+								setPerformanceFormData={setPerformanceFormData}
+								performanceReviewError={performanceReviewError}
+								cycleDurationError={cycleDurationError}
+								completeByError={completeByError}
+								setCompleteByError={setCompleteByError}
+								handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
+								selectedDateRange={selectedDateRange}
+								setSelectedDateRange={setSelectedDateRange}
+								handleDateOverlapCheck={handleDateOverlapCheck}
+								completeByDate={completeByDate}
+								setCompleteBy={setCompleteBy}
+								currentCycleDetails={currentCycleDetails}
+								curCycleData={curCycleData}
+								minDateValue={minDateValue}
+								maxDateValue={maxDateValue}
+								completeByMinDateValue={completeByMinDateValue}
+								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
 							/>
 						</Box>
-						{competencyRatingFormError &&
-						competencyRatingFormError?.type === 'ratingForm' &&
-						competencyRatingFormError?.helperText ? (
-							<InformationMessage messageText={competencyRatingFormError?.helperText} icon={true} />
-						) : (
-							<></>
-						)}
-						<CompetencyRatingSettings
-							{...props}
-							performanceFormData={performanceFormData}
-							setPerformanceFormData={setPerformanceFormData}
-							handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
-							performanceReviewRoleList={performanceReviewRoleList}
-							performanceReviewRoleError={performanceReviewRoleError}
-							performanceReviewCoreValueList={performanceReviewCoreValueList}
-							performanceReviewCoreValueError={performanceReviewCoreValueError}
-							competencyRatingFormError={competencyRatingFormError}
-						/>
-					</Box>
-					<Box className='add-perform-action'>
-						{type !== 'Edit' ? (
-							<OKRButton
-								disabled={loader}
-								icon={<CancelIcon />}
-								handleClick={handleBackButtonOnClick}
-								className={'btn-link'}
-								id={'btn-delete'}
-								text={t('cancelBtn')}
-							/>
-						) : (
-							<OKRButton
-								disabled={!isDraftCreated || loader}
-								icon={<DeleteIcon />}
-								handleClick={deletePerformance}
-								className={'btn-link'}
-								id={'btn-delete'}
-								text={t('delete')}
-							/>
-						)}
-						{type !== 'View' ? (
-							type === 'Edit' && editableDetails?.status === Enums.TWO ? (
-								<>
-									{isFormFilled ? (
-										<OKRButton
-											disabled={!isFormFilled || loader ? true : false}
-											handleClick={savePerformanceAsPublish}
-											className={'btn-primary'}
-											id={'btn-publish'}
-											text={t('saveBtn')}
-										/>
-									) : (
-										<></>
-									)}
-								</>
-							) : (
-								<Box>
-									<OKRButton
-										icon={<DraftIcon />}
-										disabled={loader ? true : false}
-										handleClick={savePerformanceAsDraft}
-										className={'btn-link'}
-										id={'btn-save-draft'}
-										text={t('saveDraft')}
-									/>
+						<Box className={`perform-card perform-input-stream ${totalValueCount === 100 ? '' : 'iserror'}`}>
+							<Box className='perform-card-head'>
+								<Typography>{t('performanceInputsStream')}</Typography>
+							</Box>
+							{totalValueCount === 100 ? <></> : <InformationMessage messageText={t('totalPerformance')} icon={true} />}
 
-									{isFormFilled ? (
-										<OKRButton
-											disabled={!isFormFilled || loader ? true : false}
-											handleClick={savePerformanceAsPublish}
-											className={'btn-primary'}
-											id={'btn-publish'}
-											text={t('publishLabel')}
-										/>
-									) : (
-										<></>
-									)}
+							<PerformanceInputStream
+								{...props}
+								performanceFormData={performanceFormData}
+								setPerformanceFormData={setPerformanceFormData}
+								handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
+							/>
+						</Box>
+						<Box className='perform-card perform-input-stream'>
+							<Box className='perform-card-head'>
+								<Box>
+									<Typography>{t('competencySettings')}</Typography>
+									<Typography variant='subtitle2'>{t('competencyDes')}</Typography>
 								</Box>
-							)
-						) : (
-							<></>
-						)}
+
+								<OKRButton
+									disabled={type === 'View' ? true : false}
+									handleClick={handleManageReviewForm}
+									className={'btn-link'}
+									icon={<TemplateIcon />}
+									text={t('mngRatingForm')}
+								/>
+							</Box>
+							{competencyRatingFormError &&
+							competencyRatingFormError?.type === 'ratingForm' &&
+							competencyRatingFormError?.helperText ? (
+								<InformationMessage messageText={competencyRatingFormError?.helperText} icon={true} />
+							) : (
+								<></>
+							)}
+							<CompetencyRatingSettings
+								{...props}
+								performanceFormData={performanceFormData}
+								setPerformanceFormData={setPerformanceFormData}
+								handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
+								performanceReviewRoleList={performanceReviewRoleList}
+								performanceReviewRoleError={performanceReviewRoleError}
+								performanceReviewCoreValueList={performanceReviewCoreValueList}
+								performanceReviewCoreValueError={performanceReviewCoreValueError}
+								competencyRatingFormError={competencyRatingFormError}
+							/>
+						</Box>
+						<Box className='add-perform-action'>
+							{type !== 'Edit' ? (
+								<OKRButton
+									disabled={loader}
+									icon={<CancelIcon />}
+									handleClick={handleBackButtonOnClick}
+									className={'btn-link'}
+									id={'btn-delete'}
+									text={t('cancelBtn')}
+								/>
+							) : (
+								<OKRButton
+									disabled={!isDraftCreated || loader}
+									icon={<DeleteIcon />}
+									handleClick={deletePerformance}
+									className={'btn-link'}
+									id={'btn-delete'}
+									text={t('delete')}
+								/>
+							)}
+							{type !== 'View' ? (
+								type === 'Edit' && editableDetails?.status === Enums.TWO ? (
+									<>
+										{isFormFilled ? (
+											<OKRButton
+												disabled={!isFormFilled || loader ? true : false}
+												handleClick={savePerformanceAsPublish}
+												className={'btn-primary'}
+												id={'btn-publish'}
+												text={t('saveBtn')}
+											/>
+										) : (
+											<></>
+										)}
+									</>
+								) : (
+									<Box>
+										<OKRButton
+											icon={<DraftIcon />}
+											disabled={loader ? true : false}
+											handleClick={savePerformanceAsDraft}
+											className={'btn-link'}
+											id={'btn-save-draft'}
+											text={t('saveDraft')}
+										/>
+
+										{isFormFilled ? (
+											<OKRButton
+												disabled={!isFormFilled || loader ? true : false}
+												handleClick={savePerformanceAsPublish}
+												className={'btn-primary'}
+												id={'btn-publish'}
+												text={t('publishLabel')}
+											/>
+										) : (
+											<></>
+										)}
+									</Box>
+								)
+							) : (
+								<></>
+							)}
+						</Box>
 					</Box>
-				</Box>
-			) : (
-				<></>
-			)}
+				) : (
+					<></>
+				)}
+			</div>
 
 			{modalProps && modalProps.open && (
 				<AlertDialog
