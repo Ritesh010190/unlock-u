@@ -7,6 +7,8 @@ import PropTypes from 'prop-types';
 import { CoreValuesIcon, PerformReviewRolesIcon } from '../../../config/svg/CommonSvgIcon';
 import { updateCurrenTabSelection } from '../../../action/adminSettings';
 import { useDispatch } from 'react-redux';
+import { checkSupportPermissionType } from '../../../config/utils';
+import { supportModulePerform } from '../AdminConstant';
 
 export const SettingsTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -49,7 +51,7 @@ export const Settings: React.FC<any> = (props: any) => {
 		openRecognizeDrawer,
 	} = props;
 	const { t } = useTranslation();
-	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const [tabSelected, setTabSelected] = useState<Number>(checkSupportPermissionType(supportModulePerform) ? 0 : 1);
 	const dispatch = useDispatch();
 
 	const handleTabChange = (event: any, newValue: Number) => {
@@ -58,27 +60,38 @@ export const Settings: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box className='settings-page-area'>
-			{!(settingDropdownSelected?.open) && <Tabs
-				className='okr-tab-button settings-grey-tab'
-				value={tabSelected}
-				onChange={handleTabChange}
-				aria-label='Admin Tabs'
-			>
-				<Tab label={t('performReviewLevel')} value={0} {...a11yProps(0)} />
-				<Tab label={t('recognition')} value={1} {...a11yProps(1)} />
-			</Tabs>}
+			{!settingDropdownSelected?.open && (
+				<Tabs
+					className='okr-tab-button settings-grey-tab'
+					value={tabSelected}
+					onChange={handleTabChange}
+					aria-label='Admin Tabs'
+				>
+					{checkSupportPermissionType(supportModulePerform) ? (
+						<Tab label={t('performReviewLevel')} value={0} {...a11yProps(0)} />
+					) : (
+						<></>
+					)}
+					<Tab label={t('recognition')} value={1} {...a11yProps(1)} />
+				</Tabs>
+			)}
 			<Box className='competency-tab-panel-wrap'>
-				<SettingsTabPanel value={tabSelected} index={0}>
-					<PerformanceReview
-						{...props}
-						settingDropdownSelected={settingDropdownSelected}
-						setSettingDropdownSelected={setSettingDropdownSelected}
-						setOpenAssessmentForm={setOpenAssessmentForm}
-						openAssessmentForm={openAssessmentForm}
-						setAssessmentTabSelected={setAssessmentTabSelected}
-						assessmentTabSelected={assessmentTabSelected}
-					/>
-				</SettingsTabPanel>
+				{checkSupportPermissionType(supportModulePerform) ? (
+					<SettingsTabPanel value={tabSelected} index={0}>
+						<PerformanceReview
+							{...props}
+							settingDropdownSelected={settingDropdownSelected}
+							setSettingDropdownSelected={setSettingDropdownSelected}
+							setOpenAssessmentForm={setOpenAssessmentForm}
+							openAssessmentForm={openAssessmentForm}
+							setAssessmentTabSelected={setAssessmentTabSelected}
+							assessmentTabSelected={assessmentTabSelected}
+							tabSelected={tabSelected}
+						/>
+					</SettingsTabPanel>
+				) : (
+					<></>
+				)}
 				<SettingsTabPanel value={tabSelected} index={1}>
 					<RecognizeSettings
 						{...props}

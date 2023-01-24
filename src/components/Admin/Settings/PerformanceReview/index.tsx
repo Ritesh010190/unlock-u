@@ -57,6 +57,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		assessmentTabSelected,
 		performanceReviewFormType,
 		setPerformanceReviewFormType,
+		tabSelected,
 	} = props;
 
 	const { t } = useTranslation();
@@ -176,19 +177,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	}, [assessmentTabSelected]);
 
 	useEffect(() => {
-		if (checkSupportPermissionType(supportModulePerform)) {
-			setLoader(true);
-			setPageIndex(1);
-			getPerformanceReviewList({
-				pageIndex: 1,
-				sortingText: sortingColumn,
-				order: sortOrder,
-				finder: searchTextArray,
-				pageSize: pageSize,
-			});
+		if (tabSelected === 0 && checkSupportPermissionType(supportModulePerform)) {
+			handleClickPerformReview();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [tabSelected]);
 
 	/** OUT SIDE CLICK */
 	// useEffect(() => {
@@ -945,11 +938,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 									{/* <OKRButton disabled={true} className='settings-grey-btn' text={t('organizationOkrsLevel')} /> */}
 									{checkSupportPermissionType(supportModulePerform) ? (
 										<>
-											<OKRButton
+											{/* <OKRButton
 												handleClick={handleClickPerformReview}
 												className='settings-grey-btn active'
 												text={t('performReviewLevel')}
-											/>
+											/> */}
 											<OKRButton
 												handleClick={handleManageReviewForm}
 												className='btn-link'
