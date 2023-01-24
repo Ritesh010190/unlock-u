@@ -16,6 +16,7 @@ import {
 } from '../../../config/svg/CommonSvgIcon';
 import { DialogComponent } from '../CommonComponent/DialogComponent';
 import { checkSupportPermissionType } from '../../../config/utils';
+import { useSelector } from 'react-redux';
 
 export const SubHeader: React.FC<any> = (props) => {
 	const {
@@ -28,11 +29,12 @@ export const SubHeader: React.FC<any> = (props) => {
 		handleAddPerformanceReviewBtnClick,
 		setOpenAssessmentForm,
 		setAssessmentTabSelected,
+		setOpenRecognizeDrawer,
 	} = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [modalOpen, setModalOpen] = useState(false);
-
+	const { selectionValue } = useSelector((state: any) => state?.adminSettingReducer);
 	const { t } = useTranslation();
 
 	useEffect(() => {
@@ -49,6 +51,9 @@ export const SubHeader: React.FC<any> = (props) => {
 	const handleClose = (e: any) => {
 		setAnchorEl(null);
 		setOpen(false);
+	};
+	const handleClickRecognize = (event: any) => {
+		setOpenRecognizeDrawer(true);
 	};
 	useEffect(() => {
 		window.addEventListener('scroll', scrollPageHeader);
@@ -169,14 +174,20 @@ export const SubHeader: React.FC<any> = (props) => {
 					)}
 					{props.tabSelected === 3 && checkSupportPermissionType(supportModulePerform) && (
 						<>
-							<Button
-								className={open ? 'add-btn active' : 'add-btn'}
-								color='primary'
-								onClick={handleClick}
-								id={'quick-link-add'}
-							>
-								<AddIconSvg />
-							</Button>
+							{selectionValue === 'recognize' ? (
+								<Button className={'add-btn'} color='primary' onClick={handleClickRecognize} id={'add-badge-link'}>
+									<AddIconSvg />
+								</Button>
+							) : (
+								<Button
+									className={open ? 'add-btn active' : 'add-btn'}
+									color='primary'
+									onClick={handleClick}
+									id={'quick-link-add'}
+								>
+									<AddIconSvg />
+								</Button>
+							)}
 							<PopperMenu
 								{...props}
 								anchorEl={anchorEl}
