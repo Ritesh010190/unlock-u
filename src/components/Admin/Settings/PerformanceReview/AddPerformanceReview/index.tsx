@@ -77,6 +77,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		isManagerRatingPercentage: true,
 		managerRatingPercentage: 33.33,
 	};
+	const staticData = {
+		selectedUser: [],
+		raisedForId: [],
+	};
 
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
@@ -93,6 +97,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [completeByMinDateValue, setCompleteByMinDateValue] = useState<any>(new Date());
 	const [competencyRatingFormError, setCompetencyRatingFormError] = useState<any>(staticErrorObj);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [excludedUseList, setExcludedUseList] = useState<any>(staticData);
 
 	useEffect(() => {
 		dispatch(performanceRoleAssigned(`ratingFormType=1`));
@@ -194,15 +199,27 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						excludedUsersList: records || [],
 						excludedEmployeeId: records && records.length > 0 ? records.map((item: any) => item.employeeId) : [],
 					});
+					setExcludedUseList({
+						selectedUser:
+							performanceFormData?.excludedUsersList && performanceFormData?.excludedUsersList.length > 0
+								? [...performanceFormData?.excludedUsersList]
+								: [],
+						raisedForId:
+							performanceFormData?.excludedEmployeeId && performanceFormData?.excludedEmployeeId.length > 0
+								? [...performanceFormData?.excludedEmployeeId]
+								: [],
+					});
 					setIsDraftCreated(false);
 				} else {
 					setLoader(false);
-					setPerformanceFormData({ ...staticPerformDataObj });
+					setPerformanceFormData({ ...staticPerformDataObj, excludedUsersList: [], excludedEmployeeId: [] });
+					setExcludedUseList(staticData);
 					setIsDraftCreated(false);
 				}
 			} else {
 				setLoader(false);
-				setPerformanceFormData({ ...staticPerformDataObj });
+				setPerformanceFormData({ ...staticPerformDataObj, excludedUsersList: [], excludedEmployeeId: [] });
+				setExcludedUseList(staticData);
 				setIsDraftCreated(false);
 			}
 		} catch (error) {
@@ -341,7 +358,6 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	};
 
 	const performanceCycleExcludeEmployeeListDetails = async (cycleDetails: any) => {
-		// console.log('performanceCycleExcludeEmployeeListDetails ===> ', cycleDetails);
 		setPerformanceFormData({
 			performanceReviewName: cycleDetails?.name || '',
 			excludedUsersList: cycleDetails?.excludedUsersList || [],
@@ -357,6 +373,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			selfRatingPercentage: cycleDetails?.selfRatingPercentage || 0,
 			isManagerRatingPercentage: true,
 			managerRatingPercentage: cycleDetails?.managerRatingPercentage || 100,
+		});
+		setExcludedUseList({
+			selectedUser: cycleDetails?.excludedUsersList || [],
+			raisedForId: cycleDetails?.excludedEmployeeId || [],
 		});
 		setSelectedDateRange(
 			cycleDetails?.startDate && cycleDetails?.endDate
@@ -652,6 +672,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								maxDateValue={maxDateValue}
 								completeByMinDateValue={completeByMinDateValue}
 								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
+								excludedUseList={excludedUseList}
+								setExcludedUseList={setExcludedUseList}
 							/>
 						</Box>
 						<Box className={`perform-card perform-input-stream ${totalValueCount === 100 ? '' : 'iserror'}`}>
