@@ -222,4 +222,7 @@
 			}
 		}
 	}
+	.recognize-uploaded-image {
+		@include justify-content(center);
+	}
 }

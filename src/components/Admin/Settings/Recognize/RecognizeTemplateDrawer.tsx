@@ -175,7 +175,7 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 															</Skeleton>
 														</Box>
 													) : (
-														<Box className='recognize-badge-box'>
+														<Box className='recognize-badge-box recognize-uploaded-image'>
 															<AvatarEditor
 																image={props.image ? props.image : 'https://dummyimage.com/600x400/000/fff'}
 																width={150}
