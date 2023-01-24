@@ -33,8 +33,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 				totalPages: response.data.entity.totalPages,
 				totalRecords: response.data.entity.totalRecords,
 			});
-
-			if (response.data.pageIndex === 1) {
+			if (response.data.entity.pageIndex === 1) {
 				setBadgesListData(response.data.entity.records);
 			} else {
 				if (response.data.entity.records) {
