@@ -7,7 +7,7 @@ import {
 } from '../services/StorageService';
 import jwtDecode from 'jwt-decode';
 import moment from 'moment';
-import { CYCLE_DETAILS, ORG_CURRENT_CYCLE } from './api-url';
+import { CYCLE_DETAILS, ORG_CURRENT_CYCLE, TENANT_DATA_OKR } from './api-url';
 import { loginRequest, msalConfig } from '../config/azureAuthConfig';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { DefaultOrigin } from '../config/constant';
@@ -15,8 +15,12 @@ import { userIdentity, currentCycle } from '../config/utils';
 import CryptoJS from 'crypto-js';
 import store from '../store/configureStore';
 import { cycleDetailsUpdated, showIdleStatePopup } from '../action/common';
+import { WithoutHttpDefaultOrigin } from '../config/constant';
 
 const msalInstance = new PublicClientApplication(msalConfig);
+const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
+const isSSO = getLocalStorageItem('isSSO');
+
 let myToken = '';
 
 axios.interceptors.request.use((req) => {
@@ -42,9 +46,15 @@ axios.interceptors.response.use(
 		} else if (error.response.status === 403) {
 			window.location = '/forbidden';
 		} else if (error.response.status === 401 && !originalRequest._retry) {
-			return new Promise(function (resolve, reject) {
-				refreshToken(originalRequest, 'resp', resolve, reject);
-			});
+			if (isSSO === 'false') {
+				return new Promise(function (resolve, reject) {
+					refreshTokenDbLogin(originalRequest, 'resp', resolve, reject);
+				});
+			} else {
+				return new Promise(function (resolve, reject) {
+					refreshToken(originalRequest, 'resp', resolve, reject);
+				});
+			}
 		} else if (error.response.status === 400) {
 			return error;
 		} else {
@@ -96,6 +106,41 @@ const refreshTokenPreRequest = (req) => {
 		forceRefresh: true,
 	});
 };
+
+const refreshTokenDbLogin = (orgReq, type, resolve, reject) => {
+	getTenantDataRequest()
+		.then((response) => {
+			const token = response.data.entity.accessToken;
+			if (token === null) {
+				clearLocalStorage();
+				sessionStorage.clear();
+				window.location.href = window.location.origin;
+			} else {
+				setLocalStorageItem('tokenId', JSON.stringify(token));
+				setLocalStorageItem('accessTokenId', JSON.stringify(token));
+				if (type === 'resp') {
+					axios.defaults.headers.common['Authorization'] = 'Bearer ' + token;
+					orgReq.headers['Authorization'] = 'Bearer ' + token;
+					token && resolve(axios(orgReq));
+				}
+			}
+		})
+		.catch((error) => {
+			clearLocalStorage();
+			sessionStorage.clear();
+			window.location.href = window.location.origin;
+		});
+};
+
+const refreshTokenDbLoginPreRequest = () => {
+	return getTenantDataRequest();
+};
+
+const getTenantDataRequest = async () => {
+	return await getRequestForTenantDetail(`${TENANT_DATA_OKR}`, { origin: origin, emailId: false });
+};
+
+export const getRequestForTenantDetail = (path, data, axiosConfig) => requestOKR(path, data, 'POST', axiosConfig);
 
 const toDate = (eObj) => {
 	let currentDate = new Date();
@@ -167,31 +212,56 @@ export const request = async (path, data, method, axiosConfig) => {
 	if (loginRequired && userDetail) {
 		if (!Boolean(token) || tokenExpTime <= toDate(Date.now())) {
 			try {
-				const response = await refreshTokenPreRequest();
-				if (response) {
-					const idToken = response.idToken ? response.idToken : null;
-					const accessToken = response.accessToken ? response.accessToken : null;
-					const token = idToken ? jwtDecode(idToken) : null;
-					if (!Boolean(token)) {
-						reloadApplication();
-					} else {
-						const tokenExpTime = token.exp ? toDate(token.exp) : null;
-						if (tokenExpTime && tokenExpTime <= toDate(Date.now())) {
+				if (isSSO === 'false') {
+					const response = await refreshTokenDbLoginPreRequest();
+					if (response) {
+						const idToken = response.data.entity.accessToken ? response.data.entity.accessToken : null;
+						const accessToken = response.data.entity.accessToken ? response.data.entity.accessToken : null;
+						if (!Boolean(idToken)) {
 							reloadApplication();
-						} else if (idToken && accessToken) {
-							myToken = idToken;
-							setLocalStorageItem('tokenId', JSON.stringify(idToken));
-							setLocalStorageItem('accessTokenId', JSON.stringify(accessToken));
-							const getCycleDetailResp = await getNextCycleDetails();
-							if (getCycleDetailResp) {
-								return initiateAxiosCall(method, path, headers, data, axiosConfig);
-							}
 						} else {
-							reloadApplication();
+							if (idToken && accessToken) {
+								myToken = idToken;
+								setLocalStorageItem('tokenId', JSON.stringify(idToken));
+								setLocalStorageItem('accessTokenId', JSON.stringify(accessToken));
+								const getCycleDetailResp = await getNextCycleDetails();
+								if (getCycleDetailResp) {
+									return initiateAxiosCall(method, path, headers, data, axiosConfig);
+								}
+							} else {
+								reloadApplication();
+							}
 						}
+					} else {
+						reloadApplication();
 					}
 				} else {
-					reloadApplication();
+					const response = await refreshTokenPreRequest();
+					if (response) {
+						const idToken = response.idToken ? response.idToken : null;
+						const accessToken = response.accessToken ? response.accessToken : null;
+						const token = idToken ? jwtDecode(idToken) : null;
+						if (!Boolean(token)) {
+							reloadApplication();
+						} else {
+							const tokenExpTime = token.exp ? toDate(token.exp) : null;
+							if (tokenExpTime && tokenExpTime <= toDate(Date.now())) {
+								reloadApplication();
+							} else if (idToken && accessToken) {
+								myToken = idToken;
+								setLocalStorageItem('tokenId', JSON.stringify(idToken));
+								setLocalStorageItem('accessTokenId', JSON.stringify(accessToken));
+								const getCycleDetailResp = await getNextCycleDetails();
+								if (getCycleDetailResp) {
+									return initiateAxiosCall(method, path, headers, data, axiosConfig);
+								}
+							} else {
+								reloadApplication();
+							}
+						}
+					} else {
+						reloadApplication();
+					}
 				}
 			} catch (error) {
 				console.debug(error);
@@ -266,21 +336,19 @@ export const requestFreeTrial = (path, data, method, axiosConfig) => {
 };
 
 export const requestOKR = async (path, data, method, axiosConfig) => {
-
 	let headers = {};
 	const originHost = window.location.origin.indexOf('localhost') >= 0 ? DefaultOrigin : window.location.origin;
 
-		headers = {
-			'Content-Type': 'application/json',
-			OriginHost: originHost,
-			'Ocp-Apim-Subscription-Key': process.env.REACT_APP_AZURE_SUBSCRIPTIONKEY,
-			token: getCryptoToken(),
-			'Access-Control-Allow-Origin': '*',
-			'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
-		};
+	headers = {
+		'Content-Type': 'application/json',
+		OriginHost: originHost,
+		'Ocp-Apim-Subscription-Key': '706cf5900802472ba15960497eafe712',
+		token: getCryptoToken(),
+		'Access-Control-Allow-Origin': '*',
+		'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
+	};
 
-		return initiateAxiosCall(method, path, headers, data, axiosConfig);
-	
+	return initiateAxiosCall(method, path, headers, data, axiosConfig);
 };
 
 export const postRequestFreeTrial = (path, data, axiosConfig) => requestFreeTrial(path, data, 'POST', axiosConfig);
