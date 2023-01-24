@@ -32,6 +32,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 		id,
 		disabled,
 		onInputFocus,
+		blurInputOnSelect=false,
 	} = props;
 	const { t } = useTranslation();
 
@@ -269,6 +270,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				onBlur={() => {
 					blurCalled && blurCalled();
 				}}
+				blurInputOnSelect={blurInputOnSelect}
 				noOptionsMessage={() => (showNoOptions === true ? noOptionsMessage : null)}
 				className={`${selectClassName} ${optionsList.length > 0 ? 'menu-open' : ''}`}
 				classNamePrefix={selectClassNamePrefix}

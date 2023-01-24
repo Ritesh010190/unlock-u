@@ -30,7 +30,6 @@ import { Enums } from '../../../config/enums';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
-import { toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
 import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
 import { EmployeeSearch } from './EmployeeSearch';
@@ -128,8 +127,19 @@ export const CreatePost = (props: any) => {
 					: 0,
 				recognitionCategoryId: activeBadgeData?.recognitionCategoryId ? activeBadgeData?.recognitionCategoryId : 0,
 				recognitionImageRequests: [],
+				recognitionEmployeeTags: []
 			};
-		
+			const elem = document.createElement('span');
+			elem.innerHTML = data.message;
+			let tagged = elem.getElementsByClassName('tagged-name');
+			for (let i = 0; i < tagged.length; i++) {
+				let employeeId: any = tagged[i].getAttribute('rel');
+				if (employeeId) {
+					data.recognitionEmployeeTags.push({
+						employeeId: parseInt(employeeId),
+					});
+				}
+			}
 			imageList.forEach((value: any) => {
 				if (postText.includes(value.filePath)) {
 					data.recognitionImageRequests.push({
@@ -154,7 +164,21 @@ export const CreatePost = (props: any) => {
 				dispatch(showLoader(false));
 				props.getAllOrgRecognize(1, 10, props.isMyPost);
 				resetForm({});
-				setFocussed(false);
+				if (props.selectedUser && props.selectedUser.employeeId) {
+					let editorPrefilledData: any = {};
+					editorPrefilledData.selectedUser = [{
+						label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+						value: props.selectedUser.employeeId,
+						employeeId:props.selectedUser.employeeId,
+						imagePath: props.selectedUser.imagePath,
+					}];
+					resetForm(editorPrefilledData);
+				} 
+				if (props.selectedUser && props.selectedUser.employeeId) {
+				setFocussed(true);
+				} else{
+					setFocussed(false);
+				}
 				setSaveClicked(false)
 
 			}
@@ -259,6 +283,7 @@ export const CreatePost = (props: any) => {
 									uploadType={'2'}
 									removedPlugins={enableTaggingWithImage}
 									uploadImage={true}
+									globalSearchAPIWithTeam={searchCustomEmployee}
 								/>
 								<Box className='help-text'>
 									{formErrors?.comment !== '' ? (
