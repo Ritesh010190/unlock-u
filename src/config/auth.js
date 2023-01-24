@@ -342,7 +342,7 @@ export const requestOKR = async (path, data, method, axiosConfig) => {
 	headers = {
 		'Content-Type': 'application/json',
 		OriginHost: originHost,
-		'Ocp-Apim-Subscription-Key': '706cf5900802472ba15960497eafe712',
+		'Ocp-Apim-Subscription-Key': process.env.REACT_APP_AZURE_SUBSCRIPTIONKEY,
 		token: getCryptoToken(),
 		'Access-Control-Allow-Origin': '*',
 		'Access-Control-Allow-Methods': 'GET,PUT,POST,DELETE,PATCH,OPTIONS',
