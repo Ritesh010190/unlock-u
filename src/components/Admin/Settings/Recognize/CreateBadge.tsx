@@ -152,6 +152,7 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 			});
 			setImage('');
 			setTeamData({ formFile: '', imageName: '' });
+			props.getBadgesListing();
 			enqueueSnackbar(response?.data?.messageList?.RecognitionCategoryFormId, {
 				variant: 'success',
 				autoHideDuration: 5000,

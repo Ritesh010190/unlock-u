@@ -164,7 +164,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 						);
 					})}
 			</Box>
-			<CreateBadge {...props} />
+			<CreateBadge {...props} getBadgesListing={getBadgesListing}/>
 			{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
 				<List className='load-more-ul' disablePadding>
 					<ListItem className='load-more'>
