@@ -47,7 +47,13 @@ import {
 import { Enums } from '../../../config/enums';
 import { UserSearchListPopover } from '../../Common/UserSearchListPopover';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
-import { formatOneOnOneRequestDate, getUserDetails, getUserName, getFullName } from '../../../config/utils';
+import {
+	formatOneOnOneRequestDate,
+	getUserDetails,
+	getUserName,
+	getFullName,
+	checkUnSavePopUpVisible,
+} from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { RequestColorIcon, ResendRequestColorIcon } from '../../../config/svg/AssessmentSvg';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
@@ -152,13 +158,13 @@ export const Request1on1 = (props: any) => {
 		}
 	}, [boxSelected, searchTextArray, isDateRangeChanged]);
 
-	// useEffect(() => {
-	// 	document.addEventListener('click', handleClickOutside, true);
-	// 	return () => {
-	// 		document.removeEventListener('click', handleClickOutside, true);
-	// 	};
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, [isLaunchFormEdited]);
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isLaunchFormEdited]);
 
 	const handleClickOutside = (event: any) => {
 		if (
@@ -166,9 +172,9 @@ export const Request1on1 = (props: any) => {
 			// (ref1.current?.contains(event.target) ||
 			// !ref2.current?.contains(event.target) ||
 			(!ref.current?.contains(event.target) || event.target.id === 'back-btn') &&
+			checkUnSavePopUpVisible(event) &&
 			isLaunchFormEdited
 		) {
-			// console.log(event.target);
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
@@ -683,12 +689,12 @@ export const Request1on1 = (props: any) => {
 
 				getOneOnOneListOnBackClick();
 				setOpenLaunchForm({ open: false, type: '', details: null });
-				setIsLaunchFormEdited(false);
-				// await setIsLaunchFormEdited(false);
-				// const { target } = modalProps?.event || {};
-				// const clonedNativeEvent = document.createEvent('HTMLEvents');
-				// clonedNativeEvent.initEvent('click', true, false);
-				// target.dispatchEvent(clonedNativeEvent);
+				// setIsLaunchFormEdited(false);
+				await setIsLaunchFormEdited(false);
+				const { target } = modalProps?.event || {};
+				const clonedNativeEvent = document.createEvent('HTMLEvents');
+				clonedNativeEvent.initEvent('click', true, false);
+				target.dispatchEvent(clonedNativeEvent);
 
 				setModalProps({ open: false, type: '', message: '', details: '' });
 			} else if (modalProps?.type === 'unSaveChangeOneOnOne') {

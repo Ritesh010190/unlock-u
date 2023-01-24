@@ -11,13 +11,21 @@ import { ManageOrganization } from './Organizations/ManageOrganization';
 import { PerformanceReview } from './Settings/PerformanceReview';
 import { AddPerformanceReview } from './Settings/PerformanceReview/AddPerformanceReview';
 
+interface SettingDropdownSelected {
+	open: boolean;
+	formType?: string;
+}
+
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
 	const [openRolePermissionDrawer, setOpenRolePermissionDrawer] = useState<boolean>(false);
 	const [openCreateUserDrawer, setOpenCreateUserDrawer] = useState<boolean>(false);
 	const [openAddTeamDrawer, setOpenAddTeamDrawer] = useState<boolean>(false);
 	const [orgDropdownSelected, setOrgDropdownSelected] = useState<number>(0);
-	const [settingDropdownSelected, setSettingDropdownSelected] = useState<boolean>(false);
+	const [settingDropdownSelected, setSettingDropdownSelected] = useState<SettingDropdownSelected>({
+		open: false,
+		formType: '',
+	});
 	const [openAssessmentForm, setOpenAssessmentForm] = useState<any>({
 		open: false,
 	});
@@ -41,7 +49,7 @@ export const Admin: React.FC<any> = (props: any) => {
 		props.refetchUserDetails();
 		setOrgDropdownSelected(0);
 		props.currentDashboardTab(newValue);
-		handleAddPerformanceReviewBtnClick(event, false);
+		handleAddPerformanceReviewBtnClick(event, false, performanceReviewFormType);
 	};
 
 	useEffect(() => {
@@ -73,9 +81,12 @@ export const Admin: React.FC<any> = (props: any) => {
 			setOpenRolePermissionDrawer((prevState) => !prevState);
 		}
 	};
-	const handleAddPerformanceReviewBtnClick = (e: any, flag: boolean) => {
-		// console.log('handleAddPerformanceReviewBtnClick ===> ', settingDropdownSelected, performanceReviewFormType);
-		setSettingDropdownSelected(flag);
+	const handleAddPerformanceReviewBtnClick = (e: any, flag: boolean, formType: string) => {
+		if (settingDropdownSelected?.open && settingDropdownSelected?.formType !== 'Add') {
+			setSettingDropdownSelected({ open: flag, formType: 'Add' });
+		} else {
+			setSettingDropdownSelected({ open: flag, formType: flag ? formType : '' });
+		}
 	};
 
 	return (

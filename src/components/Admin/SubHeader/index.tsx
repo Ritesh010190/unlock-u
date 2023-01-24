@@ -188,7 +188,7 @@ export const SubHeader: React.FC<any> = (props) => {
 											id='add-perform-tab'
 											onClick={(e: any) => {
 												handleClose(e);
-												handleAddPerformanceReviewBtnClick(e, true);
+												handleAddPerformanceReviewBtnClick(e, true, '');
 											}}
 										>
 											<ListItemAvatar>

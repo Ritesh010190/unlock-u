@@ -17,7 +17,7 @@ import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Rating } from '@material-ui/lab';
-import { getRatingDetails, getUserName } from '../../../config/utils';
+import { checkUnSavePopUpVisible, getRatingDetails, getUserName } from '../../../config/utils';
 import { saveRatingFeedbackAPI } from '../../../services/OkrService';
 import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
@@ -125,9 +125,13 @@ export const MultipleAssessment = (props: any) => {
 		}
 	}, [multipleAssessResponse]);
 
-	
 	const handleClickOutside = (event: any) => {
-		if (ref.current && (!ref.current?.contains(event.target) || event.target.id === 'back-btn') && isFormEdited ) {
+		if (
+			ref.current &&
+			(!ref.current?.contains(event.target) || event.target.id === 'back-btn') &&
+			checkUnSavePopUpVisible(event) &&
+			isFormEdited
+		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
 	Box,
@@ -29,7 +29,12 @@ import {
 	updatePerformanceCycle,
 } from '../../../../action/adminSettings';
 import { Enums } from '../../../../config/enums';
-import { checkSupportPermissionType, getFullName, getMonthDateYear } from '../../../../config/utils';
+import {
+	checkSupportPermissionType,
+	checkUnSavePopUpVisible,
+	getFullName,
+	getMonthDateYear,
+} from '../../../../config/utils';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
 import { AddPerformanceReview } from './AddPerformanceReview';
 import { AssessmentFormsDrawer } from './AssessmentFormsDrawer';
@@ -82,6 +87,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			questionsType: 2,
 		},
 	];
+	const refObject = useRef<any>(null);
+	// const ref1 = useRef<any>(null);
+	// const ref2 = useRef<any>(null);
 
 	const [totalUser, setTotalUser] = useState(0);
 	const [loader, setLoader] = useState<any>(false);
@@ -105,13 +113,32 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [editableDetails, setEditableDetails] = useState<any>(null);
 	const [searchValue, setSearchValue] = useState<string>('');
+	const [isPerformanceFormEdited, setIsPerformanceFormEdited] = useState<boolean>(false);
+	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
+	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '' });
 
 	useEffect(() => {
-		// console.log(performanceReviewFormType);
-		if (!settingDropdownSelected) {
+		if (!settingDropdownSelected?.open) {
 			setSelectedTemplateDetails([]);
 			setSelectedCoreValueTemplateDetails([]);
+		} else if (
+			settingDropdownSelected?.open &&
+			(performanceReviewFormType === 'Edit' || performanceReviewFormType === 'Clone')
+		) {
+			const backBtn = document.getElementById('back-btn');
+			if (backBtn) {
+				// console.log('useEffect Inside ===> ', settingDropdownSelected);
+				if (isPerformanceFormEdited) {
+					setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '' });
+				} else {
+					setPerformanceReviewFormType('Add');
+					setEditableDetails(null);
+					setSelectedTemplateDetails([]);
+					setSelectedCoreValueTemplateDetails([]);
+				}
+			}
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [settingDropdownSelected]);
 	useEffect(() => {
 		if (assessmentTabSelected?.activeTab === 1) {
@@ -163,6 +190,44 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	/** OUT SIDE CLICK */
+	// useEffect(() => {
+	// 	console.log('OutSide ==>', openAssessmentForm, openUserDrawer);
+	// 	document.addEventListener('click', handleClickOutside, true);
+	// 	return () => {
+	// 		document.removeEventListener('click', handleClickOutside, true);
+	// 	};
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, [isPerformanceFormEdited]);
+	const handleClickOutside = (event: any) => {
+		console.log('handleClickOutside ==> Event ===> ', refObject, event.target, event.target.tagName);
+		console.log(
+			refObject.current &&
+				!refObject.current?.contains(event.target) &&
+				(checkUnSavePopUpVisible(event) || event.target.id === 'back-btn') &&
+				// !openAssessmentForm?.open &&
+				// !openUserDrawer?.open &&
+				// !modalPerformanceProps.open &&
+				// !modalProps.open &&
+				isPerformanceFormEdited
+		);
+		if (
+			refObject.current &&
+			!refObject.current?.contains(event.target) &&
+			(checkUnSavePopUpVisible(event) || event.target.id === 'back-btn') &&
+			isPerformanceFormEdited
+		) {
+			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
+			// console.log('handleClickOutside ===> dialogDiv ==> ', dialogDiv);
+			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
+				event.preventDefault();
+				event.stopPropagation();
+				setModalPerformanceProps({ open: true, message: t('taskUnsavedChanges'), details: '', event: event });
+			}
+		} else {
+		}
+	};
 
 	const handleClickPerformReview = () => {
 		setLoader(true);
@@ -329,6 +394,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 							: selectedCoreValueTemplateDetails;
 					setSelectedCoreValueTemplateDetails([...updatedSelectedCoreValueTemplateDetails]);
 				}
+				setIsPerformanceFormEdited(true);
 			}
 			setOpenAssessmentForm({ open: false });
 		} else {
@@ -586,7 +652,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					/**
 					 * Hide Create Performance Form and load updated list
 					 */
-					handleAddPerformanceReviewBtnClick({}, false);
+					handleAddPerformanceReviewBtnClick({}, false, 'Add');
 					setLoader(true);
 					setPageIndex(1);
 					setPerformanceReviewFormType('Add');
@@ -621,7 +687,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		setEditableDetails(null);
 		setSelectedTemplateDetails([]);
 		setSelectedCoreValueTemplateDetails([]);
-		handleAddPerformanceReviewBtnClick({}, false);
+		handleAddPerformanceReviewBtnClick({}, false, 'Add');
 		handleClickPerformReview();
 	};
 	const handleDeletePerformanceReviewForm = (
@@ -685,7 +751,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					});
 
 					if ((performanceReviewFormType === 'Edit' || performanceReviewFormType === 'View') && editableDetails) {
-						handleAddPerformanceReviewBtnClick({}, false);
+						handleAddPerformanceReviewBtnClick({}, false, performanceReviewFormType);
 					}
 					handleClickPerformReview();
 				} else {
@@ -827,7 +893,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				dispatch(updateCompetencyRatingSettingTabValue(tabDefaultValue ? 1 : 0));
 				setEditableDetails(cycleDetails);
 				setPerformanceReviewFormType(type);
-				handleAddPerformanceReviewBtnClick({}, true);
+				handleAddPerformanceReviewBtnClick({}, true, type);
 				setLoader(false);
 			} else {
 				setLoader(false);
@@ -835,6 +901,32 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		} catch (error) {
 			console.error(error);
 			setLoader(false);
+		}
+	};
+	const handlePerformanceCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalPerformanceProps?.event) {
+				handleAddPerformanceReviewBtnClick({}, false, 'Add');
+
+				handleBackButtonClick();
+
+				/** OUT SIDE CLICK */
+				// await setIsPerformanceFormEdited(false);
+				// const { target } = modalPerformanceProps?.event || {};
+				// const clonedNativeEvent = document.createEvent('HTMLEvents');
+				// clonedNativeEvent.initEvent('click', true, false);
+				// target.dispatchEvent(clonedNativeEvent);
+			} else {
+				setPerformanceReviewFormType('Add');
+				setEditableDetails(null);
+				setSelectedTemplateDetails([]);
+				setSelectedCoreValueTemplateDetails([]);
+			}
+
+			setModalPerformanceProps({ open: false, message: '', details: '' });
+		} else {
+			setModalPerformanceProps({ open: false, message: '', details: '' });
 		}
 	};
 
@@ -845,7 +937,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					<LinearLoader data={true} />
 				</Box>
 			)}
-			{!settingDropdownSelected ? (
+			{!settingDropdownSelected?.open ? (
 				<Box className='settings-page-area'>
 					<Box className='admin-tabpanel-inner'>
 						<Box className='admin-tabpanel-head'>
@@ -1178,6 +1270,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					editableDetails={editableDetails}
 					handleDeletePerformanceReviewForm={handleDeletePerformanceReviewForm}
 					performanceReviewList={performanceReviewList.records}
+					isPerformanceFormEdited={isPerformanceFormEdited}
+					setIsPerformanceFormEdited={setIsPerformanceFormEdited}
+					refObject={refObject}
+					openUserDrawer={openUserDrawer}
+					setOpenUserDrawer={setOpenUserDrawer}
 				/>
 			)}
 			{openAssessmentForm && openAssessmentForm?.open && (
@@ -1279,6 +1376,15 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					handleConfirmClick={(e: any) => handleCloseModal(e, 1)}
 					headingText={t('deletePerformanceCycle')}
 					subHeading={t('deletePerformanceCycleSubHead')}
+				/>
+			)}
+			{modalPerformanceProps && modalPerformanceProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalPerformanceProps?.message || ''}
+					handleCloseModal={handlePerformanceCloseModal}
+					modalOpen={modalPerformanceProps.open}
 				/>
 			)}
 		</>
