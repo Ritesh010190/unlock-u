@@ -1445,6 +1445,21 @@
 			@include flex-direction(column);
 			@include align-items(flex-start);
 			@include transition(all 0.5s ease-in-out);
+			ul {
+				li {
+					.user-info {
+						.user-info-details {
+							.MuiTypography-h4,
+							.MuiTypography-subtitle2 {
+								display: block;
+								overflow: initial;
+								white-space: normal;
+								text-overflow: initial;
+							}
+						}
+					}
+				}
+			}
 			.one-on-one-tile {
 				@include align-items(center);
 				//cursor: pointer;
