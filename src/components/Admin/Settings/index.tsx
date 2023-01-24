@@ -58,7 +58,7 @@ export const Settings: React.FC<any> = (props: any) => {
 	};
 	return (
 		<Box className='settings-page-area'>
-			<Tabs
+			{!(settingDropdownSelected?.open) && <Tabs
 				className='okr-tab-button settings-grey-tab'
 				value={tabSelected}
 				onChange={handleTabChange}
@@ -66,7 +66,7 @@ export const Settings: React.FC<any> = (props: any) => {
 			>
 				<Tab label={t('performReviewLevel')} value={0} {...a11yProps(0)} />
 				<Tab label={t('recognition')} value={1} {...a11yProps(1)} />
-			</Tabs>
+			</Tabs>}
 			<Box className='competency-tab-panel-wrap'>
 				<SettingsTabPanel value={tabSelected} index={0}>
 					<PerformanceReview

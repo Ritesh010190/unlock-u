@@ -29,7 +29,7 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 	const [uploadedImage, setUploadedImage] = useState('');
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 
-	const [badgeFormData, setBadgeFormData] = useState<any>({ Name: '', IsOnlyManager: false, IsActive: true });
+	const [badgeFormData, setBadgeFormData] = useState<any>({ Name: '', IsOnlyManager: false, IsActive: true, CategoryTypeId:1 });
 
 	const showImageEditor = (open: any) => {
 		setIsImageEditor(open);
@@ -141,6 +141,7 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 		formFile.append('Name', badgeFormData.Name);
 		formFile.append('IsActive', badgeFormData.IsActive);
 		formFile.append('IsOnlyManager', badgeFormData.IsOnlyManager);
+		formFile.append('CategoryTypeId', badgeFormData.CategoryTypeId);
 
 		const response: any = await dispatch(addManageBadges(formFile));
 		if (Boolean(response) && response.data.status === 200) {
@@ -151,7 +152,8 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 			});
 			setImage('');
 			setTeamData({ formFile: '', imageName: '' });
-			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+			props.getBadgesListing();
+			enqueueSnackbar(response?.data?.messageList?.RecognitionCategoryFormId, {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
