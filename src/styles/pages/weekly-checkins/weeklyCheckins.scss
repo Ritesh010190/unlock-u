@@ -304,6 +304,9 @@
 	}
 	.ques-ans-list {
 		padding: 1.25em 0 1em 2.625em;
+		.ques-head {
+			margin-bottom: 13px;
+		}
 		.ques-ans-list-inner {
 			position: relative;
 			padding: 30px 30px 35px;
@@ -312,6 +315,7 @@
 			align-items: unset;
 			background: $color-bg-form;
 			@include border-radius(6px);
+
 			.accomplish-ques-title {
 				@include flex;
 				@include justify-content(space-between);

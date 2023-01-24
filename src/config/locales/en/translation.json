@@ -892,7 +892,7 @@
 	"fieldRequired": "This field is required",
 	"notesRequired": "Please enter notes description",
 	"taskDeleteMessage": "Are you sure you want to delete this task?",
-	"noTaskCreated": "No tasks has been created yet",
+	"noTaskCreated": "No tasks have been created yet",
 	"notesHelpText": "Your notes will be visible to everyone",
 	"checkInsLabel": "Check-ins",
 	"weeklyCheckInsHead": "Weekly Check-ins",
