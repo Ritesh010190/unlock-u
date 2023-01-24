@@ -200,14 +200,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						excludedEmployeeId: records && records.length > 0 ? records.map((item: any) => item.employeeId) : [],
 					});
 					setExcludedUseList({
-						selectedUser:
-							performanceFormData?.excludedUsersList && performanceFormData?.excludedUsersList.length > 0
-								? [...performanceFormData?.excludedUsersList]
-								: [],
-						raisedForId:
-							performanceFormData?.excludedEmployeeId && performanceFormData?.excludedEmployeeId.length > 0
-								? [...performanceFormData?.excludedEmployeeId]
-								: [],
+						selectedUser: records || [],
+						raisedForId: records && records.length > 0 ? records.map((item: any) => item.employeeId) : [],
 					});
 					setIsDraftCreated(false);
 				} else {
