@@ -39,6 +39,7 @@ import noRecognitionPost from '../../../images/no-recognition-post.svg';
 import { AnyMxRecord } from 'dns';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import LikeImg from '../../../images/Like.svg';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 
 export const RecognizeList = (props: any) => {
 	const { setLoader } = props;
@@ -62,6 +63,7 @@ export const RecognizeList = (props: any) => {
 	const [recognizeListData, setRecognizeListData] = useState<any>(null);
 	const [likeData, setLikeData] = useState<any[]>([]);
 	const [likeAnimation, setLikeAnimation] = useState<number>(0);
+	const [savedId, setSavedId] = useState(0);
 
 	const { recognizePostResponse, recognizeBadgesMapping, recognizePagingInfo, recognizePostResponseStatus } =
 		useSelector((state: any) => state.recognizeReducer);
@@ -79,6 +81,17 @@ export const RecognizeList = (props: any) => {
 	useEffect(() => {
 		if (recognizePagingInfo?.pageIndex === 1) {
 			setRecognizeListData(recognizePostResponse);
+			let recognitionHighlight: any = getLocalStorageItem('recognitionHighlight');
+			if (Boolean(recognitionHighlight)) {
+				recognitionHighlight = JSON.parse(recognitionHighlight);
+				if (recognitionHighlight.recognitionId > 0) {
+					setSavedId(recognitionHighlight.recognitionId);
+				}
+			}
+			setTimeout(() => {
+				setSavedId(0);
+				removeLocalStorageItem('recognitionHighlight');
+			}, 7000);
 		} else {
 			if (recognizePostResponse) {
 				const listData =
@@ -244,7 +257,13 @@ export const RecognizeList = (props: any) => {
 									</Box>
 								</Box>
 								<Box className='recog-post-box'>
-									<Box className='recog-post-box-inner'>
+									<Box
+										className={`${
+											savedId === recognizeData.recognitionId
+												? 'recog-post-box-inner highlight'
+												: 'recog-post-box-inner'
+										}`}
+									>
 										<Box className='recog-post-head'>
 											<Box className='recog-post-head-left'>
 												<Typography dangerouslySetInnerHTML={{ __html: recognizeData.headlines }}></Typography>
