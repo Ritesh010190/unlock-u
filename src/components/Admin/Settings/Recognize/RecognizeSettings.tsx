@@ -1,19 +1,8 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Box, Chip, FormControlLabel, List, ListItem, Switch, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import rockStar from '../../../../images/rockstar.svg';
-import teamPlayer from '../../../../images/team-player.svg';
-import thankYou from '../../../../images/thank-you.svg';
-import { SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import '../../../../styles/pages/admin/settings/recognizeSettings.scss';
-import { MainDrawer } from '../../CommonComponent/MainDrawer';
-import { RecognizeTemplateDrawer } from './RecognizeTemplateDrawer';
-import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
-import AvatarEditor from 'react-avatar-editor';
-import ImageEditor from './ImageEditor';
-import { createUUID } from '../../../../config/utils';
 import { CreateBadge } from './CreateBadge';
 import { getManageBadges, manageBadgesStatus } from '../../../../action/organization';
 import { useDispatch } from 'react-redux';
@@ -175,7 +164,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 						);
 					})}
 			</Box>
-			<CreateBadge {...props} />
+			<CreateBadge {...props} getBadgesListing={getBadgesListing}/>
 			{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
 				<List className='load-more-ul' disablePadding>
 					<ListItem className='load-more'>

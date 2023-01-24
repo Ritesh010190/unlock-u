@@ -20,6 +20,7 @@ import { ENGAGE } from '../../config/app-url';
 import { globalSearchAPIWithTeam } from '../../action/search';
 import { CreateOneOnOne } from '../Engagement/Request1on1/CreateOneOnOne';
 import LinearLoader from '../Common/Loader';
+import Header from '../../containers/Header';
 
 export const Perform = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
@@ -131,6 +132,7 @@ export const Perform = (props: any) => {
 					</Box>
 					<Box className='page-subheader-right'>
 						<CycleTab {...props} />
+						<Header {...props} fromTab={true} isPerform={true} />
 					</Box>
 				</Box>
 			</Box>

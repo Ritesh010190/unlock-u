@@ -774,6 +774,8 @@ body {
 		}
 		.reset-btn {
 			padding: 0;
+			width: auto;
+			//height: auto;
 			&:hover {
 				background-color: transparent;
 			}

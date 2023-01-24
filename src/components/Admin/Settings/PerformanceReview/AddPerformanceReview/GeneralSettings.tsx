@@ -37,70 +37,13 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		setIsPerformanceFormEdited,
 		openUserDrawer,
 		setOpenUserDrawer,
+		excludedUseList,
+		setExcludedUseList,
 	} = props;
 
 	const { t } = useTranslation();
-	const staticData = {
-		selectedUser: [],
-		raisedForId: [],
-	};
-
-	const [excludedUseList, setExcludedUseList] = useState<any>(
-		type !== 'Add' && editableDetails
-			? {
-					selectedUser:
-						editableDetails?.excludedUsersList && editableDetails?.excludedUsersList.length > 0
-							? [...editableDetails?.excludedUsersList]
-							: [],
-					raisedForId:
-						editableDetails?.excludedEmployeeId && editableDetails?.excludedEmployeeId.length > 0
-							? [...editableDetails?.excludedEmployeeId]
-							: [],
-			  }
-			: type === 'Add' && performanceFormData?.excludedUsersList && performanceFormData?.excludedEmployeeId
-			? {
-					selectedUser:
-						performanceFormData?.excludedUsersList && performanceFormData?.excludedUsersList.length > 0
-							? [...performanceFormData?.excludedUsersList]
-							: [],
-					raisedForId:
-						performanceFormData?.excludedEmployeeId && performanceFormData?.excludedEmployeeId.length > 0
-							? [...performanceFormData?.excludedEmployeeId]
-							: [],
-			  }
-			: staticData
-	);
 	const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
-	/*
-	useEffect(() => {
-		if (type !== 'Add' && editableDetails) {
-			console.log('Setting default user list ...', excludedUseList, editableDetails);
 
-			const userCombinedList =
-				editableDetails?.excludedUsersList && editableDetails?.excludedUsersList.length > 0
-					? [...editableDetails?.excludedUsersList, ...excludedUseList?.selectedUser]
-					: [];
-			const updatedUserList = userCombinedList.filter(
-				(a: any, i: number) => userCombinedList.findIndex((s: any) => a.employeeId === s.employeeId) === i
-			);
-			const userCombinedIds =
-				editableDetails?.excludedEmployeeId && editableDetails?.excludedEmployeeId.length > 0
-					? [...editableDetails?.excludedEmployeeId, ...excludedUseList?.raisedForId]
-					: [];
-			const updatedUserIds = userCombinedIds.filter(
-				(a: any, i: number) => userCombinedIds.findIndex((s: any) => a === s) === i
-			);
-			setExcludedUseList(() => ({
-				...excludedUseList,
-				selectedUser:
-					updatedUserList && updatedUserList.length > 0 ? [...updatedUserList] : [...excludedUseList?.selectedUser],
-				raisedForId:
-					updatedUserIds && updatedUserIds.length > 0 ? [...updatedUserIds] : [...excludedUseList?.raisedForId],
-			}));
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
-	*/
 	const handleDrawerClose = (event: any, type: string) => {
 		if (type === 'exclude') {
 			setIsPerformanceFormEdited(true);
@@ -313,7 +256,6 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 							<ExcludeUserDrawer
 								{...props}
 								excludedUseList={excludedUseList}
-								setExcludedUseList={setExcludedUseList}
 								localArrList={localArrList}
 								setLocalArrList={setLocalArrList}
 								drawerType={openUserDrawer?.type || 'AddEdit'}
