@@ -26,7 +26,6 @@ import AvatarEditor from 'react-avatar-editor';
 
 export const AddBadgeForm: React.FC<any> = (props: any) => {
 	const { showImageEditor, image } = props;
-	console.log(image, props)
 	const { t } = useTranslation();
 	const [openAllowPost, setOpenAllowPost] = React.useState<Boolean>(false);
 	const inputFileRef = useRef<HTMLInputElement>(null);
@@ -149,7 +148,7 @@ export const AddBadgeForm: React.FC<any> = (props: any) => {
 						</Box>
 						<Box className='note-box'>
 							<Typography variant='body1' className='short-des-text'>
-								<strong>{t('RoleEditNote')}:</strong> {t('Transparent PNG images of 150px X 150px are acceptable.')}
+								<strong>{t('RoleEditNote')}:</strong> {t('fileType4OrgLogo')}
 							</Typography>
 						</Box>
 					</Box>

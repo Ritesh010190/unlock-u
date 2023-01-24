@@ -209,7 +209,7 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 											<Box className='note-box'>
 												<Typography variant='body1' className='short-des-text'>
 													<strong>{t('RoleEditNote')}:</strong>{' '}
-													{t('Transparent PNG images of 150px X 150px are acceptable.')}
+													{t('fileType4OrgLogo')}
 												</Typography>
 											</Box>
 										</Box>
