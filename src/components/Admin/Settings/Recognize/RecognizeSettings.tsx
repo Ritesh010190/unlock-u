@@ -43,6 +43,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 					setBadgesListData([]);
 				}
 			}
+			
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -66,6 +67,10 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 				return managedData;
 			});
 			setBadgesListData(updatedList);
+			enqueueSnackbar(response?.data?.messageList?.IsRecognitionCategory, {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
