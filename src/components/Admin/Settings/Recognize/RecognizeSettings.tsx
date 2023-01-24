@@ -33,8 +33,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 				totalPages: response.data.entity.totalPages,
 				totalRecords: response.data.entity.totalRecords,
 			});
-
-			if (response.data.pageIndex === 1) {
+			if (response.data.entity.pageIndex === 1) {
 				setBadgesListData(response.data.entity.records);
 			} else {
 				if (response.data.entity.records) {
@@ -43,6 +42,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 					setBadgesListData([]);
 				}
 			}
+			
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -66,6 +66,10 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 				return managedData;
 			});
 			setBadgesListData(updatedList);
+			enqueueSnackbar(response?.data?.messageList?.IsRecognitionCategory, {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
