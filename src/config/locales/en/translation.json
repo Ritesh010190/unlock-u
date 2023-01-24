@@ -1338,9 +1338,13 @@
 	"allowToPostBy":"Allow To Post By",
 	"defaultLable":"Default",
 	"commentDelete":"Are you sure you want to delete the comment?",
+	"recognition":"Recognition",
+	"addBadge":"Add Badge",
 	"likeLevel":"Like",
 	"beTheFirstToReact":"Be the first one to react",
 	"isManagerGaveRating": "One or more users manager assessment was previously submitted, the latest responses would be updated for them",
+	"BadgeLogoDelete": "Badge image has been deleted successfully!",
+	"uploadBadgeImage":"Upload Badge Image",
 	"oneOnOneWith":"1-on-1 with",
 	"loginSuccess": "User Login Successfully",
 	"enterUsername": "Please enter username",
@@ -1348,5 +1352,6 @@
 	"enterPassword": "Please enter password",
 	"sendLink": "Send Link",
 	"oneTimePassword": "One Time Password",
-	"emailNotValid" : "Email is not valid"
+	"emailNotValid" : "Email is not valid",
+	"addedByAdmin" : "Added by Admin"
 }

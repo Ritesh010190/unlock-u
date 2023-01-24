@@ -46,7 +46,6 @@ import AlertDialog from '../../../Common/Dialog';
 import LinearLoader from '../../../Common/Loader';
 import { supportModulePerform } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
-import { RecognizeSetting } from '../Recognize';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {

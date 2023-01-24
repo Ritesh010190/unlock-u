@@ -23,7 +23,8 @@ import {
 	getManageOrgListAPI,
 	addBulkTeamUploadAPI,
 	getManageBadgesAPI,
-	addBadgesAPI
+	addBadgesAPI,
+	badgesStatusApi
 
 } from '../services/OrgService';
 import { showLoader } from './common';
@@ -99,15 +100,20 @@ export const getOrganization = (data) => {
 };
 
 export const addManageBadges = (data, type) => {
-	return (dispatch) => {
-		dispatch(addBadgesAPI());
-		return type === 'editChild' ? updateChildAPI(data) : addChildAPI(data);
+	return () => {
+		return addBadgesAPI(data);
 	};
 };
 
 export const getManageBadges = (data) => {
 	return () => {
 		return getManageBadgesAPI(data);
+	};
+};
+
+export const manageBadgesStatus = (data, type) => {
+	return () => {
+		return badgesStatusApi(data);
 	};
 };
 

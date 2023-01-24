@@ -1,0 +1,92 @@
+import React, { Fragment, useState } from 'react';
+import { Box, Tab, Tabs } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import { PerformanceReview } from './PerformanceReview';
+import { RecognizeSettings } from './Recognize/RecognizeSettings';
+import PropTypes from 'prop-types';
+import { CoreValuesIcon, PerformReviewRolesIcon } from '../../../config/svg/CommonSvgIcon';
+import { updateCurrenTabSelection } from '../../../action/adminSettings';
+import { useDispatch } from 'react-redux';
+
+export const SettingsTabPanel: React.FC<any> = (props: any) => {
+	const { children, value, index, ...other } = props;
+
+	return (
+		<Box
+			role='tabpanel'
+			hidden={value !== index}
+			id={`settings-tab-${index}`}
+			aria-labelledby={`settings-tab-${index}`}
+			{...other}
+		>
+			{value === index && <Box p={0}>{children}</Box>}
+		</Box>
+	);
+};
+
+SettingsTabPanel.propTypes = {
+	children: PropTypes.node,
+	index: PropTypes.any.isRequired,
+	value: PropTypes.any.isRequired,
+};
+
+function a11yProps(index: number) {
+	return {
+		id: `settings-tabpanel-${index}`,
+		'aria-controls': `settings-tabpanel-${index}`,
+	};
+}
+
+export const Settings: React.FC<any> = (props: any) => {
+	const {
+		settingDropdownSelected,
+		setSettingDropdownSelected,
+		setOpenAssessmentForm,
+		openAssessmentForm,
+		setAssessmentTabSelected,
+		assessmentTabSelected,
+		setOpenRecognizeDrawer,
+		openRecognizeDrawer,
+	} = props;
+	const { t } = useTranslation();
+	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const dispatch = useDispatch();
+
+	const handleTabChange = (event: any, newValue: Number) => {
+		setTabSelected(newValue);
+		dispatch(updateCurrenTabSelection(newValue === 1 ? 'recognize' : 'performReview'));
+	};
+	return (
+		<Box className='settings-page-area'>
+			<Tabs
+				className='okr-tab-button settings-grey-tab'
+				value={tabSelected}
+				onChange={handleTabChange}
+				aria-label='Admin Tabs'
+			>
+				<Tab label={t('performReviewLevel')} value={0} {...a11yProps(0)} />
+				<Tab label={t('recognition')} value={1} {...a11yProps(1)} />
+			</Tabs>
+			<Box className='competency-tab-panel-wrap'>
+				<SettingsTabPanel value={tabSelected} index={0}>
+					<PerformanceReview
+						{...props}
+						settingDropdownSelected={settingDropdownSelected}
+						setSettingDropdownSelected={setSettingDropdownSelected}
+						setOpenAssessmentForm={setOpenAssessmentForm}
+						openAssessmentForm={openAssessmentForm}
+						setAssessmentTabSelected={setAssessmentTabSelected}
+						assessmentTabSelected={assessmentTabSelected}
+					/>
+				</SettingsTabPanel>
+				<SettingsTabPanel value={tabSelected} index={1}>
+					<RecognizeSettings
+						{...props}
+						setOpenRecognizeDrawer={setOpenRecognizeDrawer}
+						openRecognizeDrawer={openRecognizeDrawer}
+					/>
+				</SettingsTabPanel>
+			</Box>
+		</Box>
+	);
+};

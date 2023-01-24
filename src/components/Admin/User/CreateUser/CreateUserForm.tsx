@@ -444,7 +444,6 @@ export const CreateUserForm: React.FC<any> = (props) => {
 									/>
 								)}
 							/>
-							{console.log(reportingToOptions)}
 							{(!isTrialVersion() || isEditForm === true) && (
 								<Box
 									className={`field-col2 ${

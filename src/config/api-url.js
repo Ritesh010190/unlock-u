@@ -86,9 +86,9 @@ export const GET_ORGANIZATION = `${UserManagement}/Organisation/GetOrganisationB
 export const UPDATE_ORGANIZATION = `${UserManagement}/Organisation/EditOrganisation`;
 export const ADD_CHILD = `${UserManagement}/Organisation/AddChildOrganisation`;
 export const EDIT_CHILD = `${UserManagement}/Organisation/EditChildOrganisation`;
-export const GET_MANAGE_BADGES = `${UserManagement}/Organisation/GetOrganisationById`;
-export const ADD_BADGES = `${UserManagement}/api/Recognition`;
-
+export const GET_MANAGE_BADGES = `${UserManagement}/Recognition/getallcategory`;
+export const ADD_BADGES = `${UserManagement}/Recognition/createcategory`;
+export const BADGES_STATUS = `${UserManagement}/Recognition/isrecognitioncategory`;
 
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
 export const UPLOAD_LOGO = `${TeamManagement}/teams/UploadLogo`;
