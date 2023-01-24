@@ -34,6 +34,9 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 		minDateValue,
 		maxDateValue,
 		completeByMinDateValue,
+		setIsPerformanceFormEdited,
+		openUserDrawer,
+		setOpenUserDrawer,
 	} = props;
 
 	const { t } = useTranslation();
@@ -68,7 +71,6 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 			: staticData
 	);
 	const [localArrList, setLocalArrList] = useState<any>({ selectedUser: [], raisedForId: [] });
-	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '' });
 	/*
 	useEffect(() => {
 		if (type !== 'Add' && editableDetails) {
@@ -101,6 +103,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 	*/
 	const handleDrawerClose = (event: any, type: string) => {
 		if (type === 'exclude') {
+			setIsPerformanceFormEdited(true);
 			setExcludedUseList(localArrList);
 			setPerformanceFormData({
 				...performanceFormData,
@@ -220,6 +223,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 											type: '',
 										});
 										setCompleteBy(range);
+										setIsPerformanceFormEdited(true);
 									}
 								}}
 								isDateRangeTextFieldVisible={true}
