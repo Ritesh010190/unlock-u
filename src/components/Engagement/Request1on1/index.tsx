@@ -887,6 +887,10 @@ export const Request1on1 = (props: any) => {
 				const details: any = await getNotesAndTaskDetails(record);
 				setOpenLaunchForm({
 					...openLaunchForm,
+					details: { ...openLaunchForm?.details, tasksDetails: null },
+				});
+				setOpenLaunchForm({
+					...openLaunchForm,
 					details: { ...details, isTaskAddUpdated: true },
 				});
 				// taskDeleted

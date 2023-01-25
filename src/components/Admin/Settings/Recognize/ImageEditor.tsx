@@ -105,7 +105,7 @@ export const ImageEditor: React.FC<any> = (props) => {
 								onChange={uploadImage}
 							/>
 						</div>
-						<Box>
+						{/* <Box>
 							{Boolean(image) ? (
 								<IconButton size='small' className='deleteIcon' onClick={() => setModalOpen(true)}>
 									<DeleteIcon />
@@ -131,7 +131,7 @@ export const ImageEditor: React.FC<any> = (props) => {
 									<DeleteIcon />
 								</Icon>
 							)}
-						</Box>
+						</Box> */}
 					</Box>
 					<Box className='profile-avatar-wrap'>
 						<Box className='profile-avatar'>
