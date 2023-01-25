@@ -28,6 +28,7 @@ import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { useSnackbar } from 'notistack';
 import { CreateCommentForm } from './CreateCommentForm';
 import AlertDialog from '../../Common/Dialog';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const CreateComment = (props: any) => {
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -58,8 +59,13 @@ export const CreateComment = (props: any) => {
 		setAnchorEl(null);
 	};
 	useEffect(() => {
-		getComments();
+		if (props.savedId > 0) {
+			getComments(1, 99999);
+		} else {
+			getComments();
+		}
 	}, []);
+
 	const getComments = async (pageIndex = 1, pageSize = 10) => {
 		setEditEditId(0);
 		const response: any = await dispatch(
@@ -74,6 +80,16 @@ export const CreateComment = (props: any) => {
 					setCommentsListData([...commentsListData, ...response.data.entity.commentDetailResponses]);
 				} else if (response.data.entity.commentDetailResponses === null) {
 					setCommentsListData([]);
+				}
+			}
+
+			//comment highlight
+			let recognitionCommentHighlight: any = getLocalStorageItem('recognitionCommentHighlight');
+			if (Boolean(recognitionCommentHighlight)) {
+				recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
+				const selectedEl = document.getElementById(`${'commentPost-' + recognitionCommentHighlight.commentDetailsId}`);
+				if (selectedEl) {
+					selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
 				}
 			}
 		} else {
@@ -108,7 +124,7 @@ export const CreateComment = (props: any) => {
 				variant: 'success',
 				autoHideDuration: 5000,
 			});
-			props.getAllOrgRecognize(1,10,props.isMyPost);
+			props.getAllOrgRecognize(1, 10, props.isMyPost);
 			getComments();
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -143,8 +159,12 @@ export const CreateComment = (props: any) => {
 							)}
 						</Box>
 					</Box>
-					<CreateCommentForm getComments={getComments} recognitionId={props.recognitionId}
-					 getAllOrgRecognize={props.getAllOrgRecognize} isMyPost={props.isMyPost}/>
+					<CreateCommentForm
+						getComments={getComments}
+						recognitionId={props.recognitionId}
+						getAllOrgRecognize={props.getAllOrgRecognize}
+						isMyPost={props.isMyPost}
+					/>
 				</Box>
 			)}
 			{commentsListData.length > 0 &&
@@ -174,7 +194,8 @@ export const CreateComment = (props: any) => {
 								getComments={getComments}
 								commentsData={commentsData}
 								recognitionId={props.recognitionId}
-								getAllOrgRecognize={props.getAllOrgRecognize} isMyPost={props.isMyPost}
+								getAllOrgRecognize={props.getAllOrgRecognize}
+								isMyPost={props.isMyPost}
 							/>
 						</Box>
 					) : (
@@ -195,12 +216,18 @@ export const CreateComment = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='recog-post-box'>
-								<Box className='recog-post-box-inner'>
+								<Box
+									className={`${
+										props.savedId === commentsData.commentDetailsId
+											? 'recog-post-box-inner highlight'
+											: 'recog-post-box-inner'
+									}`}
+								>
 									<Box className='recog-post-head'>
 										<Box className='recog-post-head-left'>
 											<Typography>{commentsData.fullName}</Typography>
 											<Typography variant='h6' className='font-weight-normal'>
-											{commentsData.updatedOn ? getTime(commentsData.updatedOn) : getTime(commentsData.createdOn)}
+												{commentsData.updatedOn ? getTime(commentsData.updatedOn) : getTime(commentsData.createdOn)}
 											</Typography>
 										</Box>
 										<Box className='recog-post-head-right'>
@@ -226,9 +253,11 @@ export const CreateComment = (props: any) => {
 																<ListItemText primary={t('editLabel')} />
 															</ListItem>
 
-															<ListItem onClick={() => {
-																		handleDeleteComment(commentsData);
-																	}}>
+															<ListItem
+																onClick={() => {
+																	handleDeleteComment(commentsData);
+																}}
+															>
 																<ListItemAvatar>
 																	<DeleteIcon />
 																</ListItemAvatar>
@@ -240,7 +269,10 @@ export const CreateComment = (props: any) => {
 											)}
 										</Box>
 									</Box>
-									<Box className='recog-post-content long-text'>
+									<Box
+										className='recog-post-content long-text'
+										id={`${'commentPost-' + commentsData.commentDetailsId}`}
+									>
 										<Typography
 											variant='h5'
 											className='font-weight-normal'
