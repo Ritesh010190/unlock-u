@@ -14,6 +14,7 @@ export const EmployeeSearch = (props: any) => {
 		team: false,
 		roleId: false,
 	});
+
 	let userDetail = getUserDetails();
 
 	const searchReportingTo = async (value: string) => {
@@ -53,6 +54,7 @@ export const EmployeeSearch = (props: any) => {
 				blurCalled={(value: any) => {
 					setReportingToOptions([]);
 				}}
+				blurInputOnSelect={true}
 				isMulti={true}
 				customFilter={() => {}}
 				placeHolder={t('recognizePostPlaceholder')}

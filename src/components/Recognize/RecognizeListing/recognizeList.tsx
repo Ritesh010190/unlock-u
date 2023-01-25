@@ -435,7 +435,7 @@ export const RecognizeList = (props: any) => {
 											</Box>
 										</Box>
 									</Box>
-									{recognizeData.totalLikeCount === 0 && (
+									{recognizeData.totalLikeCount === 0 && recognizeData.recognitionId !== commentRecognizationId && (
 										<Box className='recog-post-note'>
 											<Typography variant='h6' className='font-weight-normal'>
 												{t('beTheFirstToReact')}
