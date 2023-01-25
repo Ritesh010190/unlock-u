@@ -140,6 +140,9 @@
 							padding: 25px 25px 15px;
 							background: $color-white;
 							@include border-radius(6px);
+							&.highlight { 
+								background: $color-okr-highlighter;
+							}
 							.recog-post-head {
 								margin-bottom: 15px;
 								@include flex;
