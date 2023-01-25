@@ -25,8 +25,12 @@ import {
 } from '../../../action/perform';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
-import { showLoader } from '../../../action/common';
+import { DownloadIcon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
+import {
+	performanceAssessmentDetailedStatusReport,
+	performanceAssessmentQuickStatusReport,
+	showLoader,
+} from '../../../action/common';
 import { Item } from '@syncfusion/ej2-react-navigations';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
@@ -51,7 +55,7 @@ import { supportModuleAlign } from '../../Admin/AdminConstant';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 
 export const TeamsAssessment = (props: any) => {
-	const { tabSelected, cycleData, handleOneOnOneClick } = props;
+	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const {
 		teamAssessmentResponse,
@@ -81,6 +85,7 @@ export const TeamsAssessment = (props: any) => {
 	const [isFinalRating, setIsFinalRating] = useState(false);
 	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
 	const [listFilter, setListFilters] = useState<any>([]);
+	const [isDownloadIconDisabled, setIsDownloadIconDisabled] = useState<boolean>(false);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
@@ -366,6 +371,42 @@ export const TeamsAssessment = (props: any) => {
 		}
 	};
 
+	const performanceAssessmentReport = async (type: number) => {
+		try {
+			/**
+			 * type = 1 for Quick Report
+			 * type = 2 for Detailed Report
+			 */
+			setIsDownloadIconDisabled(true);
+			setLoader && setLoader(true);
+			const performanceCycleId = performanceCycle?.performanceCycleId || 0;
+			const requestParam = `empId=${userDetail?.employeeId}&performanceCycleId=${performanceCycleId}`;
+			let response: any = null;
+			if (type === 1) {
+				response = await dispatch(performanceAssessmentQuickStatusReport(requestParam));
+			} else if (type === 2) {
+				response = await dispatch(performanceAssessmentDetailedStatusReport(requestParam));
+			}
+			if (response) {
+				const defaultName =
+					type === 1 ? 'PerformanceAssessmentQuickStatusReport.xlsx' : 'PerformanceAssessmentDetailedStatusReport.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			setLoader && setLoader(false);
+			setIsDownloadIconDisabled(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
 	return (
 		<>
 			{!showAssessment && showMultipleFinalAssessment && (
@@ -420,39 +461,54 @@ export const TeamsAssessment = (props: any) => {
 							) : (
 								<>
 									<Box className='my-teams-assessment-head'>
-										{performanceAlert?.isAlert ? (
-											<Typography className='alert-text' variant='h6'>
-												{performanceAlert.remainingDaysMessage && (
-													<>
-														<AlertInfoIcon /> {performanceAlert.remainingDaysMessage}
-													</>
-												)}
-											</Typography>
+										<Box className='my-teams-assessment-head-left'>
+											{performanceAlert?.isAlert ? (
+												<Typography className='alert-text' variant='h6'>
+													{performanceAlert.remainingDaysMessage && (
+														<>
+															<AlertInfoIcon /> {performanceAlert.remainingDaysMessage}
+														</>
+													)}
+												</Typography>
+											) : (
+												<></>
+											)}
+											<List disablePadding>
+												{listFilter.length > 0 &&
+													listFilter.map((item: any, index: any) => (
+														<ListItem key={index}>
+															<OKRButton
+																disabled={performanceRoleId === item.performanceRoleId}
+																className={
+																	performanceRoleId === item.performanceRoleId
+																		? 'filter-grey-btn active'
+																		: 'filter-grey-btn'
+																}
+																handleClick={(e) => handleTeamFilter(e, item)}
+																text={
+																	<>
+																		{item.performanceRoleName}
+																		<span className='count'> {item.employeeCount}</span>
+																	</>
+																}
+															/>
+														</ListItem>
+													))}
+											</List>
+										</Box>
+										{performanceCycle?.performanceCycleId ? (
+											<Box className='my-teams-assessment-head-right'>
+												<OKRButton
+													disabled={isDownloadIconDisabled}
+													handleClick={() => performanceAssessmentReport(2)}
+													className='btn-circle-white'
+													icon={<DownloadIcon />}
+													title={t('downloadReport')}
+												/>
+											</Box>
 										) : (
 											<></>
 										)}
-										<List disablePadding>
-											{listFilter.length > 0 &&
-												listFilter.map((item: any, index: any) => (
-													<ListItem key={index}>
-														<OKRButton
-															disabled={performanceRoleId === item.performanceRoleId}
-															className={
-																performanceRoleId === item.performanceRoleId
-																	? 'filter-grey-btn active'
-																	: 'filter-grey-btn'
-															}
-															handleClick={(e) => handleTeamFilter(e, item)}
-															text={
-																<>
-																	{item.performanceRoleName}
-																	<span className='count'> {item.employeeCount}</span>
-																</>
-															}
-														/>
-													</ListItem>
-												))}
-										</List>
 									</Box>
 									<TableContainer className='team-assessment-listing'>
 										{userList && userList.length > 0 ? (
