@@ -141,7 +141,7 @@
 							background: $color-white;
 							@include border-radius(6px);
 							&.highlight { 
-								background: $color-okr-highlighter;
+								background: $color-okr-highlighter !important;
 							}
 							.recog-post-head {
 								margin-bottom: 15px;
