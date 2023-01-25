@@ -300,7 +300,6 @@ export const FREE_TRIAL_DOMAIN = `${OkrTrialEnv}/check-domain`;
 export const FREE_TRIAL_PASSWORD = `${OkrTrialEnv}/check-password`;
 export const OKR_TENANTS_DETAILS = `${OkrTrialEnv}/tenantDetails`;
 
-
 // About Us
 export const GET_VERSION_DETAILS = `${versionDetails}/Copyright`;
 
@@ -386,3 +385,9 @@ export const GET_ALL_FAME_BADGES = `${okrConversation}/recognition/mywalloffame`
 export const GET_LIKE_RECOGNIZE = `${okrConversation}/recognition/RecognitionLike`;
 export const GET_TEAMS_BY_EMP = `${okrConversation}/recognition/getteamsbyempid`;
 export const GET_TEAMS_BY_RECOG = `${okrConversation}/recognition/recognitionbyteamid`;
+
+/**
+ * API URL Performance Assessment Reports
+ */
+export const ASSESSMENT_QUICK_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-quick-report`;
+export const ASSESSMENT_DETAILED_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-detail-report`;
