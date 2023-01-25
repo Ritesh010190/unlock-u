@@ -6,10 +6,16 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { DownloadReportIcon } from '../../../config/svg/CommonSvg';
 import { CSVLink } from 'react-csv';
 import { Fragment } from 'react';
+import { useDispatch } from 'react-redux';
+import {
+	performanceAssessmentDetailedStatusReport,
+	performanceAssessmentQuickStatusReport,
+} from '../../../action/common';
 
 export default function DownloadReports(props) {
 	let { currentYear } = getQuarterStartEnd();
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -26,6 +32,7 @@ export default function DownloadReports(props) {
 	const [statusReportData, setStatusReportData] = useState([]);
 	const [quarterReportData, setQuarterReportData] = useState([]);
 	const [progressReportData, setProgressReportData] = useState([]);
+	const [assessmentLoader, setAssessmentLoader] = useState(0);
 
 	const statusReport = async () => {
 		if (!statusLoader) {
@@ -37,8 +44,8 @@ export default function DownloadReports(props) {
 					const url = window.URL.createObjectURL(new Blob([r.data]));
 					const link = document.createElement('a');
 					link.href = url;
-					var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
-					var matches = filenameRegex.exec(r.headers['content-disposition']);
+					const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+					const matches = filenameRegex.exec(r.headers['content-disposition']);
 					link.setAttribute('download', matches && matches.length > 0 ? matches[1] : 'EngagementReport.xlsx');
 					document.body.appendChild(link);
 					link.click();
@@ -59,8 +66,8 @@ export default function DownloadReports(props) {
 					const url = window.URL.createObjectURL(new Blob([r.data], { type: 'application/vnd.ms-excel' }));
 					const link = document.createElement('a');
 					link.href = url;
-					var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
-					var matches = filenameRegex.exec(r.headers['content-disposition']);
+					const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+					const matches = filenameRegex.exec(r.headers['content-disposition']);
 					link.setAttribute('download', matches && matches.length > 0 ? matches[1] : 'Org_Report.xlsx');
 					document.body.appendChild(link);
 					link.click();
@@ -94,8 +101,8 @@ export default function DownloadReports(props) {
 					const url = window.URL.createObjectURL(new Blob([r.data]));
 					const link = document.createElement('a');
 					link.href = url;
-					var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
-					var matches = filenameRegex.exec(r.headers['content-disposition']);
+					const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+					const matches = filenameRegex.exec(r.headers['content-disposition']);
 					link.setAttribute('download', matches && matches.length > 0 ? matches[1] : 'Feedback.xlsx');
 					document.body.appendChild(link);
 					link.click();
@@ -103,6 +110,35 @@ export default function DownloadReports(props) {
 					setFeedbackLoader(0);
 				})
 				.catch((e) => console.log(e));
+		}
+	};
+	const performanceAssessmentReport = async (type) => {
+		try {
+			setAssessmentLoader(type);
+			const performanceCycleId = 0;
+			const requestParam = `empId=0&performanceCycleId=${performanceCycleId}`;
+			let response = null;
+			if (type === 1) {
+				response = await dispatch(performanceAssessmentQuickStatusReport(requestParam));
+			} else if (type === 2) {
+				response = await dispatch(performanceAssessmentDetailedStatusReport(requestParam));
+			}
+			if (response) {
+				const defaultName =
+					type === 1 ? 'PerformanceAssessmentQuickStatusReport.xlsx' : 'PerformanceAssessmentDetailedStatusReport.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			setAssessmentLoader(0);
+		} catch (error) {
+			console.error(error);
 		}
 	};
 
@@ -242,6 +278,46 @@ export default function DownloadReports(props) {
 										</Box>
 									)}
 									<Typography variant='button'>{t('orgPersonalFeedbackReport')}</Typography>
+								</MenuItem>
+							) : (
+								<></>
+							)}
+							{userDetail.roleId === 1 ? (
+								<MenuItem
+									className='reports-download'
+									onClick={() => {
+										performanceAssessmentReport(1);
+									}}
+								>
+									<DownloadReportIcon />
+									{assessmentLoader === 1 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+									<Typography variant='button'>{t('assessmentQuickReport')}</Typography>
+								</MenuItem>
+							) : (
+								<></>
+							)}
+							{userDetail.roleId === 1 ? (
+								<MenuItem
+									className='reports-download'
+									onClick={() => {
+										performanceAssessmentReport(2);
+									}}
+								>
+									<DownloadReportIcon />
+									{assessmentLoader === 2 && (
+										<Box className='spinner'>
+											<Box className='bounce1'></Box>
+											<Box className='bounce2'></Box>
+											<Box className='bounce3'></Box>
+										</Box>
+									)}
+									<Typography variant='button'>{t('assessmentDetailedReport')}</Typography>
 								</MenuItem>
 							) : (
 								<></>

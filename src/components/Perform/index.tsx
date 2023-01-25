@@ -154,6 +154,7 @@ export const Perform = (props: any) => {
 							cycleData={performanceCycle}
 							tabSelected={tabSelected}
 							handleOneOnOneClick={handleOneOnOneClick}
+							setLoader={setLoader}
 						/>
 					)}
 				</PerformTabPanel>

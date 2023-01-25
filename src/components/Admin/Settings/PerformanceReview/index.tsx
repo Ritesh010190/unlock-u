@@ -135,6 +135,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					setEditableDetails(null);
 					setSelectedTemplateDetails([]);
 					setSelectedCoreValueTemplateDetails([]);
+					setIsPerformanceFormEdited(false);
 				}
 			}
 		}
@@ -914,6 +915,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				setEditableDetails(null);
 				setSelectedTemplateDetails([]);
 				setSelectedCoreValueTemplateDetails([]);
+				setIsPerformanceFormEdited(false);
 			}
 
 			setModalPerformanceProps({ open: false, message: '', details: '' });
