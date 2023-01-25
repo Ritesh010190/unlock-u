@@ -19,8 +19,6 @@ import { WithoutHttpDefaultOrigin } from '../config/constant';
 
 const msalInstance = new PublicClientApplication(msalConfig);
 const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
-const isSSO = getLocalStorageItem('isSSO');
-
 let myToken = '';
 
 axios.interceptors.request.use((req) => {
@@ -46,6 +44,7 @@ axios.interceptors.response.use(
 		} else if (error.response.status === 403) {
 			window.location = '/forbidden';
 		} else if (error.response.status === 401 && !originalRequest._retry) {
+			const isSSO = getLocalStorageItem('isSSO');
 			if (isSSO === 'false') {
 				return new Promise(function (resolve, reject) {
 					refreshTokenDbLogin(originalRequest, 'resp', resolve, reject);
@@ -212,6 +211,7 @@ export const request = async (path, data, method, axiosConfig) => {
 	if (loginRequired && userDetail) {
 		if (!Boolean(token) || tokenExpTime <= toDate(Date.now())) {
 			try {
+				const isSSO = getLocalStorageItem('isSSO');
 				if (isSSO === 'false') {
 					const response = await refreshTokenDbLoginPreRequest();
 					if (response) {

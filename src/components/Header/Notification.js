@@ -377,6 +377,17 @@ export default function Notification(props) {
 		history.push(PERFORM);
 	};
 	const handleRecognizeNotification = (item) => {
+		const itemArray = item.url && item.url.split('/');
+		const recognitionId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+		if (item?.url.toLowerCase().includes('recognize') && parseInt(recognitionId) > 0) {
+			setLocalStorageItem(
+				'recognitionHighlight',
+				JSON.stringify({
+					recognitionId: recognitionId,
+				})
+			);
+		}
+
 		handleReadNotification(item);
 		dispatch(currentDashboardTab(0));
 		dispatch(updateRoute(RECOGNIZE));
@@ -986,20 +997,20 @@ export default function Notification(props) {
 		}
 		return false;
 	};
+
 	const checkRecognizeNotification = (notification) => {
-	/* 	const itemArray = notification.url && notification.url.split('/');
-		if (itemArray && itemArray.length > 1) {
-			let flag = false;
-			if (notification.url && notification.url.includes('recognize')) {
-				flag = true;
-			} else {
-				flag = false;
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray) {
+			if (itemArray.length > 1) {
+				let flag = false;
+				if (notification.url && notification.url.includes('recognize')) {
+					flag = true;
+				} else {
+					flag = false;
+				}
+				return flag;
 			}
-			return flag;
-		} */
-		if (notification.url && notification.url.includes('recognize')) {
-			return true;
-		} 
+		}
 		return false;
 	};
 
@@ -1298,7 +1309,7 @@ export default function Notification(props) {
 								{getTime(item.updatedOn)}
 							</Typography>
 						</ListItemText>
-					): checkRecognizeNotification(item) ? (
+					) : checkRecognizeNotification(item) ? (
 						<ListItemText onClick={(e) => handleRecognizeNotification(item)}>
 							<Typography
 								id={`notification-msg-${item.id}`}
