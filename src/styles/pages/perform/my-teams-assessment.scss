@@ -4,6 +4,10 @@
 	padding: 20px 0;
 	@include flex;
 	@include align-items(center);
+	@include justify-content(space-between);
+	.my-teams-assessment-head-left {
+		@include flex;
+	}
 	.MuiTypography-root.alert-text {
 		margin-right: 40px;
 	}

@@ -1,4 +1,4 @@
-import { getRequest, postRequest, putRequest } from '../config/auth';
+import { downloadXLSFile, getRequest, postRequest, putRequest } from '../config/auth';
 import {
 	CYCLE_DETAILS,
 	IMPORT_CYCLE_DETAILS,
@@ -11,6 +11,8 @@ import {
 	GET_RECOMMENDED_COURSES,
 	DASHBOARD_WIDGET_DATA,
 	DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE,
+	ASSESSMENT_QUICK_STATUS_REPORT,
+	ASSESSMENT_DETAILED_STATUS_REPORT,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -35,3 +37,10 @@ export const getRecommendedCoursesApi = (data) => postRequest(`${GET_RECOMMENDED
 export const getDashboardWidgetDataApi = (data) => getRequest(`${DASHBOARD_WIDGET_DATA}`);
 export const getLandingFeedbackRequest1On1CountApi = (data) =>
 	getRequest(`${DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE}?employeeId=${data}`);
+/**
+ * API Performance Assessment Reports
+ */
+export const performanceAssessmentQuickStatusReportAPI = (data) =>
+	downloadXLSFile(`${ASSESSMENT_QUICK_STATUS_REPORT}?${data}`, data);
+export const performanceAssessmentDetailedStatusReportAPI = (data) =>
+	downloadXLSFile(`${ASSESSMENT_DETAILED_STATUS_REPORT}?${data}`, data);

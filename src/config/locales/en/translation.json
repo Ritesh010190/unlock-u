@@ -1037,6 +1037,8 @@
 	"ownerProgressNotes": "You can still contribute to the overall progress.",
 	"directPersonalFeedbackReport": "Direct Reports' Feedback Report",
 	"orgPersonalFeedbackReport": "Feedback Report",
+	"assessmentQuickReport": "Performance Assessment Quick Status Report",
+	"assessmentDetailedReport": "Performance Assessment Detailed Status Report",
 	"peoplePersonalFeedback": "{{name}}'s Feedback",
 	"importOkrsLevel": "Copy OKRs",
 	"importObjLevel": "Copy OKRs",

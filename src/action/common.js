@@ -12,6 +12,8 @@ import {
 	getRecommendedCoursesApi,
 	getDashboardWidgetDataApi,
 	getLandingFeedbackRequest1On1CountApi,
+	performanceAssessmentQuickStatusReportAPI,
+	performanceAssessmentDetailedStatusReportAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -342,5 +344,18 @@ export const getDashboardWidgetsData = (data) => {
 export const getLandingFeedbackRequest1On1Count = (data) => {
 	return () => {
 		return getLandingFeedbackRequest1On1CountApi(data);
+	};
+};
+/**
+ * API Call for Performance Assessment Reports
+ */
+export const performanceAssessmentQuickStatusReport = (data) => {
+	return () => {
+		return performanceAssessmentQuickStatusReportAPI(data);
+	};
+};
+export const performanceAssessmentDetailedStatusReport = (data) => {
+	return () => {
+		return performanceAssessmentDetailedStatusReportAPI(data);
 	};
 };
