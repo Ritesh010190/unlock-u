@@ -65,10 +65,14 @@ import { globalSearchAPIWithTeam } from '../../../action/search';
 import moment from 'moment';
 
 export const Request1on1 = (props: any) => {
-	const { selectedDateRange, isDateRangeChanged } = props;
+	const { selectedDateRange, isDateRangeChanged, tabSelected } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
+	const { isOneOnOneRefresh, isDashboardRefresh, isRecognizeRefresh } = useSelector(
+		(state: any) => state.signalRReducer
+	);
+
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 	const userDetail = getUserDetails();
 	const isDirectCall = getLocalStorageItem('requestOneOnOneRedirect')
@@ -148,6 +152,16 @@ export const Request1on1 = (props: any) => {
 
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [selectedDateRange]);
+
+	useEffect(() => {
+		if (isOneOnOneRefresh && tabSelected === Enums.THREE) {
+			console.log('Request1on1 ==> tabSelected ===> ', tabSelected);
+			console.log('Request1on1 ==> isOneOnOneRefresh ===> ', isOneOnOneRefresh);
+			console.log('Request1on1 ==> isDashboardRefresh ===> ', isDashboardRefresh);
+			console.log('Request1on1 ==> isRecognizeRefresh ===> ', isRecognizeRefresh);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isOneOnOneRefresh]);
 
 	useEffect(() => {
 		setNoShowAddIcon(false);

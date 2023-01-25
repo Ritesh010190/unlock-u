@@ -34,3 +34,18 @@ export const isNonDashboardUpdated = (data) => ({
 	type: actionTypes.IS_NON_DASHBOARD_UPDATED,
 	payload: data,
 });
+
+export const isOneOnOneRefresh = (data) => ({
+	type: actionTypes.IS_ONE_ON_ONE_REFRESH,
+	payload: data,
+});
+
+export const isDashboardRefresh = (data) => ({
+	type: actionTypes.IS_DASHBOARD_REFRESH,
+	payload: data,
+});
+
+export const isRecognizeRefresh = (data) => ({
+	type: actionTypes.IS_RECOGNIZE_REFRESH,
+	payload: data,
+});

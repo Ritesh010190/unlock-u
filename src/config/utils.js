@@ -6,12 +6,21 @@ import { DollarIcon, EuroIcon, NumbersIcon, PercentageIcon, PoundIcon, RupeeIcon
 import CryptoJS from 'crypto-js'; //imports
 import { Enums } from './enums';
 import ReactGA from 'react-ga';
-import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUpdated } from '../action/signalR';
+import {
+	showNotification,
+	updateDashboardProgress,
+	okrUpdated,
+	isNonDashboardUpdated,
+	isOneOnOneRefresh,
+	isDashboardRefresh,
+	isRecognizeRefresh,
+} from '../action/signalR';
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
 import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
 import { UNLOCKKEY } from './constant';
 import base64 from 'react-native-base64';
+import { DASHBOARD, ENGAGE, HOME, RECOGNIZE } from './app-url';
 
 const signalR = require('@microsoft/signalr');
 
@@ -835,8 +844,8 @@ export const nextOKRObjectToEdit = {
 };
 
 export const signalRConnection = (topicName) => {
-	const userDetail = localStorage.getItem('userDetail');
-	const userDetails = JSON.parse(userDetail || '{}');
+	// const userDetail = localStorage.getItem('userDetail');
+	// const userDetails = JSON.parse(userDetail || '{}');
 	let connection = new signalR.HubConnectionBuilder()
 		.withUrl(process.env.REACT_APP_SIGNALR_CONNECTION, {
 			transport: signalR.HttpTransportType.WebSockets,
@@ -854,12 +863,18 @@ export const signalRConnection = (topicName) => {
 			}
 			return false;
 		});
+		/**
+		 * TopicRecognition // For All User --- Refresh Recognize and Dashboard Tab
+		 * TopicRecognitionNotifications // notify bell Icon
+		 * TopicRequestOneToOne // Notify bell Icon and refresh 1-on-1 and Dashboard
+		 */
 		if (isCurrentUser) {
 			store.dispatch(showNotification(true));
 			if (
-				topicName === Enums.topicUpdateKrScore ||
-				topicName === Enums.topicAddContributor ||
-				topicName === Enums.topicDeleteOKR
+				[HOME].includes(window.location.pathname) &&
+				(topicName === Enums.topicUpdateKrScore ||
+					topicName === Enums.topicAddContributor ||
+					topicName === Enums.topicDeleteOKR)
 			) {
 				if (store.getState()) {
 					store.dispatch(updateDashboardProgress(true));
@@ -875,6 +890,22 @@ export const signalRConnection = (topicName) => {
 			) {
 				if (store.getState()) {
 					store.dispatch(isNonDashboardUpdated(true));
+				}
+			} else if ([DASHBOARD, RECOGNIZE].includes(window.location.pathname) && topicName === Enums.topicRecognition) {
+				if (store.getState()) {
+					store.dispatch(isRecognizeRefresh(true));
+					store.dispatch(isDashboardRefresh(true));
+				}
+			}
+			// else if (topicName === Enums.topicRecognitionNotifications) {
+			// 	if (store.getState()) {
+			// 		store.dispatch(isRecognizeRefresh(true));
+			// 	}
+			// }
+			else if ([DASHBOARD, ENGAGE].includes(window.location.pathname) && topicName === Enums.topicRequestOneToOne) {
+				if (store.getState()) {
+					store.dispatch(isOneOnOneRefresh(true));
+					store.dispatch(isDashboardRefresh(true));
 				}
 			}
 			return true;

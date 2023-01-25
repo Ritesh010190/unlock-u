@@ -6,6 +6,9 @@ const INITIAL_STATE = {
 	updatedOkr: {},
 	showRefreshOptionSnackBar: false,
 	isCalendarOpen: false,
+	isOneOnOneRefresh: false,
+	isDashboardRefresh: false,
+	isRecognizeRefresh: false,
 	appDrawerInfo: {
 		showRefreshOption: false,
 		isDrawerOpened: false,
@@ -51,7 +54,7 @@ export default function signalRReducer(state = INITIAL_STATE, action) {
 		case actionTypes.SHOW_REFRESH_SNACKBAR:
 			return {
 				...state,
-				showRefreshOptionSnackBar: action.payload,
+				showRefreshOptionSnackBar: action.payload, // Always false
 			};
 		case actionTypes.CALENDAR_OPEN_STATE:
 			return {
@@ -61,7 +64,22 @@ export default function signalRReducer(state = INITIAL_STATE, action) {
 		case actionTypes.IS_NON_DASHBOARD_UPDATED:
 			return {
 				...state,
-				showRefreshOptionSnackBar: action.payload,
+				showRefreshOptionSnackBar: action.payload, // Always true
+			};
+		case actionTypes.IS_ONE_ON_ONE_REFRESH:
+			return {
+				...state,
+				isOneOnOneRefresh: action.payload,
+			};
+		case actionTypes.IS_DASHBOARD_REFRESH:
+			return {
+				...state,
+				isDashboardRefresh: action.payload,
+			};
+		case actionTypes.IS_RECOGNIZE_REFRESH:
+			return {
+				...state,
+				isRecognizeRefresh: action.payload,
 			};
 		default:
 			return state;

@@ -85,7 +85,12 @@ export default function Header(props) {
 
 	//SignalR implement
 	useEffect(() => {
-		if (history.location.pathname === HOME && !props.isSignalRConnected && !props.fromTab) {
+		// console.log('Header ==> Values ===> ', history.location.pathname, props.isSignalRConnected, props.fromTab);
+		if (
+			[HOME, DASHBOARD, ENGAGE, RECOGNIZE].includes(history.location.pathname) &&
+			!props.isSignalRConnected &&
+			!props.fromTab
+		) {
 			props.signalRConnectionStatus(true);
 			signalRConnection(Enums.topicNotesTag);
 			signalRConnection(Enums.topicAddContributor);
@@ -101,6 +106,11 @@ export default function Header(props) {
 			signalRConnection(Enums.topicFeedbackOneOnOne);
 			signalRConnection(Enums.topicUpdateKrScore);
 			signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
+
+			// Added new topic for new modules
+			signalRConnection(Enums.topicRecognition);
+			signalRConnection(Enums.topicRecognitionNotifications);
+			signalRConnection(Enums.topicRequestOneToOne);
 		}
 
 		// signalRConnection(Enums.topicSignalR);
