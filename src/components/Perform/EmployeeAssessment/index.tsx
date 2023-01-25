@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { getUserDetails, getUserName } from '../../../config/utils';
+import { checkUnSavePopUpVisible, getUserDetails, getUserName } from '../../../config/utils';
 import { getEmployeeAssessmentList, getIsUserExluded } from '../../../action/perform';
 import { AssessmentHeader } from '../Common/AssessmentHeader';
 import { AssessmentQuestion } from '../Common/AssessmentQuestion';
@@ -50,9 +50,15 @@ export const EmployeeAssessment = (props: any) => {
 	}, [isFormEdited]);
 
 	const handleClickOutside = (event: any) => {
-		if (ref.current && (ref1.current?.contains(event.target) ||
-			ref2.current?.contains(event.target) ||
-			!ref.current?.contains(event.target) || event.target.id === 'back-btn') && isFormEdited) {
+		if (
+			ref.current &&
+			(ref1.current?.contains(event.target) ||
+				ref2.current?.contains(event.target) ||
+				!ref.current?.contains(event.target) ||
+				event.target.id === 'back-btn') &&
+			checkUnSavePopUpVisible(event) &&
+			isFormEdited
+		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();

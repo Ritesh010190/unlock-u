@@ -63,7 +63,7 @@ export const Engagement = (props) => {
 
 	return (
 		<>
-			<Box className='page-subheader page-engagement-subheader' id='page-engagement-subheader'>
+			<Box className='page-subheader page-subheader-notification' id='page-engagement-subheader'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
 						<Box className='page-subheader-title'>

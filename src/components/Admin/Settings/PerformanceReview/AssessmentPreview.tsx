@@ -57,7 +57,7 @@ export const AssessmentPreview: React.FC<any> = (props: any) => {
 	return (
 		<Box className='assessment-preview-area'>
 			<Box className='assessment-preview-head'>
-				<Typography variant='h2'>{t('annualPerformanceReview')}</Typography>
+				<Typography variant='h2'>{assessmentPreview?.details?.name || t('annualPerformanceReview')}</Typography>
 				<Typography variant='body2'>{t('performanceReviewForm')}</Typography>
 			</Box>
 			<Box className='assessment-preview-list'>

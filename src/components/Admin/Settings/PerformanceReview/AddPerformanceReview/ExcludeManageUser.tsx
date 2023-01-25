@@ -16,8 +16,7 @@ import { performanceCycleIncludeEmployee } from '../../../../../action/adminSett
 import { useSnackbar } from 'notistack';
 
 export const ExcludeManageUser: React.FC<any> = (props: any) => {
-	const { excludedUseList, setExcludedUseList, drawerType, type, editableDetails, localArrList, setLocalArrList } =
-		props;
+	const { excludedUseList, drawerType, type, editableDetails, localArrList, setLocalArrList } = props;
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -71,12 +70,6 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 				selectedUser: allUser,
 				raisedForId: allUserIds,
 			});
-
-			// setExcludedUseList(() => ({
-			// 	...excludedUseList,
-			// 	selectedUser: allUser,
-			// 	raisedForId: allUserIds,
-			// }));
 		}
 	};
 	const removeUser = async (e: any, record: any) => {
@@ -104,12 +97,6 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 			selectedUser: user,
 			raisedForId: [...userIds.map((item: any) => item.employeeId)],
 		});
-
-		// setExcludedUseList({
-		// 	...excludedUseList,
-		// 	selectedUser: user,
-		// 	raisedForId: [...userIds.map((item: any) => item.employeeId)],
-		// });
 	};
 
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {

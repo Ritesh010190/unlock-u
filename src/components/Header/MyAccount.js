@@ -154,9 +154,14 @@ export default function MyAccount(props) {
 
 	const logoutUser = () => {
 		const isAzureLogout = getLocalStorageItem('isAzureLogout');
+		const isDBLogout = getLocalStorageItem('isSSO');
+		if (isDBLogout === 'false') {
+			window.location.href = window.location.origin + '/logout';
+		} else {
+			window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
+		}
 		clearLocalStorage();
 		sessionStorage.clear();
-		window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
 	};
 
 	const resetPFData = () => {
@@ -174,7 +179,7 @@ export default function MyAccount(props) {
 						placement='right'
 					>
 						<IconButton
-							className='profile-btn'
+							className='profile-btn check-un-save'
 							type='button'
 							ref={anchorRef}
 							aria-controls={open ? 'menu-list-grow' : undefined}
@@ -182,9 +187,9 @@ export default function MyAccount(props) {
 							id='profile-btn'
 						>
 							{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
-								<Avatar src={userDetail.imagePath} />
+								<Avatar className='check-un-save' src={userDetail.imagePath} />
 							) : userDetail && userDetail.firstName ? (
-								<Avatar>{getUserName(userDetail)}</Avatar>
+								<Avatar className='check-un-save'>{getUserName(userDetail)}</Avatar>
 							) : (
 								<Avatar></Avatar>
 							)}

@@ -22,7 +22,7 @@ import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
-import { searchEmployee } from '../../../action/search';
+import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
 import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { useSnackbar } from 'notistack';
@@ -40,6 +40,9 @@ export const CreateCommentForm = (props: any) => {
 			setPostText(props.commentsData.comments);
 		}
 	}, [props.commentsData]);
+	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
+		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));
+	};
 	const saveComment = async () => {
 		
 		if (postText) {
@@ -50,7 +53,19 @@ export const CreateCommentForm = (props: any) => {
 				comments: postText,
 				moduleDetailsId: props.recognitionId,
 				recognitionImageRequests: [],
+				recognitionEmployeeTags: []
 			};
+			const elem = document.createElement('span');
+            elem.innerHTML = data.comments;
+            let tagged = elem.getElementsByClassName('tagged-name');
+            for (let i = 0; i < tagged.length; i++) {
+                let employeeId: any = tagged[i].getAttribute('rel');
+                if (employeeId) {
+                    data.recognitionEmployeeTags.push({
+                        employeeId: parseInt(employeeId),
+                    });
+                }
+            }
 			imageList.forEach((value: any) => {
 				if (postText.includes(value.filePath)) {
 					data.recognitionImageRequests.push({
@@ -100,6 +115,7 @@ export const CreateCommentForm = (props: any) => {
 							uploadType={'3'}
 							removedPlugins={enableTaggingWithImage}
 							uploadImage={true}
+							globalSearchAPIWithTeam={searchCustomEmployee}
 						/>
 					</Box>
 				</Box>

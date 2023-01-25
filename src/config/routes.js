@@ -39,7 +39,7 @@ import {
 	PERFORM,
 	RECOGNIZE,
 } from './app-url';
-import { updateRoute, changeCycleId } from '../action/common';
+import { updateRoute, changeCycleId, currentDashboardTab } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
 import Insight from '../containers/Insight';
@@ -267,9 +267,19 @@ export default function AppRoutes(props) {
 			setLocalStorageItem(
 				'redirectUrl',
 				JSON.stringify({
-					url: `Organization/${assessmentId}}`,
+					url: `perform/${assessmentId}}`,
 				})
 			);
+			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'recognize') {
+			//const assessmentId = Boolean(urlItem[1]) ? urlItem[1] : 0;
+			setLocalStorageItem(
+				'redirectUrl',
+				JSON.stringify({
+					url: `recognize`,
+				})
+			);
+			setLocalStorageItem('empId', empId);
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
@@ -349,7 +359,17 @@ export default function AppRoutes(props) {
 					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				} else if (urlType === 'perform') {
-					history.push('/perform');
+					setTimeout(() => {
+						store.dispatch(currentDashboardTab(0));
+						store.dispatch(updateRoute(PERFORM));
+					}, 3000);
+					history.push(PERFORM);
+				} else if (urlType === 'recognize') {
+					setTimeout(() => {
+						store.dispatch(currentDashboardTab(0));
+						store.dispatch(updateRoute(RECOGNIZE));
+					}, 3000);
+					history.push(RECOGNIZE);
 				}
 				setRedirectDetails(redirectUrl, empId, cycleId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
@@ -412,7 +432,8 @@ export default function AppRoutes(props) {
 		if (Boolean(redirectUrl)) {
 			//=== do not check
 		} else if (getLocalStorageItem('userDetail') && (url === '' || url === SECRET_LOGIN || url === '/')) {
-			history.push(HOME);
+			// history.push(HOME);
+			history.push(DASHBOARD);
 		} else {
 			if (VALID_ROUTES.findIndex((item) => item === url) === -1) {
 				clearLocalStorage();

@@ -5,20 +5,44 @@ import Logo from '../../../images/okr-logo.svg';
 import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
 import CatWalkImage from '../../../images/login5_catwalk.svg';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/pages/login/login.scss';
-import { clearLocalStorage } from '../../../services/StorageService';
+import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { getDecryptString, getEncryptString } from '../../../config/utils';
+import { CREATE_PASSWORD, FORGET_PASSWORD } from '../../../config/api-url';
+import LinearLoader from '../../Common/Loader';
 
 export default function ResetPassword(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [isTokenExpire, setIsTokenExpire] = useState(false);
 	const { t } = useTranslation();
+	const host = window.location.origin;
+
+	const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
+	const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
+
+	let DecForgetPass = urlParams.get('ForgetPassword') ? urlParams.get('ForgetPassword') : null;
+	const emailID = urlParams.get('emailid') ? urlParams.get('emailid') : null;
+
+	let isResetLink = getLocalStorageItem('isResetLink');
+	if (DecForgetPass != null) {
+		DecForgetPass = true;
+	}
+	//DecForgetPass = 'true';
+	const [loader, setLoader] = useState(false);
+
+	// const userDetailsString = getLocalStorageItem('userDetail');
+	// const userDetail = JSON.parse(userDetailsString);
+	// const emailID = userDetail.emailId ? userDetail.emailId : '';
 
 	useEffect(() => {
+		const tokenId = getLocalStorageItem('tokenId');
+		// if(!tokenId){alert(t('sessionExpired')); props.history.push(SECRET_LOGIN); }
 		let queryString = props.location.search.split('?id=');
 		let id = queryString[1] ? queryString[1] : '';
 		if (id !== '') {
@@ -30,6 +54,10 @@ export default function ResetPassword(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	let { currentYear } = getQuarterStartEnd();
 
+	const handleClickShowoneTimePassword = () => {
+		setFormData({ ...formData, showoneTimePassword: !formData.showoneTimePassword });
+	};
+
 	const handleClickShowPassword = () => {
 		setFormData({ ...formData, showPassword: !formData.showPassword });
 	};
@@ -40,17 +68,23 @@ export default function ResetPassword(props) {
 	const [formData, setFormData] = React.useState({
 		password: '',
 		rePassword: '',
+		oneTimePassword: '',
+		username: '',
 		showPassword: false,
 		showRePassword: false,
+		showoneTimePassword: false,
 		formValid: false,
 		isPasswordValid: false,
 		isRePasswordValid: false,
+		isoneTimePasswordValid: false,
 		messageList: {},
 	});
 	const handleChange = (prop) => (event) => {
 		const value = event.target.value;
 		if (prop === 'password') {
-			let psdValid = value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/) ? true : false;
+			let psdValid = value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!%*?&])[A-Za-z\d@#$!%*?&]{8,}$/)
+				? true
+				: false;
 			setFormData({
 				...formData,
 				password: value.trim(),
@@ -65,6 +99,13 @@ export default function ResetPassword(props) {
 				formValid:
 					value.trim() && formData.password.trim() && formData.isPasswordValid && formData.password === value.trim(),
 			});
+		} else if (prop === 'oneTimePassword') {
+			setFormData({
+				...formData,
+				oneTimePassword: value.trim(),
+				isoneTimePasswordValid: true,
+				formValid: true,
+			});
 		} else {
 			setFormData({ ...formData, [prop]: event.target.value });
 		}
@@ -77,7 +118,7 @@ export default function ResetPassword(props) {
 			let data = {
 				newPassword: formData.password,
 			};
-			props.resetPasswordAction(data);
+			//props.resetPasswordAction(data);
 		}
 	};
 
@@ -101,19 +142,78 @@ export default function ResetPassword(props) {
 			clearLocalStorage();
 			enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
 			props.history.push(SECRET_LOGIN);
-		} else if (props.resetPasswordStatus === 400) {
-			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
-		} else if (props.resetPasswordStatus === 401) {
-			setIsTokenExpire(true);
-			enqueueSnackbar(t('ResetPasswordTokenNotValid'), { variant: 'error', autoHideDuration: 5000 });
 		}
 		props.updateStatus();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.resetPasswordStatus]);
 
+	async function createPassword() {
+		setLoader(true);
+		if (formData.isPasswordValid && formData.isRePasswordValid && emailID && formData.isoneTimePasswordValid) {
+			const IsForgetPassword = DecForgetPass ? DecForgetPass : false;
+			// Custom Login API Calling...
+			let request = {
+				userEmailId: emailID,
+				userPassword: formData.password,
+				userReEnterPassword: formData.rePassword,
+				IsForgetPassword: IsForgetPassword,
+				OTP: formData.oneTimePassword,
+			};
+
+			props
+				.createPassword(request)
+				.then((result) => {
+					if (result.status === 200) {
+						setLoader(false);
+						enqueueSnackbar(result.data.messageList.message, { variant: 'success', autoHideDuration: 5000 });
+						window.location.href = window.location.href = host + '/custom-login';
+					}
+				})
+				.catch((e) => {
+					// console.log(e);
+				});
+
+			// END ****************************
+		} else {
+			setLoader(false);
+			enqueueSnackbar(t('strongPassword'), { variant: 'error', autoHideDuration: 5000 });
+		}
+	}
+
+	function navigateToLogin() {
+		window.location.href = window.location.href = host + '/custom-login';
+	}
+
+	async function resetPasswordCall() {
+		setLoader(true);
+		//console.log(formData);
+		if (formData.username) {
+			// Custom Login API Calling...
+
+			props
+				.forgetPassword({ userEmailId: formData.username })
+				.then((resultForget) => {
+					if (resultForget.status === 200) {
+						setLoader(false);
+						enqueueSnackbar(resultForget.data.messageList.message, { variant: 'success', autoHideDuration: 5000 });
+						// window.location.href = window.location.href = host +"/custom-login";
+					} else {
+						setLoader(false);
+						enqueueSnackbar(t('emailNotValid'), { variant: 'error', autoHideDuration: 5000 });
+					}
+				})
+				.catch((e) => {
+					// console.log(e);
+				});
+			// END ****************************
+		} else {
+			setLoader(false);
+		}
+	}
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
+				{loader && <LinearLoader />}
 				<div className='login-screen'>
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
@@ -121,94 +221,183 @@ export default function ResetPassword(props) {
 							<AnimatedIcon className='' width='404' type='image/svg+xml' alt='' imagePath={CatWalkImage} />
 						</div>
 					</div>
-					<div className='inner login-form-area'>
-						<div className='login-inner-wrapper reset-inner-form'>
-							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h2'>{t('createPassword')}</Typography>
-							<Typography>{t('enterNewPassword')}</Typography>
-							<form className='login-inner-form reset-form' onSubmit={submitForm}>
-								{isTokenExpire && (
-									<Typography>
-										{t('expiredToken')}
-										<Link onClick={() => generateMail()}> {t('clickHere')} </Link>
-										{t('generateNew')}
-									</Typography>
-								)}
-								<FormControl
-									variant='outlined'
-									style={{ width: '100%' }}
-									className='pass-txtbox'
-									error={isFormSubmit && !formData.isPasswordValid}
-								>
-									<Input
-										id='standard-adornment-password'
-										type={formData.showPassword ? 'text' : 'password'}
-										value={formData.password}
-										onChange={handleChange('password')}
-										placeholder={t('passwordPlaceholder')}
-										className='password'
-										endAdornment={
-											<InputAdornment position='end'>
-												<IconButton
-													disableRipple='true'
-													aria-label={t('ResetPasswordInputAriaLabel')}
-													onClick={handleClickShowPassword}
-												>
-													{formData.showPassword ? <Visibility /> : <VisibilityOff />}
-												</IconButton>
-											</InputAdornment>
-										}
-									/>
-									{!formData.isPasswordValid && (
-										<FormHelperText className='pass-error'>{t('strongPassword')}</FormHelperText>
-									)}
-								</FormControl>
-								<FormControl
-									variant='outlined'
-									style={{ width: '100%' }}
-									className='repass-txtbox'
-									error={isFormSubmit && !formData.isRePasswordValid}
-								>
-									<Input
-										id='standard-adornment-retype-password'
-										type={formData.showRePassword ? 'text' : 'password'}
-										value={formData.rePassword}
-										onChange={handleChange('rePassword')}
-										placeholder={t('ResetPasswordRetypePassword')}
-										className='reset-pass'
-										endAdornment={
-											<InputAdornment position='end'>
-												<IconButton
-													disableRipple='true'
-													aria-label='toggle password visibility'
-													onClick={handleClickShowRePassword}
-												>
-													{formData.showRePassword ? <Visibility /> : <VisibilityOff />}
-												</IconButton>
-											</InputAdornment>
-										}
-									/>
-									{isFormSubmit && !formData.isRePasswordValid && (
-										<FormHelperText>{t('passwordNotMatch')}</FormHelperText>
-									)}
-								</FormControl>
-
-								<Button type='submit' className='btn-primary login-btn'>
-									{t('create')}
-								</Button>
-							</form>
-
-							<div className='footer-content'>
-								<Typography variant='body2'>
-									&copy; {currentYear} {t('infoproRights')}
-									{' | '}
-									<Link target='_blank' to='/privacy-policy'>
-										{t('privacyPolicy')}
-									</Link>
+					{isResetLink != 'false' && (
+						<div className='inner login-form-area'>
+							<div className='login-inner-wrapper reset-inner-form'>
+								<img src={Logo} className='logo' alt='' />
+								<Typography variant='h2' className='welcomeText'>
+									{t('createPassword')}
 								</Typography>
+								<Typography className='welcomeSubText'>{t('enterNewPassword')}</Typography>
+								<form className='login-inner-form reset-form' onSubmit={submitForm}>
+									{isTokenExpire && (
+										<Typography>
+											{t('expiredToken')}
+											<Link onClick={() => generateMail()}> {t('clickHere')} </Link>
+											{t('generateNew')}
+										</Typography>
+									)}
+
+									<div className='hi-useremail'>
+										<span>{emailID}</span>
+									</div>
+									<FormControl
+										variant='outlined'
+										style={{ width: '100%' }}
+										className='pass-txtbox'
+										error={isFormSubmit && !formData.isoneTimePasswordValid}
+									>
+										<Input
+											id='standard-adornment-password'
+											type={formData.showoneTimePassword ? 'text' : 'password'}
+											value={formData.oneTimePassword}
+											onChange={handleChange('oneTimePassword')}
+											placeholder={t('oneTimePassword')}
+											className='oneTimePassword'
+											endAdornment={
+												<InputAdornment position='end'>
+													<IconButton
+														disableRipple='true'
+														aria-label={t('ResetPasswordInputAriaLabel')}
+														onClick={handleClickShowoneTimePassword}
+													>
+														{formData.showoneTimePassword ? <Visibility /> : <VisibilityOff />}
+													</IconButton>
+												</InputAdornment>
+											}
+										/>
+										{/* {!formData.isPasswordValid && (
+										<FormHelperText className='pass-error'>{t('strongPassword')}</FormHelperText>
+									)} */}
+									</FormControl>
+
+									<FormControl
+										variant='outlined'
+										style={{ width: '100%' }}
+										className='pass-txtbox'
+										error={isFormSubmit && !formData.isPasswordValid}
+									>
+										<Input
+											id='standard-adornment-password'
+											type={formData.showPassword ? 'text' : 'password'}
+											value={formData.password}
+											onChange={handleChange('password')}
+											placeholder={t('passwordPlaceholder')}
+											className='password'
+											endAdornment={
+												<InputAdornment position='end'>
+													<IconButton
+														disableRipple='true'
+														aria-label={t('ResetPasswordInputAriaLabel')}
+														onClick={handleClickShowPassword}
+													>
+														{formData.showPassword ? <Visibility /> : <VisibilityOff />}
+													</IconButton>
+												</InputAdornment>
+											}
+										/>
+										{/* {!formData.isPasswordValid && (
+										<FormHelperText className='pass-error'>{t('strongPassword')}</FormHelperText>
+									)} */}
+									</FormControl>
+									<FormControl
+										variant='outlined'
+										style={{ width: '100%' }}
+										className='repass-txtbox'
+										error={isFormSubmit && !formData.isRePasswordValid}
+									>
+										<Input
+											id='standard-adornment-retype-password'
+											type={formData.showRePassword ? 'text' : 'password'}
+											value={formData.rePassword}
+											onChange={handleChange('rePassword')}
+											placeholder='Re-enter Password'
+											className='reset-pass'
+											endAdornment={
+												<InputAdornment position='end'>
+													<IconButton
+														disableRipple='true'
+														aria-label='toggle password visibility'
+														onClick={handleClickShowRePassword}
+													>
+														{formData.showRePassword ? <Visibility /> : <VisibilityOff />}
+													</IconButton>
+												</InputAdornment>
+											}
+										/>
+										{isFormSubmit && !formData.isRePasswordValid && (
+											<FormHelperText>{t('passwordNotMatch')}</FormHelperText>
+										)}
+									</FormControl>
+
+									<Button type='submit' className='btn-primary login-btn' onClick={createPassword}>
+										{t('create')}
+									</Button>
+								</form>
+
+								<div className='footer-content'>
+									<Typography variant='body2'>
+										&copy; {currentYear} {t('infoproRights')}
+										{' | '}
+										<Link target='_blank' to='/privacy-policy'>
+											{t('privacyPolicy')}
+										</Link>
+									</Typography>
+								</div>
 							</div>
 						</div>
-					</div>
+					)}
+					{isResetLink == 'false' && (
+						<div className='inner login-form-area'>
+							<div className='login-inner-wrapper reset-inner-form'>
+								<img src={Logo} className='logo' alt='' />
+								<Typography variant='h2' className='welcomeText'>
+									{t('resetyourPassword')}
+								</Typography>
+								<form className='login-inner-form reset-form' onSubmit={submitForm}>
+									{isTokenExpire && (
+										<Typography>
+											{t('expiredToken')}
+											<Link onClick={() => generateMail()}> {t('clickHere')} </Link>
+											{t('generateNew')}
+										</Typography>
+									)}
+									<FormControl variant='outlined' style={{ width: '100%' }} error={isFormSubmit && !formData.username}>
+										<Input
+											id='input-with-icon-adornment'
+											placeholder='User Email'
+											value={formData.username}
+											onChange={handleChange('username')}
+											endAdornment={
+												<InputAdornment position='end'>
+													<ProfileIcon />
+												</InputAdornment>
+											}
+										/>
+										{isFormSubmit && !formData.username && <FormHelperText>{t('enterUseremail')}</FormHelperText>}
+									</FormControl>
+									<Button type='submit' className='btn-primary login-btn' onClick={resetPasswordCall}>
+										{t('sendLink')}
+									</Button>
+									<div className='forgotRow'>
+										<Link className='forgotLink' href='#' onClick={navigateToLogin} underline='none'>
+											Back to Login?
+										</Link>
+									</div>
+								</form>
+
+								<div className='footer-content'>
+									<Typography variant='body2'>
+										&copy; {currentYear} {t('infoproRights')}
+										{/* {' | '}
+									<Link target='_blank' to='/privacy-policy'>
+										{t('privacyPolicy')}
+									</Link> */}
+									</Typography>
+								</div>
+							</div>
+						</div>
+					)}
 				</div>
 			</section>
 		</Fragment>

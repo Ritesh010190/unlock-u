@@ -451,3 +451,28 @@
 		@include transform(translateX(0));
 	}
 }
+@keyframes like-anim {
+	0% {
+		@include transform(rotate(-25deg));
+	}
+	100% {
+		@include transform(rotate(0deg));
+	}
+}
+
+@-webkit-keyframes like-anim {
+	0% {
+		@include transform(rotate(-25deg));
+	}
+	100% {
+		@include transform(rotate(0deg));
+	}
+}
+@-moz-keyframes like-anim {
+	0% {
+		@include transform(rotate(-25deg));
+	}
+	100% {
+		@include transform(rotate(0deg));
+	}
+}

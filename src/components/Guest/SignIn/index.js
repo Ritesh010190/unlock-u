@@ -7,7 +7,7 @@ import {
 	setLocalStorageItem,
 } from '../../../services/StorageService';
 import '../../../styles/pages/login/login.scss';
-import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL, DASHBOARD } from '../../../config/app-url';
+import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL, DASHBOARD, PERFORM } from '../../../config/app-url';
 import { loginRequestForSignIn } from '../../../config/azureAuthConfig';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
 import { useTranslation } from 'react-i18next';
@@ -15,8 +15,9 @@ import { useSnackbar } from 'notistack';
 import { WithoutHttpDefaultOrigin, AZURE_LOGOUTURI } from '../../../config/constant';
 import { callLoginPostAPI } from '../../../config/graph';
 import jwtDecode from 'jwt-decode';
+import {} from '../../../action/ssoLogin';
 import { Typography } from '@material-ui/core';
-import { getDecryptString } from '../../../config/utils';
+import { getDecryptString, getEncryptString } from '../../../config/utils';
 
 const ProfileContent = (props) => {
 	const { t } = useTranslation();
@@ -33,7 +34,7 @@ const ProfileContent = (props) => {
 		const userToken = jwtDecode(getLocalStorageItem('tokenId'));
 		try {
 			document.getElementById('loading-typo').remove();
-		} catch { }
+		} catch {}
 		try {
 			props
 				.tenantAction({
@@ -46,8 +47,8 @@ const ProfileContent = (props) => {
 						props.setFormData({ ...props.formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
 						setTimeout(() => {
 							let imperonateData = getLocalStorageItem('impersonateUserDetail')
-								? JSON.parse(getLocalStorageItem('impersonateUserDetail'))
-								: {};
+								? getLocalStorageItem('impersonateUserDetail')
+								: '';
 							if (imperonateData.isImpersonate) {
 								let imperonateDataObj = {
 									isImpersonate: true,
@@ -139,9 +140,14 @@ export default function Login(props) {
 
 	const logoutUser = () => {
 		const isAzureLogout = getLocalStorageItem('isAzureLogout');
+		const isDBLogout = getLocalStorageItem('isSSO');
+		if (isDBLogout === 'false') {
+			window.location.href = window.location.origin + '/logout';
+		} else {
+			window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
+		}
 		clearLocalStorage();
 		sessionStorage.clear();
-		window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
 	};
 
 	//AAD login
@@ -168,18 +174,172 @@ export default function Login(props) {
 					const isAuthenticated = getLocalStorageItem('isAuthenticated');
 					if (!accounts || !isAuthenticated) {
 						let queryString = props.location.search.split('?emailId=');
+
 						let id = queryString[1] ? queryString[1] : '';
 						loginRequestForSignIn.loginHint = id;
-						// redirect anonymous user to login page
-						instance.loginRedirect(loginRequestForSignIn).catch((error) => {
-							console.log(error);
-						});
+
+						const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
+						const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
+						const origin =
+							window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
+						let emailID = urlParams.get('emailid') ? urlParams.get('emailid') : false;
+
+						props
+							.tenantActionOKR({
+								origin: origin,
+								emaiId: emailID,
+							})
+							.then((resp) => {
+								//avoid multiple calls
+								const isAuthUserValidate = resp.data.entity.isSSO;
+								//const isAuthUserValidate = true ;
+								setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.accessToken));
+								setLocalStorageItem('TenantId', resp.data.entity.tenant);
+								setLocalStorageItem('accessTokenId', JSON.stringify(resp.data.entity.accessToken));
+								setLocalStorageItem('isSSO', resp.data.entity.isSSO);
+								setLocalStorageItem('subDomain', resp.data.entity.subDomain);
+								setLocalStorageItem('isResetLink', emailID);
+								// if(emailID == false){
+								// 	setLocalStorageItem('userDetail', JSON.stringify({isSSO:resp.data.entity.isSSO}));
+								// }else{
+								// 	setLocalStorageItem('userDetail', JSON.stringify({emailId:emailID,isSSO:resp.data.entity.isSSO}));
+								// }
+
+								if (impersonateUserDetail == '') {
+									if (isAuthUserValidate === false) {
+										props.history.push('/custom-login');
+									} else {
+										// redirect anonymous user to login page
+										instance.loginRedirect(loginRequestForSignIn).catch((error) => {
+											console.log(error);
+										});
+									}
+								}
+							});
 					}
 				})
 				.catch((err) => {
 					// TODO: Handle errors
 					// console.log(err);
 				});
+		} else if (loginType === 'DBLogin') {
+			// handle auth redired/do all initial setup for msal
+			const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
+			const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
+			const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
+			let emailID = urlParams.get('emailid') ? urlParams.get('emailid') : null;
+			let password = urlParams.get('password') ? urlParams.get('password') : null;
+
+			try {
+				props
+					.tenantAction({ subDomain: origin, emailId: emailID })
+					.then((resp) => {
+						setLocalStorageItem(
+							'TenantId',
+							resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
+						);
+						setLocalStorageItem(
+							'TenantData',
+							resp !== null && resp.data !== null && resp.data.entity !== null ? JSON.stringify(resp.data.entity) : ''
+						);
+						//avoid multiple calls
+						if (resp.data.status === 200) {
+							setFormData({ ...formData, loadingMessage: 'Welcome ' + emailID + '...' });
+							props
+								.signInActionDB({
+									userEmailId: emailID,
+									userPassword: password,
+								})
+								.then((resp) => {
+									//avoid multiple calls
+									console.log('respLogin=>', resp.data.entity);
+									//setLocalStorageItem('userDetail', JSON.stringify(resp.data.entity));
+									setLocalStorageItem('isAuthenticated', true);
+									setLocalStorageItem('signInStatus', 200);
+									setLocalStorageItem('isAbleToDesign', false);
+									setLocalStorageItem('expiryAlertShown', true);
+
+									props.history.push('/dashboard');
+								});
+						} else {
+							if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
+								setFormData({ ...formData, loadingMessage: resp.data.messageList.record });
+							} else {
+								setFormData({ ...formData, loadingMessage: 'messages' });
+							}
+							setTimeout(() => {
+								logoutUser();
+							}, 5000);
+						}
+						setLocalStorageItem(
+							'TenantId',
+							resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
+						);
+					})
+					.catch((e) => {
+						// console.log(e);
+					});
+			} catch (err) {
+				console.log(err, 'error in try catch tenant api call');
+			}
+		} else if (loginType === 'tenantActionOKR') {
+			// For Implimenting the SSO DB Drivin Login ************************************
+			const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
+			const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
+			const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
+			let emailID = urlParams.get('emailid') ? urlParams.get('emailid') : '';
+			let Decpassword = urlParams.get('password') ? urlParams.get('password') : null;
+			let DecForgetPass = urlParams.get('ForgetPassword') ? urlParams.get('ForgetPassword') : null;
+
+			try {
+				props
+					.tenantActionOKR({
+						origin: origin,
+						emaiId: emailID,
+					})
+					.then((resp) => {
+						//avoid multiple calls
+						console.log('resp=>', resp);
+						setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.accessToken));
+						setLocalStorageItem('TenantId', resp.data.entity.tenant);
+						setLocalStorageItem('accessTokenId', JSON.stringify(resp.data.entity.accessToken));
+
+						setLocalStorageItem('isSSO', resp.data.entity.isSSO);
+						setLocalStorageItem('subDomain', resp.data.entity.subDomain);
+						//setLocalStorageItem('userDetail', JSON.stringify({emailId:emailID,isSSO:resp.data.entity.isSSO}));
+
+						const isAuthUserValidate = resp.data.entity.isAuthenticated;
+						//const isAuthUserValidate = false ;
+						const isAuthUserisSSO = resp.data.entity.isSSO;
+
+						if (impersonateUserDetail == '') {
+							if (isAuthUserisSSO == true) {
+								props.history.push('/custom-login');
+							} else if (isAuthUserisSSO == true) {
+								props.history.push('/reset-password');
+							} else {
+								props.history.push('/custom-login');
+							}
+						} else {
+							if (Decpassword == null) {
+								if (isAuthUserValidate == true && DecForgetPass == null) {
+									props.history.push('/custom-login');
+								} else {
+									props.history.push('/reset-password');
+								}
+							} else {
+								if (resp.data.entity.isSSO === true) {
+									// alert(resp.data.entity.isSSO);
+								} else {
+									handleLogin('DBLogin');
+								}
+							}
+						}
+					});
+			} catch (err) {
+				console.log(err, 'error in try catch tenant api call');
+			}
+			// ****************** END ******************************
 		}
 	};
 
@@ -187,11 +347,28 @@ export default function Login(props) {
 		let queryString = props.location.search.split('?code=');
 		let id = queryString[1] ? queryString[1] : '';
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
-		// console.log('isAuthenticated=', isAuthenticated, 'signInStatus', props.signInStatus);
+		const tokenId = getLocalStorageItem('tokenId');
+		//alert(id);
 		const isImpersonateDetail = getDecryptString(id);
-		const isImpersonateDetailObj = isImpersonateDetail ? JSON.parse(isImpersonateDetail) : '';
-		setLocalStorageItem('impersonateUserDetail', isImpersonateDetail);
-		if (id !== '' && isImpersonateDetailObj && !isImpersonateDetailObj.isImpersonate) {
+		//const isImpersonateDetail = 'emailid=sunny.kushwaha@infoprolearning.com&IsSSO=false';
+		const isImpersonateDetailObj = isImpersonateDetail ? isImpersonateDetail : '';
+
+		const urlParams = new URLSearchParams(isImpersonateDetail);
+		let emailID = urlParams.get('emailid');
+		let password = urlParams.get('password');
+		let IsSSO = urlParams.get('IsSSO');
+
+		if (id !== '') {
+			if (isAuthenticated || tokenId) {
+				clearLocalStorage();
+				window.location.reload();
+			}
+			setLocalStorageItem('impersonateUserDetail', getEncryptString(isImpersonateDetail));
+		} else {
+			setLocalStorageItem('impersonateUserDetail', '');
+		}
+
+		if (id !== '' && isImpersonateDetailObj && !isImpersonateDetailObj.isImpersonate && IsSSO == 'true') {
 			setLocalStorageItem('isAzureLogout', 'false');
 			callLoginPostAPI(id).then((response) => {
 				if (response.status === 401) {
@@ -247,8 +424,33 @@ export default function Login(props) {
 				}
 			});
 		} else {
+			const isuserDetailObj = JSON.parse(getLocalStorageItem('userDetail'));
+			if (isuserDetailObj) {
+				if (!isuserDetailObj.emailId) {
+					localStorage.removeItem('userDetail');
+				}
+			}
+
 			if (!isAuthenticated) {
-				handleLogin('redirect');
+				const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
+				const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
+
+				if (!urlParams.get('password')) {
+					let password = null;
+				} else {
+					let password = urlParams.get('password');
+				}
+
+				let emailID = urlParams.get('emailid') ? urlParams.get('emailid') : null;
+				let IsDBSSO = urlParams.get('IsSSO') ? urlParams.get('IsSSO') : null;
+
+				if (emailID != null && password != null && IsDBSSO == 'false') {
+					handleLogin('tenantActionOKR');
+				} else if (emailID != null && password == null && IsDBSSO == 'false') {
+					handleLogin('tenantActionOKR');
+				} else {
+					handleLogin('redirect');
+				}
 			} else {
 				// 	props.history.push(HOME);
 			}
@@ -270,13 +472,13 @@ export default function Login(props) {
 							setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
 						});
 					}
-					setLocalStorageItem('currentCycle', JSON.stringify(response.data.entity));
 					setLocalStorageItem('cycleId', JSON.stringify(response.data.entity.organisationCycleId));
 					setLocalStorageItem('year', response.data.entity.cycleYear);
 					setLocalStorageItem('currentYear', response.data.entity.cycleYear);
 					props.currentCycleStatus(response.data.entity);
 
 					let redirectUrl = getLocalStorageItem('redirectUrl');
+					const empId = getLocalStorageItem('empId');
 					if (Boolean(redirectUrl)) {
 						redirectUrl = JSON.parse(redirectUrl);
 						if (redirectUrl.url && redirectUrl.url.includes('/')) {
@@ -287,10 +489,11 @@ export default function Login(props) {
 							) {
 								setLocalStorageItem('LoginAs', 'admin');
 								props.history.push(ORGANIZATIONS);
+							} else if (redirectUrl.url.includes('perform') && empId && parseInt(empId) === props.entity.employeeId) {
+								history.push(PERFORM);
 							} else {
 								//== if redirect url is set and redirection
 								//== is not for login user
-								let empId = getLocalStorageItem('empId');
 								if (empId && parseInt(empId) !== props.entity.employeeId) {
 									removeLocalStorageItem('redirectUrl');
 									removeLocalStorageItem('empId');
@@ -305,7 +508,8 @@ export default function Login(props) {
 									setLocalStorageItem('highlightGoal', goalId);
 									removeLocalStorageItem('redirectUrl');
 								}
-								props.history.push(HOME);
+								// props.history.push(HOME);
+								props.history.push(DASHBOARD);
 								removeLocalStorageItem('impersonateUserDetail');
 							}
 						} else {
@@ -357,6 +561,8 @@ export default function Login(props) {
 				<ProfileContent
 					{...props}
 					tenantAction={props.tenantAction}
+					tenantActionOKR={props.tenantActionOKR}
+					signInActionDB={props.signInActionDB}
 					azureSignInAction={props.azureSignInAction}
 					formData={formData}
 					setFormData={setFormData}

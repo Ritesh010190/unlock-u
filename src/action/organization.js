@@ -22,6 +22,10 @@ import {
 	getCheckinMasterDataAPI,
 	getManageOrgListAPI,
 	addBulkTeamUploadAPI,
+	getManageBadgesAPI,
+	addBadgesAPI,
+	badgesStatusApi
+
 } from '../services/OrgService';
 import { showLoader } from './common';
 
@@ -92,6 +96,24 @@ export const addChild = (data, type) => {
 export const getOrganization = (data) => {
 	return () => {
 		return getOrganizationAPI(data);
+	};
+};
+
+export const addManageBadges = (data, type) => {
+	return () => {
+		return addBadgesAPI(data);
+	};
+};
+
+export const getManageBadges = (data) => {
+	return () => {
+		return getManageBadgesAPI(data);
+	};
+};
+
+export const manageBadgesStatus = (data, type) => {
+	return () => {
+		return badgesStatusApi(data);
 	};
 };
 

@@ -473,13 +473,13 @@
 		&.completed-task {
 			.task-box {
 				.MuiTypography-body1 {
-					color: rgba($color-primary2, 0.5);
-					text-decoration: line-through;
+					color: rgba($color-primary2, 1);
+					//text-decoration: line-through;
 				}
 				.MuiInputBase-root {
 					textarea {
-						color: rgba($color-primary2, 0.5);
-						text-decoration: line-through;
+						color: rgba($color-primary2, 1);
+						//text-decoration: line-through;
 					}
 				}
 			}

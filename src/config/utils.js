@@ -37,6 +37,7 @@ export const userIdentity = () => {
 			impersonatedById: userDetail.impersonatedById,
 			impersonatedByUserName: userDetail.impersonatedByUserName,
 			isSystemUser: userDetail.isSystemUser,
+			isSSO: userDetail.isSSO,
 		};
 		var stringifyJson = JSON.stringify(userModel);
 		var encryptData = getEncryptString(stringifyJson);
@@ -592,13 +593,13 @@ export const getCurrentQuarterAndYear = () => {
 		return {
 			year,
 			quarterSymbol: activeQuarter.symbol,
-			organisationCycleId: activeQuarter.organisationCycleId
+			organisationCycleId: activeQuarter.organisationCycleId,
 		};
 	} else {
 		return {
 			year,
 			quarterSymbol: '',
-			organisationCycleId:0
+			organisationCycleId: 0,
 		};
 	}
 };
@@ -1008,7 +1009,7 @@ export const getPercentageOfKr = (startValue, currentValue, targetValue) => {
 };
 
 export const openPost = (url, params) => {
-	window.open(url + params.requestParams, '_blank');
+	window.open(url + params.requestParams, 'blank');
 };
 
 const getRootNodeChild = (apiData, currentItem) => {
@@ -1117,4 +1118,15 @@ export const sortArrayOnDate = (array, keyName) => {
 	return array.sort(function (a, b) {
 		return new Date(a[keyName]) - new Date(b[keyName]);
 	});
+};
+
+export const checkUnSavePopUpVisible = (event) => {
+	const elementArr = ['button', 'svg', 'span', 'input', 'path', 'a'];
+	const { tagName, classList } = event?.target;
+
+	return (
+		tagName &&
+		(elementArr.includes(tagName.toLowerCase()) ||
+			(tagName.toLowerCase() === 'div' && classList && classList.contains('check-un-save')))
+	);
 };

@@ -2,6 +2,7 @@ import {
 	NOTIFICATION_BASE_URL,
 	UserManagement,
 	OkrManagement,
+	OkrDBLogin,
 	FEEDBACK_BASE_URL,
 	AlignmentMap,
 	Tenant,
@@ -32,6 +33,9 @@ export const NOTIFICATION_ALL_LISTING = `${NOTIFICATION_BASE_URL}/AllNotificatio
 export const AZURE_SIGN_IN = `${OkrUserManagement}/Identity/userByToken`;
 export const ORG_CURRENT_CYCLE = `${TeamManagement}/cycles/currentcycle`;
 export const SIGN_IN = `${UserManagement}/User/Login`;
+export const SIGN_IN_DB = `${OkrUserManagement}/Identity/UserValidation`;
+export const CREATE_PASSWORD = `${OkrUserManagement}/Identity/CreatePassword`;
+export const FORGET_PASSWORD = `${OkrUserManagement}/Identity/ForgetPassword`;
 export const LOGOUT = `${UserManagement}/User/LogOut`;
 export const IS_FEDERATION_USER = `${UserManagement}/User/IsFederationUser`;
 export const SSO_LOGIN = `${UserManagement}/PassportSso/SsoAuthentication`;
@@ -82,6 +86,9 @@ export const GET_ORGANIZATION = `${UserManagement}/Organisation/GetOrganisationB
 export const UPDATE_ORGANIZATION = `${UserManagement}/Organisation/EditOrganisation`;
 export const ADD_CHILD = `${UserManagement}/Organisation/AddChildOrganisation`;
 export const EDIT_CHILD = `${UserManagement}/Organisation/EditChildOrganisation`;
+export const GET_MANAGE_BADGES = `${UserManagement}/Recognition/getallcategory`;
+export const ADD_BADGES = `${UserManagement}/Recognition/createcategory`;
+export const BADGES_STATUS = `${UserManagement}/Recognition/isrecognitioncategory`;
 
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
 export const UPLOAD_LOGO = `${TeamManagement}/teams/UploadLogo`;
@@ -200,6 +207,7 @@ export const PEOPLEVIEW_PERSONAL_FEEDBACK = `${FEEDBACK_BASE_URL}/PersonalizeFee
 
 /** Tenant */
 export const TENANT_DATA = `${Tenant}/Tenant`;
+export const TENANT_DATA_OKR = `${OkrTrialEnv}/tenantDetails`;
 export const USER_VERSION = `${Tenant}/UserVersion`;
 
 /**Guided Tour */
@@ -290,6 +298,7 @@ export const FREE_TRIAL = `${OkrTrialEnv}/bookdemo`;
 export const FREE_TRIAL_EMAILID = `${OkrTrialEnv}/check-emailid`;
 export const FREE_TRIAL_DOMAIN = `${OkrTrialEnv}/check-domain`;
 export const FREE_TRIAL_PASSWORD = `${OkrTrialEnv}/check-password`;
+export const OKR_TENANTS_DETAILS = `${OkrTrialEnv}/tenantDetails`;
 
 // About Us
 export const GET_VERSION_DETAILS = `${versionDetails}/Copyright`;
@@ -356,6 +365,8 @@ export const ONE_ON_ONE_LAUNCH_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/Launch`;
 export const ONE_ON_ONE_LAUNCH_DATE_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/LaunchDate`;
 export const ONE_ON_ONE_TEAM_DETAILS = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneTeamDetails`;
 export const GET_USER_NOTES = `${okrNote}/notes/UserNotes`;
+export const GET_USER_TASKS = `${OkrTask}/task/UserTask`;
+export const ONE_ON_ONE_TASKS = `${OkrTask}/task`;
 
 export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
 export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;
@@ -375,10 +386,8 @@ export const GET_LIKE_RECOGNIZE = `${okrConversation}/recognition/RecognitionLik
 export const GET_TEAMS_BY_EMP = `${okrConversation}/recognition/getteamsbyempid`;
 export const GET_TEAMS_BY_RECOG = `${okrConversation}/recognition/recognitionbyteamid`;
 
-
-
-
-
-
-
-
+/**
+ * API URL Performance Assessment Reports
+ */
+export const ASSESSMENT_QUICK_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-quick-report`;
+export const ASSESSMENT_DETAILED_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-detail-report`;

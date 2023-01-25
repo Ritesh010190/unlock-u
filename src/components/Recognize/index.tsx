@@ -31,6 +31,8 @@ import { RecognizeList } from './RecognizeListing/recognizeList';
 import { FameBadgesWall } from './WallOfFame/WallOfFameBadges';
 import { TeamLeaderBoard } from './TeamLeaderBoard/TeamLeaderBoard';
 import LinearLoader from '../Common/Loader';
+import Header from '../../containers/Header';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 
 export const Recognize = (props: any) => {
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
@@ -52,29 +54,50 @@ export const Recognize = (props: any) => {
 	const [loader, setLoader] = useState<boolean>(false);
 
 	useEffect(() => {
-		//getAllOrgRecognize();
 		dispatch(getRecognizationBadges(`empId=${userDetail.employeeId}`));
 	}, []);
 
 	useEffect(() => {
-		getAllOrgRecognize();
+		if (selectedDateRange) {
+			getAllOrgRecognize();
+		}
 	}, [selectedDateRange]);
 
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
-		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize,1));
+		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));
 	};
 	const resetCalendarDate = () => {
 		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
 	};
 
-	const getAllOrgRecognize = (pageIndex = 1, pageSize = 10, isMyPost = false, employeeId = 0, employeeSearch = false) => {
+	const getAllOrgRecognize = (
+		pageIndex = 1,
+		pageSize = 10,
+		isMyPost = false,
+		employeeId = 0,
+		employeeSearch = false
+	) => {
 		const startDate = selectedDateRange?.start?._d || startDateValue; //TODO:: fix this data
 		const endDate = selectedDateRange?.end?._d || new Date();
+
+		//notification highlight
+		let recognitionId: any = 0;
+		let recognitionHighlight: any = getLocalStorageItem('recognitionHighlight');
+		if (Boolean(recognitionHighlight)) {
+			recognitionHighlight = JSON.parse(recognitionHighlight);
+			if (recognitionHighlight.recognitionId > 0) {
+				recognitionId = recognitionHighlight.recognitionId;
+			}
+		} else {
+			removeLocalStorageItem('isAllLinkShow');
+		}
+
 		setPageIndex(pageIndex);
 		setIsMyPost(isMyPost);
 		dispatch(
 			getRecognizationPostListing({
 				empId: employeeSearch ? employeeId : selectedUser?.employeeId ? selectedUser.employeeId : 0,
+				recognitionId: recognitionId,
 				startDate: formatFeedbackDate(startDate),
 				endDate: formatFeedbackDate(endDate),
 				isMyPost: isMyPost,
@@ -89,6 +112,23 @@ export const Recognize = (props: any) => {
 		getAllOrgRecognize(1, 10, false, user.length > 0 ? user[0].employeeId : 0, true);
 	};
 
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPageHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPageHeader);
+		};
+	});
+
+	const scrollPageHeader = (e: any) => {
+		const objElement = document.getElementById('page-recog-subheader');
+		if (window.pageYOffset >= 88) {
+			objElement && objElement.classList.add('sticky-header');
+		}
+		if (window.pageYOffset < 70) {
+			objElement && objElement.classList.remove('sticky-header');
+		}
+	};
+
 	return (
 		<>
 			{loader && (
@@ -96,7 +136,7 @@ export const Recognize = (props: any) => {
 					<LinearLoader data={true} />
 				</Box>
 			)}
-			<Box className='page-subheader' id='page-recog-subheader'>
+			<Box className='page-subheader page-subheader-notification' id='page-recog-subheader'>
 				<Box className='page-subheader-inner'>
 					<Box className='page-subheader-left'>
 						<Box className='page-subheader-title'>
@@ -151,6 +191,7 @@ export const Recognize = (props: any) => {
 							title={'Reset Dates'}
 							handleClick={resetCalendarDate}
 						/>
+						<Header {...props} fromTab={true} isRecognize={true} />
 					</Box>
 				</Box>
 			</Box>
@@ -216,7 +257,8 @@ export const Recognize = (props: any) => {
 							/>
 							<TeamLeaderBoard
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
-								selectedDateRange={selectedDateRange} startDateValue={startDateValue}
+								selectedDateRange={selectedDateRange}
+								startDateValue={startDateValue}
 							/>
 						</Box>
 					</Box>

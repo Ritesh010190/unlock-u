@@ -30,12 +30,12 @@ import { Enums } from '../../../config/enums';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
-import { toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
 import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
 import { EmployeeSearch } from './EmployeeSearch';
 import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
 import { useSnackbar } from 'notistack';
+import { removeLocalStorageItem } from '../../../services/StorageService';
 
 export const CreatePost = (props: any) => {
 	const { recognizeData } = props;
@@ -57,35 +57,41 @@ export const CreatePost = (props: any) => {
 			setFocussed(true);
 			let editorPrefilledData: any = {};
 			editorPrefilledData.message = recognizeData.message;
-			editorPrefilledData.selectedUser = [{
-				label: recognizeData.receiverFirstName + ' ' + recognizeData.receiverLastName,
-				value: recognizeData.receiverId,
-				employeeId:recognizeData.receiverId,
-				imagePath: recognizeData.receiverImagePath,
-			}];
-			editorPrefilledData.activeBadgeData = {recognitionCategoryId:recognizeData.recognitionCategoryId,
-				recognitionCategoryTypeId: recognizeData.recognitionCategoryTypeId
+			editorPrefilledData.selectedUser = [
+				{
+					label: recognizeData.receiverFirstName + ' ' + recognizeData.receiverLastName,
+					value: recognizeData.receiverId,
+					employeeId: recognizeData.receiverId,
+					imagePath: recognizeData.receiverImagePath,
+				},
+			];
+			editorPrefilledData.activeBadgeData = {
+				recognitionCategoryId: recognizeData.recognitionCategoryId,
+				recognitionCategoryTypeId: recognizeData.recognitionCategoryTypeId,
 			};
 			resetForm(editorPrefilledData);
 		}
 	}, [recognizeData]);
 
 	useEffect(() => {
-		if(!(recognizeData && recognizeData.recognitionId)){if (props.selectedUser && props.selectedUser.employeeId) {
-			let editorPrefilledData: any = {};
-			setFocussed(true);
-			editorPrefilledData.selectedUser = [{
-				label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
-				value: props.selectedUser.employeeId,
-				employeeId:props.selectedUser.employeeId,
-				imagePath: props.selectedUser.imagePath,
-				
-			}];
-			resetForm(editorPrefilledData);
-		} else{
-			setFocussed(false);
-			resetForm({});
-		}}
+		if (!(recognizeData && recognizeData.recognitionId)) {
+			if (props.selectedUser && props.selectedUser.employeeId) {
+				let editorPrefilledData: any = {};
+				setFocussed(true);
+				editorPrefilledData.selectedUser = [
+					{
+						label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+						value: props.selectedUser.employeeId,
+						employeeId: props.selectedUser.employeeId,
+						imagePath: props.selectedUser.imagePath,
+					},
+				];
+				resetForm(editorPrefilledData);
+			} else {
+				setFocussed(false);
+				resetForm({});
+			}
+		}
 	}, [props.selectedUser]);
 
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
@@ -109,27 +115,37 @@ export const CreatePost = (props: any) => {
 	};
 
 	const onSelectUser = (data: any) => {
-		if(data && data.length === 0 && props.selectedUser && props.selectedUser.employeeId){
-
-		}else{
+		if (data && data.length === 0 && props.selectedUser && props.selectedUser.employeeId) {
+		} else {
 			setSelectedUser(data);
 		}
 	};
 	const savePost = async () => {
-		setSaveClicked(true)
+		setSaveClicked(true);
 		if (validateForm()) {
 			let data: any = {
 				recognitionId: 0,
 				receiverId: selectedUser[0].employeeId,
 				message: postText,
-				isAttachment: activeBadgeData?.recognitionCategoryTypeId ? true :false,
+				isAttachment: activeBadgeData?.recognitionCategoryTypeId ? true : false,
 				recognitionCategoryTypeId: activeBadgeData?.recognitionCategoryTypeId
 					? activeBadgeData?.recognitionCategoryTypeId
 					: 0,
 				recognitionCategoryId: activeBadgeData?.recognitionCategoryId ? activeBadgeData?.recognitionCategoryId : 0,
 				recognitionImageRequests: [],
+				recognitionEmployeeTags: [],
 			};
-		
+			const elem = document.createElement('span');
+			elem.innerHTML = data.message;
+			let tagged = elem.getElementsByClassName('tagged-name');
+			for (let i = 0; i < tagged.length; i++) {
+				let employeeId: any = tagged[i].getAttribute('rel');
+				if (employeeId) {
+					data.recognitionEmployeeTags.push({
+						employeeId: parseInt(employeeId),
+					});
+				}
+			}
 			imageList.forEach((value: any) => {
 				if (postText.includes(value.filePath)) {
 					data.recognitionImageRequests.push({
@@ -140,12 +156,11 @@ export const CreatePost = (props: any) => {
 			});
 			let response: any;
 			if (recognizeData && recognizeData.recognitionId) {
-				data.recognitionId = recognizeData.recognitionId
+				data.recognitionId = recognizeData.recognitionId;
 				response = await dispatch(updateRecogPost(data));
-			}else{
-
-			 response = await dispatch(saveRecognizePost(data));
-		}
+			} else {
+				response = await dispatch(saveRecognizePost(data));
+			}
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 					variant: 'success',
@@ -154,9 +169,24 @@ export const CreatePost = (props: any) => {
 				dispatch(showLoader(false));
 				props.getAllOrgRecognize(1, 10, props.isMyPost);
 				resetForm({});
-				setFocussed(false);
-				setSaveClicked(false)
-
+				if (props.selectedUser && props.selectedUser.employeeId) {
+					let editorPrefilledData: any = {};
+					editorPrefilledData.selectedUser = [
+						{
+							label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+							value: props.selectedUser.employeeId,
+							employeeId: props.selectedUser.employeeId,
+							imagePath: props.selectedUser.imagePath,
+						},
+					];
+					resetForm(editorPrefilledData);
+				}
+				if (props.selectedUser && props.selectedUser.employeeId) {
+					setFocussed(true);
+				} else {
+					setFocussed(false);
+				}
+				setSaveClicked(false);
 			}
 		}
 	};
@@ -164,49 +194,54 @@ export const CreatePost = (props: any) => {
 		setFocussed(focus);
 		if (props.selectedUser && props.selectedUser.employeeId) {
 			let editorPrefilledData: any = {};
-			editorPrefilledData.selectedUser = [{
-				label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
-				value: props.selectedUser.employeeId,
-				employeeId:props.selectedUser.employeeId,
-				imagePath: props.selectedUser.imagePath,
-			}];
+			editorPrefilledData.selectedUser = [
+				{
+					label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+					value: props.selectedUser.employeeId,
+					employeeId: props.selectedUser.employeeId,
+					imagePath: props.selectedUser.imagePath,
+				},
+			];
 			resetForm(editorPrefilledData);
-		} 
+		}
 	};
 	const onCancel = (focus = true) => {
 		setFocussed(focus);
 		if (props.selectedUser && props.selectedUser.employeeId) {
 			let editorPrefilledData: any = {};
-			editorPrefilledData.selectedUser = [{
-				label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
-				value: props.selectedUser.employeeId,
-				employeeId:props.selectedUser.employeeId,
-				imagePath: props.selectedUser.imagePath,
-			}];
+			editorPrefilledData.selectedUser = [
+				{
+					label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+					value: props.selectedUser.employeeId,
+					employeeId: props.selectedUser.employeeId,
+					imagePath: props.selectedUser.imagePath,
+				},
+			];
 			resetForm(editorPrefilledData);
 		} else {
-		resetForm({});}
-		props.setEditRecognizationId && props.setEditRecognizationId(0)
+			resetForm({});
+		}
+		props.setEditRecognizationId && props.setEditRecognizationId(0);
 	};
 	return (
 		<Box className='recog-create-post-wall'>
 			<Box className='recog-user-info'>
 				<Box className='user-img'>
-				{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-												<Avatar
-													className='avatar-default'
-													alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-													src={loggedInUserDetail.imagePath}
-												/>
-											) : (
-												<Avatar className='avatar-default'>
-													{getUserName({
-														firstName: loggedInUserDetail.firstName,
-														lastName: loggedInUserDetail.lastName,
-														fullName: loggedInUserDetail.fullname,
-													})}
-												</Avatar>
-											)}
+					{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+						<Avatar
+							className='avatar-default'
+							alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+							src={loggedInUserDetail.imagePath}
+						/>
+					) : (
+						<Avatar className='avatar-default'>
+							{getUserName({
+								firstName: loggedInUserDetail.firstName,
+								lastName: loggedInUserDetail.lastName,
+								fullName: loggedInUserDetail.fullname,
+							})}
+						</Avatar>
+					)}
 				</Box>
 			</Box>
 			<Box className='recog-create-post'>
@@ -259,6 +294,7 @@ export const CreatePost = (props: any) => {
 									uploadType={'2'}
 									removedPlugins={enableTaggingWithImage}
 									uploadImage={true}
+									globalSearchAPIWithTeam={searchCustomEmployee}
 								/>
 								<Box className='help-text'>
 									{formErrors?.comment !== '' ? (
@@ -270,7 +306,11 @@ export const CreatePost = (props: any) => {
 							</Box>
 						</Box>
 						<Box className='recog-add-post-action'>
-							{props.selectedUser && props.selectedUser.employeeId ? <></> : <OKRButton className='btn-link' text={'Cancel'} handleClick={() => onCancel(false)} />}
+							{props.selectedUser && props.selectedUser.employeeId ? (
+								<></>
+							) : (
+								<OKRButton className='btn-link' text={'Cancel'} handleClick={() => onCancel(false)} />
+							)}
 							<OKRButton className='btn-primary' text={'Post'} handleClick={savePost} disabled={!validateForm()} />
 						</Box>
 					</>
@@ -279,4 +319,3 @@ export const CreatePost = (props: any) => {
 		</Box>
 	);
 };
-

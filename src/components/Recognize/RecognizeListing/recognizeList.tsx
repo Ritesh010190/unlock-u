@@ -37,6 +37,10 @@ import { CreateComment } from './CreateComment';
 import { CreatePost } from '../RecognizePost/createPost';
 import noRecognitionPost from '../../../images/no-recognition-post.svg';
 import { AnyMxRecord } from 'dns';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import LikeImg from '../../../images/Like.svg';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
 
 export const RecognizeList = (props: any) => {
 	const { setLoader } = props;
@@ -59,6 +63,8 @@ export const RecognizeList = (props: any) => {
 	const [editRecognizationId, setEditRecognizationId] = useState<number>(0);
 	const [recognizeListData, setRecognizeListData] = useState<any>(null);
 	const [likeData, setLikeData] = useState<any[]>([]);
+	const [likeAnimation, setLikeAnimation] = useState<number>(0);
+	const [savedId, setSavedId] = useState(0);
 
 	const { recognizePostResponse, recognizeBadgesMapping, recognizePagingInfo, recognizePostResponseStatus } =
 		useSelector((state: any) => state.recognizeReducer);
@@ -76,6 +82,30 @@ export const RecognizeList = (props: any) => {
 	useEffect(() => {
 		if (recognizePagingInfo?.pageIndex === 1) {
 			setRecognizeListData(recognizePostResponse);
+
+			//notification highlight
+			let recognitionHighlight: any = getLocalStorageItem('recognitionHighlight');
+			if (Boolean(recognitionHighlight)) {
+				recognitionHighlight = JSON.parse(recognitionHighlight);
+				if (recognitionHighlight.recognitionId > 0) {
+					setLocalStorageItem('isAllLinkShow', true);
+
+					//comment highlight
+					let recognitionCommentHighlight: any = getLocalStorageItem('recognitionCommentHighlight');
+					if (Boolean(recognitionCommentHighlight)) {
+						recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
+						if (recognitionCommentHighlight.commentDetailsId > 0) {
+							setCommentRecognizationId(recognitionHighlight.recognitionId);
+							setSavedId(recognitionCommentHighlight.commentDetailsId);
+						}
+					}
+				}
+			}
+			setTimeout(() => {
+				setSavedId(0);
+				removeLocalStorageItem('recognitionHighlight');
+				removeLocalStorageItem('recognitionCommentHighlight');
+			}, 7000);
 		} else {
 			if (recognizePostResponse) {
 				const listData =
@@ -83,8 +113,7 @@ export const RecognizeList = (props: any) => {
 						? [...recognizeListData, ...recognizePostResponse]
 						: [...recognizePostResponse];
 				setRecognizeListData(listData);
-			}
-			else if (recognizePostResponse === null) {
+			} else if (recognizePostResponse === null) {
 				setRecognizeListData([]);
 			}
 		}
@@ -107,6 +136,7 @@ export const RecognizeList = (props: any) => {
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
+		setLikeData([]);
 	};
 	const handleCloseMenu = () => {
 		setAnchorEl(null);
@@ -118,6 +148,14 @@ export const RecognizeList = (props: any) => {
 	const toggleMyPost = (event: any) => {
 		props.getAllOrgRecognize(1, 10, event.target.checked);
 	};
+	const handleIsAllLinkShow = () => {
+		setSavedId(0);
+		setCommentRecognizationId(0);
+		removeLocalStorageItem('isAllLinkShow');
+		removeLocalStorageItem('recognitionHighlight');
+		props.getAllOrgRecognize(1, 10);
+	};
+
 	const handleConfirmClick = async () => {
 		let data = `recognitionId=${modalProps.data.recognitionId}`;
 		const response: any = await dispatch(deleteRecognizePost(data));
@@ -136,6 +174,7 @@ export const RecognizeList = (props: any) => {
 		}
 	};
 	const likeRecognizationList = async (item: any, like: any) => {
+		setLikeAnimation(item.recognitionId);
 		const response: any = await dispatch(
 			likeRecognization({
 				moduleDetailsId: item.recognitionId,
@@ -192,7 +231,7 @@ export const RecognizeList = (props: any) => {
 	};
 
 	const editSubmit = () => {
-		props.getAllOrgRecognize(1,10, props.isMyPost);
+		props.getAllOrgRecognize(1, 10, props.isMyPost);
 		setEditRecognizationId(0);
 	};
 
@@ -201,8 +240,8 @@ export const RecognizeList = (props: any) => {
 	};
 	return (
 		<>
-			<Box className='my-post-filter-actions'>
-				{props.canEdit && (
+			{(!getLocalStorageItem('isAllLinkShow') || getLocalStorageItem('isAllLinkShow') === 'false') && props.canEdit && (
+				<Box className='my-post-filter-actions'>
 					<Box className='my-post-switch'>
 						<FormControlLabel
 							control={<Switch name='isMyPostFilter' onChange={toggleMyPost} />}
@@ -210,8 +249,21 @@ export const RecognizeList = (props: any) => {
 							labelPlacement='start'
 						/>
 					</Box>
-				)}
-			</Box>
+				</Box>
+			)}
+			{getLocalStorageItem('isAllLinkShow') === 'true' && (
+				<Box className='back-to-main'>
+					<OKRButton
+						id='back-btn'
+						icon={<BackArrow />}
+						text={t('all post')}
+						handleClick={() => {
+							handleIsAllLinkShow();
+						}}
+					/>
+				</Box>
+			)}
+
 			<Box className='recog-posts-list-area'>
 				{recognizeListData && recognizeListData.length > 0 ? (
 					recognizeListData.map((recognizeData: any) =>
@@ -308,13 +360,29 @@ export const RecognizeList = (props: any) => {
 														}}
 													/>
 												) : (
-													<OKRButton
-														className='like-btn'
-														icon={<LikeFilledIcon />}
-														handleClick={() => {
-															likeRecognizationList(recognizeData, false);
-														}}
-													/>
+													<Box className='like-filled-btn'>
+														<OKRButton
+															className={`like-btn ${likeAnimation === recognizeData.recognitionId ? 'btn-anim' : ''}`}
+															icon={
+																<>
+																	{likeAnimation === recognizeData.recognitionId && (
+																		<AnimatedIcon
+																			className='like-animation-img'
+																			width='60'
+																			type='image/svg+xml'
+																			alt='No user'
+																			imagePath={LikeImg}
+																		/>
+																	)}
+																	<LikeFilledIcon />
+																</>
+															}
+															handleClick={() => {
+																likeRecognizationList(recognizeData, false);
+																setLikeAnimation(0);
+															}}
+														/>
+													</Box>
 												)}
 												<OKRButton
 													className='comment-btn'
@@ -327,12 +395,12 @@ export const RecognizeList = (props: any) => {
 											</Box>
 											<Box className='recog-post-actions-right'>
 												<List disablePadding>
-													{(
+													{
 														<ListItem
 															aria-owns={open ? 'mouse-over-popover' : undefined}
 															aria-haspopup='true'
 															onMouseOver={(e: any) => {
-																recognizeData.isLiked && handleOpen(e, recognizeData);
+																recognizeData.totalLikeCount > 0 && handleOpen(e, recognizeData);
 															}}
 															onMouseLeave={handleClose}
 														>
@@ -342,7 +410,7 @@ export const RecognizeList = (props: any) => {
 																}`}
 															/>
 														</ListItem>
-													)}
+													}
 
 													<ListItem>
 														<ListItemText primary={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`} />
@@ -396,7 +464,7 @@ export const RecognizeList = (props: any) => {
 											</Box>
 										</Box>
 									</Box>
-									{recognizeData.totalLikeCount === 0 && (
+									{recognizeData.totalLikeCount === 0 && recognizeData.recognitionId !== commentRecognizationId && (
 										<Box className='recog-post-note'>
 											<Typography variant='h6' className='font-weight-normal'>
 												{t('beTheFirstToReact')}
@@ -412,6 +480,7 @@ export const RecognizeList = (props: any) => {
 												recognitionId={recognizeData.recognitionId}
 												getAllOrgRecognize={props.getAllOrgRecognize}
 												isMyPost={props.isMyPost}
+												savedId={savedId}
 											/>
 										)}
 									</Collapse>
@@ -434,11 +503,12 @@ export const RecognizeList = (props: any) => {
 							<img width='352' alt={t('noDataForPeopleView')} src={noRecognitionPost} />
 						</Box>
 					</Box>
-				) : recognizeListData && recognizeListData.length === 0  && recognizePostResponseStatus !== 'pending' ? (
+				) : recognizeListData && recognizeListData.length === 0 && recognizePostResponseStatus !== 'pending' ? (
 					<Box className='welcome-content'>
 						<Box textAlign='center'>
-							<Typography variant='h2'>{t('noDataYetInTheOrg')}</Typography>
-							<img width='352' alt={t('noDataYetInTheOrg')} src={noRecognitionPost} />
+							<Typography variant='h2'>{t('noDataForSelfView')}</Typography>
+							<Typography>{t('noDataForSelfViewSubText')}</Typography>
+							<img width='352' alt={t('noDataForSelfView')} src={noRecognitionPost} />
 						</Box>
 					</Box>
 				) : (

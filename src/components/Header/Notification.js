@@ -32,7 +32,7 @@ import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
-import { ENGAGE, HOME, PERFORM, USER_VIEW } from '../../config/app-url';
+import { ENGAGE, HOME, PERFORM, USER_VIEW, RECOGNIZE } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
@@ -47,7 +47,7 @@ import {
 	resetFeedbackRedirectionInfo,
 	updateFeedbackRedirectionInfo,
 } from '../../action/notification';
-import { currentDashboardTab } from '../../action/common';
+import { currentDashboardTab, updateRoute } from '../../action/common';
 import { launchOneOnOneData } from '../../action/oneOnOneRequest';
 import { OneOnOneDrawer } from './OneOnOneDrawer';
 function NotificationTabPanel(props) {
@@ -372,7 +372,43 @@ export default function Notification(props) {
 	const handlePerformNotification = (item) => {
 		handleReadNotification(item);
 		dispatch(currentDashboardTab(0));
+		dispatch(updateRoute(PERFORM));
+		// dispatch(currentDashboardTab(0));
 		history.push(PERFORM);
+	};
+	const handleRecognizeNotification = (item) => {
+		const itemArray = item.url && item.url.split('/');
+		const recognitionId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+		handleNotificationClose();
+		handleReadNotification(item);
+		dispatch(updateRoute(RECOGNIZE));
+
+		let commentDetailsId = 0;
+		if (itemArray.length > 1) {
+			commentDetailsId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+			setLocalStorageItem(
+				'recognitionCommentHighlight',
+				JSON.stringify({
+					recognitionId: recognitionId,
+					commentDetailsId: commentDetailsId,
+				})
+			);
+		}
+		if (item?.url.toLowerCase().includes('recognize') && parseInt(recognitionId) > 0) {
+			setLocalStorageItem(
+				'recognitionHighlight',
+				JSON.stringify({
+					recognitionId: recognitionId,
+				})
+			);
+		}
+
+		if (history.location.pathname === RECOGNIZE) {
+			history.go();
+		} else {
+			history.push(RECOGNIZE);
+		}
+		console.log(history);
 	};
 
 	const handleNotesDifferentCycleItem = async (e, item) => {
@@ -978,6 +1014,22 @@ export default function Notification(props) {
 		return false;
 	};
 
+	const checkRecognizeNotification = (notification) => {
+		const itemArray = notification.url && notification.url.split('/');
+		if (itemArray) {
+			if (itemArray.length > 1) {
+				let flag = false;
+				if (notification.url && notification.url.includes('recognize')) {
+					flag = true;
+				} else {
+					flag = false;
+				}
+				return flag;
+			}
+		}
+		return false;
+	};
+
 	const requestOneOnOneAcceptOrReject = (_event, notification, status) => {
 		try {
 			const itemArray = notification.url && notification.url.split('/');
@@ -1269,6 +1321,17 @@ export default function Notification(props) {
 									</Button>
 								</Box>
 							)}
+							<Typography variant='h6' id={`created-on-${item.id}`}>
+								{getTime(item.updatedOn)}
+							</Typography>
+						</ListItemText>
+					) : checkRecognizeNotification(item) ? (
+						<ListItemText onClick={(e) => handleRecognizeNotification(item)}>
+							<Typography
+								id={`notification-msg-${item.id}`}
+								component='p'
+								dangerouslySetInnerHTML={{ __html: item.notificationsMessage }}
+							/>
 							<Typography variant='h6' id={`created-on-${item.id}`}>
 								{getTime(item.updatedOn)}
 							</Typography>
