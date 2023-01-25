@@ -30,7 +30,12 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 	const [uploadedImage, setUploadedImage] = useState('');
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 
-	const [badgeFormData, setBadgeFormData] = useState<any>({ Name: '', IsOnlyManager: false, IsActive: true, CategoryTypeId:1 });
+	const [badgeFormData, setBadgeFormData] = useState<any>({
+		Name: '',
+		IsOnlyManager: false,
+		IsActive: true,
+		CategoryTypeId: 1,
+	});
 
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -139,6 +144,7 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 				Name: '',
 				IsOnlyManager: false,
 				IsActive: true,
+				CategoryTypeId: 1,
 			});
 			setImage('');
 		}
@@ -158,6 +164,7 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 				Name: '',
 				IsOnlyManager: false,
 				IsActive: true,
+				CategoryTypeId: 1,
 			});
 			setImage('');
 			setTeamData({ formFile: '', imageName: '' });
