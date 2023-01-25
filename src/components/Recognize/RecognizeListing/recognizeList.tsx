@@ -39,7 +39,8 @@ import noRecognitionPost from '../../../images/no-recognition-post.svg';
 import { AnyMxRecord } from 'dns';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import LikeImg from '../../../images/Like.svg';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
 
 export const RecognizeList = (props: any) => {
 	const { setLoader } = props;
@@ -81,16 +82,29 @@ export const RecognizeList = (props: any) => {
 	useEffect(() => {
 		if (recognizePagingInfo?.pageIndex === 1) {
 			setRecognizeListData(recognizePostResponse);
+
+			//notification highlight
 			let recognitionHighlight: any = getLocalStorageItem('recognitionHighlight');
 			if (Boolean(recognitionHighlight)) {
 				recognitionHighlight = JSON.parse(recognitionHighlight);
 				if (recognitionHighlight.recognitionId > 0) {
-					setSavedId(recognitionHighlight.recognitionId);
+					setLocalStorageItem('isAllLinkShow', true);
+
+					//comment highlight
+					let recognitionCommentHighlight: any = getLocalStorageItem('recognitionCommentHighlight');
+					if (Boolean(recognitionCommentHighlight)) {
+						recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
+						if (recognitionCommentHighlight.commentDetailsId > 0) {
+							setCommentRecognizationId(recognitionHighlight.recognitionId);
+							setSavedId(recognitionCommentHighlight.commentDetailsId);
+						}
+					}
 				}
 			}
 			setTimeout(() => {
 				setSavedId(0);
 				removeLocalStorageItem('recognitionHighlight');
+				removeLocalStorageItem('recognitionCommentHighlight');
 			}, 7000);
 		} else {
 			if (recognizePostResponse) {
@@ -134,6 +148,14 @@ export const RecognizeList = (props: any) => {
 	const toggleMyPost = (event: any) => {
 		props.getAllOrgRecognize(1, 10, event.target.checked);
 	};
+	const handleIsAllLinkShow = () => {
+		setSavedId(0);
+		setCommentRecognizationId(0);
+		removeLocalStorageItem('isAllLinkShow');
+		removeLocalStorageItem('recognitionHighlight');
+		props.getAllOrgRecognize(1, 10);
+	};
+
 	const handleConfirmClick = async () => {
 		let data = `recognitionId=${modalProps.data.recognitionId}`;
 		const response: any = await dispatch(deleteRecognizePost(data));
@@ -218,8 +240,8 @@ export const RecognizeList = (props: any) => {
 	};
 	return (
 		<>
-			<Box className='my-post-filter-actions'>
-				{props.canEdit && (
+			{(!getLocalStorageItem('isAllLinkShow') || getLocalStorageItem('isAllLinkShow') === 'false') && props.canEdit && (
+				<Box className='my-post-filter-actions'>
 					<Box className='my-post-switch'>
 						<FormControlLabel
 							control={<Switch name='isMyPostFilter' onChange={toggleMyPost} />}
@@ -227,8 +249,21 @@ export const RecognizeList = (props: any) => {
 							labelPlacement='start'
 						/>
 					</Box>
-				)}
-			</Box>
+				</Box>
+			)}
+			{getLocalStorageItem('isAllLinkShow') === 'true' && (
+				<Box className='back-to-main'>
+					<OKRButton
+						id='back-btn'
+						icon={<BackArrow />}
+						text={t('all post')}
+						handleClick={() => {
+							handleIsAllLinkShow();
+						}}
+					/>
+				</Box>
+			)}
+
 			<Box className='recog-posts-list-area'>
 				{recognizeListData && recognizeListData.length > 0 ? (
 					recognizeListData.map((recognizeData: any) =>
@@ -257,13 +292,7 @@ export const RecognizeList = (props: any) => {
 									</Box>
 								</Box>
 								<Box className='recog-post-box'>
-									<Box
-										className={`${
-											savedId === recognizeData.recognitionId
-												? 'recog-post-box-inner highlight'
-												: 'recog-post-box-inner'
-										}`}
-									>
+									<Box className='recog-post-box-inner'>
 										<Box className='recog-post-head'>
 											<Box className='recog-post-head-left'>
 												<Typography dangerouslySetInnerHTML={{ __html: recognizeData.headlines }}></Typography>
@@ -451,6 +480,7 @@ export const RecognizeList = (props: any) => {
 												recognitionId={recognizeData.recognitionId}
 												getAllOrgRecognize={props.getAllOrgRecognize}
 												isMyPost={props.isMyPost}
+												savedId={savedId}
 											/>
 										)}
 									</Collapse>
