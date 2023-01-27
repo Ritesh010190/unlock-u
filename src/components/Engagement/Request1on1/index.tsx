@@ -63,13 +63,14 @@ import UserImage from '../../../images/my-user-bg.svg';
 import NoTeamMemberImg from '../../../images/no-direct-reportees.svg';
 import { globalSearchAPIWithTeam } from '../../../action/search';
 import moment from 'moment';
+import { isOneOnOneRefresh } from '../../../action/signalR';
 
 export const Request1on1 = (props: any) => {
 	const { selectedDateRange, isDateRangeChanged, tabSelected } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
-	const { isOneOnOneRefresh, isDashboardRefresh, isRecognizeRefresh } = useSelector(
+	const { isOneOnOneRefreshValue, isDashboardRefreshValue, isRecognizeRefreshValue } = useSelector(
 		(state: any) => state.signalRReducer
 	);
 
@@ -129,6 +130,41 @@ export const Request1on1 = (props: any) => {
 
 	useEffect(() => {
 		// if (checkSupportPermissionType(supportModulePerform)) {}
+		getOneOnOneRefreshed();
+
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedDateRange]);
+
+	useEffect(() => {
+		if (isOneOnOneRefreshValue && tabSelected === Enums.THREE) {
+			console.log('Request1on1 ==> tabSelected ===> ', tabSelected);
+			console.log('Request1on1 ==> isOneOnOneRefreshValue ===> ', isOneOnOneRefreshValue);
+			console.log('Request1on1 ==> isDashboardRefreshValue ===> ', isDashboardRefreshValue);
+			console.log('Request1on1 ==> isRecognizeRefreshValue ===> ', isRecognizeRefreshValue);
+			getOneOnOneRefreshed();
+			dispatch(isOneOnOneRefresh(false));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isOneOnOneRefreshValue]);
+
+	useEffect(() => {
+		setNoShowAddIcon(false);
+	}, []);
+	useEffect(() => {
+		if (boxSelected || (searchTextArray && searchTextArray.length) || isDateRangeChanged) {
+			setNoShowAddIcon(true);
+		}
+	}, [boxSelected, searchTextArray, isDateRangeChanged]);
+
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isLaunchFormEdited]);
+
+	const getOneOnOneRefreshed = () => {
 		setLoader(true);
 		setPageIndex(1);
 		setBoxSelected(false);
@@ -149,36 +185,7 @@ export const Request1on1 = (props: any) => {
 			genericRequestOneOnOneGetCall(1, sortingColumn, sortOrder, searchTextArray, pageSize, 0, 0);
 		}
 		getTeamDetails();
-
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [selectedDateRange]);
-
-	useEffect(() => {
-		if (isOneOnOneRefresh && tabSelected === Enums.THREE) {
-			console.log('Request1on1 ==> tabSelected ===> ', tabSelected);
-			console.log('Request1on1 ==> isOneOnOneRefresh ===> ', isOneOnOneRefresh);
-			console.log('Request1on1 ==> isDashboardRefresh ===> ', isDashboardRefresh);
-			console.log('Request1on1 ==> isRecognizeRefresh ===> ', isRecognizeRefresh);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isOneOnOneRefresh]);
-
-	useEffect(() => {
-		setNoShowAddIcon(false);
-	}, []);
-	useEffect(() => {
-		if (boxSelected || (searchTextArray && searchTextArray.length) || isDateRangeChanged) {
-			setNoShowAddIcon(true);
-		}
-	}, [boxSelected, searchTextArray, isDateRangeChanged]);
-
-	useEffect(() => {
-		document.addEventListener('click', handleClickOutside, true);
-		return () => {
-			document.removeEventListener('click', handleClickOutside, true);
-		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isLaunchFormEdited]);
+	};
 
 	const handleClickOutside = (event: any) => {
 		if (

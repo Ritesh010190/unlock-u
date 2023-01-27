@@ -856,7 +856,6 @@ export const signalRConnection = (topicName) => {
 	// connection.connectionId
 	connection.on(topicName, (data) => {
 		const userDetailObject = JSON.parse(localStorage.getItem('userDetail'));
-		console.log('topicName', topicName, data);
 		const isCurrentUser = data.find((employeeId) => {
 			if (employeeId === userDetailObject.employeeId) {
 				return true;
@@ -868,16 +867,16 @@ export const signalRConnection = (topicName) => {
 		 * TopicRecognitionNotifications // notify bell Icon
 		 * TopicRequestOneToOne // Notify bell Icon and refresh 1-on-1 and Dashboard
 		 */
+		console.log('topicName', topicName, data, isCurrentUser);
 		if (isCurrentUser) {
 			store.dispatch(showNotification(true));
 			if (
-				[HOME].includes(window.location.pathname) &&
-				(topicName === Enums.topicUpdateKrScore ||
-					topicName === Enums.topicAddContributor ||
-					topicName === Enums.topicDeleteOKR)
+				topicName === Enums.topicUpdateKrScore ||
+				topicName === Enums.topicAddContributor ||
+				topicName === Enums.topicDeleteOKR
 			) {
 				if (store.getState()) {
-					store.dispatch(updateDashboardProgress(true));
+					[HOME].includes(window.location.pathname) && store.dispatch(updateDashboardProgress(true));
 				}
 			} else if (
 				topicName === Enums.topicNotesTag ||
@@ -891,10 +890,10 @@ export const signalRConnection = (topicName) => {
 				if (store.getState()) {
 					store.dispatch(isNonDashboardUpdated(true));
 				}
-			} else if ([DASHBOARD, RECOGNIZE].includes(window.location.pathname) && topicName === Enums.topicRecognition) {
+			} else if (topicName === Enums.topicRecognition) {
 				if (store.getState()) {
-					store.dispatch(isRecognizeRefresh(true));
-					store.dispatch(isDashboardRefresh(true));
+					[RECOGNIZE].includes(window.location.pathname) && store.dispatch(isRecognizeRefresh(true));
+					[DASHBOARD].includes(window.location.pathname) && store.dispatch(isDashboardRefresh(true));
 				}
 			}
 			// else if (topicName === Enums.topicRecognitionNotifications) {
@@ -902,10 +901,10 @@ export const signalRConnection = (topicName) => {
 			// 		store.dispatch(isRecognizeRefresh(true));
 			// 	}
 			// }
-			else if ([DASHBOARD, ENGAGE].includes(window.location.pathname) && topicName === Enums.topicRequestOneToOne) {
+			else if (topicName === Enums.topicRequestOneToOne) {
 				if (store.getState()) {
-					store.dispatch(isOneOnOneRefresh(true));
-					store.dispatch(isDashboardRefresh(true));
+					[ENGAGE].includes(window.location.pathname) && store.dispatch(isOneOnOneRefresh(true));
+					[DASHBOARD].includes(window.location.pathname) && store.dispatch(isDashboardRefresh(true));
 				}
 			}
 			return true;
