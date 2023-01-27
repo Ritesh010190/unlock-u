@@ -93,13 +93,23 @@ export const EmployeeAssessment = (props: any) => {
 		if (employeeAssessmentResponse) {
 			if (!props.fromTeamAssessment) {
 				if (showManagerEvaluation) {
-					setAssesmentData([
-						...assesmentData,
-						{
-							employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
-							employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse,
-						},
-					]);
+					const isExist =
+						assesmentData &&
+						assesmentData.length &&
+						assesmentData.find(
+							(item: any) =>
+								item?.employeeDetailsResponse?.employeeId ===
+								employeeAssessmentResponse?.managerDetailsResponse?.employeeId
+						);
+					if (!isExist) {
+						setAssesmentData([
+							...assesmentData,
+							{
+								employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
+								employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse,
+							},
+						]);
+					}
 				} else {
 					setAssesmentData([
 						{
@@ -107,16 +117,35 @@ export const EmployeeAssessment = (props: any) => {
 							employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions,
 						},
 					]);
+					if (
+						!showManagerEvaluation &&
+						employeeAssessmentResponse?.isSelfRatingPercentage &&
+						employeeAssessmentResponse?.isManagerAssessmentDone
+					) {
+						setShowManagerEvaluation(true);
+					} else if (showManagerEvaluation && employeeAssessmentResponse?.isManagerAssessmentDone) {
+						setShowManagerEvaluation(true);
+					}
 				}
 			} else {
 				if (showManagerEvaluation) {
-					setAssesmentData([
-						...assesmentData,
-						{
-							employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions,
-							employeeDetailsResponse: employeeAssessmentResponse.employeeDetailsResponse,
-						},
-					]);
+					const isExist =
+						assesmentData &&
+						assesmentData.length &&
+						assesmentData.find(
+							(item: any) =>
+								item?.employeeDetailsResponse?.employeeId ===
+								employeeAssessmentResponse?.managerDetailsResponse?.employeeId
+						);
+					if (!isExist) {
+						setAssesmentData([
+							...assesmentData,
+							{
+								employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions,
+								employeeDetailsResponse: employeeAssessmentResponse.employeeDetailsResponse,
+							},
+						]);
+					}
 				} else {
 					setAssesmentData([
 						{
@@ -126,8 +155,15 @@ export const EmployeeAssessment = (props: any) => {
 						},
 					]);
 
-					if (employeeAssessmentResponse?.isSelfAssessmentDone && props.isFinalRating) {
-						setShowManagerEvaluation(true);
+					if (props.isFinalRating) {
+						if (
+							employeeAssessmentResponse?.isSelfRatingPercentage &&
+							employeeAssessmentResponse?.isSelfAssessmentDone
+						) {
+							setShowManagerEvaluation(true);
+						} else if (employeeAssessmentResponse?.isManagerAssessmentDone) {
+							setShowManagerEvaluation(true);
+						}
 					}
 				}
 			}
@@ -156,96 +192,114 @@ export const EmployeeAssessment = (props: any) => {
 
 	return (
 		<>
-			{!userExluded || employeeAssessmentCycleList || employeeAssessmentCycleList.length === 0 ? (
-				<>
-					{((employeeAssessmentResponseStatus && employeeAssessmentResponse.employeeAssessmentQuestions.length === 0) ||
-						(employeeAssessmentResponse && !employeeAssessmentResponse?.isSelfRatingPercentage)) &&
-					!props.fromTeamAssessment ? (
-						<Box className='assessment-no-record'>
-							<Box className='no-record-message'>
-								<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
-								<Typography>{t('assessmentNoData2')}</Typography>
-								<Box className='request1on1-messg'>
-									<OKRButton
-										handleClick={(e: any) => handleOneOnOneClick(e, 'MyAssessMentTab', 0)}
-										icon={<RequestOneOnOneIcon2 />}
-										text={t('requestOnetoOneText')}
-									/>
-									<Typography>{t('assessmentNoDataRequest1on1')}</Typography>
-								</Box>
-								<img width='485' alt={t('assessmentNoData1')} src={assessmentNodata} />
-							</Box>
-						</Box>
-					) : (
-						<div ref={ref}>
-							{props.fromTeamAssessment && (
-								<Box className='page-sub-head no-pad-bottom'>
-									<Box className='back-to-main'>
-										<Typography variant='body2' onClick={() => props.backClicked(false)}>
-											<Link id='back-btn'>
-												<BackArrow /> {t('back')}
-											</Link>
-										</Typography>
+			{employeeAssessmentCycleList && employeeAssessmentCycleList.length ? (
+				!userExluded ? (
+					<>
+						{((employeeAssessmentResponseStatus &&
+							employeeAssessmentResponse.employeeAssessmentQuestions.length === 0) ||
+							(employeeAssessmentResponse &&
+								!employeeAssessmentResponse?.isManagerAssessmentDone &&
+								!employeeAssessmentResponse?.isSelfRatingPercentage)) &&
+						!props.fromTeamAssessment ? (
+							<Box className='assessment-no-record'>
+								<Box className='no-record-message'>
+									<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
+									<Typography>{t('assessmentNoData2')}</Typography>
+									<Box className='request1on1-messg'>
+										<OKRButton
+											handleClick={(e: any) => handleOneOnOneClick(e, 'MyAssessMentTab', 0)}
+											icon={<RequestOneOnOneIcon2 />}
+											text={t('requestOnetoOneText')}
+										/>
+										<Typography>{t('assessmentNoDataRequest1on1')}</Typography>
 									</Box>
-									<Box className='user-info'>
-										<Box className='user-img'>
-											<Avatar
-												className='avatar-default'
-												key={`user-icon-${selectedUserAssessment?.employeeDetailsResponse?.employeeId}`}
-												src={selectedUserAssessment?.employeeDetailsResponse?.imagePath || ''}
-											>
-												{getUserName({
-													firstName: selectedUserAssessment?.employeeDetailsResponse?.firstName || '',
-													lastName: selectedUserAssessment?.employeeDetailsResponse?.lastName || '',
-													fullName: selectedUserAssessment?.employeeDetailsResponse?.label || '',
-												})}
-											</Avatar>
-										</Box>
-
-										<Box className='user-info-details'>
-											<Typography variant='h4'>
-												{selectedUserAssessment?.employeeDetailsResponse?.firstName +
-													' ' +
-													selectedUserAssessment?.employeeDetailsResponse?.lastName}
+									<img width='485' alt={t('assessmentNoData1')} src={assessmentNodata} />
+								</Box>
+							</Box>
+						) : (
+							<div ref={ref}>
+								{props.fromTeamAssessment && (
+									<Box className='page-sub-head no-pad-bottom'>
+										<Box className='back-to-main'>
+											<Typography variant='body2' onClick={() => props.backClicked(false)}>
+												<Link id='back-btn'>
+													<BackArrow /> {t('back')}
+												</Link>
 											</Typography>
 										</Box>
+										<Box className='user-info'>
+											<Box className='user-img'>
+												<Avatar
+													className='avatar-default'
+													key={`user-icon-${selectedUserAssessment?.employeeDetailsResponse?.employeeId}`}
+													src={selectedUserAssessment?.employeeDetailsResponse?.imagePath || ''}
+												>
+													{getUserName({
+														firstName: selectedUserAssessment?.employeeDetailsResponse?.firstName || '',
+														lastName: selectedUserAssessment?.employeeDetailsResponse?.lastName || '',
+														fullName: selectedUserAssessment?.employeeDetailsResponse?.label || '',
+													})}
+												</Avatar>
+											</Box>
+
+											<Box className='user-info-details'>
+												<Typography variant='h4'>
+													{selectedUserAssessment?.employeeDetailsResponse?.firstName +
+														' ' +
+														selectedUserAssessment?.employeeDetailsResponse?.lastName}
+												</Typography>
+											</Box>
+										</Box>
 									</Box>
-								</Box>
-							)}
-							{assesmentData.length > 0 && employeeAssessmentResponse && (
-								<div >
-									<AssessmentHeader
-										employeeAssessmentResponse={employeeAssessmentResponse}
-										showManagerEvaluation={showManagerEvaluation}
-										setShowManagerEvaluation={setShowManagerEvaluation}
-										fromTeamAssessment={props.fromTeamAssessment}
-										isFinalRating={props.isFinalRating}
-										getEmployeeList={getEmployeeList}
-										handleOneOnOneClick={handleOneOnOneClick}
-										employeeId={props.employeeId}
-										ref1={ref1}
-										ref2={ref2}
-									/>
-									<AssessmentQuestion
-										employeeAssessmentResponse={employeeAssessmentResponse}
-										employeeAssessment={assesmentData}
-										getEmployeeList={getEmployeeList}
-										fromTeamAssessment={props.fromTeamAssessment}
-										finalSubmitted={
-											(employeeAssessmentResponse?.isSelfAssessmentDone && !props.fromTeamAssessment) ||
-											(employeeAssessmentResponse?.isManagerAssessmentDone && props.fromTeamAssessment)
-										}
-										showManagerEvaluation={showManagerEvaluation}
-										setShowManagerEvaluation={setShowManagerEvaluation}
-										isFinalRating={props.isFinalRating}
-										isFormEdited={isFormEdited}
-										setIsFormEdited={setIsFormEdited}
-									/>
-								</div>
-							)}
-						</div>
-					)}
-				</>
+								)}
+								{assesmentData.length > 0 && employeeAssessmentResponse && (
+									<div>
+										<AssessmentHeader
+											employeeAssessmentResponse={employeeAssessmentResponse}
+											showManagerEvaluation={showManagerEvaluation}
+											setShowManagerEvaluation={setShowManagerEvaluation}
+											fromTeamAssessment={props.fromTeamAssessment}
+											isFinalRating={props.isFinalRating}
+											getEmployeeList={getEmployeeList}
+											handleOneOnOneClick={handleOneOnOneClick}
+											employeeId={props.employeeId}
+											ref1={ref1}
+											ref2={ref2}
+										/>
+										<AssessmentQuestion
+											employeeAssessmentResponse={employeeAssessmentResponse}
+											employeeAssessment={assesmentData}
+											getEmployeeList={getEmployeeList}
+											fromTeamAssessment={props.fromTeamAssessment}
+											finalSubmitted={
+												(!props.fromTeamAssessment &&
+													!employeeAssessmentResponse?.isSelfRatingPercentage &&
+													employeeAssessmentResponse?.isManagerAssessmentDone) ||
+												(employeeAssessmentResponse?.isSelfAssessmentDone && !props.fromTeamAssessment) ||
+												(employeeAssessmentResponse?.isManagerAssessmentDone && props.fromTeamAssessment)
+											}
+											showManagerEvaluation={showManagerEvaluation}
+											setShowManagerEvaluation={setShowManagerEvaluation}
+											isFinalRating={props.isFinalRating}
+											isFormEdited={isFormEdited}
+											setIsFormEdited={setIsFormEdited}
+										/>
+									</div>
+								)}
+							</div>
+						)}
+					</>
+				) : (
+					<>
+						<Box className='assessment-no-record'>
+							<Box className='no-record-message'>
+								<Typography variant='h2'>{t('assessmentYetToBegin1')}</Typography>
+								<Typography>{t('assessmentYetToBegin2')}</Typography>
+								<img width='470' alt={t('assessmentYetToBegin1')} src={assessmentYetToBegin} />
+							</Box>
+						</Box>
+					</>
+				)
 			) : (
 				<>
 					<Box className='assessment-no-record'>
