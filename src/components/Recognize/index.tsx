@@ -32,7 +32,7 @@ import { FameBadgesWall } from './WallOfFame/WallOfFameBadges';
 import { TeamLeaderBoard } from './TeamLeaderBoard/TeamLeaderBoard';
 import LinearLoader from '../Common/Loader';
 import Header from '../../containers/Header';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 
 export const Recognize = (props: any) => {
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
@@ -79,6 +79,8 @@ export const Recognize = (props: any) => {
 	) => {
 		const startDate = selectedDateRange?.start?._d || startDateValue; //TODO:: fix this data
 		const endDate = selectedDateRange?.end?._d || new Date();
+
+		//notification highlight
 		let recognitionId: any = 0;
 		let recognitionHighlight: any = getLocalStorageItem('recognitionHighlight');
 		if (Boolean(recognitionHighlight)) {
@@ -86,7 +88,10 @@ export const Recognize = (props: any) => {
 			if (recognitionHighlight.recognitionId > 0) {
 				recognitionId = recognitionHighlight.recognitionId;
 			}
+		} else {
+			removeLocalStorageItem('isAllLinkShow');
 		}
+
 		setPageIndex(pageIndex);
 		setIsMyPost(isMyPost);
 		dispatch(

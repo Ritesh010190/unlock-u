@@ -10,6 +10,7 @@ import { createUUID } from '../../../../config/utils';
 import { useDispatch } from 'react-redux';
 import { addManageBadges } from '../../../../action/organization';
 import { useSnackbar } from 'notistack';
+import AlertDialog from '../../../Common/Dialog';
 
 export const CreateBadge: React.FC<any> = (props: any) => {
 	const { setOpenRecognizeDrawer, openRecognizeDrawer } = props;
@@ -29,8 +30,21 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 	const [uploadedImage, setUploadedImage] = useState('');
 	const [formEdited, setFormEdited] = useState<boolean>(false);
 
-	const [badgeFormData, setBadgeFormData] = useState<any>({ Name: '', IsOnlyManager: false, IsActive: true, CategoryTypeId:1 });
+	const [badgeFormData, setBadgeFormData] = useState<any>({
+		Name: '',
+		IsOnlyManager: false,
+		IsActive: true,
+		CategoryTypeId: 1,
+	});
 
+	const [modalProps, setModalProps] = useState<any>({
+		open: false,
+		type: '',
+		message: '',
+		module: '',
+		date: '',
+		isCancel: false,
+	});
 	const showImageEditor = (open: any) => {
 		setIsImageEditor(open);
 	};
@@ -130,6 +144,7 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 				Name: '',
 				IsOnlyManager: false,
 				IsActive: true,
+				CategoryTypeId: 1,
 			});
 			setImage('');
 		}
@@ -149,6 +164,7 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 				Name: '',
 				IsOnlyManager: false,
 				IsActive: true,
+				CategoryTypeId: 1,
 			});
 			setImage('');
 			setTeamData({ formFile: '', imageName: '' });
@@ -166,6 +182,29 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 		//await addManageBadges(data);
 	};
 
+	const handleDeleteLogo = () => {
+		updateImage('', '');
+	};
+
+	const isOKRUpdated = (event: any) => {
+		if (badgeFormData.Name.trim() !== '' || teamData.imagePath) {
+			setModalProps({
+				open: true,
+				type: 'KRAttr',
+				message: t('unSavedItemAlert'),
+				module: 'user',
+				date: '',
+			});
+		} else {
+			handleDrawerClose(event, 'close');
+		}
+	};
+	const handleCloseGoalAttributeModal = (_event: any, type: Number) => {
+		if (type === 1) {
+			handleDrawerClose({}, 'close');
+		}
+		setModalProps({ open: false, type: '', message: '', module: '', date: '' });
+	};
 	return (
 		<>
 			{openRecognizeDrawer && (
@@ -192,9 +231,9 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 					isSaveDraft={false}
 					//isSaveButtonDisabled={loader}
 					//isDraftButtonDisabled={loader}
-					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+					handleDrawerClose={(event: any) => isOKRUpdated(event)}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+					handleCancelClick={(event: any) => isOKRUpdated(event)}
 				/>
 			)}
 			{isImageEditor && (
@@ -211,7 +250,7 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 								setImage={setImage}
 								image={image}
 								avatarEditorRef={avatarEditorRef}
-								//handleDeleteLogo={handleDeleteLogo}
+								handleDeleteLogo={handleDeleteLogo}
 							/>
 						</Box>
 					}
@@ -221,6 +260,15 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 					handleDrawerClose={(event: any) => handleImageEditiorClose(event, 'close')}
 					handleSaveClick={(event: any) => handleImageEditiorClose(event, 'save')}
 					handleCancelClick={(event: any) => handleImageEditiorClose(event, 'cancel')}
+				/>
+			)}
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'goals'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseGoalAttributeModal}
+					modalOpen={modalProps.open}
+					isCancel={modalProps?.isCancel || false}
 				/>
 			)}
 		</>
