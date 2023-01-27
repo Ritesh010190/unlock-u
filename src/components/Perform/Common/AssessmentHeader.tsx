@@ -116,45 +116,49 @@ export const AssessmentHeader = (props: any) => {
 	return (
 		<Box className='assessment-area-top'>
 			<Box className='assessment-area-top-left'>
-				<Box
-					className={`assessment-box assessment-box-type-1 ${
-						!props.fromTeamAssessment || (props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
-					}`}
-					onClick={() => {
-						props.fromTeamAssessment &&
-							employeeAssessmentResponse.isSelfAssessmentDone &&
-							props.setShowManagerEvaluation(!props.showManagerEvaluation);
-					}}
-				>
-					<Box className='box-head'>
-						<SelfAssessmentIcon />
-						{props.fromTeamAssessment && employeeAssessmentResponse.isSelfAssessmentDone ? (
-							<Typography variant='h2'>
-								{employeeAssessmentResponse.isManagerAssessmentDone
-									? employeeAssessmentResponse.selfAssessmentScore
-									: 'Done'}
-							</Typography>
-						) : !props.fromTeamAssessment && employeeAssessmentResponse.selfAssessmentScore ? (
-							<Typography variant='h2'>{employeeAssessmentResponse.selfAssessmentScore}</Typography>
-						) : (
-							<Typography variant='h2'>- -</Typography>
-						)}
+				{employeeAssessmentResponse?.isSelfRatingPercentage ? (
+					<Box
+						className={`assessment-box assessment-box-type-1 ${
+							!props.fromTeamAssessment || (props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
+						}`}
+						onClick={() => {
+							props.fromTeamAssessment &&
+								employeeAssessmentResponse.isSelfAssessmentDone &&
+								props.setShowManagerEvaluation(!props.showManagerEvaluation);
+						}}
+					>
+						<Box className='box-head'>
+							<SelfAssessmentIcon />
+							{props.fromTeamAssessment && employeeAssessmentResponse.isSelfAssessmentDone ? (
+								<Typography variant='h2'>
+									{employeeAssessmentResponse.isManagerAssessmentDone
+										? employeeAssessmentResponse.selfAssessmentScore
+										: 'Done'}
+								</Typography>
+							) : !props.fromTeamAssessment && employeeAssessmentResponse.selfAssessmentScore ? (
+								<Typography variant='h2'>{employeeAssessmentResponse.selfAssessmentScore}</Typography>
+							) : (
+								<Typography variant='h2'>- -</Typography>
+							)}
+						</Box>
+						<Box className='box-setting-des'>
+							{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone && (
+								<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+							)}
+							{employeeAssessmentResponse.selfRatingPercentage && props.isFinalRating && (
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('performsubText', { performsubText: employeeAssessmentResponse.selfRatingPercentage })}
+								</Typography>
+							)}
+						</Box>
+						<Box className='box-content'>
+							<Typography variant='h5'>{t('selfAssessment')}</Typography>
+							<Typography variant='h6'>{t('selfAssessmentDes')}</Typography>
+						</Box>
 					</Box>
-					<Box className='box-setting-des'>
-						{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone && (
-							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
-						)}
-						{employeeAssessmentResponse.selfRatingPercentage && props.isFinalRating && (
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('performsubText', { performsubText: employeeAssessmentResponse.selfRatingPercentage })}
-							</Typography>
-						)}
-					</Box>
-					<Box className='box-content'>
-						<Typography variant='h5'>{t('selfAssessment')}</Typography>
-						<Typography variant='h6'>{t('selfAssessmentDes')}</Typography>
-					</Box>
-				</Box>
+				) : (
+					<></>
+				)}
 				<Box
 					className={`assessment-box assessment-box-type-1 ${
 						props.fromTeamAssessment || (!props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
