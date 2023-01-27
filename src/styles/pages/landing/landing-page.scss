@@ -397,6 +397,13 @@
 		&::before {
 			display: none;
 		}
+		&.slick-disabled {
+			opacity: 0.5;
+			cursor: default;
+			&:hover {
+				background: none;
+			}
+		}
 	}
 	.slick-track {
 		@include flex;
