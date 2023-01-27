@@ -1355,5 +1355,6 @@
 	"sendLink": "Send Link",
 	"oneTimePassword": "One Time Password",
 	"emailNotValid" : "Email is not valid",
-	"addedByAdmin" : "Added by Admin"
+	"addedByAdmin" : "Added by Admin",
+	"moreAacademiesText":"More academies coming soon!!"
 }
