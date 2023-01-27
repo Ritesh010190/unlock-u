@@ -132,7 +132,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 									</Box>
 								</Box>
 							))}
-							{recommendedCourses && recommendedCourses.length === 1 ? (
+							{recommendedCourses && recommendedCourses.length === 1 && (
 								<Box className='slider-row coming-soon-row'>
 									<Box className='slider-row-inner'>
 										<Box className='courses-img no-course-img'>
@@ -163,8 +163,6 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 										</Box>
 									</Box>
 								</Box>
-							) : (
-								<></>
 							)}
 						</Slider>
 					) : (
