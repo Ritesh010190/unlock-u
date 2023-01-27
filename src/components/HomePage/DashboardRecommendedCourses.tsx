@@ -3,7 +3,7 @@ import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { TimeIcon } from '../../config/svg/CommonSvgIcon';
-import { BackArrow } from '../../config/svg/GlobalSvg';
+import { BackArrow, GreyLogo, Logo } from '../../config/svg/GlobalSvg';
 import { getUserDetails, openPost, unlockEncryptString } from '../../config/utils';
 import { BaseUnlockUToken, UnlockUServer } from '../../config/url';
 import Slider from 'react-slick';
@@ -12,6 +12,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { FREE_COURSES_UNLOCKU_TOCKEN, LEARNINGU, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { Skeleton } from '@material-ui/lab';
 
 export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	const { setCoursesDataLoaded } = props;
@@ -59,7 +60,7 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 	}
 	const settings = {
 		dots: false,
-		infinite: true,
+		infinite: false,
 		speed: 500,
 		slidesToShow: 2,
 		slidesToScroll: 2,
@@ -83,33 +84,34 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 		params['requestParams'] = payloadToSend;
 		openPost(LEARNINGU, params);
 	};
-
+	
 	return (
 		<>
 			{recommendedCourses && recommendedCourses.length > 0 && (
 				<Box className='course-list'>
-					<Slider {...settings}>
-						{recommendedCourses.map((course: any, index: any) => (
-							<Box key={index} className='slider-row'>
-								<Box className='slider-row-inner'>
-									<Box className='courses-img'>
-										<img src={course?.image_path} alt={course?.title} />
-									</Box>
-									<Box className='courses-content'>
-										<Box className='content-top'>
-											<Typography variant='h4'>{course?.title}</Typography>
-											{course?.description.length > 150 ? (
-												<Typography variant='h5' className='font-weight-normal'>
-													{course?.description.substring(0, 150)}...
-												</Typography>
-											) : (
-												<Typography variant='h5' className='font-weight-normal'>
-													{course?.description}
-												</Typography>
-											)}
+					{recommendedCourses && recommendedCourses.length ? (
+						<Slider {...settings}>
+							{recommendedCourses.map((course: any, index: any) => (
+								<Box key={index} className='slider-row'>
+									<Box className='slider-row-inner'>
+										<Box className='courses-img'>
+											<img src={course?.image_path} alt={course?.title} />
 										</Box>
-										<Box className='content-bottom'>
-											{/* {course.content_duration > 0 && (
+										<Box className='courses-content'>
+											<Box className='content-top'>
+												<Typography variant='h4'>{course?.title}</Typography>
+												{course?.description.length > 150 ? (
+													<Typography variant='h5' className='font-weight-normal'>
+														{course?.description.substring(0, 150)}...
+													</Typography>
+												) : (
+													<Typography variant='h5' className='font-weight-normal'>
+														{course?.description}
+													</Typography>
+												)}
+											</Box>
+											<Box className='content-bottom'>
+												{/* {course.content_duration > 0 && (
 												<Box className='courses-status'>
 													<Typography variant='h6'>
 														<>
@@ -119,18 +121,55 @@ export const DashboardRecommendedCourses: React.FC<any> = (props: any) => {
 													</Typography>
 												</Box>
 											)} */}
-											<OKRButton
-												handleClick={(e) => handleViewCourse(e, course?.redirect_link)}
-												className='btn-link view-course-btn'
-												icon={<BackArrow />}
-												text={'View Course'}
-											/>
+												<OKRButton
+													handleClick={(e) => handleViewCourse(e, course?.redirect_link)}
+													className='btn-link view-course-btn'
+													icon={<BackArrow />}
+													text={'View Course'}
+												/>
+											</Box>
 										</Box>
 									</Box>
 								</Box>
-							</Box>
-						))}
-					</Slider>
+							))}
+							{recommendedCourses && recommendedCourses.length === 1 ? (
+								<Box className='slider-row coming-soon-row'>
+									<Box className='slider-row-inner'>
+										<Box className='courses-img no-course-img'>
+											<Box className='no-img-content'>
+												<GreyLogo />
+												<Typography variant='h6'>{t('moreAacademiesText')}</Typography>
+											</Box>
+										</Box>
+										<Box className='courses-content'>
+											<Box className='content-top'>
+												<Typography variant='h4'>
+													<Skeleton animation={false} width='40%'>
+														<Typography>.</Typography>
+													</Skeleton>
+												</Typography>
+												<Skeleton animation={false} width='100%'>
+													<Typography>.</Typography>
+												</Skeleton>
+												<Skeleton animation={false} width='100%'>
+													<Typography>.</Typography>
+												</Skeleton>
+												<Box className='last-content'>
+													<Skeleton animation={false} width='20%'>
+														<Typography>.</Typography>
+													</Skeleton>
+												</Box>
+											</Box>
+										</Box>
+									</Box>
+								</Box>
+							) : (
+								<></>
+							)}
+						</Slider>
+					) : (
+						<></>
+					)}
 				</Box>
 			)}
 		</>
