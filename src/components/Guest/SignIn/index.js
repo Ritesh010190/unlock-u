@@ -253,11 +253,13 @@ export default function Login(props) {
 								.then((resp) => {
 									//avoid multiple calls
 									console.log('respLogin=>', resp.data.entity);
-									//setLocalStorageItem('userDetail', JSON.stringify(resp.data.entity));
-									setLocalStorageItem('isAuthenticated', true);
-									setLocalStorageItem('signInStatus', 200);
-									setLocalStorageItem('isAbleToDesign', false);
-									setLocalStorageItem('expiryAlertShown', true);
+									if (resp.data.status === 200) {
+										setLocalStorageItem('userDetail', JSON.stringify(resp.data.entity));
+										setLocalStorageItem('isAuthenticated', true);
+										setLocalStorageItem('signInStatus', 200);
+										setLocalStorageItem('isAbleToDesign', false);
+										setLocalStorageItem('expiryAlertShown', true);
+									}
 
 									props.history.push('/dashboard');
 								});
