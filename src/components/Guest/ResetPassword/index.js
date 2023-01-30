@@ -24,9 +24,9 @@ export default function ResetPassword(props) {
 	const host = window.location.origin;
 
 	const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
-	const urlParams = JSON.parse(impersonateUserDetail);
+	const urlParams = JSON.parse(getDecryptString(impersonateUserDetail));
 
-	let DecForgetPass = urlParams.ForgetPassword ? urlParams.ForgetPassword : null;
+	let DecForgetPass = urlParams.forgetPassword ? urlParams.forgetPassword : null;
 	const emailID = urlParams.emailId ? urlParams.emailId : null;
 
 	let isResetLink = getLocalStorageItem('isResetLink');
