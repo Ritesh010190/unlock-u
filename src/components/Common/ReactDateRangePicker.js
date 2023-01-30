@@ -82,6 +82,8 @@ export default function ReactDateRangePicker(props) {
 		editModee,
 		setEditModee,
 		showBottomText,
+		placeholderText,
+		isDatePickerDisable,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -129,9 +131,11 @@ export default function ReactDateRangePicker(props) {
 
 	useEffect(() => {
 		setSelectedDateRange(
-			selectionType === 'range'
+			selectionType === 'range' && startDateValue && endDateValue
 				? moment().range(new Date(startDateValue), new Date(endDateValue))
-				: moment(new Date(startDateValue))
+				: startDateValue
+				? moment(new Date(startDateValue))
+				: null
 		);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -267,7 +271,17 @@ export default function ReactDateRangePicker(props) {
 
 	return (
 		<>
-			{type === 'WeeklyTrend' && (
+			{type === 'OneOnOneTask' && (
+				<OKRButton
+					icon={<CalendarIcon />}
+					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+					text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('dueDateText')}
+					handleClick={(e) => {
+						handleCalenderToggle(e);
+					}}
+				/>
+			)}
+			{type !== 'OneOnOneTask' && type === 'WeeklyTrend' && (
 				<Box className='timeline-field wt-timeline-field'>
 					<Box className='calendar-btn'>
 						<OKRButton
@@ -290,12 +304,14 @@ export default function ReactDateRangePicker(props) {
 					</Box>
 				</Box>
 			)}
-			{type !== 'WeeklyTrend' && isDateRangeTextFieldVisible && (
+			{type !== 'OneOnOneTask' && type !== 'WeeklyTrend' && isDateRangeTextFieldVisible && (
 				<input
 					id='date-range-inputfield'
+					placeholder={placeholderText ? placeholderText : ''}
 					type='text'
 					className='form-control'
 					readOnly={true}
+					disabled={isDatePickerDisable || false}
 					value={
 						selectionType === 'range'
 							? selectedDateRange && selectedDateRange.start && selectedDateRange.end
@@ -306,12 +322,14 @@ export default function ReactDateRangePicker(props) {
 							: ''
 					}
 					onClick={handleCalenderToggle}
+					aria-label='CalenderDate'
 				/>
 			)}
-			{type !== 'WeeklyTrend' && isOnlyDueDateVisible && (
+			{type !== 'OneOnOneTask' && type !== 'WeeklyTrend' && isOnlyDueDateVisible && (
 				<Box className='timeline-field'>
 					<Box className='calendar-btn'>
 						<OKRButton
+							disabled={isDatePickerDisable || false}
 							title={
 								props.isCreationFlow
 									? t('blankSelection')

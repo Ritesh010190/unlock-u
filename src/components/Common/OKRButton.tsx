@@ -57,6 +57,7 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 						onMouseLeave={handleLeave}
 						id={id ? id : ''}
 						disableRipple={disableRipple}
+						aria-label='button'
 					>
 						<span className='icon'>{icon}</span> {text || ''}
 						{percentage && !isNaN(percentage?.teamScore) && (
@@ -76,6 +77,7 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 					onMouseLeave={handleLeave}
 					id={id ? id : ''}
 					disableRipple={disableRipple}
+					aria-label='button'
 				>
 					<span className='icon'>{icon}</span> {text || ''}
 					{percentage && !isNaN(percentage?.teamScore) && (

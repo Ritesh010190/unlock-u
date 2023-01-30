@@ -28,6 +28,7 @@ import { LeftArrow } from '../../../config/svg/ArrowSvg';
 import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 import { getKrListing } from '../../../action/myGoal';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { TeamIcon } from '../../../config/svg/CommonSvg';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const {
@@ -106,6 +107,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [isDataLoaded, setIsDataLoaded] = useState<boolean>(false);
 	const [checkinVisibility, setCheckinVisibility] = useState<any>(0);
 	const [checkinVisibilityList, setCheckinVisibilityList] = useState<any>([]);
+	const [totalWeeksCount, setTotalWeeksCount] = useState<number>(0);
 	//const [openKrList, setOpenKrList] = useState<boolean>(false);
 	const dispatch = useDispatch();
 	const { krList, krListDataStatus } = useSelector((state: any) => state.okrReducer);
@@ -268,6 +270,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				let reverseDates: any = response.data.entity.checkInWeeklyDatesResponse.reverse();
 				setIsCheckinPermission(response.data.entity.isCheckinDataVisible);
 				let getLastDate;
+				setTotalWeeksCount(response.data.entity.checkInWeeklyDatesResponse.length);
 				if (isFirstLoad) {
 					getLastDate = canCheckInEdit() ? reverseDates.slice(-2)[0] : reverseDates.slice(-3)[0];
 					setTabSelected(canCheckInEdit() ? reverseDates.length - 2 : reverseDates.length - 3);
@@ -533,6 +536,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									selectedUser={selectedUser}
 									showApiMsgs={showApiMsgs}
 									userDetail={userDetail}
+									totalWeeksCount={totalWeeksCount}
 								/>
 							)}
 						</Box>
@@ -574,7 +578,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					<ClickAwayListener onClickAway={handleClickAway}>
 						<Box className={`check-ins-right-sidebar`}>
 							<OKRButton
-								icon={open ? <CrossIcon /> : <LeftArrow />}
+								icon={open ? <CrossIcon /> : <TeamIcon />}
 								className={`action-btn  ${open ? 'cancel-icon' : 'right-icon'} `}
 								handleClick={handleClick}
 								title={`${open ? t('closeLabel') : t('checkInsArrow')}`}

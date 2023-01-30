@@ -633,7 +633,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	useEffect(() => {
-		if (props.isAnyDrawerOpened && currentRoute === '/unlock-me') {
+		if (props.isAnyDrawerOpened && currentRoute === HOME) {
 			if (props.isProgressUpdated) {
 				if (!props.appDrawerInfo.isDrawerOpened) {
 					const selectedYear = getLocalStorageItem('year') || year;
@@ -2009,8 +2009,8 @@ export const OkrListing: React.FC<any> = (props) => {
 		showAddGoalForm(false);
 		setCardDashboard({});
 		if (newValue === 0) {
-			fetchOkr();
 			props.updateGoalType('goal');
+			fetchOkr(true, 'DirectTabClick');
 		} else if (newValue === 1) {
 			window.scrollTo({ top: 0 });
 			props.updateGoalType('team');
@@ -2211,7 +2211,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								{...props}
 							/>
 							{!showAddGoal && isFutureCycle !== true && tabValue === 2 && (
-								<Box className='goal-okr-filter alignment-map-filter'>
+								<Box className='goal-okr-filter alignment-map-filter header-filter'>
 									{showArchiveList && myArchiveGoalList.length > 0 ? getFilter() : !showArchiveList && getFilter()}
 								</Box>
 							)}

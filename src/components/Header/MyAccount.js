@@ -31,6 +31,7 @@ import { Link } from 'react-router-dom';
 import { CloseIcon } from '../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import Logo from '../../images/okr-logo.svg';
+import { OKRButton } from '../Common/OKRButton';
 
 function SimpleDialog(props) {
 	const { openAboutUs, aboutUsOpen } = props;
@@ -59,9 +60,15 @@ function SimpleDialog(props) {
 			open={aboutUsOpen}
 			className='about-main-wrapper'
 		>
-			<Link id='close-icon' className='close-icon-right' onClick={(e) => openAboutUs(e, false)}>
-				<CloseIcon />
-			</Link>
+			<Box className='close-icon-right'>
+				<OKRButton
+					//id='close-icon'
+					icon={<CloseIcon />}
+					className='close-icon'
+					onClick={(e) => openAboutUs(e, false)}
+				/>
+			</Box>
+
 			<div className='about-us-wrapper'>
 				<div className='logo-img'>
 					<img src={Logo} alt={t('HeaderDrawerListLogo')} />
@@ -147,9 +154,14 @@ export default function MyAccount(props) {
 
 	const logoutUser = () => {
 		const isAzureLogout = getLocalStorageItem('isAzureLogout');
+		const isDBLogout = getLocalStorageItem('isSSO');
+		if (isDBLogout === 'false') {
+			window.location.href = window.location.origin + '/logout';
+		} else {
+			window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
+		}
 		clearLocalStorage();
 		sessionStorage.clear();
-		window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
 	};
 
 	const resetPFData = () => {
@@ -167,7 +179,7 @@ export default function MyAccount(props) {
 						placement='right'
 					>
 						<IconButton
-							className='profile-btn'
+							className='profile-btn check-un-save'
 							type='button'
 							ref={anchorRef}
 							aria-controls={open ? 'menu-list-grow' : undefined}
@@ -175,9 +187,9 @@ export default function MyAccount(props) {
 							id='profile-btn'
 						>
 							{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
-								<Avatar src={userDetail.imagePath} />
+								<Avatar className='check-un-save' src={userDetail.imagePath} />
 							) : userDetail && userDetail.firstName ? (
-								<Avatar>{getUserName(userDetail)}</Avatar>
+								<Avatar className='check-un-save'>{getUserName(userDetail)}</Avatar>
 							) : (
 								<Avatar></Avatar>
 							)}
@@ -203,7 +215,7 @@ export default function MyAccount(props) {
 					showPersonalFeedback={showPersonalFeedback}
 					userDetail={userDetail}
 					resetPFData={resetPFData}
-					setFeedbackData={() => { }}
+					setFeedbackData={() => {}}
 				/>
 			)}
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}

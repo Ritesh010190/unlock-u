@@ -247,48 +247,81 @@ export const AlignmentMapFilter: React.FC<any> = (props) => {
 					handleClick={handleToggleFilter}
 					id='dashboard-filter-btn'
 				/>
+			) : dashboardListing && tabValue === 2 ? (
+				<>
+					<OKRButton
+						icon={<FilterIcon />}
+						title={t('filterLabel')}
+						className='btn-circle-white'
+						handleClick={handleToggleFilter}
+						text={
+							filterApplied && (
+								<>
+									{alignmentFilterData.length > 0 && (
+										<span className='more-filter-count'>+{alignmentFilterData.length}</span>
+									)}
+								</>
+							)
+						}
+						id='map-filter-btn'
+					/>
+				</>
 			) : (
-				<OKRButton
-					icon={<FilterIcon />}
-					title={t('filterLabel')}
-					className='btn-circle-white'
-					handleClick={handleToggleFilter}
-					id='map-filter-btn'
-				/>
+				<>
+					<OKRButton
+						icon={<FilterIcon />}
+						title={t('filterLabel')}
+						className='btn-circle-white'
+						handleClick={handleToggleFilter}
+						id='map-filter-btn'
+					/>
+				</>
 			)}
 			<Box className={`filter-chip ${dashboardListing ? 'dashboard-filter-chip' : ''}`}>
-				<List>
-					{filter &&
-						alignmentFilterData &&
-						alignmentFilterData.length > 0 &&
-						alignmentFilterData.slice(0, 1).map((item: any, index: any) => (
-							<Fragment>
-								{item.isChecked && (
-									<ListItem key={index}>
-										<Tooltip arrow title={item.statusName}>
-											<Typography variant='body2'>{item.statusName}</Typography>
-										</Tooltip>
-										<Button className='cancel-btn' onClick={() => handleCloseChip(item)}>
-											<CancelIcon />
-										</Button>
+				{dashboardListing && tabValue === 2 ? (
+					<List>
+						{filterApplied && (
+							<>
+								<ListItem className='clear-all'>
+									<Link onClick={clearFilter}>{t('clearAll')}</Link>
+								</ListItem>
+							</>
+						)}
+					</List>
+				) : (
+					<List>
+						{filter &&
+							alignmentFilterData &&
+							alignmentFilterData.length > 0 &&
+							alignmentFilterData.slice(0, 1).map((item: any, index: any) => (
+								<Fragment>
+									{item.isChecked && (
+										<ListItem key={index}>
+											<Tooltip arrow title={item.statusName}>
+												<Typography variant='body2'>{item.statusName}</Typography>
+											</Tooltip>
+											<Button className='cancel-btn' onClick={() => handleCloseChip(item)}>
+												<CancelIcon />
+											</Button>
+										</ListItem>
+									)}
+								</Fragment>
+							))}
+
+						{filterApplied && (
+							<>
+								{alignmentFilterData.length > 1 && (
+									<ListItem className='more-filter-count'>
+										<Typography variant='body2'>+{alignmentFilterData.length - 1}</Typography>
 									</ListItem>
 								)}
-							</Fragment>
-						))}
-
-					{filterApplied && (
-						<>
-							{alignmentFilterData.length > 1 && (
-								<ListItem className='more-filter-count'>
-									<Typography variant='body2'>+{alignmentFilterData.length - 1}</Typography>
+								<ListItem className='clear-all'>
+									<Link onClick={clearFilter}>{t('clearAll')}</Link>
 								</ListItem>
-							)}
-							<ListItem className='clear-all'>
-								<Link onClick={clearFilter}>{t('clearAll')}</Link>
-							</ListItem>
-						</>
-					)}
-				</List>
+							</>
+						)}
+					</List>
+				)}
 			</Box>
 			<Popper
 				className={`okr-filter alignmentmap-filter-list ${dashboardListing ? 'dashboard-filter-list' : ''}`}

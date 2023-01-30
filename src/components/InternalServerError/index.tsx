@@ -6,7 +6,7 @@ import { OKRButton } from '../Common/OKRButton';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getUserDetails } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
-import { HOME, ORGANIZATIONS } from '../../config/app-url';
+import { DASHBOARD, HOME, ORGANIZATIONS } from '../../config/app-url';
 
 // interface Window {
 // 	ATL_JQ_PAGE_PROPS?: any;
@@ -25,7 +25,8 @@ export const InternalServerError: React.FC<any> = (props) => {
 	const reloadPage = () => {
 		removeLocalStorageItem('currentUser');
 		if (getLocalStorageItem('LoginAs') === 'user') {
-			history.push(HOME);
+			// history.push(HOME);
+			history.push(DASHBOARD);
 		} else {
 			history.push(ORGANIZATIONS);
 		}

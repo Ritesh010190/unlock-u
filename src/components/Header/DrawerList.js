@@ -146,7 +146,7 @@ export default function DrawerList(props) {
 	// const inputRefGuidedTourLink = useRef();
 
 	// useEffect(() => {
-	// 	if (props.listOkrSuccess !== 'success' || props.currentRoute !== '/unlock-me' || props.dashboardCurrentTab !== 0) {
+	// 	if (props.listOkrSuccess !== 'success' || props.currentRoute !== HOME || props.dashboardCurrentTab !== 0) {
 	// 		setCallOut({
 	// 			open: false,
 	// 		});
@@ -224,7 +224,7 @@ export default function DrawerList(props) {
 					<MenuItem
 						disabled={
 							props.listOkrSuccess !== 'success' ||
-							props.currentRoute !== '/unlock-me' ||
+							props.currentRoute !== HOME ||
 							props.dashboardCurrentTab !== 0
 						}
 						ref={inputRefGuidedTourLink}

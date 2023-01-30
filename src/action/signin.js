@@ -1,4 +1,15 @@
-import { signInAPI, logoutAPI, azureSignInAPI, tenantAPI, orgCurrentCycleAPI, impersonateUserAPI } from '../services/SigninService';
+import {
+	signInAPI,
+	signInDbAPI,
+	logoutAPI,
+	azureSignInAPI,
+	tenantAPI,
+	orgCurrentCycleAPI,
+	tenantAPIOKR,
+	impersonateUserAPI,
+	createPasswordAPI,
+	forgetPasswordAPI,
+} from '../services/SigninService';
 import * as actionTypes from './actionTypes';
 import { showLoader } from './common';
 import { useSnackbar } from 'notistack';
@@ -72,6 +83,30 @@ export const orgCurrentCycleAction = () => {
 export const tenantAction = (data) => {
 	return () => {
 		return tenantAPI(data);
+	};
+};
+
+export const tenantActionOKR = (data) => {
+	return () => {
+		return tenantAPIOKR(data);
+	};
+};
+
+export const signInActionDB = (data) => {
+	return () => {
+		return signInDbAPI(data);
+	};
+};
+
+export const createPassword = (data) => {
+	return () => {
+		return createPasswordAPI(data);
+	};
+};
+
+export const forgetPassword = (data) => {
+	return () => {
+		return forgetPasswordAPI(data);
 	};
 };
 

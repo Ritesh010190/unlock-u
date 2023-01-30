@@ -1,5 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useHistory } from 'react-router';
 import {
 	Typography,
 	FormControl,
@@ -11,18 +12,41 @@ import {
 	Button,
 	FormHelperText,
 } from '@material-ui/core';
+import LinearLoader from '../../Common/Loader';
+import {
+	clearLocalStorage,
+	getLocalStorageItem,
+	removeLocalStorageItem,
+	setLocalStorageItem,
+} from '../../../services/StorageService';
 import Logo from '../../../images/okr-logo.svg';
 import LoginImage from '../../../images/login-bg.svg';
 import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
-import { getQuarterStartEnd } from '../../../config/utils';
+import { getQuarterStartEnd, getEncryptString } from '../../../config/utils';
 import '../../../styles/pages/login/login.scss';
 import { ClientLogo } from '../../Common/ClientLogo';
+import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { SIGN_IN_DB, TENANT_DATA, ORG_CURRENT_CYCLE } from '../../../config/api-url';
+import { SECRET_LOGIN } from '../../../config/app-url';
 
 export default function CustomDomain(props) {
+	const history = useHistory();
+
 	let { currentYear } = getQuarterStartEnd();
+	const { t } = useTranslation();
+	const host = window.location.origin;
+	const { enqueueSnackbar } = useSnackbar();
+	const [isFormSubmit, setIsFormSubmit] = useState(false);
+	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
+	const userDetailsString = getLocalStorageItem('userDetail');
+	const [loader, setLoader] = useState(false);
+	if (!tokenId && !userDetailsString) {
+		window.location.href = host + SECRET_LOGIN;
+	}
+
 	const [formData, setFormData] = useState({
 		url: '',
 		password: '',
@@ -32,7 +56,6 @@ export default function CustomDomain(props) {
 		isUrlValid: false,
 		messageList: {},
 	});
-	const { t } = useTranslation();
 
 	const handleChange = (prop) => (event) => {
 		const value = event.target.value;
@@ -57,62 +80,105 @@ export default function CustomDomain(props) {
 		event.preventDefault();
 	};
 
+	function navigateToResetPass() {
+		window.location.href = window.location.href = host + '/reset-password';
+	}
+
+	async function logincall(event) {
+		setLoader(true);
+		if (formData.username && formData.password) {
+			const subDomain = getLocalStorageItem('subDomain');
+			props
+				.tenantAction({ subDomain: subDomain, emailId: formData.username })
+				.then((resp) => {
+					//avoid multiple calls
+					if (resp.data.status === 200) {
+						setLocalStorageItem(
+							'TenantData',
+							resp !== null && resp.data !== null && resp.data.entity !== null ? JSON.stringify(resp.data.entity) : ''
+						);
+						try {
+							// Custom Login API Calling...
+							props
+								.signInActionDB({ userEmailId: resp.data.entity.userEmail, userPassword: formData.password })
+								.then((result) => {
+									if (result.data.status === 200) {
+										setLocalStorageItem('CustomLogin-Connect', JSON.stringify(result));
+										setLocalStorageItem('userDetail', JSON.stringify(result.data.entity));
+
+										props
+											.orgCurrentCycleAction()
+											.then((resultCycle) => {
+												if (resultCycle.data.status === 200) {
+													setLocalStorageItem('currentCycle', JSON.stringify(resultCycle.data.entity));
+													setLoader(false);
+													if (result.data.entity != null) {
+														setLocalStorageItem('isAuthenticated', true);
+														setLocalStorageItem('signInStatus', 200);
+														setLocalStorageItem('isAbleToDesign', false);
+
+														window.location.href = window.location.href = host + '/dashboard';
+													}
+												}
+											})
+											.catch((e) => {
+												// console.log(e);
+											});
+									}
+								})
+								.catch((e) => {
+									// console.log(e);
+								});
+						} catch (err) {
+							setLoader(false);
+							enqueueSnackbar(t('InternalServerErrorMsg'), {
+								variant: 'error',
+								autoHideDuration: 5000,
+							});
+						}
+					}
+				})
+				.catch((e) => {
+					// console.log(e);
+				});
+		} else {
+			setLoader(false);
+		}
+	}
+
 	const submitForm = (e) => {
 		e.preventDefault();
-		if (formData.formValid) {
-			const data = {
-				url: formData.url,
-			};
-			props.sigInAction(data);
-		}
+		setIsFormSubmit(true);
+		console.log(formData);
+		//if (formData.formValid) {
+		// const data = {
+		// 	url: formData.url,
+		// };
 	};
 
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
+				{loader && <LinearLoader />}
 				<div className='login-screen'>
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
 							<ClientLogo className='client-logo' />
-
 							<AnimatedIcon className='' width='348' type='image/svg+xml' alt='Login' imagePath={LoginImage} />
 						</div>
 					</div>
+
 					<div className='inner login-screen'>
 						<div className='login-inner-wrapper custom-domain-content custom-login'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h2'>{t('useCustomDomain')}</Typography>
-							<Typography>{t('companyCustomDomain')}</Typography>
+							{/* <Typography variant='h2' className='welcomeText'>Welcome to <span>Unlock:OKR</span></Typography> */}
+							<Typography className='welcomeSubText'>Please login to your account.</Typography>
 							<form className='login-inner-form domain-form ' onSubmit={submitForm}>
-								<FormControl variant='outlined' style={{ width: '100%' }}>
-									<Input
-										id='input-with-icon-adornment'
-										placeholder={t('CustomDomainLabel')}
-										value={formData.url}
-										onChange={handleChange('url')}
-										endAdornment={
-											<InputAdornment position='end'>
-												<ProfileIcon />
-											</InputAdornment>
-										}
-									/>
-									{formData.url && !formData.isUrlValid && (
-										<FormHelperText>{t('CustomDomainUrlNotValid')}</FormHelperText>
-									)}
-									{formData.url && formData.isUrlValid && formData.messageList.url && (
-										<FormHelperText>{formData.messageList.url}</FormHelperText>
-									)}
-								</FormControl>
-								<Typography className='info-domain'>https://domain.unlockokr.com</Typography>
-
-								<Button className='btn-primary login-btn' disabled={!formData.formValid}>
-									{t('continue')}
-								</Button>
-								<Link to='/login'>{t('back')}</Link>
 								<div className='custom-login-form'>
-									<FormControl variant='outlined' style={{ width: '100%' }}>
+									<FormControl variant='outlined' style={{ width: '100%' }} error={isFormSubmit && !formData.username}>
 										<Input
 											id='input-with-icon-adornment'
+											placeholder='User Name'
 											value={formData.username}
 											onChange={handleChange('username')}
 											endAdornment={
@@ -121,10 +187,12 @@ export default function CustomDomain(props) {
 												</InputAdornment>
 											}
 										/>
+										{isFormSubmit && !formData.username && <FormHelperText>{t('enterUsername')}</FormHelperText>}
 									</FormControl>
-									<FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox'>
+									<FormControl variant='outlined' style={{ width: '100%' }} error={isFormSubmit && !formData.password}>
 										<Input
 											id='standard-adornment-password'
+											placeholder='Password'
 											type={formData.showPassword ? 'text' : 'password'}
 											value={formData.password}
 											onChange={handleChange('password')}
@@ -141,24 +209,34 @@ export default function CustomDomain(props) {
 												</InputAdornment>
 											}
 										/>
+										{isFormSubmit && !formData.password && <FormHelperText>{t('enterPassword')}</FormHelperText>}
 									</FormControl>
-									<FormControlLabel
+									{/* <FormControlLabel
 										value='remember_me'
 										control={<Checkbox color='primary' />}
-										label={t('CustomDomainRememberMe')}
+										label='Remember me'
 										labelPlacement='end'
 										className='rememberMe_box'
-									/>
+									/> */}
+
+									<Button type='submit' className='login-btn btn-primary' color='primary' onClick={logincall}>
+										Log In
+									</Button>
+									<div className='forgotRow'>
+										<Link className='forgotLink' href='#' onClick={navigateToResetPass} underline='none'>
+											Forgot Password?
+										</Link>
+									</div>
 								</div>
 							</form>
 
 							<div className='footer-content'>
 								<Typography variant='body2'>
 									&copy; {currentYear} {t('infoproRights')}
-									{' | '}
+									{/* {' | '}
 									<Link target='_blank' to='/privacy-policy'>
 										{t('privacyPolicy')}
-									</Link>
+									</Link> */}
 								</Typography>
 							</div>
 						</div>

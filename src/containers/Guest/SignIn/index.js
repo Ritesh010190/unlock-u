@@ -4,9 +4,11 @@ import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import {
 	sigInAction,
+	signInActionDB,
 	updateStatus,
 	azureSignInAction,
 	tenantAction,
+	tenantActionOKR,
 	orgCurrentCycleAction,
 	currentCycleStatus,
 	impersonateUser,
@@ -32,7 +34,9 @@ const mapDispatchToProps = (dispatch) =>
 			azureSignInAction,
 			orgCurrentCycleAction,
 			tenantAction,
+			tenantActionOKR,
 			sigInAction,
+			signInActionDB,
 			updateRoute,
 			showLoader,
 			updatePage,

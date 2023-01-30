@@ -261,7 +261,7 @@ export const ColumnStackedGrouped = (props) => {
 			title: {
 				text: 'Team Members',
 				style: {
-					color: '#738FB5',
+					color: '#416390',
 					fontSize: '10px',
 					fontWeight: '700',
 					textTransform: 'uppercase',
@@ -292,7 +292,7 @@ export const ColumnStackedGrouped = (props) => {
 				title: {
 					text: 'OKR(s) Count',
 					style: {
-						color: '#738FB5',
+						color: '#416390',
 						fontSize: '10px',
 						fontWeight: '700',
 						textTransform: 'uppercase',
@@ -302,7 +302,7 @@ export const ColumnStackedGrouped = (props) => {
 					useHTML: true,
 					format: '{value}',
 					style: {
-						color: '#738FB5',
+						color: '#416390',
 						fontSize: '10px',
 						fontWeight: '700',
 						textTransform: 'uppercase',
@@ -318,7 +318,7 @@ export const ColumnStackedGrouped = (props) => {
 				title: {
 					text: 'Progress',
 					style: {
-						color: '#738FB5',
+						color: '#416390',
 						fontSize: '10px',
 						fontWeight: '700',
 						textTransform: 'uppercase',
@@ -327,7 +327,7 @@ export const ColumnStackedGrouped = (props) => {
 				labels: {
 					useHTML: true,
 					style: {
-						color: '#738FB5',
+						color: '#416390',
 						fontSize: '10px',
 						fontWeight: '700',
 						textTransform: 'uppercase',

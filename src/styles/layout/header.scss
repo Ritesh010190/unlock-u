@@ -751,7 +751,8 @@ body {
 				}
 			}
 		}
-		.engage-calender {
+		.range-selector-calender {
+			margin: 0 10px;
 			position: relative;
 			display: flex;
 			align-items: center;
@@ -771,10 +772,29 @@ body {
 				background-size: 12px;
 			}
 		}
+		.reset-btn {
+			padding: 0;
+			width: auto;
+			//height: auto;
+			&:hover {
+				background-color: transparent;
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
+		}
 	}
 	&.page-subheader-home {
 		padding-left: 25px;
 		padding-right: 25px;
+	}
+	&.page-subheader-dashboard {
+		position: relative !important;
+		.page-subheader-inner {
+			&:after {
+				display: none;
+			}
+		}
 	}
 	&.alignment-page-subheader {
 		padding: 0;
@@ -803,7 +823,7 @@ body {
 	}
 	&.sticky-header {
 		background: $color-secondary2;
-		z-index: 99;
+		z-index: 999;
 		box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25) !important;
 		.page-subheader-right-inner {
 			display: none;

@@ -140,6 +140,7 @@ export const QuesAns: React.FC<any> = (props) => {
 
 	const handleImportCloseModal = async (e: any, type: any) => {
 		e.preventDefault();
+		setImportModalProps(false);
 		if (type === 1) {
 			props.showLoader(true);
 			const importResponse = await props.checkInImport();
@@ -150,7 +151,6 @@ export const QuesAns: React.FC<any> = (props) => {
 				props.handleAPImessages(importResponse.data.messageList, 'error');
 			}
 		}
-		setImportModalProps(false);
 	};
 	return (
 		<>
@@ -249,7 +249,7 @@ export const QuesAns: React.FC<any> = (props) => {
 											{props.isOldVersion ? (
 												<Box className='ques-ans-list-inner' key={index}>
 													<Typography className='qa-list-index'>{index + 1}</Typography>
-													<Typography variant='h3'>{item.checkInPoints}</Typography>
+													<Typography variant='h3' className='ques-head'>{item.checkInPoints}</Typography>
 													<Box className='ans-box editior-pane'>
 														{canCheckInEdit() ? (
 															<>
@@ -337,7 +337,7 @@ export const QuesAns: React.FC<any> = (props) => {
 									) : (
 										<Box className='ques-ans-list-inner' key={index}>
 											<Typography className='qa-list-index'>{index + 1}</Typography>
-											<Typography variant='h3'>{item.checkInPoints}</Typography>
+											<Typography variant='h3' className='ques-head'>{item.checkInPoints}</Typography>
 											<Box className='ans-box editior-pane'>
 												{canCheckInEdit() ? (
 													<>

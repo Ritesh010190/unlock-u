@@ -2,6 +2,7 @@ import {
 	NOTIFICATION_BASE_URL,
 	UserManagement,
 	OkrManagement,
+	OkrDBLogin,
 	FEEDBACK_BASE_URL,
 	AlignmentMap,
 	Tenant,
@@ -19,6 +20,7 @@ import {
 	okrCheckins,
 	OkrTrialEnv,
 	versionDetails,
+	UnlockUServer,
 } from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
@@ -31,6 +33,9 @@ export const NOTIFICATION_ALL_LISTING = `${NOTIFICATION_BASE_URL}/AllNotificatio
 export const AZURE_SIGN_IN = `${OkrUserManagement}/Identity/userByToken`;
 export const ORG_CURRENT_CYCLE = `${TeamManagement}/cycles/currentcycle`;
 export const SIGN_IN = `${UserManagement}/User/Login`;
+export const SIGN_IN_DB = `${OkrUserManagement}/Identity/UserValidation`;
+export const CREATE_PASSWORD = `${OkrUserManagement}/Identity/CreatePassword`;
+export const FORGET_PASSWORD = `${OkrUserManagement}/Identity/ForgetPassword`;
 export const LOGOUT = `${UserManagement}/User/LogOut`;
 export const IS_FEDERATION_USER = `${UserManagement}/User/IsFederationUser`;
 export const SSO_LOGIN = `${UserManagement}/PassportSso/SsoAuthentication`;
@@ -81,6 +86,9 @@ export const GET_ORGANIZATION = `${UserManagement}/Organisation/GetOrganisationB
 export const UPDATE_ORGANIZATION = `${UserManagement}/Organisation/EditOrganisation`;
 export const ADD_CHILD = `${UserManagement}/Organisation/AddChildOrganisation`;
 export const EDIT_CHILD = `${UserManagement}/Organisation/EditChildOrganisation`;
+export const GET_MANAGE_BADGES = `${UserManagement}/Recognition/getallcategory`;
+export const ADD_BADGES = `${UserManagement}/Recognition/createcategory`;
+export const BADGES_STATUS = `${UserManagement}/Recognition/isrecognitioncategory`;
 
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
 export const UPLOAD_LOGO = `${TeamManagement}/teams/UploadLogo`;
@@ -199,6 +207,7 @@ export const PEOPLEVIEW_PERSONAL_FEEDBACK = `${FEEDBACK_BASE_URL}/PersonalizeFee
 
 /** Tenant */
 export const TENANT_DATA = `${Tenant}/Tenant`;
+export const TENANT_DATA_OKR = `${OkrTrialEnv}/tenantDetails`;
 export const USER_VERSION = `${Tenant}/UserVersion`;
 
 /**Guided Tour */
@@ -249,6 +258,7 @@ export const OVERALL_PERFORMANCE = `${OkrReports}/EngagementReport/MyEngagementR
 export const MY_TEAM_PROGRESS_REPORTS = `${OkrReports}/TeamOkrProgressReport`;
 export const OVERALL_TEAM_PERFORMANCE = `${OkrReports}/EngagementReport/TeamEngagementReport`;
 export const LEADING_TEAM = `${OkrReports}/MyOkrProgressReport/LeadingTeam`;
+export const GET_OKR_DETAILS_DASHOBOARD = `${OkrManagement}/Dashboard/AllOkrProgressLanding`;
 
 //CFR
 export const OBJECTIVE_TASK = `${OkrTask}/task`;
@@ -266,6 +276,7 @@ export const GET_CONVERSATION_BY_ID = `${okrConversation}/conversation/IsEmploye
 export const GET_CONVERSATION = `${okrConversation}/conversation`;
 export const UPLOAD_CONVERSATION_FILES = `${okrConversation}/conversation/UploadConversation`;
 export const LIKE_CONVERSATION = `${okrConversation}/conversation/like`;
+export const WALL_OF_FAME_DASHBOARD = `${okrConversation}/recognition/mywalloffamedashboard`;
 
 //Checkins
 export const CHECKINSTATUS = `${okrCheckins}/checkIn/IsCheckInSubmitted`;
@@ -275,6 +286,7 @@ export const CHECKIN_VISIBILTY_UPDATE_DATA = `${okrCheckins}/checkIn`;
 export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;
 export const GET_TASK_LIST = `${okrCheckins}/taskList`;
 export const POST_TASK_IMPORT = `${okrCheckins}/checkIn/Import`;
+export const DASHBOARD_CHECKIN_DETAILS = `${okrCheckins}/checkIn/DashboardCheckIn`;
 
 //confidence
 export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;
@@ -286,6 +298,7 @@ export const FREE_TRIAL = `${OkrTrialEnv}/bookdemo`;
 export const FREE_TRIAL_EMAILID = `${OkrTrialEnv}/check-emailid`;
 export const FREE_TRIAL_DOMAIN = `${OkrTrialEnv}/check-domain`;
 export const FREE_TRIAL_PASSWORD = `${OkrTrialEnv}/check-password`;
+export const OKR_TENANTS_DETAILS = `${OkrTrialEnv}/tenantDetails`;
 
 // About Us
 export const GET_VERSION_DETAILS = `${versionDetails}/Copyright`;
@@ -301,3 +314,80 @@ export const ADD_BULK_TEAM = `${TeamManagement}/bulk/teamupload`;
 
 //Under Assign
 export const UNDER_ASSIGNED = `${OkrManagement}/MyGoals/UnderAndOverAssign`;
+
+/**
+ * Admin Setting related API Urls
+ */
+export const ADD_PERFORMANCE_CYCLE = `${UserManagement}/PerformanceCycle`;
+export const PUBLISH_PERFORMANCE_CYCLE = `${UserManagement}/PerformanceCycle/Publish`;
+export const PERFORMANCE_CYCLE_LIST = `${UserManagement}/PerformanceCycle/List`;
+export const PERFORMANCE_CYCLE_OVERLAP = `${UserManagement}/PerformanceCycle/Overlap`;
+export const PERFORMANCE_CYCLE_LINKED_FORM = `${UserManagement}/PerformanceCycle/GetLinkedForm`;
+export const PERFORMANCE_CYCLE_CYCLE = `${UserManagement}/PerformanceCycle/Cycle`;
+export const PERFORMANCE_CYCLE_ACTIVE_CYCLE = `${UserManagement}/PerformanceCycle/ActiveCycle`;
+export const IS_NEW_PERFORMANCE_ROLE = `${UserManagement}/PerformanceAlert/IsNewPerformanceRole`;
+// Performance Role API url list
+export const PERFORMANCE_ROLE_DETAIL = `${UserManagement}/PerformanceRole`;
+export const PERFORMANCE_ROLE_ASSIGNED = `${UserManagement}/PerformanceRole/Assigned`;
+export const PERFORMANCE_CYCLE_EMPLOYEE = `${UserManagement}/PerformanceCycleEmployee/List`;
+export const PERFORMANCE_CYCLE_EMPLOYEE_INCLUDE = `${UserManagement}/PerformanceCycleEmployee/Include`;
+// Rating Form API Url list
+export const RATING_FORM_LIST = `${UserManagement}/RatingForm/List`;
+export const RATING_FORM = `${UserManagement}/RatingForm`;
+export const RATING_FORM_DETAILS = `${UserManagement}/RatingForm/RatingFormDetails`;
+
+/**
+ * Perform
+ */
+
+export const GET_ASSESSMENT_TEAMLIST = `${UserManagement}/Assessment/MyTeamAssessment`;
+export const MULTIPLE_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetMultipleAssessment`;
+export const SAVE_RATING_FEEDBACK = `${UserManagement}/Assessment/Multiple`;
+
+// My Assessment API Url list
+export const GET_EMPLOYEE_ASSESSMENT = `${UserManagement}/Assessment/GetEmployeeAssessment`;
+export const GET_PERFORMANCE_CYCLE = `${UserManagement}/PerformanceCycle/Cycle`;
+export const GET_PERFORMANCE_ALERT = `${UserManagement}/PerformanceAlert`;
+export const GET_FINAL_RATING = `${UserManagement}/FinalRating`;
+export const GET_EMPLOYEES_FINAL_RATING = `${UserManagement}/FinalRating/GetEmployeeFinalRating`;
+export const SAVE_EMPLOYEES_FINAL_RATING = `${UserManagement}/FinalRating/FinalRating`;
+export const SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT = `${UserManagement}/Assessment/Multiple`;
+export const GET_SNAPSHOT_DATA = `${UserManagement}/PerformanceCycleEmployee/AllPerformanceCycleOkr`;
+export const SAVE_SELF_ASSESSMENT = `${UserManagement}/Assessment`;
+export const IS_USER_EXLUDED = `${UserManagement}/PerformanceCycleEmployee/IsExcluded`;
+
+/**
+ * Request 1-On-1 related API urls
+ */
+export const GET_ONE_ON_ONE_REQUEST_LIST = `${FEEDBACK_BASE_URL}/OneToOne/OneToOne`;
+export const ONE_ON_ONE_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne`;
+export const ONE_ON_ONE_LAUNCH_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/Launch`;
+export const ONE_ON_ONE_LAUNCH_DATE_REQUEST = `${FEEDBACK_BASE_URL}/OneToOne/LaunchDate`;
+export const ONE_ON_ONE_TEAM_DETAILS = `${FEEDBACK_BASE_URL}/OneToOne/OneToOneTeamDetails`;
+export const GET_USER_NOTES = `${okrNote}/notes/UserNotes`;
+export const GET_USER_TASKS = `${OkrTask}/task/UserTask`;
+export const ONE_ON_ONE_TASKS = `${OkrTask}/task`;
+
+export const GET_RECOMMENDED_COURSES = `${UnlockUServer}`;
+export const DASHBOARD_WIDGET_DATA = `${UserManagement}/PerformanceCycle/DashboardWidget`;
+export const DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/LandingFeedbackRequest1On1Count`;
+
+//Recognize
+export const GET_ALL_RECOGNIZATION = `${okrConversation}/recognition/OrgRecognition`;
+export const SAVE_RECOGNIZATION = `${okrConversation}/recognition`;
+export const GET_ALL_BADGES = `${okrConversation}/recognition/badges`;
+export const DELETE_RECOGNIZE_POST = `${okrConversation}/recognition`;
+export const SAVE_COMMENTS = `${okrConversation}/recognition/Comments`;
+export const GET_ALL_COMMENTS = `${okrConversation}/recognition/Comments`;
+export const DELETE_COMMENT_POST = `${okrConversation}/recognition/Comments`;
+export const UPDATE_RECOGNIZE_POST = `${okrConversation}/recognition`;
+export const GET_ALL_FAME_BADGES = `${okrConversation}/recognition/mywalloffame`;
+export const GET_LIKE_RECOGNIZE = `${okrConversation}/recognition/RecognitionLike`;
+export const GET_TEAMS_BY_EMP = `${okrConversation}/recognition/getteamsbyempid`;
+export const GET_TEAMS_BY_RECOG = `${okrConversation}/recognition/recognitionbyteamid`;
+
+/**
+ * API URL Performance Assessment Reports
+ */
+export const ASSESSMENT_QUICK_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-quick-report`;
+export const ASSESSMENT_DETAILED_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-detail-report`;

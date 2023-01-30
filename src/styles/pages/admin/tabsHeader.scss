@@ -171,8 +171,22 @@
 			}
 		}
 		.MuiChip-root {
-			border-radius: 24px;
-			padding-right: 2px;
+			@include border-radius(24px);
+			background: $color-bg-tag;
+			min-height: 16px;
+			min-width: 3.0625em;
+			padding: 2px 2px 2px 7px;
+			height: auto;
+			color: $color-primary2;
+			.MuiChip-label {
+				font-size: $font-size-subtitle2;
+				font-weight: $font-weight-bold;
+				line-height: $line-height3;
+				padding: 0;
+				display: block;
+				text-align: center;
+				text-transform: uppercase;
+			}
 		}
 		svg {
 			width: 10px;

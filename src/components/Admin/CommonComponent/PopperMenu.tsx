@@ -43,7 +43,7 @@ export const PopperMenu: React.FC<any> = (props) => {
 				<OKRButton
 					id={btnId}
 					title={t('moreOptions')}
-					className={className}
+					className={`${className} ${openKebabMenu ? 'active' : ''}`}
 					handleClick={handleClick}
 					icon={<KababIcon />}
 				/>

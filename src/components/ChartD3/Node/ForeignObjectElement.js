@@ -48,7 +48,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 						onClick={!nodeData.currentUser ? handleOnClick : undefined}
 						opacity={chartType === 'people' && nodeData.currentUser ? 0 : 1}
 					>
-						{/* <circle r='9' fill='#39A3FA' stroke='white' /> */}
+						{/* <circle r='9' fill='#0664B1' stroke='white' /> */}
 						{nodeData['_collapsed'] ? (
 							<svg width='48' height='48' viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg'>
 								<g filter='url(#filter0_d)'>
