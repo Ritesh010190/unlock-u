@@ -845,7 +845,7 @@ export const Request1on1 = (props: any) => {
 	const getRedirectedEmployeeData = async (details: any) => {
 		setLoader(true);
 		const { employeeId } = details || {};
-		const resp: any = await dispatch(globalSearchAPIWithTeam(employeeId, 1, 6, 1));
+		const resp: any = await dispatch(globalSearchAPIWithTeam(employeeId, 1, 999999, 1));
 		setLoader(false);
 		if (resp && resp?.data && resp?.data?.status === 200) {
 			let list = resp?.data?.entityList;
