@@ -40,22 +40,22 @@ export const AssessmentHeader = (props: any) => {
 			setFinalRatingList(employeeFinalRatingData);
 			dispatch(showLoader(false));
 		} else {
-			if (employeeAssessmentResponse?.isSelfRatingPercentage) {
-				const { isSelfAssessmentDone, isManagerAssessmentDone } = employeeAssessmentResponse;
-				if (isSelfAssessmentDone && isManagerAssessmentDone) {
-					if (employeeFinalRatingData && employeeFinalRatingData.length) {
-						setFinalRatingList(employeeFinalRatingData);
-						dispatch(showLoader(false));
-					}
-				}
-			} else if (employeeAssessmentResponse?.isManagerAssessmentDone) {
-				dispatch(getFinalRatingMasterData());
-				setIsShowTakeAssessment(true);
-				if (employeeFinalRatingData && employeeFinalRatingData.length) {
-					setFinalRatingList(employeeFinalRatingData);
-					dispatch(showLoader(false));
-				}
-			}
+			// if (employeeAssessmentResponse?.isSelfRatingPercentage) {
+			// 	const { isSelfAssessmentDone, isManagerAssessmentDone } = employeeAssessmentResponse;
+			// 	if (isSelfAssessmentDone && isManagerAssessmentDone) {
+			// 		if (employeeFinalRatingData && employeeFinalRatingData.length) {
+			// 			setFinalRatingList(employeeFinalRatingData);
+			// 			dispatch(showLoader(false));
+			// 		}
+			// 	}
+			// } else if (employeeAssessmentResponse?.isManagerAssessmentDone) {
+			// 	dispatch(getFinalRatingMasterData());
+			// 	setIsShowTakeAssessment(true);
+			// 	if (employeeFinalRatingData && employeeFinalRatingData.length) {
+			// 		setFinalRatingList(employeeFinalRatingData);
+			// 		dispatch(showLoader(false));
+			// 	}
+			// }
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [employeeFinalRatingData]);
@@ -67,25 +67,25 @@ export const AssessmentHeader = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	useEffect(() => {
-		if (employeeAssessmentResponse?.isSelfRatingPercentage) {
-			const { isSelfAssessmentDone, isManagerAssessmentDone } = employeeAssessmentResponse;
-			if (isSelfAssessmentDone && isManagerAssessmentDone) {
-				// if (setIsFinalRating) {
-				// setIsFinalRating(true);
-				dispatch(getFinalRatingMasterData());
-				setIsShowTakeAssessment(true);
-				// }
-			}
-		} else if (employeeAssessmentResponse?.isManagerAssessmentDone) {
-			// if (setIsFinalRating) {
-			// setIsFinalRating(true);
-			dispatch(getFinalRatingMasterData());
-			setIsShowTakeAssessment(true);
-			// }
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	// useEffect(() => {
+	// 	if (employeeAssessmentResponse?.isSelfRatingPercentage) {
+	// 		const { isSelfAssessmentDone, isManagerAssessmentDone } = employeeAssessmentResponse;
+	// 		if (isSelfAssessmentDone && isManagerAssessmentDone) {
+	// 			// if (setIsFinalRating) {
+	// 			// setIsFinalRating(true);
+	// 			dispatch(getFinalRatingMasterData());
+	// 			setIsShowTakeAssessment(true);
+	// 			// }
+	// 		}
+	// 	} else if (employeeAssessmentResponse?.isManagerAssessmentDone) {
+	// 		// if (setIsFinalRating) {
+	// 		// setIsFinalRating(true);
+	// 		dispatch(getFinalRatingMasterData());
+	// 		setIsShowTakeAssessment(true);
+	// 		// }
+	// 	}
+	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
+	// }, []);
 
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
