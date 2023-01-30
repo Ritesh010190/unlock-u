@@ -47,7 +47,7 @@ const ProfileContent = (props) => {
 						props.setFormData({ ...props.formData, loadingMessage: 'Welcome ' + accounts[0].name + '...' });
 						setTimeout(() => {
 							let imperonateData = getLocalStorageItem('impersonateUserDetail')
-								? getLocalStorageItem('impersonateUserDetail')
+								? JSON.parse(getLocalStorageItem('impersonateUserDetail'))
 								: '';
 							if (imperonateData.isImpersonate) {
 								let imperonateDataObj = {
@@ -128,12 +128,6 @@ export default function Login(props) {
 	const [formData, setFormData] = useState(staticData);
 	const { instance } = useMsal();
 	const { enqueueSnackbar } = useSnackbar();
-	// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-
-	// if (userDetail) {
-	// 	setLocalStorageItem('LoginAs', 'user');
-	// 	props.history.push(HOME);
-	// }
 	/**
 	 * Renders information about the signed-in user or a button to retrieve data about the user
 	 */
@@ -165,7 +159,6 @@ export default function Login(props) {
 					// console.log(e);
 				});
 		} else if (loginType === 'redirect') {
-			// handle auth redired/do all initial setup for msal
 			instance
 				.handleRedirectPromise()
 				.then((authResult) => {
@@ -179,10 +172,10 @@ export default function Login(props) {
 						loginRequestForSignIn.loginHint = id;
 
 						const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
-						const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
+						const urlParams = JSON.parse(impersonateUserDetail);
 						const origin =
 							window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
-						let emailID = urlParams.get('emailid') ? urlParams.get('emailid') : false;
+						let emailID = urlParams.emailId ? urlParams.emailId : false;
 
 						props
 							.tenantActionOKR({
@@ -199,11 +192,6 @@ export default function Login(props) {
 								setLocalStorageItem('isSSO', resp.data.entity.isSSO);
 								setLocalStorageItem('subDomain', resp.data.entity.subDomain);
 								setLocalStorageItem('isResetLink', emailID);
-								// if(emailID == false){
-								// 	setLocalStorageItem('userDetail', JSON.stringify({isSSO:resp.data.entity.isSSO}));
-								// }else{
-								// 	setLocalStorageItem('userDetail', JSON.stringify({emailId:emailID,isSSO:resp.data.entity.isSSO}));
-								// }
 
 								if (impersonateUserDetail == '') {
 									if (isAuthUserValidate === false) {
@@ -214,6 +202,10 @@ export default function Login(props) {
 											console.log(error);
 										});
 									}
+								} else {
+									instance.loginRedirect(loginRequestForSignIn).catch((error) => {
+										console.log(error);
+									});
 								}
 							});
 					}
@@ -225,10 +217,10 @@ export default function Login(props) {
 		} else if (loginType === 'DBLogin') {
 			// handle auth redired/do all initial setup for msal
 			const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
-			const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
+			const urlParams = JSON.parse(impersonateUserDetail);
 			const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
-			let emailID = urlParams.get('emailid') ? urlParams.get('emailid') : null;
-			let password = urlParams.get('password') ? urlParams.get('password') : null;
+			let emailID = urlParams.emailId ? urlParams.emailId : null;
+			let password = urlParams.password ? urlParams.password : null;
 
 			try {
 				props
@@ -287,11 +279,11 @@ export default function Login(props) {
 		} else if (loginType === 'tenantActionOKR') {
 			// For Implimenting the SSO DB Drivin Login ************************************
 			const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
-			const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
+			const urlParams = JSON.parse(impersonateUserDetail);
 			const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
-			let emailID = urlParams.get('emailid') ? urlParams.get('emailid') : '';
-			let Decpassword = urlParams.get('password') ? urlParams.get('password') : null;
-			let DecForgetPass = urlParams.get('ForgetPassword') ? urlParams.get('ForgetPassword') : null;
+			let emailID = urlParams.emailId ? urlParams.emailId : '';
+			let decPassword = urlParams.password ? urlParams.password : null;
+			let decForgetPass = urlParams.ForgetPassword ? urlParams.ForgetPassword : null;
 
 			try {
 				props
@@ -308,23 +300,21 @@ export default function Login(props) {
 
 						setLocalStorageItem('isSSO', resp.data.entity.isSSO);
 						setLocalStorageItem('subDomain', resp.data.entity.subDomain);
-						//setLocalStorageItem('userDetail', JSON.stringify({emailId:emailID,isSSO:resp.data.entity.isSSO}));
 
 						const isAuthUserValidate = resp.data.entity.isAuthenticated;
-						//const isAuthUserValidate = false ;
-						const isAuthUserisSSO = resp.data.entity.isSSO;
+						const isAuthUserIsSSO = resp.data.entity.isSSO;
 
-						if (impersonateUserDetail == '') {
-							if (isAuthUserisSSO == true) {
+						if (impersonateUserDetail === '') {
+							if (isAuthUserIsSSO === true) {
 								props.history.push('/custom-login');
-							} else if (isAuthUserisSSO == true) {
+							} else if (isAuthUserIsSSO === true) {
 								props.history.push('/reset-password');
 							} else {
 								props.history.push('/custom-login');
 							}
 						} else {
-							if (Decpassword == null) {
-								if (isAuthUserValidate == true && DecForgetPass == null) {
+							if (decPassword == null) {
+								if (isAuthUserValidate === true && decForgetPass == null) {
 									props.history.push('/custom-login');
 								} else {
 									props.history.push('/reset-password');
@@ -349,28 +339,23 @@ export default function Login(props) {
 		let queryString = props.location.search.split('?code=');
 		let id = queryString[1] ? queryString[1] : '';
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
-		const tokenId = getLocalStorageItem('tokenId');
-		//alert(id);
+
 		const isImpersonateDetail = getDecryptString(id);
-		//const isImpersonateDetail = 'emailid=sunny.kushwaha@infoprolearning.com&IsSSO=false';
-		const isImpersonateDetailObj = isImpersonateDetail ? isImpersonateDetail : '';
+		const isImpersonateDetailObj = isImpersonateDetail ? JSON.parse(isImpersonateDetail) : '';
+		setLocalStorageItem('impersonateUserDetail', isImpersonateDetail);
 
-		const urlParams = new URLSearchParams(isImpersonateDetail);
-		let emailID = urlParams.get('emailid');
-		let password = urlParams.get('password');
-		let IsSSO = urlParams.get('IsSSO');
+		let emailID = isImpersonateDetailObj.emailId;
+		let password = isImpersonateDetailObj.password;
+		let IsSSO = isImpersonateDetailObj.IsSSO;
 
-		if (id !== '') {
-			if (isAuthenticated || tokenId) {
-				clearLocalStorage();
-				window.location.reload();
-			}
-			setLocalStorageItem('impersonateUserDetail', getEncryptString(isImpersonateDetail));
-		} else {
-			setLocalStorageItem('impersonateUserDetail', '');
-		}
+		// if (id !== '') {
+		// 	if (isAuthenticated || tokenId) {
+		// 		clearLocalStorage();
+		// 		window.location.reload();
+		// 	}
+		// }
 
-		if (id !== '' && isImpersonateDetailObj && !isImpersonateDetailObj.isImpersonate && IsSSO == 'true') {
+		if (id !== '' && isImpersonateDetailObj && !isImpersonateDetailObj.isImpersonate && IsSSO === 'true') {
 			setLocalStorageItem('isAzureLogout', 'false');
 			callLoginPostAPI(id).then((response) => {
 				if (response.status === 401) {
@@ -426,29 +411,8 @@ export default function Login(props) {
 				}
 			});
 		} else {
-			const isuserDetailObj = JSON.parse(getLocalStorageItem('userDetail'));
-			if (isuserDetailObj) {
-				if (!isuserDetailObj.emailId) {
-					localStorage.removeItem('userDetail');
-				}
-			}
-
 			if (!isAuthenticated) {
-				const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
-				const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
-
-				if (!urlParams.get('password')) {
-					let password = null;
-				} else {
-					let password = urlParams.get('password');
-				}
-
-				let emailID = urlParams.get('emailid') ? urlParams.get('emailid') : null;
-				let IsDBSSO = urlParams.get('IsSSO') ? urlParams.get('IsSSO') : null;
-
-				if (emailID != null && password != null && IsDBSSO == 'false') {
-					handleLogin('tenantActionOKR');
-				} else if (emailID != null && password == null && IsDBSSO == 'false') {
+				if (emailID != null && (password != null || password == null) && IsSSO === 'false') {
 					handleLogin('tenantActionOKR');
 				} else {
 					handleLogin('redirect');
