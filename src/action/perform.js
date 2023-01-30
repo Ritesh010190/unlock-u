@@ -57,7 +57,7 @@ const getAssessTeamListFailed = (error) => ({
     payload: error,
 });
 
-const getEmployeeAssesmentPending = () => ({
+export const getEmployeeAssesmentPending = () => ({
     type: GET_EMPLOYEE_ASSESSMENT_PENDING,
 });
 const getEmployeeAssesmentCompleted = (payload) => ({
