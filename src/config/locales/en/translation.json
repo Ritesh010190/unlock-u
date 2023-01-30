@@ -1356,5 +1356,6 @@
 	"oneTimePassword": "One Time Password",
 	"emailNotValid" : "Email is not valid",
 	"addedByAdmin" : "Added by Admin",
-	"moreAacademiesText":"More academies coming soon!!"
+	"moreAacademiesText":"More academies coming soon!!",
+	"backToAllPosts":"Back to all posts"
 }
