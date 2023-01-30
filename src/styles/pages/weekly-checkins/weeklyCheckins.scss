@@ -133,12 +133,12 @@
 				border: 1.4px solid $color-primary1;
 				background: $color-primary1;
 				svg {
-					width: 12px;
-					height: 12px;
+					width: 10px;
+					height: 10px;
 					path {
 						fill: $color-white;
-						// stroke: $color-white;
-						// stroke-width: 2px;
+						stroke: $color-white;
+						stroke-width: 2px;
 					}
 				}
 			}
@@ -178,18 +178,18 @@
 					right: 0px;
 					@include box-shadow(-3px 0px 10px rgba($color-primary2, 0.12));
 				}
-				// &:hover {
-				// 	right: 0px;
-				// 	@include box-shadow(-3px 0px 10px rgba($color-primary2, 0.12));
-				// 	z-index: 9;
-				// 	&.active {
-				// 		z-index: 0;
-				// 	}
-				// }
-				// &.redirect-active {
-				// 	right: -400px;
-				// 	box-shadow: none;
-				// }
+				&:hover {
+					right: 0px;
+					@include box-shadow(-3px 0px 10px rgba($color-primary2, 0.12));
+					z-index: 9;
+					&.active {
+						z-index: 0;
+					}
+				}
+				&.redirect-active {
+					right: -400px;
+					box-shadow: none;
+				}
 				.member-list-wrap {
 					height: 100%;
 				}
