@@ -272,6 +272,8 @@ export const Conversations: React.FC<any> = (props) => {
 			conversationId: conversation.conversationId,
 			employeeId: loggedInUserDetail.employeeId,
 			isActive: !conversation.isLiked,
+			ModuleDetailsId:conversation.conversationId,
+			ModuleId:1
 		};
 		let response = await props.likeConversation(payload);
 		if (response.data.status === Enums.STATUS_SUCCESS) {

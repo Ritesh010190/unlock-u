@@ -11,7 +11,7 @@ import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import { PerformTabPanel, PerformTabs } from './PerformTabs';
 import { currentDashboardTab, currentEngageTabs, updateRoute } from '../../action/common';
 import { TeamsAssessment } from './TeamAssessment';
-import { resetTeamAssessmentList } from '../../action/perform';
+import { getEmployeeAssesmentPending, resetTeamAssessmentList } from '../../action/perform';
 import { EmployeeAssessment } from './EmployeeAssessment';
 import { CycleTab } from './CycleTab';
 import { getUserDetails } from '../../config/utils';
@@ -44,6 +44,10 @@ export const Perform = (props: any) => {
 		setTabSelected(newValue);
 		dispatch(resetTeamAssessmentList());
 	};
+
+	useEffect(() => {
+		dispatch(getEmployeeAssesmentPending());
+	}, []);
 
 	useEffect(() => {
 		setTabSelected(dashboardCurrentTab);
@@ -87,7 +91,7 @@ export const Perform = (props: any) => {
 	const getRedirectedEmployeeData = async (details: any) => {
 		setLoader(true);
 		const { employeeId } = details || {};
-		const resp: any = await dispatch(globalSearchAPIWithTeam(employeeId, 1, 6, 1));
+		const resp: any = await dispatch(globalSearchAPIWithTeam(employeeId, 1, 999999, 1));
 		setLoader(false);
 		if (resp && resp?.data && resp?.data?.status === 200) {
 			let list = resp?.data?.entityList;
