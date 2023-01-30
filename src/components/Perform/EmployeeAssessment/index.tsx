@@ -23,6 +23,7 @@ export const EmployeeAssessment = (props: any) => {
 		employeeAssessmentResponse,
 		employeeAssessmentResponseStatus,
 		employeeAssessmentCycleList,
+		employeeAssessmentCycleListStatus,
 		performanceCycle,
 	} = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
@@ -35,13 +36,6 @@ export const EmployeeAssessment = (props: any) => {
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
-	useEffect(() => {
-		if (!props.fromTeamAssessment) {
-			checkIsUserExcluded();
-		} else {
-			setUserExluded(false);
-		}
-	}, [performanceCycle]);
 	useEffect(() => {
 		document.addEventListener('click', handleClickOutside, true);
 		return () => {
@@ -181,7 +175,14 @@ export const EmployeeAssessment = (props: any) => {
 	};
 
 	useEffect(() => {
-		fetchEmployee();
+		if(performanceCycle) {
+			fetchEmployee();
+			if (!props.fromTeamAssessment) {
+				checkIsUserExcluded();
+			} else {
+				setUserExluded(false);
+			}
+		}
 	}, [performanceCycle]);
 
 	return (
