@@ -397,6 +397,13 @@
 		&::before {
 			display: none;
 		}
+		&.slick-disabled {
+			opacity: 0.5;
+			cursor: default;
+			&:hover {
+				background: none;
+			}
+		}
 	}
 	.slick-track {
 		@include flex;
@@ -455,6 +462,35 @@
 				&:last-child {
 					margin-right: 0px;
 				}
+			}
+		}
+		.coming-soon-row {
+			.courses-img {
+				&.no-course-img {
+					background: rgba($color-secondary2, 0.5);
+					@include border-radius(6px);
+					.no-img-content {
+						@include flex;
+						@include align-items(center);
+						@include justify-content(center);
+						@include flex-direction(column);
+						height: 100%;
+						h6 {
+							margin-top: 4px;
+						}
+						svg {
+							max-width: 40px;
+							min-width: 40px;
+						}
+					}
+				}
+			}
+			.MuiSkeleton-text {
+				background: rgba($color-secondary2, 0.5);
+				@include border-radius(9px);
+			}
+			.last-content {
+				margin-top: 20px;
 			}
 		}
 	}
