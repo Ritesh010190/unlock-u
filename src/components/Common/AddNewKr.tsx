@@ -135,7 +135,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																						{`${getMonthDateYear(item.startDate)} - ${getMonthDateYear(item.dueDate)}`}
 																					</Typography>
 																					<Typography variant='h6'>
-																					{getDueDaysText(item.startDate, item.dueDate, selectedCycleDetails)}
+																						{getDueDaysText(item.startDate, item.dueDate, selectedCycleDetails)}
 																					</Typography>
 																				</>
 																			}
@@ -154,7 +154,7 @@ const AddNewKr: React.FC<any> = (props: any) => {
 																						{`${getMonthDateYear(item.startDate)} - ${getMonthDateYear(item.dueDate)}`}
 																					</Typography>
 																					<Typography variant='h6'>
-																					{getDueDaysText(item.startDate, item.dueDate, selectedCycleDetails)}
+																						{getDueDaysText(item.startDate, item.dueDate, selectedCycleDetails)}
 																					</Typography>
 																				</>
 																			}
