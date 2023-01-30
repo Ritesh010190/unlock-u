@@ -291,4 +291,20 @@
 			}
 		}
 	}
+	&.bulk-user-edit-bar-type1 {
+		min-width: 285px;
+		.bulk-user-action {
+			flex: 1 1;
+			padding: 0 0px 0 10px;
+			ul {
+				@include justify-content(center);
+				li {
+					padding: 0 10px;
+				}
+			}
+		}
+		.bulk-user-selected {
+			padding-left: 10px;
+		}
+	}
 }

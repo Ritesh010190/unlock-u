@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Link } from '@material-ui/core';
-import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS } from '../../config/app-url';
+import { HOME, ALIGNMENTMAPS, ADMIN, REPORTS, ENGAGE } from '../../config/app-url';
 import { adminTabPermission } from '../../config/rolePermission';
 
 export default function UserNavigation(props) {
@@ -75,6 +75,15 @@ export default function UserNavigation(props) {
 			) : (
 				<></>
 			)}
+			<MenuItem
+				id='feedback'
+				className={currentRoute === ENGAGE ? 'active' : ''}
+				onClick={(e) => {
+					props.switchUser(e, 'user', ENGAGE);
+				}}
+			>
+				<Link>{t('feedbackLabel')}</Link>
+			</MenuItem>
 		</MenuList>
 	);
 }

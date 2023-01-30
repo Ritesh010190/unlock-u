@@ -126,7 +126,7 @@
 
 .my-obj-listing {
 	ul {
-		padding: 0.25em 0 0.875em 2.5625em;
+		padding: 0.25em 0 0.75em 2.5625em;
 		@include flex;
 		@include justify-content(space-between);
 		@include align-items(center);
@@ -348,6 +348,8 @@
 				}
 				.card-toggle {
 					.btn-blue-chip {
+						color: $color-primary1;
+						background: $color-border-tile;
 						@include border-radius(100px);
 					}
 				}
@@ -583,7 +585,7 @@
 				@include flex;
 				@include justify-content(flex-end);
 				@include align-items(center);
-				padding: 0.5em 2.5625em 1em;
+				padding: 0 2.5625em 0.5em;
 				p {
 					margin-right: 1em;
 					font-size: $font-size-h5;
@@ -643,9 +645,12 @@
 					width: 10px;
 					height: 10px;
 					path {
-						fill: $color-white;
-						stroke: $color-white;
+						fill: $color-primary1;
+						stroke: $color-primary1;
 					}
+				}
+				&:hover {
+					@include box-shadow(6px 9px 26px $color-border-tile);
 				}
 			}
 			.okr-field-actions {
@@ -1308,6 +1313,13 @@
 		margin-top: 0.5em;
 		.MuiTypography-h5 {
 			margin-bottom: 10px;
+		}
+		.ck-editor-box {
+			.ck-editor {
+				.ck-reset_all {
+					display: none;
+				}
+			}
 		}
 		.MuiTextField-root {
 			width: 100%;
@@ -2280,7 +2292,7 @@ span.text-name {
 }
 span.external-user {
 	@include flex;
-	flex-direction: row;
+	@include flex-direction(row);
 	font-size: $font-size-h6;
 	font-weight: $font-weight-bold;
 	color: $color-primary2;

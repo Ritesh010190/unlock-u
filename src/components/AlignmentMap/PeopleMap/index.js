@@ -190,7 +190,7 @@ export default class PeopleMap extends SampleBase {
 							ref={(diagram) => (diagramInstance = diagram)}
 							width={'100%'}
 							//height={'1500px'}
-							height={'calc(100vh - 224px)'}
+							height={'calc(100vh - 210px)'}
 							snapSettings={{ constraints: SnapConstraints.None }}
 							nodeTemplate={template}
 							// backgroundColor='#6BA5D7'
@@ -479,7 +479,7 @@ function nodeDefaults(obj, diagram, tab) {
 				fill: 'white',
 				fillOpacity: 0.1,
 				offset: { x: 0.49, y: 1.015 },
-				borderColor: '#39a3fa',
+				borderColor: '#0664B1',
 			};
 			obj.expandIcon.verticalAlignment = 'Center';
 			obj.expandIcon.margin = { left: 0, right: 0, top: 0, bottom: 0 };
@@ -491,7 +491,7 @@ function nodeDefaults(obj, diagram, tab) {
 			obj.collapseIcon.shape = '';
 			obj.margin = { left: 10, right: 10, top: 0, bottom: 0 };
 			obj.collapseIcon.fill = 'white';
-			obj.collapseIcon.borderColor = '#39a3fa';
+			obj.collapseIcon.borderColor = '#0664B1';
 		}
 		if (tab === 'peoplerelaxed') {
 			obj.width = 500;

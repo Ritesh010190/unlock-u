@@ -2,6 +2,7 @@ body {
 	.custom-snackbar {
 		width: 360px;
 		z-index: 9992;
+		left: 60px;
 		.MuiSnackbarContent-root {
 			width: 100%;
 			@include flex;

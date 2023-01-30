@@ -19,11 +19,15 @@ import { DialogComponent } from '../../CommonComponent/DialogComponent';
 import { USER_ROLE_ID } from '../../../../config/users';
 import { getUserDetails, GAevent, isTrialVersion } from '../../../../config/utils';
 import { getLocalStorageItem } from '../../../../services/StorageService';
+import { useDispatch } from 'react-redux';
+import { isNewPerformanceRole, performanceCycleActiveCycle } from '../../../../action/adminSettings';
+import AlertDialog from '../../../Common/Dialog';
 
 export const CreateUser: React.FC<any> = (props) => {
 	const { openCreateUserDrawer, handleMenuClick, addUsers, updateStatus, isEditForm, editUserDetails, editUsers } =
 		props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const [selectedAddNewUserTab, setselectedAddNewUserTab] = useState<any>(0);
 	const [userFormData, setUserFormData] = useState<any>(defaultUserData);
@@ -38,9 +42,19 @@ export const CreateUser: React.FC<any> = (props) => {
 		fileName: '',
 		fileUploaded: false,
 	});
+	const [roleChangeModalProps, setRoleChangeModalProps] = useState<any>({ open: false, type: '', message: '' });
+
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
 	const [isInviteUser, setIsInviteUser] = useState<boolean>(false);
 	const loggedInUserDetail = getUserDetails();
+	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
+	const [isExcludeFromCurrentPerformanceCycleShow, setIsExcludeFromCurrentPerformanceCycleShow] =
+		useState<boolean>(false);
+
+	useEffect(() => {
+		checkPerformanceCycleIsActive();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	useEffect(() => {
 		if (isEditForm === true && editUserDetails) {
@@ -48,16 +62,66 @@ export const CreateUser: React.FC<any> = (props) => {
 		}
 	}, [editUserDetails]);
 
+	const checkPerformanceCycleIsActive = async () => {
+		const response: any = await dispatch(performanceCycleActiveCycle());
+		if (response && response?.data && response?.data?.status === 200) {
+			const { entity } = response?.data;
+			setIsExcludeFromCurrentPerformanceCycleShow(entity || false);
+		} else {
+			setIsExcludeFromCurrentPerformanceCycleShow(false);
+		}
+	};
+	/**
+	 * Handle Role Changes flow at the time of Update User
+	 */
+	const handleRoleChangeCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			createUser(roleChangeModalProps?.event || e);
+			setRoleChangeModalProps({ open: false, type: '', message: '' });
+		} else {
+			setRoleChangeModalProps({ open: false, type: '', message: '' });
+		}
+	};
+	const checkChangedRoleIsNewRole = async (performanceRoleName: string) => {
+		if (performanceRoleName) {
+			const requestParams = `performanceRole=${performanceRoleName}`;
+			const resp: any = await dispatch(isNewPerformanceRole(requestParams));
+			if (resp && resp?.data && resp?.data?.status === 200) {
+				return resp?.data?.entity || false;
+			} else {
+				return false;
+			}
+		} else {
+			return false;
+		}
+	};
 	/**
 	 * Handle drawer actions
 	 */
-	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+	const handleDrawerClose = async (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		event.preventDefault();
 		if (type === 'save') {
 			if (selectedAddNewUserTab === 0) {
 				// process.env.REACT_APP_ENV === "trial" && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
 				isTrialVersion() && GAevent('AddUser', 'Clicked Add Button To Add User', 'Add User');
-				createUser(event);
+
+				const createUserPayload: any = prepareApiPayload(userFormData);
+				const isNewPerformanceRole = await checkChangedRoleIsNewRole(createUserPayload?.performanceRoleName);
+				if (
+					isEditForm &&
+					createUserPayload?.performanceRoleName !== editUserDetails.performanceRoleName &&
+					isNewPerformanceRole
+				) {
+					setRoleChangeModalProps({
+						open: true,
+						event: event,
+						type: 'roleChanged',
+						message: t('editUserPMSRoleChangeConfirmation'),
+					});
+				} else {
+					createUser(event);
+				}
 			} else if (selectedAddNewUserTab === 1) {
 				uploadBulkUser(event);
 				setValidationInProgress(true);
@@ -220,7 +284,7 @@ export const CreateUser: React.FC<any> = (props) => {
 	};
 	const refreshOrgList = () => {
 		props.getManageOrgList();
-	}
+	};
 	const uploadBulkUser = async (e: any) => {
 		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
 			try {
@@ -336,6 +400,7 @@ export const CreateUser: React.FC<any> = (props) => {
 							setLoader={setLoader}
 							setIsInviteUser={setIsInviteUser}
 							isInviteUser={isInviteUser}
+							isExcludeFromCurrentPerformanceCycleShow={isExcludeFromCurrentPerformanceCycleShow}
 						/>
 					</Box>
 				}
@@ -351,6 +416,16 @@ export const CreateUser: React.FC<any> = (props) => {
 					setAddAnother(!addAnother);
 				}}
 			/>
+			{roleChangeModalProps && roleChangeModalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={roleChangeModalProps?.message || ''}
+					handleCloseModal={handleRoleChangeCloseModal}
+					modalOpen={roleChangeModalProps.open}
+				/>
+			)}
+
 			{modalProps.open && (
 				<DialogComponent
 					module={modalProps.module}

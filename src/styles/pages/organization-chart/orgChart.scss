@@ -3,7 +3,7 @@
 .org-chart-wrapper {
 	padding: 0 20px;
 	.org-chart-head {
-		padding: 0 40px 3px;
+		padding: 0 10px 3px;
 		@include flex;
 		@include align-items(flex-start);
 		@include justify-content(space-between);
@@ -78,14 +78,14 @@
 		}
 	}
 	.no-data {
-		color: rgba($color-primary2, 0.3);
+		color: rgba($color-primary2, 0.5);
 		svg {
 			path {
-				fill: rgba($color-primary2, 0.3);
+				fill: rgba($color-primary2, 0.5);
 			}
 		}
 		h5 {
-			color: rgba($color-primary2, 0.3);
+			color: rgba($color-primary2, 0.5);
 		}
 	}
 }

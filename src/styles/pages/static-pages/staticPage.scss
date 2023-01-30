@@ -1,8 +1,15 @@
 @import '../../sass-utils/variables';
-
+.app-header-secondary {
+	padding: 0 60px;
+	min-height: 64px;
+	@include flex;
+	@include align-items(center);
+	width: 100%;
+}
 .static-page-wrapper {
+	padding-left: 0px !important;
 	.main-wrapper {
-		padding: 2em 0 0;
+		padding: 1.5em 0 0;
 		.inner-wrapper {
 			padding: 0 60px;
 		}
@@ -10,7 +17,7 @@
 			min-height: auto;
 		}
 		.MuiTypography-h2 {
-			padding-bottom: 0.35em;
+			padding-bottom: 30px;
 		}
 		.MuiTypography-body1 {
 			padding-bottom: 1em;

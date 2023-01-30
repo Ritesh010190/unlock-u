@@ -51,13 +51,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		isCancel: false,
 	});
 	const [updateModalProps, setUpdateModalProps] = useState<boolean>(false);
-	const [isCoachValue, setIsCoachValue] = useState<boolean>(
-		goalDetail.actionType === 'editGoal' && goalsAttribute && goalsAttribute.isCoach
-			? goalsAttribute.isCoach
-			: goalDetail.actionType !== 'editGoal' && objectiveDetail?.isCoach
-			? objectiveDetail.isCoach
-			: false
-	);
 	const resetContributor = () => {
 		props.updateFormDetail && props.updateFormDetail(keyData, '', '', true, parentKeyAttribute, true);
 	};
@@ -279,10 +272,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		}
 	};
 
-	const toggleClicked = (event: any) => {
-		setIsCoachValue(event.target.checked);
-		setUpdateModalProps(true);
-	};
 	const [showSubmitCallouts, setShowSubmitCallouts] = useState(false);
 	const [showPrevForSubmitCallouts, setShowPrevForSubmitCallouts] = useState(false);
 
@@ -297,16 +286,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('goalAttributeText')}
 				loader={loader}
-				showToggle={
-					(!goalsAttribute.goalStatusId || goalsAttribute.goalStatusId === Enums.GOAL_STATUS_DRAFT) &&
-					checkPermission(getPermissionResult.employeePermissions, allowCreateOkrsOnBehalfOfAnotherPerson)
-				}
-				toggleText={{
-					mainLabel: t('okrCreation'),
-					label: t('coach'),
-				}}
-				toggleValue={goalsAttribute.isCoach}
-				toggleClicked={toggleClicked}
 				children={
 					<GoalAttributeDetail
 						okrMasterData={okrMasterData}
@@ -327,16 +306,10 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						resetContributor={resetContributor}
 						updateModalProps={updateModalProps}
 						setUpdateModalProps={setUpdateModalProps}
-						isCoachValue={isCoachValue}
-						setIsCoachValue={setIsCoachValue}
 						setShowSubmitCallouts={setShowSubmitCallouts}
 						showPrevForSubmitCallouts={showPrevForSubmitCallouts}
 						setShowPrevForSubmitCallouts={setShowPrevForSubmitCallouts}
 						{...props}
-						isCoachAccess={checkPermission(
-							getPermissionResult.employeePermissions,
-							allowCreateOkrsOnBehalfOfAnotherPerson
-						)}
 						resToUseInCalendar={resToUseInCalendar}
 						editModee={editModee}
 						setEditModee={setEditModee}

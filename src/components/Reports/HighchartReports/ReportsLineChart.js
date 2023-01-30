@@ -21,6 +21,7 @@ export const ReportsLineChart = (props) => {
 		titleText,
 		xAxisText,
 		yAxisText,
+		chartHight,
 	} = props;
 	const { t } = useTranslation();
 	const [chartDetails, setChartDetails] = useState(null);
@@ -90,7 +91,7 @@ export const ReportsLineChart = (props) => {
 			const columnWithGroupedChartData = {
 				chart: {
 					type: 'areaspline',
-					height: '322',
+					height: chartHight || '322',
 				},
 				credits: {
 					enabled: false,
@@ -106,7 +107,7 @@ export const ReportsLineChart = (props) => {
 					title: {
 						text: xAxisText || null,
 						style: {
-							color: '#738FB5',
+							color: '#416390',
 							fontSize: '10px',
 							fontWeight: '700',
 							textTransform: 'uppercase',
@@ -119,7 +120,7 @@ export const ReportsLineChart = (props) => {
 							return categoriesData[detail?.value];
 						},
 						style: {
-							color: '#738FB5',
+							color: '#416390',
 							fontSize: '12px',
 							fontWeight: '700',
 							fontFamily: 'Lato',
@@ -138,7 +139,7 @@ export const ReportsLineChart = (props) => {
 					title: {
 						text: yAxisText || null,
 						style: {
-							color: '#738FB5',
+							color: '#416390',
 							fontSize: '10px',
 							fontWeight: '700',
 							fontFamily: 'Lato',
@@ -149,7 +150,7 @@ export const ReportsLineChart = (props) => {
 						useHTML: true,
 						format: `{value}${toolTipPostfix || ''}`,
 						style: {
-							color: '#738FB5',
+							color: '#416390',
 							fontSize: '12px',
 							fontWeight: '700',
 							fontFamily: 'Lato',
@@ -226,7 +227,7 @@ export const ReportsLineChart = (props) => {
 					rules: [
 						{
 							condition: {
-								maxWidth: 400,
+								maxWidth: 360,
 							},
 							chartOptions: {
 								plotOptions: {

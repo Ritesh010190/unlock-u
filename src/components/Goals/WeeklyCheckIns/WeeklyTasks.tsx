@@ -69,9 +69,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const inputRef: any = useRef(null);
 
 	useEffect(() => {
-		if (props.dashboardCurrentTab === 3) {
-			dispatch(getKrListing());
-		}
+		dispatch(getKrListing());
 	}, [props.dashboardCurrentTab]);
 
 	useEffect(() => {
@@ -258,6 +256,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		if (Boolean(response) && response.data.status === 200) {
 			showApiMsgs(t('taskAdded'), 'success');
 			setTaskText('');
+			props.isCheckinSubmitted();
 			props.fetchCheckInData();
 		} else {
 			const responseAPI = response.data.messageList;

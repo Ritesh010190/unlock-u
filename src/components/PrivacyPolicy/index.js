@@ -6,15 +6,13 @@ import '../../styles/pages/static-pages/staticPage.scss';
 export default function PrivacyPolicy() {
 	return (
 		<Box className='static-page-wrapper wrapper'>
-			<AppBar className='app-header' position='fixed'>
-				<Toolbar>
-					<Box className='header-left'>
-						<Box className='app-logo' id='logo'>
-							<Logo />
-						</Box>
+			<header className='app-header-secondary'>
+				<Box className='header-left'>
+					<Box className='app-logo' id='logo'>
+						<Logo />
 					</Box>
-				</Toolbar>
-			</AppBar>
+				</Box>
+			</header>
 			<Box className='main-wrapper'>
 				<Box className='inner-wrapper'>
 					<Typography variant='h2'>Privacy Policy</Typography>

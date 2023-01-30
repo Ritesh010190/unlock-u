@@ -28,6 +28,7 @@ const OrganisationChart: React.FC<any> = (props) => {
 		);
 		props.resetOkr();
 		props.history.push(TEAM_VIEW);
+		props.updateRoute(TEAM_VIEW);
 	};
 
 	return (

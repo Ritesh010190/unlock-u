@@ -300,7 +300,7 @@ export const GuidedTour: React.FC<any> = (props: any) => {
 						backgroundColor: '#292929',
 						beaconSize: 30,
 						overlayColor: 'rgba(41, 41, 41, 0.5)',
-						primaryColor: '#39A3FA',
+						primaryColor: '#0664B1',
 						spotlightShadow: '0 0 15px rgba(0, 0, 0, 0.5)',
 						textColor: '#fff',
 						width: 338,

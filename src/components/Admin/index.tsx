@@ -8,13 +8,34 @@ import { viewOrganizationManagementPage, viewRoleManagement, viewUserManagementP
 import { User } from './User';
 import { OrgChartWrapper } from './d3OrgChart/OrgChartWrapper';
 import { ManageOrganization } from './Organizations/ManageOrganization';
+import { PerformanceReview } from './Settings/PerformanceReview';
+import { AddPerformanceReview } from './Settings/PerformanceReview/AddPerformanceReview';
+import { Settings } from './Settings';
+import { updateCurrenTabSelection } from '../../action/adminSettings';
+import { useDispatch } from 'react-redux';
+
+interface SettingDropdownSelected {
+	open: boolean;
+	formType?: string;
+}
 
 export const Admin: React.FC<any> = (props: any) => {
 	const [tabSelected, setTabSelected] = useState<Number>(0);
+	const dispatch = useDispatch();
 	const [openRolePermissionDrawer, setOpenRolePermissionDrawer] = useState<boolean>(false);
 	const [openCreateUserDrawer, setOpenCreateUserDrawer] = useState<boolean>(false);
 	const [openAddTeamDrawer, setOpenAddTeamDrawer] = useState<boolean>(false);
 	const [orgDropdownSelected, setOrgDropdownSelected] = useState<number>(0);
+	const [settingDropdownSelected, setSettingDropdownSelected] = useState<SettingDropdownSelected>({
+		open: false,
+		formType: '',
+	});
+	const [openRecognizeDrawer, setOpenRecognizeDrawer] = useState<boolean>(false);
+	const [openAssessmentForm, setOpenAssessmentForm] = useState<any>({
+		open: false,
+	});
+	const [assessmentTabSelected, setAssessmentTabSelected] = useState<any>({ activeTab: 0 });
+	const [performanceReviewFormType, setPerformanceReviewFormType] = useState<string>('Add');
 
 	useEffect(() => {
 		const tabValue = checkPermission(props.getPermissionResult?.employeePermissions, viewUserManagementPage)
@@ -24,6 +45,8 @@ export const Admin: React.FC<any> = (props: any) => {
 			: checkPermission(props.getPermissionResult?.employeePermissions, viewOrganizationManagementPage)
 			? 2
 			: 3;
+
+		dispatch(updateCurrenTabSelection(tabValue));
 		setTabSelected(tabValue);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.getPermissionResult?.employeePermissions]);
@@ -32,11 +55,19 @@ export const Admin: React.FC<any> = (props: any) => {
 		setTabSelected(newValue);
 		props.refetchUserDetails();
 		setOrgDropdownSelected(0);
+		props.currentDashboardTab(newValue);
+		handleAddPerformanceReviewBtnClick(event, false, performanceReviewFormType);
+		dispatch(updateCurrenTabSelection(newValue));
 	};
+
+	useEffect(() => {
+		setTabSelected(props.dashboardCurrentTab);
+	}, [props.dashboardCurrentTab]);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
 	}, [tabSelected]);
+
 	useEffect(() => {
 		if (props.currentRoute === '/admin') {
 			document.body.classList.add('admin-body-class');
@@ -58,6 +89,13 @@ export const Admin: React.FC<any> = (props: any) => {
 			setOpenRolePermissionDrawer((prevState) => !prevState);
 		}
 	};
+	const handleAddPerformanceReviewBtnClick = (e: any, flag: boolean, formType: string) => {
+		if (settingDropdownSelected?.open && settingDropdownSelected?.formType !== 'Add') {
+			setSettingDropdownSelected({ open: flag, formType: 'Add' });
+		} else {
+			setSettingDropdownSelected({ open: flag, formType: flag ? formType : '' });
+		}
+	};
 
 	return (
 		<Fragment>
@@ -68,6 +106,12 @@ export const Admin: React.FC<any> = (props: any) => {
 				openCreateUserDrawer={openCreateUserDrawer}
 				setOrgDropdownSelected={setOrgDropdownSelected}
 				orgDropdownSelected={orgDropdownSelected}
+				handleAddPerformanceReviewBtnClick={handleAddPerformanceReviewBtnClick}
+				setOpenAssessmentForm={setOpenAssessmentForm}
+				openAssessmentForm={openAssessmentForm}
+				setAssessmentTabSelected={setAssessmentTabSelected}
+				setOpenRecognizeDrawer={setOpenRecognizeDrawer}
+				openRecognizeDrawer={openRecognizeDrawer}
 				{...props}
 			/>
 			<Box className='page-content-wrapper'>
@@ -114,6 +158,21 @@ export const Admin: React.FC<any> = (props: any) => {
 							openAddTeamDrawer={openAddTeamDrawer}
 						/>
 					)}
+				</AdminTabPanel>
+				<AdminTabPanel value={tabSelected} index={3} className='admin-role-tab'>
+					<Settings
+						{...props}
+						settingDropdownSelected={settingDropdownSelected}
+						handleAddPerformanceReviewBtnClick={handleAddPerformanceReviewBtnClick}
+						setOpenAssessmentForm={setOpenAssessmentForm}
+						openAssessmentForm={openAssessmentForm}
+						setAssessmentTabSelected={setAssessmentTabSelected}
+						assessmentTabSelected={assessmentTabSelected}
+						setOpenRecognizeDrawer={setOpenRecognizeDrawer}
+						openRecognizeDrawer={openRecognizeDrawer}
+						performanceReviewFormType={performanceReviewFormType}
+						setPerformanceReviewFormType={setPerformanceReviewFormType}
+					/>
 				</AdminTabPanel>
 
 				{openRolePermissionDrawer && (tabSelected === 0 || tabSelected === 2) && (

@@ -24,7 +24,7 @@ render(
 				{/* <NewRelic licenseKey='0e7f46013c7a61d4d7d9f3f8285023eab375NRAL' applicationID='unlockokr-dev' /> */}
 				<SnackbarProvider
 					hideIconVariant
-					className='custom-snackbar'
+					//className='custom-snackbar'
 					maxSnack={3}
 					ref={notiStackRef}
 					classes={{

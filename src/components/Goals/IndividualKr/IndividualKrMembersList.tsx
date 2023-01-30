@@ -5,12 +5,12 @@ import _ from 'lodash';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem } from '../../../services/StorageService';
 import noColleaguesImg from '../../../images/search-no-colleagues.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import AlertDialog from '../../Common/Dialog';
 import '../../../styles/pages/drawer/assignContributorPanel.scss';
 import { BorderCheckboxIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const IndividualKrMembersList: React.FC<any> = (props) => {
 	const {
@@ -301,6 +301,8 @@ export const IndividualKrMembersList: React.FC<any> = (props) => {
 export const UserInfo = (props: any) => {
 	const { t } = props;
 	let kr = props.userInfo;
+	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+
 	return (
 		<Box className='user-info '>
 			<Box className='user-img' id={`kr-user-img-${kr.employeeId}`}>
@@ -333,19 +335,20 @@ export const UserInfo = (props: any) => {
 							</Box>
 						)}
 					</Box>
-					{kr.isParent && (
-						// <Typography
-						// 	variant='subtitle2'
-						// 	style={{
-						// 		backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
-						// 		color: getRandomColor(kr.parentTeamColorCode),
-						// 	}}
-						// 	id={`user-desg-${kr.employeeId}`}
-						// >
-						// 	{kr.secondaryText}
-						// </Typography>
+					{/* {kr.isParent && (
+						<Typography
+							variant='subtitle2'
+							style={{
+								backgroundColor: getRandomBackgroundColor(kr.parentTeamBackGroundColorCode),
+								color: getRandomColor(kr.parentTeamColorCode),
+							}}
+							id={`user-desg-${kr.employeeId}`}
+						>
+							{kr.secondaryText}
+						</Typography>
 						<Typography variant='subtitle2'>{kr.emailId}</Typography>
 					)}
+					 */}
 				</ListItemText>
 				{kr.isParent ? (
 					<Typography variant='subtitle2' id={`kr-user-member-${kr.employeeId}`}>
@@ -361,10 +364,12 @@ export const UserInfo = (props: any) => {
 							<span className='secondary-text-span'>No Member</span>
 						)}
 					</Typography>
+				) : // <Typography variant='subtitle2' id={`kr-user-sec-${kr.employeeId}`}>
+				// 	{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
+				// </Typography>
+				kr.isKrOwner ? (
+					<Typography variant='subtitle2'>{userDetail.emailId}</Typography>
 				) : (
-					// <Typography variant='subtitle2' id={`kr-user-sec-${kr.employeeId}`}>
-					// 	{kr.secondaryText ? <span className='secondary-text-span'>{kr.secondaryText}</span> : ''}
-					// </Typography>
 					<Typography variant='subtitle2'>{kr.emailId}</Typography>
 				)}
 			</Box>

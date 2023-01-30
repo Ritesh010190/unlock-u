@@ -16,6 +16,8 @@ import {
 	getConversationById,
 	getNoteById,
 	getStatusReport,
+	isCheckinSubmitted,
+	getConfidenceAlertDetails,
 } from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed, globalSearchAPIWithTeam } from '../../action/search';
 import { logoutAction, impersonateUser } from '../../action/signin';
@@ -72,7 +74,7 @@ import {
 	commentFeedback,
 	fetchFeedback,
 } from '../../action/feedback';
-import { resetAlignment, setAlignmentMapAction } from '../../action/alignment';
+import { resetAlignment, setAlignmentMapAction, addAlignmentFilter } from '../../action/alignment';
 import { showNotification, showRefreshSnackBar } from '../../action/signalR';
 import Header from '../../components/Header';
 
@@ -138,6 +140,9 @@ const mapStateToProps = (state) => {
 		teamCycleData: state.commonReducer.teamCycleDetails,
 		teamCycleDetails1: state.commonReducer.teamCycleDetails,
 		isImpersonateToastShowed: state.usersReducer.isImpersonateToastShowed,
+		confidenceAlertData: state.okrReducer.confidenceAlertData,
+		checkInResult: state.okrReducer.checkInData,
+		userImpersonated: state.commonReducer.userImpersonated,
 	};
 };
 
@@ -213,6 +218,9 @@ const mapDispatchToProps = (dispatch) =>
 			isImpersonated,
 			updateImpersonateToastStatus,
 			getStatusReport,
+			isCheckinSubmitted,
+			getConfidenceAlertDetails,
+			addAlignmentFilter,
 		},
 		dispatch
 	);

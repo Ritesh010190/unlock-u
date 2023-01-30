@@ -21,6 +21,43 @@ body {
 		}
 	}
 
+	.disabled-field {
+		.MuiFormLabel-root {
+			color: rgba($color-primary2, 0.5);
+			svg {
+				path {
+					fill: rgba($color-primary2, 0.5);
+				}
+			}
+		}
+		input[disabled] {
+			opacity: 0.8;
+			color: rgba($color-primary2, 0.5);
+			background-color: $color-white;
+		}
+	}
+	.MuiFormControlLabel-root {
+		&.Mui-disabled {
+			.MuiSwitch-root {
+				opacity: 0.6;
+			}
+		}
+	}
+	.MuiFormControlLabel-label {
+		&.Mui-disabled {
+			color: rgba($color-primary2, 0.5);
+		}
+	}
+	.MuiButton-root {
+		&.Mui-disabled {
+			color: rgba($color-primary2, 0.5);
+			svg {
+				path {
+					fill: rgba($color-primary2, 0.5);
+				}
+			}
+		}
+	}
 	.MuiFormLabel-root {
 		padding-bottom: 0.625em;
 		position: static;
@@ -47,6 +84,14 @@ body {
 		&.label-des {
 			padding-bottom: 3px;
 		}
+		&.Mui-disabled {
+			color: rgba($color-primary2, 0.5);
+			svg {
+				path {
+					fill: rgba($color-primary2, 0.5);
+				}
+			}
+		}
 	}
 	.MuiAutocomplete-inputRoot[class*='MuiInput-root'] {
 		padding: 0.69em 1em;
@@ -68,6 +113,25 @@ body {
 		}
 		&.Mui-error {
 			border: 1.4px solid $color-text-info;
+		}
+	}
+
+	.MuiInputBase-root {
+		&.Mui-disabled {
+			opacity: 0.8;
+			color: rgba($color-primary2, 0.5);
+			&.MuiInputBase-adornedEnd {
+				.MuiInputAdornment-positionEnd {
+					opacity: 0.8;
+					color: rgba($color-primary2, 0.5);
+				}
+			}
+		}
+		.MuiInput-input {
+			&.Mui-disabled {
+				opacity: 0.8;
+				color: rgba($color-primary2, 0.5);
+			}
 		}
 	}
 	.MuiInput-inputMultiline {
@@ -96,6 +160,10 @@ body {
 		&.MuiInputBase-adornedEnd {
 			padding-right: 12px;
 			.MuiInputAdornment-positionEnd {
+				font-weight: $font-weight-regular;
+				font-size: $font-size-h5;
+				color: $color-primary2;
+				line-height: $line-height4;
 				button {
 					svg {
 						width: 14px;
@@ -539,6 +607,13 @@ body {
 }
 
 /**autocomplete popper css**/
+.autocomplete-text {
+	.MuiInputBase-root {
+		.MuiInputBase-input {
+			border-radius: 0px !important;
+		}
+	}
+}
 .autocomplete-popper {
 	.MuiAutocomplete-paper {
 		@include default-shadow;
@@ -568,7 +643,14 @@ body {
 		}
 	}
 }
-
+.exclude-check-box {
+	.MuiTypography-body1 {
+		font-size: $font-size-h6;
+		line-height: $line-height5;
+		color: $color-secondary1;
+		font-weight: $font-weight-bold;
+	}
+}
 /**default dropdown css start here**/
 //new css for assign user dropdown by react select
 .dropdown-default-wrapper {

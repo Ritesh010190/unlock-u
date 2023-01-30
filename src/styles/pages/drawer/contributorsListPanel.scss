@@ -175,22 +175,6 @@
 	}
 }
 
-/**my self chip css **/
-.owner-chip {
-	padding: 0 0.625em 0 0.625em;
-	color: $color-primary2;
-	background: $color-secondary2;
-	font-size: $font-size-subtitle2;
-	line-height: $line-height5;
-	font-weight: $font-weight-bold;
-	@include border-radius(0.1875em);
-	margin-left: 0;
-	letter-spacing: 0.1px;
-	display: inline-block;
-	vertical-align: top;
-	min-width: 50px;
-	text-align: center;
-}
 /**lets assign contributor **/
 .contributor-my-self {
 	@include flex;

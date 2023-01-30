@@ -23,6 +23,7 @@ import {
 	updatePrevRoute,
 	getUserById,
 	updateCurrentCycleId,
+	currentDashboardTab,
 } from '../../action/common';
 import {
 	updateStatus,
@@ -210,6 +211,7 @@ const mapDispatchToProps = (dispatch) =>
 			peopleViewFeedback,
 			fetchFeedbackReport,
 			underAssign,
+			currentDashboardTab,
 		},
 		dispatch
 	);

@@ -96,7 +96,7 @@ const FeedbackChart = (props) => {
 			{
 				name: t('InsightsRequested'),
 				data: [...requested],
-				color: '#39A3FA',
+				color: '#0664B1',
 			},
 			{
 				name: t('InsightsShared'),

@@ -53,6 +53,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 		calloutsData,
 		getPermissionResult,
 		resetTeamListData,
+		isBecomeContributor,
+		checkTargetValue,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -753,7 +755,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				open: true,
 				type: 'DeleteKRContributor',
 				message:
-					!contributor.targetValue || contributor.targetValue === ''
+					isBecomeContributor || !contributor.targetValue || contributor.targetValue === ''
 						? t('deleteNewKRContributor')
 						: t('deleteKRContributor', { amount: getMetricCurrencyIcon(contributor.targetValue) }),
 				module: 'user',
@@ -809,38 +811,42 @@ export const AssignContributors: React.FC<any> = (props) => {
 	};
 
 	const onSaveContributorDetails = async (updatedContributorList: any, type: string) => {
-		let data: any = {
-			krStartValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
-			krTargetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
-			underAssignAndOverAssign: [],
-		};
-		updatedContributorList.forEach((item: any) => {
-			data.underAssignAndOverAssign.push({
-				employeeId: item.employeeId,
-				isOwner: item.isKrOwner || false,
-				startValue: item.startValue,
-				targetValue: item.targetValue,
-			});
-		});
-		const apiRes = await props.underAssign(data);
-		if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
-			if (apiRes.data.entity.deviationValue < 0) {
-				setModalProps({
-					open: true,
-					type: 'underAssign',
-					message: t('underAssignAlert', { value: getMetricCurrencyIcon(Math.abs(apiRes.data.entity.deviationValue)) }),
-					module: 'user',
-					event: null,
-					data: {
-						value: Math.abs(apiRes.data.entity.deviationValue),
-						contributors: updatedContributorList,
-						deviationOn: apiRes.data.entity.IsReverseProgress,
-						type,
-					},
+		if(!isBecomeContributor){
+			let data: any = {
+				krStartValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
+				krTargetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
+				underAssignAndOverAssign: [],
+			};
+			updatedContributorList.forEach((item: any) => {
+				data.underAssignAndOverAssign.push({
+					employeeId: item.employeeId,
+					isOwner: item.isKrOwner || false,
+					startValue: item.startValue,
+					targetValue: item.targetValue,
 				});
-			} else {
-				closeDrawer(updatedContributorList, type);
+			});
+			const apiRes = await props.underAssign(data);
+			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
+				if (apiRes.data.entity.deviationValue < 0) {
+					setModalProps({
+						open: true,
+						type: 'underAssign',
+						message: t('underAssignAlert', { value: getMetricCurrencyIcon(Math.abs(apiRes.data.entity.deviationValue)) }),
+						module: 'user',
+						event: null,
+						data: {
+							value: Math.abs(apiRes.data.entity.deviationValue),
+							contributors: updatedContributorList,
+							deviationOn: apiRes.data.entity.IsReverseProgress,
+							type,
+						},
+					});
+				} else {
+					closeDrawer(updatedContributorList, type);
+				}
 			}
+		} else {
+			closeDrawer(updatedContributorList, type);
 		}
 	};
 	const closeDrawer = (updatedContributorList: any, type: string) => {
@@ -918,7 +924,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					{contributorDetails && contributorDetails.length > 0 ? (
 						<OKRButton
 							className={`btn-link-type1 ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''}`}
-							disabled={hideDefaultButton}
+							disabled={hideDefaultButton || !Boolean(checkTargetValue())}
 							icon={<EditIcon />}
 							text={t('manageContributor')}
 							handleClick={onHandleShowAllContributors}
@@ -928,7 +934,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						<OKRButton
 							className={`btn-link-type1 disabled ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
 								}`}
-							disabled={hideDefaultButton}
+							disabled={hideDefaultButton || !Boolean(checkTargetValue())}
 							icon={<EditIcon />}
 							text={t('manageContributor')}
 							id={'mng-contributor-btn'}
@@ -972,7 +978,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 									!getLocalStorageItem('showCallouts') || anchorElCallouts === null ? t('AddMoreContributors') : ''
 								}
 								handleClick={onHandleAddUserClick}
-								disabled={false}
+								disabled={!Boolean(checkTargetValue()) || false}
 								id={'add-contributor-btn'}
 							/>
 						) : (

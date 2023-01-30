@@ -7,23 +7,26 @@
 		@include box-shadow(0px 5px 30px 8px rgba($color-primary2, 0.1));
 		border-top: 0px;
 		@include border-radius(6px);
-		margin-top: -3px;
+		margin-top: 5px;
+		width: 396px !important;
 	}
 	.rbt-input-main {
 		padding: 0 2em 0 2.5em;
-		height: $header-height;
+		height: 30px;
 		font-weight: $font-weight-regular;
 		font-size: $font-size-h5;
 		line-height: $line-height4;
 		color: $color-primary2;
 		width: 100%;
 		border: none;
-		// background-color: transparent;
-		background: url(../../images/search-sprite.svg) no-repeat 0 0;
-		background-position: 10px 26px;
+		background-color: rgba($color-white, 0.5);
+		background-image: url(../../images/search-sprite.svg);
+		background-repeat: no-repeat;
+		background-position: 10px 8px;
 		font-family: $font-family-lato;
+		@include border-radius(30px);
 		&:focus {
-			background-position: 10px -88px;
+			background-position: 10px -106px;
 		}
 	}
 }

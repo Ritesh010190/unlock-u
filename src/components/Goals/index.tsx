@@ -20,9 +20,10 @@ import './style.scss';
 import { CancelIcon } from '../../config/svg/Action';
 import { OKRButton } from '../Common/OKRButton';
 import GuidedTour from '../Common/GuidedTour';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { TeamOkrListing } from './TeamOkrListing';
 import ReactGA from 'react-ga';
+import { getPerfomanceAlert } from '../../action/perform';
 
 export const Goals: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -108,7 +109,6 @@ export const Goals: React.FC<any> = (props) => {
 			}
 			fetchOkr(true);
 		}
-
 		if (userDetail.employeeId && cycleId && selectedYear) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardProgress(data);
@@ -167,7 +167,7 @@ export const Goals: React.FC<any> = (props) => {
 				if (!getLocalStorageItem('recentCalled')) {
 					props.getRecentContributordDetail(data, false);
 				}
-				!currentUser && props.isCheckinSubmitted();
+				// !currentUser && props.isCheckinSubmitted();
 				props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 
 				//==== check is highlightGoal is set and goal is exits in the list
@@ -224,7 +224,7 @@ export const Goals: React.FC<any> = (props) => {
 
 				if (cycleId) {
 					const data = `cycle=${cycleId}`;
-					props.getConfidenceAlertDetails(data);
+					// props.getConfidenceAlertDetails(data);
 				}
 				setRecentContributor(goalListUpdated);
 			}
@@ -237,7 +237,7 @@ export const Goals: React.FC<any> = (props) => {
 				}, 3000);
 			}
 		}
-		return () => clearTimeout(undefined);
+		return () => clearTimeout(1);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.listOkrSuccess, props.listOkrResult]);
 
@@ -351,7 +351,7 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 	/** fetch Okr */
-	const fetchOkr = (isLoader: boolean) => {
+	const fetchOkr = (isLoader: boolean, type?: any) => {
 		setGoalDetail({});
 		setShowAddGoal(false);
 		if (props.showRefreshSnackBar) {
@@ -378,7 +378,8 @@ export const Goals: React.FC<any> = (props) => {
 				props.okrType === 'team' ||
 				props.okrType === 'directReports' ||
 				props.okrType === 'checkIns' ||
-				props.okrType === 'organisation'
+				props.okrType === 'organisation' ||
+				type === 'DirectTabClick'
 			) {
 				props.getDashboardDetail(data, isLoader);
 			}
@@ -685,10 +686,7 @@ export const Goals: React.FC<any> = (props) => {
 			const dataToSave = isAdd ? [{ ...data }] : { ...data };
 			const response = await addUpdateObjective(dataToSave, isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
-				if (
-					objectiveDetail.objectiveCycleId !== parseInt(props.userSelectedCycle.organisationCycleId) &&
-					!objectiveDetail?.isCoach
-				) {
+				if (objectiveDetail.objectiveCycleId !== parseInt(props.userSelectedCycle.organisationCycleId)) {
 					props.resetOkr();
 					setShowArchiveList(false);
 					setFormSubmit(false);
@@ -709,8 +707,6 @@ export const Goals: React.FC<any> = (props) => {
 							}
 						);
 					}, 1200);
-				} else if (objectiveDetail?.isCoach && type === 3) {
-					redirectToCycle(objectiveDetail.objectiveCycleId);
 				} else {
 					setShowArchiveList(false);
 					setFormSubmit(false);
@@ -888,7 +884,7 @@ export const Goals: React.FC<any> = (props) => {
 				>
 					<DialogContent>
 						<DialogContentText>
-							<Typography variant='h4'>
+							<Typography>
 								{currentUser
 									? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` })
 									: props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID

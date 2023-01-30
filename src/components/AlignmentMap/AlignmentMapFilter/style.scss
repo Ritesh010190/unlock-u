@@ -68,7 +68,7 @@
 			transform: rotate(45deg);
 		}
 	}
-	&.dashboard-filter-list{
+	&.dashboard-filter-list {
 		.MuiPaper-elevation1 {
 			&:before {
 				left: auto;
@@ -106,7 +106,7 @@
 		@include custom-scrollbar;
 	}
 	&.deltaKr {
-		@include box-shadow(0 10px 30px rgba(41, 41, 41, 0.3));
+		@include box-shadow(0 10px 30px rgba($color-primary2, 0.5));
 		width: 19.8125em;
 		// .MuiPaper-elevation1{
 		// }

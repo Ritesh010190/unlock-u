@@ -24,6 +24,7 @@ import {
 	Slide,
 	DialogContent,
 	DialogContentText,
+	Button,
 } from '@material-ui/core';
 import {
 	clearLocalStorage,
@@ -31,16 +32,28 @@ import {
 	setLocalStorageItem,
 	removeLocalStorageItem,
 } from '../../services/StorageService';
-import { HOME, LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { DASHBOARD, ENGAGE, HOME, LOGIN_INITIATOR_URL, RECOGNIZE, PERFORM } from '../../config/app-url';
 import '../../styles/layout/header.scss';
 import { ClientLogo } from '../Common/ClientLogo';
-import { getCurrentUserDetails, signalRConnection } from '../../config/utils';
+import {
+	getCurrentUserDetails,
+	getDifferenceBetweenDates,
+	getEncryptString,
+	unlockEncryptString,
+	openPost,
+	signalRConnection,
+} from '../../config/utils';
 import { Enums } from '../../config/enums';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon } from '../../config/svg/Action';
-import { HayHandIcon } from '../../config/svg/CommonSvg';
+import { HayHandIcon, LockIcon } from '../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateUserVersion } from '../../action/common';
+import { LeftTopMenu } from './LeftTopMenu';
+import LeftBottomMenu from './LeftBottomMenu';
+import jwtDecode from 'jwt-decode';
+import CryptoJS from 'crypto-js';
+import { LEARNING, LEARNINGU, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
 
 export default function Header(props) {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -64,12 +77,15 @@ export default function Header(props) {
 	const [impersonateUserToastOpen, setImpersonateUserToastOpen] = useState(false);
 	const [alreadyShown, setAlreadyShown] = useState(false);
 	const [openDialog, setOpenDialog] = useState(false);
+	const [showTrialDialog, setShowTrialDialog] = useState(false);
 	const { t } = useTranslation();
 	const currentUser = getCurrentUserDetails();
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const accessTokenId = JSON.parse(getLocalStorageItem('accessTokenId'));
 
 	//SignalR implement
 	useEffect(() => {
-		if (history.location.pathname === '/unlock-me' && !props.isSignalRConnected) {
+		if (history.location.pathname === HOME && !props.isSignalRConnected && !props.fromTab) {
 			props.signalRConnectionStatus(true);
 			signalRConnection(Enums.topicNotesTag);
 			signalRConnection(Enums.topicAddContributor);
@@ -145,6 +161,25 @@ export default function Header(props) {
 		window.location = LOGIN_INITIATOR_URL;
 	}
 
+	const handleDialogCloseTrialExpiry = () => {
+		setShowTrialDialog(false);
+	};
+
+	useEffect(() => {
+		let isExpiryDialogShown = JSON.parse(getLocalStorageItem('expiryAlertShown'));
+		if (tenantData && tenantData.demoExpiryDate && !isExpiryDialogShown) {
+			setLocalStorageItem('expiryAlertShown', 'true');
+			let today = new Date();
+			let diffrenceInDate = getDifferenceBetweenDates(today, tenantData.demoExpiryDate);
+			if (diffrenceInDate <= 2) {
+				setShowTrialDialog(true);
+			}
+			setTimeout(() => {
+				setShowTrialDialog(false);
+			}, 3000);
+		}
+	}, [tenantData]);
+
 	useEffect(() => {
 		if (!currentUser && userDetail?.isImpersonatedUser && props.isImpersonateToastShowed === false) {
 			setOpenDialog(true);
@@ -195,13 +230,26 @@ export default function Header(props) {
 	const navigateToHomePage = () => {
 		removeLocalStorageItem('currentUser');
 		props.resetOkr();
-		history.push(HOME);
-		props.updateRoute(HOME);
+		// history.push(HOME);
+		// props.updateRoute(HOME);
+		props.currentDashboardTab(0);
+		props.updateRoute(DASHBOARD);
+		history.push(DASHBOARD);
 	};
 
 	const checkDrawer = () => {
 		if (open) {
 			setOpen(false);
+		}
+	};
+
+	const checkSupportPermission = (moduleId) => {
+		const { modules } = tenantData || {};
+		const permission = modules && modules?.length ? modules.filter((item) => item === moduleId) : [];
+		if (permission.length) {
+			return true;
+		} else {
+			return false;
 		}
 	};
 
@@ -235,7 +283,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
@@ -256,7 +304,7 @@ export default function Header(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (err) { }
+			} catch (err) {}
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
@@ -270,14 +318,44 @@ export default function Header(props) {
 		setOpenDialog(false);
 	};
 
+	const handleNavigateToLearning = () => {
+		const unique_name = jwtDecode(getLocalStorageItem('accessTokenId'))?.unique_name || '';
+		const static_token = 'poiuytrewq0987654321';
+		const body = `${unique_name}${static_token}`;
+		const hash = CryptoJS.MD5(body);
+		const paidServiceName =
+			tenantData && tenantData.paidServiceName ? getEncryptString(tenantData.paidServiceName) : '';
+		const payloadToSend = `?access_token=${accessTokenId}&securitykey(${hash})&subscription=${paidServiceName}`;
+		const params = [];
+		params['payload'] = payloadToSend;
+		openPost(LEARNING, params);
+	};
+
+	const handleNavigateToUnlockU = () => {
+		let username = unlockEncryptString(tenantData.userEmail);
+		if (userDetail?.isImpersonatedUser && userDetail?.emailId) {
+			username = unlockEncryptString(userDetail?.emailId);
+		}
+		const company_identifier = unlockEncryptString(tenantData.tenantId);
+		const static_token = unlockEncryptString(UNLOCKUTOKEN);
+		const app_name = unlockEncryptString(UNLOCKAPPNAME);
+
+		const payloadToSend = `?username=${username}&company_identifier=${company_identifier}&token=${static_token}&app_name=${app_name}`;
+		const params = [];
+
+		params['requestParams'] = payloadToSend;
+		openPost(LEARNINGU, params);
+	};
+
 	return (
 		<Fragment>
 			{userDetail && (
 				<Fragment>
-					<AppBar className='app-header' onClick={checkDrawer}>
-						<Toolbar>
-							<Box className='header-left'>
-								{userVersion?.showTooltip ? (
+					{!props.fromTab && (
+						<>
+							<header className='app-header'>
+								<Box className='left-menu-top'>
+									{/* {userVersion?.showTooltip ? (
 									<Tooltip
 										open={true}
 										title={
@@ -312,50 +390,113 @@ export default function Header(props) {
 									>
 										{open ? <LeftArrow /> : <MenuIcon />}
 									</IconButton>
-								)}
-								<Box className='app-logo'>
-									<Typography variant='h1'>
-										<Tooltip title={`${t('homeLabel')}`} arrow>
-											<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
-												<Logo />
-											</IconButton>
-										</Tooltip>
-									</Typography>
+								)} */}
+									<Box className='app-logo'>
+										<Typography variant='h1'>
+											<Tooltip title={`${t('homeLabel')}`} arrow placement={'right'}>
+												<IconButton color='inherit' onClick={() => navigateToHomePage()} id='logo'>
+													<Logo />
+													<ClientLogo className='client-logo' />
+												</IconButton>
+											</Tooltip>
+										</Typography>
+									</Box>
+									<LeftTopMenu
+										{...props}
+										userDetail={userDetail}
+										handleNavigateToLearning={handleNavigateToLearning}
+										handleNavigateToUnlockU={handleNavigateToUnlockU}
+										checkSupportPermission={checkSupportPermission}
+									/>
 								</Box>
-								<PrimarySearch {...props} />
+								<Box className='left-menu-bottom'>
+									<LeftBottomMenu {...props} />
+									<MyAccount
+										{...props}
+										profileOpen={profileOpen}
+										setProfileOpen={setProfileOpen}
+										loginAs={props.loginAs}
+									/>
+								</Box>
+							</header>
+							<Box className='page-loader'>
+								{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
 							</Box>
-							<nav className='main-nav' aria-label='Main'>
-								<UserNavigation {...props} userDetail={userDetail} />
-							</nav>
-							<Box className='header-right'>
-								<ClientLogo className='client-logo' />
-								<Notification {...props} />
-								<TenureNavigation {...props} handleToggle={handleToggle} />
-								<MyAccount
-									{...props}
-									profileOpen={profileOpen}
-									setProfileOpen={setProfileOpen}
-									loginAs={props.loginAs}
-								/>
-							</Box>
-						</Toolbar>
+						</>
+					)}
 
-						{loaderStatus && <LinearLoader data={listOkrSuccess === 'success' ? false : true} />}
-					</AppBar>
-					<Drawer
+					{props.isDashboard && props.currentRoute === DASHBOARD ? (
+						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								{/* <PrimarySearch {...props} />
+								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+									<Tooltip title={`${t('lockTooltipText')}`} arrow>
+										<Button
+											disabled={currentUser ? true : false}
+											className='btn-circle-white lockPurple'
+											onClick={() => props.sendUnlockRequest()}
+										>
+											<LockIcon />
+										</Button>
+									</Tooltip>
+								)}
+								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isEngage && props.currentRoute === ENGAGE ? (
+						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isRecognize && props.currentRoute === RECOGNIZE ? (
+						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : props.isPerform && props.currentRoute === PERFORM ? (
+						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<Notification {...props} />
+							</Box>
+						</Box>
+					) : (
+						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
+							<Box className='page-subheader-right-inner'>
+								<PrimarySearch {...props} />
+								{props.listOkrResult && props.listOkrResult.isLocked && !currentUser && (
+									<Tooltip title={`${t('lockTooltipText')}`} arrow>
+										<Button
+											disabled={currentUser ? true : false}
+											className='btn-circle-white lockPurple'
+											onClick={() => props.sendUnlockRequest()}
+										>
+											<LockIcon />
+										</Button>
+									</Tooltip>
+								)}
+								<TenureNavigation {...props} handleToggle={handleToggle} />
+								<Notification {...props} />
+							</Box>
+						</Box>
+					)}
+
+					{/* <Drawer
 						className='drawer-nav'
 						anchor='left'
 						open={open}
 						onClose={handleDrawerClose}
-					// onEscapeKeyDown={handleDrawerClose}
-					// onBackdropClick={handleDrawerClose}
+						// onEscapeKeyDown={handleDrawerClose}
+						// onBackdropClick={handleDrawerClose}
 					>
 						<DrawerList {...props} handleToggle={handleToggle} openGuidedMenu={openGuidedMenu} />
-					</Drawer>
+					</Drawer> */}
 				</Fragment>
 			)}
 
-			{props.showRefreshOptionSnackBar && props.currentRoute === '/unlock-me' && props.okrType === 'goal' && (
+			{props.showRefreshOptionSnackBar && props.currentRoute === HOME && props.okrType === 'goal' && (
 				<Dialog
 					className='search-dialog'
 					open={openDialog}
@@ -376,7 +517,7 @@ export default function Header(props) {
 				</Dialog>
 			)}
 
-			{userDetail?.isImpersonatedUser && (
+			{userDetail?.isImpersonatedUser && !props.fromTab && (
 				<Dialog
 					className='search-dialog'
 					open={openDialog}
@@ -388,7 +529,7 @@ export default function Header(props) {
 				>
 					<DialogContent>
 						<DialogContentText>
-							<Typography variant='h4' className='signalR'>
+							<Typography className='signalR'>
 								{t('impersonatingUser', { name: `${userDetail?.firstName} ${userDetail?.lastName}` })}
 							</Typography>
 							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogClose} />
@@ -396,6 +537,27 @@ export default function Header(props) {
 					</DialogContent>
 				</Dialog>
 			)}
+
+			{/* {showTrialDialog && (
+				<Dialog
+					className='search-dialog'
+					open={showTrialDialog}
+					onClose={handleDialogCloseTrialExpiry}
+					aria-labelledby='responsive-dialog-title'
+					TransitionComponent={Slide}
+					transitionDuration={{ enter: 500, exit: 800 }}
+					BackdropProps={{ invisible: true }}
+				>
+					<DialogContent>
+						<DialogContentText>
+							<Typography variant='h4' className='signalR'>
+								{t('instanceExpiryMsg')}
+							</Typography>
+							<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleDialogCloseTrialExpiry} />
+						</DialogContentText>
+					</DialogContent>
+				</Dialog>
+			)} */}
 		</Fragment>
 	);
 }

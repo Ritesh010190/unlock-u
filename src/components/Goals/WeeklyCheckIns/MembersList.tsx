@@ -15,6 +15,7 @@ export const MembersList: React.FC<any> = (props) => {
 			{directReportees && directReportees.length > 0 && directReporteesLoaded && (
 				<>
 					<Typography variant='h5'>{t('myTeamLabel')}</Typography>
+
 					<List component='ul' disablePadding className='reportees-members-list'>
 						{directReportees.map((item: any) => (
 							<ListItem

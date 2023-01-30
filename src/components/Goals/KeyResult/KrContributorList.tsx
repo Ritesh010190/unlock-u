@@ -93,13 +93,13 @@ export const KrContributorList: React.FC<any> = (props) => {
 	const getMetricCurrencyIconString = (value: any) => {
 		let component: string = '';
 		if (selectedMetricDetail?.name === 'Currency') {
-			component = (selectedCurrencyData?.symbol ? selectedCurrencyData?.symbol : 'Dollar') + ''+ value;
+			component = (selectedCurrencyData?.symbol ? selectedCurrencyData?.symbol : 'Dollar') + '' + value;
 		} else if (selectedMetricDetail?.name === 'Percentage') {
-			component = value+'%';
+			component = value + '%';
 		} else if (selectedMetricDetail?.name === 'Numbers') {
-			component = '#'+value;
+			component = '#' + value;
 		} else if (selectedMetricDetail?.metricId === 4 || selectedMetricDetail?.metricId === 5) {
-			component = selectedMetricDetail.description + ' '+ value;
+			component = selectedMetricDetail.description + ' ' + value;
 		}
 		return component;
 	};
@@ -161,6 +161,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		delete list[keyIndex].targetErrorText;
 		setUpdatedContributorList(list);
 	};
+	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	return (
 		<Box className='drawer-inner-content'>
 			<Box className='drawer-content-subpanel okr-drawer-form-area'>
@@ -169,9 +170,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 						{/* <Typography variant='h5' className='under-assigned'>
 							{t('underAssigned')}
 						</Typography> */}
-						{keyAttribute?.keyValueDeviation > 0 && <Typography variant='h5' className='over-assigned'>
-							{t('overAssigned')} {getMetricCurrencyIconString(keyAttribute?.keyValueDeviation)}
-						</Typography>}
+						{keyAttribute?.keyValueDeviation > 0 && (
+							<Typography variant='h5' className='over-assigned'>
+								{t('overAssigned')} {getMetricCurrencyIconString(keyAttribute?.keyValueDeviation)}
+							</Typography>
+						)}
 					</Box>
 					{filteredConList && filteredConList.length ? (
 						<Box className='kr-contributor-listing' onClick={() => {}}>
@@ -260,13 +263,16 @@ export const KrContributorList: React.FC<any> = (props) => {
 																{/* <Typography variant='h4'>
 																	{item.fullName ? item.fullName : `${item?.firstName} ${item?.lastName}`}
 																</Typography> */}
-																{item?.emailId && item?.emailId.length > 30 ? (
-																	<Tooltip title={item.emailId} arrow>
-																		<Typography variant='subtitle2'>{item.emailId.substring(0, 30) + '...'}</Typography>
-																	</Tooltip>
-																) : (
-																	<Typography variant='subtitle2'>{item.emailId}</Typography>
-																)}
+																{!item.isKrOwner &&
+																	(item?.emailId && item?.emailId.length > 30 ? (
+																		<Tooltip title={item.emailId} arrow>
+																			<Typography variant='subtitle2'>
+																				{item.emailId.substring(0, 30) + '...'}
+																			</Typography>
+																		</Tooltip>
+																	) : (
+																		<Typography variant='subtitle2'>{item.emailId}</Typography>
+																	))}
 																{/* {item?.designation && item?.designation.length > 25 ? (
 																	<Tooltip title={item.designation} arrow>
 																		<Typography variant='subtitle2'>
@@ -277,29 +283,41 @@ export const KrContributorList: React.FC<any> = (props) => {
 																	<Typography variant='subtitle2'>{item.designation}</Typography>
 																)} */}
 																{item.isKrOwner ? (
-																	<Box className='owner-tag'>
-																		<span className='owner-chip'>{t('mySelfTab')}</span>
-																	</Box>
-																) : ((item && item?.teamName && item?.isExternal) && (
-																	<Box
-																		className='teams-chips'
-																		id={`kr-contributor-team-${item.employeeId}`}
-																	>
-																		<Tooltip
-																			title={
-																				!getLocalStorageItem('showCallouts') || anchorElCallouts === null
-																					? t('externalContributorTooltip')
-																					: ''
-																			}
-																			arrow
-																		>
-																			<span className='external-link'>
-																				{' '}
-																				<ExternalContributorIcon />{' '}
-																			</span>
-																		</Tooltip>
-																	</Box>
-																))}
+																	<>
+																		{userDetail?.emailId && userDetail?.emailId.length > 25 ? (
+																			<Tooltip title={userDetail.emailId} arrow>
+																				<Typography variant='subtitle2'>
+																					{userDetail.emailId.substring(0, 25) + '...'}
+																				</Typography>
+																			</Tooltip>
+																		) : (
+																			<Typography variant='subtitle2'>{userDetail.emailId}</Typography>
+																		)}
+																		<Box className='owner-tag'>
+																			<span className='owner-chip'>{t('mySelfTab')}</span>
+																		</Box>
+																	</>
+																) : (
+																	item &&
+																	item?.teamName &&
+																	item?.isExternal && (
+																		<Box className='teams-chips' id={`kr-contributor-team-${item.employeeId}`}>
+																			<Tooltip
+																				title={
+																					!getLocalStorageItem('showCallouts') || anchorElCallouts === null
+																						? t('externalContributorTooltip')
+																						: ''
+																				}
+																				arrow
+																			>
+																				<span className='external-link'>
+																					{' '}
+																					<ExternalContributorIcon />{' '}
+																				</span>
+																			</Tooltip>
+																		</Box>
+																	)
+																)}
 																{/* {item && item.teamName && (
 																	<Box className='teams-chips'>
 																		{item?.isExternal && (

@@ -1,0 +1,541 @@
+import {
+	Box,
+	Avatar,
+	FormControlLabel,
+	Link,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Switch,
+	Typography,
+	Collapse,
+} from '@material-ui/core';
+import React, { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { DeleteIcon, EditIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../Common/OKRButton';
+import { useTranslation } from 'react-i18next';
+import { getTime, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	deleteRecognizePost,
+	getCommentsList,
+	getLikesList,
+	likeRecognization,
+	saveRecognizePost,
+} from '../../../action/recognize';
+import { showLoader } from '../../../action/common';
+import { Enums } from '../../../config/enums';
+import { searchEmployee } from '../../../action/search';
+import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
+import { CommentIcon, LikeFilledIcon, LikeIcon } from '../../../config/svg/CommonSvg';
+import { OKRPopper } from '../../Common/OKRPopper';
+import rockStar from '../../../images/rockstar.svg';
+import AlertDialog from '../../Common/Dialog';
+import { useSnackbar } from 'notistack';
+import { CreateComment } from './CreateComment';
+import { CreatePost } from '../RecognizePost/createPost';
+import noRecognitionPost from '../../../images/no-recognition-post.svg';
+import { AnyMxRecord } from 'dns';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import LikeImg from '../../../images/Like.svg';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { BackArrow } from '../../../config/svg/GlobalSvg';
+
+export const RecognizeList = (props: any) => {
+	const { setLoader } = props;
+	const [selectedUser, setSelectedUser] = React.useState<any>([]);
+	const [postText, setPostText] = React.useState<any>('');
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [popperMenuClicked, setPopperMenuClicked] = useState<boolean>(false);
+	const dispatch = useDispatch();
+	let userDetail = getUserDetails();
+	const { t } = useTranslation();
+	const [open, setOpen] = useState<boolean>(false);
+	const [modalProps, setModalProps] = React.useState<any>({
+		open: false,
+		data: {},
+	});
+	const { enqueueSnackbar } = useSnackbar();
+
+	const [checked, setChecked] = useState(false);
+	const [commentRecognizationId, setCommentRecognizationId] = useState<number>(0);
+	const [editRecognizationId, setEditRecognizationId] = useState<number>(0);
+	const [recognizeListData, setRecognizeListData] = useState<any>(null);
+	const [likeData, setLikeData] = useState<any[]>([]);
+	const [likeAnimation, setLikeAnimation] = useState<number>(0);
+	const [savedId, setSavedId] = useState(0);
+
+	const { recognizePostResponse, recognizeBadgesMapping, recognizePagingInfo, recognizePostResponseStatus } =
+		useSelector((state: any) => state.recognizeReducer);
+
+	useEffect(() => {
+		if (recognizePostResponseStatus === 'pending') {
+			setLoader(true);
+		} else {
+			setLoader(false);
+		}
+	}, [recognizePostResponseStatus]);
+	useEffect(() => {
+		setCommentRecognizationId(0);
+	}, [props.selectedUser]);
+	useEffect(() => {
+		if (recognizePagingInfo?.pageIndex === 1) {
+			setRecognizeListData(recognizePostResponse);
+
+			//notification highlight
+			let recognitionHighlight: any = getLocalStorageItem('recognitionHighlight');
+			if (Boolean(recognitionHighlight)) {
+				recognitionHighlight = JSON.parse(recognitionHighlight);
+				if (recognitionHighlight.recognitionId > 0) {
+					setLocalStorageItem('isAllLinkShow', true);
+
+					//comment highlight
+					let recognitionCommentHighlight: any = getLocalStorageItem('recognitionCommentHighlight');
+					if (Boolean(recognitionCommentHighlight)) {
+						recognitionCommentHighlight = JSON.parse(recognitionCommentHighlight);
+						if (recognitionCommentHighlight.commentDetailsId > 0) {
+							setCommentRecognizationId(recognitionHighlight.recognitionId);
+							setSavedId(recognitionCommentHighlight.commentDetailsId);
+						}
+					}
+				}
+			}
+			setTimeout(() => {
+				setSavedId(0);
+				removeLocalStorageItem('recognitionHighlight');
+				removeLocalStorageItem('recognitionCommentHighlight');
+			}, 7000);
+		} else {
+			if (recognizePostResponse) {
+				const listData =
+					recognizeListData && recognizeListData.length
+						? [...recognizeListData, ...recognizePostResponse]
+						: [...recognizePostResponse];
+				setRecognizeListData(listData);
+			} else if (recognizePostResponse === null) {
+				setRecognizeListData([]);
+			}
+		}
+	}, [recognizePostResponse]);
+
+	const handleOpen = async (event: any, recognizeData: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpen(true);
+		let data = `moduleDetailsId=${recognizeData.recognitionId}`;
+		const response: any = await dispatch(getLikesList(data));
+		if (Boolean(response) && response.data.status === 200) {
+			setLikeData(response.data.entity.recognitionLikeResponses);
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+	};
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+		setLikeData([]);
+	};
+	const handleCloseMenu = () => {
+		setAnchorEl(null);
+	};
+	const handleChange = () => {
+		setChecked((prev) => !prev);
+	};
+
+	const toggleMyPost = (event: any) => {
+		props.getAllOrgRecognize(1, 10, event.target.checked);
+	};
+	const handleIsAllLinkShow = () => {
+		setSavedId(0);
+		setCommentRecognizationId(0);
+		removeLocalStorageItem('isAllLinkShow');
+		removeLocalStorageItem('recognitionHighlight');
+		props.getAllOrgRecognize(1, 10);
+	};
+
+	const handleConfirmClick = async () => {
+		let data = `recognitionId=${modalProps.data.recognitionId}`;
+		const response: any = await dispatch(deleteRecognizePost(data));
+
+		if (Boolean(response) && response.data.status === 200) {
+			enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+			props.getAllOrgRecognize(1, 10, props.isMyPost);
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+	};
+	const likeRecognizationList = async (item: any, like: any) => {
+		setLikeAnimation(item.recognitionId);
+		const response: any = await dispatch(
+			likeRecognization({
+				moduleDetailsId: item.recognitionId,
+				moduleId: 2,
+				employeeId: userDetail.employeeId,
+				isActive: like,
+			})
+		);
+
+		if (Boolean(response) && response.data.status === 200) {
+			props.getAllOrgRecognize(1, 10, props.isMyPost);
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+	};
+	const handleDialogCancelClick = (e: any, type: any) => {
+		if (type === 1) {
+			handleConfirmClick();
+		}
+		setModalProps({
+			open: false,
+			data: {},
+		});
+	};
+	const handleDeleteRecognize = (handleDeleteRecognize: any) => {
+		setModalProps({
+			open: true,
+			data: handleDeleteRecognize,
+		});
+		handleClose();
+	};
+	const handleEditRecognize = (editRecognize: any) => {
+		setEditRecognizationId(editRecognize.recognitionId);
+	};
+
+	const getBadgeIcon = (item: any) => {
+		if (
+			item.recognitionCategoryId &&
+			Object.keys(recognizeBadgesMapping).length > 0 &&
+			recognizeBadgesMapping[item.recognitionCategoryId]
+		) {
+			return (
+				<img
+					className='post-with-badge'
+					alt={recognizeBadgesMapping[item.recognitionCategoryId].name}
+					src={recognizeBadgesMapping[item.recognitionCategoryId].imageFilePath}
+				/>
+			);
+		}
+		return <></>;
+	};
+
+	const editSubmit = () => {
+		props.getAllOrgRecognize(1, 10, props.isMyPost);
+		setEditRecognizationId(0);
+	};
+
+	const getComments = async (data: any) => {
+		setCommentRecognizationId(data.recognitionId);
+	};
+	return (
+		<>
+			{(!getLocalStorageItem('isAllLinkShow') || getLocalStorageItem('isAllLinkShow') === 'false') && props.canEdit && (
+				<Box className='my-post-filter-actions'>
+					<Box className='my-post-switch'>
+						<FormControlLabel
+							control={<Switch name='isMyPostFilter' onChange={toggleMyPost} />}
+							label={t('myPostsLevel')}
+							labelPlacement='start'
+						/>
+					</Box>
+				</Box>
+			)}
+			{getLocalStorageItem('isAllLinkShow') === 'true' && (
+				<Box className='back-to-main'>
+					<OKRButton
+						id='back-btn'
+						icon={<BackArrow />}
+						text={t('all post')}
+						handleClick={() => {
+							handleIsAllLinkShow();
+						}}
+					/>
+				</Box>
+			)}
+
+			<Box className='recog-posts-list-area'>
+				{recognizeListData && recognizeListData.length > 0 ? (
+					recognizeListData.map((recognizeData: any) =>
+						editRecognizationId === recognizeData.recognitionId ? (
+							<CreatePost
+								getAllOrgRecognize={editSubmit}
+								recognizeData={recognizeData}
+								setEditRecognizationId={setEditRecognizationId}
+								isMyPost={props.isMyPost}
+							/>
+						) : (
+							<Box className='recog-post-list'>
+								<Box className='recog-user-info'>
+									<Box className='user-img'>
+										{recognizeData?.receiverImagePath ? (
+											<Avatar src={recognizeData?.receiverImagePath} />
+										) : (
+											<Avatar>
+												{getUserName({
+													fullName: '',
+													firstName: recognizeData?.receiverFirstName,
+													lastName: recognizeData?.receiverLastName,
+												})}
+											</Avatar>
+										)}
+									</Box>
+								</Box>
+								<Box className='recog-post-box'>
+									<Box className='recog-post-box-inner'>
+										<Box className='recog-post-head'>
+											<Box className='recog-post-head-left'>
+												<Typography dangerouslySetInnerHTML={{ __html: recognizeData.headlines }}></Typography>
+												<Typography variant='h6' className='font-weight-normal'>
+													{recognizeData.updatedOn
+														? getTime(recognizeData.updatedOn)
+														: getTime(recognizeData.createdOn)}
+												</Typography>
+											</Box>
+											<Box className='recog-post-head-right'>
+												{recognizeData.senderEmployeeId === userDetail.employeeId && (
+													<PopperMenu
+														popperClassName={'popper-menu recog-post-popper-menu'}
+														anchorEl={anchorEl}
+														handleClose={handleCloseMenu}
+														includeKebabMenu={true}
+														menuClicked={popperMenuClicked}
+														setPopperMenuClicked={setPopperMenuClicked}
+														{...props}
+														children={
+															<>
+																<ListItem
+																	onClick={() => {
+																		handleEditRecognize(recognizeData);
+																	}}
+																>
+																	<ListItemAvatar>
+																		<EditIcon />
+																	</ListItemAvatar>
+																	<ListItemText primary={t('editLabel')} />
+																</ListItem>
+
+																<ListItem
+																	onClick={() => {
+																		handleDeleteRecognize(recognizeData);
+																	}}
+																>
+																	<ListItemAvatar>
+																		<DeleteIcon />
+																	</ListItemAvatar>
+																	<ListItemText primary={t('delete')} />
+																</ListItem>
+															</>
+														}
+													/>
+												)}
+											</Box>
+										</Box>
+										<Box className='recog-post-content long-text'>
+											{getBadgeIcon(recognizeData)}
+											<Typography
+												variant='h5'
+												className='font-weight-normal'
+												dangerouslySetInnerHTML={{ __html: recognizeData.message }}
+											></Typography>
+										</Box>
+										<Box className='recog-post-footer'>
+											<Box className='recog-post-actions-left'>
+												{!recognizeData.isLiked ? (
+													<OKRButton
+														className='like-btn'
+														icon={<LikeIcon />}
+														handleClick={() => {
+															likeRecognizationList(recognizeData, true);
+														}}
+													/>
+												) : (
+													<Box className='like-filled-btn'>
+														<OKRButton
+															className={`like-btn ${likeAnimation === recognizeData.recognitionId ? 'btn-anim' : ''}`}
+															icon={
+																<>
+																	{likeAnimation === recognizeData.recognitionId && (
+																		<AnimatedIcon
+																			className='like-animation-img'
+																			width='60'
+																			type='image/svg+xml'
+																			alt='No user'
+																			imagePath={LikeImg}
+																		/>
+																	)}
+																	<LikeFilledIcon />
+																</>
+															}
+															handleClick={() => {
+																likeRecognizationList(recognizeData, false);
+																setLikeAnimation(0);
+															}}
+														/>
+													</Box>
+												)}
+												<OKRButton
+													className='comment-btn'
+													icon={<CommentIcon />}
+													text={t('commentLabel')}
+													handleClick={() => {
+														getComments(recognizeData);
+													}}
+												/>
+											</Box>
+											<Box className='recog-post-actions-right'>
+												<List disablePadding>
+													{
+														<ListItem
+															aria-owns={open ? 'mouse-over-popover' : undefined}
+															aria-haspopup='true'
+															onMouseOver={(e: any) => {
+																recognizeData.totalLikeCount > 0 && handleOpen(e, recognizeData);
+															}}
+															onMouseLeave={handleClose}
+														>
+															<ListItemText
+																primary={`${recognizeData.totalLikeCount} ${
+																	recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
+																}`}
+															/>
+														</ListItem>
+													}
+
+													<ListItem>
+														<ListItemText primary={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`} />
+													</ListItem>
+												</List>
+												{open && (
+													<OKRPopper
+														{...props}
+														children={
+															<>
+																<List>
+																	{likeData.length > 0 &&
+																		likeData.map((likeList: any) => {
+																			return (
+																				<ListItem>
+																					<Box className='user-info'>
+																						<Box className='user-img'>
+																							{likeList?.imagePath ? (
+																								<Avatar src={likeList?.imagePath} />
+																							) : (
+																								<Avatar>
+																									{getUserName({
+																										fullName: '',
+																										firstName: likeList?.firstName,
+																										lastName: likeList?.lastName,
+																									})}
+																								</Avatar>
+																							)}
+																						</Box>
+																						<Box className='user-info-details'>
+																							<Typography>{likeList.fullName}</Typography>
+																							<Typography variant='h6'>{likeList.emailId}</Typography>
+																						</Box>
+																					</Box>
+																				</ListItem>
+																			);
+																		})}
+																</List>
+															</>
+														}
+														openPopper={open}
+														anchorEl={anchorEl}
+														setOpenPopper={setOpen}
+														setAnchorEl={setAnchorEl}
+														popperContainer={true}
+														popperClassName={'recog-liked-by-dropdown'}
+														popperPlacement={'bottom'}
+														handlePopperClose={handleClose}
+													/>
+												)}
+											</Box>
+										</Box>
+									</Box>
+									{recognizeData.totalLikeCount === 0 && recognizeData.recognitionId !== commentRecognizationId && (
+										<Box className='recog-post-note'>
+											<Typography variant='h6' className='font-weight-normal'>
+												{t('beTheFirstToReact')}
+											</Typography>
+										</Box>
+									)}
+									<Collapse
+										className='recog-post-comments-trail'
+										in={recognizeData.recognitionId === commentRecognizationId}
+									>
+										{recognizeData.recognitionId === commentRecognizationId && (
+											<CreateComment
+												recognitionId={recognizeData.recognitionId}
+												getAllOrgRecognize={props.getAllOrgRecognize}
+												isMyPost={props.isMyPost}
+												savedId={savedId}
+											/>
+										)}
+									</Collapse>
+								</Box>
+							</Box>
+						)
+					)
+				) : props.isMyPost ? (
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{t('noDataForSelfView')}</Typography>
+							<Typography>{t('noDataForSelfViewSubText')}</Typography>
+							<img width='352' alt={t('noDataForSelfView')} src={noRecognitionPost} />
+						</Box>
+					</Box>
+				) : props.selectedUser && props.selectedUser?.employeeId ? (
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{t('noDataForPeopleView')}</Typography>
+							<img width='352' alt={t('noDataForPeopleView')} src={noRecognitionPost} />
+						</Box>
+					</Box>
+				) : recognizeListData && recognizeListData.length === 0 && recognizePostResponseStatus !== 'pending' ? (
+					<Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography variant='h2'>{t('noDataForSelfView')}</Typography>
+							<Typography>{t('noDataForSelfViewSubText')}</Typography>
+							<img width='352' alt={t('noDataForSelfView')} src={noRecognitionPost} />
+						</Box>
+					</Box>
+				) : (
+					<></>
+				)}
+			</Box>
+
+			{recognizePagingInfo?.totalPages > 1 && recognizePagingInfo?.totalPages !== props.pageIndex && (
+				<Box className='load-more-action'>
+					<OKRButton
+						handleClick={(e) => {
+							props.getAllOrgRecognize(props.pageIndex + 1 || 1, 10, props.isMyPost);
+						}}
+						className={`load-more-btn`}
+						text={t('loadMore')}
+					/>
+				</Box>
+			)}
+
+			{modalProps.open && (
+				<AlertDialog
+					module='information'
+					message={t('deletePost')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</>
+	);
+};

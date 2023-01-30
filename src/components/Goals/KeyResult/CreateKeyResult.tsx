@@ -242,6 +242,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			(keyAttribute.startValue && keyAttribute.startValue !== keyData.startValue) ||
 			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
 			(keyAttribute?.keyNotes && keyAttribute?.keyNotes !== keyData.keyNotes) ||
+			(keyAttribute?.confidenceId && keyAttribute?.confidenceId !== keyData.confidenceId) ||
 			(keyAttribute?.weightId && keyAttribute?.weightId !== keyData.weightId) ||
 			(keyAttribute?.keyDescription && keyAttribute?.keyDescription !== keyData.keyDescription) ||
 			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length)
@@ -553,16 +554,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													isButtonVisible={false}
 													max={3}
 													handleAddUserClick={() => {}}
-													loginUserAvatar={
-														objectiveDetail?.isCoach === true
-															? {
-																	firstName: objectiveDetail?.ownerFirstName,
-																	lastName: objectiveDetail?.ownerLastName,
-																	imagePath: objectiveDetail?.ownerImagePath,
-																	employeeId: objectiveDetail?.employeeId,
-															  }
-															: loginUserAvatar
-													}
+													loginUserAvatar={loginUserAvatar}
 													currentUser={false}
 													contributorDetailsType={true}
 												/>

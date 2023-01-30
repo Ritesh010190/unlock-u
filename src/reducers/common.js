@@ -1,8 +1,9 @@
 import * as actionTypes from '../action/actionTypes';
+import { HOME } from '../config/app-url';
 
 const INITIAL_STATE = {
 	loaderStatus: false,
-	currentRoute: '/unlock-me',
+	currentRoute: HOME,
 	prevRoute: '',
 	globalSearchPage: 1,
 	listMasterDataPending: false,
@@ -35,6 +36,7 @@ const INITIAL_STATE = {
 	aboutUsError: null,
 	isCycleChanged: false,
 	userVersion: {},
+	currentEngageTab: 1,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -164,16 +166,20 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 				userVersion: {
 					isVersionVisible: false,
 					showTooltip: action.payload.showTooltip,
+					isRead: action.payload.isRead,
 				},
 			};
 		case actionTypes.UPDATE_USER_VERSION:
 			return {
 				...state,
 				userVersion: {
+					...state.userVersion,
 					isVersionVisible: false,
 					showTooltip: false,
 				},
 			};
+		case actionTypes.CURRENT_ENGAGE_TAB:
+			return { ...state, currentEngageTab: action.payload };
 		default:
 			return { ...state };
 	}

@@ -9,7 +9,17 @@ import noRecordFound from '../../images/search-placeholder.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 
 const ViewPersonalFeedback = (props) => {
-	const { viewPersonalFeedback, setLoader, userDetail, currentUser, setFormDataUpdated, loader, feedbackData, peopleViewFeedback, isPeoplePage } = props;
+	const {
+		viewPersonalFeedback,
+		setLoader,
+		userDetail,
+		currentUser,
+		setFormDataUpdated,
+		loader,
+		feedbackData,
+		peopleViewFeedback,
+		isPeoplePage,
+	} = props;
 	const { t } = useTranslation();
 	const [viewPFList, setViewPFList] = useState([]);
 	const [sortFeedback, setSortFeedback] = useState(true);
@@ -37,36 +47,48 @@ const ViewPersonalFeedback = (props) => {
 	};
 
 	const fetchViewFeedback = async ({ sort, search }) => {
-	if(!currentUser){	setExpandViewFeedback(null);
-		try {
-			viewPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`)
-				.then((response) => {
-					if (response && response.data && response.data.status === 200) {
-						setViewPFList(response.data.entityList);
-						setLoader(false);
+		if (!currentUser) {
+			setExpandViewFeedback(null);
+			try {
+				const requestPayload = {
+					employeeId: userDetail.employeeId,
+					sortOrder: sort,
+					searchName: search,
+					startDate: new Date(),
+					endDate: new Date(),
+					pageIndex: 1,
+					pageSize: 10,
+					feedbackDetailId: Boolean(feedbackData) && feedbackData.feedbackDetailId ? feedbackData.feedbackDetailId : 0,
+				};
+				viewPersonalFeedback(requestPayload)
+					.then((response) => {
+						if (response && response.data && response.data.status === 200) {
+							setViewPFList(response.data.entity?.results);
+							setLoader(false);
 
-						if (Boolean(feedbackData) && feedbackData.feedbackDetailId) {
-							setTimeout(() => {
-								setExpandViewFeedback({ feedbackDetailId: feedbackData.feedbackDetailId });
-								var element = document.getElementById('viewPF' + feedbackData.feedbackDetailId);
-								if (element) {
-									element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
-								}
-							}, 500);
+							if (Boolean(feedbackData) && feedbackData.feedbackDetailId) {
+								setTimeout(() => {
+									setExpandViewFeedback({ feedbackDetailId: feedbackData.feedbackDetailId });
+									var element = document.getElementById('viewPF' + feedbackData.feedbackDetailId);
+									if (element) {
+										element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+									}
+								}, 500);
+							}
+						} else {
+							setLoader(false);
 						}
-					} else {
+					})
+					.catch((error) => {
 						setLoader(false);
-					}
-				})
-				.catch((error) => {
-					setLoader(false);
-					console.error(error);
-				});
-		} catch (e) {
-			setLoader(false);
-			console.error(e);
-		}}else{
-			fetchPeopleViewFeedback({ sort, search })
+						console.error(error);
+					});
+			} catch (e) {
+				setLoader(false);
+				console.error(e);
+			}
+		} else {
+			fetchPeopleViewFeedback({ sort, search });
 		}
 	};
 	const fetchPeopleViewFeedback = async ({ sort, search }) => {
@@ -76,7 +98,7 @@ const ViewPersonalFeedback = (props) => {
 				.then((response) => {
 					if (response && response.data && response.data.status === 200) {
 						setViewPFList(response.data.entityList);
-						props.setIsDownloadDisabled(response.data.entityList.length > 0)
+						props.setIsDownloadDisabled(response.data.entityList.length > 0);
 						setLoader(false);
 
 						if (Boolean(feedbackData) && feedbackData.feedbackDetailId) {
@@ -134,7 +156,7 @@ const ViewPersonalFeedback = (props) => {
 
 	return (
 		<Fragment>
-			<Box className='pf-filter-actions'>
+			{/* <Box className='pf-filter-actions'>
 				{(Boolean(viewPFList) && viewPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
 					<Box className='search-btn'>
 						<InputBase
@@ -184,7 +206,7 @@ const ViewPersonalFeedback = (props) => {
 						</Link>
 					</Box>
 				)}
-			</Box>
+			</Box> */}
 
 			{Boolean(viewPFList) && viewPFList.length > 0 ? (
 				viewPFList.map((data) => (

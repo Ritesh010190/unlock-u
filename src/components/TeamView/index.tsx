@@ -14,6 +14,7 @@ import { OkrListing } from '../Goals/OkrListing';
 import '../Goals/style.scss';
 import clone from 'clone';
 import { HOME } from '../../config/app-url';
+import Header from '../../containers/Header';
 
 export const TeamView: React.FC<any> = (props) => {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -100,6 +101,28 @@ export const TeamView: React.FC<any> = (props) => {
 			window.removeEventListener('scroll', scrollTeamHeader);
 		};
 	});
+
+	useEffect(() => {
+		props.currentDashboardTab(0);
+	}, []);
+
+	useEffect(() => {
+		window.addEventListener('scroll', scrollPeopleHeader);
+		return () => {
+			window.removeEventListener('scroll', scrollPeopleHeader);
+		};
+	});
+	const scrollPeopleHeader = (e: any) => {
+		const peopleElement = document.getElementById('people-header');
+
+		if (window.pageYOffset >= 88) {
+			peopleElement?.classList.add('sticky-header');
+		}
+		if (window.pageYOffset < 70) {
+			peopleElement?.classList.remove('sticky-header');
+		}
+	};
+
 	return (
 		<Fragment>
 			{currentOrgData && (
@@ -127,7 +150,21 @@ export const TeamView: React.FC<any> = (props) => {
 			{!listLoading && (
 				<Fragment>
 					{teamDetails && (
-						<PeopleHeader {...props} isTeamHeader={true} currentUser={teamDetails} listOkrResult={listTeamResult} />
+						<>
+							<Box className='page-subheader' id='people-header'>
+								<Box className='page-subheader-inner'>
+									<Box className='page-subheader-left'>
+										<Box className='page-subheader-title'>
+											<Typography variant='h2'>{t('alignLabel')}</Typography>
+										</Box>
+									</Box>
+									<Box className='page-subheader-right'>
+										<Header {...props} fromTab={true} />
+									</Box>
+								</Box>
+							</Box>
+							<PeopleHeader {...props} isTeamHeader={true} currentUser={teamDetails} listOkrResult={listTeamResult} />
+						</>
 					)}
 				</Fragment>
 			)}

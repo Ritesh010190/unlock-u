@@ -42,7 +42,7 @@ const WeeklyTrend = (props) => {
 					return categories[detail?.value];
 				},
 				style: {
-					color: '#738FB5',
+					color: '#416390',
 					fontSize: '10px',
 					fontWeight: '700',
 					textTransform: 'uppercase',
@@ -54,7 +54,7 @@ const WeeklyTrend = (props) => {
 				title: {
 					text: 'Progress',
 					style: {
-						color: '#738FB5',
+						color: '#416390',
 						fontSize: '10px',
 						fontWeight: '700',
 						textTransform: 'uppercase',
@@ -64,7 +64,7 @@ const WeeklyTrend = (props) => {
 					useHTML: true,
 					format: '{value} %',
 					style: {
-						color: '#738FB5',
+						color: '#416390',
 						fontSize: '10px',
 						fontWeight: '700',
 						textTransform: 'uppercase',

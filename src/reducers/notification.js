@@ -15,6 +15,7 @@ const INITIAL_STATE = {
 	deleteNotificationSuccess: false,
 	notificationTabData: null,
 	deleteNotificationResponse: null,
+	feedbackRedirectionDetails: null,
 };
 
 export default function notificationReducer(state = INITIAL_STATE, action) {
@@ -339,6 +340,16 @@ export default function notificationReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				notificationTabData: action.payload,
+			};
+		case actionTypes.FEEDBACK_REDIRECTION_DETAILS:
+			return {
+				...state,
+				feedbackRedirectionDetails: action.payload,
+			};
+		case actionTypes.RESET_FEEDBACK_REDIRECTION_DETAILS:
+			return {
+				...state,
+				feedbackRedirectionDetails: null,
 			};
 		default:
 			return state;

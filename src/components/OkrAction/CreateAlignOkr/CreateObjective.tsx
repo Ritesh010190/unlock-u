@@ -9,9 +9,9 @@ import {
 	createUUID,
 	getUserDetails,
 	getEndDateForEveryMonthForQuarter,
-	GAevent,
 	getSelectedCycle,
 	isTrialVersion,
+	GAevent,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
@@ -176,7 +176,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setObjectiveDetail({
 				...objectiveDetail,
 				owner: okr.owner,
-				isCoach: okr.isCoach,
 			});
 			setOpenDrawer(true);
 		} else if (showAttributeDrawer && (actionType === 'editKr' || actionType === 'addNewKr')) {
@@ -453,6 +452,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const handleDrawerOpen = (_event: any) => {
 		setEditModee(false);
 		setShowKr(false);
+		setGoalsAttribute({ ...goalsAttribute, ...objectiveDetail });
 		setOpenDrawer(true);
 	};
 
@@ -600,10 +600,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 						}
 
 						if (goalsAttribute.goalTypeId === 1) {
-							data.owner =
-								goalsAttribute.isCoach === true
-									? goalsAttribute.owner
-									: goalsAttribute?.teamOkrRequests[0].organisationHead;
+							data.owner = goalsAttribute?.teamOkrRequests[0].organisationHead || goalsAttribute?.owner;
+						} else if (goalsAttribute.goalTypeId === 2) {
+							data.owner = goalsAttribute?.owner || '';
 						}
 						const selectedCycleDetails = goalsAttribute?.cycleDetailData || objectiveDetail?.cycleDetailData;
 						const response = await props.updateGoalAttributes(data);
@@ -729,7 +728,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 							linkedObjective: goalsAttribute.linkedObjective
 								? goalsAttribute.linkedObjective
 								: objectiveDetail.linkedObjective,
-							isCoach: goalsAttribute.isCoach,
+							isCoach: false,
 							cycleDetailData: goalsAttribute?.cycleDetailData || objectiveDetail?.cycleDetailData,
 							year:
 								goalsAttribute?.cycleDetailData?.year ||
@@ -934,6 +933,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						? myGoalsDetails.map((element: any, index: number) => {
 								element.goalKeyId = getGoalKeyId(element, index);
 								element.contributors.map((ele: any) => {
+									ele.targetValue = parseInt(ele.targetValue);
 									ele.krStatusId = Enums.KR_STATUS_PENDING;
 									return ele;
 								});
@@ -955,6 +955,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					? objectiveDetail.myGoalsDetails.map((element: any, index: number) => {
 							element.goalKeyId = getGoalKeyId(element, index);
 							element.contributors.map((ele: any) => {
+								ele.targetValue = parseInt(ele.targetValue);
 								ele.krStatusId = Enums.KR_STATUS_PENDING;
 								return ele;
 							});

@@ -48,6 +48,49 @@ export const BecomeContributor: React.FC<any> = (props) => {
 	});
 	const { enqueueSnackbar } = useSnackbar();
 	const [saveEnabled, setSaveEnabled] = useState<boolean>(false);
+	const [ownerData, setOwnerData] = useState<any>({});
+	useEffect(() => {
+		let kr: any =
+			objectiveKRDetails && objectiveKRDetails.krDetails ? objectiveKRDetails.krDetails : objectiveKRDetails.okrDetails;
+		let okr: any =
+			objectiveKRDetails && objectiveKRDetails.okrDetails
+				? objectiveKRDetails.okrDetails
+				: objectiveKRDetails.krDetails;
+
+		setOwnerData({
+			employeeId: loggedInUserDetail.employeeId,
+			assignmentTypeId: 2,
+			isExternal: false,
+			objectiveName: okr.objectiveName,
+			fullName: loggedInUserDetail.fullName,
+			firstName: loggedInUserDetail.firstName,
+			lastName: loggedInUserDetail.lastName,
+			designation: loggedInUserDetail.designation,
+			keyResult: '',
+			krStatusId: Enums.TWO,
+			krStatusName: t('acceptedOkr'),
+			isSelfCreation: false,
+			score: 0,
+			startDate: okr.startDate,
+			dueDate: okr.dueDate,
+			startValue: krContributorDetailDashboard.startValue,
+			targetValue: krContributorDetailDashboard.targetValue,
+			krAssignerMessage: '',
+			imagePath: loggedInUserDetail.imagePath,
+			goalStatusId: 2,
+			cycleId: props.userSelectedCycle?.organisationCycleId || 0,
+			year: props.userSelectedCycle?.year,
+			teamId: okr.teamId,
+			teamName: okr.teamName,
+			backGroundColorCode: okr.teamOkrRequests?.length > 0 ? okr.teamOkrRequests.backGroundColorCode : '',
+			colorCode: okr.teamOkrRequests?.length > 0 ? okr.teamOkrRequests.colorCode : '',
+			isTeamSelected: false,
+			selectedMetric: {},
+			isKrOwner: true,
+			checkEdited: true,
+			goalId: okr.goalObjectiveId,
+		});
+	}, []);
 	useEffect(() => {
 		const objectiveData =
 			objectiveKRDetails && objectiveKRDetails.okrDetails
@@ -288,8 +331,35 @@ export const BecomeContributor: React.FC<any> = (props) => {
 							setAnchorElCallouts={() => {}}
 							hideKrConfidence={!becomeAContributor}
 						/>
+
+						{becomeAContributor /*&& goalTypeId() === Enums.ONE*/ && (
+							<Box className='drawer-field-row'>
+								<AssignmentSelection
+									{...props}
+									ownerData={ownerData}
+									keyData={krContributorDetailDashboard}
+									kr={
+										objectiveKRDetails && objectiveKRDetails.krDetails
+											? objectiveKRDetails.krDetails
+											: objectiveKRDetails.okrDetails
+									}
+									okr={
+										objectiveKRDetails && objectiveKRDetails.okrDetails
+											? objectiveKRDetails.okrDetails
+											: objectiveKRDetails.krDetails
+									}
+									okrMasterData={okrMasterData}
+									durationCycleDetail={durationCycleDetail}
+									krAttrDateError={krAttrDateError}
+									updateData={updateData}
+									currentUser={props.currentUser}
+									t={t}
+								/>
+							</Box>
+						)}
 					</Box>
 				</Box>
+
 				{modalProps.open && (
 					<AlertDialog
 						module={'accept'}

@@ -6,7 +6,7 @@ import { CancelIcon } from '../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
 
 export default function AssignContributor(props) {
-	const { goal, onSelectedUser, removeUser, addKey, fieldLabel } = props;
+	const { goal, onSelectedUser, removeUser, addKey, fieldLabel, isChipsHide } = props;
 	const { t } = useTranslation();
 	const [defaultFocus, setDefaultFocus] = useState(false);
 	useEffect(() => {
@@ -17,7 +17,11 @@ export default function AssignContributor(props) {
 
 	return (
 		<Fragment>
-			<InputLabel htmlFor='employee-search'>{fieldLabel ? fieldLabel : t('assignContributor')}</InputLabel>
+			{isChipsHide ? (
+				<></>
+			) : (
+				<InputLabel htmlFor='employee-search'>{fieldLabel ? fieldLabel : t('assignContributor')}</InputLabel>
+			)}
 
 			<GlobalSearch
 				formData={goal}
@@ -30,22 +34,26 @@ export default function AssignContributor(props) {
 				fetchCycleUsers={true}
 			/>
 
-			<Box className='contributors-chip'>
-				<List>
-					{goal &&
-						goal.selectedUser &&
-						goal.selectedUser.length > 0 &&
-						goal.selectedUser.map((item) => (
-							<ListItem key={`assign_contributor_${item.employeeId}`}>
-								{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
-								<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
-								<Button className='cancel-btn' onClick={() => removeUser(item)}>
-									<CancelIcon />
-								</Button>
-							</ListItem>
-						))}
-				</List>
-			</Box>
+			{isChipsHide ? (
+				<></>
+			) : (
+				<Box className='contributors-chip'>
+					<List>
+						{goal &&
+							goal.selectedUser &&
+							goal.selectedUser.length > 0 &&
+							goal.selectedUser.map((item) => (
+								<ListItem key={`assign_contributor_${item.employeeId}`}>
+									{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
+									<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
+									<Button className='cancel-btn' onClick={() => removeUser(item)}>
+										<CancelIcon />
+									</Button>
+								</ListItem>
+							))}
+					</List>
+				</Box>
+			)}
 		</Fragment>
 	);
 }
