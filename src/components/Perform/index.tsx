@@ -37,7 +37,7 @@ export const Perform = (props: any) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 
-	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
+	const { performanceCycle, performanceAlert, employeeAssessmentCycleListStatus } = useSelector((state: any) => state.performReducer);
 
 	const handleTabChange = (event: any, newValue: any) => {
 		dispatch(currentDashboardTab(newValue));
@@ -142,7 +142,7 @@ export const Perform = (props: any) => {
 			</Box>
 			<Box className='pad-container'>
 				<PerformTabPanel value={tabSelected} index={0}>
-					{performanceCycle && (
+					{employeeAssessmentCycleListStatus !== 'pending' && (
 						<EmployeeAssessment
 							{...props}
 							employeeId={userDetail.employeeId}

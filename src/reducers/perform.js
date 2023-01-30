@@ -11,6 +11,7 @@ const INITIAL_STATE = {
     isDataLoading: false,
     teamAssessmentResponseStatus: false,
     employeeAssessmentResponseStatus: false,
+    employeeAssessmentCycleListStatus: ''
 };
 
 export default function performReducer(state = INITIAL_STATE, action) {
@@ -74,16 +75,19 @@ export default function performReducer(state = INITIAL_STATE, action) {
             return {
                 ...state,
                 employeeAssessmentCycleList: [],
+                employeeAssessmentCycleListStatus: 'pending',
             };
         case actionTypes.GET_PERFORMANCE_CYCLE_SUCCESS:
             return {
                 ...state,
                 employeeAssessmentCycleList: action.payload.entityList,
+                employeeAssessmentCycleListStatus: 'success',
             };
         case actionTypes.GET_PERFORMANCE_CYCLE_FAILED:
             return {
                 ...state,
                 employeeAssessmentCycleList: [],
+                employeeAssessmentCycleListStatus: 'failed',
             };
         case actionTypes.GET_PERFORMANCE_ALERT_PENDING:
             return {
