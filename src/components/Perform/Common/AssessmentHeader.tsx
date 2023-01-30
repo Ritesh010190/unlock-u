@@ -20,13 +20,14 @@ import { Enums } from '../../../config/enums';
 
 export const AssessmentHeader = (props: any) => {
 	const { employeeAssessmentResponse, handleOneOnOneClick, ref1, ref2 } = props;
-	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
+	// const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const { finalRatingMastreData, performanceCycle, employeeFinalRatingData, teamAssessmentResponse } = useSelector(
 		(state: any) => state.performReducer
 	);
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
+	const [isShowTakeAssessment, setIsShowTakeAssessment] = useState<boolean>(false);
 	const dispatch = useDispatch();
-	let userDetail = getUserDetails();
+	const userDetail = getUserDetails();
 	const { t } = useTranslation();
 	useEffect(() => {
 		if (props.isFinalRating) {
@@ -38,13 +39,52 @@ export const AssessmentHeader = (props: any) => {
 		if (props.isFinalRating && employeeFinalRatingData && employeeFinalRatingData.length) {
 			setFinalRatingList(employeeFinalRatingData);
 			dispatch(showLoader(false));
+		} else {
+			if (employeeAssessmentResponse?.isSelfRatingPercentage) {
+				const { isSelfAssessmentDone, isManagerAssessmentDone } = employeeAssessmentResponse;
+				if (isSelfAssessmentDone && isManagerAssessmentDone) {
+					if (employeeFinalRatingData && employeeFinalRatingData.length) {
+						setFinalRatingList(employeeFinalRatingData);
+						dispatch(showLoader(false));
+					}
+				}
+			} else if (employeeAssessmentResponse?.isManagerAssessmentDone) {
+				dispatch(getFinalRatingMasterData());
+				setIsShowTakeAssessment(true);
+				if (employeeFinalRatingData && employeeFinalRatingData.length) {
+					setFinalRatingList(employeeFinalRatingData);
+					dispatch(showLoader(false));
+				}
+			}
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [employeeFinalRatingData]);
 
 	useEffect(() => {
 		if (props.isFinalRating && finalRatingMastreData && !finalRatingMastreData.length) {
 			dispatch(getFinalRatingMasterData());
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	useEffect(() => {
+		if (employeeAssessmentResponse?.isSelfRatingPercentage) {
+			const { isSelfAssessmentDone, isManagerAssessmentDone } = employeeAssessmentResponse;
+			if (isSelfAssessmentDone && isManagerAssessmentDone) {
+				// if (setIsFinalRating) {
+				// setIsFinalRating(true);
+				dispatch(getFinalRatingMasterData());
+				setIsShowTakeAssessment(true);
+				// }
+			}
+		} else if (employeeAssessmentResponse?.isManagerAssessmentDone) {
+			// if (setIsFinalRating) {
+			// setIsFinalRating(true);
+			dispatch(getFinalRatingMasterData());
+			setIsShowTakeAssessment(true);
+			// }
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	const [open, setOpen] = React.useState<Boolean>(false);
@@ -203,7 +243,11 @@ export const AssessmentHeader = (props: any) => {
 						<Box className='box-head'>
 							<CommittedColoredIcon />
 							<Typography variant='h2'>
-								{employeeAssessmentResponse.okrScore ? employeeAssessmentResponse.okrScore + '%' : '- -'}
+								{employeeAssessmentResponse.okrScore
+									? employeeAssessmentResponse.okrScore + '%'
+									: employeeAssessmentResponse.okrScore === 0
+									? `${employeeAssessmentResponse.okrScore}%`
+									: '- -'}
 							</Typography>
 						</Box>
 						<Box className='box-setting-des'>
@@ -241,17 +285,19 @@ export const AssessmentHeader = (props: any) => {
 								</Typography>
 							</Box>
 							<Box className='box-setting-des'>
-								{props.fromTeamAssessment && employeeAssessmentResponse.finalRatingId === 0 && props.isFinalRating && (
-									<OKRButton
-										className={'btn-link'}
-										text={t('takeAssessment')}
-										handleClick={(e: any) => {
-											if (props.isFinalRating) {
-												setOpen(true);
-											}
-										}}
-									/>
-								)}
+								{props.fromTeamAssessment &&
+									((employeeAssessmentResponse.finalRatingId === 0 && props.isFinalRating) ||
+										(employeeAssessmentResponse.finalRatingId === 0 && isShowTakeAssessment)) && (
+										<OKRButton
+											className={'btn-link'}
+											text={t('takeAssessment')}
+											handleClick={(e: any) => {
+												if (props.isFinalRating || isShowTakeAssessment) {
+													setOpen(true);
+												}
+											}}
+										/>
+									)}
 								<Typography variant='h6' className='font-weight-normal'>
 									{employeeAssessmentResponse.finalRating ? employeeAssessmentResponse.finalRating : ''}
 								</Typography>
