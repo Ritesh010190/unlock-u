@@ -1332,7 +1332,7 @@
 	"MyWallOfFame":"Wall of Fame",
 	"dueDateText":"Due Date",
 	"noTaskDes":"Create a list of actionable items.",
-	"givenByMyManager":"Given by my manager",
+	"givenByMyManager":"Given by manager",
 	"annualPerformanceReview":"Annual Performance Review",
 	"performanceReviewForm":"Performacce Review Form",
 	"badgeName":"Badge Name",
@@ -1355,5 +1355,6 @@
 	"sendLink": "Send Link",
 	"oneTimePassword": "One Time Password",
 	"emailNotValid" : "Email is not valid",
-	"addedByAdmin" : "Added by Admin"
+	"addedByAdmin" : "Added by Admin",
+	"moreAacademiesText":"More academies coming soon!!"
 }

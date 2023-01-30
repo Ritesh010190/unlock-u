@@ -43,7 +43,6 @@ export const AssessmentQuestion = (props: any) => {
 	const [canEdit, setCanEdit] = React.useState<boolean>(false);
 	const [buttonDisabled, setButtonDisabled] = React.useState<boolean>(false);
 
-
 	useEffect(() => {
 		if (employeeAssessment) {
 			let ratingQuestions: any = [];
@@ -74,6 +73,7 @@ export const AssessmentQuestion = (props: any) => {
 			setEmployeeList(getEmployees);
 			setMultipleAssessResponse(responseData);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [employeeAssessment]);
 
 	const handleUpdateRating = (
@@ -102,12 +102,12 @@ export const AssessmentQuestion = (props: any) => {
 		let dataObj: any = [...multipleAssessResponse];
 		dataObj[questionIndex].employeeQuestions[index].ratingValue = value;
 		setMultipleAssessResponse(dataObj);
-		props.setIsFormEdited(true)
+		props.setIsFormEdited(true);
 		// saveRatingAndFeedback(item);
 	};
 
 	const saveRating = async (saveLater: boolean) => {
-		setButtonDisabled(true)
+		setButtonDisabled(true);
 		dispatch(showLoader(true));
 		if (0 && props.fromTeamAssessment) {
 			handleSubmit(saveLater);
@@ -138,7 +138,7 @@ export const AssessmentQuestion = (props: any) => {
 			let response: any = await dispatch(saveSelfAssessment(data));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
-				props.setIsFormEdited(false)
+				props.setIsFormEdited(false);
 				if (props.fromTeamAssessment) {
 					if (!saveLater) {
 						enqueueSnackbar(`${t('managerAssessmentSaved')}`, {
@@ -166,7 +166,7 @@ export const AssessmentQuestion = (props: any) => {
 				}
 
 				props.getEmployeeList();
-				setButtonDisabled(false)
+				setButtonDisabled(false);
 			}
 		}
 	};
@@ -225,6 +225,9 @@ export const AssessmentQuestion = (props: any) => {
 						<Typography variant='h2'>
 							{t('managerAssessment')} {props.showManagerEvaluation && t('vsSelf')}
 						</Typography>
+					) : !employeeAssessmentResponse?.isSelfRatingPercentage &&
+					  employeeAssessmentResponse?.isManagerAssessmentDone ? (
+						<Typography variant='h2'>{t('managerAssessment')}</Typography>
 					) : (
 						<Typography variant='h2'>
 							{t('selfAssessment')} {props.showManagerEvaluation && t('vsManager')}
@@ -248,77 +251,78 @@ export const AssessmentQuestion = (props: any) => {
 				<Box className='assessment-ques-list-area self-assessment-list'>
 					<TableContainer>
 						<Table stickyHeader>
-							{
-								<TableHead>
-									<TableRow className='assessment-table-head'>
-										<TableCell>
-											<Box className='cell-wrap'>
-												<Typography variant='subtitle1'></Typography>
-											</Box>
-										</TableCell>
-										<TableCell>
-											<Box className='cell-wrap'>
-												<Typography variant='subtitle1'></Typography>
-											</Box>
-										</TableCell>
-										{employeeList &&
-											employeeList.length > 0 &&
-											(props.fromTeamAssessment || employeeList.length !== 1) &&
-											employeeList.map((user: any, index: number) => (
-												<TableCell key={index}>
-													<Box className='cell-wrap'>
-														<Box className='user-info'>
-															<Box className='user-info-details'>
-																<Box className='user-img'>
-																	{user?.imagePath ? (
-																		<Avatar src={user?.imagePath} />
-																	) : (
-																		<Avatar>
-																			{getUserName({
-																				fullName: '',
-																				firstName: user?.firstName,
-																				lastName: user?.lastName,
-																			})}
-																		</Avatar>
-																	)}
-																</Box>
-																<Typography>{`${user?.firstName} ${user?.lastName}`}</Typography>
-																{user.employeeId === loggedInUserDetail.employeeId && (
-																	<Typography component='span' className='myself-txt' variant='body2'>
-																		{t('mySelfLabel')}
-																	</Typography>
+							<TableHead>
+								<TableRow className='assessment-table-head'>
+									<TableCell>
+										<Box className='cell-wrap'>
+											<Typography variant='subtitle1'></Typography>
+										</Box>
+									</TableCell>
+									<TableCell>
+										<Box className='cell-wrap'>
+											<Typography variant='subtitle1'></Typography>
+										</Box>
+									</TableCell>
+									{employeeList &&
+										employeeList.length > 0 &&
+										(props.fromTeamAssessment || employeeList.length !== 1) &&
+										employeeList.map((user: any, index: number) => (
+											<TableCell key={index}>
+												<Box className='cell-wrap'>
+													<Box className='user-info'>
+														<Box className='user-info-details'>
+															<Box className='user-img'>
+																{user?.imagePath ? (
+																	<Avatar src={user?.imagePath} />
+																) : (
+																	<Avatar>
+																		{getUserName({
+																			fullName: '',
+																			firstName: user?.firstName,
+																			lastName: user?.lastName,
+																		})}
+																	</Avatar>
 																)}
 															</Box>
-															{user.employeeId !== loggedInUserDetail.employeeId && !props.isFinalRating ? (
+															<Typography>{`${user?.firstName} ${user?.lastName}`}</Typography>
+															{user.employeeId === loggedInUserDetail.employeeId && (
+																<Typography component='span' className='myself-txt' variant='body2'>
+																	{t('mySelfLabel')}
+																</Typography>
+															)}
+														</Box>
+														{user.employeeId !== loggedInUserDetail.employeeId && !props.isFinalRating ? (
+															<OKRButton
+																className='cancel-btn'
+																icon={<CancelIcon />}
+																title={t('cancelBtn')}
+																handleClick={() => {
+																	props.setShowManagerEvaluation(!props.showManagerEvaluation);
+																}}
+															/>
+														) : (
+															!canEdit &&
+															employeeAssessmentResponse.isManagerAssessmentDone &&
+															props.fromTeamAssessment &&
+															!props.isFinalRating &&
+															employeeAssessmentResponse.finalRatingId === 0 &&
+															index === 0 && (
 																<OKRButton
-																	className='cancel-btn'
-																	icon={<CancelIcon />}
-																	title={t('cancelBtn')}
+																	className='edit-btn'
+																	icon={<EditIcon />}
+																	title={t('editLabel')}
 																	handleClick={() => {
-																		props.setShowManagerEvaluation(!props.showManagerEvaluation);
+																		setCanEdit(true);
 																	}}
 																/>
-															) :
-															!canEdit &&
-																employeeAssessmentResponse.isManagerAssessmentDone &&
-																props.fromTeamAssessment && !props.isFinalRating && employeeAssessmentResponse.finalRatingId === 0 &&
-																index === 0 && (
-																	<OKRButton
-																		className='edit-btn'
-																		icon={<EditIcon />}
-																		title={t('editLabel')}
-																		handleClick={() => {
-																			setCanEdit(true);
-																		}}
-																	/>
-																)}
-														</Box>
+															)
+														)}
 													</Box>
-												</TableCell>
-											))}
-									</TableRow>
-								</TableHead>
-							}
+												</Box>
+											</TableCell>
+										))}
+								</TableRow>
+							</TableHead>
 							<TableBody>
 								<Fragment>
 									<TableRow className='assessment-ques-header'>
@@ -374,7 +378,7 @@ export const AssessmentQuestion = (props: any) => {
 																											emptyIcon={<StarBorderIcon />}
 																											onChange={(e, value) => {
 																												handleUpdateRating(e, value, item, questionIndex, indexRating);
-																												props.setIsFormEdited(true)
+																												props.setIsFormEdited(true);
 																											}}
 																										/>
 																										{item.ratingValue !== null && (
@@ -524,10 +528,11 @@ export const AssessmentQuestion = (props: any) => {
 									handleClick={() => saveRating(false)}
 									disabled={
 										(multipleAssessResponse &&
-										multipleAssessResponse.length > 0 &&
-										multipleAssessResponse[0].employeeQuestions.filter((item: any) => {
-											return !item.ratingValue || (item.questionsType === 1 && item.ratingValue === '0');
-										}).length) || buttonDisabled
+											multipleAssessResponse.length > 0 &&
+											multipleAssessResponse[0].employeeQuestions.filter((item: any) => {
+												return !item.ratingValue || (item.questionsType === 1 && item.ratingValue === '0');
+											}).length) ||
+										buttonDisabled
 									}
 								/>
 							</Box>
