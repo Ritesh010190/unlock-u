@@ -204,7 +204,7 @@ export const AssessmentHeader = (props: any) => {
 						props.fromTeamAssessment || (!props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
 					}`}
 					onClick={() => {
-						!props.fromTeamAssessment &&
+						!props.fromTeamAssessment && employeeAssessmentResponse.isSelfAssessmentDone &&
 							employeeAssessmentResponse.isManagerAssessmentDone &&
 							props.setShowManagerEvaluation(!props.showManagerEvaluation);
 					}}

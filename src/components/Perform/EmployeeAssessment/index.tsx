@@ -93,15 +93,14 @@ export const EmployeeAssessment = (props: any) => {
 		if (employeeAssessmentResponse) {
 			if (!props.fromTeamAssessment) {
 				if (showManagerEvaluation) {
-					const isExist =
-						assesmentData &&
-						assesmentData.length &&
-						assesmentData.find(
-							(item: any) =>
-								item?.employeeDetailsResponse?.employeeId ===
-								employeeAssessmentResponse?.managerDetailsResponse?.employeeId
-						);
-					if (!isExist) {
+					if (!employeeAssessmentResponse?.isSelfRatingPercentage) {
+						setAssesmentData([
+							{
+								employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
+								employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse,
+							},
+						]);
+					} else {
 						setAssesmentData([
 							...assesmentData,
 							{
@@ -111,33 +110,28 @@ export const EmployeeAssessment = (props: any) => {
 						]);
 					}
 				} else {
-					setAssesmentData([
-						{
-							...employeeAssessmentResponse,
-							employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions,
-						},
-					]);
-					if (
-						!showManagerEvaluation &&
-						employeeAssessmentResponse?.isSelfRatingPercentage &&
-						employeeAssessmentResponse?.isManagerAssessmentDone
-					) {
+					if (!employeeAssessmentResponse?.isSelfRatingPercentage) {
 						setShowManagerEvaluation(true);
-					} else if (showManagerEvaluation && employeeAssessmentResponse?.isManagerAssessmentDone) {
-						setShowManagerEvaluation(true);
+					} else {
+						setAssesmentData([
+							{
+								...employeeAssessmentResponse,
+								employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions,
+							},
+						]);
 					}
 				}
 			} else {
 				if (showManagerEvaluation) {
-					const isExist =
-						assesmentData &&
-						assesmentData.length &&
-						assesmentData.find(
-							(item: any) =>
-								item?.employeeDetailsResponse?.employeeId ===
-								employeeAssessmentResponse?.managerDetailsResponse?.employeeId
-						);
-					if (!isExist) {
+					if (!employeeAssessmentResponse?.isSelfRatingPercentage) {
+						setAssesmentData([
+							{
+								...employeeAssessmentResponse,
+								employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
+								employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse,
+							},
+						]);
+					} else {
 						setAssesmentData([
 							...assesmentData,
 							{
