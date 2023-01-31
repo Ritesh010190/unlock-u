@@ -214,16 +214,12 @@ export const RecognizeList = (props: any) => {
 	};
 
 	const getBadgeIcon = (item: any) => {
-		if (
-			item.recognitionCategoryId &&
-			Object.keys(recognizeBadgesMapping).length > 0 &&
-			recognizeBadgesMapping[item.recognitionCategoryId]
-		) {
+		if (item.attachmentImagePath) {
 			return (
 				<img
 					className='post-with-badge'
-					alt={recognizeBadgesMapping[item.recognitionCategoryId].name}
-					src={recognizeBadgesMapping[item.recognitionCategoryId].imageFilePath}
+					alt={item.AttachmentName}
+					src={item.attachmentImagePath}
 				/>
 			);
 		}
