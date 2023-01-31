@@ -272,11 +272,32 @@ export default function AppRoutes(props) {
 			);
 			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'recognize') {
-			//const assessmentId = Boolean(urlItem[1]) ? urlItem[1] : 0;
+			let recognitionId = 0;
+			let commentDetailsId = 0;
+			if (urlItem.length > 0) {
+				recognitionId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+				setLocalStorageItem(
+					'recognitionHighlight',
+					JSON.stringify({
+						recognitionId: recognitionId,
+					})
+				);
+
+				if (urlItem.length > 1) {
+					commentDetailsId = urlItem[2] ? parseInt(urlItem[2]) : 0;
+					setLocalStorageItem(
+						'recognitionCommentHighlight',
+						JSON.stringify({
+							recognitionId: recognitionId,
+							commentDetailsId: commentDetailsId,
+						})
+					);
+				}
+			}
 			setLocalStorageItem(
 				'redirectUrl',
 				JSON.stringify({
-					url: `recognize`,
+					url: commentDetailsId > 0 ? `recognize/${recognitionId}/${commentDetailsId}}` : `recognize/${recognitionId}}`,
 				})
 			);
 			setLocalStorageItem('empId', empId);

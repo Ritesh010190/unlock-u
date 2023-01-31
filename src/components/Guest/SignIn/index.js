@@ -7,7 +7,7 @@ import {
 	setLocalStorageItem,
 } from '../../../services/StorageService';
 import '../../../styles/pages/login/login.scss';
-import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL, DASHBOARD, PERFORM } from '../../../config/app-url';
+import { HOME, ORGANIZATIONS, LOGOUT_INITIATOR_URL, DASHBOARD, PERFORM, RECOGNIZE } from '../../../config/app-url';
 import { loginRequestForSignIn } from '../../../config/azureAuthConfig';
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal, useIsAuthenticated } from '@azure/msal-react';
 import { useTranslation } from 'react-i18next';
@@ -493,6 +493,36 @@ export default function Login(props) {
 								props.history.push(ORGANIZATIONS);
 							} else if (redirectUrl.url.includes('perform') && empId && parseInt(empId) === props.entity.employeeId) {
 								history.push(PERFORM);
+							} else if (
+								redirectUrl.url.includes('recognize') &&
+								empId &&
+								parseInt(empId) === props.entity.employeeId
+							) {
+								const itemArray = redirectUrl.url.split('/');
+								let recognitionId = 0;
+								let commentDetailsId = 0;
+								if (itemArray.length > 0) {
+									recognitionId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+									setLocalStorageItem(
+										'recognitionHighlight',
+										JSON.stringify({
+											recognitionId: recognitionId,
+										})
+									);
+
+									if (itemArray.length > 1) {
+										commentDetailsId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+										setLocalStorageItem(
+											'recognitionCommentHighlight',
+											JSON.stringify({
+												recognitionId: recognitionId,
+												commentDetailsId: commentDetailsId,
+											})
+										);
+									}
+								}
+
+								history.push(RECOGNIZE);
 							} else {
 								//== if redirect url is set and redirection
 								//== is not for login user
