@@ -63,6 +63,7 @@ interface ContributorDetailsProps {
 	currencyId?: any;
 	popoverNoModifiers?: any;
 	actionLevel?: any;
+	emailId?: any;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -106,7 +107,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 	const userDetail = getUserDetails();
 	const loggedInUserDetail = currentUser ? currentUser : userDetail;
-	const okrOwnerInfo = okr?.contributors && okr?.contributors.length > 0 ? okr?.contributors[0]?.designation : '';
+	const okrOwnerInfo = okr?.contributors && okr?.contributors.length > 0 ? okr?.contributors[0]?.emailId : '';
 
 	const getScoreDetails = (kr: any) => {
 		const { color } = getOkrProgressDetails({
@@ -421,14 +422,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												) : (
 													<Typography variant='subtitle2'>{okrOwnerInfo}</Typography>
 												)
-											) : loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
-												<Tooltip title={loginUserAvatar.designation} arrow>
+											) : loginUserAvatar?.emailId && loginUserAvatar?.emailId.length > 25 ? (
+												<Tooltip title={loginUserAvatar.emailId} arrow>
 													<Typography variant='subtitle2'>
-														{loginUserAvatar.designation.substring(0, 25) + '...'}
+														{loginUserAvatar.emailId.substring(0, 25) + '...'}
 													</Typography>
 												</Tooltip>
 											) : (
-												<Typography variant='subtitle2'>{loginUserAvatar?.designation}</Typography>
+												<Typography variant='subtitle2'>{loginUserAvatar?.emailId}</Typography>
 											)}
 										</Box>
 									</Box>
@@ -512,12 +513,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																	: ''
 															}`}
 														/>
-														{item?.designation && item?.designation.length > 25 ? (
-															<Tooltip title={item.designation} arrow>
-																<Typography variant='subtitle2'>{item.designation.substring(0, 25) + '...'}</Typography>
+														{item?.emailId && item?.emailId.length > 25 ? (
+															<Tooltip title={item.emailId} arrow>
+																<Typography variant='subtitle2'>{item.emailId.substring(0, 25) + '...'}</Typography>
 															</Tooltip>
 														) : (
-															<Typography variant='subtitle2'>{item?.designation}</Typography>
+															<Typography variant='subtitle2'>{item?.emailId}</Typography>
 														)}
 														{showTeamDetails && item.teamName && (
 															<Box className='teams-chips'>
@@ -608,14 +609,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																			: ''
 																	}`}
 																/>
-																{item?.designation && item?.designation.length > 25 ? (
-																	<Tooltip title={item.designation} arrow>
+																{item?.emailId && item?.emailId.length > 25 ? (
+																	<Tooltip title={item.emailId} arrow>
 																		<Typography variant='subtitle2'>
-																			{item.designation.substring(0, 25) + '...'}
+																			{item.emailId.substring(0, 25) + '...'}
 																		</Typography>
 																	</Tooltip>
 																) : (
-																	<Typography variant='subtitle2'>{item?.designation}</Typography>
+																	<Typography variant='subtitle2'>{item?.emailId}</Typography>
 																)}
 																<Box className='teams-chips'>
 																	<Tooltip title={item.teamName} arrow>
