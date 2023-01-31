@@ -285,7 +285,7 @@ export default function Login(props) {
 			const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
 			let emailID = urlParams && urlParams.emailId ? urlParams.emailId : false;
 			let decPassword = urlParams && urlParams.password ? urlParams.password : null;
-			let decForgetPass = urlParams && urlParams.ForgetPassword ? urlParams.ForgetPassword : null;
+			let decForgetPass = urlParams && urlParams.forgetPassword ? urlParams.forgetPassword : null;
 
 			try {
 				props
