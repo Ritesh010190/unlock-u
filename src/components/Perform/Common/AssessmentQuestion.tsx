@@ -245,7 +245,11 @@ export const AssessmentQuestion = (props: any) => {
 						<></>
 					)}
 				</Box>
-				<Box className='perform-assess-head-right'></Box>
+				<Box className='perform-assess-head-right'>
+					<Link className='help-doc' id='help-document' target='_blank'>
+						{t('helpDocument')}
+					</Link>
+				</Box>
 			</Box>
 			<Box className='perform-assess-content-area'>
 				<Box className='assessment-ques-list-area self-assessment-list'>
