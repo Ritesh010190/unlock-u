@@ -342,21 +342,23 @@ export default function Login(props) {
 		let isImpersonateDetail = {};
 
 		let urlDetail = getDecryptString(id);
-		try {
-			const obj = JSON.parse(urlDetail);
-			if (obj.result) {
-				isImpersonateDetail.emailId = obj.emaiId;
-				isImpersonateDetail.isImpersonate = obj.isImpersonate;
+		if (urlDetail) {
+			try {
+				const obj = JSON.parse(urlDetail);
+				if (obj) {
+					isImpersonateDetail.emailId = obj.emailId;
+					isImpersonateDetail.isImpersonate = obj.isImpersonate;
+				}
+			} catch (e) {
+				console.log(e);
+				const urlParams = new URLSearchParams(urlDetail);
+				isImpersonateDetail.emailId = urlParams.get('emailid');
+				isImpersonateDetail.password = urlParams.get('password');
+				isImpersonateDetail.isSSO = urlParams.get('IsSSO');
+				isImpersonateDetail.forgetPassword = urlParams.get('ForgetPassword');
 			}
-		} catch (e) {
-			console.log(e);
-			const urlParams = new URLSearchParams(urlDetail);
-			isImpersonateDetail.emailId = urlParams.get('emailid');
-			isImpersonateDetail.password = urlParams.get('password');
-			isImpersonateDetail.isSSO = urlParams.get('IsSSO');
-			isImpersonateDetail.forgetPassword = urlParams.get('ForgetPassword');
+			setLocalStorageItem('impersonateUserDetail', getEncryptString(JSON.stringify(isImpersonateDetail)));
 		}
-		setLocalStorageItem('impersonateUserDetail', getEncryptString(JSON.stringify(isImpersonateDetail)));
 		if (
 			id !== '' &&
 			isImpersonateDetail &&
