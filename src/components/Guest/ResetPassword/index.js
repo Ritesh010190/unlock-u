@@ -24,10 +24,10 @@ export default function ResetPassword(props) {
 	const host = window.location.origin;
 
 	const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
-	const urlParams = JSON.parse(getDecryptString(impersonateUserDetail));
+	const urlParams = impersonateUserDetail ? JSON.parse(getDecryptString(impersonateUserDetail)) : '';
 
-	let DecForgetPass = urlParams.forgetPassword ? urlParams.forgetPassword : null;
-	const emailID = urlParams.emailId ? urlParams.emailId : null;
+	let DecForgetPass = urlParams && urlParams.forgetPassword ? urlParams.forgetPassword : null;
+	const emailID = urlParams && urlParams.emailId ? urlParams.emailId : null;
 
 	let isResetLink = getLocalStorageItem('isResetLink');
 	if (DecForgetPass != null) {

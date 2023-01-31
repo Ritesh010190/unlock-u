@@ -166,16 +166,17 @@ export default function Login(props) {
 					const accounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 					const isAuthenticated = getLocalStorageItem('isAuthenticated');
 					if (!accounts || !isAuthenticated) {
+						debugger;
 						let queryString = props.location.search.split('?emailId=');
 
 						let id = queryString[1] ? queryString[1] : '';
 						loginRequestForSignIn.loginHint = id;
 
 						const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
-						const urlParams = JSON.parse(getDecryptString(impersonateUserDetail));
+						const urlParams = impersonateUserDetail ? JSON.parse(getDecryptString(impersonateUserDetail)) : '';
 						const origin =
 							window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
-						let emailID = urlParams.emailId ? urlParams.emailId : false;
+						let emailID = urlParams && urlParams.emailId ? urlParams.emailId : false;
 
 						props
 							.tenantActionOKR({
@@ -217,10 +218,10 @@ export default function Login(props) {
 		} else if (loginType === 'DBLogin') {
 			// handle auth redired/do all initial setup for msal
 			const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
-			const urlParams = JSON.parse(getDecryptString(impersonateUserDetail));
+			const urlParams = impersonateUserDetail ? JSON.parse(getDecryptString(impersonateUserDetail)) : '';
 			const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
-			let emailID = urlParams.emailId ? urlParams.emailId : null;
-			let password = urlParams.password ? urlParams.password : null;
+			let emailID = urlParams && urlParams.emailId ? urlParams.emailId : false;
+			let password = urlParams && urlParams.password ? urlParams.password : null;
 
 			try {
 				props
@@ -277,13 +278,14 @@ export default function Login(props) {
 				console.log(err, 'error in try catch tenant api call');
 			}
 		} else if (loginType === 'tenantActionOKR') {
+			debugger;
 			// For Implimenting the SSO DB Drivin Login ************************************
 			const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
-			const urlParams = JSON.parse(getDecryptString(impersonateUserDetail));
+			const urlParams = impersonateUserDetail ? JSON.parse(getDecryptString(impersonateUserDetail)) : '';
 			const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
-			let emailID = urlParams.emailId ? urlParams.emailId : '';
-			let decPassword = urlParams.password ? urlParams.password : null;
-			let decForgetPass = urlParams.ForgetPassword ? urlParams.ForgetPassword : null;
+			let emailID = urlParams && urlParams.emailId ? urlParams.emailId : false;
+			let decPassword = urlParams && urlParams.password ? urlParams.password : null;
+			let decForgetPass = urlParams && urlParams.ForgetPassword ? urlParams.ForgetPassword : null;
 
 			try {
 				props
@@ -358,6 +360,8 @@ export default function Login(props) {
 				isImpersonateDetail.forgetPassword = urlParams.get('ForgetPassword');
 			}
 			setLocalStorageItem('impersonateUserDetail', getEncryptString(JSON.stringify(isImpersonateDetail)));
+		} else {
+			setLocalStorageItem('impersonateUserDetail', '');
 		}
 		if (
 			id !== '' &&
