@@ -246,7 +246,7 @@ export const AssessmentQuestion = (props: any) => {
 					)}
 				</Box>
 				<Box className='perform-assess-head-right'>
-					<Link className='help-doc' id='help-document' target='_blank'>
+					<Link className='help-doc' id='help-document' target='_blank' href='https://unlockokrblobcdnprod.azureedge.net/common/PSC_Launch.pdf'>
 						{t('helpDocument')}
 					</Link>
 				</Box>
