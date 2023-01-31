@@ -166,7 +166,6 @@ export default function Login(props) {
 					const accounts = JSON.parse(getLocalStorageItem('msalAccounts'));
 					const isAuthenticated = getLocalStorageItem('isAuthenticated');
 					if (!accounts || !isAuthenticated) {
-						debugger;
 						let queryString = props.location.search.split('?emailId=');
 
 						let id = queryString[1] ? queryString[1] : '';
@@ -278,7 +277,6 @@ export default function Login(props) {
 				console.log(err, 'error in try catch tenant api call');
 			}
 		} else if (loginType === 'tenantActionOKR') {
-			debugger;
 			// For Implimenting the SSO DB Drivin Login ************************************
 			const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
 			const urlParams = impersonateUserDetail ? JSON.parse(getDecryptString(impersonateUserDetail)) : '';
