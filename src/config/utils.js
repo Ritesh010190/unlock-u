@@ -10,7 +10,7 @@ import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUp
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
 import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
-import { UNLOCKKEY } from './constant';
+import { ratingLabels, UNLOCKKEY } from './constant';
 import base64 from 'react-native-base64';
 
 const signalR = require('@microsoft/signalr');
@@ -1091,14 +1091,6 @@ export const isTrialVersion = () => {
 };
 
 export const getRatingDetails = (indexValue) => {
-	const ratingLabels = {
-		1: 'Poor',
-		2: 'Unsatisfied',
-		3: 'Satisfied',
-		4: 'Very Satisfied',
-		5: 'Outstanding',
-	};
-
 	return indexValue ? ratingLabels[indexValue] : '';
 };
 
