@@ -391,7 +391,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setCycleDurationError(staticErrorObj);
 			const diff = moment(new Date(formatDate(end))).diff(new Date(formatDate(new Date()))) >= 0;
 
-			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}`;
+			const queryParams = `startDate=${formatDate(start)}&endDate=${formatDate(end)}&performanceCycleId=${
+				editableDetails?.performanceCycleId || 0
+			}`;
 			const response: any = await dispatch(cycleDateOverlap(queryParams));
 			if (response) {
 				if (response?.data && response?.data?.status === 200) {

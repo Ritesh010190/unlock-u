@@ -57,7 +57,7 @@ const getAssessTeamListFailed = (error) => ({
     payload: error,
 });
 
-const getEmployeeAssesmentPending = () => ({
+export const getEmployeeAssesmentPending = () => ({
     type: GET_EMPLOYEE_ASSESSMENT_PENDING,
 });
 const getEmployeeAssesmentCompleted = (payload) => ({
@@ -305,3 +305,9 @@ export const isDataInProgress = (data) => ({
     type: IS_DATA_LOADING,
     data,
 });
+
+export const getPerfomanceCycleListForDownloadReports = () => {
+	return () => {
+		return getPerformCycleAPI();
+	};
+};

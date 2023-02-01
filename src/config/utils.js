@@ -1151,12 +1151,13 @@ export const sortArrayOnDate = (array, keyName) => {
 };
 
 export const checkUnSavePopUpVisible = (event) => {
-	const elementArr = ['button', 'svg', 'span', 'input', 'path', 'a'];
+	const elementArr = ['button', 'span', 'input', 'path', 'a'];
 	const { tagName, classList } = event?.target;
 
 	return (
 		tagName &&
 		(elementArr.includes(tagName.toLowerCase()) ||
-			(tagName.toLowerCase() === 'div' && classList && classList.contains('check-un-save')))
+			(tagName.toLowerCase() === 'div' && classList && classList.contains('check-un-save')) ||
+			(tagName.toLowerCase() === 'svg' && classList && !classList.contains('ck-button__icon')))
 	);
 };
