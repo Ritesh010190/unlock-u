@@ -773,7 +773,7 @@ export default function Notification(props) {
 					history.push(HOME);
 					props.updateRoute(HOME);
 				}
-			} else if (item.url && item.url.includes('KRAcceptDecline')) {
+			} else if (item.url && (item.url.includes('KRAcceptDecline') || item.url.includes('KrAssignment'))) {
 				removeLocalStorageItem('currentUser');
 				const itemArray = item.url && item.url.split('/');
 				const krId = itemArray[2] ? parseInt(itemArray[2]) : 0; // this is objective id
@@ -784,6 +784,8 @@ export default function Notification(props) {
 				setLocalStorageItem('highlightGoalKey', objId);
 				setLocalStorageItem('goalType', objId);
 				handleNotificationClose();
+				dispatch(currentDashboardTab(0));
+				dispatch(updateRoute(HOME));
 				history.push(HOME);
 			} else if (item.url && item.url.includes('WeightChange')) {
 				removeLocalStorageItem('currentUser');
@@ -1338,7 +1340,7 @@ export default function Notification(props) {
 							</Typography>
 						</ListItemText>
 					) : checkKrAssignment(item) && !isLocked ? (
-						<ListItemText onClick={(e) => readNotifications(e, item)}>
+						<ListItemText onClick={(e) => readNotifications(e, item, true)}>
 							<Typography
 								id={`notification-msg-${item.id}`}
 								component='p'
