@@ -73,11 +73,11 @@ export const labels = {
 };
 
 export const ratingLabels = {
-	1: 'Poor',
-	2: 'Unsatisfied',
-	3: 'Satisfied',
-	4: 'Very Satisfied',
-	5: 'Outstanding',
+	1: 'Beginner',
+	2: 'Confident',
+	3: 'Adept',
+	4: 'Expert',
+	5: 'Master',
 };
 
 export const AdUserDomain = '@msdnincsysinc.onmicrosoft.com';
