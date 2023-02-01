@@ -889,6 +889,13 @@ export const signalRConnection = (topicName) => {
 			) {
 				if (store.getState()) {
 					store.dispatch(isNonDashboardUpdated(true));
+					if (
+						topicName === Enums.topicGivePersonalFeedback ||
+						topicName === Enums.topicPersonalFeedback ||
+						topicName === Enums.topicFeedbackOneOnOne
+					) {
+						[DASHBOARD].includes(window.location.pathname) && store.dispatch(isDashboardRefresh(true));
+					}
 				}
 			} else if (topicName === Enums.topicRecognition) {
 				if (store.getState()) {
