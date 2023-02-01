@@ -305,3 +305,9 @@ export const isDataInProgress = (data) => ({
     type: IS_DATA_LOADING,
     data,
 });
+
+export const getPerfomanceCycleListForDownloadReports = () => {
+	return () => {
+		return getPerformCycleAPI();
+	};
+};
