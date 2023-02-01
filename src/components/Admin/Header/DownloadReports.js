@@ -324,7 +324,7 @@ export default function DownloadReports(props) {
 								</MenuItem>
 							) : (userDetail.roleId === 2 || userDetail.roleId === 1) && !isAssessmentReportsShow ? (
 								<Tooltip title={t('assessmentReportMessage')} arrow>
-									<span>
+									<span className='disabled-reports'>
 										<MenuItem className='reports-download' disabled={true}>
 											<DownloadReportIcon />
 											<Typography variant='button'>{t('assessmentQuickReport')}</Typography>
@@ -353,7 +353,7 @@ export default function DownloadReports(props) {
 								</MenuItem>
 							) : (userDetail.roleId === 2 || userDetail.roleId === 1) && !isAssessmentReportsShow ? (
 								<Tooltip title={t('assessmentReportMessage')} arrow>
-									<span>
+									<span className='disabled-reports'>
 										<MenuItem className='reports-download' disabled={true}>
 											<DownloadReportIcon />
 											<Typography variant='button'>{t('assessmentDetailedReport')}</Typography>
