@@ -61,6 +61,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const contributorObject = {
 		employeeId: Enums.ZERO,
 		designation: '',
+		emailId: '',
 		firstName: '',
 		lastName: '',
 		fullName: '',
@@ -497,6 +498,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				fullName: selectedTeam.fullName,
 				firstName: selectedTeam.firstName,
 				lastName: selectedTeam.lastName,
+				emailId: selectedTeam.emailId,
 				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
 				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.TWO,
@@ -560,6 +562,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				fullName: selectedTeam.fullName,
 				firstName: selectedTeam.firstName,
 				lastName: selectedTeam.lastName,
+				emailId: selectedTeam.emailId,
 				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
 				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.TWO,
