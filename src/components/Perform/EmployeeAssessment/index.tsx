@@ -205,14 +205,18 @@ export const EmployeeAssessment = (props: any) => {
 								<Box className='no-record-message'>
 									<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
 									<Typography>{t('assessmentNoData2')}</Typography>
-									<Box className='request1on1-messg'>
-										<OKRButton
-											handleClick={(e: any) => handleOneOnOneClick(e, 'MyAssessMentTab', 0)}
-											icon={<RequestOneOnOneIcon2 />}
-											text={t('requestOnetoOneText')}
-										/>
-										<Typography>{t('assessmentNoDataRequest1on1')}</Typography>
-									</Box>
+									{employeeAssessmentResponse?.isOneToOneReview ? (
+										<Box className='request1on1-messg'>
+											<OKRButton
+												handleClick={(e: any) => handleOneOnOneClick(e, 'MyAssessMentTab', 0)}
+												icon={<RequestOneOnOneIcon2 />}
+												text={t('requestOnetoOneText')}
+											/>
+											<Typography>{t('assessmentNoDataRequest1on1')}</Typography>
+										</Box>
+									) : (
+										<></>
+									)}
 									<img width='485' alt={t('assessmentNoData1')} src={assessmentNodata} />
 								</Box>
 							</Box>

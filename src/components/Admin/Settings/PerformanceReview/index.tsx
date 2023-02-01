@@ -901,7 +901,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 		if (type === 1) {
 			if (modalPerformanceProps?.event) {
 				handleAddPerformanceReviewBtnClick({}, false, 'Add');
-
+				setIsPerformanceFormEdited(false);
 				handleBackButtonClick();
 
 				/** OUT SIDE CLICK */

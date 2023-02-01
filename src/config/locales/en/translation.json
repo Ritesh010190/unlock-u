@@ -1039,6 +1039,7 @@
 	"orgPersonalFeedbackReport": "Feedback Report",
 	"assessmentQuickReport": "Performance Assessment Quick Status Report",
 	"assessmentDetailedReport": "Performance Assessment Detailed Status Report",
+	"assessmentReportMessage": "Reports will be enabled once a performance cycle kicks off",
 	"peoplePersonalFeedback": "{{name}}'s Feedback",
 	"importOkrsLevel": "Copy OKRs",
 	"importObjLevel": "Copy OKRs",
