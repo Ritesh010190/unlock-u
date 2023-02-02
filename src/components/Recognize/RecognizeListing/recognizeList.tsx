@@ -63,6 +63,7 @@ export const RecognizeList = (props: any) => {
 	const [editRecognizationId, setEditRecognizationId] = useState<number>(0);
 	const [recognizeListData, setRecognizeListData] = useState<any>(null);
 	const [likeData, setLikeData] = useState<any[]>([]);
+	const [likedId, setLikedId] = useState<number>(0);
 	const [likeAnimation, setLikeAnimation] = useState<number>(0);
 	const [savedId, setSavedId] = useState(0);
 
@@ -122,6 +123,7 @@ export const RecognizeList = (props: any) => {
 	const handleOpen = async (event: any, recognizeData: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
+		setLikedId(recognizeData.recognitionId);
 		let data = `moduleDetailsId=${recognizeData.recognitionId}`;
 		const response: any = await dispatch(getLikesList(data));
 		if (Boolean(response) && response.data.status === 200) {
@@ -137,6 +139,7 @@ export const RecognizeList = (props: any) => {
 		setOpen(false);
 		setAnchorEl(null);
 		setLikeData([]);
+		setLikedId(0);
 	};
 	const handleCloseMenu = () => {
 		setAnchorEl(null);
@@ -214,18 +217,8 @@ export const RecognizeList = (props: any) => {
 	};
 
 	const getBadgeIcon = (item: any) => {
-		if (
-			item.recognitionCategoryId &&
-			Object.keys(recognizeBadgesMapping).length > 0 &&
-			recognizeBadgesMapping[item.recognitionCategoryId]
-		) {
-			return (
-				<img
-					className='post-with-badge'
-					alt={recognizeBadgesMapping[item.recognitionCategoryId].name}
-					src={recognizeBadgesMapping[item.recognitionCategoryId].imageFilePath}
-				/>
-			);
+		if (item.attachmentImagePath) {
+			return <img className='post-with-badge' alt={item.AttachmentName} src={item.attachmentImagePath} />;
 		}
 		return <></>;
 	};
@@ -402,7 +395,7 @@ export const RecognizeList = (props: any) => {
 															onMouseOver={(e: any) => {
 																recognizeData.totalLikeCount > 0 && handleOpen(e, recognizeData);
 															}}
-															onMouseLeave={handleClose}
+															//onMouseLeave={handleClose}
 														>
 															<ListItemText
 																primary={`${recognizeData.totalLikeCount} ${
@@ -416,50 +409,52 @@ export const RecognizeList = (props: any) => {
 														<ListItemText primary={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`} />
 													</ListItem>
 												</List>
-												{open && (
-													<OKRPopper
-														{...props}
-														children={
-															<>
-																<List>
-																	{likeData.length > 0 &&
-																		likeData.map((likeList: any) => {
-																			return (
-																				<ListItem>
-																					<Box className='user-info'>
-																						<Box className='user-img'>
-																							{likeList?.imagePath ? (
-																								<Avatar src={likeList?.imagePath} />
-																							) : (
-																								<Avatar>
-																									{getUserName({
-																										fullName: '',
-																										firstName: likeList?.firstName,
-																										lastName: likeList?.lastName,
-																									})}
-																								</Avatar>
-																							)}
+												{open && recognizeData.recognitionId === likedId && (
+													<Box onMouseLeave={handleClose}>
+														<OKRPopper
+															{...props}
+															children={
+																<>
+																	<List>
+																		{likeData.length > 0 &&
+																			likeData.map((likeList: any) => {
+																				return (
+																					<ListItem>
+																						<Box className='user-info'>
+																							<Box className='user-img'>
+																								{likeList?.imagePath ? (
+																									<Avatar src={likeList?.imagePath} />
+																								) : (
+																									<Avatar>
+																										{getUserName({
+																											fullName: '',
+																											firstName: likeList?.firstName,
+																											lastName: likeList?.lastName,
+																										})}
+																									</Avatar>
+																								)}
+																							</Box>
+																							<Box className='user-info-details'>
+																								<Typography>{likeList.fullName}</Typography>
+																								<Typography variant='h6'>{likeList.emailId}</Typography>
+																							</Box>
 																						</Box>
-																						<Box className='user-info-details'>
-																							<Typography>{likeList.fullName}</Typography>
-																							<Typography variant='h6'>{likeList.emailId}</Typography>
-																						</Box>
-																					</Box>
-																				</ListItem>
-																			);
-																		})}
-																</List>
-															</>
-														}
-														openPopper={open}
-														anchorEl={anchorEl}
-														setOpenPopper={setOpen}
-														setAnchorEl={setAnchorEl}
-														popperContainer={true}
-														popperClassName={'recog-liked-by-dropdown'}
-														popperPlacement={'bottom'}
-														handlePopperClose={handleClose}
-													/>
+																					</ListItem>
+																				);
+																			})}
+																	</List>
+																</>
+															}
+															openPopper={open}
+															anchorEl={anchorEl}
+															setOpenPopper={setOpen}
+															setAnchorEl={setAnchorEl}
+															popperContainer={true}
+															popperClassName={'recog-liked-by-dropdown'}
+															popperPlacement={'bottom'}
+															handlePopperClose={handleClose}
+														/>
+													</Box>
 												)}
 											</Box>
 										</Box>

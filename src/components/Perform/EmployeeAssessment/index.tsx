@@ -23,6 +23,7 @@ export const EmployeeAssessment = (props: any) => {
 		employeeAssessmentResponse,
 		employeeAssessmentResponseStatus,
 		employeeAssessmentCycleList,
+		employeeAssessmentCycleListStatus,
 		performanceCycle,
 	} = useSelector((state: any) => state.performReducer);
 	const { t } = useTranslation();
@@ -35,13 +36,6 @@ export const EmployeeAssessment = (props: any) => {
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
-	useEffect(() => {
-		if (!props.fromTeamAssessment) {
-			checkIsUserExcluded();
-		} else {
-			setUserExluded(false);
-		}
-	}, [performanceCycle]);
 	useEffect(() => {
 		document.addEventListener('click', handleClickOutside, true);
 		return () => {
@@ -93,15 +87,14 @@ export const EmployeeAssessment = (props: any) => {
 		if (employeeAssessmentResponse) {
 			if (!props.fromTeamAssessment) {
 				if (showManagerEvaluation) {
-					const isExist =
-						assesmentData &&
-						assesmentData.length &&
-						assesmentData.find(
-							(item: any) =>
-								item?.employeeDetailsResponse?.employeeId ===
-								employeeAssessmentResponse?.managerDetailsResponse?.employeeId
-						);
-					if (!isExist) {
+					if (!employeeAssessmentResponse?.isSelfRatingPercentage) {
+						setAssesmentData([
+							{
+								employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
+								employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse,
+							},
+						]);
+					} else {
 						setAssesmentData([
 							...assesmentData,
 							{
@@ -111,33 +104,28 @@ export const EmployeeAssessment = (props: any) => {
 						]);
 					}
 				} else {
-					setAssesmentData([
-						{
-							...employeeAssessmentResponse,
-							employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions,
-						},
-					]);
-					if (
-						!showManagerEvaluation &&
-						employeeAssessmentResponse?.isSelfRatingPercentage &&
-						employeeAssessmentResponse?.isManagerAssessmentDone
-					) {
+					if (!employeeAssessmentResponse?.isSelfRatingPercentage) {
 						setShowManagerEvaluation(true);
-					} else if (showManagerEvaluation && employeeAssessmentResponse?.isManagerAssessmentDone) {
-						setShowManagerEvaluation(true);
+					} else {
+						setAssesmentData([
+							{
+								...employeeAssessmentResponse,
+								employeeQuestions: employeeAssessmentResponse.employeeAssessmentQuestions,
+							},
+						]);
 					}
 				}
 			} else {
 				if (showManagerEvaluation) {
-					const isExist =
-						assesmentData &&
-						assesmentData.length &&
-						assesmentData.find(
-							(item: any) =>
-								item?.employeeDetailsResponse?.employeeId ===
-								employeeAssessmentResponse?.managerDetailsResponse?.employeeId
-						);
-					if (!isExist) {
+					if (!employeeAssessmentResponse?.isSelfRatingPercentage) {
+						setAssesmentData([
+							{
+								...employeeAssessmentResponse,
+								employeeQuestions: employeeAssessmentResponse.managerAssessmentQuestions,
+								employeeDetailsResponse: employeeAssessmentResponse.managerDetailsResponse,
+							},
+						]);
+					} else {
 						setAssesmentData([
 							...assesmentData,
 							{
@@ -187,7 +175,14 @@ export const EmployeeAssessment = (props: any) => {
 	};
 
 	useEffect(() => {
-		fetchEmployee();
+		if(performanceCycle) {
+			fetchEmployee();
+			if (!props.fromTeamAssessment) {
+				checkIsUserExcluded();
+			} else {
+				setUserExluded(false);
+			}
+		}
 	}, [performanceCycle]);
 
 	return (
@@ -205,14 +200,18 @@ export const EmployeeAssessment = (props: any) => {
 								<Box className='no-record-message'>
 									<Typography variant='h2'>{t('assessmentNoData1')}</Typography>
 									<Typography>{t('assessmentNoData2')}</Typography>
-									<Box className='request1on1-messg'>
-										<OKRButton
-											handleClick={(e: any) => handleOneOnOneClick(e, 'MyAssessMentTab', 0)}
-											icon={<RequestOneOnOneIcon2 />}
-											text={t('requestOnetoOneText')}
-										/>
-										<Typography>{t('assessmentNoDataRequest1on1')}</Typography>
-									</Box>
+									{employeeAssessmentResponse?.isOneToOneReview ? (
+										<Box className='request1on1-messg'>
+											<OKRButton
+												handleClick={(e: any) => handleOneOnOneClick(e, 'MyAssessMentTab', 0)}
+												icon={<RequestOneOnOneIcon2 />}
+												text={t('requestOnetoOneText')}
+											/>
+											<Typography>{t('assessmentNoDataRequest1on1')}</Typography>
+										</Box>
+									) : (
+										<></>
+									)}
 									<img width='485' alt={t('assessmentNoData1')} src={assessmentNodata} />
 								</Box>
 							</Box>

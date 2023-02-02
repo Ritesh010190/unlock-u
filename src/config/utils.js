@@ -10,7 +10,7 @@ import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUp
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
 import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
-import { UNLOCKKEY } from './constant';
+import { ratingLabels, UNLOCKKEY } from './constant';
 import base64 from 'react-native-base64';
 
 const signalR = require('@microsoft/signalr');
@@ -1083,7 +1083,13 @@ export const objDiff = (arrayObj1, arrayObj2) => {
 };
 
 export const isTrialVersion = () => {
-	let tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	let data = getLocalStorageItem('TenantData');
+	if (data === undefined || data === 'undefined') {
+		localStorage.clear();
+		window.location.reload();
+		return false;
+	}
+	let tenantData = JSON.parse(data || '{}');
 	if (Object.keys(tenantData).length && tenantData && !tenantData?.isLicensed) {
 		return true;
 	}
@@ -1091,14 +1097,6 @@ export const isTrialVersion = () => {
 };
 
 export const getRatingDetails = (indexValue) => {
-	const ratingLabels = {
-		1: 'Poor',
-		2: 'Unsatisfied',
-		3: 'Satisfied',
-		4: 'Very Satisfied',
-		5: 'Outstanding',
-	};
-
 	return indexValue ? ratingLabels[indexValue] : '';
 };
 
@@ -1121,12 +1119,13 @@ export const sortArrayOnDate = (array, keyName) => {
 };
 
 export const checkUnSavePopUpVisible = (event) => {
-	const elementArr = ['button', 'svg', 'span', 'input', 'path', 'a'];
+	const elementArr = ['button', 'span', 'input', 'path', 'a'];
 	const { tagName, classList } = event?.target;
 
 	return (
 		tagName &&
 		(elementArr.includes(tagName.toLowerCase()) ||
-			(tagName.toLowerCase() === 'div' && classList && classList.contains('check-un-save')))
+			(tagName.toLowerCase() === 'div' && classList && classList.contains('check-un-save')) ||
+			(tagName.toLowerCase() === 'svg' && classList && !classList.contains('ck-button__icon')))
 	);
 };
