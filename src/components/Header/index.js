@@ -86,11 +86,8 @@ export default function Header(props) {
 	//SignalR implement
 	useEffect(() => {
 		// console.log('Header ==> Values ===> ', history.location.pathname, props.isSignalRConnected, props.fromTab);
-		if (
-			[HOME, DASHBOARD, ENGAGE, RECOGNIZE].includes(history.location.pathname) &&
-			!props.isSignalRConnected &&
-			!props.fromTab
-		) {
+		const routeArr = [HOME, DASHBOARD, ENGAGE, RECOGNIZE];
+		if (routeArr.includes(history.location.pathname) && !props.isSignalRConnected && !props.fromTab) {
 			props.signalRConnectionStatus(true);
 			signalRConnection(Enums.topicNotesTag);
 			signalRConnection(Enums.topicAddContributor);

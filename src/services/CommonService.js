@@ -13,6 +13,7 @@ import {
 	DASHBOARD_FEEDBACK_REQUEST_ONE_ON_ONE,
 	ASSESSMENT_QUICK_STATUS_REPORT,
 	ASSESSMENT_DETAILED_STATUS_REPORT,
+	USER_LIST_REPORT,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -44,3 +45,4 @@ export const performanceAssessmentQuickStatusReportAPI = (data) =>
 	downloadXLSFile(`${ASSESSMENT_QUICK_STATUS_REPORT}?${data}`, data);
 export const performanceAssessmentDetailedStatusReportAPI = (data) =>
 	downloadXLSFile(`${ASSESSMENT_DETAILED_STATUS_REPORT}?${data}`, data);
+export const userListReportAPI = (data) => downloadXLSFile(`${USER_LIST_REPORT}`, data);
