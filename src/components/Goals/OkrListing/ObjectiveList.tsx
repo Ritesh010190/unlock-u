@@ -409,6 +409,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			fullName: userDetail.fullName,
 			firstName: userDetail.firstName,
 			lastName: userDetail.lastName,
+			emailId: userDetail.emailId,
 			designation: userDetail.designation,
 			keyResult: '',
 			krStatusId: Enums.TWO,
@@ -1289,6 +1290,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									virtualAlignmentList={virtualAlignmentList}
 									virtualAlignmentListPopUp={virtualAlignmentListPopUp}
 									getVirtuals={getVirtuals}
+									fullEmailId={true}
 								/>
 							</ListItem>
 							<ListItem className='okr-col3'>
