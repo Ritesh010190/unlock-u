@@ -63,6 +63,8 @@ const ProfileContent = (props) => {
 								props.azureSignInAction({});
 							}
 						}, 2000);
+						setLocalStorageItem('TenantId', resp.data.entity.tenant);
+						setLocalStorageItem('TenantData', JSON.stringify(resp.data.entity));
 					} else {
 						if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
 							props.setFormData({ ...props.formData, loadingMessage: resp.data.messageList.record });
@@ -75,15 +77,10 @@ const ProfileContent = (props) => {
 						setTimeout(() => {
 							props.logoutUser();
 						}, 5000);
+
+						setLocalStorageItem('TenantId', '');
+						setLocalStorageItem('TenantData', '');
 					}
-					setLocalStorageItem(
-						'TenantId',
-						resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
-					);
-					setLocalStorageItem(
-						'TenantData',
-						resp !== null && resp.data !== null && resp.data.entity !== null ? JSON.stringify(resp.data.entity) : ''
-					);
 				});
 		} catch (err) {
 			// console.log(err, 'error in try catch tenant api call');
@@ -226,14 +223,6 @@ export default function Login(props) {
 				props
 					.tenantAction({ subDomain: origin, emailId: emailID })
 					.then((resp) => {
-						setLocalStorageItem(
-							'TenantId',
-							resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
-						);
-						setLocalStorageItem(
-							'TenantData',
-							resp !== null && resp.data !== null && resp.data.entity !== null ? JSON.stringify(resp.data.entity) : ''
-						);
 						//avoid multiple calls
 						if (resp.data.status === 200) {
 							setFormData({ ...formData, loadingMessage: 'Welcome ' + emailID + '...' });
@@ -255,6 +244,8 @@ export default function Login(props) {
 
 									props.history.push('/dashboard');
 								});
+							setLocalStorageItem('TenantId', resp.data.entity.tenant);
+							setLocalStorageItem('TenantData', JSON.stringify(resp.data.entity));
 						} else {
 							if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
 								setFormData({ ...formData, loadingMessage: resp.data.messageList.record });
@@ -264,11 +255,10 @@ export default function Login(props) {
 							setTimeout(() => {
 								logoutUser();
 							}, 5000);
+
+							setLocalStorageItem('TenantId', '');
+							setLocalStorageItem('TenantData', '');
 						}
-						setLocalStorageItem(
-							'TenantId',
-							resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
-						);
 					})
 					.catch((e) => {
 						// console.log(e);
@@ -384,22 +374,15 @@ export default function Login(props) {
 						props
 							.tenantAction({ subDomain: origin, emailId: response.entity.email_id })
 							.then((resp) => {
-								setLocalStorageItem(
-									'TenantId',
-									resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
-								);
-								setLocalStorageItem(
-									'TenantData',
-									resp !== null && resp.data !== null && resp.data.entity !== null
-										? JSON.stringify(resp.data.entity)
-										: ''
-								);
 								//avoid multiple calls
 								if (resp.data.status === 200) {
 									setFormData({ ...formData, loadingMessage: 'Welcome ' + response.entity.email_id + '...' });
 									setTimeout(() => {
 										props.azureSignInAction({});
 									}, 3000);
+
+									setLocalStorageItem('TenantId', resp.data.entity.tenant);
+									setLocalStorageItem('TenantData', JSON.stringify(resp.data.entity));
 								} else {
 									if (resp && resp.data && resp.data.messageList && resp.data.messageList.record) {
 										setFormData({ ...formData, loadingMessage: resp.data.messageList.record });
@@ -409,11 +392,10 @@ export default function Login(props) {
 									setTimeout(() => {
 										logoutUser();
 									}, 5000);
+
+									setLocalStorageItem('TenantId', '');
+									setLocalStorageItem('TenantData', '');
 								}
-								setLocalStorageItem(
-									'TenantId',
-									resp !== null && resp.data !== null && resp.data.entity !== null ? resp.data.entity.tenant : ''
-								);
 							})
 							.catch((e) => {
 								// console.log(e);

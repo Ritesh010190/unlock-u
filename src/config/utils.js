@@ -18,7 +18,7 @@ import {
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
 import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
-import { UNLOCKKEY } from './constant';
+import { ratingLabels, UNLOCKKEY } from './constant';
 import base64 from 'react-native-base64';
 import { DASHBOARD, ENGAGE, HOME, RECOGNIZE } from './app-url';
 
@@ -1120,7 +1120,13 @@ export const objDiff = (arrayObj1, arrayObj2) => {
 };
 
 export const isTrialVersion = () => {
-	let tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	let data = getLocalStorageItem('TenantData');
+	if (data === undefined || data === 'undefined') {
+		localStorage.clear();
+		window.location.reload();
+		return false;
+	}
+	let tenantData = JSON.parse(data || '{}');
 	if (Object.keys(tenantData).length && tenantData && !tenantData?.isLicensed) {
 		return true;
 	}
@@ -1128,14 +1134,6 @@ export const isTrialVersion = () => {
 };
 
 export const getRatingDetails = (indexValue) => {
-	const ratingLabels = {
-		1: 'Poor',
-		2: 'Unsatisfied',
-		3: 'Satisfied',
-		4: 'Very Satisfied',
-		5: 'Outstanding',
-	};
-
 	return indexValue ? ratingLabels[indexValue] : '';
 };
 
