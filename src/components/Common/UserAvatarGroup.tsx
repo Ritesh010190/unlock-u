@@ -55,6 +55,7 @@ interface UserAvatarGroupProps {
 	tooltipText?: string;
 	buttonType?: string;
 	kr?: any;
+	fullEmailId?: boolean;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
