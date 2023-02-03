@@ -31,6 +31,7 @@ import { useSnackbar } from 'notistack';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { SIGN_IN_DB, TENANT_DATA, ORG_CURRENT_CYCLE } from '../../../config/api-url';
 import { SECRET_LOGIN } from '../../../config/app-url';
+import { URL_REGEX } from '../../../config/constant';
 
 export default function CustomDomain(props) {
 	const history = useHistory();
@@ -60,7 +61,7 @@ export default function CustomDomain(props) {
 	const handleChange = (prop) => (event) => {
 		const value = event.target.value;
 		if (prop === 'url') {
-			let urlValid = value.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
+			let urlValid = value.match(URL_REGEX) ? true : false;
 			setFormData({
 				...formData,
 				url: value.trim(),
