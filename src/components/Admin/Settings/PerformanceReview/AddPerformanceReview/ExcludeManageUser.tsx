@@ -151,7 +151,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 	const handleChangePage = (event: any, newPage: number) => {
 		newPage = newPage + 1;
 		setPageIndex(newPage);
-		const updatedEmpList = dataPerPage(localArrList?.selectedUser, newPage, pageSize);
+		const updatedEmpList = dataPerPage(excludedUseList.selectedUser, newPage, pageSize);
 		setLocalArrList({
 			selectedUser: [...updatedEmpList],
 			raisedForId: [...updatedEmpList].map((item: any) => item.employeeId),
@@ -161,7 +161,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 		const pSize = event.target.value;
 		setPageSize(pSize);
 		setPageIndex(1);
-		const updatedEmpList = dataPerPage(localArrList?.selectedUser, 1, pSize);
+		const updatedEmpList = dataPerPage(excludedUseList?.selectedUser, 1, pSize);
 		setLocalArrList({
 			selectedUser: [...updatedEmpList],
 			raisedForId: [...updatedEmpList].map((item: any) => item.employeeId),
@@ -175,7 +175,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 		} else {
 			setSortOrder('desc');
 		}
-		let updatedEmpList = sortArrayByKey(localArrList?.selectedUser, column, newSortOrder);
+		let updatedEmpList = sortArrayByKey(excludedUseList?.selectedUser, column, newSortOrder);
 		updatedEmpList = dataPerPage(updatedEmpList, 1, pageSize);
 		setSortingColumn(column);
 		setLocalArrList({
