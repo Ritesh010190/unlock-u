@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import CatWalkImage from '../../../images/login5_catwalk.svg';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { useSnackbar } from 'notistack';
-import { getQuarterStartEnd } from '../../../config/utils';
+import { getQuarterStartEnd, validatePassword } from '../../../config/utils';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/pages/login/login.scss';
 import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
@@ -80,9 +80,10 @@ export default function ResetPassword(props) {
 	const handleChange = (prop) => (event) => {
 		const value = event.target.value;
 		if (prop === 'password') {
-			let psdValid = value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!%*?&])[A-Za-z\d@#$!%*?&]{8,}$/)
-				? true
-				: false;
+			// let psdValid = value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!%*?&])[A-Za-z\d@#$!%*?&]{8,}$/)
+			// 	? true
+			// 	: false;
+			let psdValid = validatePassword(value);
 			setFormData({
 				...formData,
 				password: value.trim(),
