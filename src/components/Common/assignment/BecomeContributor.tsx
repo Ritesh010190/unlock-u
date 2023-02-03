@@ -65,6 +65,7 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			fullName: loggedInUserDetail.fullName,
 			firstName: loggedInUserDetail.firstName,
 			lastName: loggedInUserDetail.lastName,
+			emailId: loggedInUserDetail.emailId,
 			designation: loggedInUserDetail.designation,
 			keyResult: '',
 			krStatusId: Enums.TWO,
