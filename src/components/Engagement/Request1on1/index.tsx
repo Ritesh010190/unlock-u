@@ -53,6 +53,7 @@ import {
 	getUserName,
 	getFullName,
 	checkUnSavePopUpVisible,
+	createUUID,
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { RequestColorIcon, ResendRequestColorIcon } from '../../../config/svg/AssessmentSvg';
@@ -876,13 +877,62 @@ export const Request1on1 = (props: any) => {
 	const addUpdateTask = async (requestPayload: any, isEdit: boolean, record: any) => {
 		try {
 			setLoader(true);
+			let updatedRecord = { ...record };
+			let updatedTasksDetails = null;
 			let response: any = null;
 			if (isEdit) {
-				response = await dispatch(updatedTaskForOneOnOne(requestPayload));
+				setOpenLaunchForm({
+					...openLaunchForm,
+					details: { ...openLaunchForm?.details, tasksDetails: null },
+				});
+			}
+			if (isEdit) {
+				const { tasksDetails } = record || {};
+				if (tasksDetails) {
+					const { myTasks, otherTasks } = tasksDetails || {};
+					const updatedTasks =
+						myTasks && myTasks.length
+							? myTasks.map((item: any) => {
+									let data = { ...item };
+									if (data?.taskId === requestPayload?.taskId) {
+										data = {
+											...data,
+											...requestPayload,
+											dueDate: requestPayload?.dueDate ? new Date(requestPayload?.dueDate) : null,
+											momentDueDate: requestPayload?.dueDate ? moment(new Date(requestPayload?.dueDate)) : null,
+										};
+									}
+									return { ...data, isEditMode: false, disabled: false };
+							  })
+							: myTasks;
+
+					updatedTasksDetails = { myTasks: [...updatedTasks], otherTasks };
+				}
+				// 	response = await dispatch(updatedTaskForOneOnOne(requestPayload));
 			} else {
-				response = await dispatch(createTaskForOneOnOne(requestPayload));
+				const extraParams = {
+					taskId: createUUID(),
+					isTaskAddedNew: true,
+					isEdited: false,
+					disabled: false,
+					dueDate: requestPayload?.dueDate ? new Date(requestPayload?.dueDate) : null,
+					momentDueDate: requestPayload?.dueDate ? moment(new Date(requestPayload?.dueDate)) : null,
+				};
+				const { tasksDetails } = record || {};
+				if (tasksDetails) {
+					const { myTasks, otherTasks } = tasksDetails || {};
+					updatedTasksDetails = { myTasks: [...myTasks, { ...requestPayload, ...extraParams }], otherTasks };
+				} else {
+					updatedTasksDetails = { myTasks: [{ ...requestPayload, ...extraParams }], otherTasks: [] };
+				}
+				// 	response = await dispatch(createTaskForOneOnOne(requestPayload));
 			}
 			setLoader(false);
+			updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
+			setOpenLaunchForm({
+				...openLaunchForm,
+				details: { ...updatedRecord, isTaskAddUpdated: true },
+			});
 			if (Boolean(response) && response.data.status === 200) {
 				const details: any = await getNotesAndTaskDetails(record);
 				setOpenLaunchForm({
@@ -899,7 +949,7 @@ export const Request1on1 = (props: any) => {
 					autoHideDuration: 3000,
 				});
 				return true;
-			} else {
+			} else if (Boolean(response)) {
 				const responseAPI = response?.data?.messageList || {};
 				const keys = Object.keys(responseAPI);
 				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
@@ -921,26 +971,54 @@ export const Request1on1 = (props: any) => {
 	const handleCompleteTask = async (e: any, task: any, allTasks: any, record: any) => {
 		try {
 			setLoader(true);
-			const currentTasks = [...allTasks];
+			let updatedRecord = { ...record };
+			let updatedTasksDetails = null;
+			// const currentTasks = [...allTasks];
 			const { checked } = e.target;
 
-			const updateTask = currentTasks.map((item: any) => {
-				if (item.taskId === task.taskId) {
-					return {
-						...item,
-						isCompleted: checked,
-						isUpdatingMode: true,
-					};
-				} else {
-					return {
-						...item,
-					};
-				}
-			});
-			const postData = { taskId: task.taskId, isCompleted: checked };
+			// const updateTask = currentTasks.map((item: any) => {
+			// 	if (item.taskId === task.taskId) {
+			// 		return {
+			// 			...item,
+			// 			isCompleted: checked,
+			// 			isUpdatingMode: true,
+			// 		};
+			// 	} else {
+			// 		return {
+			// 			...item,
+			// 		};
+			// 	}
+			// });
+			const { tasksDetails } = record || {};
+			if (tasksDetails) {
+				const { myTasks, otherTasks } = tasksDetails || {};
+				const updatedTasks =
+					myTasks && myTasks.length
+						? myTasks.map((item: any) => {
+								let data = { ...item };
+								if (data?.taskId === task.taskId) {
+									data = {
+										...data,
+										isCompleted: checked,
+										dueDate: task?.dueDate ? new Date(task?.dueDate) : null,
+										momentDueDate: task?.dueDate ? moment(new Date(task?.dueDate)) : null,
+									};
+								}
+								return { ...data, isEditMode: false, disabled: false };
+						  })
+						: myTasks;
 
-			const taskCompleteResponse: any = await dispatch(completedOneOneOneTask(postData));
-			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
+				updatedTasksDetails = { myTasks: [...updatedTasks], otherTasks };
+			}
+			updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
+			setOpenLaunchForm({
+				...openLaunchForm,
+				details: { ...updatedRecord, isTaskAddUpdated: true },
+			});
+
+			// const postData = { taskId: task.taskId, isCompleted: checked };
+			const taskCompleteResponse: any = null; // await dispatch(completedOneOneOneTask(postData));
+			if (Boolean(taskCompleteResponse) && taskCompleteResponse?.data?.status === 200) {
 				const details: any = await getNotesAndTaskDetails(record);
 				setOpenLaunchForm({
 					...openLaunchForm,
@@ -951,7 +1029,7 @@ export const Request1on1 = (props: any) => {
 					autoHideDuration: 3000,
 				});
 				setLoader(false);
-			} else {
+			} else if (Boolean(taskCompleteResponse)) {
 				const responseAPI = taskCompleteResponse?.data?.messageList || {};
 				const keys = Object.keys(responseAPI);
 				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
@@ -961,6 +1039,7 @@ export const Request1on1 = (props: any) => {
 				});
 				setLoader(false);
 			}
+			setLoader(false);
 		} catch (error) {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -968,33 +1047,53 @@ export const Request1on1 = (props: any) => {
 			});
 		}
 	};
-	const handleConfirmDeleteTaskClick = async (e: any, taskDetails: any, record: any) => {
+	const handleConfirmDeleteTaskClick = async (e: any, taskDetails: any, record: any, directRemove: boolean) => {
 		try {
-			setLoader(true);
-			const requestParams = `taskId=${taskDetails?.taskId}`;
-			const deleteTaskResponse: any = await dispatch(deleteTaskForOneOnOne(requestParams));
-			if (Boolean(deleteTaskResponse) && deleteTaskResponse?.data?.status === 200) {
-				const details: any = await getNotesAndTaskDetails(record);
-				enqueueSnackbar(t('taskDeleted'), {
-					variant: 'success',
-					autoHideDuration: 3000,
-				});
+			if (directRemove) {
+				let updatedRecord = { ...record };
+				let updatedTasksDetails = null;
+				const { tasksDetails } = record || {};
+				if (tasksDetails) {
+					const { myTasks, otherTasks } = tasksDetails || {};
+					const updatedTasks =
+						myTasks && myTasks.length ? myTasks.filter((item: any) => item?.taskId !== taskDetails?.taskId) : myTasks;
+
+					updatedTasksDetails = { myTasks: [...updatedTasks], otherTasks };
+				}
+				updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
 				setOpenLaunchForm({
 					...openLaunchForm,
-					details: { ...details, isTaskAddUpdated: true },
+					details: { ...updatedRecord, isTaskAddUpdated: true },
 				});
-				setLoader(false);
+
+				return true;
 			} else {
-				const responseAPI = deleteTaskResponse?.data?.messageList || {};
-				const keys = Object.keys(responseAPI);
-				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
-				enqueueSnackbar(messages, {
-					variant: 'error',
-					autoHideDuration: 3000,
-				});
-				setLoader(false);
+				setLoader(true);
+				const requestParams = `taskId=${taskDetails?.taskId}`;
+				const deleteTaskResponse: any = await dispatch(deleteTaskForOneOnOne(requestParams));
+				if (Boolean(deleteTaskResponse) && deleteTaskResponse?.data?.status === 200) {
+					const details: any = await getNotesAndTaskDetails(record);
+					enqueueSnackbar(t('taskDeleted'), {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+					setOpenLaunchForm({
+						...openLaunchForm,
+						details: { ...details, isTaskAddUpdated: true },
+					});
+					setLoader(false);
+				} else {
+					const responseAPI = deleteTaskResponse?.data?.messageList || {};
+					const keys = Object.keys(responseAPI);
+					const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+					enqueueSnackbar(messages, {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+					setLoader(false);
+				}
+				return true;
 			}
-			return true;
 		} catch (error) {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
