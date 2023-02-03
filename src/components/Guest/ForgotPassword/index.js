@@ -11,6 +11,7 @@ import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/pages/login/login.scss';
 import { ClientLogo } from '../../Common/ClientLogo';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import { EMAIL_REGEX } from '../../../config/constant';
 
 export default function ForgotPassword(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -28,7 +29,7 @@ export default function ForgotPassword(props) {
 		setIsFormSubmit(false);
 		const value = event.target.value;
 		if (prop === 'emailId') {
-			let emlValid = value.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
+			let emlValid = value.match(EMAIL_REGEX) ? true : false;
 			setFormData({
 				...formData,
 				emailId: value.trim(),
@@ -84,7 +85,9 @@ export default function ForgotPassword(props) {
 					<div className='inner login-form-area'>
 						<div className='login-inner-wrapper recovery-password'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h2' className='welcomeText'>{t('recoverPassword')}</Typography>
+							<Typography variant='h2' className='welcomeText'>
+								{t('recoverPassword')}
+							</Typography>
 							<Typography className='welcomeSubText'>{t('emailRecoverPassword')}</Typography>
 							<form className='login-inner-form recover-form' onSubmit={submitForm}>
 								<FormControl variant='outlined' style={{ width: '100%' }} error={isFormSubmit && !formData.emailId}>
