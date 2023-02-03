@@ -285,6 +285,7 @@ export const OkrPopperMenu: React.FC<any> = (props) => {
 		designation: '',
 		firstName: '',
 		lastName: '',
+		emailId: '',
 		fullName: '',
 		imagePath: '',
 		krStatusId: 2,
