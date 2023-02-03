@@ -10,7 +10,7 @@ import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUp
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
 import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
-import { ratingLabels, UNLOCKKEY } from './constant';
+import { PASSWORD_REGEX, ratingLabels, UNLOCKKEY } from './constant';
 import base64 from 'react-native-base64';
 
 const signalR = require('@microsoft/signalr');
@@ -1128,4 +1128,8 @@ export const checkUnSavePopUpVisible = (event) => {
 			(tagName.toLowerCase() === 'div' && classList && classList.contains('check-un-save')) ||
 			(tagName.toLowerCase() === 'svg' && classList && !classList.contains('ck-button__icon')))
 	);
+};
+
+export const validatePassword = (value) => {
+	return value && value.match(PASSWORD_REGEX) ? true : false;
 };
