@@ -4,6 +4,9 @@ import { DefaultIcon, HayHandIcon } from './svg/CommonSvg';
 
 export const CHART_COLOR = ['#6C5BFA', '#8FC3F6', '#FA989D'];
 export const TEAMS_CHART_COLOR = ['#8FC3F6', '#FA989D', '#45E7BA'];
+export const PASSWORD_REGEX = /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[^\w\s]).{8,}$/;
+export const EMAIL_REGEX = /^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i;
+export const URL_REGEX = /^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i;
 
 export const APP_ID = 3;
 export const REQUEST_TYPE_OKR = 1;
