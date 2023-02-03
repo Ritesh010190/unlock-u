@@ -249,7 +249,7 @@ export const RecognizeList = (props: any) => {
 					<OKRButton
 						id='back-btn'
 						icon={<BackArrow />}
-						text={t('all post')}
+						text={t('backToAllPosts')}
 						handleClick={() => {
 							handleIsAllLinkShow();
 						}}

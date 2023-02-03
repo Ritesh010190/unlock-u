@@ -378,29 +378,30 @@ export default function Notification(props) {
 	};
 	const handleRecognizeNotification = (item) => {
 		const itemArray = item.url && item.url.split('/');
-		const recognitionId = itemArray[1] ? parseInt(itemArray[1]) : 0;
 		handleNotificationClose();
 		handleReadNotification(item);
 		dispatch(updateRoute(RECOGNIZE));
 
-		let commentDetailsId = 0;
-		if (itemArray.length > 1) {
-			commentDetailsId = itemArray[2] ? parseInt(itemArray[2]) : 0;
-			setLocalStorageItem(
-				'recognitionCommentHighlight',
-				JSON.stringify({
-					recognitionId: recognitionId,
-					commentDetailsId: commentDetailsId,
-				})
-			);
-		}
-		if (item?.url.toLowerCase().includes('recognize') && parseInt(recognitionId) > 0) {
+		let recognitionId = 0;
+		if (itemArray.length > 0) {
+			recognitionId = itemArray[1] ? parseInt(itemArray[1]) : 0;
 			setLocalStorageItem(
 				'recognitionHighlight',
 				JSON.stringify({
 					recognitionId: recognitionId,
 				})
 			);
+
+			if (itemArray.length > 1) {
+				let commentDetailsId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+				setLocalStorageItem(
+					'recognitionCommentHighlight',
+					JSON.stringify({
+						recognitionId: recognitionId,
+						commentDetailsId: commentDetailsId,
+					})
+				);
+			}
 		}
 
 		if (history.location.pathname === RECOGNIZE) {

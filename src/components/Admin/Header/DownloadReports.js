@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { Box, MenuItem, Typography, MenuList } from '@material-ui/core';
+import React, { useRef, useState, useEffect } from 'react';
+import { Box, MenuItem, Typography, MenuList, Tooltip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -11,6 +11,7 @@ import {
 	performanceAssessmentDetailedStatusReport,
 	performanceAssessmentQuickStatusReport,
 } from '../../../action/common';
+import { getPerfomanceCycleListForDownloadReports } from '../../../action/perform';
 
 export default function DownloadReports(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -33,6 +34,28 @@ export default function DownloadReports(props) {
 	const [quarterReportData, setQuarterReportData] = useState([]);
 	const [progressReportData, setProgressReportData] = useState([]);
 	const [assessmentLoader, setAssessmentLoader] = useState(0);
+	const [isAssessmentReportsShow, setIsAssessmentReportsShow] = useState(false);
+
+	useEffect(() => {
+		checkCycleDetails();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	const checkCycleDetails = async () => {
+		const response = await dispatch(getPerfomanceCycleListForDownloadReports());
+		if (response && response?.data?.status === 200) {
+			const { entityList } = response?.data || {};
+			const list =
+				entityList && entityList.length ? entityList.filter((item) => item.status === 2 || item.status === 3) : [];
+			if (list && list.length) {
+				setIsAssessmentReportsShow(true);
+			} else {
+				setIsAssessmentReportsShow(false);
+			}
+		} else {
+			setIsAssessmentReportsShow(false);
+		}
+	};
 
 	const statusReport = async () => {
 		if (!statusLoader) {
@@ -242,7 +265,7 @@ export default function DownloadReports(props) {
 								target='_blank'
 							/>
 						</MenuItem> */}
-							{userDetail.directReports ? (
+							{directReports ? (
 								<MenuItem
 									className='reports-download'
 									onClick={() => {
@@ -282,7 +305,7 @@ export default function DownloadReports(props) {
 							) : (
 								<></>
 							)}
-							{userDetail.roleId === 1 ? (
+							{(userDetail.roleId === 2 || userDetail.roleId === 1) && isAssessmentReportsShow ? (
 								<MenuItem
 									className='reports-download'
 									onClick={() => {
@@ -299,10 +322,19 @@ export default function DownloadReports(props) {
 									)}
 									<Typography variant='button'>{t('assessmentQuickReport')}</Typography>
 								</MenuItem>
+							) : (userDetail.roleId === 2 || userDetail.roleId === 1) && !isAssessmentReportsShow ? (
+								<Tooltip title={t('assessmentReportMessage')} arrow>
+									<span className='disabled-reports'>
+										<MenuItem className='reports-download' disabled={true}>
+											<DownloadReportIcon />
+											<Typography variant='button'>{t('assessmentQuickReport')}</Typography>
+										</MenuItem>
+									</span>
+								</Tooltip>
 							) : (
 								<></>
 							)}
-							{userDetail.roleId === 1 ? (
+							{(userDetail.roleId === 2 || userDetail.roleId === 1) && isAssessmentReportsShow ? (
 								<MenuItem
 									className='reports-download'
 									onClick={() => {
@@ -319,6 +351,15 @@ export default function DownloadReports(props) {
 									)}
 									<Typography variant='button'>{t('assessmentDetailedReport')}</Typography>
 								</MenuItem>
+							) : (userDetail.roleId === 2 || userDetail.roleId === 1) && !isAssessmentReportsShow ? (
+								<Tooltip title={t('assessmentReportMessage')} arrow>
+									<span className='disabled-reports'>
+										<MenuItem className='reports-download' disabled={true}>
+											<DownloadReportIcon />
+											<Typography variant='button'>{t('assessmentDetailedReport')}</Typography>
+										</MenuItem>
+									</span>
+								</Tooltip>
 							) : (
 								<></>
 							)}
