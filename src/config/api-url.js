@@ -392,3 +392,4 @@ export const GET_TEAMS_BY_RECOG = `${okrConversation}/recognition/recognitionbyt
  */
 export const ASSESSMENT_QUICK_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-quick-report`;
 export const ASSESSMENT_DETAILED_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-detail-report`;
+export const USER_LIST_REPORT = `${FEEDBACK_BASE_URL}/Export/users-report`;
