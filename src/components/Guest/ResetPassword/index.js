@@ -24,10 +24,10 @@ export default function ResetPassword(props) {
 	const host = window.location.origin;
 
 	const impersonateUserDetail = getLocalStorageItem('impersonateUserDetail');
-	const urlParams = new URLSearchParams(getDecryptString(impersonateUserDetail));
+	const urlParams = impersonateUserDetail ? JSON.parse(getDecryptString(impersonateUserDetail)) : '';
 
-	let DecForgetPass = urlParams.get('ForgetPassword') ? urlParams.get('ForgetPassword') : null;
-	const emailID = urlParams.get('emailid') ? urlParams.get('emailid') : null;
+	let DecForgetPass = urlParams && urlParams.forgetPassword ? urlParams.forgetPassword : null;
+	const emailID = urlParams && urlParams.emailId ? urlParams.emailId : null;
 
 	let isResetLink = getLocalStorageItem('isResetLink');
 	if (DecForgetPass != null) {
@@ -41,8 +41,6 @@ export default function ResetPassword(props) {
 	// const emailID = userDetail.emailId ? userDetail.emailId : '';
 
 	useEffect(() => {
-		const tokenId = getLocalStorageItem('tokenId');
-		// if(!tokenId){alert(t('sessionExpired')); props.history.push(SECRET_LOGIN); }
 		let queryString = props.location.search.split('?id=');
 		let id = queryString[1] ? queryString[1] : '';
 		if (id !== '') {

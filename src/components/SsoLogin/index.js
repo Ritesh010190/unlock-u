@@ -60,6 +60,30 @@ export default function SsoLogin(props) {
 							empId &&
 							parseInt(empId) === resp.data.entity.employeeId
 						) {
+							const itemArray = redirectUrl.url.split('/');
+							let recognitionId = 0;
+							let commentDetailsId = 0;
+							if (itemArray.length > 0) {
+								recognitionId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+								setLocalStorageItem(
+									'recognitionHighlight',
+									JSON.stringify({
+										recognitionId: recognitionId,
+									})
+								);
+
+								if (itemArray.length > 1) {
+									commentDetailsId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+									setLocalStorageItem(
+										'recognitionCommentHighlight',
+										JSON.stringify({
+											recognitionId: recognitionId,
+											commentDetailsId: commentDetailsId,
+										})
+									);
+								}
+							}
+
 							history.push(RECOGNIZE);
 						} else {
 							//== if redirect url is set and redirection
