@@ -10,6 +10,7 @@ import { useDispatch } from 'react-redux';
 import {
 	performanceAssessmentDetailedStatusReport,
 	performanceAssessmentQuickStatusReport,
+	userListReport,
 } from '../../../action/common';
 import { getPerfomanceCycleListForDownloadReports } from '../../../action/perform';
 
@@ -20,7 +21,7 @@ export default function DownloadReports(props) {
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const { directReports, roleId } = userDetail || {};
+	const { directReports, roleId, isTeamLeader } = userDetail || {};
 
 	const progressRef = useRef();
 	const quarterRef = useRef();
@@ -35,6 +36,7 @@ export default function DownloadReports(props) {
 	const [progressReportData, setProgressReportData] = useState([]);
 	const [assessmentLoader, setAssessmentLoader] = useState(0);
 	const [isAssessmentReportsShow, setIsAssessmentReportsShow] = useState(false);
+	const [userListLoader, setUserListLoader] = useState(false);
 
 	useEffect(() => {
 		checkCycleDetails();
@@ -164,20 +166,42 @@ export default function DownloadReports(props) {
 			console.error(error);
 		}
 	};
+	const userListReportDownload = async () => {
+		try {
+			setUserListLoader(true);
+			const response = await dispatch(userListReport());
+			if (response) {
+				const defaultName = 'UserListReport.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			setUserListLoader(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
 
 	return (
 		<Fragment>
-			{roleId !== 1 && !directReports ? (
+			{/* {roleId !== 1 && !directReports ? (
 				<></>
-			) : (
-				<>
-					<Box className='reports-head'>
-						<Box className='reports-head-left'>
-							<Typography variant='h2'>{t('downloadReport')}</Typography>
-						</Box>
+			) : ( */}
+			<>
+				<Box className='reports-head'>
+					<Box className='reports-head-left'>
+						<Typography variant='h2'>{t('downloadReport')}</Typography>
 					</Box>
-					<Box className='reports-card col-full'>
-						<MenuList className='download-report-menu'>
+				</Box>
+				<Box className='reports-card col-full'>
+					<MenuList className='download-report-menu'>
+						{roleId === 1 || directReports || isTeamLeader ? (
 							<MenuItem className='reports-download' onClick={statusReport}>
 								<DownloadReportIcon />
 								{statusLoader && (
@@ -188,57 +212,48 @@ export default function DownloadReports(props) {
 									</Box>
 								)}
 								<Typography variant='button'>{t('statusReport')}</Typography>
-								{/* <CSVLink
-								data={statusReportData}
-								headers={[
-									{ key: 'employeeCode', label: 'Employee ID' },
-									{ key: 'firstName', label: 'Employee First Name' },
-									{ key: 'lastName', label: 'Employee Last Name' },
-									{ key: 'emailId', label: 'Mail Id' },
-									{ key: 'status', label: 'Status' },
-								]}
-								filename='Engagement_Report.csv'
-								style={{ display: 'none' }}
-								ref={statusRef}
-								target='_blank'
-							/> */}
 							</MenuItem>
-							{(userDetail.roleId === 2 || userDetail.roleId === 1) && (
-								<MenuItem className='reports-download' onClick={quarterReport}>
-									<DownloadReportIcon />
-									{quarterLoader && (
-										<Box className='spinner'>
-											<Box className='bounce1'></Box>
-											<Box className='bounce2'></Box>
-											<Box className='bounce3'></Box>
-										</Box>
-									)}
-									<Typography variant='button'>{t('quarterReport')}</Typography>
-									<CSVLink
-										data={quarterReportData}
-										headers={[
-											{ key: 'employeeId', label: 'Employee ID' },
-											{ key: 'firstName', label: 'Employee First Name' },
-											{ key: 'lastName', label: 'Employee Last Name' },
-											{ key: 'emailId', label: 'Email ID' },
-											{ key: 'reportingToFirstName', label: 'Reporting To First Name' },
-											{ key: 'reportingToLastName', label: 'Reporting To Last Name' },
-											{ key: 'objectiveName', label: 'Objective Name' },
-											{ key: 'objectiveScore', label: 'Objective Score' },
-											{ key: 'keyDescription', label: 'Key Description' },
-											{ key: 'keyStartDate', label: 'Key Start Date' },
-											{ key: 'keyDueDate', label: 'Key Due Date' },
-											{ key: 'keyScore', label: 'Key Score' },
-										]}
-										filename='Org_Progress_Report.csv'
-										style={{ display: 'none' }}
-										ref={quarterRef}
-										target='_blank'
-									/>
-								</MenuItem>
-							)}
+						) : (
+							<></>
+						)}
+						{userDetail.roleId === 2 || userDetail.roleId === 1 ? (
+							<MenuItem className='reports-download' onClick={quarterReport}>
+								<DownloadReportIcon />
+								{quarterLoader && (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								)}
+								<Typography variant='button'>{t('quarterReport')}</Typography>
+								<CSVLink
+									data={quarterReportData}
+									headers={[
+										{ key: 'employeeId', label: 'Employee ID' },
+										{ key: 'firstName', label: 'Employee First Name' },
+										{ key: 'lastName', label: 'Employee Last Name' },
+										{ key: 'emailId', label: 'Email ID' },
+										{ key: 'reportingToFirstName', label: 'Reporting To First Name' },
+										{ key: 'reportingToLastName', label: 'Reporting To Last Name' },
+										{ key: 'objectiveName', label: 'Objective Name' },
+										{ key: 'objectiveScore', label: 'Objective Score' },
+										{ key: 'keyDescription', label: 'Key Description' },
+										{ key: 'keyStartDate', label: 'Key Start Date' },
+										{ key: 'keyDueDate', label: 'Key Due Date' },
+										{ key: 'keyScore', label: 'Key Score' },
+									]}
+									filename='Org_Progress_Report.csv'
+									style={{ display: 'none' }}
+									ref={quarterRef}
+									target='_blank'
+								/>
+							</MenuItem>
+						) : (
+							<></>
+						)}
 
-							{/* <MenuItem className='reports-download' onClick={progressReport}>
+						{/* <MenuItem className='reports-download' onClick={progressReport}>
 							<DownloadReportIcon />
 							{progressLoader && (
 								<Box className='spinner'>
@@ -265,108 +280,130 @@ export default function DownloadReports(props) {
 								target='_blank'
 							/>
 						</MenuItem> */}
-							{directReports ? (
-								<MenuItem
-									className='reports-download'
-									onClick={() => {
-										feedbackReport(1);
-									}}
-								>
-									<DownloadReportIcon />
-									{feedbackLoader === 1 && (
-										<Box className='spinner'>
-											<Box className='bounce1'></Box>
-											<Box className='bounce2'></Box>
-											<Box className='bounce3'></Box>
-										</Box>
-									)}
-									<Typography variant='button'>{t('directPersonalFeedbackReport')}</Typography>
-								</MenuItem>
-							) : (
-								<></>
-							)}
-							{userDetail.roleId === 1 ? (
-								<MenuItem
-									className='reports-download'
-									onClick={() => {
-										feedbackReport(2);
-									}}
-								>
-									<DownloadReportIcon />
-									{feedbackLoader === 2 && (
-										<Box className='spinner'>
-											<Box className='bounce1'></Box>
-											<Box className='bounce2'></Box>
-											<Box className='bounce3'></Box>
-										</Box>
-									)}
-									<Typography variant='button'>{t('orgPersonalFeedbackReport')}</Typography>
-								</MenuItem>
-							) : (
-								<></>
-							)}
-							{(userDetail.roleId === 2 || userDetail.roleId === 1) && isAssessmentReportsShow ? (
-								<MenuItem
-									className='reports-download'
-									onClick={() => {
-										performanceAssessmentReport(1);
-									}}
-								>
-									<DownloadReportIcon />
-									{assessmentLoader === 1 && (
-										<Box className='spinner'>
-											<Box className='bounce1'></Box>
-											<Box className='bounce2'></Box>
-											<Box className='bounce3'></Box>
-										</Box>
-									)}
-									<Typography variant='button'>{t('assessmentQuickReport')}</Typography>
-								</MenuItem>
-							) : (userDetail.roleId === 2 || userDetail.roleId === 1) && !isAssessmentReportsShow ? (
-								<Tooltip title={t('assessmentReportMessage')} arrow>
-									<span className='disabled-reports'>
-										<MenuItem className='reports-download' disabled={true}>
-											<DownloadReportIcon />
-											<Typography variant='button'>{t('assessmentQuickReport')}</Typography>
-										</MenuItem>
-									</span>
-								</Tooltip>
-							) : (
-								<></>
-							)}
-							{(userDetail.roleId === 2 || userDetail.roleId === 1) && isAssessmentReportsShow ? (
-								<MenuItem
-									className='reports-download'
-									onClick={() => {
-										performanceAssessmentReport(2);
-									}}
-								>
-									<DownloadReportIcon />
-									{assessmentLoader === 2 && (
-										<Box className='spinner'>
-											<Box className='bounce1'></Box>
-											<Box className='bounce2'></Box>
-											<Box className='bounce3'></Box>
-										</Box>
-									)}
-									<Typography variant='button'>{t('assessmentDetailedReport')}</Typography>
-								</MenuItem>
-							) : (userDetail.roleId === 2 || userDetail.roleId === 1) && !isAssessmentReportsShow ? (
-								<Tooltip title={t('assessmentReportMessage')} arrow>
-									<span className='disabled-reports'>
-										<MenuItem className='reports-download' disabled={true}>
-											<DownloadReportIcon />
-											<Typography variant='button'>{t('assessmentDetailedReport')}</Typography>
-										</MenuItem>
-									</span>
-								</Tooltip>
-							) : (
-								<></>
-							)}
-						</MenuList>
-					</Box>
-				</>
-			)}
+						{directReports ? (
+							<MenuItem
+								className='reports-download'
+								onClick={() => {
+									feedbackReport(1);
+								}}
+							>
+								<DownloadReportIcon />
+								{feedbackLoader === 1 && (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								)}
+								<Typography variant='button'>{t('directPersonalFeedbackReport')}</Typography>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+						{roleId === 1 ? (
+							<MenuItem
+								className='reports-download'
+								onClick={() => {
+									feedbackReport(2);
+								}}
+							>
+								<DownloadReportIcon />
+								{feedbackLoader === 2 && (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								)}
+								<Typography variant='button'>{t('orgPersonalFeedbackReport')}</Typography>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+						{(directReports || roleId === 1 || roleId === 2) && isAssessmentReportsShow ? (
+							<MenuItem
+								className='reports-download'
+								onClick={() => {
+									performanceAssessmentReport(1);
+								}}
+							>
+								<DownloadReportIcon />
+								{assessmentLoader === 1 && (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								)}
+								<Typography variant='button'>{t('assessmentQuickReport')}</Typography>
+							</MenuItem>
+						) : (directReports || roleId === 1 || roleId === 2) && !isAssessmentReportsShow ? (
+							<Tooltip title={t('assessmentReportMessage')} arrow>
+								<span className='disabled-reports'>
+									<MenuItem className='reports-download' disabled={true}>
+										<DownloadReportIcon />
+										<Typography variant='button'>{t('assessmentQuickReport')}</Typography>
+									</MenuItem>
+								</span>
+							</Tooltip>
+						) : (
+							<></>
+						)}
+						{(directReports || roleId === 1 || roleId === 2) && isAssessmentReportsShow ? (
+							<MenuItem
+								className='reports-download'
+								onClick={() => {
+									performanceAssessmentReport(2);
+								}}
+							>
+								<DownloadReportIcon />
+								{assessmentLoader === 2 && (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								)}
+								<Typography variant='button'>{t('assessmentDetailedReport')}</Typography>
+							</MenuItem>
+						) : (directReports || roleId === 1 || roleId === 2) && !isAssessmentReportsShow ? (
+							<Tooltip title={t('assessmentReportMessage')} arrow>
+								<span className='disabled-reports'>
+									<MenuItem className='reports-download' disabled={true}>
+										<DownloadReportIcon />
+										<Typography variant='button'>{t('assessmentDetailedReport')}</Typography>
+									</MenuItem>
+								</span>
+							</Tooltip>
+						) : (
+							<></>
+						)}
+						{roleId === 1 ? (
+							<MenuItem
+								className='reports-download'
+								onClick={() => {
+									userListReportDownload();
+								}}
+							>
+								<DownloadReportIcon />
+								{userListLoader ? (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								) : (
+									<></>
+								)}
+								<Typography variant='button'>{t('orgUserListReport')}</Typography>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+					</MenuList>
+				</Box>
+			</>
+			{/* )} */}
 		</Fragment>
 	);
 }

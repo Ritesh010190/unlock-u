@@ -43,7 +43,7 @@ export const ReportTabs: React.FC<any> = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-	const { directReports, roleId } = userDetail || {};
+	const { directReports, roleId, isTeamLeader } = userDetail || {};
 	// const loggedInUserDetail = getUserDetails();
 
 	const handleClick = (event: any) => {
@@ -107,13 +107,15 @@ export const ReportTabs: React.FC<any> = (props) => {
 				/>
 				{/* )} */}
 				{/* <Tab icon={<ReportsIcon />} label={'Reports Part 2'} value={3} {...a11yProps(3)} /> */}
-				{roleId === 1 && directReports && (
+				{isTeamLeader || directReports || roleId === 1 || roleId === 2 ? (
 					<Tab
 						//icon={<DownloadIcon />}
 						label={t('downloadableReports')}
 						value={3}
 						{...a11yProps(3)}
 					/>
+				) : (
+					<></>
 				)}
 			</Tabs>
 			<PopperMenu
