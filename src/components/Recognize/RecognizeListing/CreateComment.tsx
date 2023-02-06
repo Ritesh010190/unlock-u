@@ -76,9 +76,9 @@ export const CreateComment = (props: any) => {
 			if (response.data.pagingInfo?.pageIndex === 1) {
 				setCommentsListData(response.data.entity.commentDetailResponses);
 			} else {
-				if (response.data.entity.commentDetailResponses) {
+				if (response.data.entity.commentDetailResponses && response.data.pagingInfo?.pageIndex > 1) {
 					setCommentsListData([...commentsListData, ...response.data.entity.commentDetailResponses]);
-				} else if (response.data.entity.commentDetailResponses === null) {
+				} else if (response.data.entity.commentDetailResponses === null || response.data.entity.commentDetailResponses.length === 0) {
 					setCommentsListData([]);
 				}
 			}

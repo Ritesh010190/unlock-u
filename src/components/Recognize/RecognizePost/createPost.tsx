@@ -36,6 +36,7 @@ import { EmployeeSearch } from './EmployeeSearch';
 import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
 import { useSnackbar } from 'notistack';
 import { removeLocalStorageItem } from '../../../services/StorageService';
+import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const CreatePost = (props: any) => {
 	const { recognizeData } = props;
@@ -51,6 +52,7 @@ export const CreatePost = (props: any) => {
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
 	const { t } = useTranslation();
+	const [modalOpen, setModalOpen] = useState<any>({ open: false, message: '' });
 
 	useEffect(() => {
 		if (recognizeData && recognizeData.recognitionId) {
@@ -135,6 +137,11 @@ export const CreatePost = (props: any) => {
 				recognitionImageRequests: [],
 				recognitionEmployeeTags: [],
 			};
+			if (recognizeData && recognizeData.recognitionId) {
+				if(recognizeData.message !== data.message || recognizeData.recognitionCategoryTypeId !== data.recognitionCategoryTypeId){
+					data.IsContentChange = true;
+				}
+			}
 			const elem = document.createElement('span');
 			elem.innerHTML = data.message;
 			let tagged = elem.getElementsByClassName('tagged-name');
@@ -187,6 +194,16 @@ export const CreatePost = (props: any) => {
 					setFocussed(false);
 				}
 				setSaveClicked(false);
+			} else {
+				setSaveClicked(false);
+				if (response?.data?.messageList.BlockedWords) {
+					setModalOpen({ open: true, message: response?.data?.messageList.BlockedWords });
+				} else {
+					enqueueSnackbar(response?.data?.messageList.message, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
 			}
 		}
 	};
@@ -222,6 +239,11 @@ export const CreatePost = (props: any) => {
 			resetForm({});
 		}
 		props.setEditRecognizationId && props.setEditRecognizationId(0);
+	};
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+
+		setModalOpen({ open: false, message: '' });
 	};
 	return (
 		<Box className='recog-create-post-wall'>
@@ -316,6 +338,15 @@ export const CreatePost = (props: any) => {
 					</>
 				)}
 			</Box>
+			{modalOpen.open && (
+				<DialogComponent
+					module='information'
+					message={modalOpen.message}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpen.open}
+					isCancel={true}
+				/>
+			)}
 		</Box>
 	);
 };

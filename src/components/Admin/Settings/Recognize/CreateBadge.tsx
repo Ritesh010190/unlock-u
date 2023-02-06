@@ -146,7 +146,10 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 				IsActive: true,
 				CategoryTypeId: 1,
 			});
+			setTeamData({ formFile: '', imageName: '' });
+			setUploadedImage('');
 			setImage('');
+			setFormError({});
 		}
 	};
 

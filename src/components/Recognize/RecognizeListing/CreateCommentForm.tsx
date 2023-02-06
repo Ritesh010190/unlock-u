@@ -26,6 +26,7 @@ import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search'
 import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { useSnackbar } from 'notistack';
+import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const CreateCommentForm = (props: any) => {
 	const { t } = useTranslation();
@@ -34,6 +35,7 @@ export const CreateCommentForm = (props: any) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const [imageList, setImageList] = useState<any[]>([]);
 	const [saveClicked, setSaveClicked] = React.useState<boolean>(false);
+	const [modalOpen, setModalOpen] = useState<any>({ open: false, message: '' });
 
 	useEffect(() => {
 		if (props.commentsData && props.commentsData.commentDetailsId) {
@@ -44,28 +46,27 @@ export const CreateCommentForm = (props: any) => {
 		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));
 	};
 	const saveComment = async () => {
-		
 		if (postText) {
-			setSaveClicked(true)
+			setSaveClicked(true);
 			let data: any = {
 				commentDetailsId:
 					props.commentsData && props.commentsData.commentDetailsId ? props.commentsData.commentDetailsId : 0,
 				comments: postText,
 				moduleDetailsId: props.recognitionId,
 				recognitionImageRequests: [],
-				recognitionEmployeeTags: []
+				recognitionEmployeeTags: [],
 			};
 			const elem = document.createElement('span');
-            elem.innerHTML = data.comments;
-            let tagged = elem.getElementsByClassName('tagged-name');
-            for (let i = 0; i < tagged.length; i++) {
-                let employeeId: any = tagged[i].getAttribute('rel');
-                if (employeeId) {
-                    data.recognitionEmployeeTags.push({
-                        employeeId: parseInt(employeeId),
-                    });
-                }
-            }
+			elem.innerHTML = data.comments;
+			let tagged = elem.getElementsByClassName('tagged-name');
+			for (let i = 0; i < tagged.length; i++) {
+				let employeeId: any = tagged[i].getAttribute('rel');
+				if (employeeId) {
+					data.recognitionEmployeeTags.push({
+						employeeId: parseInt(employeeId),
+					});
+				}
+			}
 			imageList.forEach((value: any) => {
 				if (postText.includes(value.filePath)) {
 					data.recognitionImageRequests.push({
@@ -77,16 +78,31 @@ export const CreateCommentForm = (props: any) => {
 			let response: any = await dispatch(saveCommentsPost(data));
 			if (response.data.status === Enums.STATUS_SUCCESS) {
 				dispatch(showLoader(false));
-				props.getAllOrgRecognize(1,10,props.isMyPost);
+				props.getAllOrgRecognize(1, 10, props.isMyPost);
 				props.getComments();
 				setPostText('');
 				enqueueSnackbar(response?.data?.messageList?.messageSuccess, {
 					variant: 'success',
 					autoHideDuration: 5000,
 				});
-				setSaveClicked(false)
+				setSaveClicked(false);
+			} else {
+				setSaveClicked(false);
+				if (response?.data?.messageList.BlockedWords) {
+					setModalOpen({ open: true, message: response?.data?.messageList.BlockedWords });
+				} else {
+					enqueueSnackbar(response?.data?.messageList.message, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
 			}
 		}
+	};
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+
+		setModalOpen({ open: false, message: '' });
 	};
 	return (
 		<>
@@ -120,9 +136,23 @@ export const CreateCommentForm = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='recog-add-post-action'>
-					<OKRButton className='btn-primary' text={'Post'} handleClick={saveComment} disabled={!postText || saveClicked ? true :false} />
+					<OKRButton
+						className='btn-primary'
+						text={'Post'}
+						handleClick={saveComment}
+						disabled={!postText || saveClicked ? true : false}
+					/>
 				</Box>
 			</Box>
+			{modalOpen.open && (
+				<DialogComponent
+					module='information'
+					message={modalOpen.message}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpen.open}
+					isCancel={true}
+				/>
+			)}
 		</>
 	);
 };

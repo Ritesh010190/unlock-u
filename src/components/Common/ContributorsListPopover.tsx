@@ -63,6 +63,8 @@ interface ContributorDetailsProps {
 	currencyId?: any;
 	popoverNoModifiers?: any;
 	actionLevel?: any;
+	emailId?: any;
+	fullEmailId?: boolean;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -92,6 +94,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		actionLevel,
 		handlePraise,
 		krObj,
+		fullEmailId = false,
 	} = props;
 
 	const handleClose = () => {
@@ -106,7 +109,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 	const userDetail = getUserDetails();
 	const loggedInUserDetail = currentUser ? currentUser : userDetail;
-	const okrOwnerInfo = okr?.contributors && okr?.contributors.length > 0 ? okr?.contributors[0]?.designation : '';
+	const okrOwnerInfo = okr?.contributors && okr?.contributors.length > 0 ? okr?.contributors[0]?.emailId : '';
 
 	const getScoreDetails = (kr: any) => {
 		const { color } = getOkrProgressDetails({
@@ -121,7 +124,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		const krUpdate = props.showTarget ? kr.updatedOn && kr.contributorsContribution !== 0 : kr.updatedOn;
 		return (
 			<Box className='contributordetails-right'>
-				{(
+				{
 					<>
 						{krUpdate ? (
 							<Box className='kr-recognition'>
@@ -196,7 +199,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							</Fragment>
 						) : null}
 					</>
-				)}
+				}
 			</Box>
 		);
 	};
@@ -413,7 +416,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 													)
 												}
 											/>
-											{props.viewType === 'okrList' ? (
+											{fullEmailId === true ? (
+												<>
+													<Typography variant='subtitle2'>{okrOwnerInfo}</Typography>
+													<Typography variant='subtitle2'>{loginUserAvatar?.emailId}</Typography>
+												</>
+											) : props.viewType === 'okrList' ? (
 												okrOwnerInfo && okrOwnerInfo.length > 25 ? (
 													<Tooltip title={okrOwnerInfo} arrow>
 														<Typography variant='subtitle2'>{okrOwnerInfo.substring(0, 25) + '...'}</Typography>
@@ -421,14 +429,14 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												) : (
 													<Typography variant='subtitle2'>{okrOwnerInfo}</Typography>
 												)
-											) : loginUserAvatar?.designation && loginUserAvatar?.designation.length > 25 ? (
-												<Tooltip title={loginUserAvatar.designation} arrow>
+											) : loginUserAvatar?.emailId && loginUserAvatar?.emailId.length > 25 ? (
+												<Tooltip title={loginUserAvatar.emailId} arrow>
 													<Typography variant='subtitle2'>
-														{loginUserAvatar.designation.substring(0, 25) + '...'}
+														{loginUserAvatar.emailId.substring(0, 25) + '...'}
 													</Typography>
 												</Tooltip>
 											) : (
-												<Typography variant='subtitle2'>{loginUserAvatar?.designation}</Typography>
+												<Typography variant='subtitle2'>{loginUserAvatar?.emailId}</Typography>
 											)}
 										</Box>
 									</Box>
@@ -475,73 +483,118 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															</Avatar>
 														)}
 													</ListItemAvatar>
-													<Box className='contributor-info'>
-														<ListItemText
-															className='contributor-name'
-															primary={
-																props.showTarget &&
-																item?.firstName &&
-																item?.lastName &&
-																(item?.firstName + item?.lastName).length > 15 ? (
-																	<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
-																		<Typography className='tooltip-text' component='span' variant='h4'>
-																			{item?.firstName + ' ' + item?.lastName}
-																		</Typography>
-																	</Tooltip>
-																) : item?.firstName &&
-																  item?.lastName &&
-																  (item?.firstName + item?.lastName).length > 15 ? (
-																	<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
-																		<Typography className='tooltip-text' component='span' variant='h4'>
-																			{item?.firstName + ' ' + item?.lastName}
-																		</Typography>
-																	</Tooltip>
-																) : (
+													{fullEmailId === true ? (
+														<Box className='contributor-info'>
+															<ListItemText
+																className='contributor-name'
+																primary={
 																	<Typography variant='h4'>
 																		{item?.firstName} {item?.lastName}
 																	</Typography>
-																)
-															}
-															secondary={`${
-																Boolean(item?.userType) || item?.userType === '' || item?.userType === null
-																	? item.userType === null
-																		? ''
-																		: item.userType
-																	: item.employeeId === loggedInUserDetail.employeeId
-																	? 'Owner'
-																	: ''
-															}`}
-														/>
-														{item?.designation && item?.designation.length > 25 ? (
-															<Tooltip title={item.designation} arrow>
-																<Typography variant='subtitle2'>{item.designation.substring(0, 25) + '...'}</Typography>
-															</Tooltip>
-														) : (
-															<Typography variant='subtitle2'>{item?.designation}</Typography>
-														)}
-														{showTeamDetails && item.teamName && (
-															<Box className='teams-chips'>
-																{item?.isExternal && (
-																	<Tooltip title={t('externalContributorTooltip')} arrow>
-																		<span className='external-link'>
-																			{' '}
-																			<ExternalContributorIcon />{' '}
-																		</span>
+																}
+																secondary={`${
+																	Boolean(item?.userType) || item?.userType === '' || item?.userType === null
+																		? item.userType === null
+																			? ''
+																			: item.userType
+																		: item.employeeId === loggedInUserDetail.employeeId
+																		? 'Owner'
+																		: ''
+																}`}
+															/>
+															<Typography variant='subtitle2'>{item?.emailId}</Typography>
+															{showTeamDetails && item.teamName && (
+																<Box className='teams-chips'>
+																	{item?.isExternal && (
+																		<Tooltip title={t('externalContributorTooltip')} arrow>
+																			<span className='external-link'>
+																				{' '}
+																				<ExternalContributorIcon />{' '}
+																			</span>
+																		</Tooltip>
+																	)}
+																	<Tooltip title={item.teamName} arrow>
+																		<Chip
+																			className='chip'
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																				color: getRandomColor(item?.colorCode),
+																			}}
+																			label={item.teamName}
+																		/>
 																	</Tooltip>
-																)}
-																<Tooltip title={item.teamName} arrow>
-																	<Chip
-																		className='chip'
-																		style={{
-																			backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																			color: getRandomColor(item?.colorCode),
-																		}}
-																		label={item.teamName}
-																	/>
+																</Box>
+															)}
+														</Box>
+													) : (
+														<Box className='contributor-info'>
+															<ListItemText
+																className='contributor-name'
+																primary={
+																	props.showTarget &&
+																	item?.firstName &&
+																	item?.lastName &&
+																	(item?.firstName + item?.lastName).length > 15 ? (
+																		<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																			<Typography className='tooltip-text' component='span' variant='h4'>
+																				{item?.firstName + ' ' + item?.lastName}
+																			</Typography>
+																		</Tooltip>
+																	) : item?.firstName &&
+																	  item?.lastName &&
+																	  (item?.firstName + item?.lastName).length > 15 ? (
+																		<Tooltip title={item?.firstName + ' ' + item?.lastName} arrow>
+																			<Typography className='tooltip-text' component='span' variant='h4'>
+																				{item?.firstName + ' ' + item?.lastName}
+																			</Typography>
+																		</Tooltip>
+																	) : (
+																		<Typography variant='h4'>
+																			{item?.firstName} {item?.lastName}
+																		</Typography>
+																	)
+																}
+																secondary={`${
+																	Boolean(item?.userType) || item?.userType === '' || item?.userType === null
+																		? item.userType === null
+																			? ''
+																			: item.userType
+																		: item.employeeId === loggedInUserDetail.employeeId
+																		? 'Owner'
+																		: ''
+																}`}
+															/>
+															{item?.emailId && item?.emailId.length > 25 ? (
+																<Tooltip title={item.emailId} arrow>
+																	<Typography variant='subtitle2'>{item.emailId.substring(0, 25) + '...'}</Typography>
 																</Tooltip>
-															</Box>
-														)}
-													</Box>
+															) : (
+																<Typography variant='subtitle2'>{item?.emailId}</Typography>
+															)}
+															{showTeamDetails && item.teamName && (
+																<Box className='teams-chips'>
+																	{item?.isExternal && (
+																		<Tooltip title={t('externalContributorTooltip')} arrow>
+																			<span className='external-link'>
+																				{' '}
+																				<ExternalContributorIcon />{' '}
+																			</span>
+																		</Tooltip>
+																	)}
+																	<Tooltip title={item.teamName} arrow>
+																		<Chip
+																			className='chip'
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																				color: getRandomColor(item?.colorCode),
+																			}}
+																			label={item.teamName}
+																		/>
+																	</Tooltip>
+																</Box>
+															)}
+														</Box>
+													)}
 												</Box>
 												{props.showTarget && (
 													<Box className='contributordetails-middle'>
@@ -592,44 +645,77 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																	</Avatar>
 																)}
 															</Box>
-															<Box className='user-info-details'>
-																<ListItemText
-																	className='contributor-name'
-																	primary={
-																		<Typography variant='h4'>
-																			{item.firstName} {item.lastName}
-																		</Typography>
-																	}
-																	secondary={`${
-																		Boolean(item?.userType) || item?.userType === '' || item?.userType === null
-																			? item.userType === null
-																				? ''
-																				: item.userType
-																			: ''
-																	}`}
-																/>
-																{item?.designation && item?.designation.length > 25 ? (
-																	<Tooltip title={item.designation} arrow>
-																		<Typography variant='subtitle2'>
-																			{item.designation.substring(0, 25) + '...'}
-																		</Typography>
-																	</Tooltip>
-																) : (
-																	<Typography variant='subtitle2'>{item?.designation}</Typography>
-																)}
-																<Box className='teams-chips'>
-																	<Tooltip title={item.teamName} arrow>
-																		<Chip
-																			className='chip'
-																			style={{
-																				backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
-																				color: getRandomColor(item?.colorCode),
-																			}}
-																			label={item.teamName}
-																		/>
-																	</Tooltip>
+															{fullEmailId === true ? (
+																<Box className='user-info-details'>
+																	<ListItemText
+																		className='contributor-name'
+																		primary={
+																			<Typography variant='h4'>
+																				{item.firstName} {item.lastName}
+																			</Typography>
+																		}
+																		secondary={`${
+																			Boolean(item?.userType) || item?.userType === '' || item?.userType === null
+																				? item.userType === null
+																					? ''
+																					: item.userType
+																				: ''
+																		}`}
+																	/>
+																	<Typography variant='subtitle2'>{item?.emailId}</Typography>
+																	<Box className='teams-chips'>
+																		<Tooltip title={item.teamName} arrow>
+																			<Chip
+																				className='chip'
+																				style={{
+																					backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																					color: getRandomColor(item?.colorCode),
+																				}}
+																				label={item.teamName}
+																			/>
+																		</Tooltip>
+																	</Box>
 																</Box>
-															</Box>
+															) : (
+																<Box className='user-info-details'>
+																	<ListItemText
+																		className='contributor-name'
+																		primary={
+																			<Typography variant='h4'>
+																				{item.firstName} {item.lastName}
+																			</Typography>
+																		}
+																		secondary={`${
+																			Boolean(item?.userType) || item?.userType === '' || item?.userType === null
+																				? item.userType === null
+																					? ''
+																					: item.userType
+																				: ''
+																		}`}
+																	/>
+																	{item?.emailId && item?.emailId.length > 25 ? (
+																		<Tooltip title={item.emailId} arrow>
+																			<Typography variant='subtitle2'>
+																				{item.emailId.substring(0, 25) + '...'}
+																			</Typography>
+																		</Tooltip>
+																	) : (
+																		<Typography variant='subtitle2'>{item?.emailId}</Typography>
+																	)}
+																	<Box className='teams-chips'>
+																		<Tooltip title={item.teamName} arrow>
+																			<Chip
+																				className='chip'
+																				style={{
+																					backgroundColor: getRandomBackgroundColor(item?.backGroundColorCode),
+																					color: getRandomColor(item?.colorCode),
+																				}}
+																				label={item.teamName}
+																			/>
+																		</Tooltip>
+																	</Box>
+																</Box>
+															)}
 														</Box>
 													</Box>
 													{props.viewType !== 'okrList' && getScoreDetails(item)}

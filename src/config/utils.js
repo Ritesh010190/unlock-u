@@ -1083,7 +1083,13 @@ export const objDiff = (arrayObj1, arrayObj2) => {
 };
 
 export const isTrialVersion = () => {
-	let tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	let data = getLocalStorageItem('TenantData');
+	if (data === undefined || data === 'undefined') {
+		localStorage.clear();
+		window.location.reload();
+		return false;
+	}
+	let tenantData = JSON.parse(data || '{}');
 	if (Object.keys(tenantData).length && tenantData && !tenantData?.isLicensed) {
 		return true;
 	}
