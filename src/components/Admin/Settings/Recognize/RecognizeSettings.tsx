@@ -302,223 +302,227 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 					<LinearLoader data={true} />
 				</Box>
 			)}
-			<Box className='admin-tabpanel-head-right'>
-				<Box>
-					{totalUser ? (
-						<TablePagination
-							component='div'
-							className='user-list-pagination'
-							count={totalUser}
-							page={pageIndex > 1 ? pageIndex - 1 : 0}
-							onChangePage={handleChangePage}
-							onPageChange={handleChangePage}
-							rowsPerPage={pageSize}
-							onRowsPerPageChange={handleChangeRowsPerPage}
-							SelectProps={{
-								MenuProps: {
-									PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
-								},
-							}}
-						/>
-					) : (
-						<></>
-					)}
-				</Box>
-				<Box className='user-search'>
-					<TextField
-						className='search-text-field'
-						id='user-src-field'
-						placeholder={t('searchPeople')}
-						fullWidth
-						value={searchValue}
-						onChange={(e) => handleChange(e)}
-						onKeyDown={(e) => searchClicked(e)}
-						InputProps={{
-							startAdornment: (
-								<InputAdornment position='start'>
-									<SearchIcon />
-								</InputAdornment>
-							),
-						}}
-					/>
-					{searchTextArray && searchTextArray.length > 0 ? (
-						<Box className='user-search-chip'>
-							<List>
-								{searchTextArray.map((text: any, idx) => {
-									if (idx < 3) {
-										return (
-											<ListItem key={`user${text}${idx}`}>
-												{text.length > 20 ? (
-													<Tooltip title={text} arrow>
-														<Chip
-															label={text.substring(0, 20) + '...'}
-															onDelete={(e) => clearSearch(text)}
-															deleteIcon={
-																<span>
-																	<CrossIcon />
-																</span>
-															}
-														/>
-													</Tooltip>
-												) : (
-													<Chip
-														label={text}
-														onDelete={(e) => clearSearch(text)}
-														deleteIcon={
-															<span>
-																<CrossIcon />
-															</span>
-														}
-													/>
-												)}
-											</ListItem>
-										);
-									}
-								})}
-								{searchTextArray && searchTextArray.length > 3 && (
-									<>
-										<ListItem
-											className='search-more'
-											id='src-more'
-											aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
-											aria-haspopup='true'
-											onMouseOver={handleUserOpen}
-											onMouseLeave={handleUserClose}
-										>
-											<Typography>{searchTextArray.length - 3}+</Typography>
-											<UserSearchListPopover
-												{...props}
-												open={openUserSearch}
-												setOpen={setOpenUserSearch}
-												anchorEl={anchorElUserSearch}
-												setAnchorEl={setAnchorElUserSearch}
-												searchTextArray={searchTextArray}
-												clearSearch={clearSearch}
-											/>
-										</ListItem>
-										<ListItem className='clear-all'>
-											<OKRButton
-												className='btn-link'
-												id='clear-all'
-												handleClick={() => clearSearch('all')}
-												text={'Clear All'}
-											></OKRButton>
-										</ListItem>
-									</>
-								)}
-							</List>
+			<Box className='admin-tabpanel-inner'>
+				<Box className='admin-tabpanel-head'>
+					<Box className='admin-tabpanel-head-left'></Box>
+					<Box className='admin-tabpanel-head-right'>
+						<Box>
+							{totalUser ? (
+								<TablePagination
+									component='div'
+									className='user-list-pagination'
+									count={totalUser}
+									page={pageIndex > 1 ? pageIndex - 1 : 0}
+									onChangePage={handleChangePage}
+									onPageChange={handleChangePage}
+									rowsPerPage={pageSize}
+									onRowsPerPageChange={handleChangeRowsPerPage}
+									SelectProps={{
+										MenuProps: {
+											PopoverClasses: { paper: 'okr-default-dropdown user-number-dropdown' },
+										},
+									}}
+								/>
+							) : (
+								<></>
+							)}
 						</Box>
-					) : (
-						<></>
-					)}
+						<Box className='user-search'>
+							<TextField
+								className='search-text-field'
+								id='user-src-field'
+								placeholder={t('searchPeople')}
+								fullWidth
+								value={searchValue}
+								onChange={(e) => handleChange(e)}
+								onKeyDown={(e) => searchClicked(e)}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											<SearchIcon />
+										</InputAdornment>
+									),
+								}}
+							/>
+							{searchTextArray && searchTextArray.length > 0 ? (
+								<Box className='user-search-chip'>
+									<List>
+										{searchTextArray.map((text: any, idx) => {
+											if (idx < 3) {
+												return (
+													<ListItem key={`user${text}${idx}`}>
+														{text.length > 20 ? (
+															<Tooltip title={text} arrow>
+																<Chip
+																	label={text.substring(0, 20) + '...'}
+																	onDelete={(e) => clearSearch(text)}
+																	deleteIcon={
+																		<span>
+																			<CrossIcon />
+																		</span>
+																	}
+																/>
+															</Tooltip>
+														) : (
+															<Chip
+																label={text}
+																onDelete={(e) => clearSearch(text)}
+																deleteIcon={
+																	<span>
+																		<CrossIcon />
+																	</span>
+																}
+															/>
+														)}
+													</ListItem>
+												);
+											}
+										})}
+										{searchTextArray && searchTextArray.length > 3 && (
+											<>
+												<ListItem
+													className='search-more'
+													id='src-more'
+													aria-owns={openUserSearch ? 'mouse-over-popover' : undefined}
+													aria-haspopup='true'
+													onMouseOver={handleUserOpen}
+													onMouseLeave={handleUserClose}
+												>
+													<Typography>{searchTextArray.length - 3}+</Typography>
+													<UserSearchListPopover
+														{...props}
+														open={openUserSearch}
+														setOpen={setOpenUserSearch}
+														anchorEl={anchorElUserSearch}
+														setAnchorEl={setAnchorElUserSearch}
+														searchTextArray={searchTextArray}
+														clearSearch={clearSearch}
+													/>
+												</ListItem>
+												<ListItem className='clear-all'>
+													<OKRButton
+														className='btn-link'
+														id='clear-all'
+														handleClick={() => clearSearch('all')}
+														text={'Clear All'}
+													></OKRButton>
+												</ListItem>
+											</>
+										)}
+									</List>
+								</Box>
+							) : (
+								<></>
+							)}
+						</Box>
+					</Box>
 				</Box>
-			</Box>
-			<Box className='okr-list-panel-head'>
-				<List component='ul'>
-					<ListItem className='recognize-col1'>
-						<Typography
-							onClick={(e) => sortUserList(e, 'name')}
-							variant='body2'
-							className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-							id={'badge-name'}
-						>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('badgeName')}</span>
-							</span>
-						</Typography>
-					</ListItem>
-					<ListItem className='recognize-col2'>
-						<Typography variant='body2' className='sort-title' id={'category'}>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('categoryLevel')}</span>
-							</span>
-						</Typography>
-					</ListItem>
-					<ListItem className='recognize-col3'>
-						<Typography variant='body2' className='sort-title' id={'allow-to-post-by'}>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('allowToPostBy')}</span>
-							</span>
-						</Typography>
-					</ListItem>
-					<ListItem className='recognize-col4'>
-						<Typography variant='body2' className='sort-title' id={'status'}>
-							<span className='sortable-label'>
-								<span className='txt-wrap'>{t('statusLabel')}</span>
-							</span>
-						</Typography>
-					</ListItem>
-				</List>
-			</Box>
-			<Box className='recognize-listing-area'>
-				{badgesListData.length > 0 &&
-					badgesListData.map((manageBadgesData: any) => {
-						return (
-							<Box
-								className='recognize-listing-content'
-								key={`badge_item_index_${manageBadgesData?.recognitionCategoryId}`}
+				<Box className='okr-list-panel-head'>
+					<List component='ul'>
+						<ListItem className='recognize-col1'>
+							<Typography
+								onClick={(e) => sortUserList(e, 'name')}
+								variant='body2'
+								className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+								id={'badge-name'}
 							>
-								<List component='ul'>
-									<ListItem className='recognize-col1'>
-										<Box className='recognize-badge-details'>
-											<Box className='badge-icon'>
-												<img src={manageBadgesData.filePath} alt='Thank You' />
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('badgeName')}</span>
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='recognize-col2'>
+							<Typography variant='body2' className='sort-title' id={'category'}>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('categoryLevel')}</span>
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='recognize-col3'>
+							<Typography variant='body2' className='sort-title' id={'allow-to-post-by'}>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('allowToPostBy')}</span>
+								</span>
+							</Typography>
+						</ListItem>
+						<ListItem className='recognize-col4'>
+							<Typography variant='body2' className='sort-title' id={'status'}>
+								<span className='sortable-label'>
+									<span className='txt-wrap'>{t('statusLabel')}</span>
+								</span>
+							</Typography>
+						</ListItem>
+					</List>
+				</Box>
+				<Box className='recognize-listing-area'>
+					{badgesListData.length > 0 &&
+						badgesListData.map((manageBadgesData: any) => {
+							return (
+								<Box
+									className='recognize-listing-content'
+									key={`badge_item_index_${manageBadgesData?.recognitionCategoryId}`}
+								>
+									<List component='ul'>
+										<ListItem className='recognize-col1'>
+											<Box className='recognize-badge-details'>
+												<Box className='badge-icon'>
+													<img src={manageBadgesData.filePath} alt='Thank You' />
+												</Box>
+												<Box className='badge-name'>
+													<Typography>{manageBadgesData.name}</Typography>
+												</Box>
 											</Box>
-											<Box className='badge-name'>
-												<Typography>{manageBadgesData.name}</Typography>
+											{manageBadgesData?.isDefault ? (
+												<></>
+											) : (
+												<Box className='recognize-badge-actions'>
+													<OKRButton icon={<EditIcon />} title={t('editLabel')} />
+													<OKRButton
+														handleClick={(e) => deleteSelectBadge(e, manageBadgesData)}
+														icon={<DeleteIcon />}
+														title={t('delete')}
+													/>
+												</Box>
+											)}
+										</ListItem>
+										<ListItem className='recognize-col2'>
+											<Box className='recognize-review-status'>
+												{manageBadgesData.isDefault ? (
+													<Chip label={t('defaultLable')} />
+												) : (
+													<Chip label={t('addedByAdmin')} />
+												)}
 											</Box>
-										</Box>
-										{manageBadgesData?.isDefault ? (
-											<></>
-										) : (
-											<Box className='recognize-badge-actions'>
-												<OKRButton icon={<EditIcon />} title={t('editLabel')} />
-												<OKRButton
-													handleClick={(e) => deleteSelectBadge(e, manageBadgesData)}
-													icon={<DeleteIcon />}
-													title={t('delete')}
+										</ListItem>
+										<ListItem className='recognize-col3'>
+											{manageBadgesData.isOnlyManager ? (
+												<Typography variant='subtitle1'>Managers</Typography>
+											) : (
+												<Typography variant='subtitle1'>All</Typography>
+											)}
+										</ListItem>
+										<ListItem className='recognize-col4'>
+											<Box className='status-switch'>
+												<FormControlLabel
+													control={
+														<Switch
+															name='isMyPostFilter'
+															checked={manageBadgesData.isActive}
+															value={manageBadgesData.isActive}
+															onChange={(e) => toggleStatusBadges(manageBadgesData, e)}
+														/>
+													}
+													label={''}
 												/>
 											</Box>
-										)}
-									</ListItem>
-									<ListItem className='recognize-col2'>
-										<Box className='recognize-review-status'>
-											{manageBadgesData.isDefault ? (
-												<Chip label={t('defaultLable')} />
-											) : (
-												<Chip label={t('addedByAdmin')} />
-											)}
-										</Box>
-									</ListItem>
-									<ListItem className='recognize-col3'>
-										{manageBadgesData.isOnlyManager ? (
-											<Typography variant='subtitle1'>Managers</Typography>
-										) : (
-											<Typography variant='subtitle1'>All</Typography>
-										)}
-									</ListItem>
-									<ListItem className='recognize-col4'>
-										<Box className='status-switch'>
-											<FormControlLabel
-												control={
-													<Switch
-														name='isMyPostFilter'
-														checked={manageBadgesData.isActive}
-														value={manageBadgesData.isActive}
-														onChange={(e) => toggleStatusBadges(manageBadgesData, e)}
-													/>
-												}
-												label={''}
-											/>
-										</Box>
-									</ListItem>
-								</List>
-							</Box>
-						);
-					})}
-			</Box>
-			{openRecognizeDrawer ? <CreateBadge {...props} getBadgesListing={getBadgesListing} /> : <></>}
-			{/* {pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
+										</ListItem>
+									</List>
+								</Box>
+							);
+						})}
+				</Box>
+				{openRecognizeDrawer ? <CreateBadge {...props} getBadgesListing={getBadgesListing} /> : <></>}
+				{/* {pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
 				<List className='load-more-ul' disablePadding>
 					<ListItem className='load-more'>
 						<OKRButton
@@ -531,7 +535,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 					</ListItem>
 				</List>
 			)} */}
-
+			</Box>
 			{modalProps && modalProps.open && (
 				<DialogComponent
 					module='confirmation'
