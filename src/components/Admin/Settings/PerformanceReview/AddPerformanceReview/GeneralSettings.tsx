@@ -47,11 +47,11 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 	const handleDrawerClose = (event: any, type: string) => {
 		if (type === 'exclude') {
 			setIsPerformanceFormEdited(true);
-			setExcludedUseList(localArrList);
+			setExcludedUseList(excludedUseList);
 			setPerformanceFormData({
 				...performanceFormData,
-				excludedEmployeeId: localArrList?.raisedForId,
-				excludedUsersList: localArrList?.selectedUser,
+				excludedEmployeeId: excludedUseList?.raisedForId,
+				excludedUsersList: excludedUseList?.selectedUser,
 			});
 		} else if (type === 'cancel' || type === 'close') {
 			setExcludedUseList(excludedUseList);
@@ -255,6 +255,7 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						<Box className='drawer-inner-content'>
 							<ExcludeUserDrawer
 								{...props}
+								setExcludedUseList={setExcludedUseList}
 								excludedUseList={excludedUseList}
 								localArrList={localArrList}
 								setLocalArrList={setLocalArrList}
