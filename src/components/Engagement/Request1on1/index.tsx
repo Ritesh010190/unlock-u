@@ -742,6 +742,26 @@ export const Request1on1 = (props: any) => {
 		e.preventDefault();
 		setLoader(true);
 		setIsLaunchFormEdited(false);
+		console.log('handleSaveLaunchEditRequestAPICall ===> ', requestPayload);
+		if (requestPayload && requestPayload?.tasksDetails && requestPayload?.tasksDetails?.myTasks) {
+			const { myTasks } = requestPayload?.tasksDetails;
+			if (myTasks && myTasks.length) {
+				const taskDetailsData: any = [];
+				myTasks?.forEach((task: any) => {
+					const newTask = {
+						goalId: task?.goalId || Enums.ZERO,
+						taskName: task?.taskName ? task?.taskName.trim() : '',
+						dueDate: formatOneOnOneRequestDate(task?.dueDate || new Date()),
+						goalTypeId: task?.goalTypeId || Enums.THREE,
+						taskType: task?.taskType || Enums.THREE,
+						isCompleted: task?.isCompleted || false,
+					};
+					taskDetailsData.push(newTask);
+				});
+				console.log('handleSaveLaunchEditRequestAPICall ==> taskDetailsData ===> ', taskDetailsData);
+			}
+		}
+
 		if (requestPayload && requestPayload?.oneToOnePublicNotes) {
 			const publicNotesRequestPayload = {
 				noteId: requestPayload?.publicNoteId || 0,
