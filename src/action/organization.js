@@ -24,8 +24,8 @@ import {
 	addBulkTeamUploadAPI,
 	getManageBadgesAPI,
 	addBadgesAPI,
-	badgesStatusApi
-
+	badgesStatusApi,
+	deleteBadgesApi,
 } from '../services/OrgService';
 import { showLoader } from './common';
 
@@ -108,6 +108,12 @@ export const addManageBadges = (data, type) => {
 export const getManageBadges = (data) => {
 	return () => {
 		return getManageBadgesAPI(data);
+	};
+};
+
+export const deleteBadges = (data) => {
+	return () => {
+		return deleteBadgesApi(data);
 	};
 };
 
@@ -361,13 +367,15 @@ const fetchManageOrgFailed = (error) => ({
 	error,
 });
 
-export const getManageOrgList = (data= {
-	pageIndex: 1,
-	pageSize: 10,
-	sortingText: '',
-	order: '',
-	finder: [],
-}) => {
+export const getManageOrgList = (
+	data = {
+		pageIndex: 1,
+		pageSize: 10,
+		sortingText: '',
+		order: '',
+		finder: [],
+	}
+) => {
 	return (dispatch) => {
 		dispatch(showLoader(true));
 		dispatch(fetchManageOrgPending());
