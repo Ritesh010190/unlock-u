@@ -31,7 +31,6 @@ export default function ChangePassword(props) {
 		oldPassword: '',
 		newPassword: '',
 		confirmPassword: '',
-		isOldPasswordValid: false,
 		isNewPasswordValid: false,
 		isConfirmPasswordValid: false,
 		formValid: false,
@@ -63,47 +62,46 @@ export default function ChangePassword(props) {
 
 	const handleChange = (event, prop) => {
 		const value = event.target.value;
+		let valueObject = { ...formData };
 		props.setFormDataUpdated(true);
 		if (prop === 'oldPassword') {
-			setFormData({
-				...formData,
+			valueObject = {
+				...valueObject,
 				oldPassword: value.trim(),
 				formValid:
-					value.trim() &&
-					formData.newPassword.trim() &&
-					formData.confirmPassword.trim() &&
-					formData.isNewPasswordValid &&
-					formData.isNewPasswordValid === formData.isConfirmPasswordValid,
-			});
+					value && value.trim() && value.trim() && valueObject.isConfirmPasswordValid && valueObject.isNewPasswordValid,
+			};
 		} else if (prop === 'newPassword') {
 			// let psdValid = value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/) ? true : false;
-			let psdValid = validatePassword(value);
-			setFormData({
-				...formData,
+			const psdValid = validatePassword(value);
+			valueObject = {
+				...valueObject,
 				newPassword: value.trim(),
 				isNewPasswordValid: psdValid,
+				isConfirmPasswordValid: valueObject.confirmPassword === value.trim(),
 				formValid:
-					formData.oldPassword.trim() &&
+					valueObject?.oldPassword &&
+					valueObject?.oldPassword?.trim() &&
 					value.trim() &&
-					formData.confirmPassword.trim() &&
-					psdValid &&
-					formData.oldPassword === value.trim(),
-			});
+					valueObject.confirmPassword === value.trim() &&
+					psdValid,
+			};
 		} else if (prop === 'confirmPassword') {
-			setFormData({
-				...formData,
+			valueObject = {
+				...valueObject,
 				confirmPassword: value.trim(),
-				isConfirmPasswordValid: formData.newPassword === value.trim(),
+				isConfirmPasswordValid: valueObject.newPassword === value.trim(),
 				formValid:
-					formData.oldPassword.trim() &&
-					formData.newPassword.trim() &&
+					valueObject?.oldPassword &&
+					valueObject?.oldPassword?.trim() &&
+					valueObject.isNewPasswordValid &&
 					value.trim() &&
-					formData.isNewPasswordValid &&
-					formData.newPassword === value.trim(),
-			});
+					valueObject.newPassword === value.trim(),
+			};
 		} else {
-			setFormData({ ...formData, [prop]: event.target.value });
+			valueObject = { ...valueObject, [prop]: event.target.value };
 		}
+		setFormData({ ...valueObject });
 	};
 
 	const submitRequest = async (e, type) => {
