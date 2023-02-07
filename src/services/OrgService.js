@@ -53,3 +53,4 @@ export const getManageBadgesAPI = (data) => postRequest(`${GET_MANAGE_BADGES}`, 
 export const addBadgesAPI = (data) => postRequest(`${ADD_BADGES}`, data);
 export const badgesStatusApi = (data) => postRequest(`${BADGES_STATUS}`, data);
 export const deleteBadgesApi = (data) => deleteRequest(`${DELETE_BADGES}?${data}`, data);
+export const updatedManageBadgesAPI = (data) => putRequest(`${ADD_BADGES}`, data);

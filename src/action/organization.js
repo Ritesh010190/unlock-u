@@ -26,6 +26,7 @@ import {
 	addBadgesAPI,
 	badgesStatusApi,
 	deleteBadgesApi,
+	updatedManageBadgesAPI,
 } from '../services/OrgService';
 import { showLoader } from './common';
 
@@ -102,6 +103,12 @@ export const getOrganization = (data) => {
 export const addManageBadges = (data, type) => {
 	return () => {
 		return addBadgesAPI(data);
+	};
+};
+
+export const updatedManageBadges = (data) => {
+	return () => {
+		return updatedManageBadgesAPI(data);
 	};
 };
 

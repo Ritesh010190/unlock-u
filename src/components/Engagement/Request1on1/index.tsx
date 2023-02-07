@@ -138,10 +138,6 @@ export const Request1on1 = (props: any) => {
 
 	useEffect(() => {
 		if (isOneOnOneRefreshValue && tabSelected === Enums.THREE) {
-			console.log('Request1on1 ==> tabSelected ===> ', tabSelected);
-			console.log('Request1on1 ==> isOneOnOneRefreshValue ===> ', isOneOnOneRefreshValue);
-			console.log('Request1on1 ==> isDashboardRefreshValue ===> ', isDashboardRefreshValue);
-			console.log('Request1on1 ==> isRecognizeRefreshValue ===> ', isRecognizeRefreshValue);
 			getOneOnOneRefreshed();
 			dispatch(isOneOnOneRefresh(false));
 		}
@@ -763,13 +759,14 @@ export const Request1on1 = (props: any) => {
 		e.preventDefault();
 		setLoader(true);
 		setIsLaunchFormEdited(false);
-		console.log('handleSaveLaunchEditRequestAPICall ===> ', requestPayload);
+		const taskCreateRequests: any = [];
+		const noteCreateRequests: any = [];
 		if (requestPayload && requestPayload?.tasksDetails && requestPayload?.tasksDetails?.myTasks) {
 			const { myTasks } = requestPayload?.tasksDetails;
 			if (myTasks && myTasks.length) {
-				const taskDetailsData: any = [];
 				myTasks?.forEach((task: any) => {
 					const newTask = {
+						taskId: task?.isTaskAddedNew ? 0 : task?.taskId,
 						goalId: task?.goalId || Enums.ZERO,
 						taskName: task?.taskName ? task?.taskName.trim() : '',
 						dueDate: formatOneOnOneRequestDate(task?.dueDate || new Date()),
@@ -777,9 +774,8 @@ export const Request1on1 = (props: any) => {
 						taskType: task?.taskType || Enums.THREE,
 						isCompleted: task?.isCompleted || false,
 					};
-					taskDetailsData.push(newTask);
+					taskCreateRequests.push(newTask);
 				});
-				console.log('handleSaveLaunchEditRequestAPICall ==> taskDetailsData ===> ', taskDetailsData);
 			}
 		}
 
@@ -789,10 +785,10 @@ export const Request1on1 = (props: any) => {
 				description: requestPayload?.oneToOnePublicNotes || '',
 				goalTypeId: 3,
 				goalId: requestPayload?.oneToOneDetailId || 0,
-				assignedFiles: [],
-				employeeTags: [],
 				isPrivate: false,
 			};
+			noteCreateRequests.push(publicNotesRequestPayload);
+			/*
 			let respPublicNotes: any = null;
 			if (requestPayload?.publicNoteId) {
 				const publicNotesRequest = { ...publicNotesRequestPayload, isActive: true };
@@ -811,6 +807,7 @@ export const Request1on1 = (props: any) => {
 					}
 				);
 			}
+			*/
 		}
 		if (requestPayload && requestPayload?.oneToOnePrivateNotes) {
 			const privateNotesRequestPayload = {
@@ -818,11 +815,10 @@ export const Request1on1 = (props: any) => {
 				description: requestPayload?.oneToOnePrivateNotes || '',
 				goalTypeId: 3,
 				goalId: requestPayload?.oneToOneDetailId || 0,
-				assignedFiles: [],
-				employeeTags: [],
 				isPrivate: true,
 			};
-
+			noteCreateRequests.push(privateNotesRequestPayload);
+			/*
 			let respPrivateNotes: any = null;
 			if (requestPayload?.privateNoteId) {
 				const privateNotesRequest = { ...privateNotesRequestPayload, isActive: true };
@@ -841,6 +837,7 @@ export const Request1on1 = (props: any) => {
 					}
 				);
 			}
+			*/
 		}
 
 		let isNoteAdded = false;
@@ -867,8 +864,10 @@ export const Request1on1 = (props: any) => {
 			onetoOneRemark: requestPayload?.oneToOneRemark || '',
 			oneToOneTitle: requestPayload?.title || staticTitleText,
 			isNoteAdded: isNoteAdded,
+			taskCreateRequests,
+			noteCreateRequests,
 		};
-		let response: any = await dispatch(updateOneOneRequest(requestOneOneUpdate));
+		const response: any = await dispatch(updateOneOneRequest(requestOneOneUpdate));
 		handleAPIResponse(response, 'Edit', 'save');
 	};
 
@@ -1091,21 +1090,7 @@ export const Request1on1 = (props: any) => {
 	const handleConfirmDeleteTaskClick = async (e: any, taskDetails: any, record: any, directRemove: boolean) => {
 		try {
 			if (directRemove) {
-				let updatedRecord = { ...record };
-				let updatedTasksDetails = null;
-				const { tasksDetails } = record || {};
-				if (tasksDetails) {
-					const { myTasks, otherTasks } = tasksDetails || {};
-					const updatedTasks =
-						myTasks && myTasks.length ? myTasks.filter((item: any) => item?.taskId !== taskDetails?.taskId) : myTasks;
-
-					updatedTasksDetails = { myTasks: [...updatedTasks], otherTasks };
-				}
-				updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
-				setOpenLaunchForm({
-					...openLaunchForm,
-					details: { ...updatedRecord, isTaskAddUpdated: true },
-				});
+				deleteTaskFromLocalList(taskDetails, record);
 
 				return true;
 			} else {
@@ -1113,15 +1098,16 @@ export const Request1on1 = (props: any) => {
 				const requestParams = `taskId=${taskDetails?.taskId}`;
 				const deleteTaskResponse: any = await dispatch(deleteTaskForOneOnOne(requestParams));
 				if (Boolean(deleteTaskResponse) && deleteTaskResponse?.data?.status === 200) {
-					const details: any = await getNotesAndTaskDetails(record);
+					// const details: any = await getNotesAndTaskDetails(record);
 					enqueueSnackbar(t('taskDeleted'), {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});
-					setOpenLaunchForm({
-						...openLaunchForm,
-						details: { ...details, isTaskAddUpdated: true },
-					});
+					// setOpenLaunchForm({
+					// 	...openLaunchForm,
+					// 	details: { ...details, isTaskAddUpdated: true },
+					// });
+					deleteTaskFromLocalList(taskDetails, record);
 					setLoader(false);
 				} else {
 					const responseAPI = deleteTaskResponse?.data?.messageList || {};
@@ -1143,6 +1129,23 @@ export const Request1on1 = (props: any) => {
 			setLoader(false);
 			return true;
 		}
+	};
+	const deleteTaskFromLocalList = (taskDetails: any, record: any) => {
+		let updatedRecord = { ...record };
+		let updatedTasksDetails = null;
+		const { tasksDetails } = record || {};
+		if (tasksDetails) {
+			const { myTasks, otherTasks } = tasksDetails || {};
+			const updatedTasks =
+				myTasks && myTasks.length ? myTasks.filter((item: any) => item?.taskId !== taskDetails?.taskId) : myTasks;
+
+			updatedTasksDetails = { myTasks: [...updatedTasks], otherTasks };
+		}
+		updatedRecord = { ...updatedRecord, tasksDetails: updatedTasksDetails };
+		setOpenLaunchForm({
+			...openLaunchForm,
+			details: { ...updatedRecord, isTaskAddUpdated: true },
+		});
 	};
 	/** Task Related Methods End */
 
