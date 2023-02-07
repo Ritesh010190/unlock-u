@@ -264,6 +264,8 @@ export const LaunchTemplate = (props: any) => {
 	};
 	const handleTaskOnEnterEdit = (e: any, task: any, index: number, allTasks: any) => {
 		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
+			e.preventDefault();
+			e.stopPropagation();
 			handleTaskUpdate(e, task, index);
 		} else if (e.keyCode === 27) {
 			handleCancelUpdate(e, index, allTasks);
