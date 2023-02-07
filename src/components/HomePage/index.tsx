@@ -34,6 +34,7 @@ import { getMywalloffamedashboard } from '../../action/cfr';
 import { ENGAGE, HOME, PERFORM, RECOGNIZE, REPORTS } from '../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import Header from '../../containers/Header';
+import { isDashboardRefresh } from '../../action/signalR';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
@@ -48,11 +49,21 @@ const Home: React.FC<any> = (props: any) => {
 	const [coursesDataLoaded, setCoursesDataLoaded] = useState(false);
 	const [trendingCoursesLoaded, setTrendingCoursesLoaded] = useState(false);
 	const { userImpersonated } = useSelector((state: any) => state.commonReducer);
+	const { isDashboardRefreshValue } = useSelector((state: any) => state.signalRReducer);
 
 	useEffect(() => {
 		getCheckinDetails();
 		getDashboardTilesData();
 	}, [userImpersonated]);
+
+	useEffect(() => {
+		if (isDashboardRefreshValue) {
+			getCheckinDetails();
+			getDashboardTilesData();
+			dispatch(isDashboardRefresh(false));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isDashboardRefreshValue]);
 
 	const getCheckinDetails = async () => {
 		dispatch(showLoader(true));

@@ -132,7 +132,12 @@ export const Engagement = (props) => {
 				</EngagementTabPanel>
 				<EngagementTabPanel value={tabSelected} index={3}>
 					{selectedDateRange ? (
-						<Request1on1 {...props} selectedDateRange={selectedDateRange} isDateRangeChanged={isDateRangeChanged} />
+						<Request1on1
+							{...props}
+							selectedDateRange={selectedDateRange}
+							isDateRangeChanged={isDateRangeChanged}
+							tabSelected={tabSelected}
+						/>
 					) : (
 						<></>
 					)}

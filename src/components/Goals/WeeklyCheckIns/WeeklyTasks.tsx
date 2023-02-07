@@ -246,6 +246,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			isCompleted: false,
 			taskType: 2,
 			startDate: props.selectedDate.startDate,
+			dueDate: props.selectedDate.endDate,
 		};
 		setIsDataSaving(true);
 		props.showLoader(true);
