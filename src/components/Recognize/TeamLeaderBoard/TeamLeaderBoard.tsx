@@ -1,8 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { Avatar, Box, ClickAwayListener, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	ClickAwayListener,
+	FormControlLabel,
+	List,
+	ListItem,
+	Switch,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
-import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
+import { BottomArrowIcon, TeamUserIcon } from '../../../config/svg/CommonSvgIcon';
 import NoTeamMemberImg from '../../../images/no-direct-reportees.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { useDispatch } from 'react-redux';
@@ -12,6 +22,7 @@ import { formatFeedbackDate, getUserDetails, getUserName } from '../../../config
 
 export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
+	const [isToggle, setIsToggle] = useState<any>(false);
 	const [open, setOpen] = React.useState<Boolean>(false);
 	const handleClickAway = () => {
 		setOpen(false);
@@ -29,7 +40,7 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 	};
 
 	useEffect(() => {
-		if(props.selectedUser && props.selectedDateRange) {
+		if (props.selectedUser && props.selectedDateRange) {
 			getTeamDetailsRecognition();
 		}
 	}, [props.selectedUser, props.selectedDateRange]);
@@ -80,10 +91,62 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 			});
 		}
 	};
+	const toggleMyPost = (event: any) => {
+		if (event.target.checked) {
+			setIsToggle(true);
+		} else {
+			setIsToggle(false);
+		}
+	};
 	return (
 		<Box className='team-leaderboard-box'>
 			<Box className='team-leaderboard-head'>
-				<Typography variant='h6'>Team Leaderboard</Typography>
+				<Typography variant='h6'>{t('teamLeaderBoard')}</Typography>
+				<Box className='memberwise-by-switch'>
+					<FormControlLabel
+						control={<Switch checked={isToggle} name='memberViewFilter' onChange={toggleMyPost} />}
+						label={t('memberWiseView')}
+					/>
+				</Box>
+			</Box>
+			<Box className='team-member-list team-wise-veiw'>
+				<Box className='team-list-head'>
+					<List component='ul' disablePadding>
+						<ListItem className='team-col1'></ListItem>
+						<ListItem className='team-col2'>
+							<Typography variant='h6'>{t('recogReceived')}</Typography>
+						</ListItem>
+						<ListItem className='team-col3'>
+							<Typography variant='h6'>{t('badgesReceived')}</Typography>
+						</ListItem>{' '}
+					</List>
+				</Box>
+				<Box className='team-list-area'>
+					<Box className='team-list-row'>
+						<List component='ul' disablePadding>
+							<ListItem className='team-col1'>
+								<Box className='team-details'>
+									<Avatar className='team-avatar' />
+
+									<Box className='team-info'>
+										<Typography variant='h4'>Unlock:OKR</Typography>
+										<Box display='flex'>
+											<Typography variant='subtitle2'>
+												<TeamUserIcon /> 21 {t('membersLabel')}
+											</Typography>
+										</Box>
+									</Box>
+								</Box>
+							</ListItem>
+							<ListItem className='team-col2'>
+								<Box className='recognize-badge-count'>20</Box>
+							</ListItem>
+							<ListItem className='team-col3'>
+								<Box className='recognize-badge-count'>10</Box>
+							</ListItem>
+						</List>
+					</Box>
+				</Box>
 			</Box>
 			<Box className='team-list-head'>
 				<Typography variant='h5'>{t('selectTeamLabel')}:</Typography>
