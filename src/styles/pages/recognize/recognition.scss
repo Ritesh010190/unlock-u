@@ -28,7 +28,7 @@
 				background: $color-bg-form;
 				border: 1.4px solid $color-border-tile;
 				@include border-radius(6px);
-				.recog-create-post {
+				.recog-create-post-box {
 					flex: 1;
 					.recog-user-search {
 						margin-bottom: 15px;
@@ -43,13 +43,30 @@
 							overflow-y: hidden;
 						}
 					}
+					.recog-create-post {
+						@include flex;
+						@include align-items(flex-start);
+						.recognize-badge-box {
+							@include flex;
+							@include align-items(center);
+							@include flex-direction(column);
+							background: $color-secondary2;
+
+							.MuiSkeleton-root {
+								background: rgba($color-input-field, 0.15);
+								.MuiSkeleton-text {
+									text-align: center;
+								}
+							}
+						}
+					}
 				}
 			}
 			.recog-post-badges {
 				@include flex;
 				@include align-items(center);
-				margin: 15px 0;
 				.badges-filter-dropdown {
+					margin-right: 10px;
 					button {
 						padding: 0;
 						&:hover {
@@ -403,6 +420,9 @@
 		.recog-post-right {
 			width: 430px;
 			position: relative;
+			.recognize-badge-wrapper {
+				max-height: 422px;
+			}
 			.team-leaderboard-box {
 				margin-top: 20px;
 				padding: 25px;
@@ -507,6 +527,9 @@
 	background-color: $color-white;
 	border: 1.4px solid $color-border-tile;
 	@include border-radius(6px);
+	max-height: 382px;
+	overflow: auto;
+	@include custom-scrollbar;
 	.wall-of-fame-head {
 		margin-bottom: 15px;
 		@include flex;

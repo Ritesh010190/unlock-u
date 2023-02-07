@@ -9,6 +9,7 @@ import {
 	ListItemText,
 	Switch,
 	Typography,
+	Badge,
 } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -28,8 +29,6 @@ import { saveRecognizePost, updateRecogPost } from '../../../action/recognize';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import CkEditor from '../../Common/CkEditor/CkEditor';
-import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
-import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
 import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
 import { EmployeeSearch } from './EmployeeSearch';
@@ -138,7 +137,10 @@ export const CreatePost = (props: any) => {
 				recognitionEmployeeTags: [],
 			};
 			if (recognizeData && recognizeData.recognitionId) {
-				if(recognizeData.message !== data.message || recognizeData.recognitionCategoryTypeId !== data.recognitionCategoryTypeId){
+				if (
+					recognizeData.message !== data.message ||
+					recognizeData.recognitionCategoryTypeId !== data.recognitionCategoryTypeId
+				) {
 					data.IsContentChange = true;
 				}
 			}
@@ -266,7 +268,7 @@ export const CreatePost = (props: any) => {
 					)}
 				</Box>
 			</Box>
-			<Box className='recog-create-post'>
+			<Box className='recog-create-post-box'>
 				<Box className='recog-user-search'>
 					<EmployeeSearch
 						{...props}
@@ -281,49 +283,51 @@ export const CreatePost = (props: any) => {
 				</Box>
 				{focussed && (
 					<>
-						<RecognizePostBadges
-							activeBadgeData={activeBadgeData}
-							setActiveBadgeData={setActiveBadgeData}
-							formErrors={formErrors}
-							setFormErrors={setFormErrors}
-						/>
-						<Box className='editior-pane'>
-							<Box className='cfr-control-section' id='rteImage'>
-								<CkEditor
-									{...props}
-									enableTagging={true}
-									focusOnLoad={true}
-									placeholder={''}
-									handleEditorChange={(value: string) => {
-										if (
-											value &&
-											(value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')
-										) {
-											//setIsTaskEdited(false);
-										} else {
-											//setIsTaskEdited(true);
-											setPostText(value);
-											setFormErrors({
-												...formErrors,
-												comment: '',
-											});
-										}
-									}}
-									value={postText}
-									setImageList={setImageList}
-									imageList={imageList}
-									uploadCase={'CONVERSATION'}
-									uploadType={'2'}
-									removedPlugins={enableTaggingWithImage}
-									uploadImage={true}
-									globalSearchAPIWithTeam={searchCustomEmployee}
-								/>
-								<Box className='help-text'>
-									{formErrors?.comment !== '' ? (
-										<Typography className='error-text'>{formErrors.comment}</Typography>
-									) : (
-										<></>
-									)}
+						<Box className='recog-create-post'>
+							<RecognizePostBadges
+								activeBadgeData={activeBadgeData}
+								setActiveBadgeData={setActiveBadgeData}
+								formErrors={formErrors}
+								setFormErrors={setFormErrors}
+							/>
+							<Box className='editior-pane'>
+								<Box className='cfr-control-section' id='rteImage'>
+									<CkEditor
+										{...props}
+										enableTagging={true}
+										focusOnLoad={true}
+										placeholder={''}
+										handleEditorChange={(value: string) => {
+											if (
+												value &&
+												(value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')
+											) {
+												//setIsTaskEdited(false);
+											} else {
+												//setIsTaskEdited(true);
+												setPostText(value);
+												setFormErrors({
+													...formErrors,
+													comment: '',
+												});
+											}
+										}}
+										value={postText}
+										setImageList={setImageList}
+										imageList={imageList}
+										uploadCase={'CONVERSATION'}
+										uploadType={'2'}
+										removedPlugins={enableTaggingWithImage}
+										uploadImage={true}
+										globalSearchAPIWithTeam={searchCustomEmployee}
+									/>
+									<Box className='help-text'>
+										{formErrors?.comment !== '' ? (
+											<Typography className='error-text'>{formErrors.comment}</Typography>
+										) : (
+											<></>
+										)}
+									</Box>
 								</Box>
 							</Box>
 						</Box>
