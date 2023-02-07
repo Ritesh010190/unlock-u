@@ -30,7 +30,7 @@ import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
-import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
+import { globalSearchAPIWithTeam, recognitionSearch, searchEmployee } from '../../../action/search';
 import { EmployeeSearch } from './EmployeeSearch';
 import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
 import { useSnackbar } from 'notistack';
@@ -96,7 +96,7 @@ export const CreatePost = (props: any) => {
 	}, [props.selectedUser]);
 
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
-		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));
+		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
 	};
 	const validateForm = () => {
 		let errors: any = {};
@@ -107,6 +107,14 @@ export const CreatePost = (props: any) => {
 			errors.comment = 'Please enter Comment';
 		}
 		return Object.keys(errors).length === 0 && !saveClicked;
+	};
+
+	const isEditorVisible = () => {
+		if (selectedUser.length > 0 || postText || activeBadgeData?.recognitionCategoryTypeId) {
+			return true;
+		}
+
+		return false;
 	};
 
 	const resetForm = (data: any) => {
@@ -120,13 +128,13 @@ export const CreatePost = (props: any) => {
 		} else {
 			setSelectedUser(data);
 		}
+		setFocussed(true);
 	};
 	const savePost = async () => {
 		setSaveClicked(true);
 		if (validateForm()) {
 			let data: any = {
 				recognitionId: 0,
-				receiverId: selectedUser[0].employeeId,
 				message: postText,
 				isAttachment: activeBadgeData?.recognitionCategoryTypeId ? true : false,
 				recognitionCategoryTypeId: activeBadgeData?.recognitionCategoryTypeId
@@ -135,6 +143,7 @@ export const CreatePost = (props: any) => {
 				recognitionCategoryId: activeBadgeData?.recognitionCategoryId ? activeBadgeData?.recognitionCategoryId : 0,
 				recognitionImageRequests: [],
 				recognitionEmployeeTags: [],
+				receiverRequest: [],
 			};
 			if (recognizeData && recognizeData.recognitionId) {
 				if (
@@ -150,8 +159,14 @@ export const CreatePost = (props: any) => {
 			for (let i = 0; i < tagged.length; i++) {
 				let employeeId: any = tagged[i].getAttribute('rel');
 				if (employeeId) {
+					let searchType = 1;
+					if (employeeId.includes('_teamId')) {
+						searchType = 2;
+						employeeId = employeeId.replace('_teamId', '');
+					}
 					data.recognitionEmployeeTags.push({
-						employeeId: parseInt(employeeId),
+						id: parseInt(employeeId),
+						searchType: searchType,
 					});
 				}
 			}
@@ -163,6 +178,13 @@ export const CreatePost = (props: any) => {
 					});
 				}
 			});
+			selectedUser.forEach((value: any) => {
+				data.receiverRequest.push({
+					id: value.teamId ? value.teamId : value.employeeId,
+					searchType: value.teamId ? 2 : 1,
+				});
+			});
+			console.log(data);
 			let response: any;
 			if (recognizeData && recognizeData.recognitionId) {
 				data.recognitionId = recognizeData.recognitionId;
@@ -210,7 +232,7 @@ export const CreatePost = (props: any) => {
 		}
 	};
 	const onInputFocus = (focus = true) => {
-		setFocussed(focus);
+		//setFocussed(focus);
 		if (props.selectedUser && props.selectedUser.employeeId) {
 			let editorPrefilledData: any = {};
 			editorPrefilledData.selectedUser = [
@@ -244,7 +266,6 @@ export const CreatePost = (props: any) => {
 	};
 	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
 		e.preventDefault();
-
 		setModalOpen({ open: false, message: '' });
 	};
 	return (
@@ -278,6 +299,7 @@ export const CreatePost = (props: any) => {
 						formErrors={formErrors}
 						setFormErrors={setFormErrors}
 						onInputFocus={onInputFocus}
+						focussed={focussed}
 						disabled={props.selectedUser && props.selectedUser.employeeId ? true : false}
 					/>
 				</Box>

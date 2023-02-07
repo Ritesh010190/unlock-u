@@ -385,7 +385,7 @@ export const GET_ALL_FAME_BADGES = `${okrConversation}/recognition/mywalloffame`
 export const GET_LIKE_RECOGNIZE = `${okrConversation}/recognition/RecognitionLike`;
 export const GET_TEAMS_BY_EMP = `${okrConversation}/recognition/getteamsbyempid`;
 export const GET_TEAMS_BY_RECOG = `${okrConversation}/recognition/recognitionbyteamid`;
-
+export const RECOGNITION_SEARCH_WITH_TEAM = `${UserManagement}/User/RecognitionSearch`;
 /**
  * API URL Performance Assessment Reports
  */
