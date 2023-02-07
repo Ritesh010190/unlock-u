@@ -140,7 +140,7 @@
 							padding: 25px 25px 15px;
 							background: $color-white;
 							@include border-radius(6px);
-							&.highlight { 
+							&.highlight {
 								background: $color-okr-highlighter !important;
 							}
 							.recog-post-head {
@@ -237,6 +237,7 @@
 											width: auto;
 											padding: 0;
 											margin: 0 10px;
+											cursor: pointer;
 											> .MuiListItemText-root {
 												> .MuiTypography-body1 {
 													font-size: $font-size-h6;
@@ -256,6 +257,18 @@
 											&:last-child {
 												margin: 0 0 0 10px;
 												&:after {
+													display: none;
+												}
+											}
+											button {
+												padding: 0;
+												font-size: $font-size-h6;
+												color: $color-secondary1;
+												background: transparent;
+												&:hover {
+													background: transparent;
+												}
+												.MuiTouchRipple-root {
 													display: none;
 												}
 											}
