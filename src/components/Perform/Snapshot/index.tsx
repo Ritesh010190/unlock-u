@@ -17,6 +17,8 @@ import { getSnapShotData } from '../../../action/perform';
 import { OkrStatus } from '../../Common/OkrStatus';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
+import { ReportsColumnChart } from '../../Reports/HighchartReports/ReportsColumnChart';
+import { CHART_COLOR } from '../../../config/constant';
 
 export const Snapshot = (props: any) => {
 	const { user, isTeamAssessment, performanceCycleId, setLoader, loader } = props;
@@ -29,6 +31,20 @@ export const Snapshot = (props: any) => {
 		getData();
 	}, []);
 
+	const staticChartData = {
+		myEngagementProgressOverall: [
+			{
+				color: '#6C5BFA',
+				month: 'Your overall Engagement score',
+				sales: 80,
+			},
+			{
+				color: '#8FC3F6',
+				month: 'Average Engagement score of members from Teams',
+				sales: 50,
+			},
+		],
+	};
 	const getData = async () => {
 		let data = {
 			performanceCycleId: performanceCycleId,
@@ -86,7 +102,7 @@ export const Snapshot = (props: any) => {
 											<Box className='snapshot-chart-box radial-chart-box'>
 												{item?.objectiveCount ? (
 													<>
-														<Box>
+														<Box className='col-left'>
 															<Typography variant='h6'>{t('myProgressLabel')}</Typography>
 															<ReportsGaugeChart
 																isOrgReport={true}
@@ -101,8 +117,22 @@ export const Snapshot = (props: any) => {
 																chartHight={'140'}
 																paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
 															/>
+															<OkrStatus {...props} data={item} subHead={false} />
 														</Box>
-														<OkrStatus {...props} data={item} />
+														<Box className='col-right'>
+															<ReportsColumnChart
+																{...props}
+																t={t}
+																progress={100}
+																engagementDataOverall={staticChartData?.myEngagementProgressOverall}
+																//engagementData={staticChartData}
+																colors={CHART_COLOR}
+																labels={[t('committedOKRs'), t('aspirationalOKRs')]}
+																//yAxisText={'Engagement Count'}
+																isEngagement={true}
+																chartType={'Assessment'}
+															/>
+														</Box>
 													</>
 												) : (
 													<Box className='welcome-content'>

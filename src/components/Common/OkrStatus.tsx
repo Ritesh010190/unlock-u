@@ -3,11 +3,11 @@ import { Box, Chip, List, ListItem, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 
 export const OkrStatus: React.FC<any> = (props) => {
-	const { data } = props;
+	const { data, subHead = true } = props;
 	const { t } = useTranslation();
 	return (
 		<Box className='okr-progress-status'>
-			<Typography variant='h6'>{t('keyResultStatus')}</Typography>
+			{subHead && <Typography variant='h6'>{t('keyResultStatus')}</Typography>}
 			<List disablePadding>
 				<ListItem>
 					<Typography variant='h5'>{data?.onTrack}</Typography>

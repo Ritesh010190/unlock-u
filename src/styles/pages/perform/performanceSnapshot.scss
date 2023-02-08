@@ -106,4 +106,24 @@
 			}
 		}
 	}
+	.okr-progress-status {
+		margin: 8px auto 0;
+		li {
+			margin-top: 8px;
+			margin-bottom: 0px;
+			.MuiTypography-h5 {
+				width: 16px;
+			}
+			.chip-text {
+				margin-left: 5px;
+			}
+		}
+	}
+	.col-left {
+		padding-right: 15px;
+	}
+	.col-left,
+	.col-right {
+		width: 50%;
+	}
 }
