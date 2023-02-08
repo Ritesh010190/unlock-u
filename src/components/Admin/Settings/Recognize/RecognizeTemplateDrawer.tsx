@@ -152,7 +152,7 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 											InputLabelProps={{
 												shrink: true,
 											}}
-											inputProps={{ maxLength: 100 }}
+											inputProps={{ maxLength: 19 }}
 											InputProps={{ 'aria-label': t('Enter Name'), disableUnderline: true }}
 											//error={ ''}
 											error={(formError && formError.Name) || ''}
