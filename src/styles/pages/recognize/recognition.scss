@@ -47,11 +47,34 @@
 						@include flex;
 						@include align-items(flex-start);
 						.recognize-badge-box {
+							padding-top: 12px;
 							@include flex;
 							@include align-items(center);
 							@include flex-direction(column);
 							background: $color-secondary2;
-
+							position: relative;
+							min-height: 115px;
+							.cancel-btn {
+								padding: 0;
+								position: absolute;
+								right: 4px;
+								top: 4px;
+								z-index: 1;
+								cursor: pointer;
+								svg {
+									width: 14px;
+									height: 14px;
+									path {
+										fill: $color-primary1;
+									}
+								}
+								&:hover {
+									background-color: transparent;
+								}
+								.MuiTouchRipple-root {
+									display: none;
+								}
+							}
 							.MuiSkeleton-root {
 								background: rgba($color-input-field, 0.15);
 								.MuiSkeleton-text {
