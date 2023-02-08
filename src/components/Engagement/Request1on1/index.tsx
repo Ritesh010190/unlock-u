@@ -1277,6 +1277,7 @@ export const Request1on1 = (props: any) => {
 							addUpdateTask={addUpdateTask}
 							handleCompleteTask={handleCompleteTask}
 							handleConfirmDeleteTaskClick={handleConfirmDeleteTaskClick}
+							loader={loader}
 						/>
 					</div>
 				) : (

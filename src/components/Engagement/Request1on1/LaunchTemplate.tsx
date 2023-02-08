@@ -33,6 +33,7 @@ export const LaunchTemplate = (props: any) => {
 		addUpdateTask,
 		handleCompleteTask,
 		handleConfirmDeleteTaskClick,
+		loader,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -539,6 +540,7 @@ export const LaunchTemplate = (props: any) => {
 						handleClick={handleSaveLaunchEditRequestClick}
 						className={'btn-primary'}
 						text={openLaunchForm?.type !== 'LaunchEdit' ? t('saveBtn') : t('update')}
+						disabled={loader}
 					/>
 				</Box>
 			</Box>

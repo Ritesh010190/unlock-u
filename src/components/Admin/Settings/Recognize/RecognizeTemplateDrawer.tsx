@@ -167,7 +167,7 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 										/>
 										<Box className='badge-name-note'>
 											<Typography variant='body1' className='short-des-text'>
-												<strong>{t('RoleEditNote')}:</strong> {t('Badge Name can be 19 character long')}
+												{t('Max length: 19 characters')}
 											</Typography>
 										</Box>
 									</Box>
