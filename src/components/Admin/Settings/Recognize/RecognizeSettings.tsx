@@ -22,15 +22,17 @@ import { useSnackbar } from 'notistack';
 import { DeleteIcon, EditIcon, SearchIcon } from '../../../../config/svg/CommonSvg';
 import LinearLoader from '../../../Common/Loader';
 import { Enums } from '../../../../config/enums';
-import { CrossIcon } from '../../../../config/svg/CommonSvgIcon';
+import { CrossIcon, SortingIcon } from '../../../../config/svg/CommonSvgIcon';
 import { UserSearchListPopover } from '../../CommonComponent/UserSearchListPopover';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
+import { AnimatedIcon } from '../../CommonComponent/AnimatedIcon';
+import noRecordFound from '../../../../images/search-placeholder.svg';
 
 export const RecognizeSettings: React.FC<any> = (props: any) => {
 	const { setOpenRecognizeDrawer, openRecognizeDrawer } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const [badgesListData, setBadgesListData] = useState<any[]>([]);
+	const [badgesListData, setBadgesListData] = useState<any>(null);
 	const { enqueueSnackbar } = useSnackbar();
 	/*const [pagingInfo, setPagingInfo] = useState<any>({
 		pageIndex: 1,
@@ -49,6 +51,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 	const [openUserSearch, setOpenUserSearch] = useState<any>(false);
 	const [loader, setLoader] = useState<any>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
+	const [editableDetails, setEditableDetails] = useState<any>(null);
 
 	useEffect(() => {
 		// getBadgesListing(pageIndex + 1, pageSize);
@@ -73,13 +76,14 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 	};
 
 	const getBadgesListing = async (requestPayload: any) => {
-		setLoader(true);
-		const response: any = await dispatch(getManageBadges(requestPayload));
-		if (Boolean(response) && response.data.status === 200) {
-			const { totalRecords, records } = response?.data?.entity || {};
-			setTotalUser(totalRecords || 0);
-			records && records.length ? setBadgesListData(records) : setBadgesListData([]);
-			/*
+		try {
+			setLoader(true);
+			const response: any = await dispatch(getManageBadges(requestPayload));
+			if (Boolean(response) && response.data.status === 200) {
+				const { totalRecords, records } = response?.data?.entity || {};
+				setTotalUser(totalRecords || 0);
+				records && records.length ? setBadgesListData(records) : setBadgesListData([]);
+				/*
 			setPagingInfo({
 				pageIndex: response.data.entity.pageIndex,
 				pageSize: response.data.entity.pageSize,
@@ -96,14 +100,18 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 				}
 			}
 			*/
-		} else {
+			} else {
+				setBadgesListData([]);
+				// enqueueSnackbar(t('someErrorOccurred'), {
+				// 	variant: 'error',
+				// 	autoHideDuration: 5000,
+				// });
+			}
+			setLoader(false);
+		} catch (error) {
 			setBadgesListData([]);
-			// enqueueSnackbar(t('someErrorOccurred'), {
-			// 	variant: 'error',
-			// 	autoHideDuration: 5000,
-			// });
+			console.error(error);
 		}
-		setLoader(false);
 	};
 	const toggleStatusBadges = async (item: any, e: any) => {
 		const response: any = await dispatch(
@@ -237,6 +245,11 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 		setAnchorElUserSearch(null);
 	};
 
+	const editSelectBadge = (e: any, selectedBadge: any) => {
+		e.preventDefault();
+		setEditableDetails(selectedBadge);
+		setOpenRecognizeDrawer(true);
+	};
 	const deleteSelectBadge = (e: any, selectedBadge: any) => {
 		e.preventDefault();
 		setModalProps({ open: true, message: '', details: selectedBadge });
@@ -418,44 +431,58 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='okr-list-panel-head'>
-					<List component='ul'>
-						<ListItem className='recognize-col1'>
-							<Typography
-								onClick={(e) => sortUserList(e, 'name')}
-								variant='body2'
-								className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
-								id={'badge-name'}
-							>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('badgeName')}</span>
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='recognize-col2'>
-							<Typography variant='body2' className='sort-title' id={'category'}>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('categoryLevel')}</span>
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='recognize-col3'>
-							<Typography variant='body2' className='sort-title' id={'allow-to-post-by'}>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('allowToPostBy')}</span>
-								</span>
-							</Typography>
-						</ListItem>
-						<ListItem className='recognize-col4'>
-							<Typography variant='body2' className='sort-title' id={'status'}>
-								<span className='sortable-label'>
-									<span className='txt-wrap'>{t('statusLabel')}</span>
-								</span>
-							</Typography>
-						</ListItem>
-					</List>
+					{badgesListData && badgesListData.length > 0 ? (
+						<List component='ul'>
+							<ListItem className='recognize-col1'>
+								<Typography
+									onClick={(e) => sortUserList(e, 'name')}
+									variant='body2'
+									className={sortingColumn === 'name' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+									id={'badge-name'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('badgeName')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='recognize-col2'>
+								<Typography
+									onClick={(e) => sortUserList(e, 'isDefault')}
+									variant='body2'
+									className={sortingColumn === 'isDefault' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+									id={'category'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('categoryLevel')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='recognize-col3'>
+								<Typography
+									onClick={(e) => sortUserList(e, 'IsOnlyManager')}
+									variant='body2'
+									className={sortingColumn === 'IsOnlyManager' ? `sort-title ${sortOrder}` : 'sort-title asc'}
+									id={'allow-to-post-by'}
+								>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('allowToPostBy')}</span> <SortingIcon />
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='recognize-col4'>
+								<Typography variant='body2' className='sort-title' id={'status'}>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>{t('statusLabel')}</span>
+									</span>
+								</Typography>
+							</ListItem>
+						</List>
+					) : (
+						<></>
+					)}
 				</Box>
 				<Box className='recognize-listing-area'>
-					{badgesListData.length > 0 &&
+					{badgesListData && badgesListData.length > 0 ? (
 						badgesListData.map((manageBadgesData: any) => {
 							return (
 								<Box
@@ -469,14 +496,24 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 													<img src={manageBadgesData.filePath} alt='Thank You' />
 												</Box>
 												<Box className='badge-name'>
-													<Typography>{manageBadgesData.name}</Typography>
+													{manageBadgesData?.name && manageBadgesData?.name.length > 35 ? (
+														<Tooltip arrow title={manageBadgesData?.name || ''}>
+															<Typography>{manageBadgesData?.name.substring(0, 35)}...</Typography>
+														</Tooltip>
+													) : (
+														<Typography>{manageBadgesData?.name || ''}</Typography>
+													)}
 												</Box>
 											</Box>
 											{manageBadgesData?.isDefault ? (
 												<></>
 											) : (
 												<Box className='recognize-badge-actions'>
-													<OKRButton icon={<EditIcon />} title={t('editLabel')} />
+													<OKRButton
+														handleClick={(e) => editSelectBadge(e, manageBadgesData)}
+														icon={<EditIcon />}
+														title={t('editLabel')}
+													/>
 													<OKRButton
 														handleClick={(e) => deleteSelectBadge(e, manageBadgesData)}
 														icon={<DeleteIcon />}
@@ -519,9 +556,37 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 									</List>
 								</Box>
 							);
-						})}
+						})
+					) : (
+						<></>
+					)}
+					{badgesListData && badgesListData.length === 0 ? (
+						<Box className='search-no-record-global'>
+							<Box className='no-record-message'>
+								<Typography variant='h2' component='h2'>
+									{t('findMatch')}
+								</Typography>
+								<Typography variant='h4'>
+									{t('donotBeSad')}&#x1F641;,{t('tryAgain')}
+								</Typography>
+								<AnimatedIcon className='' width='350' type='image/svg+xml' alt={'nofound'} imagePath={noRecordFound} />
+							</Box>
+						</Box>
+					) : (
+						<></>
+					)}
 				</Box>
-				{openRecognizeDrawer ? <CreateBadge {...props} getBadgesListing={getBadgesListing} /> : <></>}
+				{openRecognizeDrawer ? (
+					<CreateBadge
+						{...props}
+						handleGetManagesList={handleGetManagesList}
+						editableDetails={editableDetails}
+						setEditableDetails={setEditableDetails}
+						setLoader={setLoader}
+					/>
+				) : (
+					<></>
+				)}
 				{/* {pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
 				<List className='load-more-ul' disablePadding>
 					<ListItem className='load-more'>
