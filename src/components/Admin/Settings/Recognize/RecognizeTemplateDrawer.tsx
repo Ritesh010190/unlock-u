@@ -165,6 +165,11 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 												)
 											}
 										/>
+										<Box className='badge-name-note'>
+											<Typography variant='body1' className='short-des-text'>
+												<strong>{t('RoleEditNote')}:</strong> {t('Badge Name can be 19 character long')}
+											</Typography>
+										</Box>
 									</Box>
 									<Box className='drawer-input-field recognize-badge-upload'>
 										{/* <input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} /> */}

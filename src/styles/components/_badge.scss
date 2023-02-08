@@ -69,7 +69,7 @@
 /**Recognize badge box css start here**/
 .badge-list {
 	@include flex;
-	@include align-items(center);
+	//@include align-items(center);
 	padding: 0px;
 }
 .recognize-badge-box {
