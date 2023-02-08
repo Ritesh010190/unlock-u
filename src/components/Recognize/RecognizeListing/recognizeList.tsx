@@ -229,7 +229,11 @@ export const RecognizeList = (props: any) => {
 	};
 
 	const getComments = async (data: any) => {
+		if(commentRecognizationId !== 0){
+			setCommentRecognizationId(0);
+		}else{
 		setCommentRecognizationId(data.recognitionId);
+		}
 	};
 	return (
 		<>
@@ -406,7 +410,9 @@ export const RecognizeList = (props: any) => {
 													}
 
 													<ListItem>
-														<ListItemText primary={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`} />
+														<OKRButton text={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`} handleClick={() => {
+														getComments(recognizeData);
+													}}/>
 													</ListItem>
 												</List>
 												{open && recognizeData.recognitionId === likedId && (
