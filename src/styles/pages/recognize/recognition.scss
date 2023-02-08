@@ -32,6 +32,16 @@
 					flex: 1;
 					.recog-user-search {
 						margin-bottom: 15px;
+						.select-search-icon {
+							&.error {
+								.react-select__control {
+									border: 1.4px solid $color-text-info;
+									&.react-select__control--is-focused {
+										@include box-shadow(0 0 5px rgba($color-text-info, 0.5));
+									}
+								}
+							}
+						}
 					}
 					.recog-add-post-action {
 						margin-top: 10px;
