@@ -118,10 +118,13 @@ export default class CkEditor extends React.Component {
 			entityList = entityList.map((data) => {
 				return {
 					...data,
-					id: '@' + data.firstName + '' + data.lastName,
-					userId: data.employeeId + '',
-					name: data.firstName + ' ' + data.lastName,
-					value: data.firstName + ' ' + data.lastName,
+					id: data.teamId ? '@' + data.teamName : '@' + data.firstName + '' + data.lastName,
+					userId: data.teamId ? data.teamId + '_teamId' : data.employeeId + '',
+					name: data.teamId ? data.teamName : data.firstName + ' ' + data.lastName,
+					value: data.teamId ? data.teamName : data.firstName + ' ' + data.lastName,
+					imagePath:data.teamId ? data.teamLogoImagePath : data.imagePath,
+					emailId:data.emailId ? data.emailId : '',
+					fullName: data.teamId ? data.teamName : data.fullname,
 				};
 			});
 		}

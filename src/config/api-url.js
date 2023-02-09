@@ -89,6 +89,7 @@ export const EDIT_CHILD = `${UserManagement}/Organisation/EditChildOrganisation`
 export const GET_MANAGE_BADGES = `${UserManagement}/Recognition/getallcategory`;
 export const ADD_BADGES = `${UserManagement}/Recognition/createcategory`;
 export const BADGES_STATUS = `${UserManagement}/Recognition/isrecognitioncategory`;
+export const DELETE_BADGES = `${UserManagement}/Recognition/recognitioncategory`;
 
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
 export const UPLOAD_LOGO = `${TeamManagement}/teams/UploadLogo`;
@@ -385,7 +386,7 @@ export const GET_ALL_FAME_BADGES = `${okrConversation}/recognition/mywalloffame`
 export const GET_LIKE_RECOGNIZE = `${okrConversation}/recognition/RecognitionLike`;
 export const GET_TEAMS_BY_EMP = `${okrConversation}/recognition/getteamsbyempid`;
 export const GET_TEAMS_BY_RECOG = `${okrConversation}/recognition/recognitionbyteamid`;
-
+export const RECOGNITION_SEARCH_WITH_TEAM = `${UserManagement}/User/RecognitionSearch`;
 /**
  * API URL Performance Assessment Reports
  */

@@ -33,6 +33,7 @@ export const LaunchTemplate = (props: any) => {
 		addUpdateTask,
 		handleCompleteTask,
 		handleConfirmDeleteTaskClick,
+		loader,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -217,7 +218,11 @@ export const LaunchTemplate = (props: any) => {
 	};
 
 	const handleDeleteTask = (e: any, task: any, oneOnOneDetails: any) => {
-		setOpenDeleteDialog({ open: true, details: { task, oneOnOneDetails } });
+		if (task?.taskId && task?.isTaskAddedNew) {
+			handleConfirmDeleteTaskClick(e, task, oneOnOneDetails, true);
+		} else {
+			setOpenDeleteDialog({ open: true, details: { task, oneOnOneDetails } });
+		}
 	};
 	const handleDialogCancelClick = (e: any, type: any) => {
 		e.preventDefault();
@@ -225,7 +230,7 @@ export const LaunchTemplate = (props: any) => {
 			const { task, oneOnOneDetails } = openDeleteDialog?.details || {};
 			if (task?.taskId) {
 				setOpenDeleteDialog({ open: false, details: null });
-				handleConfirmDeleteTaskClick(e, task, oneOnOneDetails);
+				handleConfirmDeleteTaskClick(e, task, oneOnOneDetails, false);
 			}
 		} else {
 			setOpenDeleteDialog({ open: false, details: null });
@@ -535,6 +540,7 @@ export const LaunchTemplate = (props: any) => {
 						handleClick={handleSaveLaunchEditRequestClick}
 						className={'btn-primary'}
 						text={openLaunchForm?.type !== 'LaunchEdit' ? t('saveBtn') : t('update')}
+						disabled={loader}
 					/>
 				</Box>
 			</Box>
