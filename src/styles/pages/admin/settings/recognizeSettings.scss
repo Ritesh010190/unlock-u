@@ -197,6 +197,7 @@
 			padding: 0px;
 			.upload-file {
 				margin-top: 5px;
+				margin-bottom: 5px;
 			}
 			.recognize-badge-box {
 				width: 170px;
@@ -224,5 +225,8 @@
 	}
 	.recognize-uploaded-image {
 		@include justify-content(center);
+	}
+	.badge-name-note {
+		margin-top: 5px;
 	}
 }
