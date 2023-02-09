@@ -31,20 +31,6 @@ export const Snapshot = (props: any) => {
 		getData();
 	}, []);
 
-	const staticChartData = {
-		myEngagementProgressOverall: [
-			{
-				color: '#6C5BFA',
-				month: 'Committed OKRs Progress',
-				sales: 80,
-			},
-			{
-				color: '#8FC3F6',
-				month: 'Aspirational OKRs Progress',
-				sales: 50,
-			},
-		],
-	};
 	const getData = async () => {
 		let data = {
 			performanceCycleId: performanceCycleId,
@@ -57,6 +43,21 @@ export const Snapshot = (props: any) => {
 			setDataLoaded(true);
 			setSnapshotData(response.data.entity);
 		}
+	};
+	const generateColumnChartData = (item: any) => {
+		const myEngagementProgressOverall = [
+			{
+				color: '#6C5BFA',
+				month: 'Committed OKRs Progress',
+				sales: item?.committedAvgScore || 0,
+			},
+			{
+				color: '#8FC3F6',
+				month: 'Aspirational OKRs Progress',
+				sales: item?.aspirationAvgScore || 0,
+			},
+		];
+		return myEngagementProgressOverall;
 	};
 
 	return (
@@ -125,8 +126,8 @@ export const Snapshot = (props: any) => {
 																	{...props}
 																	t={t}
 																	progress={100}
-																	engagementDataOverall={staticChartData?.myEngagementProgressOverall}
-																	//engagementData={staticChartData}
+																	engagementDataOverall={generateColumnChartData(item)}
+																	//engagementData={generateColumnChartData(item)}
 																	colors={CHART_COLOR}
 																	labels={[t('committedOKRs'), t('aspirationalOKRs')]}
 																	yAxisText={'% Progress'}
