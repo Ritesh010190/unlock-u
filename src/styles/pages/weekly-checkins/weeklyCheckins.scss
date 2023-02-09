@@ -224,9 +224,7 @@
 	}
 	.reportees-members-list {
 		margin-top: 0.625em;
-		max-height: 85%;
-		overflow: auto;
-		@include custom-scrollbar;
+
 		li {
 			padding: 10px 0.625em;
 			@include align-items(flex-start);
@@ -264,6 +262,11 @@
 		h2 {
 			margin-bottom: 5px;
 		}
+	}
+	.reportees-members-inner {
+		max-height: 90%;
+		overflow: auto;
+		@include custom-scrollbar;
 	}
 }
 /* Weekly Checkins Questions Answers */
@@ -1041,6 +1044,29 @@
 		@include align-items(center);
 		.MuiTypography-subtitle1 {
 			margin-left: 0.625em;
+		}
+	}
+}
+
+/**other member list css start here**/
+.other-member-section {
+	margin-top: 5px;
+	.other-member-head {
+		position: relative;
+		span {
+			background: $color-bg-form;
+			padding-right: 4px;
+			z-index: 9;
+			position: relative;
+		}
+		&::after {
+			content: '';
+			border-bottom: 2px solid #efefef;
+			width: 100%;
+			position: absolute;
+			top: 50%;
+			left: 0px;
+			margin-top: 1px;
 		}
 	}
 }

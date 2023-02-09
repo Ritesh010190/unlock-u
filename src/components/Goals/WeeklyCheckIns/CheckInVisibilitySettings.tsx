@@ -10,15 +10,29 @@ import {
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
-import * as React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
+import { SearchUserPopover } from '../../Common/SearchUserPopover';
 
 export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 	const { t } = useTranslation();
-
+	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
+	const [addUserOpen, setAddUserOpen] = React.useState<boolean>(false);
+	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	const handleAddUsersClick = (event: any) => {
+		setAddUserAnchorEl(addUserAnchorEl ? null : event.currentTarget);
+		setAddUserOpen(true);
+	};
+	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle(false);
+		} else {
+			setCustomStyle(true);
+		}
+	};
 	return (
 		<Box className='drawer-form-fields'>
 			<Box className='drawer-field-row'>
@@ -41,12 +55,27 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 							id='add-member'
 							className='add-btn2'
 							icon={<AddIconSvg />}
-							//handleClick={handleAddUserClick}
+							handleClick={handleAddUsersClick}
 							//disabled={isDisabled}
 						/>
 						<Typography variant='subtitle1'>
 							<em>{t('addMembersLabel')}</em>
 						</Typography>
+						{addUserOpen && (
+							<SearchUserPopover
+								{...props}
+								addContributorAnchorEl={addUserAnchorEl}
+								addContributorOpen={addUserOpen}
+								setAddContributorOpen={setAddUserOpen}
+								setAddContributorAnchorEl={setAddUserAnchorEl}
+								isCustomStyle={customStyle}
+								//onSelectedUser={onSelectedUser}
+								handleSearchUserInputChange={handleSearchUserInputChange}
+								addUserInRole={true} //Flag to role only
+								popperAddClassName={'user-quick-search-popover'}
+								customId={'role-card-src-field'}
+							/>
+						)}
 					</Box>
 				</Box>
 			</Box>
