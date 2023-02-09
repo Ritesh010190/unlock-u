@@ -75,6 +75,7 @@ export const ReportsColumnChart = (props) => {
 			itemDistance: 14,
 			padding: 2,
 			margin: 0,
+			align: chartType && chartType === 'Assessment' ? 'right' : 'center',
 			itemMarginTop: chartType && chartType === 'Assessment' ? 30 : 65,
 			itemMarginBottom: 0,
 			symbolHeight: 8,
