@@ -1321,6 +1321,16 @@
 				}
 			}
 		}
+		.ck {
+			&.ck-editor {
+				box-shadow: none;
+			}
+			&.ck-editor__main {
+				> .ck-content {
+					@include border-radius(6px!important);
+				}
+			}
+		}
 		.MuiTextField-root {
 			width: 100%;
 		}

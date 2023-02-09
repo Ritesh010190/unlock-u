@@ -264,7 +264,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 						<></>
 					) : (
 						<Box className='userCount'>
-							<Typography variant='subtitle2'>{`(${
+							<Typography variant='subtitle2' style={{ visibility: 'hidden' }}>{`(${
 								localArrList && localArrList?.selectedUser ? localArrList?.selectedUser.length : 0
 							} ${t('membersLabel')})`}</Typography>
 							<>

@@ -557,6 +557,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 													loginUserAvatar={loginUserAvatar}
 													currentUser={false}
 													contributorDetailsType={true}
+													fullEmailId={true}
 												/>
 												{keyData?.contributors.length <= 0 && (
 													<AvatarGroup max={3} className='contributor-list'>

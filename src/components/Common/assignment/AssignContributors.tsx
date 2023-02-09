@@ -61,6 +61,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const contributorObject = {
 		employeeId: Enums.ZERO,
 		designation: '',
+		emailId: '',
 		firstName: '',
 		lastName: '',
 		fullName: '',
@@ -148,12 +149,20 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const getMetricCurrencyIcon = (value: any) => {
 		let component: string = '';
 		if (selectedMetricDetail.selectedMetric.name === 'Currency') {
-			component = (selectedMetricDetail.selectedCurrencyDetail.symbol ? selectedMetricDetail.selectedCurrencyDetail.symbol : 'Dollar') + '' + value;
+			component =
+				(selectedMetricDetail.selectedCurrencyDetail.symbol
+					? selectedMetricDetail.selectedCurrencyDetail.symbol
+					: 'Dollar') +
+				'' +
+				value;
 		} else if (selectedMetricDetail.selectedMetric.name === 'Percentage') {
 			component = value + '%';
 		} else if (selectedMetricDetail.selectedMetric.name === 'Numbers') {
 			component = '#' + value;
-		} else if (selectedMetricDetail.selectedMetric.metricId === 4 || selectedMetricDetail.selectedMetric.metricId === 5) {
+		} else if (
+			selectedMetricDetail.selectedMetric.metricId === 4 ||
+			selectedMetricDetail.selectedMetric.metricId === 5
+		) {
 			component = selectedMetricDetail.selectedMetric.description + ' ' + value;
 		}
 		return component;
@@ -215,13 +224,13 @@ export const AssignContributors: React.FC<any> = (props) => {
 			let isMetricChanged = keyAttribute.isMetricChanged ? true : false;
 			const apiRes = await props.getOwnerTeamsData(
 				'?teamId=' +
-				teamId +
-				'&sourceId=' +
-				sourceId +
-				'&goalKeyId=' +
-				goalKeyId +
-				'&isMetricChanged=' +
-				isMetricChanged
+					teamId +
+					'&sourceId=' +
+					sourceId +
+					'&goalKeyId=' +
+					goalKeyId +
+					'&isMetricChanged=' +
+					isMetricChanged
 			);
 			setTreeNodesData(null);
 			if (apiRes && apiRes.status === Enums.STATUS_SUCCESS) {
@@ -497,6 +506,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				fullName: selectedTeam.fullName,
 				firstName: selectedTeam.firstName,
 				lastName: selectedTeam.lastName,
+				emailId: selectedTeam.emailId,
 				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
 				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.TWO,
@@ -515,8 +525,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 				teamId: selectedTeam.isParent
 					? selectedTeam.id
 					: selectedTeam.parentID === 'external'
-						? selectedTeam.userTeamId
-						: selectedTeam.parentID,
+					? selectedTeam.userTeamId
+					: selectedTeam.parentID,
 				teamName: selectedTeam.teamName,
 				backGroundColorCode: selectedTeam.teambackGroundColorCode,
 				colorCode: selectedTeam.teamcolorCode,
@@ -560,6 +570,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 				fullName: selectedTeam.fullName,
 				firstName: selectedTeam.firstName,
 				lastName: selectedTeam.lastName,
+				emailId: selectedTeam.emailId,
 				designation: selectedTeam.secondaryText,
 				keyResult: contributorDetail.keyResult,
 				krStatusId: existingContributor.length > 0 ? existingContributor[0].krStatusId : Enums.TWO,
@@ -603,8 +614,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 						: [];
 
 				if (updatedContributorDetails.length > 0 && updatedContributorDetails[0].isKrOwner) {
-					updatedContributorDetails[0].targetValue = parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
-					updatedContributorDetails[0].startValue = parseInt(updatedContributorDetails[0].startValue) + parseInt(startValue);
+					updatedContributorDetails[0].targetValue =
+						parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
+					updatedContributorDetails[0].startValue =
+						parseInt(updatedContributorDetails[0].startValue) + parseInt(startValue);
 				}
 				if (treeNodesData) {
 					let treeNodesDataCp: any = treeNodesData.map((item: any) => item);
@@ -612,9 +625,15 @@ export const AssignContributors: React.FC<any> = (props) => {
 						treeNodesDataCp[0].targetValue = parseInt(treeNodesDataCp[0].targetValue) + parseInt(targetValue);
 						treeNodesDataCp[0].startValue = parseInt(treeNodesDataCp[0].startValue) + parseInt(startValue);
 					} else if (goalTypeId === 1) {
-						if (treeNodesDataCp.length > 0 && treeNodesDataCp?.children?.length > 0 && treeNodesDataCp?.children[0].isKrOwner) {
-							treeNodesDataCp.children[0].targetValue = parseInt(treeNodesDataCp.children[0].targetValue) + parseInt(targetValue);
-							treeNodesDataCp.children[0].startValue = parseInt(treeNodesDataCp.children[0].startValue) + parseInt(startValue);
+						if (
+							treeNodesDataCp.length > 0 &&
+							treeNodesDataCp?.children?.length > 0 &&
+							treeNodesDataCp?.children[0].isKrOwner
+						) {
+							treeNodesDataCp.children[0].targetValue =
+								parseInt(treeNodesDataCp.children[0].targetValue) + parseInt(targetValue);
+							treeNodesDataCp.children[0].startValue =
+								parseInt(treeNodesDataCp.children[0].startValue) + parseInt(startValue);
 						}
 					}
 					setTreeNodesData(treeNodesDataCp);
@@ -636,7 +655,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 							? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
 							: [];
 					if (updatedContributorDetails.length > 0 && updatedContributorDetails[0].isKrOwner) {
-						updatedContributorDetails[0].targetValue = parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
+						updatedContributorDetails[0].targetValue =
+							parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
 					}
 					setContributorDetails(updatedContributorDetails);
 					updateKeyAttrDetail('contributors', updatedContributorDetails);
@@ -690,11 +710,11 @@ export const AssignContributors: React.FC<any> = (props) => {
 				contributorDetails && contributorDetails.length
 					? isExist
 						? contributorDetails.map((item: any) => {
-							if (isExist && item.employeeId === contributorDetail.employeeId) {
-								item = contributorDetail;
-							}
-							return item;
-						})
+								if (isExist && item.employeeId === contributorDetail.employeeId) {
+									item = contributorDetail;
+								}
+								return item;
+						  })
 						: [...contributorDetails, contributorDetail]
 					: [...contributorDetails, contributorDetail];
 			setContributorDetails(updateContributors);
@@ -811,7 +831,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 	};
 
 	const onSaveContributorDetails = async (updatedContributorList: any, type: string) => {
-		if(!isBecomeContributor){
+		if (!isBecomeContributor) {
 			let data: any = {
 				krStartValue: keyAttribute.startValue ? keyAttribute.startValue : keyData.startValue,
 				krTargetValue: keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue,
@@ -831,7 +851,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 					setModalProps({
 						open: true,
 						type: 'underAssign',
-						message: t('underAssignAlert', { value: getMetricCurrencyIcon(Math.abs(apiRes.data.entity.deviationValue)) }),
+						message: t('underAssignAlert', {
+							value: getMetricCurrencyIcon(Math.abs(apiRes.data.entity.deviationValue)),
+						}),
 						module: 'user',
 						event: null,
 						data: {
@@ -932,8 +954,9 @@ export const AssignContributors: React.FC<any> = (props) => {
 						/>
 					) : (
 						<OKRButton
-							className={`btn-link-type1 disabled ${addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
-								}`}
+							className={`btn-link-type1 disabled ${
+								addContributorOpen === true || showTeamsOkr === true ? 'no-pointer' : ''
+							}`}
 							disabled={hideDefaultButton || !Boolean(checkTargetValue())}
 							icon={<EditIcon />}
 							text={t('manageContributor')}
@@ -967,6 +990,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 								onEditHeaderclick={() => {
 									setIsListEnabled(true);
 								}}
+								fullEmailId={true}
 							/>
 						</Box>
 						{checkPermission(getPermissionResult?.employeePermissions, assignOkr) ? (
@@ -1008,8 +1032,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 					open={showTeamsOkr}
 					setOpen={setShowTeamsOkr}
 					teamsLoading={teamsLoading}
-					setDataUpdated={() => { }}
-					setIsSaveDisabled={() => { }}
+					setDataUpdated={() => {}}
+					setIsSaveDisabled={() => {}}
 					totalCount={totalCount}
 					t={t}
 					selectedContributorDetails={selectedContributorDetails}
@@ -1058,8 +1082,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 					setSelectedValues={setSelectedValues}
 					treeNodesData={treeNodesData}
 					setTreeNodesData={setTreeNodesData}
-					setDataUpdated={() => { }}
-					setIsSaveDisabled={() => { }}
+					setDataUpdated={() => {}}
+					setIsSaveDisabled={() => {}}
 					totalCount={totalCount}
 					selectedContributorDetails={selectedContributorDetails}
 					keyAttribute={keyAttribute}
@@ -1100,7 +1124,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					durationCycleDetail={durationCycleDetail}
 					objectiveStartDate={objectiveStartDate}
 					objectiveEndDate={objectiveEndDate}
-					setKRContributorDetailDashboard={() => { }}
+					setKRContributorDetailDashboard={() => {}}
 					selectedContributorDetails={selectedContributorDetails}
 					onHandleCancelClick={onHandleCancelClick}
 					onSaveContributorDetailClick={onSaveContributorDetailClick}
@@ -1135,7 +1159,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 					selectedContributorDetails={selectedContributorDetails}
 					setContributorDetails={setContributorDetails}
 					updateKeyAttrDetail={updateKeyAttrDetail}
-					setIsContributorUpdated={() => { }}
+					setIsContributorUpdated={() => {}}
 					dueCycle={okr?.dueCycle}
 					setCallOut={setCallOut}
 					setAnchorElCallouts={setAnchorElCallouts}
