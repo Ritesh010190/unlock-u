@@ -17,6 +17,7 @@ import { clearLocalStorage, getLocalStorageItem } from '../../../services/Storag
 import { LockIcon } from '../../../config/svg/CommonSvg';
 import { AZURE_LOGOUTURI } from '../../../config/constant';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import { validatePassword } from '../../../config/utils';
 
 export default function ChangePassword(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -75,7 +76,8 @@ export default function ChangePassword(props) {
 					formData.isNewPasswordValid === formData.isConfirmPasswordValid,
 			});
 		} else if (prop === 'newPassword') {
-			let psdValid = value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/) ? true : false;
+			// let psdValid = value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/) ? true : false;
+			let psdValid = validatePassword(value);
 			setFormData({
 				...formData,
 				newPassword: value.trim(),
