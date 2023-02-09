@@ -7,7 +7,7 @@
 		@include flex;
 		@include align-items(baseline);
 		@include justify-content(space-between);
-		padding: 0.8em 0.625em;
+		padding: 0.8em 0 0.8em 0.625em;
 		h5 {
 			color: $color-primary2;
 			opacity: 0.5;
@@ -1026,5 +1026,21 @@
 		margin-right: 2px;
 		width: 14px;
 		height: 14px;
+	}
+}
+
+/**checkins visibility settings css start here**/
+.checkins-add-member-sec {
+	padding: 1.875em 0;
+	@include flex;
+	.checkins-des {
+		margin-right: 0.625em;
+	}
+	.checkins-add-btn {
+		@include flex;
+		@include align-items(center);
+		.MuiTypography-subtitle1 {
+			margin-left: 0.625em;
+		}
 	}
 }

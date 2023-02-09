@@ -25,10 +25,13 @@ import _ from 'lodash';
 import { useDispatch, useSelector } from 'react-redux';
 import { OKRButton } from '../../Common/OKRButton';
 import { LeftArrow } from '../../../config/svg/ArrowSvg';
-import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
+import { CrossIcon, SettingIcon } from '../../../config/svg/CommonSvgIcon';
 import { getKrListing } from '../../../action/myGoal';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { TeamIcon } from '../../../config/svg/CommonSvg';
+import { OKRDrawer } from '../../Common/OKRDrawer';
+import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
+
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const {
@@ -65,6 +68,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [allTasks, setAllTasks] = useState<any>([]);
 	const [open, setOpen] = React.useState(false);
 	const [activeClass, setActiveClass] = React.useState(false);
+	const [openSettingDrawer, setOpenSettingDrawer] = useState<any>(false);
 
 	const showApiMsgs = (msg: any, variant: any) => {
 		enqueueSnackbar(msg, {
@@ -453,6 +457,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	// 	}
 	// }, [createTaskValue]);
 
+	const handleOpenSettingDrawer = (event: any) => {
+		setOpenSettingDrawer(true);
+	};
+
+	const handleSettingDrawerAction = (event: any, type: string) => {
+		setOpenSettingDrawer(false);
+	};
+
 	return (
 		<>
 			<Box className='weekly-check-ins-wrap'>
@@ -475,6 +487,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 								className='okr-select-dropdown'
 								classNamePrefix='okr-select'
 								isSearchable={false}
+							/>
+							<OKRButton
+								icon={<SettingIcon />}
+								title={t('checkInsSettingLabel')}
+								className={'btn-circle-white'}
+								handleClick={handleOpenSettingDrawer}
 							/>
 						</Box>
 					)}
@@ -623,6 +641,26 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					message={t('checkinRMOnly')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
+				/>
+			)}
+			{openSettingDrawer && (
+				<OKRDrawer
+					open={openSettingDrawer}
+					//loader={loader}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					drawerClassName={'main-drawer-panel main-drawer-titlepanel '}
+					headerTitle={<>{t('checkInsVisibilitySettings')}</>}
+					children={
+						<Box className='drawer-inner-content'>
+							<Box className='drawer-content-panel'>
+								<CheckInVisibilitySettings {...props} />
+							</Box>
+						</Box>
+					}
+					moreButton={false}
+					handleDrawerClose={(event: any) => handleSettingDrawerAction(event, 'cancel')}
+					handleSaveClick={(event: any) => handleSettingDrawerAction(event, 'save')}
+					handleCancelClick={(event: any) => handleSettingDrawerAction(event, 'cancel')}
 				/>
 			)}
 		</>

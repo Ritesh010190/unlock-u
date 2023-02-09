@@ -1,0 +1,107 @@
+import {
+	Avatar,
+	Box,
+	FormControlLabel,
+	FormLabel,
+	List,
+	ListItem,
+	RadioGroup,
+	Radio,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
+import * as React from 'react';
+import { useTranslation } from 'react-i18next';
+import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../../Common/OKRButton';
+
+export const CheckInVisibilitySettings: React.FC<any> = (props) => {
+	const { t } = useTranslation();
+
+	return (
+		<Box className='drawer-form-fields'>
+			<Box className='drawer-field-row'>
+				<FormLabel>{t('My Check-ins Visibility')}</FormLabel>
+				<RadioGroup row aria-label='cycleDuration' name='cycleDuration'>
+					<FormControlLabel value={'1'} control={<Radio />} label={t('Visible to all')} />
+					<FormControlLabel value={'2'} control={<Radio />} label={t('Visible to Reporting Manager')} />
+				</RadioGroup>
+			</Box>
+			<Box className='drawer-blue-bg-full'>
+				<Box className='checkins-add-member-sec'>
+					<Box className='checkins-des'>
+						<Typography variant='h4'>Who can view my check-ins in their team members list</Typography>
+						<Typography variant='h6'>
+							Below users will have your name in their team member list to view your check-ins
+						</Typography>
+					</Box>
+					<Box className='checkins-add-btn'>
+						<OKRButton
+							id='add-member'
+							className='add-btn2'
+							icon={<AddIconSvg />}
+							//handleClick={handleAddUserClick}
+							//disabled={isDisabled}
+						/>
+						<Typography variant='subtitle1'>
+							<em>{t('addMembersLabel')}</em>
+						</Typography>
+					</Box>
+				</Box>
+			</Box>
+			<Box className='drawer-field-row'>
+				<Box className='users-listing'>
+					<Box className='userCount'>
+						<Typography variant='subtitle2'>{`(3 ${t('membersLabel')})`}</Typography>
+					</Box>
+					<Box className='okr-list-panel-head'>
+						<List component='ul' disablePadding>
+							<ListItem className='user-col1'>
+								<Typography variant='body2' className={`sort-title  asc`} id={'name-sort'}>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>
+											{t('nameLabel')} <SortingIcon />
+										</span>
+									</span>
+								</Typography>
+							</ListItem>
+							<ListItem className='user-col2'>
+								<Typography variant='body2' className={`sort-title asc`} id={'emailid-sort'}>
+									<span className='sortable-label'>
+										<span className='txt-wrap'>
+											{t('emailLabel')} <SortingIcon />
+										</span>
+									</span>
+								</Typography>
+							</ListItem>
+						</List>
+					</Box>
+					<Box className='users-list-content'>
+						<Box className='users-list-row' key={`selectedUser`} id={`selected-user-id`}>
+							<List component='ul' disablePadding>
+								<ListItem className='user-col1'>
+									<Box className='user-info'>
+										<Box className='user-img'>
+											<Avatar className='avatar-default' key={`user-icon-id`} src={''}>
+												MK
+											</Avatar>
+										</Box>
+										<Box className='user-info-details'>
+											<Typography variant='h4'>hu</Typography>
+											<Typography variant='subtitle2'>{t('notAvailable')}</Typography>
+										</Box>
+									</Box>
+								</ListItem>
+								<ListItem className='user-col2'>
+									<Typography variant='h4'>{'test@gmail.com'}</Typography>
+									<OKRButton icon={<CrossIcon />} className={'btn-cross'} id={'btn-close'} />
+								</ListItem>
+							</List>
+						</Box>
+					</Box>
+				</Box>
+			</Box>
+		</Box>
+	);
+};
