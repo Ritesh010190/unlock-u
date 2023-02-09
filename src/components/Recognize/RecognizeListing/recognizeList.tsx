@@ -339,7 +339,7 @@ export const RecognizeList = (props: any) => {
 														onMouseOver={(e: any) => {
 															handleOthersListOpen(e);
 														}}
-														//onMouseLeave={handleOthersListClose}
+														onMouseLeave={handleOthersListClose}
 													>
 														<Typography>{'+ 2 Others'}</Typography>
 													</Box>
@@ -375,6 +375,7 @@ export const RecognizeList = (props: any) => {
 															setAnchorEl={setAnchorEl}
 															popperContainer={false}
 															popperClassName={'others-lists-popup'}
+															popperPlacement={'bottom-start'}
 															handlePopperClose={handleOthersListClose}
 														/>
 													)}
