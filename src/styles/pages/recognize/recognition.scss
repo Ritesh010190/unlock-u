@@ -28,10 +28,20 @@
 				background: $color-bg-form;
 				border: 1.4px solid $color-border-tile;
 				@include border-radius(6px);
-				.recog-create-post {
+				.recog-create-post-box {
 					flex: 1;
 					.recog-user-search {
 						margin-bottom: 15px;
+						.select-search-icon {
+							&.error {
+								.react-select__control {
+									border: 1.4px solid $color-text-info;
+									&.react-select__control--is-focused {
+										@include box-shadow(0 0 5px rgba($color-text-info, 0.5));
+									}
+								}
+							}
+						}
 					}
 					.recog-add-post-action {
 						margin-top: 10px;
@@ -43,13 +53,53 @@
 							overflow-y: hidden;
 						}
 					}
+					.recog-create-post {
+						@include flex;
+						@include align-items(flex-start);
+						.recognize-badge-box {
+							padding-top: 12px;
+							@include flex;
+							@include align-items(center);
+							@include flex-direction(column);
+							background: $color-secondary2;
+							position: relative;
+							min-height: 115px;
+							.cancel-btn {
+								padding: 0;
+								position: absolute;
+								right: 4px;
+								top: 4px;
+								z-index: 1;
+								cursor: pointer;
+								svg {
+									width: 14px;
+									height: 14px;
+									path {
+										fill: $color-primary1;
+									}
+								}
+								&:hover {
+									background-color: transparent;
+								}
+								.MuiTouchRipple-root {
+									display: none;
+								}
+							}
+							.MuiSkeleton-root {
+								background: rgba($color-input-field, 0.15);
+								.MuiSkeleton-text {
+									text-align: center;
+								}
+							}
+						}
+					}
 				}
 			}
 			.recog-post-badges {
 				@include flex;
 				@include align-items(center);
-				margin: 15px 0;
 				.badges-filter-dropdown {
+					margin-right: 10px;
 					button {
 						padding: 0;
 						&:hover {
@@ -403,6 +453,9 @@
 		.recog-post-right {
 			width: 430px;
 			position: relative;
+			.recognize-badge-wrapper {
+				max-height: 422px;
+			}
 			.team-leaderboard-box {
 				margin-top: 20px;
 				padding: 25px;
@@ -507,6 +560,9 @@
 	background-color: $color-white;
 	border: 1.4px solid $color-border-tile;
 	@include border-radius(6px);
+	max-height: 382px;
+	overflow: auto;
+	@include custom-scrollbar;
 	.wall-of-fame-head {
 		margin-bottom: 15px;
 		@include flex;
