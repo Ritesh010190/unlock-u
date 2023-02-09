@@ -90,8 +90,8 @@
 	}
 }
 .radial-chart-box {
-	@include flex;
-	@include align-items(flex-start);
+	//@include flex;
+	//@include align-items(flex-start);
 	h6 {
 		text-transform: uppercase;
 		margin-bottom: 20px;
@@ -107,7 +107,7 @@
 		}
 	}
 	.okr-progress-status {
-		margin: 8px auto 0;
+		margin: 12px auto 0;
 		li {
 			margin-top: 8px;
 			margin-bottom: 0px;
@@ -125,5 +125,8 @@
 	.col-left,
 	.col-right {
 		width: 50%;
+	}
+	.radial-chart-box-inner {
+		@include flex;
 	}
 }

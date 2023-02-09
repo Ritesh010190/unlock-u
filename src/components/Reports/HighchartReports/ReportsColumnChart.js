@@ -13,7 +13,7 @@ export const ReportsColumnChart = (props) => {
 	const columnWithGroupedChartData = {
 		chart: {
 			type: 'column',
-			height: chartType && chartType === 'Assessment' ? '300' : '320',
+			height: chartType && chartType === 'Assessment' ? '270' : '320',
 			backgroundColor: chartType && chartType === 'Assessment' ? 'transparent' : '#ffffff',
 		},
 		title: {

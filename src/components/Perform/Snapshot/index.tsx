@@ -35,12 +35,12 @@ export const Snapshot = (props: any) => {
 		myEngagementProgressOverall: [
 			{
 				color: '#6C5BFA',
-				month: 'Your overall Engagement score',
+				month: 'Committed OKRs Progress',
 				sales: 80,
 			},
 			{
 				color: '#8FC3F6',
-				month: 'Average Engagement score of members from Teams',
+				month: 'Aspirational OKRs Progress',
 				sales: 50,
 			},
 		],
@@ -102,36 +102,38 @@ export const Snapshot = (props: any) => {
 											<Box className='snapshot-chart-box radial-chart-box'>
 												{item?.objectiveCount ? (
 													<>
-														<Box className='col-left'>
-															<Typography variant='h6'>{t('myProgressLabel')}</Typography>
-															<ReportsGaugeChart
-																isOrgReport={true}
-																progress={item?.score}
-																// memberCount={orgData?.entity?.memberCount}
-																okrCount={item?.objectiveCount}
-																krCount={item?.keyResultCount}
-																opacity={0.5}
-																radialCount={Enums.ONE}
-																colors={[`#${item.progressCode}`]}
-																labels={['Performance']}
-																chartHight={'140'}
-																paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
-															/>
-															<OkrStatus {...props} data={item} subHead={false} />
-														</Box>
-														<Box className='col-right'>
-															<ReportsColumnChart
-																{...props}
-																t={t}
-																progress={100}
-																engagementDataOverall={staticChartData?.myEngagementProgressOverall}
-																//engagementData={staticChartData}
-																colors={CHART_COLOR}
-																labels={[t('committedOKRs'), t('aspirationalOKRs')]}
-																//yAxisText={'Engagement Count'}
-																isEngagement={true}
-																chartType={'Assessment'}
-															/>
+														<Typography variant='h6'>{t('myProgressLabel')}</Typography>
+														<Box className='radial-chart-box-inner'>
+															<Box className='col-left'>
+																<ReportsGaugeChart
+																	isOrgReport={true}
+																	progress={item?.score}
+																	// memberCount={orgData?.entity?.memberCount}
+																	okrCount={item?.objectiveCount}
+																	krCount={item?.keyResultCount}
+																	opacity={0.5}
+																	radialCount={Enums.ONE}
+																	colors={[`#${item.progressCode}`]}
+																	labels={['Performance']}
+																	chartHight={'140'}
+																	paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
+																/>
+																<OkrStatus {...props} data={item} subHead={false} />
+															</Box>
+															<Box className='col-right'>
+																<ReportsColumnChart
+																	{...props}
+																	t={t}
+																	progress={100}
+																	engagementDataOverall={staticChartData?.myEngagementProgressOverall}
+																	//engagementData={staticChartData}
+																	colors={CHART_COLOR}
+																	labels={[t('committedOKRs'), t('aspirationalOKRs')]}
+																	yAxisText={'% Progress'}
+																	isEngagement={true}
+																	chartType={'Assessment'}
+																/>
+															</Box>
 														</Box>
 													</>
 												) : (
