@@ -33,13 +33,11 @@ import { searchEmployee } from '../../../action/search';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { CommentIcon, LikeFilledIcon, LikeIcon, LinkTeamIcon } from '../../../config/svg/CommonSvg';
 import { OKRPopper } from '../../Common/OKRPopper';
-import rockStar from '../../../images/rockstar.svg';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 import { CreateComment } from './CreateComment';
 import { CreatePost } from '../RecognizePost/createPost';
 import noRecognitionPost from '../../../images/no-recognition-post.svg';
-import { AnyMxRecord } from 'dns';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import LikeImg from '../../../images/Like.svg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
@@ -72,6 +70,8 @@ export const RecognizeList = (props: any) => {
 	const [likeAnimation, setLikeAnimation] = useState<number>(0);
 	const [savedId, setSavedId] = useState(0);
 	const [openOthersList, setOpenOthersList] = useState<boolean>(false);
+	const [headLineListId, setHeadLineListId] = useState<number>(0);
+
 
 	const { recognizePostResponse, recognizeBadgesMapping, recognizePagingInfo, recognizePostResponseStatus } =
 		useSelector((state: any) => state.recognizeReducer);
@@ -238,9 +238,8 @@ export const RecognizeList = (props: any) => {
 								<img src={item.attachmentImagePath} alt={item.AttachmentName} />
 							</Badge>
 						</Box>
-						<Typography variant='h6'>{item.BadgeName}</Typography>
+						<Typography variant='h6'>{item.attachmentName}</Typography>
 					</Box>
-					{/* <img className='post-with-badge' alt={item.AttachmentName} src={item.attachmentImagePath} />; */}
 				</>
 			);
 		}
@@ -259,13 +258,15 @@ export const RecognizeList = (props: any) => {
 			setCommentRecognizationId(data.recognitionId);
 		}
 	};
-	const handleOthersListOpen = (event: any) => {
+	const handleOthersListOpen = (event: any, recognizeData: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpenOthersList(true);
+		setHeadLineListId(recognizeData.recognitionId);
 	};
 	const handleOthersListClose = () => {
 		setOpenOthersList(false);
 		setAnchorEl(null);
+		setHeadLineListId(0);
 	};
 	return (
 		<>
@@ -329,21 +330,26 @@ export const RecognizeList = (props: any) => {
 										<Box className='recog-post-head'>
 											<Box className='recog-post-head-left'>
 												<Box className='recog-post-head-left-top'>
-													{recognizeData.receiverDetails.map((recieverData: any) => (
-														<Typography>{recieverData.receiverName}</Typography>
-													))}
-													<Box
-														className='others-lists'
-														aria-owns={openOthersList ? 'mouse-over-popover' : undefined}
-														aria-haspopup='true'
-														onMouseOver={(e: any) => {
-															handleOthersListOpen(e);
-														}}
-														//onMouseLeave={handleOthersListClose}
-													>
-														<Typography>{'+ 2 Others'}</Typography>
-													</Box>
-													{openOthersList && (
+													{recognizeData.receiverDetails.map((recieverData: any, index:number) => (
+															<Typography>{index === 1 && ', '}{index <= 1 && recieverData.receiverName}</Typography>
+														))}
+													{recognizeData.receiverDetails.length > 2 && (
+														<Box
+															className='others-lists'
+															aria-owns={openOthersList ? 'mouse-over-popover' : undefined}
+															aria-haspopup='true'
+															onMouseOver={(e: any) => {
+																handleOthersListOpen(e,recognizeData);
+															}}
+															onMouseLeave={handleOthersListClose}
+														>
+															<Typography>
+																{'+ '}
+																{recognizeData.receiverDetails.length - 2} Others
+															</Typography>
+														</Box>
+													)}
+													{openOthersList && recognizeData.recognitionId === headLineListId && (
 														<OKRPopper
 															{...props}
 															children={
@@ -351,21 +357,32 @@ export const RecognizeList = (props: any) => {
 																	<Typography variant='h6' className='font-weight-normal'>
 																		Recognized To:
 																	</Typography>
-																	<List disablePadding>
-																		<ListItem>
-																			<Chip
-																				className='user-team-chip'
-																				avatar={<Avatar>IL</Avatar>}
-																				label={'InfoPro Learning'}
-																			/>
-																		</ListItem>
-																		<ListItem>
-																			<Chip
-																				className='user-chip'
-																				avatar={<Avatar>IL</Avatar>}
-																				label={'InfoPro Learning'}
-																			/>
-																		</ListItem>
+																	<List>
+																		{recognizeData.receiverDetails.map((headList: any, index:number) => {
+																				return (
+																					index > 1 && <ListItem>
+																						<Box className='user-info'>
+																							<Box className='user-img'>
+																								{headList?.receiverImagePath ? (
+																									<Avatar src={headList?.receiverImagePath} />
+																								) : (
+																									<Avatar>
+																										{getUserName({
+																											fullName: headList?.receiverName,
+																											firstName: '',
+																											lastName: '',
+																										})}
+																									</Avatar>
+																								)}
+																							</Box>
+																							<Box className='user-info-details'>
+																								<Typography>{headList.receiverName}</Typography>
+																								<Typography variant='h6'>{headList.receiverEmailId}</Typography>
+																							</Box>
+																						</Box>
+																					</ListItem>
+																				);
+																			})}
 																	</List>
 																</>
 															}
@@ -381,7 +398,7 @@ export const RecognizeList = (props: any) => {
 												</Box>
 												<Box className='recog-post-head-left-bottom'>
 													<Typography variant='h6' className='font-weight-normal'>
-														{t('recognizedBy')}: Aashish Juyal
+														{t('recognizedBy')}: &nbsp; {recognizeData.senderFullName}
 													</Typography>
 													<Typography variant='h6' className='font-weight-normal'>
 														{recognizeData.updatedOn
