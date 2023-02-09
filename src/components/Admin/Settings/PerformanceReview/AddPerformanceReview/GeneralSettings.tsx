@@ -251,8 +251,6 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						// 	?
 						excludedUseList && excludedUseList?.selectedUser && excludedUseList?.selectedUser.length > 0
 							? excludedUseList?.selectedUser.map((item: any) => item)
-							: performanceFormData?.excludedUsersList && performanceFormData?.excludedUsersList.length > 0
-							? performanceFormData?.excludedUsersList.map((item: any) => item)
 							: []
 						// : performanceFormData?.excludedUsersList &&
 						//   performanceFormData?.excludedUsersList.length > 0 &&

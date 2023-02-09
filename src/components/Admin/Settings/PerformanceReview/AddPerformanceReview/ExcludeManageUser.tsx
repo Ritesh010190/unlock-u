@@ -97,6 +97,7 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 			selectedUser: user,
 			raisedForId: [...userIds.map((item: any) => item.employeeId)],
 		});
+		setPageIndex(0);
 		// setLocalArrList({
 		// 	...localArrList,
 		// 	selectedUser: user,
@@ -264,9 +265,19 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 						<></>
 					) : (
 						<Box className='userCount'>
-							<Typography variant='subtitle2' style={{ visibility: 'hidden' }}>{`(${
-								localArrList && localArrList?.selectedUser ? localArrList?.selectedUser.length : 0
-							} ${t('membersLabel')})`}</Typography>
+							{localArrList &&
+							localArrList?.selectedUser &&
+							localArrList?.selectedUser.filter((item: any) => item?.newRecord).length ? (
+								<Typography variant='subtitle2'>{`(${
+									localArrList && localArrList?.selectedUser
+										? localArrList?.selectedUser.filter((item: any) => item?.newRecord).length
+										: 0
+								} ${t('membersLabel')})`}</Typography>
+							) : (
+								<Typography variant='subtitle2' style={{ visibility: 'hidden' }}>
+									0 {t('membersLabel')}
+								</Typography>
+							)}
 							<>
 								{totalUser ? (
 									<TablePagination
