@@ -12,6 +12,7 @@ import {
 	Collapse,
 	Tooltip,
 	Chip,
+	Badge,
 } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -223,7 +224,25 @@ export const RecognizeList = (props: any) => {
 
 	const getBadgeIcon = (item: any) => {
 		if (item.attachmentImagePath) {
-			return <img className='post-with-badge' alt={item.AttachmentName} src={item.attachmentImagePath} />;
+			return (
+				<>
+					<Box className='recognize-badge-box'>
+						<Box className='recognize-badge-icon'>
+							<Badge
+								anchorOrigin={{
+									vertical: 'bottom',
+									horizontal: 'right',
+								}}
+								className={'badge-anchor-bottom'}
+							>
+								<img src={item.attachmentImagePath} alt={item.AttachmentName} />
+							</Badge>
+						</Box>
+						<Typography variant='h6'>{item.BadgeName}</Typography>
+					</Box>
+					{/* <img className='post-with-badge' alt={item.AttachmentName} src={item.attachmentImagePath} />; */}
+				</>
+			);
 		}
 		return <></>;
 	};
@@ -471,7 +490,7 @@ export const RecognizeList = (props: any) => {
 															onMouseOver={(e: any) => {
 																recognizeData.totalLikeCount > 0 && handleOpen(e, recognizeData);
 															}}
-															//onMouseLeave={handleClose}
+															onMouseLeave={handleClose}
 														>
 															<ListItemText
 																primary={`${recognizeData.totalLikeCount} ${
