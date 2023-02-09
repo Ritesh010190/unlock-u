@@ -36,12 +36,8 @@ export const RecognizePostBadges = (props: any) => {
 		setOpenBadgesList(false);
 	};
 	const handleBadgeSelect = (item: any) => {
-		if (item.recognitionCategoryId === activeBadgeData.recognitionCategoryId) {
-			setActiveBadgeData({});
-			setActiveBadgeId(0);
-		} else {
-			setActiveBadgeData(item);
-		}
+		setActiveBadgeData(item);
+
 		setFormErrors({
 			...formErrors,
 			badge: '',
@@ -67,7 +63,8 @@ export const RecognizePostBadges = (props: any) => {
 							<OKRButton
 								className='cancel-btn'
 								handleClick={(e) => {
-									handleBadgeSelect(activeBadgeData);
+									setActiveBadgeData({});
+									setActiveBadgeId(0);
 								}}
 								icon={<CancelIcon />}
 								title={t('cancelBtn')}

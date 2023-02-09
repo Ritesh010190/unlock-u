@@ -59,16 +59,23 @@ export const CreatePost = (props: any) => {
 			let editorPrefilledData: any = {};
 			editorPrefilledData.message = recognizeData.message;
 			editorPrefilledData.selectedUser = [
-				{
-					label: recognizeData.receiverFirstName + ' ' + recognizeData.receiverLastName,
-					value: recognizeData.receiverId,
-					employeeId: recognizeData.receiverId,
-					imagePath: recognizeData.receiverImagePath,
-				},
 			];
+			recognizeData.receiverDetails.forEach((value: any) => {
+				editorPrefilledData.selectedUser.push({
+				
+						label: value.receiverName,
+						value: value.receiverId,
+						employeeId: value.receiverId,
+						imagePath: value.receiverImagePath,
+						teamId: value.searchType === 2 ? value.receiverId : 0
+					
+				});
+			});
 			editorPrefilledData.activeBadgeData = {
 				recognitionCategoryId: recognizeData.recognitionCategoryId,
 				recognitionCategoryTypeId: recognizeData.recognitionCategoryTypeId,
+				imageFilePath: recognizeData.attachmentImagePath,
+				name: recognizeData.attachmentName
 			};
 			resetForm(editorPrefilledData);
 		}
@@ -184,7 +191,6 @@ export const CreatePost = (props: any) => {
 					searchType: value.teamId ? 2 : 1,
 				});
 			});
-			console.log(data);
 			let response: any;
 			if (recognizeData && recognizeData.recognitionId) {
 				data.recognitionId = recognizeData.recognitionId;
