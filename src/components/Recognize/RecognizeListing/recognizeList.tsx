@@ -353,7 +353,8 @@ export const RecognizeList = (props: any) => {
 														</Box>
 													)}
 													{openOthersList && recognizeData.recognitionId === headLineListId && (
-															<Box onMouseLeave={handleOthersListClose}><PopperMenu
+														<Box onMouseLeave={handleOthersListClose}>
+															<PopperMenu
 																{...props}
 																children={
 																	<>
@@ -412,7 +413,8 @@ export const RecognizeList = (props: any) => {
 																handleClose={handleOthersListClose}
 																open={openOthersList}
 																popperPlacement={'bottom-start'}
-															/></Box>
+															/>
+														</Box>
 													)}
 												</Box>
 												<Box className='recog-post-head-left-bottom'>
@@ -546,7 +548,8 @@ export const RecognizeList = (props: any) => {
 													</ListItem>
 												</List>
 												{open && recognizeData.recognitionId === likedId && (
-														<Box onMouseLeave={handleClose}><PopperMenu
+													<Box onMouseLeave={handleClose}>
+														<PopperMenu
 															{...props}
 															children={
 																<>
@@ -585,7 +588,8 @@ export const RecognizeList = (props: any) => {
 															handleClose={handleClose}
 															popperPlacement={'bottom'}
 															open={open}
-														/></Box>
+														/>
+													</Box>
 												)}
 											</Box>
 										</Box>
