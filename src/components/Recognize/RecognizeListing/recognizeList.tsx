@@ -19,7 +19,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { DeleteIcon, EditIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import { getTime, getUserDetails, getUserName } from '../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getTime, getUserDetails, getUserName } from '../../../config/utils';
 import {
 	deleteRecognizePost,
 	getCommentsList,
@@ -71,7 +71,6 @@ export const RecognizeList = (props: any) => {
 	const [savedId, setSavedId] = useState(0);
 	const [openOthersList, setOpenOthersList] = useState<boolean>(false);
 	const [headLineListId, setHeadLineListId] = useState<number>(0);
-
 
 	const { recognizePostResponse, recognizeBadgesMapping, recognizePagingInfo, recognizePostResponseStatus } =
 		useSelector((state: any) => state.recognizeReducer);
@@ -314,9 +313,9 @@ export const RecognizeList = (props: any) => {
 											) : (
 												<Avatar>
 													{getUserName({
-														fullName: '',
-														firstName: recognizeData?.receiverDetails.receiverFirstName,
-														lastName: recognizeData?.receiverDetails.receiverLastName,
+														fullName: recognizeData?.receiverDetails.receiverName,
+														firstName: null,
+														lastName: null,
 													})}
 												</Avatar>
 											)
@@ -330,18 +329,22 @@ export const RecognizeList = (props: any) => {
 										<Box className='recog-post-head'>
 											<Box className='recog-post-head-left'>
 												<Box className='recog-post-head-left-top'>
-													{recognizeData.receiverDetails.map((recieverData: any, index:number) => (
-															<Typography>{index === 1 && ', '}{index <= 1 && recieverData.receiverName}</Typography>
-														))}
+													{recognizeData.receiverDetails.map((recieverData: any, index: number) => (
+														<Typography>
+															{index === 1 && ', '}&nbsp;
+															{index <= 1 && recieverData.receiverName}
+															{index === 1 && recognizeData.receiverDetails.length > 2 && ', '}
+														</Typography>
+													))}
 													{recognizeData.receiverDetails.length > 2 && (
 														<Box
 															className='others-lists'
 															aria-owns={openOthersList ? 'mouse-over-popover' : undefined}
 															aria-haspopup='true'
 															onMouseOver={(e: any) => {
-																handleOthersListOpen(e,recognizeData);
+																handleOthersListOpen(e, recognizeData);
 															}}
-															onMouseLeave={handleOthersListClose}
+															//onMouseLeave={handleOthersListClose}
 														>
 															<Typography>
 																{'+ '}
@@ -350,51 +353,66 @@ export const RecognizeList = (props: any) => {
 														</Box>
 													)}
 													{openOthersList && recognizeData.recognitionId === headLineListId && (
-														<OKRPopper
-															{...props}
-															children={
-																<>
-																	<Typography variant='h6' className='font-weight-normal'>
-																		Recognized To:
-																	</Typography>
-																	<List>
-																		{recognizeData.receiverDetails.map((headList: any, index:number) => {
+															<Box onMouseLeave={handleOthersListClose}><PopperMenu
+																{...props}
+																children={
+																	<>
+																		<Typography variant='h6' className='font-weight-normal'>
+																			Recognized To:
+																		</Typography>
+																		<List>
+																			{recognizeData.receiverDetails.map((headList: any, index: number) => {
 																				return (
-																					index > 1 && <ListItem>
-																						<Box className='user-info'>
-																							<Box className='user-img'>
-																								{headList?.receiverImagePath ? (
-																									<Avatar src={headList?.receiverImagePath} />
-																								) : (
-																									<Avatar>
-																										{getUserName({
-																											fullName: headList?.receiverName,
-																											firstName: '',
-																											lastName: '',
-																										})}
-																									</Avatar>
-																								)}
-																							</Box>
-																							<Box className='user-info-details'>
-																								<Typography>{headList.receiverName}</Typography>
-																								<Typography variant='h6'>{headList.receiverEmailId}</Typography>
-																							</Box>
-																						</Box>
-																					</ListItem>
+																					index > 1 && (
+																						<ListItem>
+																							<Chip
+																								className='user-team-chip'
+																								style={{
+																									backgroundColor: getRandomBackgroundColor(
+																										headList?.backGroundColorCode
+																									),
+																									color: getRandomColor(headList?.colorCode),
+																								}}
+																								avatar={
+																									headList?.receiverImagePath ? (
+																										<Avatar
+																											className='avatar-default'
+																											alt={headList?.receiverName}
+																											src={headList?.receiverImagePath}
+																										/>
+																									) : (
+																										<Avatar
+																											style={{
+																												backgroundColor: getRandomBackgroundColor(
+																													headList?.backGroundColorCode
+																												),
+																												color: getRandomColor(headList?.colorCode),
+																											}}
+																											src={headList?.receiverImagePath}
+																										>
+																											{getUserName({
+																												firstName: '',
+																												lastName: '',
+																												fullName: headList?.receiverName,
+																											})}
+																										</Avatar>
+																									)
+																								}
+																								label={headList?.receiverName}
+																							/>
+																						</ListItem>
+																					)
 																				);
 																			})}
-																	</List>
-																</>
-															}
-															openPopper={openOthersList}
-															anchorEl={anchorEl}
-															setOpenPopper={setOpenOthersList}
-															setAnchorEl={setAnchorEl}
-															popperContainer={false}
-															popperClassName={'others-lists-popup'}
-															popperPlacement={'bottom-start'}
-															handlePopperClose={handleOthersListClose}
-														/>
+																		</List>
+																	</>
+																}
+																popperClassName={'others-lists-popup'}
+																anchorEl={anchorEl}
+																handleClose={handleOthersListClose}
+																open={openOthersList}
+																popperPlacement={'bottom-start'}
+															/></Box>
 													)}
 												</Box>
 												<Box className='recog-post-head-left-bottom'>
@@ -508,7 +526,7 @@ export const RecognizeList = (props: any) => {
 															onMouseOver={(e: any) => {
 																recognizeData.totalLikeCount > 0 && handleOpen(e, recognizeData);
 															}}
-															onMouseLeave={handleClose}
+															//onMouseLeave={handleClose}
 														>
 															<ListItemText
 																primary={`${recognizeData.totalLikeCount} ${
@@ -528,8 +546,7 @@ export const RecognizeList = (props: any) => {
 													</ListItem>
 												</List>
 												{open && recognizeData.recognitionId === likedId && (
-													<Box onMouseLeave={handleClose}>
-														<OKRPopper
+														<Box onMouseLeave={handleClose}><PopperMenu
 															{...props}
 															children={
 																<>
@@ -563,16 +580,12 @@ export const RecognizeList = (props: any) => {
 																	</List>
 																</>
 															}
-															openPopper={open}
-															anchorEl={anchorEl}
-															setOpenPopper={setOpen}
-															setAnchorEl={setAnchorEl}
-															popperContainer={true}
 															popperClassName={'recog-liked-by-dropdown'}
+															anchorEl={anchorEl}
+															handleClose={handleClose}
 															popperPlacement={'bottom'}
-															handlePopperClose={handleClose}
-														/>
-													</Box>
+															open={open}
+														/></Box>
 												)}
 											</Box>
 										</Box>
