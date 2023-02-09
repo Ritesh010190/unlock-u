@@ -229,10 +229,10 @@ export const RecognizeList = (props: any) => {
 	};
 
 	const getComments = async (data: any) => {
-		if(commentRecognizationId !== 0){
+		if (commentRecognizationId !== 0) {
 			setCommentRecognizationId(0);
-		}else{
-		setCommentRecognizationId(data.recognitionId);
+		} else {
+			setCommentRecognizationId(data.recognitionId);
 		}
 	};
 	return (
@@ -275,16 +275,20 @@ export const RecognizeList = (props: any) => {
 							<Box className='recog-post-list'>
 								<Box className='recog-user-info'>
 									<Box className='user-img'>
-										{recognizeData?.receiverImagePath ? (
-											<Avatar src={recognizeData?.receiverImagePath} />
+										{recognizeData.receiverDetails?.length === 1 ? (
+											recognizeData?.receiverDetails[0].receiverImagePath ? (
+												<Avatar src={recognizeData?.receiverDetails[0].receiverImagePath} />
+											) : (
+												<Avatar>
+													{getUserName({
+														fullName: '',
+														firstName: recognizeData?.receiverDetails.receiverFirstName,
+														lastName: recognizeData?.receiverDetails.receiverLastName,
+													})}
+												</Avatar>
+											)
 										) : (
-											<Avatar>
-												{getUserName({
-													fullName: '',
-													firstName: recognizeData?.receiverFirstName,
-													lastName: recognizeData?.receiverLastName,
-												})}
-											</Avatar>
+											<span>team pic</span>
 										)}
 									</Box>
 								</Box>
@@ -292,7 +296,9 @@ export const RecognizeList = (props: any) => {
 									<Box className='recog-post-box-inner'>
 										<Box className='recog-post-head'>
 											<Box className='recog-post-head-left'>
-												<Typography dangerouslySetInnerHTML={{ __html: recognizeData.headlines }}></Typography>
+												{recognizeData.receiverDetails.map((recieverData: any) => (
+													<Typography>{recieverData.receiverName}</Typography>
+												))}
 												<Typography variant='h6' className='font-weight-normal'>
 													{recognizeData.updatedOn
 														? getTime(recognizeData.updatedOn)
@@ -410,9 +416,12 @@ export const RecognizeList = (props: any) => {
 													}
 
 													<ListItem>
-														<OKRButton text={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`} handleClick={() => {
-														getComments(recognizeData);
-													}}/>
+														<OKRButton
+															text={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`}
+															handleClick={() => {
+																getComments(recognizeData);
+															}}
+														/>
 													</ListItem>
 												</List>
 												{open && recognizeData.recognitionId === likedId && (
@@ -465,13 +474,15 @@ export const RecognizeList = (props: any) => {
 											</Box>
 										</Box>
 									</Box>
-									{recognizeData.totalLikeCount === 0 && recognizeData.totalCommentCount === 0 && recognizeData.recognitionId !== commentRecognizationId && (
-										<Box className='recog-post-note'>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('beTheFirstToReact')}
-											</Typography>
-										</Box>
-									)}
+									{recognizeData.totalLikeCount === 0 &&
+										recognizeData.totalCommentCount === 0 &&
+										recognizeData.recognitionId !== commentRecognizationId && (
+											<Box className='recog-post-note'>
+												<Typography variant='h6' className='font-weight-normal'>
+													{t('beTheFirstToReact')}
+												</Typography>
+											</Box>
+										)}
 									<Collapse
 										className='recog-post-comments-trail'
 										in={recognizeData.recognitionId === commentRecognizationId}
