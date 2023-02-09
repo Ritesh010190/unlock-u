@@ -267,6 +267,7 @@
 							}
 							.recog-post-content {
 								@include flex;
+								@include align-items(flex-start);
 								padding-bottom: 25px;
 								.post-with-badge {
 									margin-right: 12px;
