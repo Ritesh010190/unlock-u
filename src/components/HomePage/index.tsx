@@ -362,11 +362,11 @@ const Home: React.FC<any> = (props: any) => {
 												: widgetData.isSelfAssessmentDone &&
 												  widgetData.isManagerAssessmentDone &&
 												  !widgetData.finalScore
-												? t('performHead')
+												? t('performanceAssessment')
 												: widgetData.isSelfAssessmentDone &&
 												  widgetData.isManagerAssessmentDone &&
 												  widgetData.finalScore > 0
-												? t('finalPerformanceRating')
+												? t('performanceAssessment')
 												: ''
 										}
 										subHead={''} //widgetData?.performanceCycleName
@@ -401,7 +401,7 @@ const Home: React.FC<any> = (props: any) => {
 							) : !widgetData?.isActiveCycle && !widgetData?.isExcludedUser && widgetData?.performanceCycleName ? (
 								<DashboardPillerBox
 									icon={<FinalAssessmentIcon />}
-									mainHead={t('finalPerformanceRating') || ''}
+									mainHead={t('performanceAssessment') || ''}
 									subHead={''} //widgetData?.performanceCycleName
 									description={t('performDes')}
 									bgColor={'white-color'}
