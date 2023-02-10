@@ -24,6 +24,7 @@ import { globalTaskDaysFilterLabels, globalTaskSourceLabels } from '../../../con
 
 export const GlobalTaskFilter: React.FC<any> = (props) => {
 	const { t, handleFilterChanged, handleCloseChip, clearFilter, appliedFilter, filterCondition } = props;
+
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
