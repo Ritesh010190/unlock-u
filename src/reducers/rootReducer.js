@@ -20,6 +20,7 @@ import adminSettingReducer from './adminSettings';
 import performReducer from '../reducers/perform';
 import recognizeReducer from '../reducers/recognize';
 import oneOnOneRequestReducer from './oneOnOneRequest';
+import globalTaskReducer from '../reducers/globalTask';
 
 const mainReducer = combineReducers({
 	commonReducer,
@@ -43,6 +44,7 @@ const mainReducer = combineReducers({
 	performReducer,
 	recognizeReducer,
 	oneOnOneRequestReducer,
+	globalTaskReducer,
 });
 
 const rootReducer = (state, action) => {

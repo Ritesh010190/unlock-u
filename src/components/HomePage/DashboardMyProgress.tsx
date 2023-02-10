@@ -83,7 +83,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 				<Box className='col'>
-					<OkrStatus {...props} data={okrData} />
+					<OkrStatus {...props} data={okrData} countBg={true} />
 					<Box className='kr-confidence-list'>
 						<Typography variant='h6'>{t('keyResultsConfidence')}</Typography>
 						<List>
@@ -137,7 +137,7 @@ export const DashboardMyProgress: React.FC<any> = (props: any) => {
 					toolTipPostfix={'%'}
 					//xAxisText={'Weeks'}
 					//yAxisText={'Engagement'}
-					chartHight={'264'}
+					chartHight={'270'}
 					isEngagement={false}
 				/>
 			</Box>

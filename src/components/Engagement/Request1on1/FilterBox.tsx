@@ -15,11 +15,7 @@ export const FilterBox: React.FC<any> = (props: any) => {
 				</Box>
 			</Box>
 			<Box className='box-content'>
-				{mainHead && (
-					<Typography variant='h5' className='font-weight-normal'>
-						{mainHead}
-					</Typography>
-				)}
+				{mainHead && <Typography variant='h5'>{mainHead}</Typography>}
 				{subHead && (
 					<Typography variant='h5' className='font-weight-normal'>
 						{subHead}
