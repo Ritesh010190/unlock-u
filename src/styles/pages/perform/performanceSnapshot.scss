@@ -51,6 +51,22 @@
 			.member-count {
 				display: none;
 			}
+			.okr-progress-status {
+				max-width: 250px;
+				ul {
+					li {
+						width: 50%;
+						flex: 50%;
+						@include justify-content(flex-start);
+						h5 {
+							order: initial;
+						}
+					}
+				}
+				.chip-text {
+					margin-left: 10px;
+				}
+			}
 		}
 	}
 	.feedback-states-area {

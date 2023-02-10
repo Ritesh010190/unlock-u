@@ -392,4 +392,9 @@ export const RECOGNITION_SEARCH_WITH_TEAM = `${UserManagement}/User/RecognitionS
  */
 export const ASSESSMENT_QUICK_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-quick-report`;
 export const ASSESSMENT_DETAILED_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-detail-report`;
+
+// API URL Global Task
+export const GET_GLOBAL_TASK = `${OkrTask}/task/GlobalTask`;
+export const GET_GLOBAL_TASK_SOURCE_LIST = `${OkrTask}/task/TaskSourceList`;
+
 export const USER_LIST_REPORT = `${FEEDBACK_BASE_URL}/Export/users-report`;

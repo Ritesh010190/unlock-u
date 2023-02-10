@@ -124,9 +124,44 @@
 		.btn-link {
 			margin: 0px;
 		}
+		.recognize-badge-icon {
+			width: 30px;
+			height: 30px;
+			@include border-radius(6px);
+			background: rgba($color-completed, 0.2);
+			padding: 8px;
+			@include flex;
+			@include align-items(center);
+			@include justify-content(center);
+		}
+		.recognize-badge-inner {
+			@include flex;
+			@include align-items(center);
+			@include justify-content(center);
+			@include flex-direction(column);
+		}
+		.MuiTypography-h6 {
+			color: $color-primary1;
+			padding: 0 2px;
+		}
+		&:hover {
+			box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
+		}
 	}
 	&.zero-count {
 		cursor: default;
+	}
+	&.no-badge-box {
+		cursor: default;
+		.MuiSkeleton-root {
+			background: rgba($color-input-field, 0.1);
+		}
+		h6 {
+			@include flex;
+			@include align-items(center);
+			@include justify-content(center);
+			margin-top: 2px;
+		}
 	}
 }
 
@@ -188,6 +223,7 @@
 				padding: 7px 20px;
 				@include justify-content(space-between);
 				background-color: $color-white;
+				cursor: default;
 				.user-info {
 					margin-right: 15px;
 				}
