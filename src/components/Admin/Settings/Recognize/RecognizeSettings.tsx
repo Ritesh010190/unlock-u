@@ -567,7 +567,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 									{t('findMatch')}
 								</Typography>
 								<Typography variant='h4'>
-									{t('donotBeSad')}&#x1F641;,{t('tryAgain')}
+									{t('donotBeSad')}&#x1F641;, {t('tryAgain')}
 								</Typography>
 								<AnimatedIcon className='' width='350' type='image/svg+xml' alt={'nofound'} imagePath={noRecordFound} />
 							</Box>
