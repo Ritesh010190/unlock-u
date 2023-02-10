@@ -266,6 +266,11 @@
 				display: block;
 				.custom-type-dropdown-bottom {
 					margin-top: 10px;
+					.ques-type-dropdown {
+						.MuiList-root {
+							max-height: 158px;
+						}
+					}
 				}
 			}
 			.MuiTableCell-root {
