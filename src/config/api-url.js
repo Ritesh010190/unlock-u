@@ -384,8 +384,8 @@ export const DELETE_COMMENT_POST = `${okrConversation}/recognition/Comments`;
 export const UPDATE_RECOGNIZE_POST = `${okrConversation}/recognition`;
 export const GET_ALL_FAME_BADGES = `${okrConversation}/recognition/mywalloffame`;
 export const GET_LIKE_RECOGNIZE = `${okrConversation}/recognition/RecognitionLike`;
-export const GET_TEAMS_BY_EMP = `${okrConversation}/recognition/getteamsbyempid`;
-export const GET_TEAMS_BY_RECOG = `${okrConversation}/recognition/recognitionbyteamid`;
+export const GET_TEAMS_BY_EMP = `${okrConversation}/recognition/teamsleaderboard`;
+export const GET_TEAMS_BY_RECOG = `${okrConversation}/recognition/employeesleaderboard`;
 export const RECOGNITION_SEARCH_WITH_TEAM = `${UserManagement}/User/RecognitionSearch`;
 /**
  * API URL Performance Assessment Reports

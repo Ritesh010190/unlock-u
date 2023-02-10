@@ -88,7 +88,7 @@ export const FameBadgesWall = (props: any) => {
 					{props.selectedUserDetail && props.selectedUserDetail.employeeId
 						? props.selectedUserDetail.firstName + "'s"
 						: 'My'}{' '}
-					{t('MyWallOfFame')}
+					{t('myWallOfFame')}
 				</Typography>
 				<Box className='given-by-switch'>
 					<FormControlLabel
