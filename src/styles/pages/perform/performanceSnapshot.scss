@@ -90,8 +90,8 @@
 	}
 }
 .radial-chart-box {
-	@include flex;
-	@include align-items(flex-start);
+	//@include flex;
+	//@include align-items(flex-start);
 	h6 {
 		text-transform: uppercase;
 		margin-bottom: 20px;
@@ -105,5 +105,28 @@
 				}
 			}
 		}
+	}
+	.okr-progress-status {
+		margin: 12px auto 0;
+		li {
+			margin-top: 8px;
+			margin-bottom: 0px;
+			.MuiTypography-h5 {
+				width: 16px;
+			}
+			.chip-text {
+				margin-left: 5px;
+			}
+		}
+	}
+	.col-left {
+		padding-right: 15px;
+	}
+	.col-left,
+	.col-right {
+		width: 50%;
+	}
+	.radial-chart-box-inner {
+		@include flex;
 	}
 }
