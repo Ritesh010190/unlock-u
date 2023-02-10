@@ -29,8 +29,9 @@ export const EmployeeSearch = (props: any) => {
 							...userData,
 							label:userData.teamId ? userData.teamName : userData.firstName + ' ' + userData.lastName,
 							value: userData.employeeId,
-							secondaryText: userData.designation,
-							imagePath:userData.teamId ? userData.teamLogoImagePath : userData.imagePath
+							secondaryText: userData.teamId ? 'Leader Name: '+userData.leaderName : userData.emailId ,
+							imagePath:userData.teamId ? userData.teamLogoImagePath : userData.imagePath,
+							emailId: userData.emailId,
 						};
 					})
 				);
