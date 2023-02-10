@@ -20,17 +20,17 @@
 	width: 100%;
 	.landing-progress-section {
 		//width: 75%;
-		width: 80%;
-		background: $color-white;
-		border: 1.4px solid $color-border-tile;
-		@include border-radius(6px);
+		// width: calc(70% - 10px);
+		// background: $color-white;
+		// border: 1.4px solid $color-border-tile;
+		// @include border-radius(6px);
 		//margin-right: 10px;
-		margin-bottom: 0px;
+		// margin-bottom: 0px;
 		@include flex;
 		@include flex-item(1);
 		.my-progress-left {
 			@include flex;
-			width: 55%;
+			width: 50%;
 			padding-right: 20px;
 			cursor: pointer;
 			.col {
@@ -48,30 +48,35 @@
 				margin-left: 0.14px !important;
 			}
 			.highcharts-tooltip > span {
-				margin-top: 8px !important;
+				//margin-top: 8px !important;
 				min-width: 125px;
 			}
 		}
 		.my-progress-right {
 			@include flex-item(1 1);
-			width: 45%;
+			width: 50%;
 			cursor: pointer;
 		}
 		h6 {
-			margin-bottom: 20px;
+			margin-bottom: 15px;
 			text-transform: uppercase;
 		}
 		.radial-chart {
 			.radial-chart-area {
+				width: 185px;
+				margin: 0 auto;
 				.highcharts-container {
-					margin-top: 10px;
+					//margin-top: 10px;
 				}
 			}
 			.org-okr-count {
-				margin-top: 10px;
+				margin-top: 2px;
 				ul {
+					@include justify-content(center);
 					li {
-						margin-right: 5px;
+						margin-right: 0px;
+						width: 100%;
+						@include justify-content(center);
 						svg {
 							width: 18px;
 							height: 18px;
@@ -90,29 +95,52 @@
 			}
 		}
 	}
-	.landing-checkin-section {
+	.landing-task-section {
 		//width: calc(24.87% - 6px);
-		width: 20%;
-		margin-left: 10px;
+		// width: 30%;
+		// margin-left: 10px;
 	}
 }
 .landing-page-row {
 	margin-bottom: 10px;
 	@include flex;
 	.white-box {
-		padding: 20px;
+		padding: 15px;
+		margin-bottom: 0px;
 	}
 	.recommended-head {
 		padding-left: 10px;
 	}
+	.col-left {
+		width: calc(70% - 10px);
+		margin-right: 10px;
+	}
+	.col-right {
+		width: 30%;
+	}
+	.box-rectangle-info {
+		padding: 15px;
+	}
 }
 .landing-page-row-2 {
+	.col-left {
+		@include flex;
+		&.no-direct-report {
+			.box-rectangle-info {
+				max-width: 25%;
+				width: 25%;
+			}
+		}
+	}
 	.box-rectangle-info {
+		@include flex-item(1 1);
+		margin-right: 10px;
+		max-width: 33.33%;
+		width: 33.33%;
 		.final-rating-text {
 			padding-left: 29px;
 		}
-		@include flex-item(1 1);
-		margin-right: 10px;
+
 		&:last-child {
 			margin-right: 0px;
 		}
@@ -131,87 +159,6 @@
 	height: 100%;
 }
 
-/**box css start here**/
-// .box-rectangle-info {
-// 	background: rgba($color-white, 0.5);
-// 	border: 1.4px solid $color-border-tile;
-// 	padding: 25px;
-// 	@include flex;
-// 	@include justify-content(space-between);
-// 	@include flex-direction(column);
-// 	@include border-radius(6px);
-// 	cursor: pointer;
-// 	&:hover {
-// 		border: 1.4px solid $color-primary1;
-// 		@include box-shadow(2px 2px 10px rgba($color-primary2, 0.2));
-// 	}
-// 	.box-head {
-// 		margin-bottom: 25px;
-// 		@include flex;
-// 		//@include align-items(center);
-// 		@include flex-direction(column);
-// 		.box-head-title {
-// 			@include flex;
-// 			@include align-items(center);
-// 		}
-// 		svg {
-// 			margin-right: 5px;
-// 			width: 24px;
-// 			height: 24px;
-// 		}
-// 		h2 {
-// 			font-size: $font-size-page-head;
-// 			line-height: 32px;
-// 			font-weight: $font-weight-black;
-// 			.count-days {
-// 				color: $color-text-info;
-// 				margin-right: 7px;
-// 			}
-// 		}
-// 		sub {
-// 			font-size: $font-size-h6;
-// 			line-height: $line-height5;
-// 			font-weight: $font-weight-bold;
-// 			color: $color-secondary1;
-// 			margin-left: 7px;
-// 		}
-// 	}
-// 	.box-content {
-// 		ul {
-// 			margin: 15px 0 0 0;
-// 			@include flex;
-// 			flex-wrap: wrap;
-// 			li {
-// 				//flex: 50%;
-// 				display: block;
-// 				padding: 0px 0 12px 0;
-// 				.MuiTypography-body2 {
-// 					@include flex;
-// 					@include align-items(center);
-// 				}
-// 				h6 {
-// 					padding-left: 19px;
-// 				}
-// 				&:last-child {
-// 					padding-bottom: 0px;
-// 				}
-// 			}
-// 		}
-// 	}
-// 	&.white-color {
-// 		background: $color-white;
-// 	}
-// 	&.box-two-col {
-// 		@include flex-direction(row);
-// 		img {
-// 			order: 2;
-// 			margin-right: -26px;
-// 			max-width: 50%;
-// 			width: 100%;
-// 		}
-// 	}
-// }
-
 /**kr-confidence css start here**/
 .kr-confidence-list {
 	h6 {
@@ -220,7 +167,7 @@
 	ul {
 		padding: 0px;
 		li {
-			padding: 10px;
+			padding: 2px 0;
 			@include justify-content(space-between);
 			border-bottom: 1.4px solid rgba($color-input-field, 0.3);
 			&:first-child {
@@ -235,13 +182,14 @@
 				@include align-items(center);
 				svg {
 					margin-right: 10px;
-					width: 14px;
-					height: 14px;
+					width: 16px;
+					height: 16px;
 				}
 			}
 			.count {
 				min-width: 22px;
 				height: 22px;
+				padding: 0 2px;
 				background: $color-bg-form;
 				@include border-radius(22px);
 				line-height: $line-height2;
@@ -328,7 +276,7 @@
 /**to do courses css start here**/
 .to-do-courses {
 	position: relative;
-	width: 30%;
+	//width: 30%;
 	.view-all-courses-btn {
 		width: calc(100% + 1.4px);
 		margin: 0px;
@@ -369,8 +317,25 @@
 .recommended-courses {
 	margin-right: 10px;
 	max-width: calc(70% - 10px);
-	width: calc(70% - 10px);
-	padding: 20px 10px !important;
+	//width: calc(70% - 10px);
+	padding: 15px 5px !important;
+	.slick-slider {
+		&::before,
+		&::after {
+			content: '';
+			width: 8px;
+			height: 100%;
+			background-color: $color-white;
+			position: absolute;
+			top: 0px;
+			left: 0px;
+			z-index: 9;
+		}
+		&::after {
+			left: auto;
+			right: 0;
+		}
+	}
 	.slick-arrow {
 		position: absolute;
 		right: 50px;
@@ -379,7 +344,7 @@
 		@include border-radius(100%);
 		background: $color-bg-tabscroller;
 		left: auto;
-		top: -27px;
+		top: -22px;
 		padding: 0px;
 		svg {
 			width: 14px;
@@ -514,4 +479,88 @@
 	// 		height: calc(100% - 72px);
 	// 	}
 	// }
+}
+
+/**dashboard task widget css start here**/
+.dashboard-task-widget {
+	height: 100%;
+	position: relative;
+	padding-bottom: 50px !important;
+	> h6 {
+		text-transform: uppercase;
+		margin-bottom: 8px;
+	}
+	.task-widget-footer {
+		position: absolute;
+		bottom: 0px;
+		left: 0px;
+		width: 100%;
+		.btn-primary {
+			margin: 0px;
+			width: 100%;
+			@include border-radius(0px 0px 6px 6px);
+			box-shadow: none;
+		}
+	}
+
+	.task-list {
+		padding: 0px;
+		li {
+			padding: 0px;
+			@include flex;
+			@include flex-direction(column);
+			@include align-items(flex-start);
+			margin-bottom: 10px;
+			&:last-child {
+				margin-bottom: 0px;
+			}
+			.task-box {
+				padding: 0;
+				p {
+					width: 100%;
+					padding: 0.25em 0px 0.3em 28px;
+					@include transition-default;
+					height: auto;
+					font-size: $font-size-h5;
+					line-height: $line-height3;
+					//border: 1.4px solid rgba($color-input-field, 0.5);
+					//@include border-radius(6px);
+					word-break: break-word;
+				}
+				.task-checkbox {
+					position: absolute;
+					left: -8px;
+					top: -1px;
+				}
+			}
+			.due-date {
+				padding-left: 28px;
+			}
+			&.completed-task {
+				.task-box {
+					.MuiInputBase-root {
+						input {
+							color: rgba($color-primary2, 0.5);
+							text-decoration: line-through;
+						}
+					}
+				}
+			}
+		}
+	}
+	.task-widget-list {
+		&.no-task {
+			@include flex;
+			@include align-items(center);
+			@include justify-content(center);
+			height: 95%;
+		}
+	}
+	.no-todo-task {
+		text-align: center;
+		padding: 10px 0;
+		.no-task-img {
+			margin-top: 20px;
+		}
+	}
 }
