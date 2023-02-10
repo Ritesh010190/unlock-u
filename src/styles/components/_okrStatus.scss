@@ -1,21 +1,38 @@
 /*Progress bar css*/
 .okr-progress-status {
-	margin: 0px 0 16px 0px;
-	max-width: 250px;
+	margin: 0px 0 10px 0px;
+	//max-width: 250px;
 	ul {
 		@include flex;
 		flex-wrap: wrap;
+
 		li {
 			padding: 0px;
-			width: 50%;
-			flex: 50%;
+			width: 100%;
+			flex: 100%;
 			margin-bottom: 8px;
+			@include justify-content(space-between);
+			h5 {
+				order: 2;
+			}
+			.count {
+				min-width: 22px;
+				height: 22px;
+				padding: 0 2px;
+				background: $color-bg-form;
+				@include border-radius(22px);
+				font-size: $font-size-h6;
+				line-height: $line-height2;
+				font-weight: $font-weight-bold;
+				color: $color-primary1;
+				text-align: center;
+			}
 		}
 	}
 	.chip-text {
 		height: auto;
 		min-height: 16px;
-		margin-left: 10px;
+		margin-left: 0px;
 		.MuiChip-label {
 			font-size: 10px;
 			line-height: 14px;

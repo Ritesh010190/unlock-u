@@ -551,6 +551,21 @@ export const GET_ONE_ON_ONE_REQUEST_LIST_FAILED = 'GET_ONE_ON_ONE_REQUEST_LIST_F
 
 export const CURRENT_TAB_SELECTION = 'CURRENT_TAB_SELECTION';
 
+/**Global Task data */
+export const GLOBAL_TASK_PENDING = 'GLOBAL_TASK_PENDING';
+export const GLOBAL_TASK_SUCCESS = 'GLOBAL_TASK_SUCCESS';
+export const GLOBAL_TASK_FAILED = 'GLOBAL_TASK_FAILED';
+
+/**Dashboard Global Task data */
+export const GLOBAL_DASHBOARD_TASK_SUCCESS = 'GLOBAL_DASHBOARD_TASK_SUCCESS';
+
+/**Global Task Source List data */
+export const GLOBAL_TASK_SOURCE_PENDING = 'GLOBAL_TASK_SOURCE_PENDING';
+export const GLOBAL_TASK_SOURCE_SUCCESS = 'GLOBAL_TASK_SOURCE_SUCCESS';
+export const GLOBAL_TASK_SOURCE_FAILED = 'GLOBAL_TASK_SOURCE_FAILED';
+
+/**Global Task Drawer */
+export const GLOBAL_TASK_DRAWER = 'GLOBAL_TASK_DRAWER';
 /**
  * Signal-R new topic related action types
  */

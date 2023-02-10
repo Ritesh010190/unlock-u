@@ -10,13 +10,16 @@ import {
 	Switch,
 	Typography,
 	Collapse,
+	Tooltip,
+	Chip,
+	Badge,
 } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { DeleteIcon, EditIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
-import { getTime, getUserDetails, getUserName } from '../../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getTime, getUserDetails, getUserName } from '../../../config/utils';
 import {
 	deleteRecognizePost,
 	getCommentsList,
@@ -28,19 +31,19 @@ import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import { searchEmployee } from '../../../action/search';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
-import { CommentIcon, LikeFilledIcon, LikeIcon } from '../../../config/svg/CommonSvg';
+import { CommentIcon, LikeFilledIcon, LikeIcon, LinkTeamIcon } from '../../../config/svg/CommonSvg';
 import { OKRPopper } from '../../Common/OKRPopper';
-import rockStar from '../../../images/rockstar.svg';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 import { CreateComment } from './CreateComment';
 import { CreatePost } from '../RecognizePost/createPost';
 import noRecognitionPost from '../../../images/no-recognition-post.svg';
-import { AnyMxRecord } from 'dns';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import LikeImg from '../../../images/Like.svg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
+import teamFilledIcon from '../../../images/team-filled-icon.svg';
+import { LearningIcon } from '../../../config/svg/DrawerSvg';
 
 export const RecognizeList = (props: any) => {
 	const { setLoader } = props;
@@ -66,6 +69,8 @@ export const RecognizeList = (props: any) => {
 	const [likedId, setLikedId] = useState<number>(0);
 	const [likeAnimation, setLikeAnimation] = useState<number>(0);
 	const [savedId, setSavedId] = useState(0);
+	const [openOthersList, setOpenOthersList] = useState<boolean>(false);
+	const [headLineListId, setHeadLineListId] = useState<number>(0);
 
 	const { recognizePostResponse, recognizeBadgesMapping, recognizePagingInfo, recognizePostResponseStatus } =
 		useSelector((state: any) => state.recognizeReducer);
@@ -218,7 +223,24 @@ export const RecognizeList = (props: any) => {
 
 	const getBadgeIcon = (item: any) => {
 		if (item.attachmentImagePath) {
-			return <img className='post-with-badge' alt={item.AttachmentName} src={item.attachmentImagePath} />;
+			return (
+				<>
+					<Box className='recognize-badge-box'>
+						<Box className='recognize-badge-icon'>
+							<Badge
+								anchorOrigin={{
+									vertical: 'bottom',
+									horizontal: 'right',
+								}}
+								className={'badge-anchor-bottom'}
+							>
+								<img src={item.attachmentImagePath} alt={item.AttachmentName} />
+							</Badge>
+						</Box>
+						<Typography variant='h6'>{item.attachmentName}</Typography>
+					</Box>
+				</>
+			);
 		}
 		return <></>;
 	};
@@ -229,11 +251,21 @@ export const RecognizeList = (props: any) => {
 	};
 
 	const getComments = async (data: any) => {
-		if(commentRecognizationId !== 0){
+		if (commentRecognizationId !== 0) {
 			setCommentRecognizationId(0);
-		}else{
-		setCommentRecognizationId(data.recognitionId);
+		} else {
+			setCommentRecognizationId(data.recognitionId);
 		}
+	};
+	const handleOthersListOpen = (event: any, recognizeData: any) => {
+		setAnchorEl(event.currentTarget);
+		setOpenOthersList(true);
+		setHeadLineListId(recognizeData.recognitionId);
+	};
+	const handleOthersListClose = () => {
+		setOpenOthersList(false);
+		setAnchorEl(null);
+		setHeadLineListId(0);
 	};
 	return (
 		<>
@@ -275,16 +307,20 @@ export const RecognizeList = (props: any) => {
 							<Box className='recog-post-list'>
 								<Box className='recog-user-info'>
 									<Box className='user-img'>
-										{recognizeData?.receiverImagePath ? (
-											<Avatar src={recognizeData?.receiverImagePath} />
+										{recognizeData?.receiverDetails?.length === 1 ? (
+											recognizeData?.receiverDetails[0].receiverImagePath ? (
+												<Avatar src={recognizeData?.receiverDetails[0].receiverImagePath} />
+											) : (
+												<Avatar>
+													{getUserName({
+														fullName: recognizeData?.receiverDetails.receiverName,
+														firstName: null,
+														lastName: null,
+													})}
+												</Avatar>
+											)
 										) : (
-											<Avatar>
-												{getUserName({
-													fullName: '',
-													firstName: recognizeData?.receiverFirstName,
-													lastName: recognizeData?.receiverLastName,
-												})}
-											</Avatar>
+											<Avatar className='common-avatar' src={teamFilledIcon} />
 										)}
 									</Box>
 								</Box>
@@ -292,12 +328,105 @@ export const RecognizeList = (props: any) => {
 									<Box className='recog-post-box-inner'>
 										<Box className='recog-post-head'>
 											<Box className='recog-post-head-left'>
-												<Typography dangerouslySetInnerHTML={{ __html: recognizeData.headlines }}></Typography>
-												<Typography variant='h6' className='font-weight-normal'>
-													{recognizeData.updatedOn
-														? getTime(recognizeData.updatedOn)
-														: getTime(recognizeData.createdOn)}
-												</Typography>
+												<Box className='recog-post-head-left-top'>
+													{recognizeData.receiverDetails.map((recieverData: any, index: number) => (
+														<Typography>
+															{index === 1 && ', '}&nbsp;
+															{index <= 1 && recieverData.receiverName}
+															{index === 1 && recognizeData.receiverDetails.length > 2 && ', '}
+														</Typography>
+													))}
+													{recognizeData.receiverDetails.length > 2 && (
+														<Box
+															className='others-lists'
+															aria-owns={openOthersList ? 'mouse-over-popover' : undefined}
+															aria-haspopup='true'
+															onMouseOver={(e: any) => {
+																handleOthersListOpen(e, recognizeData);
+															}}
+															//onMouseLeave={handleOthersListClose}
+														>
+															<Typography>
+																{'+ '}
+																{recognizeData.receiverDetails.length - 2} Others
+															</Typography>
+														</Box>
+													)}
+													{openOthersList && recognizeData.recognitionId === headLineListId && (
+														<Box onMouseLeave={handleOthersListClose}>
+															<PopperMenu
+																{...props}
+																children={
+																	<>
+																		<Typography variant='h6' className='font-weight-normal'>
+																			Recognized To:
+																		</Typography>
+																		<List>
+																			{recognizeData.receiverDetails.map((headList: any, index: number) => {
+																				return (
+																					index > 1 && (
+																						<ListItem>
+																							<Chip
+																								className='user-team-chip'
+																								style={{
+																									backgroundColor: getRandomBackgroundColor(
+																										headList?.backGroundColorCode
+																									),
+																									color: getRandomColor(headList?.colorCode),
+																								}}
+																								avatar={
+																									headList?.receiverImagePath ? (
+																										<Avatar
+																											className='avatar-default'
+																											alt={headList?.receiverName}
+																											src={headList?.receiverImagePath}
+																										/>
+																									) : (
+																										<Avatar
+																											style={{
+																												backgroundColor: getRandomBackgroundColor(
+																													headList?.backGroundColorCode
+																												),
+																												color: getRandomColor(headList?.colorCode),
+																											}}
+																											src={headList?.receiverImagePath}
+																										>
+																											{getUserName({
+																												firstName: '',
+																												lastName: '',
+																												fullName: headList?.receiverName,
+																											})}
+																										</Avatar>
+																									)
+																								}
+																								label={headList?.receiverName}
+																							/>
+																						</ListItem>
+																					)
+																				);
+																			})}
+																		</List>
+																	</>
+																}
+																popperClassName={'others-lists-popup'}
+																anchorEl={anchorEl}
+																handleClose={handleOthersListClose}
+																open={openOthersList}
+																popperPlacement={'bottom-start'}
+															/>
+														</Box>
+													)}
+												</Box>
+												<Box className='recog-post-head-left-bottom'>
+													<Typography variant='h6' className='font-weight-normal'>
+														{t('recognizedBy')}: &nbsp; {recognizeData.senderFullName}
+													</Typography>
+													<Typography variant='h6' className='font-weight-normal'>
+														{recognizeData.updatedOn
+															? getTime(recognizeData.updatedOn)
+															: getTime(recognizeData.createdOn)}
+													</Typography>
+												</Box>
 											</Box>
 											<Box className='recog-post-head-right'>
 												{recognizeData.senderEmployeeId === userDetail.employeeId && (
@@ -410,14 +539,17 @@ export const RecognizeList = (props: any) => {
 													}
 
 													<ListItem>
-														<OKRButton text={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`} handleClick={() => {
-														getComments(recognizeData);
-													}}/>
+														<OKRButton
+															text={`${recognizeData.totalCommentCount} ${t('commentsLabel')}`}
+															handleClick={() => {
+																getComments(recognizeData);
+															}}
+														/>
 													</ListItem>
 												</List>
 												{open && recognizeData.recognitionId === likedId && (
 													<Box onMouseLeave={handleClose}>
-														<OKRPopper
+														<PopperMenu
 															{...props}
 															children={
 																<>
@@ -451,27 +583,26 @@ export const RecognizeList = (props: any) => {
 																	</List>
 																</>
 															}
-															openPopper={open}
-															anchorEl={anchorEl}
-															setOpenPopper={setOpen}
-															setAnchorEl={setAnchorEl}
-															popperContainer={true}
 															popperClassName={'recog-liked-by-dropdown'}
+															anchorEl={anchorEl}
+															handleClose={handleClose}
 															popperPlacement={'bottom'}
-															handlePopperClose={handleClose}
+															open={open}
 														/>
 													</Box>
 												)}
 											</Box>
 										</Box>
 									</Box>
-									{recognizeData.totalLikeCount === 0 && recognizeData.totalCommentCount === 0 && recognizeData.recognitionId !== commentRecognizationId && (
-										<Box className='recog-post-note'>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('beTheFirstToReact')}
-											</Typography>
-										</Box>
-									)}
+									{recognizeData.totalLikeCount === 0 &&
+										recognizeData.totalCommentCount === 0 &&
+										recognizeData.recognitionId !== commentRecognizationId && (
+											<Box className='recog-post-note'>
+												<Typography variant='h6' className='font-weight-normal'>
+													{t('beTheFirstToReact')}
+												</Typography>
+											</Box>
+										)}
 									<Collapse
 										className='recog-post-comments-trail'
 										in={recognizeData.recognitionId === commentRecognizationId}

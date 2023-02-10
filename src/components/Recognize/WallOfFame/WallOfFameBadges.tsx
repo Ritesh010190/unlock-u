@@ -170,8 +170,8 @@ export const FameBadgesWall = (props: any) => {
 													anchorEl={anchorEl}
 													setOpenPopper={setOpen}
 													setAnchorEl={setAnchorEl}
-													popperContainer={true}
-													popperClassName={'recognize-badge-dropdown'}
+													popperContainer={false}
+													popperClassName={'wall-of-fame-dropdown'}
 													handlePopperClose={handleClose}
 												/>
 											)}

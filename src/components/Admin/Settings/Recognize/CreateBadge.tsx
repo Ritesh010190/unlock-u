@@ -1,5 +1,5 @@
-import React, { Fragment, useRef, useState } from 'react';
-import { Box, Chip, FormControlLabel, List, ListItem, Switch, Tooltip, Typography } from '@material-ui/core';
+import React, { Fragment, useRef, useState, useEffect } from 'react';
+import { Box } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../styles/pages/admin/settings/recognizeSettings.scss';
 import { MainDrawer } from '../../CommonComponent/MainDrawer';
@@ -8,12 +8,20 @@ import AvatarEditor from 'react-avatar-editor';
 import ImageEditor from './ImageEditor';
 import { createUUID } from '../../../../config/utils';
 import { useDispatch } from 'react-redux';
-import { addManageBadges } from '../../../../action/organization';
+import { addManageBadges, updatedManageBadges } from '../../../../action/organization';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../../Common/Dialog';
+import { getRequestImage } from '../../../../config/auth';
 
 export const CreateBadge: React.FC<any> = (props: any) => {
-	const { setOpenRecognizeDrawer, openRecognizeDrawer } = props;
+	const {
+		setOpenRecognizeDrawer,
+		openRecognizeDrawer,
+		handleGetManagesList,
+		editableDetails,
+		setLoader,
+		setEditableDetails,
+	} = props;
 	const { t } = useTranslation();
 	//== ====Upload Logo Functions==== ==//
 	const dispatch = useDispatch();
@@ -45,6 +53,65 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 		date: '',
 		isCancel: false,
 	});
+
+	useEffect(() => {
+		if (editableDetails) {
+			setBadgeFormData({
+				Name: editableDetails?.name || '',
+				IsOnlyManager: editableDetails?.isOnlyManager,
+				IsActive: editableDetails?.isActive,
+				CategoryTypeId: editableDetails?.categoryTypeId || 1,
+			});
+			// setImage(editableDetails?.filePath || '');
+			editableDetails?.filePath && getUpdatedImage(editableDetails);
+		} else {
+			resetCreateBadgeForm();
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [editableDetails]);
+
+	const resetCreateBadgeForm = () => {
+		setBadgeFormData({
+			Name: '',
+			IsOnlyManager: false,
+			IsActive: true,
+			CategoryTypeId: 1,
+		});
+		setImage('');
+		setTeamData({ formFile: '', imageName: '' });
+
+		setUploadedImage('');
+		setFormError({});
+	};
+	const createFile = async (filePath: any) => {
+		try {
+			const response = await getRequestImage(filePath, undefined, { responseType: 'blob', isProfileUrl: true });
+			return new File([response.data], 'file.jpg', { type: 'image/jpeg' });
+		} catch (error) {
+			return null;
+		}
+	};
+
+	const getUpdatedImage = (imageDetails: any) => {
+		const imgPath = imageDetails?.filePath;
+		createFile(imgPath).then((image: any) => {
+			if (image) {
+				setImage(image);
+				setImageName(imageDetails?.fileName || '');
+
+				setUploadedImage(image || '');
+				const formData = new FormData();
+				const name = imageName && !imageName.includes('svg') ? imageName : createUUID() + '.png';
+				formData.append('formFile', image, imageDetails?.fileName || name);
+				setTeamData({
+					formFile: imageDetails?.fileName || '',
+					imageName: '',
+					imagePath: formData || image || '',
+				});
+			}
+		});
+	};
+
 	const showImageEditor = (open: any) => {
 		setIsImageEditor(open);
 	};
@@ -97,7 +164,7 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 
 		return new Blob([ia], { type: mimeString });
 	};
-	const handleImageEditiorClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+	const handleImageEditorClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
 			setUploadingPic(true);
 			try {
@@ -125,8 +192,8 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 			errorList.Name = 'Please add Badge Name';
 			isValid = false;
 		}
-		if (image.trim() === '') {
-			errorList.image = t('Please upload badge image');
+		if (image === '') {
+			errorList.image = 'Please upload badge image';
 			isValid = false;
 		}
 		setFormError(errorList);
@@ -140,57 +207,70 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 			}
 		} else if (type === 'cancel' || type === 'close') {
 			setOpenRecognizeDrawer(false);
-			setBadgeFormData({
-				Name: '',
-				IsOnlyManager: false,
-				IsActive: true,
-				CategoryTypeId: 1,
-			});
-			setTeamData({ formFile: '', imageName: '' });
-			setUploadedImage('');
-			setImage('');
-			setFormError({});
+			resetCreateBadgeForm();
 		}
 	};
 
 	const saveForm = async () => {
-		const formFile = new FormData();
-		formFile.append('File', teamData.imagePath.get('formFile'));
-		formFile.append('Name', badgeFormData.Name);
-		formFile.append('IsActive', badgeFormData.IsActive);
-		formFile.append('IsOnlyManager', badgeFormData.IsOnlyManager);
-		formFile.append('CategoryTypeId', badgeFormData.CategoryTypeId);
+		try {
+			setLoader(true);
+			const formFile = new FormData();
+			formFile.append('File', teamData.imagePath.get('formFile'));
+			formFile.append('Name', badgeFormData.Name);
+			formFile.append('IsActive', badgeFormData.IsActive);
+			formFile.append('IsOnlyManager', badgeFormData.IsOnlyManager);
+			formFile.append('CategoryTypeId', badgeFormData.CategoryTypeId);
 
-		const response: any = await dispatch(addManageBadges(formFile));
-		if (Boolean(response) && response.data.status === 200) {
-			setBadgeFormData({
-				Name: '',
-				IsOnlyManager: false,
-				IsActive: true,
-				CategoryTypeId: 1,
-			});
-			setImage('');
-			setTeamData({ formFile: '', imageName: '' });
-			props.getBadgesListing();
-			enqueueSnackbar(response?.data?.messageList?.RecognitionCategoryFormId, {
-				variant: 'success',
-				autoHideDuration: 5000,
-			});
-		} else {
+			let response: any = null;
+			if (editableDetails && editableDetails?.recognitionCategoryId) {
+				formFile.append('RecognitionCategoryId', editableDetails?.recognitionCategoryId);
+				response = await dispatch(updatedManageBadges(formFile));
+			} else {
+				response = await dispatch(addManageBadges(formFile));
+			}
+			if (Boolean(response) && response.data.status === 200) {
+				setLoader(false);
+				resetCreateBadgeForm();
+				handleGetManagesList();
+				setEditableDetails(null);
+				setFormEdited(false);
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+			} else {
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys.map((item) => messageList[item]);
+				enqueueSnackbar(messages || t('someErrorOccurred'), {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				setEditableDetails(null);
+				setFormEdited(false);
+				setLoader(false);
+			}
+		} catch (error) {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
-				autoHideDuration: 5000,
+				autoHideDuration: 3000,
 			});
+			setEditableDetails(null);
+			setFormEdited(false);
+			console.error(error);
 		}
-		//await addManageBadges(data);
 	};
 
 	const handleDeleteLogo = () => {
 		updateImage('', '');
 	};
 
-	const isOKRUpdated = (event: any) => {
-		if (badgeFormData.Name.trim() !== '' || teamData.imagePath) {
+	const isBadgeUpdated = (event: any) => {
+		// if (badgeFormData.Name.trim() !== '' || teamData.imagePath) {
+		if (formEdited) {
 			setModalProps({
 				open: true,
 				type: 'KRAttr',
@@ -199,15 +279,20 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 				date: '',
 			});
 		} else {
+			setEditableDetails(null);
+			setFormEdited(false);
 			handleDrawerClose(event, 'close');
 		}
 	};
 	const handleCloseGoalAttributeModal = (_event: any, type: Number) => {
 		if (type === 1) {
+			setFormEdited(false);
+			setEditableDetails(null);
 			handleDrawerClose({}, 'close');
 		}
 		setModalProps({ open: false, type: '', message: '', module: '', date: '' });
 	};
+
 	return (
 		<>
 			{openRecognizeDrawer && (
@@ -226,17 +311,19 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 								badgeFormData={badgeFormData}
 								setFormError={setFormError}
 								formError={formError}
+								setFormEdited={setFormEdited}
+								editableDetails={editableDetails}
 							/>
 						</Box>
 					}
-					saveButtonText={t('addBtn')}
+					saveButtonText={editableDetails && editableDetails?.recognitionCategoryId ? t('update') : t('addBtn')}
 					rightCloseBtn={false}
 					isSaveDraft={false}
 					//isSaveButtonDisabled={loader}
 					//isDraftButtonDisabled={loader}
-					handleDrawerClose={(event: any) => isOKRUpdated(event)}
+					handleDrawerClose={(event: any) => isBadgeUpdated(event)}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-					handleCancelClick={(event: any) => isOKRUpdated(event)}
+					handleCancelClick={(event: any) => isBadgeUpdated(event)}
 				/>
 			)}
 			{isImageEditor && (
@@ -260,9 +347,9 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 					saveButtonText={t('saveBtn')}
 					rightCloseBtn={true}
 					drawerClassName={'main-drawer-panel main-drawer-subpanel'}
-					handleDrawerClose={(event: any) => handleImageEditiorClose(event, 'close')}
-					handleSaveClick={(event: any) => handleImageEditiorClose(event, 'save')}
-					handleCancelClick={(event: any) => handleImageEditiorClose(event, 'cancel')}
+					handleDrawerClose={(event: any) => handleImageEditorClose(event, 'close')}
+					handleSaveClick={(event: any) => handleImageEditorClose(event, 'save')}
+					handleCancelClick={(event: any) => handleImageEditorClose(event, 'cancel')}
 				/>
 			)}
 			{modalProps.open && (

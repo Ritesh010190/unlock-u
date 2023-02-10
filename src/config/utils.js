@@ -18,7 +18,13 @@ import {
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
 import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
-import { PASSWORD_REGEX, ratingLabels, UNLOCKKEY } from './constant';
+import {
+	ratingLabels,
+	PASSWORD_REGEX,
+	UNLOCKKEY,
+	globalTaskSourceLabels,
+	globalTaskDaysFilterLabels,
+} from './constant';
 import base64 from 'react-native-base64';
 import { DASHBOARD, ENGAGE, HOME, RECOGNIZE } from './app-url';
 
@@ -1135,6 +1141,14 @@ export const isTrialVersion = () => {
 
 export const getRatingDetails = (indexValue) => {
 	return indexValue ? ratingLabels[indexValue] : '';
+};
+
+export const getGlobalTaskSourceDetails = (indexValue) => {
+	return indexValue ? globalTaskSourceLabels[indexValue] : '';
+};
+
+export const getGlobalTaskDaysFilterDetails = (indexValue) => {
+	return indexValue ? globalTaskDaysFilterLabels[indexValue] : '';
 };
 
 export const checkSupportPermissionType = (moduleId) => {

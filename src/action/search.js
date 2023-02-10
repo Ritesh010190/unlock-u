@@ -4,6 +4,7 @@ import {
 	globalSearchAPIWithTeamAPI,
 	searchEmployeeRoleAPI,
 	searchTeamEmployeeAPI,
+	recognitionSearchAPI
 } from '../services/GlobalSearchService';
 
 const searchPending = () => ({
@@ -28,6 +29,13 @@ export const globalSearchAPIWithTeam = (searchStr, page, pageSize, type) => {
 	return (dispatch) => {
 		dispatch(searchPending());
 		return globalSearchAPIWithTeamAPI(searchStr, page, pageSize, type);
+	};
+};
+
+export const recognitionSearch = (searchStr, page, pageSize, type) => {
+	return (dispatch) => {
+		dispatch(searchPending());
+		return recognitionSearchAPI(searchStr, page, pageSize, type);
 	};
 };
 
