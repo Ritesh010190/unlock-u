@@ -1033,17 +1033,45 @@
 }
 
 /**checkins visibility settings css start here**/
+.checkins-drawer-setting {
+	.users-listing {
+		.userCount {
+			padding-top: 0px;
+		}
+		.user-name {
+			@include flex;
+			@include align-items(center);
+			.owner-tag {
+				@include flex;
+				@include align-items(center);
+				margin-left: 5px;
+			}
+		}
+	}
+}
 .checkins-add-member-sec {
 	padding: 1.875em 0;
-	@include flex;
 	.checkins-des {
 		margin-right: 0.625em;
 	}
-	.checkins-add-btn {
+	.checkins-add-btn-wrap {
 		@include flex;
-		@include align-items(center);
-		.MuiTypography-subtitle1 {
-			margin-left: 0.625em;
+		.checkins-add-btn {
+			@include flex;
+			@include align-items(center);
+			margin-top: 20px;
+			cursor: pointer;
+			.MuiTypography-subtitle1 {
+				margin-left: 0.625em;
+			}
+		}
+	}
+}
+.user-quick-search-popover {
+	&.check-ins-quick-search {
+		.MuiPopover-paper {
+			margin-top: -29px;
+			margin-left: -15px;
 		}
 	}
 }

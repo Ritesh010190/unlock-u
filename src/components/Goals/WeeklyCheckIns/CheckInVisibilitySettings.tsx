@@ -9,6 +9,7 @@ import {
 	Radio,
 	Tooltip,
 	Typography,
+	ButtonGroup,
 } from '@material-ui/core';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +17,7 @@ import { AddIconSvg } from '../../../config/svg/CommonSvg';
 import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
+import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons';
 
 export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -34,33 +36,45 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 		}
 	};
 	return (
-		<Box className='drawer-form-fields'>
+		<Box className='drawer-form-fields checkins-drawer-setting'>
 			<Box className='drawer-field-row'>
-				<FormLabel>{t('My Check-ins Visibility')}</FormLabel>
-				<RadioGroup row aria-label='cycleDuration' name='cycleDuration'>
-					<FormControlLabel value={'1'} control={<Radio />} label={t('Visible to all')} />
-					<FormControlLabel value={'2'} control={<Radio />} label={t('Visible to Reporting Manager')} />
-				</RadioGroup>
+				<Box className='okr-assign-btn-grp helperText-bottom'>
+					<Box className='assigned-btn'>
+						<FormLabel id='nature-of-okr' component='legend'>
+							{t('myCheckinsVisibility')}
+						</FormLabel>
+					</Box>
+					<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+						<OKRButton icon={<NameIcon />} text={t('Visible to all')} id={'visible-btn'} />
+						<OKRButton
+							icon={<ReportingToIcon />}
+							text={t('Visible to Reporting Manager')}
+							className={'active'}
+							id={'manager-btn'}
+						/>
+					</ButtonGroup>
+				</Box>
 			</Box>
 			<Box className='drawer-blue-bg-full'>
 				<Box className='checkins-add-member-sec'>
 					<Box className='checkins-des'>
-						<Typography variant='h4'>Who can view my check-ins in their team members list</Typography>
-						<Typography variant='h6'>
-							Below users will have your name in their team member list to view your check-ins
-						</Typography>
+						<Typography variant='h4'>{t('checkinSettingHead')}</Typography>
+						<Typography variant='h6'>{t('checkinSettingSubHead')}</Typography>
 					</Box>
-					<Box className='checkins-add-btn'>
-						<OKRButton
-							id='add-member'
-							className='add-btn2'
-							icon={<AddIconSvg />}
-							handleClick={handleAddUsersClick}
-							//disabled={isDisabled}
-						/>
-						<Typography variant='subtitle1'>
-							<em>{t('addMembersLabel')}</em>
-						</Typography>
+					<Box className='checkins-add-btn-wrap'>
+						<Box className='checkins-add-btn' onClick={handleAddUsersClick}>
+							<OKRButton
+								id='add-member'
+								className='add-btn2'
+								icon={<AddIconSvg />}
+								//handleClick={handleAddUsersClick}
+								//disabled={isDisabled}
+							/>
+							<Typography variant='subtitle1'>
+								<em>{t('addMembersLabel')}</em>
+							</Typography>
+						</Box>
+
 						{addUserOpen && (
 							<SearchUserPopover
 								{...props}
@@ -72,7 +86,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 								//onSelectedUser={onSelectedUser}
 								handleSearchUserInputChange={handleSearchUserInputChange}
 								addUserInRole={true} //Flag to role only
-								popperAddClassName={'user-quick-search-popover'}
+								popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
 								customId={'role-card-src-field'}
 							/>
 						)}
@@ -113,11 +127,16 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 									<Box className='user-info'>
 										<Box className='user-img'>
 											<Avatar className='avatar-default' key={`user-icon-id`} src={''}>
-												MK
+												SG
 											</Avatar>
 										</Box>
 										<Box className='user-info-details'>
-											<Typography variant='h4'>hu</Typography>
+											<Box className='user-name'>
+												<Typography variant='h4'>Smrita</Typography>
+												<Box className='owner-tag'>
+													<span className='owner-chip'>{t('reportingManager')}</span>
+												</Box>
+											</Box>
 											<Typography variant='subtitle2'>{t('notAvailable')}</Typography>
 										</Box>
 									</Box>

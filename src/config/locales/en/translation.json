@@ -1386,5 +1386,8 @@
 	"groupBySources": "Group by Sources",
 	"completedDate":"Completed on",
 	"aspirationalOKRs":"Aspirational OKRs",
-	"recognizedBy":"Recognized by"
+	"recognizedBy":"Recognized by",
+	"checkinSettingHead":"Who can view my check-ins in their team members list",
+	"checkinSettingSubHead":"Below users will have your name in their team member list to view your check-ins",
+	"reportingManager":"Reporting Manager"
 }
