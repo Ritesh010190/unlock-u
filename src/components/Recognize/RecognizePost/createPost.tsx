@@ -276,26 +276,26 @@ export const CreatePost = (props: any) => {
 	};
 	return (
 		<Box className='recog-create-post-wall'>
-			<Box className='recog-user-info'>
-				<Box className='user-img'>
-					{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-						<Avatar
-							className='avatar-default'
-							alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-							src={loggedInUserDetail.imagePath}
-						/>
-					) : (
-						<Avatar className='avatar-default'>
-							{getUserName({
-								firstName: loggedInUserDetail.firstName,
-								lastName: loggedInUserDetail.lastName,
-								fullName: loggedInUserDetail.fullname,
-							})}
-						</Avatar>
-					)}
+			<Box className='recog-create-post-search'>
+				<Box className='recog-user-info'>
+					<Box className='user-img'>
+						{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+							<Avatar
+								className='avatar-default'
+								alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+								src={loggedInUserDetail.imagePath}
+							/>
+						) : (
+							<Avatar className='avatar-default'>
+								{getUserName({
+									firstName: loggedInUserDetail.firstName,
+									lastName: loggedInUserDetail.lastName,
+									fullName: loggedInUserDetail.fullname,
+								})}
+							</Avatar>
+						)}
+					</Box>
 				</Box>
-			</Box>
-			<Box className='recog-create-post-box'>
 				<Box className='recog-user-search'>
 					<EmployeeSearch
 						{...props}
@@ -309,6 +309,8 @@ export const CreatePost = (props: any) => {
 						disabled={props.selectedUser && props.selectedUser.employeeId ? true : false}
 					/>
 				</Box>
+			</Box>
+			<Box className='recog-create-post-box'>
 				{focussed && (
 					<>
 						<Box className='recog-create-post'>

@@ -1364,5 +1364,6 @@
 	"helpDocument":"Help Document",
 	"backToAllPosts":"Back to all posts",
 	"checkInsSettingLabel": "Check-ins Settings",
-	"checkInsVisibilitySettings":"Check-ins Visibility Settings"
+	"checkInsVisibilitySettings":"Check-ins Visibility Settings",
+	"recognizedBy":"Recognized by"
 }
