@@ -15,14 +15,16 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 
 	const handleClick = (event: any) => {
-		dispatch(globalTaskDrawer(true,false));
+		dispatch(globalTaskDrawer(true, false));
 	};
 	const handleClickCreate = (event: any) => {
-		dispatch(globalTaskDrawer(true,true));
+		dispatch(globalTaskDrawer(true, true));
 	};
 	return (
 		<Box className='dashboard-task-widget white-box'>
-			<Typography variant='h6'>{t('toDoText')} {t('tasksHeadLabel')}</Typography>
+			<Typography variant='h6'>
+				{t('toDoText')} {t('tasksHeadLabel')}
+			</Typography>
 			<Box className={`task-widget-list ${globalTaskData && globalTaskData.length > 0 ? '' : 'no-task'}`}>
 				{globalTaskData && globalTaskData.length > 0 ? (
 					<List className='task-list'>
@@ -40,7 +42,7 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 											onChange={(e) => handleCompleteTask(e, item)}
 											disabled={!item.isEditEnable}
 										/>
-										
+
 										<Typography>
 											{item.taskName.length > 80 ? (
 												<Tooltip

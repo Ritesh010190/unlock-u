@@ -21,26 +21,31 @@ import * as Moment from 'moment';
 import { useSnackbar } from 'notistack';
 
 export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
-	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
+	const { showAlertDialog, handleDialogCancelClick, setIsUnsavedTask } = props;
+	const pageSize = 10;
 	const moment = extendMoment(Moment);
-	const [open, setOpen] = React.useState({ taskExpand: false, sourceId: 0 });
-	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
-	const [selectTaskTab, setSelectTaskTab] = useState<any>(0);
-	const [sourceId, setSourceId] = useState<any>(0);
-	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
-	const [isDateRangeChanged, setIsDateRangeChanged] = useState(false);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const userDetail = getUserDetails();
 	const currentDate = new Date();
 	const startDateValue = new Date();
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
+
+	const { globalTaskListResponse, globalTaskListStatus } = useSelector((state: any) => state.globalTaskReducer);
+	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
+	const [open, setOpen] = React.useState({ taskExpand: false, sourceId: 0 });
+	const [selectTaskTab, setSelectTaskTab] = useState<any>(0);
+	const [sourceId, setSourceId] = useState<any>(0);
+	const [completeByDate, setCompleteBy] = useState<any>(null);
+	const [selectedDateRange, setSelectedDateRange] = useState<any>(null);
+	const [isDateRangeChanged, setIsDateRangeChanged] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const [completedTaskCount, setCompletedTaskCount] = useState(0);
 	const [toDoTaskCount, setToDoTaskCount] = useState(0);
 	const [globalTaskRequest, setGlobalTaskRequest] = useState<any>({});
-	const userDetail = getUserDetails();
 	const [pageIndex, setPageIndex] = useState<any>(1);
-	const pageSize = 10;
 	const [showLoadMore, setShowLoadMore] = useState(false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [isGroupBySourceSelected, setIsGroupBySourceSelected] = useState<boolean>(false);
@@ -61,9 +66,58 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		filterData: [],
 	});
 	const [appliedFilter, setAppliedFilter] = useState<boolean>(false);
-	const [completeByDate, setCompleteBy] = useState<any>(null);
 	const [currentSort, setCurrentSort] = useState<any>('');
 	const [sortOrder, setSortOrder] = useState<any>('asc');
+	const [changeDate, setChangeDate] = useState<any>(null);
+	const [changeDateRange, setChangeDateRange] = useState<any>(null);
+
+	useEffect(() => {
+		if (selectedDateRange?.start) {
+			getGlobalTaskList(1, selectTaskTab, sourceId);
+		}
+	}, [selectedDateRange]);
+
+	useEffect(() => {
+		if (globalTaskListStatus) {
+			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
+				const { pagingInfo, entity } = globalTaskListResponse || {};
+				const { totalPages, pageIndex } = pagingInfo || {};
+				const { completedCount, toDoCount, taskListings, taskSourceResponses } = entity || {};
+				setCompletedTaskCount(completedCount || 0);
+				setToDoTaskCount(toDoCount || 0);
+
+				const data = taskListings.map((rec: any) => {
+					return {
+						...rec,
+						momentDueDate: rec?.dueDate ? moment(new Date(rec?.dueDate)) : null,
+						historyDate: rec?.dueDate,
+						history: rec.taskName,
+					};
+				});
+
+				if (totalPages > 1 && totalPages > pageIndex) {
+					setShowLoadMore(true);
+				} else {
+					setShowLoadMore(false);
+				}
+
+				if (pageIndex === 0 || pageIndex === 1) {
+					setFormDetails({
+						...formDetails,
+						taskSourceDetails: taskSourceResponses,
+						tasksDetails: data || [],
+					});
+				} else {
+					setFormDetails({
+						...formDetails,
+						taskSourceDetails: taskSourceResponses,
+						tasksDetails: [...formDetails.tasksDetails, ...data],
+					});
+				}
+			}
+			setLoader(false);
+		}
+	}, [globalTaskListStatus]);
 
 	const resetCalendarDate = () => {
 		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
@@ -85,44 +139,6 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	};
 
 	/** Get Global task list */
-	useEffect(() => {
-		if (selectedDateRange?.start) {
-			getGlobalTaskList(1, selectTaskTab, sourceId);
-		}
-	}, [selectedDateRange]);
-
-	useEffect(() => {
-		if (globalTaskListStatus) {
-			if (globalTaskListResponse?.status === Enums.STATUS_SUCCESS) {
-				const { pagingInfo, entity } = globalTaskListResponse || {};
-				const { totalPages, pageIndex } = pagingInfo || {};
-				const { completedCount, toDoCount, taskListings, taskSourceResponses } = entity || {};
-				setCompletedTaskCount(completedCount || 0);
-				setToDoTaskCount(toDoCount || 0);
-
-				const data = taskListings.map((rec: any) => {
-					return {
-						...rec,
-						momentDueDate: moment(new Date(rec?.dueDate)),
-						historyDate: rec?.dueDate,
-						history: rec.taskName,
-					};
-				});
-				setFormDetails({
-					...formDetails,
-					taskSourceDetails: taskSourceResponses,
-					tasksDetails: data || [],
-				});
-
-				if (totalPages > 1 && totalPages > pageIndex) {
-					setShowLoadMore(true);
-				} else {
-					setShowLoadMore(false);
-				}
-			}
-			setLoader(false);
-		}
-	}, [globalTaskListStatus]);
 
 	const fetchGlobalTask = async (pageIndex: any) => {
 		setLoader(true);
@@ -292,6 +308,32 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	/** Task  filter end */
 
 	/** Edit Task name start */
+	const handleResetButtonClick = (index: number, allTasks: any) => {
+		if (index === -1) {
+			setIsUnsavedTask(false);
+			setCompleteBy(null);
+			setFormDetails({ ...formDetails, taskDueDate: null });
+		} else {
+			const { tasksDetails } = formDetails || [];
+			const tasksCopy = [...allTasks];
+			tasksCopy[index].dueDate = null;
+			tasksCopy[index].momentDueDate = tasksDetails[index].historyDate
+				? moment(new Date(tasksDetails[index].historyDate))
+				: null;
+
+			setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
+			handleTaskUpdate(tasksCopy[index], true);
+		}
+	};
+
+	const handleDueDateChangeInList = (value: any, index: number, dateRange: any, allTasks: any) => {
+		const tasksCopy = [...allTasks];
+		tasksCopy[index].dueDate = value;
+		tasksCopy[index].momentDueDate = dateRange || moment(new Date(value));
+		setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
+		handleTaskUpdate(tasksCopy[index], true);
+	};
+
 	const handleEditTaskOpen = (event: any, index: number, allTasks: any) => {
 		const tasksCopy = [...allTasks];
 		if (!tasksCopy[index].isCompleted) {
@@ -328,23 +370,23 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 
 	const handleTaskOnEnterEdit = (e: any, index: number, task: any, allTasks: any) => {
 		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
-			handleTaskUpdate(e, task, index);
+			handleTaskUpdate(task, false);
 		} else if (e.keyCode === 27) {
 			handleEditTaskClose(e, index, task.taskId, allTasks);
 		}
 	};
 
-	const handleTaskUpdate = (e: any, taskDetail: any, taskIndex: number) => {
+	const handleTaskUpdate = (taskDetail: any, isTaskDueDateChange: boolean) => {
 		if (validateCreateTask(taskDetail?.taskName, true)) {
 			const requestParams = {
 				goalId: taskDetail?.goalId || Enums.ZERO,
 				taskId: taskDetail?.taskId || 0,
 				taskName: taskDetail?.taskName.trim(),
 				taskType: taskDetail?.taskType || Enums.FOUR,
-				dueDate: taskDetail?.taskDueDate ? formatOneOnOneRequestDate(taskDetail?.taskDueDate) : null,
+				dueDate: taskDetail?.dueDate ? formatOneOnOneRequestDate(taskDetail?.dueDate) : null,
 			};
-			addUpdateTask(requestParams, true);
-			setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
+			addUpdateTask(requestParams, true, isTaskDueDateChange);
+			setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 			setCompleteBy(null);
 		} else {
 			console.log('handleTaskUpdate ===> ', taskDetail);
@@ -357,6 +399,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	const handleCancelTask = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
+		setIsUnsavedTask(false);
 		setCompleteBy(null);
 		setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
 	};
@@ -372,15 +415,16 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 				taskType: Enums.FOUR,
 				isCompleted: false,
 			};
-			addUpdateTask(newTask, false);
+			addUpdateTask(newTask, false, false);
 			setCompleteBy(null);
+			setIsUnsavedTask(false);
 			setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
 		} else {
 			console.log('handleAddNewTask ===> ', taskDueDateError, taskNameError);
 		}
 	};
 
-	const addUpdateTask = async (requestPayload: any, isEdit: boolean) => {
+	const addUpdateTask = async (requestPayload: any, isEdit: boolean, isTaskDueDateChange: boolean) => {
 		try {
 			setLoader(true);
 			let response: any = null;
@@ -391,8 +435,10 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 			}
 			setLoader(false);
 			if (Boolean(response) && response.data.status === 200) {
-				setLoader(true);
-				dispatch(getAllGlobalTask(globalTaskRequest, false));
+				if (!isTaskDueDateChange) {
+					setLoader(true);
+					dispatch(getAllGlobalTask(globalTaskRequest, false));
+				}
 				enqueueSnackbar(isEdit ? t('taskUpdate') : t('taskAdded'), {
 					variant: 'success',
 					autoHideDuration: 3000,
@@ -458,6 +504,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 
 	const handleCreateTaskOnChange = (e: any) => {
 		e.preventDefault();
+		setIsUnsavedTask(true);
 		const { name, value } = e?.target || {};
 		setTaskNameError(staticErrorObj);
 		setFormDetails({ ...formDetails, [name]: value });
@@ -487,7 +534,6 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		const data = { ...globalTaskRequest, order: sortOrder, sortingText: colName };
 		dispatch(getAllGlobalTask(data, false));
 	};
-
 	/** Add Task sorting end */
 
 	function a11yProps(index: number) {
@@ -539,7 +585,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 									? new Date(startDateValue)
 									: new Date()
 							}
-							maximumDate={currentDate ? new Date(currentDate) : new Date()}
+							maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
 							handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 								range && setIsDateRangeChanged(true);
 								range && setSelectedDateRange(range);
@@ -600,6 +646,12 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 						currentSort={currentSort}
 						sortOrder={sortOrder}
 						handleSortData={handleSortData}
+						handleDialogCancelClick={handleDialogCancelClick}
+						showAlertDialog={showAlertDialog}
+						handleDueDateChangeInList={handleDueDateChangeInList}
+						changeDate={changeDate}
+						setChangeDate={setChangeDate}
+						handleResetButtonClick={handleResetButtonClick}
 					/>
 				</Box>
 			</Box>

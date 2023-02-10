@@ -7,6 +7,7 @@ import {
 	InputAdornment,
 	List,
 	ListItem,
+	ListItemText,
 	Switch,
 	TextField,
 	Tooltip,
@@ -24,9 +25,10 @@ import { getAllGlobalTask } from '../../../action/globalTask';
 import { getGlobalTaskSourceDetails } from '../../../config/utils';
 import LinearLoader from '../../Common/Loader';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem } from '../../../services/StorageService';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import { Enums } from '../../../config/enums';
+import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const AddGenericTask: React.FC<any> = (props: any) => {
 	const {
@@ -62,23 +64,32 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 		currentSort,
 		sortOrder,
 		handleSortData,
+		handleDialogCancelClick,
+		showAlertDialog,
+		handleDueDateChangeInList,
+		changeDate,
+		setChangeDate,
+		handleResetButtonClick,
 	} = props;
+
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const inputRefTaskName: any = useRef();
 	const startDateValue = new Date();
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
-	const [searchValue, setSearchValue] = useState('');
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
 	const curCycleData = currentCycleDetails ? JSON.parse(currentCycleDetails) : {};
 	const addTaskStartDateValue = new Date();
 	addTaskStartDateValue.setMonth(addTaskStartDateValue.getMonth() - 12);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
+
+	const [searchValue, setSearchValue] = useState('');
 	const [searchTextArray, setSearchTextArray] = useState<string>('');
 
 	/**Global Task Drawer autofocus Reducer */
 	const { globalTaskAutoFocus } = useSelector((state: any) => state.commonReducer);
+
 	useEffect(() => {
 		if (globalTaskAutoFocus) {
 			inputRefTaskName.current.focus();
@@ -107,7 +118,6 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 		dispatch(getAllGlobalTask(data, false));
 	};
 	/** Get Task Search end */
-
 	return (
 		<>
 			<Box className='global-create-task task-head-row'>
@@ -178,7 +188,7 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 							<Box className='timeline-field'>
 								<Box className='calendar-btn'>
 									<ReactDateRangePicker
-										type={'OneOnOneTask'}
+										type={'GlobalTask'}
 										startDateValue={null}
 										selectedCycleDetails={curCycleData || {}}
 										minimumDate={addTaskStartDateValue ? new Date(addTaskStartDateValue) : new Date()}
@@ -204,6 +214,10 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 										setSelectedDateRange={setCompleteBy}
 										placeholderText={t('selectedDate')}
 										isDatePickerDisable={false}
+										isResetButtonVisible={true}
+										handleResetButtonClick={() => {
+											handleResetButtonClick(-1, formDetails?.tasksDetails);
+										}}
 									/>
 
 									{taskDueDateError?.type === 'taskDueDate' && taskDueDateError?.helperText ? (
@@ -332,6 +346,12 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 										currentSort={currentSort}
 										sortOrder={sortOrder}
 										handleSortData={handleSortData}
+										curCycleData={curCycleData}
+										startDateValue={startDateValue}
+										maxDateValue={maxDateValue}
+										handleDueDateChangeInList={handleDueDateChangeInList}
+										handleResetButtonClick={handleResetButtonClick}
+										loader={loader}
 									/>
 								</Collapse>
 							</Box>
@@ -341,24 +361,40 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 			) : (
-				<GlobalTasksList
-					{...props}
-					formDetails={formDetails}
-					isGroupBySourceSelected={isGroupBySourceSelected}
-					globalTaskRequest={globalTaskRequest}
-					handleTaskUpdate={handleTaskUpdate}
-					handleEditTaskOpen={handleEditTaskOpen}
-					handleEditTaskClose={handleEditTaskClose}
-					handleTaskChange={handleTaskChange}
-					handleTaskOnEnterEdit={handleTaskOnEnterEdit}
-					showLoadMore={showLoadMore}
-					fetchGlobalTask={fetchGlobalTask}
-					pageIndex={pageIndex}
-					currentSort={currentSort}
-					sortOrder={sortOrder}
-					handleSortData={handleSortData}
-				/>
+				<>
+					<GlobalTasksList
+						{...props}
+						formDetails={formDetails}
+						isGroupBySourceSelected={isGroupBySourceSelected}
+						globalTaskRequest={globalTaskRequest}
+						handleTaskUpdate={handleTaskUpdate}
+						handleEditTaskOpen={handleEditTaskOpen}
+						handleEditTaskClose={handleEditTaskClose}
+						handleTaskChange={handleTaskChange}
+						handleTaskOnEnterEdit={handleTaskOnEnterEdit}
+						showLoadMore={showLoadMore}
+						fetchGlobalTask={fetchGlobalTask}
+						pageIndex={pageIndex}
+						currentSort={currentSort}
+						sortOrder={sortOrder}
+						handleSortData={handleSortData}
+						curCycleData={curCycleData}
+						startDateValue={startDateValue}
+						maxDateValue={maxDateValue}
+						handleDueDateChangeInList={handleDueDateChangeInList}
+						changeDate={changeDate}
+						setChangeDate={setChangeDate}
+						handleResetButtonClick={handleResetButtonClick}
+						loader={loader}
+					/>
+				</>
 			)}
+			<DialogComponent
+				module='information'
+				message={t('unSavedItemAlert')}
+				modalOpen={showAlertDialog}
+				handleCloseModal={handleDialogCancelClick}
+			/>
 		</>
 	);
 };
