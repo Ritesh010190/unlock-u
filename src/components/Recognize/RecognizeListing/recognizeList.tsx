@@ -367,7 +367,7 @@ export const RecognizeList = (props: any) => {
 																					index > 1 && (
 																						<ListItem>
 																							<Chip
-																								className='user-team-chip'
+																								className={`${headList.searchType === 2 ? 'user-team-chip' : 'user-chip'}`}
 																								style={{
 																									backgroundColor: getRandomBackgroundColor(
 																										headList?.backGroundColorCode
