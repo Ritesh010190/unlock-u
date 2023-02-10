@@ -8,12 +8,13 @@ import { Box, Typography } from '@material-ui/core';
 borderRadius(Highcharts);
 
 export const ReportsColumnChart = (props) => {
-	const { progress, engagementDataOverall, labels, colors, titleText, xAxisText, yAxisText } = props;
+	const { progress, engagementDataOverall, labels, colors, titleText, xAxisText, yAxisText, chartType } = props;
 	const { t } = useTranslation();
 	const columnWithGroupedChartData = {
 		chart: {
 			type: 'column',
-			height: '320',
+			height: chartType && chartType === 'Assessment' ? '270' : '320',
+			backgroundColor: chartType && chartType === 'Assessment' ? 'transparent' : '#ffffff',
 		},
 		title: {
 			align: 'left',
@@ -65,16 +66,17 @@ export const ReportsColumnChart = (props) => {
 				},
 			},
 			min: 0,
-			max: progress < 50 ? progress + 50 : progress + 100,
-			minTickInterval: Math.round(progress / 3),
-			tickInterval: Math.round(progress / 3),
+			max: chartType && chartType === 'Assessment' ? 100 : progress < 50 ? progress + 50 : progress + 100,
+			minTickInterval: chartType && chartType === 'Assessment' ? 20 : Math.round(progress / 3),
+			tickInterval: chartType && chartType === 'Assessment' ? 20 : Math.round(progress / 3),
 		},
 		legend: {
 			enabled: true,
 			itemDistance: 14,
 			padding: 2,
 			margin: 0,
-			itemMarginTop: 65,
+			align: chartType && chartType === 'Assessment' ? 'right' : 'center',
+			itemMarginTop: chartType && chartType === 'Assessment' ? 30 : 65,
 			itemMarginBottom: 0,
 			symbolHeight: 8,
 			symbolWidth: 8,

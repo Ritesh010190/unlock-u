@@ -366,3 +366,12 @@ export const userListReport = (data) => {
 		return userListReportAPI(data);
 	};
 };
+
+/**current dashboard tab  */
+export const globalTaskDrawer = (globalTaskDrawerOpen, globalTaskAutoFocus) => {
+	return {
+		type: actionTypes.GLOBAL_TASK_DRAWER,
+		globalTaskDrawerOpen,
+		globalTaskAutoFocus,
+	};
+};

@@ -679,11 +679,12 @@
 		.recognize-badge-box {
 			border: 1.4px solid $color-bg-form;
 			&:hover {
-				border: 1.4px solid $color-border-tile;
+				//border: 1.4px solid $color-border-tile;
 				box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
 			}
 			&.active {
 				border: 1.4px solid $color-primary1;
+				box-shadow: 2px 0px 10px rgba($color-primary2, 0.12);
 			}
 		}
 	}
