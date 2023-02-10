@@ -500,7 +500,7 @@ export const Request1on1 = (props: any) => {
 			const resp: any = await dispatch(launchOneOnOneData(reqParams));
 			if (resp && resp?.data) {
 				setLoader(false);
-				if (requestType === 'Direct') {
+				if (requestType === 'Direct' || type === 'launch') {
 					resp?.data?.entity && directLaunchRequestOneOnOne(resp?.data?.entity);
 				} else {
 					resp?.data?.entity && handleClickRequestOneOnOneLaunch({}, resp?.data?.entity);

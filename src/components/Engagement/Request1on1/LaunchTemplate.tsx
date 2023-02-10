@@ -112,12 +112,12 @@ export const LaunchTemplate = (props: any) => {
 	const handleTaskOnChange = (e: any) => {
 		e.preventDefault();
 		const { name, value } = e?.target || {};
-		// setIsLaunchFormEdited(true);
+		setIsLaunchFormEdited(true);
 		setTaskNameError(staticErrorObj);
 		setFormDetails({ ...formDetails, [name]: value });
 	};
 	const handleAddTaskDueDateChange = (value: any) => {
-		// setIsLaunchFormEdited(true);
+		setIsLaunchFormEdited(true);
 		setTaskDueDateError(staticErrorObj);
 		setFormDetails({ ...formDetails, taskDueDate: value });
 	};
@@ -286,6 +286,7 @@ export const LaunchTemplate = (props: any) => {
 				task.disabled = true;
 			}
 		});
+		setIsLaunchFormEdited(true);
 		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 	};
 	const handleDueDateChangeInList = (value: any, index: number, dateRange: any, allTasks: any) => {
@@ -298,6 +299,7 @@ export const LaunchTemplate = (props: any) => {
 				task.disabled = true;
 			}
 		});
+		setIsLaunchFormEdited(true);
 		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 	};
 
