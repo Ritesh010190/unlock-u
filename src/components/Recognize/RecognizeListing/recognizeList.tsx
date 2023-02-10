@@ -359,7 +359,7 @@ export const RecognizeList = (props: any) => {
 																children={
 																	<>
 																		<Typography variant='h6' className='font-weight-normal'>
-																			Recognized To:
+																			{t('recognizedTo')}:
 																		</Typography>
 																		<List>
 																			{recognizeData.receiverDetails.map((headList: any, index: number) => {
@@ -367,7 +367,7 @@ export const RecognizeList = (props: any) => {
 																					index > 1 && (
 																						<ListItem>
 																							<Chip
-																								className='user-team-chip'
+																								className={`${headList.searchType === 2 ? 'user-team-chip' : 'user-chip'}`}
 																								style={{
 																									backgroundColor: getRandomBackgroundColor(
 																										headList?.backGroundColorCode
