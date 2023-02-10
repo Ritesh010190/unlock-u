@@ -1332,10 +1332,12 @@
 	"noBadgesReceived": "No badges",
 	"noBadgesReceivedSubText": "Your managers did not give you a badge.",
 	"praiseWallLevel":"Praise Wall",
-	"MyWallOfFame":"Wall of Fame",
+	"myWallOfFame":"Wall of Fame",
+	"givenByMyManager":"Given by manager",
+	"teamLeaderBoard":"Team Leaderboard",
+	"memberWiseView":"Memberwise View",	
 	"dueDateText":"Due Date",
 	"noTaskDes":"Create a list of actionable items.",
-	"givenByMyManager":"Given by manager",
 	"annualPerformanceReview":"Annual Performance Review",
 	"performanceReviewForm":"Performacce Review Form",
 	"badgeName":"Badge Name",
@@ -1389,5 +1391,6 @@
 	"recognizedBy":"Recognized by",
 	"checkinSettingHead":"Who can view my check-ins in their team members list",
 	"checkinSettingSubHead":"Below users will have your name in their team member list to view your check-ins",
-	"reportingManager":"Reporting Manager"
+	"reportingManager":"Reporting Manager",
+	"recognizedTo":"Recognized to"
 }

@@ -36,6 +36,9 @@
 						flex: 1;
 
 						.select-search-icon {
+							.react-select__control {
+								max-height: 96px;
+							}
 							&.error {
 								.react-select__control {
 									border: 1.4px solid $color-text-info;
@@ -512,14 +515,37 @@
 			}
 			.team-leaderboard-box {
 				margin-top: 20px;
-				padding: 25px;
+				padding: 20px;
 				background-color: $color-white;
 				border: 1.4px solid $color-border-tile;
 				@include border-radius(6px);
 				.team-leaderboard-head {
+					@include flex;
+					@include justify-content(space-between);
+					@include align-items(center);
 					margin-bottom: 15px;
 					.MuiTypography-h6 {
 						text-transform: uppercase;
+					}
+					.memberwise-by-switch {
+						position: relative;
+						.MuiFormControlLabel-root {
+							margin: 0;
+							.MuiSwitch-root {
+								margin-right: 5px;
+								.MuiSwitch-track {
+									background: rgba($color-primary2, 0.5);
+								}
+								.Mui-checked + .MuiSwitch-track {
+									background: $color-primary1;
+								}
+							}
+							.MuiTypography-body1 {
+								font-size: $font-size-h6;
+								font-weight: $font-weight-bold;
+								color: $color-secondary1;
+							}
+						}
 					}
 				}
 				.no-record {
@@ -537,6 +563,9 @@
 					@include flex;
 					@include align-items(center);
 					@include justify-content(space-between);
+					.MuiList-root {
+						@include align-items(flex-end);
+					}
 					.custom-dropdown {
 						width: calc(100% - 90px);
 						min-width: auto;
@@ -561,6 +590,13 @@
 						}
 						&.active {
 							background: $color-secondary2;
+						}
+						.team-details {
+							@include flex;
+							@include align-items(center);
+							.team-avatar {
+								margin-right: 7px;
+							}
 						}
 					}
 					ul {
@@ -609,7 +645,7 @@
 }
 /* Badges List wrapper*/
 .recognize-badge-wrapper {
-	padding: 25px;
+	padding: 20px;
 	width: 430px;
 	background-color: $color-white;
 	border: 1.4px solid $color-border-tile;
@@ -691,7 +727,7 @@
 }
 .others-lists-popup {
 	z-index: 9;
-	min-width:150px;
+	min-width: 150px;
 	.MuiPaper-root {
 		padding: 10px;
 		.MuiTypography-h6 {

@@ -47,6 +47,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			isIndividualPermission,
 			backGroundColorCode,
 			colorCode,
+			classList,
 		} = props;
 		if (context && context.context === 'value' && labelTemplate === 'teamAvatarLabel') {
 			return (
@@ -106,7 +107,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 				);
 			case 'avatarLabel':
 				return (
-					<Box className='search-user-result'>
+					<Box className={`search-user-result ${classList}`}>
 						<Box className='search-user-img'>
 							{imagePath ? (
 								<Avatar src={imagePath} />
