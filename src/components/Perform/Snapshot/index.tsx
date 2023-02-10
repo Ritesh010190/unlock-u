@@ -1,18 +1,12 @@
 import { Avatar, Box, Typography } from '@material-ui/core';
-import HighchartsReact from 'highcharts-react-official';
 import React, { useState, useEffect, Fragment } from 'react';
 import { getUserName } from '../../../config/utils';
 import { ReportsGaugeChart } from '../../Reports/HighchartReports/ReportsGaugeChart';
 import '../../../styles/pages/perform/performanceSnapshot.scss';
-import {
-	AskFeedbackIcon,
-	GiveFeedbackIcon,
-	RequestOneOnOneIcon2,
-	ViewFeedback,
-} from '../../../config/svg/PersonalFeedbackSvg';
+import { GiveFeedbackIcon, RequestOneOnOneIcon2, ViewFeedback } from '../../../config/svg/PersonalFeedbackSvg';
 import { useTranslation } from 'react-i18next';
 import { Enums } from '../../../config/enums';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { getSnapShotData } from '../../../action/perform';
 import { OkrStatus } from '../../Common/OkrStatus';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -21,7 +15,7 @@ import { ReportsColumnChart } from '../../Reports/HighchartReports/ReportsColumn
 import { CHART_COLOR } from '../../../config/constant';
 
 export const Snapshot = (props: any) => {
-	const { user, isTeamAssessment, performanceCycleId, setLoader, loader } = props;
+	const { user, isTeamAssessment, performanceCycleId, setLoader } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [snapshotData, setSnapshotData] = useState<any>({});
@@ -29,6 +23,7 @@ export const Snapshot = (props: any) => {
 	useEffect(() => {
 		// Call snapshot API
 		getData();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	const getData = async () => {
