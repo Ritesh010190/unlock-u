@@ -289,11 +289,11 @@ export const AssessmentQuestion = (props: any) => {
 																)}
 															</Box>
 															<Typography>{`${user?.firstName} ${user?.lastName}`}</Typography>
-															{user.employeeId === loggedInUserDetail.employeeId && (
+															{/* {user.employeeId === loggedInUserDetail.employeeId && (
 																<Typography component='span' className='myself-txt' variant='body2'>
 																	{t('mySelfLabel')}
 																</Typography>
-															)}
+															)} */}
 														</Box>
 														{user.employeeId !== loggedInUserDetail.employeeId && !props.isFinalRating ? (
 															<OKRButton
