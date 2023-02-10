@@ -382,6 +382,7 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 									</ListItem>
 								</List>
 								<OKRButton
+									disabled={!item.isEditEnable}
 									handleClick={(e: any) => {
 										handleDeleteTask(e, item);
 									}}
