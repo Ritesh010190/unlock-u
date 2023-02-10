@@ -478,6 +478,13 @@
 						&.active {
 							background: $color-secondary2;
 						}
+						.team-details {
+							@include flex;
+							@include align-items(center);
+							.team-avatar {
+								margin-right: 7px;
+							}
+						}
 					}
 					ul {
 						padding: 0;
