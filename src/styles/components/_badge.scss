@@ -138,6 +138,13 @@
 	left: auto !important;
 	z-index: 9;
 	padding-top: 12px;
+}
+.wall-of-fame-dropdown {
+	z-index: 9;
+	margin-top: -30px;
+}
+.recognize-badge-dropdown,
+.wall-of-fame-dropdown {
 	.MuiPaper-root {
 		width: 365px;
 		min-width: 365px;
