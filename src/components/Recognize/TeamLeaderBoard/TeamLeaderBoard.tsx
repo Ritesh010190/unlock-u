@@ -160,7 +160,9 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 							<>
 								<Box className='team-list-head'>
 									<List component='ul' disablePadding>
-										<ListItem className='team-col1'></ListItem>
+										<ListItem className='team-col1'>
+											<Typography variant='h6'>{t('nameLabel')}</Typography>
+										</ListItem>
 										<ListItem className='team-col2'>
 											<Typography variant='h6'>{t('recogReceived')}</Typography>
 										</ListItem>
@@ -184,12 +186,7 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 																	{dataTeamRecog?.imagePath ? (
 																		<Avatar src={dataTeamRecog?.imagePath} />
 																	) : (
-																		<Avatar
-																			style={{
-																				backgroundColor: getRandomBackgroundColor(dataTeamRecog.backGroundColorCode),
-																				color: getRandomColor(dataTeamRecog.colorCode),
-																			}}
-																		>
+																		<Avatar>
 																			{getUserName({
 																				fullName: '',
 																				firstName: dataTeamRecog?.firstName,
@@ -257,7 +254,9 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 				<Box className='team-member-list team-wise-veiw'>
 					<Box className='team-list-head'>
 						<List component='ul' disablePadding>
-							<ListItem className='team-col1'></ListItem>
+							<ListItem className='team-col1'>
+								<Typography variant='h6'>{t('teamNameLabel')}</Typography>
+							</ListItem>
 							<ListItem className='team-col2'>
 								<Typography variant='h6'>{t('recogReceived')}</Typography>
 							</ListItem>
@@ -277,7 +276,13 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 													{dropdownData?.imagePath ? (
 														<Avatar className='team-avatar' src={dropdownData?.imagePath} />
 													) : (
-														<Avatar className='team-avatar'>
+														<Avatar
+															className='team-avatar'
+															style={{
+																backgroundColor: getRandomBackgroundColor(dropdownData.backGroundColorCode),
+																color: getRandomColor(dropdownData.colorCode),
+															}}
+														>
 															{getUserName({
 																fullName: dropdownData?.teamName,
 																firstName: '',

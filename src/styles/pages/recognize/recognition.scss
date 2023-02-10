@@ -36,6 +36,9 @@
 						flex: 1;
 
 						.select-search-icon {
+							.react-select__control {
+								max-height: 96px;
+							}
 							&.error {
 								.react-select__control {
 									border: 1.4px solid $color-text-info;
@@ -560,6 +563,9 @@
 					@include flex;
 					@include align-items(center);
 					@include justify-content(space-between);
+					.MuiList-root {
+						@include align-items(flex-end);
+					}
 					.custom-dropdown {
 						width: calc(100% - 90px);
 						min-width: auto;
@@ -721,7 +727,7 @@
 }
 .others-lists-popup {
 	z-index: 9;
-	min-width:150px;
+	min-width: 150px;
 	.MuiPaper-root {
 		padding: 10px;
 		.MuiTypography-h6 {

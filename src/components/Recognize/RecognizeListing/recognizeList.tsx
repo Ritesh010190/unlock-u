@@ -359,7 +359,7 @@ export const RecognizeList = (props: any) => {
 																children={
 																	<>
 																		<Typography variant='h6' className='font-weight-normal'>
-																			Recognized To:
+																			{t('recognizedTo')}:
 																		</Typography>
 																		<List>
 																			{recognizeData.receiverDetails.map((headList: any, index: number) => {
