@@ -1386,5 +1386,6 @@
 	"groupBySources": "Group by Sources",
 	"completedDate":"Completed on",
 	"aspirationalOKRs":"Aspirational OKRs",
-	"recognizedBy":"Recognized by"
+	"recognizedBy":"Recognized by",
+	"recognizedTo":"Recognized to"
 }
