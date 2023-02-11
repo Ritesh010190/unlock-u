@@ -1,15 +1,5 @@
 import React, { useState } from 'react';
-import {
-	Box,
-	Checkbox,
-	ClickAwayListener,
-	List,
-	ListItem,
-	ListItemText,
-	TextField,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import { Box, Checkbox, ClickAwayListener, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { DeleteIcon, LinkIcon } from '../../../config/svg/CommonSvg';
@@ -24,6 +14,8 @@ import { completedGlobalTask, deleteGlobalTask, getAllGlobalTask } from '../../.
 import { useDispatch } from 'react-redux';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
+import { Enums } from '../../../config/enums';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 
 export const GlobalTasksList: React.FC<any> = (props: any) => {
 	const {
@@ -41,13 +33,19 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 		currentSort,
 		sortOrder,
 		handleSortData,
+		curCycleData,
+		startDateValue,
+		maxDateValue,
+		handleDueDateChangeInList,
+		handleResetButtonClick,
+		loader
 	} = props;
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
-	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
-	const [loader, setLoader] = useState<boolean>(false);
 	const { enqueueSnackbar } = useSnackbar();
+
+	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
 
 	const handleDeleteTask = (e: any, task: any) => {
 		setOpenDeleteDialog({ open: true, details: { task } });
@@ -237,7 +235,7 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 																	handleClick={(e: any) => {
 																		e.preventDefault();
 																		e.stopPropagation();
-																		handleTaskUpdate(e, item, index);
+																		handleTaskUpdate(item, false);
 																	}}
 																/>
 															</Box>
@@ -348,21 +346,34 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 											<Box className='calender-date'>
 												<Box className='timeline-field'>
 													<Box className='calendar-btn'>
-														{item.taskType === 4 ? (
-															item.dueDate ? (
-																<OKRButton
-																	tooltipClassName='tooltip-layout9'
-																	text={item.dueDate ? getMonthDateYear(item.dueDate) : ' -'}
-																	icon={<CalendarIcon />}
-																	title={
-																		item.isCompleted && item.completeDate
-																			? `${t('completedDate')}: ${getMonthDateYear(item.completeDate)}`
-																			: ''
-																	}
-																/>
-															) : (
-																<OKRButton className={'select-date'} text={'Select Date'} />
-															)
+														{item.taskType === Enums.FOUR || item.taskType === Enums.THREE ? (
+															<ReactDateRangePicker
+																type={'GlobalTask'}
+																startDateValue={item?.dueDate || null}
+																selectedCycleDetails={curCycleData || {}}
+																minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
+																maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+																handleDateSelection={(range: any, start: any) => {
+																	start && handleDueDateChangeInList(start, index, range, formDetails?.tasksDetails);
+																}}
+																isDateRangeTextFieldVisible={true}
+																isOnlyDueDateVisible={false}
+																allCycleDetails={[]}
+																isCycleVisible={false}
+																isEndOfMonthVisible={false}
+																numberOfCalendars={Enums.ONE}
+																selectionType={'single'}
+																selectedDateRange={item?.momentDueDate || null}
+																setSelectedDateRange={(range: any) => {
+																	// console.log('setSelectedDateRange ===>', range);
+																}}
+																placeholderText={t('selectedDate')}
+																isDatePickerDisable={false}
+																isResetButtonVisible={true}
+																handleResetButtonClick={() => {
+																	handleResetButtonClick(index, formDetails?.tasksDetails);
+																}}
+															/>
 														) : (
 															<OKRButton
 																tooltipClassName='tooltip-layout9'
