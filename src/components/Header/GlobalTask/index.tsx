@@ -9,19 +9,31 @@ import { GlobalTaskDrawer } from './GlobalTaskDrawer';
 import { useDispatch, useSelector } from 'react-redux';
 import { globalTaskDrawer } from '../../../action/common';
 import { removeLocalStorageItem } from '../../../services/StorageService';
+import AlertDialog from '../../Common/Dialog';
 
 export const GlobalTask: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 
-	const [showAlertDialog, setShowAlertDialog] = useState<boolean>(false);
 	const [isUnsavedTask, setIsUnsavedTask] = useState<boolean>(false);
 	const { globalTaskDrawerOpen } = useSelector((state: any) => state.commonReducer);
+	const [modalPropsAlert, setModalPropsAlert] = useState({
+		open: false,
+		data: null,
+		message: '',
+		type: 0,
+		value: '',
+	});
 
 	/**Global Task Drawer Reducer */
 	const handleDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (isUnsavedTask) {
-			setShowAlertDialog((prev) => !prev);
+			setModalPropsAlert({
+				...modalPropsAlert,
+				open: true,
+				message: t('unSavedItemAlert'),
+				type: 1, //Drawer Close
+			});
 		} else {
 			dispatch(globalTaskDrawer(false, false));
 		}
@@ -34,12 +46,21 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 
 	/**Global Task Unsaved Dialog */
 	const handleDialogCancelClick = (e: any, type: any) => {
+		debugger;
 		e.preventDefault();
 		if (type === 1) {
-			dispatch(globalTaskDrawer(false, false));
-		} else {
-			setShowAlertDialog((prev) => !prev);
+			if (modalPropsAlert.type === 1 || modalPropsAlert.type === 4) {
+				setIsUnsavedTask(false);
+				dispatch(globalTaskDrawer(false, false));
+			}
 		}
+		setModalPropsAlert({
+			...modalPropsAlert,
+			open: false,
+			message: '',
+			type: 0,
+			value: '',
+		});
 	};
 
 	return (
@@ -59,18 +80,21 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				//loader={loader}
 				children={
 					<Box className='drawer-inner-content'>
-						<GlobalTaskDrawer
-							{...props}
-							showAlertDialog={showAlertDialog}
-							handleDialogCancelClick={handleDialogCancelClick}
-							setIsUnsavedTask={setIsUnsavedTask}
-						/>
+						<GlobalTaskDrawer {...props} isUnsavedTask={isUnsavedTask} setIsUnsavedTask={setIsUnsavedTask} />
 					</Box>
 				}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
 			/>
+
+			{modalPropsAlert.open && (
+				<AlertDialog
+					message={modalPropsAlert.message}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={modalPropsAlert.open}
+				/>
+			)}
 		</Fragment>
 	);
 };
