@@ -326,6 +326,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 											currentUser={false}
 											contributorDetailsType={true}
 											showTarget={false}
+											fullEmailId={true}
 										/>
 									</Box>
 								</Box>

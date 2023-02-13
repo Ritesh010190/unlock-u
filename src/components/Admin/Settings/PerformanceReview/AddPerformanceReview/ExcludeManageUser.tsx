@@ -16,7 +16,8 @@ import { performanceCycleIncludeEmployee } from '../../../../../action/adminSett
 import { useSnackbar } from 'notistack';
 
 export const ExcludeManageUser: React.FC<any> = (props: any) => {
-	const { excludedUseList, drawerType, type, editableDetails, localArrList, setLocalArrList } = props;
+	const { excludedUseList, drawerType, type, editableDetails, localArrList, setLocalArrList, setExcludedUseList } =
+		props;
 
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -89,14 +90,19 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 	};
 	const removeSelectedUser = (record: any) => {
 		const { employeeId } = record || {};
-		const user = localArrList.selectedUser.filter((item: any) => item.employeeId !== employeeId);
-		const userIds = localArrList.selectedUser.filter((item: any) => item.employeeId !== employeeId);
+		const user = excludedUseList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
+		const userIds = excludedUseList?.selectedUser.filter((item: any) => item.employeeId !== employeeId);
 
-		setLocalArrList({
-			...localArrList,
+		setExcludedUseList({
 			selectedUser: user,
 			raisedForId: [...userIds.map((item: any) => item.employeeId)],
 		});
+		setPageIndex(0);
+		// setLocalArrList({
+		// 	...localArrList,
+		// 	selectedUser: user,
+		// 	raisedForId: [...userIds.map((item: any) => item.employeeId)],
+		// });
 	};
 
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
@@ -259,9 +265,19 @@ export const ExcludeManageUser: React.FC<any> = (props: any) => {
 						<></>
 					) : (
 						<Box className='userCount'>
-							<Typography variant='subtitle2'>{`(${
-								localArrList && localArrList?.selectedUser ? localArrList?.selectedUser.length : 0
-							} ${t('membersLabel')})`}</Typography>
+							{localArrList &&
+							localArrList?.selectedUser &&
+							localArrList?.selectedUser.filter((item: any) => item?.newRecord).length ? (
+								<Typography variant='subtitle2'>{`(${
+									localArrList && localArrList?.selectedUser
+										? localArrList?.selectedUser.filter((item: any) => item?.newRecord).length
+										: 0
+								} ${t('membersLabel')})`}</Typography>
+							) : (
+								<Typography variant='subtitle2' style={{ visibility: 'hidden' }}>
+									0 {t('membersLabel')}
+								</Typography>
+							)}
 							<>
 								{totalUser ? (
 									<TablePagination
