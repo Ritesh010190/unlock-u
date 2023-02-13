@@ -86,6 +86,7 @@ export default function ReactDateRangePicker(props) {
 		isDatePickerDisable,
 		isResetButtonVisible = false,
 		handleResetButtonClick,
+		calendarTitle,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -402,12 +403,14 @@ export default function ReactDateRangePicker(props) {
 						<Box className='date-range-header' id='mainCylceDiv'>
 							{selectionType === 'range' ? (
 								<Typography>{t('dateRangeTitle')}</Typography>
+							) : calendarTitle ? (
+								<Typography>{calendarTitle}</Typography>
 							) : (
 								<Typography>{t('singleDateTitle')}</Typography>
 							)}
 							{isResetButtonVisible && (
 								<Typography variant='h6' class='btn-link cursor-pointer' onClick={handleReset}>
-									{t('resetDate')}
+									{t('removeDate')}
 								</Typography>
 							)}
 							{isCycleVisible && (

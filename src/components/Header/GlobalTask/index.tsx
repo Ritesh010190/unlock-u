@@ -54,7 +54,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 				open={globalTaskDrawerOpen}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={t('globalTasks')}
-				//rightCloseBtn={true}
+				rightCloseBtn={true}
 				drawerClassName={'main-drawer-panel main-drawer-no-footer'}
 				//loader={loader}
 				children={

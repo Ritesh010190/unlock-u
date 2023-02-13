@@ -5,7 +5,6 @@ import { withRouter } from 'react-router-dom';
 import { getUserDetails } from '../../config/utils';
 import '../../styles/pages/landing/landing-page.scss';
 import { RecognizeBadges } from '../Common/RecognizeBadges';
-import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { CheckinWidget } from './CheckinWidget';
 import { DashboardMyProgress } from './DashboardMyProgress';
@@ -15,7 +14,6 @@ import {
 	FeedbackColorIcon,
 	FinalAssessmentIcon,
 	RequestColorIcon,
-	TaskColorIcon,
 } from '../../config/svg/AssessmentSvg';
 import AssessmentImg from '../../images/assessment-pending-img.svg';
 import { DashboardToDoCourses } from './DashboardToDoCourses';
@@ -32,7 +30,7 @@ import {
 } from '../../action/common';
 import { getMywalloffamedashboard } from '../../action/cfr';
 import { ENGAGE, HOME, PERFORM, RECOGNIZE, REPORTS } from '../../config/app-url';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import Header from '../../containers/Header';
 import { BadgesSkeleton } from '../Common/BadgesSkeleton';
 import { RewardsIcon } from '../../config/svg/CommonSvg';
@@ -59,8 +57,9 @@ const Home: React.FC<any> = (props: any) => {
 	const [globalTaskData, setGlobalTaskData] = useState<any>([]);
 	const [globalTaskLoading, setGlobalTaskLoading] = useState(false);
 	const [toDoTaskCount, setToDoTaskCount] = useState(0);
-	const currentDate = new Date();
-	const startDateValue = new Date();
+	const endDateValue = new Date();
+	endDateValue.setMonth(endDateValue.getMonth() + 1);
+	const startDateValue = new Date(endDateValue);
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
 
 	//Global Task Reducer
@@ -196,7 +195,7 @@ const Home: React.FC<any> = (props: any) => {
 			finder: [],
 			dueDateFilter: [0],
 			startDate: startDateValue,
-			endDate: currentDate,
+			endDate: endDateValue,
 		};
 		setGlobalTaskLoading(true);
 		dispatch(getAllGlobalTask(data, true));
@@ -246,7 +245,7 @@ const Home: React.FC<any> = (props: any) => {
 			});
 		}
 	};
-	
+
 	return (
 		<Box key={userDetail?.employeeId}>
 			<Box className='page-subheader page-subheader-dashboard'>

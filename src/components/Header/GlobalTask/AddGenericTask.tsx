@@ -189,7 +189,8 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 							<Box className='timeline-field'>
 								<Box className='calendar-btn'>
 									<ReactDateRangePicker
-										type={'GlobalTask'}
+										type={'OneOnOneTask'}
+										calendarTitle={t('dueDateCalenderTitle')}
 										startDateValue={null}
 										selectedCycleDetails={curCycleData || {}}
 										minimumDate={addTaskStartDateValue ? new Date(addTaskStartDateValue) : new Date()}
