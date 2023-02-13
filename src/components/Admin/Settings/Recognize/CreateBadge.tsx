@@ -8,7 +8,7 @@ import AvatarEditor from 'react-avatar-editor';
 import ImageEditor from './ImageEditor';
 import { createUUID } from '../../../../config/utils';
 import { useDispatch } from 'react-redux';
-import { addManageBadges, updatedManageBadges } from '../../../../action/organization';
+import { addManageBadges, manageBadgesStatus, updatedManageBadges } from '../../../../action/organization';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../../Common/Dialog';
 import { getRequestImage } from '../../../../config/auth';
@@ -223,8 +223,17 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 
 			let response: any = null;
 			if (editableDetails && editableDetails?.recognitionCategoryId) {
-				formFile.append('RecognitionCategoryId', editableDetails?.recognitionCategoryId);
-				response = await dispatch(updatedManageBadges(formFile));
+				if (editableDetails?.isDefault) {
+					const requestPayload = {
+						recognitionCategoryId: editableDetails?.recognitionCategoryId,
+						isActive: badgeFormData.IsActive,
+						IsOnlyManager: badgeFormData.IsOnlyManager,
+					};
+					response = await dispatch(manageBadgesStatus(requestPayload));
+				} else {
+					formFile.append('RecognitionCategoryId', editableDetails?.recognitionCategoryId);
+					response = await dispatch(updatedManageBadges(formFile));
+				}
 			} else {
 				response = await dispatch(addManageBadges(formFile));
 			}
@@ -236,7 +245,12 @@ export const CreateBadge: React.FC<any> = (props: any) => {
 				setFormEdited(false);
 				const { messageList } = response.data;
 				const keys = Object.keys(messageList);
-				const messages = keys.map((item) => messageList[item]);
+				let messages = keys.map((item) => messageList[item]);
+
+				if (editableDetails && editableDetails?.isDefault) {
+					messages = ['Badge updated successfully.'];
+				}
+
 				enqueueSnackbar(messages, {
 					variant: 'success',
 					autoHideDuration: 5000,

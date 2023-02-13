@@ -118,6 +118,7 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 			manageBadgesStatus({
 				recognitionCategoryId: item.recognitionCategoryId,
 				isActive: !item.isActive,
+				isOnlyManager: item?.isOnlyManager || false,
 			})
 		);
 
@@ -505,22 +506,23 @@ export const RecognizeSettings: React.FC<any> = (props: any) => {
 													)}
 												</Box>
 											</Box>
-											{manageBadgesData?.isDefault ? (
-												<></>
-											) : (
-												<Box className='recognize-badge-actions'>
-													<OKRButton
-														handleClick={(e) => editSelectBadge(e, manageBadgesData)}
-														icon={<EditIcon />}
-														title={t('editLabel')}
-													/>
+
+											<Box className='recognize-badge-actions'>
+												<OKRButton
+													handleClick={(e) => editSelectBadge(e, manageBadgesData)}
+													icon={<EditIcon />}
+													title={t('editLabel')}
+												/>
+												{manageBadgesData?.isDefault ? (
+													<></>
+												) : (
 													<OKRButton
 														handleClick={(e) => deleteSelectBadge(e, manageBadgesData)}
 														icon={<DeleteIcon />}
 														title={t('delete')}
 													/>
-												</Box>
-											)}
+												)}
+											</Box>
 										</ListItem>
 										<ListItem className='recognize-col2'>
 											<Box className='recognize-review-status'>
