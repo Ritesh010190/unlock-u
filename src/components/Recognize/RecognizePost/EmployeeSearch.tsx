@@ -28,7 +28,7 @@ export const EmployeeSearch = (props: any) => {
 						return {
 							...userData,
 							label:userData.teamId ? userData.teamName : userData.firstName + ' ' + userData.lastName,
-							value: userData.employeeId,
+							value: userData.teamId ? userData.teamId : userData.employeeId,
 							secondaryText: userData.teamId ? 'Leader Name: '+userData.leaderName : userData.emailId ,
 							imagePath:userData.teamId ? userData.teamLogoImagePath : userData.imagePath,
 							emailId: userData.emailId,
