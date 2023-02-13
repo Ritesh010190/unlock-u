@@ -322,7 +322,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 				: null;
 
 			setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
-			handleTaskUpdate(tasksCopy[index], true);
+			handleTaskUpdate(tasksCopy[index], true, allTasks);
 		}
 	};
 
@@ -331,7 +331,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		tasksCopy[index].dueDate = value;
 		tasksCopy[index].momentDueDate = dateRange || moment(new Date(value));
 		setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
-		handleTaskUpdate(tasksCopy[index], true);
+		handleTaskUpdate(tasksCopy[index], true, allTasks);
 	};
 
 	const handleEditTaskOpen = (event: any, index: number, allTasks: any) => {
@@ -370,14 +370,15 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 
 	const handleTaskOnEnterEdit = (e: any, index: number, task: any, allTasks: any) => {
 		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
-			handleTaskUpdate(task, false);
+			handleTaskUpdate(task, false, allTasks);
 		} else if (e.keyCode === 27) {
 			handleEditTaskClose(e, index, task.taskId, allTasks);
 		}
 	};
 
-	const handleTaskUpdate = (taskDetail: any, isTaskDueDateChange: boolean) => {
+	const handleTaskUpdate = (taskDetail: any, isTaskDueDateChange: boolean, allTasks: any) => {
 		if (validateCreateTask(taskDetail?.taskName, true)) {
+			const tasksCopy = [...allTasks];
 			const requestParams = {
 				goalId: taskDetail?.goalId || Enums.ZERO,
 				taskId: taskDetail?.taskId || 0,
@@ -624,6 +625,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 						handleCancelTask={handleCancelTask}
 						handleAddNewTask={handleAddNewTask}
 						taskDueDateError={taskDueDateError}
+						setLoader={setLoader}
 						loader={loader}
 						handleTaskUpdate={handleTaskUpdate}
 						handleEditTaskOpen={handleEditTaskOpen}
