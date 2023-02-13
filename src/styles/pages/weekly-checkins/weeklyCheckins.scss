@@ -115,11 +115,11 @@
 
 		/** check-ins right side bar css start here**/
 		.action-btn {
-			width: 24px;
-			height: 24px;
+			width: 30px;
+			height: 30px;
 			@include border-radius(100%);
 			margin-top: 16px;
-			margin-left: -12px;
+			margin-left: -18px;
 			padding: 0px;
 			z-index: 9;
 			border: 1.4px solid transparent;
@@ -133,8 +133,8 @@
 				border: 1.4px solid $color-primary1;
 				background: $color-primary1;
 				svg {
-					width: 12px;
-					height: 12px;
+					width: 16px;
+					height: 16px;
 					path {
 						fill: $color-white;
 						//stroke: $color-white;
@@ -143,14 +143,20 @@
 				}
 			}
 			&.cancel-icon {
-				svg {
-					width: 20px;
-					height: 20px;
-				}
-				&:hover {
-					background: $color-secondary2;
-				}
+				//z-index: -9;
+				// svg {
+				// 	width: 20px;
+				// 	height: 20px;
+				// }
+				// &:hover {
+				// 	background: $color-secondary2;
+				// }
 			}
+		}
+		.drawer-close-btn {
+			left: -413px;
+			top: 24px;
+			z-index: 99;
 		}
 		.check-ins-right-sidebar {
 			padding-left: 0px;
@@ -165,7 +171,7 @@
 
 			.check-ins-direct-reportees {
 				width: 431px;
-				padding: 45px 30px;
+				padding: 25px 30px 45px;
 				border-left: 1px solid $color-hover;
 				background: $color-bg-form;
 				@include border-radius(0px 6px 6px 0px);
@@ -177,6 +183,7 @@
 				&.active {
 					right: 0px;
 					@include box-shadow(-3px 0px 10px rgba($color-primary2, 0.12));
+					z-index: 9;
 				}
 				&:hover {
 					// right: 0px;
@@ -192,6 +199,10 @@
 				// }
 				.member-list-wrap {
 					height: 100%;
+				}
+				.checkins-head {
+					margin-bottom: 20px;
+					@include flex;
 				}
 			}
 		}
@@ -1078,7 +1089,7 @@
 
 /**other member list css start here**/
 .other-member-section {
-	margin-top: 5px;
+	margin-top: 10px;
 	.other-member-head {
 		position: relative;
 		span {

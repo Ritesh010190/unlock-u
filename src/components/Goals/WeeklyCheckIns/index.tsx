@@ -24,14 +24,13 @@ import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
 import { useDispatch, useSelector } from 'react-redux';
 import { OKRButton } from '../../Common/OKRButton';
-import { LeftArrow } from '../../../config/svg/ArrowSvg';
+import { LeftArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CrossIcon, SettingIcon } from '../../../config/svg/CommonSvgIcon';
 import { getKrListing } from '../../../action/myGoal';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { TeamIcon } from '../../../config/svg/CommonSvg';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
-
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const {
@@ -595,18 +594,24 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 					</Box>
 					<ClickAwayListener onClickAway={handleClickAway}>
 						<Box className={`check-ins-right-sidebar`}>
-							<OKRButton
-								icon={open ? <CrossIcon /> : <TeamIcon />}
-								className={`action-btn  ${open ? 'cancel-icon' : 'right-icon'} `}
-								handleClick={handleClick}
-								title={`${open ? t('closeLabel') : t('checkInsArrow')}`}
-								tooltipPlacement={`${open ? 'top' : 'right'}`}
-								tooltipClassName={`${open ? '' : 'tooltip-layout4'}`}
-							/>
-
+							{!open && (
+								<OKRButton
+									icon={open ? <CrossIcon /> : <TeamIcon />}
+									className={`action-btn  ${open ? 'cancel-icon' : 'right-icon'} `}
+									handleClick={handleClick}
+									title={t('checkInsArrow')}
+									tooltipPlacement={'right'}
+									//tooltipOpen={`${open ? 'false' : ''}`}
+									//tooltipClassName={`${open ? '' : 'tooltip-layout2'}`}
+								/>
+							)}
+							{open && <OKRButton icon={<RightArrowIcon />} className={`drawer-close-btn`} handleClick={handleClick} />}
 							<Box
 								className={`check-ins-direct-reportees ${open ? 'active' : ''} ${activeClass ? 'redirect-active' : ''}`}
 							>
+								<Typography variant='h4' className='checkins-head'>
+									{t('checkInsArrow')}
+								</Typography>
 								<Box className='member-list-wrap'>
 									<GlobalSearch
 										{...props}
