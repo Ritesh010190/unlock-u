@@ -27,8 +27,9 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
-	const currentDate = new Date();
-	const startDateValue = new Date();
+	const endDateValue = new Date();
+	endDateValue.setMonth(endDateValue.getMonth() + 1);
+	const startDateValue = new Date(endDateValue);
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
@@ -120,7 +121,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	}, [globalTaskListStatus]);
 
 	const resetCalendarDate = () => {
-		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
+		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(endDateValue)));
 	};
 
 	const handleTabChange = (event: any, newValue: Number) => {
@@ -148,7 +149,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 
 	const getGlobalTaskList = (pageIndex: any, tabType: any, sourceId: any) => {
 		const startDate = selectedDateRange?.start?._d || startDateValue;
-		const endDate = selectedDateRange?.end?._d || currentDate;
+		const endDate = selectedDateRange?.end?._d || endDateValue;
 		let data = {
 			taskType: [],
 			isCompleted: tabType === 1,
@@ -170,10 +171,21 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 
 	/** Group by task start */
 	const toggleGroupBySources = (event: any) => {
+		setPageIndex(1);
+		setSourceId(0);
+		setOpen({ taskExpand: false, sourceId: sourceId });
+		setAppliedFilter(false);
+		setFilterCondition({
+			...filterCondition,
+			days: [0],
+			source: [],
+			filterData: [],
+		});
 		if (event.target.checked) {
 			setIsGroupBySourceSelected(true);
 		} else {
 			setIsGroupBySourceSelected(false);
+			getGlobalTaskList(1, selectTaskTab, 0);
 		}
 	};
 
@@ -322,7 +334,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 				: null;
 
 			setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
-			handleTaskUpdate(tasksCopy[index], true);
+			handleTaskUpdate(tasksCopy[index], true, allTasks);
 		}
 	};
 
@@ -331,7 +343,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		tasksCopy[index].dueDate = value;
 		tasksCopy[index].momentDueDate = dateRange || moment(new Date(value));
 		setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
-		handleTaskUpdate(tasksCopy[index], true);
+		handleTaskUpdate(tasksCopy[index], true, allTasks);
 	};
 
 	const handleEditTaskOpen = (event: any, index: number, allTasks: any) => {
@@ -370,14 +382,15 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 
 	const handleTaskOnEnterEdit = (e: any, index: number, task: any, allTasks: any) => {
 		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
-			handleTaskUpdate(task, false);
+			handleTaskUpdate(task, false, allTasks);
 		} else if (e.keyCode === 27) {
 			handleEditTaskClose(e, index, task.taskId, allTasks);
 		}
 	};
 
-	const handleTaskUpdate = (taskDetail: any, isTaskDueDateChange: boolean) => {
+	const handleTaskUpdate = (taskDetail: any, isTaskDueDateChange: boolean, allTasks: any) => {
 		if (validateCreateTask(taskDetail?.taskName, true)) {
+			const tasksCopy = [...allTasks];
 			const requestParams = {
 				goalId: taskDetail?.goalId || Enums.ZERO,
 				taskId: taskDetail?.taskId || 0,
@@ -577,7 +590,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 							type={'ContributorList'}
 							selectedCycleDetails={userSelectedCycle || {}}
 							startDateValue={startDateValue || new Date()}
-							endDateValue={currentDate || new Date()}
+							endDateValue={endDateValue || new Date()}
 							minimumDate={
 								userDetail && userDetail?.organisationCreatedOnDate
 									? new Date(userDetail?.organisationCreatedOnDate)
@@ -624,6 +637,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 						handleCancelTask={handleCancelTask}
 						handleAddNewTask={handleAddNewTask}
 						taskDueDateError={taskDueDateError}
+						setLoader={setLoader}
 						loader={loader}
 						handleTaskUpdate={handleTaskUpdate}
 						handleEditTaskOpen={handleEditTaskOpen}

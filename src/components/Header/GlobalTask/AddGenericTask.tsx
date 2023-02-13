@@ -43,6 +43,7 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 		handleAddNewTask,
 		taskDueDateError,
 		loader,
+		setLoader,
 		handleTaskUpdate,
 		handleEditTaskOpen,
 		handleEditTaskClose,
@@ -188,7 +189,8 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 							<Box className='timeline-field'>
 								<Box className='calendar-btn'>
 									<ReactDateRangePicker
-										type={'GlobalTask'}
+										type={'OneOnOneTask'}
+										calendarTitle={t('dueDateCalenderTitle')}
 										startDateValue={null}
 										selectedCycleDetails={curCycleData || {}}
 										minimumDate={addTaskStartDateValue ? new Date(addTaskStartDateValue) : new Date()}
@@ -352,6 +354,7 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 										handleDueDateChangeInList={handleDueDateChangeInList}
 										handleResetButtonClick={handleResetButtonClick}
 										loader={loader}
+										setLoader={setLoader}
 									/>
 								</Collapse>
 							</Box>
@@ -386,6 +389,7 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 						setChangeDate={setChangeDate}
 						handleResetButtonClick={handleResetButtonClick}
 						loader={loader}
+						setLoader={setLoader}
 					/>
 				</>
 			)}

@@ -38,7 +38,8 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 		maxDateValue,
 		handleDueDateChangeInList,
 		handleResetButtonClick,
-		loader
+		loader,
+		setLoader,
 	} = props;
 
 	const { t } = useTranslation();
@@ -235,7 +236,7 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 																	handleClick={(e: any) => {
 																		e.preventDefault();
 																		e.stopPropagation();
-																		handleTaskUpdate(item, false);
+																		handleTaskUpdate(item, false, formDetails?.tasksDetails);
 																	}}
 																/>
 															</Box>
@@ -349,6 +350,7 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 														{item.taskType === Enums.FOUR || item.taskType === Enums.THREE ? (
 															<ReactDateRangePicker
 																type={'GlobalTask'}
+																calendarTitle={t('dueDateCalenderTitle')}
 																startDateValue={item?.dueDate || null}
 																selectedCycleDetails={curCycleData || {}}
 																minimumDate={startDateValue ? new Date(startDateValue) : new Date()}

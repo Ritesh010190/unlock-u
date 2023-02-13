@@ -102,7 +102,7 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 				{globalTaskData && globalTaskData.length > 0 ? (
 					<OKRButton
 						className='btn-primary'
-						text={`${t('viewAllTasks')}(${toDoTaskCount})`}
+						text={`${t('viewAllTasks')} (${toDoTaskCount})`}
 						handleClick={handleClick}
 					/>
 				) : (
