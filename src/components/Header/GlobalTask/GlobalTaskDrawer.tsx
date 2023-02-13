@@ -27,8 +27,9 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
-	const currentDate = new Date();
-	const startDateValue = new Date();
+	const endDateValue = new Date();
+	endDateValue.setMonth(endDateValue.getMonth() + 1);
+	const startDateValue = new Date(endDateValue);
 	startDateValue.setMonth(startDateValue.getMonth() - 3);
 	const maxDateValue = new Date();
 	maxDateValue.setMonth(maxDateValue.getMonth() + 12);
@@ -120,7 +121,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	}, [globalTaskListStatus]);
 
 	const resetCalendarDate = () => {
-		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
+		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(endDateValue)));
 	};
 
 	const handleTabChange = (event: any, newValue: Number) => {
@@ -148,7 +149,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 
 	const getGlobalTaskList = (pageIndex: any, tabType: any, sourceId: any) => {
 		const startDate = selectedDateRange?.start?._d || startDateValue;
-		const endDate = selectedDateRange?.end?._d || currentDate;
+		const endDate = selectedDateRange?.end?._d || endDateValue;
 		let data = {
 			taskType: [],
 			isCompleted: tabType === 1,
@@ -170,10 +171,21 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 
 	/** Group by task start */
 	const toggleGroupBySources = (event: any) => {
+		setPageIndex(1);
+		setSourceId(0);
+		setOpen({ taskExpand: false, sourceId: sourceId });
+		setAppliedFilter(false);
+		setFilterCondition({
+			...filterCondition,
+			days: [0],
+			source: [],
+			filterData: [],
+		});
 		if (event.target.checked) {
 			setIsGroupBySourceSelected(true);
 		} else {
 			setIsGroupBySourceSelected(false);
+			getGlobalTaskList(1, selectTaskTab, 0);
 		}
 	};
 
@@ -578,7 +590,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 							type={'ContributorList'}
 							selectedCycleDetails={userSelectedCycle || {}}
 							startDateValue={startDateValue || new Date()}
-							endDateValue={currentDate || new Date()}
+							endDateValue={endDateValue || new Date()}
 							minimumDate={
 								userDetail && userDetail?.organisationCreatedOnDate
 									? new Date(userDetail?.organisationCreatedOnDate)
