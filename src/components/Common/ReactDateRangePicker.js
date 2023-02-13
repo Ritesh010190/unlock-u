@@ -282,8 +282,8 @@ export default function ReactDateRangePicker(props) {
 			{type === 'GlobalTask' && (
 				<OKRButton
 					icon={<CalendarIcon />}
-					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('selectDateText')}
-					text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('selectDateText')}
+					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('setDueDateText')}
+					text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('setDueDateText')}
 					handleClick={(e) => {
 						handleCalenderToggle(e);
 					}}
