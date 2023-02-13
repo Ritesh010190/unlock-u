@@ -20,6 +20,7 @@
 	//@include align-items(center);
 	//margin-top: 13px;
 	margin-top: 2px;
+	padding-bottom: 30px;
 	.set-timeline-area {
 		margin-top: 10px;
 		margin-left: 30px;
@@ -225,7 +226,7 @@
 
 /** global task head row css start here**/
 .global-task-row-head {
-	padding-top: 30px;
+	//padding-top: 30px;
 	@include flex;
 	@include justify-content(space-between);
 	@include align-items(center);
