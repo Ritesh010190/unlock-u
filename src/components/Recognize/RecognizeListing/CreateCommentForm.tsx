@@ -22,7 +22,7 @@ import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
-import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
+import { globalSearchAPIWithTeam, recognitionSearch, searchEmployee } from '../../../action/search';
 import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
 import { PopperMenu } from '../../Admin/CommonComponent/PopperMenu';
 import { useSnackbar } from 'notistack';
@@ -43,7 +43,7 @@ export const CreateCommentForm = (props: any) => {
 		}
 	}, [props.commentsData]);
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
-		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));
+		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
 	};
 	const saveComment = async () => {
 		if (postText) {
@@ -60,10 +60,16 @@ export const CreateCommentForm = (props: any) => {
 			elem.innerHTML = data.comments;
 			let tagged = elem.getElementsByClassName('tagged-name');
 			for (let i = 0; i < tagged.length; i++) {
-				let employeeId: any = tagged[i].getAttribute('rel');
+				let employeeId: any = tagged[i].getAttribute('rel');			
 				if (employeeId) {
+					let searchType = 1;
+					if (employeeId.includes('_teamId')) {
+						searchType = 2;
+						employeeId = employeeId.replace('_teamId', '');
+					}
 					data.recognitionEmployeeTags.push({
-						employeeId: parseInt(employeeId),
+						id: parseInt(employeeId),
+						searchType: searchType,
 					});
 				}
 			}
