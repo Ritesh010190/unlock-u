@@ -43,6 +43,7 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 		handleAddNewTask,
 		taskDueDateError,
 		loader,
+		setLoader,
 		handleTaskUpdate,
 		handleEditTaskOpen,
 		handleEditTaskClose,
@@ -352,6 +353,7 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 										handleDueDateChangeInList={handleDueDateChangeInList}
 										handleResetButtonClick={handleResetButtonClick}
 										loader={loader}
+										setLoader={setLoader}
 									/>
 								</Collapse>
 							</Box>
@@ -386,6 +388,7 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 						setChangeDate={setChangeDate}
 						handleResetButtonClick={handleResetButtonClick}
 						loader={loader}
+						setLoader={setLoader}
 					/>
 				</>
 			)}
