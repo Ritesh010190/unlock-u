@@ -353,7 +353,7 @@ export const RecognizeList = (props: any) => {
 														>
 															<Typography>
 																{'+ '}
-																{recognizeData.receiverDetails.length - 2} Others
+																{recognizeData.receiverDetails.length - 2} others
 															</Typography>
 														</Box>
 													)}
