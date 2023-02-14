@@ -138,6 +138,7 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 											placeholder={t('Enter Name')}
 											name='formName'
 											value={badgeFormData.Name}
+											disabled={editableDetails && editableDetails?.isDefault ? true : false}
 											onChange={(e: any) => {
 												setBadgeFormData({
 													...badgeFormData,
@@ -174,61 +175,78 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 									<Box className='drawer-input-field recognize-badge-upload'>
 										{/* <input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} /> */}
 										<Box className='bulk-user-content'>
-											<Box className='upload-file helperText-bottom' onClick={() => showImageEditor(true)}>
-												<Box className='upload-file-inner'>
-													{!image ? (
-														<Box className='recognize-badge-box'>
-															<Box className='recognize-badge-icon'>
-																<Skeleton animation={false} variant='circle' width={100} height={100}>
-																	<Badge
-																		anchorOrigin={{
-																			vertical: 'bottom',
-																			horizontal: 'right',
-																		}}
-																		className={'badge-anchor-bottom'}
-																	></Badge>
-																</Skeleton>
-															</Box>
-															<Skeleton animation={false} width='60%'>
-																<Typography>.</Typography>
-															</Skeleton>
-															<Skeleton animation={false} width='40%'>
-																<Typography>.</Typography>
-															</Skeleton>
-														</Box>
-													) : (
-														<Box className='recognize-badge-box recognize-uploaded-image'>
-															<AvatarEditor
-																image={image ? image : 'https://dummyimage.com/600x400/000/fff'}
+											{editableDetails && editableDetails?.isDefault ? (
+												<Box className='upload-file helperText-bottom' style={{ cursor: 'default' }}>
+													<Box className='upload-file-inner'>
+														{editableDetails.filePath ? (
+															<img
+																src={editableDetails.filePath}
+																alt={badgeFormData?.Name || ''}
 																width={150}
 																height={150}
-																border={0}
-																borderRadius={150}
-																rotate={0}
-																disableBoundaryChecks={false}
-																// @ts-expect-error
-																disableHiDPIScaling={false}
-																id='team-logo'
-																className={'upload-canvas'}
 															/>
-														</Box>
-													)}
+														) : (
+															<></>
+														)}
+													</Box>
+												</Box>
+											) : (
+												<Box className='upload-file helperText-bottom' onClick={() => showImageEditor(true)}>
+													<Box className='upload-file-inner'>
+														{!image ? (
+															<Box className='recognize-badge-box'>
+																<Box className='recognize-badge-icon'>
+																	<Skeleton animation={false} variant='circle' width={100} height={100}>
+																		<Badge
+																			anchorOrigin={{
+																				vertical: 'bottom',
+																				horizontal: 'right',
+																			}}
+																			className={'badge-anchor-bottom'}
+																		></Badge>
+																	</Skeleton>
+																</Box>
+																<Skeleton animation={false} width='60%'>
+																	<Typography>.</Typography>
+																</Skeleton>
+																<Skeleton animation={false} width='40%'>
+																	<Typography>.</Typography>
+																</Skeleton>
+															</Box>
+														) : (
+															<Box className='recognize-badge-box recognize-uploaded-image'>
+																<AvatarEditor
+																	image={image ? image : 'https://dummyimage.com/600x400/000/fff'}
+																	width={150}
+																	height={150}
+																	border={0}
+																	borderRadius={150}
+																	rotate={0}
+																	disableBoundaryChecks={false}
+																	// @ts-expect-error
+																	disableHiDPIScaling={false}
+																	id='team-logo'
+																	className={'upload-canvas'}
+																/>
+															</Box>
+														)}
 
-													{!image && (
-														<Typography variant='h4'>
-															<Link id={'browse-btn'} href='#' onClick={preventDefault}>
-																{t('UsersBulkUploadBrowseFile')}
-															</Link>
+														{!image && (
+															<Typography variant='h4'>
+																<Link id={'browse-btn'} href='#' onClick={preventDefault}>
+																	{t('UsersBulkUploadBrowseFile')}
+																</Link>
+															</Typography>
+														)}
+													</Box>
+													{formError.image && (
+														<Typography className='error-field'>
+															<ErrorIcon />
+															{formError.image}
 														</Typography>
 													)}
 												</Box>
-												{formError.image && (
-													<Typography className='error-field'>
-														<ErrorIcon />
-														{formError.image}
-													</Typography>
-												)}
-											</Box>
+											)}
 											<Box className='note-box'>
 												<Typography variant='body1' className='short-des-text'>
 													<strong>{t('RoleEditNote')}:</strong> {t('fileType4OrgLogo')}

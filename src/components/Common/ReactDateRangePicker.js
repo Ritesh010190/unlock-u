@@ -282,8 +282,8 @@ export default function ReactDateRangePicker(props) {
 			{type === 'GlobalTask' && (
 				<OKRButton
 					icon={<CalendarIcon />}
-					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('selectDateText')}
-					text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('selectDateText')}
+					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('setDueDateText')}
+					text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('setDueDateText')}
 					handleClick={(e) => {
 						handleCalenderToggle(e);
 					}}
@@ -399,7 +399,7 @@ export default function ReactDateRangePicker(props) {
 					popperAnchorPosition={popperAnchorPosition}
 					{...props}
 				>
-					<Box className='calender-control-area'>
+					<Box className={`calender-control-area ${selectionType === 'single' ? 'not-range-cal' : ''}`}>
 						<Box className='date-range-header' id='mainCylceDiv'>
 							{selectionType === 'range' ? (
 								<Typography>{t('dateRangeTitle')}</Typography>
