@@ -48,49 +48,46 @@ export const RecognizePostBadges = (props: any) => {
 	return (
 		<>
 			<Box className='recog-post-badges'>
+				<Typography variant='h6'>{t('selectBadge')}: </Typography>
 				{activeBadgeData.recognitionCategoryId ? (
-					<Box className='recognize-badge-box'>
-						<Box className='recognize-badge-icon'>
-							<Badge
-								anchorOrigin={{
-									vertical: 'bottom',
-									horizontal: 'right',
-								}}
-								className={'badge-anchor-bottom'}
-							>
-								<img src={activeBadgeData.imageFilePath} alt='' />
-							</Badge>
-							<OKRButton
-								className='cancel-btn'
-								handleClick={(e) => {
-									setActiveBadgeData({});
-									setActiveBadgeId(0);
-								}}
-								icon={<CancelIcon />}
-								title={t('cancelBtn')}
-							/>
-						</Box>
-						<Typography variant='h6'>{activeBadgeData.name}</Typography>
+					<Box className='recog-badges-btns'>
+						<OKRButton
+							className='badge-btn'
+							handleClick={handleBadgesListToggle}
+							text={activeBadgeData.name}
+							icon={<img src={activeBadgeData.imageFilePath} alt='' />}
+						/>
+						<OKRButton
+							className='cancel-btn'
+							handleClick={(e) => {
+								setActiveBadgeData({});
+								setActiveBadgeId(0);
+							}}
+							icon={<CancelIcon />}
+							title={t('cancelBtn')}
+						/>
 					</Box>
 				) : (
-					<Box className='recognize-badge-box'>
-						<Box className='recognize-badge-icon'>
-							<Skeleton animation={false} variant='circle' width={50} height={50}>
-								<Badge
-									anchorOrigin={{
-										vertical: 'bottom',
-										horizontal: 'right',
-									}}
-									className={'badge-anchor-bottom'}
-								></Badge>
-							</Skeleton>
-						</Box>
-						<Skeleton animation={false} width='60%'>
-							<Typography>.</Typography>
-						</Skeleton>
-						<Skeleton animation={false} width='40%'>
-							<Typography>.</Typography>
-						</Skeleton>
+					<Box className='recog-badges-btns' onClick={handleBadgesListToggle}>
+						<OKRButton
+							className='badge-btn no-badge-btn'
+							text={
+								<Skeleton animation={false} width={60}>
+									<Typography>.</Typography>
+								</Skeleton>
+							}
+							icon={
+								<Skeleton animation={false} variant='circle' width={27} height={27}>
+									<Badge
+										anchorOrigin={{
+											vertical: 'bottom',
+											horizontal: 'right',
+										}}
+										className={'badge-anchor-bottom'}
+									></Badge>
+								</Skeleton>
+							}
+						/>
 					</Box>
 				)}
 				<Box className='badges-filter-dropdown'>
