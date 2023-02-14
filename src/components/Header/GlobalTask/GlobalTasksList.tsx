@@ -203,45 +203,39 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 												}}
 											>
 												{item.isEditMode && item.isEditEnable ? (
-													<ClickAwayListener
-														onClickAway={(event) =>
-															handleEditTaskClose(event, index, item.taskId, formDetails?.tasksDetails)
-														}
-													>
-														<Box className='edit-task-field'>
-															<TextField
-																rows={2}
-																multiline
-																disabled={!item.isEditEnable || item.isCompleted}
-																value={item.taskName}
-																autoFocus
-																fullWidth
-																onChange={(e) => handleTaskChange(e, index, formDetails?.tasksDetails)}
-																onKeyDown={(e) => handleTaskOnEnterEdit(e, index, item, formDetails?.tasksDetails)}
+													<Box className='edit-task-field'>
+														<TextField
+															rows={2}
+															multiline
+															disabled={!item.isEditEnable || item.isCompleted}
+															value={item.taskName}
+															autoFocus
+															fullWidth
+															onChange={(e) => handleTaskChange(e, index, formDetails?.tasksDetails)}
+															onKeyDown={(e) => handleTaskOnEnterEdit(e, index, item, formDetails?.tasksDetails)}
+														/>
+														<Box className='edit-task-actions'>
+															<OKRButton
+																className='edit-task-cancel'
+																icon={<CancelIcon />}
+																handleClick={(e) => {
+																	e.preventDefault();
+																	e.stopPropagation();
+																	handleEditTaskClose(e, index, item.taskId, formDetails?.tasksDetails);
+																}}
 															/>
-															<Box className='edit-task-actions'>
-																<OKRButton
-																	className='edit-task-cancel'
-																	icon={<CancelIcon />}
-																	handleClick={(e) => {
-																		e.preventDefault();
-																		e.stopPropagation();
-																		handleEditTaskClose(e, index, item.taskId, formDetails?.tasksDetails);
-																	}}
-																/>
-																<OKRButton
-																	className='edit-task-save'
-																	icon={<TickIcon />}
-																	disabled={item.taskName.trim() ? false : true}
-																	handleClick={(e: any) => {
-																		e.preventDefault();
-																		e.stopPropagation();
-																		handleTaskUpdate(item, false, formDetails?.tasksDetails);
-																	}}
-																/>
-															</Box>
+															<OKRButton
+																className='edit-task-save'
+																icon={<TickIcon />}
+																disabled={item.taskName.trim() ? false : true}
+																handleClick={(e: any) => {
+																	e.preventDefault();
+																	e.stopPropagation();
+																	handleTaskUpdate(item, false, formDetails?.tasksDetails);
+																}}
+															/>
 														</Box>
-													</ClickAwayListener>
+													</Box>
 												) : (
 													<Box className='task-after-edit'>
 														<Typography>
