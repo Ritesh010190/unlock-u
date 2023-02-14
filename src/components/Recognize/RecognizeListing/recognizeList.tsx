@@ -338,7 +338,10 @@ export const RecognizeList = (props: any) => {
 													))} */}
 													<List className='recog-post-users' disablePadding>
 														{recognizeData.receiverDetails.map((recieverData: any, index: number) => (
-															<ListItem>{recieverData.receiverName}</ListItem>
+															<>
+																{index <= 1 && <ListItem> {recieverData.receiverName}</ListItem>}
+																{recognizeData.receiverDetails.length > 2 && ''}
+															</>
 														))}
 													</List>
 													{recognizeData.receiverDetails.length > 2 && (
