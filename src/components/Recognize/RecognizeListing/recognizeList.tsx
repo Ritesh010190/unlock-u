@@ -550,8 +550,7 @@ export const RecognizeList = (props: any) => {
 													</ListItem>
 												</List>
 												{open && recognizeData.recognitionId === likedId && (
-													<Box>
-														{/* onMouseLeave={handleClose} */}
+													<Box onMouseLeave={handleClose}>
 														<PopperMenu
 															{...props}
 															children={
