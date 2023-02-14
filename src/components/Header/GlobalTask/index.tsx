@@ -46,6 +46,7 @@ export const GlobalTask: React.FC<any> = (props: any) => {
 
 	/**Global Task Unsaved Dialog */
 	const handleDialogCancelClick = (e: any, type: any) => {
+		debugger;
 		e.preventDefault();
 		if (type === 1) {
 			if (modalPropsAlert.type === 1 || modalPropsAlert.type === 4) {
