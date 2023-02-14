@@ -132,7 +132,6 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	};
 
 	const handleDialogClick = (e: any, type: any) => {
-		debugger;
 		e.preventDefault();
 		if (type === 1) {
 			if (modalPropsAlert.type === 3 || modalPropsAlert.type === 4) {
@@ -296,6 +295,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		});
 		setLoader(true);
 		const data = { ...globalTaskRequest, taskType: filterSource, dueDateFilter: filterDays };
+		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};
 
@@ -331,6 +331,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 			});
 			setLoader(true);
 			const data = { ...globalTaskRequest, taskType: filterSource, dueDateFilter: filterDays };
+			setGlobalTaskRequest(data);
 			dispatch(getAllGlobalTask(data, false));
 		} else {
 			filterData.splice(filterDataItem, 1);
@@ -342,6 +343,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 			});
 			setLoader(true);
 			const data = { ...globalTaskRequest, taskType: filterSource, dueDateFilter: filterDays };
+			setGlobalTaskRequest(data);
 			dispatch(getAllGlobalTask(data, false));
 		}
 	};
@@ -356,6 +358,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		});
 		setLoader(true);
 		const data = { ...globalTaskRequest, taskType: [], dueDateFilter: [0] };
+		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};
 
@@ -391,6 +394,11 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	const handleEditTaskOpen = (event: any, index: any, allTasks: any) => {
 		const tasksCopy = [...allTasks];
 		if (!tasksCopy[index].isCompleted) {
+			tasksCopy.map((task: any) => {
+				task.openEditMode = false;
+				task.isEditMode = false;
+			});
+
 			tasksCopy[index].openEditMode = true;
 			tasksCopy[index].isEditMode = true;
 			setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
@@ -398,23 +406,24 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	};
 
 	const handleEditTaskClose = (event: any, index: any, taskId: any, allTasks: any) => {
-		if (isUnsavedTask) {
-			setModalPropsAlert({
-				...modalPropsAlert,
-				message: t('unSavedItemAlert'),
-				type: 4, //edit task
-			});
-		} else {
-			const { tasksDetails } = formDetails || [];
-			const tasksCopy = [...allTasks];
-			tasksCopy[index].taskName = tasksDetails[index].history;
-			tasksCopy[index].isEditMode = false;
-			tasksCopy[index].openEditMode = false;
-			tasksCopy.map((task: any) => {
-				task.disabled = false;
-			});
-			setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
-		}
+		setIsUnsavedTask(false);
+		setModalPropsAlert({
+			...modalPropsAlert,
+			open: false,
+			message: '',
+			type: 0,
+			tabValue: 0,
+		});
+
+		const { tasksDetails } = formDetails || [];
+		const tasksCopy = [...allTasks];
+		tasksCopy[index].taskName = tasksDetails[index].history;
+		tasksCopy[index].isEditMode = false;
+		tasksCopy[index].openEditMode = false;
+		tasksCopy.map((task: any) => {
+			task.disabled = false;
+		});
+		setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 	};
 
 	const handleTaskChange = (e: any, index: any, allTasks: any) => {
@@ -456,6 +465,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 				taskType: taskDetail?.taskType || Enums.FOUR,
 				dueDate: taskDetail?.dueDate ? formatOneOnOneRequestDate(taskDetail?.dueDate) : null,
 			};
+			setIsUnsavedTask(false);
 			addUpdateTask(requestParams, true, isTaskDueDateChange);
 			setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 			setCompleteBy(null);
@@ -603,6 +613,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 
 		setLoader(true);
 		const data = { ...globalTaskRequest, order: sortOrder, sortingText: colName };
+		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};
 	/** Add Task sorting end */
