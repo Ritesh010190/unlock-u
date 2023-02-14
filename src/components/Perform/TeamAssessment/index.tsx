@@ -450,7 +450,7 @@ export const TeamsAssessment = (props: any) => {
 						/>
 					) : (
 						<>
-							{(!performanceCycle || teamAssessmentResponseStatus && userList.length === 0) ? (
+							{!performanceCycle || (teamAssessmentResponseStatus && userList.length === 0) ? (
 								<Box className='assessment-no-record'>
 									<Box className='no-record-message'>
 										<Typography variant='h2'>{t('assessmentYetToBegin1')}</Typography>
@@ -792,7 +792,7 @@ export const TeamsAssessment = (props: any) => {
 																						) : (
 																							<>
 																								<Typography>
-																									{user.finalScore}%{' '}
+																									{user.finalScore}{' '}
 																									<span className='short-text'>{user.finalRating}</span>
 																								</Typography>
 																							</>
