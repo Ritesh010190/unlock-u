@@ -367,7 +367,9 @@ export const RecognizeList = (props: any) => {
 																					index > 1 && (
 																						<ListItem>
 																							<Chip
-																								className={`${headList.searchType === 2 ? 'user-team-chip' : 'user-chip'}`}
+																								className={`${
+																									headList.searchType === 2 ? 'user-team-chip' : 'user-chip'
+																								}`}
 																								style={{
 																									backgroundColor: getRandomBackgroundColor(
 																										headList?.backGroundColorCode
@@ -548,39 +550,38 @@ export const RecognizeList = (props: any) => {
 													</ListItem>
 												</List>
 												{open && recognizeData.recognitionId === likedId && (
-													<Box onMouseLeave={handleClose}>
+													<Box>
+														{/* onMouseLeave={handleClose} */}
 														<PopperMenu
 															{...props}
 															children={
 																<>
-																	<List>
-																		{likeData.length > 0 &&
-																			likeData.map((likeList: any) => {
-																				return (
-																					<ListItem>
-																						<Box className='user-info'>
-																							<Box className='user-img'>
-																								{likeList?.imagePath ? (
-																									<Avatar src={likeList?.imagePath} />
-																								) : (
-																									<Avatar>
-																										{getUserName({
-																											fullName: '',
-																											firstName: likeList?.firstName,
-																											lastName: likeList?.lastName,
-																										})}
-																									</Avatar>
-																								)}
-																							</Box>
-																							<Box className='user-info-details'>
-																								<Typography>{likeList.fullName}</Typography>
-																								<Typography variant='h6'>{likeList.emailId}</Typography>
-																							</Box>
+																	{likeData.length > 0 &&
+																		likeData.map((likeList: any) => {
+																			return (
+																				<ListItem>
+																					<Box className='user-info'>
+																						<Box className='user-img'>
+																							{likeList?.imagePath ? (
+																								<Avatar src={likeList?.imagePath} />
+																							) : (
+																								<Avatar>
+																									{getUserName({
+																										fullName: '',
+																										firstName: likeList?.firstName,
+																										lastName: likeList?.lastName,
+																									})}
+																								</Avatar>
+																							)}
 																						</Box>
-																					</ListItem>
-																				);
-																			})}
-																	</List>
+																						<Box className='user-info-details'>
+																							<Typography>{likeList.fullName}</Typography>
+																							<Typography variant='subtitle2'>{likeList.emailId}</Typography>
+																						</Box>
+																					</Box>
+																				</ListItem>
+																			);
+																		})}
 																</>
 															}
 															popperClassName={'recog-liked-by-dropdown'}
