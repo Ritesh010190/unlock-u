@@ -111,7 +111,7 @@ export const RecognizePostBadges = (props: any) => {
 												recognizeBadges.map((item: any, index: number) => {
 													return (
 														<Box
-															className={`recognize-badge-box ${
+															className={`recognize-badge-box long-text${
 																activeBadgeId === item.recognitionCategoryId ? 'active' : ''
 															}`}
 															onClick={() => {
