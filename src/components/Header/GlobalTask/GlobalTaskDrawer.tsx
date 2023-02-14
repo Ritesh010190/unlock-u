@@ -219,7 +219,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		setSourceId(0);
 		setOpen({ taskExpand: false, sourceId: sourceId });
 
-		setIsGroupBySourceSelected(event.target.checked && true);
+		setIsGroupBySourceSelected(event.target.checked);
 		const data = { ...globalTaskRequest, sourceId: event.target.checked ? sourceId : 0, pageIndex: 1 };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
