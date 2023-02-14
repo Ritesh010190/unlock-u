@@ -399,7 +399,7 @@ export default function ReactDateRangePicker(props) {
 					popperAnchorPosition={popperAnchorPosition}
 					{...props}
 				>
-					<Box className='calender-control-area'>
+					<Box className={`calender-control-area ${selectionType === 'single' ? 'not-range-cal' : ''}`}>
 						<Box className='date-range-header' id='mainCylceDiv'>
 							{selectionType === 'range' ? (
 								<Typography>{t('dateRangeTitle')}</Typography>

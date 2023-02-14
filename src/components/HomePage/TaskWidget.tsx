@@ -106,7 +106,13 @@ export const TaskWidget: React.FC<any> = (props: any) => {
 						handleClick={handleClick}
 					/>
 				) : (
-					<OKRButton className='btn-primary' text={`${t('createTask')}`} handleClick={handleClickCreate} />
+					<>
+						{globalTaskLoading ? (
+							<></>
+						) : (
+							<OKRButton className='btn-primary' text={`${t('createTask')}`} handleClick={handleClickCreate} />
+						)}
+					</>
 				)}
 			</Box>
 		</Box>
