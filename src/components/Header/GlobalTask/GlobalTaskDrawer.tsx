@@ -132,7 +132,6 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	};
 
 	const handleDialogClick = (e: any, type: any) => {
-		debugger;
 		e.preventDefault();
 		if (type === 1) {
 			if (modalPropsAlert.type === 3 || modalPropsAlert.type === 4) {
@@ -296,6 +295,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		});
 		setLoader(true);
 		const data = { ...globalTaskRequest, taskType: filterSource, dueDateFilter: filterDays };
+		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};
 
@@ -331,6 +331,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 			});
 			setLoader(true);
 			const data = { ...globalTaskRequest, taskType: filterSource, dueDateFilter: filterDays };
+			setGlobalTaskRequest(data);
 			dispatch(getAllGlobalTask(data, false));
 		} else {
 			filterData.splice(filterDataItem, 1);
@@ -342,6 +343,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 			});
 			setLoader(true);
 			const data = { ...globalTaskRequest, taskType: filterSource, dueDateFilter: filterDays };
+			setGlobalTaskRequest(data);
 			dispatch(getAllGlobalTask(data, false));
 		}
 	};
@@ -356,6 +358,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		});
 		setLoader(true);
 		const data = { ...globalTaskRequest, taskType: [], dueDateFilter: [0] };
+		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};
 
@@ -603,6 +606,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 
 		setLoader(true);
 		const data = { ...globalTaskRequest, order: sortOrder, sortingText: colName };
+		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};
 	/** Add Task sorting end */
