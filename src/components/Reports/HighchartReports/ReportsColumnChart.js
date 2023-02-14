@@ -126,7 +126,7 @@ export const ReportsColumnChart = (props) => {
 			},
 			headerFormat: '', //'<span style="font-size:11px">Details</span><br>',
 			pointFormat: `<div style='position:relative;padding-left:15px'><span style="font-size:20px;color:{point.color};position:absolute;top:-7px;left:0px;">\u25CF</span> 
-							<span >{point.xLabel}</span>&nbsp;:&nbsp<b>{point.y}</b><br/></div>`,
+							<span >{point.xLabel}</span>:&nbsp<b>{point.y}</b><br/></div>`,
 		},
 
 		series: [],
