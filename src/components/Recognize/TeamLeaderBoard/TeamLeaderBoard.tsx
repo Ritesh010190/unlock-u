@@ -140,10 +140,12 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 													return (
 														<ListItem
 															component='div'
-															//className={'active'}
 															onClick={() => {
 																handleDropdownSelection(dropdownData);
 															}}
+															className={`${
+																selectedTeamRecog && selectedTeamRecog?.teamId === dropdownData?.teamId ? 'active' : ''
+															}`}
 														>
 															<Typography>{dropdownData.teamName}</Typography>
 														</ListItem>
