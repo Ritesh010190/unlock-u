@@ -58,24 +58,21 @@ export const CreatePost = (props: any) => {
 			setFocussed(true);
 			let editorPrefilledData: any = {};
 			editorPrefilledData.message = recognizeData.message;
-			editorPrefilledData.selectedUser = [
-			];
+			editorPrefilledData.selectedUser = [];
 			recognizeData.receiverDetails.forEach((value: any) => {
 				editorPrefilledData.selectedUser.push({
-				
-						label: value.receiverName,
-						value: value.receiverId,
-						employeeId: value.receiverId,
-						imagePath: value.receiverImagePath,
-						teamId: value.searchType === 2 ? value.receiverId : 0
-					
+					label: value.receiverName,
+					value: value.receiverId,
+					employeeId: value.receiverId,
+					imagePath: value.receiverImagePath,
+					teamId: value.searchType === 2 ? value.receiverId : 0,
 				});
 			});
 			editorPrefilledData.activeBadgeData = {
 				recognitionCategoryId: recognizeData.recognitionCategoryId,
 				recognitionCategoryTypeId: recognizeData.recognitionCategoryTypeId,
 				imageFilePath: recognizeData.attachmentImagePath,
-				name: recognizeData.attachmentName
+				name: recognizeData.attachmentName,
 			};
 			resetForm(editorPrefilledData);
 		}
@@ -313,54 +310,54 @@ export const CreatePost = (props: any) => {
 			<Box className='recog-create-post-box'>
 				{focussed && (
 					<>
-						<Box className='recog-create-post'>
-							<RecognizePostBadges
-								activeBadgeData={activeBadgeData}
-								setActiveBadgeData={setActiveBadgeData}
-								formErrors={formErrors}
-								setFormErrors={setFormErrors}
-							/>
-							<Box className='editior-pane'>
-								<Box className='cfr-control-section' id='rteImage'>
-									<CkEditor
-										{...props}
-										enableTagging={true}
-										focusOnLoad={true}
-										placeholder={''}
-										handleEditorChange={(value: string) => {
-											if (
-												value &&
-												(value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')
-											) {
-												//setIsTaskEdited(false);
-											} else {
-												//setIsTaskEdited(true);
-												setPostText(value);
-												setFormErrors({
-													...formErrors,
-													comment: '',
-												});
-											}
-										}}
-										value={postText}
-										setImageList={setImageList}
-										imageList={imageList}
-										uploadCase={'CONVERSATION'}
-										uploadType={'2'}
-										removedPlugins={enableTaggingWithImage}
-										uploadImage={true}
-										globalSearchAPIWithTeam={searchCustomEmployee}
-									/>
-									<Box className='help-text'>
-										{formErrors?.comment !== '' ? (
-											<Typography className='error-text'>{formErrors.comment}</Typography>
-										) : (
-											<></>
-										)}
-									</Box>
+						{/* <Box className='recog-create-post'> */}
+						<RecognizePostBadges
+							activeBadgeData={activeBadgeData}
+							setActiveBadgeData={setActiveBadgeData}
+							formErrors={formErrors}
+							setFormErrors={setFormErrors}
+						/>
+						<Box className='editior-pane'>
+							<Box className='cfr-control-section' id='rteImage'>
+								<CkEditor
+									{...props}
+									enableTagging={true}
+									focusOnLoad={true}
+									placeholder={''}
+									handleEditorChange={(value: string) => {
+										if (
+											value &&
+											(value.trim() === '' || value.trim() === '<p></p>' || value.trim() === '<p><br></p>')
+										) {
+											//setIsTaskEdited(false);
+										} else {
+											//setIsTaskEdited(true);
+											setPostText(value);
+											setFormErrors({
+												...formErrors,
+												comment: '',
+											});
+										}
+									}}
+									value={postText}
+									setImageList={setImageList}
+									imageList={imageList}
+									uploadCase={'CONVERSATION'}
+									uploadType={'2'}
+									removedPlugins={enableTaggingWithImage}
+									uploadImage={true}
+									globalSearchAPIWithTeam={searchCustomEmployee}
+								/>
+								<Box className='help-text'>
+									{formErrors?.comment !== '' ? (
+										<Typography className='error-text'>{formErrors.comment}</Typography>
+									) : (
+										<></>
+									)}
 								</Box>
 							</Box>
 						</Box>
+						{/* </Box> */}
 						<Box className='recog-add-post-action'>
 							{props.selectedUser && props.selectedUser.employeeId ? (
 								<></>

@@ -292,7 +292,16 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 													)}
 
 													<Box className='team-info'>
-														<Typography variant='h4'>{dropdownData?.teamName}</Typography>
+														{(dropdownData?.teamName).length > 15 ? (
+															<Tooltip title={dropdownData?.teamName} arrow>
+																<Typography variant='h4'>
+																	{(dropdownData?.teamName).substring(0, 15)}
+																	...
+																</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='h4'>{dropdownData?.teamName}</Typography>
+														)}
 														<Box display='flex'>
 															<Typography variant='subtitle2'>
 																<TeamUserIcon /> {dropdownData?.teamMemberCount} {t('membersLabel')}

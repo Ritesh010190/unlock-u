@@ -550,6 +550,13 @@
 					fill: $color-primary1;
 				}
 			}
+			&.Mui-disabled {
+				svg {
+					path {
+						fill: rgba($color-primary2, 0.5);
+					}
+				}
+			}
 		}
 	}
 	&.global-tasks-by-sources {

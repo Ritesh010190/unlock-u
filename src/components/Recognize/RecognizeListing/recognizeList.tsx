@@ -329,13 +329,18 @@ export const RecognizeList = (props: any) => {
 										<Box className='recog-post-head'>
 											<Box className='recog-post-head-left'>
 												<Box className='recog-post-head-left-top'>
-													{recognizeData.receiverDetails.map((recieverData: any, index: number) => (
+													{/* {recognizeData.receiverDetails.map((recieverData: any, index: number) => (
 														<Typography>
 															{index === 1 && ', '}&nbsp;
 															{index <= 1 && recieverData.receiverName}
 															{index === 1 && recognizeData.receiverDetails.length > 2 && ', '}
 														</Typography>
-													))}
+													))} */}
+													<List className='recog-post-users' disablePadding>
+														{recognizeData.receiverDetails.map((recieverData: any, index: number) => (
+															<ListItem>{recieverData.receiverName}</ListItem>
+														))}
+													</List>
 													{recognizeData.receiverDetails.length > 2 && (
 														<Box
 															className='others-lists'
@@ -361,51 +366,51 @@ export const RecognizeList = (props: any) => {
 																		<Typography variant='h6' className='font-weight-normal'>
 																			{t('recognizedTo')}:
 																		</Typography>
-																		<List>
-																			{recognizeData.receiverDetails.map((headList: any, index: number) => {
-																				return (
-																					index > 1 && (
-																						<ListItem>
-																							<Chip
-																								className={`${headList.searchType === 2 ? 'user-team-chip' : 'user-chip'}`}
-																								style={{
-																									backgroundColor: getRandomBackgroundColor(
-																										headList?.backGroundColorCode
-																									),
-																									color: getRandomColor(headList?.colorCode),
-																								}}
-																								avatar={
-																									headList?.receiverImagePath ? (
-																										<Avatar
-																											className='avatar-default'
-																											alt={headList?.receiverName}
-																											src={headList?.receiverImagePath}
-																										/>
-																									) : (
-																										<Avatar
-																											style={{
-																												backgroundColor: getRandomBackgroundColor(
-																													headList?.backGroundColorCode
-																												),
-																												color: getRandomColor(headList?.colorCode),
-																											}}
-																											src={headList?.receiverImagePath}
-																										>
-																											{getUserName({
-																												firstName: '',
-																												lastName: '',
-																												fullName: headList?.receiverName,
-																											})}
-																										</Avatar>
-																									)
-																								}
-																								label={headList?.receiverName}
-																							/>
-																						</ListItem>
-																					)
-																				);
-																			})}
-																		</List>
+																		{recognizeData.receiverDetails.map((headList: any, index: number) => {
+																			return (
+																				index > 1 && (
+																					<ListItem>
+																						<Chip
+																							className={`${
+																								headList.searchType === 2 ? 'user-team-chip' : 'user-chip'
+																							}`}
+																							style={{
+																								backgroundColor: getRandomBackgroundColor(
+																									headList?.backGroundColorCode
+																								),
+																								color: getRandomColor(headList?.colorCode),
+																							}}
+																							avatar={
+																								headList?.receiverImagePath ? (
+																									<Avatar
+																										className='avatar-default'
+																										alt={headList?.receiverName}
+																										src={headList?.receiverImagePath}
+																									/>
+																								) : (
+																									<Avatar
+																										style={{
+																											backgroundColor: getRandomBackgroundColor(
+																												headList?.backGroundColorCode
+																											),
+																											color: getRandomColor(headList?.colorCode),
+																										}}
+																										src={headList?.receiverImagePath}
+																									>
+																										{getUserName({
+																											firstName: '',
+																											lastName: '',
+																											fullName: headList?.receiverName,
+																										})}
+																									</Avatar>
+																								)
+																							}
+																							label={headList?.receiverName}
+																						/>
+																					</ListItem>
+																				)
+																			);
+																		})}
 																	</>
 																}
 																popperClassName={'others-lists-popup'}
@@ -553,34 +558,32 @@ export const RecognizeList = (props: any) => {
 															{...props}
 															children={
 																<>
-																	<List>
-																		{likeData.length > 0 &&
-																			likeData.map((likeList: any) => {
-																				return (
-																					<ListItem>
-																						<Box className='user-info'>
-																							<Box className='user-img'>
-																								{likeList?.imagePath ? (
-																									<Avatar src={likeList?.imagePath} />
-																								) : (
-																									<Avatar>
-																										{getUserName({
-																											fullName: '',
-																											firstName: likeList?.firstName,
-																											lastName: likeList?.lastName,
-																										})}
-																									</Avatar>
-																								)}
-																							</Box>
-																							<Box className='user-info-details'>
-																								<Typography>{likeList.fullName}</Typography>
-																								<Typography variant='h6'>{likeList.emailId}</Typography>
-																							</Box>
+																	{likeData.length > 0 &&
+																		likeData.map((likeList: any) => {
+																			return (
+																				<ListItem>
+																					<Box className='user-info'>
+																						<Box className='user-img'>
+																							{likeList?.imagePath ? (
+																								<Avatar src={likeList?.imagePath} />
+																							) : (
+																								<Avatar>
+																									{getUserName({
+																										fullName: '',
+																										firstName: likeList?.firstName,
+																										lastName: likeList?.lastName,
+																									})}
+																								</Avatar>
+																							)}
 																						</Box>
-																					</ListItem>
-																				);
-																			})}
-																	</List>
+																						<Box className='user-info-details'>
+																							<Typography>{likeList.fullName}</Typography>
+																							<Typography variant='subtitle2'>{likeList.emailId}</Typography>
+																						</Box>
+																					</Box>
+																				</ListItem>
+																			);
+																		})}
 																</>
 															}
 															popperClassName={'recog-liked-by-dropdown'}
