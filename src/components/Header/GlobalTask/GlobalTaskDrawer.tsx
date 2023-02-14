@@ -185,7 +185,10 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	const fetchGlobalTask = async (pageIndex: any) => {
 		setLoader(true);
 		setPageIndex(pageIndex + 1);
-		getGlobalTaskList(pageIndex + 1, selectTaskTab, sourceId);
+		setLoader(true);
+		const data = { ...globalTaskRequest, pageIndex: pageIndex + 1 };
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
 	};
 
 	const getGlobalTaskList = (pageIndex: any, tabType: any, sourceId: any) => {
@@ -215,18 +218,13 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		setPageIndex(1);
 		setSourceId(0);
 		setOpen({ taskExpand: false, sourceId: sourceId });
-		setAppliedFilter(false);
-		setFilterCondition({
-			...filterCondition,
-			days: [0],
-			source: [],
-			filterData: [],
-		});
+		const data = { ...globalTaskRequest, pageIndex: 1 };
+		setGlobalTaskRequest(data);
 		if (event.target.checked) {
 			setIsGroupBySourceSelected(true);
 		} else {
 			setIsGroupBySourceSelected(false);
-			getGlobalTaskList(1, selectTaskTab, 0);
+			dispatch(getAllGlobalTask(data, false));
 		}
 	};
 
@@ -234,7 +232,10 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		setOpen({ taskExpand: sourceId === open.sourceId ? !open.taskExpand : true, sourceId: sourceId });
 		setPageIndex(1);
 		setSourceId(sourceId);
-		getGlobalTaskList(1, selectTaskTab, sourceId);
+		setLoader(true);
+		const data = { ...globalTaskRequest, sourceId: sourceId };
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
 	};
 	/** Group by task end */
 
