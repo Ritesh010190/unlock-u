@@ -38,6 +38,11 @@
 						.select-search-icon {
 							.react-select__control {
 								max-height: 96px;
+								.react-select__indicators {
+									.react-select__dropdown-indicator {
+										display: none;
+									}
+								}
 							}
 							&.error {
 								.react-select__control {
@@ -263,6 +268,25 @@
 								.recog-post-head-left {
 									.recog-post-head-left-top {
 										@include flex;
+										.recog-post-users {
+											@include flex;
+											.MuiListItem-root {
+												margin-right: 5px;
+												width: auto;
+												flex-grow: 1;
+												padding: 0 3px 0 0;
+												&:after {
+													right: 0;
+													position: absolute;
+													content: ',';
+												}
+												&:last-child {
+													&:after {
+														display: none;
+													}
+												}
+											}
+										}
 										.others-lists {
 											.MuiTypography-body1 {
 												cursor: pointer;
@@ -317,14 +341,16 @@
 								.recognize-badge-box {
 									padding: 8px 5px;
 									width: 80px;
+									min-width: 80px;
+									max-width: 80px;
 									min-height: 90px;
 								}
-								.post-with-badge {
-									margin-right: 12px;
-									width: 50px;
-									height: 50px;
-									@include border-radius(100%);
-								}
+								// .post-with-badge {
+								// 	margin-right: 12px;
+								// 	width: 50px;
+								// 	height: 50px;
+								// 	@include border-radius(100%);
+								// }
 							}
 							.recog-post-footer {
 								@include flex;
@@ -708,11 +734,12 @@
 	z-index: 9;
 	min-width: 150px;
 	.MuiPaper-root {
-		// padding: 10px;
+		padding: 15px;
 		.MuiTypography-h6 {
 			color: $color-primary2;
 		}
 		.MuiList-root {
+			padding: 0;
 			.MuiListItem-root {
 				padding: 10px 0 0;
 				.MuiChip-root {
@@ -762,7 +789,7 @@
 /* Recognition like popup up */
 .recog-liked-by-dropdown {
 	transform: none;
-	z-index: 999;
+	z-index: 9;
 	padding-top: 12px;
 	.MuiPaper-root {
 		width: 295px;
