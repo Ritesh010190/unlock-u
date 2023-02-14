@@ -106,7 +106,7 @@ export const FameBadgesWall = (props: any) => {
 									return (
 										<>
 											<Box
-												className='recognize-badge-box'
+												className='recognize-badge-box long-text'
 												aria-owns={open ? 'mouse-over-popover' : undefined}
 												aria-haspopup='true'
 												onMouseOver={(e: any) => {
