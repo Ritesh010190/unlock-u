@@ -218,14 +218,11 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		setPageIndex(1);
 		setSourceId(0);
 		setOpen({ taskExpand: false, sourceId: sourceId });
-		const data = { ...globalTaskRequest, pageIndex: 1 };
+
+		setIsGroupBySourceSelected(event.target.checked);
+		const data = { ...globalTaskRequest, sourceId: event.target.checked ? sourceId : 0, pageIndex: 1 };
 		setGlobalTaskRequest(data);
-		if (event.target.checked) {
-			setIsGroupBySourceSelected(true);
-		} else {
-			setIsGroupBySourceSelected(false);
-			dispatch(getAllGlobalTask(data, false));
-		}
+		dispatch(getAllGlobalTask(data, false));
 	};
 
 	const handleCollapseTask = (e: any, sourceId: any) => {
