@@ -132,7 +132,7 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 	return (
 		<>
 			{loader ? (
-				<Box display={'flex'} justifyContent={'center'}>
+				<Box className={'space-loading'} display={'flex'} justifyContent={'center'}>
 					{t('loading')}
 				</Box>
 			) : (
