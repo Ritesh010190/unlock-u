@@ -260,7 +260,7 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 								<Typography variant='h6'>{t('teamNameLabel')}</Typography>
 							</ListItem>
 							<ListItem className='team-col2'>
-								<Typography variant='h6'>Recognition Received</Typography>
+								<Typography variant='h6'>{t('recogReceived')}</Typography>
 							</ListItem>
 							<ListItem className='team-col3'>
 								<Typography variant='h6'>{t('badgesReceived')}</Typography>
