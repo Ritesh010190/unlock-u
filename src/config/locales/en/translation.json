@@ -1300,7 +1300,7 @@
 	"assessmentNoteText": "Note: You can modify your responses multiple times before submitting.",
 	"saveSubmitLater": "Save and Submit Later",
 	"deletePerformanceCycle": "Deleting Performance Review Cycle?",
-	"deleteBadge": "All existing posts shared with this badge will not be impacted. Are you sure you want to delete",
+	"deleteBadge": "All existing posts shared with this badge will not be impacted. Are you sure you want to delete?",
 	"deletePerformanceCycleSubHead": "Once deleted the content and related data would be removed from Unlock:OKR platform.",
 	"deleteAssessmentForm": "Deleting Assessment Template?",
 	"deleteAssessmentFormSubHead": "Once deleted the form will be removed from Unlock:OKR platform. However, any association of this form with current/past will not have any impact.",
