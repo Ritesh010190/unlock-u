@@ -693,6 +693,8 @@
 		.recognize-badge-box {
 			margin: 5px;
 			flex: 0 1 calc(25% - 10px);
+			min-width: calc(25% - 10px);
+			max-width: calc(25% - 10px);
 		}
 	}
 	.welcome-content {
