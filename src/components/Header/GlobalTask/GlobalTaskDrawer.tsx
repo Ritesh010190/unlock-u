@@ -610,7 +610,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		setCurrentSort(colName);
 
 		setLoader(true);
-		const data = { ...globalTaskRequest, order: sortOrder, sortingText: colName };
+		const data = { ...globalTaskRequest, order: sortOrder === 'asc' ? 'desc' : 'asc', sortingText: colName };
 		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};

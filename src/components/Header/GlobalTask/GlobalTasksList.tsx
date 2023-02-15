@@ -161,7 +161,7 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 										<Typography
 											variant='body2'
 											id='sort-duedate'
-											className={`sort-title ${currentSort === 'dueDate' && sortOrder === 'asc' ? 'desc' : 'asc'}`}
+											className={currentSort === 'dueDate' ? `sort-title ${sortOrder}` : 'sort-title asc'}
 											onClick={() => handleSortData('dueDate')}
 										>
 											<span className='sortable-label'>
