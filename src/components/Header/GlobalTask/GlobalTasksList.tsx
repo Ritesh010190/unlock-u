@@ -131,308 +131,272 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 
 	return (
 		<>
-			<Box className={`global-tasks-list ${isGroupBySourceSelected ? 'global-tasks-by-sources' : ''}`}>
-				{formDetails?.tasksDetails && formDetails?.tasksDetails.length ? (
-					<>
-						<Box className='okr-list-panel-head'>
-							<List component='ul' disablePadding>
-								<ListItem className='task-col1'>
-									<Typography
-										variant='body2'
-										id='sort-tasks'
-										className={`sort-title ${currentSort === 'taskName' && sortOrder === 'asc' ? 'desc' : 'asc'}`}
-										onClick={() => handleSortData('taskName')}
-									>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>
-												{t('tasksLabel')} <SortingIcon />
+			{loader ? (
+				<Box display={'flex'} justifyContent={'center'}>
+					{t('loading')}
+				</Box>
+			) : (
+				<Box className={`global-tasks-list ${isGroupBySourceSelected ? 'global-tasks-by-sources' : ''}`}>
+					{formDetails?.tasksDetails && formDetails?.tasksDetails.length ? (
+						<>
+							<Box className='okr-list-panel-head'>
+								<List component='ul' disablePadding>
+									<ListItem className='task-col1'>
+										<Typography variant='body2' id='sort-tasks' className={`sort-title`}>
+											<span className='sortable-label'>
+												<span className='txt-wrap'>{t('tasksLabel')}</span>
 											</span>
-										</span>
-									</Typography>
-								</ListItem>
-								{!isGroupBySourceSelected && (
-									<ListItem className='task-col2'>
+										</Typography>
+									</ListItem>
+									{!isGroupBySourceSelected && (
+										<ListItem className='task-col2'>
+											<Typography variant='body2' id='sort-source' className={`sort-title`}>
+												<span className='sortable-label'>
+													<span className='txt-wrap'>{t('sourceLable')}</span>
+												</span>
+											</Typography>
+										</ListItem>
+									)}
+									<ListItem className='task-col3'>
 										<Typography
 											variant='body2'
-											id='sort-source'
-											className={`sort-title ${currentSort === 'source' && sortOrder === 'asc' ? 'desc' : 'asc'}`}
-											onClick={() => handleSortData('source')}
+											id='sort-duedate'
+											className={`sort-title ${currentSort === 'dueDate' && sortOrder === 'asc' ? 'desc' : 'asc'}`}
+											onClick={() => handleSortData('dueDate')}
 										>
 											<span className='sortable-label'>
 												<span className='txt-wrap'>
-													{t('sourceLable')} <SortingIcon />
+													{t('dueDateText')} <SortingIcon />
 												</span>
 											</span>
 										</Typography>
 									</ListItem>
-								)}
-								<ListItem className='task-col3'>
-									<Typography
-										variant='body2'
-										id='sort-duedate'
-										className={`sort-title ${currentSort === 'dueDate' && sortOrder === 'asc' ? 'desc' : 'asc'}`}
-										onClick={() => handleSortData('dueDate')}
-									>
-										<span className='sortable-label'>
-											<span className='txt-wrap'>
-												{t('dueDateText')} <SortingIcon />
-											</span>
-										</span>
-									</Typography>
-								</ListItem>
-							</List>
-						</Box>
-						{formDetails?.tasksDetails.map((item: any, index: number) => (
-							<Box className='global-tasks-list-content'>
-								<List component='ul' disablePadding>
-									<ListItem className='task-col1'>
-										<Box className='task-name-box'>
-											<Checkbox
-												disabled={!item.isEditEnable}
-												className='task-checkbox'
-												icon={<BorderCheckboxIcon />}
-												checkedIcon={<CheckedIcon />}
-												aria-label='Task Checkbox'
-												checked={item.isCompleted}
-												onChange={(e: any) => handleCompleteTask(e, item)}
-											/>
-											<Box
-												className='task-name'
-												onClick={(event) => {
-													handleEditTaskOpen(event, index, formDetails?.tasksDetails);
-												}}
-											>
-												{item.isEditMode && item.isEditEnable ? (
-													<Box className='edit-task-field'>
-														<TextField
-															rows={2}
-															multiline
-															disabled={!item.isEditEnable || item.isCompleted}
-															value={item.taskName}
-															autoFocus
-															fullWidth
-															onChange={(e) => handleTaskChange(e, index, formDetails?.tasksDetails)}
-															onKeyDown={(e) => handleTaskOnEnterEdit(e, index, item, formDetails?.tasksDetails)}
-														/>
-														<Box className='edit-task-actions'>
-															<OKRButton
-																className='edit-task-cancel'
-																icon={<CancelIcon />}
-																handleClick={(e) => {
-																	e.preventDefault();
-																	e.stopPropagation();
-																	handleEditTaskClose(e, index, item.taskId, formDetails?.tasksDetails);
-																}}
+								</List>
+							</Box>
+							{formDetails?.tasksDetails.map((item: any, index: number) => (
+								<Box className='global-tasks-list-content'>
+									<List component='ul' disablePadding>
+										<ListItem className='task-col1'>
+											<Box className='task-name-box'>
+												<Checkbox
+													disabled={!item.isEditEnable}
+													className='task-checkbox'
+													icon={<BorderCheckboxIcon />}
+													checkedIcon={<CheckedIcon />}
+													aria-label='Task Checkbox'
+													checked={item.isCompleted}
+													onChange={(e: any) => handleCompleteTask(e, item)}
+												/>
+												<Box
+													className='task-name'
+													onClick={(event) => {
+														handleEditTaskOpen(event, index, formDetails?.tasksDetails);
+													}}
+												>
+													{item.isEditMode && item.isEditEnable ? (
+														<Box className='edit-task-field'>
+															<TextField
+																rows={2}
+																multiline
+																disabled={!item.isEditEnable || item.isCompleted}
+																value={item.taskName}
+																autoFocus
+																fullWidth
+																onChange={(e) => handleTaskChange(e, index, formDetails?.tasksDetails)}
+																onKeyDown={(e) => handleTaskOnEnterEdit(e, index, item, formDetails?.tasksDetails)}
 															/>
-															<OKRButton
-																className='edit-task-save'
-																icon={<TickIcon />}
-																disabled={item.taskName.trim() ? false : true}
-																handleClick={(e: any) => {
-																	e.preventDefault();
-																	e.stopPropagation();
-																	handleTaskUpdate(item, false, formDetails?.tasksDetails);
-																}}
-															/>
+															<Box className='edit-task-actions'>
+																<OKRButton
+																	className='edit-task-cancel'
+																	icon={<CancelIcon />}
+																	handleClick={(e) => {
+																		e.preventDefault();
+																		e.stopPropagation();
+																		handleEditTaskClose(e, index, item.taskId, formDetails?.tasksDetails);
+																	}}
+																/>
+																<OKRButton
+																	className='edit-task-save'
+																	icon={<TickIcon />}
+																	disabled={item.taskName.trim() ? false : true}
+																	handleClick={(e: any) => {
+																		e.preventDefault();
+																		e.stopPropagation();
+																		handleTaskUpdate(item, false, formDetails?.tasksDetails);
+																	}}
+																/>
+															</Box>
+														</Box>
+													) : (
+														<Box className='task-after-edit'>
+															<Typography>
+																<Tooltip arrow title={item.taskName}>
+																	<span>{item.taskName}</span>
+																</Tooltip>
+															</Typography>
+														</Box>
+													)}
+												</Box>
+											</Box>
+											<Box className='task-link-box'>
+												{item.taskType === 1 ? (
+													item.goalId > 0 && (
+														<Box className='task-link'>
+															<Box className='task-link-name'>
+																<LinkIcon />
+																{item.goalLinkDetails.goalName.length > 45 ? (
+																	<Tooltip arrow title={item.goalLinkDetails.goalName}>
+																		<span>{item.goalLinkDetails.goalName.substring(0, 45)}...</span>
+																	</Tooltip>
+																) : (
+																	item.goalLinkDetails.goalName
+																)}
+															</Box>
+														</Box>
+													)
+												) : item.taskType === 2 ? (
+													item.goalId > 0 && (
+														<Box className='task-link'>
+															<Box className='task-link-name'>
+																<LinkIcon />
+																{item.checkInLinkDetails.goalName.length > 45 ? (
+																	<Tooltip arrow title={item.checkInLinkDetails.goalName}>
+																		<span>{item.checkInLinkDetails.goalName.substring(0, 45)}...</span>
+																	</Tooltip>
+																) : (
+																	item.checkInLinkDetails.goalName
+																)}
+															</Box>
+														</Box>
+													)
+												) : item.taskType === 3 ? (
+													<Box className='task-link'>
+														<Box className='task-1-on-1-list'>
+															<span className='requested-by'>{item.requestLinkDetails.senderName}</span>
+															<span className='request-arrow arrow-left'>
+																<BackArrow />
+															</span>
+															<span className='requested-to'>{item.requestLinkDetails.reciverName}</span>
+															{item.requestLinkDetails.oneToOneTitel}
 														</Box>
 													</Box>
 												) : (
-													<Box className='task-after-edit'>
-														<Typography>
-															<Tooltip arrow title={item.taskName}>
-																<span>{item.taskName}</span>
-															</Tooltip>
-														</Typography>
-													</Box>
+													<></>
 												)}
 											</Box>
-										</Box>
-										<Box className='task-link-box'>
-											{item.taskType === 1 || item.taskType === 4 ? (
-												item.goalId > 0 ? (
-													<Box className='task-link'>
-														<Box className='task-link-name'>
-															<LinkIcon />
-															{item.goalLinkDetails.goalName.length > 45 ? (
-																<Tooltip arrow title={item.goalLinkDetails.goalName}>
-																	<span>{item.goalLinkDetails.goalName.substring(0, 45)}...</span>
-																</Tooltip>
+										</ListItem>
+										{!isGroupBySourceSelected && (
+											<ListItem className='task-col2'>
+												<Box className='task-source'>
+													<Typography variant='h6'>
+														<span className='source-name'>{getGlobalTaskSourceDetails(item.taskType)}</span>
+													</Typography>
+												</Box>
+											</ListItem>
+										)}
+										<ListItem className='task-col3'>
+											<Box className='set-timeline-area'>
+												<Box className='calender-date'>
+													<Box className='timeline-field'>
+														<Box className='calendar-btn'>
+															{!item.isCompleted && (item.taskType === Enums.FOUR || item.taskType === Enums.THREE) ? (
+																<ReactDateRangePicker
+																	type={'GlobalTask'}
+																	calendarTitle={t('dueDateCalenderTitle')}
+																	startDateValue={item?.dueDate || null}
+																	selectedCycleDetails={curCycleData || {}}
+																	minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
+																	maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+																	handleDateSelection={(range: any, start: any) => {
+																		start && handleDueDateChangeInList(start, index, range, formDetails?.tasksDetails);
+																	}}
+																	isDateRangeTextFieldVisible={true}
+																	isOnlyDueDateVisible={false}
+																	allCycleDetails={[]}
+																	isCycleVisible={false}
+																	isEndOfMonthVisible={false}
+																	numberOfCalendars={Enums.ONE}
+																	selectionType={'single'}
+																	selectedDateRange={item?.momentDueDate || null}
+																	setSelectedDateRange={(range: any) => {
+																		// console.log('setSelectedDateRange ===>', range);
+																	}}
+																	placeholderText={t('selectedDate')}
+																	isDatePickerDisable={false}
+																	isResetButtonVisible={true}
+																	handleResetButtonClick={() => {
+																		handleResetButtonClick(index, formDetails?.tasksDetails);
+																	}}
+																/>
 															) : (
-																item.goalLinkDetails.goalName
+																<OKRButton
+																	tooltipClassName='tooltip-layout9'
+																	text={item.dueDate ? getMonthDateYear(item.dueDate) : ' --'}
+																	className={'no-edit-date'}
+																	title={
+																		item.isCompleted && item.completeDate
+																			? `${t('completedDate')}: ${getMonthDateYear(item.completeDate)}`
+																			: ''
+																	}
+																/>
 															)}
 														</Box>
-													</Box>
-												) : (
-													<></>
-												)
-											) : item.taskType === 2 ? (
-												item.goalId > 0 ? (
-													<Box className='task-link'>
-														<Box className='task-link-name'>
-															<LinkIcon />
-															{item.checkInLinkDetails.goalName.length > 45 ? (
-																<Tooltip arrow title={item.checkInLinkDetails.goalName}>
-																	<span>{item.checkInLinkDetails.goalName.substring(0, 45)}...</span>
-																</Tooltip>
-															) : (
-																item.checkInLinkDetails.goalName
-															)}
-														</Box>
-													</Box>
-												) : item.checkInLinkDetails.weekStartDate ? (
-													<Box className='task-link'>
-														<Box className='task-link-name'>
-															{`${getMonthDateYear(item.checkInLinkDetails.weekStartDate)} -${' '} ${getMonthDateYear(
-																item.checkInLinkDetails.weekEndDate
-															)}`.length > 45 ? (
-																<Tooltip
-																	arrow
-																	title={`${getMonthDateYear(
-																		item.checkInLinkDetails.weekStartDate
-																	)} -${' '} ${getMonthDateYear(item.checkInLinkDetails.weekEndDate)}`}
-																>
-																	<span>
-																		{`${getMonthDateYear(
-																			item.checkInLinkDetails.weekStartDate
-																		)} -${' '} ${getMonthDateYear(item.checkInLinkDetails.weekEndDate)}`.substring(
-																			0,
-																			45
-																		)}
-																		...
-																	</span>
-																</Tooltip>
-															) : (
-																`${getMonthDateYear(item.checkInLinkDetails.weekStartDate)} -${' '} ${getMonthDateYear(
-																	item.checkInLinkDetails.weekEndDate
-																)}`
-															)}
-														</Box>
-													</Box>
-												) : (
-													<></>
-												)
-											) : item.taskType === 3 ? (
-												<Box className='task-link'>
-													<Box className='task-1-on-1-list'>
-														<span className='requested-by'>{item.requestLinkDetails.senderName}</span>
-														<span className='request-arrow arrow-left'>
-															<BackArrow />
-														</span>
-														<span className='requested-to'>{item.requestLinkDetails.reciverName}</span>
-														{item.requestLinkDetails.oneToOneTitel}
 													</Box>
 												</Box>
-											) : (
-												<></>
-											)}
-										</Box>
-									</ListItem>
-									{!isGroupBySourceSelected && (
-										<ListItem className='task-col2'>
-											<Box className='task-source'>
-												<Typography variant='h6'>
-													<span className='source-name'>{getGlobalTaskSourceDetails(item.taskType)}</span>
-												</Typography>
 											</Box>
 										</ListItem>
-									)}
-									<ListItem className='task-col3'>
-										<Box className='set-timeline-area'>
-											<Box className='calender-date'>
-												<Box className='timeline-field'>
-													<Box className='calendar-btn'>
-														{item.taskType === Enums.FOUR || item.taskType === Enums.THREE ? (
-															<ReactDateRangePicker
-																type={'GlobalTask'}
-																calendarTitle={t('dueDateCalenderTitle')}
-																startDateValue={item?.dueDate || null}
-																selectedCycleDetails={curCycleData || {}}
-																minimumDate={startDateValue ? new Date(startDateValue) : new Date()}
-																maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-																handleDateSelection={(range: any, start: any) => {
-																	start && handleDueDateChangeInList(start, index, range, formDetails?.tasksDetails);
-																}}
-																isDateRangeTextFieldVisible={true}
-																isOnlyDueDateVisible={false}
-																allCycleDetails={[]}
-																isCycleVisible={false}
-																isEndOfMonthVisible={false}
-																numberOfCalendars={Enums.ONE}
-																selectionType={'single'}
-																selectedDateRange={item?.momentDueDate || null}
-																setSelectedDateRange={(range: any) => {
-																	// console.log('setSelectedDateRange ===>', range);
-																}}
-																placeholderText={t('selectedDate')}
-																isDatePickerDisable={false}
-																isResetButtonVisible={true}
-																handleResetButtonClick={() => {
-																	handleResetButtonClick(index, formDetails?.tasksDetails);
-																}}
-															/>
-														) : (
-															<OKRButton
-																tooltipClassName='tooltip-layout9'
-																text={item.dueDate ? getMonthDateYear(item.dueDate) : ' -'}
-																className={'no-edit-date'}
-																title={
-																	item.isCompleted && item.completeDate
-																		? `${t('completedDate')}: ${getMonthDateYear(item.completeDate)}`
-																		: ''
-																}
-															/>
-														)}
-													</Box>
-												</Box>
-											</Box>
-										</Box>
-									</ListItem>
-								</List>
-								<OKRButton
-									disabled={!item.isEditEnable}
-									handleClick={(e: any) => {
-										handleDeleteTask(e, item);
-									}}
-									className='delete-icon'
-									icon={<DeleteIcon />}
-								/>
-							</Box>
-						))}
-					</>
-				) : (
-					<Box className='welcome-content'>
-						<Box textAlign='center'>
-							<AnimatedIcon className='' width='230' type='image/svg+xml' alt={t('noTaskHead')} imagePath={NotesImg} />
-							<Typography variant='h2'>{t('noTaskHead')}</Typography>
-						</Box>
-					</Box>
-				)}
-
-				{formDetails?.tasksDetails && formDetails?.tasksDetails.length && showLoadMore ? (
-					<Box className='load-more-link'>
-						<Typography
-							onClick={(e) => {
-								fetchGlobalTask(pageIndex || 0, 0);
-							}}
-							id='load-more'
-							component={'span'}
-						>
-							{loader ? (
-								<Box className='spinner'>
-									<Box className='bounce1'></Box>
-									<Box className='bounce2'></Box>
-									<Box className='bounce3'></Box>
+									</List>
+									<OKRButton
+										disabled={!item.isEditEnable}
+										handleClick={(e: any) => {
+											handleDeleteTask(e, item);
+										}}
+										className='delete-icon'
+										icon={<DeleteIcon />}
+									/>
 								</Box>
-							) : (
-								t('Load More')
-							)}
-						</Typography>
-					</Box>
-				) : (
-					<></>
-				)}
-			</Box>
+							))}
+						</>
+					) : (
+						<Box className='welcome-content'>
+							<Box textAlign='center'>
+								<AnimatedIcon
+									className=''
+									width='230'
+									type='image/svg+xml'
+									alt={t('noTaskHead')}
+									imagePath={NotesImg}
+								/>
+								<Typography variant='h2'>{t('noTaskHead')}</Typography>
+							</Box>
+						</Box>
+					)}
 
+					{formDetails?.tasksDetails && formDetails?.tasksDetails.length && showLoadMore ? (
+						<Box className='load-more-link'>
+							<Typography
+								onClick={(e) => {
+									fetchGlobalTask(pageIndex || 0, 0);
+								}}
+								id='load-more'
+								component={'span'}
+							>
+								{loader ? (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								) : (
+									t('Load More')
+								)}
+							</Typography>
+						</Box>
+					) : (
+						<></>
+					)}
+				</Box>
+			)}
 			{openDeleteDialog && openDeleteDialog?.open && (
 				<AlertDialog
 					module='deleteMyObjective'
