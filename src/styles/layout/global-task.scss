@@ -677,6 +677,7 @@
 			@include flex;
 			@include justify-content(space-between);
 			@include align-items(flex-start);
+			cursor: pointer;
 			&:after {
 				content: '';
 				width: 100%;

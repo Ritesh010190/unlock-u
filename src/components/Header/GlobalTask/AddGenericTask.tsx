@@ -314,9 +314,9 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 									open.taskExpand && open.sourceId === item.sourceId ? 'expand-row' : ''
 								}`}
 							>
-								<Box className='sources-collapsible-head'>
+								<Box className='sources-collapsible-head' onClick={(e) => handleCollapseTask(e, item.sourceId)}>
 									<Box className='sources-collapsible-head-content'>
-										<Box className='rotating-arrow' onClick={(e) => handleCollapseTask(e, item.sourceId)}>
+										<Box className='rotating-arrow'>
 											<RightArrowIcon />
 										</Box>
 										<Box>
