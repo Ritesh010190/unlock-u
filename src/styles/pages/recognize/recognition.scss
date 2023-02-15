@@ -569,6 +569,7 @@
 					@include justify-content(space-between);
 					.MuiList-root {
 						@include align-items(flex-end);
+						padding: 0 5px;
 					}
 					.custom-dropdown {
 						width: calc(100% - 90px);
@@ -584,6 +585,7 @@
 						max-height: 312px;
 						overflow: auto;
 						@include custom-scrollbar;
+						overflow-y: overlay;
 					}
 					.team-list-row {
 						padding: 10px 5px;
@@ -637,7 +639,7 @@
 						ul {
 							li {
 								&.team-col1 {
-									width: calc(100% - 185px);
+									width: calc(100% - 195px);
 								}
 							}
 						}
