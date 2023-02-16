@@ -144,6 +144,7 @@ export const Tasks: React.FC<any> = (props) => {
 			taskName: task?.taskName.trim(),
 			taskType: 1,
 			goalId: type === 1 ? okr.goalObjectiveId : kr.goalKeyId,
+			dueDate: kr.dueDate,
 		};
 		setLoader(true);
 		let updateTaskResponse = await props.updateTask(data);
@@ -205,6 +206,7 @@ export const Tasks: React.FC<any> = (props) => {
 			taskName: taskText,
 			isCompleted: false,
 			taskType: 1,
+			dueDate: kr.dueDate,
 		};
 		setLoader(true);
 		const response = await postNewTask(newTask);

@@ -37,6 +37,8 @@ const INITIAL_STATE = {
 	isCycleChanged: false,
 	userVersion: {},
 	currentEngageTab: 1,
+	globalTaskDrawerOpen: false,
+	globalTaskAutoFocus: false,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -180,6 +182,12 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			};
 		case actionTypes.CURRENT_ENGAGE_TAB:
 			return { ...state, currentEngageTab: action.payload };
+		case actionTypes.GLOBAL_TASK_DRAWER:
+			return {
+				...state,
+				globalTaskDrawerOpen: action.globalTaskDrawerOpen,
+				globalTaskAutoFocus: action.globalTaskAutoFocus,
+			};
 		default:
 			return { ...state };
 	}

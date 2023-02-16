@@ -5,7 +5,6 @@ import { withRouter } from 'react-router-dom';
 import { getUserDetails } from '../../config/utils';
 import '../../styles/pages/landing/landing-page.scss';
 import { RecognizeBadges } from '../Common/RecognizeBadges';
-import { OKRButton } from '../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import { CheckinWidget } from './CheckinWidget';
 import { DashboardMyProgress } from './DashboardMyProgress';
@@ -15,7 +14,6 @@ import {
 	FeedbackColorIcon,
 	FinalAssessmentIcon,
 	RequestColorIcon,
-	TaskColorIcon,
 } from '../../config/svg/AssessmentSvg';
 import AssessmentImg from '../../images/assessment-pending-img.svg';
 import { DashboardToDoCourses } from './DashboardToDoCourses';
@@ -32,13 +30,21 @@ import {
 } from '../../action/common';
 import { getMywalloffamedashboard } from '../../action/cfr';
 import { ENGAGE, HOME, PERFORM, RECOGNIZE, REPORTS } from '../../config/app-url';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import Header from '../../containers/Header';
+import { BadgesSkeleton } from '../Common/BadgesSkeleton';
+import { RewardsIcon } from '../../config/svg/CommonSvg';
+import { TaskWidget } from './TaskWidget';
+import { getAllGlobalTask, completedGlobalTask } from '../../action/globalTask';
+import { Enums } from '../../config/enums';
+import { useSnackbar } from 'notistack';
+import { isDashboardRefresh } from '../../action/signalR';
 
 const Home: React.FC<any> = (props: any) => {
 	const userDetail: any = getUserDetails();
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
 	const loginUser = getUserDetails();
 	const [checkInData, setCheckInData] = useState<any>({});
 	const [badges, setBadges] = useState([]);
@@ -48,11 +54,47 @@ const Home: React.FC<any> = (props: any) => {
 	const [coursesDataLoaded, setCoursesDataLoaded] = useState(false);
 	const [trendingCoursesLoaded, setTrendingCoursesLoaded] = useState(false);
 	const { userImpersonated } = useSelector((state: any) => state.commonReducer);
+	const [globalTaskData, setGlobalTaskData] = useState<any>([]);
+	const [globalTaskLoading, setGlobalTaskLoading] = useState(false);
+	const [toDoTaskCount, setToDoTaskCount] = useState(0);
+	const endDateValue = new Date();
+	endDateValue.setMonth(endDateValue.getMonth() + 1);
+	const startDateValue = new Date(endDateValue);
+	startDateValue.setMonth(startDateValue.getMonth() - 3);
+
+	//Global Task Reducer
+	const { globalDashboardTaskListResponse, globalTaskListStatus } = useSelector(
+		(state: any) => state.globalTaskReducer
+	);
+	const { isDashboardRefreshValue } = useSelector((state: any) => state.signalRReducer);
 
 	useEffect(() => {
 		getCheckinDetails();
 		getDashboardTilesData();
+		getGlobalTaskList();
 	}, [userImpersonated]);
+
+	useEffect(() => {
+		if (isDashboardRefreshValue) {
+			getCheckinDetails();
+			getDashboardTilesData();
+			getGlobalTaskList();
+			dispatch(isDashboardRefresh(false));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isDashboardRefreshValue]);
+
+	useEffect(() => {
+		if (globalTaskListStatus) {
+			if (globalDashboardTaskListResponse?.status === Enums.STATUS_SUCCESS) {
+				const { entity } = globalDashboardTaskListResponse || {};
+				const { taskListings, toDoCount } = entity || {};
+				setGlobalTaskData(taskListings || []);
+				setToDoTaskCount(toDoCount || 0);
+			}
+			setGlobalTaskLoading(false);
+		}
+	}, [globalTaskListStatus]);
 
 	const getCheckinDetails = async () => {
 		dispatch(showLoader(true));
@@ -142,6 +184,68 @@ const Home: React.FC<any> = (props: any) => {
 		props.switchUser(e, 'user', RECOGNIZE);
 	};
 
+	const getGlobalTaskList = () => {
+		let data = {
+			taskType: [],
+			isCompleted: false,
+			pageIndex: 1,
+			pageSize: 3,
+			sortingText: '',
+			order: '',
+			finder: [],
+			dueDateFilter: [0],
+			startDate: startDateValue,
+			endDate: endDateValue,
+		};
+		setGlobalTaskLoading(true);
+		dispatch(getAllGlobalTask(data, true));
+	};
+	const handleCompleteTask = async (e: any, task: any) => {
+		try {
+			dispatch(showLoader(true));
+			const currentTasks = [...globalTaskData];
+			const { checked } = e.target;
+
+			const updateTask = currentTasks.map((item: any) => {
+				if (item.taskId === task.taskId) {
+					return {
+						...item,
+						isCompleted: checked,
+					};
+				} else {
+					return {
+						...item,
+					};
+				}
+			});
+			const postData = { taskId: task.taskId, isCompleted: checked };
+			setGlobalTaskData(updateTask);
+			const taskCompleteResponse: any = await dispatch(completedGlobalTask(postData));
+			if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
+				getGlobalTaskList();
+				enqueueSnackbar(t('taskUpdate'), {
+					variant: 'success',
+					autoHideDuration: 3000,
+				});
+				dispatch(showLoader(false));
+			} else {
+				const responseAPI = taskCompleteResponse?.data?.messageList || {};
+				const keys = Object.keys(responseAPI);
+				const messages = keys && keys.length ? keys.map((item) => responseAPI[item]) : t('someErrorOccurred');
+				enqueueSnackbar(messages, {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+				dispatch(showLoader(false));
+			}
+		} catch (error) {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+	};
+
 	return (
 		<Box key={userDetail?.employeeId}>
 			<Box className='page-subheader page-subheader-dashboard'>
@@ -159,24 +263,43 @@ const Home: React.FC<any> = (props: any) => {
 						{/* <Typography>We are happy to see you again.</Typography> */}
 					</Box>
 					<Box className='landing-subheader-right'>
-						{badges && badges.length > 0 && (
-							<Box className='badge-list'>
-								{badges.map((item: any, index: number) => (
-									<RecognizeBadges data={item} key={index} {...props} icon={item.imageFilePath} text={item.name} />
-								))}
-								<Box className='recognize-badge-box recognize-badge-view-all'>
-									<OKRButton handleClick={handleBadgesViewAllClick} className={'btn-link'} text={t('viewAll')} />
+						<Box className='badge-list'>
+							{badges && badges.length > 0 ? (
+								<>
+									{badges.map((item: any, index: number) => (
+										<RecognizeBadges data={item} key={index} {...props} icon={item.imageFilePath} text={item.name} />
+									))}
+								</>
+							) : (
+								<>
+									<BadgesSkeleton {...props} />
+									<BadgesSkeleton {...props} />
+									<BadgesSkeleton {...props} />
+								</>
+							)}
+							<Box className='recognize-badge-box recognize-badge-view-all' onClick={handleBadgesViewAllClick}>
+								<Box className='recognize-badge-inner'>
+									<Box className='recognize-badge-icon'>
+										<RewardsIcon />
+									</Box>
+									<Typography variant='h6'>{t('viewPraiseWall')}</Typography>
 								</Box>
 							</Box>
-						)}
+						</Box>
 					</Box>
 				</Box>
 				<Box className='landing-page-box landing-page-row-1 landing-page-row'>
-					<Box className='landing-progress-section white-box'>
+					<Box className='col-left landing-progress-section white-box'>
 						<DashboardMyProgress {...props} handleCardClick={handleCardClick} />
 					</Box>
-					<Box className='landing-checkin-section'>
-						{checkInData && <CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />}
+					<Box className='col-right landing-task-section'>
+						<TaskWidget
+							{...props}
+							globalTaskData={globalTaskData}
+							globalTaskLoading={globalTaskLoading}
+							toDoTaskCount={toDoTaskCount}
+							handleCompleteTask={handleCompleteTask}
+						/>
 					</Box>
 				</Box>
 				{isDataLoaded && (
@@ -187,29 +310,34 @@ const Home: React.FC<any> = (props: any) => {
 								: 'landing-page-row landing-page-row-2'
 						}`}
 					>
-						<DashboardPillerBox
-							icon={<FeedbackColorIcon />}
-							mainHead={'Feedback Request'}
-							subHead={'Pending'}
-							description={t('feedbackRequestBoxDes')}
-							feebackData={feebackData}
-							isAssessment={false}
-							type={'feedBackRequest'}
-							bgColor={'white-color'}
-							handleCardClick={handleCardClick}
-						/>
-						<DashboardPillerBox
-							icon={<RequestColorIcon />}
-							mainHead={'1-on-1'}
-							subHead={'Pending'}
-							description={t('requestBoxDes')}
-							feebackData={feebackData}
-							isAssessment={false}
-							type={'requestOneOnOne'}
-							bgColor={'white-color'}
-							handleCardClick={handleCardClick}
-						/>
-						<DashboardPillerBox
+						<Box
+							className={`col-left ${
+								widgetData?.isDirectReportees && widgetData?.isActiveCycle ? 'no-direct-report' : ''
+							}`}
+						>
+							<DashboardPillerBox
+								icon={<FeedbackColorIcon />}
+								mainHead={t('feedbackRequestLabel')}
+								subHead={''}
+								description={t('feedbackRequestBoxDes')}
+								feebackData={feebackData}
+								isAssessment={false}
+								type={'feedBackRequest'}
+								bgColor={'white-color'}
+								handleCardClick={handleCardClick}
+							/>
+							<DashboardPillerBox
+								icon={<RequestColorIcon />}
+								mainHead={t('1on1RequestLabel')}
+								subHead={''}
+								description={t('requestBoxDes')}
+								feebackData={feebackData}
+								isAssessment={false}
+								type={'requestOneOnOne'}
+								bgColor={'white-color'}
+								handleCardClick={handleCardClick}
+							/>
+							{/* <DashboardPillerBox
 							icon={<TaskColorIcon />}
 							mainHead={t('taskWeekHead')}
 							subHead={checkInData?.displayDate}
@@ -220,96 +348,102 @@ const Home: React.FC<any> = (props: any) => {
 							checkInData={checkInData}
 							bgColor={'white-color'}
 							handleCardClick={handleCardClick}
-						/>
+						/> */}
 
-						{widgetData?.isActiveCycle && !widgetData?.isExcludedUser ? (
-							<>
-								{/* {widgetData?.isSelfRatingPercentage ? ( */}
+							{widgetData?.isActiveCycle && !widgetData?.isExcludedUser ? (
+								<>
+									{/* {widgetData?.isSelfRatingPercentage ? ( */}
+									<DashboardPillerBox
+										icon={<FinalAssessmentIcon />}
+										mainHead={
+											!widgetData.isSelfAssessmentDone || !widgetData.isManagerAssessmentDone
+												? t('performanceAssessment')
+												: widgetData.isSelfAssessmentDone &&
+												  widgetData.isManagerAssessmentDone &&
+												  !widgetData.finalScore
+												? t('performanceAssessment')
+												: widgetData.isSelfAssessmentDone &&
+												  widgetData.isManagerAssessmentDone &&
+												  widgetData.finalScore > 0
+												? t('performanceAssessment')
+												: ''
+										}
+										subHead={''} //widgetData?.performanceCycleName
+										description={t('performDes')}
+										bgColor={'white-color'}
+										feebackData={feebackData}
+										isAssessment={true}
+										type={'assessment'}
+										widgetData={widgetData}
+										assessmentText={assessmentType(widgetData)}
+										handleCardClick={handleCardClick}
+									/>
+									{/* ) : (
+									<></>
+								)} */}
+									{widgetData?.isDirectReportees && widgetData?.isActiveCycle && (
+										<DashboardPillerBox
+											icon={<DirectReportColorIcon />}
+											mainHead={t('directReportPending')}
+											subHead={''} //t('performanceAssessment')
+											description={t('directReportDes')}
+											bgColor={'white-color'}
+											feebackData={feebackData}
+											isAssessment={true}
+											type={'assessment'}
+											widgetData={widgetData}
+											isDirectReports={true}
+											handleCardClick={handleCardClick}
+										/>
+									)}
+								</>
+							) : !widgetData?.isActiveCycle && !widgetData?.isExcludedUser && widgetData?.performanceCycleName ? (
 								<DashboardPillerBox
 									icon={<FinalAssessmentIcon />}
-									mainHead={
-										!widgetData.isSelfAssessmentDone || !widgetData.isManagerAssessmentDone
-											? t('performanceAssessment')
-											: widgetData.isSelfAssessmentDone && widgetData.isManagerAssessmentDone && !widgetData.finalScore
-											? t('performHead')
-											: widgetData.isSelfAssessmentDone &&
-											  widgetData.isManagerAssessmentDone &&
-											  widgetData.finalScore > 0
-											? t('finalPerformanceRating')
-											: ''
-									}
-									subHead={widgetData?.performanceCycleName}
+									mainHead={t('performanceAssessment') || ''}
+									subHead={''} //widgetData?.performanceCycleName
 									description={t('performDes')}
 									bgColor={'white-color'}
 									feebackData={feebackData}
 									isAssessment={true}
 									type={'assessment'}
 									widgetData={widgetData}
-									assessmentText={assessmentType(widgetData)}
+									assessmentText={widgetData?.finalScore || 0}
 									handleCardClick={handleCardClick}
+									isDirectReports={true}
+									assessmentFinalRatingText={widgetData?.finalRating || '--'}
 								/>
-								{/* ) : (
-									<></>
-								)} */}
-								{widgetData?.isDirectReportees && widgetData?.isActiveCycle && (
+							) : (
+								<>
 									<DashboardPillerBox
-										icon={<DirectReportColorIcon />}
-										mainHead={t('directReportPending')}
-										subHead={t('performanceAssessment')}
-										description={t('directReportDes')}
-										bgColor={'white-color'}
-										feebackData={feebackData}
-										isAssessment={true}
+										mainHead={t('finalAssessmentHead')}
+										description={t('finalAssessmentDes')}
+										bgColor={'white-color box-two-col'}
+										tileImg={AssessmentImg}
 										type={'assessment'}
-										widgetData={widgetData}
-										isDirectReports={true}
 										handleCardClick={handleCardClick}
 									/>
-								)}
-							</>
-						) : !widgetData?.isActiveCycle && !widgetData?.isExcludedUser && widgetData?.performanceCycleName ? (
-							<DashboardPillerBox
-								icon={<FinalAssessmentIcon />}
-								mainHead={t('finalPerformanceRating') || ''}
-								subHead={widgetData?.performanceCycleName}
-								description={t('performDes')}
-								bgColor={'white-color'}
-								feebackData={feebackData}
-								isAssessment={true}
-								type={'assessment'}
-								widgetData={widgetData}
-								assessmentText={widgetData?.finalScore || 0}
-								handleCardClick={handleCardClick}
-								isDirectReports={true}
-								assessmentFinalRatingText={widgetData?.finalRating || '--'}
-							/>
-						) : (
-							<>
-								<DashboardPillerBox
-									mainHead={t('finalAssessmentHead')}
-									description={t('finalAssessmentDes')}
-									bgColor={'white-color box-two-col'}
-									tileImg={AssessmentImg}
-									type={'assessment'}
-									handleCardClick={handleCardClick}
-								/>
-								{widgetData?.isDirectReportees && widgetData?.isActiveCycle && (
-									<DashboardPillerBox
-										icon={<DirectReportColorIcon />}
-										mainHead={t('directReportPending')}
-										subHead={t('performanceAssessment')}
-										description={t('directReportDes')}
-										bgColor={'white-color'}
-										feebackData={feebackData}
-										isAssessment={true}
-										type={'assessment'}
-										widgetData={widgetData}
-										isDirectReports={true}
-										handleCardClick={handleCardClick}
-									/>
-								)}
-							</>
-						)}
+									{widgetData?.isDirectReportees && widgetData?.isActiveCycle && (
+										<DashboardPillerBox
+											icon={<DirectReportColorIcon />}
+											mainHead={t('directReportPending')}
+											subHead={''} //t('performanceAssessment')
+											description={t('directReportDes')}
+											bgColor={'white-color'}
+											feebackData={feebackData}
+											isAssessment={true}
+											type={'assessment'}
+											widgetData={widgetData}
+											isDirectReports={true}
+											handleCardClick={handleCardClick}
+										/>
+									)}
+								</>
+							)}
+						</Box>
+						<Box className='col-right'>
+							{checkInData && <CheckinWidget {...props} checkInData={checkInData} handleCardClick={handleCardClick} />}
+						</Box>
 					</Box>
 				)}
 
@@ -317,16 +451,16 @@ const Home: React.FC<any> = (props: any) => {
 					className='landing-page-row landing-page-row-3'
 					style={{ visibility: coursesDataLoaded && trendingCoursesLoaded ? 'visible' : 'hidden' }}
 				>
-					<Box className='recommended-courses white-box'>
+					<Box className='col-left recommended-courses white-box'>
 						<Box className='recommended-head'>
-							<Typography variant='h5' className='font-weight-normal'>
+							<Typography variant='h6' className='text-upper-case'>
 								{t('recommendedCourses')}
 							</Typography>
 						</Box>
 						<DashboardRecommendedCourses {...props} setCoursesDataLoaded={setCoursesDataLoaded} />
 					</Box>
-					<Box className='to-do-courses white-box'>
-						<Typography variant='h5' className='font-weight-normal'>
+					<Box className='col-right to-do-courses white-box'>
+						<Typography variant='h6' className='text-upper-case'>
 							{t('toDoCourses')}
 						</Typography>
 						<DashboardToDoCourses {...props} setTrendingCoursesLoaded={setTrendingCoursesLoaded} />

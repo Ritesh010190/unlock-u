@@ -1347,6 +1347,7 @@
 			margin-right: 5px;
 			width: 24px;
 			height: 24px;
+			min-width: 24px;
 		}
 		h2 {
 			font-size: $font-size-page-head;
@@ -1394,19 +1395,22 @@
 		@include flex-direction(row);
 		img {
 			order: 2;
-			margin-right: -26px;
+			margin-right: -15px;
 			max-width: 50%;
 			width: 100%;
 		}
 	}
 	/**checkin widget css start here**/
 	&.checkin-widget {
-		background: url(../images/checkins.svg) right 0 no-repeat;
+		//background: url(../images/checkins.svg) right 0 no-repeat;
 		background-color: rgba($color-white, 1);
-		padding: 20px;
+		padding: 15px;
 		height: 100%;
+		width: 100%;
+		max-width: 100%;
 		h5 {
-			margin-top: 20px;
+			margin-top: 8px;
+			line-height: $line-height4;
 		}
 		.box-head {
 			display: block;
@@ -1415,6 +1419,17 @@
 		.box-content {
 			> h6 {
 				text-transform: uppercase;
+				min-height: auto;
+			}
+			ul {
+				li {
+					width: 50%;
+					padding-bottom: 0px;
+					padding-right: 5px;
+					h6 {
+						min-height: auto;
+					}
+				}
 			}
 		}
 	}
@@ -1518,7 +1533,12 @@
 	}
 }
 .page-subheader-notification {
-	.notification-area {
-		margin-left: 10px;
+	.page-subheader-right {
+		.MuiButton-root {
+			&.global-task-btn {
+				margin-left: 10px;
+			}
+		}
 	}
 }
+.cursor-pointer{cursor: pointer;}

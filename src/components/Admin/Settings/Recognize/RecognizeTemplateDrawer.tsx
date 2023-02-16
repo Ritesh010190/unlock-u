@@ -30,11 +30,27 @@ import AvatarEditor from 'react-avatar-editor';
 import { MultiSelect } from '../../CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../CommonComponent/NoSearchRecord';
 
+function a11yProps(index: number) {
+	return {
+		id: `recognize-badges-tabpanel-${index}`,
+		'aria-controls': `recognize-badges-tabpanel-${index}`,
+	};
+}
+
 export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
-	const { showImageEditor, image, formError, setFormError, badgeFormData, setBadgeFormData } = props;
+	const {
+		showImageEditor,
+		image,
+		formError,
+		setFormError,
+		badgeFormData,
+		setBadgeFormData,
+		setFormEdited,
+		editableDetails,
+	} = props;
 	const { t } = useTranslation();
 	const [openAllowPost, setOpenAllowPost] = React.useState<Boolean>(false);
-	const inputFileRef = useRef<HTMLInputElement>(null);
+	// const inputFileRef = useRef<HTMLInputElement>(null);
 	const preventDefault = (event: any) => event.preventDefault();
 	const [recognizeTabSelected, setRecognizeTabSelected] = useState<any>({ activeTab: 0 });
 	const handleTabChange = (event: any, newValue: Number) => {
@@ -43,31 +59,26 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 	const postOptionsList = [
 		{
 			label: 'All',
-			value: false,
+			value: 'All',
 		},
 		{
 			label: 'Manager',
-			value: true,
+			value: 'Manager',
 		},
 	];
-	function a11yProps(index: number) {
-		return {
-			id: `recognize-badges-tabpanel-${index}`,
-			'aria-controls': `recognize-badges-tabpanel-${index}`,
-		};
-	}
 
-	const handleFileChange = async (e: any) => {
-		const file = e.target.files[0];
-		e.target.value = '';
-		const fSize = file.size;
-	};
-	const handleAllowPostDropdown = () => {
+	// const handleFileChange = async (e: any) => {
+	// 	const file = e.target.files[0];
+	// 	e.target.value = '';
+	// 	const fSize = file.size;
+	// };
+	const handleAllowPostDropdown = (e: any, type: string) => {
 		setBadgeFormData({
 			...badgeFormData,
-			IsOnlyManager: !badgeFormData.IsOnlyManager,
+			IsOnlyManager: type === 'Manager' ? true : false, // !badgeFormData.IsOnlyManager,
 		});
 		setOpenAllowPost(false);
+		setFormEdited(true);
 	};
 	const handleRatingClickAway = () => {
 		setOpenAllowPost(false);
@@ -85,7 +96,11 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 					onChange={handleTabChange}
 					aria-label='Admin Tabs'
 				>
-					<Tab label={t('addBadge')} value={0} {...a11yProps(0)} />
+					<Tab
+						label={editableDetails && editableDetails?.recognitionCategoryId ? t('updateBadge') : t('addBadge')}
+						value={0}
+						{...a11yProps(0)}
+					/>
 				</Tabs>
 				<Box className='drawer-tabs-panel'>
 					{recognizeTabSelected?.activeTab === 0 && (
@@ -93,23 +108,23 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 							<Box className='drawer-add-badge'>
 								<form className='drawer-form-fields' noValidate autoComplete='off'>
 									{/* <Box className='drawer-input-field'>
-					<Box className='role-status-field'>
-						<Grid component='label' container alignItems='center' spacing={1}>
-							<Grid item>{t('Badge')}</Grid>
-							<Grid item>
-								<Box>
-									<Switch
-										id='roleStatus'
-										name='isActive'
-										//checked={cloneObj.isActive}
-										//onChange={handleCloneForm}
-										inputProps={{ 'aria-label': 'controlled' }}
-									/>
-								</Box>
-							</Grid>
-						</Grid>
-					</Box>
-				</Box> */}
+										<Box className='role-status-field'>
+											<Grid component='label' container alignItems='center' spacing={1}>
+												<Grid item>{t('Badge')}</Grid>
+												<Grid item>
+													<Box>
+														<Switch
+															id='roleStatus'
+															name='isActive'
+															//checked={cloneObj.isActive}
+															//onChange={handleCloneForm}
+															inputProps={{ 'aria-label': 'controlled' }}
+														/>
+													</Box>
+												</Grid>
+											</Grid>
+										</Box>
+									</Box> */}
 									<Box className='drawer-input-field'>
 										<TextField
 											fullWidth
@@ -122,7 +137,8 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 											}
 											placeholder={t('Enter Name')}
 											name='formName'
-											value={props.badgeFormData.Name}
+											value={badgeFormData.Name}
+											disabled={editableDetails && editableDetails?.isDefault ? true : false}
 											onChange={(e: any) => {
 												setBadgeFormData({
 													...badgeFormData,
@@ -130,12 +146,14 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 												});
 												setFormError({
 													...formError,
-													Name: ''
-												})
+													Name: '',
+												});
+												setFormEdited(true);
 											}}
 											InputLabelProps={{
 												shrink: true,
 											}}
+											inputProps={{ maxLength: 19 }}
 											InputProps={{ 'aria-label': t('Enter Name'), disableUnderline: true }}
 											//error={ ''}
 											error={(formError && formError.Name) || ''}
@@ -148,68 +166,90 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 												)
 											}
 										/>
+										<Box className='badge-name-note'>
+											<Typography variant='body1' className='short-des-text'>
+												{t('Max length: 19 characters')}
+											</Typography>
+										</Box>
 									</Box>
 									<Box className='drawer-input-field recognize-badge-upload'>
 										{/* <input ref={inputFileRef} type='file' style={{ display: 'none' }} onChange={handleFileChange} /> */}
 										<Box className='bulk-user-content'>
-											<Box className='upload-file helperText-bottom' onClick={() => showImageEditor(true)}>
-												<Box className='upload-file-inner'>
-													{!image ? (
-														<Box className='recognize-badge-box'>
-															<Box className='recognize-badge-icon'>
-																<Skeleton animation={false} variant='circle' width={100} height={100}>
-																	<Badge
-																		anchorOrigin={{
-																			vertical: 'bottom',
-																			horizontal: 'right',
-																		}}
-																		className={'badge-anchor-bottom'}
-																	></Badge>
-																</Skeleton>
-															</Box>
-															<Skeleton animation={false} width='60%'>
-																<Typography>.</Typography>
-															</Skeleton>
-															<Skeleton animation={false} width='40%'>
-																<Typography>.</Typography>
-															</Skeleton>
-														</Box>
-													) : (
-														<Box className='recognize-badge-box recognize-uploaded-image'>
-															<AvatarEditor
-																image={props.image ? props.image : 'https://dummyimage.com/600x400/000/fff'}
+											{editableDetails && editableDetails?.isDefault ? (
+												<Box className='upload-file helperText-bottom' style={{ cursor: 'default' }}>
+													<Box className='upload-file-inner'>
+														{editableDetails.filePath ? (
+															<img
+																src={editableDetails.filePath}
+																alt={badgeFormData?.Name || ''}
 																width={150}
 																height={150}
-																border={0}
-																borderRadius={150}
-																rotate={0}
-																disableBoundaryChecks={false}
-																// @ts-expect-error
-																disableHiDPIScaling={false}
-																id='team-logo'
-																className={'upload-canvas'}
 															/>
-														</Box>
-													)}
+														) : (
+															<></>
+														)}
+													</Box>
+												</Box>
+											) : (
+												<Box className='upload-file helperText-bottom' onClick={() => showImageEditor(true)}>
+													<Box className='upload-file-inner'>
+														{!image ? (
+															<Box className='recognize-badge-box'>
+																<Box className='recognize-badge-icon'>
+																	<Skeleton animation={false} variant='circle' width={100} height={100}>
+																		<Badge
+																			anchorOrigin={{
+																				vertical: 'bottom',
+																				horizontal: 'right',
+																			}}
+																			className={'badge-anchor-bottom'}
+																		></Badge>
+																	</Skeleton>
+																</Box>
+																<Skeleton animation={false} width='60%'>
+																	<Typography>.</Typography>
+																</Skeleton>
+																<Skeleton animation={false} width='40%'>
+																	<Typography>.</Typography>
+																</Skeleton>
+															</Box>
+														) : (
+															<Box className='recognize-badge-box recognize-uploaded-image'>
+																<AvatarEditor
+																	image={image ? image : 'https://dummyimage.com/600x400/000/fff'}
+																	width={150}
+																	height={150}
+																	border={0}
+																	borderRadius={150}
+																	rotate={0}
+																	disableBoundaryChecks={false}
+																	// @ts-expect-error
+																	disableHiDPIScaling={false}
+																	id='team-logo'
+																	className={'upload-canvas'}
+																/>
+															</Box>
+														)}
 
-													{!image && (
-														<Typography variant='h4'>
-															<Link id={'browse-btn'} href='#' onClick={preventDefault}>
-																{t('UsersBulkUploadBrowseFile')}
-															</Link>
+														{!image && (
+															<Typography variant='h4'>
+																<Link id={'browse-btn'} href='#' onClick={preventDefault}>
+																	{t('UsersBulkUploadBrowseFile')}
+																</Link>
+															</Typography>
+														)}
+													</Box>
+													{formError.image && (
+														<Typography className='error-field'>
+															<ErrorIcon />
+															{formError.image}
 														</Typography>
 													)}
 												</Box>
-												{formError.image && <Typography className='error-field'>
-													<ErrorIcon />
-													{formError.image}
-												</Typography>
-}
-											</Box>
+											)}
 											<Box className='note-box'>
 												<Typography variant='body1' className='short-des-text'>
-													<strong>{t('RoleEditNote')}:</strong>{' '}
-													{t('fileType4OrgLogo')}
+													<strong>{t('RoleEditNote')}:</strong> {t('fileType4OrgLogo')}
 												</Typography>
 											</Box>
 										</Box>
@@ -226,17 +266,29 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 													text={!badgeFormData.IsOnlyManager ? 'All' : 'Manager'}
 													icon={<BottomArrowIcon />}
 													handleClick={() => openRatingClickAway()}
-												></OKRButton>
+												/>
 												{openAllowPost && (
 													<ClickAwayListener onClickAway={handleRatingClickAway}>
 														<Box className='ques-type-dropdown'>
 															<List component='div' disablePadding>
-																<ListItem component='div' onClick={() => handleAllowPostDropdown()}>
+																{postOptionsList && postOptionsList.length ? (
+																	postOptionsList.map((item: any) => (
+																		<ListItem
+																			component='div'
+																			onClick={(e: any) => handleAllowPostDropdown(e, item?.value)}
+																		>
+																			<Typography>{item?.label}</Typography>
+																		</ListItem>
+																	))
+																) : (
+																	<></>
+																)}
+																{/* <ListItem component='div' onClick={(e: any) => handleAllowPostDropdown(e, 'All')}>
 																	<Typography>{'All'}</Typography>
 																</ListItem>
-																<ListItem component='div' onClick={() => handleAllowPostDropdown()}>
+																<ListItem component='div' onClick={(e: any) => handleAllowPostDropdown(e, 'Manaer')}>
 																	<Typography>{'Manager'}</Typography>
-																</ListItem>
+																</ListItem> */}
 															</List>
 														</Box>
 													</ClickAwayListener>
@@ -262,6 +314,7 @@ export const RecognizeTemplateDrawer: React.FC<any> = (props: any) => {
 																	...badgeFormData,
 																	IsActive: e.target.checked,
 																});
+																setFormEdited(true);
 															}}
 															inputProps={{ 'aria-label': 'controlled' }}
 														/>

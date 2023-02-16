@@ -34,6 +34,7 @@ import {
 } from '../../services/StorageService';
 import { DASHBOARD, ENGAGE, HOME, LOGIN_INITIATOR_URL, RECOGNIZE, PERFORM } from '../../config/app-url';
 import '../../styles/layout/header.scss';
+import '../../styles/layout/global-task.scss';
 import { ClientLogo } from '../Common/ClientLogo';
 import {
 	getCurrentUserDetails,
@@ -54,6 +55,7 @@ import LeftBottomMenu from './LeftBottomMenu';
 import jwtDecode from 'jwt-decode';
 import CryptoJS from 'crypto-js';
 import { LEARNING, LEARNINGU, UNLOCKAPPNAME, UNLOCKUTOKEN } from '../../config/constant';
+import { GlobalTask } from './GlobalTask';
 
 export default function Header(props) {
 	const isGuidedTourShow = process.env.REACT_APP_ISGUIDEDTOURSHOW;
@@ -85,7 +87,9 @@ export default function Header(props) {
 
 	//SignalR implement
 	useEffect(() => {
-		if (history.location.pathname === HOME && !props.isSignalRConnected && !props.fromTab) {
+		// console.log('Header ==> Values ===> ', history.location.pathname, props.isSignalRConnected, props.fromTab);
+		const routeArr = [HOME, DASHBOARD, ENGAGE, RECOGNIZE];
+		if (routeArr.includes(history.location.pathname) && !props.isSignalRConnected && !props.fromTab) {
 			props.signalRConnectionStatus(true);
 			signalRConnection(Enums.topicNotesTag);
 			signalRConnection(Enums.topicAddContributor);
@@ -101,6 +105,11 @@ export default function Header(props) {
 			signalRConnection(Enums.topicFeedbackOneOnOne);
 			signalRConnection(Enums.topicUpdateKrScore);
 			signalRConnection(Enums.topicUpdateKrValueAlignmentMap);
+
+			// Added new topic for new modules
+			signalRConnection(Enums.topicRecognition);
+			signalRConnection(Enums.topicRecognitionNotifications);
+			signalRConnection(Enums.topicRequestOneToOne);
 		}
 
 		// signalRConnection(Enums.topicSignalR);
@@ -441,24 +450,28 @@ export default function Header(props) {
 									</Tooltip>
 								)}
 								<TenureNavigation {...props} handleToggle={handleToggle} /> */}
+								<GlobalTask {...props} />
 								<Notification {...props} />
 							</Box>
 						</Box>
 					) : props.isEngage && props.currentRoute === ENGAGE ? (
 						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
+								<GlobalTask {...props} />
 								<Notification {...props} />
 							</Box>
 						</Box>
 					) : props.isRecognize && props.currentRoute === RECOGNIZE ? (
 						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
+								<GlobalTask {...props} />
 								<Notification {...props} />
 							</Box>
 						</Box>
 					) : props.isPerform && props.currentRoute === PERFORM ? (
 						<Box onClick={checkDrawer} className={`${props.fromTab ? '' : 'hideVisibility'}`}>
 							<Box className='page-subheader-right-inner'>
+								<GlobalTask {...props} />
 								<Notification {...props} />
 							</Box>
 						</Box>
@@ -478,6 +491,7 @@ export default function Header(props) {
 									</Tooltip>
 								)}
 								<TenureNavigation {...props} handleToggle={handleToggle} />
+								<GlobalTask {...props} />
 								<Notification {...props} />
 							</Box>
 						</Box>

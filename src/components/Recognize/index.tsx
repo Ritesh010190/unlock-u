@@ -33,9 +33,11 @@ import { TeamLeaderBoard } from './TeamLeaderBoard/TeamLeaderBoard';
 import LinearLoader from '../Common/Loader';
 import Header from '../../containers/Header';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { isRecognizeRefresh } from '../../action/signalR';
 
 export const Recognize = (props: any) => {
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
+	const { isRecognizeRefreshValue } = useSelector((state: any) => state.signalRReducer);
 	const moment = extendMoment(Moment);
 
 	const { t } = useTranslation();
@@ -62,6 +64,14 @@ export const Recognize = (props: any) => {
 			getAllOrgRecognize();
 		}
 	}, [selectedDateRange]);
+
+	useEffect(() => {
+		if (isRecognizeRefreshValue) {
+			getAllOrgRecognize();
+			dispatch(isRecognizeRefresh(false));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isRecognizeRefreshValue]);
 
 	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
 		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));

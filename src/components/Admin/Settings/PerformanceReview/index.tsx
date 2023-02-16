@@ -665,9 +665,9 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 					});
 				}
 			} else {
-				// const { messageList } = response.data;
-				// const keys = Object.keys(messageList);
-				const messages = ''; //keys.map((item) => messageList[item]);
+				const { messageList } = response.data;
+				const keys = Object.keys(messageList);
+				const messages = keys && keys.length ? keys.map((item) => messageList[item]) : '';
 				enqueueSnackbar(messages || 'Error occurred while adding performance review', {
 					variant: 'error',
 					autoHideDuration: 3000,
