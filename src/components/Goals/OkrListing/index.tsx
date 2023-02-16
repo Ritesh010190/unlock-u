@@ -2396,6 +2396,18 @@ export const OkrListing: React.FC<any> = (props) => {
 									/>
 								</Box>
 							</OkrTabPanel>
+
+							<OkrTabPanel value={tabValue} index={6}>
+								<Box className='pad-container'>
+									<Typography>POC 1</Typography>
+								</Box>
+							</OkrTabPanel>
+
+							<OkrTabPanel value={tabValue} index={7}>
+								<Box className='pad-container'>
+									<Typography>POC 2</Typography>
+								</Box>
+							</OkrTabPanel>
 						</>
 					)}
 				</Box>
