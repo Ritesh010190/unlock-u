@@ -84,6 +84,9 @@ export default function ReactDateRangePicker(props) {
 		showBottomText,
 		placeholderText,
 		isDatePickerDisable,
+		isResetButtonVisible = false,
+		handleResetButtonClick,
+		calendarTitle,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -269,8 +272,23 @@ export default function ReactDateRangePicker(props) {
 		setModalProps({ open: false, message: '' });
 	};
 
+	const handleReset = () => {
+		handleResetButtonClick();
+		setOpenCalender(false);
+	};
+
 	return (
 		<>
+			{type === 'GlobalTask' && (
+				<OKRButton
+					icon={<CalendarIcon />}
+					title={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('setDueDateText')}
+					text={selectedDateRange ? `${getMonthDateYear(selectedDateRange)}` : t('setDueDateText')}
+					handleClick={(e) => {
+						handleCalenderToggle(e);
+					}}
+				/>
+			)}
 			{type === 'OneOnOneTask' && (
 				<OKRButton
 					icon={<CalendarIcon />}
@@ -281,7 +299,7 @@ export default function ReactDateRangePicker(props) {
 					}}
 				/>
 			)}
-			{type !== 'OneOnOneTask' && type === 'WeeklyTrend' && (
+			{type !== 'GlobalTask' && type !== 'OneOnOneTask' && type === 'WeeklyTrend' && (
 				<Box className='timeline-field wt-timeline-field'>
 					<Box className='calendar-btn'>
 						<OKRButton
@@ -304,7 +322,7 @@ export default function ReactDateRangePicker(props) {
 					</Box>
 				</Box>
 			)}
-			{type !== 'OneOnOneTask' && type !== 'WeeklyTrend' && isDateRangeTextFieldVisible && (
+			{type !== 'GlobalTask' && type !== 'OneOnOneTask' && type !== 'WeeklyTrend' && isDateRangeTextFieldVisible && (
 				<input
 					id='date-range-inputfield'
 					placeholder={placeholderText ? placeholderText : ''}
@@ -325,7 +343,7 @@ export default function ReactDateRangePicker(props) {
 					aria-label='CalenderDate'
 				/>
 			)}
-			{type !== 'OneOnOneTask' && type !== 'WeeklyTrend' && isOnlyDueDateVisible && (
+			{type !== 'GlobalTask' && type !== 'OneOnOneTask' && type !== 'WeeklyTrend' && isOnlyDueDateVisible && (
 				<Box className='timeline-field'>
 					<Box className='calendar-btn'>
 						<OKRButton
@@ -381,12 +399,19 @@ export default function ReactDateRangePicker(props) {
 					popperAnchorPosition={popperAnchorPosition}
 					{...props}
 				>
-					<Box className='calender-control-area'>
+					<Box className={`calender-control-area ${selectionType === 'single' ? 'not-range-cal' : ''}`}>
 						<Box className='date-range-header' id='mainCylceDiv'>
 							{selectionType === 'range' ? (
 								<Typography>{t('dateRangeTitle')}</Typography>
+							) : calendarTitle ? (
+								<Typography>{calendarTitle}</Typography>
 							) : (
 								<Typography>{t('singleDateTitle')}</Typography>
+							)}
+							{isResetButtonVisible && (
+								<Typography variant='h6' class='btn-link cursor-pointer' onClick={handleReset}>
+									{t('removeDate')}
+								</Typography>
 							)}
 							{isCycleVisible && (
 								<CycleDropdown

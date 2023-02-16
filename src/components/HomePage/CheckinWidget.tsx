@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getUserDetails } from '../../config/utils';
 import { checkDetailsDashboard } from '../../action/myGoal';
 import { Enums } from '../../config/enums';
+import { CheckinsColorIcon } from '../../config/svg/AssessmentSvg';
 
 export const CheckinWidget: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -14,21 +15,24 @@ export const CheckinWidget: React.FC<any> = (props: any) => {
 			{checkInData && checkInData?.checkInStatus ? (
 				<>
 					<Box className='box-head'>
-						<Typography variant='h2'>
-							{checkInData.isAlert && !checkInData.isCheckInSubmitted ? (
-								<>
-									<span className='count-days'>{checkInData.remaingDaysLeft}</span>
-									{checkInData.remaingDaysLeft > 1 ? <>{t('daysLeft')}</> : <>{t('dayLeft')}</>}
-								</>
-							) : checkInData.isCheckInSubmitted ? (
-								<>Checked In</>
-							) : (
-								<>
-									{checkInData.remaingDaysLeft} {t('daysLeft')}
-								</>
-							)}
-						</Typography>
-						{checkInData.isCheckInSubmitted ? (
+						<Box className='box-head-title'>
+							<CheckinsColorIcon />
+							<Typography variant='h2'>
+								{checkInData.isAlert && !checkInData.isCheckInSubmitted ? (
+									<>
+										<span className='count-days'>{checkInData.remaingDaysLeft}</span>
+										{checkInData.remaingDaysLeft > 1 ? <>{t('daysLeft')}</> : <>{t('dayLeft')}</>}
+									</>
+								) : checkInData.isCheckInSubmitted ? (
+									<>{t('checkedInText')}</>
+								) : (
+									<>
+										{checkInData.remaingDaysLeft} {t('daysLeft')}
+									</>
+								)}
+							</Typography>
+						</Box>
+						{/* {checkInData.isCheckInSubmitted ? (
 							<Typography variant='h5' className='font-weight-normal'>
 								Check-in submitted for the current week. {checkInData.remaingDaysLeft}
 								{` ${checkInData.remaingDaysLeft > 1 ? 'days' : 'day'}`} remaining to edit your answers
@@ -41,11 +45,11 @@ export const CheckinWidget: React.FC<any> = (props: any) => {
 							<Typography variant='h5' className='font-weight-normal'>
 								{t('fillOutCheckin')}
 							</Typography>
-						)}
+						)} */}
 					</Box>
 
 					<Box className='box-content'>
-						<Typography variant='h6'>{t('statusCheckins')}</Typography>
+						{/* <Typography variant='h6'>{t('statusCheckins')}</Typography> */}
 						<List disablePadding>
 							{checkInData && checkInData.checkInStatus && checkInData.checkInStatus.length > 0 && (
 								<>

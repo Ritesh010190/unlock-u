@@ -1,25 +1,21 @@
 import { Avatar, Box, Typography } from '@material-ui/core';
-import HighchartsReact from 'highcharts-react-official';
 import React, { useState, useEffect, Fragment } from 'react';
 import { getUserName } from '../../../config/utils';
 import { ReportsGaugeChart } from '../../Reports/HighchartReports/ReportsGaugeChart';
 import '../../../styles/pages/perform/performanceSnapshot.scss';
-import {
-	AskFeedbackIcon,
-	GiveFeedbackIcon,
-	RequestOneOnOneIcon2,
-	ViewFeedback,
-} from '../../../config/svg/PersonalFeedbackSvg';
+import { GiveFeedbackIcon, RequestOneOnOneIcon2, ViewFeedback } from '../../../config/svg/PersonalFeedbackSvg';
 import { useTranslation } from 'react-i18next';
 import { Enums } from '../../../config/enums';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { getSnapShotData } from '../../../action/perform';
 import { OkrStatus } from '../../Common/OkrStatus';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import WelcomeImage from '../../../images/my-goal-bg.svg';
+import { ReportsColumnChart } from '../../Reports/HighchartReports/ReportsColumnChart';
+import { CHART_COLOR } from '../../../config/constant';
 
 export const Snapshot = (props: any) => {
-	const { user, isTeamAssessment, performanceCycleId, setLoader, loader } = props;
+	const { user, isTeamAssessment, performanceCycleId, setLoader } = props;
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	const [snapshotData, setSnapshotData] = useState<any>({});
@@ -27,6 +23,7 @@ export const Snapshot = (props: any) => {
 	useEffect(() => {
 		// Call snapshot API
 		getData();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	const getData = async () => {
@@ -41,6 +38,21 @@ export const Snapshot = (props: any) => {
 			setDataLoaded(true);
 			setSnapshotData(response.data.entity);
 		}
+	};
+	const generateColumnChartData = (item: any) => {
+		const myEngagementProgressOverall = [
+			{
+				color: '#6C5BFA',
+				month: 'Committed OKRs Progress',
+				sales: item?.committedAvgScore || 0,
+			},
+			{
+				color: '#8FC3F6',
+				month: 'Aspirational OKRs Progress',
+				sales: item?.aspirationAvgScore || 0,
+			},
+		];
+		return myEngagementProgressOverall;
 	};
 
 	return (
@@ -86,23 +98,39 @@ export const Snapshot = (props: any) => {
 											<Box className='snapshot-chart-box radial-chart-box'>
 												{item?.objectiveCount ? (
 													<>
-														<Box>
-															<Typography variant='h6'>{t('myProgressLabel')}</Typography>
-															<ReportsGaugeChart
-																isOrgReport={true}
-																progress={item?.score}
-																// memberCount={orgData?.entity?.memberCount}
-																okrCount={item?.objectiveCount}
-																krCount={item?.keyResultCount}
-																opacity={0.5}
-																radialCount={Enums.ONE}
-																colors={[`#${item.progressCode}`]}
-																labels={['Performance']}
-																chartHight={'140'}
-																paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
-															/>
+														<Typography variant='h6'>{t('myProgressLabel')}</Typography>
+														<Box className='radial-chart-box-inner'>
+															<Box className='col-left'>
+																<ReportsGaugeChart
+																	isOrgReport={true}
+																	progress={item?.score}
+																	// memberCount={orgData?.entity?.memberCount}
+																	okrCount={item?.objectiveCount}
+																	krCount={item?.keyResultCount}
+																	opacity={0.5}
+																	radialCount={Enums.ONE}
+																	colors={[`#${item.progressCode}`]}
+																	labels={['Performance']}
+																	chartHight={'140'}
+																	paneBackgroundColor={'rgba(244, 241, 248, 0.5)'}
+																/>
+																<OkrStatus {...props} data={item} subHead={false} />
+															</Box>
+															<Box className='col-right'>
+																<ReportsColumnChart
+																	{...props}
+																	t={t}
+																	progress={100}
+																	engagementDataOverall={generateColumnChartData(item)}
+																	//engagementData={generateColumnChartData(item)}
+																	colors={CHART_COLOR}
+																	labels={[t('committedOKRs'), t('aspirationalOKRs')]}
+																	yAxisText={'% Progress'}
+																	isEngagement={true}
+																	chartType={'Assessment'}
+																/>
+															</Box>
 														</Box>
-														<OkrStatus {...props} data={item} />
 													</>
 												) : (
 													<Box className='welcome-content'>

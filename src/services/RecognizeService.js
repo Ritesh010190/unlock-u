@@ -24,6 +24,5 @@ export const saveCommentsApi = (data) => postRequest(`${SAVE_COMMENTS}`, data);
 export const deleteCommentsPostApi = (data) => deleteRequest(`${DELETE_COMMENT_POST}?${data}`, data);
 export const updateRecognizationPostAPI = (data) => putRequest(`${UPDATE_RECOGNIZE_POST}`, data);
 export const allLikeRecognitionApi = (data) => getRequest(`${GET_LIKE_RECOGNIZE}?${data}`, data);
-export const getAllRecogTeamsApi = (data) => getRequest(`${GET_TEAMS_BY_EMP}?${data}`, data);
+export const getAllRecogTeamsApi = (data) => postRequest(`${GET_TEAMS_BY_EMP}`, data);
 export const getAllTeamDataApi = (data) => postRequest(`${GET_TEAMS_BY_RECOG}`, data);
-

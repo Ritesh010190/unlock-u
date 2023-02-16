@@ -1,0 +1,115 @@
+import {
+	GLOBAL_TASK_PENDING,
+	GLOBAL_TASK_SUCCESS,
+	GLOBAL_TASK_FAILED,
+	GLOBAL_DASHBOARD_TASK_SUCCESS,
+	GLOBAL_TASK_SOURCE_PENDING,
+	GLOBAL_TASK_SOURCE_SUCCESS,
+	GLOBAL_TASK_SOURCE_FAILED,
+} from './actionTypes';
+import {
+	getAllGlobalTaskAPI,
+	getGlobalTaskSourceAPI,
+	completedGlobalTaskAPI,
+	createGlobalTaskAPI,
+	updateGlobalTaskAPI,
+	deleteGlobalTaskAPI,
+} from '../services/GlobalTaskService';
+
+// Get global task
+
+const fetchGlobalTaskPending = () => ({
+	type: GLOBAL_TASK_PENDING,
+});
+const fetchGlobalTaskCompleted = (payload) => ({
+	type: GLOBAL_TASK_SUCCESS,
+	payload,
+});
+const fetchGlobalTaskFailed = (error) => ({
+	type: GLOBAL_TASK_FAILED,
+	error,
+});
+const fetchGlobalDashboardTaskCompleted = (payload) => ({
+	type: GLOBAL_DASHBOARD_TASK_SUCCESS,
+	payload,
+});
+
+export const getAllGlobalTask = (data, isDashboardTask) => {
+	return (dispatch) => {
+		dispatch(fetchGlobalTaskPending());
+		return getAllGlobalTaskAPI(data)
+			.then((response) => {
+				if (response.status === 200 || response.status === 204) {
+					if (isDashboardTask) {
+						dispatch(fetchGlobalDashboardTaskCompleted(response.data));
+					} else {
+						dispatch(fetchGlobalTaskCompleted(response.data));
+					}
+				} else {
+					dispatch(fetchGlobalTaskFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchGlobalTaskFailed(error));
+			});
+	};
+};
+
+// Get global task source
+
+const fetchGlobalTaskSourcePending = () => ({
+	type: GLOBAL_TASK_SOURCE_PENDING,
+});
+const fetchGlobalTaskSourceCompleted = (payload) => ({
+	type: GLOBAL_TASK_SOURCE_SUCCESS,
+	payload,
+});
+const fetchGlobalTaskSourceFailed = (error) => ({
+	type: GLOBAL_TASK_SOURCE_FAILED,
+	error,
+});
+
+export const getGlobalTaskSource = (data, isDashboardTask) => {
+	return (dispatch) => {
+		dispatch(fetchGlobalTaskSourcePending());
+		return getGlobalTaskSourceAPI(data)
+			.then((response) => {
+				if (response.status === 200 || response.status === 204) {
+					dispatch(fetchGlobalTaskSourceCompleted(response.data));
+				} else {
+					dispatch(fetchGlobalTaskSourceFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchGlobalTaskSourceFailed(error));
+			});
+	};
+};
+
+// complete global task source
+export const completedGlobalTask = (data) => {
+	return () => {
+		return completedGlobalTaskAPI(data);
+	};
+};
+
+// Add global task source
+export const createGlobalTask = (data) => {
+	return () => {
+		return createGlobalTaskAPI(data);
+	};
+};
+
+// Update global task source
+export const updateGlobalTask = (data) => {
+	return () => {
+		return updateGlobalTaskAPI(data);
+	};
+};
+
+// Delete global task source
+export const deleteGlobalTask = (data) => {
+	return () => {
+		return deleteGlobalTaskAPI(data);
+	};
+};

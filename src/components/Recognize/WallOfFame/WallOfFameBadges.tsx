@@ -88,7 +88,7 @@ export const FameBadgesWall = (props: any) => {
 					{props.selectedUserDetail && props.selectedUserDetail.employeeId
 						? props.selectedUserDetail.firstName + "'s"
 						: 'My'}{' '}
-					{t('MyWallOfFame')}
+					{t('myWallOfFame')}
 				</Typography>
 				<Box className='given-by-switch'>
 					<FormControlLabel
@@ -106,7 +106,7 @@ export const FameBadgesWall = (props: any) => {
 									return (
 										<>
 											<Box
-												className='recognize-badge-box'
+												className='recognize-badge-box long-text'
 												aria-owns={open ? 'mouse-over-popover' : undefined}
 												aria-haspopup='true'
 												onMouseOver={(e: any) => {
@@ -170,8 +170,8 @@ export const FameBadgesWall = (props: any) => {
 													anchorEl={anchorEl}
 													setOpenPopper={setOpen}
 													setAnchorEl={setAnchorEl}
-													popperContainer={true}
-													popperClassName={'recognize-badge-dropdown'}
+													popperContainer={false}
+													popperClassName={'wall-of-fame-dropdown'}
 													handlePopperClose={handleClose}
 												/>
 											)}

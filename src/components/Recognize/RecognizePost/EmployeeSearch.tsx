@@ -27,9 +27,12 @@ export const EmployeeSearch = (props: any) => {
 					list.map((userData: any) => {
 						return {
 							...userData,
-							label: userData.firstName + ' ' + userData.lastName,
-							value: userData.employeeId,
-							secondaryText: userData.designation,
+							label:userData.teamId ? userData.teamName : userData.firstName + ' ' + userData.lastName,
+							value: userData.teamId ? userData.teamId : userData.employeeId,
+							secondaryText: userData.teamId ? 'Leader Name: '+userData.leaderName : userData.emailId ,
+							imagePath:userData.teamId ? userData.teamLogoImagePath : userData.imagePath,
+							emailId: userData.emailId,
+							classList: userData.teamId ? 'user-team-chip' : '',
 						};
 					})
 				);
@@ -61,11 +64,11 @@ export const EmployeeSearch = (props: any) => {
 				noOptionsMessage={<NoSearchRecord />}
 				showNoOptions={emptyRecords.reportingTo === true}
 				fetchAsyncData={true}
-				isSingleSelection={true}
+				isSingleSelection={false}
 				performSearch={searchReportingTo}
 				closeMenuOnSelect={true}
 				labelTemplate={'avatarLabel'}
-				selectClassName={'select-search-dropdown select-search-icon'}
+				selectClassName={ `select-search-dropdown select-search-icon ${props.selectedUser.length === 0 && props.focussed ? 'error' : ''}`}
 				selectClassNamePrefix={'react-select'}
 				error={(formErrors['receiver'] && formErrors['receiver']) || ''}
 				helperText={

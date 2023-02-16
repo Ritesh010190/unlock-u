@@ -113,8 +113,8 @@
 	width: 38px;
 	text-align: center;
 	button {
-		width: 28px;
-		height: 28px;
+		width: 28px !important;
+		height: 28px !important;
 		@include flex;
 		@include align-items(center);
 		@include justify-content(center);
