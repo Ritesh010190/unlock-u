@@ -662,7 +662,16 @@ export const Request1on1 = (props: any) => {
 			});
 		}
 	};
+	const handleEditLaunch = (e: any, record: any) => {
+		setModalProps({
+			open: true,
+			type: 'requestEdit',
+			message: 'Are you sure you want to relaunch the meeting or edit the meeting notes?',
+			details: record,
+		});
+	};
 	const handleClickRequestOneOnOneEditLaunch = async (e: any, record: any) => {
+		setModalProps({ open: false, type: '', message: '', details: '' });
 		try {
 			setLoader(true);
 			const details = await getNotesAndTaskDetails(record);
@@ -723,6 +732,8 @@ export const Request1on1 = (props: any) => {
 				setIsFormEdited(false);
 
 				setModalProps({ open: false, type: '', message: '', details: '' });
+			} else if (modalProps?.type === 'requestEdit') {
+				handleClickRequestOneOnOneEditLaunch(e, modalProps?.details);
 			}
 		} else {
 			setOneToOneUserError(staticErrorObject);
@@ -1412,6 +1423,7 @@ export const Request1on1 = (props: any) => {
 											handleClickRequestOneOnOneDelete={handleClickRequestOneOnOneDelete}
 											handleClickRequestOneOnOneLaunch={handleClickRequestOneOnOneLaunch}
 											handleClickRequestOneOnOneEditLaunch={handleClickRequestOneOnOneEditLaunch}
+											handleEditLaunch={handleEditLaunch}
 										/>
 									) : (
 										<Box className='user-no-record'>
