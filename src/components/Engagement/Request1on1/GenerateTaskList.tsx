@@ -27,7 +27,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 		curCycleData,
 		handleDueDateChangeInList,
 	} = props;
-	// const [loadTask, setLoadTask] = React.useState<boolean>(false);
+	// const [loadTask, setLoadTask] = React.useState<any>();
 	// React.useEffect(() => {
 	// 	setTimeout(() => {
 	// 		setLoadTask(task);

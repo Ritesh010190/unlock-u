@@ -319,7 +319,7 @@
 			}
 			.user-content-row {
 				background: $color-bg-form;
-				padding: 30px;
+				padding: 20px 30px;
 				margin-bottom: 20px;
 				@include border-radius(6px);
 				h4 {
@@ -346,6 +346,13 @@
 							@include custom-scrollbar;
 						}
 					}
+				}
+				&.collapsed-private-notes {
+					background: none;
+					padding: 10px 30px 20px;
+				}
+				&.open-private-notes {
+					padding: 10px 30px 20px;
 				}
 			}
 			.contributor-notes {

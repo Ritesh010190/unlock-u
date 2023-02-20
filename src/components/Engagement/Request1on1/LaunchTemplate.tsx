@@ -544,7 +544,7 @@ export const LaunchTemplate = (props: any) => {
 									placeHolderText={t('writeNotes')}
 								/>
 							</Box>
-							<Box className='user-content-row'>
+							<Box className={`user-content-row ${collapsePrivate ? 'open-private-notes' : 'collapsed-private-notes'}`}>
 								<OKRButton
 									className='btn-toggle'
 									text={t('privateNotes')}
