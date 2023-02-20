@@ -14,6 +14,7 @@ import {
 	ASSESSMENT_QUICK_STATUS_REPORT,
 	ASSESSMENT_DETAILED_STATUS_REPORT,
 	USER_LIST_REPORT,
+	USER_FORCE_LOGOUT,
 } from '../config/api-url';
 
 export const getCycleDetailsApi = (data) => getRequest(`${CYCLE_DETAILS}?${data}`, data);
@@ -33,6 +34,7 @@ export const getVersionDetailsAPI = () => getRequest(`${GET_VERSION_DETAILS}`);
 //User Version
 export const getUserVersionAPI = () => getRequest(`${USER_VERSION}`);
 export const updateUserVersionAPI = (data) => postRequest(`${USER_VERSION}?${data}`);
+export const updateUserForceLogoutAPI = (data) => postRequest(`${USER_FORCE_LOGOUT}`, data);
 
 export const getRecommendedCoursesApi = (data) => postRequest(`${GET_RECOMMENDED_COURSES}`, data);
 export const getDashboardWidgetDataApi = (data) => getRequest(`${DASHBOARD_WIDGET_DATA}`);
