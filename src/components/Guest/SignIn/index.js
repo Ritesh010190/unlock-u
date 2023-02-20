@@ -180,28 +180,35 @@ export default function Login(props) {
 								emaiId: emailID,
 							})
 							.then((resp) => {
-								//avoid multiple calls
-								const isAuthUserValidate = resp.data.entity.isSSO;
-								//const isAuthUserValidate = true ;
-								setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.accessToken));
-								setLocalStorageItem('TenantId', resp.data.entity.tenant);
-								setLocalStorageItem('accessTokenId', JSON.stringify(resp.data.entity.accessToken));
-								setLocalStorageItem('isSSO', resp.data.entity.isSSO);
-								setLocalStorageItem('subDomain', resp.data.entity.subDomain);
-								setLocalStorageItem('isResetLink', emailID);
+								if (resp.data.isSuccess) {
+									//avoid multiple calls
+									const isAuthUserValidate = resp.data.entity.isSSO;
+									//const isAuthUserValidate = true ;
+									setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.accessToken));
+									setLocalStorageItem('TenantId', resp.data.entity.tenant);
+									setLocalStorageItem('accessTokenId', JSON.stringify(resp.data.entity.accessToken));
+									setLocalStorageItem('isSSO', resp.data.entity.isSSO);
+									setLocalStorageItem('subDomain', resp.data.entity.subDomain);
+									setLocalStorageItem('isResetLink', emailID);
 
-								if (impersonateUserDetail == '') {
-									if (isAuthUserValidate === false) {
-										props.history.push('/custom-login');
+									if (impersonateUserDetail == '') {
+										if (isAuthUserValidate === false) {
+											props.history.push('/custom-login');
+										} else {
+											// redirect anonymous user to login page
+											instance.loginRedirect(loginRequestForSignIn).catch((error) => {
+												console.log(error);
+											});
+										}
 									} else {
-										// redirect anonymous user to login page
 										instance.loginRedirect(loginRequestForSignIn).catch((error) => {
 											console.log(error);
 										});
 									}
 								} else {
-									instance.loginRedirect(loginRequestForSignIn).catch((error) => {
-										console.log(error);
+									enqueueSnackbar(resp.data.messageList.TenantId, {
+										variant: 'error',
+										autoHideDuration: 5000,
 									});
 								}
 							});
@@ -282,40 +289,47 @@ export default function Login(props) {
 						emaiId: emailID,
 					})
 					.then((resp) => {
-						//avoid multiple calls
-						console.log('resp=>', resp);
-						setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.accessToken));
-						setLocalStorageItem('TenantId', resp.data.entity.tenant);
-						setLocalStorageItem('accessTokenId', JSON.stringify(resp.data.entity.accessToken));
+						if (resp.data.isSuccess) {
+							//avoid multiple calls
+							console.log('resp=>', resp);
+							setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.accessToken));
+							setLocalStorageItem('TenantId', resp.data.entity.tenant);
+							setLocalStorageItem('accessTokenId', JSON.stringify(resp.data.entity.accessToken));
 
-						setLocalStorageItem('isSSO', resp.data.entity.isSSO);
-						setLocalStorageItem('subDomain', resp.data.entity.subDomain);
+							setLocalStorageItem('isSSO', resp.data.entity.isSSO);
+							setLocalStorageItem('subDomain', resp.data.entity.subDomain);
 
-						const isAuthUserValidate = resp.data.entity.isAuthenticated;
-						const isAuthUserIsSSO = resp.data.entity.isSSO;
+							const isAuthUserValidate = resp.data.entity.isAuthenticated;
+							const isAuthUserIsSSO = resp.data.entity.isSSO;
 
-						if (impersonateUserDetail === '') {
-							if (isAuthUserIsSSO === true) {
-								props.history.push('/custom-login');
-							} else if (isAuthUserIsSSO === true) {
-								props.history.push('/reset-password');
+							if (impersonateUserDetail === '') {
+								if (isAuthUserIsSSO === true) {
+									props.history.push('/custom-login');
+								} else if (isAuthUserIsSSO === true) {
+									props.history.push('/reset-password');
+								} else {
+									props.history.push('/custom-login');
+								}
 							} else {
-								props.history.push('/custom-login');
+								if (decPassword == null) {
+									if (isAuthUserValidate === true && decForgetPass == null) {
+										props.history.push('/custom-login');
+									} else {
+										props.history.push('/reset-password');
+									}
+								} else {
+									if (resp.data.entity.isSSO === true) {
+										// alert(resp.data.entity.isSSO);
+									} else {
+										handleLogin('DBLogin');
+									}
+								}
 							}
 						} else {
-							if (decPassword == null) {
-								if (isAuthUserValidate === true && decForgetPass == null) {
-									props.history.push('/custom-login');
-								} else {
-									props.history.push('/reset-password');
-								}
-							} else {
-								if (resp.data.entity.isSSO === true) {
-									// alert(resp.data.entity.isSSO);
-								} else {
-									handleLogin('DBLogin');
-								}
-							}
+							enqueueSnackbar(resp.data.messageList.TenantId, {
+								variant: 'error',
+								autoHideDuration: 5000,
+							});
 						}
 					});
 			} catch (err) {
