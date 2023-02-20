@@ -15,6 +15,7 @@ import {
 	performanceAssessmentQuickStatusReportAPI,
 	performanceAssessmentDetailedStatusReportAPI,
 	userListReportAPI,
+	updateUserForceLogoutAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -373,5 +374,12 @@ export const globalTaskDrawer = (globalTaskDrawerOpen, globalTaskAutoFocus) => {
 		type: actionTypes.GLOBAL_TASK_DRAWER,
 		globalTaskDrawerOpen,
 		globalTaskAutoFocus,
+	};
+};
+
+/** User Force Logout */
+export const updateUserForceLogout = (data) => {
+	return () => {
+		return updateUserForceLogoutAPI(data);
 	};
 };
