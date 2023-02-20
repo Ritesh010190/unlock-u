@@ -33,7 +33,7 @@ import { NumbersIcon, PercentageIcon } from '../../config/svg/MyGoalSvg';
 import _ from 'lodash';
 import CircularProgress from './CircularProgress';
 import { NumberFormatComponent } from '../Common/NumberFormat';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { OKRButton } from '../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../config/svg/Action';
 import SfEditor from '../Admin/CommonComponent/SfEditor/SfEditor';
@@ -80,6 +80,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const [notesContent, setNotesContent] = React.useState<string>('');
 	const [krConfidence, setKrConfidence] = React.useState<number>(okr.confidenceId);
 	const progressUnsavedRef = useRef<any>(null);
+	const isActiveProgressPopper = getLocalStorageItem('activeProgressPopper') || false;
 
 	useEffect(() => {
 		setKrConfidence(okr.confidenceId);
@@ -161,6 +162,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		if (showEditLoader.id === 0) {
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
+			if (isActiveProgressPopper) {
+				removeLocalStorageItem('activeProgressPopper');
+			}
 		}
 	}, [showEditLoader]);
 
@@ -213,9 +217,19 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		// setProgressValue(0);
 		setAnchorEl(null);
 		setOpenProgressDetail(false);
+		if (isActiveProgressPopper) {
+			removeLocalStorageItem('activeProgressPopper');
+		}
 	};
-
-	const handleCloseProgressPopper = (event: any, type: number) => {
+	const handlePopperScroll = (event: any, elementId: any) => {
+		setTimeout(function () {
+			let element = document.getElementById(elementId);
+			if (element) {
+				element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+			}
+		}, 100);
+	};
+	const handleCloseProgressPopper = (event: any, typeNumber: number) => {
 		let currentId;
 		if (event) {
 			currentId = event.target?.lastChild?.className || null;
@@ -224,12 +238,15 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		}
 		// if (currentId !== 'tribute-container') {
 		// }
-		if (type !== 1 && (notesContent || isProgressUpdated)) {
+		if (typeNumber !== 1 && (notesContent || isProgressUpdated)) {
 			setIsProgressUpdated(true);
 			setProgressEdited(true);
 		} else {
 			setAnchorEl(null);
 			setOpenProgressDetail(false);
+			if (isActiveProgressPopper) {
+				removeLocalStorageItem('activeProgressPopper');
+			}
 			setNotesContent('');
 			setIsProgressUpdated(false);
 			setProgressEdited(false);
@@ -395,6 +412,9 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			if (Boolean(response) && response.data.status === 200) {
 				setAnchorEl(null);
 				setOpenProgressDetail(false);
+				if (isActiveProgressPopper) {
+					removeLocalStorageItem('activeProgressPopper');
+				}
 				setNotesContent('');
 				showCoversationLoader(false);
 				setShowNotes(false);
@@ -1195,7 +1215,13 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				className={`kr-progress not-accepted-progress ${
 					props.userSelectedCycle?.cycleStatus === Enums.FUTURE_CYCLE_ID && 'future-progress'
 				} ${props.userSelectedCycle?.cycleStatus === Enums.PAST_CYCLE_ID && 'past-progress'}`}
-				onClick={handleToggle}
+				onClick={(e: any) => {
+					handleToggle(e);
+					if (type === 'kr') {
+						setLocalStorageItem('activeProgressPopper', 'true');
+						handlePopperScroll(e, `kr-popper-${okr.goalKeyId || okr.krId}`);
+					}
+				}}
 				// onMouseEnter={() => setShowTime(false)}
 				// onMouseLeave={() => setShowTime(true)}
 				id={`kr-progress-${okr.goalKeyId || okr.krId}`}
@@ -1839,15 +1865,27 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					{
 						<Fragment>
 							{getActionableProgressScore()}
-							<Popper className='popper-progress-bar' open={openProgressDetail} anchorEl={anchorEl} placement='bottom'>
-								{({ TransitionProps }) => (
-									<Grow {...TransitionProps}>
-										<ClickAwayListener onClickAway={handleClose}>
-											{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
-										</ClickAwayListener>
-									</Grow>
-								)}
-							</Popper>
+							{openProgressDetail && (
+								<Popper
+									className='popper-progress-bar popper-progress-bar-bottom'
+									open={openProgressDetail}
+									anchorEl={anchorEl}
+									placement='bottom-end'
+									container={anchorEl}
+									modifiers={{
+										applyStyle: { enabled: true, gpuAcceleration: false },
+									}}
+									id={`kr-popper-${okr.goalKeyId || okr.krId}`}
+								>
+									{({ TransitionProps }) => (
+										<Grow {...TransitionProps}>
+											<ClickAwayListener onClickAway={handleClose}>
+												{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
+											</ClickAwayListener>
+										</Grow>
+									)}
+								</Popper>
+							)}
 						</Fragment>
 					}
 				</Fragment>
@@ -1856,23 +1894,32 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					{userDetail.employeeId === okr.owner ? (
 						<Fragment>
 							{getActionableProgressScore()}
-							<Popper
-								// className='popper-progress-bar'
-								open={isScoreLocked ? false : openProgressDetail}
-								anchorEl={anchorEl}
-								placement='bottom'
-								transition
-								ref={progressUnsavedRef}
-								className={`popper-progress-bar ${progressEdited ? 'progress-popper-unsaved' : ''}`}
-							>
-								{({ TransitionProps }) => (
-									<Grow {...TransitionProps}>
-										<ClickAwayListener onClickAway={handleClose}>
-											{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
-										</ClickAwayListener>
-									</Grow>
-								)}
-							</Popper>
+							{openProgressDetail && (
+								<Popper
+									// className='popper-progress-bar'
+									open={isScoreLocked ? false : openProgressDetail}
+									anchorEl={anchorEl}
+									placement='bottom-end'
+									transition
+									ref={progressUnsavedRef}
+									className={`popper-progress-bar popper-progress-bar-bottom ${
+										progressEdited ? 'progress-popper-unsaved' : ''
+									}`}
+									container={anchorEl}
+									modifiers={{
+										applyStyle: { enabled: true, gpuAcceleration: false },
+									}}
+									id={`kr-popper-${okr.goalKeyId || okr.krId}`}
+								>
+									{({ TransitionProps }) => (
+										<Grow {...TransitionProps}>
+											<ClickAwayListener onClickAway={handleClose}>
+												{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
+											</ClickAwayListener>
+										</Grow>
+									)}
+								</Popper>
+							)}
 						</Fragment>
 					) : (
 						<Box
@@ -1936,22 +1983,31 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 					) : (
 						<Fragment>
 							{getActionableProgressScore()}
-							<Popper
-								open={isScoreLocked ? false : openProgressDetail}
-								anchorEl={anchorEl}
-								placement='bottom'
-								transition
-								ref={progressUnsavedRef}
-								className={`popper-progress-bar ${progressEdited ? 'progress-popper-unsaved' : ''}`}
-							>
-								{({ TransitionProps }) => (
-									<Grow {...TransitionProps}>
-										<ClickAwayListener onClickAway={(e) => handleCloseProgressPopper(e, 0)}>
-											{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
-										</ClickAwayListener>
-									</Grow>
-								)}
-							</Popper>
+							{openProgressDetail && (
+								<Popper
+									open={isScoreLocked ? false : openProgressDetail}
+									anchorEl={anchorEl || null}
+									placement='bottom-end'
+									transition
+									ref={progressUnsavedRef}
+									className={`popper-progress-bar popper-progress-bar-bottom ${
+										progressEdited ? 'progress-popper-unsaved' : ''
+									}`}
+									container={anchorEl}
+									modifiers={{
+										applyStyle: { enabled: true, gpuAcceleration: false },
+									}}
+									id={`kr-popper-${okr.goalKeyId || okr.krId}`}
+								>
+									{({ TransitionProps }) => (
+										<Grow {...TransitionProps}>
+											<ClickAwayListener onClickAway={(e) => handleCloseProgressPopper(e, 0)}>
+												{isScoreLocked ? getNonActionableProgressBar() : getActionableProgressBar()}
+											</ClickAwayListener>
+										</Grow>
+									)}
+								</Popper>
+							)}
 						</Fragment>
 					)}
 				</Fragment>

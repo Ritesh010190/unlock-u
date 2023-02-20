@@ -215,6 +215,7 @@
 				.kr-progress {
 					width: 100%;
 					max-width: calc(100% - 39px);
+					position: relative;
 					&.not-accepted-progress,
 					&.orphan-kr-progress {
 						padding: 0;
@@ -1328,6 +1329,9 @@
 			&.ck-editor__main {
 				> .ck-content {
 					@include border-radius(6px!important);
+					min-height: 100px !important;
+					max-height: 130px !important;
+					cursor: text;
 				}
 			}
 		}
@@ -1420,6 +1424,8 @@
 					height: 6px;
 					display: block;
 					margin: 0.25em 0;
+					width: 100%;
+					overflow: initial;
 					.MuiSlider-rail {
 						height: 6px;
 						opacity: 1;
@@ -1455,6 +1461,7 @@
 						background-image: url(../../../images/drag-bubble.svg);
 						background-repeat: no-repeat;
 						background-position: center;
+						opacity: 1;
 					}
 					&.show-blue-slider {
 						.MuiSlider-track {
@@ -1493,7 +1500,8 @@
 			}
 		}
 		.progress-input-area {
-			margin-bottom: 1.5em;
+			//margin-bottom: 1.5em;
+			margin-bottom: 15px;
 			@include flex;
 			.progress-link-icon {
 				width: 42px;
@@ -1570,9 +1578,9 @@
 		border-top: 1.5px solid $color-hover;
 		border-radius: 0 0 0.375em 0.375em;
 		button {
-			width: 35px;
-			height: 20px;
-			padding: 0.2em;
+			width: 35px !important;
+			height: 20px !important;
+			padding: 0.2em !important;
 			@include border-radius(20px);
 			vertical-align: top;
 			svg {
@@ -1606,6 +1614,12 @@
 	}
 	&.progress-popper-unsaved {
 		animation: mymove 0.75s 4;
+	}
+	&.popper-progress-bar-bottom {
+		top: 47px !important;
+		left: -84px !important;
+		//right: -80px !important;
+		z-index: 9999;
 	}
 }
 .welcome-wrap-content {

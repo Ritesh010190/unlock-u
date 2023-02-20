@@ -182,6 +182,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [openImportDrawer, setOpenImportDrawer] = useState<any>(false);
 	const [isKrAchievedKr, setIsKrAchievedKr] = useState<number>(0);
 	const dispatch = useDispatch();
+	const isActiveProgressPopper = getLocalStorageItem('activeProgressPopper') || false;
 
 	useEffect(() => {
 		if (isKrAchievedKr > 0) {
@@ -1123,7 +1124,7 @@ export const OkrListing: React.FC<any> = (props) => {
 														key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
 														draggableId={`draggable_${okr.goalObjectiveId}`}
 														index={index}
-														isDragDisabled={currentUser ? true : false}
+														isDragDisabled={currentUser || isActiveProgressPopper ? true : false}
 													>
 														{(provided: any, snapshot: any) => (
 															<Fragment>
