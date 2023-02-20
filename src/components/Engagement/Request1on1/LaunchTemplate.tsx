@@ -406,7 +406,9 @@ export const LaunchTemplate = (props: any) => {
 							<Collapse in={collapse} className='toggle-wrap-field'>
 								<Box className='launch-agenda-content'>
 									<Box className='long-text contributor-notes'>
-										<Box dangerouslySetInnerHTML={{ __html: formDetails?.oneToOneRemark || '' }}></Box>
+										<Box
+											dangerouslySetInnerHTML={{ __html: formDetails?.oneToOneRemark || 'No Agenda Mentioned' }}
+										></Box>
 									</Box>
 								</Box>
 							</Collapse>
@@ -616,9 +618,11 @@ export const LaunchTemplate = (props: any) => {
 				</Box>
 				<Box className='launch-template-row launch-template-btn-action'>
 					<Box>
-						<Typography variant='h6' className='font-weight-normal'>Note: You can modify tasks and notes multiple time</Typography>
 						<Typography variant='h6' className='font-weight-normal'>
-							Both the participants in 1-on-1 will be able to see each other's tasks and notes, expect the private note.
+							{t('noteLaunchHead')}
+						</Typography>
+						<Typography variant='h6' className='font-weight-normal'>
+							{t('noteLaunchSubHead')}
 						</Typography>
 					</Box>
 					<Box>

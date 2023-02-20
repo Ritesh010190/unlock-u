@@ -27,7 +27,12 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 		curCycleData,
 		handleDueDateChangeInList,
 	} = props;
-
+	// const [loadTask, setLoadTask] = React.useState<boolean>(false);
+	// React.useEffect(() => {
+	// 	setTimeout(() => {
+	// 		setLoadTask(task);
+	// 	}, 800);
+	// });
 	return (
 		<Box className={`accomplish-task ${task.isCompleted && task.disabled ? 'edit-mode' : ''}`}>
 			<Box className='one-on-one-task-row'>

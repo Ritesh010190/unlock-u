@@ -619,6 +619,7 @@ export const Request1on1 = (props: any) => {
 		return details;
 	};
 	const handleClickRequestOneOnOneLaunch = async (e: any, record: any) => {
+		setModalProps({ open: false, type: '', message: '', details: '' });
 		try {
 			if (record && record?.oneToOneDetailId) {
 				setLoader(true);
@@ -662,11 +663,19 @@ export const Request1on1 = (props: any) => {
 			});
 		}
 	};
-	const handleEditLaunch = (e: any, record: any) => {
+	const handleClickStartLaunch = (e: any, record: any) => {
 		setModalProps({
 			open: true,
-			type: 'requestEdit',
-			message: 'Are you sure you want to relaunch the meeting or edit the meeting notes?',
+			type: 'requestStartLaunch',
+			message: t('Are you sure you want to start the meeting?'),
+			details: record,
+		});
+	};
+	const handleClickEditLaunch = (e: any, record: any) => {
+		setModalProps({
+			open: true,
+			type: 'requestEditLaunch',
+			message: t('alertLaunchEdit'),
 			details: record,
 		});
 	};
@@ -732,8 +741,10 @@ export const Request1on1 = (props: any) => {
 				setIsFormEdited(false);
 
 				setModalProps({ open: false, type: '', message: '', details: '' });
-			} else if (modalProps?.type === 'requestEdit') {
+			} else if (modalProps?.type === 'requestEditLaunch') {
 				handleClickRequestOneOnOneEditLaunch(e, modalProps?.details);
+			} else if (modalProps?.type === 'requestStartLaunch') {
+				handleClickRequestOneOnOneLaunch(e, modalProps?.details);
 			}
 		} else {
 			setOneToOneUserError(staticErrorObject);
@@ -1423,7 +1434,8 @@ export const Request1on1 = (props: any) => {
 											handleClickRequestOneOnOneDelete={handleClickRequestOneOnOneDelete}
 											handleClickRequestOneOnOneLaunch={handleClickRequestOneOnOneLaunch}
 											handleClickRequestOneOnOneEditLaunch={handleClickRequestOneOnOneEditLaunch}
-											handleEditLaunch={handleEditLaunch}
+											handleClickEditLaunch={handleClickEditLaunch}
+											handleClickStartLaunch={handleClickStartLaunch}
 										/>
 									) : (
 										<Box className='user-no-record'>
@@ -1454,6 +1466,7 @@ export const Request1on1 = (props: any) => {
 												handleRequestOneOnOneCall={handleRequestOneOnOneCall}
 												handleQuickLaunchCall={handleQuickLaunchCall}
 												handleEmployeeClick={handleEmployeeClick}
+												handleClickStartLaunch={handleClickStartLaunch}
 											/>
 										</Box>
 									</Box>
