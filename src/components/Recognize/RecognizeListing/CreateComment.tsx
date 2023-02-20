@@ -231,7 +231,7 @@ export const CreateComment = (props: any) => {
 											<Typography>{commentsData.fullName}</Typography>
 											<Typography variant='h6' className='font-weight-normal'>
 												{commentsData.updatedOn ? getTime(commentsData.updatedOn) : getTime(commentsData.createdOn)}
-												{commentsData.IsEdited ? `(${t('editedLabel')})` : ''}
+												{commentsData.isEdited ? `(${t('editedLabel')})` : ''}
 											</Typography>
 										</Box>
 										<Box className='recog-post-head-right'>
