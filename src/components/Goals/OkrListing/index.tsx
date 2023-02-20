@@ -48,6 +48,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
 import AlignmentMap from '../../../containers/AlignmentMap';
 import Header from '../../../containers/Header';
+import { Poc1Chart } from '../../POC1/Poc1Chart';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2399,7 +2400,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 							<OkrTabPanel value={tabValue} index={6}>
 								<Box className='pad-container'>
-									<Typography>POC 1</Typography>
+									<Poc1Chart {...props} isOrgDashboard={true} />
 								</Box>
 							</OkrTabPanel>
 
