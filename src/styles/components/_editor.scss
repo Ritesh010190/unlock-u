@@ -418,3 +418,23 @@
 		}
 	}
 }
+
+/**editor line css **/
+.editor-fifteen-line {
+	.ck {
+		&.ck-editor__main {
+			> .ck-content {
+				max-height: 362px !important;
+			}
+		}
+	}
+}
+.editor-five-line {
+	.ck {
+		&.ck-editor__main {
+			> .ck-content {
+				max-height: 138px !important;
+			}
+		}
+	}
+}
