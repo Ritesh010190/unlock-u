@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment, useState, useEffect, useRef } from 'react';
 import { Box, InputAdornment, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
@@ -35,6 +35,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 		handleDueDateChangeInList,
 		handleCancelUpdate,
 		handleTaskUpdate,
+		taskListHeight,
 	} = props;
 	const { t } = useTranslation();
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
@@ -183,47 +184,54 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 							</Typography>
 						</Box>
 					</Box>
-					{formDetails?.tasksDetails?.myTasks.map((record: any, index: number) => (
-						<GenerateTaskList
-							t={t}
-							isOther={isOther}
-							task={record}
-							taskIndex={index}
-							startDateValue={startDateValue}
-							maxDateValue={maxDateValue}
-							curCycleData={curCycleData}
-							handleTaskOnEnterEdit={(e: any, task: any, taskIndex: number) =>
-								handleTaskOnEnterEdit(e, task, taskIndex, formDetails?.tasksDetails?.myTasks)
-							}
-							handleTaskUpdate={handleTaskUpdate}
-							handleCancelUpdate={(e: any, taskIndex: number) =>
-								handleCancelUpdate(e, taskIndex, formDetails?.tasksDetails?.myTasks)
-							}
-							handleBlurTask={(e: any, taskIndex: number) =>
-								handleBlurTask(e, taskIndex, formDetails?.tasksDetails?.myTasks)
-							}
-							handleEditMode={(e: any, taskIndex: number) =>
-								handleEditMode(e, taskIndex, formDetails?.tasksDetails?.myTasks)
-							}
-							handleDeleteTask={(e: any) => {
-								handleDeleteTask(e, record, openLaunchForm?.details || formDetails);
-							}}
-							handleTaskChange={(e: any, taskIndex: number) =>
-								handleTaskChange(e, taskIndex, formDetails?.tasksDetails?.myTasks)
-							}
-							handleDueDateChangeInList={(e: any, taskIndex: number, dateRange: any) =>
-								handleDueDateChangeInList(e, taskIndex, dateRange, formDetails?.tasksDetails?.myTasks)
-							}
-							handleCompleteTask={(e: any) =>
-								handleCompleteTask(
-									e,
-									record,
-									formDetails?.tasksDetails?.myTasks,
-									openLaunchForm?.details || formDetails
-								)
-							}
-						/>
-					))}
+					<Box
+						className={`task-list-wrap task-list-self ${
+							formDetails?.tasksDetails?.myTasks && formDetails?.tasksDetails?.myTasks.length > 5 ? 'scroll-active' : ''
+						}`}
+						style={{ maxHeight: taskListHeight.myHeight }}
+					>
+						{formDetails?.tasksDetails?.myTasks.map((record: any, index: number) => (
+							<GenerateTaskList
+								t={t}
+								isOther={isOther}
+								task={record}
+								taskIndex={index}
+								startDateValue={startDateValue}
+								maxDateValue={maxDateValue}
+								curCycleData={curCycleData}
+								handleTaskOnEnterEdit={(e: any, task: any, taskIndex: number) =>
+									handleTaskOnEnterEdit(e, task, taskIndex, formDetails?.tasksDetails?.myTasks)
+								}
+								handleTaskUpdate={handleTaskUpdate}
+								handleCancelUpdate={(e: any, taskIndex: number) =>
+									handleCancelUpdate(e, taskIndex, formDetails?.tasksDetails?.myTasks)
+								}
+								handleBlurTask={(e: any, taskIndex: number) =>
+									handleBlurTask(e, taskIndex, formDetails?.tasksDetails?.myTasks)
+								}
+								handleEditMode={(e: any, taskIndex: number) =>
+									handleEditMode(e, taskIndex, formDetails?.tasksDetails?.myTasks)
+								}
+								handleDeleteTask={(e: any) => {
+									handleDeleteTask(e, record, openLaunchForm?.details || formDetails);
+								}}
+								handleTaskChange={(e: any, taskIndex: number) =>
+									handleTaskChange(e, taskIndex, formDetails?.tasksDetails?.myTasks)
+								}
+								handleDueDateChangeInList={(e: any, taskIndex: number, dateRange: any) =>
+									handleDueDateChangeInList(e, taskIndex, dateRange, formDetails?.tasksDetails?.myTasks)
+								}
+								handleCompleteTask={(e: any) =>
+									handleCompleteTask(
+										e,
+										record,
+										formDetails?.tasksDetails?.myTasks,
+										openLaunchForm?.details || formDetails
+									)
+								}
+							/>
+						))}
+					</Box>
 				</>
 			) : (!isOther && !formDetails?.tasksDetails) ||
 			  (!isOther && formDetails?.tasksDetails?.myTasks && formDetails?.tasksDetails?.myTasks.length === 0) ? (
@@ -263,9 +271,18 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 							{/* <Typography variant='h6'>{t('taskCompletedText', { currentTask: 1, totalTask: 10 })}</Typography> */}
 						</Box>
 					</Box>
-					{formDetails?.tasksDetails?.otherTasks.map((record: any) => (
-						<GenerateTaskList t={t} isOther={isOther} task={record} />
-					))}
+					<Box
+						className={`task-list-wrap task-list-wrap-other ${
+							formDetails?.tasksDetails?.otherTasks && formDetails?.tasksDetails?.otherTasks.length > 5
+								? 'scroll-active'
+								: ''
+						}`}
+						style={{ maxHeight: taskListHeight.otherHeight }}
+					>
+						{formDetails?.tasksDetails?.otherTasks.map((record: any) => (
+							<GenerateTaskList t={t} isOther={isOther} task={record} />
+						))}
+					</Box>
 				</>
 			) : (isOther && !formDetails?.tasksDetails) ||
 			  (isOther && formDetails?.tasksDetails?.otherTasks && formDetails?.tasksDetails?.otherTasks.length === 0) ? (

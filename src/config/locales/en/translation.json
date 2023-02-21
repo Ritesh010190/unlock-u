@@ -1262,7 +1262,7 @@
 	"agendaLabel":"Agenda",
 	"writeAgendaLabel":"Write Agenda",
 	"writeNotes":"Write Notes",
-	"privateNotes":"Your Private Notes",
+	"privateNotes":"Private Notes",
 	"requested1on1withYou":"Requested 1-on-1 with you",
 	"youRequested1on1":"You Requested 1-on-1",
 	"vsSelf": "Vs Self Assessment",
@@ -1391,5 +1391,9 @@
 	"aspirationalOKRs":"Aspirational OKRs",
 	"recognizedBy":"Recognized by",
 	"recognizedTo":"Recognized to",
-	"selectBadge":"Select Badge"
+	"selectBadge":"Select Badge",
+	"noteLaunchHead":"Note: You can modify tasks and notes multiple time",
+	"noteLaunchSubHead":"Both the participants in 1-on-1 will be able to see each other's tasks and notes, expect the private note.",
+	"alertLaunchEdit":"Are you sure you want to relaunch the meeting or edit the meeting notes?",
+	"alertLaunchStart":"Are you sure you want to start the meeting?"
 }
