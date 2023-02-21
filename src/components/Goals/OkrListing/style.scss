@@ -1400,7 +1400,7 @@
 		}
 	}
 	.popup-progress-top {
-		padding: 20px;
+		padding: 15px 20px;
 		background: $color-white;
 		@include border-radius(0.375em 0.375em 0 0);
 		.popup-progress-box {
@@ -1571,7 +1571,7 @@
 		}
 	}
 	.progress-popup-actions {
-		padding: 10px 20px;
+		padding: 7px 20px;
 		@include flex;
 		@include justify-content(flex-end);
 		background-color: $color-bg-teamstag;
