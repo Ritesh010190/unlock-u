@@ -1,9 +1,9 @@
-import React, { Fragment, useState, useEffect } from 'react';
-import { Avatar, Box, FormLabel, TextField, Typography } from '@material-ui/core';
+import React, { Fragment, useState, useEffect, useRef } from 'react';
+import { Avatar, Box, Collapse, FormLabel, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/engagement/one-on-one.scss';
 import { ErrorIcon, TitleIcon } from '../../../config/svg/formElementIcons';
-import { DocumentIcon } from '../../../config/svg/CommonSvgIcon';
+import { AddIconSvg, DashIcon, DocumentIcon } from '../../../config/svg/CommonSvgIcon';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
 import { formatOneOnOneRequestDate, getMonthDateYear, getUserName } from '../../../config/utils';
@@ -51,6 +51,29 @@ export const LaunchTemplate = (props: any) => {
 	const [taskDueDateError, setTaskDueDateError] = useState<any>(staticErrorObj);
 	const [taskNameError, setTaskNameError] = useState<any>(staticErrorObj);
 	const [openDeleteDialog, setOpenDeleteDialog] = useState<any>({ open: false, details: null });
+	const [collapse, setCollapse] = useState<boolean>(true);
+	const [collapsePrivate, setCollapsePrivate] = useState<boolean>(false);
+	const [taskListHeight, setTaskListHeight] = useState<any>({ myHeight: null, otherHeight: null });
+	const [otherTaskListHeight, setOtherTaskListHeight] = useState<any>({ myHeight: null, otherHeight: null });
+
+	useEffect(() => {
+		const { myTasks, otherTasks } = formDetails?.tasksDetails || {};
+		if (otherTasks && otherTasks.length > 5) {
+			const element = document.querySelectorAll('.task-list-wrap-other .accomplish-task');
+			//setTimeout(() => {
+			const details = handleTaskListingHeight(element, 'other');
+			setOtherTaskListHeight(details);
+			//}, 100);
+		}
+
+		if (myTasks && myTasks.length > 5) {
+			const element = document.querySelectorAll('.task-list-self .accomplish-task');
+			//setTimeout(() => {
+			const details = handleTaskListingHeight(element, 'my');
+			setTaskListHeight(details);
+			//}, 100);
+		}
+	}, [formDetails]);
 
 	useEffect(() => {
 		if (openLaunchForm && openLaunchForm?.open && openLaunchForm?.details) {
@@ -303,10 +326,42 @@ export const LaunchTemplate = (props: any) => {
 		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 	};
 
+	const handleToggle = (toggleType: any) => {
+		if (toggleType === 'PrivateNoteToggle') {
+			setCollapsePrivate(!collapsePrivate);
+		} else {
+			setCollapse(!collapse);
+		}
+	};
+
+	const handleTaskListingHeight = (element: any, taskType: string) => {
+		let newHeight = 0;
+		let details: any = { myHeight: null, otherHeight: null };
+		element &&
+			element.length > 0 &&
+			element.forEach((item: any, index: any) => {
+				if (index < 5) {
+					newHeight = newHeight + item.clientHeight;
+				}
+				if (index === 5) {
+					if (taskType === 'my') {
+						details.myHeight = newHeight + 10;
+					}
+					if (taskType === 'other') {
+						details.otherHeight = newHeight + 10;
+					}
+				} else if (index < 5) {
+					setTaskListHeight({ myHeight: null, otherHeight: null });
+					details = { myHeight: null, otherHeight: null };
+				}
+			});
+
+		return details;
+	};
 	return (
 		<>
 			<Box className='launch-template'>
-				<Box className='launch-template-row'>
+				<Box className='launch-template-row first-row'>
 					<TextField
 						fullWidth
 						className={`helperText-bottom ${openLaunchForm?.details?.isReciver ? 'disabled-title' : ''}`}
@@ -339,35 +394,47 @@ export const LaunchTemplate = (props: any) => {
 						}}
 					/>
 				</Box>
-				<Box className='launch-template-row'>
+				<Box className='launch-template-row '>
 					{openLaunchForm?.details?.isReciver ? (
 						<>
-							<FormLabel className='disabled-label'>
-								<DocumentIcon /> {t('agendaLabel')}
-							</FormLabel>
-							<Box className='launch-agenda-content'>
-								<Box className='long-text contributor-notes'>
-									<Box dangerouslySetInnerHTML={{ __html: formDetails?.oneToOneRemark || '' }}></Box>
+							<OKRButton
+								className='btn-toggle'
+								text={t('agendaLabel')}
+								icon={collapse ? <DashIcon /> : <AddIconSvg />}
+								handleClick={() => handleToggle('AgendaToggle')}
+							/>
+							<Collapse in={collapse} className='toggle-wrap-field'>
+								<Box className='launch-agenda-content'>
+									<Box className='long-text contributor-notes'>
+										<Box
+											dangerouslySetInnerHTML={{ __html: formDetails?.oneToOneRemark || 'No Agenda Mentioned' }}
+										></Box>
+									</Box>
 								</Box>
-							</Box>
+							</Collapse>
 						</>
 					) : (
 						<>
-							<FormLabel>
-								<DocumentIcon /> {t('agendaLabel')}
-							</FormLabel>
-							<CkEditor
-								{...props}
-								className={'inactive' || ''}
-								value={formDetails?.oneToOneRemark || ''}
-								skipBlankCheck={true}
-								handleEditorChange={(value: string) => {
-									handleAgendaChange(value, 'oneToOneRemark');
-								}}
-								editorId={`requestOneOnOneAgendaOnLaunch`}
-								removedPlugins={roleRemovePlugin}
-								placeHolderText={t('writeAgendaLabel')}
+							<OKRButton
+								className='btn-toggle'
+								text={t('agendaLabel')}
+								icon={collapse ? <DashIcon /> : <AddIconSvg />}
+								handleClick={() => handleToggle('AgendaToggle')}
 							/>
+							<Collapse in={collapse} className='toggle-wrap-field editor-five-line'>
+								<CkEditor
+									{...props}
+									className={'inactive' || ''}
+									value={formDetails?.oneToOneRemark || ''}
+									skipBlankCheck={true}
+									handleEditorChange={(value: string) => {
+										handleAgendaChange(value, 'oneToOneRemark');
+									}}
+									editorId={`requestOneOnOneAgendaOnLaunch`}
+									removedPlugins={roleRemovePlugin}
+									placeHolderText={t('writeAgendaLabel')}
+								/>
+							</Collapse>
 						</>
 					)}
 				</Box>
@@ -436,7 +503,7 @@ export const LaunchTemplate = (props: any) => {
 					</Box>
 					<Box className='user-content white-box'>
 						<Box className='user-col'>
-							<Box className={`user-content-row one-on-one-task `}>
+							<Box className={`user-content-row one-on-one-task task-row-scroll`}>
 								<Typography variant='h4'>{t('tasksLabel')}</Typography>
 								<OneOnOneTaskList
 									openLaunchForm={openLaunchForm}
@@ -459,9 +526,10 @@ export const LaunchTemplate = (props: any) => {
 									handleCancelUpdate={handleCancelUpdate}
 									handleTaskUpdate={handleTaskUpdate}
 									handleDueDateChangeInList={handleDueDateChangeInList}
+									taskListHeight={taskListHeight}
 								/>
 							</Box>
-							<Box className='user-content-row'>
+							<Box className='user-content-row editor-fifteen-line'>
 								<Typography variant='h4'>{t('notesLabel')}</Typography>
 								<CkEditor
 									{...props}
@@ -476,26 +544,38 @@ export const LaunchTemplate = (props: any) => {
 									placeHolderText={t('writeNotes')}
 								/>
 							</Box>
-							<Box className='user-content-row'>
-								<Typography variant='h4'>{t('privateNotes')}</Typography>
-								<CkEditor
-									{...props}
-									className={'inactive' || ''}
-									value={formDetails?.oneToOnePrivateNotes || ''}
-									skipBlankCheck={true}
-									handleEditorChange={(value: string) => {
-										handleAgendaChange(value, 'oneToOnePrivateNotes');
-									}}
-									editorId={`oneToOnePrivateNotes`}
-									removedPlugins={roleRemovePlugin}
-									placeHolderText={t('writeNotes')}
+							<Box className={`user-content-row ${collapsePrivate ? 'open-private-notes' : 'collapsed-private-notes'}`}>
+								<OKRButton
+									className='btn-toggle'
+									text={t('privateNotes')}
+									icon={collapsePrivate ? <DashIcon /> : <AddIconSvg />}
+									handleClick={() => handleToggle('PrivateNoteToggle')}
 								/>
+								<Collapse in={collapsePrivate} className='toggle-wrap-field editor-fifteen-line'>
+									<CkEditor
+										{...props}
+										className={'inactive' || ''}
+										value={formDetails?.oneToOnePrivateNotes || ''}
+										skipBlankCheck={true}
+										handleEditorChange={(value: string) => {
+											handleAgendaChange(value, 'oneToOnePrivateNotes');
+										}}
+										editorId={`oneToOnePrivateNotes`}
+										removedPlugins={roleRemovePlugin}
+										placeHolderText={t('writeNotes')}
+									/>
+								</Collapse>
 							</Box>
 						</Box>
 						<Box className='user-col other-col'>
-							<Box className='user-content-row one-on-one-task'>
+							<Box className='user-content-row one-on-one-task task-row-scroll'>
 								<Typography variant='h4'>{t('tasksLabel')}</Typography>
-								<OneOnOneTaskList openLaunchForm={openLaunchForm} formDetails={formDetails} isOther={true} />
+								<OneOnOneTaskList
+									openLaunchForm={openLaunchForm}
+									formDetails={formDetails}
+									isOther={true}
+									taskListHeight={otherTaskListHeight}
+								/>
 							</Box>
 							{formDetails && formDetails?.otherNotes && formDetails?.otherNotes?.length > 0 ? (
 								<Box className='user-content-row'>
@@ -537,13 +617,23 @@ export const LaunchTemplate = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='launch-template-row launch-template-btn-action'>
-					<OKRButton handleClick={handleBackButtonOnClick} className={'btn-link'} text={t('cancelBtn')} />
-					<OKRButton
-						handleClick={handleSaveLaunchEditRequestClick}
-						className={'btn-primary'}
-						text={openLaunchForm?.type !== 'LaunchEdit' ? t('saveBtn') : t('update')}
-						disabled={loader}
-					/>
+					<Box>
+						<Typography variant='h6' className='font-weight-normal'>
+							{t('noteLaunchHead')}
+						</Typography>
+						<Typography variant='h6' className='font-weight-normal'>
+							{t('noteLaunchSubHead')}
+						</Typography>
+					</Box>
+					<Box>
+						<OKRButton handleClick={handleBackButtonOnClick} className={'btn-link'} text={t('cancelBtn')} />
+						<OKRButton
+							handleClick={handleSaveLaunchEditRequestClick}
+							className={'btn-primary'}
+							text={openLaunchForm?.type !== 'LaunchEdit' ? t('saveBtn') : t('update')}
+							disabled={loader}
+						/>
+					</Box>
 				</Box>
 			</Box>
 			{openDeleteDialog && openDeleteDialog?.open && (

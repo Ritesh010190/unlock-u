@@ -30,6 +30,8 @@ export const MeetingList = (props: any) => {
 		handleClickRequestOneOnOneDelete,
 		handleClickRequestOneOnOneLaunch,
 		handleClickRequestOneOnOneEditLaunch,
+		handleClickEditLaunch,
+		handleClickStartLaunch,
 	} = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
@@ -175,7 +177,7 @@ export const MeetingList = (props: any) => {
 											text={t('launch')}
 											icon={<MissionVisionIcon />}
 											title={t('launchTheMeeting')}
-											handleClick={(e: any) => handleClickRequestOneOnOneLaunch(e, item)}
+											handleClick={(e: any) => handleClickStartLaunch(e, item)}
 										/>
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
@@ -211,7 +213,7 @@ export const MeetingList = (props: any) => {
 											text={t('editLabel')}
 											icon={<EditTemplateIcon />}
 											title={t('EditMeeting')}
-											handleClick={(e: any) => handleClickRequestOneOnOneEditLaunch(e, item)}
+											handleClick={(e: any) => handleClickEditLaunch(e, item)}
 										/>
 										<PopperMenu
 											className={`user-menu-btn ${!item?.isReciver ? '' : 'disabled-button'}`}
