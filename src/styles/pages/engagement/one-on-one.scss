@@ -451,6 +451,15 @@
 		.custom-dropdown {
 			width: calc(100% - 90px);
 			margin-left: 10px;
+			.dropdown-button {
+				.team-name-txt {
+					text-overflow: ellipsis;
+					max-width: 88%;
+					overflow: hidden;
+					white-space: nowrap;
+					display: inline-block;
+				}
+			}
 		}
 	}
 	.team-member-list {
