@@ -72,7 +72,13 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 					<Box className={`custom-dropdown custom-type-dropdown-top ${open ? 'active' : ''}`}>
 						<OKRButton
 							className={'dropdown-button button-placeholder'}
-							text={selectedTeam?.teamName || ''}
+							text={
+								(
+									<>
+										<span className='team-name-txt'>{selectedTeam?.teamName}</span>
+									</>
+								) || ''
+							}
 							icon={<BottomArrowIcon />}
 							handleClick={() => handleClick()}
 						></OKRButton>
