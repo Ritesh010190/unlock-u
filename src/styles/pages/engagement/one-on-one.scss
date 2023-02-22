@@ -307,8 +307,9 @@
 		}
 		.user-content {
 			@include flex;
-			@include align-items(flex-start);
+			//	@include align-items(flex-start);
 			padding: 0px;
+			height: 100%;
 			.user-col {
 				width: 50%;
 				padding: 20px;
