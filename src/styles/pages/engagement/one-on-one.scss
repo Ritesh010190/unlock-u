@@ -251,6 +251,9 @@
 .launch-template {
 	.launch-template-row {
 		margin-bottom: 30px;
+		&.first-row {
+			margin-bottom: 15px;
+		}
 		&:last-child {
 			margin-bottom: 0px;
 		}
@@ -316,7 +319,7 @@
 			}
 			.user-content-row {
 				background: $color-bg-form;
-				padding: 30px;
+				padding: 20px 30px;
 				margin-bottom: 20px;
 				@include border-radius(6px);
 				h4 {
@@ -325,6 +328,32 @@
 				&:last-child {
 					margin-bottom: 0px;
 				}
+				&.task-row-scroll {
+					padding-left: 0px;
+					padding-right: 0px;
+					> h4,
+					.task-head-row,
+					.count-head {
+						padding-left: 30px;
+						padding-right: 30px;
+					}
+					.task-list-wrap {
+						padding-left: 30px;
+						padding-right: 30px;
+						&.scroll-active {
+							overflow-y: auto;
+							overflow-y: overlay;
+							@include custom-scrollbar;
+						}
+					}
+				}
+				&.collapsed-private-notes {
+					background: none;
+					padding: 10px 30px 20px;
+				}
+				&.open-private-notes {
+					padding: 10px 30px 20px;
+				}
 			}
 			.contributor-notes {
 				background: $color-white;
@@ -332,6 +361,18 @@
 				border: 1.4px solid rgba($color-input-field, 0.5);
 				@include border-radius(6px);
 				opacity: 0.7 !important;
+			}
+		}
+		.toggle-wrap-field {
+			.ck-editor-box {
+				margin-top: 0.625em;
+			}
+		}
+		.ck-editor-box {
+			.ck {
+				&.ck-editor {
+					box-shadow: none;
+				}
 			}
 		}
 	}
@@ -410,6 +451,15 @@
 		.custom-dropdown {
 			width: calc(100% - 90px);
 			margin-left: 10px;
+			.dropdown-button {
+				.team-name-txt {
+					text-overflow: ellipsis;
+					max-width: 88%;
+					overflow: hidden;
+					white-space: nowrap;
+					display: inline-block;
+				}
+			}
 		}
 	}
 	.team-member-list {
@@ -818,6 +868,7 @@
 					top: 5px;
 					@include transition(0.25s);
 					opacity: 0;
+					padding: 5px;
 					svg {
 						path {
 							fill: $color-primary1;
@@ -876,10 +927,14 @@
 }
 .launch-agenda-content {
 	background: $color-white;
-	padding: 20px;
+	padding: 8px 1em;
 	border: 1.4px solid rgba($color-input-field, 0.5);
 	@include border-radius(6px);
 	opacity: 0.7 !important;
+	margin-top: 0.625em;
+	max-height: 126px;
+	overflow: auto;
+	@include custom-scrollbar;
 }
 .disabled-label {
 	opacity: 0.7 !important;

@@ -433,6 +433,7 @@ export const RecognizeList = (props: any) => {
 														{recognizeData.updatedOn
 															? getTime(recognizeData.updatedOn)
 															: getTime(recognizeData.createdOn)}
+														{recognizeData.isEdited ? `(${t('editedLabel')})` : ''}
 													</Typography>
 												</Box>
 											</Box>
