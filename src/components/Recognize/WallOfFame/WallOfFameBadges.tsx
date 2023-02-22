@@ -21,6 +21,8 @@ import { getFameOfWallBadges, getRecognizationBadges } from '../../../action/rec
 import { formatFeedbackDate, getUserDetails, getUserName } from '../../../config/utils';
 import { OKRPopper } from '../../Common/OKRPopper';
 import { Skeleton } from '@material-ui/lab';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
+import NewIcon from '../../../images/newsvg.svg';
 
 export const FameBadgesWall = (props: any) => {
 	const { t } = useTranslation();
@@ -114,6 +116,17 @@ export const FameBadgesWall = (props: any) => {
 												}}
 												onMouseLeave={handleClose}
 											>
+												{item?.isNewBadge && (
+													<Box className='recognize-badge-new'>
+														<AnimatedIcon
+															className='add-user-img'
+															width='28'
+															type='image/svg+xml'
+															alt='New Badge'
+															imagePath={NewIcon}
+														/>
+													</Box>
+												)}
 												<Box className='recognize-badge-icon'>
 													<Badge
 														badgeContent={item.totalCount}
