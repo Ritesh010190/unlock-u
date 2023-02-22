@@ -1328,6 +1328,9 @@
 			&.ck-editor__main {
 				> .ck-content {
 					@include border-radius(6px!important);
+					min-height: 100px !important;
+					max-height: 130px !important;
+					cursor: text;
 				}
 			}
 		}
@@ -1396,7 +1399,7 @@
 		}
 	}
 	.popup-progress-top {
-		padding: 20px;
+		padding: 15px 20px;
 		background: $color-white;
 		@include border-radius(0.375em 0.375em 0 0);
 		.popup-progress-box {
@@ -1493,7 +1496,8 @@
 			}
 		}
 		.progress-input-area {
-			margin-bottom: 1.5em;
+			//margin-bottom: 1.5em;
+			margin-bottom: 15px;
 			@include flex;
 			.progress-link-icon {
 				width: 42px;
@@ -1563,16 +1567,16 @@
 		}
 	}
 	.progress-popup-actions {
-		padding: 10px 20px;
+		padding: 7px 20px;
 		@include flex;
 		@include justify-content(flex-end);
 		background-color: $color-bg-teamstag;
 		border-top: 1.5px solid $color-hover;
 		border-radius: 0 0 0.375em 0.375em;
 		button {
-			width: 35px;
-			height: 20px;
-			padding: 0.2em;
+			width: 35px !important;
+			height: 20px !important;
+			padding: 0.2em !important;
 			@include border-radius(20px);
 			vertical-align: top;
 			svg {
@@ -1606,6 +1610,9 @@
 	}
 	&.progress-popper-unsaved {
 		animation: mymove 0.75s 4;
+	}
+	&.popper-progress-bar-bottom {
+		margin-left: -5px;
 	}
 }
 .welcome-wrap-content {
