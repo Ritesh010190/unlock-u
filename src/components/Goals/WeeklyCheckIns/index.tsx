@@ -145,9 +145,12 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	}, [selectedUser]);
 
 	useEffect(() => {
-		dispatch(getKrListing());
+		if (selectedUser && selectedUser?.employeeId) {
+			let data = `empId=${selectedUser.employeeId}`;
+			dispatch(getKrListing(data));
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [props.dashboardCurrentTab]);
+	}, [props.dashboardCurrentTab, selectedUser]);
 
 	useEffect(() => {
 		if (selectedDate?.startDate) {
