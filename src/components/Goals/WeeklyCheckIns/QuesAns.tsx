@@ -421,7 +421,6 @@ export const QuesAns: React.FC<any> = (props) => {
 						<Box className='ques-and-action'>
 							<OKRButton
 								handleClick={(e) => {
-									setIsDataSaving(true);
 									setIsFormEdited(false);
 									handleCheckInUpdate();
 								}}

@@ -133,6 +133,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		props.showLoader(false);
 		if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
 			showApiMsgs(t('taskUpdate'), 'success');
+			setIsDataSaving(false);
 			// getAllTask();
 		}
 	};
@@ -160,6 +161,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				return item;
 			});
 			setAllTasks(updateTask);
+			setIsDataSaving(false);
 		} else {
 			const responseAPI = updateTaskResponse.data.messageList;
 			const keys = Object.keys(responseAPI);
@@ -258,6 +260,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		if (Boolean(response) && response.data.status === 200) {
 			showApiMsgs(t('taskAdded'), 'success');
 			setTaskText('');
+			setIsDataSaving(false);
 			props.isCheckinSubmitted();
 			props.fetchCheckInData();
 		} else {
@@ -288,6 +291,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		const deleteTaskResponse = await props.deleteTask(data);
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
 			props.showLoader(false);
+			setIsDataSaving(false);
 			setDeleteSelected({});
 			setOpenDeleteDialog({
 				...openDeleteDialog,
@@ -298,6 +302,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			props.fetchCheckInData();
 		} else {
 			showApiMsgs(t('someErrorOccurred'), 'error');
+			setIsDataSaving(false);
 		}
 	};
 
