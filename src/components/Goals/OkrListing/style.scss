@@ -1616,10 +1616,7 @@
 		animation: mymove 0.75s 4;
 	}
 	&.popper-progress-bar-bottom {
-		top: 47px !important;
-		left: -84px !important;
-		//right: -80px !important;
-		z-index: 9999;
+		margin-left: -5px;
 	}
 }
 .welcome-wrap-content {
