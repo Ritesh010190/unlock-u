@@ -68,9 +68,9 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const [isKRLinked, setIsKRLinked] = useState<boolean>(false);
 	const inputRef: any = useRef(null);
 
-	useEffect(() => {
-		dispatch(getKrListing());
-	}, [props.dashboardCurrentTab]);
+	// useEffect(() => {
+	// 	dispatch(getKrListing());
+	// }, [props.dashboardCurrentTab]);
 
 	useEffect(() => {
 		if (krList.length) {
