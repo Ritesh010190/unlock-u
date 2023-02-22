@@ -361,6 +361,9 @@
 				border: 1.4px solid rgba($color-input-field, 0.5);
 				@include border-radius(6px);
 				opacity: 0.7 !important;
+				max-height: 400px;
+				overflow: auto;
+				@include custom-scrollbar;
 			}
 		}
 		.toggle-wrap-field {
