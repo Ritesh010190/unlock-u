@@ -14,11 +14,18 @@ import {
 	Paper,
 	Popper,
 	Switch,
+	Tooltip,
 	Typography,
 } from '@material-ui/core';
 import '../../../styles/pages/recognize/recognition.scss';
 import { getFameOfWallBadges, getRecognizationBadges } from '../../../action/recognize';
-import { formatFeedbackDate, getUserDetails, getUserName } from '../../../config/utils';
+import {
+	formatFeedbackDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+	getUserName,
+} from '../../../config/utils';
 import { OKRPopper } from '../../Common/OKRPopper';
 import { Skeleton } from '@material-ui/lab';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
@@ -172,7 +179,43 @@ export const FameBadgesWall = (props: any) => {
 																						<Typography variant='subtitle2'>{fameUserData.emailId}</Typography>
 																					</Box>
 																				</Box>
-																				<Box className='recognize-badge-count'>{fameUserData.count}</Box>
+																				<Box className='badge-count-details'>
+																					{fameUserData?.teamId && fameUserData?.teamId > 0 ? (
+																						<Box className='user-team-info'>
+																							<Tooltip title={fameUserData?.teamName} arrow>
+																								<span>
+																									{fameUserData?.logoImagePath ? (
+																										<Avatar
+																											className='team-avatar'
+																											alt={fameUserData?.teamName}
+																											src={fameUserData?.logoImagePath}
+																										/>
+																									) : (
+																										<Avatar
+																											className='team-avatar'
+																											style={{
+																												backgroundColor: getRandomBackgroundColor(
+																													fameUserData?.backGroundColorCode
+																												),
+																												color: getRandomColor(fameUserData?.colorcode),
+																											}}
+																											src={fameUserData?.logoImagePath}
+																										>
+																											{getUserName({
+																												firstName: '',
+																												lastName: '',
+																												fullName: fameUserData?.teamName,
+																											})}
+																										</Avatar>
+																									)}
+																								</span>
+																							</Tooltip>
+																						</Box>
+																					) : (
+																						<></>
+																					)}
+																					<Box className='recognize-badge-count'>{fameUserData.count}</Box>
+																				</Box>
 																			</ListItem>
 																		);
 																	})}
