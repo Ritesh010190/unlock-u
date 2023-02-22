@@ -222,7 +222,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 			}
 		}, 100);
 	};
-	const handleCloseProgressPopper = (event: any, typeNumber: number) => {
+	const handleCloseProgressPopper = (event: any, type: number) => {
 		let currentId;
 		if (event) {
 			currentId = event.target?.lastChild?.className || null;
@@ -231,7 +231,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 		}
 		// if (currentId !== 'tribute-container') {
 		// }
-		if (typeNumber !== 1 && (notesContent || isProgressUpdated)) {
+		if (type !== 1 && (notesContent || isProgressUpdated)) {
 			setIsProgressUpdated(true);
 			setProgressEdited(true);
 		} else {
