@@ -46,13 +46,53 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 
 	const handleDrawerClose = (event: any, type: string) => {
 		if (type === 'exclude') {
+			let updatedData = {
+				raisedForId: [...excludedUseList?.raisedForId, ...localArrList?.raisedForId],
+				selectedUser: [...excludedUseList?.selectedUser, ...localArrList?.selectedUser],
+			};
+			const uniqueValue =
+				updatedData?.raisedForId && updatedData?.raisedForId.length
+					? Array.from(new Set([...updatedData.raisedForId]))
+					: [];
+			const finalData: any = [];
+			uniqueValue &&
+				uniqueValue.length &&
+				uniqueValue.forEach((item: any) => {
+					const data =
+						updatedData.selectedUser && updatedData.selectedUser.length
+							? updatedData.selectedUser.find((rec: any) => rec?.employeeId === item)
+							: null;
+					if (data) {
+						finalData.push({ ...data });
+					}
+				});
+			updatedData = {
+				raisedForId: [...uniqueValue],
+				selectedUser: [...finalData],
+			};
 			setIsPerformanceFormEdited(true);
-			setExcludedUseList(excludedUseList);
+			setExcludedUseList(updatedData);
 			setPerformanceFormData({
 				...performanceFormData,
-				excludedEmployeeId: excludedUseList?.raisedForId,
-				excludedUsersList: excludedUseList?.selectedUser,
+				excludedEmployeeId: updatedData?.raisedForId,
+				excludedUsersList: updatedData?.selectedUser,
 			});
+			/*if (excludedUseList?.selectedUser > localArrList?.selectedUser) {
+				setIsPerformanceFormEdited(true);
+				setExcludedUseList(excludedUseList);
+				setPerformanceFormData({
+					...performanceFormData,
+					excludedEmployeeId: excludedUseList?.raisedForId,
+					excludedUsersList: excludedUseList?.selectedUser,
+				});
+			} else {
+				setExcludedUseList(localArrList);
+				setPerformanceFormData({
+					...performanceFormData,
+					excludedEmployeeId: localArrList?.raisedForId,
+					excludedUsersList: localArrList?.selectedUser,
+				});
+			}*/
 		} else if (type === 'cancel' || type === 'close') {
 			setExcludedUseList(excludedUseList);
 		}
@@ -211,8 +251,6 @@ export const GeneralSettings: React.FC<any> = (props: any) => {
 						// 	?
 						excludedUseList && excludedUseList?.selectedUser && excludedUseList?.selectedUser.length > 0
 							? excludedUseList?.selectedUser.map((item: any) => item)
-							: performanceFormData?.excludedUsersList && performanceFormData?.excludedUsersList.length > 0
-							? performanceFormData?.excludedUsersList.map((item: any) => item)
 							: []
 						// : performanceFormData?.excludedUsersList &&
 						//   performanceFormData?.excludedUsersList.length > 0 &&

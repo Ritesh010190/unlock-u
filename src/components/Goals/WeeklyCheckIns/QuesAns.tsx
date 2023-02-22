@@ -251,7 +251,7 @@ export const QuesAns: React.FC<any> = (props) => {
 									{item.checkInPointsId === 1 ? (
 										<>
 											{props.isOldVersion ? (
-												<Box className='ques-ans-list-inner' key={index}>
+												<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
 													<Typography className='qa-list-index'>{index + 1}</Typography>
 													<Typography variant='h3' className='ques-head'>
 														{item.checkInPoints}
@@ -317,7 +317,7 @@ export const QuesAns: React.FC<any> = (props) => {
 													</Box>
 												</Box>
 											) : (
-												<Box className='ques-ans-list-inner' key={index}>
+												<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
 													<Typography className='qa-list-index'>{index + 1}</Typography>
 													<Box className='accomplish-ques-title'>
 														<Typography variant='h3'>{item.checkInPoints}</Typography>
@@ -341,7 +341,7 @@ export const QuesAns: React.FC<any> = (props) => {
 											)}
 										</>
 									) : (
-										<Box className='ques-ans-list-inner' key={index}>
+										<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
 											<Typography className='qa-list-index'>{index + 1}</Typography>
 											<Typography variant='h3' className='ques-head'>
 												{item.checkInPoints}

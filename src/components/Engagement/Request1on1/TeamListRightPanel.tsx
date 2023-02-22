@@ -8,6 +8,7 @@ import { RequestFeedbackAgain } from '../../../config/svg/PersonalFeedbackSvg';
 import NoTeamMemberImg from '../../../images/no-direct-reportees.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { getFullName, getMonthDateYear, getUserName } from '../../../config/utils';
+import AlertDialog from '../../Common/Dialog';
 
 export const TeamListRightPanel: React.FC<any> = (props: any) => {
 	const { oneOnOneTeamList, handleRequestOneOnOneCall, handleQuickLaunchCall, handleEmployeeClick } = props;
@@ -15,6 +16,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<Boolean>(false);
 	const [selectedTeam, setSelectedTeam] = useState<any>(null);
+	const [modalProps, setModalProps] = useState<any>({ open: false, type: '', message: '', details: '' });
 
 	useEffect(() => {
 		if (oneOnOneTeamList && oneOnOneTeamList.length > 0) {
@@ -36,6 +38,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 	const handleQuickLaunchClick = (event: any, empRecord: any) => {
 		event.preventDefault();
 		// console.log('handleQuickLaunchClick ==>', empRecord, selectedTeam);
+		setModalProps({ open: false, type: '', message: '', details: '' });
 		handleQuickLaunchCall(event, empRecord);
 	};
 	const handleRequestOneOnOneClick = (event: any, empRecord: any) => {
@@ -43,7 +46,24 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 		// console.log('handleRequestOneOnOneClick ==>', empRecord, selectedTeam);
 		handleRequestOneOnOneCall(event, empRecord);
 	};
-
+	const handleClickQuickLink = (e: any, record: any) => {
+		setModalProps({
+			open: true,
+			type: 'requestStartLaunch',
+			message: t('alertLaunchStart'),
+			details: record,
+		});
+	};
+	const handleCloseModal = async (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps?.type === 'requestStartLaunch') {
+				handleQuickLaunchClick(e, modalProps?.details);
+			}
+		} else {
+			setModalProps({ open: false, type: '', message: '', details: '' });
+		}
+	};
 	return (
 		<Box className={'team-list-right-panel'}>
 			{oneOnOneTeamList && oneOnOneTeamList.length > 0 ? (
@@ -52,7 +72,13 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 					<Box className={`custom-dropdown custom-type-dropdown-top ${open ? 'active' : ''}`}>
 						<OKRButton
 							className={'dropdown-button button-placeholder'}
-							text={selectedTeam?.teamName || ''}
+							text={
+								(
+									<>
+										<span className='team-name-txt'>{selectedTeam?.teamName}</span>
+									</>
+								) || ''
+							}
 							icon={<BottomArrowIcon />}
 							handleClick={() => handleClick()}
 						></OKRButton>
@@ -146,7 +172,7 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 										</ListItem>
 										<ListItem className='team-col2'>
 											<OKRButton
-												handleClick={(e: any) => handleQuickLaunchClick(e, item)}
+												handleClick={(e: any) => handleClickQuickLink(e, item)}
 												className={'icon-btn icon-btn-blue'}
 												icon={<MissionVisionIcon />}
 												title={t('quickLaunch')}
@@ -194,6 +220,15 @@ export const TeamListRightPanel: React.FC<any> = (props: any) => {
 					<></>
 				)}
 			</Box>
+			{modalProps && modalProps.open && (
+				<AlertDialog
+					module='PerformanceReviewList'
+					isCancel={false}
+					message={modalProps?.message || ''}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</Box>
 	);
 };
