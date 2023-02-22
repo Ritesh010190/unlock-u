@@ -215,7 +215,6 @@
 				.kr-progress {
 					width: 100%;
 					max-width: calc(100% - 39px);
-					position: relative;
 					&.not-accepted-progress,
 					&.orphan-kr-progress {
 						padding: 0;
@@ -1424,8 +1423,6 @@
 					height: 6px;
 					display: block;
 					margin: 0.25em 0;
-					width: 100%;
-					overflow: initial;
 					.MuiSlider-rail {
 						height: 6px;
 						opacity: 1;
@@ -1461,7 +1458,6 @@
 						background-image: url(../../../images/drag-bubble.svg);
 						background-repeat: no-repeat;
 						background-position: center;
-						opacity: 1;
 					}
 					&.show-blue-slider {
 						.MuiSlider-track {

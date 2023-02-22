@@ -1983,7 +1983,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 							{openProgressDetail && (
 								<Popper
 									open={isScoreLocked ? false : openProgressDetail}
-									anchorEl={anchorEl || null}
+									anchorEl={anchorEl}
 									placement='bottom'
 									transition
 									ref={progressUnsavedRef}
