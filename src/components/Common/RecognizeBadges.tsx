@@ -3,6 +3,8 @@ import { Avatar, Badge, Box, List, ListItem, Typography } from '@material-ui/cor
 import { useTranslation } from 'react-i18next';
 import { OKRPopper } from './OKRPopper';
 import { getUserName } from '../../config/utils';
+import NewIcon from '../../images/newsvg.svg';
+import { AnimatedIcon } from './AnimatedIcon';
 
 export const RecognizeBadges: React.FC<any> = (props) => {
 	const { icon, text, data } = props;
@@ -26,6 +28,11 @@ export const RecognizeBadges: React.FC<any> = (props) => {
 			onMouseEnter={handleOpen}
 			onMouseLeave={handleClose}
 		>
+			{data?.isNewBadge && (
+				<Box className='recognize-badge-new'>
+					<AnimatedIcon className='add-user-img' width='28' type='image/svg+xml' alt='New Badge' imagePath={NewIcon} />
+				</Box>
+			)}
 			<Box className='recognize-badge-icon'>
 				<Badge
 					badgeContent={data.totalCount || '0'}
