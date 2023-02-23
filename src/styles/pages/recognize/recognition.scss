@@ -697,6 +697,14 @@
 			flex: 0 1 calc(25% - 10px);
 			min-width: calc(25% - 10px);
 			max-width: calc(25% - 10px);
+			padding-top: 10px;
+			.recognize-badge-new {
+				position: absolute;
+				right: 4px;
+				top: -3px;
+				width: 28px;
+				height: 10px;
+			}
 		}
 	}
 	.welcome-content {
