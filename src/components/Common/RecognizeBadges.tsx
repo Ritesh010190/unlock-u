@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { Avatar, Badge, Box, List, ListItem, Typography } from '@material-ui/core';
+import { Avatar, Badge, Box, Chip, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRPopper } from './OKRPopper';
-import { getUserName } from '../../config/utils';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
+import NewIcon from '../../images/newsvg.svg';
+import { AnimatedIcon } from './AnimatedIcon';
 
 export const RecognizeBadges: React.FC<any> = (props) => {
 	const { icon, text, data } = props;
@@ -26,6 +28,11 @@ export const RecognizeBadges: React.FC<any> = (props) => {
 			onMouseEnter={handleOpen}
 			onMouseLeave={handleClose}
 		>
+			{data?.isNewBadge && (
+				<Box className='recognize-badge-new'>
+					<AnimatedIcon className='add-user-img' width='28' type='image/svg+xml' alt='New Badge' imagePath={NewIcon} />
+				</Box>
+			)}
 			<Box className='recognize-badge-icon'>
 				<Badge
 					badgeContent={data.totalCount || '0'}
@@ -70,7 +77,37 @@ export const RecognizeBadges: React.FC<any> = (props) => {
 														<Typography variant='subtitle2'>{user.emailId}</Typography>
 													</Box>
 												</Box>
-												<Box className='recognize-badge-count'>{user.count}</Box>
+												<Box className='badge-count-details'>
+													{user?.teamId && user?.teamId > 0 ? (
+														<Box className='user-team-info'>
+															<Tooltip title={user?.teamName} arrow>
+																<span>
+																	{user?.logoImagePath ? (
+																		<Avatar className='team-avatar' alt={user?.teamName} src={user?.logoImagePath} />
+																	) : (
+																		<Avatar
+																			className='team-avatar'
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(user?.backGroundColorCode),
+																				color: getRandomColor(user?.colorcode),
+																			}}
+																			src={user?.logoImagePath}
+																		>
+																			{getUserName({
+																				firstName: '',
+																				lastName: '',
+																				fullName: user?.teamName,
+																			})}
+																		</Avatar>
+																	)}
+																</span>
+															</Tooltip>
+														</Box>
+													) : (
+														<></>
+													)}
+													<Box className='recognize-badge-count'>{user.count}</Box>
+												</Box>
 											</ListItem>
 										))}
 									</List>
