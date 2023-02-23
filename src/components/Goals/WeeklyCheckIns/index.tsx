@@ -148,6 +148,14 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	}, [selectedUser]);
 
 	useEffect(() => {
+		if (selectedUser && selectedUser?.employeeId) {
+			let data = `empId=${selectedUser.employeeId}`;
+			dispatch(getKrListing(data));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [props.dashboardCurrentTab, selectedUser]);
+
+	useEffect(() => {
 		if (selectedDate?.startDate) {
 			if (!isCheckinPermission) {
 				setCheckInData([]);
@@ -176,12 +184,15 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				setViewToShow('noPermission');
 				showLoader(false);
 			} else {
-				showLoader(true);
-				setViewToShow('');
-				fetchCheckInData();
+				if (krListDataStatus === 'success' || krListDataStatus === 'failed') {
+					showLoader(true);
+					setViewToShow('');
+					fetchCheckInData();
+				}
 			}
 		}
-	}, [selectedDate]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedDate, krListDataStatus, krList]);
 
 	const handleSelectedReportee = (reporteeData: any) => {
 		let directReporteesData = reporteeData.map((item: any) => {
@@ -348,6 +359,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				let submitCheckIn = await updateCheckInData(setCheckInDataCopy);
 				showLoader(false);
 				if (submitCheckIn.data.status === Enums.STATUS_SUCCESS) {
+					setIsDataSaving(false);
 					handleAPImessages(submitCheckIn.data.messageList, 'success');
 					isCheckinSubmitted();
 					getCheckInDates();

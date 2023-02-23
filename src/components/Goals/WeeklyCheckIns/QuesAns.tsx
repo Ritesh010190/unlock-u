@@ -1,25 +1,22 @@
 import * as React from 'react';
 import { useState, useEffect, useRef } from 'react';
-import { Box, Typography, ClickAwayListener } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import NotYetCheckedIn from '../../../images/not-yet-checked-in.svg';
 import CheckInsMissed from '../../../images/check-ins-missed.svg';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
 import { Enums } from '../../../config/enums';
-import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
-import { toolbarNoSimleySettings, toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
-import moment from 'moment';
+// import SfEditor from '../../Admin/CommonComponent/SfEditor/SfEditor';
+// import { toolbarNoSimleySettings, toolbarTaggingSettings } from '../../Admin/CommonComponent/SfEditor/SfEditorEnum';
+// import moment from 'moment';
 import AlertDialog from '../../Common/Dialog';
 import CkEditor from '../../Common/CkEditor/CkEditor';
 import { WeeklyTasks } from './WeeklyTasks';
-import {
-	enableTaggingWithImage,
-	roleRemovePlugin,
-	weeklyChekinRemovePlugins,
-} from '../../Common/CkEditor/CkEditorEnums';
-import { ImportTaskIcon, RefreshIcon } from '../../../config/svg/CommonSvg';
-import { TickIcon } from '../../../config/svg/CommonSvgIcon';
+import { roleRemovePlugin } from '../../Common/CkEditor/CkEditorEnums';
+import { ImportTaskIcon } from '../../../config/svg/CommonSvg';
+// import { TickIcon } from '../../../config/svg/CommonSvgIcon';
+import { checkUnSavePopUpVisible } from '../../../config/utils';
 
 export const QuesAns: React.FC<any> = (props) => {
 	const {
@@ -35,22 +32,26 @@ export const QuesAns: React.FC<any> = (props) => {
 		selectedDate,
 		setIsDataSaving,
 		defaultCheckInData,
+		isDataSaving,
 	} = props;
 	const { t } = useTranslation();
 	const ref = useRef<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [isNewTaskEdited, setIsNewTaskEdited] = useState<boolean>(false);
+	const [isTaskEdited, setIsTaskEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
 	const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	const [openKrList, setOpenKrList] = useState<boolean>(false);
 	const [linkedKr, setLinkedKr] = useState<any>({});
 	const [questonSaving, setQuestonSaving] = useState<number>(-1);
 
-	// useEffect(() => {
-	// 	document.addEventListener('click', handleClickOutside, true);
-	// 	return () => {
-	// 		document.removeEventListener('click', handleClickOutside, true);
-	// 	};
-	// }, [isFormEdited]);
+	useEffect(() => {
+		document.addEventListener('click', handleClickOutside, true);
+		return () => {
+			document.removeEventListener('click', handleClickOutside, true);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isFormEdited, isNewTaskEdited, isTaskEdited]);
 
 	const isDataChanged = () => {
 		let isChanged = false;
@@ -71,7 +72,12 @@ export const QuesAns: React.FC<any> = (props) => {
 		return isChanged;
 	};
 	const handleClickOutside = (event: any) => {
-		if (ref.current && !ref.current?.contains(event.target) && isFormEdited && isDataChanged()) {
+		if (
+			ref.current &&
+			!ref.current?.contains(event.target) &&
+			((isFormEdited && isDataChanged()) || isNewTaskEdited || isTaskEdited) &&
+			checkUnSavePopUpVisible(event)
+		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
 			if (dialogDiv.length === 0 || !dialogDiv[0].contains(event.target)) {
 				event.preventDefault();
@@ -85,6 +91,8 @@ export const QuesAns: React.FC<any> = (props) => {
 		e.preventDefault();
 		if (type === 1) {
 			await setIsFormEdited(false);
+			await setIsNewTaskEdited(false);
+			await setIsTaskEdited(false);
 			const { target } = modalProps.event;
 			const clonedNativeEvent = document.createEvent('HTMLEvents');
 			clonedNativeEvent.initEvent('click', true, false);
@@ -247,60 +255,62 @@ export const QuesAns: React.FC<any> = (props) => {
 									{item.checkInPointsId === 1 ? (
 										<>
 											{props.isOldVersion ? (
-												<Box className='ques-ans-list-inner' key={index}>
+												<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
 													<Typography className='qa-list-index'>{index + 1}</Typography>
-													<Typography variant='h3' className='ques-head'>{item.checkInPoints}</Typography>
+													<Typography variant='h3' className='ques-head'>
+														{item.checkInPoints}
+													</Typography>
 													<Box className='ans-box editior-pane'>
 														{canCheckInEdit() ? (
 															<>
-																<ClickAwayListener
+																{/* <ClickAwayListener
 																	onClickAway={(e) => {
 																		handleBlur(e, item, index);
 																	}}
-																>
-																	<Box>
-																		<CkEditor
-																			key={index}
-																			{...props}
-																			className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
-																			//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
-																			value={item.checkInDetails}
-																			skipBlankCheck={true}
-																			handleEditorChange={(value: string) => {
-																				setIsFormEdited(true);
-																				handleQuestionChange(value, item, index);
-																			}}
-																			id={`question-${index}`}
-																			editorId={`question-${index}`}
-																			removedPlugins={roleRemovePlugin}
-																			// handleBlur={(value: string) => {
-																			// 	handleBlur(value, item, index);
-																			// }}
-																			placeHolderText={
-																				item.checkInPointsId === 1
-																					? t('accomplishmentPlaceholder')
-																					: item.checkInPointsId === 2
-																					? t('learnPlaceholder')
-																					: item.checkInPointsId === 4
-																					? t('challengesPlaceholder')
-																					: ''
-																			}
-																		/>
-																		{questonSaving === item.checkInDetailsId && props.isDataSaving ? (
-																			<Box className='common-save-loader'>
-																				<RefreshIcon />
-																				<Typography variant='h6'>{t('savingChangesLevel')}</Typography>
-																			</Box>
-																		) : questonSaving === item.checkInDetailsId && !props.isDataSaving ? (
-																			<Box className='common-save-loader'>
-																				<TickIcon />
-																				<Typography variant='h6'>{t('changesSavedLevel')}</Typography>
-																			</Box>
-																		) : (
-																			<></>
-																		)}
-																	</Box>
-																</ClickAwayListener>
+																> */}
+																<Box>
+																	<CkEditor
+																		key={index}
+																		{...props}
+																		className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
+																		//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+																		value={item.checkInDetails}
+																		skipBlankCheck={true}
+																		handleEditorChange={(value: string) => {
+																			setIsFormEdited(true);
+																			handleQuestionChange(value, item, index);
+																		}}
+																		id={`question-${index}`}
+																		editorId={`question-${index}`}
+																		removedPlugins={roleRemovePlugin}
+																		// handleBlur={(value: string) => {
+																		// 	handleBlur(value, item, index);
+																		// }}
+																		placeHolderText={
+																			item.checkInPointsId === 1
+																				? t('accomplishmentPlaceholder')
+																				: item.checkInPointsId === 2
+																				? t('learnPlaceholder')
+																				: item.checkInPointsId === 4
+																				? t('challengesPlaceholder')
+																				: ''
+																		}
+																	/>
+																	{/* {questonSaving === item.checkInDetailsId && props.isDataSaving ? (
+																		<Box className='common-save-loader'>
+																			<RefreshIcon />
+																			<Typography variant='h6'>{t('savingChangesLevel')}</Typography>
+																		</Box>
+																	) : questonSaving === item.checkInDetailsId && !props.isDataSaving ? (
+																		<Box className='common-save-loader'>
+																			<TickIcon />
+																			<Typography variant='h6'>{t('changesSavedLevel')}</Typography>
+																		</Box>
+																	) : (
+																		<></>
+																	)} */}
+																</Box>
+																{/* </ClickAwayListener> */}
 															</>
 														) : (
 															<Box
@@ -311,7 +321,7 @@ export const QuesAns: React.FC<any> = (props) => {
 													</Box>
 												</Box>
 											) : (
-												<Box className='ques-ans-list-inner' key={index}>
+												<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
 													<Typography className='qa-list-index'>{index + 1}</Typography>
 													<Box className='accomplish-ques-title'>
 														<Typography variant='h3'>{item.checkInPoints}</Typography>
@@ -328,6 +338,8 @@ export const QuesAns: React.FC<any> = (props) => {
 													<WeeklyTasks
 														linkedKr={linkedKr}
 														openKrList={openKrList}
+														setIsNewTaskEdited={setIsNewTaskEdited}
+														setIsTaskEdited={setIsTaskEdited}
 														handleKrListClickAway={handleKrListClickAway}
 														{...props}
 													/>
@@ -335,44 +347,46 @@ export const QuesAns: React.FC<any> = (props) => {
 											)}
 										</>
 									) : (
-										<Box className='ques-ans-list-inner' key={index}>
+										<Box className='ques-ans-list-inner editor-fifteen-line' key={index}>
 											<Typography className='qa-list-index'>{index + 1}</Typography>
-											<Typography variant='h3' className='ques-head'>{item.checkInPoints}</Typography>
+											<Typography variant='h3' className='ques-head'>
+												{item.checkInPoints}
+											</Typography>
 											<Box className='ans-box editior-pane'>
 												{canCheckInEdit() ? (
 													<>
-														<ClickAwayListener
+														{/* <ClickAwayListener
 															onClickAway={(e) => {
 																handleBlur(e, item, index);
 															}}
-														>
-															<Box>
-																<CkEditor
-																	key={index}
-																	{...props}
-																	className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
-																	//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
-																	value={item.checkInDetails}
-																	skipBlankCheck={true}
-																	handleEditorChange={(value: string) => {
-																		setIsFormEdited(true);
-																		handleQuestionChange(value, item, index);
-																	}}
-																	id={`question-${index}`}
-																	editorId={`question-${index}`}
-																	removedPlugins={roleRemovePlugin}
-																	// handleBlur={(value: string) => {
-																	// 	handleBlur(value, item, index);
-																	// }}
-																	placeHolderText={
-																		item.checkInPointsId === 2
-																			? t('learnPlaceholder')
-																			: item.checkInPointsId === 4
-																			? t('challengesPlaceholder')
-																			: ''
-																	}
-																/>
-																{questonSaving === item.checkInDetailsId && props.isDataSaving ? (
+														> */}
+														<Box>
+															<CkEditor
+																key={index}
+																{...props}
+																className={selectedDate.checkInWeekType === Enums.PREVIOUS_WEEK ? 'inactive' : ''}
+																//isDisabled={currentDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit}
+																value={item.checkInDetails}
+																skipBlankCheck={true}
+																handleEditorChange={(value: string) => {
+																	setIsFormEdited(true);
+																	handleQuestionChange(value, item, index);
+																}}
+																id={`question-${index}`}
+																editorId={`question-${index}`}
+																removedPlugins={roleRemovePlugin}
+																// handleBlur={(value: string) => {
+																// 	handleBlur(value, item, index);
+																// }}
+																placeHolderText={
+																	item.checkInPointsId === 2
+																		? t('learnPlaceholder')
+																		: item.checkInPointsId === 4
+																		? t('challengesPlaceholder')
+																		: ''
+																}
+															/>
+															{/* {questonSaving === item.checkInDetailsId && props.isDataSaving ? (
 																	<Box className='common-save-loader'>
 																		<RefreshIcon />
 																		<Typography variant='h6'>{t('savingChangesLevel')}</Typography>
@@ -384,9 +398,9 @@ export const QuesAns: React.FC<any> = (props) => {
 																	</Box>
 																) : (
 																	<></>
-																)}
-															</Box>
-														</ClickAwayListener>
+																)} */}
+														</Box>
+														{/* </ClickAwayListener> */}
 													</>
 												) : (
 													<Box
@@ -402,35 +416,36 @@ export const QuesAns: React.FC<any> = (props) => {
 					</Box>
 				)}
 
-				{/* {canCheckInEdit() && checkInData && checkInData.length > 0 && (
+				{canCheckInEdit() && checkInData && checkInData.length > 0 && (
 					<Box className='ques-ans-list-bottom'>
 						<Box className='ques-ans-notes'>
-							<Typography
+							{/* <Typography
 								className='short-des-text'
 								dangerouslySetInnerHTML={{ __html: t('checkinNotes') }}
-							></Typography>
+							></Typography> */}
 						</Box>
 						<Box className='ques-and-action'>
 							<OKRButton
 								handleClick={(e) => {
-									setIsDataSaving(true);
-									handleCheckInUpdate(e);
+									setIsFormEdited(false);
+									handleCheckInUpdate();
 								}}
 								className='btn-primary'
-								disabled={(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) || props.isDataSaving}
-								text={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? t('submitted') : t('submit')}
-								id={'ques-submit-btn'}
+								disabled={isDataSaving}
+								text={t('submit')}
+								// disabled={(selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit) || props.isDataSaving}
+								// text={selectedDate.checkInStatus === Enums.STATUS_CHECKED_ID && !isEdit ? t('submitted') : t('submit')}
 							/>
 						</Box>
 					</Box>
-				)} */}
-				{/* {modalProps.open && (
+				)}
+				{modalProps.open && (
 					<AlertDialog
 						message={t('checkinUnsavedMessage')}
 						handleCloseModal={handleCloseModal}
 						modalOpen={modalProps.open}
 					/>
-				)} */}
+				)}
 				{importModalProps && (
 					<AlertDialog
 						message={t('checkinImport')}

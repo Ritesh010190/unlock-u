@@ -19,9 +19,10 @@ import LinearLoader from '../../Common/Loader';
 import { extendMoment } from 'moment-range';
 import * as Moment from 'moment';
 import { useSnackbar } from 'notistack';
+import AlertDialog from '../../Common/Dialog';
 
 export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
-	const { showAlertDialog, handleDialogCancelClick, setIsUnsavedTask } = props;
+	const { setIsUnsavedTask, isUnsavedTask } = props;
 	const pageSize = 10;
 	const moment = extendMoment(Moment);
 	const { t } = useTranslation();
@@ -70,7 +71,13 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	const [currentSort, setCurrentSort] = useState<any>('');
 	const [sortOrder, setSortOrder] = useState<any>('asc');
 	const [changeDate, setChangeDate] = useState<any>(null);
-	const [changeDateRange, setChangeDateRange] = useState<any>(null);
+	const [modalPropsAlert, setModalPropsAlert] = useState({
+		open: false,
+		data: null,
+		message: '',
+		type: 0,
+		tabValue: 0,
+	});
 
 	useEffect(() => {
 		if (selectedDateRange?.start) {
@@ -124,7 +131,41 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(endDateValue)));
 	};
 
-	const handleTabChange = (event: any, newValue: Number) => {
+	const handleDialogClick = (e: any, type: any) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalPropsAlert.type === 3 || modalPropsAlert.type === 4) {
+				//tab change
+				setIsUnsavedTask(false);
+				setCompleteBy(null);
+				setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
+				tabChange(e, modalPropsAlert.tabValue);
+			}
+		}
+		setModalPropsAlert({
+			...modalPropsAlert,
+			open: false,
+			message: '',
+			type: 0,
+			tabValue: 0,
+		});
+	};
+
+	const handleTabChange = (event: any, newValue: any) => {
+		if (isUnsavedTask) {
+			setModalPropsAlert({
+				...modalPropsAlert,
+				open: true,
+				message: t('unSavedItemAlert'),
+				type: modalPropsAlert.type || 3, //tab change
+				tabValue: newValue,
+			});
+		} else {
+			tabChange(event, newValue);
+		}
+	};
+
+	const tabChange = (event: any, newValue: any) => {
 		setSelectTaskTab(newValue);
 		setPageIndex(1);
 		setSourceId(0);
@@ -144,7 +185,10 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 	const fetchGlobalTask = async (pageIndex: any) => {
 		setLoader(true);
 		setPageIndex(pageIndex + 1);
-		getGlobalTaskList(pageIndex + 1, selectTaskTab, sourceId);
+		setLoader(true);
+		const data = { ...globalTaskRequest, pageIndex: pageIndex + 1 };
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
 	};
 
 	const getGlobalTaskList = (pageIndex: any, tabType: any, sourceId: any) => {
@@ -174,26 +218,21 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		setPageIndex(1);
 		setSourceId(0);
 		setOpen({ taskExpand: false, sourceId: sourceId });
-		setAppliedFilter(false);
-		setFilterCondition({
-			...filterCondition,
-			days: [0],
-			source: [],
-			filterData: [],
-		});
-		if (event.target.checked) {
-			setIsGroupBySourceSelected(true);
-		} else {
-			setIsGroupBySourceSelected(false);
-			getGlobalTaskList(1, selectTaskTab, 0);
-		}
+
+		setIsGroupBySourceSelected(event.target.checked);
+		const data = { ...globalTaskRequest, sourceId: event.target.checked ? sourceId : 0, pageIndex: 1 };
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
 	};
 
 	const handleCollapseTask = (e: any, sourceId: any) => {
 		setOpen({ taskExpand: sourceId === open.sourceId ? !open.taskExpand : true, sourceId: sourceId });
 		setPageIndex(1);
 		setSourceId(sourceId);
-		getGlobalTaskList(1, selectTaskTab, sourceId);
+		setLoader(true);
+		const data = { ...globalTaskRequest, sourceId: sourceId };
+		setGlobalTaskRequest(data);
+		dispatch(getAllGlobalTask(data, false));
 	};
 	/** Group by task end */
 
@@ -254,6 +293,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		});
 		setLoader(true);
 		const data = { ...globalTaskRequest, taskType: filterSource, dueDateFilter: filterDays };
+		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};
 
@@ -289,6 +329,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 			});
 			setLoader(true);
 			const data = { ...globalTaskRequest, taskType: filterSource, dueDateFilter: filterDays };
+			setGlobalTaskRequest(data);
 			dispatch(getAllGlobalTask(data, false));
 		} else {
 			filterData.splice(filterDataItem, 1);
@@ -300,6 +341,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 			});
 			setLoader(true);
 			const data = { ...globalTaskRequest, taskType: filterSource, dueDateFilter: filterDays };
+			setGlobalTaskRequest(data);
 			dispatch(getAllGlobalTask(data, false));
 		}
 	};
@@ -314,6 +356,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		});
 		setLoader(true);
 		const data = { ...globalTaskRequest, taskType: [], dueDateFilter: [0] };
+		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};
 
@@ -321,9 +364,9 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 
 	/** Edit Task name start */
 	const handleResetButtonClick = (index: number, allTasks: any) => {
+		setIsUnsavedTask(false);
+		setCompleteBy(null);
 		if (index === -1) {
-			setIsUnsavedTask(false);
-			setCompleteBy(null);
 			setFormDetails({ ...formDetails, taskDueDate: null });
 		} else {
 			const { tasksDetails } = formDetails || [];
@@ -346,16 +389,30 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		handleTaskUpdate(tasksCopy[index], true, allTasks);
 	};
 
-	const handleEditTaskOpen = (event: any, index: number, allTasks: any) => {
+	const handleEditTaskOpen = (event: any, index: any, allTasks: any) => {
 		const tasksCopy = [...allTasks];
 		if (!tasksCopy[index].isCompleted) {
+			tasksCopy.map((task: any) => {
+				task.openEditMode = false;
+				task.isEditMode = false;
+			});
+
 			tasksCopy[index].openEditMode = true;
 			tasksCopy[index].isEditMode = true;
 			setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 		}
 	};
 
-	const handleEditTaskClose = (event: any, index: number, taskId: any, allTasks: any) => {
+	const handleEditTaskClose = (event: any, index: any, taskId: any, allTasks: any) => {
+		setIsUnsavedTask(false);
+		setModalPropsAlert({
+			...modalPropsAlert,
+			open: false,
+			message: '',
+			type: 0,
+			tabValue: 0,
+		});
+
 		const { tasksDetails } = formDetails || [];
 		const tasksCopy = [...allTasks];
 		tasksCopy[index].taskName = tasksDetails[index].history;
@@ -367,8 +424,16 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 	};
 
-	const handleTaskChange = (e: any, index: number, allTasks: any) => {
+	const handleTaskChange = (e: any, index: any, allTasks: any) => {
 		const tasksCopy = [...allTasks];
+
+		setIsUnsavedTask(true);
+		setModalPropsAlert({
+			...modalPropsAlert,
+			message: t('unSavedItemAlert'),
+			type: 4, //edit task
+		});
+
 		const { value } = e.target;
 		tasksCopy[index].taskName = value;
 		tasksCopy[index].isEditMode = true;
@@ -398,6 +463,7 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 				taskType: taskDetail?.taskType || Enums.FOUR,
 				dueDate: taskDetail?.dueDate ? formatOneOnOneRequestDate(taskDetail?.dueDate) : null,
 			};
+			setIsUnsavedTask(false);
 			addUpdateTask(requestParams, true, isTaskDueDateChange);
 			setFormDetails({ ...formDetails, tasksDetails: tasksCopy });
 			setCompleteBy(null);
@@ -544,7 +610,8 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 		setCurrentSort(colName);
 
 		setLoader(true);
-		const data = { ...globalTaskRequest, order: sortOrder, sortingText: colName };
+		const data = { ...globalTaskRequest, order: sortOrder === 'asc' ? 'desc' : 'asc', sortingText: colName };
+		setGlobalTaskRequest(data);
 		dispatch(getAllGlobalTask(data, false));
 	};
 	/** Add Task sorting end */
@@ -660,15 +727,21 @@ export const GlobalTaskDrawer: React.FC<any> = (props: any) => {
 						currentSort={currentSort}
 						sortOrder={sortOrder}
 						handleSortData={handleSortData}
-						handleDialogCancelClick={handleDialogCancelClick}
-						showAlertDialog={showAlertDialog}
 						handleDueDateChangeInList={handleDueDateChangeInList}
 						changeDate={changeDate}
 						setChangeDate={setChangeDate}
 						handleResetButtonClick={handleResetButtonClick}
+						selectTaskTab={selectTaskTab}
 					/>
 				</Box>
 			</Box>
+			{modalPropsAlert.open && (
+				<AlertDialog
+					message={modalPropsAlert.message}
+					handleCloseModal={handleDialogClick}
+					modalOpen={modalPropsAlert.open}
+				/>
+			)}
 		</Fragment>
 	);
 };

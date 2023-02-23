@@ -215,7 +215,7 @@ export const freeTrialApiPassword = (data) =>
 
 export const getOkrImportApi = (data) => getRequest(`${OKR_IMPORT}`);
 export const getOkrImportCategoryApi = (data) => getRequest(`${OKR_CATEGORY_IMPORT}`);
-export const getKRListingApi = (data) => getRequest(`${KR_LISTING}`);
+export const getKRListingApi = (data) => getRequest(`${KR_LISTING}?${data}`, data);
 export const postOkrImportApi = (data) => postRequest(`${OKR_IMPORT}`, data);
 export const postMyOkrImportApi = (data) => postRequest(`${MY_OKR_IMPORT}`, data);
 export const postRecognitionApi = (data) => postRequest(`${POST_RECOGNITION}?${data}`, data);

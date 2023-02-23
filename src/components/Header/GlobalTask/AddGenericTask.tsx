@@ -7,7 +7,6 @@ import {
 	InputAdornment,
 	List,
 	ListItem,
-	ListItemText,
 	Switch,
 	TextField,
 	Tooltip,
@@ -28,7 +27,6 @@ import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import { Enums } from '../../../config/enums';
-import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const AddGenericTask: React.FC<any> = (props: any) => {
 	const {
@@ -65,12 +63,11 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 		currentSort,
 		sortOrder,
 		handleSortData,
-		handleDialogCancelClick,
-		showAlertDialog,
 		handleDueDateChangeInList,
 		changeDate,
 		setChangeDate,
 		handleResetButtonClick,
+		selectTaskTab,
 	} = props;
 
 	const { t } = useTranslation();
@@ -121,120 +118,122 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 	/** Get Task Search end */
 	return (
 		<>
-			<Box className='global-create-task task-head-row'>
-				<Box className='ans-box helperText-bottom'>
-					<TextField
-						fullWidth
-						className={`accomplish-answer ${
-							formDetails?.taskName && formDetails?.taskName?.trim() ? 'accomplish-ans-edit' : ''
-						}`}
-						name={'taskName'}
-						multiline
-						placeholder={t('addTaskPlaceholdarText')}
-						value={formDetails?.taskName}
-						onChange={handleCreateTaskOnChange}
-						onKeyDown={handleTaskOnEnterCreate}
-						inputProps={{ maxLength: 150 }}
-						InputProps={{
-							startAdornment: (
-								<InputAdornment position='start'>
-									<AddIconSvg />
-								</InputAdornment>
-							),
-							'aria-label': t('formNamePlaceHolder'),
-							disableUnderline: true,
-						}}
-						InputLabelProps={{
-							shrink: true,
-						}}
-						error={taskNameError?.error || false}
-						helperText={
-							(taskNameError?.error && (
-								<>
-									<ErrorIcon />
-									{taskNameError?.helperText || ''}
-								</>
-							)) ||
-							''
-						}
-						inputRef={inputRefTaskName}
-					/>
-					{formDetails?.taskName && formDetails?.taskName?.trim() ? (
-						<Box className='accomplish-task-actions'>
-							<OKRButton
-								className='acc-task-cancel-btn'
-								id={'acc-task-cancel-btn'}
-								icon={<CancelIcon />}
-								handleClick={handleCancelTask}
-							/>
-							<OKRButton
-								className={`acc-task-save-btn ${
-									(!props.editorText || props.editorText.trim() === '') && 'btn-disabled'
-								}`}
-								id={'acc-task-save-btn'}
-								icon={<TickIcon />}
-								handleClick={handleAddNewTask}
-							/>
-						</Box>
-					) : (
-						<></>
-					)}
-
-					<Box className='set-timeline-area'>
-						<Box
-							className={`calender-date ${
-								taskDueDateError?.type === 'taskDueDate' && taskDueDateError?.helperText ? 'calender-date-error' : ''
+			{selectTaskTab === 0 && (
+				<Box className='global-create-task task-head-row'>
+					<Box className='ans-box helperText-bottom'>
+						<TextField
+							fullWidth
+							className={`accomplish-answer ${
+								formDetails?.taskName && formDetails?.taskName?.trim() ? 'accomplish-ans-edit' : ''
 							}`}
-						>
-							<Box className='timeline-field'>
-								<Box className='calendar-btn'>
-									<ReactDateRangePicker
-										type={'OneOnOneTask'}
-										calendarTitle={t('dueDateCalenderTitle')}
-										startDateValue={null}
-										selectedCycleDetails={curCycleData || {}}
-										minimumDate={addTaskStartDateValue ? new Date(addTaskStartDateValue) : new Date()}
-										maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
-										handleDateSelection={(
-											range: any,
-											start: any,
-											end: any,
-											selectionType: any,
-											isCycleChanged: any
-										) => {
-											range && setCompleteBy(range);
-											start && handleAddTaskDueDateChange(start);
-										}}
-										isDateRangeTextFieldVisible={true}
-										isOnlyDueDateVisible={false}
-										allCycleDetails={[]}
-										isCycleVisible={false}
-										isEndOfMonthVisible={false}
-										numberOfCalendars={Enums.ONE}
-										selectionType={'single'}
-										selectedDateRange={completeByDate}
-										setSelectedDateRange={setCompleteBy}
-										placeholderText={t('selectedDate')}
-										isDatePickerDisable={false}
-										isResetButtonVisible={true}
-										handleResetButtonClick={() => {
-											handleResetButtonClick(-1, formDetails?.tasksDetails);
-										}}
-									/>
+							name={'taskName'}
+							multiline
+							placeholder={t('addTaskPlaceholdarText')}
+							value={formDetails?.taskName}
+							onChange={handleCreateTaskOnChange}
+							onKeyDown={handleTaskOnEnterCreate}
+							inputProps={{ maxLength: 150 }}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										<AddIconSvg />
+									</InputAdornment>
+								),
+								'aria-label': t('formNamePlaceHolder'),
+								disableUnderline: true,
+							}}
+							InputLabelProps={{
+								shrink: true,
+							}}
+							error={taskNameError?.error || false}
+							helperText={
+								(taskNameError?.error && (
+									<>
+										<ErrorIcon />
+										{taskNameError?.helperText || ''}
+									</>
+								)) ||
+								''
+							}
+							inputRef={inputRefTaskName}
+						/>
+						{formDetails?.taskName && formDetails?.taskName?.trim() ? (
+							<Box className='accomplish-task-actions'>
+								<OKRButton
+									className='acc-task-cancel-btn'
+									id={'acc-task-cancel-btn'}
+									icon={<CancelIcon />}
+									handleClick={handleCancelTask}
+								/>
+								<OKRButton
+									className={`acc-task-save-btn ${
+										(!props.editorText || props.editorText.trim() === '') && 'btn-disabled'
+									}`}
+									id={'acc-task-save-btn'}
+									icon={<TickIcon />}
+									handleClick={handleAddNewTask}
+								/>
+							</Box>
+						) : (
+							<></>
+						)}
 
-									{taskDueDateError?.type === 'taskDueDate' && taskDueDateError?.helperText ? (
-										<Typography className='error-field'>
-											<ErrorIcon /> {taskDueDateError?.helperText}
-										</Typography>
-									) : (
-										<></>
-									)}
+						<Box className='set-timeline-area'>
+							<Box
+								className={`calender-date ${
+									taskDueDateError?.type === 'taskDueDate' && taskDueDateError?.helperText ? 'calender-date-error' : ''
+								}`}
+							>
+								<Box className='timeline-field'>
+									<Box className='calendar-btn'>
+										<ReactDateRangePicker
+											type={'GlobalTask'}
+											calendarTitle={t('dueDateCalenderTitle')}
+											startDateValue={null}
+											selectedCycleDetails={curCycleData || {}}
+											minimumDate={addTaskStartDateValue ? new Date(addTaskStartDateValue) : new Date()}
+											maximumDate={maxDateValue ? new Date(maxDateValue) : new Date()}
+											handleDateSelection={(
+												range: any,
+												start: any,
+												end: any,
+												selectionType: any,
+												isCycleChanged: any
+											) => {
+												range && setCompleteBy(range);
+												start && handleAddTaskDueDateChange(start);
+											}}
+											isDateRangeTextFieldVisible={true}
+											isOnlyDueDateVisible={false}
+											allCycleDetails={[]}
+											isCycleVisible={false}
+											isEndOfMonthVisible={false}
+											numberOfCalendars={Enums.ONE}
+											selectionType={'single'}
+											selectedDateRange={completeByDate}
+											setSelectedDateRange={setCompleteBy}
+											placeholderText={t('selectedDate')}
+											isDatePickerDisable={false}
+											isResetButtonVisible={true}
+											handleResetButtonClick={() => {
+												handleResetButtonClick(-1, formDetails?.tasksDetails);
+											}}
+										/>
+
+										{taskDueDateError?.type === 'taskDueDate' && taskDueDateError?.helperText ? (
+											<Typography className='error-field'>
+												<ErrorIcon /> {taskDueDateError?.helperText}
+											</Typography>
+										) : (
+											<></>
+										)}
+									</Box>
 								</Box>
 							</Box>
 						</Box>
 					</Box>
 				</Box>
-			</Box>
+			)}
 			<Box className='global-task-row-head'>
 				<Box className='status-switch'>
 					<FormControlLabel
@@ -304,6 +303,7 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 			</Box>
+
 			{isGroupBySourceSelected ? (
 				<Box className='sources-collapsible'>
 					{loader && <LinearLoader />}
@@ -314,9 +314,9 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 									open.taskExpand && open.sourceId === item.sourceId ? 'expand-row' : ''
 								}`}
 							>
-								<Box className='sources-collapsible-head'>
+								<Box className='sources-collapsible-head' onClick={(e) => handleCollapseTask(e, item.sourceId)}>
 									<Box className='sources-collapsible-head-content'>
-										<Box className='rotating-arrow' onClick={(e) => handleCollapseTask(e, item.sourceId)}>
+										<Box className='rotating-arrow'>
 											<RightArrowIcon />
 										</Box>
 										<Box>
@@ -393,12 +393,6 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 					/>
 				</>
 			)}
-			<DialogComponent
-				module='information'
-				message={t('unSavedItemAlert')}
-				modalOpen={showAlertDialog}
-				handleCloseModal={handleDialogCancelClick}
-			/>
 		</>
 	);
 };

@@ -550,6 +550,13 @@
 					fill: $color-primary1;
 				}
 			}
+			&.Mui-disabled {
+				svg {
+					path {
+						fill: rgba($color-primary2, 0.5);
+					}
+				}
+			}
 		}
 	}
 	&.global-tasks-by-sources {
@@ -670,6 +677,7 @@
 			@include flex;
 			@include justify-content(space-between);
 			@include align-items(flex-start);
+			cursor: pointer;
 			&:after {
 				content: '';
 				width: 100%;
@@ -738,3 +746,5 @@
 		}
 	}
 }
+
+.space-loading {margin-top:50px}

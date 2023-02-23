@@ -690,4 +690,26 @@ body {
 			}
 		}
 	}
+	.btn-toggle {
+		padding: 0px;
+		font-size: $font-size-h5;
+		line-height: $line-height4;
+		color: $color-primary1;
+		.icon {
+			svg {
+				width: 0.75em;
+				height: 0.75em;
+				margin-right: 0.325em;
+				path {
+					fill: $color-primary1;
+				}
+			}
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+		&:hover {
+			background: none;
+		}
+	}
 }
