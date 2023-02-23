@@ -70,9 +70,16 @@ export const FameBadgesWall = (props: any) => {
 			getFameOfWallBadges({
 				pageIndex: 1,
 				pageSize: 10,
-				employeeId: props.selectedUser ? props.selectedUser : userDetail.employeeId,
+				id: props.selectedUserDetail?.teamId
+					? props.selectedUserDetail.teamId
+					: props.selectedUserDetail.employeeId
+					? props.selectedUserDetail?.employeeId
+					: userDetail.employeeId,
 				startDate: formatFeedbackDate(startDate),
 				endDate: formatFeedbackDate(endDate),
+				searchType: props.selectedUserDetail?.teamId
+				? 2
+				: 1
 			})
 		);
 		setIsToggle(false);
@@ -249,17 +256,17 @@ export const FameBadgesWall = (props: any) => {
 		<Box className='recognize-badge-wrapper'>
 			<Box className='wall-of-fame-head'>
 				<Typography variant='h6'>
-					{props.selectedUserDetail && props.selectedUserDetail.employeeId
+					{props.selectedUserDetail && props.selectedUserDetail.teamId ? props.selectedUserDetail.teamName : props.selectedUserDetail.employeeId
 						? props.selectedUserDetail.firstName + "'s"
 						: 'My'}{' '}
 					{t('myWallOfFame')}
 				</Typography>
-				<Box className='given-by-switch'>
+				{!props.selectedUserDetail.teamId && <Box className='given-by-switch'>
 					<FormControlLabel
 						control={<Switch checked={isToggle} name='isMyPostFilter' onChange={toggleMyPost} />}
 						label={t('onlyTeamBadges')}
 					/>
-				</Box>
+				</Box>}
 			</Box>
 
 			{fameWallBadgesData?.length > 0 ? (

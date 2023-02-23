@@ -94,7 +94,6 @@ export const Recognize = (props: any) => {
 		const endDate = selectedDateRange?.end?._d || new Date();
 
 		//notification highlight
-		console.log(employeeId);
 		let recognitionId: any = 0;
 		let recognitionHighlight: any = getLocalStorageItem('recognitionHighlight');
 		if (Boolean(recognitionHighlight)) {
@@ -129,7 +128,6 @@ export const Recognize = (props: any) => {
 	};
 
 	const onSelectedUser = (user: any) => {
-		console.log(user);
 		let sType: number = 1;
 		if (user.teamId) {
 			sType = 2;
@@ -281,6 +279,7 @@ export const Recognize = (props: any) => {
 							/>
 							<TeamLeaderBoard
 								selectedUser={selectedUser && selectedUser.employeeId ? selectedUser.employeeId : userDetail.employeeId}
+								selectedUserDetail={selectedUser}
 								selectedDateRange={selectedDateRange}
 								startDateValue={startDateValue}
 							/>
