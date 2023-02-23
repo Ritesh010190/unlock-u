@@ -457,13 +457,17 @@ export const Request1on1 = (props: any) => {
 				// const messages = keys.map((item) => messageList[item]);
 
 				// Make Get List API call
-				genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
-				setRequestOneOnOneDrawer({ open: false, type: '' });
-				setFormData(staticData);
+				// genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
+				// setRequestOneOnOneDrawer({ open: false, type: '' });
+				// setFormData(staticData);
 				setOpenLaunchForm({ open: false, type: '', details: null });
 				if (type === 'launch') {
 					handleDirectLaunchClick(type, response?.data?.entity, requestType);
 				} else {
+					genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
+					setRequestOneOnOneDrawer({ open: false, type: '' });
+					setFormData(staticData);
+					setOpenLaunchForm({ open: false, type: '', details: null });
 					const message =
 						requestType === 'Add' || requestType === 'Direct'
 							? '1-on-1 request has been sent successfully'
@@ -515,6 +519,7 @@ export const Request1on1 = (props: any) => {
 				setLoader(false);
 			}
 		} else {
+			setRequestOneOnOneDrawer({ open: false, type: '' });
 			setFormData(staticData);
 			setLoader(false);
 			console.log('No RequestType Found');
@@ -660,6 +665,8 @@ export const Request1on1 = (props: any) => {
 				type: 'Launch',
 				details: { ...details, isTaskAddUpdated: false },
 			});
+			setRequestOneOnOneDrawer({ open: false, type: '' });
+			setFormData(staticData);
 		} catch (error) {
 			console.error(error);
 			setOpenLaunchForm({
