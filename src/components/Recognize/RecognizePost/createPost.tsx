@@ -48,7 +48,6 @@ export const CreatePost = (props: any) => {
 
 	useEffect(() => {
 		if (recognizeData && recognizeData.recognitionId) {
-			console.log('1');
 			setFocussed(true);
 			let editorPrefilledData: any = {};
 			editorPrefilledData.message = recognizeData.message;
@@ -68,14 +67,12 @@ export const CreatePost = (props: any) => {
 				imageFilePath: recognizeData.attachmentImagePath,
 				name: recognizeData.attachmentName,
 			};
-			console.log('in');
 			resetForm(editorPrefilledData);
 		}
 	}, [recognizeData]);
 
 	useEffect(() => {
 		if (!(recognizeData && recognizeData.recognitionId)) {
-			console.log('2');
 			if (props.selectedUser && props.selectedUser.employeeId) {
 				let editorPrefilledData: any = {};
 				setFocussed(true);
@@ -120,14 +117,12 @@ export const CreatePost = (props: any) => {
 	};
 
 	const resetForm = (data: any) => {
-		console.log('reset');
 		setSelectedUser(data?.selectedUser ? data.selectedUser : []);
 		setActiveBadgeData(data?.activeBadgeData ? data.activeBadgeData : {});
 		setPostText(data?.message ? data.message : '');
 	};
 
 	const onSelectUser = (data: any) => {
-		console.log('onSelectUser', selectedUser, data);
 		setSelectedUser(data);
 		setFocussed(true);
 	};
