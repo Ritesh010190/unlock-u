@@ -76,6 +76,43 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 			<Box className='setting-blue-box'>
 				<Box className='setting-blue-box-head'>
 					<SelfRatingIcon />
+					<Typography>{t('360 Assessment')}</Typography>
+				</Box>
+				<Box className='setting-user-action'>
+					<FormControlLabel control={<Switch name='isSelfRatingPercentage' />} label={t('scoreConsidered')} />
+					<Box className='setting-des'>
+						<Typography variant='h6'>{t('scoreFinalAssessment')}</Typography>
+						<TextField
+							fullWidth
+							className='helperText-bottom'
+							placeholder={t('percentScore')}
+							disabled={false}
+							value={'0'}
+							name={'selfRatingPercentage'}
+							InputLabelProps={{
+								shrink: true,
+							}}
+							inputProps={{
+								maxLength: Enums.FIVE,
+								inputType: 'numberFieldProgress',
+							}}
+							InputProps={{
+								inputComponent: NumberFormatComponent,
+								'aria-label': t('percentScore'),
+								disableUnderline: true,
+								endAdornment: (
+									<InputAdornment position='end'>
+										<>%</>
+									</InputAdornment>
+								),
+							}}
+						/>
+					</Box>
+				</Box>
+			</Box>
+			<Box className='setting-blue-box'>
+				<Box className='setting-blue-box-head'>
+					<SelfRatingIcon />
 					<Typography>{t('selfRating')}</Typography>
 				</Box>
 				<Box className='setting-user-action'>
@@ -144,6 +181,50 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						}
 						label={t('scoreConsidered')}
 					/>
+					<Box className='setting-des'>
+						<Typography variant='h6'>{t('scoreFinalAssessment')}</Typography>
+						<TextField
+							fullWidth
+							className='helperText-bottom'
+							placeholder={t('percentScore')}
+							disabled={
+								!performanceFormData?.isManagerRatingPercentage ||
+								type === 'View' ||
+								(type === 'Edit' && editableDetails.status === Enums.TWO)
+									? true
+									: false
+							}
+							value={performanceFormData?.managerRatingPercentage || '0'}
+							onChange={handlePerformanceReviewValueChange}
+							name={'managerRatingPercentage'}
+							InputLabelProps={{
+								shrink: true,
+							}}
+							inputProps={{
+								maxLength: Enums.FIVE,
+								inputType: 'numberFieldProgress',
+							}}
+							InputProps={{
+								inputComponent: NumberFormatComponent,
+								'aria-label': t('percentScore'),
+								disableUnderline: true,
+								endAdornment: (
+									<InputAdornment position='end'>
+										<>%</>
+									</InputAdornment>
+								),
+							}}
+						/>
+					</Box>
+				</Box>
+			</Box>
+			<Box className='setting-blue-box'>
+				<Box className='setting-blue-box-head'>
+					<ManagerRatingIcon />
+					<Typography>{t('Final Rating')}</Typography>
+				</Box>
+				<Box className='setting-user-action'>
+					<FormControlLabel control={<></>} label={t('scoreConsidered')} />
 					<Box className='setting-des'>
 						<Typography variant='h6'>{t('scoreFinalAssessment')}</Typography>
 						<TextField

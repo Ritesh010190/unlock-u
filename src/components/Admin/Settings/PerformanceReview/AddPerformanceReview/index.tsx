@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Link, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, Link, Switch, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import * as Moment from 'moment';
 import { extendMoment } from 'moment-range';
@@ -684,6 +684,32 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setPerformanceFormData={setPerformanceFormData}
 								handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
 							/>
+						</Box>
+						<Box className={`perform-card perform-input-stream `}>
+							<Box className='perform-card-head'>
+								<Box>
+									<Typography>{t('performVisibilitySettings')}</Typography>
+									<Typography variant='subtitle2'>{t('performVisibilitySettingsSubHead')}</Typography>
+								</Box>
+							</Box>
+							<Box className='perform-visibility-settings'>
+								<FormControlLabel
+									control={<Switch name='isPerformVisibility' />}
+									label={t('visibilitySettingsOptionFirst')}
+								/>
+								<FormControlLabel
+									control={<Switch name='isPerformVisibility' />}
+									label={t('visibilitySettingsOptionScd')}
+								/>
+								<FormControlLabel
+									control={<Switch name='isPerformVisibility' />}
+									label={t('visibilitySettingsOptionThird')}
+								/>
+								<FormControlLabel
+									control={<Switch name='isPerformVisibility' />}
+									label={t('visibilitySettingsOptionFourth')}
+								/>
+							</Box>
 						</Box>
 						<Box className='perform-card perform-input-stream'>
 							<Box className='perform-card-head'>

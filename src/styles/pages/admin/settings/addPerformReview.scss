@@ -52,6 +52,8 @@
 		position: relative;
 		.setting-blue-box {
 			margin-right: 10px;
+			min-width: auto;
+			flex: 1 1;
 			&:last-child {
 				margin-right: 0px;
 			}
@@ -65,6 +67,21 @@
 		&.iserror {
 			.perform-card-head {
 				margin-bottom: 60px;
+			}
+		}
+	}
+	.perform-visibility-settings {
+		.MuiFormControlLabel-root {
+			margin: 0px 0 8px;
+			@include flex;
+			@include align-items(flex-start);
+			.MuiSwitch-root {
+				margin-top: 3px;
+			}
+			.MuiFormControlLabel-label {
+				font-size: $font-size-h5;
+				line-height: $line-height4;
+				margin-left: 9px;
 			}
 		}
 	}

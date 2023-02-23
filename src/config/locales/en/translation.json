@@ -1395,5 +1395,11 @@
 	"noteLaunchHead":"Note: You can modify tasks and notes multiple time",
 	"noteLaunchSubHead":"Both the participants in 1-on-1 will be able to see each other's tasks and notes, expect the private note.",
 	"alertLaunchEdit":"Are you sure you want to relaunch the meeting or edit the meeting notes?",
-	"alertLaunchStart":"Are you sure you want to start the meeting?"
+	"alertLaunchStart":"Are you sure you want to start the meeting?",
+	"performVisibilitySettings":"Performance Assessment Visibility Settings",
+	"performVisibilitySettingsSubHead":"Settings based on which user will be able to view their manager and final assessments.",
+	"visibilitySettingsOptionFirst":"Allow direct reports to view manager and final assessment score once each of it is completed",
+	"visibilitySettingsOptionScd":"Allow direct reports to view manager and final assessment once final assessment is completed",
+	"visibilitySettingsOptionThird":"Allow direct reports to view only final assessment once final assessment is completed",
+	"visibilitySettingsOptionFourth":"Enable users to view averaged 360 scores once completed"
 }
