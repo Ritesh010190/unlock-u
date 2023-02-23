@@ -24,7 +24,7 @@ import ReactDateRangePicker from '../Common/ReactDateRangePicker';
 import { formatFeedbackDate, getUserDetails, getUserName } from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import GlobalSearch from '../Common/GlobalSearch';
-import { globalSearchAPIWithTeam, searchEmployee } from '../../action/search';
+import { globalSearchAPIWithTeam, recognitionSearch, searchEmployee } from '../../action/search';
 import { getRecognizationBadges, getRecognizationPostListing } from '../../action/recognize';
 import { CreatePost } from './RecognizePost/createPost';
 import { RecognizeList } from './RecognizeListing/recognizeList';
@@ -34,6 +34,7 @@ import LinearLoader from '../Common/Loader';
 import Header from '../../containers/Header';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { isRecognizeRefresh } from '../../action/signalR';
+import { TeamEmployeeSearch } from './TeamEmployeeSearch';
 
 export const Recognize = (props: any) => {
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
@@ -54,6 +55,7 @@ export const Recognize = (props: any) => {
 	const [pageSize, setPageSize] = useState(10);
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [loader, setLoader] = useState<boolean>(false);
+	const [searchedType, setSearchedType] = useState<Number>(0);
 
 	useEffect(() => {
 		dispatch(getRecognizationBadges(`empId=${userDetail.employeeId}`));
@@ -73,8 +75,8 @@ export const Recognize = (props: any) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isRecognizeRefreshValue]);
 
-	const searchCustomEmployee = (searchStr: any, page: any, pageSize: any) => {
-		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));
+	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
+		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
 	};
 	const resetCalendarDate = () => {
 		setSelectedDateRange(moment().range(new Date(startDateValue), new Date(currentDate)));
@@ -85,12 +87,14 @@ export const Recognize = (props: any) => {
 		pageSize = 10,
 		isMyPost = false,
 		employeeId = 0,
-		employeeSearch = false
+		employeeSearch = false,
+		searchType = 1
 	) => {
 		const startDate = selectedDateRange?.start?._d || startDateValue; //TODO:: fix this data
 		const endDate = selectedDateRange?.end?._d || new Date();
 
 		//notification highlight
+		console.log(employeeId);
 		let recognitionId: any = 0;
 		let recognitionHighlight: any = getLocalStorageItem('recognitionHighlight');
 		if (Boolean(recognitionHighlight)) {
@@ -106,20 +110,35 @@ export const Recognize = (props: any) => {
 		setIsMyPost(isMyPost);
 		dispatch(
 			getRecognizationPostListing({
-				empId: employeeSearch ? employeeId : selectedUser?.employeeId ? selectedUser.employeeId : 0,
+				id: employeeSearch
+					? employeeId
+					: selectedUser?.teamId
+					? selectedUser.teamId
+					: selectedUser.employeeId
+					? selectedUser?.employeeId
+					: 0,
 				recognitionId: recognitionId,
 				startDate: formatFeedbackDate(startDate),
 				endDate: formatFeedbackDate(endDate),
 				isMyPost: isMyPost,
 				pageIndex: pageIndex,
 				pageSize: pageSize,
+				searchType: employeeSearch ? searchType: searchedType,
 			})
 		);
 	};
 
 	const onSelectedUser = (user: any) => {
-		setSelectedUser(user.length > 0 ? user[0] : {});
-		getAllOrgRecognize(1, 10, false, user.length > 0 ? user[0].employeeId : 0, true);
+		console.log(user);
+		let sType: number = 1;
+		if (user.teamId) {
+			sType = 2;
+			user.employeeId = user.teamId;
+			user.fullName = user.teamName
+		}
+		setSelectedUser(user);
+		setSearchedType(sType);
+		getAllOrgRecognize(1, 10, false, user.employeeId ? user.employeeId :  0, true, sType);
 	};
 
 	useEffect(() => {
@@ -155,16 +174,11 @@ export const Recognize = (props: any) => {
 					</Box>
 					<Box className='page-subheader-right'>
 						<Box className='primary-search-field'>
-							<GlobalSearch
-								onSelectedUser={onSelectedUser}
+							<TeamEmployeeSearch
 								{...props}
-								module='myGoal'
-								//defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
-								//updateValue={updateValue}
-								//setUpdateValue={setUpdateValue}
-								updatePage={() => {}}
-								customId={'create-org-src'}
-								searchEmployee={searchCustomEmployee}
+								searchCustomEmployee={searchCustomEmployee}
+								selectedUser={[]}
+								setSelectedUser={onSelectedUser}
 							/>
 						</Box>
 						<Box className='range-selector-calender'>
@@ -226,7 +240,7 @@ export const Recognize = (props: any) => {
 									) : (
 										<Avatar>
 											{getUserName({
-												fullName: '',
+												fullName: selectedUser?.fullName ? selectedUser?.fullName : '',
 												firstName: selectedUser?.firstName,
 												lastName: selectedUser?.lastName,
 											})}
@@ -235,7 +249,7 @@ export const Recognize = (props: any) => {
 								</Box>
 								<Box className='user-info-details'>
 									<Typography variant='h4'>
-										{selectedUser.firstName} {selectedUser.lastName}
+										{selectedUser?.fullName ? selectedUser?.fullName : selectedUser.firstName +' '+ selectedUser.lastName}
 									</Typography>
 								</Box>
 							</Box>

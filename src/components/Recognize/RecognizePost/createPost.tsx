@@ -13,13 +13,6 @@ import {
 } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-	CommittedColoredIcon,
-	FinalAssessmentIcon,
-	ManagerAssessmentIcon,
-	PerformanceIcon,
-	SelfAssessmentIcon,
-} from '../../../config/svg/AssessmentSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
@@ -55,6 +48,7 @@ export const CreatePost = (props: any) => {
 
 	useEffect(() => {
 		if (recognizeData && recognizeData.recognitionId) {
+			console.log('1');
 			setFocussed(true);
 			let editorPrefilledData: any = {};
 			editorPrefilledData.message = recognizeData.message;
@@ -74,21 +68,25 @@ export const CreatePost = (props: any) => {
 				imageFilePath: recognizeData.attachmentImagePath,
 				name: recognizeData.attachmentName,
 			};
+			console.log('in');
 			resetForm(editorPrefilledData);
 		}
 	}, [recognizeData]);
 
 	useEffect(() => {
 		if (!(recognizeData && recognizeData.recognitionId)) {
+			console.log('2');
 			if (props.selectedUser && props.selectedUser.employeeId) {
 				let editorPrefilledData: any = {};
 				setFocussed(true);
 				editorPrefilledData.selectedUser = [
 					{
-						label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+						...props.selectedUser,
+						label: props.selectedUser.teamId ? props.selectedUser.teamName : props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
 						value: props.selectedUser.employeeId,
 						employeeId: props.selectedUser.employeeId,
 						imagePath: props.selectedUser.imagePath,
+						teamId: props.selectedUser.teamId,
 					},
 				];
 				resetForm(editorPrefilledData);
@@ -122,16 +120,15 @@ export const CreatePost = (props: any) => {
 	};
 
 	const resetForm = (data: any) => {
+		console.log('reset');
 		setSelectedUser(data?.selectedUser ? data.selectedUser : []);
 		setActiveBadgeData(data?.activeBadgeData ? data.activeBadgeData : {});
 		setPostText(data?.message ? data.message : '');
 	};
 
 	const onSelectUser = (data: any) => {
-		if (data && data.length === 0 && props.selectedUser && props.selectedUser.employeeId) {
-		} else {
-			setSelectedUser(data);
-		}
+		console.log('onSelectUser', selectedUser, data);
+		setSelectedUser(data);
 		setFocussed(true);
 	};
 	const savePost = async () => {
@@ -207,10 +204,12 @@ export const CreatePost = (props: any) => {
 					let editorPrefilledData: any = {};
 					editorPrefilledData.selectedUser = [
 						{
-							label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+							...props.selectedUser,
+							label: props.selectedUser.teamId ? props.selectedUser.teamName : props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
 							value: props.selectedUser.employeeId,
 							employeeId: props.selectedUser.employeeId,
 							imagePath: props.selectedUser.imagePath,
+							teamId: props.selectedUser.teamId,
 						},
 					];
 					resetForm(editorPrefilledData);
@@ -301,9 +300,10 @@ export const CreatePost = (props: any) => {
 						setSelectedUser={onSelectUser}
 						formErrors={formErrors}
 						setFormErrors={setFormErrors}
-						onInputFocus={onInputFocus}
+						//onInputFocus={onInputFocus}
+						onInputFocus={() => {}}
 						focussed={focussed}
-						disabled={props.selectedUser && props.selectedUser.employeeId ? true : false}
+						//disabled={props.selectedUser && props.selectedUser.employeeId ? true : false}
 					/>
 				</Box>
 			</Box>
