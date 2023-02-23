@@ -48,6 +48,8 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		setAllTasks,
 		allTasks,
 		canCheckInEdit,
+		setIsNewTaskEdited,
+		setIsTaskEdited,
 	} = props;
 	const { t } = useTranslation();
 	const [openKrList, setOpenKrList] = useState<boolean>(false);
@@ -105,6 +107,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		setLinkedKr({});
 		setKrListing(krListingCopy);
 		setOpenKrList(false);
+		setIsNewTaskEdited(false);
 	};
 
 	const handleCompleteTask = async (e: any, task: any) => {
@@ -152,6 +155,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		let updateTaskResponse = await props.updateTask(data);
 		props.showLoader(false);
 		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
+			setIsTaskEdited(false);
 			showApiMsgs(t('taskUpdate'), 'success');
 			props.fetchCheckInData();
 			let updateTask = tasksCopy.map((item: any) => {
@@ -168,6 +172,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			const messages = keys.map((item) => responseAPI[item]);
 			showApiMsgs(`${messages} `, 'error');
 			setIsDataSaving(false);
+			setIsTaskEdited(false);
 		}
 	};
 
@@ -224,6 +229,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			}
 		}
 		setAllTasks(tasksCopy);
+		setIsTaskEdited(true);
 	};
 
 	const handleCancelUpdate = (e: any, index: number) => {
@@ -239,6 +245,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			task.disabled = false;
 		});
 		setAllTasks(tasksCopy);
+		setIsTaskEdited(false);
 	};
 
 	const handleAddNewTask = async () => {
@@ -258,6 +265,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		const response = await props.postNewTask(newTask);
 		props.showLoader(false);
 		if (Boolean(response) && response.data.status === 200) {
+			setIsNewTaskEdited(false);
 			showApiMsgs(t('taskAdded'), 'success');
 			setTaskText('');
 			setIsDataSaving(false);
@@ -269,6 +277,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			const messages = keys.map((item) => responseAPI[item]);
 			showApiMsgs(`${messages} `, 'error');
 			setIsDataSaving(false);
+			setIsNewTaskEdited(false);
 		}
 	};
 
@@ -401,6 +410,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				message: t('taskUnsavedChanges'),
 			});
 		} else {
+			setIsNewTaskEdited(true);
 			setEditorText(value);
 			if (value.slice(-1) === '/' || (!linkedKr?.goalKeyId && value.includes('/'))) {
 				setOpenKrList(true);
