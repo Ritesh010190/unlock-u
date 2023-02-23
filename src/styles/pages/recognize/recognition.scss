@@ -21,6 +21,8 @@
 		@include justify-content(space-between);
 		.recog-post-left {
 			width: calc(100% - 460px);
+			max-width: calc(100% - 460px);
+			min-width: calc(100% - 460px);
 			.recog-create-post-wall {
 				//@include flex;
 				margin-bottom: 20px;
@@ -513,6 +515,8 @@
 		}
 		.recog-post-right {
 			width: 430px;
+			max-width: 430px;
+			min-width: 430px;
 			position: relative;
 			.recognize-badge-wrapper {
 				max-height: 422px;
