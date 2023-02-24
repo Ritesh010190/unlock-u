@@ -7,7 +7,7 @@ import OrgChart from './orgChart/react/org-chart';
 import { Box, Typography } from '@material-ui/core';
 import { getLevelOneData } from '../../../config/utils';
 
-export default class TestChart extends React.Component {
+export default class OrganizationChart extends React.Component {
 	constructor(props) {
 		super(props);
 
@@ -60,7 +60,7 @@ export default class TestChart extends React.Component {
 		return (
 			<Box height={'100vh'} className={`org-chart-wrapper ${isOrgChart ? 'org-chart-dashboard' : ''}`}>
 				<Box className='org-chart-head'>
-					<Typography variant='h2'>POC 1 Chart Structure</Typography>
+					<Typography variant='h2'>Organization Structure</Typography>
 				</Box>
 
 				<OrgChart
@@ -70,7 +70,6 @@ export default class TestChart extends React.Component {
 					downloadPdfId={downloadPdfId}
 					isOrgChart={isOrgChart}
 					handleViewOrganization={handleViewOrganization}
-					lineType={'angle' || 'curve'}
 					resetOrgChart={() => {
 						this.resetOrgChart();
 					}}
