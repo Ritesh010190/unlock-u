@@ -432,7 +432,7 @@ export const RecognizeList = (props: any) => {
 													<Typography variant='h6' className='font-weight-normal'>
 														{recognizeData.updatedOn
 															? getTime(recognizeData.updatedOn)
-															: getTime(recognizeData.createdOn)}
+															: getTime(recognizeData.createdOn)}{' '}
 														{recognizeData.isEdited ? `(${t('editedLabel')})` : ''}
 													</Typography>
 												</Box>

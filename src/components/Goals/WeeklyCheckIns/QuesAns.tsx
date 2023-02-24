@@ -37,6 +37,8 @@ export const QuesAns: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const ref = useRef<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
+	const [isNewTaskEdited, setIsNewTaskEdited] = useState<boolean>(false);
+	const [isTaskEdited, setIsTaskEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
 	const [createTaskValue, setCreateTaskValue] = useState<string>('');
 	const [openKrList, setOpenKrList] = useState<boolean>(false);
@@ -48,7 +50,8 @@ export const QuesAns: React.FC<any> = (props) => {
 		return () => {
 			document.removeEventListener('click', handleClickOutside, true);
 		};
-	}, [isFormEdited]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isFormEdited, isNewTaskEdited, isTaskEdited]);
 
 	const isDataChanged = () => {
 		let isChanged = false;
@@ -72,8 +75,7 @@ export const QuesAns: React.FC<any> = (props) => {
 		if (
 			ref.current &&
 			!ref.current?.contains(event.target) &&
-			isFormEdited &&
-			isDataChanged() &&
+			((isFormEdited && isDataChanged()) || isNewTaskEdited || isTaskEdited) &&
 			checkUnSavePopUpVisible(event)
 		) {
 			const dialogDiv = document.getElementsByClassName('MuiDialog-paper');
@@ -89,6 +91,8 @@ export const QuesAns: React.FC<any> = (props) => {
 		e.preventDefault();
 		if (type === 1) {
 			await setIsFormEdited(false);
+			await setIsNewTaskEdited(false);
+			await setIsTaskEdited(false);
 			const { target } = modalProps.event;
 			const clonedNativeEvent = document.createEvent('HTMLEvents');
 			clonedNativeEvent.initEvent('click', true, false);
@@ -334,6 +338,8 @@ export const QuesAns: React.FC<any> = (props) => {
 													<WeeklyTasks
 														linkedKr={linkedKr}
 														openKrList={openKrList}
+														setIsNewTaskEdited={setIsNewTaskEdited}
+														setIsTaskEdited={setIsTaskEdited}
 														handleKrListClickAway={handleKrListClickAway}
 														{...props}
 													/>
@@ -421,7 +427,6 @@ export const QuesAns: React.FC<any> = (props) => {
 						<Box className='ques-and-action'>
 							<OKRButton
 								handleClick={(e) => {
-									setIsDataSaving(true);
 									setIsFormEdited(false);
 									handleCheckInUpdate();
 								}}
