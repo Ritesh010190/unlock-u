@@ -313,7 +313,7 @@ export const RecognizeList = (props: any) => {
 											) : (
 												<Avatar>
 													{getUserName({
-														fullName: recognizeData?.receiverDetails.receiverName,
+														fullName: recognizeData?.receiverDetails[0].receiverName,
 														firstName: null,
 														lastName: null,
 													})}
@@ -432,7 +432,7 @@ export const RecognizeList = (props: any) => {
 													<Typography variant='h6' className='font-weight-normal'>
 														{recognizeData.updatedOn
 															? getTime(recognizeData.updatedOn)
-															: getTime(recognizeData.createdOn)}{' '}
+															: getTime(recognizeData.createdOn)}
 														{recognizeData.isEdited ? `(${t('editedLabel')})` : ''}
 													</Typography>
 												</Box>

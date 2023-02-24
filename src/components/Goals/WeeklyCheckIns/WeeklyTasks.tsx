@@ -271,6 +271,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			setIsDataSaving(false);
 			props.isCheckinSubmitted();
 			props.fetchCheckInData();
+			props.getCheckInDates();
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
