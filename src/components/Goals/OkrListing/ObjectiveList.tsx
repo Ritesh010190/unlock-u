@@ -1271,17 +1271,25 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									{...props}
 									contributorDetails={
 										okr.contributors && okr.contributors.length
-											? okr.contributors
-													.slice(1, okr.contributors.length)
-													.filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
-											: []
+											? okr.contributors.filter(
+													(items: any) => !items.isSource && items.goalStatusId === Enums.KR_STATUS_ACCEPTED
+											  )
+											: // .slice(1, okr.contributors.length)
+											  // .filter((items: any) => items.goalStatusId === Enums.KR_STATUS_ACCEPTED)
+											  []
 									}
 									okr={okr}
 									addButtonClassName='add-btn grey-out-section'
 									avatarClassName=''
 									isButtonVisible={false}
 									max={3}
-									loginUserAvatar={okr}
+									loginUserAvatar={
+										okr.contributors && okr.contributors.length
+											? okr.contributors.find((items: any) => items.isSource)
+												? okr.contributors.find((items: any) => items.isSource)
+												: okr
+											: okr
+									}
 									currentUser={currentUser}
 									contributorDetailsType={true}
 									isOnHoverVisible={!currentUser && !props.teamsOkr}
