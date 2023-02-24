@@ -21,7 +21,13 @@ import { OKRButton } from '../Common/OKRButton';
 import { Enums } from '../../config/enums';
 import { ResetIcon } from '../../config/svg/CommonSvgIcon';
 import ReactDateRangePicker from '../Common/ReactDateRangePicker';
-import { formatFeedbackDate, getUserDetails, getUserName } from '../../config/utils';
+import {
+	formatFeedbackDate,
+	getRandomBackgroundColor,
+	getRandomColor,
+	getUserDetails,
+	getUserName,
+} from '../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import GlobalSearch from '../Common/GlobalSearch';
 import { globalSearchAPIWithTeam, recognitionSearch, searchEmployee } from '../../action/search';
@@ -35,6 +41,8 @@ import Header from '../../containers/Header';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { isRecognizeRefresh } from '../../action/signalR';
 import { TeamEmployeeSearch } from './TeamEmployeeSearch';
+import { TeamIcon } from '../../config/svg/CommonSvg';
+import { LeaderIcon } from '../../config/svg/formElementIcons';
 
 export const Recognize = (props: any) => {
 	const { userSelectedCycle } = useSelector((state: any) => state.commonReducer);
@@ -122,7 +130,7 @@ export const Recognize = (props: any) => {
 				isMyPost: isMyPost,
 				pageIndex: pageIndex,
 				pageSize: pageSize,
-				searchType: employeeSearch ? searchType: searchedType,
+				searchType: employeeSearch ? searchType : searchedType,
 			})
 		);
 	};
@@ -132,11 +140,11 @@ export const Recognize = (props: any) => {
 		if (user.teamId) {
 			sType = 2;
 			user.employeeId = user.teamId;
-			user.fullName = user.teamName
+			user.fullName = user.teamName;
 		}
 		setSelectedUser(user);
 		setSearchedType(sType);
-		getAllOrgRecognize(1, 10, false, user.employeeId ? user.employeeId :  0, true, sType);
+		getAllOrgRecognize(1, 10, false, user.employeeId ? user.employeeId : 0, true, sType);
 	};
 
 	useEffect(() => {
@@ -231,12 +239,18 @@ export const Recognize = (props: any) => {
 									}}
 								/>
 							</Box>
-							<Box className='user-info'>
-								<Box className='user-img'>
+							{selectedUser?.teamId > 0 ? (
+								<Box className='team-details'>
 									{selectedUser?.imagePath ? (
-										<Avatar src={selectedUser?.imagePath} />
+										<Avatar className='team-avatar' src={selectedUser?.imagePath} />
 									) : (
-										<Avatar>
+										<Avatar
+											className='team-avatar'
+											style={{
+												backgroundColor: getRandomBackgroundColor(selectedUser.backGroundColorCode),
+												color: getRandomColor(selectedUser.colorCode),
+											}}
+										>
 											{getUserName({
 												fullName: selectedUser?.fullName ? selectedUser?.fullName : '',
 												firstName: selectedUser?.firstName,
@@ -244,13 +258,48 @@ export const Recognize = (props: any) => {
 											})}
 										</Avatar>
 									)}
+									<Box className='team-info-details'>
+										<Typography variant='h4'>
+											{selectedUser?.fullName
+												? selectedUser?.fullName
+												: selectedUser.firstName + ' ' + selectedUser.lastName}
+										</Typography>
+										<Box className='team-info-details-inner'>
+											<Typography variant='h6'>
+												<TeamIcon />
+												{selectedUser?.employeeCount}
+											</Typography>
+											<Typography variant='h6'>
+												<LeaderIcon />
+												{selectedUser?.leaderName}
+											</Typography>
+										</Box>
+									</Box>
 								</Box>
-								<Box className='user-info-details'>
-									<Typography variant='h4'>
-										{selectedUser?.fullName ? selectedUser?.fullName : selectedUser.firstName +' '+ selectedUser.lastName}
-									</Typography>
+							) : (
+								<Box className='user-info'>
+									<Box className='user-img'>
+										{selectedUser?.imagePath ? (
+											<Avatar src={selectedUser?.imagePath} />
+										) : (
+											<Avatar>
+												{getUserName({
+													fullName: selectedUser?.fullName ? selectedUser?.fullName : '',
+													firstName: selectedUser?.firstName,
+													lastName: selectedUser?.lastName,
+												})}
+											</Avatar>
+										)}
+									</Box>
+									<Box className='user-info-details'>
+										<Typography variant='h4'>
+											{selectedUser?.fullName
+												? selectedUser?.fullName
+												: selectedUser.firstName + ' ' + selectedUser.lastName}
+										</Typography>
+									</Box>
 								</Box>
-							</Box>
+							)}
 						</Box>
 					)}
 					<Box className='recog-post-area'>
