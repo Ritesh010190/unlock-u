@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
+import { recognitionSearchWithTeam } from '../../action/search';
 import { ErrorIcon } from '../../config/svg/formElementIcons';
 import { getUserDetails } from '../../config/utils';
 import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
@@ -7,6 +9,7 @@ import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 
 export const TeamEmployeeSearch = (props: any) => {
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
@@ -41,6 +44,10 @@ export const TeamEmployeeSearch = (props: any) => {
 			}
 		}
 	};
+	
+	const getTeamData = (data) => {
+		return dispatch(recognitionSearchWithTeam(data));
+	}
 	return (
 		<>
 			<MultiSelect
@@ -48,6 +55,7 @@ export const TeamEmployeeSearch = (props: any) => {
 				id='recognize-to-dropdown'
 				selectedOptions={props.selectedUser}
 				optionsList={reportingToOptions}
+				setOptionsList={setReportingToOptions}
 				onSelectOption={(value: any) => {
 					props.setSelectedUser(value);
 					setReportingToOptions([]);
@@ -56,6 +64,7 @@ export const TeamEmployeeSearch = (props: any) => {
 				blurCalled={(value: any) => {
 					setReportingToOptions([]);
 				}}
+				isLoadMore={true}
 				blurInputOnSelect={true}
 				//isMulti={true}
 				customFilter={() => {}}
@@ -64,7 +73,7 @@ export const TeamEmployeeSearch = (props: any) => {
 				showNoOptions={emptyRecords.reportingTo === true}
 				fetchAsyncData={true}
 				isSingleSelection={true}
-				performSearch={searchReportingTo}
+				performSearch={getTeamData}
 				closeMenuOnSelect={true}
 				labelTemplate={'avatarLabel'}
 				selectClassName={ `select-search-dropdown select-search-icon ${props.selectedUser.length === 0 && props.focussed ? 'error' : ''}`}

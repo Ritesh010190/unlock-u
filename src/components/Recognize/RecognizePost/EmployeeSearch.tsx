@@ -4,11 +4,15 @@ import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import { getUserDetails } from '../../../config/utils';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
+import { useDispatch } from 'react-redux';
+import { recognitionSearchWithTeam } from '../../../action/search';
 
 export const EmployeeSearch = (props: any) => {
 	const { formErrors, onInputFocus } = props;
 	const { t } = useTranslation();
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
+	const dispatch = useDispatch();
+
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 		team: false,
@@ -17,6 +21,9 @@ export const EmployeeSearch = (props: any) => {
 
 	let userDetail = getUserDetails();
 
+	const getTeamData = (data) => {
+		return dispatch(recognitionSearchWithTeam(data));
+	}
 	const searchReportingTo = async (value: string) => {
 		if (value.length >= 3) {
 			const resp = await props.searchCustomEmployee(value, 1, 6);
@@ -60,12 +67,13 @@ export const EmployeeSearch = (props: any) => {
 				blurInputOnSelect={true}
 				isMulti={true}
 				customFilter={() => {}}
+				setOptionsList={setReportingToOptions}
+				isLoadMore={true}
 				placeHolder={t('recognizePostPlaceholder')}
 				noOptionsMessage={<NoSearchRecord />}
 				showNoOptions={emptyRecords.reportingTo === true}
 				fetchAsyncData={true}
 				isSingleSelection={false}
-				performSearch={searchReportingTo}
 				closeMenuOnSelect={true}
 				labelTemplate={'avatarLabel'}
 				selectClassName={ `select-search-dropdown select-search-icon ${props.selectedUser.length === 0 && props.focussed ? 'error' : ''}`}
@@ -82,6 +90,8 @@ export const EmployeeSearch = (props: any) => {
 				}
 				onInputFocus={onInputFocus}
 				disabled={props.disabled}
+				performSearch={getTeamData}
+
 			/>
 		</>
 	);
