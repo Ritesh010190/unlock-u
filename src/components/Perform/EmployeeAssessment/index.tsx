@@ -282,6 +282,7 @@ export const EmployeeAssessment = (props: any) => {
 											isFinalRating={props.isFinalRating}
 											isFormEdited={isFormEdited}
 											setIsFormEdited={setIsFormEdited}
+											canEditQuestionsWithRating={!performanceCycle?.isCycleCompleted}
 										/>
 									</div>
 								)}

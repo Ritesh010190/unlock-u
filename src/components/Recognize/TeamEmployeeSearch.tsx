@@ -45,7 +45,7 @@ export const TeamEmployeeSearch = (props: any) => {
 		}
 	};
 	
-	const getTeamData = (data) => {
+	const getTeamData = (data: any) => {
 		return dispatch(recognitionSearchWithTeam(data));
 	}
 	return (

@@ -21,7 +21,7 @@ export const EmployeeSearch = (props: any) => {
 
 	let userDetail = getUserDetails();
 
-	const getTeamData = (data) => {
+	const getTeamData = (data: any) => {
 		return dispatch(recognitionSearchWithTeam(data));
 	}
 	const searchReportingTo = async (value: string) => {
