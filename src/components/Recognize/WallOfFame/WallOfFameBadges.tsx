@@ -189,10 +189,10 @@ export const FameBadgesWall = (props: any) => {
 																			)}
 																		</Box>
 																		<Box className='user-info-details'>
-																			{(fameUserData?.firstName + ' ' + fameUserData.lastName).length > 25 ? (
+																			{(fameUserData?.firstName + ' ' + fameUserData.lastName).length > 30 ? (
 																				<Tooltip title={fameUserData?.firstName + ' ' + fameUserData?.lastName} arrow>
 																					<Typography variant='h4'>
-																						{(fameUserData?.firstName + ' ' + fameUserData.lastName).substring(0, 25)}
+																						{(fameUserData?.firstName + ' ' + fameUserData.lastName).substring(0, 30)}
 																						...
 																					</Typography>
 																				</Tooltip>
@@ -201,10 +201,10 @@ export const FameBadgesWall = (props: any) => {
 																					{fameUserData.firstName} {fameUserData.lastName}
 																				</Typography>
 																			)}
-																			{(fameUserData?.emailId).length > 25 ? (
+																			{(fameUserData?.emailId).length > 30 ? (
 																				<Tooltip title={fameUserData?.emailId} arrow>
 																					<Typography variant='subtitle2'>
-																						{fameUserData.emailId.substring(0, 25)}
+																						{fameUserData.emailId.substring(0, 30)}
 																						...
 																					</Typography>
 																				</Tooltip>
