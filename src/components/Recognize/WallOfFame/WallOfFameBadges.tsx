@@ -148,105 +148,117 @@ export const FameBadgesWall = (props: any) => {
 						</Box>
 						<Typography variant='h6'>{item.name}</Typography>
 						{open && index === hoverIndex && (
-							<OKRPopper
-								{...props}
-								children={
-									<>
-										<List>
-											{badgeUser.length > 0 &&
-												badgeUser.map((fameUserData: any) => {
-													return (
-														<ListItem>
-															<Box className='user-info'>
-																<Box className='user-img'>
-																	{fameUserData?.imagePath ? (
-																		<Avatar src={fameUserData?.imagePath} />
-																	) : (
-																		<Avatar>
-																			{getUserName({
-																				fullName: '',
-																				firstName: fameUserData?.firstName,
-																				lastName: fameUserData?.lastName,
-																			})}
-																		</Avatar>
-																	)}
-																</Box>
-																<Box className='user-info-details'>
-																	{(fameUserData?.firstName + ' ' + fameUserData.lastName).length > 25 ? (
-																		<Tooltip title={fameUserData?.firstName + ' ' + fameUserData?.lastName} arrow>
-																			<Typography variant='h4'>
-																				{(fameUserData?.firstName + ' ' + fameUserData.lastName).substring(0, 25)}
-																				...
-																			</Typography>
-																		</Tooltip>
-																	) : (
-																		<Typography variant='h4'>
-																			{fameUserData.firstName} {fameUserData.lastName}
-																		</Typography>
-																	)}
-																	{(fameUserData?.emailId).length > 25 ? (
-																		<Tooltip title={fameUserData?.emailId} arrow>
-																			<Typography variant='subtitle2'>
-																				{fameUserData.emailId.substring(0, 25)}
-																				...
-																			</Typography>
-																		</Tooltip>
-																	) : (
-																		<Typography variant='subtitle2'>{fameUserData.emailId}</Typography>
-																	)}
-																</Box>
-															</Box>
-															<Box className='badge-count-details'>
-																{fameUserData?.teamId && fameUserData?.teamId > 0 ? (
-																	<Box className='user-team-info'>
-																		<Tooltip title={fameUserData?.teamName} arrow>
-																			<span>
-																				{fameUserData?.logoImagePath ? (
-																					<Avatar
-																						className='team-avatar'
-																						alt={fameUserData?.teamName}
-																						src={fameUserData?.logoImagePath}
-																					/>
-																				) : (
-																					<Avatar
-																						className='team-avatar'
-																						style={{
-																							backgroundColor: getRandomBackgroundColor(
-																								fameUserData?.backGroundColorCode
-																							),
-																							color: getRandomColor(fameUserData?.colorcode),
-																						}}
-																						src={fameUserData?.logoImagePath}
-																					>
-																						{getUserName({
-																							firstName: '',
-																							lastName: '',
-																							fullName: fameUserData?.teamName,
-																						})}
-																					</Avatar>
-																				)}
-																			</span>
-																		</Tooltip>
-																	</Box>
-																) : (
-																	<></>
-																)}
-																<Box className='recognize-badge-count'>{fameUserData.count}</Box>
-															</Box>
-														</ListItem>
-													);
-												})}
-										</List>
-									</>
-								}
-								openPopper={open}
+							<Popper
+								className={'wall-of-fame-dropdown'}
+								open={open}
 								anchorEl={anchorEl}
-								setOpenPopper={setOpen}
-								setAnchorEl={setAnchorEl}
-								popperContainer={false}
-								popperClassName={'wall-of-fame-dropdown'}
-								handlePopperClose={handleClose}
-							/>
+								transition
+								placement={'bottom-end'}
+								modifiers={{
+									preventOverflow: {
+										enabled: false,
+										boundariesElement: window,
+									},
+
+									flip: {
+										enabled: false, // true by default
+									},
+								}}
+							>
+								{({ TransitionProps }) => (
+									<Grow {...TransitionProps}>
+										<Paper>
+											<ClickAwayListener onClickAway={handleClose}>
+												<List>
+													{badgeUser.length > 0 &&
+														badgeUser.map((fameUserData: any) => {
+															return (
+																<ListItem>
+																	<Box className='user-info'>
+																		<Box className='user-img'>
+																			{fameUserData?.imagePath ? (
+																				<Avatar src={fameUserData?.imagePath} />
+																			) : (
+																				<Avatar>
+																					{getUserName({
+																						fullName: '',
+																						firstName: fameUserData?.firstName,
+																						lastName: fameUserData?.lastName,
+																					})}
+																				</Avatar>
+																			)}
+																		</Box>
+																		<Box className='user-info-details'>
+																			{(fameUserData?.firstName + ' ' + fameUserData.lastName).length > 25 ? (
+																				<Tooltip title={fameUserData?.firstName + ' ' + fameUserData?.lastName} arrow>
+																					<Typography variant='h4'>
+																						{(fameUserData?.firstName + ' ' + fameUserData.lastName).substring(0, 25)}
+																						...
+																					</Typography>
+																				</Tooltip>
+																			) : (
+																				<Typography variant='h4'>
+																					{fameUserData.firstName} {fameUserData.lastName}
+																				</Typography>
+																			)}
+																			{(fameUserData?.emailId).length > 25 ? (
+																				<Tooltip title={fameUserData?.emailId} arrow>
+																					<Typography variant='subtitle2'>
+																						{fameUserData.emailId.substring(0, 25)}
+																						...
+																					</Typography>
+																				</Tooltip>
+																			) : (
+																				<Typography variant='subtitle2'>{fameUserData.emailId}</Typography>
+																			)}
+																		</Box>
+																	</Box>
+																	<Box className='badge-count-details'>
+																		{fameUserData?.teamId && fameUserData?.teamId > 0 ? (
+																			<Box className='user-team-info'>
+																				<Tooltip title={fameUserData?.teamName} arrow>
+																					<span>
+																						{fameUserData?.logoImagePath ? (
+																							<Avatar
+																								className='team-avatar'
+																								alt={fameUserData?.teamName}
+																								src={fameUserData?.logoImagePath}
+																							/>
+																						) : (
+																							<Avatar
+																								className='team-avatar'
+																								style={{
+																									backgroundColor: getRandomBackgroundColor(
+																										fameUserData?.backGroundColorCode
+																									),
+																									color: getRandomColor(fameUserData?.colorcode),
+																								}}
+																								src={fameUserData?.logoImagePath}
+																							>
+																								{getUserName({
+																									firstName: '',
+																									lastName: '',
+																									fullName: fameUserData?.teamName,
+																								})}
+																							</Avatar>
+																						)}
+																					</span>
+																				</Tooltip>
+																			</Box>
+																		) : (
+																			<></>
+																		)}
+																		<Box className='recognize-badge-count'>{fameUserData.count}</Box>
+																	</Box>
+																</ListItem>
+															);
+														})}
+												</List>
+											</ClickAwayListener>
+										</Paper>
+									</Grow>
+								)}
+							</Popper>
 						)}
 					</Box>
 				</>

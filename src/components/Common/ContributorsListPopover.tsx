@@ -347,7 +347,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					{popupView === 0 && (
 						<MenuList
 							className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''} ${
-								props.showTarget ? 'show-target' : ''
+								props.showTarget ? 'show-target' : 'show-target obj-without-target'
 							}`}
 						>
 							{loginUserAvatar && (

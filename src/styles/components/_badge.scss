@@ -177,19 +177,6 @@
 .wall-of-fame-dropdown {
 	z-index: 9;
 	margin-top: -30px;
-	&[x-placement='top-end'] {
-		margin-top: 30px;
-		margin-bottom: 0px;
-		.MuiPaper-root {
-			&::after,
-			&:before {
-				bottom: -16px;
-				top: auto;
-				right: 16px;
-				@include transform(rotate(313deg));
-			}
-		}
-	}
 }
 .recognize-badge-dropdown,
 .wall-of-fame-dropdown {
