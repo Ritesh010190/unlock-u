@@ -231,7 +231,7 @@ export const FameBadgesWall = (props: any) => {
 																									backgroundColor: getRandomBackgroundColor(
 																										fameUserData?.backGroundColorCode
 																									),
-																									color: getRandomColor(fameUserData?.colorcode),
+																									color: getRandomColor(fameUserData?.colorCode),
 																								}}
 																								src={fameUserData?.logoImagePath}
 																							>

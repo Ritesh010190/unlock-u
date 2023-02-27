@@ -89,7 +89,7 @@ export const RecognizeBadges: React.FC<any> = (props) => {
 																			className='team-avatar'
 																			style={{
 																				backgroundColor: getRandomBackgroundColor(user?.backGroundColorCode),
-																				color: getRandomColor(user?.colorcode),
+																				color: getRandomColor(user?.colorCode),
 																			}}
 																			src={user?.logoImagePath}
 																		>
