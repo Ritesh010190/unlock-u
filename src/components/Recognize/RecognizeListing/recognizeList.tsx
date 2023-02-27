@@ -540,6 +540,7 @@ export const RecognizeList = (props: any) => {
 															onMouseLeave={handleClose}
 														>
 															<ListItemText
+																className={recognizeData.totalLikeCount > 0 ? 'like-popup' : ''}
 																primary={`${recognizeData.totalLikeCount} ${
 																	recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
 																}`}
