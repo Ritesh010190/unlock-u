@@ -123,7 +123,10 @@ export const CreatePost = (props: any) => {
 	};
 
 	const onSelectUser = (data: any) => {
+		if (data && data.length === 0 && props.selectedUser && props.selectedUser.employeeId) {
+		} else {
 		setSelectedUser(data);
+		}
 		setFocussed(true);
 	};
 	const savePost = async () => {

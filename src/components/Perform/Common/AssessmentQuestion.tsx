@@ -216,7 +216,6 @@ export const AssessmentQuestion = (props: any) => {
 			}
 		}
 	};
-
 	return (
 		<>
 			<Box className='perform-assess-head'>
@@ -246,7 +245,12 @@ export const AssessmentQuestion = (props: any) => {
 					)}
 				</Box>
 				<Box className='perform-assess-head-right'>
-					<Link className='help-doc' id='help-document' target='_blank' href='https://unlockokrblobcdnprod.azureedge.net/common/PSC_Launch.pdf'>
+					<Link
+						className='help-doc'
+						id='help-document'
+						target='_blank'
+						href='https://unlockokrblobcdnprod.azureedge.net/common/PSC_Launch.pdf'
+					>
 						{t('helpDocument')}
 					</Link>
 				</Box>
@@ -310,7 +314,7 @@ export const AssessmentQuestion = (props: any) => {
 															props.fromTeamAssessment &&
 															!props.isFinalRating &&
 															employeeAssessmentResponse.finalRatingId === 0 &&
-															index === 0 && (
+															index === 0 && props.canEditQuestionsWithRating && (
 																<OKRButton
 																	className='edit-btn'
 																	icon={<EditIcon />}
@@ -368,7 +372,9 @@ export const AssessmentQuestion = (props: any) => {
 																						question.performanceRoleLinkedFormDetailsId ===
 																							item.performanceRoleLinkedFormDetailsId && (
 																							<Box className='assessment-rating-box'>
-																								{(!props.finalSubmitted || canEdit) && questionIndex === 0 ? (
+																								{props.canEditQuestionsWithRating &&
+																								(!props.finalSubmitted || canEdit) &&
+																								questionIndex === 0 ? (
 																									<>
 																										<Rating
 																											name={
@@ -391,6 +397,8 @@ export const AssessmentQuestion = (props: any) => {
 																											</Typography>
 																										)}
 																									</>
+																								) : !props.canEditQuestionsWithRating && !props.finalSubmitted ? (
+																									<>Rating Not Done</>
 																								) : (
 																									item.ratingValue !== null && (
 																										<Typography variant='h5'>
@@ -453,7 +461,9 @@ export const AssessmentQuestion = (props: any) => {
 																								question.performanceRoleLinkedFormDetailsId ===
 																									item.performanceRoleLinkedFormDetailsId && (
 																									<>
-																										{(!props.finalSubmitted || canEdit) && questionIndex == 0 ? (
+																										{props.canEditQuestionsWithRating &&
+																										(!props.finalSubmitted || canEdit) &&
+																										questionIndex == 0 ? (
 																											<TextareaAutosize
 																												className='response-input-field'
 																												aria-label='minimum height'
@@ -481,6 +491,8 @@ export const AssessmentQuestion = (props: any) => {
 																												name={'feedback' + indexRating}
 																												value={item.ratingValue}
 																											/>
+																										) : !props.canEditQuestionsWithRating && !props.finalSubmitted ? (
+																											<>Rating Not Done</>
 																										) : (
 																											<Typography variant='h5' className='font-weight-normal'>
 																												{item.ratingValue}
@@ -507,6 +519,7 @@ export const AssessmentQuestion = (props: any) => {
 							</TableBody>
 						</Table>
 					</TableContainer>
+					{props.canEditQuestionsWithRating &&
 					<Box className='assessment-table-footer'>
 						<Box className='assessment-notes-txt'>
 							<Typography variant='h6' className='font-weight-normal'>
@@ -541,7 +554,7 @@ export const AssessmentQuestion = (props: any) => {
 								/>
 							</Box>
 						)}
-					</Box>
+					</Box>}
 				</Box>
 			</Box>
 		</>
