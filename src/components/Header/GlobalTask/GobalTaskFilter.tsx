@@ -23,7 +23,7 @@ import { DownArrowIcon, UpArrowIcon } from '../../../config/svg/ArrowSvg';
 import { globalTaskDaysFilterLabels, globalTaskSourceLabels } from '../../../config/constant';
 
 export const GlobalTaskFilter: React.FC<any> = (props) => {
-	const { t, handleFilterChanged, handleCloseChip, clearFilter, appliedFilter, filterCondition } = props;
+	const { t, handleFilterChanged, handleCloseChip, clearFilter, appliedFilter, filterCondition, selectTaskTab } = props;
 
 	const [openFilter, setOpenFilter] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -101,21 +101,27 @@ export const GlobalTaskFilter: React.FC<any> = (props) => {
 											<List>
 												{Object.values(globalTaskDaysFilterLabels).map((value, index) => {
 													return (
-														<ListItem key={'index'} id={`type-filter-list-`}>
-															<FormControlLabel
-																control={
-																	<Checkbox
-																		icon={<BorderCheckboxIcon />}
-																		checkedIcon={<CheckedIcon />}
-																		checked={filterCondition.days.includes(index + 1)}
-																		value={index}
-																		onChange={(e) => handleFilterChanged(e, index + 1, 'days')}
-																		color='primary'
+														<>
+															{selectTaskTab === 1 && value === 'Overdue' ? (
+																<></>
+															) : (
+																<ListItem key={'index'} id={`type-filter-list-`}>
+																	<FormControlLabel
+																		control={
+																			<Checkbox
+																				icon={<BorderCheckboxIcon />}
+																				checkedIcon={<CheckedIcon />}
+																				checked={filterCondition.days.includes(index + 1)}
+																				value={index}
+																				onChange={(e) => handleFilterChanged(e, index + 1, 'days')}
+																				color='primary'
+																			/>
+																		}
+																		label={value}
 																	/>
-																}
-																label={value}
-															/>
-														</ListItem>
+																</ListItem>
+															)}
+														</>
 													);
 												})}
 											</List>

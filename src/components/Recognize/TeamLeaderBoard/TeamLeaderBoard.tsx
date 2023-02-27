@@ -102,9 +102,7 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 					: userDetail.employeeId,
 			startDate: formatFeedbackDate(startDate),
 			endDate: formatFeedbackDate(endDate),
-			searchType: props.selectedUserDetail?.teamId
-				? 2
-				: 1
+			searchType: props.selectedUserDetail?.teamId ? 2 : props.selectedUserDetail.employeeId ? 1 : 0,
 		};
 		const response: any = await dispatch(getAllTeamData(data));
 		if (Boolean(response) && response.data.status === 200) {
