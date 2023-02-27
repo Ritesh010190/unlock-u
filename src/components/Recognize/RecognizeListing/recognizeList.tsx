@@ -570,8 +570,27 @@ export const RecognizeList = (props: any) => {
 																										)}
 																									</Box>
 																									<Box className='user-info-details'>
-																										<Typography>{likeList.fullName}</Typography>
-																										<Typography variant='subtitle2'>{likeList.emailId}</Typography>
+																										{likeList.fullName.length > 30 ? (
+																											<Tooltip title={likeList.fullName} arrow>
+																												<Typography variant='subtitle2'>
+																													{likeList.fullName.substring(0, 30)}
+																													...
+																												</Typography>
+																											</Tooltip>
+																										) : (
+																											<Typography>{likeList.fullName}</Typography>
+																										)}
+
+																										{likeList.emailId.length > 35 ? (
+																											<Tooltip title={likeList.emailId} arrow>
+																												<Typography variant='subtitle2'>
+																													{likeList.emailId.substring(0, 35)}
+																													...
+																												</Typography>
+																											</Tooltip>
+																										) : (
+																											<Typography variant='subtitle2'>{likeList.emailId}</Typography>
+																										)}
 																									</Box>
 																								</Box>
 																							</ListItem>
