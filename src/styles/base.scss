@@ -1259,6 +1259,13 @@ body {
 			}
 		}
 	}
+	.obj-without-target {
+		li {
+			.contributordetails-left {
+				width: 75%;
+			}
+		}
+	}
 }
 .users-wrapper {
 	.user-head-action {

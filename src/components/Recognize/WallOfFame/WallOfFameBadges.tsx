@@ -47,19 +47,17 @@ export const FameBadgesWall = (props: any) => {
 	const [badgeUser, setBadgeUser] = useState<any[]>([]);
 	const [hoverIndex, setHoverIndex] = useState<any>(null);
 
-
-	const handleOpen = (event: any, users: any[], index:any) => {
+	const handleOpen = (event: any, users: any[], index: any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
 		setBadgeUser(users);
-		setHoverIndex(index)
+		setHoverIndex(index);
 	};
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
 		setBadgeUser([]);
-		setHoverIndex(null)
-
+		setHoverIndex(null);
 	};
 
 	useEffect(() => {
@@ -82,7 +80,8 @@ export const FameBadgesWall = (props: any) => {
 					: userDetail.employeeId,
 				startDate: formatFeedbackDate(startDate),
 				endDate: formatFeedbackDate(endDate),
-				searchType: props.selectedUserDetail?.teamId ? 2 : 1,
+				//searchType: props.selectedUserDetail?.teamId ? 2 : 1,
+				searchType: props.selectedUserDetail?.teamId ? 2 : props.selectedUserDetail.employeeId ? 1 : 0,
 			})
 		);
 		setIsToggle(false);
@@ -112,14 +111,14 @@ export const FameBadgesWall = (props: any) => {
 		}
 	};
 	const renderBadges = (badgeList: any) => {
-		return badgeList.map((item: any, index:number) => {
+		return badgeList.map((item: any, index: number) => {
 			return (
 				<>
 					<Box
 						className='recognize-badge-box long-text'
 						aria-owns={open && index === hoverIndex ? 'mouse-over-popover' : undefined}
 						aria-haspopup='true'
-						onMouseOver={(e: any) => {
+						onMouseEnter={(e: any) => {
 							handleOpen(e, item.recognitionUserDetails, index);
 						}}
 						onMouseLeave={handleClose}
@@ -148,6 +147,119 @@ export const FameBadgesWall = (props: any) => {
 							</Badge>
 						</Box>
 						<Typography variant='h6'>{item.name}</Typography>
+						{open && index === hoverIndex && (
+							<Popper
+								className={'wall-of-fame-dropdown'}
+								open={open}
+								anchorEl={anchorEl}
+								transition
+								placement={'bottom-end'}
+								modifiers={{
+									preventOverflow: {
+										enabled: false,
+										boundariesElement: window,
+									},
+
+									flip: {
+										enabled: false, // true by default
+									},
+								}}
+							>
+								{({ TransitionProps }) => (
+									<Grow {...TransitionProps}>
+										<Paper>
+											<ClickAwayListener onClickAway={handleClose}>
+												<List>
+													{badgeUser.length > 0 &&
+														badgeUser.map((fameUserData: any) => {
+															return (
+																<ListItem>
+																	<Box className='user-info'>
+																		<Box className='user-img'>
+																			{fameUserData?.imagePath ? (
+																				<Avatar src={fameUserData?.imagePath} />
+																			) : (
+																				<Avatar>
+																					{getUserName({
+																						fullName: '',
+																						firstName: fameUserData?.firstName,
+																						lastName: fameUserData?.lastName,
+																					})}
+																				</Avatar>
+																			)}
+																		</Box>
+																		<Box className='user-info-details'>
+																			{(fameUserData?.firstName + ' ' + fameUserData.lastName).length > 30 ? (
+																				<Tooltip title={fameUserData?.firstName + ' ' + fameUserData?.lastName} arrow>
+																					<Typography variant='h4'>
+																						{(fameUserData?.firstName + ' ' + fameUserData.lastName).substring(0, 30)}
+																						...
+																					</Typography>
+																				</Tooltip>
+																			) : (
+																				<Typography variant='h4'>
+																					{fameUserData.firstName} {fameUserData.lastName}
+																				</Typography>
+																			)}
+																			{(fameUserData?.emailId).length > 30 ? (
+																				<Tooltip title={fameUserData?.emailId} arrow>
+																					<Typography variant='subtitle2'>
+																						{fameUserData.emailId.substring(0, 30)}
+																						...
+																					</Typography>
+																				</Tooltip>
+																			) : (
+																				<Typography variant='subtitle2'>{fameUserData.emailId}</Typography>
+																			)}
+																		</Box>
+																	</Box>
+																	<Box className='badge-count-details'>
+																		{fameUserData?.teamId && fameUserData?.teamId > 0 ? (
+																			<Box className='user-team-info'>
+																				<Tooltip title={fameUserData?.teamName} arrow>
+																					<span>
+																						{fameUserData?.logoImagePath ? (
+																							<Avatar
+																								className='team-avatar'
+																								alt={fameUserData?.teamName}
+																								src={fameUserData?.logoImagePath}
+																							/>
+																						) : (
+																							<Avatar
+																								className='team-avatar'
+																								style={{
+																									backgroundColor: getRandomBackgroundColor(
+																										fameUserData?.backGroundColorCode
+																									),
+																									color: getRandomColor(fameUserData?.colorcode),
+																								}}
+																								src={fameUserData?.logoImagePath}
+																							>
+																								{getUserName({
+																									firstName: '',
+																									lastName: '',
+																									fullName: fameUserData?.teamName,
+																								})}
+																							</Avatar>
+																						)}
+																					</span>
+																				</Tooltip>
+																			</Box>
+																		) : (
+																			<></>
+																		)}
+																		<Box className='recognize-badge-count'>{fameUserData.count}</Box>
+																	</Box>
+																</ListItem>
+															);
+														})}
+												</List>
+											</ClickAwayListener>
+										</Paper>
+									</Grow>
+								)}
+							</Popper>
+						)}
 					</Box>
 				</>
 			);
@@ -225,105 +337,6 @@ export const FameBadgesWall = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
-			)}
-			{open && (
-				<OKRPopper
-					{...props}
-					children={
-						<>
-							<List>
-								{badgeUser.length > 0 &&
-									badgeUser.map((fameUserData: any) => {
-										return (
-											<ListItem>
-												<Box className='user-info'>
-													<Box className='user-img'>
-														{fameUserData?.imagePath ? (
-															<Avatar src={fameUserData?.imagePath} />
-														) : (
-															<Avatar>
-																{getUserName({
-																	fullName: '',
-																	firstName: fameUserData?.firstName,
-																	lastName: fameUserData?.lastName,
-																})}
-															</Avatar>
-														)}
-													</Box>
-													<Box className='user-info-details'>
-														{(fameUserData?.firstName + ' ' + fameUserData.lastName).length > 25 ? (
-															<Tooltip title={fameUserData?.firstName + ' ' + fameUserData?.lastName} arrow>
-																<Typography variant='h4'>
-																	{(fameUserData?.firstName + ' ' + fameUserData.lastName).substring(0, 25)}
-																	...
-																</Typography>
-															</Tooltip>
-														) : (
-															<Typography variant='h4'>
-																{fameUserData.firstName} {fameUserData.lastName}
-															</Typography>
-														)}
-														{(fameUserData?.emailId).length > 25 ? (
-															<Tooltip title={fameUserData?.emailId} arrow>
-																<Typography variant='subtitle2'>
-																	{fameUserData.emailId.substring(0, 25)}
-																	...
-																</Typography>
-															</Tooltip>
-														) : (
-															<Typography variant='subtitle2'>{fameUserData.emailId}</Typography>
-														)}
-													</Box>
-												</Box>
-												<Box className='badge-count-details'>
-													{fameUserData?.teamId && fameUserData?.teamId > 0 ? (
-														<Box className='user-team-info'>
-															<Tooltip title={fameUserData?.teamName} arrow>
-																<span>
-																	{fameUserData?.logoImagePath ? (
-																		<Avatar
-																			className='team-avatar'
-																			alt={fameUserData?.teamName}
-																			src={fameUserData?.logoImagePath}
-																		/>
-																	) : (
-																		<Avatar
-																			className='team-avatar'
-																			style={{
-																				backgroundColor: getRandomBackgroundColor(fameUserData?.backGroundColorCode),
-																				color: getRandomColor(fameUserData?.colorcode),
-																			}}
-																			src={fameUserData?.logoImagePath}
-																		>
-																			{getUserName({
-																				firstName: '',
-																				lastName: '',
-																				fullName: fameUserData?.teamName,
-																			})}
-																		</Avatar>
-																	)}
-																</span>
-															</Tooltip>
-														</Box>
-													) : (
-														<></>
-													)}
-													<Box className='recognize-badge-count'>{fameUserData.count}</Box>
-												</Box>
-											</ListItem>
-										);
-									})}
-							</List>
-						</>
-					}
-					openPopper={open}
-					anchorEl={anchorEl}
-					setOpenPopper={setOpen}
-					setAnchorEl={setAnchorEl}
-					popperContainer={false}
-					popperClassName={'wall-of-fame-dropdown'}
-					handlePopperClose={handleClose}
-				/>
 			)}
 			{/* {fameWallBadgesData?.length > 0 ? (
 				<Box className='recognize-badge-wrapper-inner'>
