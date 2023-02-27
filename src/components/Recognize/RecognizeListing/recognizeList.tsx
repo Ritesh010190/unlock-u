@@ -534,16 +534,58 @@ export const RecognizeList = (props: any) => {
 														<ListItem
 															aria-owns={open ? 'mouse-over-popover' : undefined}
 															aria-haspopup='true'
-															onMouseOver={(e: any) => {
+															onMouseEnter={(e: any) => {
 																recognizeData.totalLikeCount > 0 && handleOpen(e, recognizeData);
 															}}
-															//onMouseLeave={handleClose}
+															onMouseLeave={handleClose}
 														>
 															<ListItemText
 																primary={`${recognizeData.totalLikeCount} ${
 																	recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
 																}`}
 															/>
+															{open && recognizeData.recognitionId === likedId && (
+																<Box>
+																	<PopperMenu
+																		{...props}
+																		children={
+																			<>
+																				{likeData.length > 0 &&
+																					likeData.map((likeList: any) => {
+																						return (
+																							<ListItem>
+																								<Box className='user-info'>
+																									<Box className='user-img'>
+																										{likeList?.imagePath ? (
+																											<Avatar src={likeList?.imagePath} />
+																										) : (
+																											<Avatar>
+																												{getUserName({
+																													fullName: '',
+																													firstName: likeList?.firstName,
+																													lastName: likeList?.lastName,
+																												})}
+																											</Avatar>
+																										)}
+																									</Box>
+																									<Box className='user-info-details'>
+																										<Typography>{likeList.fullName}</Typography>
+																										<Typography variant='subtitle2'>{likeList.emailId}</Typography>
+																									</Box>
+																								</Box>
+																							</ListItem>
+																						);
+																					})}
+																			</>
+																		}
+																		popperClassName={'recog-liked-by-dropdown'}
+																		anchorEl={anchorEl}
+																		handleClose={handleClose}
+																		popperPlacement={'bottom'}
+																		open={open}
+																	/>
+																</Box>
+															)}
 														</ListItem>
 													}
 
@@ -556,48 +598,6 @@ export const RecognizeList = (props: any) => {
 														/>
 													</ListItem>
 												</List>
-												{open && recognizeData.recognitionId === likedId && (
-													<Box onMouseLeave={handleClose}>
-														<PopperMenu
-															{...props}
-															children={
-																<>
-																	{likeData.length > 0 &&
-																		likeData.map((likeList: any) => {
-																			return (
-																				<ListItem>
-																					<Box className='user-info'>
-																						<Box className='user-img'>
-																							{likeList?.imagePath ? (
-																								<Avatar src={likeList?.imagePath} />
-																							) : (
-																								<Avatar>
-																									{getUserName({
-																										fullName: '',
-																										firstName: likeList?.firstName,
-																										lastName: likeList?.lastName,
-																									})}
-																								</Avatar>
-																							)}
-																						</Box>
-																						<Box className='user-info-details'>
-																							<Typography>{likeList.fullName}</Typography>
-																							<Typography variant='subtitle2'>{likeList.emailId}</Typography>
-																						</Box>
-																					</Box>
-																				</ListItem>
-																			);
-																		})}
-																</>
-															}
-															popperClassName={'recog-liked-by-dropdown'}
-															anchorEl={anchorEl}
-															handleClose={handleClose}
-															popperPlacement={'bottom'}
-															open={open}
-														/>
-													</Box>
-												)}
 											</Box>
 										</Box>
 									</Box>
