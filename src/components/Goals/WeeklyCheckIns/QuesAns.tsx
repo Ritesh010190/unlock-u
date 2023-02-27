@@ -341,6 +341,7 @@ export const QuesAns: React.FC<any> = (props) => {
 														setIsNewTaskEdited={setIsNewTaskEdited}
 														setIsTaskEdited={setIsTaskEdited}
 														handleKrListClickAway={handleKrListClickAway}
+														getCheckInDates={props.getCheckInDates}
 														{...props}
 													/>
 												</Box>

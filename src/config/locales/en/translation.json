@@ -1330,7 +1330,7 @@
 	"noCompletedMeeting":"No completed 1-on-1 meeting found",
 	"noDataForSelfView":"No recognitions received or given in the selected duration",
 	"noDataForSelfViewSubText":"You can start by adding a Recognition for someone",
-	"noDataForPeopleView":"No recognitions received or given by this user in the selected duration",
+	"noDataForPeopleView":"No recognitions received or given by this user/team in the selected duration",
 	"noBadgesReceived": "No badges",
 	"noBadgesReceivedSubText": "Your managers did not give you a badge.",
 	"praiseWallLevel":"Praise Wall",

@@ -45,16 +45,21 @@ export const FameBadgesWall = (props: any) => {
 	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [badgeUser, setBadgeUser] = useState<any[]>([]);
+	const [hoverIndex, setHoverIndex] = useState<any>(null);
 
-	const handleOpen = (event: any, users: any[]) => {
+
+	const handleOpen = (event: any, users: any[], index:any) => {
 		setAnchorEl(event.currentTarget);
 		setOpen(true);
 		setBadgeUser(users);
+		setHoverIndex(index)
 	};
 	const handleClose = () => {
 		setOpen(false);
 		setAnchorEl(null);
 		setBadgeUser([]);
+		setHoverIndex(null)
+
 	};
 
 	useEffect(() => {
@@ -70,9 +75,14 @@ export const FameBadgesWall = (props: any) => {
 			getFameOfWallBadges({
 				pageIndex: 1,
 				pageSize: 10,
-				employeeId: props.selectedUser ? props.selectedUser : userDetail.employeeId,
+				id: props.selectedUserDetail?.teamId
+					? props.selectedUserDetail.teamId
+					: props.selectedUserDetail.employeeId
+					? props.selectedUserDetail?.employeeId
+					: userDetail.employeeId,
 				startDate: formatFeedbackDate(startDate),
 				endDate: formatFeedbackDate(endDate),
+				searchType: props.selectedUserDetail?.teamId ? 2 : 1,
 			})
 		);
 		setIsToggle(false);
@@ -102,15 +112,15 @@ export const FameBadgesWall = (props: any) => {
 		}
 	};
 	const renderBadges = (badgeList: any) => {
-		return badgeList.map((item: any) => {
+		return badgeList.map((item: any, index:number) => {
 			return (
 				<>
 					<Box
 						className='recognize-badge-box long-text'
-						aria-owns={open ? 'mouse-over-popover' : undefined}
+						aria-owns={open && index === hoverIndex ? 'mouse-over-popover' : undefined}
 						aria-haspopup='true'
 						onMouseOver={(e: any) => {
-							handleOpen(e, item.recognitionUserDetails);
+							handleOpen(e, item.recognitionUserDetails, index);
 						}}
 						onMouseLeave={handleClose}
 					>
@@ -139,89 +149,6 @@ export const FameBadgesWall = (props: any) => {
 						</Box>
 						<Typography variant='h6'>{item.name}</Typography>
 					</Box>
-					{open && (
-						<OKRPopper
-							{...props}
-							children={
-								<>
-									<List>
-										{badgeUser.length > 0 &&
-											badgeUser.map((fameUserData: any) => {
-												return (
-													<ListItem>
-														<Box className='user-info'>
-															<Box className='user-img'>
-																{fameUserData?.imagePath ? (
-																	<Avatar src={fameUserData?.imagePath} />
-																) : (
-																	<Avatar>
-																		{getUserName({
-																			fullName: '',
-																			firstName: fameUserData?.firstName,
-																			lastName: fameUserData?.lastName,
-																		})}
-																	</Avatar>
-																)}
-															</Box>
-															<Box className='user-info-details'>
-																<Typography variant='h4'>
-																	{fameUserData.firstName} {fameUserData.lastName}
-																</Typography>
-																<Typography variant='subtitle2'>{fameUserData.emailId}</Typography>
-															</Box>
-														</Box>
-														<Box className='badge-count-details'>
-															{fameUserData?.teamId && fameUserData?.teamId > 0 ? (
-																<Box className='user-team-info'>
-																	<Tooltip title={fameUserData?.teamName} arrow>
-																		<span>
-																			{fameUserData?.logoImagePath ? (
-																				<Avatar
-																					className='team-avatar'
-																					alt={fameUserData?.teamName}
-																					src={fameUserData?.logoImagePath}
-																				/>
-																			) : (
-																				<Avatar
-																					className='team-avatar'
-																					style={{
-																						backgroundColor: getRandomBackgroundColor(
-																							fameUserData?.backGroundColorCode
-																						),
-																						color: getRandomColor(fameUserData?.colorcode),
-																					}}
-																					src={fameUserData?.logoImagePath}
-																				>
-																					{getUserName({
-																						firstName: '',
-																						lastName: '',
-																						fullName: fameUserData?.teamName,
-																					})}
-																				</Avatar>
-																			)}
-																		</span>
-																	</Tooltip>
-																</Box>
-															) : (
-																<></>
-															)}
-															<Box className='recognize-badge-count'>{fameUserData.count}</Box>
-														</Box>
-													</ListItem>
-												);
-											})}
-									</List>
-								</>
-							}
-							openPopper={open}
-							anchorEl={anchorEl}
-							setOpenPopper={setOpen}
-							setAnchorEl={setAnchorEl}
-							popperContainer={false}
-							popperClassName={'wall-of-fame-dropdown'}
-							handlePopperClose={handleClose}
-						/>
-					)}
 				</>
 			);
 		});
@@ -231,17 +158,21 @@ export const FameBadgesWall = (props: any) => {
 		<Box className='recognize-badge-wrapper'>
 			<Box className='wall-of-fame-head'>
 				<Typography variant='h6'>
-					{props.selectedUserDetail && props.selectedUserDetail.employeeId
+					{props.selectedUserDetail && props.selectedUserDetail.teamId
+						? props.selectedUserDetail.teamName
+						: props.selectedUserDetail.employeeId
 						? props.selectedUserDetail.firstName + "'s"
 						: 'My'}{' '}
 					{t('myWallOfFame')}
 				</Typography>
-				<Box className='given-by-switch'>
-					<FormControlLabel
-						control={<Switch checked={isToggle} name='isMyPostFilter' onChange={toggleMyPost} />}
-						label={t('onlyTeamBadges')}
-					/>
-				</Box>
+				{!props.selectedUserDetail.teamId && (
+					<Box className='given-by-switch'>
+						<FormControlLabel
+							control={<Switch checked={isToggle} name='isMyPostFilter' onChange={toggleMyPost} />}
+							label={t('onlyTeamBadges')}
+						/>
+					</Box>
+				)}
 			</Box>
 
 			{fameWallBadgesData?.length > 0 ? (
@@ -294,6 +225,105 @@ export const FameBadgesWall = (props: any) => {
 						</Box>
 					</Box>
 				</Box>
+			)}
+			{open && (
+				<OKRPopper
+					{...props}
+					children={
+						<>
+							<List>
+								{badgeUser.length > 0 &&
+									badgeUser.map((fameUserData: any) => {
+										return (
+											<ListItem>
+												<Box className='user-info'>
+													<Box className='user-img'>
+														{fameUserData?.imagePath ? (
+															<Avatar src={fameUserData?.imagePath} />
+														) : (
+															<Avatar>
+																{getUserName({
+																	fullName: '',
+																	firstName: fameUserData?.firstName,
+																	lastName: fameUserData?.lastName,
+																})}
+															</Avatar>
+														)}
+													</Box>
+													<Box className='user-info-details'>
+														{(fameUserData?.firstName + ' ' + fameUserData.lastName).length > 25 ? (
+															<Tooltip title={fameUserData?.firstName + ' ' + fameUserData?.lastName} arrow>
+																<Typography variant='h4'>
+																	{(fameUserData?.firstName + ' ' + fameUserData.lastName).substring(0, 25)}
+																	...
+																</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='h4'>
+																{fameUserData.firstName} {fameUserData.lastName}
+															</Typography>
+														)}
+														{(fameUserData?.emailId).length > 25 ? (
+															<Tooltip title={fameUserData?.emailId} arrow>
+																<Typography variant='subtitle2'>
+																	{fameUserData.emailId.substring(0, 25)}
+																	...
+																</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='subtitle2'>{fameUserData.emailId}</Typography>
+														)}
+													</Box>
+												</Box>
+												<Box className='badge-count-details'>
+													{fameUserData?.teamId && fameUserData?.teamId > 0 ? (
+														<Box className='user-team-info'>
+															<Tooltip title={fameUserData?.teamName} arrow>
+																<span>
+																	{fameUserData?.logoImagePath ? (
+																		<Avatar
+																			className='team-avatar'
+																			alt={fameUserData?.teamName}
+																			src={fameUserData?.logoImagePath}
+																		/>
+																	) : (
+																		<Avatar
+																			className='team-avatar'
+																			style={{
+																				backgroundColor: getRandomBackgroundColor(fameUserData?.backGroundColorCode),
+																				color: getRandomColor(fameUserData?.colorcode),
+																			}}
+																			src={fameUserData?.logoImagePath}
+																		>
+																			{getUserName({
+																				firstName: '',
+																				lastName: '',
+																				fullName: fameUserData?.teamName,
+																			})}
+																		</Avatar>
+																	)}
+																</span>
+															</Tooltip>
+														</Box>
+													) : (
+														<></>
+													)}
+													<Box className='recognize-badge-count'>{fameUserData.count}</Box>
+												</Box>
+											</ListItem>
+										);
+									})}
+							</List>
+						</>
+					}
+					openPopper={open}
+					anchorEl={anchorEl}
+					setOpenPopper={setOpen}
+					setAnchorEl={setAnchorEl}
+					popperContainer={false}
+					popperClassName={'wall-of-fame-dropdown'}
+					handlePopperClose={handleClose}
+				/>
 			)}
 			{/* {fameWallBadgesData?.length > 0 ? (
 				<Box className='recognize-badge-wrapper-inner'>

@@ -15,12 +15,58 @@
 		.user-info {
 			@include align-items(center);
 		}
+		.team-details {
+			@include align-items(center);
+			.team-avatar {
+				margin-right: 7px;
+			}
+			.team-info-details {
+				.team-info-details-inner {
+					margin-top: 2px;
+					@include flex;
+					@include align-items(center);
+					.MuiTypography-h6 {
+						margin-right: 10px;
+						@include flex;
+						@include align-items(center);
+						position: relative;
+						padding-right: 12px;
+						text-transform: capitalize;
+						svg {
+							width: 12px;
+							height: 12px;
+							margin-right: 4px;
+							path {
+								fill: $color-secondary1;
+							}
+						}
+						&:after {
+							position: absolute;
+							top: 8px;
+							right: 0;
+							content: '';
+							width: 3px;
+							height: 3px;
+							background: rgba($color-secondary1, 0.5);
+							border-radius: 100%;
+						}
+						&:last-child {
+							&:after {
+								display: none;
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 	.recog-post-area {
 		@include flex;
 		@include justify-content(space-between);
 		.recog-post-left {
 			width: calc(100% - 460px);
+			max-width: calc(100% - 460px);
+			min-width: calc(100% - 460px);
 			.recog-create-post-wall {
 				//@include flex;
 				margin-bottom: 20px;
@@ -513,6 +559,8 @@
 		}
 		.recog-post-right {
 			width: 430px;
+			max-width: 430px;
+			min-width: 430px;
 			position: relative;
 			.recognize-badge-wrapper {
 				max-height: 422px;
