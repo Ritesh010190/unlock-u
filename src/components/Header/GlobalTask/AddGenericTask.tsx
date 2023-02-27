@@ -250,6 +250,7 @@ export const AddGenericTask: React.FC<any> = (props: any) => {
 						clearFilter={clearFilter}
 						appliedFilter={appliedFilter}
 						filterCondition={filterCondition}
+						selectTaskTab={selectTaskTab}
 					/>
 
 					<Box className='user-search'>
