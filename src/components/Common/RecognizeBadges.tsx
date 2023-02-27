@@ -71,10 +71,28 @@ export const RecognizeBadges: React.FC<any> = (props) => {
 														)}
 													</Box>
 													<Box className='user-info-details'>
-														<Typography variant='h4'>
-															{user.firstName} {user.lastName}
-														</Typography>
-														<Typography variant='subtitle2'>{user.emailId}</Typography>
+														{(user?.firstName + ' ' + user.lastName).length > 30 ? (
+															<Tooltip title={user?.firstName + ' ' + user?.lastName} arrow>
+																<Typography variant='h4'>
+																	{(user?.firstName + ' ' + user.lastName).substring(0, 30)}
+																	...
+																</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='h4'>
+																{user.firstName} {user.lastName}
+															</Typography>
+														)}
+														{(user?.emailId).length > 30 ? (
+															<Tooltip title={user.emailId} arrow>
+																<Typography variant='subtitle2'>
+																	{user.emailId.substring(0, 30)}
+																	...
+																</Typography>
+															</Tooltip>
+														) : (
+															<Typography variant='subtitle2'>{user.emailId}</Typography>
+														)}
 													</Box>
 												</Box>
 												<Box className='badge-count-details'>
