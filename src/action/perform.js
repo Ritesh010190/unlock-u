@@ -171,7 +171,7 @@ export const getPerfomanceCycleList = () => {
                     response.data.entityList = response.data.entityList.map((data) => {
                         var d1 = new Date();
                         var d2 = new Date(data.endDate);
-                        if(d1.getTime() < d2.getTime()) {
+                        if(d2.getTime() < d1.getTime()) {
                             data.isCycleCompleted = true;
                         }
                         return data;
