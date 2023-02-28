@@ -259,7 +259,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<Typography>{t('assessment360')}</Typography>
 				</Box>
 				<Box className='setting-user-action'>
-					<FormControlLabel control={<Switch name='isSelfRatingPercentage' />} label={t('scoreConsidered')} />
+					<FormControlLabel control={<Switch name='isPerform360' />} label={t('scoreConsidered')} />
 					<Box className='setting-des'>
 						{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
 						<TextField
@@ -268,7 +268,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							placeholder={t('percentScore')}
 							disabled={false}
 							value={'0'}
-							name={'selfRatingPercentage'}
+							name={'Perform360Rating'}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -333,16 +333,10 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
-							disabled={
-								!performanceFormData?.isManagerRatingPercentage ||
-								type === 'View' ||
-								(type === 'Edit' && editableDetails.status === Enums.TWO)
-									? true
-									: false
-							}
+							disabled={true}
 							value={performanceFormData?.managerRatingPercentage || '0'}
 							onChange={handlePerformanceReviewValueChange}
-							name={'managerRatingPercentage'}
+							name={'FinalRatingPercentage'}
 							InputLabelProps={{
 								shrink: true,
 							}}
