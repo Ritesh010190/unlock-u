@@ -240,6 +240,10 @@
 						}
 					}
 				}
+				.recog-post-badges-left {
+					@include flex;
+					@include align-items(center);
+				}
 			}
 			.my-post-filter-actions {
 				position: relative;
