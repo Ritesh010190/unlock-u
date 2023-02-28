@@ -85,6 +85,17 @@
 					}
 				}
 			}
+			&.three-sixty-column {
+				.view-button {
+					margin-left: 10px !important;
+					margin-right: 0px !important;
+				}
+				&:hover {
+					.edit-button {
+						opacity: 1;
+					}
+				}
+			}
 		}
 		.cell-wrap {
 			@include flex;
@@ -314,5 +325,43 @@
 	.highcharts-container {
 		height: 100% !important;
 		width: 100% !important;
+	}
+}
+
+/**nominate drawer css start here**/
+.nominate-drawer-panel {
+	.users-listing {
+		&.users-listing-three-col {
+			.okr-list-panel-head {
+				.MuiList-root {
+					.MuiListItem-gutters {
+						&.user-col2 {
+							width: 20%;
+							min-width: 20%;
+						}
+						&.user-col3 {
+							width: 42%;
+							min-width: 42%;
+						}
+					}
+				}
+			}
+			.users-list-content {
+				.users-list-row {
+					.MuiList-root {
+						.MuiListItem-gutters {
+							&.user-col2 {
+								width: 20%;
+								min-width: 20%;
+							}
+							&.user-col3 {
+								width: 42%;
+								min-width: 42%;
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 }

@@ -1403,7 +1403,7 @@
 	"visibilitySettingsOptionThird":"Allow direct reports to view only final assessment once final assessment is completed",
 	"visibilitySettingsOptionFourth":"Enable users to view averaged 360 scores once completed",
 	"setDuration":"Set a Duration",
-	"assessment360":"360 Assessment",
 	"finalRatingLabel":"Final Rating",
-	"performCommittedOkr":"The committed OKRs have the same duration as the OKR cycle."
+	"performCommittedOkr":"The committed OKRs have the same duration as the OKR cycle.",
+	"assessment360degree":"360&#176; Assessment"
 }

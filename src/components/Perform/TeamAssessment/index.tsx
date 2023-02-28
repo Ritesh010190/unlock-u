@@ -25,7 +25,7 @@ import {
 } from '../../../action/perform';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { DownloadIcon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
+import { AssessedIcon, DownloadIcon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import {
 	performanceAssessmentDetailedStatusReport,
 	performanceAssessmentQuickStatusReport,
@@ -53,6 +53,8 @@ import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
 import { supportModuleAlign } from '../../Admin/AdminConstant';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
+import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
+import { NominateDrawer } from './NominateDrawer';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
@@ -87,6 +89,7 @@ export const TeamsAssessment = (props: any) => {
 	const [listFilter, setListFilters] = useState<any>([]);
 	const [isDownloadIconDisabled, setIsDownloadIconDisabled] = useState<boolean>(false);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (performanceCycle?.performanceCycleId) {
@@ -406,7 +409,16 @@ export const TeamsAssessment = (props: any) => {
 			console.error(error);
 		}
 	};
-
+	/**
+	 * Handle Nominate drawer actions
+	 */
+	const handleClickNominate = (event: any) => {
+		setOpenNominateDrawer(true);
+	};
+	const handleNominateDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
+		event.preventDefault();
+		setOpenNominateDrawer(false);
+	};
 	return (
 		<>
 			{!showAssessment && showMultipleFinalAssessment && (
@@ -586,6 +598,19 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
+														<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1'>
+															<Box className='cell-wrap'>
+																<Typography variant='body2' className={'sort-title asc'} id={'sort-name'}>
+																	<span className='sortable-label'>
+																		<span
+																			className='txt-wrap'
+																			dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
+																		></span>
+																		<SortingIcon />
+																	</span>
+																</Typography>
+															</Box>
+														</TableCell>
 														{checkSupportPermission(supportModuleAlign) &&
 															teamAssessmentResponse?.isOkrProgressPercentage && (
 																<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4'>
@@ -761,6 +786,27 @@ export const TeamsAssessment = (props: any) => {
 																			)}
 																		</Box>
 																	</TableCell>
+																	<TableCell className='user-col3-1 three-sixty-column'>
+																		<Box className='cell-wrap'>
+																			<Typography>{4.0}</Typography>
+																			<OKRButton
+																				className={'btn-link'}
+																				text={t('Nominate')}
+																				handleClick={(e: any) => handleClickNominate(e)}
+																			/>
+																			<OKRButton
+																				className={'btn-link view-button'}
+																				title={
+																					<>
+																						View Assessments <br /> (Performed by Assessors)
+																					</>
+																				}
+																				icon={<AssessedIcon />}
+																				text={t('10/15')}
+																			/>
+																			<OKRButton className={'btn-link edit-button'} text={t('Manage')} />
+																		</Box>
+																	</TableCell>
 																	{checkSupportPermission(supportModuleAlign) &&
 																		teamAssessmentResponse?.isOkrProgressPercentage && (
 																			<TableCell className='user-col4 blue-color-column'>
@@ -924,6 +970,23 @@ export const TeamsAssessment = (props: any) => {
 				performanceCycle={performanceCycle}
 				handleDrawerClose={handleDrawerClose}
 				isTeamAssessment={true}
+			/>
+			<MainDrawer
+				open={openNominateDrawer}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t('Nominate for 360 Assessment')}
+				rightCloseBtn={false}
+				drawerClassName={'main-drawer-panel '}
+				//loader={loader}
+				saveButtonText={t('update')}
+				children={
+					<Box className='drawer-inner-content'>
+						<NominateDrawer {...props} />
+					</Box>
+				}
+				handleDrawerClose={(event: any) => handleNominateDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleNominateDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleNominateDrawerClose(event, 'cancel')}
 			/>
 		</>
 	);
