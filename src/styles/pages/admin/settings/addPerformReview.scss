@@ -51,7 +51,7 @@
 	&.perform-input-stream {
 		position: relative;
 		.setting-blue-box {
-			margin-right: 10px;
+			margin-right: 5px;
 			min-width: auto;
 			flex: 1 1;
 			&:last-child {
@@ -121,7 +121,7 @@
 /**setting blue box css start here**/
 .setting-blue-box {
 	background: $color-bg-form;
-	padding: 25px;
+	padding: 20px 15px;
 	@include border-radius(6px);
 	width: 25%;
 	min-width: 25%;
@@ -133,6 +133,7 @@
 		svg {
 			width: 14px;
 			height: 14px;
+			min-width: 14px;
 			margin-right: 10px;
 		}
 	}
@@ -168,6 +169,27 @@
 			}
 		}
 		.Mui-disabled {
+		}
+	}
+	.perform-txt-field {
+		margin-top: 15px;
+		display: block;
+	}
+	&.final-rating-box {
+		.setting-user-action {
+			.MuiFormControlLabel-root {
+				.MuiFormControlLabel-label {
+					margin-left: 0px;
+				}
+			}
+			.setting-des {
+				padding-left: 0px;
+			}
+		}
+	}
+	&.committed-okr-box {
+		.committed-okr-des-box {
+			margin-top: 50px;
 		}
 	}
 }

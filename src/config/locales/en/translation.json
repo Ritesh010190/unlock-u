@@ -1169,8 +1169,8 @@
 	"excludeUsersNote": "Users will not be eligible for this performance assessment cycle.",
 	"settingRequest1on1": "Allow users to schedule 1-on-1",
 	"performanceInputsStream": "Performance Assessment Input Streams",
-	"committedOKRsPrg": "Committed OKRs Progress",
-	"scoreConsidered": "Score will be considered",
+	"committedOKRsPrg": "Committed OKRs",
+	"scoreConsidered": "Include for final rating",
 	"scoreFinalAssessment": "Score to be added in Final Assessment",
 	"selfRating": "Self Rating",
 	"managerRating": "Manager Rating",
@@ -1401,5 +1401,9 @@
 	"visibilitySettingsOptionFirst":"Allow direct reports to view manager and final assessment score once each of it is completed",
 	"visibilitySettingsOptionScd":"Allow direct reports to view manager and final assessment once final assessment is completed",
 	"visibilitySettingsOptionThird":"Allow direct reports to view only final assessment once final assessment is completed",
-	"visibilitySettingsOptionFourth":"Enable users to view averaged 360 scores once completed"
+	"visibilitySettingsOptionFourth":"Enable users to view averaged 360 scores once completed",
+	"setDuration":"Set a Duration",
+	"assessment360":"360 Assessment",
+	"finalRatingLabel":"Final Rating",
+	"performCommittedOkr":"The committed OKRs have the same duration as the OKR cycle."
 }
