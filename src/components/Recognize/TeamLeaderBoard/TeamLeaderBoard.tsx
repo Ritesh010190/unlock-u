@@ -63,6 +63,7 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 	};
 
 	const getTeamDetailsRecognition = async () => {
+		setIsToggle(false);
 		const startDate = props.selectedDateRange?.start?._d || props.startDateValue;
 		const endDate = props.selectedDateRange?.end?._d || new Date();
 		let data: any = {
@@ -95,14 +96,14 @@ export const TeamLeaderBoard: React.FC<any> = (props: any) => {
 		const startDate = props.selectedDateRange?.start?._d || props.startDateValue; //TODO:: fix this data
 		const endDate = props.selectedDateRange?.end?._d || new Date();
 		let data: any = {
-			id: props.selectedUserDetail?.teamId
+			id: teamId ? teamId : props.selectedUserDetail?.teamId
 					? props.selectedUserDetail.teamId
 					: props.selectedUserDetail.employeeId
 					? props.selectedUserDetail?.employeeId
 					: userDetail.employeeId,
 			startDate: formatFeedbackDate(startDate),
 			endDate: formatFeedbackDate(endDate),
-			searchType: props.selectedUserDetail?.teamId ? 2 : props.selectedUserDetail.employeeId ? 1 : 0,
+			searchType: (teamId || props.selectedUserDetail?.teamId) ? 2 : props.selectedUserDetail.employeeId ? 1 : 0,
 		};
 		const response: any = await dispatch(getAllTeamData(data));
 		if (Boolean(response) && response.data.status === 200) {
