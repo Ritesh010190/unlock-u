@@ -1405,5 +1405,6 @@
 	"setDuration":"Set a Duration",
 	"finalRatingLabel":"Final Rating",
 	"performCommittedOkr":"The committed OKRs have the same duration as the OKR cycle.",
-	"assessment360degree":"360&#176; Assessment"
+	"assessment360degree":"360&#176; Assessment",
+	"badgeMsgText":"Add a badge to make your post more personalized (Optional)"
 }
