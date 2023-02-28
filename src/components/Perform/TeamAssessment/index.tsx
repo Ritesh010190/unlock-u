@@ -974,7 +974,11 @@ export const TeamsAssessment = (props: any) => {
 			<MainDrawer
 				open={openNominateDrawer}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('Nominate for 360 Assessment')}
+				headerTitle={
+					<>
+						<span dangerouslySetInnerHTML={{ __html: t('nominate360degree') }}></span>
+					</>
+				}
 				rightCloseBtn={false}
 				drawerClassName={'main-drawer-panel '}
 				//loader={loader}

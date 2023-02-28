@@ -16,7 +16,7 @@ interface MainDrawerProps {
 	drawerClassName?: string;
 	open?: boolean;
 	transitionDuration?: TransitionDurationProps;
-	headerTitle?: String;
+	headerTitle?: any;
 	children?: React.ReactNode;
 	handleDrawerClose?: (event: any) => void;
 	handleSaveClick?: (event: any) => void;

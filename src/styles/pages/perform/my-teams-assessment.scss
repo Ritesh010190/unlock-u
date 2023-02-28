@@ -330,8 +330,36 @@
 
 /**nominate drawer css start here**/
 .nominate-drawer-panel {
+	padding-top: 25px;
+	/**information message css start here**/
+	.information-message {
+		position: absolute;
+		width: 100%;
+		left: 0;
+		top: 0;
+		padding: 3px 3.75em;
+		background: $color-bg-info;
+		@include animation(slideUp 0.8s);
+		.MuiTypography-h6 {
+			@include inline-flex;
+			@include align-items(center);
+			color: $color-text-info;
+			text-transform: initial;
+			line-height: 14px;
+			svg {
+				margin-right: 0.25em;
+				path {
+					fill: $color-text-info;
+				}
+			}
+		}
+	}
 	.users-listing {
 		&.users-listing-three-col {
+			margin: 0 -10px;
+			.userCount {
+				padding-top: 0px;
+			}
 			.okr-list-panel-head {
 				.MuiList-root {
 					.MuiListItem-gutters {
@@ -355,8 +383,32 @@
 								min-width: 20%;
 							}
 							&.user-col3 {
-								width: 42%;
-								min-width: 42%;
+								width: 40%;
+								min-width: 40%;
+								h4 {
+									padding-right: 10px;
+								}
+							}
+							.MuiChip-root {
+								background: $color-bg-tag;
+								min-height: 16px;
+								min-width: 3.0625em;
+								@include border-radius(12px);
+								padding: 2px 7px 2px;
+								height: auto;
+								color: $color-primary2;
+								.MuiChip-label {
+									font-size: $font-size-subtitle2;
+									font-weight: $font-weight-bold;
+									line-height: $line-height3;
+									padding: 0px;
+									display: block;
+									text-align: center;
+									text-transform: uppercase;
+								}
+							}
+							.btn-cross {
+								right: 0px;
 							}
 						}
 					}

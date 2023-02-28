@@ -1406,5 +1406,7 @@
 	"finalRatingLabel":"Final Rating",
 	"performCommittedOkr":"The committed OKRs have the same duration as the OKR cycle.",
 	"assessment360degree":"360&#176; Assessment",
-	"badgeMsgText":"Add a badge to make your post more personalized (Optional)"
+	"badgeMsgText":"Add a badge to make your post more personalized (Optional)",
+	"assessee360degree":"360&#176; Assessee",
+	"nominate360degree":"Nominate for 360&#176; Assessment"
 }
