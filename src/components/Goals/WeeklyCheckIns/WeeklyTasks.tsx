@@ -143,6 +143,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			taskId: task.taskId,
 			taskName: task?.taskName.trim(),
 			goalId: task?.krLinked?.goalKeyId ? task?.krLinked?.goalKeyId : 0,
+			dueDate: props.selectedDate.endDate,
 		};
 		setIsDataSaving(true);
 		props.showLoader(true);
@@ -246,6 +247,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			isCompleted: false,
 			taskType: 2,
 			startDate: props.selectedDate.startDate,
+			dueDate: props.selectedDate.endDate,
 		};
 		setIsDataSaving(true);
 		props.showLoader(true);

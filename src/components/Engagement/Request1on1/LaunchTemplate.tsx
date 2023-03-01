@@ -33,6 +33,7 @@ export const LaunchTemplate = (props: any) => {
 		addUpdateTask,
 		handleCompleteTask,
 		handleConfirmDeleteTaskClick,
+		loader,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -111,12 +112,12 @@ export const LaunchTemplate = (props: any) => {
 	const handleTaskOnChange = (e: any) => {
 		e.preventDefault();
 		const { name, value } = e?.target || {};
-		// setIsLaunchFormEdited(true);
+		setIsLaunchFormEdited(true);
 		setTaskNameError(staticErrorObj);
 		setFormDetails({ ...formDetails, [name]: value });
 	};
 	const handleAddTaskDueDateChange = (value: any) => {
-		// setIsLaunchFormEdited(true);
+		setIsLaunchFormEdited(true);
 		setTaskDueDateError(staticErrorObj);
 		setFormDetails({ ...formDetails, taskDueDate: value });
 	};
@@ -217,7 +218,11 @@ export const LaunchTemplate = (props: any) => {
 	};
 
 	const handleDeleteTask = (e: any, task: any, oneOnOneDetails: any) => {
-		setOpenDeleteDialog({ open: true, details: { task, oneOnOneDetails } });
+		if (task?.taskId && task?.isTaskAddedNew) {
+			handleConfirmDeleteTaskClick(e, task, oneOnOneDetails, true);
+		} else {
+			setOpenDeleteDialog({ open: true, details: { task, oneOnOneDetails } });
+		}
 	};
 	const handleDialogCancelClick = (e: any, type: any) => {
 		e.preventDefault();
@@ -225,7 +230,7 @@ export const LaunchTemplate = (props: any) => {
 			const { task, oneOnOneDetails } = openDeleteDialog?.details || {};
 			if (task?.taskId) {
 				setOpenDeleteDialog({ open: false, details: null });
-				handleConfirmDeleteTaskClick(e, task, oneOnOneDetails);
+				handleConfirmDeleteTaskClick(e, task, oneOnOneDetails, false);
 			}
 		} else {
 			setOpenDeleteDialog({ open: false, details: null });
@@ -264,6 +269,8 @@ export const LaunchTemplate = (props: any) => {
 	};
 	const handleTaskOnEnterEdit = (e: any, task: any, index: number, allTasks: any) => {
 		if (e.keyCode === 13 && task && task.taskName.trim() !== '') {
+			e.preventDefault();
+			e.stopPropagation();
 			handleTaskUpdate(e, task, index);
 		} else if (e.keyCode === 27) {
 			handleCancelUpdate(e, index, allTasks);
@@ -279,6 +286,7 @@ export const LaunchTemplate = (props: any) => {
 				task.disabled = true;
 			}
 		});
+		setIsLaunchFormEdited(true);
 		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 	};
 	const handleDueDateChangeInList = (value: any, index: number, dateRange: any, allTasks: any) => {
@@ -291,6 +299,7 @@ export const LaunchTemplate = (props: any) => {
 				task.disabled = true;
 			}
 		});
+		setIsLaunchFormEdited(true);
 		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 	};
 
@@ -533,6 +542,7 @@ export const LaunchTemplate = (props: any) => {
 						handleClick={handleSaveLaunchEditRequestClick}
 						className={'btn-primary'}
 						text={openLaunchForm?.type !== 'LaunchEdit' ? t('saveBtn') : t('update')}
+						disabled={loader}
 					/>
 				</Box>
 			</Box>

@@ -6,12 +6,27 @@ import { DollarIcon, EuroIcon, NumbersIcon, PercentageIcon, PoundIcon, RupeeIcon
 import CryptoJS from 'crypto-js'; //imports
 import { Enums } from './enums';
 import ReactGA from 'react-ga';
-import { showNotification, updateDashboardProgress, okrUpdated, isNonDashboardUpdated } from '../action/signalR';
+import {
+	showNotification,
+	updateDashboardProgress,
+	okrUpdated,
+	isNonDashboardUpdated,
+	isOneOnOneRefresh,
+	isDashboardRefresh,
+	isRecognizeRefresh,
+} from '../action/signalR';
 import { signalRConnectionStatus } from '../action/common';
 import store from '../store/configureStore';
 import { HappyEmoji, NuetralEmoji, SadEmoji, NotSetEmoji } from './svg/CommonSvg';
-import { PASSWORD_REGEX, ratingLabels, UNLOCKKEY } from './constant';
+import {
+	ratingLabels,
+	PASSWORD_REGEX,
+	UNLOCKKEY,
+	globalTaskSourceLabels,
+	globalTaskDaysFilterLabels,
+} from './constant';
 import base64 from 'react-native-base64';
+import { DASHBOARD, ENGAGE, HOME, RECOGNIZE } from './app-url';
 
 const signalR = require('@microsoft/signalr');
 
@@ -835,8 +850,8 @@ export const nextOKRObjectToEdit = {
 };
 
 export const signalRConnection = (topicName) => {
-	const userDetail = localStorage.getItem('userDetail');
-	const userDetails = JSON.parse(userDetail || '{}');
+	// const userDetail = localStorage.getItem('userDetail');
+	// const userDetails = JSON.parse(userDetail || '{}');
 	let connection = new signalR.HubConnectionBuilder()
 		.withUrl(process.env.REACT_APP_SIGNALR_CONNECTION, {
 			transport: signalR.HttpTransportType.WebSockets,
@@ -847,13 +862,18 @@ export const signalRConnection = (topicName) => {
 	// connection.connectionId
 	connection.on(topicName, (data) => {
 		const userDetailObject = JSON.parse(localStorage.getItem('userDetail'));
-		console.log('topicName', topicName, data);
 		const isCurrentUser = data.find((employeeId) => {
 			if (employeeId === userDetailObject.employeeId) {
 				return true;
 			}
 			return false;
 		});
+		/**
+		 * TopicRecognition // For All User --- Refresh Recognize and Dashboard Tab
+		 * TopicRecognitionNotifications // notify bell Icon
+		 * TopicRequestOneToOne // Notify bell Icon and refresh 1-on-1 and Dashboard
+		 */
+		console.log('topicName', topicName, data, isCurrentUser);
 		if (isCurrentUser) {
 			store.dispatch(showNotification(true));
 			if (
@@ -862,7 +882,7 @@ export const signalRConnection = (topicName) => {
 				topicName === Enums.topicDeleteOKR
 			) {
 				if (store.getState()) {
-					store.dispatch(updateDashboardProgress(true));
+					[HOME].includes(window.location.pathname) && store.dispatch(updateDashboardProgress(true));
 				}
 			} else if (
 				topicName === Enums.topicNotesTag ||
@@ -875,6 +895,29 @@ export const signalRConnection = (topicName) => {
 			) {
 				if (store.getState()) {
 					store.dispatch(isNonDashboardUpdated(true));
+					if (
+						topicName === Enums.topicGivePersonalFeedback ||
+						topicName === Enums.topicPersonalFeedback ||
+						topicName === Enums.topicFeedbackOneOnOne
+					) {
+						[DASHBOARD].includes(window.location.pathname) && store.dispatch(isDashboardRefresh(true));
+					}
+				}
+			} else if (topicName === Enums.topicRecognition) {
+				if (store.getState()) {
+					[RECOGNIZE].includes(window.location.pathname) && store.dispatch(isRecognizeRefresh(true));
+					[DASHBOARD].includes(window.location.pathname) && store.dispatch(isDashboardRefresh(true));
+				}
+			}
+			// else if (topicName === Enums.topicRecognitionNotifications) {
+			// 	if (store.getState()) {
+			// 		store.dispatch(isRecognizeRefresh(true));
+			// 	}
+			// }
+			else if (topicName === Enums.topicRequestOneToOne) {
+				if (store.getState()) {
+					[ENGAGE].includes(window.location.pathname) && store.dispatch(isOneOnOneRefresh(true));
+					[DASHBOARD].includes(window.location.pathname) && store.dispatch(isDashboardRefresh(true));
 				}
 			}
 			return true;
@@ -1098,6 +1141,14 @@ export const isTrialVersion = () => {
 
 export const getRatingDetails = (indexValue) => {
 	return indexValue ? ratingLabels[indexValue] : '';
+};
+
+export const getGlobalTaskSourceDetails = (indexValue) => {
+	return indexValue ? globalTaskSourceLabels[indexValue] : '';
+};
+
+export const getGlobalTaskDaysFilterDetails = (indexValue) => {
+	return indexValue ? globalTaskDaysFilterLabels[indexValue] : '';
 };
 
 export const checkSupportPermissionType = (moduleId) => {

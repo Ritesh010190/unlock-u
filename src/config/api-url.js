@@ -89,6 +89,7 @@ export const EDIT_CHILD = `${UserManagement}/Organisation/EditChildOrganisation`
 export const GET_MANAGE_BADGES = `${UserManagement}/Recognition/getallcategory`;
 export const ADD_BADGES = `${UserManagement}/Recognition/createcategory`;
 export const BADGES_STATUS = `${UserManagement}/Recognition/isrecognitioncategory`;
+export const DELETE_BADGES = `${UserManagement}/Recognition/recognitioncategory`;
 
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
 export const UPLOAD_LOGO = `${TeamManagement}/teams/UploadLogo`;
@@ -383,11 +384,17 @@ export const DELETE_COMMENT_POST = `${okrConversation}/recognition/Comments`;
 export const UPDATE_RECOGNIZE_POST = `${okrConversation}/recognition`;
 export const GET_ALL_FAME_BADGES = `${okrConversation}/recognition/mywalloffame`;
 export const GET_LIKE_RECOGNIZE = `${okrConversation}/recognition/RecognitionLike`;
-export const GET_TEAMS_BY_EMP = `${okrConversation}/recognition/getteamsbyempid`;
-export const GET_TEAMS_BY_RECOG = `${okrConversation}/recognition/recognitionbyteamid`;
-
+export const GET_TEAMS_BY_EMP = `${okrConversation}/recognition/teamsleaderboard`;
+export const GET_TEAMS_BY_RECOG = `${okrConversation}/recognition/employeesleaderboard`;
+export const RECOGNITION_SEARCH_WITH_TEAM = `${UserManagement}/User/RecognitionSearch`;
 /**
  * API URL Performance Assessment Reports
  */
 export const ASSESSMENT_QUICK_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-quick-report`;
 export const ASSESSMENT_DETAILED_STATUS_REPORT = `${FEEDBACK_BASE_URL}/Export/performance-detail-report`;
+
+// API URL Global Task
+export const GET_GLOBAL_TASK = `${OkrTask}/task/GlobalTask`;
+export const GET_GLOBAL_TASK_SOURCE_LIST = `${OkrTask}/task/TaskSourceList`;
+
+export const USER_LIST_REPORT = `${FEEDBACK_BASE_URL}/Export/users-report`;

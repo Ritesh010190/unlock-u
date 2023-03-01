@@ -9,6 +9,7 @@ import {
 	ListItemText,
 	Switch,
 	Typography,
+	Badge,
 } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -28,14 +29,13 @@ import { saveRecognizePost, updateRecogPost } from '../../../action/recognize';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
 import CkEditor from '../../Common/CkEditor/CkEditor';
-import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
-import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { enableTaggingWithImage } from '../../Common/CkEditor/CkEditorEnums';
-import { globalSearchAPIWithTeam, searchEmployee } from '../../../action/search';
+import { globalSearchAPIWithTeam, recognitionSearch, searchEmployee } from '../../../action/search';
 import { EmployeeSearch } from './EmployeeSearch';
 import { RecognizePostBadges } from '../RecognizePostBadges/RecognizePostBadges';
 import { useSnackbar } from 'notistack';
 import { removeLocalStorageItem } from '../../../services/StorageService';
+import { DialogComponent } from '../../Admin/CommonComponent/DialogComponent';
 
 export const CreatePost = (props: any) => {
 	const { recognizeData } = props;
@@ -51,23 +51,28 @@ export const CreatePost = (props: any) => {
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
 	const { t } = useTranslation();
+	const [modalOpen, setModalOpen] = useState<any>({ open: false, message: '' });
 
 	useEffect(() => {
 		if (recognizeData && recognizeData.recognitionId) {
 			setFocussed(true);
 			let editorPrefilledData: any = {};
 			editorPrefilledData.message = recognizeData.message;
-			editorPrefilledData.selectedUser = [
-				{
-					label: recognizeData.receiverFirstName + ' ' + recognizeData.receiverLastName,
-					value: recognizeData.receiverId,
-					employeeId: recognizeData.receiverId,
-					imagePath: recognizeData.receiverImagePath,
-				},
-			];
+			editorPrefilledData.selectedUser = [];
+			recognizeData.receiverDetails.forEach((value: any) => {
+				editorPrefilledData.selectedUser.push({
+					label: value.receiverName,
+					value: value.receiverId,
+					employeeId: value.receiverId,
+					imagePath: value.receiverImagePath,
+					teamId: value.searchType === 2 ? value.receiverId : 0,
+				});
+			});
 			editorPrefilledData.activeBadgeData = {
 				recognitionCategoryId: recognizeData.recognitionCategoryId,
 				recognitionCategoryTypeId: recognizeData.recognitionCategoryTypeId,
+				imageFilePath: recognizeData.attachmentImagePath,
+				name: recognizeData.attachmentName,
 			};
 			resetForm(editorPrefilledData);
 		}
@@ -95,7 +100,7 @@ export const CreatePost = (props: any) => {
 	}, [props.selectedUser]);
 
 	const searchCustomEmployee = (searchStr: string, page: number, pageSize: number) => {
-		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, 1));
+		return dispatch(recognitionSearch(searchStr, page, pageSize, 1));
 	};
 	const validateForm = () => {
 		let errors: any = {};
@@ -106,6 +111,14 @@ export const CreatePost = (props: any) => {
 			errors.comment = 'Please enter Comment';
 		}
 		return Object.keys(errors).length === 0 && !saveClicked;
+	};
+
+	const isEditorVisible = () => {
+		if (selectedUser.length > 0 || postText || activeBadgeData?.recognitionCategoryTypeId) {
+			return true;
+		}
+
+		return false;
 	};
 
 	const resetForm = (data: any) => {
@@ -119,13 +132,13 @@ export const CreatePost = (props: any) => {
 		} else {
 			setSelectedUser(data);
 		}
+		setFocussed(true);
 	};
 	const savePost = async () => {
 		setSaveClicked(true);
 		if (validateForm()) {
 			let data: any = {
 				recognitionId: 0,
-				receiverId: selectedUser[0].employeeId,
 				message: postText,
 				isAttachment: activeBadgeData?.recognitionCategoryTypeId ? true : false,
 				recognitionCategoryTypeId: activeBadgeData?.recognitionCategoryTypeId
@@ -134,15 +147,30 @@ export const CreatePost = (props: any) => {
 				recognitionCategoryId: activeBadgeData?.recognitionCategoryId ? activeBadgeData?.recognitionCategoryId : 0,
 				recognitionImageRequests: [],
 				recognitionEmployeeTags: [],
+				receiverRequest: [],
 			};
+			if (recognizeData && recognizeData.recognitionId) {
+				if (
+					recognizeData.message !== data.message ||
+					recognizeData.recognitionCategoryTypeId !== data.recognitionCategoryTypeId
+				) {
+					data.IsContentChange = true;
+				}
+			}
 			const elem = document.createElement('span');
 			elem.innerHTML = data.message;
 			let tagged = elem.getElementsByClassName('tagged-name');
 			for (let i = 0; i < tagged.length; i++) {
 				let employeeId: any = tagged[i].getAttribute('rel');
 				if (employeeId) {
+					let searchType = 1;
+					if (employeeId.includes('_teamId')) {
+						searchType = 2;
+						employeeId = employeeId.replace('_teamId', '');
+					}
 					data.recognitionEmployeeTags.push({
-						employeeId: parseInt(employeeId),
+						id: parseInt(employeeId),
+						searchType: searchType,
 					});
 				}
 			}
@@ -153,6 +181,12 @@ export const CreatePost = (props: any) => {
 						guidFileName: value.filePath.substring(value.filePath.lastIndexOf('/') + 1),
 					});
 				}
+			});
+			selectedUser.forEach((value: any) => {
+				data.receiverRequest.push({
+					id: value.teamId ? value.teamId : value.employeeId,
+					searchType: value.teamId ? 2 : 1,
+				});
 			});
 			let response: any;
 			if (recognizeData && recognizeData.recognitionId) {
@@ -187,11 +221,21 @@ export const CreatePost = (props: any) => {
 					setFocussed(false);
 				}
 				setSaveClicked(false);
+			} else {
+				setSaveClicked(false);
+				if (response?.data?.messageList.BlockedWords) {
+					setModalOpen({ open: true, message: response?.data?.messageList.BlockedWords });
+				} else {
+					enqueueSnackbar(response?.data?.messageList.message, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
 			}
 		}
 	};
 	const onInputFocus = (focus = true) => {
-		setFocussed(focus);
+		//setFocussed(focus);
 		if (props.selectedUser && props.selectedUser.employeeId) {
 			let editorPrefilledData: any = {};
 			editorPrefilledData.selectedUser = [
@@ -223,28 +267,32 @@ export const CreatePost = (props: any) => {
 		}
 		props.setEditRecognizationId && props.setEditRecognizationId(0);
 	};
+	const handleCloseAlertModal = (e: React.ChangeEvent<HTMLInputElement>, type: number) => {
+		e.preventDefault();
+		setModalOpen({ open: false, message: '' });
+	};
 	return (
 		<Box className='recog-create-post-wall'>
-			<Box className='recog-user-info'>
-				<Box className='user-img'>
-					{loggedInUserDetail && loggedInUserDetail.imagePath ? (
-						<Avatar
-							className='avatar-default'
-							alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
-							src={loggedInUserDetail.imagePath}
-						/>
-					) : (
-						<Avatar className='avatar-default'>
-							{getUserName({
-								firstName: loggedInUserDetail.firstName,
-								lastName: loggedInUserDetail.lastName,
-								fullName: loggedInUserDetail.fullname,
-							})}
-						</Avatar>
-					)}
+			<Box className='recog-create-post-search'>
+				<Box className='recog-user-info'>
+					<Box className='user-img'>
+						{loggedInUserDetail && loggedInUserDetail.imagePath ? (
+							<Avatar
+								className='avatar-default'
+								alt={`${loggedInUserDetail.firstName} ${loggedInUserDetail.lastName}`}
+								src={loggedInUserDetail.imagePath}
+							/>
+						) : (
+							<Avatar className='avatar-default'>
+								{getUserName({
+									firstName: loggedInUserDetail.firstName,
+									lastName: loggedInUserDetail.lastName,
+									fullName: loggedInUserDetail.fullname,
+								})}
+							</Avatar>
+						)}
+					</Box>
 				</Box>
-			</Box>
-			<Box className='recog-create-post'>
 				<Box className='recog-user-search'>
 					<EmployeeSearch
 						{...props}
@@ -254,11 +302,15 @@ export const CreatePost = (props: any) => {
 						formErrors={formErrors}
 						setFormErrors={setFormErrors}
 						onInputFocus={onInputFocus}
+						focussed={focussed}
 						disabled={props.selectedUser && props.selectedUser.employeeId ? true : false}
 					/>
 				</Box>
+			</Box>
+			<Box className='recog-create-post-box'>
 				{focussed && (
 					<>
+						{/* <Box className='recog-create-post'> */}
 						<RecognizePostBadges
 							activeBadgeData={activeBadgeData}
 							setActiveBadgeData={setActiveBadgeData}
@@ -305,6 +357,7 @@ export const CreatePost = (props: any) => {
 								</Box>
 							</Box>
 						</Box>
+						{/* </Box> */}
 						<Box className='recog-add-post-action'>
 							{props.selectedUser && props.selectedUser.employeeId ? (
 								<></>
@@ -316,6 +369,15 @@ export const CreatePost = (props: any) => {
 					</>
 				)}
 			</Box>
+			{modalOpen.open && (
+				<DialogComponent
+					module='information'
+					message={modalOpen.message}
+					handleCloseModal={handleCloseAlertModal}
+					modalOpen={modalOpen.open}
+					isCancel={true}
+				/>
+			)}
 		</Box>
 	);
 };

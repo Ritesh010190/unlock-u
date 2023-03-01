@@ -14,6 +14,7 @@ import {
 	getLandingFeedbackRequest1On1CountApi,
 	performanceAssessmentQuickStatusReportAPI,
 	performanceAssessmentDetailedStatusReportAPI,
+	userListReportAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -357,5 +358,20 @@ export const performanceAssessmentQuickStatusReport = (data) => {
 export const performanceAssessmentDetailedStatusReport = (data) => {
 	return () => {
 		return performanceAssessmentDetailedStatusReportAPI(data);
+	};
+};
+
+export const userListReport = (data) => {
+	return () => {
+		return userListReportAPI(data);
+	};
+};
+
+/**current dashboard tab  */
+export const globalTaskDrawer = (globalTaskDrawerOpen, globalTaskAutoFocus) => {
+	return {
+		type: actionTypes.GLOBAL_TASK_DRAWER,
+		globalTaskDrawerOpen,
+		globalTaskAutoFocus,
 	};
 };

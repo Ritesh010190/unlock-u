@@ -105,6 +105,9 @@ body {
 		&.font-weight-normal {
 			font-weight: normal !important;
 		}
+		&.text-upper-case {
+			text-transform: uppercase !important;
+		}
 	}
 
 	.no-sentence-case {
