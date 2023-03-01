@@ -1,12 +1,12 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Avatar, Box, Chip, FormLabel, List, ListItem, Tab, Tabs, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { AddIconSvg, CrossIcon, InformationIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
-import { OKRButton } from '../../Common/OKRButton';
-import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
-import { ErrorIcon, NameIcon } from '../../../config/svg/formElementIcons';
-import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
-import { SearchUserPopover } from '../../Common/SearchUserPopover';
+import { AddIconSvg, CrossIcon, InformationIcon, SortingIcon } from '../../config/svg/CommonSvgIcon';
+import { OKRButton } from '../Common/OKRButton';
+import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
+import { ErrorIcon, NameIcon } from '../../config/svg/formElementIcons';
+import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
+import { SearchUserPopover } from '../Common/SearchUserPopover';
 
 export const NominateDrawer: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();

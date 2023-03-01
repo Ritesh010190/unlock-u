@@ -53,11 +53,9 @@ import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
 import { supportModuleAlign } from '../../Admin/AdminConstant';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
-import { MainDrawer } from '../../Admin/CommonComponent/MainDrawer';
-import { NominateDrawer } from './NominateDrawer';
 
 export const TeamsAssessment = (props: any) => {
-	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
+	const { tabSelected, cycleData, handleOneOnOneClick, setLoader, setOpenNominateDrawer } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const {
 		teamAssessmentResponse,
@@ -89,7 +87,6 @@ export const TeamsAssessment = (props: any) => {
 	const [listFilter, setListFilters] = useState<any>([]);
 	const [isDownloadIconDisabled, setIsDownloadIconDisabled] = useState<boolean>(false);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
-	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (performanceCycle?.performanceCycleId) {
@@ -409,15 +406,8 @@ export const TeamsAssessment = (props: any) => {
 			console.error(error);
 		}
 	};
-	/**
-	 * Handle Nominate drawer actions
-	 */
 	const handleClickNominate = (event: any) => {
 		setOpenNominateDrawer(true);
-	};
-	const handleNominateDrawerClose = (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		event.preventDefault();
-		setOpenNominateDrawer(false);
 	};
 	return (
 		<>
@@ -970,27 +960,6 @@ export const TeamsAssessment = (props: any) => {
 				performanceCycle={performanceCycle}
 				handleDrawerClose={handleDrawerClose}
 				isTeamAssessment={true}
-			/>
-			<MainDrawer
-				open={openNominateDrawer}
-				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={
-					<>
-						<span dangerouslySetInnerHTML={{ __html: t('nominate360degree') }}></span>
-					</>
-				}
-				rightCloseBtn={false}
-				drawerClassName={'main-drawer-panel '}
-				//loader={loader}
-				saveButtonText={t('update')}
-				children={
-					<Box className='drawer-inner-content'>
-						<NominateDrawer {...props} />
-					</Box>
-				}
-				handleDrawerClose={(event: any) => handleNominateDrawerClose(event, 'close')}
-				handleSaveClick={(event: any) => handleNominateDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleNominateDrawerClose(event, 'cancel')}
 			/>
 		</>
 	);
