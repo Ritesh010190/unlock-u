@@ -109,7 +109,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 	const userDetail = getUserDetails();
 	const loggedInUserDetail = currentUser ? currentUser : userDetail;
-	const okrOwnerInfo = okr?.contributors && okr?.contributors.length > 0 ? okr?.contributors[0]?.emailId : '';
+	const okrOwnerInfo =
+		okr?.contributors && okr?.contributors.length > 0
+			? okr?.contributors[0]?.emailId
+			: loggedInUserDetail?.emailId || '';
 
 	const getScoreDetails = (kr: any) => {
 		const { color } = getOkrProgressDetails({
@@ -344,7 +347,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					{popupView === 0 && (
 						<MenuList
 							className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''} ${
-								props.showTarget ? 'show-target' : ''
+								props.showTarget ? 'show-target' : 'show-target obj-without-target'
 							}`}
 						>
 							{loginUserAvatar && (
@@ -408,7 +411,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															loginUserAvatar.userType
 														)
 													) : loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
-														'Owner'
+														<Fragment>
+															<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
+														</Fragment>
 													) : (
 														<Fragment>
 															<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
@@ -418,8 +423,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											/>
 											{fullEmailId === true ? (
 												<>
-													<Typography variant='subtitle2'>{okrOwnerInfo}</Typography>
-													<Typography variant='subtitle2'>{loginUserAvatar?.emailId}</Typography>
+													{/* <Typography variant='subtitle2'>{okrOwnerInfo}</Typography> */}
+													<Typography variant='subtitle2'>{okrOwnerInfo || loginUserAvatar?.emailId}</Typography>
 												</>
 											) : props.viewType === 'okrList' ? (
 												okrOwnerInfo && okrOwnerInfo.length > 25 ? (
@@ -498,7 +503,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																			? ''
 																			: item.userType
 																		: item.employeeId === loggedInUserDetail.employeeId
-																		? 'Owner'
+																		? ''
 																		: ''
 																}`}
 															/>
@@ -560,7 +565,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																			? ''
 																			: item.userType
 																		: item.employeeId === loggedInUserDetail.employeeId
-																		? 'Owner'
+																		? ''
 																		: ''
 																}`}
 															/>

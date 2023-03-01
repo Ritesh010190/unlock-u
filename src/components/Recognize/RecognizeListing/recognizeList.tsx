@@ -313,7 +313,7 @@ export const RecognizeList = (props: any) => {
 											) : (
 												<Avatar>
 													{getUserName({
-														fullName: recognizeData?.receiverDetails.receiverName,
+														fullName: recognizeData?.receiverDetails[0].receiverName,
 														firstName: null,
 														lastName: null,
 													})}
@@ -433,6 +433,7 @@ export const RecognizeList = (props: any) => {
 														{recognizeData.updatedOn
 															? getTime(recognizeData.updatedOn)
 															: getTime(recognizeData.createdOn)}
+														{recognizeData.isEdited ? `(${t('editedLabel')})` : ''}
 													</Typography>
 												</Box>
 											</Box>
@@ -533,16 +534,78 @@ export const RecognizeList = (props: any) => {
 														<ListItem
 															aria-owns={open ? 'mouse-over-popover' : undefined}
 															aria-haspopup='true'
-															onMouseOver={(e: any) => {
+															onMouseEnter={(e: any) => {
 																recognizeData.totalLikeCount > 0 && handleOpen(e, recognizeData);
 															}}
-															//onMouseLeave={handleClose}
+															onMouseLeave={handleClose}
 														>
 															<ListItemText
+																className={recognizeData.totalLikeCount > 0 ? 'like-popup' : ''}
 																primary={`${recognizeData.totalLikeCount} ${
 																	recognizeData.totalLikeCount > 1 ? t('likedLevel') : t('likeLevel')
 																}`}
 															/>
+															{open && recognizeData.recognitionId === likedId && (
+																<Box>
+																	<PopperMenu
+																		{...props}
+																		children={
+																			<>
+																				{likeData.length > 0 &&
+																					likeData.map((likeList: any) => {
+																						return (
+																							<ListItem>
+																								<Box className='user-info'>
+																									<Box className='user-img'>
+																										{likeList?.imagePath ? (
+																											<Avatar src={likeList?.imagePath} />
+																										) : (
+																											<Avatar>
+																												{getUserName({
+																													fullName: '',
+																													firstName: likeList?.firstName,
+																													lastName: likeList?.lastName,
+																												})}
+																											</Avatar>
+																										)}
+																									</Box>
+																									<Box className='user-info-details'>
+																										{likeList.fullName.length > 30 ? (
+																											<Tooltip title={likeList.fullName} arrow>
+																												<Typography variant='subtitle2'>
+																													{likeList.fullName.substring(0, 30)}
+																													...
+																												</Typography>
+																											</Tooltip>
+																										) : (
+																											<Typography>{likeList.fullName}</Typography>
+																										)}
+
+																										{likeList.emailId.length > 35 ? (
+																											<Tooltip title={likeList.emailId} arrow>
+																												<Typography variant='subtitle2'>
+																													{likeList.emailId.substring(0, 35)}
+																													...
+																												</Typography>
+																											</Tooltip>
+																										) : (
+																											<Typography variant='subtitle2'>{likeList.emailId}</Typography>
+																										)}
+																									</Box>
+																								</Box>
+																							</ListItem>
+																						);
+																					})}
+																			</>
+																		}
+																		popperClassName={'recog-liked-by-dropdown'}
+																		anchorEl={anchorEl}
+																		handleClose={handleClose}
+																		popperPlacement={'bottom'}
+																		open={open}
+																	/>
+																</Box>
+															)}
 														</ListItem>
 													}
 
@@ -555,48 +618,6 @@ export const RecognizeList = (props: any) => {
 														/>
 													</ListItem>
 												</List>
-												{open && recognizeData.recognitionId === likedId && (
-													<Box onMouseLeave={handleClose}>
-														<PopperMenu
-															{...props}
-															children={
-																<>
-																	{likeData.length > 0 &&
-																		likeData.map((likeList: any) => {
-																			return (
-																				<ListItem>
-																					<Box className='user-info'>
-																						<Box className='user-img'>
-																							{likeList?.imagePath ? (
-																								<Avatar src={likeList?.imagePath} />
-																							) : (
-																								<Avatar>
-																									{getUserName({
-																										fullName: '',
-																										firstName: likeList?.firstName,
-																										lastName: likeList?.lastName,
-																									})}
-																								</Avatar>
-																							)}
-																						</Box>
-																						<Box className='user-info-details'>
-																							<Typography>{likeList.fullName}</Typography>
-																							<Typography variant='subtitle2'>{likeList.emailId}</Typography>
-																						</Box>
-																					</Box>
-																				</ListItem>
-																			);
-																		})}
-																</>
-															}
-															popperClassName={'recog-liked-by-dropdown'}
-															anchorEl={anchorEl}
-															handleClose={handleClose}
-															popperPlacement={'bottom'}
-															open={open}
-														/>
-													</Box>
-												)}
 											</Box>
 										</Box>
 									</Box>

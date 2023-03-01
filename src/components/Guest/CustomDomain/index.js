@@ -125,6 +125,12 @@ export default function CustomDomain(props) {
 											.catch((e) => {
 												// console.log(e);
 											});
+									} else if (result.data.status === 204) {
+										setLoader(false);
+										enqueueSnackbar(result.data.messageList.message, {
+											variant: 'error',
+											autoHideDuration: 5000,
+										});
 									}
 								})
 								.catch((e) => {

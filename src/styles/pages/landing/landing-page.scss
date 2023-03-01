@@ -14,6 +14,18 @@
 	.landing-subheader-left {
 		padding-right: 15px;
 	}
+	.landing-subheader-right {
+		.recognize-badge-box {
+			padding-top: 10px;
+			.recognize-badge-new {
+				position: absolute;
+				right: 4px;
+				top: -3px;
+				width: 28px;
+				height: 10px;
+			}
+		}
+	}
 }
 /** landing box css start here**/
 .landing-page-box {

@@ -210,6 +210,7 @@ export const PEOPLEVIEW_PERSONAL_FEEDBACK = `${FEEDBACK_BASE_URL}/PersonalizeFee
 export const TENANT_DATA = `${Tenant}/Tenant`;
 export const TENANT_DATA_OKR = `${OkrTrialEnv}/tenantDetails`;
 export const USER_VERSION = `${Tenant}/UserVersion`;
+export const USER_FORCE_LOGOUT = `${Tenant}/ForcelogOut`;
 
 /**Guided Tour */
 export const GUIDED_TOUR = `${GuideTour}/GuidedTour`;

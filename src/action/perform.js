@@ -168,6 +168,14 @@ export const getPerfomanceCycleList = () => {
         return getPerformCycleAPI()
             .then((response) => {
                 if (response.status === 200) {
+                    response.data.entityList = response.data.entityList.map((data) => {
+                        var d1 = new Date();
+                        var d2 = new Date(data.endDate);
+                        if(d2.getTime() < d1.getTime()) {
+                            data.isCycleCompleted = true;
+                        }
+                        return data;
+                    }) 
                     dispatch(getPerfomanceCycleCompleted(response.data));
                 } else {
                     dispatch(getPerfomanceCycleFailed('error'));
