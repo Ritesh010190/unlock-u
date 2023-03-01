@@ -416,4 +416,9 @@
 			}
 		}
 	}
+	.add-assessor {
+		@include flex;
+		@include align-items(center);
+		cursor: pointer;
+	}
 }

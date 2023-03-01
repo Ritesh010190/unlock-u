@@ -4,32 +4,44 @@ import { useTranslation } from 'react-i18next';
 import { AddIconSvg, CrossIcon, InformationIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
-import { ErrorIcon } from '../../../config/svg/formElementIcons';
+import { ErrorIcon, NameIcon } from '../../../config/svg/formElementIcons';
 import { MultiSelect } from '../../Admin/CommonComponent/MultiSelect';
-import { ViewFeedback } from '../../../config/svg/PersonalFeedbackSvg';
-import { InformationMessage } from '../../Admin/CommonComponent/InformationMessage';
+import { SearchUserPopover } from '../../Common/SearchUserPopover';
 
 export const NominateDrawer: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [nominateTabSelected, setNominateTabSelected] = useState<any>({ activeTab: 0 });
-
-	const handleTabChange = (event: any, newValue: Number) => {
-		setNominateTabSelected({ activeTab: newValue });
-	};
-
-	function a11yProps(index: number) {
-		return {
-			id: `nominate-tab-${index}`,
-			'aria-controls': `nominate-tabpanel-${index}`,
-		};
-	}
-
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
 	const [emptyRecords, setEmptyRecords] = useState<any>({
 		reportingTo: false,
 		team: false,
 		roleId: false,
 	});
+	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
+	const [addUserOpen, setAddUserOpen] = React.useState<boolean>(false);
+	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+
+	const handleTabChange = (event: any, newValue: Number) => {
+		setNominateTabSelected({ activeTab: newValue });
+	};
+
+	const handleAddUsersClick = (event: any) => {
+		setAddUserAnchorEl(addUserAnchorEl ? null : event.currentTarget);
+		setAddUserOpen(true);
+	};
+	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle(false);
+		} else {
+			setCustomStyle(true);
+		}
+	};
+	function a11yProps(index: number) {
+		return {
+			id: `nominate-tab-${index}`,
+			'aria-controls': `nominate-tabpanel-${index}`,
+		};
+	}
 
 	return (
 		<Fragment>
@@ -47,7 +59,8 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 					<Box className='information-message'>
 						<Typography variant='h6' className='no-sentence-case'>
 							<InformationIcon />
-							This assessors list is based on individual interactions. Managers and themselves can not perform 360&#176; assessments.
+							This assessors list is based on individual interactions. Managers and themselves can not perform 360&#176;
+							assessments.
 						</Typography>
 					</Box>
 
@@ -56,7 +69,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 							<Box className='drawer-input-field'>
 								<Box className={`helperText-bottom `}>
 									<FormLabel>
-										<ViewFeedback /> <span dangerouslySetInnerHTML={{ __html: t('assessee360degree') }}></span>
+										<NameIcon /> <span dangerouslySetInnerHTML={{ __html: t('assessee360degree') }}></span>
 									</FormLabel>
 									<MultiSelect
 										key={'selectedUser'}
@@ -91,15 +104,32 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='drawer-input-field add-user-field'>
-								<OKRButton className='add-btn2' icon={<AddIconSvg />} id={'add-member-btn'} color='primary' />
-								<Typography variant='subtitle1'>
-									<em>{t('Add Assessor')}</em>
-								</Typography>
+								<Box className='add-assessor' onClick={handleAddUsersClick}>
+									<OKRButton className='add-btn2' icon={<AddIconSvg />} id={'add-member-btn'} color='primary' />
+									<Typography variant='subtitle1'>
+										<em>{t('addAssessor')}</em>
+									</Typography>
+								</Box>
+								{addUserOpen && (
+									<SearchUserPopover
+										{...props}
+										addContributorAnchorEl={addUserAnchorEl}
+										addContributorOpen={addUserOpen}
+										setAddContributorOpen={setAddUserOpen}
+										setAddContributorAnchorEl={setAddUserAnchorEl}
+										isCustomStyle={customStyle}
+										//onSelectedUser={onSelectedUser}
+										handleSearchUserInputChange={handleSearchUserInputChange}
+										addUserInRole={true} //Flag to role only
+										popperAddClassName={'user-quick-search-popover'}
+										customId={'role-card-src-field'}
+									/>
+								)}
 							</Box>
 							<Box className='drawer-input-field'>
 								<Box className={'users-listing users-listing-three-col'}>
 									<Box className='userCount'>
-										<Typography variant='subtitle2'>{`(14/34 ${t('Assessed')})`}</Typography>
+										<Typography variant='subtitle2'>{`(14/34 ${t('assessed')})`}</Typography>
 									</Box>
 
 									<Fragment>

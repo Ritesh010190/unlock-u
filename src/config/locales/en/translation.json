@@ -1408,5 +1408,7 @@
 	"assessment360degree":"360&#176; Assessment",
 	"badgeMsgText":"Add a badge to make your post more personalized (Optional)",
 	"assessee360degree":"360&#176; Assessee",
-	"nominate360degree":"Nominate for 360&#176; Assessment"
+	"nominate360degree":"Nominate for 360&#176; Assessment",
+	"addAssessor":"Add Assessor",
+	"assessed":"Assessed"
 }
