@@ -79,7 +79,9 @@ export const CreatePost = (props: any) => {
 				editorPrefilledData.selectedUser = [
 					{
 						...props.selectedUser,
-						label: props.selectedUser.teamId ? props.selectedUser.teamName : props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+						label: props.selectedUser.teamId
+							? props.selectedUser.teamName
+							: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
 						value: props.selectedUser.employeeId,
 						employeeId: props.selectedUser.employeeId,
 						imagePath: props.selectedUser.imagePath,
@@ -125,7 +127,7 @@ export const CreatePost = (props: any) => {
 	const onSelectUser = (data: any) => {
 		if (data && data.length === 0 && props.selectedUser && props.selectedUser.employeeId) {
 		} else {
-		setSelectedUser(data);
+			setSelectedUser(data);
 		}
 		setFocussed(true);
 	};
@@ -203,7 +205,9 @@ export const CreatePost = (props: any) => {
 					editorPrefilledData.selectedUser = [
 						{
 							...props.selectedUser,
-							label: props.selectedUser.teamId ? props.selectedUser.teamName : props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+							label: props.selectedUser.teamId
+								? props.selectedUser.teamName
+								: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
 							value: props.selectedUser.employeeId,
 							employeeId: props.selectedUser.employeeId,
 							imagePath: props.selectedUser.imagePath,
@@ -301,7 +305,7 @@ export const CreatePost = (props: any) => {
 						//onInputFocus={onInputFocus}
 						onInputFocus={() => {}}
 						focussed={focussed}
-						//disabled={props.selectedUser && props.selectedUser.employeeId ? true : false}
+						disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
 					/>
 				</Box>
 			</Box>
