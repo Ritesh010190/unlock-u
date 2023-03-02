@@ -1,12 +1,13 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Avatar, Box, Chip, FormLabel, List, ListItem, Tab, Tabs, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { AddIconSvg, CrossIcon, InformationIcon, SortingIcon } from '../../config/svg/CommonSvgIcon';
+import { AddIconSvg, CrossIcon, InformationIcon, SortingIcon, TickIcon } from '../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../Common/OKRButton';
 import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { ErrorIcon, NameIcon } from '../../config/svg/formElementIcons';
 import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
 import { SearchUserPopover } from '../Common/SearchUserPopover';
+import { CancelIcon } from '../../config/svg/Action';
 
 export const NominateDrawer: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -59,13 +60,23 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 					<Box className='information-message'>
 						<Typography variant='h6' className='no-sentence-case'>
 							<InformationIcon />
-							This assessors list is based on individual interactions. Managers and themselves can not perform 360&#176;
-							assessments.
+							Managers and themselves can not perform 360&#176; assessments.
 						</Typography>
 					</Box>
 
 					{nominateTabSelected?.activeTab === 0 && (
 						<form className='drawer-form-fields' noValidate autoComplete='off'>
+							<Box className='drawer-input-field'>
+								<Box className='user-info selected-user-info'>
+									<Box className='user-img'>
+										<Avatar>SG</Avatar>
+									</Box>
+									<Box className='user-info-details'>
+										<Typography>{'Smrita Gupta'}</Typography>
+										<Typography variant='h6'>Senior Software Engineer</Typography>
+									</Box>
+								</Box>
+							</Box>
 							<Box className='drawer-input-field'>
 								<Box className={`helperText-bottom `}>
 									<FormLabel>
@@ -101,31 +112,14 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 										// 	</>
 										// }
 									/>
+									<Box className='nominate-actions'>
+										{/* <OKRButton className='btn-secondary' text={'Add'} /> */}
+										<OKRButton className='nominate-cancel-btn' id={'cancel-btn'} icon={<CancelIcon />} />
+										<OKRButton className={`nominate-save-btn `} id={'save-btn'} icon={<TickIcon />} />
+									</Box>
 								</Box>
 							</Box>
-							<Box className='drawer-input-field add-user-field'>
-								<Box className='add-assessor' onClick={handleAddUsersClick}>
-									<OKRButton className='add-btn2' icon={<AddIconSvg />} id={'add-member-btn'} color='primary' />
-									<Typography variant='subtitle1'>
-										<em>{t('addAssessor')}</em>
-									</Typography>
-								</Box>
-								{addUserOpen && (
-									<SearchUserPopover
-										{...props}
-										addContributorAnchorEl={addUserAnchorEl}
-										addContributorOpen={addUserOpen}
-										setAddContributorOpen={setAddUserOpen}
-										setAddContributorAnchorEl={setAddUserAnchorEl}
-										isCustomStyle={customStyle}
-										//onSelectedUser={onSelectedUser}
-										handleSearchUserInputChange={handleSearchUserInputChange}
-										addUserInRole={true} //Flag to role only
-										popperAddClassName={'user-quick-search-popover'}
-										customId={'role-card-src-field'}
-									/>
-								)}
-							</Box>
+
 							<Box className='drawer-input-field'>
 								<Box className={'users-listing users-listing-three-col'}>
 									<Box className='userCount'>

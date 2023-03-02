@@ -23,6 +23,7 @@ import LinearLoader from '../Common/Loader';
 import Header from '../../containers/Header';
 import { MainDrawer } from '../Admin/CommonComponent/MainDrawer';
 import { NominateDrawer } from './NominateDrawer';
+import { ThreeSixtyList } from './ThreeSixtyAssessment';
 
 export const Perform = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
@@ -177,7 +178,7 @@ export const Perform = (props: any) => {
 					)}
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={2}>
-					test 
+					<ThreeSixtyList {...props} />
 				</PerformTabPanel>
 			</Box>
 
