@@ -12,7 +12,7 @@ export const oidcConfigData = () => {
 		};
 	} else if (window.location.host.split('.')[0] === 'dev') {
 		return {
-			client_id: '7f7df9e5-c075-4883-9294-2d5000f29186',
+			client_id: 'ad2e6351-5e26-46e7-90bc-e449934f43e2',
 			redirect_uri: `${window.location.origin}/secretlogin`,
 			silent_redirect_uri: `${window.location.origin}/secretlogin`,
 			scope: 'openid profile email',
