@@ -6,7 +6,6 @@ import { LogoutIcon } from '../../config/svg/ProfileSvg';
 import { getUserName, getUserDetails } from '../../config/utils';
 import GlobalSearch from './GlobalSearch';
 import LinearLoader from './Loader';
-import { AZURE_LOGOUTURI } from '../../config/constant';
 import {
 	clearLocalStorage,
 	getLocalStorageItem,
@@ -21,12 +20,13 @@ import {
 	viewUserManagementPage,
 } from '../Admin/AdminConstant';
 import { useSnackbar } from 'notistack';
-import { ADMIN, DASHBOARD, HOME } from '../../config/app-url';
+import { ADMIN, DASHBOARD, HOME, LOGOUT_INITIATOR_URL } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { UnlockOkrIcon } from '../../config/svg/DrawerSvg';
 import Logo from '../../images/okr-logo.svg';
 import { RoleIcon } from '../../config/svg/formElementIcons';
 import { SettingIcon } from '../../config/svg/CommonSvgIcon';
+import { useAuth } from 'react-oidc-context';
 
 export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	const { open, handleClose, setProfileOpen, getPermissionResult } = props;
@@ -36,6 +36,7 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	const userDetail = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
 	const history = useHistory();
+	const auth = useAuth();
 
 	useEffect(() => {
 		if (!open) {
@@ -45,16 +46,22 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 	}, [open]);
 
 	const logoutUser = () => {
-		const isAzureLogout = getLocalStorageItem('isAzureLogout');
-		const isDBLogout = getLocalStorageItem('isSSO');
-		if(isDBLogout === 'false'){
-			window.location.href = window.location.origin + '/logout';
-		}else{
-			window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
+		const isSSO = getLocalStorageItem('isSSO');
+		const idpId = getLocalStorageItem('idpId');
+		if (isSSO === 'false') {
+			window.location.href = window.location.origin + LOGOUT_INITIATOR_URL;
+		} else if (idpId === '3') {
+			//Google Login
+			clearLocalStorage();
+			sessionStorage.clear();
+			window.open('https://accounts.google.com/logout', '', 'width=100,height=100');
+			window.location.href = window.location.origin + LOGOUT_INITIATOR_URL;
+		} else {
+			auth.removeUser();
+			auth.signoutRedirect();
 		}
 		clearLocalStorage();
 		sessionStorage.clear();
-		
 	};
 
 	const onSelectedUser = (selectedUser: any) => {
@@ -282,7 +289,9 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 											<Typography>{t('manageUserLabel')}</Typography>
 										</Box>
 									</ListItem>
-								): <></>}
+								) : (
+									<></>
+								)}
 								{checkPermission(getPermissionResult?.employeePermissions, viewRoleManagement) ? (
 									<ListItem className={handleActiveAdminClass(1)} onClick={(e) => handleAdminMenu(e, 1)}>
 										<Box className='link-txt'>
@@ -290,7 +299,9 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 											<Typography>{t('role&Permission')}</Typography>
 										</Box>
 									</ListItem>
-								) : <></>}
+								) : (
+									<></>
+								)}
 								{checkPermission(getPermissionResult?.employeePermissions, viewOrganizationManagementPage) ? (
 									<ListItem className={handleActiveAdminClass(2)} onClick={(e) => handleAdminMenu(e, 2)}>
 										<Box className='link-txt'>
@@ -298,7 +309,9 @@ export const ProfileInfoDrawer: React.FC<any> = (props) => {
 											<Typography>{t('organizationLabel')}</Typography>
 										</Box>
 									</ListItem>
-								): <></>}
+								) : (
+									<></>
+								)}
 								<ListItem className={handleActiveAdminClass(3)} onClick={(e) => handleAdminMenu(e, 3)}>
 									<Box className='link-txt'>
 										<SettingIcon />

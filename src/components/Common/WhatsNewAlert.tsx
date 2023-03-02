@@ -9,9 +9,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getUserVersion, updateGetUserVersion, updateUserForceLogout } from '../../action/common';
 import { useLocation } from 'react-router-dom';
 import { clearLocalStorage, getLocalStorageItem } from '../../services/StorageService';
-import { AZURE_LOGOUTURI } from '../../config/constant';
+import { useAuth } from 'react-oidc-context';
+import { LOGOUT_INITIATOR_URL } from '../../config/app-url';
 
 export const WhatsNewAlert: React.FC<any> = (props) => {
+	const auth = useAuth();
 	const location = useLocation();
 	const { userVersion } = useSelector((state: any) => state?.commonReducer);
 	const dispatch = useDispatch();
@@ -39,15 +41,7 @@ export const WhatsNewAlert: React.FC<any> = (props) => {
 
 			//Clear local storage and logout
 			setTimeout(function () {
-				const isAzureLogout = getLocalStorageItem('isAzureLogout');
-				const isDBLogout = getLocalStorageItem('isSSO');
-				if (isDBLogout === 'false') {
-					window.location.href = window.location.origin + '/logout';
-				} else {
-					window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
-				}
-				clearLocalStorage();
-				sessionStorage.clear();
+				logoutUser();
 			}, 3000);
 		}
 	}, [userVersion]);
@@ -57,6 +51,25 @@ export const WhatsNewAlert: React.FC<any> = (props) => {
 			setShowWhatsNew(true);
 		}
 	}, [userVersion]);
+
+	const logoutUser = () => {
+		const isSSO = getLocalStorageItem('isSSO');
+		const idpId = getLocalStorageItem('idpId');
+		if (isSSO === 'false') {
+			window.location.href = window.location.origin + LOGOUT_INITIATOR_URL;
+		} else if (idpId === '3') {
+			//Google Login
+			clearLocalStorage();
+			sessionStorage.clear();
+			window.open('https://accounts.google.com/logout', '', 'width=100,height=100');
+			window.location.href = window.location.origin + LOGOUT_INITIATOR_URL;
+		} else {
+			auth.removeUser();
+			auth.signoutRedirect();
+		}
+		clearLocalStorage();
+		sessionStorage.clear();
+	};
 
 	const handleWhatIsNewPopupCondition = () => {
 		if (

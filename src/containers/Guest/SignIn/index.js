@@ -13,6 +13,7 @@ import {
 	currentCycleStatus,
 	impersonateUser,
 	azureSignInActionImpersonate,
+	userByTokenAction,
 } from '../../../action/signin';
 import SignIn from '../../../components/Guest/SignIn';
 import { updateRoute, showLoader, updatePage, getCycleDetails } from '../../../action/common';
@@ -48,6 +49,7 @@ const mapDispatchToProps = (dispatch) =>
 			currentCycleStatus,
 			impersonateUser,
 			azureSignInActionImpersonate,
+			userByTokenAction,
 		},
 		dispatch
 	);
