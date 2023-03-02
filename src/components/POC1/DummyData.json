@@ -1221,6 +1221,61 @@
 		"level": 1,
 		"childTeamsCount": 0,
 		"isLoggedInUserTeam": false,
-		"id": 68
+		"id": 68,
+		"kr": [
+			{
+				"name": "Parent KR",
+				"parentId": 854
+			}
+		]
+	},
+	{
+		"teamId": 152,
+		"teamName": "Dream Team",
+		"description": null,
+		"teamHeadId": 0,
+		"teamHeadName": "",
+		"teamHeadImage": null,
+		"parentId": 853,
+		"logoName": null,
+		"logoImagePath": null,
+		"colorcode": "#E3E5E5",
+		"backGroundColorCode": "#626262",
+		"employeeCount": 0,
+		"level": 1,
+		"childTeamsCount": 0,
+		"isLoggedInUserTeam": false,
+		"id": 70,
+		"kr": [
+			{
+				"name": "KR 1",
+				"parentId": 853
+			}
+		]
+	},
+	{
+		"teamId": 15211,
+		"teamName": "Dream Team Child 1",
+		"description": null,
+		"teamHeadId": 0,
+		"teamHeadName": "",
+		"teamHeadImage": null,
+		"parentId": 152,
+		"logoName": null,
+		"logoImagePath": null,
+		"colorcode": "#E3E5E5",
+		"backGroundColorCode": "#626262",
+		"employeeCount": 0,
+		"level": 1,
+		"childTeamsCount": 0,
+		"isLoggedInUserTeam": false,
+		"id": 15211,
+		"kr": [
+			{
+				"name": "KR 1",
+				"parentId": 853
+			}
+		]
 	}
+
 ]

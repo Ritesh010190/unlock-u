@@ -2419,3 +2419,10 @@ body .MuiPopover-root {
 	overflow: hidden;
 	height: 101px;
 }
+
+.org-chart-card .orphan-kr-progress {
+	width: 100%;
+	.kr-progress-slider {
+		display: flex;
+	}
+}

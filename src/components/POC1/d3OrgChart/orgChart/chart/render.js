@@ -9,6 +9,8 @@ import renderLines from './renderLines';
 import exportOrgChartImage from './exportOrgChartImage';
 import exportOrgChartPdf from './exportOrgChartPdf';
 import onClick from './onClick';
+import onKrClick from './onKrClick';
+import onOkrClick from './onOkrClick';
 // import { iconLink, profileLink } from './components/iconLink';
 import supervisorIcon from './components/supervisorIcon';
 // import profileIcon from '../../assets/profileIcon.svg';
@@ -55,6 +57,8 @@ export default function render(config) {
 		onConfigChange,
 		handleViewOrganization,
 		isOrgChart,
+		type,
+		loadParent,
 	} = config;
 
 	// Compute the new tree layout.
@@ -92,7 +96,9 @@ export default function render(config) {
 		.insert('g')
 		.attr('class', CHART_NODE_CLASS)
 		.attr('transform', `translate(${parentNode.x0}, ${parentNode.y0})`);
+	//console.log('sdfsdsd');
 
+	const heightForTitle = -10;
 	// Person Card Shadow
 	nodeEnter
 		.append('rect')
@@ -135,7 +141,7 @@ export default function render(config) {
 	};
 
 	nodes.forEach(function (d) {
-		document.getElementById(`my-custom-chart_${d.id}`) &&
+		if (document.getElementById(`my-custom-chart_${d.id}`)) {
 			ReactDOM.render(
 				<ChatTile
 					nodeWidth={nodeWidth}
@@ -143,12 +149,26 @@ export default function render(config) {
 					record={d}
 					handleViewOrganization={handleViewOrganization}
 					isOrgChart={isOrgChart}
+					loadParent={(record, kr) => {
+						console.log('in here');
+						onKrClick(config, treeData, record, kr);
+					}}
+					loadOkr={(record) => {
+						console.log('in here');
+						onOkrClick(config, treeData, record);
+					}}
+					type={type}
 				/>,
 				document.getElementById(`my-custom-chart_${d.id}`)
 			);
+		}
 	});
-
-	const heightForTitle = 10; // getHeightForText(d.person.title)
+	nodes.forEach(function (d) {
+		if (document.getElementById(`my-custom-chart_${d.id}`)) {
+			console.log(document.getElementById('org-foreignObject-card_' + d.id));
+		}
+	});
+	// getHeightForText(d.person.title)
 	nodeEnter
 		.append('image')
 		.attr('width', 18)
