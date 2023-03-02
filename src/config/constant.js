@@ -482,3 +482,10 @@ export const globalTaskDaysFilterLabels = {
 	3: 'This Week',
 	4: 'Overdue',
 };
+
+export const openIdConnectType = {
+	1: 'DB',
+	2: 'MS',
+	3: 'Google',
+	4: 'Okta',
+};
