@@ -32,17 +32,21 @@ export const WhatsNewAlert: React.FC<any> = (props) => {
 		if (userVersion?.isForceLogout) {
 			//update force logout flag
 			const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
-			const requestParam = {
-				tenantId: tenantData.tenantId,
-				emailId: tenantData.userEmail,
-				isForceLogout: false,
-			};
-			dispatch(updateUserForceLogout(requestParam));
+			const userData: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+			if (userData.emailId === tenantData.userEmail) {
+				// logout only for logged in user not for impersonate user
+				const requestParam = {
+					tenantId: tenantData.tenantId,
+					emailId: userData.emailId,
+					isForceLogout: false,
+				};
+				dispatch(updateUserForceLogout(requestParam));
 
-			//Clear local storage and logout
-			setTimeout(function () {
-				logoutUser();
-			}, 3000);
+				//Clear local storage and logout
+				setTimeout(function () {
+					logoutUser();
+				}, 3000);
+			}
 		}
 	}, [userVersion]);
 
