@@ -1204,3 +1204,15 @@ export const getCryptoToken = () => {
 export const getLastParamFromCurrentUrl = () => {
 	return window.location.href.substring(window.location.href.lastIndexOf('/') + 1);
 };
+
+export const getPerformanceRatings = (performanceRating, ratingValue) => {
+	if (performanceRating && ratingValue) {
+		const ratingsDetails =
+			performanceRating && performanceRating?.length
+				? performanceRating.filter((item) => item.ratingValue === Number(ratingValue))
+				: [];
+		return ratingsDetails.length ? ratingsDetails[0].ratingName : '';
+	} else {
+		return '';
+	}
+};

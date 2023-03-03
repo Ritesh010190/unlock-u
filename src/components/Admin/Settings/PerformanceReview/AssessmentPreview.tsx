@@ -3,10 +3,10 @@ import { Box, List, ListItem, TextareaAutosize, Typography } from '@material-ui/
 import { useTranslation } from 'react-i18next';
 import { Rating } from '@material-ui/lab';
 import { StarBorderIcon, StarFilledIcon } from '../../../../config/svg/RatingSvg';
-import { getRatingDetails } from '../../../../config/utils';
+import { getPerformanceRatings } from '../../../../config/utils';
 
 export const AssessmentPreview: React.FC<any> = (props: any) => {
-	const { assessmentPreview } = props;
+	const { assessmentPreview, performanceRatings } = props;
 	const { t } = useTranslation();
 	const [evaluationQuestionList, setEvaluationQuestionList] = useState<any>([]);
 	const [feedbackQuestionList, setFeedbackQuestionList] = useState<any>([]);
@@ -87,7 +87,9 @@ export const AssessmentPreview: React.FC<any> = (props: any) => {
 												// }}
 											/>
 											{rec.questionsValue !== null && (
-												<Typography variant='h6'>{getRatingDetails(rec.questionsValue)}</Typography>
+												<Typography variant='h6'>
+													{getPerformanceRatings(performanceRatings, rec.questionsValue)}
+												</Typography>
 											)}
 										</Box>
 									</ListItem>
