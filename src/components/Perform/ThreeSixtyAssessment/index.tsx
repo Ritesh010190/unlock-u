@@ -41,13 +41,24 @@ export const ThreeSixtyList = (props: any) => {
 						<img width='470' alt={t('assessmentYetToBegin1')} src={assessmentNodata} />
 					</Box>
 				</Box>
+
 				<Box className='my-teams-assessment-head'>
 					<Box className='my-teams-assessment-head-left'>
-						<Typography className='alert-text' variant='h6'>
-							<>
-								<AlertInfoIcon /> {'7 days Remaining'}
-							</>
-						</Typography>
+						<Box className='days-remaining'>
+							<Typography className='due-date' variant='h6'>
+								{'Due Date: Jan 3, 2023'}
+							</Typography>
+						</Box>
+						<Box className='days-remaining alert-with-due-text'>
+							<Typography className='alert-text' variant='h6'>
+								<>
+									<AlertInfoIcon /> {'7 days Remaining'}
+								</>
+							</Typography>
+							<Typography className='due-date' variant='h6'>
+								{'Due Date: Jan 3, 2023'}
+							</Typography>
+						</Box>
 						<List disablePadding>
 							<ListItem key={'index'}>
 								<OKRButton
@@ -100,7 +111,7 @@ export const ThreeSixtyList = (props: any) => {
 									<Box className='cell-wrap'>
 										<Typography variant='body2' className={'sort-title asc'} id={'isNominationby'}>
 											<span className='sortable-label'>
-												<span className='txt-wrap'>{t('Nomination by')}</span> <SortingIcon />
+												<span className='txt-wrap'>{t('nominationBy')}</span> <SortingIcon />
 											</span>
 										</Typography>
 									</Box>

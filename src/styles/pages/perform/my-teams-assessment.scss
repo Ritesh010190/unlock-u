@@ -31,7 +31,7 @@
 					margin-left: 10px;
 				}
 				&.active {
-					@include box-shadow((0px 10px 24px rgba($color-primary2, 0.25)));
+					@include box-shadow((0px 10px 18px rgba($color-primary2, 0.25)));
 				}
 			}
 		}
@@ -307,6 +307,42 @@
 			}
 		}
 	}
+	&.my-team-assessment-listing {
+		table {
+			.MuiTableCell-root {
+				min-width: 190px;
+				&:first-child {
+					min-width: 230px;
+					width: 230px;
+				}
+				&:last-child {
+					min-width: 60px;
+					width: 60px;
+				}
+				&.col-small {
+					min-width: 155px;
+				}
+				.btn-wrap-box {
+					@include flex;
+					@include align-items(center);
+					margin-bottom: 3px;
+					&:last-child {
+						margin-bottom: 0px;
+					}
+					button {
+						&:first-child {
+							margin-left: 0px !important;
+						}
+					}
+				}
+				.text-wrap-box {
+					span {
+						margin: 0px;
+					}
+				}
+			}
+		}
+	}
 }
 
 /**assessment footer-action css start here**/
@@ -491,6 +527,27 @@
 								opacity: 1;
 							}
 						}
+					}
+				}
+			}
+		}
+	}
+	.my-teams-assessment-head {
+		.my-teams-assessment-head-left {
+			@include align-items(center);
+			.alert-text {
+				@include align-items(flex-start);
+			}
+			.days-remaining {
+				margin-right: 40px;
+				.alert-text {
+					@include flex;
+					@include align-items(center);
+					margin: 0px !important;
+				}
+				&.alert-with-due-text {
+					.due-date {
+						padding-left: 20px;
 					}
 				}
 			}

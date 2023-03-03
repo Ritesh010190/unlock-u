@@ -1,12 +1,11 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Avatar, Box, Chip, FormLabel, List, ListItem, Tab, Tabs, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { AddIconSvg, CrossIcon, InformationIcon, SortingIcon, TickIcon } from '../../config/svg/CommonSvgIcon';
+import { CrossIcon, InformationIcon, SortingIcon, TickIcon } from '../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../Common/OKRButton';
 import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { ErrorIcon, NameIcon } from '../../config/svg/formElementIcons';
 import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
-import { SearchUserPopover } from '../Common/SearchUserPopover';
 import { CancelIcon } from '../../config/svg/Action';
 
 export const NominateDrawer: React.FC<any> = (props: any) => {
@@ -18,25 +17,11 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 		team: false,
 		roleId: false,
 	});
-	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
-	const [addUserOpen, setAddUserOpen] = React.useState<boolean>(false);
-	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setNominateTabSelected({ activeTab: newValue });
 	};
 
-	const handleAddUsersClick = (event: any) => {
-		setAddUserAnchorEl(addUserAnchorEl ? null : event.currentTarget);
-		setAddUserOpen(true);
-	};
-	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
-		if (input === '') {
-			setCustomStyle(false);
-		} else {
-			setCustomStyle(true);
-		}
-	};
 	function a11yProps(index: number) {
 		return {
 			id: `nominate-tab-${index}`,
@@ -52,7 +37,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 				onChange={handleTabChange}
 				aria-label='Nominate Tabs'
 			>
-				<Tab label={<>{t('ManageAssessors')}</>} value={0} {...a11yProps(0)} />
+				<Tab label={<>{t('manageNominees')}</>} value={0} {...a11yProps(0)} />
 			</Tabs>
 
 			<Box className='drawer-tabs-panel'>
@@ -60,7 +45,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 					<Box className='information-message'>
 						<Typography variant='h6' className='no-sentence-case'>
 							<InformationIcon />
-							Managers and themselves can not perform 360&#176; assessments.
+							<span dangerouslySetInnerHTML={{ __html: t('nominateInfoText') }}></span>
 						</Typography>
 					</Box>
 
