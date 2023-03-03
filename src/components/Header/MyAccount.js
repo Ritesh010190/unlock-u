@@ -152,18 +152,6 @@ export default function MyAccount(props) {
 		setShowPersonalFeedback('view');
 	};
 
-	const logoutUser = () => {
-		const isAzureLogout = getLocalStorageItem('isAzureLogout');
-		const isDBLogout = getLocalStorageItem('isSSO');
-		if (isDBLogout === 'false') {
-			window.location.href = window.location.origin + '/logout';
-		} else {
-			window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
-		}
-		clearLocalStorage();
-		sessionStorage.clear();
-	};
-
 	const resetPFData = () => {
 		setFeedbackRedirection(false);
 		setShowPersonalFeedback('');

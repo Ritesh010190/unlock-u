@@ -421,4 +421,79 @@
 		@include align-items(center);
 		cursor: pointer;
 	}
+	.selected-user-info {
+		@include align-items(center);
+		.user-img {
+			.MuiAvatar-root {
+				margin-top: 0px;
+				width: 40px;
+				height: 40px;
+				font-size: 14px;
+			}
+		}
+	}
+	.nominate-actions {
+		position: absolute;
+		right: 0;
+		top: 100%;
+		z-index: 1;
+		@include flex;
+		@include align-items(flex-start);
+		button {
+			padding: 5px 6px;
+			&:hover {
+				background-color: transparent;
+			}
+			&.nominate-save-btn {
+				@include border-radius(0 0 6px 6px);
+				background-color: $color-primary1;
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-white;
+					}
+				}
+			}
+			&.nominate-cancel-btn {
+				//background: $color-bg-form;
+				margin-right: 3px;
+				svg {
+					width: 12px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+						stroke: $color-primary1;
+					}
+				}
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
+		}
+	}
+}
+
+/**360 perform css start here**/
+.three-sixty-perform {
+	.assessment-no-record {
+		img {
+			margin-top: 30px;
+		}
+	}
+	.team-assessment-listing {
+		table {
+			.team-assessment-row {
+				.MuiTableCell-root {
+					&.sixty-column {
+						&:hover {
+							.edit-button {
+								opacity: 1;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 }

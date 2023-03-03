@@ -1409,7 +1409,9 @@
 	"badgeMsgText":"Add a badge to make your post more personalized (Optional)",
 	"assessee360degree":"360&#176; Assessee",
 	"nominate360degree":"Nominate for 360&#176; Assessment",
-	"addAssessor":"Add Assessor",
+	"assessment360degreeDes": "Rating from people you've worked with directly.",
+	"addAssessor":"360&#176; Assessor",
 	"assessed":"Assessed",
-	"assessment360degreeDes": "Rating from people you've worked with directly."
+	"noMsg360degree":"You are not include in this performance cycle.",
+	"takeAssessment360degree":"Take 360&#176; Assessment"
 }
