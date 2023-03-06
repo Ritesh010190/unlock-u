@@ -100,6 +100,16 @@ export const RecognizePostBadges = (props: any) => {
 						anchorEl={anchorEl}
 						placement='bottom-start'
 						transition
+						modifiers={{
+							preventOverflow: {
+								enabled: false,
+								boundariesElement: window,
+							},
+
+							flip: {
+								enabled: false, // true by default
+							},
+						}}
 					>
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
