@@ -171,8 +171,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<ReactDateRangePicker
 						type={'ContributorList'}
 						selectedCycleDetails={{}}
-						startDateValue={null}
-						endDateValue={null}
+						startDateValue={type !== 'Add' && editableDetails ? editableDetails?.selfRatingStartDate : null}
+						endDateValue={type !== 'Add' && editableDetails ? editableDetails?.selfRatingEndDate : null}
 						minimumDate={minDateValueForAssessmentInputs || new Date()}
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
@@ -256,8 +256,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<ReactDateRangePicker
 						type={'ContributorList'}
 						selectedCycleDetails={{}}
-						startDateValue={null}
-						endDateValue={null}
+						startDateValue={type !== 'Add' && editableDetails ? editableDetails?.managerRatingStartDate : null}
+						endDateValue={type !== 'Add' && editableDetails ? editableDetails?.managerRatingEndDate : null}
 						minimumDate={minDateValueForAssessmentInputs || new Date()}
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
@@ -342,8 +342,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<ReactDateRangePicker
 						type={'ContributorList'}
 						selectedCycleDetails={{}}
-						startDateValue={null}
-						endDateValue={null}
+						startDateValue={type !== 'Add' && editableDetails ? editableDetails?.threeSixtyStartDate : null}
+						endDateValue={type !== 'Add' && editableDetails ? editableDetails?.threeSixtyEndDate : null}
 						minimumDate={minDateValueForAssessmentInputs || new Date()}
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
@@ -410,8 +410,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<ReactDateRangePicker
 						type={'ContributorList'}
 						selectedCycleDetails={{}}
-						startDateValue={null}
-						endDateValue={null}
+						startDateValue={type !== 'Add' && editableDetails ? editableDetails?.finalRatingStartDate : null}
+						endDateValue={type !== 'Add' && editableDetails ? editableDetails?.finalRatingEndDate : null}
 						minimumDate={minDateValueForAssessmentInputs || new Date()}
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {

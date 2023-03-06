@@ -418,6 +418,17 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			selfRatingPercentage: cycleDetails?.selfRatingPercentage || 0,
 			isManagerRatingPercentage: true,
 			managerRatingPercentage: cycleDetails?.managerRatingPercentage || 100,
+			isThreeSixtyEnabled: cycleDetails?.isThreeSixtyEnabled || false,
+			threeSixtyPercentage: cycleDetails?.threeSixtyPercentage || 0,
+			// threeSixtyStartDate: null,
+			// threeSixtyEndDate: null,
+			finalRatingPercentage: 100,
+			// finalRatingStartDate: null,
+			// finalRatingEndDate: null,
+			isVisibleIfEachCompleted: cycleDetails?.isVisibleIfEachCompleted || false,
+			isVisibleIfFinalCompleted: cycleDetails?.isVisibleIfFinalCompleted || false,
+			isVisibleOnlyFinalIfFinalCompleted: cycleDetails?.isVisibleOnlyFinalIfFinalCompleted || false,
+			isVisibleThreeSixtyCompleted: cycleDetails?.isVisibleThreeSixtyCompleted || false,
 		});
 		setExcludedUseList({
 			selectedUser: cycleDetails?.excludedUsersList || [],
