@@ -303,5 +303,24 @@
 		"isLoggedInUserTeam": false,
 		"id": 5,
 		"progress": 45
+	},
+	{
+		"teamId": 154,
+		"teamName": "Improve annual fiscal and business planning",
+		"description": "",
+		"teamHeadId": 640,
+		"teamHeadName": "Arun Prakash",
+		"teamHeadImage": null,
+		"parentId": 24,
+		"logoName": null,
+		"logoImagePath": null,
+		"colorcode": "#5A6AD6",
+		"backGroundColorCode": "#DCE0FA",
+		"employeeCount": 3,
+		"level": 1,
+		"childTeamsCount": 100,
+		"isLoggedInUserTeam": false,
+		"id": 5,
+		"progress": 45
 	}
 ]

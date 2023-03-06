@@ -12,7 +12,7 @@ const employees = [
 		department: '',
 		description:
 			'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-		imageUrl: 'https://randomuser.me/api/portraits/men/1.jpg',
+		imagePath: 'https://randomuser.me/api/portraits/men/1.jpg',
 		krList: [],
 		progress: 58,
 		_expanded: true,
@@ -20,6 +20,7 @@ const employees = [
 	{
 		id: 2,
 		parentId: '1',
+		teamName: 'Improve Our Accounting Reporting Process',
 		name: 'Smith',
 		positionName: 'COO',
 		phone: '99887766',
@@ -28,12 +29,14 @@ const employees = [
 		location: 'LA Branch',
 		department: '',
 		description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-		imageUrl: 'https://randomuser.me/api/portraits/men/20.jpg',
+		imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
 		krList: [
 			{
 				id: '1',
 				name: 'Onboard all 5 accounts',
 				parentId: 1,
+				progressValue: 40,
+				confidenceValue: 2,
 				parent: {
 					id: 'parent_1',
 					krList: [
@@ -92,6 +95,7 @@ const employees = [
 				id: '2',
 				name: 'Move all US line of business',
 				parentId: 2,
+				confidenceValue: 2,
 				parent: {
 					id: 'parent_2',
 					krList: [
@@ -112,6 +116,7 @@ const employees = [
 					assigned: 14,
 					aligned: 6,
 					id: 'child_2',
+					confidenceValue: 4,
 					krList: [
 						{
 							name: 'Annette Black',
@@ -154,10 +159,23 @@ const employees = [
 		isLoggedInUserTeam: false,
 		progress: 45,
 		_expanded: true,
+		teams: [
+			{
+				name: 'Team Name1',
+				imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+				id: 1,
+			},
+			{
+				name: 'Name Team2',
+				imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+				id: 2,
+			}
+		],
 	},
 
 	{
 		id: 3,
+		teamName: 'Improve clarity to become more accountable',
 		parentId: '2',
 		name: 'Kate',
 		positionName: 'CTO',
@@ -167,19 +185,21 @@ const employees = [
 		location: 'LA Branch',
 		department: '',
 		description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-		imageUrl: 'https://randomuser.me/api/portraits/women/3.jpg',
+		imagePath: 'https://randomuser.me/api/portraits/women/3.jpg',
 		_expanded: true,
 	},
 	{
 		id: 4,
 		parentId: '3',
 		team: 'HR team',
+		teamName: 'Improve clarity to become more accountable',
 		description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
 		_expanded: true,
 	},
 	{
 		id: 5,
 		parentId: '4',
+		teamName: 'Improve clarity to become more accountable',
 		name: 'Erica',
 		positionName: 'Manager of something',
 		phone: '99887766',
@@ -188,39 +208,7 @@ const employees = [
 		location: 'LA Branch',
 		department: 'Marketing',
 		description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-		imageUrl: 'https://randomuser.me/api/portraits/women/8.jpg',
-	},
-	{
-		id: 6,
-		parentId: '5',
-		name: 'Paul',
-		positionName: 'Manager of something',
-		phone: '99887766',
-		email: 'employee@email.com',
-		team: '',
-		location: 'LA Branch',
-		department: 'Marketing',
-		description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-		imageUrl: 'https://randomuser.me/api/portraits/men/6.jpg',
-	},
-	{
-		id: 7,
-		parentId: '6',
-		team: 'Developers',
-		description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-	},
-	{
-		id: 8,
-		parentId: '7',
-		name: 'Tony',
-		positionName: 'Manager of something',
-		phone: '99887766',
-		email: 'employee@email.com',
-		team: '',
-		location: 'LA Branch',
-		department: 'Marketing',
-		description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-		imageUrl: 'https://randomuser.me/api/portraits/men/8.jpg',
+		imagePath: 'https://randomuser.me/api/portraits/women/8.jpg',
 	},
 ];
 

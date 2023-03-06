@@ -5,6 +5,7 @@ const shouldResize = true;
 const nodeWidth = 280;
 const nodeHeight = 93;
 const nodeSpacing = 12;
+//const nodeSpacing = 200; HORIZONTAL
 const nodePaddingX = 16;
 const nodePaddingY = 16;
 const avatarWidth = 48;

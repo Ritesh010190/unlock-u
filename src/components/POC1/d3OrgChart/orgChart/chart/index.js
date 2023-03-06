@@ -45,6 +45,7 @@ export function init(options) {
 	// type of line that needs to be rendered
 	if (lineType === 'angle') {
 		config.lineDepthY = nodeHeight + 40;
+		//config.lineDepthY = nodeWidth + 40; //HORIZONTAL
 	} else {
 		config.lineDepthY = nodeHeight + 60;
 	}
@@ -93,10 +94,14 @@ export function init(options) {
 			'transform',
 			'translate(' +
 				parseInt(childrenWidth + (elemWidth - childrenWidth * 2) / 2 - margin.left / 2 - 150) +
+				//10 +
+				
 				',' +
 				10 +
+				//parseInt(childrenWidth + (elemWidth - childrenWidth * 2) / 2 - margin.left / 2 - 450) +
 				')'
 		);
+	//commented parameters are for HORIZONTAL
 
 	// Define box shadow and avatar border radius
 	defineBoxShadow(svgroot, 'boxShadow');

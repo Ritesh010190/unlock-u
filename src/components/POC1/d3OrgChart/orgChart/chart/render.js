@@ -59,6 +59,7 @@ export default function render(config) {
 		isOrgChart,
 		type,
 		loadParent,
+		nodeSpacing,
 	} = config;
 
 	// Compute the new tree layout.
@@ -96,6 +97,7 @@ export default function render(config) {
 		.insert('g')
 		.attr('class', CHART_NODE_CLASS)
 		.attr('transform', `translate(${parentNode.x0}, ${parentNode.y0})`);
+		//.attr('transform', `translate(${parentNode.y0}, ${parentNode.x0})`); HORIZONTAL
 	//console.log('sdfsdsd');
 
 	const heightForTitle = -10;
@@ -176,6 +178,8 @@ export default function render(config) {
 		.attr('id', (d) => 'expandImg_' + d.id)
 		.attr('x', nodeWidth / 2 - 9)
 		.attr('y', namePos.y + nodePaddingY - heightForTitle)
+		//.attr('x', nodeWidth - 9) HORIZONTAL
+		//.attr('y', nodeHeight / 2 - 9)
 		.attr('stroke', borderColor)
 		.attr('href', (d) => (d?.children ? minusIcon : plusIcon))
 		.attr('src', plusIcon)
@@ -188,6 +192,7 @@ export default function render(config) {
 		.transition()
 		.duration(animationDuration)
 		.attr('transform', (d) => `translate(${d.x},${d.y})`);
+		//.attr('transform', (d) => `translate(${d.y},${d.x})`); // +nodeSpacing HORIZONTAL
 
 	nodeUpdate.select('rect.box').attr('fill', backgroundColor).attr('stroke', borderColor);
 
@@ -197,6 +202,7 @@ export default function render(config) {
 		.transition()
 		.duration(animationDuration)
 		.attr('transform', (d) => `translate(${parentNode.x},${parentNode.y})`)
+		//.attr('transform', (d) => `translate(${parentNode.y},${parentNode.x})`) HORIZONTAL
 		.remove();
 
 	// Update the links

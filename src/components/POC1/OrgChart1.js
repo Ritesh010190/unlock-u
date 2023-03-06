@@ -32,7 +32,7 @@ const OrganizationalChart = (props) => {
 		renderTree(props.data);
 	}, [props.data]);
 
-	const renderTree = (data, renderOrientation = 'top', expandAll = false) => {
+	const renderTree = (data, renderOrientation = 'top', expandAll = false, nodeId = 0) => {
 		if (props.data && d3Container.current) {
 			console.log('K1');
 			chart
@@ -47,8 +47,11 @@ const OrganizationalChart = (props) => {
 				.nodeContent((d) => {
 					return <CustomNodeContent {...d} loadOkr={toggleDetailsCard} loadKRList={toggleKrDetailsCard} />;
 				})
-				.render();
+				.render(expandAll);
 			expandAll && chart.expandAll();
+			if (nodeId) {
+				chart.setCentered(nodeId);
+			}
 		}
 	};
 	const toggleDetailsCard = (nodeId) => {
@@ -76,18 +79,19 @@ const OrganizationalChart = (props) => {
 			const data = kr.parent;
 			data.tileType = 3;
 			data.parentId = '';
-			data.type = 'onlyKr';
+			data.type = 3;
 			newChartData.push(data);
+			treeD.type = 2;
 			treeD.parentId = data.id;
 			newChartData.push(treeD);
 			kr.child.parentId = treeD.id;
-			kr.child.type = 'onlyKr';
+			kr.child.type = 4;
 			newChartData.push(kr.child);
 			console.log(newChartData);
 			setTreeType('left');
 			//chart.data(newChartData);
 			setTreeData(newChartData);
-			renderTree(newChartData, 'left', true);
+			renderTree(newChartData, 'left', true, treeD.id);
 		}
 	};
 	return (

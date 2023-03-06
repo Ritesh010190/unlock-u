@@ -392,7 +392,7 @@ export class OrgChart {
 		return this;
 	}
 
-	render() {
+	render(noRedrawTree = false) {
 		//InnerFunctions which will update visuals
 		const attrs = this.getChartState();
 		if (!attrs.data || attrs.data.length == 0) {
@@ -519,7 +519,9 @@ export class OrgChart {
 		attrs.chart = chart;
 
 		// Display tree contenrs
+		if(!noRedrawTree) {
 		this.update(attrs.root);
+		}
 
 		//#########################################  UTIL FUNCS ##################################
 		// This function restyles foreign object elements ()
