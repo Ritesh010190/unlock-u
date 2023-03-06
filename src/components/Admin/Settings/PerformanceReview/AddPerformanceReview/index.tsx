@@ -71,11 +71,26 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		excludedEmployeeId: [],
 		isOneToOneReview: true,
 		isOkrProgressPercentage: true,
-		okrProgressPercentage: 33.33,
+		okrProgressPercentage: 25,
 		isSelfRatingPercentage: true,
-		selfRatingPercentage: 33.33,
+		selfRatingPercentage: 25,
+		selfRatingStartDate: null,
+		selfRatingEndDate: null,
 		isManagerRatingPercentage: true,
-		managerRatingPercentage: 33.33,
+		managerRatingPercentage: 25,
+		managerRatingStartDate: null,
+		managerRatingEndDate: null,
+		isThreeSixtyEnabled: true,
+		threeSixtyPercentage: 25,
+		threeSixtyStartDate: null,
+		threeSixtyEndDate: null,
+		finalRatingPercentage: 100,
+		finalRatingStartDate: null,
+		finalRatingEndDate: null,
+		isVisibleIfEachCompleted: true,
+		isVisibleIfFinalCompleted: false,
+		isVisibleOnlyFinalIfFinalCompleted: false,
+		isVisibleThreeSixtyCompleted: true,
 	};
 	const staticData = {
 		selectedUser: [],
@@ -98,7 +113,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [competencyRatingFormError, setCompetencyRatingFormError] = useState<any>(staticErrorObj);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '', details: '' });
 	const [excludedUseList, setExcludedUseList] = useState<any>(staticData);
+	const [isAssessmentVisibilitySettingSelected, setIsAssessmentVisibilitySettingSelected] = useState<boolean>(false);
+	const [minDateValueForAssessmentInputs, setMinDateValueForAssessmentInputs] = useState<any>(new Date());
+	const [selfRatingDuration, setSelfRatingDuration] = useState<any>(null);
+	const [managerRatingDuration, setManagerRatingDuration] = useState<any>(null);
+	const [threeSixtyRatingDuration, setThreeSixtyRatingDuration] = useState<any>(null);
+	const [finalRatingDuration, setFinalRatingDuration] = useState<any>(null);
 
+	// console.log('performanceFormData ===> ', performanceFormData);
 	useEffect(() => {
 		dispatch(performanceRoleAssigned(`ratingFormType=1`));
 		dispatch(performanceRoleAssignedForCodeValue(`ratingFormType=2`));
@@ -110,6 +132,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		if (type === 'Add') {
 			setSelectedDateRange(null);
 			setCompleteBy(null);
+			setSelfRatingDuration(null);
+			setManagerRatingDuration(null);
+			setThreeSixtyRatingDuration(null);
+			setFinalRatingDuration(null);
 			performanceCycleExcludeEmployeeListDetailsForAdd(type);
 		} else if (type === 'Clone') {
 			performanceCycleExcludeEmployeeListDetails(editableDetails);
@@ -130,6 +156,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		let totalValue = 0;
+		let isVisibleErrorInfo = false;
 		if (checkSupportPermissionType(supportModuleAlign)) {
 			if (performanceFormData?.isOkrProgressPercentage) {
 				totalValue = totalValue + parseFloat(performanceFormData?.okrProgressPercentage);
@@ -141,8 +168,20 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		if (performanceFormData?.isManagerRatingPercentage) {
 			totalValue = totalValue + parseFloat(performanceFormData?.managerRatingPercentage);
 		}
+		if (performanceFormData?.isThreeSixtyEnabled) {
+			totalValue = totalValue + parseFloat(performanceFormData?.threeSixtyPercentage);
+		}
+		if (
+			!Boolean(performanceFormData?.isVisibleIfEachCompleted) &&
+			!Boolean(performanceFormData?.isVisibleIfFinalCompleted) &&
+			!Boolean(performanceFormData?.isVisibleOnlyFinalIfFinalCompleted)
+		) {
+			isVisibleErrorInfo = true;
+		}
 		totalValue = Math.round(totalValue);
 		setTotalValueCount(totalValue);
+
+		setIsAssessmentVisibilitySettingSelected(isVisibleErrorInfo);
 	}, [performanceFormData]);
 
 	useEffect(() => {
@@ -239,11 +278,16 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			if (updatedData?.isManagerRatingPercentage) {
 				count = count + 1;
 			}
+			if (updatedData?.isThreeSixtyEnabled) {
+				count = count + 1;
+			}
+
 			if (count !== 0) {
-				if (count === 3) {
-					updatedData.okrProgressPercentage = 33.33;
-					updatedData.selfRatingPercentage = 33.33;
-					updatedData.managerRatingPercentage = 33.33;
+				if (count === 4) {
+					updatedData.okrProgressPercentage = 25;
+					updatedData.selfRatingPercentage = 25;
+					updatedData.managerRatingPercentage = 25;
+					updatedData.threeSixtyPercentage = 25;
 				} else {
 					const values = totalValue / count;
 					if (updatedData?.isOkrProgressPercentage) {
@@ -256,12 +300,19 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					} else {
 						updatedData.selfRatingPercentage = 0;
 					}
+					if (updatedData?.isThreeSixtyEnabled) {
+						updatedData.threeSixtyPercentage = values;
+					} else {
+						updatedData.threeSixtyPercentage = 0;
+					}
 
 					updatedData.managerRatingPercentage = values;
 				}
 			}
-
-			setPerformanceFormData({ ...updatedData });
+			const isVisibleThreeSixtyCompletedDetail = !updatedData?.isThreeSixtyEnabled
+				? { isVisibleThreeSixtyCompleted: false }
+				: { isVisibleThreeSixtyCompleted: true };
+			setPerformanceFormData({ ...updatedData, ...isVisibleThreeSixtyCompletedDetail });
 		}
 	};
 
@@ -378,11 +429,35 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				: null
 		);
 		setCompleteBy(cycleDetails?.reviewDate ? moment(new Date(cycleDetails?.reviewDate)) : null);
+
+		setSelfRatingDuration(
+			cycleDetails?.selfRatingStartDate && cycleDetails?.selfRatingEndDate
+				? moment().range(new Date(cycleDetails?.selfRatingStartDate), new Date(cycleDetails?.selfRatingEndDate))
+				: null
+		);
+		setManagerRatingDuration(
+			cycleDetails?.managerRatingStartDate && cycleDetails?.managerRatingEndDate
+				? moment().range(new Date(cycleDetails?.managerRatingStartDate), new Date(cycleDetails?.managerRatingEndDate))
+				: null
+		);
+		setThreeSixtyRatingDuration(
+			cycleDetails?.finalRatingStartDate && cycleDetails?.threeSixtyEndDate
+				? moment().range(new Date(cycleDetails?.finalRatingStartDate), new Date(cycleDetails?.threeSixtyEndDate))
+				: null
+		);
+		setFinalRatingDuration(
+			cycleDetails?.selfRatingStartDate && cycleDetails?.finalRatingEndDate
+				? moment().range(new Date(cycleDetails?.selfRatingStartDate), new Date(cycleDetails?.finalRatingEndDate))
+				: null
+		);
+
 		const diff = moment(new Date(formatDate(cycleDetails?.endDate))).diff(new Date(formatDate(new Date()))) >= 0;
 		if (diff) {
 			setCompleteByMinDateValue(new Date(cycleDetails?.endDate));
+			setMinDateValueForAssessmentInputs(new Date(cycleDetails?.startDate));
 		} else {
 			setCompleteByMinDateValue(new Date());
+			setMinDateValueForAssessmentInputs(new Date());
 		}
 	};
 	const handleDateOverlapCheck = async (range: any, start: any, end: any) => {
@@ -401,10 +476,16 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					if (entity && isSuccess) {
 						range && setSelectedDateRange(range);
 						setCompleteBy(null);
+						setSelfRatingDuration(null);
+						setManagerRatingDuration(null);
+						setThreeSixtyRatingDuration(null);
+						setFinalRatingDuration(null);
 						if (diff) {
 							setCompleteByMinDateValue(new Date(end));
+							setMinDateValueForAssessmentInputs(new Date(start));
 						} else {
 							setCompleteByMinDateValue(new Date());
+							setMinDateValueForAssessmentInputs(new Date());
 						}
 						setIsPerformanceFormEdited(true);
 					} else {
@@ -503,7 +584,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 	const submitPerformanceReviewCreateRequest = async (statusType: number) => {
-		if (validateForm(statusType) && totalValueCount === 100) {
+		if (validateForm(statusType) && totalValueCount === 100 && !isAssessmentVisibilitySettingSelected) {
 			setLoader(true);
 			setCycleDurationError(staticErrorObj);
 			setCompleteByError(staticErrorObj);
@@ -512,6 +593,16 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			const startDate = selectedDateRange?.start?._d || '';
 			const endDate = selectedDateRange?.end?._d || '';
 			const reviewDate = completeByDate?._d || '';
+
+			const selfStartDate = selectedDateRange?.start?._d || '';
+			const selfEndDate = selectedDateRange?.end?._d || '';
+			const managerStartDate = selectedDateRange?.start?._d || '';
+			const managerEndDate = selectedDateRange?.end?._d || '';
+			const threeSixtyStartDate = selectedDateRange?.start?._d || '';
+			const threeSixtyEndDate = selectedDateRange?.end?._d || '';
+			const finalStartDate = selectedDateRange?.start?._d || '';
+			const finalEndDate = selectedDateRange?.end?._d || '';
+
 			const requestPayload: any = {
 				name: performanceFormData?.performanceReviewName ? performanceFormData.performanceReviewName.trim() : '',
 				startDate: startDate ? formatFeedbackDate(startDate) : '',
@@ -527,6 +618,22 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				performanceRoleLinkedFormRequest: [],
 				excludedEmployeeId: performanceFormData?.excludedEmployeeId,
 				status: statusType,
+				isThreeSixtyEnabled: performanceFormData?.isThreeSixtyEnabled || false,
+				threeSixtyPercentage: parseFloat(performanceFormData?.threeSixtyPercentage) || 0,
+				threeSixtyStartDate: threeSixtyStartDate ? formatFeedbackDate(threeSixtyStartDate) : '',
+				threeSixtyEndDate: threeSixtyEndDate ? formatFeedbackDate(threeSixtyEndDate) : '',
+				selfRatingStartDate: selfStartDate ? formatFeedbackDate(selfStartDate) : '',
+				selfRatingEndDate: selfEndDate ? formatFeedbackDate(selfEndDate) : '',
+				managerRatingStartDate: managerStartDate ? formatFeedbackDate(managerStartDate) : '',
+				managerRatingEndDate: managerEndDate ? formatFeedbackDate(managerEndDate) : '',
+				finalRatingStartDate: finalStartDate ? formatFeedbackDate(finalStartDate) : '',
+				finalRatingEndDate: finalEndDate ? formatFeedbackDate(finalEndDate) : '',
+				isVisibleIfEachCompleted: performanceFormData?.isVisibleIfEachCompleted || true,
+				isVisibleIfFinalCompleted: performanceFormData?.isVisibleIfFinalCompleted || false,
+				isVisibleOnlyFinalIfFinalCompleted: performanceFormData?.isVisibleOnlyFinalIfFinalCompleted || false,
+				isVisibleThreeSixtyCompleted: performanceFormData?.isThreeSixtyEnabled
+					? true
+					: performanceFormData?.isVisibleThreeSixtyCompleted || false,
 			};
 			if (type === 'Edit' && editableDetails) {
 				requestPayload.performanceCycleId = editableDetails?.performanceCycleId || 0;
@@ -566,14 +673,44 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			// });
 			setIsPerformanceFormEdited(true);
 			handleRatingInputStreamsCheckClick(event, name, checked);
+		} else if (name === 'isThreeSixtyEnabled') {
+			// setPerformanceFormData({
+			// 	...performanceFormData,
+			// 	[name]: checked,
+			// 	// selfRatingPercentage: checked ? performanceFormData?.selfRatingPercentage : 0,
+			// });
+			setIsPerformanceFormEdited(true);
+			handleRatingInputStreamsCheckClick(event, name, checked);
 		} else if (
 			name === 'okrProgressPercentage' ||
 			name === 'selfRatingPercentage' ||
-			name === 'managerRatingPercentage'
+			name === 'managerRatingPercentage' ||
+			name === 'threeSixtyPercentage'
 		) {
 			if (value === '' || regexp.test(value)) {
 				setIsPerformanceFormEdited(true);
 				setPerformanceFormData({ ...performanceFormData, [name]: value });
+			}
+		} else if (
+			name === 'isVisibleIfEachCompleted' ||
+			name === 'isVisibleIfFinalCompleted' ||
+			name === 'isVisibleOnlyFinalIfFinalCompleted' ||
+			name === 'isVisibleThreeSixtyCompleted'
+		) {
+			setIsPerformanceFormEdited(true);
+			if (name === 'isVisibleIfEachCompleted') {
+				setPerformanceFormData({
+					...performanceFormData,
+					[name]: checked,
+					isVisibleIfFinalCompleted: false,
+					isVisibleOnlyFinalIfFinalCompleted: false,
+				});
+			} else if (name === 'isVisibleIfFinalCompleted' && checked) {
+				setPerformanceFormData({ ...performanceFormData, [name]: checked, isVisibleOnlyFinalIfFinalCompleted: false });
+			} else if (name === 'isVisibleOnlyFinalIfFinalCompleted' && checked) {
+				setPerformanceFormData({ ...performanceFormData, [name]: checked, isVisibleIfFinalCompleted: false });
+			} else {
+				setPerformanceFormData({ ...performanceFormData, [name]: checked });
 			}
 		}
 		// else if (name === 'isManagerRatingPercentage') {
@@ -683,6 +820,19 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								performanceFormData={performanceFormData}
 								setPerformanceFormData={setPerformanceFormData}
 								handlePerformanceReviewValueChange={handlePerformanceReviewValueChange}
+								minDateValueForAssessmentInputs={minDateValueForAssessmentInputs}
+								setIsPerformanceFormEdited={setIsPerformanceFormEdited}
+								maxDateValue={maxDateValue}
+								completeByDate={completeByDate ? moment(completeByDate) : completeByDate}
+								selectedDateRange={selectedDateRange}
+								selfRatingDuration={selfRatingDuration}
+								managerRatingDuration={managerRatingDuration}
+								threeSixtyRatingDuration={threeSixtyRatingDuration}
+								finalRatingDuration={finalRatingDuration}
+								setSelfRatingDuration={setSelfRatingDuration}
+								setManagerRatingDuration={setManagerRatingDuration}
+								setThreeSixtyRatingDuration={setThreeSixtyRatingDuration}
+								setFinalRatingDuration={setFinalRatingDuration}
 							/>
 						</Box>
 						<Box className={`perform-card perform-input-stream `}>
@@ -692,22 +842,75 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 									<Typography variant='subtitle2'>{t('performVisibilitySettingsSubHead')}</Typography>
 								</Box>
 							</Box>
+							{isAssessmentVisibilitySettingSelected ? (
+								<InformationMessage messageText={'Need to select any one from 2nd and 3rd option.'} icon={true} />
+							) : (
+								<></>
+							)}
 							<Box className='perform-visibility-settings'>
 								<FormControlLabel
-									control={<Switch name='isPerformVisibility' />}
-									label={t('visibilitySettingsOptionFirst')}
+									control={
+										<Switch
+											name='isVisibleIfEachCompleted'
+											disabled={
+												type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
+											}
+											checked={Boolean(performanceFormData?.isVisibleIfEachCompleted)}
+											onChange={handlePerformanceReviewValueChange}
+										/>
+									}
+									label={t('isVisibleIfEachCompleted')}
 								/>
 								<FormControlLabel
-									control={<Switch name='isPerformVisibility' />}
-									label={t('visibilitySettingsOptionScd')}
+									control={
+										<Switch
+											name='isVisibleIfFinalCompleted'
+											disabled={
+												Boolean(performanceFormData?.isVisibleIfEachCompleted) ||
+												type === 'View' ||
+												(type === 'Edit' && editableDetails.status === Enums.TWO)
+													? true
+													: false
+											}
+											checked={Boolean(performanceFormData?.isVisibleIfFinalCompleted)}
+											onChange={handlePerformanceReviewValueChange}
+										/>
+									}
+									label={t('isVisibleIfFinalCompleted')}
 								/>
 								<FormControlLabel
-									control={<Switch name='isPerformVisibility' />}
-									label={t('visibilitySettingsOptionThird')}
+									control={
+										<Switch
+											name='isVisibleOnlyFinalIfFinalCompleted'
+											disabled={
+												Boolean(performanceFormData?.isVisibleIfEachCompleted) ||
+												type === 'View' ||
+												(type === 'Edit' && editableDetails.status === Enums.TWO)
+													? true
+													: false
+											}
+											checked={Boolean(performanceFormData?.isVisibleOnlyFinalIfFinalCompleted)}
+											onChange={handlePerformanceReviewValueChange}
+										/>
+									}
+									label={t('isVisibleOnlyFinalIfFinalCompleted')}
 								/>
 								<FormControlLabel
-									control={<Switch name='isPerformVisibility' />}
-									label={t('visibilitySettingsOptionFourth')}
+									control={
+										<Switch
+											name='isVisibleThreeSixtyCompleted'
+											disabled={
+												!performanceFormData?.isThreeSixtyEnabled ||
+												type === 'View' ||
+												(type === 'Edit' && editableDetails.status === Enums.TWO)
+													? true
+													: false
+											}
+											checked={Boolean(performanceFormData?.isVisibleThreeSixtyCompleted)}
+											onChange={handlePerformanceReviewValueChange}
+										/>
+									}
+									label={t('isVisibleThreeSixtyCompleted')}
 								/>
 							</Box>
 						</Box>

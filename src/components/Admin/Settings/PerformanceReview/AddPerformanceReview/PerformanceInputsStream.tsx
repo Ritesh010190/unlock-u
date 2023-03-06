@@ -18,8 +18,33 @@ import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { SelfReviewIcon, TeamReviewIcon } from '../../../../../config/svg/CommonSvg';
 
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
-	const { performanceFormData, handlePerformanceReviewValueChange, type, editableDetails } = props;
+	const {
+		performanceFormData,
+		handlePerformanceReviewValueChange,
+		type,
+		editableDetails,
+		minDateValueForAssessmentInputs,
+		setIsPerformanceFormEdited,
+		maxDateValue,
+		selectedDateRange,
+		completeByDate,
+		selfRatingDuration,
+		managerRatingDuration,
+		threeSixtyRatingDuration,
+		finalRatingDuration,
+		setSelfRatingDuration,
+		setManagerRatingDuration,
+		setThreeSixtyRatingDuration,
+		setFinalRatingDuration,
+	} = props;
 	const { t } = useTranslation();
+
+	const isDateRangeDisable = (cardValue: boolean) => {
+		const isDisable =
+			!cardValue || type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false;
+		const isDateSelected = selectedDateRange && completeByDate ? true : false;
+		return isDateSelected ? isDisable : true; // && !selectedDateRange && !completeByDate ? true : false;
+	};
 
 	return (
 		<Box className='col-full '>
@@ -148,11 +173,14 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						selectedCycleDetails={{}}
 						startDateValue={null}
 						endDateValue={null}
-						minimumDate={new Date()}
-						maximumDate={new Date()}
-						// handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-						// 	range && handleDateOverlapCheck(range, start, end);
-						// }}
+						minimumDate={minDateValueForAssessmentInputs || new Date()}
+						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
+						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+							if (range) {
+								setSelfRatingDuration(range);
+								setIsPerformanceFormEdited(true);
+							}
+						}}
 						isDateRangeTextFieldVisible={true}
 						isOnlyDueDateVisible={false}
 						allCycleDetails={[]}
@@ -160,12 +188,10 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						isEndOfMonthVisible={false}
 						numberOfCalendars={2}
 						selectionType={'range'}
-						selectedDateRange={null}
-						setSelectedDateRange={(range: any) => {
-							// console.log('setSelectedDateRange ===>', range);
-						}}
+						selectedDateRange={selfRatingDuration}
+						setSelectedDateRange={setSelfRatingDuration}
 						placeholderText={t('selectedDateRange')}
-						isDatePickerDisable={type === 'View' ? true : false}
+						isDatePickerDisable={isDateRangeDisable(performanceFormData?.isSelfRatingPercentage)}
 					/>
 				</Box>
 			</Box>
@@ -232,11 +258,14 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						selectedCycleDetails={{}}
 						startDateValue={null}
 						endDateValue={null}
-						minimumDate={new Date()}
-						maximumDate={new Date()}
-						// handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-						// 	range && handleDateOverlapCheck(range, start, end);
-						// }}
+						minimumDate={minDateValueForAssessmentInputs || new Date()}
+						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
+						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+							if (range) {
+								setManagerRatingDuration(range);
+								setIsPerformanceFormEdited(true);
+							}
+						}}
 						isDateRangeTextFieldVisible={true}
 						isOnlyDueDateVisible={false}
 						allCycleDetails={[]}
@@ -244,12 +273,10 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						isEndOfMonthVisible={false}
 						numberOfCalendars={2}
 						selectionType={'range'}
-						selectedDateRange={null}
-						setSelectedDateRange={(range: any) => {
-							// console.log('setSelectedDateRange ===>', range);
-						}}
+						selectedDateRange={managerRatingDuration}
+						setSelectedDateRange={setManagerRatingDuration}
 						placeholderText={t('selectedDateRange')}
-						isDatePickerDisable={type === 'View' ? true : false}
+						isDatePickerDisable={isDateRangeDisable(performanceFormData?.isManagerRatingPercentage)}
 					/>
 				</Box>
 			</Box>
@@ -259,16 +286,34 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<Typography dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
 				</Box>
 				<Box className='setting-user-action'>
-					<FormControlLabel control={<Switch name='isPerform360' />} label={t('scoreConsidered')} />
+					<FormControlLabel
+						control={
+							<Switch
+								// name='isPerform360'
+								name='isThreeSixtyEnabled'
+								disabled={type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false}
+								checked={Boolean(performanceFormData?.isThreeSixtyEnabled)}
+								onChange={handlePerformanceReviewValueChange}
+							/>
+						}
+						label={t('scoreConsidered')}
+					/>
 					<Box className='setting-des'>
 						{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
 						<TextField
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
-							disabled={false}
-							value={'0'}
-							name={'Perform360Rating'}
+							disabled={
+								!performanceFormData?.isThreeSixtyEnabled ||
+								type === 'View' ||
+								(type === 'Edit' && editableDetails.status === Enums.TWO)
+									? true
+									: false
+							}
+							value={performanceFormData?.threeSixtyPercentage || '0'}
+							onChange={handlePerformanceReviewValueChange}
+							name={'threeSixtyPercentage'}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -299,11 +344,14 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						selectedCycleDetails={{}}
 						startDateValue={null}
 						endDateValue={null}
-						minimumDate={new Date()}
-						maximumDate={new Date()}
-						// handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-						// 	range && handleDateOverlapCheck(range, start, end);
-						// }}
+						minimumDate={minDateValueForAssessmentInputs || new Date()}
+						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
+						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+							if (range) {
+								setThreeSixtyRatingDuration(range);
+								setIsPerformanceFormEdited(true);
+							}
+						}}
 						isDateRangeTextFieldVisible={true}
 						isOnlyDueDateVisible={false}
 						allCycleDetails={[]}
@@ -311,12 +359,10 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						isEndOfMonthVisible={false}
 						numberOfCalendars={2}
 						selectionType={'range'}
-						selectedDateRange={null}
-						setSelectedDateRange={(range: any) => {
-							// console.log('setSelectedDateRange ===>', range);
-						}}
+						selectedDateRange={threeSixtyRatingDuration}
+						setSelectedDateRange={setThreeSixtyRatingDuration}
 						placeholderText={t('selectedDateRange')}
-						isDatePickerDisable={type === 'View' ? true : false}
+						isDatePickerDisable={isDateRangeDisable(performanceFormData?.isThreeSixtyEnabled)}
 					/>
 				</Box>
 			</Box>
@@ -334,9 +380,8 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
 							disabled={true}
-							value={performanceFormData?.managerRatingPercentage || '0'}
-							onChange={handlePerformanceReviewValueChange}
-							name={'FinalRatingPercentage'}
+							value={performanceFormData?.finalRatingPercentage || '100'}
+							name={'finalRatingPercentage'}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -367,11 +412,14 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						selectedCycleDetails={{}}
 						startDateValue={null}
 						endDateValue={null}
-						minimumDate={new Date()}
-						maximumDate={new Date()}
-						// handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
-						// 	range && handleDateOverlapCheck(range, start, end);
-						// }}
+						minimumDate={minDateValueForAssessmentInputs || new Date()}
+						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
+						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
+							if (range) {
+								setFinalRatingDuration(range);
+								setIsPerformanceFormEdited(true);
+							}
+						}}
 						isDateRangeTextFieldVisible={true}
 						isOnlyDueDateVisible={false}
 						allCycleDetails={[]}
@@ -379,12 +427,17 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						isEndOfMonthVisible={false}
 						numberOfCalendars={2}
 						selectionType={'range'}
-						selectedDateRange={null}
-						setSelectedDateRange={(range: any) => {
-							// console.log('setSelectedDateRange ===>', range);
-						}}
+						selectedDateRange={finalRatingDuration}
+						setSelectedDateRange={setFinalRatingDuration}
 						placeholderText={t('selectedDateRange')}
-						isDatePickerDisable={type === 'View' ? true : false}
+						isDatePickerDisable={isDateRangeDisable(performanceFormData?.finalRatingPercentage)}
+						// isDatePickerDisable={
+						// 	(!selectedDateRange && !completeByDate) ||
+						// 	type === 'View' ||
+						// 	(type === 'Edit' && editableDetails.status === Enums.TWO)
+						// 		? true
+						// 		: false
+						// }
 					/>
 				</Box>
 			</Box>
