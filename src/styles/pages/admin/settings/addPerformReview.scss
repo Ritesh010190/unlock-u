@@ -84,6 +84,19 @@
 				margin-left: 9px;
 			}
 		}
+		.visibility-settings-blue-box {
+			background: $color-bg-form;
+			padding: 15px;
+			@include border-radius(6px);
+		}
+		.is-visible-three-sixty {
+			padding: 15px;
+		}
+	}
+	&.perform-visibility {
+		.information-message {
+			top: 72px;
+		}
 	}
 }
 /**perform text field css start here**/
@@ -91,6 +104,11 @@
 	@include flex;
 	@include justify-content(space-between);
 	margin-bottom: 25px;
+	input[disabled] {
+		background: $color-white;
+		opacity: 0.7;
+		color: rgba($color-primary2, 0.5);
+	}
 	.MuiFormLabel-root {
 		svg {
 			width: 14px;

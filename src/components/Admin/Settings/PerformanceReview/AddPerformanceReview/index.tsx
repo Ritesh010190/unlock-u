@@ -846,7 +846,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setFinalRatingDuration={setFinalRatingDuration}
 							/>
 						</Box>
-						<Box className={`perform-card perform-input-stream `}>
+						<Box className={`perform-card perform-input-stream perform-visibility`}>
 							<Box className='perform-card-head'>
 								<Box>
 									<Typography>{t('performVisibilitySettings')}</Typography>
@@ -859,70 +859,74 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								<></>
 							)}
 							<Box className='perform-visibility-settings'>
-								<FormControlLabel
-									control={
-										<Switch
-											name='isVisibleIfEachCompleted'
-											disabled={
-												type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
-											}
-											checked={Boolean(performanceFormData?.isVisibleIfEachCompleted)}
-											onChange={handlePerformanceReviewValueChange}
-										/>
-									}
-									label={t('isVisibleIfEachCompleted')}
-								/>
-								<FormControlLabel
-									control={
-										<Switch
-											name='isVisibleIfFinalCompleted'
-											disabled={
-												Boolean(performanceFormData?.isVisibleIfEachCompleted) ||
-												type === 'View' ||
-												(type === 'Edit' && editableDetails.status === Enums.TWO)
-													? true
-													: false
-											}
-											checked={Boolean(performanceFormData?.isVisibleIfFinalCompleted)}
-											onChange={handlePerformanceReviewValueChange}
-										/>
-									}
-									label={t('isVisibleIfFinalCompleted')}
-								/>
-								<FormControlLabel
-									control={
-										<Switch
-											name='isVisibleOnlyFinalIfFinalCompleted'
-											disabled={
-												Boolean(performanceFormData?.isVisibleIfEachCompleted) ||
-												type === 'View' ||
-												(type === 'Edit' && editableDetails.status === Enums.TWO)
-													? true
-													: false
-											}
-											checked={Boolean(performanceFormData?.isVisibleOnlyFinalIfFinalCompleted)}
-											onChange={handlePerformanceReviewValueChange}
-										/>
-									}
-									label={t('isVisibleOnlyFinalIfFinalCompleted')}
-								/>
-								<FormControlLabel
-									control={
-										<Switch
-											name='isVisibleThreeSixtyCompleted'
-											disabled={
-												!performanceFormData?.isThreeSixtyEnabled ||
-												type === 'View' ||
-												(type === 'Edit' && editableDetails.status === Enums.TWO)
-													? true
-													: false
-											}
-											checked={Boolean(performanceFormData?.isVisibleThreeSixtyCompleted)}
-											onChange={handlePerformanceReviewValueChange}
-										/>
-									}
-									label={t('isVisibleThreeSixtyCompleted')}
-								/>
+								<Box className='visibility-settings-blue-box'>
+									<FormControlLabel
+										control={
+											<Switch
+												name='isVisibleIfEachCompleted'
+												disabled={
+													type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
+												}
+												checked={Boolean(performanceFormData?.isVisibleIfEachCompleted)}
+												onChange={handlePerformanceReviewValueChange}
+											/>
+										}
+										label={t('isVisibleIfEachCompleted')}
+									/>
+									<FormControlLabel
+										control={
+											<Switch
+												name='isVisibleIfFinalCompleted'
+												disabled={
+													Boolean(performanceFormData?.isVisibleIfEachCompleted) ||
+													type === 'View' ||
+													(type === 'Edit' && editableDetails.status === Enums.TWO)
+														? true
+														: false
+												}
+												checked={Boolean(performanceFormData?.isVisibleIfFinalCompleted)}
+												onChange={handlePerformanceReviewValueChange}
+											/>
+										}
+										label={t('isVisibleIfFinalCompleted')}
+									/>
+									<FormControlLabel
+										control={
+											<Switch
+												name='isVisibleOnlyFinalIfFinalCompleted'
+												disabled={
+													Boolean(performanceFormData?.isVisibleIfEachCompleted) ||
+													type === 'View' ||
+													(type === 'Edit' && editableDetails.status === Enums.TWO)
+														? true
+														: false
+												}
+												checked={Boolean(performanceFormData?.isVisibleOnlyFinalIfFinalCompleted)}
+												onChange={handlePerformanceReviewValueChange}
+											/>
+										}
+										label={t('isVisibleOnlyFinalIfFinalCompleted')}
+									/>
+								</Box>
+								<Box className='is-visible-three-sixty'>
+									<FormControlLabel
+										control={
+											<Switch
+												name='isVisibleThreeSixtyCompleted'
+												disabled={
+													!performanceFormData?.isThreeSixtyEnabled ||
+													type === 'View' ||
+													(type === 'Edit' && editableDetails.status === Enums.TWO)
+														? true
+														: false
+												}
+												checked={Boolean(performanceFormData?.isVisibleThreeSixtyCompleted)}
+												onChange={handlePerformanceReviewValueChange}
+											/>
+										}
+										label={t('isVisibleThreeSixtyCompleted')}
+									/>
+								</Box>
 							</Box>
 						</Box>
 						<Box className='perform-card perform-input-stream'>
