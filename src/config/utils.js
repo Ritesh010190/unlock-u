@@ -1183,3 +1183,15 @@ export const checkUnSavePopUpVisible = (event) => {
 export const validatePassword = (value) => {
 	return value && value.match(PASSWORD_REGEX) ? true : false;
 };
+
+export const getPerformanceRatings = (performanceRating, ratingValue) => {
+	if (performanceRating && ratingValue) {
+		const ratingsDetails =
+			performanceRating && performanceRating?.length
+				? performanceRating.filter((item) => item.ratingValue === Number(ratingValue))
+				: [];
+		return ratingsDetails.length ? ratingsDetails[0].ratingName : '';
+	} else {
+		return '';
+	}
+};
