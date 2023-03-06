@@ -37,7 +37,7 @@ import AlertDialog from '../../../Common/Dialog';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
 
 export const AssessmentPreviewDialog: React.FC<any> = (props: any) => {
-	const { handleCloseDialog, assessmentPreview } = props;
+	const { handleCloseDialog, assessmentPreview, performanceRatings } = props;
 	// const { t } = useTranslation();
 
 	return (
@@ -49,7 +49,7 @@ export const AssessmentPreviewDialog: React.FC<any> = (props: any) => {
 		>
 			<OKRButton className='close-assessment-popup' icon={<CrossIcon />} handleClick={handleCloseDialog} />
 			<Box className=''>
-				<AssessmentPreview assessmentPreview={assessmentPreview} />
+				<AssessmentPreview assessmentPreview={assessmentPreview} performanceRatings={performanceRatings} />
 			</Box>
 		</Dialog>
 	);

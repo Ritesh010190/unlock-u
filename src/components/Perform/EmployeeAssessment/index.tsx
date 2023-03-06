@@ -15,6 +15,7 @@ import '../../../styles/pages/perform/performanceAssessment.scss';
 import { Enums } from '../../../config/enums';
 import AlertDialog from '../../Common/Dialog';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { getOkrMasterData } from '../../../action/myGoal';
 
 export const EmployeeAssessment = (props: any) => {
 	const { handleOneOnOneClick, selectedUserAssessment } = props;
@@ -26,6 +27,8 @@ export const EmployeeAssessment = (props: any) => {
 		employeeAssessmentCycleListStatus,
 		performanceCycle,
 	} = useSelector((state: any) => state.performReducer);
+	const { okrMasterData } = useSelector((state: any) => state.okrReducer);
+
 	const { t } = useTranslation();
 
 	const [showManagerEvaluation, setShowManagerEvaluation] = React.useState<boolean>(false);
@@ -33,15 +36,30 @@ export const EmployeeAssessment = (props: any) => {
 	const [userExluded, setUserExluded] = React.useState<any>(null);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, event: {} });
+	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
+
 	const ref = useRef<any>(null);
 	const ref1 = useRef<any>(null);
 	const ref2 = useRef<any>(null);
+
+	useEffect(() => {
+		if (!Boolean(okrMasterData)) {
+			dispatch(getOkrMasterData());
+		}
+	});
+
 	useEffect(() => {
 		document.addEventListener('click', handleClickOutside, true);
 		return () => {
 			document.removeEventListener('click', handleClickOutside, true);
 		};
 	}, [isFormEdited]);
+
+	useEffect(() => {
+		if (okrMasterData?.performanceRatings) {
+			setPerformanceRatings(okrMasterData.performanceRatings);
+		}
+	}, [okrMasterData]);
 
 	const handleClickOutside = (event: any) => {
 		if (
@@ -175,7 +193,7 @@ export const EmployeeAssessment = (props: any) => {
 	};
 
 	useEffect(() => {
-		if(performanceCycle) {
+		if (performanceCycle) {
 			fetchEmployee();
 			if (!props.fromTeamAssessment) {
 				checkIsUserExcluded();
@@ -282,6 +300,8 @@ export const EmployeeAssessment = (props: any) => {
 											isFinalRating={props.isFinalRating}
 											isFormEdited={isFormEdited}
 											setIsFormEdited={setIsFormEdited}
+											canEditQuestionsWithRating={!performanceCycle?.isCycleCompleted}
+											performanceRatings={performanceRatings}
 										/>
 									</div>
 								)}

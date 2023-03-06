@@ -21,7 +21,7 @@ import { Rating } from '@material-ui/lab';
 import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 import { useSnackbar } from 'notistack';
 import { BackArrow } from '../../../config/svg/GlobalSvg';
-import { getRatingDetails, getUserDetails, getUserName } from '../../../config/utils';
+import { getPerformanceRatings, getUserDetails, getUserName } from '../../../config/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { showLoader } from '../../../action/common';
 import { Enums } from '../../../config/enums';
@@ -29,10 +29,11 @@ import { resetTeamAssessmentList, saveMultipleEmployeesRating, saveSelfAssessmen
 import _ from 'lodash';
 import { CancelIcon } from '../../../config/svg/Action';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { getOkrMasterData } from '../../../action/myGoal';
 
 export const AssessmentQuestion = (props: any) => {
 	const { t } = useTranslation();
-	const { employeeAssessmentResponse, employeeAssessment } = props;
+	const { employeeAssessmentResponse, employeeAssessment, performanceRatings } = props;
 	const [questionList, setQuestionList] = useState<any>({});
 	const [multipleAssessResponse, setMultipleAssessResponse] = useState<any>([]);
 	const [employeeList, setEmployeeList] = useState<any>([]);
@@ -246,11 +247,18 @@ export const AssessmentQuestion = (props: any) => {
 						<></>
 					)}
 				</Box>
-				{tenantData.tenantId === '66f0a6ae-1457-4b6f-a197-1bebd770bbdf' && <Box className='perform-assess-head-right'>
-					<Link className='help-doc' id='help-document' target='_blank' href='https://unlockokrblobcdnprod.azureedge.net/common/PSC_Launch.pdf'>
-						{t('helpDocument')}
-					</Link>
-				</Box>}
+				{tenantData.tenantId === '66f0a6ae-1457-4b6f-a197-1bebd770bbdf' && (
+					<Box className='perform-assess-head-right'>
+						<Link
+							className='help-doc'
+							id='help-document'
+							target='_blank'
+							href='https://unlockokrblobcdnprod.azureedge.net/common/PSC_Launch.pdf'
+						>
+							{t('helpDocument')}
+						</Link>
+					</Box>
+				)}
 			</Box>
 			<Box className='perform-assess-content-area'>
 				<Box className='assessment-ques-list-area self-assessment-list'>
@@ -388,14 +396,14 @@ export const AssessmentQuestion = (props: any) => {
 																										/>
 																										{item.ratingValue !== null && (
 																											<Typography variant='h6'>
-																												{getRatingDetails(item.ratingValue)}
+																												{getPerformanceRatings(performanceRatings, item.ratingValue)}
 																											</Typography>
 																										)}
 																									</>
 																								) : (
 																									item.ratingValue !== null && (
 																										<Typography variant='h5'>
-																											{getRatingDetails(item.ratingValue)}
+																											{getPerformanceRatings(performanceRatings, item.ratingValue)}
 																										</Typography>
 																									)
 																								)}
