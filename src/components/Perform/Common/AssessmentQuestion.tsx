@@ -29,7 +29,7 @@ import { resetTeamAssessmentList, saveMultipleEmployeesRating, saveSelfAssessmen
 import _ from 'lodash';
 import { CancelIcon } from '../../../config/svg/Action';
 import { getOkrMasterData } from '../../../action/myGoal';
-
+import { getLocalStorageItem } from '../../../services/StorageService';
 export const AssessmentQuestion = (props: any) => {
 	const { t } = useTranslation();
 	const { employeeAssessmentResponse, employeeAssessment, performanceRatings } = props;
@@ -43,6 +43,7 @@ export const AssessmentQuestion = (props: any) => {
 	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
 	const [canEdit, setCanEdit] = React.useState<boolean>(false);
 	const [buttonDisabled, setButtonDisabled] = React.useState<boolean>(false);
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
 		if (employeeAssessment) {
@@ -245,7 +246,7 @@ export const AssessmentQuestion = (props: any) => {
 						<></>
 					)}
 				</Box>
-				<Box className='perform-assess-head-right'>
+				{tenantData.tenantId === '66f0a6ae-1457-4b6f-a197-1bebd770bbdf' && <Box className='perform-assess-head-right'>
 					<Link
 						className='help-doc'
 						id='help-document'
@@ -254,7 +255,7 @@ export const AssessmentQuestion = (props: any) => {
 					>
 						{t('helpDocument')}
 					</Link>
-				</Box>
+				</Box>}
 			</Box>
 			<Box className='perform-assess-content-area'>
 				<Box className='assessment-ques-list-area self-assessment-list'>
