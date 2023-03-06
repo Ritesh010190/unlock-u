@@ -53,6 +53,7 @@ import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
 import { supportModuleAlign } from '../../Admin/AdminConstant';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
+import { getOkrMasterData } from '../../../action/myGoal';
 
 export const TeamsAssessment = (props: any) => {
 	const { tabSelected, cycleData, handleOneOnOneClick, setLoader, setOpenNominateDrawer } = props;
@@ -65,6 +66,9 @@ export const TeamsAssessment = (props: any) => {
 		performanceAlert,
 		teamAssessmentResponseStatus,
 	} = useSelector((state: any) => state.performReducer);
+
+	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
@@ -86,6 +90,7 @@ export const TeamsAssessment = (props: any) => {
 	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
 	const [listFilter, setListFilters] = useState<any>([]);
 	const [isDownloadIconDisabled, setIsDownloadIconDisabled] = useState<boolean>(false);
+	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
@@ -95,8 +100,17 @@ export const TeamsAssessment = (props: any) => {
 			dispatch(showLoader(true));
 			// setUserList([]);
 			getTeamAssessList();
+			if (!Boolean(okrMasterData)) {
+				dispatch(getOkrMasterData());
+			}
 		}
 	}, [performanceCycle]);
+
+	useEffect(() => {
+		if (okrMasterData?.performanceRatings) {
+			setPerformanceRatings(okrMasterData.performanceRatings);
+		}
+	}, [okrMasterData]);
 
 	useEffect(() => {
 		setUserList([]);
@@ -449,6 +463,7 @@ export const TeamsAssessment = (props: any) => {
 							getTeamAssessList={getTeamAssessList}
 							performanceCycle={performanceCycle}
 							performanceRoleId={performanceRoleId}
+							performanceRatings={performanceRatings}
 						/>
 					) : (
 						<>
