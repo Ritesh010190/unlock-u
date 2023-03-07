@@ -235,6 +235,14 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											<Typography variant='h5'>{t('DirectReportsLable')}</Typography>
 										</ListItem>
 									)}
+									<ListItem className={getActiveClassDashboard(6)} onClick={(e) => handleMenuClick(e, 6, HOME)}>
+										<DirectReportsIcon />
+										<Typography variant='h5'>{'POC 1'}</Typography>
+									</ListItem>
+									<ListItem className={getActiveClassDashboard(7)} onClick={(e) => handleMenuClick(e, 7, HOME)}>
+										<DirectReportsIcon />
+										<Typography variant='h5'>{'POC 2'}</Typography>
+									</ListItem>
 								</List>
 							}
 						/>

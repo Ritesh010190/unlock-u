@@ -1074,7 +1074,7 @@ const getNodes = (allData, currentItem) => {
 	return nodes && nodes.length ? nodes.length : 0;
 };
 
-export const getLevelOneData = (orgChartData, currentItem) => {
+export const getLevelOneData = (orgChartData, currentItem, openAll = false) => {
 	let apiData = orgChartData;
 	if (currentItem) {
 		const rootNode = apiData && apiData.length ? [...apiData] : [];
@@ -1087,6 +1087,40 @@ export const getLevelOneData = (orgChartData, currentItem) => {
 			return item;
 		});
 
+		return data;
+	} else {
+		const rootNode = apiData && apiData.length ? [...apiData] : [];
+		const filteredDetails = rootNode
+			.filter((rec) => rec.level === 0)
+			.map((item) => {
+				const childCount = getNodes(rootNode, item);
+				item.hasChild = childCount ? true : false;
+				item.hasParent = false;
+				item.children = getRootNodeChild(apiData, item) || [];
+				if (openAll && item.children.length > 0) {
+					item.children = item.children.map((child) => {
+						child.hasChild = true;
+						return child;
+					});
+				}
+				return item;
+			});
+		return filteredDetails && filteredDetails.length > 0 ? filteredDetails[0] : {};
+	}
+};
+
+export const getLevelParentData = (orgChartData, currentItem) => {
+	let apiData = orgChartData;
+	if (currentItem) {
+		const rootNode = apiData && apiData.length ? [...apiData] : [];
+		const data = rootNode && rootNode.length ? rootNode.filter((item) => currentItem.parentId === item.teamId) : [];
+		data.map((item) => {
+			const childCount = getNodes(rootNode, item);
+			item.hasChild = childCount ? true : false;
+			item.hasParent = true;
+			delete item.level;
+			return item;
+		});
 		return data;
 	} else {
 		const rootNode = apiData && apiData.length ? [...apiData] : [];
