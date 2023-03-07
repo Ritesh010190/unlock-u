@@ -439,6 +439,7 @@ export class OrgChart {
 				const height = attrs.nodeHeight(node);
 				const siblingsMargin = attrs.siblingsMargin(node);
 				const childrenMargin = attrs.childrenMargin(node);
+				console.log('bvjhf');
 				return attrs.layoutBindings[attrs.layout].nodeFlexSize({
 					state: attrs,
 					node: node,
@@ -519,8 +520,8 @@ export class OrgChart {
 		attrs.chart = chart;
 
 		// Display tree contenrs
-		if(!noRedrawTree) {
-		this.update(attrs.root);
+		if (!noRedrawTree) {
+			this.update(attrs.root);
 		}
 
 		//#########################################  UTIL FUNCS ##################################
@@ -534,7 +535,7 @@ export class OrgChart {
 		if (attrs.firstDraw) {
 			attrs.firstDraw = false;
 		}
-
+		console.log('88');
 		return this;
 	}
 
@@ -874,10 +875,11 @@ export class OrgChart {
 			.enter()
 			.append('g')
 			.attr('class', 'node')
+			.attr('id', (d) => (d.id ? `my_node_${d.id}` : 'my-node-id'))
 			.attr('transform', (d) => {
 				if (d == attrs.root) return `translate(${x0},${y0})`;
-				const xj = attrs.layoutBindings[attrs.layout].nodeJoinX({ x: x0, y: y0, width, height });
-				const yj = attrs.layoutBindings[attrs.layout].nodeJoinY({ x: x0, y: y0, width, height });
+				const xj = attrs.layoutBindings[attrs.layout].nodeJoinX({ x: x0, y: y0, width, height: d.height });
+				const yj = attrs.layoutBindings[attrs.layout].nodeJoinY({ x: x0, y: y0, width, height:d.height });
 				return `translate(${xj},${yj})`;
 			})
 			.attr('cursor', 'pointer')
@@ -903,11 +905,86 @@ export class OrgChart {
 		const nodeUpdate = nodeEnter.merge(nodesSelection).style('font', '12px sans-serif');
 		nodes.forEach(function (d) {
 			if (document.getElementById(`my-custom-chart_${d.id}`)) {
-				ReactDOM.render(attrs.nodeContent(d), document.getElementById(`my-custom-chart_${d.id}`));
+				ReactDOM.render(attrs.nodeContent(d), document.getElementById(`my-custom-chart_${d.id}`), () => {
+					let elementHeight = document
+						.getElementById(`my-custom-chart_${d.id}`)
+						?.querySelector('foreignObject')
+						?.querySelector('div')?.offsetHeight;
+						d.height = elementHeight;
+					document.getElementById(`my-custom-chart_${d.id}`).height = elementHeight;
+					attrs.svg.selectAll(`#my-custom-chart_${d.id}`).selectChild('foreignObject').attr('height', elementHeight);
+					console.log(
+						document.getElementById(`my-custom-chart_${d.id}`)?.querySelector('foreignObject')?.querySelector('div')
+							?.offsetHeight
+					);
+					const nodesSelection = attrs.nodesWrapper.selectAll(`g#my_node_${d.id}`);
+					nodesSelection.attr('transform', (d) => {
+						console.log(d);
+						if (d == attrs.root) return `translate(${x0},${y0})`;
+						const xj = attrs.layoutBindings[attrs.layout].nodeJoinX({ x: x0, y: y0, width, height: elementHeight });
+						const yj = attrs.layoutBindings[attrs.layout].nodeJoinY({ x: x0, y: y0, width, height: elementHeight });
+						return `translate(${xj},${yj})`;
+					})
+					nodeUpdate.select('.node-button-g').attr('transform', ({ data, width, height }) => {
+						console.log(data, width, height, elementHeight);
+						const x = attrs.layoutBindings[attrs.layout].buttonX({ width, height: elementHeight });
+						const y = attrs.layoutBindings[attrs.layout].buttonY({ width, height: elementHeight });
+						return `translate(${x},${y})`;
+					});
+
+					const linkSelection = attrs.linksWrapper.selectAll('path.link').data(links, (d) => attrs.nodeId(d.data));
+
+					// Enter any new links at the parent's previous position.
+					const linkEnter = linkSelection
+						.enter()
+						.insert('path', 'g')
+						.attr('class', 'link')
+						.attr('d', (d) => {
+							const xo = attrs.layoutBindings[attrs.layout].linkJoinX({ x: x0, y: y0, width, height: elementHeight });
+							const yo = attrs.layoutBindings[attrs.layout].linkJoinY({ x: x0, y: y0, width, height: elementHeight });
+							const o = { x: xo, y: yo };
+							return attrs.layoutBindings[attrs.layout].diagonal(o, o, o);
+						});
+
+					// Get links update selection
+					const linkUpdate = linkEnter.merge(linkSelection);
+
+					// Styling links
+					linkUpdate.attr('fill', 'none');
+					linkUpdate
+						.transition()
+						.duration(attrs.duration)
+						.attr('d', (d) => {
+							const n =
+								attrs.compact && d.flexCompactDim
+									? {
+											x: attrs.layoutBindings[attrs.layout].compactLinkMidX(d, attrs),
+											y: attrs.layoutBindings[attrs.layout].compactLinkMidY(d, attrs),
+									  }
+									: {
+											x: attrs.layoutBindings[attrs.layout].linkX(d),
+											y: attrs.layoutBindings[attrs.layout].linkY(d),
+									  };
+
+							const p = {
+								x: attrs.layoutBindings[attrs.layout].linkParentX(d),
+								y: attrs.layoutBindings[attrs.layout].linkParentY(d),
+							};
+
+							const m =
+								attrs.compact && d.flexCompactDim
+									? {
+											x: attrs.layoutBindings[attrs.layout].linkCompactXStart(d),
+											y: attrs.layoutBindings[attrs.layout].linkCompactYStart(d),
+									  }
+									: n;
+							return attrs.layoutBindings[attrs.layout].diagonal(n, p, m);
+						});
+				});
 			}
 		});
 		this.restyleForeignObjectElements();
-
+		console.log('00');
 		// Add Node button circle's group (expand-collapse button)
 		const nodeButtonGroups = nodeEnter
 			.patternify({
@@ -1026,8 +1103,8 @@ export class OrgChart {
 			.transition()
 			.duration(attrs.duration)
 			.attr('transform', (d) => {
-				const ex = attrs.layoutBindings[attrs.layout].nodeJoinX({ x, y, width, height });
-				const ey = attrs.layoutBindings[attrs.layout].nodeJoinY({ x, y, width, height });
+				const ex = attrs.layoutBindings[attrs.layout].nodeJoinX({ x, y, width, height:d.height });
+				const ey = attrs.layoutBindings[attrs.layout].nodeJoinY({ x, y, width, height:d.height });
 				return `translate(${ex},${ey})`;
 			})
 			.on('end', function () {

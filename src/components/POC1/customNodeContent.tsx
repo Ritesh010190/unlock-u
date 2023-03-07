@@ -7,7 +7,7 @@ import { KrConfidence } from '../Common/KrConfidence';
 
 const styles: any = {
 	nodeContainer: {
-		minHeight: '150px',
+		//minHeight: '150px',
 		backgroundColor: '#ffffff',
 		color: '#227c9d',
 		display: 'flex',
@@ -74,7 +74,7 @@ const styles: any = {
 		marginRight: '0.5rem',
 	},
 };
-const nodeWidth = 280;
+const nodeWidth = 300;
 const nodeHeight = 150;
 const CustomNodeContent = (props: any) => {
 	console.log(props, 'asdads');
