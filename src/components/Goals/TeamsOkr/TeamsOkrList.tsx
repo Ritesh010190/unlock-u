@@ -243,7 +243,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 			}
 			props.setIsProgressUpdate(true);
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn, okrScore } = respData;
+			const { employeeId, score, updatedOn, okrScore, actualValue } = respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -259,6 +259,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 							item.confidenceId = confidenceValue;
 						}
 						item.currentValue = value;
+						item.actualValue = actualValue;
 						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
 						item.score = newScore;
@@ -284,6 +285,7 @@ export const TeamsOkrList: React.FC<any> = (props) => {
 							}
 							goalData = item;
 							keys.currentValue = value;
+							keys.actualValue = actualValue;
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
 							keys.score = newScore;
