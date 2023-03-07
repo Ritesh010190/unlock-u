@@ -638,7 +638,7 @@
 			background-image: url(../../images/calendarSmall.svg);
 			background-repeat: no-repeat;
 			background-position: 10px center;
-			background-size: 12px;
+			background-size: 14px;
 		}
 	}
 	.reset-btn {
@@ -747,4 +747,6 @@
 	}
 }
 
-.space-loading {margin-top:50px}
+.space-loading {
+	margin-top: 50px;
+}
