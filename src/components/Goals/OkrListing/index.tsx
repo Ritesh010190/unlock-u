@@ -696,7 +696,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.getConfidenceAlertDetails(confidenceData);
 			}
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore, targetValue } = respData;
+			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore, targetValue, actualValue } = respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -712,6 +712,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							item.confidenceId = confidenceValue;
 						}
 						item.currentValue = value;
+						item.actualValue = actualValue;
 						item.isScored = true;
 						item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 						item.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : item.keyProgressTime;
@@ -741,6 +742,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							goalData = item;
 							keys.isKrAchieved = targetValue === currentValue || currentValue > targetValue ? true : false;
 							keys.currentValue = value;
+							keys.actualValue = actualValue;
 							keys.isScored = true;
 							item.krStatusId = Enums.KR_STATUS_ACCEPTED;
 							keys.keyProgressTime = Boolean(respData.updatedOn) ? respData.updatedOn : keys.keyProgressTime;
@@ -753,6 +755,7 @@ export const OkrListing: React.FC<any> = (props) => {
 												member.contributorsContribution = score;
 												member.updatedOn = updatedOn;
 												member.currentValue = currentValue;
+												member.actualValue = actualValue;
 												member.metricId = metricId;
 												member.currencyId = currencyId;
 											}
