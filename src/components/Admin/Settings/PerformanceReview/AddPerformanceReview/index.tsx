@@ -212,6 +212,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		competencyRatingSettingTabValue,
 		performanceReviewRoleList,
 		performanceReviewCoreValueList,
+		selfRatingDuration,
+		managerRatingDuration,
+		threeSixtyRatingDuration,
+		finalRatingDuration,
+		totalValueCount,
 	]);
 
 	const performanceCycleExcludeEmployeeListDetailsForAdd = async (type: string) => {
@@ -322,54 +327,60 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		if (performanceFormData?.performanceReviewName && performanceFormData?.managerRatingPercentage) {
 			if (performanceFormData?.isOkrProgressPercentage) {
 				if (performanceFormData?.okrProgressPercentage) {
-					isPublish = true;
+					isPublish = anotherLevelCheckForPublish(isPublish);
 				} else {
 					isPublish = false;
 				}
 			} else {
-				isPublish = true;
+				isPublish = anotherLevelCheckForPublish(isPublish);
 			}
 
 			if (performanceFormData?.isSelfRatingPercentage) {
 				if (performanceFormData?.selfRatingPercentage) {
-					isPublish = true;
+					isPublish = anotherLevelCheckForPublish(isPublish);
 				} else {
 					isPublish = false;
 				}
 			} else {
-				isPublish = true;
+				isPublish = anotherLevelCheckForPublish(isPublish);
 			}
 		} else {
 			isPublish = false;
 		}
-		// ====================================
-		if (selectedDateRange) {
-			isPublish = true;
-		} else {
-			isPublish = false;
-		}
-		// ====================================
-		if (completeByDate) {
-			isPublish = true;
-		} else {
-			isPublish = false;
-		}
-		// ====================================
+
+		return isPublish;
+	};
+	const anotherLevelCheckForPublish = (isPublishValue: boolean) => {
+		let isPublish = isPublishValue;
 		if (
-			competencyRatingSettingTabValue === 0 &&
-			selectedTemplateDetails?.map((item: any) => item?.ratingFormDetails).filter((item: any) => item).length ===
-				performanceReviewRoleList?.entityList?.length
+			selectedDateRange &&
+			completeByDate &&
+			selfRatingDuration &&
+			managerRatingDuration &&
+			threeSixtyRatingDuration &&
+			finalRatingDuration &&
+			totalValueCount === 100
 		) {
-			isPublish = true;
-		} else if (
-			competencyRatingSettingTabValue === 1 &&
-			selectedCoreValueTemplateDetails?.map((item: any) => item?.ratingFormDetails).filter((item: any) => item)
-				.length === performanceReviewCoreValueList?.entityList?.length
-		) {
-			isPublish = true;
+			// isPublish = true;
+			if (
+				competencyRatingSettingTabValue === 0 &&
+				selectedTemplateDetails?.map((item: any) => item?.ratingFormDetails).filter((item: any) => item).length ===
+					performanceReviewRoleList?.entityList?.length
+			) {
+				isPublish = true;
+			} else if (
+				competencyRatingSettingTabValue === 1 &&
+				selectedCoreValueTemplateDetails?.map((item: any) => item?.ratingFormDetails).filter((item: any) => item)
+					.length === performanceReviewCoreValueList?.entityList?.length
+			) {
+				isPublish = true;
+			} else {
+				isPublish = false;
+			}
 		} else {
 			isPublish = false;
 		}
+
 		return isPublish;
 	};
 
@@ -593,8 +604,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	};
 	const validateAssessmentDuration = (statusType: number) => {
 		// let status = false;
-		// statusType !== 1 &&
-		if (!selfRatingDuration) {
+		if (statusType !== 1 && !selfRatingDuration) {
 			setSelfRatingDurationError({
 				helperText: t('selfRatingDurationErrorMsg'),
 				type: 'selfAssessmentDate',
@@ -602,7 +612,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			return false;
 			// status = false;
 		}
-		if (!managerRatingDuration) {
+		if (statusType !== 1 && !managerRatingDuration) {
 			setManagerRatingDurationError({
 				helperText: t('managerRatingDurationErrorMsg'),
 				type: 'managerAssessmentDate',
@@ -610,7 +620,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			return false;
 			// status = false;
 		}
-		if (!threeSixtyRatingDuration) {
+		if (statusType !== 1 && !threeSixtyRatingDuration) {
 			setThreeSixtyRatingDurationError({
 				helperText: t('threeSixtyRatingDurationErrorMsg'),
 				type: 'threeSixtyAssessmentDate',
@@ -618,7 +628,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			return false;
 			// status = false;
 		}
-		if (!finalRatingDuration) {
+		if (statusType !== 1 && !finalRatingDuration) {
 			setFinalRatingDurationError({
 				helperText: t('finalRatingDurationErrorMsg'),
 				type: 'finalRatingDate',
@@ -652,14 +662,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			const endDate = selectedDateRange?.end?._d || '';
 			const reviewDate = completeByDate?._d || '';
 
-			const selfStartDate = selectedDateRange?.start?._d || '';
-			const selfEndDate = selectedDateRange?.end?._d || '';
-			const managerStartDate = selectedDateRange?.start?._d || '';
-			const managerEndDate = selectedDateRange?.end?._d || '';
-			const threeSixtyStartDate = selectedDateRange?.start?._d || '';
-			const threeSixtyEndDate = selectedDateRange?.end?._d || '';
-			const finalStartDate = selectedDateRange?.start?._d || '';
-			const finalEndDate = selectedDateRange?.end?._d || '';
+			const selfStartDate = selfRatingDuration?.start?._d || '';
+			const selfEndDate = selfRatingDuration?.end?._d || '';
+			const managerStartDate = managerRatingDuration?.start?._d || '';
+			const managerEndDate = managerRatingDuration?.end?._d || '';
+			const threeSixtyStartDate = threeSixtyRatingDuration?.start?._d || '';
+			const threeSixtyEndDate = threeSixtyRatingDuration?.end?._d || '';
+			const finalStartDate = finalRatingDuration?.start?._d || '';
+			const finalEndDate = finalRatingDuration?.end?._d || '';
 
 			const requestPayload: any = {
 				name: performanceFormData?.performanceReviewName ? performanceFormData.performanceReviewName.trim() : '',
@@ -678,14 +688,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				status: statusType,
 				isThreeSixtyEnabled: performanceFormData?.isThreeSixtyEnabled || false,
 				threeSixtyPercentage: parseFloat(performanceFormData?.threeSixtyPercentage) || 0,
-				threeSixtyStartDate: threeSixtyStartDate ? formatFeedbackDate(threeSixtyStartDate) : '',
-				threeSixtyEndDate: threeSixtyEndDate ? formatFeedbackDate(threeSixtyEndDate) : '',
-				selfRatingStartDate: selfStartDate ? formatFeedbackDate(selfStartDate) : '',
-				selfRatingEndDate: selfEndDate ? formatFeedbackDate(selfEndDate) : '',
-				managerRatingStartDate: managerStartDate ? formatFeedbackDate(managerStartDate) : '',
-				managerRatingEndDate: managerEndDate ? formatFeedbackDate(managerEndDate) : '',
-				finalRatingStartDate: finalStartDate ? formatFeedbackDate(finalStartDate) : '',
-				finalRatingEndDate: finalEndDate ? formatFeedbackDate(finalEndDate) : '',
+				threeSixtyStartDate: threeSixtyStartDate ? formatFeedbackDate(threeSixtyStartDate) : null,
+				threeSixtyEndDate: threeSixtyEndDate ? formatFeedbackDate(threeSixtyEndDate) : null,
+				selfRatingStartDate: selfStartDate ? formatFeedbackDate(selfStartDate) : null,
+				selfRatingEndDate: selfEndDate ? formatFeedbackDate(selfEndDate) : null,
+				managerRatingStartDate: managerStartDate ? formatFeedbackDate(managerStartDate) : null,
+				managerRatingEndDate: managerEndDate ? formatFeedbackDate(managerEndDate) : null,
+				finalRatingStartDate: finalStartDate ? formatFeedbackDate(finalStartDate) : null,
+				finalRatingEndDate: finalEndDate ? formatFeedbackDate(finalEndDate) : null,
 				isVisibleIfEachCompleted: performanceFormData?.isVisibleIfEachCompleted || true,
 				isVisibleIfFinalCompleted: performanceFormData?.isVisibleIfFinalCompleted || false,
 				isVisibleOnlyFinalIfFinalCompleted: performanceFormData?.isVisibleOnlyFinalIfFinalCompleted || false,

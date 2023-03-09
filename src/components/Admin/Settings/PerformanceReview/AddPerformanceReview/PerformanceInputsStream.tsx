@@ -2,14 +2,7 @@ import React from 'react';
 import { Box, FormControlLabel, Switch, TextField, Typography, InputAdornment, FormLabel } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
-import {
-	CalendarIcon,
-	CommittedIcon,
-	FinalRatingIcon,
-	ManagerRatingIcon,
-	Perform360Icon,
-	SelfRatingIcon,
-} from '../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, CommittedIcon, FinalRatingIcon, Perform360Icon } from '../../../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../../../config/enums';
 import { NumberFormatComponent } from '../../../../Common/NumberFormat';
 import { supportModuleAlign } from '../../../AdminConstant';
