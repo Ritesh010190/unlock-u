@@ -6,27 +6,23 @@ import { ThemeProvider, createTheme } from '@material-ui/core/styles';
 import AppRoutes from './config/routes';
 import ResponsiveImg from '../src/images/responsive-img.svg';
 import './styles/syncfusion.css';
-import { PublicClientApplication } from '@azure/msal-browser';
-import { MsalProvider } from '@azure/msal-react';
-import { msalConfig } from './config/azureAuthConfig';
 import { GAinitialize, GApageView, isTrialVersion } from './config/utils';
 import './styles/base.scss';
 import AlertDialog from './components/Common/Dialog';
-import { clearLocalStorage } from './services/StorageService';
+import { clearLocalStorage, setLocalStorageItem, getLocalStorageItem } from './services/StorageService';
 import { WhatsNewAlert } from './components/Common/WhatsNewAlert';
-/**
- * Initialize a PublicClientApplication instance which is provided to the MsalProvider component
- * We recommend initializing this outside of your root component to ensure it is not re-initialized on re-renders
- */
+import { AuthProvider } from 'react-oidc-context';
+import { oidcConfigData } from './config/oidcAuthConfig';
 
-const msalInstance = new PublicClientApplication(msalConfig);
 isTrialVersion() && GAinitialize(process.env.REACT_APP_GOOGLE_ANALYTICS);
 const App = (props) => {
+	const { t } = useTranslation();
+	const isSessionExpire = useSelector((state) => state?.commonReducer?.isSessionExpire);
+
 	useEffect(() => {
 		isTrialVersion() && GApageView(window.location.pathname + window.location.search);
 		//console.log = console.warn = console.error = () => {};
 	}, []);
-	const isSessionExpire = useSelector((state) => state?.commonReducer?.isSessionExpire);
 	// useEffect(() => {
 	// 	GApageView(window.location.pathname + window.location.search);
 	// 	//console.log = console.warn = console.error = () => {};
@@ -36,7 +32,6 @@ const App = (props) => {
 			fontFamily: ['Lato', 'sans-serif'].join(','),
 		},
 	});
-	const { t } = useTranslation();
 	const handleCloseModal = (e, _type) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -49,9 +44,11 @@ const App = (props) => {
 		window.location.href = window.location.origin;
 	};
 
+	const oidcConfig = oidcConfigData();
 	return (
 		<Fragment>
-			<MsalProvider instance={msalInstance}>
+			<AuthProvider {...oidcConfig}>
+				{/* <MsalProvider instance={msalInstance}> */}
 				<ThemeProvider theme={theme}>
 					{!(window !== window.parent && !window.opener) && <AppRoutes {...props} t={t} />}
 
@@ -71,16 +68,18 @@ const App = (props) => {
 						</Typography>
 					</div>
 				</ThemeProvider>
-			</MsalProvider>
-			{isSessionExpire && (
-				<AlertDialog
-					module='relogin'
-					message={t('reloginMessage')}
-					handleCloseModal={handleCloseModal}
-					modalOpen={isSessionExpire}
-				/>
-			)}
-			<WhatsNewAlert {...props} />
+
+				{/* </MsalProvider> */}
+				{isSessionExpire && (
+					<AlertDialog
+						module='relogin'
+						message={t('reloginMessage')}
+						handleCloseModal={handleCloseModal}
+						modalOpen={isSessionExpire}
+					/>
+				)}
+				<WhatsNewAlert {...props} />
+			</AuthProvider>
 		</Fragment>
 	);
 };

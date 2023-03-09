@@ -40,14 +40,6 @@ export default function MyAccount(props) {
 		setOpen(false);
 	};
 
-	const logoutUser = () => {
-		//props.logoutAction();
-		const isAzureLogout = getLocalStorageItem('isAzureLogout');
-		clearLocalStorage();
-		sessionStorage.clear();
-		window.location.href = isAzureLogout === "false" ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
-	};
-
 	useEffect(() => {
 		if (!props.isFederationUserSuccess) {
 			props.isFederationUser(userDetail.emailId);
