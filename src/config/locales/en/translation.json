@@ -1417,5 +1417,14 @@
 	"manageText":"Manage",
 	"nominateInfoText":"Managers and themselves can not perform 360&#176; assessments",
 	"nominationBy":"Nomination by",
-	"manageNominees":"Manage Nominees"
+	"manageNominees":"Manage Nominees",
+	"performanceReviewErrorMsg": "Please enter Performance Review name",
+	"cycleDurationErrorMsg": "Please select Cycle Duration Date",
+	"completeByErrorMsg": "Please select Complete By Date",
+	"competencyRatingFormErrorMsg": "Please select rating form for all the roles listed",
+	"selfRatingDurationErrorMsg": "Please select Self Assessment Duration Date",
+	"managerRatingDurationErrorMsg": "Please select Manager Assessment Duration Date",
+	"threeSixtyRatingDurationErrorMsg": "Please select 360 Assessment Duration Date",
+	"finalRatingDurationErrorMsg": "Please select Final Rating Duration Date",
+	"commonErrorMsg": "Error occurred while fetching detail"
 }

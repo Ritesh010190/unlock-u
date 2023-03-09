@@ -500,7 +500,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 						const { messageList } = response.data;
 						const keys = Object.keys(messageList);
 						const messages = keys.map((item) => messageList[item]);
-						enqueueSnackbar(messages || 'Error occurred while fetching detail', {
+						enqueueSnackbar(messages || t('commonErrorMsg'), {
 							variant: 'error',
 							autoHideDuration: 3000,
 						});
@@ -509,7 +509,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					const { messageList } = response.data;
 					const keys = Object.keys(messageList);
 					const messages = keys.map((item) => messageList[item]);
-					enqueueSnackbar(messages || 'Error occurred while fetching detail', {
+					enqueueSnackbar(messages || t('commonErrorMsg'), {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
@@ -520,7 +520,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					// });
 				}
 			} else {
-				enqueueSnackbar('Error occurred while fetching detail', {
+				enqueueSnackbar(t('commonErrorMsg'), {
 					variant: 'error',
 					autoHideDuration: 3000,
 				});
@@ -531,8 +531,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const validateForm = (statusType: number) => {
 		if (!performanceFormData?.performanceReviewName) {
 			setPerformanceReviewError({
-				error: 'Please enter Performance Review name',
-				helperText: 'Please enter Performance Review name',
+				error: t('performanceReviewErrorMsg'),
+				helperText: t('performanceReviewErrorMsg'),
 				type: 'performanceReviewName',
 			});
 
@@ -541,8 +541,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		// statusType !== 1 &&
 		if (!selectedDateRange) {
 			setCycleDurationError({
-				error: 'Please enter Cycle Duration Date',
-				helperText: 'Please enter Cycle Duration Date',
+				error: t('cycleDurationErrorMsg'),
+				helperText: t('cycleDurationErrorMsg'),
 				type: 'startDate',
 			});
 
@@ -551,8 +551,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		// statusType !== 1 &&
 		if (!completeByDate) {
 			setCompleteByError({
-				error: 'Please enter Complete By Date',
-				helperText: 'Please enter Complete By Date',
+				error: t('completeByErrorMsg'),
+				helperText: t('completeByErrorMsg'),
 				type: 'reviewDate',
 			});
 
@@ -569,8 +569,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			selectedTemplateDetails.length !== performanceReviewRoleList?.entityList?.length
 		) {
 			setCompetencyRatingFormError({
-				error: 'Please select rating form for all the roles listed',
-				helperText: 'Please select rating form for all the roles listed',
+				error: t('competencyRatingFormErrorMsg'),
+				helperText: t('competencyRatingFormErrorMsg'),
 				type: 'ratingForm',
 			});
 			return false;
@@ -582,8 +582,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			selectedCoreValueTemplateDetails.length !== performanceReviewCoreValueList?.entityList?.length
 		) {
 			setCompetencyRatingFormError({
-				error: 'Please select rating form for all the roles listed',
-				helperText: 'Please select rating form for all the roles listed',
+				error: t('competencyRatingFormErrorMsg'),
+				helperText: t('competencyRatingFormErrorMsg'),
 				type: 'ratingForm',
 			});
 			return false;
@@ -596,7 +596,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		// statusType !== 1 &&
 		if (!selfRatingDuration) {
 			setSelfRatingDurationError({
-				helperText: 'Please enter Self Assessment Duration Date',
+				helperText: t('selfRatingDurationErrorMsg'),
 				type: 'selfAssessmentDate',
 			});
 			return false;
@@ -604,7 +604,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 		if (!managerRatingDuration) {
 			setManagerRatingDurationError({
-				helperText: 'Please enter Manager Assessment Duration Date',
+				helperText: t('managerRatingDurationErrorMsg'),
 				type: 'managerAssessmentDate',
 			});
 			return false;
@@ -612,7 +612,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 		if (!threeSixtyRatingDuration) {
 			setThreeSixtyRatingDurationError({
-				helperText: 'Please enter 360 Assessment Duration Date',
+				helperText: t('threeSixtyRatingDurationErrorMsg'),
 				type: 'threeSixtyAssessmentDate',
 			});
 			return false;
@@ -620,7 +620,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 		if (!finalRatingDuration) {
 			setFinalRatingDurationError({
-				helperText: 'Please enter Final Rating Duration Date',
+				helperText: t('finalRatingDurationErrorMsg'),
 				type: 'finalRatingDate',
 			});
 			return false;
