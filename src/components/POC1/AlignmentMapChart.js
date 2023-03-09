@@ -15,7 +15,7 @@ import { BackArrow } from '../../config/svg/GlobalSvg';
 
 const styles = {
 	orgChart: {
-		height: 'calc(100vh - 60px)',
+		height: '100vh',
 		//backgroundColor: '#eaeaea',
 	},
 };
@@ -40,7 +40,15 @@ const AlignmentMapChart = (props) => {
 		console.log('sdfsdfsd');
 		renderTree(props.data);
 	}, [props.data]);
-
+	useEffect(() => {
+		if (props.tabValue === 7) {
+			const myElement = document.getElementById('okr-app');
+			myElement.classList.add('alignment-map-main');
+			return () => {
+				myElement.classList.remove('alignment-map-main');
+			};
+		}
+	}, [props.tabValue]);
 	const renderTree = (data, renderOrientation = 'top', expandAll = false, nodeId = 0) => {
 		if (props.data && d3Container.current) {
 			console.log('K1');
@@ -50,9 +58,9 @@ const AlignmentMapChart = (props) => {
 				.setActiveNodeCentered(false)
 				.layout(renderOrientation)
 				.data(data)
-				.nodeWidth((d) => 300)
+				.nodeWidth((d) => 340)
 				.nodeHeight((d) => 150)
-				.compactMarginBetween((d) => 80)
+				.compactMarginBetween((d) => 50)
 				.nodeContent((d) => {
 					return <CustomNodeContent {...d} loadOkr={toggleDetailsCard} loadKRList={toggleKrDetailsCard} />;
 				})

@@ -17,7 +17,7 @@ export const ProgressBar: React.FC<any> = (props) => {
 				<Box className='kr-progress-slider'>
 					<Box className='progress-timestamp-info'>
 						<Typography variant='h5'>
-							{score}
+							{score || 0}
 							<sup>%</sup>
 						</Typography>
 					</Box>

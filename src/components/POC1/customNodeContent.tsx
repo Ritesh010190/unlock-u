@@ -4,77 +4,79 @@ import { useTranslation } from 'react-i18next';
 import { ProgressBar } from '../Common/ProgressBar';
 import { confidenceIcon, getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 import { KrConfidence } from '../Common/KrConfidence';
+import { OKRButton } from '../Common/OKRButton';
+import { AlignOKRIcon } from '../../config/svg/CommonSvg';
 
-const styles: any = {
-	nodeContainer: {
-		//minHeight: '150px',
-		backgroundColor: '#ffffff',
-		color: '#227c9d',
-		display: 'flex',
-		justifyContent: 'center',
-		borderRadius: '1rem',
-	},
-	nodeDetails: {
-		width: '100%',
-		padding: '1rem',
-		display: 'flex',
-		flexDirection: 'column',
-		justifyContent: 'center',
-	},
-	nodeContent: {
-		display: 'flex',
-		alignItems: 'center',
-	},
-	nodeTeam: {
-		width: '100%',
-		textAlign: 'center',
-	},
-	nodeTeamName: {
-		marginBottom: '0.5rem',
-		color: '#000000',
-		fontSize: '1.5rem',
-	},
-	nodeTeamMemberImg: {
-		width: '50px',
-		height: '50px',
-		borderRadius: '50%',
-		margin: '0.2rem',
-	},
-	nodeImg: {
-		width: '90px',
-		height: '90px',
-		borderRadius: '1rem',
-	},
-	nodeInfo: {
-		marginLeft: '1.5rem',
-		color: '#000000',
-		display: 'flex',
-		flexDirection: 'column',
-		justifyContent: 'space-evenly',
-	},
-	nodeName: {
-		paddingBottom: '0.3rem',
-		fontSize: '1.5rem',
-		fontWeight: 'bold',
-	},
-	nodeRole: {
-		paddingBottom: '0.5rem',
-		fontSize: '1.2rem',
-	},
-	nodeDepartment: {
-		padding: '0.5rem',
-		textAlign: 'center',
-		display: 'flex',
-		alignItems: 'center',
-		backgroundColor: '#ffcb77',
-		borderRadius: '1rem',
-		color: '#227c9d',
-	},
-	icon: {
-		marginRight: '0.5rem',
-	},
-};
-const nodeWidth = 376;
+// const styles: any = {
+// 	nodeContainer: {
+// 		//minHeight: '150px',
+// 		backgroundColor: '#ffffff',
+// 		color: '#227c9d',
+// 		display: 'flex',
+// 		justifyContent: 'center',
+// 		borderRadius: '1rem',
+// 	},
+// 	nodeDetails: {
+// 		width: '100%',
+// 		padding: '1rem',
+// 		display: 'flex',
+// 		flexDirection: 'column',
+// 		justifyContent: 'center',
+// 	},
+// 	nodeContent: {
+// 		display: 'flex',
+// 		alignItems: 'center',
+// 	},
+// 	nodeTeam: {
+// 		width: '100%',
+// 		textAlign: 'center',
+// 	},
+// 	nodeTeamName: {
+// 		marginBottom: '0.5rem',
+// 		color: '#000000',
+// 		fontSize: '1.5rem',
+// 	},
+// 	nodeTeamMemberImg: {
+// 		width: '50px',
+// 		height: '50px',
+// 		borderRadius: '50%',
+// 		margin: '0.2rem',
+// 	},
+// 	nodeImg: {
+// 		width: '90px',
+// 		height: '90px',
+// 		borderRadius: '1rem',
+// 	},
+// 	nodeInfo: {
+// 		marginLeft: '1.5rem',
+// 		color: '#000000',
+// 		display: 'flex',
+// 		flexDirection: 'column',
+// 		justifyContent: 'space-evenly',
+// 	},
+// 	nodeName: {
+// 		paddingBottom: '0.3rem',
+// 		fontSize: '1.5rem',
+// 		fontWeight: 'bold',
+// 	},
+// 	nodeRole: {
+// 		paddingBottom: '0.5rem',
+// 		fontSize: '1.2rem',
+// 	},
+// 	nodeDepartment: {
+// 		padding: '0.5rem',
+// 		textAlign: 'center',
+// 		display: 'flex',
+// 		alignItems: 'center',
+// 		backgroundColor: '#ffcb77',
+// 		borderRadius: '1rem',
+// 		color: '#227c9d',
+// 	},
+// 	icon: {
+// 		marginRight: '0.5rem',
+// 	},
+// };
+const nodeWidth = 340;
 const nodeHeight = 150;
 const CustomNodeContent = (props: any) => {
 	console.log(props, 'asdads');
@@ -94,22 +96,28 @@ const CustomNodeContent = (props: any) => {
 				}}
 				className={'alignment-okr-card'}
 			>
+				{props.data.type === 4 && (
+					<Box className='alignment-info'>
+						<Typography variant='subtitle2'>{props.data.assigned && <>{props.data.assigned} Assigned</>}</Typography>
+						<Typography variant='subtitle2'>{props.data.aligned && <>{props.data.aligned} Aligned</>}</Typography>
+					</Box>
+				)}
+
 				<Box
 					//style={styles.nodeDetails}
 					className='card-top'
 				>
 					<Box className='okr-title'>
-						{props.data.type === 4 && (
-							<>
-								{props.data.assigned && <>{props.data.assigned} Assigned</>}
-								{props.data.aligned && <>{props.data.aligned} Aligned</>}
-							</>
-						)}
+						<Tooltip arrow title={'Aligned'}>
+							<Typography component={'span'} className={'align-icon'}>
+								<AlignOKRIcon />
+							</Typography>
+						</Tooltip>
 						{props.data.type !== 3 && props.data.type !== 4 && (
-							<Tooltip arrow title={props.data?.teamName?.length > 100 ? props.data?.teamName : ''}>
+							<Tooltip arrow title={props.data?.teamName?.length > 80 ? props.data?.teamName : ''}>
 								<Typography variant='h5'>
-									{props.data?.teamName?.length > 100
-										? `${props.data?.teamName.substring(0, 100)}...`
+									{props.data?.teamName?.length > 80
+										? `${props.data?.teamName.substring(0, 80)}...`
 										: `${props.data?.teamName}`}
 								</Typography>
 							</Tooltip>
@@ -163,7 +171,7 @@ const CustomNodeContent = (props: any) => {
 								})}
 						</Box>
 					)}
-					{!props.data.type && (
+					{props.data.type !== 3 && props.data.type !== 4 && (
 						<Box className='alignment-card-progress'>
 							<ProgressBar score={props.data.progress} t={t} />
 						</Box>
@@ -177,48 +185,96 @@ const CustomNodeContent = (props: any) => {
 								return (
 									<Box className='kr-list-item' style={{ display: 'flex' }}>
 										<Box className='kr-col1'>
-											<Tooltip arrow title={krData.name?.length > 28 ? krData.name : ''}>
-												<Typography
-													variant='body2'
-													onClick={(e) => {
-														e.preventDefault();
-														e.stopPropagation();
-														props.loadKRList(props.data.id, krData);
-													}}
-												>
-													{krData.name?.length > 28 ? `${krData.name.substring(0, 28)}...` : `${krData.name}`}
-												</Typography>
-											</Tooltip>
+											{props.data.type === 2 ? (
+												<Tooltip arrow title={krData.name?.length > 26 ? krData.name : ''}>
+													<Typography
+														variant='body2'
+														onClick={(e) => {
+															e.preventDefault();
+															e.stopPropagation();
+															props.loadKRList(props.data.id, krData);
+														}}
+													>
+														{krData.name?.length > 26 ? `${krData.name.substring(0, 26)}...` : `${krData.name}`}
+													</Typography>
+												</Tooltip>
+											) : (
+												<Box className='user-info'>
+													<Box className='user-img'>
+														<Avatar className='avatar-default' key={`user-icon`} src={''}>
+															SG
+														</Avatar>
+													</Box>
+													<Box className='user-info-details'>
+														<Tooltip arrow title={krData.name?.length > 20 ? krData.name : ''}>
+															<Typography
+																variant='body2'
+																onClick={(e) => {
+																	e.preventDefault();
+																	e.stopPropagation();
+																	props.loadKRList(props.data.id, krData);
+																}}
+															>
+																{krData.name?.length > 20 ? `${krData.name.substring(0, 20)}...` : `${krData.name}`}
+															</Typography>
+														</Tooltip>
+													</Box>
+												</Box>
+											)}
 										</Box>
 										<Box className='kr-col2'>
-											{props.data.teams && props.data.teams.length > 0 && (
+											{props.data.type === 2 ? (
 												<>
-													{props.data.teams[0].imagePath ? (
-														<Avatar src={props.data.teams[0].imagePath} className='team-avatar-small' />
-													) : (
-														<Avatar
-															style={{
-																backgroundColor: getRandomBackgroundColor(props.data.teams[0].backGroundColorCode),
-																color: getRandomColor(props.data.teams[0].colorCode),
-															}}
-															className='team-avatar-small'
-														>
-															{getUserName({ fullName: props.data.teams[0].name, firstName: '', lastName: '' })}
-														</Avatar>
+													{props.data.teams && props.data.teams.length > 0 && (
+														<>
+															<Avatar
+																style={{
+																	backgroundColor: getRandomBackgroundColor(props.data.teams[0].backGroundColorCode),
+																	color: getRandomColor(props.data.teams[0].colorCode),
+																}}
+																className='team-avatar-smaller'
+															>
+																{getUserName({ fullName: props.data.teams[0].name, firstName: '', lastName: '' })}
+															</Avatar>
+														</>
+													)}
+													{props.data.teams && props.data.teams.length > 1 && (
+														<Typography variant='subtitle2' className={`blue-count-circle`}>
+															{props.data.teams.length - 1}
+														</Typography>
 													)}
 												</>
-											)}
-											{props.data.teams && props.data.teams.length > 1 && (
-												<Typography variant='subtitle2' className={`blue-count-circle`}>
-													{props.data.teams.length - 1}
-												</Typography>
+											) : (
+												<>
+													{krData.teams && krData.teams.length > 0 && (
+														<>
+															<Avatar
+																style={{
+																	backgroundColor: getRandomBackgroundColor(krData.teams[0].backGroundColorCode),
+																	color: getRandomColor(krData.teams[0].colorCode),
+																}}
+																className='team-avatar-smaller'
+															>
+																{getUserName({ fullName: krData.teams[0].name, firstName: '', lastName: '' })}
+															</Avatar>
+														</>
+													)}
+													{krData.teams && krData.teams.length > 1 && (
+														<Typography variant='subtitle2' className={`blue-count-circle`}>
+															{krData.teams.length - 1}
+														</Typography>
+													)}
+												</>
 											)}
 										</Box>
 										<Box className='kr-col3'>
 											{/* {krData.confidenceValue && (
 												<Box className='alignment-card-confidence'>{confidenceIcon(krData.confidenceValue || '')}</Box>
 											)} */}
-											{krData.progressValue && <Box className='progress-value'>{krData.progressValue}%</Box>}
+
+											<Box className='progress-value'>
+												<Typography variant='body2'>{krData.progressValue || 0}%</Typography>
+											</Box>
 										</Box>
 									</Box>
 								);

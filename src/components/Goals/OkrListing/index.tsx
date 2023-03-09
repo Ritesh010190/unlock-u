@@ -2413,7 +2413,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 							<OkrTabPanel value={tabValue} index={7}>
 								<Box className='pad-container'>
-									<AlignmentMapChart data={employees} />
+									<AlignmentMapChart data={employees} tabValue={tabValue} />
 								</Box>
 							</OkrTabPanel>
 						</>

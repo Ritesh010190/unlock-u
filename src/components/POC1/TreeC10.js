@@ -26,18 +26,18 @@ export class OrgChart {
 			id: `ID${Math.floor(Math.random() * 1000000)}`, // Id for event handlings
 			firstDraw: true,
 			svgWidth: 800,
-			svgHeight: window.innerHeight - 100,
+			svgHeight: '100%',
 			scaleExtent: [0.001, 20],
 			container: 'body',
-			defaultTextFill: '#2C3E50',
-			defaultFont: 'Helvetica',
+			defaultTextFill: '#292929',
+			defaultFont: 'Lato',
 			ctx: document.createElement('canvas').getContext('2d'),
 			data: null,
 			duration: 400,
 			setActiveNodeCentered: true,
 			expandLevel: 1,
 			compact: true,
-			rootMargin: 40,
+			rootMargin: 5,
 			nodeDefaultBackground: 'none',
 			connections: [],
 			lastTransform: { x: 0, y: 0, k: 1 },
@@ -79,7 +79,7 @@ export class OrgChart {
 			},
 			connectionsUpdate: function (d, i, arr) {
 				d3.select(this)
-					.attr('stroke', (d) => '#152785')
+					.attr('stroke', (d) => '#0664b1')
 					.attr('stroke-linecap', 'round')
 					.attr('stroke-width', (d) => '5')
 					.attr('pointer-events', 'none')
@@ -88,7 +88,7 @@ export class OrgChart {
 			},
 			linkUpdate: function (d, i, arr) {
 				d3.select(this)
-					.attr('stroke', (d) => (d.data._upToTheRootHighlighted ? '#152785' : 'lightgray'))
+					.attr('stroke', (d) => (d.data._upToTheRootHighlighted ? '#0664b1' : '#0664b1'))
 					.attr('stroke-width', (d) => (d.data._upToTheRootHighlighted ? 5 : 2));
 
 				if (d.data._upToTheRootHighlighted) {
@@ -98,15 +98,15 @@ export class OrgChart {
 			nodeUpdate: function (d, i, arr) {
 				d3.select(this)
 					.select('.node-rect')
-					.attr('stroke', (d) => (d.data._highlighted || d.data._upToTheRootHighlighted ? '#152785' : 'none'))
+					.attr('stroke', (d) => (d.data._highlighted || d.data._upToTheRootHighlighted ? '#0664b1' : 'none'))
 					.attr('stroke-width', d.data._highlighted || d.data._upToTheRootHighlighted ? 10 : 1);
 			},
 
-			nodeWidth: (d3Node) => 250,
+			nodeWidth: (d3Node) => 340,
 			nodeHeight: (d) => 150,
 			siblingsMargin: (d3Node) => 20,
-			childrenMargin: (d) => 60,
-			neightbourMargin: (n1, n2) => 80,
+			childrenMargin: (d) => 40,
+			neightbourMargin: (n1, n2) => 20,
 			compactMarginPair: (d) => 100,
 			compactMarginBetween: (d3Node) => 20,
 			onNodeClick: (d) => d,
@@ -147,9 +147,22 @@ export class OrgChart {
 							? `<div style="margin-top:0px;line-height:1.2;height:11px;font-size:25px">ˆ</div>`
 							: `<div style="margin-top:-20px;font-size:25px">ˬ</div>`,
 				};
-				return `<div style="border-radius:3px;padding:3px;font-size:10px;margin:auto auto;background-color:lightgray"> ${icons[
-					state.layout
-				](node.children)}  </div>`;
+				return `<div class='card-connector-icon'>
+				<div class='circle-icon'><span></span></div>
+				
+					<div class='virtual-icon'>
+						<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+							<path
+								fill-rule='evenodd'
+								clip-rule='evenodd'
+								d='M12.3755 4.09714C11.9823 4.48022 11.6412 5.20564 11.6412 6.68744C11.6412 8.1686 11.9821 8.91892 12.3865 9.32091C12.7927 9.72474 13.552 10.0648 15.0442 10.0648C16.5356 10.0648 17.3306 9.72493 17.7647 9.30573C18.1881 8.89673 18.5417 8.14636 18.5417 6.68744C18.5417 5.22821 18.1882 4.50248 17.7757 4.11215C17.3459 3.70542 16.5505 3.37494 15.0442 3.37494C13.5367 3.37494 12.7773 3.70582 12.3755 4.09714ZM10.2823 1.94809C11.4896 0.772214 13.1816 0.374939 15.0442 0.374939C16.908 0.374939 18.6113 0.772615 19.8377 1.93308C21.0814 3.10995 21.5417 4.79047 21.5417 6.68744C21.5417 8.58471 21.0815 10.273 19.8488 11.4636C18.6266 12.644 16.923 13.0648 15.0442 13.0648C13.1664 13.0648 11.4742 12.6442 10.2714 11.4484C9.06674 10.2508 8.6412 8.56247 8.6412 6.68744C8.6412 4.81304 9.06663 3.13221 10.2823 1.94809ZM19.1119 19.4976L10.9765 19.4976C8.42992 19.4976 6.375 21.5525 6.375 24.0769V26.6249L23.7134 26.6249V24.0769C23.7134 21.5525 21.6585 19.4976 19.1119 19.4976ZM10.9765 16.4976L19.1119 16.4976C23.3049 16.4976 26.7134 19.8852 26.7134 24.0769V28.1249C26.7134 28.9534 26.0419 29.6249 25.2134 29.6249L4.875 29.6249C4.47718 29.6249 4.09564 29.4669 3.81434 29.1856C3.53304 28.9043 3.375 28.5228 3.375 28.1249V24.0769C3.375 19.8852 6.78358 16.4976 10.9765 16.4976Z'
+								fill='#292929'
+							/>
+						</svg>
+					</div>
+		
+			</div>`;
+				//  ${icons[state.layout](node.children)}
 			},
 			layoutBindings: {
 				left: {
@@ -879,7 +892,7 @@ export class OrgChart {
 			.attr('transform', (d) => {
 				if (d == attrs.root) return `translate(${x0},${y0})`;
 				const xj = attrs.layoutBindings[attrs.layout].nodeJoinX({ x: x0, y: y0, width, height: d.height });
-				const yj = attrs.layoutBindings[attrs.layout].nodeJoinY({ x: x0, y: y0, width, height:d.height });
+				const yj = attrs.layoutBindings[attrs.layout].nodeJoinY({ x: x0, y: y0, width, height: d.height });
 				return `translate(${xj},${yj})`;
 			})
 			.attr('cursor', 'pointer')
@@ -910,7 +923,7 @@ export class OrgChart {
 						.getElementById(`my-custom-chart_${d.id}`)
 						?.querySelector('foreignObject')
 						?.querySelector('div')?.offsetHeight;
-						d.height = elementHeight;
+					d.height = elementHeight;
 					document.getElementById(`my-custom-chart_${d.id}`).height = elementHeight;
 					attrs.svg.selectAll(`#my-custom-chart_${d.id}`).selectChild('foreignObject').attr('height', elementHeight);
 					console.log(
@@ -924,7 +937,7 @@ export class OrgChart {
 						const xj = attrs.layoutBindings[attrs.layout].nodeJoinX({ x: x0, y: y0, width, height: elementHeight });
 						const yj = attrs.layoutBindings[attrs.layout].nodeJoinY({ x: x0, y: y0, width, height: elementHeight });
 						return `translate(${xj},${yj})`;
-					})
+					});
 					nodeUpdate.select('.node-button-g').attr('transform', ({ data, width, height }) => {
 						console.log(data, width, height, elementHeight);
 						const x = attrs.layoutBindings[attrs.layout].buttonX({ width, height: elementHeight });
@@ -1007,10 +1020,10 @@ export class OrgChart {
 			})
 			.attr('opacity', 0)
 			.attr('pointer-events', 'all')
-			.attr('width', 40)
-			.attr('height', 40)
-			.attr('x', -20)
-			.attr('y', -20);
+			.attr('width', 24)
+			.attr('height', 24)
+			.attr('x', -12)
+			.attr('y', -12);
 
 		// Add expand collapse button content
 		const nodeFo = nodeButtonGroups
@@ -1019,10 +1032,10 @@ export class OrgChart {
 				selector: 'node-button-foreign-object',
 				data: (d) => [d],
 			})
-			.attr('width', 40)
-			.attr('height', 40)
-			.attr('x', -20)
-			.attr('y', -20)
+			.attr('width', 24)
+			.attr('height', 24)
+			.attr('x', -12)
+			.attr('y', -12)
 			.style('overflow', 'visible')
 			.patternify({
 				tag: 'xhtml:div',
@@ -1103,8 +1116,8 @@ export class OrgChart {
 			.transition()
 			.duration(attrs.duration)
 			.attr('transform', (d) => {
-				const ex = attrs.layoutBindings[attrs.layout].nodeJoinX({ x, y, width, height:d.height });
-				const ey = attrs.layoutBindings[attrs.layout].nodeJoinY({ x, y, width, height:d.height });
+				const ex = attrs.layoutBindings[attrs.layout].nodeJoinX({ x, y, width, height: d.height });
+				const ey = attrs.layoutBindings[attrs.layout].nodeJoinY({ x, y, width, height: d.height });
 				return `translate(${ex},${ey})`;
 			})
 			.on('end', function () {
@@ -1715,7 +1728,7 @@ export class OrgChart {
 	}
 
 	// Calculate what size text will take
-	getTextWidth(text, { fontSize = 14, fontWeight = 400, defaultFont = 'Helvetice', ctx } = {}) {
+	getTextWidth(text, { fontSize = 14, fontWeight = 400, defaultFont = 'Lato', ctx } = {}) {
 		ctx.font = `${fontWeight || ''} ${fontSize}px ${defaultFont} `;
 		const measurement = ctx.measureText(text);
 		return measurement.width;

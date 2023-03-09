@@ -51,6 +51,18 @@ const employees = [
 							imagePath: null,
 							percentage: 53,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 					],
 				},
@@ -60,7 +72,7 @@ const employees = [
 					id: 'child_1',
 					krList: [
 						{
-							name: 'Annette Black',
+							name: 'Annette Black Annette Black Annette Black Annette Black',
 							teamName: 'R D',
 							teamMemberCount: '2',
 							confidenceValue: 2,
@@ -68,6 +80,18 @@ const employees = [
 							imagePath: null,
 							percentage: 21,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 						{
 							name: 'Aashish Juyal',
@@ -78,6 +102,18 @@ const employees = [
 							imagePath: null,
 							percentage: 99,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 						{
 							name: 'Alok Parhi',
@@ -88,6 +124,18 @@ const employees = [
 							imagePath: null,
 							percentage: 61,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 					],
 				},
@@ -110,6 +158,18 @@ const employees = [
 							imagePath: null,
 							percentage: 53,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 					],
 				},
@@ -128,6 +188,18 @@ const employees = [
 							imagePath: null,
 							percentage: 21,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 						{
 							name: 'Aashish Juyal',
@@ -138,6 +210,18 @@ const employees = [
 							imagePath: null,
 							percentage: 99,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 						{
 							name: 'Alok Parhi',
@@ -148,6 +232,18 @@ const employees = [
 							imagePath: null,
 							percentage: 61,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 					],
 				},
@@ -175,6 +271,18 @@ const employees = [
 							imagePath: null,
 							percentage: 53,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 					],
 				},
@@ -192,6 +300,18 @@ const employees = [
 							imagePath: null,
 							percentage: 21,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 						{
 							name: 'Aashish Juyal',
@@ -202,6 +322,18 @@ const employees = [
 							imagePath: null,
 							percentage: 99,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 						{
 							name: 'Alok Parhi',
@@ -212,6 +344,18 @@ const employees = [
 							imagePath: null,
 							percentage: 61,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 					],
 				},
@@ -235,6 +379,18 @@ const employees = [
 							imagePath: null,
 							percentage: 53,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 					],
 				},
@@ -252,6 +408,18 @@ const employees = [
 							imagePath: null,
 							percentage: 21,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 						{
 							name: 'Aashish Juyal',
@@ -262,6 +430,18 @@ const employees = [
 							imagePath: null,
 							percentage: 99,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 						{
 							name: 'Alok Parhi',
@@ -272,6 +452,18 @@ const employees = [
 							imagePath: null,
 							percentage: 61,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 					],
 				},
@@ -295,6 +487,18 @@ const employees = [
 							imagePath: null,
 							percentage: 53,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 					],
 				},
@@ -312,6 +516,18 @@ const employees = [
 							imagePath: null,
 							percentage: 21,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 						{
 							name: 'Aashish Juyal',
@@ -322,6 +538,18 @@ const employees = [
 							imagePath: null,
 							percentage: 99,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 						{
 							name: 'Alok Parhi',
@@ -332,6 +560,18 @@ const employees = [
 							imagePath: null,
 							percentage: 61,
 							teamImagePath: null,
+							teams: [
+								{
+									name: 'Team Name1',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 1,
+								},
+								{
+									name: 'Name Team2',
+									imagePath: 'https://randomuser.me/api/portraits/men/20.jpg',
+									id: 2,
+								},
+							],
 						},
 					],
 				},

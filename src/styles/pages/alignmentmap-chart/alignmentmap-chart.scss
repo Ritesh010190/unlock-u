@@ -1,5 +1,14 @@
 @import '../../../styles/sass-utils/variables';
 
+.alignment-map-main {
+	.page-container {
+		padding-bottom: 0px !important;
+		min-height: 0px;
+	}
+	.wrapper {
+		padding-bottom: 0px;
+	}
+}
 /**alignment chart head css start here**/
 .alignment-chart-head {
 	@include flex;
@@ -66,7 +75,7 @@
 		background: $color-bg-filterbtn;
 		border: 1.4px solid $color-border-tile;
 		.label-txt {
-			margin-right: 15px;
+			margin-right: 5px;
 			@include flex;
 			@include align-items(center);
 			svg {
@@ -80,11 +89,13 @@
 			line-height: $line-height2;
 		}
 		.MuiFormControlLabel-root {
+			margin-left: 0px;
+			margin-right: 5px;
 			&:last-child {
 				margin-right: 0px;
 			}
 			.MuiButtonBase-root {
-				padding: 7px;
+				padding: 6px;
 			}
 		}
 	}
@@ -97,7 +108,7 @@
 		position: relative;
 		.view-all-okr {
 			background: rgba($color-white, 0.5);
-			border: 1px solid $color-border-tile;
+			border: 1.4px solid $color-border-tile;
 			font-size: $font-size-h6;
 			line-height: $line-height5;
 			font-weight: $font-weight-bold;
@@ -128,6 +139,46 @@
 			font-size: $font-size-h5;
 		}
 	}
+
+	/**alignment chart css start here**/
+	.card-connector-icon {
+		width: 24px;
+		height: 24px;
+		.circle-icon {
+			border: 1.4px solid $color-border-tile;
+			background: $color-white;
+			@include border-radius(50%);
+			@include flex;
+			@include align-items(center);
+			@include justify-content(center);
+			width: 24px;
+			height: 24px;
+			span {
+				border: 1.4px solid $color-primary1;
+				@include border-radius(50%);
+				width: 10px;
+				height: 10px;
+				display: block;
+			}
+		}
+		.virtual-icon {
+			border: 1.4px dashed $color-primary1;
+			background: $color-white;
+			@include border-radius(50%);
+			@include flex;
+			@include align-items(center);
+			@include justify-content(center);
+			width: 24px;
+			height: 24px;
+			svg {
+				width: 10px;
+				height: 10px;
+				path {
+					fill: $color-primary1;
+				}
+			}
+		}
+	}
 }
 
 /**alignment okr card css start here**/
@@ -136,13 +187,34 @@
 	background: $color-white;
 	@include border-radius(6px);
 	.card-top {
-		padding: 15px;
+		padding: 15px 20px;
 	}
 	.card-bottom {
 		padding: 0px 5px 5px 5px;
 	}
+	.alignment-info {
+		padding: 5px 20px 0;
+		@include flex;
+		@include align-items(center);
+		.MuiTypography-subtitle2 {
+			margin-right: 10px;
+		}
+	}
 	.okr-title {
 		margin-bottom: 15px;
+		position: relative;
+		.align-icon {
+			position: absolute;
+			top: -1px;
+			left: -15px;
+			svg {
+				width: 10px;
+				height: 10px;
+				path {
+					fill: $color-secondary1;
+				}
+			}
+		}
 	}
 
 	/**team avatar start here**/
@@ -238,17 +310,18 @@
 			@include align-items(center);
 			@include justify-content(space-between);
 			position: relative;
+			min-height: 28px;
 			.kr-col2,
 			.kr-col3 {
 				@include flex;
 				@include align-items(center);
 			}
 			.kr-col1 {
-				width: calc(100% - 170px);
+				width: calc(100% - 150px);
 			}
 			.kr-col2 {
 				width: 55px;
-				margin: 0 14px;
+				margin: 0 10px;
 			}
 			.kr-col3 {
 				width: 82px;
@@ -258,6 +331,19 @@
 					svg {
 						width: 24px;
 						height: 24px;
+					}
+				}
+			}
+			.user-info {
+				@include align-items(center);
+				.user-img {
+					margin-right: 5px;
+					.MuiAvatar-root {
+						margin-top: 0px;
+						width: 24px;
+						height: 24px;
+						font-size: $font-size-subtitle2;
+						line-height: 24px;
 					}
 				}
 			}
