@@ -119,8 +119,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 	const [managerRatingDuration, setManagerRatingDuration] = useState<any>(null);
 	const [threeSixtyRatingDuration, setThreeSixtyRatingDuration] = useState<any>(null);
 	const [finalRatingDuration, setFinalRatingDuration] = useState<any>(null);
+	const [selfRatingDurationError, setSelfRatingDurationError] = useState<any>(staticErrorObj);
+	const [managerRatingDurationError, setManagerRatingDurationError] = useState<any>(staticErrorObj);
+	const [threeSixtyRatingDurationError, setThreeSixtyRatingDurationError] = useState<any>(staticErrorObj);
+	const [finalRatingDurationError, setFinalRatingDurationError] = useState<any>(staticErrorObj);
 
-	// console.log('performanceFormData ===> ', performanceFormData);
 	useEffect(() => {
 		dispatch(performanceRoleAssigned(`ratingFormType=1`));
 		dispatch(performanceRoleAssignedForCodeValue(`ratingFormType=2`));
@@ -309,10 +312,8 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 					updatedData.managerRatingPercentage = values;
 				}
 			}
-			const isVisibleThreeSixtyCompletedDetail = !updatedData?.isThreeSixtyEnabled
-				? { isVisibleThreeSixtyCompleted: false }
-				: { isVisibleThreeSixtyCompleted: true };
-			setPerformanceFormData({ ...updatedData, ...isVisibleThreeSixtyCompletedDetail });
+
+			setPerformanceFormData({ ...updatedData });
 		}
 	};
 
@@ -420,11 +421,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			managerRatingPercentage: cycleDetails?.managerRatingPercentage || 100,
 			isThreeSixtyEnabled: cycleDetails?.isThreeSixtyEnabled || false,
 			threeSixtyPercentage: cycleDetails?.threeSixtyPercentage || 0,
-			// threeSixtyStartDate: null,
-			// threeSixtyEndDate: null,
 			finalRatingPercentage: 100,
-			// finalRatingStartDate: null,
-			// finalRatingEndDate: null,
 			isVisibleIfEachCompleted: cycleDetails?.isVisibleIfEachCompleted || false,
 			isVisibleIfFinalCompleted: cycleDetails?.isVisibleIfFinalCompleted || false,
 			isVisibleOnlyFinalIfFinalCompleted: cycleDetails?.isVisibleOnlyFinalIfFinalCompleted || false,
@@ -594,12 +591,62 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			return true;
 		}
 	};
+	const validateAssessmentDuration = (statusType: number) => {
+		// let status = false;
+		// statusType !== 1 &&
+		if (!selfRatingDuration) {
+			setSelfRatingDurationError({
+				helperText: 'Please enter Self Assessment Duration Date',
+				type: 'selfAssessmentDate',
+			});
+			return false;
+			// status = false;
+		}
+		if (!managerRatingDuration) {
+			setManagerRatingDurationError({
+				helperText: 'Please enter Manager Assessment Duration Date',
+				type: 'managerAssessmentDate',
+			});
+			return false;
+			// status = false;
+		}
+		if (!threeSixtyRatingDuration) {
+			setThreeSixtyRatingDurationError({
+				helperText: 'Please enter 360 Assessment Duration Date',
+				type: 'threeSixtyAssessmentDate',
+			});
+			return false;
+			// status = false;
+		}
+		if (!finalRatingDuration) {
+			setFinalRatingDurationError({
+				helperText: 'Please enter Final Rating Duration Date',
+				type: 'finalRatingDate',
+			});
+			return false;
+			// status = false;
+		} else {
+			return true;
+			// status = true;
+		}
+
+		// return status;
+	};
 	const submitPerformanceReviewCreateRequest = async (statusType: number) => {
-		if (validateForm(statusType) && totalValueCount === 100 && !isAssessmentVisibilitySettingSelected) {
+		if (
+			validateForm(statusType) &&
+			totalValueCount === 100 &&
+			!isAssessmentVisibilitySettingSelected &&
+			validateAssessmentDuration(statusType)
+		) {
 			setLoader(true);
 			setCycleDurationError(staticErrorObj);
 			setCompleteByError(staticErrorObj);
 			setCompetencyRatingFormError(staticErrorObj);
+			setSelfRatingDurationError(staticErrorObj);
+			setManagerRatingDurationError(staticErrorObj);
+			setThreeSixtyRatingDurationError(staticErrorObj);
+			setFinalRatingDurationError(staticErrorObj);
 
 			const startDate = selectedDateRange?.start?._d || '';
 			const endDate = selectedDateRange?.end?._d || '';
@@ -749,6 +796,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setCycleDurationError(staticErrorObj);
 			setCompleteByError(staticErrorObj);
 			setCompetencyRatingFormError(staticErrorObj);
+			setSelfRatingDurationError(staticErrorObj);
+			setManagerRatingDurationError(staticErrorObj);
+			setThreeSixtyRatingDurationError(staticErrorObj);
+			setFinalRatingDurationError(staticErrorObj);
 			setIsPerformanceFormEdited(false);
 			handleBackButtonClick();
 		}
@@ -759,6 +810,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			setCycleDurationError(staticErrorObj);
 			setCompleteByError(staticErrorObj);
 			setCompetencyRatingFormError(staticErrorObj);
+			setSelfRatingDurationError(staticErrorObj);
+			setManagerRatingDurationError(staticErrorObj);
+			setThreeSixtyRatingDurationError(staticErrorObj);
+			setFinalRatingDurationError(staticErrorObj);
 			setIsPerformanceFormEdited(false);
 			handleBackButtonClick();
 			setModalProps({ open: false, message: '', details: '' });
@@ -844,6 +899,14 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setManagerRatingDuration={setManagerRatingDuration}
 								setThreeSixtyRatingDuration={setThreeSixtyRatingDuration}
 								setFinalRatingDuration={setFinalRatingDuration}
+								selfRatingDurationError={selfRatingDurationError}
+								managerRatingDurationError={managerRatingDurationError}
+								threeSixtyRatingDurationError={threeSixtyRatingDurationError}
+								finalRatingDurationError={finalRatingDurationError}
+								setSelfRatingDurationError={setSelfRatingDurationError}
+								setManagerRatingDurationError={setManagerRatingDurationError}
+								setThreeSixtyRatingDurationError={setThreeSixtyRatingDurationError}
+								setFinalRatingDurationError={setFinalRatingDurationError}
 							/>
 						</Box>
 						<Box className={`perform-card perform-input-stream perform-visibility`}>

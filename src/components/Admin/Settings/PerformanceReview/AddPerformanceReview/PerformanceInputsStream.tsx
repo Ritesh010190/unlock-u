@@ -16,6 +16,7 @@ import { supportModuleAlign } from '../../../AdminConstant';
 import { checkSupportPermissionType } from '../../../../../config/utils';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
 import { SelfReviewIcon, TeamReviewIcon } from '../../../../../config/svg/CommonSvg';
+import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	const {
@@ -36,8 +37,21 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 		setManagerRatingDuration,
 		setThreeSixtyRatingDuration,
 		setFinalRatingDuration,
+		selfRatingDurationError,
+		managerRatingDurationError,
+		threeSixtyRatingDurationError,
+		finalRatingDurationError,
+		setSelfRatingDurationError,
+		setManagerRatingDurationError,
+		setThreeSixtyRatingDurationError,
+		setFinalRatingDurationError,
 	} = props;
 	const { t } = useTranslation();
+	const staticErrorObj = {
+		error: '',
+		helperText: '',
+		type: '',
+	};
 
 	const isDateRangeDisable = (cardValue: boolean) => {
 		const isDisable =
@@ -177,6 +191,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							if (range) {
+								setSelfRatingDurationError(staticErrorObj);
 								setSelfRatingDuration(range);
 								setIsPerformanceFormEdited(true);
 							}
@@ -193,6 +208,14 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						placeholderText={t('selectedDateRange')}
 						isDatePickerDisable={isDateRangeDisable(performanceFormData?.isSelfRatingPercentage)}
 					/>
+
+					{selfRatingDurationError?.type === 'selfAssessmentDate' && selfRatingDurationError?.helperText ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {selfRatingDurationError?.helperText}
+						</Typography>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 			<Box className='setting-blue-box'>
@@ -262,6 +285,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							if (range) {
+								setManagerRatingDurationError(staticErrorObj);
 								setManagerRatingDuration(range);
 								setIsPerformanceFormEdited(true);
 							}
@@ -278,6 +302,14 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						placeholderText={t('selectedDateRange')}
 						isDatePickerDisable={isDateRangeDisable(performanceFormData?.isManagerRatingPercentage)}
 					/>
+
+					{managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {managerRatingDurationError?.helperText}
+						</Typography>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 			<Box className='setting-blue-box'>
@@ -348,6 +380,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							if (range) {
+								setThreeSixtyRatingDurationError(staticErrorObj);
 								setThreeSixtyRatingDuration(range);
 								setIsPerformanceFormEdited(true);
 							}
@@ -364,6 +397,15 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						placeholderText={t('selectedDateRange')}
 						isDatePickerDisable={isDateRangeDisable(performanceFormData?.isThreeSixtyEnabled)}
 					/>
+
+					{threeSixtyRatingDurationError?.type === 'threeSixtyAssessmentDate' &&
+					threeSixtyRatingDurationError?.helperText ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {threeSixtyRatingDurationError?.helperText}
+						</Typography>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 			<Box className='setting-blue-box final-rating-box'>
@@ -416,6 +458,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						maximumDate={completeByDate ? new Date(completeByDate) : maxDateValue ? new Date(maxDateValue) : new Date()}
 						handleDateSelection={(range: any, start: any, end: any, selectionType: any, isCycleChanged: any) => {
 							if (range) {
+								setFinalRatingDurationError(staticErrorObj);
 								setFinalRatingDuration(range);
 								setIsPerformanceFormEdited(true);
 							}
@@ -439,6 +482,14 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						// 		: false
 						// }
 					/>
+
+					{finalRatingDurationError?.type === 'finalRatingDate' && finalRatingDurationError?.helperText ? (
+						<Typography className='error-field'>
+							<ErrorIcon /> {finalRatingDurationError?.helperText}
+						</Typography>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Box>
 		</Box>
