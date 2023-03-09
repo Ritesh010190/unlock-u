@@ -19,7 +19,7 @@ import {
 } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import { LeftMenuItem } from './LeftMenuItem';
-import { CheckInsIcon, DirectReportsIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
+import { CheckInsIcon, CreateOKRIcon, DirectReportsIcon, ObjectiveIcon } from '../../config/svg/MyGoalSvg';
 import {
 	HOME,
 	ALIGNMENTMAPS,
@@ -166,7 +166,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 										onClick={(e) => handleMenuClick(e, 0, HOME)}
 										id='my-okr-link'
 									>
-										<ObjectiveIcon />
+										<CreateOKRIcon />
 										<Typography variant='h5'>
 											{props.confidenceAlertData?.isNewOkrAlert || props.confidenceAlertData?.isConfidenceAlert ? (
 												<Tooltip

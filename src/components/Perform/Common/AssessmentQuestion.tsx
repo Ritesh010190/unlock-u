@@ -45,6 +45,7 @@ export const AssessmentQuestion = (props: any) => {
 	const [canEdit, setCanEdit] = React.useState<boolean>(false);
 	const [buttonDisabled, setButtonDisabled] = React.useState<boolean>(false);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+
 	useEffect(() => {
 		if (employeeAssessment) {
 			let ratingQuestions: any = [];
@@ -218,7 +219,6 @@ export const AssessmentQuestion = (props: any) => {
 			}
 		}
 	};
-
 	return (
 		<>
 			<Box className='perform-assess-head'>
@@ -319,7 +319,8 @@ export const AssessmentQuestion = (props: any) => {
 															props.fromTeamAssessment &&
 															!props.isFinalRating &&
 															employeeAssessmentResponse.finalRatingId === 0 &&
-															index === 0 && (
+															index === 0 &&
+															props.canEditQuestionsWithRating && (
 																<OKRButton
 																	className='edit-btn'
 																	icon={<EditIcon />}
@@ -377,7 +378,9 @@ export const AssessmentQuestion = (props: any) => {
 																						question.performanceRoleLinkedFormDetailsId ===
 																							item.performanceRoleLinkedFormDetailsId && (
 																							<Box className='assessment-rating-box'>
-																								{(!props.finalSubmitted || canEdit) && questionIndex === 0 ? (
+																								{props.canEditQuestionsWithRating &&
+																								(!props.finalSubmitted || canEdit) &&
+																								questionIndex === 0 ? (
 																									<>
 																										<Rating
 																											name={
@@ -400,6 +403,8 @@ export const AssessmentQuestion = (props: any) => {
 																											</Typography>
 																										)}
 																									</>
+																								) : !props.canEditQuestionsWithRating && !props.finalSubmitted ? (
+																									<>Rating Not Done</>
 																								) : (
 																									item.ratingValue !== null && (
 																										<Typography variant='h5'>
@@ -462,7 +467,9 @@ export const AssessmentQuestion = (props: any) => {
 																								question.performanceRoleLinkedFormDetailsId ===
 																									item.performanceRoleLinkedFormDetailsId && (
 																									<>
-																										{(!props.finalSubmitted || canEdit) && questionIndex == 0 ? (
+																										{props.canEditQuestionsWithRating &&
+																										(!props.finalSubmitted || canEdit) &&
+																										questionIndex == 0 ? (
 																											<TextareaAutosize
 																												className='response-input-field'
 																												aria-label='minimum height'
@@ -490,6 +497,8 @@ export const AssessmentQuestion = (props: any) => {
 																												name={'feedback' + indexRating}
 																												value={item.ratingValue}
 																											/>
+																										) : !props.canEditQuestionsWithRating && !props.finalSubmitted ? (
+																											<>Rating Not Done</>
 																										) : (
 																											<Typography variant='h5' className='font-weight-normal'>
 																												{item.ratingValue}
@@ -516,41 +525,43 @@ export const AssessmentQuestion = (props: any) => {
 							</TableBody>
 						</Table>
 					</TableContainer>
-					<Box className='assessment-table-footer'>
-						<Box className='assessment-notes-txt'>
-							<Typography variant='h6' className='font-weight-normal'>
-								{t('assessmentNoteText')}
-							</Typography>
-						</Box>
-						{(!props.finalSubmitted || canEdit) && (
-							<Box className='assessment-footer-action'>
-								{!props.finalSubmitted && (
-									<OKRButton
-										className='btn-link'
-										icon={<DraftIcon />}
-										id={'btn-save-later'}
-										text={t('saveSubmitLater')}
-										handleClick={() => saveRating(true)}
-										disabled={buttonDisabled}
-									/>
-								)}
-								<OKRButton
-									className='btn-primary'
-									id={'btn-save'}
-									text={'Submit'}
-									handleClick={() => saveRating(false)}
-									disabled={
-										(multipleAssessResponse &&
-											multipleAssessResponse.length > 0 &&
-											multipleAssessResponse[0].employeeQuestions.filter((item: any) => {
-												return !item.ratingValue || (item.questionsType === 1 && item.ratingValue === '0');
-											}).length) ||
-										buttonDisabled
-									}
-								/>
+					{props.canEditQuestionsWithRating && (
+						<Box className='assessment-table-footer'>
+							<Box className='assessment-notes-txt'>
+								<Typography variant='h6' className='font-weight-normal'>
+									{t('assessmentNoteText')}
+								</Typography>
 							</Box>
-						)}
-					</Box>
+							{(!props.finalSubmitted || canEdit) && (
+								<Box className='assessment-footer-action'>
+									{!props.finalSubmitted && (
+										<OKRButton
+											className='btn-link'
+											icon={<DraftIcon />}
+											id={'btn-save-later'}
+											text={t('saveSubmitLater')}
+											handleClick={() => saveRating(true)}
+											disabled={buttonDisabled}
+										/>
+									)}
+									<OKRButton
+										className='btn-primary'
+										id={'btn-save'}
+										text={'Submit'}
+										handleClick={() => saveRating(false)}
+										disabled={
+											(multipleAssessResponse &&
+												multipleAssessResponse.length > 0 &&
+												multipleAssessResponse[0].employeeQuestions.filter((item: any) => {
+													return !item.ratingValue || (item.questionsType === 1 && item.ratingValue === '0');
+												}).length) ||
+											buttonDisabled
+										}
+									/>
+								</Box>
+							)}
+						</Box>
+					)}
 				</Box>
 			</Box>
 		</>

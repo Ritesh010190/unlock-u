@@ -233,6 +233,13 @@
 				&.active {
 					background-color: $color-secondary2;
 				}
+				.badge-count-details {
+					@include flex;
+					@include align-items(center);
+					.user-team-info {
+						margin-right: 5px;
+					}
+				}
 				.recognize-badge-count {
 					min-width: 22px;
 					height: 22px;

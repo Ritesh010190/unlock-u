@@ -571,7 +571,7 @@
 	table td,
 	table th,
 	table {
-		border: 1px solid $color-white;
+		border: 1px solid rgba($color-primary2, 0.5);
 		padding: 8px;
 		border-collapse: collapse;
 	}

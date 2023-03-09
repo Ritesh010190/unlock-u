@@ -13,13 +13,6 @@ import {
 } from '@material-ui/core';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-	CommittedColoredIcon,
-	FinalAssessmentIcon,
-	ManagerAssessmentIcon,
-	PerformanceIcon,
-	SelfAssessmentIcon,
-} from '../../../config/svg/AssessmentSvg';
 import { RequestOneOnOneIcon2 } from '../../../config/svg/PersonalFeedbackSvg';
 import { BottomArrowIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
@@ -85,10 +78,14 @@ export const CreatePost = (props: any) => {
 				setFocussed(true);
 				editorPrefilledData.selectedUser = [
 					{
-						label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+						...props.selectedUser,
+						label: props.selectedUser.teamId
+							? props.selectedUser.teamName
+							: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
 						value: props.selectedUser.employeeId,
 						employeeId: props.selectedUser.employeeId,
 						imagePath: props.selectedUser.imagePath,
+						teamId: props.selectedUser.teamId,
 					},
 				];
 				resetForm(editorPrefilledData);
@@ -207,10 +204,14 @@ export const CreatePost = (props: any) => {
 					let editorPrefilledData: any = {};
 					editorPrefilledData.selectedUser = [
 						{
-							label: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
+							...props.selectedUser,
+							label: props.selectedUser.teamId
+								? props.selectedUser.teamName
+								: props.selectedUser.firstName + ' ' + props.selectedUser.lastName,
 							value: props.selectedUser.employeeId,
 							employeeId: props.selectedUser.employeeId,
 							imagePath: props.selectedUser.imagePath,
+							teamId: props.selectedUser.teamId,
 						},
 					];
 					resetForm(editorPrefilledData);
@@ -301,9 +302,10 @@ export const CreatePost = (props: any) => {
 						setSelectedUser={onSelectUser}
 						formErrors={formErrors}
 						setFormErrors={setFormErrors}
-						onInputFocus={onInputFocus}
+						//onInputFocus={onInputFocus}
+						onInputFocus={() => {}}
 						focussed={focussed}
-						disabled={props.selectedUser && props.selectedUser.employeeId ? true : false}
+						disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
 					/>
 				</Box>
 			</Box>

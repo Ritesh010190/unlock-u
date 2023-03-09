@@ -873,7 +873,6 @@ export const signalRConnection = (topicName) => {
 		 * TopicRecognitionNotifications // notify bell Icon
 		 * TopicRequestOneToOne // Notify bell Icon and refresh 1-on-1 and Dashboard
 		 */
-		console.log('topicName', topicName, data, isCurrentUser);
 		if (isCurrentUser) {
 			store.dispatch(showNotification(true));
 			if (

@@ -6,8 +6,10 @@ import { OKRButton } from './OKRButton';
 import { LinkDeleteIcon } from '../../config/svg/CommonSvg';
 import { WhatsNewPopupIcon } from '../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
-import { getUserVersion, updateGetUserVersion } from '../../action/common';
+import { getUserVersion, updateGetUserVersion, updateUserForceLogout } from '../../action/common';
 import { useLocation } from 'react-router-dom';
+import { clearLocalStorage, getLocalStorageItem } from '../../services/StorageService';
+import { AZURE_LOGOUTURI } from '../../config/constant';
 
 export const WhatsNewAlert: React.FC<any> = (props) => {
 	const location = useLocation();
@@ -22,6 +24,33 @@ export const WhatsNewAlert: React.FC<any> = (props) => {
 		// userVersion?.isVersionVisible &&
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [location]);
+
+	/** Force logout */
+	useEffect(() => {
+		if (userVersion?.isForceLogout) {
+			//update force logout flag
+			const tenantData: any = JSON.parse(getLocalStorageItem('TenantData') || '{}');
+			const requestParam = {
+				tenantId: tenantData.tenantId,
+				emailId: tenantData.userEmail,
+				isForceLogout: false,
+			};
+			dispatch(updateUserForceLogout(requestParam));
+
+			//Clear local storage and logout
+			setTimeout(function () {
+				const isAzureLogout = getLocalStorageItem('isAzureLogout');
+				const isDBLogout = getLocalStorageItem('isSSO');
+				if (isDBLogout === 'false') {
+					window.location.href = window.location.origin + '/logout';
+				} else {
+					window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
+				}
+				clearLocalStorage();
+				sessionStorage.clear();
+			}, 3000);
+		}
+	}, [userVersion]);
 
 	useEffect(() => {
 		if (userVersion?.isVersionVisible) {
