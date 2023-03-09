@@ -77,7 +77,7 @@ export const PerformTabs: React.FC<any> = (props) => {
 					{...a11yProps(1)}
 				/>
 			)}
-			<Tab
+			{/* <Tab
 				label={
 					<>
 						<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
@@ -85,7 +85,7 @@ export const PerformTabs: React.FC<any> = (props) => {
 				}
 				value={2}
 				{...a11yProps(2)}
-			/>
+			/> */}
 		</Tabs>
 	);
 };

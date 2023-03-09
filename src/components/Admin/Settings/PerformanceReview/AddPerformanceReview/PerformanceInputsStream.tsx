@@ -414,6 +414,9 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<Typography>{t('finalRatingLabel')}</Typography>
 				</Box>
 				<Box className='setting-user-action'>
+					<Typography className='equal' component={'span'} variant='h2'>
+						=
+					</Typography>
 					<FormControlLabel control={<></>} label={t('finalRatingLabel')} />
 					<Box className='setting-des'>
 						{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
@@ -484,7 +487,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					/>
 
 					{finalRatingDurationError?.type === 'finalRatingDate' && finalRatingDurationError?.helperText ? (
-						<Typography className='error-field'>
+						<Typography className='error-field final-error-field'>
 							<ErrorIcon /> {finalRatingDurationError?.helperText}
 						</Typography>
 					) : (
