@@ -1,24 +1,33 @@
 import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
+import { Box, FormControlLabel, Typography, TextField, InputAdornment, Avatar } from '@material-ui/core';
 import { OrgChart } from './TreeC10';
-
 import { Checkbox } from '@material-ui/core';
 import CustomNodeContent from './customNodeContent';
 import CustomExpandButton from './customExpandButton';
 import { CheckedIcon, BorderCheckboxIcon } from '../../config/svg/formElementIcons';
+import { AlignmentMapTabPanel, AlignmentMapTabs } from './AlignmentMapTabs';
+import { useTranslation } from 'react-i18next';
+import '../../styles/pages/alignmentmap-chart/alignmentmap-chart.scss';
+import { SearchIcon } from '../../config/svg/CommonSvg';
+import { Visibility } from '../../config/svg/ProfileSvg';
+import { OKRButton } from '../Common/OKRButton';
+import { BackArrow } from '../../config/svg/GlobalSvg';
 
 const styles = {
 	orgChart: {
 		height: 'calc(100vh - 60px)',
-		backgroundColor: '#eaeaea',
+		//backgroundColor: '#eaeaea',
 	},
 };
 
-const OrganizationalChart = (props) => {
+const AlignmentMapChart = (props) => {
 	const d3Container = useRef(null);
+	const { t } = useTranslation();
 	const [cardShow, setCardShow] = useState(false);
 	const [virtualLink, setVirtualLink] = useState(false);
 	const [treeType, setTreeType] = useState('top');
 	const [treeData, setTreeData] = useState([]);
+	const [tabValue, setTabValue] = useState(0);
 	let chart;
 	useEffect(() => {
 		setTreeData(props.data);
@@ -94,20 +103,70 @@ const OrganizationalChart = (props) => {
 			renderTree(newChartData, 'left', true, treeD.id);
 		}
 	};
+	const handleTabChange = (event, newValue) => {
+		setTabValue(newValue);
+	};
 	return (
 		<>
-			<Checkbox
-				checkedIcon={<CheckedIcon />}
-				icon={<BorderCheckboxIcon />}
-				checked={virtualLink}
-				onChange={(e) => {
-					const { checked } = e?.target;
-					setVirtualLink(checked || false);
-				}}
-			/>
-			<div style={styles.orgChart} ref={d3Container}></div>
+			<Box className='alignment-chart-head'>
+				<Box className='col-left'>
+					<AlignmentMapTabs {...props} handleTabChange={handleTabChange} tabValue={tabValue} />
+				</Box>
+				<Box className='col-right'>
+					<Box className='visible-link-filter'>
+						<Typography className='label-txt'>
+							<Visibility /> {t('visibleLabel')}:
+						</Typography>
+						<FormControlLabel
+							control={
+								<Checkbox
+									name='isVirtualLink'
+									icon={<BorderCheckboxIcon />}
+									checkedIcon={<CheckedIcon />}
+									id={'is-virtual-link'}
+								/>
+							}
+							label={t('virtualLinksLabel')}
+						/>
+						<FormControlLabel
+							control={
+								<Checkbox name='isTeam' icon={<BorderCheckboxIcon />} checkedIcon={<CheckedIcon />} id={'is-team'} />
+							}
+							label={t('teamLabel')}
+						/>
+					</Box>
+					<Box className='user-search'>
+						<TextField
+							className='search-text-field'
+							id='user-src-field'
+							placeholder={t('searchPeopleText')}
+							fullWidth
+							//value={searchValue}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										<SearchIcon />
+									</InputAdornment>
+								),
+							}}
+						/>
+					</Box>
+				</Box>
+			</Box>
+			<Box className='alignment-chart-content'>
+				<AlignmentMapTabPanel value={tabValue} index={0}>
+					<Box className='alignment-logged-in-profile'>
+						<OKRButton className='view-all-okr' icon={<BackArrow />} text={'View all OKRs'} />
+						<Avatar>SG</Avatar>
+					</Box>
+					<div style={styles.orgChart} ref={d3Container}></div>
+				</AlignmentMapTabPanel>
+				<AlignmentMapTabPanel value={tabValue} index={1}>
+					Team OKR
+				</AlignmentMapTabPanel>
+			</Box>
 		</>
 	);
 };
 
-export default OrganizationalChart;
+export default AlignmentMapChart;

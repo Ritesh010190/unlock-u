@@ -1,0 +1,293 @@
+@import '../../../styles/sass-utils/variables';
+
+/**alignment chart head css start here**/
+.alignment-chart-head {
+	@include flex;
+	@include align-items(center);
+	@include justify-content(space-between);
+	position: relative;
+	&::after {
+		content: '';
+		width: 100%;
+		height: 1px;
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		border-bottom: 1.4px solid rgba($color-input-field, 0.5);
+		opacity: 0.5;
+	}
+	.col-left {
+		.okr-tabs {
+			min-height: 50px !important;
+			.MuiTab-root {
+				font-size: $font-size-h5;
+				line-height: $line-height3;
+				font-weight: normal;
+				min-height: 50px;
+				padding: 6px 0;
+				&:first-child {
+					margin-left: 0px;
+				}
+				.arrowIcon {
+					padding: 0 5px;
+					svg {
+						width: 8px;
+						height: 8px;
+						margin: 0px;
+						path {
+							stroke-width: 2px;
+							stroke: $color-primary2;
+						}
+					}
+				}
+			}
+		}
+	}
+	.col-right {
+		@include flex;
+		@include align-items(center);
+		.user-search {
+			margin-left: 10px;
+			.MuiInputBase-root {
+				background: $color-bg-filterbtn;
+				min-width: 170px;
+				.MuiInputBase-input {
+					font-size: $font-size-h5;
+					line-height: $line-height3;
+				}
+			}
+		}
+	}
+	.visible-link-filter {
+		@include flex;
+		@include align-items(center);
+		@include border-radius(44px);
+		padding: 0px 20px;
+		background: $color-bg-filterbtn;
+		border: 1.4px solid $color-border-tile;
+		.label-txt {
+			margin-right: 15px;
+			@include flex;
+			@include align-items(center);
+			svg {
+				width: 14px;
+				height: 14px;
+				margin-right: 5px;
+			}
+		}
+		.MuiTypography-body1 {
+			font-size: $font-size-h5;
+			line-height: $line-height2;
+		}
+		.MuiFormControlLabel-root {
+			&:last-child {
+				margin-right: 0px;
+			}
+			.MuiButtonBase-root {
+				padding: 7px;
+			}
+		}
+	}
+}
+.alignment-chart-content {
+	margin-top: 25px;
+	.alignment-logged-in-profile {
+		text-align: center;
+		margin-bottom: 15px;
+		position: relative;
+		.view-all-okr {
+			background: rgba($color-white, 0.5);
+			border: 1px solid $color-border-tile;
+			font-size: $font-size-h6;
+			line-height: $line-height5;
+			font-weight: $font-weight-bold;
+			color: $color-primary1;
+			@include border-radius(100px);
+			position: absolute;
+			top: -40px;
+			left: 50%;
+			margin-left: -50px;
+			svg {
+				margin-right: 5px;
+				width: 14px;
+				height: 14px;
+				display: block;
+				margin-top: 2px;
+				path {
+					fill: $color-primary1;
+				}
+			}
+			&:hover {
+				background: rgba($color-white, 1);
+			}
+		}
+		.MuiAvatar-root {
+			width: 40px;
+			height: 40px;
+			margin: 0 auto;
+			font-size: $font-size-h5;
+		}
+	}
+}
+
+/**alignment okr card css start here**/
+.alignment-okr-card {
+	border: 1.4px solid $color-border-tile;
+	background: $color-white;
+	@include border-radius(6px);
+	.card-top {
+		padding: 15px;
+	}
+	.card-bottom {
+		padding: 0px 5px 5px 5px;
+	}
+	.okr-title {
+		margin-bottom: 15px;
+	}
+
+	/**team avatar start here**/
+	.teams-avatars {
+		@include flex;
+		margin-bottom: 15px;
+		&.teams-chips {
+			margin-top: 0;
+			.MuiChip-root {
+				height: 20px;
+				padding: 0;
+				@include border-radius(12px);
+				border: 1.4px solid $color-bg-teamstag;
+				color: $color-tags;
+				background: $color-bg-info;
+				margin-right: 5px;
+				.MuiChip-label {
+					padding-left: 5px;
+					padding-right: 5px;
+					font-size: $font-size-subtitle2;
+					line-height: $line-height3;
+				}
+			}
+			.MuiChip-icon {
+				margin-left: 6px;
+				margin-right: -1px;
+				width: 8px;
+				height: 8px;
+			}
+		}
+	}
+
+	/**progress css start here**/
+	.alignment-card-progress {
+		.kr-progress-slider {
+			@include flex;
+			@include align-items(baseline);
+			.MuiSlider-thumb {
+				display: none;
+			}
+			.progress-timestamp-info {
+				width: 35px;
+				@include flex;
+				@include justify-content(flex-end);
+				margin: 3px 5px 3px 0;
+				h5 {
+					color: $color-threshold;
+					sup {
+						font-size: $font-size-h6;
+						line-height: 12px;
+						vertical-align: super;
+					}
+				}
+			}
+
+			.MuiSlider-root {
+				padding: 0;
+				width: calc(100% - 35px);
+				min-width: 152px;
+				height: 7px;
+				display: block;
+				margin: 3px 0;
+				@include border-radius(7px);
+				overflow: hidden;
+				.MuiSlider-rail {
+					height: 7px;
+					opacity: 1;
+					background: $color-not-started;
+					@include border-radius(7px);
+				}
+				.MuiSlider-track {
+					height: 7px;
+					@include border-radius(7px);
+				}
+				.Mui-disabled {
+					display: none;
+				}
+			}
+		}
+	}
+
+	/**Kr List css start here**/
+	.kr-list {
+		@include flex;
+		@include flex-direction(column);
+
+		.kr-list-item {
+			margin-top: 5px;
+			background: $color-bg-tag;
+			@include border-radius(6px);
+			padding: 3px 3px 3px 8px;
+			@include flex;
+			@include align-items(center);
+			@include justify-content(space-between);
+			position: relative;
+			.kr-col2,
+			.kr-col3 {
+				@include flex;
+				@include align-items(center);
+			}
+			.kr-col1 {
+				width: calc(100% - 170px);
+			}
+			.kr-col2 {
+				width: 55px;
+				margin: 0 14px;
+			}
+			.kr-col3 {
+				width: 82px;
+				@include justify-content(flex-end);
+				.alignment-card-confidence {
+					margin-right: 10px;
+					svg {
+						width: 24px;
+						height: 24px;
+					}
+				}
+			}
+			.blue-count-circle {
+				width: 16px;
+				height: 16px;
+				@include border-radius(50%);
+				background: $color-primary1;
+				color: $color-white;
+				font-weight: normal;
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+				margin-left: 5px;
+			}
+			.progress-value {
+				min-width: 45px;
+				height: 24px;
+				background: $color-bg-krscore;
+				border: 1px solid $color-border-krscore;
+				box-sizing: border-box;
+				@include border-radius(6px);
+				color: $color-lagging;
+				font-weight: $font-weight-bold;
+				padding: 0.125em 0.4375em;
+				margin: 0;
+				@include flex;
+				@include align-items(center);
+				@include justify-content(center);
+			}
+		}
+	}
+}

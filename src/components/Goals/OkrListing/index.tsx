@@ -51,7 +51,8 @@ import Header from '../../../containers/Header';
 // import { Poc1Chart } from '../../POC1/Poc1Chart';
 import POC from '../../../containers/POC';
 import employees from '../../POC1/data-js';
-import OrganizationalChart from '../../POC1/OrgChart1';
+import AlignmentMapChart from '../../POC1/AlignmentMapChart';
+
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -2412,7 +2413,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 							<OkrTabPanel value={tabValue} index={7}>
 								<Box className='pad-container'>
-									<OrganizationalChart data={employees} />
+									<AlignmentMapChart data={employees} />
 								</Box>
 							</OkrTabPanel>
 						</>

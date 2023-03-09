@@ -13,10 +13,10 @@ export const ProgressBar: React.FC<any> = (props) => {
 	});
 	return (
 		<Fragment>
-			<Box className={`kr-progress orphan-kr-progress`}>
+			<Box className={`kr-progress`}>
 				<Box className='kr-progress-slider'>
 					<Box className='progress-timestamp-info'>
-						<Typography variant='h2'>
+						<Typography variant='h5'>
 							{score}
 							<sup>%</sup>
 						</Typography>

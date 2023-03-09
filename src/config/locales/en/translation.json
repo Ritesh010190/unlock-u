@@ -1396,5 +1396,7 @@
 	"noteLaunchSubHead":"Both the participants in 1-on-1 will be able to see each other's tasks and notes, expect the private note.",
 	"alertLaunchEdit":"Are you sure you want to relaunch the meeting or edit the meeting notes?",
 	"alertLaunchStart":"Are you sure you want to start the meeting?",
-	"badgeMsgText":"Add a badge to make your post more personalized (Optional)"
+	"badgeMsgText":"Add a badge to make your post more personalized (Optional)",
+	"virtualLinksLabel":"Virtual Links",
+	"visibleLabel":"Visible"
 }

@@ -145,7 +145,8 @@
 		}
 	}
 	&.popper-okr-menu,
-	&.tabs-dropdown-menu {
+	&.tabs-dropdown-menu,
+	&.tabs-dropdown-type1 {
 		margin-left: -95px;
 		margin-top: 5px;
 		z-index: 9990;
@@ -218,6 +219,36 @@
 							max-width: 14px;
 							max-height: 14px;
 						}
+					}
+					&:hover {
+						background: $color-hover;
+					}
+				}
+			}
+		}
+		.MuiPaper-root {
+			&::after,
+			&:before {
+				left: 142px;
+			}
+		}
+	}
+	&.tabs-dropdown-type1 {
+		margin-left: -122px;
+		max-width: 200px;
+		.MuiPaper-root {
+			ul {
+				li {
+					padding: 0.625em;
+					.MuiListItemAvatar-root {
+						min-width: 14px;
+						svg {
+							max-width: 14px;
+							max-height: 14px;
+						}
+					}
+					&:hover {
+						background: $color-hover;
 					}
 				}
 			}
