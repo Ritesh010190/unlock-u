@@ -460,8 +460,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										<Box className='contributordetails-right'>
 											<Typography variant='h6'>{t('notSubmitted')}</Typography>
 										</Box>
-									) : (
+									) : props.viewType !== 'okrList' ? (
 										getScoreDetails(loginUserAvatar)
+									) : (
+										<></>
 									)}
 								</MenuItem>
 							)}
