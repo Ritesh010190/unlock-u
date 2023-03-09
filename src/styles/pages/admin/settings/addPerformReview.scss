@@ -83,6 +83,9 @@
 				line-height: $line-height4;
 				margin-left: 9px;
 			}
+			&:last-child {
+				margin-bottom: 0px;
+			}
 		}
 		.visibility-settings-blue-box {
 			background: $color-bg-form;
@@ -96,6 +99,11 @@
 	&.perform-visibility {
 		.information-message {
 			top: 72px;
+		}
+		&.information-selected {
+			.perform-card-head {
+				margin-bottom: 50px;
+			}
 		}
 	}
 }

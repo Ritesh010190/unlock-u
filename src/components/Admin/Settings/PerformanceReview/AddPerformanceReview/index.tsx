@@ -919,7 +919,11 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setFinalRatingDurationError={setFinalRatingDurationError}
 							/>
 						</Box>
-						<Box className={`perform-card perform-input-stream perform-visibility`}>
+						<Box
+							className={`perform-card perform-input-stream perform-visibility ${
+								isAssessmentVisibilitySettingSelected ? 'information-selected' : ''
+							}`}
+						>
 							<Box className='perform-card-head'>
 								<Box>
 									<Typography>{t('performVisibilitySettings')}</Typography>
