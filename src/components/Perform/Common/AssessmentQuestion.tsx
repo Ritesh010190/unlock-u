@@ -28,6 +28,7 @@ import { Enums } from '../../../config/enums';
 import { resetTeamAssessmentList, saveMultipleEmployeesRating, saveSelfAssessment } from '../../../action/perform';
 import _ from 'lodash';
 import { CancelIcon } from '../../../config/svg/Action';
+import { getLocalStorageItem } from '../../../services/StorageService';
 import { getOkrMasterData } from '../../../action/myGoal';
 
 export const AssessmentQuestion = (props: any) => {
@@ -43,6 +44,7 @@ export const AssessmentQuestion = (props: any) => {
 	const { performanceCycle, performanceAlert } = useSelector((state: any) => state.performReducer);
 	const [canEdit, setCanEdit] = React.useState<boolean>(false);
 	const [buttonDisabled, setButtonDisabled] = React.useState<boolean>(false);
+	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
 	useEffect(() => {
 		if (employeeAssessment) {
@@ -245,16 +247,18 @@ export const AssessmentQuestion = (props: any) => {
 						<></>
 					)}
 				</Box>
-				<Box className='perform-assess-head-right'>
-					<Link
-						className='help-doc'
-						id='help-document'
-						target='_blank'
-						href='https://unlockokrblobcdnprod.azureedge.net/common/PSC_Launch.pdf'
-					>
-						{t('helpDocument')}
-					</Link>
-				</Box>
+				{tenantData.tenantId === '66f0a6ae-1457-4b6f-a197-1bebd770bbdf' && (
+					<Box className='perform-assess-head-right'>
+						<Link
+							className='help-doc'
+							id='help-document'
+							target='_blank'
+							href='https://unlockokrblobcdnprod.azureedge.net/common/PSC_Launch.pdf'
+						>
+							{t('helpDocument')}
+						</Link>
+					</Box>
+				)}
 			</Box>
 			<Box className='perform-assess-content-area'>
 				<Box className='assessment-ques-list-area self-assessment-list'>
