@@ -48,6 +48,8 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		setAllTasks,
 		allTasks,
 		canCheckInEdit,
+		setIsNewTaskEdited,
+		setIsTaskEdited,
 	} = props;
 	const { t } = useTranslation();
 	const [openKrList, setOpenKrList] = useState<boolean>(false);
@@ -68,9 +70,9 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 	const [isKRLinked, setIsKRLinked] = useState<boolean>(false);
 	const inputRef: any = useRef(null);
 
-	useEffect(() => {
-		dispatch(getKrListing());
-	}, [props.dashboardCurrentTab]);
+	// useEffect(() => {
+	// 	dispatch(getKrListing());
+	// }, [props.dashboardCurrentTab]);
 
 	useEffect(() => {
 		if (krList.length) {
@@ -105,6 +107,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		setLinkedKr({});
 		setKrListing(krListingCopy);
 		setOpenKrList(false);
+		setIsNewTaskEdited(false);
 	};
 
 	const handleCompleteTask = async (e: any, task: any) => {
@@ -133,6 +136,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		props.showLoader(false);
 		if (Boolean(taskCompleteResponse) && taskCompleteResponse.data.status === 200) {
 			showApiMsgs(t('taskUpdate'), 'success');
+			setIsDataSaving(false);
 			// getAllTask();
 		}
 	};
@@ -151,6 +155,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		let updateTaskResponse = await props.updateTask(data);
 		props.showLoader(false);
 		if (Boolean(updateTaskResponse) && updateTaskResponse.data.status === 200) {
+			setIsTaskEdited(false);
 			showApiMsgs(t('taskUpdate'), 'success');
 			props.fetchCheckInData();
 			let updateTask = tasksCopy.map((item: any) => {
@@ -160,12 +165,14 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				return item;
 			});
 			setAllTasks(updateTask);
+			setIsDataSaving(false);
 		} else {
 			const responseAPI = updateTaskResponse.data.messageList;
 			const keys = Object.keys(responseAPI);
 			const messages = keys.map((item) => responseAPI[item]);
 			showApiMsgs(`${messages} `, 'error');
 			setIsDataSaving(false);
+			setIsTaskEdited(false);
 		}
 	};
 
@@ -222,6 +229,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			}
 		}
 		setAllTasks(tasksCopy);
+		setIsTaskEdited(true);
 	};
 
 	const handleCancelUpdate = (e: any, index: number) => {
@@ -237,6 +245,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			task.disabled = false;
 		});
 		setAllTasks(tasksCopy);
+		setIsTaskEdited(false);
 	};
 
 	const handleAddNewTask = async () => {
@@ -256,16 +265,20 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		const response = await props.postNewTask(newTask);
 		props.showLoader(false);
 		if (Boolean(response) && response.data.status === 200) {
+			setIsNewTaskEdited(false);
 			showApiMsgs(t('taskAdded'), 'success');
 			setTaskText('');
+			setIsDataSaving(false);
 			props.isCheckinSubmitted();
 			props.fetchCheckInData();
+			props.getCheckInDates();
 		} else {
 			const responseAPI = response.data.messageList;
 			const keys = Object.keys(responseAPI);
 			const messages = keys.map((item) => responseAPI[item]);
 			showApiMsgs(`${messages} `, 'error');
 			setIsDataSaving(false);
+			setIsNewTaskEdited(false);
 		}
 	};
 
@@ -288,6 +301,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 		const deleteTaskResponse = await props.deleteTask(data);
 		if (Boolean(deleteTaskResponse) && deleteTaskResponse.data.status === 200) {
 			props.showLoader(false);
+			setIsDataSaving(false);
 			setDeleteSelected({});
 			setOpenDeleteDialog({
 				...openDeleteDialog,
@@ -298,6 +312,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 			props.fetchCheckInData();
 		} else {
 			showApiMsgs(t('someErrorOccurred'), 'error');
+			setIsDataSaving(false);
 		}
 	};
 
@@ -396,6 +411,7 @@ export const WeeklyTasks: React.FC<any> = (props) => {
 				message: t('taskUnsavedChanges'),
 			});
 		} else {
+			setIsNewTaskEdited(true);
 			setEditorText(value);
 			if (value.slice(-1) === '/' || (!linkedKr?.goalKeyId && value.includes('/'))) {
 				setOpenKrList(true);

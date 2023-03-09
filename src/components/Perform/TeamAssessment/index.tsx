@@ -67,6 +67,7 @@ export const TeamsAssessment = (props: any) => {
 		teamAssessmentResponseStatus,
 	} = useSelector((state: any) => state.performReducer);
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
+
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
@@ -540,6 +541,7 @@ export const TeamsAssessment = (props: any) => {
 																			checked={handleAllChecked()}
 																			onChange={onSelectAllClick}
 																			inputProps={{ 'aria-label': 'select Name' }}
+																			disabled={performanceCycle?.isCycleCompleted}
 																		/>
 																	}
 																	label=''
@@ -656,7 +658,7 @@ export const TeamsAssessment = (props: any) => {
 																						checked={user?.isChecked === undefined ? false : user?.isChecked}
 																						onChange={(e) => onUserSelect(e, index)}
 																						key={index}
-																						disabled={user.finalRatingId > 0}
+																						disabled={user.finalRatingId > 0 || performanceCycle?.isCycleCompleted}
 																					/>
 																				}
 																				label=''
@@ -735,23 +737,38 @@ export const TeamsAssessment = (props: any) => {
 																					{user.isManagerAssessmentCompleted ? (
 																						<>
 																							<Typography>{user.managerAssessmentScore}</Typography>
-																							{user.finalRatingId === 0 && (
-																								<OKRButton
-																									className={'btn-link edit-button'}
-																									text={t('editLabel')}
-																									handleClick={(e: any) => {
-																										teamTakeAssessment(e, user);
-																									}}
-																								/>
-																							)}
+																							{user.finalRatingId === 0 &&
+																								(performanceCycle?.isCycleCompleted ? (
+																									<OKRButton
+																										className={'btn-link edit-button'}
+																										text={t('showBtn')}
+																										handleClick={(e: any) => {
+																											teamTakeAssessment(e, user);
+																										}}
+																									/>
+																								) : (
+																									<OKRButton
+																										className={'btn-link edit-button'}
+																										text={t('editLabel')}
+																										handleClick={(e: any) => {
+																											teamTakeAssessment(e, user);
+																										}}
+																									/>
+																								))}
 																						</>
 																					) : (
 																						<OKRButton
-																							className={'btn-link'}
+																							className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
 																							text={t('takeAssessment')}
+																							buttonType={
+																								performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null
+																							}
 																							handleClick={(e: any) => {
 																								teamTakeAssessment(e, user);
 																							}}
+																							icon={''}
+																							title={'Cannot take assessment as the performance cycle is over'}
+																							disabled={performanceCycle?.isCycleCompleted}
 																						/>
 																					)}
 																				</>
@@ -773,11 +790,19 @@ export const TeamsAssessment = (props: any) => {
 																					{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
 																						user.finalRatingId <= 0 ? (
 																							<OKRButton
-																								className={'btn-link'}
-																								text={t('takeFinalAssessment')}
 																								handleClick={(e: any) => {
 																									teamTakeAssessment(e, user, true);
 																								}}
+																								className={`${
+																									performanceCycle?.isCycleCompleted && 'grey-btn'
+																								} btn-link`}
+																								text={t('takeFinalAssessment')}
+																								buttonType={
+																									performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null
+																								}
+																								icon={''}
+																								title={'Cannot take assessment as the performance cycle is over'}
+																								disabled={performanceCycle?.isCycleCompleted}
 																							/>
 																						) : (
 																							<>
@@ -854,7 +879,7 @@ export const TeamsAssessment = (props: any) => {
 											<></>
 										)}
 									</TableContainer>
-									{showNote && (
+									{showNote && !performanceCycle?.isCycleCompleted && (
 										<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 											<Box className='note-box'>
 												<Typography variant='h6' className='font-weight-normal'>

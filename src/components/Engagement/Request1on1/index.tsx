@@ -375,10 +375,16 @@ export const Request1on1 = (props: any) => {
 			setIsFormEdited(false);
 		} else if (type === 'launch') {
 			const requestPayload = { ...formData, isQuickLaunch: true };
-			setOneToOneTitleError(staticErrorObject);
-			setOneToOneUserError(staticErrorObject);
-			handleSubmitOneOnOneRequest(type, requestPayload, requestOneOnOneDrawer?.type);
-			setIsFormEdited(false);
+			setModalProps({
+				open: true,
+				type: 'drawerStartLaunch',
+				message: t('alertLaunchStart'),
+				details: { type: type, requestPayload: requestPayload, requestType: requestOneOnOneDrawer?.type },
+			});
+			// setOneToOneTitleError(staticErrorObject);
+			// setOneToOneUserError(staticErrorObject);
+			// handleSubmitOneOnOneRequest(type, requestPayload, requestOneOnOneDrawer?.type);
+			// setIsFormEdited(false);
 		} else {
 			if (isFormEdited) {
 				setModalProps({
@@ -451,13 +457,17 @@ export const Request1on1 = (props: any) => {
 				// const messages = keys.map((item) => messageList[item]);
 
 				// Make Get List API call
-				genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
-				setRequestOneOnOneDrawer({ open: false, type: '' });
-				setFormData(staticData);
+				// genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
+				// setRequestOneOnOneDrawer({ open: false, type: '' });
+				// setFormData(staticData);
 				setOpenLaunchForm({ open: false, type: '', details: null });
 				if (type === 'launch') {
 					handleDirectLaunchClick(type, response?.data?.entity, requestType);
 				} else {
+					genericRequestOneOnOneGetCall(1, '', '', [], pageSize, 0, 0);
+					setRequestOneOnOneDrawer({ open: false, type: '' });
+					setFormData(staticData);
+					setOpenLaunchForm({ open: false, type: '', details: null });
 					const message =
 						requestType === 'Add' || requestType === 'Direct'
 							? '1-on-1 request has been sent successfully'
@@ -509,6 +519,7 @@ export const Request1on1 = (props: any) => {
 				setLoader(false);
 			}
 		} else {
+			setRequestOneOnOneDrawer({ open: false, type: '' });
 			setFormData(staticData);
 			setLoader(false);
 			console.log('No RequestType Found');
@@ -619,6 +630,7 @@ export const Request1on1 = (props: any) => {
 		return details;
 	};
 	const handleClickRequestOneOnOneLaunch = async (e: any, record: any) => {
+		setModalProps({ open: false, type: '', message: '', details: '' });
 		try {
 			if (record && record?.oneToOneDetailId) {
 				setLoader(true);
@@ -653,6 +665,8 @@ export const Request1on1 = (props: any) => {
 				type: 'Launch',
 				details: { ...details, isTaskAddUpdated: false },
 			});
+			setRequestOneOnOneDrawer({ open: false, type: '' });
+			setFormData(staticData);
 		} catch (error) {
 			console.error(error);
 			setOpenLaunchForm({
@@ -662,7 +676,24 @@ export const Request1on1 = (props: any) => {
 			});
 		}
 	};
+	const handleClickStartLaunch = (e: any, record: any) => {
+		setModalProps({
+			open: true,
+			type: 'requestStartLaunch',
+			message: t('alertLaunchStart'),
+			details: record,
+		});
+	};
+	const handleClickEditLaunch = (e: any, record: any) => {
+		setModalProps({
+			open: true,
+			type: 'requestEditLaunch',
+			message: t('alertLaunchEdit'),
+			details: record,
+		});
+	};
 	const handleClickRequestOneOnOneEditLaunch = async (e: any, record: any) => {
+		setModalProps({ open: false, type: '', message: '', details: '' });
 		try {
 			setLoader(true);
 			const details = await getNotesAndTaskDetails(record);
@@ -723,6 +754,20 @@ export const Request1on1 = (props: any) => {
 				setIsFormEdited(false);
 
 				setModalProps({ open: false, type: '', message: '', details: '' });
+			} else if (modalProps?.type === 'requestEditLaunch') {
+				handleClickRequestOneOnOneEditLaunch(e, modalProps?.details);
+			} else if (modalProps?.type === 'requestStartLaunch') {
+				handleClickRequestOneOnOneLaunch(e, modalProps?.details);
+			} else if (modalProps?.type === 'drawerStartLaunch') {
+				setModalProps({ open: false, type: '', message: '', details: '' });
+				setOneToOneTitleError(staticErrorObject);
+				setOneToOneUserError(staticErrorObject);
+				handleSubmitOneOnOneRequest(
+					modalProps?.details.type,
+					modalProps?.details.requestPayload,
+					modalProps?.details.requestType
+				);
+				setIsFormEdited(false);
 			}
 		} else {
 			setOneToOneUserError(staticErrorObject);
@@ -1412,6 +1457,8 @@ export const Request1on1 = (props: any) => {
 											handleClickRequestOneOnOneDelete={handleClickRequestOneOnOneDelete}
 											handleClickRequestOneOnOneLaunch={handleClickRequestOneOnOneLaunch}
 											handleClickRequestOneOnOneEditLaunch={handleClickRequestOneOnOneEditLaunch}
+											handleClickEditLaunch={handleClickEditLaunch}
+											handleClickStartLaunch={handleClickStartLaunch}
 										/>
 									) : (
 										<Box className='user-no-record'>
@@ -1442,6 +1489,7 @@ export const Request1on1 = (props: any) => {
 												handleRequestOneOnOneCall={handleRequestOneOnOneCall}
 												handleQuickLaunchCall={handleQuickLaunchCall}
 												handleEmployeeClick={handleEmployeeClick}
+												handleClickStartLaunch={handleClickStartLaunch}
 											/>
 										</Box>
 									</Box>
@@ -1546,7 +1594,7 @@ export const Request1on1 = (props: any) => {
 					}
 					isSaveButtonVisible={true}
 					isSaveButtonDisabled={loader}
-					isDraftButtonDisabled={loader}
+					isDraftButtonDisabled={formData?.requestedTo === 0 ? true : loader}
 					//drawerClassName={'main-drawer-panel main-drawer-titlepanel'}
 					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
