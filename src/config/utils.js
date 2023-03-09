@@ -1189,8 +1189,6 @@ export const validatePassword = (value) => {
 	return value && value.match(PASSWORD_REGEX) ? true : false;
 };
 
-<<<<<<< HEAD
-=======
 export const getCryptoToken = () => {
 	let key = CryptoJS.enc.Utf8.parse('aB8978GGjkio02K4');
 	let iv = CryptoJS.enc.Utf8.parse('huI5K8o90Lhn4Jel');
@@ -1207,7 +1205,6 @@ export const getLastParamFromCurrentUrl = () => {
 	return window.location.href.substring(window.location.href.lastIndexOf('/') + 1);
 };
 
->>>>>>> e8a9e85d20e02350da59778047757d304b68b327
 export const getPerformanceRatings = (performanceRating, ratingValue) => {
 	if (performanceRating && ratingValue) {
 		const ratingsDetails =
