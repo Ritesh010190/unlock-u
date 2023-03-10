@@ -179,7 +179,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			!Boolean(performanceFormData?.isVisibleIfFinalCompleted) &&
 			!Boolean(performanceFormData?.isVisibleOnlyFinalIfFinalCompleted)
 		) {
-			isVisibleErrorInfo = true;
+			// isVisibleErrorInfo = true;
 		}
 		totalValue = Math.round(totalValue);
 		setTotalValueCount(totalValue);
@@ -288,6 +288,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			}
 			if (updatedData?.isThreeSixtyEnabled) {
 				count = count + 1;
+				updatedData.isVisibleThreeSixtyCompleted = true;
+			} else {
+				updatedData.isVisibleThreeSixtyCompleted = false;
 			}
 
 			if (count !== 0) {
@@ -696,12 +699,10 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				managerRatingEndDate: managerEndDate ? formatFeedbackDate(managerEndDate) : null,
 				finalRatingStartDate: finalStartDate ? formatFeedbackDate(finalStartDate) : null,
 				finalRatingEndDate: finalEndDate ? formatFeedbackDate(finalEndDate) : null,
-				isVisibleIfEachCompleted: performanceFormData?.isVisibleIfEachCompleted || true,
+				isVisibleIfEachCompleted: performanceFormData?.isVisibleIfEachCompleted || false,
 				isVisibleIfFinalCompleted: performanceFormData?.isVisibleIfFinalCompleted || false,
 				isVisibleOnlyFinalIfFinalCompleted: performanceFormData?.isVisibleOnlyFinalIfFinalCompleted || false,
-				isVisibleThreeSixtyCompleted: performanceFormData?.isThreeSixtyEnabled
-					? true
-					: performanceFormData?.isVisibleThreeSixtyCompleted || false,
+				isVisibleThreeSixtyCompleted: performanceFormData?.isVisibleThreeSixtyCompleted || false,
 			};
 			if (type === 'Edit' && editableDetails) {
 				requestPayload.performanceCycleId = editableDetails?.performanceCycleId || 0;
@@ -919,11 +920,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								setFinalRatingDurationError={setFinalRatingDurationError}
 							/>
 						</Box>
-						<Box
-							className={`perform-card perform-input-stream perform-visibility ${
-								isAssessmentVisibilitySettingSelected ? 'information-selected' : ''
-							}`}
-						>
+						<Box className={`perform-card perform-input-stream perform-visibility`}>
 							<Box className='perform-card-head'>
 								<Box>
 									<Typography>{t('performVisibilitySettings')}</Typography>
@@ -931,7 +928,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 							{isAssessmentVisibilitySettingSelected ? (
-								<InformationMessage messageText={'Need to select any one from 2nd and 3rd option.'} icon={true} />
+								<InformationMessage messageText={t('visibilitySettingError')} icon={true} />
 							) : (
 								<></>
 							)}
@@ -941,9 +938,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 										control={
 											<Switch
 												name='isVisibleIfEachCompleted'
-												disabled={
-													type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
-												}
+												// disabled={
+												// 	type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
+												// }
 												checked={Boolean(performanceFormData?.isVisibleIfEachCompleted)}
 												onChange={handlePerformanceReviewValueChange}
 											/>
@@ -954,13 +951,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 										control={
 											<Switch
 												name='isVisibleIfFinalCompleted'
-												disabled={
-													Boolean(performanceFormData?.isVisibleIfEachCompleted) ||
-													type === 'View' ||
-													(type === 'Edit' && editableDetails.status === Enums.TWO)
-														? true
-														: false
-												}
+												disabled={Boolean(performanceFormData?.isVisibleIfEachCompleted)}
 												checked={Boolean(performanceFormData?.isVisibleIfFinalCompleted)}
 												onChange={handlePerformanceReviewValueChange}
 											/>
@@ -971,13 +962,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 										control={
 											<Switch
 												name='isVisibleOnlyFinalIfFinalCompleted'
-												disabled={
-													Boolean(performanceFormData?.isVisibleIfEachCompleted) ||
-													type === 'View' ||
-													(type === 'Edit' && editableDetails.status === Enums.TWO)
-														? true
-														: false
-												}
+												disabled={Boolean(performanceFormData?.isVisibleIfEachCompleted)}
 												checked={Boolean(performanceFormData?.isVisibleOnlyFinalIfFinalCompleted)}
 												onChange={handlePerformanceReviewValueChange}
 											/>
@@ -990,13 +975,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 										control={
 											<Switch
 												name='isVisibleThreeSixtyCompleted'
-												disabled={
-													!performanceFormData?.isThreeSixtyEnabled ||
-													type === 'View' ||
-													(type === 'Edit' && editableDetails.status === Enums.TWO)
-														? true
-														: false
-												}
+												disabled={!performanceFormData?.isThreeSixtyEnabled}
 												checked={Boolean(performanceFormData?.isVisibleThreeSixtyCompleted)}
 												onChange={handlePerformanceReviewValueChange}
 											/>

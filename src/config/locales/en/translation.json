@@ -1426,5 +1426,6 @@
 	"managerRatingDurationErrorMsg": "Please select Manager Assessment Duration Date",
 	"threeSixtyRatingDurationErrorMsg": "Please select 360 Assessment Duration Date",
 	"finalRatingDurationErrorMsg": "Please select Final Rating Duration Date",
-	"commonErrorMsg": "Error occurred while fetching detail"
+	"commonErrorMsg": "Error occurred while fetching detail",
+	"visibilitySettingError": "Need to select any one from 1st, 2nd and 3rd option."
 }
