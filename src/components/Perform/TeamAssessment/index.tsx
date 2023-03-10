@@ -25,7 +25,7 @@ import {
 } from '../../../action/perform';
 import { getUserDetails, getUserName } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { DownloadIcon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
+import { AssessedIcon, DownloadIcon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import {
 	performanceAssessmentDetailedStatusReport,
 	performanceAssessmentQuickStatusReport,
@@ -56,7 +56,7 @@ import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { getOkrMasterData } from '../../../action/myGoal';
 
 export const TeamsAssessment = (props: any) => {
-	const { tabSelected, cycleData, handleOneOnOneClick, setLoader } = props;
+	const { tabSelected, cycleData, handleOneOnOneClick, setLoader, setOpenNominateDrawer } = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const {
 		teamAssessmentResponse,
@@ -420,7 +420,9 @@ export const TeamsAssessment = (props: any) => {
 			console.error(error);
 		}
 	};
-
+	const handleClickNominate = (event: any) => {
+		setOpenNominateDrawer(true);
+	};
 	return (
 		<>
 			{!showAssessment && showMultipleFinalAssessment && (
@@ -525,7 +527,7 @@ export const TeamsAssessment = (props: any) => {
 											<></>
 										)}
 									</Box>
-									<TableContainer className='team-assessment-listing'>
+									<TableContainer className='team-assessment-listing my-team-assessment-listing'>
 										{userList && userList.length > 0 ? (
 											<Table>
 												<TableHead>
@@ -564,7 +566,7 @@ export const TeamsAssessment = (props: any) => {
 															</Box>
 														</TableCell>
 														{teamAssessmentResponse?.isSelfRatingPercentage && (
-															<TableCell align='center' id={`team-assessment-cell-2`} className='user-col2'>
+															<TableCell align='center' id={`team-assessment-cell-2`} className='user-col2 col-small'>
 																<Box className='cell-wrap'>
 																	<Typography
 																		variant='body2'
@@ -601,9 +603,22 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
+														{/* <TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
+															<Box className='cell-wrap'>
+																<Typography variant='body2' className={'sort-title asc'} id={'sort-name'}>
+																	<span className='sortable-label'>
+																		<span
+																			className='txt-wrap'
+																			dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
+																		></span>
+																		<SortingIcon />
+																	</span>
+																</Typography>
+															</Box>
+														</TableCell> */}
 														{checkSupportPermission(supportModuleAlign) &&
 															teamAssessmentResponse?.isOkrProgressPercentage && (
-																<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4'>
+																<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4 col-small'>
 																	<Box className='cell-wrap'>
 																		<Typography
 																			variant='body2'
@@ -620,7 +635,7 @@ export const TeamsAssessment = (props: any) => {
 																	</Box>
 																</TableCell>
 															)}
-														<TableCell align='center' id={`team-assessment-cell-5`} className='user-col5'>
+														<TableCell align='center' id={`team-assessment-cell-5`} className='user-col5 col-small'>
 															<Box className='cell-wrap'>
 																<Typography
 																	variant='body2'
@@ -708,7 +723,7 @@ export const TeamsAssessment = (props: any) => {
 																		</Box>
 																	</TableCell>
 																	{teamAssessmentResponse?.isSelfRatingPercentage && (
-																		<TableCell className='user-col2'>
+																		<TableCell className='user-col2 col-small'>
 																			<Box className='cell-wrap'>
 																				<Typography>
 																					{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted
@@ -776,15 +791,42 @@ export const TeamsAssessment = (props: any) => {
 																			)}
 																		</Box>
 																	</TableCell>
+																	{/* <TableCell className='user-col3-1 three-sixty-column col-small'>
+																		<Box className='cell-wrap'>
+																			<Box className='inner-wrap'>
+																				<Box className='btn-wrap-box'>
+																					<Typography>{4.0}</Typography>
+																					<OKRButton
+																						className={'btn-link'}
+																						text={t('Nominate')}
+																						handleClick={(e: any) => handleClickNominate(e)}
+																					/>
+																				</Box>
+																				<Box className='btn-wrap-box'>
+																					<OKRButton
+																						className={'btn-link view-button'}
+																						title={
+																							<>
+																								<span dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}></span>
+																							</>
+																						}
+																						icon={<AssessedIcon />}
+																						text={t('10/15')}
+																					/>
+																					<OKRButton className={'btn-link edit-button'} text={t('manageText')} />
+																				</Box>
+																			</Box>
+																		</Box>
+																	</TableCell> */}
 																	{checkSupportPermission(supportModuleAlign) &&
 																		teamAssessmentResponse?.isOkrProgressPercentage && (
-																			<TableCell className='user-col4 blue-color-column'>
+																			<TableCell className='user-col4 blue-color-column col-small'>
 																				<Box className='cell-wrap'>
 																					<Typography>{user.okrScore}%</Typography>
 																				</Box>
 																			</TableCell>
 																		)}
-																	<TableCell className='user-col5'>
+																	<TableCell className='user-col5 col-small'>
 																		<Box className='cell-wrap'>
 																			{teamAssessmentResponse?.isSelfRatingPercentage ? (
 																				<>
@@ -806,12 +848,14 @@ export const TeamsAssessment = (props: any) => {
 																								disabled={performanceCycle?.isCycleCompleted}
 																							/>
 																						) : (
-																							<>
-																								<Typography>
-																									{user.finalScore}{' '}
+																							<Box className='text-wrap-box'>
+																								<Box className='btn-wrap-box '>
+																									<Typography>{user.finalScore} </Typography>
+																								</Box>
+																								<Box className='btn-wrap-box '>
 																									<span className='short-text'>{user.finalRating}</span>
-																								</Typography>
-																							</>
+																								</Box>
+																							</Box>
 																						)
 																					) : (
 																						''
@@ -829,12 +873,14 @@ export const TeamsAssessment = (props: any) => {
 																								}}
 																							/>
 																						) : (
-																							<>
-																								<Typography>
-																									{user.finalScore}{' '}
+																							<Box className='text-wrap-box'>
+																								<Box className='btn-wrap-box '>
+																									<Typography>{user.finalScore} </Typography>
+																								</Box>
+																								<Box className='btn-wrap-box '>
 																									<span className='short-text'>{user.finalRating}</span>
-																								</Typography>
-																							</>
+																								</Box>
+																							</Box>
 																						)
 																					) : (
 																						''

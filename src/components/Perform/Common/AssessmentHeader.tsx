@@ -2,6 +2,7 @@ import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
+	Assessment360DegreeIcon,
 	CommittedColoredIcon,
 	FinalAssessmentIcon,
 	ManagerAssessmentIcon,
@@ -204,7 +205,8 @@ export const AssessmentHeader = (props: any) => {
 						props.fromTeamAssessment || (!props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
 					}`}
 					onClick={() => {
-						!props.fromTeamAssessment && employeeAssessmentResponse.isSelfAssessmentDone &&
+						!props.fromTeamAssessment &&
+							employeeAssessmentResponse.isSelfAssessmentDone &&
 							employeeAssessmentResponse.isManagerAssessmentDone &&
 							props.setShowManagerEvaluation(!props.showManagerEvaluation);
 					}}
@@ -238,6 +240,22 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
 					</Box>
 				</Box>
+				{/* <Box className={`assessment-box assessment-box-type-1`}>
+					<Box className='box-head'>
+						<Assessment360DegreeIcon />
+						<Typography variant='h2'>- -</Typography>
+					</Box>
+					<Box className='box-setting-des'>
+						
+						<Typography variant='h6' className='font-weight-normal'>
+							15/15 Assessed
+						</Typography>
+					</Box>
+					<Box className='box-content'>
+						<Typography variant='h5' dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
+						<Typography variant='h6'>{t('assessment360degreeDes')}</Typography>
+					</Box>
+				</Box> */}
 				{employeeAssessmentResponse?.isOkrProgressPercentage ? (
 					<Box className='assessment-box assessment-box-type-2'>
 						<Box className='box-head'>
@@ -379,7 +397,7 @@ export const AssessmentHeader = (props: any) => {
 												}}
 											/>
 											<OKRButton
-												className='btn-primary'
+												className='btn-secondary'
 												text={t('submit')}
 												handleClick={() => {
 													saveRating();

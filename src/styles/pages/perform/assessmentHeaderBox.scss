@@ -8,10 +8,11 @@
 		.assessment-box {
 			flex: 1;
 			margin-right: 2px;
-			padding: 25px;
+			padding: 20px 15px;
 			cursor: pointer;
 			border: 1.4px solid $color-border-tile;
 			@include border-radius(6px);
+			max-width: 311px;
 			&.assessment-box-type-1 {
 				background-color: $color-white;
 			}
@@ -30,7 +31,7 @@
 					position: absolute;
 					left: -1.4px;
 					top: -1.4px;
-					padding: 25px;
+					padding: 20px 15px;
 					background: $color-white;
 					border: 1.4px solid $color-primary1;
 					box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
@@ -49,7 +50,14 @@
 							.ques-type-dropdown {
 								.MuiList-root {
 									max-height: 156px;
+									.MuiListItem-root {
+										padding-left: 10px;
+										padding-right: 10px;
+									}
 								}
+							}
+							.dropdown-button {
+								padding: 10px 10px;
 							}
 						}
 						.final-rating-action {
@@ -57,6 +65,11 @@
 							@include flex;
 							@include align-items(center);
 							@include justify-content(flex-end);
+							.btn-link {
+								height: auto;
+								line-height: $line-height4;
+								margin: 0px;
+							}
 							.btn-primary {
 								margin-left: 8px;
 							}
@@ -115,6 +128,24 @@
 				border: 1.4px solid $color-primary1;
 				box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
 			}
+			&.active {
+				background-color: $color-white !important;
+			}
+			&.enable-box {
+				background-color: $color-white !important;
+				&:hover {
+					border: 1.4px solid $color-primary1;
+					box-shadow: 2px 2px 10px rgba($color-primary2, 0.12);
+				}
+			}
+			&.disable-box {
+				background-color: rgba($color-white, 0.5) !important;
+				cursor: default;
+				&:hover {
+					border: 1.4px solid transparent;
+					box-shadow: none;
+				}
+			}
 		}
 	}
 	.assessment-area-top-right {
@@ -126,7 +157,7 @@
 			width: 100%;
 			margin-bottom: 8px;
 			cursor: pointer;
-			padding: 25px;
+			padding: 20px 15px;
 			background-color: $color-white;
 			border: 1.4px solid $color-border-tile;
 			@include border-radius(6px);

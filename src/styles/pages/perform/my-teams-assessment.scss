@@ -31,7 +31,7 @@
 					margin-left: 10px;
 				}
 				&.active {
-					@include box-shadow((0px 10px 24px rgba($color-primary2, 0.25)));
+					@include box-shadow((0px 10px 18px rgba($color-primary2, 0.25)));
 				}
 			}
 		}
@@ -79,6 +79,17 @@
 				}
 			}
 			&.manage-assessment-col {
+				&:hover {
+					.edit-button {
+						opacity: 1;
+					}
+				}
+			}
+			&.three-sixty-column {
+				.view-button {
+					margin-left: 10px !important;
+					margin-right: 0px !important;
+				}
 				&:hover {
 					.edit-button {
 						opacity: 1;
@@ -296,6 +307,42 @@
 			}
 		}
 	}
+	&.my-team-assessment-listing {
+		table {
+			.MuiTableCell-root {
+				min-width: 190px;
+				&:first-child {
+					min-width: 230px;
+					width: 230px;
+				}
+				&:last-child {
+					min-width: 60px;
+					width: 60px;
+				}
+				&.col-small {
+					min-width: 155px;
+				}
+				.btn-wrap-box {
+					@include flex;
+					@include align-items(center);
+					margin-bottom: 3px;
+					&:last-child {
+						margin-bottom: 0px;
+					}
+					button {
+						&:first-child {
+							margin-left: 0px !important;
+						}
+					}
+				}
+				.text-wrap-box {
+					span {
+						margin: 0px;
+					}
+				}
+			}
+		}
+	}
 }
 
 /**assessment footer-action css start here**/
@@ -314,5 +361,196 @@
 	.highcharts-container {
 		height: 100% !important;
 		width: 100% !important;
+	}
+}
+
+/**nominate drawer css start here**/
+.nominate-drawer-panel {
+	padding-top: 25px;
+	/**information message css start here**/
+	.information-message {
+		position: absolute;
+		width: 100%;
+		left: 0;
+		top: 0;
+		padding: 3px 3.75em;
+		background: $color-bg-info;
+		@include animation(slideUp 0.8s);
+		.MuiTypography-h6 {
+			@include inline-flex;
+			@include align-items(center);
+			color: $color-text-info;
+			text-transform: initial;
+			line-height: 14px;
+			svg {
+				margin-right: 0.25em;
+				path {
+					fill: $color-text-info;
+				}
+			}
+		}
+	}
+	.users-listing {
+		&.users-listing-three-col {
+			margin: 0 -10px;
+			.userCount {
+				padding-top: 0px;
+			}
+			.okr-list-panel-head {
+				.MuiList-root {
+					.MuiListItem-gutters {
+						&.user-col2 {
+							width: 20%;
+							min-width: 20%;
+						}
+						&.user-col3 {
+							width: 42%;
+							min-width: 42%;
+						}
+					}
+				}
+			}
+			.users-list-content {
+				.users-list-row {
+					.MuiList-root {
+						.MuiListItem-gutters {
+							&.user-col2 {
+								width: 20%;
+								min-width: 20%;
+							}
+							&.user-col3 {
+								width: 40%;
+								min-width: 40%;
+								h4 {
+									padding-right: 10px;
+								}
+							}
+							.MuiChip-root {
+								background: $color-bg-tag;
+								min-height: 16px;
+								min-width: 3.0625em;
+								@include border-radius(12px);
+								padding: 2px 7px 2px;
+								height: auto;
+								color: $color-primary2;
+								.MuiChip-label {
+									font-size: $font-size-subtitle2;
+									font-weight: $font-weight-bold;
+									line-height: $line-height3;
+									padding: 0px;
+									display: block;
+									text-align: center;
+									text-transform: uppercase;
+								}
+							}
+							.btn-cross {
+								right: 0px;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	.add-assessor {
+		@include flex;
+		@include align-items(center);
+		cursor: pointer;
+	}
+	.selected-user-info {
+		@include align-items(center);
+		.user-img {
+			.MuiAvatar-root {
+				margin-top: 0px;
+				width: 40px;
+				height: 40px;
+				font-size: 14px;
+			}
+		}
+	}
+	.nominate-actions {
+		position: absolute;
+		right: 0;
+		top: 100%;
+		z-index: 1;
+		@include flex;
+		@include align-items(flex-start);
+		button {
+			padding: 5px 6px;
+			&:hover {
+				background-color: transparent;
+			}
+			&.nominate-save-btn {
+				@include border-radius(0 0 6px 6px);
+				background-color: $color-primary1;
+				svg {
+					width: 14px;
+					height: 14px;
+					path {
+						fill: $color-white;
+					}
+				}
+			}
+			&.nominate-cancel-btn {
+				//background: $color-bg-form;
+				margin-right: 3px;
+				svg {
+					width: 12px;
+					height: 14px;
+					path {
+						fill: $color-primary1;
+						stroke: $color-primary1;
+					}
+				}
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
+		}
+	}
+}
+
+/**360 perform css start here**/
+.three-sixty-perform {
+	.assessment-no-record {
+		img {
+			margin-top: 30px;
+		}
+	}
+	.team-assessment-listing {
+		table {
+			.team-assessment-row {
+				.MuiTableCell-root {
+					&.sixty-column {
+						&:hover {
+							.edit-button {
+								opacity: 1;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	.my-teams-assessment-head {
+		.my-teams-assessment-head-left {
+			@include align-items(center);
+			.alert-text {
+				@include align-items(flex-start);
+			}
+			.days-remaining {
+				margin-right: 40px;
+				.alert-text {
+					@include flex;
+					@include align-items(center);
+					margin: 0px !important;
+				}
+				&.alert-with-due-text {
+					.due-date {
+						padding-left: 20px;
+					}
+				}
+			}
+		}
 	}
 }
