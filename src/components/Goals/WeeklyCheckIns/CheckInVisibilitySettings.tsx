@@ -18,8 +18,10 @@ import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons';
+import { getUserName } from '../../../config/utils';
 
 export const CheckInVisibilitySettings: React.FC<any> = (props) => {
+	const { checkinSettingList, setCheckinSettingList } = props;
 	const { t } = useTranslation();
 	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
 	const [addUserOpen, setAddUserOpen] = React.useState<boolean>(false);
@@ -35,8 +37,15 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 			setCustomStyle(true);
 		}
 	};
+
+	const onSelectedUser = async (selected: any) => {
+		selected[0].isNew = true;
+		setCheckinSettingList([...checkinSettingList, selected[0]]);
+		setAddUserOpen(false);
+	};
 	return (
 		<Box className='drawer-form-fields checkins-drawer-setting'>
+			{console.log(checkinSettingList)}
 			<Box className='drawer-field-row'>
 				<Box className='okr-assign-btn-grp helperText-bottom'>
 					<Box className='assigned-btn'>
@@ -83,7 +92,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 								setAddContributorOpen={setAddUserOpen}
 								setAddContributorAnchorEl={setAddUserAnchorEl}
 								isCustomStyle={customStyle}
-								//onSelectedUser={onSelectedUser}
+								onSelectedUser={onSelectedUser}
 								handleSearchUserInputChange={handleSearchUserInputChange}
 								addUserInRole={true} //Flag to role only
 								popperAddClassName={'user-quick-search-popover check-ins-quick-search'}
@@ -121,32 +130,39 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 						</List>
 					</Box>
 					<Box className='users-list-content'>
-						<Box className='users-list-row' key={`selectedUser`} id={`selected-user-id`}>
-							<List component='ul' disablePadding>
-								<ListItem className='user-col1'>
-									<Box className='user-info'>
-										<Box className='user-img'>
-											<Avatar className='avatar-default' key={`user-icon-id`} src={''}>
-												SG
-											</Avatar>
-										</Box>
-										<Box className='user-info-details'>
-											<Box className='user-name'>
-												<Typography variant='h4'>Smrita</Typography>
-												<Box className='owner-tag'>
-													<span className='owner-chip'>{t('reportingManager')}</span>
-												</Box>
+						{checkinSettingList.map((item: any) => (
+							<Box className='users-list-row' key={`selectedUser`} id={`selected-user-id`}>
+								<List component='ul' disablePadding>
+									<ListItem className='user-col1'>
+										<Box className='user-info'>
+											<Box className='user-img'>
+												<Avatar
+													className='avatar-default'
+													key={`user-icon-${item.employeeId}`}
+													src={item.imagePath || ''}
+												>
+													{getUserName({
+														firstName: item.firstName || '',
+														lastName: item.lastName || '',
+														fullName: item.label || '',
+													})}
+												</Avatar>
 											</Box>
-											<Typography variant='subtitle2'>{t('notAvailable')}</Typography>
+											<Box className='user-info-details'>
+												<Typography variant='h4'>
+													{item.firstName} {item.lastName}
+												</Typography>
+												<Typography variant='subtitle2'>{item.designation}</Typography>
+											</Box>
 										</Box>
-									</Box>
-								</ListItem>
-								<ListItem className='user-col2'>
-									<Typography variant='h4'>{'test@gmail.com'}</Typography>
-									<OKRButton icon={<CrossIcon />} className={'btn-cross'} id={'btn-close'} />
-								</ListItem>
-							</List>
-						</Box>
+									</ListItem>
+									<ListItem className='user-col2'>
+										<Typography variant='h4'>{item.emailId}</Typography>
+										<OKRButton icon={<CrossIcon />} className={'btn-cross'} id={'btn-close'} />
+									</ListItem>
+								</List>
+							</Box>
+						))}
 					</Box>
 				</Box>
 			</Box>

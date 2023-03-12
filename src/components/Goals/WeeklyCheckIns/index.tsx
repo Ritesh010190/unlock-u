@@ -31,6 +31,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { TeamIcon } from '../../../config/svg/CommonSvg';
 import { OKRDrawer } from '../../Common/OKRDrawer';
 import { CheckInVisibilitySettings } from './CheckInVisibilitySettings';
+import { CheckInVisibilitySettingsDrawer } from './CheckInVisibilitySettingsDrawer';
 
 export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const {
@@ -661,24 +662,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 				/>
 			)}
 			{openSettingDrawer && (
-				<OKRDrawer
-					open={openSettingDrawer}
-					//loader={loader}
-					transitionDuration={{ enter: 500, exit: 1000 }}
-					drawerClassName={'main-drawer-panel main-drawer-titlepanel '}
-					headerTitle={<>{t('checkInsVisibilitySettings')}</>}
-					children={
-						<Box className='drawer-inner-content'>
-							<Box className='drawer-content-panel'>
-								<CheckInVisibilitySettings {...props} />
-							</Box>
-						</Box>
-					}
-					moreButton={false}
-					handleDrawerClose={(event: any) => handleSettingDrawerAction(event, 'cancel')}
-					handleSaveClick={(event: any) => handleSettingDrawerAction(event, 'save')}
-					handleCancelClick={(event: any) => handleSettingDrawerAction(event, 'cancel')}
-				/>
+				<CheckInVisibilitySettingsDrawer {...props} openSettingDrawer={openSettingDrawer} setOpenSettingDrawer={setOpenSettingDrawer}/>
 			)}
 		</>
 	);

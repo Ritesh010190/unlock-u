@@ -81,6 +81,8 @@ import {
 	fetchEngagementReportAPI,
 	underAssignAPI,
 	checkInDetailsDashboardAPI,
+	checkinSettingData,
+	saveSettingCheckInAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -949,6 +951,18 @@ export const isCheckinSubmitted = (data) => {
 export const getCheckInWeeklyDates = (data) => {
 	return () => {
 		return checkInDates(data);
+	};
+};
+
+export const getCheckInSettingList = (data) => {
+	return () => {
+		return checkinSettingData(data);
+	};
+};
+
+export const saveCheckInSettingList = (data) => {
+	return () => {
+		return saveSettingCheckInAPI(data);
 	};
 };
 

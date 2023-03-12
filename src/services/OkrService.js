@@ -103,6 +103,8 @@ import {
 	GET_SNAPSHOT_DATA,
 	IS_USER_EXLUDED,
 	DASHBOARD_CHECKIN_DETAILS,
+	CHECKINSETTINGLIST,
+	SAVECHECKINDATA,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -199,6 +201,9 @@ export const checkInData = (data) => getRequest(`${CHECKINDATA}?${data}`, data);
 export const getReportingEmployeeDataAPI = (data) => getRequest(`${DIRECT_REPORTEES}/${data}`, data);
 export const postCheckInAPI = (data) => postRequest(`${CHECKINDATA}`, data);
 export const updateCheckInVisibilityDataApi = (data) => putRequest(`${CHECKIN_VISIBILTY_UPDATE_DATA}?${data}`, data);
+export const checkinSettingData = (data) => getRequest(`${CHECKINSETTINGLIST}/${data}`, data);
+export const saveSettingCheckInAPI = (data) => postRequest(`${SAVECHECKINDATA}`, data);
+
 
 //Confidence
 export const updateConfidenceApi = (data) => putRequest(`${UPDATE_CONFIDENCE}`, data);

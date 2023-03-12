@@ -289,6 +289,9 @@ export const DIRECT_REPORTEES = `${okrCheckins}/checkIn/directreports`;
 export const GET_TASK_LIST = `${okrCheckins}/taskList`;
 export const POST_TASK_IMPORT = `${okrCheckins}/checkIn/Import`;
 export const DASHBOARD_CHECKIN_DETAILS = `${okrCheckins}/checkIn/DashboardCheckIn`;
+export const CHECKINSETTINGLIST = `${okrCheckins}/checkIn/employeecheckinvisible`;
+export const SAVECHECKINDATA = `${okrCheckins}/checkIn/addemployeecheckin`;
+
 
 //confidence
 export const UPDATE_CONFIDENCE = `${OkrManagement}/Confidence`;
