@@ -25,9 +25,9 @@ export default function DownloadReports(props) {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { directReports, roleId, isTeamLeader } = userDetail || {};
-	const startDate = new Date();
 	const endDate = new Date();
-	endDate.setMonth(endDate.getMonth() - 3);
+	const startDate = new Date();
+	startDate.setMonth(startDate.getMonth() - 3);
 
 	const progressRef = useRef();
 	const quarterRef = useRef();
