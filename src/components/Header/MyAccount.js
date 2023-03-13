@@ -58,7 +58,7 @@ function SimpleDialog(props) {
 			onClose={(e) => openAboutUs(e, false)}
 			aria-labelledby='simple-dialog-title'
 			open={aboutUsOpen}
-			className='about-main-wrapper dsdds'
+			className='about-main-wrapper'
 		>
 			<Box className='close-icon-right'>
 				<OKRButton
