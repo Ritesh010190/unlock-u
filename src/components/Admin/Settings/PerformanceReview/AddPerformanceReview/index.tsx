@@ -339,7 +339,17 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 			}
 
 			if (performanceFormData?.isSelfRatingPercentage) {
-				if (performanceFormData?.selfRatingPercentage) {
+				if (performanceFormData?.selfRatingPercentage && selfRatingDuration) {
+					isPublish = anotherLevelCheckForPublish(isPublish);
+				} else {
+					isPublish = false;
+				}
+			} else {
+				isPublish = anotherLevelCheckForPublish(isPublish);
+			}
+
+			if (performanceFormData?.isThreeSixtyEnabled) {
+				if (performanceFormData?.threeSixtyPercentage && threeSixtyRatingDuration) {
 					isPublish = anotherLevelCheckForPublish(isPublish);
 				} else {
 					isPublish = false;
@@ -358,9 +368,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		if (
 			selectedDateRange &&
 			completeByDate &&
-			selfRatingDuration &&
 			managerRatingDuration &&
-			threeSixtyRatingDuration &&
 			finalRatingDuration &&
 			totalValueCount === 100
 		) {
