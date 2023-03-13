@@ -28,16 +28,16 @@ const AlignmentMapChart = (props) => {
 	const [treeType, setTreeType] = useState('top');
 	const [treeData, setTreeData] = useState([]);
 	const [tabValue, setTabValue] = useState(0);
+	const [screenLevel, setScreenLevel] = useState(1);
 	let chart;
 	useEffect(() => {
-		setTreeData(props.data);
+		setTreeData([...props.data]);
 	}, [props.data]);
 	const handleShow = () => setCardShow(true);
 	const handleClose = () => setCardShow(false);
 
 	useEffect(() => {
 		chart = new OrgChart();
-		console.log('sdfsdfsd');
 		renderTree(props.data);
 	}, [props.data]);
 	useEffect(() => {
@@ -51,12 +51,12 @@ const AlignmentMapChart = (props) => {
 	}, [props.tabValue]);
 	const renderTree = (data, renderOrientation = 'top', expandAll = false, nodeId = 0) => {
 		if (props.data && d3Container.current) {
-			console.log('K1');
 			chart
 				.container(d3Container.current)
 				.expandLevel(10)
 				.setActiveNodeCentered(false)
 				.layout(renderOrientation)
+				.showLinks(screenLevel !== 1)
 				.data(data)
 				.nodeWidth((d) => 340)
 				.nodeHeight((d) => 150)
@@ -64,7 +64,7 @@ const AlignmentMapChart = (props) => {
 				.nodeContent((d) => {
 					return <CustomNodeContent {...d} loadOkr={toggleDetailsCard} loadKRList={toggleKrDetailsCard} />;
 				})
-				.render(expandAll);
+				.render(expandAll, screenLevel === 1);
 			expandAll && chart.expandAll();
 			if (nodeId) {
 				chart.setCentered(nodeId);
@@ -72,7 +72,6 @@ const AlignmentMapChart = (props) => {
 		}
 	};
 	const toggleDetailsCard = (nodeId) => {
-		console.log('in', nodeId);
 		const rootNode = [...props.data];
 		const data = rootNode && rootNode.length ? rootNode.filter((item) => item.id === nodeId) : [];
 		if (data.length > 0) {
@@ -82,6 +81,7 @@ const AlignmentMapChart = (props) => {
 		if (virtualLink) {
 			console.log('virtualLink');
 		}
+		setScreenLevel(2);
 		//chart.data(data);
 		setTreeData(data);
 		renderTree(data);
@@ -108,6 +108,7 @@ const AlignmentMapChart = (props) => {
 			setTreeType('left');
 			//chart.data(newChartData);
 			setTreeData(newChartData);
+			setScreenLevel(3);
 			renderTree(newChartData, 'left', true, treeD.id);
 		}
 	};
@@ -163,10 +164,20 @@ const AlignmentMapChart = (props) => {
 			</Box>
 			<Box className='alignment-chart-content'>
 				<AlignmentMapTabPanel value={tabValue} index={0}>
-					<Box className='alignment-logged-in-profile'>
-						<OKRButton className='view-all-okr' icon={<BackArrow />} text={'View all OKRs'} />
-						<Avatar>SG</Avatar>
-					</Box>
+					{screenLevel !== 1 && (
+						<Box className='alignment-logged-in-profile'>
+							<OKRButton
+								className='view-all-okr'
+								handleClick={(e) => {
+									setTreeData([...props.data]);
+									setScreenLevel(1);
+								}}
+								icon={<BackArrow />}
+								text={'View all OKRs'}
+							/>
+							<Avatar>SG</Avatar>
+						</Box>
+					)}
 					<div style={styles.orgChart} ref={d3Container}></div>
 				</AlignmentMapTabPanel>
 				<AlignmentMapTabPanel value={tabValue} index={1}>
