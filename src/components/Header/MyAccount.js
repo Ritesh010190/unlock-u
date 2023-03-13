@@ -58,14 +58,14 @@ function SimpleDialog(props) {
 			onClose={(e) => openAboutUs(e, false)}
 			aria-labelledby='simple-dialog-title'
 			open={aboutUsOpen}
-			className='about-main-wrapper'
+			className='about-main-wrapper dsdds'
 		>
 			<Box className='close-icon-right'>
 				<OKRButton
 					//id='close-icon'
 					icon={<CloseIcon />}
 					className='close-icon'
-					onClick={(e) => openAboutUs(e, false)}
+					handleClick={(e) => openAboutUs(e, false)}
 				/>
 			</Box>
 
