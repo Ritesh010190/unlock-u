@@ -47,11 +47,7 @@ export const PerformTabs: React.FC<any> = (props) => {
 					<>
 						{performanceAlert && performanceAlert.isSelfAssessmentAlert && tabSelected !== 0 ? (
 							<>
-								<Badge
-									className='badge-icon'
-									overlap='rectangular'
-									badgeContent={<AlertInfoIcon />}
-								>
+								<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
 									{t('myAssessment')}
 								</Badge>
 							</>
@@ -68,11 +64,7 @@ export const PerformTabs: React.FC<any> = (props) => {
 						<>
 							{performanceAlert && performanceAlert.isManagerAssessmentAlert && tabSelected !== 1 ? (
 								<>
-									<Badge
-										className='badge-icon'
-										overlap='rectangular'
-										badgeContent={<AlertInfoIcon />}
-									>
+									<Badge className='badge-icon' overlap='rectangular' badgeContent={<AlertInfoIcon />}>
 										{t('myTeamsAssessment')}
 									</Badge>
 								</>
@@ -85,6 +77,15 @@ export const PerformTabs: React.FC<any> = (props) => {
 					{...a11yProps(1)}
 				/>
 			)}
+			{/* <Tab
+				label={
+					<>
+						<span dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></span>
+					</>
+				}
+				value={2}
+				{...a11yProps(2)}
+			/> */}
 		</Tabs>
 	);
 };

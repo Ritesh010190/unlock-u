@@ -32,7 +32,7 @@ import {
 	RECOGNIZE,
 } from '../../config/app-url';
 import { GiveFeedbackIcon, RequestOneOnOneIcon } from '../../config/svg/PersonalFeedbackSvg';
-import { OrgReportsIcon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
+import { OrgReportsIcon, Perform360Icon, ReportsIcon, TeamReportsIcon } from '../../config/svg/CommonSvgIcon';
 import { LearningIcon } from '../../config/svg/DrawerSvg';
 import { Enums } from '../../config/enums';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
@@ -363,6 +363,17 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											></Badge>
 										</ListItem>
 									)}
+									{/* <ListItem
+										className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 2 ? 'active' : ''}`}
+										id='assessment-three-sixty-link'
+										onClick={(e) => handleMenuClick(e, 2, PERFORM)}
+									>
+										<Perform360Icon />
+										<Typography
+											variant='h5'
+											dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
+										></Typography>
+									</ListItem> */}
 								</List>
 							}
 						/>
