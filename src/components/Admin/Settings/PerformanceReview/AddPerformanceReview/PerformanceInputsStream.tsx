@@ -47,8 +47,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	};
 
 	const isDateRangeDisable = (cardValue: boolean) => {
-		const isDisable =
-			!cardValue || type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false;
+		const isDisable = !cardValue || type === 'View'; // || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false;
 		const isDateSelected = selectedDateRange && completeByDate ? true : false;
 		return isDateSelected ? isDisable : true; // && !selectedDateRange && !completeByDate ? true : false;
 	};
