@@ -100,7 +100,7 @@ export default function LeftBottomMenu(props) {
 									</a>
 								</ListItem>
 								<ListItem id='faq-link'>
-									<a href='https://unlockokr.com/faq/' target='_blank' rel='noreferrer noopener'>
+									<a href='https://www.unlocktalent.com/faqs/' target='_blank' rel='noreferrer noopener'>
 										<FaqIcon />
 										<Typography variant='h5'>{t('productFaqLabel')}</Typography>
 									</a>
