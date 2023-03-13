@@ -205,12 +205,13 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 																fullWidth
 																onChange={(e) => handleTaskChange(e, index, formDetails?.tasksDetails)}
 																onKeyDown={(e) => handleTaskOnEnterEdit(e, index, item, formDetails?.tasksDetails)}
-																onFocus={(e) =>
+																onFocus={(e) => {
 																	e.currentTarget.setSelectionRange(
 																		e.currentTarget.value.length,
 																		e.currentTarget.value.length
-																	)
-																}
+																	);
+																	e.currentTarget.scrollTop = e.currentTarget.scrollHeight;
+																}}
 															/>
 															<Box className='edit-task-actions'>
 																<OKRButton
