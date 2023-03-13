@@ -603,7 +603,7 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
-														{/* <TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
+														<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
 															<Box className='cell-wrap'>
 																<Typography variant='body2' className={'sort-title asc'} id={'sort-name'}>
 																	<span className='sortable-label'>
@@ -615,7 +615,7 @@ export const TeamsAssessment = (props: any) => {
 																	</span>
 																</Typography>
 															</Box>
-														</TableCell> */}
+														</TableCell>
 														{checkSupportPermission(supportModuleAlign) &&
 															teamAssessmentResponse?.isOkrProgressPercentage && (
 																<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4 col-small'>
@@ -791,7 +791,7 @@ export const TeamsAssessment = (props: any) => {
 																			)}
 																		</Box>
 																	</TableCell>
-																	{/* <TableCell className='user-col3-1 three-sixty-column col-small'>
+																	<TableCell className='user-col3-1 three-sixty-column col-small'>
 																		<Box className='cell-wrap'>
 																			<Box className='inner-wrap'>
 																				<Box className='btn-wrap-box'>
@@ -817,7 +817,7 @@ export const TeamsAssessment = (props: any) => {
 																				</Box>
 																			</Box>
 																		</Box>
-																	</TableCell> */}
+																	</TableCell>
 																	{checkSupportPermission(supportModuleAlign) &&
 																		teamAssessmentResponse?.isOkrProgressPercentage && (
 																			<TableCell className='user-col4 blue-color-column col-small'>
