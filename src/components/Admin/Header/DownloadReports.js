@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Box, MenuItem, Typography, MenuList, Tooltip } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { getQuarterStartEnd } from '../../../config/utils';
+import { getQuarterStartEnd, formatDate } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { DownloadReportIcon } from '../../../config/svg/CommonSvg';
 import { CSVLink } from 'react-csv';
@@ -11,6 +11,9 @@ import {
 	performanceAssessmentDetailedStatusReport,
 	performanceAssessmentQuickStatusReport,
 	userListReport,
+	oneOnOneReport,
+	recognitionReport,
+	checkInReport,
 } from '../../../action/common';
 import { getPerfomanceCycleListForDownloadReports } from '../../../action/perform';
 
@@ -22,6 +25,9 @@ export default function DownloadReports(props) {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { directReports, roleId, isTeamLeader } = userDetail || {};
+	const startDate = new Date();
+	const endDate = new Date();
+	endDate.setMonth(endDate.getMonth() - 3);
 
 	const progressRef = useRef();
 	const quarterRef = useRef();
@@ -37,6 +43,9 @@ export default function DownloadReports(props) {
 	const [assessmentLoader, setAssessmentLoader] = useState(0);
 	const [isAssessmentReportsShow, setIsAssessmentReportsShow] = useState(false);
 	const [userListLoader, setUserListLoader] = useState(false);
+	const [oneOnOneLoader, setOneOnOneLoader] = useState(false);
+	const [recognitionLoader, setRecognitionLoader] = useState(false);
+	const [checkInLoader, setCheckInLoader] = useState(false);
 
 	useEffect(() => {
 		checkCycleDetails();
@@ -137,6 +146,7 @@ export default function DownloadReports(props) {
 				.catch((e) => console.log(e));
 		}
 	};
+
 	const performanceAssessmentReport = async (type) => {
 		try {
 			setAssessmentLoader(type);
@@ -166,6 +176,7 @@ export default function DownloadReports(props) {
 			console.error(error);
 		}
 	};
+
 	const userListReportDownload = async () => {
 		try {
 			setUserListLoader(true);
@@ -183,6 +194,75 @@ export default function DownloadReports(props) {
 				document.body.removeChild(link);
 			}
 			setUserListLoader(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const oneOnOneReportDownload = async () => {
+		try {
+			setOneOnOneLoader(true);
+			const requestParam = `employeeId=0&startDate=${formatDate(startDate)}&endDate=${formatDate(endDate)}`;
+			const response = await dispatch(oneOnOneReport(requestParam));
+			if (response) {
+				const defaultName = 'OneOnOneReport.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			setOneOnOneLoader(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const recognitionReportDownload = async () => {
+		try {
+			setRecognitionLoader(true);
+			const requestParam = `employeeId=0&startDate=${formatDate(startDate)}&endDate=${formatDate(endDate)}`;
+			const response = await dispatch(recognitionReport(requestParam));
+			if (response) {
+				const defaultName = 'RecognitionReport.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			setRecognitionLoader(false);
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	const checkInReportDownload = async () => {
+		try {
+			setCheckInLoader(true);
+			const requestParam = `employeeId=0&startDate=${formatDate(startDate)}&endDate=${formatDate(endDate)}`;
+			const response = await dispatch(checkInReport(requestParam));
+			if (response) {
+				const defaultName = 'CheckInReport.xlsx';
+				const url = window.URL.createObjectURL(new Blob([response.data]));
+				const link = document.createElement('a');
+				link.href = url;
+				const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+				const matches = filenameRegex.exec(response.headers['content-disposition']);
+				link.setAttribute('download', matches && matches.length > 0 ? matches[1] : defaultName);
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			setCheckInLoader(false);
 		} catch (error) {
 			console.error(error);
 		}
@@ -396,6 +476,66 @@ export default function DownloadReports(props) {
 									<></>
 								)}
 								<Typography variant='button'>{t('orgUserListReport')}</Typography>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+						{directReports || roleId === 1 || roleId === 2 ? (
+							<MenuItem
+								className='reports-download'
+								onClick={() => {
+									oneOnOneReportDownload();
+								}}
+							>
+								<DownloadReportIcon />
+								{oneOnOneLoader && (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								)}
+								<Typography variant='button'>{t('oneOnOneReport')}</Typography>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+						{directReports || roleId === 1 || roleId === 2 ? (
+							<MenuItem
+								className='reports-download'
+								onClick={() => {
+									recognitionReportDownload();
+								}}
+							>
+								<DownloadReportIcon />
+								{recognitionLoader && (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								)}
+								<Typography variant='button'>{t('recognitionReport')}</Typography>
+							</MenuItem>
+						) : (
+							<></>
+						)}
+						{directReports || roleId === 1 || roleId === 2 ? (
+							<MenuItem
+								className='reports-download'
+								onClick={() => {
+									checkInReportDownload();
+								}}
+							>
+								<DownloadReportIcon />
+								{checkInLoader && (
+									<Box className='spinner'>
+										<Box className='bounce1'></Box>
+										<Box className='bounce2'></Box>
+										<Box className='bounce3'></Box>
+									</Box>
+								)}
+								<Typography variant='button'>{t('checkInReport')}</Typography>
 							</MenuItem>
 						) : (
 							<></>
