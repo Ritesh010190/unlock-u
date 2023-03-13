@@ -36,6 +36,7 @@ export class OrgChart {
 			duration: 400,
 			setActiveNodeCentered: true,
 			expandLevel: 1,
+			showLinks:true,
 			compact: true,
 			rootMargin: 5,
 			nodeDefaultBackground: 'none',
@@ -405,7 +406,7 @@ export class OrgChart {
 		return this;
 	}
 
-	render(noRedrawTree = false) {
+	render(noRedrawTree = false, hideLinks = false) {
 		//InnerFunctions which will update visuals
 		const attrs = this.getChartState();
 		if (!attrs.data || attrs.data.length == 0) {
@@ -452,7 +453,6 @@ export class OrgChart {
 				const height = attrs.nodeHeight(node);
 				const siblingsMargin = attrs.siblingsMargin(node);
 				const childrenMargin = attrs.childrenMargin(node);
-				console.log('bvjhf');
 				return attrs.layoutBindings[attrs.layout].nodeFlexSize({
 					state: attrs,
 					node: node,
@@ -534,7 +534,7 @@ export class OrgChart {
 
 		// Display tree contenrs
 		if (!noRedrawTree) {
-			this.update(attrs.root);
+			this.update(attrs.root, hideLinks);
 		}
 
 		//#########################################  UTIL FUNCS ##################################
@@ -548,7 +548,7 @@ export class OrgChart {
 		if (attrs.firstDraw) {
 			attrs.firstDraw = false;
 		}
-		console.log('88');
+		//console.log('88');
 		return this;
 	}
 
@@ -705,7 +705,7 @@ export class OrgChart {
 	}
 
 	// This function basically redraws visible graph, based on nodes state
-	update({ x0, y0, x = 0, y = 0, width, height }) {
+	update({ x0, y0, x = 0, y = 0, width, height }, hideLinks = false) {
 		const attrs = this.getChartState();
 		const calc = attrs.calc;
 
@@ -749,8 +749,8 @@ export class OrgChart {
 		if (defsString !== existingString) {
 			attrs.defsWrapper.html(defsString);
 		}
-
 		// --------------------------  LINKS ----------------------
+		if (!hideLinks) {
 		// Get links selection
 		const linkSelection = attrs.linksWrapper.selectAll('path.link').data(links, (d) => attrs.nodeId(d.data));
 
@@ -818,6 +818,7 @@ export class OrgChart {
 				return attrs.layoutBindings[attrs.layout].diagonal(o, o);
 			})
 			.remove();
+		}
 
 		// --------------------------  CONNECTIONS ----------------------
 
@@ -917,6 +918,7 @@ export class OrgChart {
 		// Node update styles
 		const nodeUpdate = nodeEnter.merge(nodesSelection).style('font', '12px sans-serif');
 		nodes.forEach(function (d) {
+			//sfs
 			if (document.getElementById(`my-custom-chart_${d.id}`)) {
 				ReactDOM.render(attrs.nodeContent(d), document.getElementById(`my-custom-chart_${d.id}`), () => {
 					let elementHeight = document
@@ -926,20 +928,16 @@ export class OrgChart {
 					d.height = elementHeight;
 					document.getElementById(`my-custom-chart_${d.id}`).height = elementHeight;
 					attrs.svg.selectAll(`#my-custom-chart_${d.id}`).selectChild('foreignObject').attr('height', elementHeight);
-					console.log(
-						document.getElementById(`my-custom-chart_${d.id}`)?.querySelector('foreignObject')?.querySelector('div')
-							?.offsetHeight
-					);
 					const nodesSelection = attrs.nodesWrapper.selectAll(`g#my_node_${d.id}`);
 					nodesSelection.attr('transform', (d) => {
-						console.log(d);
+						//console.log(d);
 						if (d == attrs.root) return `translate(${x0},${y0})`;
 						const xj = attrs.layoutBindings[attrs.layout].nodeJoinX({ x: x0, y: y0, width, height: elementHeight });
 						const yj = attrs.layoutBindings[attrs.layout].nodeJoinY({ x: x0, y: y0, width, height: elementHeight });
 						return `translate(${xj},${yj})`;
 					});
 					nodeUpdate.select('.node-button-g').attr('transform', ({ data, width, height }) => {
-						console.log(data, width, height, elementHeight);
+						//console.log(data, width, height, elementHeight);
 						const x = attrs.layoutBindings[attrs.layout].buttonX({ width, height: elementHeight });
 						const y = attrs.layoutBindings[attrs.layout].buttonY({ width, height: elementHeight });
 						return `translate(${x},${y})`;
@@ -991,13 +989,13 @@ export class OrgChart {
 											y: attrs.layoutBindings[attrs.layout].linkCompactYStart(d),
 									  }
 									: n;
+							console.log(n, p, m);
 							return attrs.layoutBindings[attrs.layout].diagonal(n, p, m);
 						});
 				});
 			}
 		});
 		this.restyleForeignObjectElements();
-		console.log('00');
 		// Add Node button circle's group (expand-collapse button)
 		const nodeButtonGroups = nodeEnter
 			.patternify({
@@ -1087,9 +1085,11 @@ export class OrgChart {
 			});
 
 		// Restyle node button circle
-		nodeUpdate.select('.node-button-foreign-object .node-button-div').html((node) => {
-			return attrs.buttonContent({ node, state: attrs });
-		});
+		if(!hideLinks){
+			nodeUpdate.select('.node-button-foreign-object .node-button-div').html((node) => {
+				return attrs.buttonContent({ node, state: attrs });
+			});
+		}
 
 		// Restyle button texts
 		nodeUpdate
@@ -1235,7 +1235,7 @@ export class OrgChart {
 
 	restyleForeignObjectElements() {
 		const attrs = this.getChartState();
-		console.log(attrs);
+		//console.log(attrs);
 		attrs.svg
 			.selectAll('.node-foreign-object')
 			.attr('width', ({ width }) => width)
