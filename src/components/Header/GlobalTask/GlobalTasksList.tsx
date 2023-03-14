@@ -188,7 +188,7 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 													onChange={(e: any) => handleCompleteTask(e, item)}
 												/>
 												<Box
-													className='task-name'
+													className={`task-name ${item.isEditMode && item.isEditEnable ? 'edit-mode-on' : ''}`}
 													onClick={(event) => {
 														handleEditTaskOpen(event, index, formDetails?.tasksDetails);
 													}}
@@ -196,6 +196,7 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 													{item.isEditMode && item.isEditEnable ? (
 														<Box className='edit-task-field'>
 															<TextField
+																ref={(ref) => ref && ref.focus()}
 																rows={2}
 																multiline
 																disabled={!item.isEditEnable || item.isCompleted}
@@ -204,6 +205,13 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 																fullWidth
 																onChange={(e) => handleTaskChange(e, index, formDetails?.tasksDetails)}
 																onKeyDown={(e) => handleTaskOnEnterEdit(e, index, item, formDetails?.tasksDetails)}
+																onFocus={(e) => {
+																	e.currentTarget.setSelectionRange(
+																		e.currentTarget.value.length,
+																		e.currentTarget.value.length
+																	);
+																	e.currentTarget.scrollTop = e.currentTarget.scrollHeight;
+																}}
 															/>
 															<Box className='edit-task-actions'>
 																<OKRButton
