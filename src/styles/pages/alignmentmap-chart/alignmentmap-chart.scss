@@ -399,3 +399,12 @@
 		}
 	}
 }
+
+/**alignment scroll css start here**/
+.scroll-drag-info {
+	&.alignment-map-scroll-info {
+		background: url('../../../images/click.svg') no-repeat right center;
+		background-size: 22px;
+		padding-right: 2em;
+	}
+}
