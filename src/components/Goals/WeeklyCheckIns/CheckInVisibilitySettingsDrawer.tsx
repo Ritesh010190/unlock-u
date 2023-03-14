@@ -62,14 +62,10 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 	};
 
 	const saveCheckin = async () => {
-		let postData: any = {
-			//employeeId: [],
-			employeeId: 0,
-		};
+		let postData: any = []
 		let list: any[] = checkinSettingList.forEach((data: any) => {
 			if (data.isNew) {
-				postData.employeeId = data.employeeId;
-				//postData.employeeId.push(data.employeeId);
+				postData.push({employeeId : data.employeeId});
 			}
 		});
 		if (1 || postData.employeeId.length > 0) {
