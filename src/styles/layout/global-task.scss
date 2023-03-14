@@ -369,7 +369,10 @@
 						@include flex;
 						@include align-items(flex-start);
 						.task-name {
-							width: 100%;
+							width: auto;
+							&.edit-mode-on {
+								width: 100%;
+							}
 						}
 						.task-after-edit {
 							.MuiTypography-body1 {
