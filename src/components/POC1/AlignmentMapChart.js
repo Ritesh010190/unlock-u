@@ -184,6 +184,10 @@ const AlignmentMapChart = (props) => {
 					Team OKR
 				</AlignmentMapTabPanel>
 			</Box>
+			<Box class='scroll-drag-info'>
+				<Typography variant='body2'>Click the key result to view</Typography>
+				<Typography variant='body2'>parent/contributor</Typography>
+			</Box>
 		</>
 	);
 };
