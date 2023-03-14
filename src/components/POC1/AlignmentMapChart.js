@@ -15,7 +15,7 @@ import { BackArrow } from '../../config/svg/GlobalSvg';
 
 const styles = {
 	orgChart: {
-		height: '100vh',
+		height: 'calc(100vh - 150px)',
 		//backgroundColor: '#eaeaea',
 	},
 };
