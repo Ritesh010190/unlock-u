@@ -942,54 +942,62 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							)}
 							<Box className='perform-visibility-settings'>
 								<Box className='visibility-settings-blue-box'>
-									<FormControlLabel
-										control={
-											<Switch
-												name='isVisibleIfEachCompleted'
-												// disabled={
-												// 	type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
-												// }
-												checked={Boolean(performanceFormData?.isVisibleIfEachCompleted)}
-												onChange={handlePerformanceReviewValueChange}
-											/>
-										}
-										label={t('isVisibleIfEachCompleted')}
-									/>
-									<FormControlLabel
-										control={
-											<Switch
-												name='isVisibleIfFinalCompleted'
-												disabled={Boolean(performanceFormData?.isVisibleIfEachCompleted)}
-												checked={Boolean(performanceFormData?.isVisibleIfFinalCompleted)}
-												onChange={handlePerformanceReviewValueChange}
-											/>
-										}
-										label={t('isVisibleIfFinalCompleted')}
-									/>
-									<FormControlLabel
-										control={
-											<Switch
-												name='isVisibleOnlyFinalIfFinalCompleted'
-												disabled={Boolean(performanceFormData?.isVisibleIfEachCompleted)}
-												checked={Boolean(performanceFormData?.isVisibleOnlyFinalIfFinalCompleted)}
-												onChange={handlePerformanceReviewValueChange}
-											/>
-										}
-										label={t('isVisibleOnlyFinalIfFinalCompleted')}
-									/>
+									<Box className='setting-row'>
+										<FormControlLabel
+											control={
+												<Switch
+													name='isVisibleIfEachCompleted'
+													// disabled={
+													// 	type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false
+													// }
+													checked={Boolean(performanceFormData?.isVisibleIfEachCompleted)}
+													onChange={handlePerformanceReviewValueChange}
+												/>
+											}
+											label={t('isVisibleIfEachCompleted')}
+										/>
+									</Box>
+									<Box className='setting-row'>
+										<FormControlLabel
+											control={
+												<Switch
+													name='isVisibleIfFinalCompleted'
+													disabled={Boolean(performanceFormData?.isVisibleIfEachCompleted)}
+													checked={Boolean(performanceFormData?.isVisibleIfFinalCompleted)}
+													onChange={handlePerformanceReviewValueChange}
+												/>
+											}
+											label={t('isVisibleIfFinalCompleted')}
+										/>
+									</Box>
+									<Box className='setting-row'>
+										<FormControlLabel
+											control={
+												<Switch
+													name='isVisibleOnlyFinalIfFinalCompleted'
+													disabled={Boolean(performanceFormData?.isVisibleIfEachCompleted)}
+													checked={Boolean(performanceFormData?.isVisibleOnlyFinalIfFinalCompleted)}
+													onChange={handlePerformanceReviewValueChange}
+												/>
+											}
+											label={t('isVisibleOnlyFinalIfFinalCompleted')}
+										/>
+									</Box>
 								</Box>
 								<Box className='is-visible-three-sixty'>
-									<FormControlLabel
-										control={
-											<Switch
-												name='isVisibleThreeSixtyCompleted'
-												disabled={!performanceFormData?.isThreeSixtyEnabled}
-												checked={Boolean(performanceFormData?.isVisibleThreeSixtyCompleted)}
-												onChange={handlePerformanceReviewValueChange}
-											/>
-										}
-										label={t('isVisibleThreeSixtyCompleted')}
-									/>
+									<Box className='setting-row'>
+										<FormControlLabel
+											control={
+												<Switch
+													name='isVisibleThreeSixtyCompleted'
+													disabled={!performanceFormData?.isThreeSixtyEnabled}
+													checked={Boolean(performanceFormData?.isVisibleThreeSixtyCompleted)}
+													onChange={handlePerformanceReviewValueChange}
+												/>
+											}
+											label={t('isVisibleThreeSixtyCompleted')}
+										/>
+									</Box>
 								</Box>
 							</Box>
 						</Box>
