@@ -29,8 +29,8 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
 	const [addUserOpen, setAddUserOpen] = React.useState<boolean>(false);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
-	const [checkinSettingList, setCheckinSettingList] = React.useState<any>([]);
 	const userDetail: any = getUserDetails();
+	const [checkinSettingList, setCheckinSettingList] = React.useState<any>([]);
 	const { enqueueSnackbar } = useSnackbar();
 
 	const [pagingInfo, setPagingInfo] = useState<any>({
@@ -44,6 +44,11 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 		setAddUserOpen(true);
 	};
 	useEffect(() => {
+		setCheckinSettingList([{
+			employeeId: userDetail.reportingTo,
+			fullName: userDetail.reportingName,
+			isReportingTo: true,
+		}])
 		checkinSettingData();
 	}, []);
 
@@ -51,7 +56,18 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 		const response: any = await props.getCheckInSettingList(`employeeId=${userDetail.employeeId}&pageIndex=${pageIndex}&pageSize=${pageSize}`);
 		if (Boolean(response) && response.data.status === 200) {
 			setPagingInfo(response.data.pagingInfo);
-			setCheckinSettingList(response.data.entityList);
+			if (response.data.pagingInfo?.pageIndex === 1) {
+				setCheckinSettingList(response.data.entityList);
+			} else {
+				if (response.data.entityList && response.data.pagingInfo?.pageIndex > 1) {
+					setCheckinSettingList([...checkinSettingList, ...response.data.entityList]);
+				} else if (
+					response.data.entityList === null ||
+					response.data.entityList.length === 0
+				) {
+					setCheckinSettingList([]);
+				}
+			}
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
 				variant: 'error',
@@ -111,6 +127,7 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 							checkinSettingList={checkinSettingList}
 							setCheckinSettingList={setCheckinSettingList}
 							pagingInfo={pagingInfo}
+							checkinSettingData={checkinSettingData}
 						/>
 					</Box>
 				</Box>

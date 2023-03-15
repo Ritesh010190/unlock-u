@@ -18,14 +18,15 @@ import { CrossIcon, SortingIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons';
-import { getUserName } from '../../../config/utils';
+import { getUserDetails, getUserName } from '../../../config/utils';
 
 export const CheckInVisibilitySettings: React.FC<any> = (props) => {
-	const { checkinSettingList, setCheckinSettingList, pagingInfo , checkinSettingData} = props;
+	const { checkinSettingList, setCheckinSettingList, pagingInfo, checkinSettingData } = props;
 	const { t } = useTranslation();
 	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
 	const [addUserOpen, setAddUserOpen] = React.useState<boolean>(false);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	const userDetail: any = getUserDetails();
 	const handleAddUsersClick = (event: any) => {
 		setAddUserAnchorEl(addUserAnchorEl ? null : event.currentTarget);
 		setAddUserOpen(true);
@@ -130,7 +131,34 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 						</List>
 					</Box>
 					<Box className='users-list-content'>
-						
+						<Box className='users-list-row' key={`selectedUser`} id={`selected-user-id`}>
+							<List component='ul' disablePadding>
+								<ListItem className='user-col1'>
+									<Box className='user-info'>
+										<Box className='user-img'>
+											<Avatar
+												className='avatar-default'
+												key={`user-icon-${userDetail.reportingTo}`}
+												src={userDetail.reportingToImagePath || ''}
+											>
+												{getUserName({
+													firstName: '',
+													lastName: '',
+													fullName: userDetail.reportingName || '',
+												})}
+											</Avatar>
+										</Box>
+										<Box className='user-info-details'>
+											<Typography variant='h4'>{userDetail.reportingName}</Typography>
+											<Typography variant='subtitle2'>{userDetail.reportingToDesignation}</Typography>
+										</Box>
+									</Box>
+								</ListItem>
+								<ListItem className='user-col2'>
+									<Typography variant='h4'>{userDetail.reportingToEmail}</Typography>
+								</ListItem>
+							</List>
+						</Box>
 						{checkinSettingList.map((item: any) => (
 							<Box className='users-list-row' key={`selectedUser`} id={`selected-user-id`}>
 								<List component='ul' disablePadding>
@@ -145,7 +173,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 													{getUserName({
 														firstName: item.firstName || '',
 														lastName: item.lastName || '',
-														fullName: item.label || '',
+														fullName: item.fullName || '',
 													})}
 												</Avatar>
 											</Box>
@@ -166,18 +194,18 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 						))}
 					</Box>
 					{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
-				<List className='load-more-ul' disablePadding>
-					<ListItem className='load-more'>
-						<OKRButton
-							handleClick={(e) => {
-								checkinSettingData(pagingInfo.pageIndex + 1 || 1, 10);
-							}}
-							className={`load-more-btn btn-small-text`}
-							text={t('viewMoreComments')}
-						/>
-					</ListItem>
-				</List>
-			)}
+						<List className='load-more-ul' disablePadding>
+							<ListItem className='load-more'>
+								<OKRButton
+									handleClick={(e) => {
+										checkinSettingData(pagingInfo.pageIndex + 1 || 1, 10);
+									}}
+									className={`load-more-btn btn-small-text`}
+									text={t('viewMoreComments')}
+								/>
+							</ListItem>
+						</List>
+					)}
 				</Box>
 			</Box>
 		</Box>
