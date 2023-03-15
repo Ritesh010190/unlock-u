@@ -49,7 +49,7 @@ export default function Login(props) {
 						isImpersonateDetail.impersonatedById = 1; //support User
 						isImpersonateDetail.impersonatedByUserName = isImpersonateDetail.impersonatedByUser;
 
-						setLocalStorageItem('authEmailId', isImpersonateDetail.impersonatedByUser);
+						setLocalStorageItem('authEmailId', isImpersonateDetail.emailId);
 						setLocalStorageItem('authName', isImpersonateDetail.impersonatedByUserName);
 					}
 				} catch (e) {
@@ -124,18 +124,20 @@ export default function Login(props) {
 		setLocalStorageItem('signInStatus', 200);
 		setLocalStorageItem('isAuthenticated', true);
 
-		props.tenantAction({ subDomain: origin, emailId: emailId }).then((resp) => {
-			if (resp.data.isSuccess) {
-				setLocalStorageItem('TenantData', JSON.stringify(resp.data.entity));
-				//call user by token API
-				userValidationAPI();
-			} else {
-				setLoadingMessage(resp.data.messageList.record);
-				setTimeout(function () {
-					logoutUser();
-				}, 3000);
-			}
-		});
+		if (!getLocalStorageItem('TenantData')) {
+			props.tenantAction({ subDomain: origin, emailId: emailId }).then((resp) => {
+				if (resp.data.isSuccess) {
+					setLocalStorageItem('TenantData', JSON.stringify(resp.data.entity));
+					//call user by token API
+					userValidationAPI();
+				} else {
+					setLoadingMessage(resp.data.messageList.record);
+					setTimeout(function () {
+						logoutUser();
+					}, 3000);
+				}
+			});
+		}
 	};
 
 	const userValidationAPI = () => {
