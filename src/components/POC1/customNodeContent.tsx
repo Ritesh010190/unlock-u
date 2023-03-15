@@ -15,7 +15,7 @@ const CustomNodeContent = (props: any) => {
 	return (
 		<foreignObject
 			id={`org-foreignObject-card_${props.data.id}`}
-			className={`org-chart-card_${props.data.id}`}
+			className={`alignment-card-wrap_${props.data.id}`}
 			width={nodeWidth}
 			height={nodeHeight}
 		>
