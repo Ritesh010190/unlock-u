@@ -71,9 +71,16 @@
 		}
 	}
 	.perform-visibility-settings {
-		.MuiFormControlLabel-root {
-			margin: 0px 0 8px;
+		.setting-row {
 			@include flex;
+			margin: 0px 0 8px;
+			&:last-child {
+				margin-bottom: 0px;
+			}
+		}
+		.MuiFormControlLabel-root {
+			margin: 0px;
+			@include inline-flex;
 			@include align-items(flex-start);
 			.MuiSwitch-root {
 				margin-top: 3px;
