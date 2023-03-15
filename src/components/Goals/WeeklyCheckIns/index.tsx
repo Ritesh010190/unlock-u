@@ -103,7 +103,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	const [selectedUser, setSelectedUser] = useState<any>({});
 	const [currentDate, setCurrentDate] = useState<any>({});
 	const [selectedDate, setSelectedDate] = useState<any>({});
-	const [directReportees, setDirectReportees] = useState<any>([]);
+	const [directReportees, setDirectReportees] = useState<any>({directReports:[], otherReports:[]});
 	const [directReporteesLoaded, setDirectReporteesLoaded] = useState<boolean>(false);
 	const [isEdit, setIsEdit] = useState<boolean>(false);
 	const [viewToShow, setViewToShow] = useState<string>('');
@@ -142,7 +142,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	useEffect(() => {
 		if (selectedUser.employeeId) {
 			getCheckInDates();
-			if (!directReportees.length) {
+			if (!directReportees.directReports.length && !directReportees.otherReports.length) {
 				fetchDirectReportees();
 			}
 		}
@@ -196,7 +196,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 	}, [selectedDate, krListDataStatus, krList]);
 
 	const handleSelectedReportee = (reporteeData: any) => {
-		let directReporteesData = reporteeData.map((item: any) => {
+		let directReporteesData = reporteeData.directReports.map((item: any) => {
 			if (item.employeeId === selectedUser.employeeId && selectedUser.employeeId !== userDetail.employeeId) {
 				item.isSelected = true;
 			} else {
@@ -204,7 +204,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			}
 			return item;
 		});
-		return directReporteesData;
+		return {directReports: directReporteesData,otherReports: reporteeData.otherReports};
 	};
 
 	const fetchDirectReportees = async () => {
@@ -214,7 +214,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 		if (directEmployeeRes.data.status === Enums.STATUS_SUCCESS) {
 			setIsDataLoaded(() => true);
 			setDirectReporteesLoaded(true);
-			if (directEmployeeRes.data.entity.length) {
+			if (directEmployeeRes.data.entity.directReports.length || directEmployeeRes.data.entity.otherReports.length) {
+				console.log(handleSelectedReportee(directEmployeeRes.data.entity))
 				setDirectReportees(handleSelectedReportee(directEmployeeRes.data.entity));
 			}
 		}

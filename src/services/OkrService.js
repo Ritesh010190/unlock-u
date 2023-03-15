@@ -201,7 +201,7 @@ export const checkInData = (data) => getRequest(`${CHECKINDATA}?${data}`, data);
 export const getReportingEmployeeDataAPI = (data) => getRequest(`${DIRECT_REPORTEES}/${data}`, data);
 export const postCheckInAPI = (data) => postRequest(`${CHECKINDATA}`, data);
 export const updateCheckInVisibilityDataApi = (data) => putRequest(`${CHECKIN_VISIBILTY_UPDATE_DATA}?${data}`, data);
-export const checkinSettingData = (data) => getRequest(`${CHECKINSETTINGLIST}/${data}`, data);
+export const checkinSettingData = (data) => getRequest(`${CHECKINSETTINGLIST}?${data}`, data);
 export const saveSettingCheckInAPI = (data) => postRequest(`${SAVECHECKINDATA}`, data);
 
 

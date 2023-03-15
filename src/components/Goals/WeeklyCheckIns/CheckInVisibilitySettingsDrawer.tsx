@@ -33,6 +33,12 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 	const userDetail: any = getUserDetails();
 	const { enqueueSnackbar } = useSnackbar();
 
+	const [pagingInfo, setPagingInfo] = useState<any>({
+		pageIndex: 1,
+		pageSize: 10,
+		totalPages: 1,
+		totalRecords: 0,
+	});
 	const handleAddUsersClick = (event: any) => {
 		setAddUserAnchorEl(addUserAnchorEl ? null : event.currentTarget);
 		setAddUserOpen(true);
@@ -41,9 +47,10 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 		checkinSettingData();
 	}, []);
 
-	const checkinSettingData = async () => {
-		const response: any = await props.getCheckInSettingList(userDetail.employeeId);
+	const checkinSettingData = async (pageIndex = 1, pageSize = 10) => {
+		const response: any = await props.getCheckInSettingList(`employeeId=${userDetail.employeeId}&pageIndex=${pageIndex}&pageSize=${pageSize}`);
 		if (Boolean(response) && response.data.status === 200) {
+			setPagingInfo(response.data.pagingInfo);
 			setCheckinSettingList(response.data.entityList);
 		} else {
 			enqueueSnackbar(t('someErrorOccurred'), {
@@ -103,6 +110,7 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 							{...props}
 							checkinSettingList={checkinSettingList}
 							setCheckinSettingList={setCheckinSettingList}
+							pagingInfo={pagingInfo}
 						/>
 					</Box>
 				</Box>

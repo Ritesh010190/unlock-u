@@ -21,7 +21,7 @@ import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons'
 import { getUserName } from '../../../config/utils';
 
 export const CheckInVisibilitySettings: React.FC<any> = (props) => {
-	const { checkinSettingList, setCheckinSettingList } = props;
+	const { checkinSettingList, setCheckinSettingList, pagingInfo , checkinSettingData} = props;
 	const { t } = useTranslation();
 	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
 	const [addUserOpen, setAddUserOpen] = React.useState<boolean>(false);
@@ -130,6 +130,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 						</List>
 					</Box>
 					<Box className='users-list-content'>
+						
 						{checkinSettingList.map((item: any) => (
 							<Box className='users-list-row' key={`selectedUser`} id={`selected-user-id`}>
 								<List component='ul' disablePadding>
@@ -164,6 +165,19 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 							</Box>
 						))}
 					</Box>
+					{pagingInfo?.totalPages > 1 && pagingInfo?.totalPages !== pagingInfo.pageIndex && (
+				<List className='load-more-ul' disablePadding>
+					<ListItem className='load-more'>
+						<OKRButton
+							handleClick={(e) => {
+								checkinSettingData(pagingInfo.pageIndex + 1 || 1, 10);
+							}}
+							className={`load-more-btn btn-small-text`}
+							text={t('viewMoreComments')}
+						/>
+					</ListItem>
+				</List>
+			)}
 				</Box>
 			</Box>
 		</Box>

@@ -80,16 +80,17 @@ export const MembersList: React.FC<any> = (props) => {
 						</List>
 					</>
 				)}
-					{directReportees.otherReports && directReportees.otherReports.length > 0 && directReporteesLoaded && (
+				{console.log(directReportees)}
+				{directReportees?.otherReports && directReportees?.otherReports?.length > 0 && directReporteesLoaded && (
 					<>
-							<Box className='other-member-section'>
-					<Typography variant='h5' className='other-member-head'>
-						<span>{t('Other Member(s)')}</span>
-					</Typography>
-				</Box>
+						<Box className='other-member-section'>
+							<Typography variant='h5' className='other-member-head'>
+								<span>{t('Other Member(s)')}</span>
+							</Typography>
+						</Box>
 
 						<List component='ul' disablePadding className='reportees-members-list'>
-							{directReportees.otherReports.map((item: any) => (
+							{directReportees?.otherReports?.map((item: any) => (
 								<ListItem
 									className={item?.isSelected ? 'selected' : ''}
 									key={item.employeeId}
@@ -151,21 +152,22 @@ export const MembersList: React.FC<any> = (props) => {
 						</List>
 					</>
 				)}
-			
 
-				{directReporteesLoaded && !directReportees.length && (
-					<Box className='no-record'>
-						<Typography variant='h2'>No Direct Reportees</Typography>
-						<Typography>However you can search for anyone and view their check-ins</Typography>
-						<AnimatedIcon
-							className='no-record-img'
-							width={'300'}
-							type='image/svg+xml'
-							alt={'No Conversation Available'}
-							imagePath={NotesImg}
-						/>
-					</Box>
-				)}
+				{directReporteesLoaded &&
+					!directReportees.directReports.length &&
+					!directReportees.otherReports.length && (
+						<Box className='no-record'>
+							<Typography variant='h2'>No Direct Reportees</Typography>
+							<Typography>However you can search for anyone and view their check-ins</Typography>
+							<AnimatedIcon
+								className='no-record-img'
+								width={'300'}
+								type='image/svg+xml'
+								alt={'No Conversation Available'}
+								imagePath={NotesImg}
+							/>
+						</Box>
+					)}
 			</Box>
 		</Box>
 	);
