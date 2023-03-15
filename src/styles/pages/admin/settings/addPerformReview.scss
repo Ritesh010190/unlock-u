@@ -162,12 +162,28 @@
 	.setting-blue-box-head {
 		@include flex;
 		@include align-items(center);
+		@include justify-content(space-between);
 		margin-bottom: 20px;
+		@media screen and (max-width: 1250px) {
+			@include align-items(flex-start);
+			@include flex-direction(column);
+		}
 		svg {
 			width: 14px;
 			height: 14px;
 			min-width: 14px;
 			margin-right: 10px;
+		}
+		.head-left {
+			@include flex;
+			@include align-items(center);
+		}
+		.MuiFormControlLabel-root {
+			margin: 0px;
+			@media screen and (max-width: 1250px) {
+				padding-left: 24px;
+				padding-top: 5px;
+			}
 		}
 	}
 	&:last-child {
@@ -191,7 +207,7 @@
 			padding-left: 33px;
 		}
 		.setting-des {
-			padding-left: 34px;
+			//padding-left: 34px;
 			h6 {
 				padding: 0px 0 15px 0;
 			}
@@ -216,6 +232,14 @@
 				&.final-error-field {
 					min-width: 264px;
 					margin-left: -134px;
+				}
+			}
+			.disable-label {
+				color: rgba($color-primary2, 0.5);
+				svg {
+					path {
+						fill: rgba($color-primary2, 0.5);
+					}
 				}
 			}
 		}
