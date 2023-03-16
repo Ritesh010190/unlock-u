@@ -14,6 +14,7 @@ import {
 	isUserExludedAPI,
 	getNomineeList,
 	saveNomineeApi,
+	deleteNomineeApi,
 } from '../services/OkrService';
 import {
 	GET_ACCESS_TEAM_LIST_FAILED,
@@ -292,6 +293,12 @@ export const saveNomineeData = (data) => {
 		return saveNomineeApi(data);
 	};
 };
+export const deleteNomineeData = (data) => {
+	return () => {
+		return deleteNomineeApi(data);
+	};
+};
+
 
 export const saveSelfAssessment = (data) => {
 	return () => {

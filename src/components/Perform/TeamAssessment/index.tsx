@@ -603,7 +603,7 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
-														<TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
+														{!teamAssessmentResponse?.isThreeSixtyEnabled && <TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
 															<Box className='cell-wrap'>
 																<Typography variant='body2' className={'sort-title asc'} id={'sort-name'}>
 																	<span className='sortable-label'>
@@ -615,7 +615,7 @@ export const TeamsAssessment = (props: any) => {
 																	</span>
 																</Typography>
 															</Box>
-														</TableCell>
+														</TableCell>}
 														{checkSupportPermission(supportModuleAlign) &&
 															teamAssessmentResponse?.isOkrProgressPercentage && (
 																<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4 col-small'>
@@ -795,18 +795,16 @@ export const TeamsAssessment = (props: any) => {
 																		<Box className='cell-wrap'>
 																			<Box className='inner-wrap'>
 																				<Box className='btn-wrap-box'>
-																					{user?.threeSixtyScore !== 0 && user?.nomineeTotalCount > 0 ? (
-																						<Typography>{user?.threeSixtyScore}</Typography>
-																					) :(
-																						<p>--</p>
-																					)}
-																					{!user?.nomineeTotalCount && (
-																						<OKRButton
+																					{user?.threeSixtyScore > 0 ?
+																					<Typography>{user?.threeSixtyScore}</Typography>
+																					: user?.threeSixtyScore === 0 && user?.nomineeTotalCount > 0 ?
+																					'--' :
+																					<OKRButton
 																							className={'btn-link'}
 																							text={t('Nominate')}
 																							handleClick={(e: any) => handleClickNominate(e, user, false)}
 																						/>
-																					)}
+																					}
 																				</Box>
 																				{user?.nomineeTotalCount && user?.nomineeTotalCount > 0 ? (
 																					<Box className='btn-wrap-box'>

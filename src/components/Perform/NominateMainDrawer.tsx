@@ -10,7 +10,7 @@ import { useSnackbar } from 'notistack';
 import { showLoader } from '../../action/common';
 
 export const NominateMainDrawer: React.FC<any> = (props: any) => {
-	const { nominatedUser, performanceNomineeId,setOpenNominateDrawer, openNominateDrawer } = props;
+	const { nominatedUser, performanceNomineeId, setOpenNominateDrawer, openNominateDrawer } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -18,22 +18,22 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const [checkinSettingList, setCheckinSettingList] = React.useState<any>([]);
 	const [selectedUser, setSelectedUser] = React.useState<any>([]);
-	
+
 	const [paggingInfo, setPaggingInfo] = useState<any>({
 		page: 1,
 		pageSize: 10,
 		totalPages: 1,
 		totalRecords: 0,
 	});
-	
+
 	useEffect(() => {
-		if(nominatedUser.isManaged){getNominee();}
+		if (nominatedUser.isManaged) {
+			getNominee();
+		}
 	}, []);
 
 	const getNominee = async (pageIndex = 1, pageSize = 10) => {
-		let data = `performanceCycleId=${performanceNomineeId}&nomineeForEmployeeId=${
-			nominatedUser?.employeeDetailsResponse?.employeeId
-		}&pageIndex=${pageIndex}&pageSize=${pageSize}`;
+		let data = `performanceCycleId=${performanceNomineeId}&nomineeForEmployeeId=${nominatedUser?.employeeDetailsResponse?.employeeId}&pageIndex=${pageIndex}&pageSize=${pageSize}`;
 		const response: any = await dispatch(getNomineeData(data));
 		if (Boolean(response) && response.data.status === 200) {
 			console.log(response);
@@ -43,10 +43,7 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 			} else {
 				if (response.data.entityList && response.data.paggingInfo?.page > 1) {
 					setCheckinSettingList([...checkinSettingList, ...response.data.entityList]);
-				} else if (
-					response.data.entityList === null ||
-					response.data.entityList.length === 0
-				) {
+				} else if (response.data.entityList === null || response.data.entityList.length === 0) {
 					setCheckinSettingList([]);
 				}
 			}
@@ -58,63 +55,82 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleNominateDrawerClose = async (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
-		if(type === 'save'){
+		if (type === 'save') {
 			let data: any = {
 				performanceCycleId: performanceNomineeId,
 				nomineeForEmployeeId: nominatedUser?.employeeDetailsResponse?.employeeId,
-				nomineeEmployeeId: []	
+				nomineeEmployeeId: [],
 			};
-
-			
 			checkinSettingList.forEach((value: any) => {
-				if(value.isNew){
-				data.nomineeEmployeeId.push(value.employeeId
-				);}
+				if (value.isNew) {
+					data.nomineeEmployeeId.push(value.employeeId);
+				}
 			});
-			let response: any = await dispatch(saveNomineeData(data));
+			if (data.nomineeEmployeeId.length > 0) {
+				let response: any = await dispatch(saveNomineeData(data));
+				if (Boolean(response) && response.data.status === 200) {
+					enqueueSnackbar(response?.data?.messageList?.result, {
+						variant: 'success',
+						autoHideDuration: 5000,
+					});
+				} else {
+					enqueueSnackbar(t('someErrorOccurred'), {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
+			}
+			if(checkinSettingList.length > 0){
+				event.preventDefault();
+			setOpenNominateDrawer(false);
+			}
 			
+		} else {
+			event.preventDefault();
+			setOpenNominateDrawer(false);
 		}
-		event.preventDefault();
-		setOpenNominateDrawer(false);
 	};
-	const appendSelectedUser = () =>{
+	const appendSelectedUser = () => {
 		let user: any[] = [];
 		selectedUser.forEach((item: any) => {
-			user.push({...item, isNew:true})
-		})
+			user.push({ ...item, isNew: true });
+		});
 		setCheckinSettingList([...checkinSettingList, ...user]);
-		setSelectedUser([])
-	}
+		setSelectedUser([]);
+	};
 	return (
 		<MainDrawer
-				open={openNominateDrawer}
-				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={
-					<>
-						<span dangerouslySetInnerHTML={{ __html: t('nominate360degree') }}></span>
-					</>
-				}
-				rightCloseBtn={false}
-				drawerClassName={'main-drawer-panel '}
-				//loader={loader}
-				saveButtonText={nominatedUser.isManaged ? t('update') : t('Save') }
-				children={
-					<Box className='drawer-inner-content'>
-						<NominateDrawer {...props}
-						  nominatedUser={nominatedUser}
-						  performanceNomineeId={performanceNomineeId}
-						  selectedUser={selectedUser}
-						  setSelectedUser={setSelectedUser}
-						  appendSelectedUser={appendSelectedUser}
-						  checkinSettingList={checkinSettingList}
-						  paggingInfo={paggingInfo}
-						  getNominee={getNominee}
-						  />
-					</Box>
-				}
-				handleDrawerClose={(event: any) => handleNominateDrawerClose(event, 'close')}
-				handleSaveClick={(event: any) => handleNominateDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleNominateDrawerClose(event, 'cancel')}
-			/>
+			open={openNominateDrawer}
+			transitionDuration={{ enter: 500, exit: 1000 }}
+			headerTitle={
+				<>
+					<span dangerouslySetInnerHTML={{ __html: t('nominate360degree') }}></span>
+				</>
+			}
+			rightCloseBtn={false}
+			drawerClassName={'main-drawer-panel '}
+			//loader={loader}
+			saveButtonText={nominatedUser.isManaged ? t('update') : t('Save')}
+			children={
+				<Box className='drawer-inner-content'>
+					<NominateDrawer
+						{...props}
+						nominatedUser={nominatedUser}
+						performanceNomineeId={performanceNomineeId}
+						selectedUser={selectedUser}
+						setSelectedUser={setSelectedUser}
+						appendSelectedUser={appendSelectedUser}
+						checkinSettingList={checkinSettingList}
+						setCheckinSettingList={setCheckinSettingList}
+						paggingInfo={paggingInfo}
+						getNominee={getNominee}
+					/>
+				</Box>
+			}
+			isSaveButtonDisabled={checkinSettingList.length === 0}
+			handleDrawerClose={(event: any) => handleNominateDrawerClose(event, 'close')}
+			handleSaveClick={(event: any) => handleNominateDrawerClose(event, 'save')}
+			handleCancelClick={(event: any) => handleNominateDrawerClose(event, 'cancel')}
+		/>
 	);
 };

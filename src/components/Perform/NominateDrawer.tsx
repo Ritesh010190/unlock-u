@@ -8,10 +8,12 @@ import { ErrorIcon, NameIcon } from '../../config/svg/formElementIcons';
 import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
 import { CancelIcon } from '../../config/svg/Action';
 import { useDispatch } from 'react-redux';
-import { getNomineeData } from '../../action/perform';
+import { deleteNomineeData, getNomineeData } from '../../action/perform';
 import { getUserDetails, getUserName } from '../../config/utils';
 import { globalSearchAPIWithTeam } from '../../action/search';
 import { NoRecord } from '../Admin/CommonComponent/NoRecord';
+import { useSnackbar } from 'notistack';
+import AlertDialog from '../Common/Dialog';
 
 export const NominateDrawer: React.FC<any> = (props: any) => {
 	const {
@@ -22,7 +24,13 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 		checkinSettingList,
 		paggingInfo,
 		getNominee,
+		performanceNomineeId,
+		setCheckinSettingList,
 	} = props;
+	const [modalProps, setModalProps] = React.useState<any>({
+		open: false,
+		data: {},
+	});
 	const { t } = useTranslation();
 	const [nominateTabSelected, setNominateTabSelected] = useState<any>({ activeTab: 0 });
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
@@ -33,6 +41,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 	});
 	let userDetail = getUserDetails();
 	const dispatch = useDispatch();
+	const { enqueueSnackbar } = useSnackbar();
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setNominateTabSelected({ activeTab: newValue });
@@ -50,6 +59,49 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 	};
 	const saveSelectedUser = () => {
 		appendSelectedUser();
+	};
+
+	const handleDelete = (user: any) => {
+		setModalProps({
+			open: true,
+			data: user,
+		});
+	};
+	const handleDialogCancelClick = (e: any, type: any) => {
+		if (type === 1) {
+			deleteSelectedUser(modalProps.data);
+		}
+		setModalProps({
+			open: false,
+			data: {},
+		});
+	};
+	const deleteSelectedUser = async (user: any) => {
+		if (user.isNew) {
+			let selectedIds = [...checkinSettingList];
+			const index = selectedIds.findIndex((item) => item.employeeId === user.employeeId);
+			if (index > -1) {
+				selectedIds.splice(index, 1);
+			}
+			setCheckinSettingList(selectedIds);
+			return;
+		}
+		
+		let data = `performanceCycleId=${props.performanceNomineeId}&nomineeEmployeeId=${user.employeeId}&nomineeForEmployeeId=${nominatedUser?.employeeDetailsResponse?.employeeId}`;
+		const response: any = await dispatch(deleteNomineeData(data));
+
+		if (Boolean(response) && response.data.status === 200) {
+			enqueueSnackbar(response?.data?.messageList?.nomineeEmployeeId, {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+			getNominee(1, 10);
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
 	};
 	return (
 		<Fragment>
@@ -261,7 +313,13 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 																		</ListItem>
 																		<ListItem className='user-col4'>
 																			<Tooltip arrow title={''}>
-																				<OKRButton icon={<CrossIcon />} className={'btn-cross'} />
+																				<OKRButton
+																					icon={<CrossIcon />}
+																					className={'btn-cross'}
+																					handleClick={() => {
+																						handleDelete(item);
+																					}}
+																				/>
 																			</Tooltip>
 																		</ListItem>
 																	</List>
@@ -295,6 +353,15 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 					)}
 				</Box>
 			</Box>
+
+			{modalProps.open && (
+				<AlertDialog
+					module='information'
+					message={t('deletePost')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</Fragment>
 	);
 };
