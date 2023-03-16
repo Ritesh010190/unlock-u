@@ -230,9 +230,15 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 																					</Avatar>
 																				</Box>
 																				<Box className='user-info-details'>
-																					<Typography variant='h4'>
-																						{item.firstName} {item.lastName}
-																					</Typography>
+																					{(item.firstName + item.lastName).length > 26 ? (
+																						<Tooltip title={item.firstName + ' ' + item.lastName} arrow>
+																							<Typography variant='h4'>
+																								{(item.firstName + ' ' + item.lastName).substring(0, 26)}...
+																							</Typography>
+																						</Tooltip>
+																					) : (
+																						<Typography variant='h4'>{`${item.firstName} ${item.lastName}`}</Typography>
+																					)}
 																					{item?.designation && item?.designation.length > 35 ? (
 																						<Tooltip arrow title={item?.designation} aria-label='designation'>
 																							<Typography variant='subtitle2'>
