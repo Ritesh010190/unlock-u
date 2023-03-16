@@ -103,6 +103,8 @@ import {
 	GET_SNAPSHOT_DATA,
 	IS_USER_EXLUDED,
 	DASHBOARD_CHECKIN_DETAILS,
+	GET_NOMINEE_LIST,
+	ADD_NOMINEE,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -239,3 +241,6 @@ export const multipleEmployeesManagerRatingAPI = (data) => postRequest(`${SAVE_M
 export const getSnapshotDataAPI = (data) => postRequest(`${GET_SNAPSHOT_DATA}`, data);
 export const saveSelfAssessmentAPI = (data) => postRequest(`${SAVE_SELF_ASSESSMENT}`, data);
 export const isUserExludedAPI = (data) => getRequest(`${IS_USER_EXLUDED}?${data}`);
+export const getNomineeList = (data) => getRequest(`${GET_NOMINEE_LIST}?${data}`);
+export const saveNomineeApi = (data) => postRequest(`${ADD_NOMINEE}`, data);
+

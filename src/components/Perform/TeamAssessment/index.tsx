@@ -420,8 +420,8 @@ export const TeamsAssessment = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleClickNominate = (event: any) => {
-		setOpenNominateDrawer(true);
+	const handleClickNominate = (event: any, user: any, isManaged: boolean) => {
+		setOpenNominateDrawer(true, user, isManaged);
 	};
 	return (
 		<>
@@ -795,26 +795,42 @@ export const TeamsAssessment = (props: any) => {
 																		<Box className='cell-wrap'>
 																			<Box className='inner-wrap'>
 																				<Box className='btn-wrap-box'>
-																					<Typography>{4.0}</Typography>
-																					<OKRButton
-																						className={'btn-link'}
-																						text={t('Nominate')}
-																						handleClick={(e: any) => handleClickNominate(e)}
-																					/>
+																					{user?.threeSixtyScore !== 0 && user?.nomineeTotalCount > 0 ? (
+																						<Typography>{user?.threeSixtyScore}</Typography>
+																					) :(
+																						<p>--</p>
+																					)}
+																					{!user?.nomineeTotalCount && (
+																						<OKRButton
+																							className={'btn-link'}
+																							text={t('Nominate')}
+																							handleClick={(e: any) => handleClickNominate(e, user, false)}
+																						/>
+																					)}
 																				</Box>
-																				<Box className='btn-wrap-box'>
-																					<OKRButton
-																						className={'btn-link view-button'}
-																						title={
-																							<>
-																								<span dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}></span>
-																							</>
-																						}
-																						icon={<AssessedIcon />}
-																						text={t('10/15')}
-																					/>
-																					<OKRButton className={'btn-link edit-button'} text={t('manageText')} />
-																				</Box>
+																				{user?.nomineeTotalCount && user?.nomineeTotalCount > 0 ? (
+																					<Box className='btn-wrap-box'>
+																						<OKRButton
+																							className={'btn-link view-button'}
+																							title={
+																								<>
+																									<span
+																										dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}
+																									></span>
+																								</>
+																							}
+																							icon={<AssessedIcon />}
+																							text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}
+																						/>
+																						<OKRButton
+																							className={'btn-link edit-button'}
+																							text={t('manageText')}
+																							handleClick={(e: any) => handleClickNominate(e, user, true)}
+																						/>
+																					</Box>
+																				) : (
+																					<></>
+																				)}
 																			</Box>
 																		</Box>
 																	</TableCell>

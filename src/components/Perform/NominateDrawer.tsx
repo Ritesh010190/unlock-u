@@ -7,8 +7,13 @@ import { NoSearchRecord } from '../Admin/CommonComponent/NoSearchRecord';
 import { ErrorIcon, NameIcon } from '../../config/svg/formElementIcons';
 import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
 import { CancelIcon } from '../../config/svg/Action';
+import { useDispatch } from 'react-redux';
+import { getNomineeData } from '../../action/perform';
+import { getUserDetails, getUserName } from '../../config/utils';
+import { globalSearchAPIWithTeam } from '../../action/search';
 
 export const NominateDrawer: React.FC<any> = (props: any) => {
+	const { nominatedUser, appendSelectedUser, selectedUser, setSelectedUser, checkinSettingList, paggingInfo, getNominee } = props;
 	const { t } = useTranslation();
 	const [nominateTabSelected, setNominateTabSelected] = useState<any>({ activeTab: 0 });
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
@@ -17,6 +22,8 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 		team: false,
 		roleId: false,
 	});
+	let userDetail = getUserDetails();
+	const dispatch = useDispatch();
 
 	const handleTabChange = (event: any, newValue: Number) => {
 		setNominateTabSelected({ activeTab: newValue });
@@ -29,6 +36,12 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 		};
 	}
 
+	const globalSearchWithTeam = async (data: any, finder: any, pageIndex: number, pageSize: number) => {
+		return dispatch(globalSearchAPIWithTeam(finder, pageIndex, pageSize, 1));
+	};
+	const saveSelectedUser = () => {
+		appendSelectedUser();
+	};
 	return (
 		<Fragment>
 			<Tabs
@@ -54,11 +67,24 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 							<Box className='drawer-input-field'>
 								<Box className='user-info selected-user-info'>
 									<Box className='user-img'>
-										<Avatar>SG</Avatar>
+										<Avatar
+											className='avatar-default'
+											key={`user-icon-${nominatedUser?.employeeDetailsResponse.employeeId}`}
+											src={nominatedUser?.employeeDetailsResponse.imagePath || ''}
+										>
+											{getUserName({
+												firstName: nominatedUser?.employeeDetailsResponse.firstName || '',
+												lastName: nominatedUser?.employeeDetailsResponse.lastName || '',
+												fullName: nominatedUser?.employeeDetailsResponse.label || '',
+											})}
+										</Avatar>
 									</Box>
 									<Box className='user-info-details'>
-										<Typography>{'Smrita Gupta'}</Typography>
-										<Typography variant='h6'>Senior Software Engineer</Typography>
+										<Typography>
+											{nominatedUser?.employeeDetailsResponse?.firstName}{' '}
+											{nominatedUser?.employeeDetailsResponse?.lastName}
+										</Typography>
+										<Typography variant='h6'>{nominatedUser?.employeeDetailsResponse?.emailId}</Typography>
 									</Box>
 								</Box>
 							</Box>
@@ -68,47 +94,63 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 										<NameIcon /> <span dangerouslySetInnerHTML={{ __html: t('assessee360degree') }}></span>
 									</FormLabel>
 									<MultiSelect
-										key={'selectedUser'}
-										id='team-id-dropdown'
-										selectedOptions={0}
+										key={'reportingTo'}
+										id='recognize-to-dropdown'
+										selectedOptions={selectedUser}
 										optionsList={reportingToOptions}
 										onSelectOption={(value: any) => {
-											//setUserFieldData('selectedUser', value);
+											setSelectedUser(value);
 											setReportingToOptions([]);
 											setEmptyRecords({ ...emptyRecords, reportingTo: false });
 										}}
+										blurInputOnSelect={false}
 										isMulti={true}
 										customFilter={() => {}}
-										placeHolder={'Search'}
+										setOptionsList={setReportingToOptions}
+										placeHolder={t('recognizePostPlaceholder')}
 										noOptionsMessage={<NoSearchRecord />}
-										//showNoOptions={emptyRecords.reportingTo === true}
+										showNoOptions={emptyRecords.reportingTo === true}
 										fetchAsyncData={true}
-										isSingleSelection={true}
-										//performSearch={searchReportingTo}
+										isSingleSelection={false}
 										closeMenuOnSelect={true}
 										labelTemplate={'avatarLabel'}
-										selectClassName={'select-search-dropdown select-search-icon'}
+										selectClassName={`select-search-dropdown select-search-icon`}
 										selectClassNamePrefix={'react-select'}
 										error={''}
-										// helperText={
-										// 	<>
-										// 		<ErrorIcon />
-										// 		{''}
-										// 	</>
-										// }
+										isLoadMore={true}
+										helperText={''}
+										onInputFocus={() => {}}
+										disabled={props.disabled}
+										performSearch={globalSearchWithTeam}
 									/>
-									<Box className='nominate-actions'>
+									{selectedUser && selectedUser.length> 0 && <Box className='nominate-actions'>
 										{/* <OKRButton className='btn-secondary' text={'Add'} /> */}
-										<OKRButton className='nominate-cancel-btn' id={'cancel-btn'} icon={<CancelIcon />} />
-										<OKRButton className={`nominate-save-btn `} id={'save-btn'} icon={<TickIcon />} />
-									</Box>
+										<OKRButton
+											className='nominate-cancel-btn'
+											id={'cancel-btn'}
+											handleClick={() => {
+												setSelectedUser([]);
+											}}
+											icon={<CancelIcon />}
+										/>
+										<OKRButton
+											className={`nominate-save-btn `}
+											handleClick={() => {
+												saveSelectedUser();
+											}}
+											id={'save-btn'}
+											icon={<TickIcon />}
+										/>
+									</Box>}
 								</Box>
 							</Box>
 
 							<Box className='drawer-input-field'>
-								<Box className={'users-listing users-listing-three-col'}>
+								
+									{checkinSettingList &&
+													checkinSettingList.length > 0 && <Box className={'users-listing users-listing-three-col'}>
 									<Box className='userCount'>
-										<Typography variant='subtitle2'>{`(14/34 ${t('assessed')})`}</Typography>
+										<Typography variant='subtitle2'>{`(${checkinSettingList.length}/${checkinSettingList.totalRecords} ${t('assessed')})`}</Typography>
 									</Box>
 
 									<Fragment>
@@ -150,44 +192,72 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 										</Box>
 										<Box className='users-list-content'>
 											<Fragment>
-												<Box className='users-list-row' key={`selectedUser`} id={`selected-user-`}>
-													<List component='ul' disablePadding>
-														<ListItem className='user-col1'>
-															<Box className='user-info'>
-																<Box className='user-img'>
-																	<Avatar className='avatar-default' key={`user-icon-`} src={''}>
-																		SG
-																	</Avatar>
-																</Box>
-																<Box className='user-info-details'>
-																	<Typography variant='h4'>Smrita Gupta</Typography>
-																	<Typography variant='subtitle2'>{'Senior Software Engineer'}</Typography>
-																</Box>
+												{checkinSettingList &&
+													checkinSettingList.length > 0 &&
+													checkinSettingList.map((item: any) => {
+														return (
+															<Box className='users-list-row' key={`selectedUser`} id={`selected-user-`}>
+																<List component='ul' disablePadding>
+																	<ListItem className='user-col1'>
+																		<Box className='user-info'>
+																			<Box className='user-img'>
+																				<Avatar
+																					className='avatar-default'
+																					key={`user-icon-${item.employeeId}`}
+																					src={item.imagePath || ''}
+																				>
+																					{getUserName({
+																						firstName: item.firstName || '',
+																						lastName: item.lastName || '',
+																						fullName: item.fullName || '',
+																					})}
+																				</Avatar>
+																			</Box>
+																			<Box className='user-info-details'>
+																				<Typography variant='h4'>
+																					{item.firstName} {item.lastName}
+																				</Typography>
+																				<Typography variant='subtitle2'>{item.designation}</Typography>
+																			</Box>
+																		</Box>
+																	</ListItem>
+																	<ListItem className='user-col2'>
+																		<Box className='chip-group'>
+																			<Chip className={'chip'} label={<>Assessed</>} component='h2' />
+																		</Box>
+																	</ListItem>
+																	<ListItem className='user-col3'>
+																		<Typography variant='h4'>{item.emailId}</Typography>
+																	</ListItem>
+																	<ListItem className='user-col4'>
+																		<Tooltip arrow title={''}>
+																			<OKRButton icon={<CrossIcon />} className={'btn-cross'} />
+																		</Tooltip>
+																	</ListItem>
+																</List>
 															</Box>
-														</ListItem>
-														<ListItem className='user-col2'>
-															<Box className='chip-group'>
-																<Chip className={'chip'} label={<>Assessed</>} component='h2' />
-															</Box>
-														</ListItem>
-														<ListItem className='user-col3'>
-															<Typography variant='h4'>{'smrita.gupta@infoprolearning.com'}</Typography>
-														</ListItem>
-														<ListItem className='user-col4'>
-															<Tooltip arrow title={''}>
-																<OKRButton icon={<CrossIcon />} className={'btn-cross'} />
-															</Tooltip>
-														</ListItem>
-													</List>
-												</Box>
+														);
+													})}
 											</Fragment>
 
 											<Box className='list-loader-wrap'>
-												<OKRButton id='load-more' className='btn-link' text={`${t('loadMore')}...`}></OKRButton>
+												{paggingInfo?.totalPages > 1 && paggingInfo?.totalPages !== paggingInfo.page && (
+													<List className='load-more-ul' disablePadding>
+														<ListItem className='load-more'>
+															<OKRButton
+																handleClick={(e) => {
+																	getNominee(paggingInfo.page + 1 || 1, 10);
+																}}
+																className={`load-more-btn btn-small-text`}
+																text={t('loadMore')}
+															/>
+														</ListItem>
+													</List>
+												)}
 											</Box>
 										</Box>
 									</Fragment>
-								</Box>
+								</Box>}
 							</Box>
 						</form>
 					)}

@@ -399,3 +399,10 @@ export const GET_GLOBAL_TASK = `${OkrTask}/task/GlobalTask`;
 export const GET_GLOBAL_TASK_SOURCE_LIST = `${OkrTask}/task/TaskSourceList`;
 
 export const USER_LIST_REPORT = `${FEEDBACK_BASE_URL}/Export/users-report`;
+
+//Nominee
+export const GET_NOMINEE_LIST = `${UserManagement}/Nominee`;
+export const DELETE_NOMINEE = `${UserManagement}/Nominee`;
+export const ADD_NOMINEE = `${UserManagement}/Nominee`;
+export const NOMINEE_CHECK = `${UserManagement}/Nominee/IsNomineeNeeded`;
+
