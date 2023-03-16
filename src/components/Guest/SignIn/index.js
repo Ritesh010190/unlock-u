@@ -69,6 +69,7 @@ export default function Login(props) {
 		if (isImpersonateDetail.forgetPassword === 'true' && isImpersonateDetail.isSSO === 'false') {
 			setLocalStorageItem('isResetLink', isImpersonateDetail.emailId);
 			props.history.push('/reset-password');
+			removeLocalStorageItem('isStorageClear');
 		} else {
 			tenantActionOkrAPI();
 		}
@@ -110,13 +111,19 @@ export default function Login(props) {
 							//normal db login
 							props.history.push('/custom-login');
 							props.updateStatus();
+							removeLocalStorageItem('isStorageClear');
 						}
 					}
 				});
-		} else if (getLocalStorageItem('authEmailId') && !auth.isAuthenticated && isSSO === 'true') {
+		} else if (
+			getLocalStorageItem('authEmailId') &&
+			!auth.isAuthenticated &&
+			(isSSO === 'true' || impersonateUserDetail.isImpersonate)
+		) {
 			authenticatedTenantAPI(getLocalStorageItem('authEmailId'));
 		} else if (!auth.isAuthenticated && isSSO === 'false') {
 			props.history.push('/custom-login');
+			removeLocalStorageItem('isStorageClear');
 		}
 	};
 
@@ -304,9 +311,11 @@ export default function Login(props) {
 				props.history.push(redirectUrl.url);
 			}
 			removeLocalStorageItem('empId');
+			removeLocalStorageItem('isStorageClear');
 		} else {
 			setLocalStorageItem('LoginAs', 'user');
 			props.history.push(DASHBOARD);
+			removeLocalStorageItem('isStorageClear');
 			//removeLocalStorageItem('impersonateUserDetail');
 		}
 
