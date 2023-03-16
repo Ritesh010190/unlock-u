@@ -246,7 +246,6 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h2'>- -</Typography>
 					</Box>
 					<Box className='box-setting-des'>
-						{/* <OKRButton className={'btn-link'} text={t('takeAssessment')} /> */}
 						<Typography variant='h6' className='font-weight-normal'>
 							15/15 Assessed
 						</Typography>

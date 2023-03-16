@@ -83,6 +83,9 @@
 				line-height: $line-height4;
 				margin-left: 9px;
 			}
+			&:last-child {
+				margin-bottom: 0px;
+			}
 		}
 		.visibility-settings-blue-box {
 			background: $color-bg-form;
@@ -96,6 +99,11 @@
 	&.perform-visibility {
 		.information-message {
 			top: 72px;
+		}
+		&.information-selected {
+			.perform-card-head {
+				margin-bottom: 50px;
+			}
 		}
 	}
 }
@@ -192,9 +200,30 @@
 	.perform-txt-field {
 		margin-top: 15px;
 		display: block;
+		&.drawer-date-field {
+			.error-field {
+				min-width: 311px;
+				z-index: 2;
+				margin-left: -155px;
+				left: 50%;
+				&.final-error-field {
+					min-width: 264px;
+					margin-left: -134px;
+				}
+			}
+		}
 	}
 	&.final-rating-box {
 		.setting-user-action {
+			padding-left: 24px;
+			position: relative;
+			.equal {
+				position: absolute;
+				left: 0px;
+				top: 29px;
+				font-size: $font-size-h1;
+				line-height: $line-height1;
+			}
 			.MuiFormControlLabel-root {
 				.MuiFormControlLabel-label {
 					margin-left: 0px;

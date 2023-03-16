@@ -406,3 +406,6 @@ export const DELETE_NOMINEE = `${UserManagement}/Nominee`;
 export const ADD_NOMINEE = `${UserManagement}/Nominee`;
 export const NOMINEE_CHECK = `${UserManagement}/Nominee/IsNomineeNeeded`;
 
+export const ONE_ON_ONE_REPORT = `${FEEDBACK_BASE_URL}/Export/oneonone-report`;
+export const RECOGNITION_REPORT = `${FEEDBACK_BASE_URL}/Export/recognition-report`;
+export const CHECK_IN_REPORT = `${FEEDBACK_BASE_URL}/Export/check-in-report`;

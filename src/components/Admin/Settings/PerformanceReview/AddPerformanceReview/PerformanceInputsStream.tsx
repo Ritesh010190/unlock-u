@@ -2,14 +2,7 @@ import React from 'react';
 import { Box, FormControlLabel, Switch, TextField, Typography, InputAdornment, FormLabel } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import '../../../../../styles/pages/admin/settings/addPerformReview.scss';
-import {
-	CalendarIcon,
-	CommittedIcon,
-	FinalRatingIcon,
-	ManagerRatingIcon,
-	Perform360Icon,
-	SelfRatingIcon,
-} from '../../../../../config/svg/CommonSvgIcon';
+import { CalendarIcon, CommittedIcon, FinalRatingIcon, Perform360Icon } from '../../../../../config/svg/CommonSvgIcon';
 import { Enums } from '../../../../../config/enums';
 import { NumberFormatComponent } from '../../../../Common/NumberFormat';
 import { supportModuleAlign } from '../../../AdminConstant';
@@ -54,8 +47,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 	};
 
 	const isDateRangeDisable = (cardValue: boolean) => {
-		const isDisable =
-			!cardValue || type === 'View' || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false;
+		const isDisable = !cardValue || type === 'View'; // || (type === 'Edit' && editableDetails.status === Enums.TWO) ? true : false;
 		const isDateSelected = selectedDateRange && completeByDate ? true : false;
 		return isDateSelected ? isDisable : true; // && !selectedDateRange && !completeByDate ? true : false;
 	};
@@ -414,6 +406,9 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<Typography>{t('finalRatingLabel')}</Typography>
 				</Box>
 				<Box className='setting-user-action'>
+					<Typography className='equal' component={'span'} variant='h2'>
+						=
+					</Typography>
 					<FormControlLabel control={<></>} label={t('finalRatingLabel')} />
 					<Box className='setting-des'>
 						{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
@@ -484,7 +479,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					/>
 
 					{finalRatingDurationError?.type === 'finalRatingDate' && finalRatingDurationError?.helperText ? (
-						<Typography className='error-field'>
+						<Typography className='error-field final-error-field'>
 							<ErrorIcon /> {finalRatingDurationError?.helperText}
 						</Typography>
 					) : (

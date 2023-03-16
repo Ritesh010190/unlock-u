@@ -891,10 +891,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				if (ratingFormDetails && ratingFormDetails.length > 0) {
 					if (tabDefaultValue) {
 						// Core Values
-						setSelectedCoreValueTemplateDetails([...ratingFormDetails]);
+						let filterData = [...ratingFormDetails];
+						filterData = [...ratingFormDetails].filter((item: any) => item.performanceRoleId === 0);
+						setSelectedCoreValueTemplateDetails(filterData);
 					} else {
 						// Performance Review Roles
-						setSelectedTemplateDetails([...ratingFormDetails]);
+						let filterData = [...ratingFormDetails];
+						filterData = [...ratingFormDetails].filter((item: any) => item.performanceRoleId !== 0);
+						setSelectedTemplateDetails([...filterData]);
 					}
 				}
 				dispatch(updateCompetencyRatingSettingTabValue(tabDefaultValue ? 1 : 0));
