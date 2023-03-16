@@ -11,9 +11,18 @@ import { useDispatch } from 'react-redux';
 import { getNomineeData } from '../../action/perform';
 import { getUserDetails, getUserName } from '../../config/utils';
 import { globalSearchAPIWithTeam } from '../../action/search';
+import { NoRecord } from '../Admin/CommonComponent/NoRecord';
 
 export const NominateDrawer: React.FC<any> = (props: any) => {
-	const { nominatedUser, appendSelectedUser, selectedUser, setSelectedUser, checkinSettingList, paggingInfo, getNominee } = props;
+	const {
+		nominatedUser,
+		appendSelectedUser,
+		selectedUser,
+		setSelectedUser,
+		checkinSettingList,
+		paggingInfo,
+		getNominee,
+	} = props;
 	const { t } = useTranslation();
 	const [nominateTabSelected, setNominateTabSelected] = useState<any>({ activeTab: 0 });
 	const [reportingToOptions, setReportingToOptions] = useState<any>([]);
@@ -89,7 +98,11 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 							<Box className='drawer-input-field'>
-								<Box className={`helperText-bottom `}>
+								<Box
+									className={`helperText-bottom ${
+										selectedUser && selectedUser.length > 0 ? 'nominate-search-active' : ''
+									}`}
+								>
 									<FormLabel>
 										<NameIcon /> <span dangerouslySetInnerHTML={{ __html: t('assessee360degree') }}></span>
 									</FormLabel>
@@ -107,7 +120,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 										isMulti={true}
 										customFilter={() => {}}
 										setOptionsList={setReportingToOptions}
-										placeHolder={t('recognizePostPlaceholder')}
+										placeHolder={t('srcNominatePlaceholder')}
 										noOptionsMessage={<NoSearchRecord />}
 										showNoOptions={emptyRecords.reportingTo === true}
 										fetchAsyncData={true}
@@ -123,141 +136,160 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 										disabled={props.disabled}
 										performSearch={globalSearchWithTeam}
 									/>
-									{selectedUser && selectedUser.length> 0 && <Box className='nominate-actions'>
-										{/* <OKRButton className='btn-secondary' text={'Add'} /> */}
-										<OKRButton
-											className='nominate-cancel-btn'
-											id={'cancel-btn'}
-											handleClick={() => {
-												setSelectedUser([]);
-											}}
-											icon={<CancelIcon />}
-										/>
-										<OKRButton
-											className={`nominate-save-btn `}
-											handleClick={() => {
-												saveSelectedUser();
-											}}
-											id={'save-btn'}
-											icon={<TickIcon />}
-										/>
-									</Box>}
+									{selectedUser && selectedUser.length > 0 && (
+										<Box className='nominate-actions'>
+											{/* <OKRButton className='btn-secondary' text={'Add'} /> */}
+											<OKRButton
+												className='nominate-cancel-btn'
+												id={'cancel-btn'}
+												handleClick={() => {
+													setSelectedUser([]);
+												}}
+												icon={<CancelIcon />}
+											/>
+											<OKRButton
+												className={`nominate-save-btn `}
+												handleClick={() => {
+													saveSelectedUser();
+												}}
+												id={'save-btn'}
+												icon={<TickIcon />}
+											/>
+										</Box>
+									)}
 								</Box>
 							</Box>
 
 							<Box className='drawer-input-field'>
-								
-									{checkinSettingList &&
-													checkinSettingList.length > 0 && <Box className={'users-listing users-listing-three-col'}>
-									<Box className='userCount'>
-										<Typography variant='subtitle2'>{`(${checkinSettingList.length}/${checkinSettingList.totalRecords} ${t('assessed')})`}</Typography>
-									</Box>
-
-									<Fragment>
-										<Box className='okr-list-panel-head'>
-											<List component='ul' disablePadding>
-												<ListItem className='user-col1'>
-													<Typography
-														variant='body2'
-														className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
-														id='sort-name'
-													>
-														<span className='sortable-label'>
-															<span className='txt-wrap'>
-																{t('nameLabel')} <SortingIcon />
-															</span>
-														</span>
-													</Typography>
-												</ListItem>
-												<ListItem className='user-col2'>
-													<Typography variant='body2' className={'sort-title'} id='sort-role'>
-														<span className={`sortable-label `}>
-															<span className='txt-wrap'>
-																{t('Status')} <SortingIcon />
-															</span>
-														</span>
-													</Typography>
-												</ListItem>
-												<ListItem className='user-col3'>
-													<Typography variant='body2' className={'sort-title'} id='sort-email'>
-														<span className={`sortable-label `}>
-															<span className='txt-wrap'>
-																{t('emailLabel')} <SortingIcon />
-															</span>
-														</span>
-													</Typography>
-												</ListItem>
-												<ListItem className='user-col4'></ListItem>
-											</List>
+								{checkinSettingList && checkinSettingList.length > 0 ? (
+									<Box className={'users-listing users-listing-three-col'}>
+										<Box className='userCount'>
+											<Typography variant='subtitle2'>{`(${checkinSettingList.length}/${
+												checkinSettingList.totalRecords
+											} ${t('assessed')})`}</Typography>
 										</Box>
-										<Box className='users-list-content'>
-											<Fragment>
-												{checkinSettingList &&
-													checkinSettingList.length > 0 &&
-													checkinSettingList.map((item: any) => {
-														return (
-															<Box className='users-list-row' key={`selectedUser`} id={`selected-user-`}>
-																<List component='ul' disablePadding>
-																	<ListItem className='user-col1'>
-																		<Box className='user-info'>
-																			<Box className='user-img'>
-																				<Avatar
-																					className='avatar-default'
-																					key={`user-icon-${item.employeeId}`}
-																					src={item.imagePath || ''}
-																				>
-																					{getUserName({
-																						firstName: item.firstName || '',
-																						lastName: item.lastName || '',
-																						fullName: item.fullName || '',
-																					})}
-																				</Avatar>
-																			</Box>
-																			<Box className='user-info-details'>
-																				<Typography variant='h4'>
-																					{item.firstName} {item.lastName}
-																				</Typography>
-																				<Typography variant='subtitle2'>{item.designation}</Typography>
-																			</Box>
-																		</Box>
-																	</ListItem>
-																	<ListItem className='user-col2'>
-																		<Box className='chip-group'>
-																			<Chip className={'chip'} label={<>Assessed</>} component='h2' />
-																		</Box>
-																	</ListItem>
-																	<ListItem className='user-col3'>
-																		<Typography variant='h4'>{item.emailId}</Typography>
-																	</ListItem>
-																	<ListItem className='user-col4'>
-																		<Tooltip arrow title={''}>
-																			<OKRButton icon={<CrossIcon />} className={'btn-cross'} />
-																		</Tooltip>
-																	</ListItem>
-																</List>
-															</Box>
-														);
-													})}
-											</Fragment>
 
-											<Box className='list-loader-wrap'>
+										<Fragment>
+											<Box className='okr-list-panel-head'>
+												<List component='ul' disablePadding>
+													<ListItem className='user-col1'>
+														<Typography
+															variant='body2'
+															className={`sort-title ${props.sortOrder === 'asc' ? 'desc' : ''}`}
+															id='sort-name'
+														>
+															<span className='sortable-label'>
+																<span className='txt-wrap'>
+																	{t('nameLabel')} <SortingIcon />
+																</span>
+															</span>
+														</Typography>
+													</ListItem>
+													<ListItem className='user-col2'>
+														<Typography variant='body2' className={'sort-title'} id='sort-role'>
+															<span className={`sortable-label `}>
+																<span className='txt-wrap'>
+																	{t('Status')} <SortingIcon />
+																</span>
+															</span>
+														</Typography>
+													</ListItem>
+													<ListItem className='user-col3'>
+														<Typography variant='body2' className={'sort-title'} id='sort-email'>
+															<span className={`sortable-label `}>
+																<span className='txt-wrap'>
+																	{t('emailLabel')} <SortingIcon />
+																</span>
+															</span>
+														</Typography>
+													</ListItem>
+													<ListItem className='user-col4'></ListItem>
+												</List>
+											</Box>
+											<Box className='users-list-content'>
+												<Fragment>
+													{checkinSettingList &&
+														checkinSettingList.length > 0 &&
+														checkinSettingList.map((item: any) => {
+															return (
+																<Box className='users-list-row' key={`selectedUser`} id={`selected-user-`}>
+																	<List component='ul' disablePadding>
+																		<ListItem className='user-col1'>
+																			<Box className='user-info'>
+																				<Box className='user-img'>
+																					<Avatar
+																						className='avatar-default'
+																						key={`user-icon-${item.employeeId}`}
+																						src={item.imagePath || ''}
+																					>
+																						{getUserName({
+																							firstName: item.firstName || '',
+																							lastName: item.lastName || '',
+																							fullName: item.fullName || '',
+																						})}
+																					</Avatar>
+																				</Box>
+																				<Box className='user-info-details'>
+																					<Typography variant='h4'>
+																						{item.firstName} {item.lastName}
+																					</Typography>
+																					{item?.designation && item?.designation.length > 35 ? (
+																						<Tooltip arrow title={item?.designation} aria-label='designation'>
+																							<Typography variant='subtitle2'>
+																								{item?.designation.substring(0, 35)}...
+																							</Typography>
+																						</Tooltip>
+																					) : (
+																						<Typography variant='subtitle2'>{item?.designation}</Typography>
+																					)}
+																				</Box>
+																			</Box>
+																		</ListItem>
+																		<ListItem className='user-col2'>
+																			<Box className='chip-group'>
+																				<Chip className={'chip'} label={<>Assessed</>} component='h2' />
+																			</Box>
+																		</ListItem>
+																		<ListItem className='user-col3'>
+																			{item?.emailId && item?.emailId.length > 32 ? (
+																				<Tooltip arrow title={item?.emailId} aria-label='Email'>
+																					<Typography variant='h4'>{item?.emailId.substring(0, 32)}...</Typography>
+																				</Tooltip>
+																			) : (
+																				<Typography variant='h4'>{item?.emailId}</Typography>
+																			)}
+																		</ListItem>
+																		<ListItem className='user-col4'>
+																			<Tooltip arrow title={''}>
+																				<OKRButton icon={<CrossIcon />} className={'btn-cross'} />
+																			</Tooltip>
+																		</ListItem>
+																	</List>
+																</Box>
+															);
+														})}
+												</Fragment>
 												{paggingInfo?.totalPages > 1 && paggingInfo?.totalPages !== paggingInfo.page && (
-													<List className='load-more-ul' disablePadding>
-														<ListItem className='load-more'>
-															<OKRButton
-																handleClick={(e) => {
-																	getNominee(paggingInfo.page + 1 || 1, 10);
-																}}
-																className={`load-more-btn btn-small-text`}
-																text={t('loadMore')}
-															/>
-														</ListItem>
-													</List>
+													<Box className='list-loader-wrap'>
+														<List className='load-more-ul' disablePadding>
+															<ListItem className='load-more'>
+																<OKRButton
+																	handleClick={(e) => {
+																		getNominee(paggingInfo.page + 1 || 1, 10);
+																	}}
+																	className={`load-more-btn btn-small-text`}
+																	text={t('loadMore')}
+																/>
+															</ListItem>
+														</List>
+													</Box>
 												)}
 											</Box>
-										</Box>
-									</Fragment>
-								</Box>}
+										</Fragment>
+									</Box>
+								) : (
+									<NoRecord noRecordMessage={'You can nominate multiple members'} subHead={' '} />
+								)}
 							</Box>
 						</form>
 					)}

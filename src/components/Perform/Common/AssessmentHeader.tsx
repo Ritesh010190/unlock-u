@@ -256,7 +256,7 @@ export const AssessmentHeader = (props: any) => {
 					</Box>
 				</Box>
 				{employeeAssessmentResponse?.isOkrProgressPercentage ? (
-					<Box className='assessment-box assessment-box-type-2'>
+					<Box className='assessment-box assessment-box-type-2 disable-box'>
 						<Box className='box-head'>
 							<CommittedColoredIcon />
 							<Typography variant='h2'>

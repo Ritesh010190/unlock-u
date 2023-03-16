@@ -468,6 +468,22 @@
 			}
 		}
 	}
+	.nominate-search-active {
+		.select-search-icon {
+			.react-select__control {
+				@include border-radius(6px 6px 0 6px);
+			}
+		}
+	}
+	.select-search-icon {
+		.react-select__dropdown-indicator {
+			display: none;
+		}
+		.react-select__control {
+			max-height: 96px;
+		}
+	}
+
 	.nominate-actions {
 		position: absolute;
 		right: 0;
