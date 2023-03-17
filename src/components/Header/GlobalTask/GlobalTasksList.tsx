@@ -280,9 +280,11 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 												) : item.taskType === 3 ? (
 													<Box className='task-link'>
 														<Box className='task-1-on-1-list'>
-															{item.requestLinkDetails.senderName.length > 3 ? (
+															{item.requestLinkDetails.senderName.length > 14 ? (
 																<Tooltip arrow title={item.requestLinkDetails.senderName}>
-																	<span>{item.requestLinkDetails.senderName.substring(0, 3)}...</span>
+																	<span className='requested-by'>
+																		{item.requestLinkDetails.senderName.substring(0, 14)}...
+																	</span>
 																</Tooltip>
 															) : (
 																<span className='requested-by'>{item.requestLinkDetails.senderName}</span>
@@ -291,7 +293,15 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 															<span className='request-arrow arrow-left'>
 																<BackArrow />
 															</span>
-															<span className='requested-to'>{item.requestLinkDetails.reciverName}</span>
+															{item.requestLinkDetails.reciverName.length > 14 ? (
+																<Tooltip arrow title={item.requestLinkDetails.reciverName}>
+																	<span className='requested-to'>
+																		{item.requestLinkDetails.reciverName.substring(0, 14)}...
+																	</span>
+																</Tooltip>
+															) : (
+																<span className='requested-to'>{item.requestLinkDetails.reciverName}</span>
+															)}
 															{item.requestLinkDetails.oneToOneTitel.length > 30 ? (
 																<Tooltip arrow title={item.requestLinkDetails.oneToOneTitel}>
 																	<span>{item.requestLinkDetails.oneToOneTitel.substring(0, 30)}...</span>
