@@ -710,4 +710,25 @@ body {
 			background: none;
 		}
 	}
+	.blue-filled-btn {
+		width: 30px;
+		height: 30px;
+		@include border-radius(100%);
+		padding: 0px;
+		border: 1.4px solid $color-primary1;
+		background: $color-primary1;
+		.MuiTouchRipple-root {
+			display: none;
+		}
+		&:hover {
+			background: $color-primary1;
+		}
+		svg {
+			width: 16px;
+			height: 16px;
+			path {
+				fill: $color-white;
+			}
+		}
+	}
 }

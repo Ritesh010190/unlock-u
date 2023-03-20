@@ -57,6 +57,7 @@
 		@include align-items(center);
 		.user-search {
 			margin-left: 10px;
+			margin-right: 10px;
 			.MuiInputBase-root {
 				background: $color-bg-filterbtn;
 				min-width: 170px;
@@ -206,11 +207,21 @@ foreignObject[class*='alignment-card-wrap_'] {
 		padding: 0px 5px 5px 5px;
 	}
 	.alignment-info {
-		padding: 5px 20px 0;
+		padding: 5px 11px 0;
 		@include flex;
 		@include align-items(center);
+		@include justify-content(space-between);
 		.MuiTypography-subtitle2 {
 			margin-right: 10px;
+		}
+		.kr-align-status {
+			@include flex;
+			@include align-items(center);
+		}
+		.kr-info {
+			.MuiTypography-subtitle2 {
+				margin-right: 0px;
+			}
 		}
 	}
 	.okr-title {
@@ -281,7 +292,7 @@ foreignObject[class*='alignment-card-wrap_'] {
 			.progress-timestamp-info {
 				width: 35px;
 				@include flex;
-				@include justify-content(flex-end);
+				@include justify-content(flex-start);
 				margin: 3px 5px 3px 0;
 				h5 {
 					color: $color-threshold;
@@ -438,3 +449,29 @@ foreignObject[class*='alignment-card-wrap_'] {
 		padding-right: 2em;
 	}
 }
+
+/**alignment direct reportees drawer css start here **/
+.main-drawer-panel.alignment-dr-drawer {
+	.drawer-area {
+		.drawer-head {
+			padding: 10px 25px;
+			min-height: 52px;
+			.drawer-title {
+				.MuiTypography-root {
+					font-size: $font-size-base;
+					line-height: $line-height2;
+				}
+			}
+		}
+		.alignment-dr-wrapper {
+			padding: 0 25px;
+			.user-quick-search-type2 {
+				min-width: 348px;
+				.rbt-menu#async-pagination {
+					min-width: 348px !important;
+				}
+			}
+		}
+	}
+}
+// .main-drawer-panel.drawer-no-footer .drawer-area .drawer-head

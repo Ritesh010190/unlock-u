@@ -1,5 +1,14 @@
 import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
-import { Box, FormControlLabel, Typography, TextField, InputAdornment, Avatar } from '@material-ui/core';
+import {
+	Box,
+	FormControlLabel,
+	Typography,
+	TextField,
+	InputAdornment,
+	Avatar,
+	List,
+	ListItem,
+} from '@material-ui/core';
 import { OrgChart } from './TreeC10';
 import { Checkbox } from '@material-ui/core';
 import CustomNodeContent from './customNodeContent';
@@ -14,6 +23,7 @@ import { OKRButton } from '../Common/OKRButton';
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { TeamIcon } from '../../config/svg/MyGoalSvg';
 import { OKRDrawer } from '../Common/OKRDrawer';
+import { DirectReportDrawer } from './DirectReportDrawer';
 
 const styles = {
 	orgChart: {
@@ -172,11 +182,11 @@ const AlignmentMapChart = (props) => {
 					<Box className='al-map-direct-rpt'>
 						<OKRButton
 							icon={<TeamIcon />}
-							className={`action-btn   `}
+							className={`blue-filled-btn`}
 							handleClick={handleAlignmentDrOpen}
-							// title={`${open ? t('closeLabel') : t('checkInsArrow')}`}
+							title={t(`View Other's Alignment Map`)}
 							// tooltipPlacement={`${open ? 'top' : 'right'}`}
-							// tooltipClassName={`${open ? '' : 'tooltip-layout4'}`}
+							tooltipClassName={'tooltip-layout10'}
 						/>
 					</Box>
 				</Box>
@@ -212,9 +222,9 @@ const AlignmentMapChart = (props) => {
 				open={openCFR}
 				drawerClassName={'main-drawer-panel drawer-no-footer alignment-dr-drawer'}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={''}
-				drawerHead={false}
-				children={'test'}
+				headerTitle={t(`View Other's Alignment Map`)}
+				drawerHead={true}
+				children={<DirectReportDrawer {...props} />}
 				moreButton={false}
 				handleDrawerClose={(event) => handleAlignmentDrDrawerClose(event)}
 				handleSaveClick={(event) => handleAlignmentDrDrawerClose(event)}
