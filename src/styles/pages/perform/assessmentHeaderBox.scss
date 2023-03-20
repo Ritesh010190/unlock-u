@@ -142,7 +142,7 @@
 				background-color: rgba($color-white, 0.5) !important;
 				cursor: default;
 				&:hover {
-					border: 1.4px solid transparent;
+					border: 1.4px solid $color-border-tile;
 					box-shadow: none;
 				}
 			}

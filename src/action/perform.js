@@ -13,6 +13,9 @@ import {
 	saveSelfAssessmentAPI,
 	isUserExludedAPI,
 	getThreeSixtyAssessmentListAPI,
+	getNomineeList,
+	saveNomineeApi,
+	deleteNomineeApi,
 } from '../services/OkrService';
 import {
 	GET_ACCESS_TEAM_LIST_FAILED,
@@ -284,6 +287,17 @@ export const saveEmployeesFinalRating = (data) => {
 	};
 };
 
+export const saveNomineeData = (data) => {
+	return () => {
+		return saveNomineeApi(data);
+	};
+};
+export const deleteNomineeData = (data) => {
+	return () => {
+		return deleteNomineeApi(data);
+	};
+};
+
 export const saveSelfAssessment = (data) => {
 	return () => {
 		return saveSelfAssessmentAPI(data);
@@ -305,6 +319,11 @@ export const getSnapShotData = (data) => {
 export const getIsUserExluded = (data) => {
 	return () => {
 		return isUserExludedAPI(data);
+	};
+};
+export const getNomineeData = (data) => {
+	return () => {
+		return getNomineeList(data);
 	};
 };
 

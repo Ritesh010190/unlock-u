@@ -186,7 +186,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 	};
 	const performLoadMoreSearch = async (finder = '', pageIndex = 1, pageSize = 6, append = false) => {
 		setApiLoading(true);
-		const response = await performSearch('finder=' + finder + '&pageIndex=' + pageIndex + '&pageSize=' + pageSize);
+		const response = await performSearch('finder=' + finder + '&pageIndex=' + pageIndex + '&pageSize=' + pageSize, finder, pageIndex, pageSize);
 		if (response.data.status === 200) {
 			let options = Object.assign([], optionsList);
 			let optionId = 0;
