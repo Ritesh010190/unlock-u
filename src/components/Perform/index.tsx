@@ -178,7 +178,14 @@ export const Perform = (props: any) => {
 					)}
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={2}>
-					<ThreeSixtyList {...props} />
+					<ThreeSixtyList
+						{...props}
+						cycleData={performanceCycle}
+						tabSelected={tabSelected}
+						handleOneOnOneClick={handleOneOnOneClick}
+						setLoader={setLoader}
+						loader={loader}
+					/>
 				</PerformTabPanel>
 			</Box>
 
