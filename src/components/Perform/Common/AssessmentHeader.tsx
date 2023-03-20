@@ -240,13 +240,12 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
 					</Box>
 				</Box>
-				{/* <Box className={`assessment-box assessment-box-type-1`}>
+				{!employeeAssessmentResponse.isThreeSixtyEnabled && <Box className={`assessment-box assessment-box-type-1`}>
 					<Box className='box-head'>
 						<Assessment360DegreeIcon />
 						<Typography variant='h2'>- -</Typography>
 					</Box>
 					<Box className='box-setting-des'>
-						
 						<Typography variant='h6' className='font-weight-normal'>
 							15/15 Assessed
 						</Typography>
@@ -255,9 +254,9 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h5' dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
 						<Typography variant='h6'>{t('assessment360degreeDes')}</Typography>
 					</Box>
-				</Box> */}
+				</Box>}
 				{employeeAssessmentResponse?.isOkrProgressPercentage ? (
-					<Box className='assessment-box assessment-box-type-2'>
+					<Box className='assessment-box assessment-box-type-2 disable-box'>
 						<Box className='box-head'>
 							<CommittedColoredIcon />
 							<Typography variant='h2'>

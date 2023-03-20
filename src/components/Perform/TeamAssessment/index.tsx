@@ -420,8 +420,8 @@ export const TeamsAssessment = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleClickNominate = (event: any) => {
-		setOpenNominateDrawer(true);
+	const handleClickNominate = (event: any, user: any, isManaged: boolean) => {
+		setOpenNominateDrawer(true, user, isManaged);
 	};
 	return (
 		<>
@@ -603,7 +603,7 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
-														{/* <TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
+														{!teamAssessmentResponse?.isThreeSixtyEnabled && <TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
 															<Box className='cell-wrap'>
 																<Typography variant='body2' className={'sort-title asc'} id={'sort-name'}>
 																	<span className='sortable-label'>
@@ -615,7 +615,7 @@ export const TeamsAssessment = (props: any) => {
 																	</span>
 																</Typography>
 															</Box>
-														</TableCell> */}
+														</TableCell>}
 														{checkSupportPermission(supportModuleAlign) &&
 															teamAssessmentResponse?.isOkrProgressPercentage && (
 																<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4 col-small'>
@@ -791,33 +791,47 @@ export const TeamsAssessment = (props: any) => {
 																			)}
 																		</Box>
 																	</TableCell>
-																	{/* <TableCell className='user-col3-1 three-sixty-column col-small'>
+																	<TableCell className='user-col3-1 three-sixty-column col-small'>
 																		<Box className='cell-wrap'>
 																			<Box className='inner-wrap'>
 																				<Box className='btn-wrap-box'>
-																					<Typography>{4.0}</Typography>
+																					{user?.threeSixtyScore > 0 ?
+																					<Typography>{user?.threeSixtyScore}</Typography>
+																					: user?.threeSixtyScore === 0 && user?.nomineeTotalCount > 0 ?
+																					'--' :
 																					<OKRButton
-																						className={'btn-link'}
-																						text={t('Nominate')}
-																						handleClick={(e: any) => handleClickNominate(e)}
-																					/>
+																							className={'btn-link'}
+																							text={t('Nominate')}
+																							handleClick={(e: any) => handleClickNominate(e, user, false)}
+																						/>
+																					}
 																				</Box>
-																				<Box className='btn-wrap-box'>
-																					<OKRButton
-																						className={'btn-link view-button'}
-																						title={
-																							<>
-																								<span dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}></span>
-																							</>
-																						}
-																						icon={<AssessedIcon />}
-																						text={t('10/15')}
-																					/>
-																					<OKRButton className={'btn-link edit-button'} text={t('manageText')} />
-																				</Box>
+																				{user?.nomineeTotalCount && user?.nomineeTotalCount > 0 ? (
+																					<Box className='btn-wrap-box'>
+																						<OKRButton
+																							className={'btn-link view-button'}
+																							title={
+																								<>
+																									<span
+																										dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}
+																									></span>
+																								</>
+																							}
+																							icon={<AssessedIcon />}
+																							text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}
+																						/>
+																						<OKRButton
+																							className={'btn-link edit-button'}
+																							text={t('manageText')}
+																							handleClick={(e: any) => handleClickNominate(e, user, true)}
+																						/>
+																					</Box>
+																				) : (
+																					<></>
+																				)}
 																			</Box>
 																		</Box>
-																	</TableCell> */}
+																	</TableCell>
 																	{checkSupportPermission(supportModuleAlign) &&
 																		teamAssessmentResponse?.isOkrProgressPercentage && (
 																			<TableCell className='user-col4 blue-color-column col-small'>
