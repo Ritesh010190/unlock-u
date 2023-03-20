@@ -226,6 +226,13 @@
 			}
 		}
 	}
+
+	/**alignment map dr drawer css start here**/
+	&.alignment-dr-drawer {
+		.MuiDrawer-paper {
+			width: 400px;
+		}
+	}
 }
 /**drawer field row**/
 .drawer-field-bottom {
