@@ -136,7 +136,7 @@ export const ThreeSixtyAssessment = (props: any) => {
 		setEmployeeAssessmentQuestionsDetails([...updatedData]);
 	};
 	const handleFeedbackUpdate = (e: any, value: any, item: any) => {
-		const updatedValue = value ? value.trim() : value;
+		const updatedValue = value;
 		handleUpdateRating(e, updatedValue, item);
 	};
 	const handleSubmitAssessment = async (saveLater: boolean) => {
