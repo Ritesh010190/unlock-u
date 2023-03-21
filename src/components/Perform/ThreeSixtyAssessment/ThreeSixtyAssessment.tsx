@@ -327,20 +327,27 @@ export const ThreeSixtyAssessment = (props: any) => {
 																				<Box className='cell-wrap'>
 																					<Box className='assessment-rating-box'>
 																						{(canEdit && assessmentType === 'edit') || assessmentType === 'add' ? (
-																							<Rating
-																								name={`rating_${index}`}
-																								value={rec.ratingValue}
-																								precision={1}
-																								size='large'
-																								icon={<StarFilledIcon />}
-																								emptyIcon={<StarBorderIcon />}
-																								onChange={(e, value) => handleUpdateRating(e, value, rec)}
-																								disabled={performanceCycle.status === 3}
-																							/>
+																							<>
+																								<Rating
+																									name={`rating_${index}`}
+																									value={rec.ratingValue}
+																									precision={1}
+																									size='large'
+																									icon={<StarFilledIcon />}
+																									emptyIcon={<StarBorderIcon />}
+																									onChange={(e, value) => handleUpdateRating(e, value, rec)}
+																									disabled={performanceCycle.status === 3}
+																								/>
+																								<Typography variant='h6'>
+																									{getRatingDetails(rec.ratingValue)}
+																								</Typography>
+																							</>
 																						) : !canEditQuestionsWithRating ? (
 																							<>Rating Not Done</>
 																						) : rec.ratingValue ? (
-																							<Typography variant='h6'>{getRatingDetails(rec.ratingValue)}</Typography>
+																							<Typography variant='h5' className='font-weight-normal'>
+																								{getRatingDetails(rec.ratingValue)}
+																							</Typography>
 																						) : (
 																							<></>
 																						)}
@@ -406,7 +413,9 @@ export const ThreeSixtyAssessment = (props: any) => {
 																						) : !canEditQuestionsWithRating ? (
 																							<>Rating Not Done</>
 																						) : rec.ratingValue ? (
-																							<Typography variant='h6'>{rec.ratingValue}</Typography>
+																							<Typography variant='h5' className='font-weight-normal'>
+																								{rec.ratingValue}
+																							</Typography>
 																						) : (
 																							<></>
 																						)}
