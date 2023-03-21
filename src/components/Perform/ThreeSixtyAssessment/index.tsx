@@ -658,7 +658,7 @@ export const ThreeSixtyList = (props: any) => {
 																icon={<PerformUserMgtIcon />}
 																title={t('viewPerformanceSnapshot')}
 																handleClick={(e) => handleSnapshot(e, rec)}
-																tooltipClassName='tooltip-layout3'
+																//tooltipClassName='tooltip-layout3'
 															/>
 														</Box>
 													</TableCell>
