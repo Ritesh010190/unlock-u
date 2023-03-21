@@ -530,10 +530,10 @@ export const ThreeSixtyList = (props: any) => {
 																	)}
 																</Box>
 																<Box className='user-info-details'>
-																	{(rec?.firstName + rec?.lastName).length > 15 ? (
+																	{(rec?.firstName + rec?.lastName).length > 12 ? (
 																		<Tooltip title={rec?.firstName + ' ' + rec?.lastName} arrow>
 																			<Typography variant='h4'>
-																				{(rec?.firstName + ' ' + rec?.lastName).substring(0, 15)}
+																				{(rec?.firstName + ' ' + rec?.lastName).substring(0, 12)}
 																				...
 																			</Typography>
 																		</Tooltip>
