@@ -451,7 +451,7 @@ export const ThreeSixtyList = (props: any) => {
 													</Typography>
 												</Box>
 											</TableCell>
-											<TableCell align='center' className='user-col3'>
+											<TableCell align='center' className='user-col3 sixty-column'>
 												<Box className='cell-wrap'>
 													<Typography
 														onClick={(e) => sortUserList(e, 'threeSixtyStatusId')}
@@ -575,7 +575,7 @@ export const ThreeSixtyList = (props: any) => {
 															</Box>
 														</Box>
 													</TableCell>
-													<TableCell className='user-col3'>
+													<TableCell className='user-col3 sixty-column'>
 														<Box className='cell-wrap'>
 															{rec?.threeSixtyStatusId === Enums.ONE && !rec?.threeSixtyScore ? (
 																<OKRButton
