@@ -58,6 +58,7 @@ interface ContributorDetailsProps {
 	teamName?: string;
 	backGroundColorCode?: any;
 	colorCode?: any;
+	startValue?: string;
 	targetValue?: string;
 	metricId?: any;
 	currencyId?: any;
@@ -333,7 +334,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							</Box>
 							<Box className='col-2'>
 								<Box className='contributor-label'>
-									<Typography variant='body2'>{t('target')}</Typography>
+									<Typography variant='body2'>{t('startTarget')}</Typography>
 								</Box>
 							</Box>
 							<Box className='col-3'>
@@ -448,6 +449,12 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 									{props.showTarget && (
 										<Box className='contributordetails-middle'>
 											<Typography variant='body2'>
+												{getTargetValueFormated(
+													loginUserAvatar?.startValue,
+													loginUserAvatar?.metricId,
+													loginUserAvatar?.currencyId
+												)}
+												<span className='slash'>/</span>
 												{getTargetValueFormated(
 													loginUserAvatar?.targetValue,
 													loginUserAvatar?.metricId,
@@ -606,6 +613,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												{props.showTarget && (
 													<Box className='contributordetails-middle'>
 														<Typography variant='body2'>
+															{getTargetValueFormated(item?.startValue, item?.metricId, item?.currencyId)}
+															<span className='slash'>/</span>
 															{getTargetValueFormated(item?.targetValue, item?.metricId, item?.currencyId)}
 														</Typography>
 													</Box>

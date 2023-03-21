@@ -15,7 +15,7 @@ import {
 	TableBody,
 	Tooltip,
 } from '@material-ui/core';
-import { SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
+import { Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/perform/my-teams-assessment.scss';
@@ -56,10 +56,12 @@ export const ThreeSixtyList = (props: any) => {
 	const [openSnapshot, setOpenSnapshot] = useState(false);
 	const [selectedUser, setSelectedUser] = useState({});
 	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
+	const [assessmentType, setAssessmentType] = useState<string | null>(null);
 	const [showAssessment, setShowAssessment] = useState(false);
 	const [showMultipleThreeSixtyAssessment, setShowMultipleThreeSixtyAssessment] = useState(false);
 	const [performanceRoleId, setPerformanceRoleId] = useState(0);
 	const [isOkrProgressPercentageValue, setIsOkrProgressPercentageValue] = useState<boolean>(false);
+	const [isThreeSixtyOpenValue, setIsThreeSixtyOpenValue] = useState<boolean>(false);
 	const [isThreeSixtyEnabledValue, setIsThreeSixtyEnabledValue] = useState<any>(null);
 	const [multipleAssessmentResponse, setMultipleAssessmentResponse] = useState<any>(null);
 
@@ -124,14 +126,20 @@ export const ThreeSixtyList = (props: any) => {
 		}
 	};
 	const threeSixtyAssessmentListData = (threeSixtyAssessmentList: any, roleIdValue: any) => {
-		const { dueDate, nomineeDetails, performanceRoleEmployeeResponse, isOkrProgressPercentage, isThreeSixtyEnabled } =
-			threeSixtyAssessmentList || {};
+		const {
+			dueDate,
+			nomineeDetails,
+			performanceRoleEmployeeResponse,
+			isOkrProgressPercentage,
+			isThreeSixtyEnabled,
+			isThreeSixtyOpen,
+		} = threeSixtyAssessmentList || {};
 
 		const diff = dueDate ? moment(new Date(formatDate(dueDate))).diff(new Date(formatDate(new Date())), 'days') : 0;
 		if (diff > 0) {
 			setDueDateDetails({
 				daysRemaining: diff,
-				dueDate: null,
+				dueDate: dueDate ? getMonthDateYear(dueDate) : null,
 			});
 		} else {
 			setDueDateDetails({
@@ -160,6 +168,7 @@ export const ThreeSixtyList = (props: any) => {
 		setThreeSixtyRoleList(performanceRoleEmployeeResponse);
 		setIsOkrProgressPercentageValue(isOkrProgressPercentage);
 		setIsThreeSixtyEnabledValue(isThreeSixtyEnabled);
+		setIsThreeSixtyOpenValue(isThreeSixtyOpen);
 		setLoader(false);
 	};
 	const sortUserList = (e: any, column: any) => {
@@ -189,11 +198,13 @@ export const ThreeSixtyList = (props: any) => {
 		setOpenSnapshot(false);
 		setSelectedUser({});
 	};
-	const threeSixtyTakeAssessment = (e: any, user: any) => {
+	const threeSixtyTakeAssessment = (e: any, user: any, editType: string) => {
+		setAssessmentType(editType || null);
 		setSelectedUserAssessment(user);
 		setShowAssessment(true);
 	};
 	const backClicked = (resetData = false) => {
+		setAssessmentType(null);
 		setSelectedUserAssessment({});
 		setShowAssessment(false);
 		if (resetData) {
@@ -338,6 +349,7 @@ export const ThreeSixtyList = (props: any) => {
 					getThreeSixtyAssessment={renderThreeSixtyUserList}
 					selectedUserAssessment={selectedUserAssessment}
 					canEditQuestionsWithRating={!performanceCycle?.isCycleCompleted}
+					assessmentType={assessmentType}
 				/>
 			) : showMultipleThreeSixtyAssessment ? (
 				<MultipleThreeSixtyAssessment
@@ -359,7 +371,7 @@ export const ThreeSixtyList = (props: any) => {
 						<>
 							<Box className='my-teams-assessment-head'>
 								<Box className='my-teams-assessment-head-left'>
-									{dueDateDetails && dueDateDetails?.dueDate ? (
+									{dueDateDetails && dueDateDetails?.dueDate && !dueDateDetails?.daysRemaining ? (
 										<Box className='days-remaining'>
 											<Typography className='due-date' variant='h6'>
 												{`Due Date: ${dueDateDetails?.dueDate}`}
@@ -368,12 +380,15 @@ export const ThreeSixtyList = (props: any) => {
 									) : (
 										<></>
 									)}
-									{dueDateDetails && dueDateDetails?.daysRemaining ? (
+									{dueDateDetails && dueDateDetails?.daysRemaining && dueDateDetails?.dueDate ? (
 										<Box className='days-remaining alert-with-due-text'>
 											<Typography className='alert-text' variant='h6'>
 												<>
 													<AlertInfoIcon /> {`${dueDateDetails?.daysRemaining} days Remaining`}
 												</>
+											</Typography>
+											<Typography className='due-date' variant='h6'>
+												{`Due Date: ${dueDateDetails?.dueDate}`}
 											</Typography>
 										</Box>
 									) : (
@@ -416,7 +431,7 @@ export const ThreeSixtyList = (props: any) => {
 																indeterminate={handleIndeterminate()}
 																checked={handleAllChecked()}
 																onChange={onSelectAllClick}
-																disabled={performanceCycle?.isCycleCompleted}
+																disabled={performanceCycle?.isCycleCompleted || !isThreeSixtyOpenValue}
 															/>
 														}
 														label=''
@@ -447,7 +462,7 @@ export const ThreeSixtyList = (props: any) => {
 													</Typography>
 												</Box>
 											</TableCell>
-											<TableCell align='center' className='user-col3'>
+											<TableCell align='center' className='user-col3 sixty-column'>
 												<Box className='cell-wrap'>
 													<Typography
 														onClick={(e) => sortUserList(e, 'threeSixtyStatusId')}
@@ -504,7 +519,9 @@ export const ThreeSixtyList = (props: any) => {
 																		onChange={(e) => onUserSelect(e, index)}
 																		key={index}
 																		disabled={
-																			rec.threeSixtyStatusId !== Enums.ONE || performanceCycle?.isCycleCompleted
+																			rec.threeSixtyStatusId !== Enums.ONE ||
+																			performanceCycle?.isCycleCompleted ||
+																			!isThreeSixtyOpenValue
 																		}
 																	/>
 																}
@@ -526,10 +543,10 @@ export const ThreeSixtyList = (props: any) => {
 																	)}
 																</Box>
 																<Box className='user-info-details'>
-																	{(rec?.firstName + rec?.lastName).length > 15 ? (
+																	{(rec?.firstName + rec?.lastName).length > 12 ? (
 																		<Tooltip title={rec?.firstName + ' ' + rec?.lastName} arrow>
 																			<Typography variant='h4'>
-																				{(rec?.firstName + ' ' + rec?.lastName).substring(0, 15)}
+																				{(rec?.firstName + ' ' + rec?.lastName).substring(0, 12)}
 																				...
 																			</Typography>
 																		</Tooltip>
@@ -571,30 +588,57 @@ export const ThreeSixtyList = (props: any) => {
 															</Box>
 														</Box>
 													</TableCell>
-													<TableCell className='user-col3'>
+													<TableCell className='user-col3 sixty-column'>
 														<Box className='cell-wrap'>
-															{rec?.threeSixtyStatusId === Enums.ONE ? (
+															{rec?.threeSixtyStatusId === Enums.ONE &&
+															!rec?.threeSixtyScore &&
+															isThreeSixtyOpenValue ? (
 																<OKRButton
 																	className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
 																	buttonType={performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null}
 																	text={t('takeAssessment')}
 																	handleClick={(e: any) => {
-																		threeSixtyTakeAssessment(e, rec);
+																		threeSixtyTakeAssessment(e, rec, 'add');
 																	}}
-																	title={'Cannot take assessment as the performance cycle is over'}
+																	title={
+																		performanceCycle?.isCycleCompleted
+																			? 'Cannot take assessment as the last day for 360 assessment is over'
+																			: null
+																	}
 																	disabled={performanceCycle?.isCycleCompleted}
 																/>
-															) : (
+															) : rec?.threeSixtyStatusId === Enums.ONE &&
+															  rec?.threeSixtyScore &&
+															  isThreeSixtyOpenValue ? (
+																<>
+																	<Typography>{t('doneLevel')}</Typography>
+																	<OKRButton
+																		className={'btn-link edit-button'}
+																		text={t('editLabel')}
+																		handleClick={(e: any) => {
+																			threeSixtyTakeAssessment(e, rec, 'edit');
+																		}}
+																	/>
+																</>
+															) : rec?.threeSixtyStatusId === Enums.TWO &&
+															  rec?.threeSixtyScore &&
+															  isThreeSixtyOpenValue ? (
 																<>
 																	<Typography>{t('doneLevel')}</Typography>
 																	<OKRButton
 																		className={'btn-link edit-button'}
 																		text={t('showBtn')}
 																		handleClick={(e: any) => {
-																			threeSixtyTakeAssessment(e, rec);
+																			threeSixtyTakeAssessment(e, rec, 'show');
 																		}}
 																	/>
 																</>
+															) : rec?.threeSixtyStatusId === Enums.TWO && rec?.threeSixtyScore ? (
+																<>
+																	<Typography>{t('doneLevel')}</Typography>
+																</>
+															) : (
+																<></>
 															)}
 														</Box>
 													</TableCell>
@@ -614,7 +658,7 @@ export const ThreeSixtyList = (props: any) => {
 																icon={<PerformUserMgtIcon />}
 																title={t('viewPerformanceSnapshot')}
 																handleClick={(e) => handleSnapshot(e, rec)}
-																tooltipClassName='tooltip-layout3'
+																//tooltipClassName='tooltip-layout3'
 															/>
 														</Box>
 													</TableCell>
@@ -660,7 +704,7 @@ export const ThreeSixtyList = (props: any) => {
 						<></>
 					)}
 
-					{showNote && !performanceCycle?.isCycleCompleted && (
+					{showNote && !performanceCycle?.isCycleCompleted && isThreeSixtyOpenValue && (
 						<Box className={showBulkOption ? 'user-note bulk-active' : 'user-note'}>
 							<Box className='note-box'>
 								<Typography variant='h6' className='font-weight-normal'>
@@ -669,7 +713,7 @@ export const ThreeSixtyList = (props: any) => {
 							</Box>
 						</Box>
 					)}
-					{showBulkOption ? (
+					{showBulkOption && isThreeSixtyOpenValue ? (
 						<Box className='bulk-user-edit-bar bulk-user-edit-bar-type1'>
 							<Box className='bulk-user-selected'>
 								<Typography variant='body1'>
@@ -681,8 +725,12 @@ export const ThreeSixtyList = (props: any) => {
 								<List component='ul' disablePadding>
 									<ListItem>
 										<OKRButton
-											icon={<DirectReportReviewIcon />}
-											title={t('takeThreeSixtyAssessment')}
+											icon={<Perform360Icon />}
+											title={
+												<>
+													<span dangerouslySetInnerHTML={{ __html: t('takeThreeSixtyAssessment') }}></span>
+												</>
+											}
 											handleClick={handleMultipleManagerAssessment}
 											className='action-btn'
 										></OKRButton>

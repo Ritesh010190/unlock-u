@@ -288,7 +288,7 @@ export const MultipleThreeSixtyAssessment = (props: any) => {
 							</Link>
 						</Typography>
 					</Box>
-					<Typography variant='h2'>{t('managerAssessment')}</Typography>
+					<Typography variant='h2' dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
 				</Box>
 				{employeeList && employeeList.length > 0 && (
 					<Box className='perform-assess-content-area'>
