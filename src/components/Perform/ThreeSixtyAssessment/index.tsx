@@ -56,6 +56,7 @@ export const ThreeSixtyList = (props: any) => {
 	const [openSnapshot, setOpenSnapshot] = useState(false);
 	const [selectedUser, setSelectedUser] = useState({});
 	const [selectedUserAssessment, setSelectedUserAssessment] = useState<any>({});
+	const [assessmentType, setAssessmentType] = useState<string | null>(null);
 	const [showAssessment, setShowAssessment] = useState(false);
 	const [showMultipleThreeSixtyAssessment, setShowMultipleThreeSixtyAssessment] = useState(false);
 	const [performanceRoleId, setPerformanceRoleId] = useState(0);
@@ -189,11 +190,13 @@ export const ThreeSixtyList = (props: any) => {
 		setOpenSnapshot(false);
 		setSelectedUser({});
 	};
-	const threeSixtyTakeAssessment = (e: any, user: any) => {
+	const threeSixtyTakeAssessment = (e: any, user: any, editType: string) => {
+		setAssessmentType(editType || null);
 		setSelectedUserAssessment(user);
 		setShowAssessment(true);
 	};
 	const backClicked = (resetData = false) => {
+		setAssessmentType(null);
 		setSelectedUserAssessment({});
 		setShowAssessment(false);
 		if (resetData) {
@@ -338,6 +341,7 @@ export const ThreeSixtyList = (props: any) => {
 					getThreeSixtyAssessment={renderThreeSixtyUserList}
 					selectedUserAssessment={selectedUserAssessment}
 					canEditQuestionsWithRating={!performanceCycle?.isCycleCompleted}
+					assessmentType={assessmentType}
 				/>
 			) : showMultipleThreeSixtyAssessment ? (
 				<MultipleThreeSixtyAssessment
@@ -573,27 +577,42 @@ export const ThreeSixtyList = (props: any) => {
 													</TableCell>
 													<TableCell className='user-col3'>
 														<Box className='cell-wrap'>
-															{rec?.threeSixtyStatusId === Enums.ONE ? (
+															{rec?.threeSixtyStatusId === Enums.ONE && !rec?.threeSixtyScore ? (
 																<OKRButton
 																	className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
 																	buttonType={performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null}
 																	text={t('takeAssessment')}
 																	handleClick={(e: any) => {
-																		threeSixtyTakeAssessment(e, rec);
+																		threeSixtyTakeAssessment(e, rec, 'add');
 																	}}
 																	title={'Cannot take assessment as the performance cycle is over'}
 																	disabled={performanceCycle?.isCycleCompleted}
 																/>
-															) : (
+															) : rec?.threeSixtyStatusId === Enums.ONE && rec?.threeSixtyScore ? (
+																<>
+																	<Typography>{t('doneLevel')}</Typography>
+																	<OKRButton
+																		className={'btn-link edit-button'}
+																		text={t('editLabel')}
+																		handleClick={(e: any) => {
+																			threeSixtyTakeAssessment(e, rec, 'edit');
+																		}}
+																	/>
+																</>
+															) : rec?.threeSixtyStatusId === Enums.TWO && rec?.threeSixtyScore ? (
 																<>
 																	<Typography>{t('doneLevel')}</Typography>
 																	<OKRButton
 																		className={'btn-link edit-button'}
 																		text={t('showBtn')}
 																		handleClick={(e: any) => {
-																			threeSixtyTakeAssessment(e, rec);
+																			threeSixtyTakeAssessment(e, rec, 'show');
 																		}}
 																	/>
+																</>
+															) : (
+																<>
+																	<Typography>{t('doneLevel')}</Typography>
 																</>
 															)}
 														</Box>

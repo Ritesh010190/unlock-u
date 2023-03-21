@@ -40,6 +40,7 @@ export const ThreeSixtyAssessment = (props: any) => {
 		// performanceRatings,
 		// setPerformanceRatings,
 		canEditQuestionsWithRating,
+		assessmentType,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -199,15 +200,16 @@ export const ThreeSixtyAssessment = (props: any) => {
 		}
 	};
 	const checkButtonIsDisabled = () => {
-		return (
+		return isFormEdited &&
 			employeeAssessmentQuestionsDetails &&
 			employeeAssessmentQuestionsDetails.length &&
 			employeeAssessmentQuestionsDetails.filter((item: any) => {
 				return !item.ratingValue || (item.questionsType === 1 && item.ratingValue === '0');
 			}).length
-		);
+			? true
+			: false;
 	};
-
+	console.log(checkButtonIsDisabled(), buttonDisabled, assessmentType);
 	return (
 		<>
 			<div ref={ref}>
@@ -423,7 +425,7 @@ export const ThreeSixtyAssessment = (props: any) => {
 												icon={<DraftIcon />}
 												id={'btn-save'}
 												text={t('saveSubmitLater')}
-												disabled={buttonDisabled}
+												disabled={!isFormEdited || buttonDisabled}
 											/>
 											<OKRButton
 												handleClick={(e) => handleSubmitAssessment(false)}
