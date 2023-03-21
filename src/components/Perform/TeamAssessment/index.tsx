@@ -603,19 +603,25 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
-														{!teamAssessmentResponse?.isThreeSixtyEnabled && <TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
-															<Box className='cell-wrap'>
-																<Typography variant='body2' className={'sort-title asc'} id={'sort-name'}>
-																	<span className='sortable-label'>
-																		<span
-																			className='txt-wrap'
-																			dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
-																		></span>
-																		<SortingIcon />
-																	</span>
-																</Typography>
-															</Box>
-														</TableCell>}
+														{!teamAssessmentResponse?.isThreeSixtyEnabled && (
+															<TableCell
+																align='center'
+																id={`team-assessment-cell-3-1`}
+																className='user-col3-1 col-small'
+															>
+																<Box className='cell-wrap'>
+																	<Typography variant='body2' className={'sort-title asc'} id={'sort-name'}>
+																		<span className='sortable-label'>
+																			<span
+																				className='txt-wrap'
+																				dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
+																			></span>
+																			<SortingIcon />
+																		</span>
+																	</Typography>
+																</Box>
+															</TableCell>
+														)}
 														{checkSupportPermission(supportModuleAlign) &&
 															teamAssessmentResponse?.isOkrProgressPercentage && (
 																<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4 col-small'>
@@ -783,7 +789,11 @@ export const TeamsAssessment = (props: any) => {
 																								teamTakeAssessment(e, user);
 																							}}
 																							icon={''}
-																							title={'Cannot take assessment as the performance cycle is over'}
+																							title={
+																								performanceCycle?.isCycleCompleted
+																									? 'Cannot take assessment as the performance cycle is over'
+																									: null
+																							}
 																							disabled={performanceCycle?.isCycleCompleted}
 																						/>
 																					)}
@@ -795,16 +805,17 @@ export const TeamsAssessment = (props: any) => {
 																		<Box className='cell-wrap'>
 																			<Box className='inner-wrap'>
 																				<Box className='btn-wrap-box'>
-																					{user?.threeSixtyScore > 0 ?
-																					<Typography>{user?.threeSixtyScore}</Typography>
-																					: user?.threeSixtyScore === 0 && user?.nomineeTotalCount > 0 ?
-																					'--' :
-																					<OKRButton
+																					{user?.threeSixtyScore > 0 ? (
+																						<Typography>{user?.threeSixtyScore}</Typography>
+																					) : user?.threeSixtyScore === 0 && user?.nomineeTotalCount > 0 ? (
+																						'--'
+																					) : (
+																						<OKRButton
 																							className={'btn-link'}
 																							text={t('Nominate')}
 																							handleClick={(e: any) => handleClickNominate(e, user, false)}
 																						/>
-																					}
+																					)}
 																				</Box>
 																				{user?.nomineeTotalCount && user?.nomineeTotalCount > 0 ? (
 																					<Box className='btn-wrap-box'>

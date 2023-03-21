@@ -139,7 +139,7 @@ export const ThreeSixtyList = (props: any) => {
 		if (diff > 0) {
 			setDueDateDetails({
 				daysRemaining: diff,
-				dueDate: null,
+				dueDate: dueDate ? getMonthDateYear(dueDate) : null,
 			});
 		} else {
 			setDueDateDetails({
@@ -371,7 +371,7 @@ export const ThreeSixtyList = (props: any) => {
 						<>
 							<Box className='my-teams-assessment-head'>
 								<Box className='my-teams-assessment-head-left'>
-									{dueDateDetails && dueDateDetails?.dueDate ? (
+									{dueDateDetails && dueDateDetails?.dueDate && !dueDateDetails?.daysRemaining ? (
 										<Box className='days-remaining'>
 											<Typography className='due-date' variant='h6'>
 												{`Due Date: ${dueDateDetails?.dueDate}`}
@@ -380,12 +380,15 @@ export const ThreeSixtyList = (props: any) => {
 									) : (
 										<></>
 									)}
-									{dueDateDetails && dueDateDetails?.daysRemaining ? (
+									{dueDateDetails && dueDateDetails?.daysRemaining && dueDateDetails?.dueDate ? (
 										<Box className='days-remaining alert-with-due-text'>
 											<Typography className='alert-text' variant='h6'>
 												<>
 													<AlertInfoIcon /> {`${dueDateDetails?.daysRemaining} days Remaining`}
 												</>
+											</Typography>
+											<Typography className='due-date' variant='h6'>
+												{`Due Date: ${dueDateDetails?.dueDate}`}
 											</Typography>
 										</Box>
 									) : (
@@ -428,7 +431,7 @@ export const ThreeSixtyList = (props: any) => {
 																indeterminate={handleIndeterminate()}
 																checked={handleAllChecked()}
 																onChange={onSelectAllClick}
-																disabled={performanceCycle?.isCycleCompleted}
+																disabled={performanceCycle?.isCycleCompleted || !isThreeSixtyOpenValue}
 															/>
 														}
 														label=''
@@ -516,7 +519,9 @@ export const ThreeSixtyList = (props: any) => {
 																		onChange={(e) => onUserSelect(e, index)}
 																		key={index}
 																		disabled={
-																			rec.threeSixtyStatusId !== Enums.ONE || performanceCycle?.isCycleCompleted
+																			rec.threeSixtyStatusId !== Enums.ONE ||
+																			performanceCycle?.isCycleCompleted ||
+																			!isThreeSixtyOpenValue
 																		}
 																	/>
 																}
@@ -595,7 +600,11 @@ export const ThreeSixtyList = (props: any) => {
 																	handleClick={(e: any) => {
 																		threeSixtyTakeAssessment(e, rec, 'add');
 																	}}
-																	title={'Cannot take assessment as the performance cycle is over'}
+																	title={
+																		performanceCycle?.isCycleCompleted
+																			? 'Cannot take assessment as the last day for 360 assessment is over'
+																			: null
+																	}
 																	disabled={performanceCycle?.isCycleCompleted}
 																/>
 															) : rec?.threeSixtyStatusId === Enums.ONE &&
