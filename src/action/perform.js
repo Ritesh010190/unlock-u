@@ -12,14 +12,15 @@ import {
 	getSnapshotDataAPI,
 	saveSelfAssessmentAPI,
 	isUserExludedAPI,
+	getThreeSixtyAssessmentListAPI,
+	getNomineeList,
+	saveNomineeApi,
+	deleteNomineeApi,
 } from '../services/OkrService';
 import {
 	GET_ACCESS_TEAM_LIST_FAILED,
 	GET_ACCESS_TEAM_LIST_PENDING,
 	GET_ACCESS_TEAM_LIST_SUCCESS,
-	GET_EMPLOYEE_ACCESSMENT_FAILED,
-	GET_EMPLOYEE_ACCESSMENT_PENDING,
-	GET_EMPLOYEE_ACCESSMENT_SUCCESS,
 	GET_MULTIPLE_ASSESSMENT_FAILED,
 	GET_MULTIPLE_ASSESSMENT_PENDING,
 	GET_MULTIPLE_ASSESSMENT_SUCCESS,
@@ -42,6 +43,7 @@ import {
 	GET_EMPLOYEE_FINAL_RATING_SUCCESS,
 	GET_EMPLOYEE_FINAL_RATING_PENDING,
 	IS_DATA_LOADING,
+	RESET_THREE_SIXTY_ASSESSMENT_DETAILS,
 } from './actionTypes';
 import { showLoader } from './common';
 
@@ -285,6 +287,17 @@ export const saveEmployeesFinalRating = (data) => {
 	};
 };
 
+export const saveNomineeData = (data) => {
+	return () => {
+		return saveNomineeApi(data);
+	};
+};
+export const deleteNomineeData = (data) => {
+	return () => {
+		return deleteNomineeApi(data);
+	};
+};
+
 export const saveSelfAssessment = (data) => {
 	return () => {
 		return saveSelfAssessmentAPI(data);
@@ -308,6 +321,11 @@ export const getIsUserExluded = (data) => {
 		return isUserExludedAPI(data);
 	};
 };
+export const getNomineeData = (data) => {
+	return () => {
+		return getNomineeList(data);
+	};
+};
 
 export const isDataInProgress = (data) => ({
 	type: IS_DATA_LOADING,
@@ -317,5 +335,23 @@ export const isDataInProgress = (data) => ({
 export const getPerfomanceCycleListForDownloadReports = () => {
 	return () => {
 		return getPerformCycleAPI();
+	};
+};
+
+/**
+ * Three Sixty Assessment Actions
+ */
+export const resetThreeSixtyAssessmentDetails = () => ({
+	type: RESET_THREE_SIXTY_ASSESSMENT_DETAILS,
+	payload: null,
+});
+export const getThreeSixtyAssessmentList = (payload) => {
+	return () => {
+		return getThreeSixtyAssessmentListAPI(payload);
+	};
+};
+export const getMultipleAssessmentForThreeSixty = (data) => {
+	return () => {
+		return GetMultipleAssessmentAPI(data);
 	};
 };

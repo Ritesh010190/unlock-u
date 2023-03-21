@@ -1230,6 +1230,7 @@
 	"teamAssessmentNote": "Note: Some team members cannot be selected because their final assessment is done",
 	"finalAssessmentNote":"Note: Once final assessment is submitted, you will not be able to change it",
 	"takeFinalAssessment": "Take Final Assessment",
+	"takeThreeSixtyAssessment": "Take 360 Assessment",
 	"overallLabel": "Overall",
 	"finalRating": "Final Assessment",
 	"finalRatingDes": "Review will be based on all the parameters",
@@ -1413,7 +1414,9 @@
 	"nominate360degree":"Nominate for 360&#176; Assessment",
 	"assessment360degreeDes": "Rating from people you've worked with directly.",
 	"assessed":"Assessed",
-	"noMsg360degree":"You are not include in this performance cycle.",
+	"noMsg360degree": "360&#176; review is not part of this performance cycle.",
+	"noMsg360degreeForPast": "360&#176; review is not part of this performance cycle.",
+	"noDataMsg360degree": "You have not been nominated for assessment in this cycle.",
 	"takeAssessment360degree":"Take 360&#176; Assessment",
 	"viewAssessments":"View Assessments <br /> (Performed by Nominee)",
 	"manageText":"Manage",
@@ -1435,5 +1438,6 @@
 	"checkInReport": "Check-ins Report",
 	"assignaContributor":"Assign a contributor",
 	"teamOkrInfoMsg":"No progress in last 7 days. Take a few minutes to update your progress.",
-	"teamOkrInfoMsg2":"items need your attention. Take a few minutes to update your progress."
+	"teamOkrInfoMsg2":"items need your attention. Take a few minutes to update your progress.",
+	"srcNominatePlaceholder":"Search colleagues to nominate"
 }

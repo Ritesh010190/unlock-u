@@ -305,7 +305,7 @@ export const CreatePost = (props: any) => {
 						//onInputFocus={onInputFocus}
 						onInputFocus={() => {}}
 						focussed={focussed}
-						disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
+						//disabled={props.selectedUser && (props.selectedUser.employeeId || props.selectedUser.teamId) ? true : false}
 					/>
 				</Box>
 			</Box>
