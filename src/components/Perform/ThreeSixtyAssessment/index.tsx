@@ -15,7 +15,7 @@ import {
 	TableBody,
 	Tooltip,
 } from '@material-ui/core';
-import { SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
+import { Perform360Icon, SortingIcon, TickIcon } from '../../../config/svg/CommonSvgIcon';
 import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 import '../../../styles/pages/perform/my-teams-assessment.scss';
@@ -700,8 +700,12 @@ export const ThreeSixtyList = (props: any) => {
 								<List component='ul' disablePadding>
 									<ListItem>
 										<OKRButton
-											icon={<DirectReportReviewIcon />}
-											title={t('takeThreeSixtyAssessment')}
+											icon={<Perform360Icon />}
+											title={
+												<>
+													<span dangerouslySetInnerHTML={{ __html: t('takeThreeSixtyAssessment') }}></span>
+												</>
+											}
 											handleClick={handleMultipleManagerAssessment}
 											className='action-btn'
 										></OKRButton>
