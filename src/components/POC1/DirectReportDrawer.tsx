@@ -46,7 +46,7 @@ export const DirectReportDrawer: React.FC<any> = (props) => {
 
 						<Box className='no-record'>
 							<Typography variant='h2'>No Direct Reportees</Typography>
-							<Typography>However you can search for anyone and view their check-ins</Typography>
+							<Typography>However you can search for anyone and view their alignment map</Typography>
 							<AnimatedIcon
 								className='no-record-img'
 								width={'300'}

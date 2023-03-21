@@ -34,7 +34,7 @@ const CustomNodeContent = (props: any) => {
 						</Box>
 						<Box className='kr-info'>
 							<Tooltip arrow title={'Kr name'}>
-								<Typography variant='subtitle2'>{'Kr Title'}</Typography>
+								<Typography variant='subtitle2'>{'Kr Info'}</Typography>
 							</Tooltip>
 						</Box>
 					</Box>

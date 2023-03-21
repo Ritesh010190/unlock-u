@@ -184,7 +184,7 @@ const AlignmentMapChart = (props) => {
 							icon={<TeamIcon />}
 							className={`blue-filled-btn`}
 							handleClick={handleAlignmentDrOpen}
-							title={t(`View Other's Alignment Map`)}
+							title={t(`View other's Alignment Map`)}
 							// tooltipPlacement={`${open ? 'top' : 'right'}`}
 							tooltipClassName={'tooltip-layout10'}
 						/>
@@ -222,7 +222,7 @@ const AlignmentMapChart = (props) => {
 				open={openCFR}
 				drawerClassName={'main-drawer-panel drawer-no-footer alignment-dr-drawer'}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t(`View Other's Alignment Map`)}
+				headerTitle={t(`View other's Alignment Map`)}
 				drawerHead={true}
 				children={<DirectReportDrawer {...props} />}
 				moreButton={false}
