@@ -18,6 +18,7 @@ import {
 	deleteNomineeApi,
 	validateNomineeApi,
 	ManagerNomineeApi,
+	validateIsNomineeDeletedAPI,
 } from '../services/OkrService';
 import {
 	GET_ACCESS_TEAM_LIST_FAILED,
@@ -367,5 +368,10 @@ export const getThreeSixtyAssessmentList = (payload) => {
 export const getMultipleAssessmentForThreeSixty = (data) => {
 	return () => {
 		return GetMultipleAssessmentAPI(data);
+	};
+};
+export const validateIsNomineeDeleted = (data) => {
+	return () => {
+		return validateIsNomineeDeletedAPI(data);
 	};
 };

@@ -122,7 +122,7 @@ export const Dashboard: React.FC<any> = (props) => {
 								</Box>
 								<Box className='p-card-title-right'>
 									{isDeltaVisible && (
-										<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout2' }}>
+										<Tooltip title={`${t('deltaProgressHover')}`} arrow classes={{ popper: 'tooltip-layout9' }}>
 											<Typography
 												id='delta-progress-started'
 												variant='body2'

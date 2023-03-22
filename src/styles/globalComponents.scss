@@ -1414,7 +1414,7 @@
 		}
 		.box-head {
 			display: block;
-			margin-bottom: 15px;
+			//margin-bottom: 15px;
 		}
 		.box-content {
 			> h6 {
@@ -1541,4 +1541,13 @@
 		}
 	}
 }
-.cursor-pointer{cursor: pointer;}
+.cursor-pointer {
+	cursor: pointer;
+}
+.okr-card-center {
+	grid-template-columns: auto;
+}
+.team-no-record {
+	text-align: center;
+	margin: 30px 0;
+}

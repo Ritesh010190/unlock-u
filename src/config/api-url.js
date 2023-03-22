@@ -359,6 +359,7 @@ export const SAVE_SELF_ASSESSMENT = `${UserManagement}/Assessment`;
 export const IS_USER_EXLUDED = `${UserManagement}/PerformanceCycleEmployee/IsExcluded`;
 
 export const GET_THREE_SIXTY_ASSESSMENT_LIST = `${UserManagement}/Assessment/ThreeSixtyNominee`;
+export const VALIDATE_IS_NOMINEE_DELETED = `${UserManagement}/Nominee/IsNomineeDeleted`;
 
 /**
  * Request 1-On-1 related API urls

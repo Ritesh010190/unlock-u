@@ -403,3 +403,10 @@ export const updateUserForceLogout = (data) => {
 		return updateUserForceLogoutAPI(data);
 	};
 };
+
+export const setNomineeDetailsForRedirection = (payload) => {
+	return {
+		type: actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION,
+		payload,
+	};
+};

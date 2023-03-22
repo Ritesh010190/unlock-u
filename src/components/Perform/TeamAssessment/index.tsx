@@ -830,7 +830,11 @@ export const TeamsAssessment = (props: any) => {
 																								teamTakeAssessment(e, user);
 																							}}
 																							icon={''}
-																							title={'Cannot take assessment as the performance cycle is over'}
+																							title={
+																								performanceCycle?.isCycleCompleted
+																									? 'Cannot take assessment as the performance cycle is over'
+																									: null
+																							}
 																							disabled={performanceCycle?.isCycleCompleted}
 																						/>
 																					)}

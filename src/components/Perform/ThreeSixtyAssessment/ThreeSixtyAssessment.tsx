@@ -19,7 +19,7 @@ import { BackArrow } from '../../../config/svg/GlobalSvg';
 import { StarBorderIcon, StarFilledIcon } from '../../../config/svg/RatingSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import _ from 'lodash';
-import { DraftIcon } from '../../../config/svg/CommonSvg';
+import { DraftIcon, EditIcon } from '../../../config/svg/CommonSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { getEmployeeAssessment, saveSelfAssessment } from '../../../action/perform';
 import { Enums } from '../../../config/enums';
@@ -40,6 +40,7 @@ export const ThreeSixtyAssessment = (props: any) => {
 		// performanceRatings,
 		// setPerformanceRatings,
 		canEditQuestionsWithRating,
+		assessmentType,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -51,7 +52,7 @@ export const ThreeSixtyAssessment = (props: any) => {
 	const [employeeAssessmentQuestionsDetails, setEmployeeAssessmentQuestionsDetails] = useState<any>(null);
 	// const [reviewerDetails, setReviewerDetails] = useState<any>(null);
 	const [nomineeDetails, setNomineeDetails] = useState<any>(null);
-	// const [canEdit, setCanEdit] = useState<boolean>(false);
+	const [canEdit, setCanEdit] = useState<boolean>(false);
 	const [buttonDisabled, setButtonDisabled] = useState<boolean>(false);
 	const [isFormEdited, setIsFormEdited] = useState<boolean>(false);
 	const [employeeData, setEmployeeData] = useState<any>(null);
@@ -199,13 +200,14 @@ export const ThreeSixtyAssessment = (props: any) => {
 		}
 	};
 	const checkButtonIsDisabled = () => {
-		return (
+		const isDisabled =
 			employeeAssessmentQuestionsDetails &&
 			employeeAssessmentQuestionsDetails.length &&
 			employeeAssessmentQuestionsDetails.filter((item: any) => {
 				return !item.ratingValue || (item.questionsType === 1 && item.ratingValue === '0');
-			}).length
-		);
+			}).length;
+
+		return isDisabled;
 	};
 
 	return (
@@ -268,6 +270,18 @@ export const ThreeSixtyAssessment = (props: any) => {
 																		<Typography variant='h4'>{`${user?.firstName} ${user?.lastName}`}</Typography>
 																	)}
 																</Box>
+																{!canEdit && assessmentType === 'edit' ? (
+																	<OKRButton
+																		className='edit-btn'
+																		icon={<EditIcon />}
+																		title={t('editLabel')}
+																		handleClick={() => {
+																			setCanEdit(true);
+																		}}
+																	/>
+																) : (
+																	<></>
+																)}
 															</Box>
 														</Box>
 													</TableCell>
@@ -312,18 +326,30 @@ export const ThreeSixtyAssessment = (props: any) => {
 																			<TableCell>
 																				<Box className='cell-wrap'>
 																					<Box className='assessment-rating-box'>
-																						<Rating
-																							name={`rating_${index}`}
-																							value={rec.ratingValue}
-																							precision={1}
-																							size='large'
-																							icon={<StarFilledIcon />}
-																							emptyIcon={<StarBorderIcon />}
-																							onChange={(e, value) => handleUpdateRating(e, value, rec)}
-																							disabled={performanceCycle.status === 3}
-																						/>
-																						{rec.ratingValue && (
-																							<Typography variant='h6'>{getRatingDetails(rec.ratingValue)}</Typography>
+																						{(canEdit && assessmentType === 'edit') || assessmentType === 'add' ? (
+																							<>
+																								<Rating
+																									name={`rating_${index}`}
+																									value={rec.ratingValue}
+																									precision={1}
+																									size='large'
+																									icon={<StarFilledIcon />}
+																									emptyIcon={<StarBorderIcon />}
+																									onChange={(e, value) => handleUpdateRating(e, value, rec)}
+																									disabled={performanceCycle.status === 3}
+																								/>
+																								<Typography variant='h6'>
+																									{getRatingDetails(rec.ratingValue)}
+																								</Typography>
+																							</>
+																						) : !canEditQuestionsWithRating ? (
+																							<>Rating Not Done</>
+																						) : rec.ratingValue ? (
+																							<Typography variant='h5' className='font-weight-normal'>
+																								{getRatingDetails(rec.ratingValue)}
+																							</Typography>
+																						) : (
+																							<></>
 																						)}
 																					</Box>
 																				</Box>
@@ -373,16 +399,26 @@ export const ThreeSixtyAssessment = (props: any) => {
 																				</TableCell>
 																				<TableCell>
 																					<Box className='cell-wrap'>
-																						<TextareaAutosize
-																							className='response-input-field'
-																							aria-label='minimum height'
-																							minRows={3}
-																							placeholder='Write your response'
-																							onChange={(e) => handleFeedbackUpdate(e, e?.target?.value, rec)}
-																							name={'feedback' + index}
-																							value={rec.ratingValue}
-																							disabled={performanceCycle.status === 3}
-																						/>
+																						{(canEdit && assessmentType === 'edit') || assessmentType === 'add' ? (
+																							<TextareaAutosize
+																								className='response-input-field'
+																								aria-label='minimum height'
+																								minRows={3}
+																								placeholder='Write your response'
+																								onChange={(e) => handleFeedbackUpdate(e, e?.target?.value, rec)}
+																								name={'feedback' + index}
+																								value={rec.ratingValue}
+																								disabled={performanceCycle.status === 3}
+																							/>
+																						) : !canEditQuestionsWithRating ? (
+																							<>Rating Not Done</>
+																						) : rec.ratingValue ? (
+																							<Typography variant='h5' className='font-weight-normal'>
+																								{rec.ratingValue}
+																							</Typography>
+																						) : (
+																							<></>
+																						)}
 																					</Box>
 																				</TableCell>
 																			</TableRow>
@@ -415,7 +451,9 @@ export const ThreeSixtyAssessment = (props: any) => {
 											{t('Your manager and HR will be able to see your assessment responses.')}
 										</Typography>
 									</Box>
-									{employeeAssessmentQuestionsDetails && employeeAssessmentQuestionsDetails.length ? (
+									{employeeAssessmentQuestionsDetails &&
+									employeeAssessmentQuestionsDetails.length &&
+									assessmentType === 'add' ? (
 										<Box className='assessment-footer-action'>
 											<OKRButton
 												handleClick={(e) => handleSubmitAssessment(true)}
@@ -423,17 +461,31 @@ export const ThreeSixtyAssessment = (props: any) => {
 												icon={<DraftIcon />}
 												id={'btn-save'}
 												text={t('saveSubmitLater')}
-												disabled={buttonDisabled}
+												disabled={!isFormEdited || buttonDisabled}
 											/>
 											<OKRButton
 												handleClick={(e) => handleSubmitAssessment(false)}
 												className='btn-primary'
 												id={'btn-save'}
 												text={'Submit'}
-												disabled={checkButtonIsDisabled() || buttonDisabled}
+												disabled={!isFormEdited || checkButtonIsDisabled() || buttonDisabled}
 												buttonType={'disableButtonTooltip'}
 											/>
 										</Box>
+									) : employeeAssessmentQuestionsDetails &&
+									  employeeAssessmentQuestionsDetails.length &&
+									  assessmentType === 'edit' &&
+									  canEdit ? (
+										<>
+											<OKRButton
+												handleClick={(e) => handleSubmitAssessment(false)}
+												className='btn-primary'
+												id={'btn-save'}
+												text={'Submit'}
+												disabled={!isFormEdited || checkButtonIsDisabled() || buttonDisabled}
+												buttonType={'disableButtonTooltip'}
+											/>
+										</>
 									) : (
 										<></>
 									)}
