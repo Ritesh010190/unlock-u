@@ -245,7 +245,6 @@ const Home: React.FC<any> = (props: any) => {
 			});
 		}
 	};
-	console.log('test', feebackData?.feedbackRequestPending);
 	return (
 		<Box key={userDetail?.employeeId}>
 			<Box className='page-subheader page-subheader-dashboard'>
