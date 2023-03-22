@@ -32,11 +32,14 @@ import {
 	getMultipleAssessmentForThreeSixty,
 	getThreeSixtyAssessmentList,
 	resetThreeSixtyAssessmentDetails,
+	validateIsNomineeDeleted,
 } from '../../../action/perform';
 import moment from 'moment';
 import { Enums } from '../../../config/enums';
 import { useSnackbar } from 'notistack';
 import { MultipleThreeSixtyAssessment } from './MultipleThreeSixtyAssessment';
+import { setNomineeDetailsForRedirection } from '../../../action/common';
+import AlertDialog from '../../Common/Dialog';
 
 export const ThreeSixtyList = (props: any) => {
 	const { cycleData, tabSelected, setLoader, loader, handleOneOnOneClick } = props;
@@ -46,6 +49,7 @@ export const ThreeSixtyList = (props: any) => {
 	const userDetail = getUserDetails();
 	const { okrMasterData } = useSelector((state: any) => state?.okrReducer);
 	const { performanceCycle } = useSelector((state: any) => state.performReducer);
+	const { redirectedNomineeDetails } = useSelector((state: any) => state.commonReducer);
 
 	const [threeSixtyAssessmentUserList, setThreeSixtyAssessmentUserList] = useState<any>(null);
 	const [threeSixtyRoleList, setThreeSixtyRoleList] = useState<any>(null);
@@ -64,11 +68,17 @@ export const ThreeSixtyList = (props: any) => {
 	const [isThreeSixtyOpenValue, setIsThreeSixtyOpenValue] = useState<boolean>(false);
 	const [isThreeSixtyEnabledValue, setIsThreeSixtyEnabledValue] = useState<any>(null);
 	const [multipleAssessmentResponse, setMultipleAssessmentResponse] = useState<any>(null);
-
 	const [showNote, setShowNote] = useState(false);
 	const [showBulkOption, setShowBulkOption] = useState(false);
 	const [checkedUser, setCheckedUser] = useState(0);
+	const [alertPopUp, setAlertPopUp] = useState<boolean>(false);
 
+	useEffect(() => {
+		if (redirectedNomineeDetails) {
+			checkIsNomineeDeleted(redirectedNomineeDetails);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [redirectedNomineeDetails]);
 	useEffect(() => {
 		window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 	}, []);
@@ -95,6 +105,36 @@ export const ThreeSixtyList = (props: any) => {
 		}
 	}, [okrMasterData]);
 
+	const checkIsNomineeDeleted = async (nomineeDetails: any) => {
+		try {
+			const { cycleId, employeeId, nomineeForEmpId } = nomineeDetails || {};
+			if (cycleId && employeeId && nomineeDetails) {
+				const requestParams = `performanceCycleId=${cycleId}&nomineeEmployeeId=${employeeId}&nomineeForEmployeeId=${nomineeForEmpId}`;
+				const response: any = await dispatch(validateIsNomineeDeleted(requestParams));
+				if (response && response?.data && response?.data?.status === Enums.STATUS_SUCCESS) {
+					const { entity } = response?.data || {};
+					setAlertPopUp(!entity);
+				} else {
+					setAlertPopUp(true);
+				}
+				dispatch(setNomineeDetailsForRedirection(null));
+			}
+		} catch (error) {
+			enqueueSnackbar(`${t('someErrorOccurred')}`, {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+	};
+	const handleCloseModal = (e: any, type: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		if (type === 2) {
+			setAlertPopUp(false);
+		} else {
+			setAlertPopUp(false);
+		}
+	};
 	const handleTeamFilter = (e: any, item: any) => {
 		if (item.performanceRoleId !== performanceRoleId) {
 			const requestPayload = {
@@ -155,11 +195,7 @@ export const ThreeSixtyList = (props: any) => {
 				: roleIdValue;
 
 		setPerformanceRoleId(roleId);
-		setThreeSixtyAssessmentUserList(
-			nomineeDetails && nomineeDetails.length
-				? [...nomineeDetails]?.filter((rec: any) => rec.performanceRoleId === roleId)
-				: []
-		);
+		setThreeSixtyAssessmentUserList(nomineeDetails && nomineeDetails.length ? [...nomineeDetails] : []);
 		let findDisabled =
 			nomineeDetails && nomineeDetails.length
 				? [...nomineeDetails].find((item: any) => item.threeSixtyStatusId !== Enums.ONE)
@@ -364,10 +400,7 @@ export const ThreeSixtyList = (props: any) => {
 				/>
 			) : (
 				<Box className='three-sixty-perform'>
-					{isThreeSixtyEnabledValue &&
-					threeSixtyAssessmentUserList &&
-					threeSixtyRoleList &&
-					(threeSixtyAssessmentUserList.length || threeSixtyRoleList.length) ? (
+					{isThreeSixtyEnabledValue && threeSixtyAssessmentUserList && threeSixtyAssessmentUserList.length ? (
 						<>
 							<Box className='my-teams-assessment-head'>
 								<Box className='my-teams-assessment-head-left'>
@@ -395,23 +428,29 @@ export const ThreeSixtyList = (props: any) => {
 										<></>
 									)}
 									<List disablePadding>
-										{threeSixtyRoleList?.map((role: any) => (
-											<ListItem key={'index'}>
-												<OKRButton
-													disabled={performanceRoleId === role.performanceRoleId}
-													className={
-														performanceRoleId === role.performanceRoleId ? 'filter-grey-btn active' : 'filter-grey-btn'
-													}
-													handleClick={(e) => handleTeamFilter(e, role)}
-													text={
-														<>
-															{role?.performanceRoleName}
-															<span className='count'> {role?.employeeCount}</span>
-														</>
-													}
-												/>
-											</ListItem>
-										))}
+										{threeSixtyRoleList && threeSixtyRoleList.length ? (
+											threeSixtyRoleList?.map((role: any) => (
+												<ListItem key={'index'}>
+													<OKRButton
+														disabled={performanceRoleId === role.performanceRoleId}
+														className={
+															performanceRoleId === role.performanceRoleId
+																? 'filter-grey-btn active'
+																: 'filter-grey-btn'
+														}
+														handleClick={(e) => handleTeamFilter(e, role)}
+														text={
+															<>
+																{role?.performanceRoleName}
+																<span className='count'> {role?.employeeCount}</span>
+															</>
+														}
+													/>
+												</ListItem>
+											))
+										) : (
+											<></>
+										)}
 									</List>
 								</Box>
 							</Box>
@@ -751,6 +790,17 @@ export const ThreeSixtyList = (props: any) => {
 					performanceCycle={performanceCycle}
 					handleDrawerClose={handleDrawerClose}
 					isTeamAssessment={true}
+				/>
+			) : (
+				<></>
+			)}
+			{alertPopUp && isThreeSixtyEnabledValue && threeSixtyAssessmentUserList ? (
+				<AlertDialog
+					module='deleteMyObjective'
+					message={t('isNomineeDeleted')}
+					handleCloseModal={handleCloseModal}
+					modalOpen={alertPopUp}
+					isCancel={true}
 				/>
 			) : (
 				<></>

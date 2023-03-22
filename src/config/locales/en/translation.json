@@ -1435,5 +1435,6 @@
 	"oneOnOneReport": "1-on-1 Report",
 	"recognitionReport": "Recognition Report",
 	"checkInReport": "Check-ins Report",
-	"srcNominatePlaceholder":"Search colleagues to nominate"
+	"srcNominatePlaceholder":"Search colleagues to nominate",
+	"isNomineeDeleted": "'The item you are looking for does not exist/has been deleted. No action required'"
 }

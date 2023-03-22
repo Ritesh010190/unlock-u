@@ -129,9 +129,9 @@ export const Perform = (props: any) => {
 		setOpenNominateDrawer(false);
 	};
 
-	const handleNominateDrawerOpen = (event: React.ChangeEvent<HTMLInputElement>, user: any, isManaged:boolean) => {
+	const handleNominateDrawerOpen = (event: React.ChangeEvent<HTMLInputElement>, user: any, isManaged: boolean) => {
 		setOpenNominateDrawer(true);
-		setNominatedUser({...user,isManaged});
+		setNominatedUser({ ...user, isManaged });
 	};
 	return (
 		<>
