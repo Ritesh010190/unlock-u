@@ -66,6 +66,8 @@ interface ContributorDetailsProps {
 	actionLevel?: any;
 	emailId?: any;
 	fullEmailId?: boolean;
+	ownStartValue?: string;
+	ownTargetValue?: string;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -450,13 +452,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										<Box className='contributordetails-middle'>
 											<Typography variant='body2'>
 												{getTargetValueFormated(
-													loginUserAvatar?.startValue,
+													loginUserAvatar?.ownStartValue,
 													loginUserAvatar?.metricId,
 													loginUserAvatar?.currencyId
 												)}
 												<span className='slash'>/</span>
 												{getTargetValueFormated(
-													loginUserAvatar?.targetValue,
+													loginUserAvatar?.ownTargetValue,
 													loginUserAvatar?.metricId,
 													loginUserAvatar?.currencyId
 												)}
@@ -613,9 +615,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												{props.showTarget && (
 													<Box className='contributordetails-middle'>
 														<Typography variant='body2'>
-															{getTargetValueFormated(item?.startValue, item?.metricId, item?.currencyId)}
+															{getTargetValueFormated(item?.ownStartValue, item?.metricId, item?.currencyId)}
 															<span className='slash'>/</span>
-															{getTargetValueFormated(item?.targetValue, item?.metricId, item?.currencyId)}
+															{getTargetValueFormated(item?.ownTargetValue, item?.metricId, item?.currencyId)}
 														</Typography>
 													</Box>
 												)}
