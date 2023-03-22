@@ -406,7 +406,8 @@ export const USER_LIST_REPORT = `${FEEDBACK_BASE_URL}/Export/users-report`;
 export const GET_NOMINEE_LIST = `${UserManagement}/Nominee`;
 export const DELETE_NOMINEE = `${UserManagement}/Nominee`;
 export const ADD_NOMINEE = `${UserManagement}/Nominee`;
-export const NOMINEE_CHECK = `${UserManagement}/Nominee/IsNomineeNeeded`;
+export const NOMINEE_CHECK = `${UserManagement}/Nominee/IsNomineeAdded`;
+export const MANAGER_ACCESSOR_VIEW = `${UserManagement}/Nominee/ManagerAccessorView`;
 
 export const ONE_ON_ONE_REPORT = `${FEEDBACK_BASE_URL}/Export/oneonone-report`;
 export const RECOGNITION_REPORT = `${FEEDBACK_BASE_URL}/Export/recognition-report`;

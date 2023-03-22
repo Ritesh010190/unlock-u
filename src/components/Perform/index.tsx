@@ -25,6 +25,7 @@ import { MainDrawer } from '../Admin/CommonComponent/MainDrawer';
 import { NominateDrawer } from './NominateDrawer';
 import { ThreeSixtyList } from './ThreeSixtyAssessment';
 import { NominateMainDrawer } from './NominateMainDrawer';
+import { TeamNomineeeAssessment } from './ThreeSixtyAssessment/TeamNomineeeAssessment';
 
 export const Perform = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
@@ -41,6 +42,7 @@ export const Perform = (props: any) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
+	const [reloadRequired, setReloadRequired] = useState<boolean>(false);
 	const [nominatedUser, setNominatedUser] = React.useState<any>({});
 
 	const { performanceCycle, performanceAlert, employeeAssessmentCycleListStatus } = useSelector(
@@ -129,9 +131,13 @@ export const Perform = (props: any) => {
 		setOpenNominateDrawer(false);
 	};
 
-	const handleNominateDrawerOpen = (event: React.ChangeEvent<HTMLInputElement>, user: any, isManaged:boolean) => {
+	const handleNominateDrawerOpen = (event: React.ChangeEvent<HTMLInputElement>, user: any, isManaged: boolean) => {
 		setOpenNominateDrawer(true);
-		setNominatedUser({...user,isManaged});
+		setNominatedUser({ ...user, isManaged });
+	};
+	const showThreeSixtyForUser = (user: any) => {
+		//setThreeSixtyNominee(user);
+		//setShowNomineeThreeSixty(true);
 	};
 	return (
 		<>
@@ -179,7 +185,10 @@ export const Perform = (props: any) => {
 							tabSelected={tabSelected}
 							handleOneOnOneClick={handleOneOnOneClick}
 							setLoader={setLoader}
+							reloadRequired={reloadRequired}
+							setReloadRequired={setReloadRequired}
 							setOpenNominateDrawer={handleNominateDrawerOpen}
+							showThreeSixtyForUser={showThreeSixtyForUser}
 						/>
 					)}
 				</PerformTabPanel>
@@ -194,7 +203,6 @@ export const Perform = (props: any) => {
 					/>
 				</PerformTabPanel>
 			</Box>
-
 			{requestOneOnOneDrawer && requestOneOnOneDrawer?.open ? (
 				<CreateOneOnOne
 					requestOneOnOneDrawer={requestOneOnOneDrawer}
@@ -202,16 +210,6 @@ export const Perform = (props: any) => {
 				/>
 			) : (
 				<></>
-			)}
-			{openNominateDrawer && (
-				<NominateMainDrawer
-					{...props}
-					setNominatedUser={setNominatedUser}
-					nominatedUser={nominatedUser}
-					performanceNomineeId={performanceCycle?.performanceCycleId}
-					setOpenNominateDrawer={setOpenNominateDrawer}
-					openNominateDrawer={openNominateDrawer}
-				/>
 			)}
 		</>
 	);

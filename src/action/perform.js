@@ -16,6 +16,8 @@ import {
 	getNomineeList,
 	saveNomineeApi,
 	deleteNomineeApi,
+	validateNomineeApi,
+	ManagerNomineeApi,
 } from '../services/OkrService';
 import {
 	GET_ACCESS_TEAM_LIST_FAILED,
@@ -295,6 +297,18 @@ export const saveNomineeData = (data) => {
 export const deleteNomineeData = (data) => {
 	return () => {
 		return deleteNomineeApi(data);
+	};
+};
+
+export const validateNominee = (data) => {
+	return () => {
+		return validateNomineeApi(data);
+	};
+};
+
+export const ManagerNominee = (data) => {
+	return () => {
+		return ManagerNomineeApi(data);
 	};
 };
 
