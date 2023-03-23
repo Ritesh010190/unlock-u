@@ -241,7 +241,7 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
 					</Box>
 				</Box>
-				{!employeeAssessmentResponse.isThreeSixtyEnabled && <Box className={`assessment-box assessment-box-type-1`}>
+				{employeeAssessmentResponse.isThreeSixtyEnabled && <Box className={`assessment-box assessment-box-type-1`}>
 					<Box className='box-head'>
 						<Assessment360DegreeIcon />
 						<Typography variant='h2'>- -</Typography>

@@ -202,8 +202,8 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 					<></>
 				)}
 				<Box
-					className={`assessment-box assessment-box-type-1 ${
-						props.fromTeamAssessment || (!props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
+					className={`assessment-box assessment-box-type-1 disable-box ${
+						props.fromTeamAssessment || (!props.fromTeamAssessment && props.showManagerEvaluation) ? 'disable-box' : ''
 					}`}
 					onClick={() => {
 						!props.fromTeamAssessment &&
@@ -242,7 +242,7 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 					</Box>
 				</Box>
 				{!employeeAssessmentResponse.isThreeSixtyEnabled && (
-					<Box className={`assessment-box assessment-box-type-1`}>
+					<Box className={`assessment-box assessment-box-type-1 active`}>
 						<Box className='box-head'>
 							<Assessment360DegreeIcon />
 							<Typography variant='h2'>
@@ -289,7 +289,7 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 				)}
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box
-						className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''}`}
+						className={`assessment-box assessment-box-type-2 disable-box ${open ? 'open-final-rating' : ''}`}
 						onClick={(e: any) => handleClick(e)}
 					>
 						<Box className='default-final-rating'>

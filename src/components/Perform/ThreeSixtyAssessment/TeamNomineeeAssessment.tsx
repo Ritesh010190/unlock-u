@@ -261,7 +261,7 @@ export const TeamNomineeeAssessment = (props: any) => {
 																										question.performanceRoleLinkedFormDetailsId ===
 																											item.performanceRoleLinkedFormDetailsId && (
 																											<Box className='assessment-rating-box'>
-																												{item.ratingValue !== null ? (
+																												{item.ratingValue ? (
 																													<Typography variant='h6'>
 																														{getPerformanceRatings(
 																															performanceRatings,
@@ -351,14 +351,6 @@ export const TeamNomineeeAssessment = (props: any) => {
 											</TableBody>
 										</Table>
 									</TableContainer>
-									<Box className='assessment-table-footer'>
-										<Box className='assessment-notes-txt'>
-											<Typography variant='h6' className='font-weight-normal'>
-												{t('assessmentNoteText')}
-											</Typography>
-										</Box>
-										<Box className='assessment-footer-action'></Box>
-									</Box>
 								</Box>
 							</Box>
 						)}

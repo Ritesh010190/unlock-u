@@ -644,7 +644,7 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
-														{!teamAssessmentResponse?.isThreeSixtyEnabled && (
+														{teamAssessmentResponse?.isThreeSixtyEnabled && (
 															<TableCell
 																align='center'
 																id={`team-assessment-cell-3-1`}
