@@ -8,7 +8,7 @@ import { ErrorIcon, NameIcon } from '../../config/svg/formElementIcons';
 import { MultiSelect } from '../Admin/CommonComponent/MultiSelect';
 import { CancelIcon } from '../../config/svg/Action';
 import { useDispatch } from 'react-redux';
-import { deleteNomineeData, getNomineeData } from '../../action/perform';
+import { deleteNomineeData, getNomineeData, validateNominee } from '../../action/perform';
 import { getUserDetails, getUserName } from '../../config/utils';
 import { globalSearchAPIWithTeam } from '../../action/search';
 import { NoRecord } from '../Admin/CommonComponent/NoRecord';
@@ -57,6 +57,54 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 	const globalSearchWithTeam = async (data: any, finder: any, pageIndex: number, pageSize: number) => {
 		return dispatch(globalSearchAPIWithTeam(finder, pageIndex, pageSize, 1));
 	};
+
+	const validateSelectedUser = async (users: any) => {
+		if (users.length > 0) {
+			let user: any = users[users.length - 1];
+			if (users.length < selectedUser.length) {
+				setSelectedUser(users);
+			} else {
+				const index = checkinSettingList.findIndex((item: any) => item.employeeId === user.employeeId);
+				if (index > -1) {
+					let usersList: any[] = [...users];
+					delete usersList[users.length - 1];
+					setSelectedUser(usersList);
+					setReportingToOptions([]);
+					setEmptyRecords({ ...emptyRecords, reportingTo: false });
+					enqueueSnackbar(t('userAlreadyNominated'), {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+					return;
+				}
+				let data = `performanceCycleId=${props.performanceNomineeId}&nomineeEmployeeId=${user.employeeId}&nomineeForEmployeeId=${nominatedUser?.employeeDetailsResponse?.employeeId}`;
+				const response: any = await dispatch(validateNominee(data));
+				if (Boolean(response) && response.data.status === 200) {
+					if (response.data.entity) {
+						let usersList: any[] = [...users];
+						delete usersList[users.length - 1];
+						setSelectedUser(usersList);
+						setReportingToOptions([]);
+						setEmptyRecords({ ...emptyRecords, reportingTo: false });
+						enqueueSnackbar(t('userAlreadyNominated'), {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					} else {
+						setSelectedUser(users);
+						setReportingToOptions([]);
+						setEmptyRecords({ ...emptyRecords, reportingTo: false });
+					}
+				} else {
+					enqueueSnackbar(t('someErrorOccurred'), {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
+			}
+		}
+	};
+
 	const saveSelectedUser = () => {
 		appendSelectedUser();
 	};
@@ -86,7 +134,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 			setCheckinSettingList(selectedIds);
 			return;
 		}
-		
+
 		let data = `performanceCycleId=${props.performanceNomineeId}&nomineeEmployeeId=${user.employeeId}&nomineeForEmployeeId=${nominatedUser?.employeeDetailsResponse?.employeeId}`;
 		const response: any = await dispatch(deleteNomineeData(data));
 
@@ -164,9 +212,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 										selectedOptions={selectedUser}
 										optionsList={reportingToOptions}
 										onSelectOption={(value: any) => {
-											setSelectedUser(value);
-											setReportingToOptions([]);
-											setEmptyRecords({ ...emptyRecords, reportingTo: false });
+											validateSelectedUser(value);
 										}}
 										blurInputOnSelect={false}
 										isMulti={true}

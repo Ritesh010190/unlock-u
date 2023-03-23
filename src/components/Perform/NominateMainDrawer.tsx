@@ -10,7 +10,7 @@ import { useSnackbar } from 'notistack';
 import { showLoader } from '../../action/common';
 
 export const NominateMainDrawer: React.FC<any> = (props: any) => {
-	const { nominatedUser, performanceNomineeId, setOpenNominateDrawer, openNominateDrawer } = props;
+	const { nominatedUser, performanceNomineeId, setOpenNominateDrawer, openNominateDrawer, setReloadRequired } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -80,11 +80,11 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 					});
 				}
 			}
-			if(checkinSettingList.length > 0){
+			if (checkinSettingList.length > 0) {
 				event.preventDefault();
-			setOpenNominateDrawer(false);
+				setOpenNominateDrawer(false);
+				setReloadRequired(true);
 			}
-			
 		} else {
 			event.preventDefault();
 			setOpenNominateDrawer(false);

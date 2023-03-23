@@ -16,6 +16,8 @@ import {
 	getNomineeList,
 	saveNomineeApi,
 	deleteNomineeApi,
+	validateNomineeApi,
+	ManagerNomineeApi,
 	validateIsNomineeDeletedAPI,
 } from '../services/OkrService';
 import {
@@ -296,6 +298,18 @@ export const saveNomineeData = (data) => {
 export const deleteNomineeData = (data) => {
 	return () => {
 		return deleteNomineeApi(data);
+	};
+};
+
+export const validateNominee = (data) => {
+	return () => {
+		return validateNomineeApi(data);
+	};
+};
+
+export const ManagerNominee = (data) => {
+	return () => {
+		return ManagerNomineeApi(data);
 	};
 };
 
