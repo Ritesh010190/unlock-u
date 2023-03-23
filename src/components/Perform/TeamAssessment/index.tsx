@@ -644,7 +644,7 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
-														{teamAssessmentResponse?.isThreeSixtyEnabled && (
+														{teamAssessmentResponse?.isVisibleThreeSixtyCompleted && (
 															<TableCell
 																align='center'
 																id={`team-assessment-cell-3-1`}
@@ -808,6 +808,7 @@ export const TeamsAssessment = (props: any) => {
 																										handleClick={(e: any) => {
 																											teamTakeAssessment(e, user);
 																										}}
+																										disabled={!teamAssessmentResponse?.isManagerRatingEnabled}
 																									/>
 																								) : (
 																									<OKRButton
@@ -816,6 +817,7 @@ export const TeamsAssessment = (props: any) => {
 																										handleClick={(e: any) => {
 																											teamTakeAssessment(e, user);
 																										}}
+																										disabled={!teamAssessmentResponse?.isManagerRatingEnabled}
 																									/>
 																								))}
 																						</>
@@ -835,14 +837,14 @@ export const TeamsAssessment = (props: any) => {
 																									? 'Cannot take assessment as the performance cycle is over'
 																									: null
 																							}
-																							disabled={performanceCycle?.isCycleCompleted}
+																							disabled={performanceCycle?.isCycleCompleted || !teamAssessmentResponse?.isManagerRatingEnabled}
 																						/>
 																					)}
 																				</>
 																			)}
 																		</Box>
 																	</TableCell>
-																	{teamAssessmentResponse?.isThreeSixtyEnabled && <TableCell className='user-col3-1 three-sixty-column col-small'>
+																	{teamAssessmentResponse?.isVisibleThreeSixtyCompleted && <TableCell className='user-col3-1 three-sixty-column col-small'>
 																		<Box className='cell-wrap'>
 																			<Box className='inner-wrap'>
 																				<Box className='btn-wrap-box'>
@@ -854,6 +856,7 @@ export const TeamsAssessment = (props: any) => {
 																						<OKRButton
 																							className={'btn-link'}
 																							text={t('Nominate')}
+																							disabled={!teamAssessmentResponse?.isThreeSixtyEnabled}
 																							handleClick={(e: any) => handleClickNominate(e, user, false)}
 																						/>
 																					)}
@@ -879,6 +882,7 @@ export const TeamsAssessment = (props: any) => {
 																						<OKRButton
 																							className={'btn-link edit-button'}
 																							text={t('manageText')}
+																							disabled={!teamAssessmentResponse?.isThreeSixtyEnabled}
 																							handleClick={(e: any) => handleClickNominate(e, user, true)}
 																						/>
 																					</Box>
@@ -915,7 +919,7 @@ export const TeamsAssessment = (props: any) => {
 																								}
 																								icon={''}
 																								title={'Cannot take assessment as the performance cycle is over'}
-																								disabled={performanceCycle?.isCycleCompleted}
+																								disabled={performanceCycle?.isCycleCompleted || !teamAssessmentResponse?.isFinalRatingEnabled}
 																							/>
 																						) : (
 																							<Box className='text-wrap-box'>
@@ -941,6 +945,7 @@ export const TeamsAssessment = (props: any) => {
 																								handleClick={(e: any) => {
 																									teamTakeAssessment(e, user, true);
 																								}}
+																								disabled={!teamAssessmentResponse?.isFinalRatingEnabled}
 																							/>
 																						) : (
 																							<Box className='text-wrap-box'>
