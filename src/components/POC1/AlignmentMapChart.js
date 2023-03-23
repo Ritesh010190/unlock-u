@@ -1,5 +1,14 @@
 import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
-import { Box, FormControlLabel, Typography, TextField, InputAdornment, Avatar } from '@material-ui/core';
+import {
+	Box,
+	FormControlLabel,
+	Typography,
+	TextField,
+	InputAdornment,
+	Avatar,
+	List,
+	ListItem,
+} from '@material-ui/core';
 import { OrgChart } from './TreeC10';
 import { Checkbox } from '@material-ui/core';
 import CustomNodeContent from './customNodeContent';
@@ -12,6 +21,9 @@ import { SearchIcon } from '../../config/svg/CommonSvg';
 import { Visibility } from '../../config/svg/ProfileSvg';
 import { OKRButton } from '../Common/OKRButton';
 import { BackArrow } from '../../config/svg/GlobalSvg';
+import { TeamIcon } from '../../config/svg/MyGoalSvg';
+import { OKRDrawer } from '../Common/OKRDrawer';
+import { DirectReportDrawer } from './DirectReportDrawer';
 
 const styles = {
 	orgChart: {
@@ -29,6 +41,7 @@ const AlignmentMapChart = (props) => {
 	const [treeData, setTreeData] = useState([]);
 	const [tabValue, setTabValue] = useState(0);
 	const [screenLevel, setScreenLevel] = useState(1);
+	const [openCFR, setOpenCFR] = useState(false);
 	let chart;
 	useEffect(() => {
 		setTreeData([...props.data]);
@@ -115,6 +128,12 @@ const AlignmentMapChart = (props) => {
 	const handleTabChange = (event, newValue) => {
 		setTabValue(newValue);
 	};
+	const handleAlignmentDrOpen = (event) => {
+		setOpenCFR(true);
+	};
+	const handleAlignmentDrDrawerClose = (event) => {
+		setOpenCFR(false);
+	};
 	return (
 		<>
 			<Box className='alignment-chart-head'>
@@ -160,6 +179,16 @@ const AlignmentMapChart = (props) => {
 							}}
 						/>
 					</Box>
+					<Box className='al-map-direct-rpt'>
+						<OKRButton
+							icon={<TeamIcon />}
+							className={`blue-filled-btn`}
+							handleClick={handleAlignmentDrOpen}
+							title={t(`View other's Alignment Map`)}
+							// tooltipPlacement={`${open ? 'top' : 'right'}`}
+							tooltipClassName={'tooltip-layout10'}
+						/>
+					</Box>
 				</Box>
 			</Box>
 			<Box className='alignment-chart-content'>
@@ -188,6 +217,20 @@ const AlignmentMapChart = (props) => {
 				<Typography variant='body2'>Click the key result to view</Typography>
 				<Typography variant='body2'>parent/contributor</Typography>
 			</Box>
+
+			<OKRDrawer
+				open={openCFR}
+				drawerClassName={'main-drawer-panel drawer-no-footer alignment-dr-drawer'}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				headerTitle={t(`View other's Alignment Map`)}
+				drawerHead={true}
+				children={<DirectReportDrawer {...props} />}
+				moreButton={false}
+				handleDrawerClose={(event) => handleAlignmentDrDrawerClose(event)}
+				handleSaveClick={(event) => handleAlignmentDrDrawerClose(event)}
+				handleCancelClick={(event) => handleAlignmentDrDrawerClose(event)}
+				hideDefaultButton={true}
+			/>
 		</>
 	);
 };
