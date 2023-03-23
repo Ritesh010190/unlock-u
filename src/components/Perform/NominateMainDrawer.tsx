@@ -130,7 +130,7 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 			}
-			isSaveButtonDisabled={checkinSettingList.length === 0 && isButtonDisabled}
+			isSaveButtonDisabled={checkinSettingList.length === 0 || (checkinSettingList.length > 0 && isButtonDisabled)}
 			handleDrawerClose={(event: any) => handleNominateDrawerClose(event, 'close')}
 			handleSaveClick={(event: any) => handleNominateDrawerClose(event, 'save')}
 			handleCancelClick={(event: any) => handleNominateDrawerClose(event, 'cancel')}
