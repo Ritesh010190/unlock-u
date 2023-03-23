@@ -1,6 +1,6 @@
 import { graphConfig } from './azureAuthConfig';
 import CryptoJS from 'crypto-js'; //imports
-import { OkrTrial } from './url';
+import { OkrTrialEnv } from './url';
 /**
  * Attaches a given access token to a MS Graph API call. Returns information about the user
  * @param accessToken
@@ -76,7 +76,7 @@ export async function callLoginPostAPI(id) {
 		body: JSON.stringify(body),
 	};
 
-	return fetch(`${OkrTrial}/oAuthToken`, options)
+	return fetch(`${OkrTrialEnv}/oAuthToken`, options)
 		.then((response) => response.json())
 		.catch((error) => console.log(error));
 }

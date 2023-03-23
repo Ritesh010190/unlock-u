@@ -11,14 +11,16 @@ import '../../../styles/pages/login/login.scss';
 import { ORGANIZATIONS, LOGOUT_INITIATOR_URL, DASHBOARD, PERFORM, RECOGNIZE } from '../../../config/app-url';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { WithoutHttpDefaultOrigin, AZURE_LOGOUTURI } from '../../../config/constant';
-import { Typography } from '@material-ui/core';
+import { WithoutHttpDefaultOrigin } from '../../../config/constant';
 import { getDecryptString, getEncryptString, getLastParamFromCurrentUrl } from '../../../config/utils';
 import { useAuth } from 'react-oidc-context';
+import { useDispatch } from 'react-redux';
+import { currentDashboardTab, setNomineeDetailsForRedirection, updateRoute } from '../../../action/common';
 
 export default function Login(props) {
 	const history = useHistory();
 	const auth = useAuth();
+	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const origin = window.location.host.indexOf('localhost') >= 0 ? WithoutHttpDefaultOrigin : window.location.host;
@@ -34,11 +36,23 @@ export default function Login(props) {
 		if (id && window.location.href.indexOf('&state=') === -1) {
 			let urlDetail = getDecryptString(id);
 			if (urlDetail) {
+				if (!getLocalStorageItem('isStorageClear')) {
+					//clear local storage
+					clearLocalStorage();
+					sessionStorage.clear();
+					setLocalStorageItem('isStorageClear', true);
+				}
 				try {
 					const obj = JSON.parse(urlDetail);
 					if (obj) {
 						isImpersonateDetail.emailId = obj.emailId;
 						isImpersonateDetail.isImpersonate = obj.isImpersonate;
+						isImpersonateDetail.impersonatedByUser = obj.impersonatedByUser;
+						isImpersonateDetail.impersonatedById = 1; //support User
+						isImpersonateDetail.impersonatedByUserName = isImpersonateDetail.impersonatedByUser;
+
+						setLocalStorageItem('authEmailId', isImpersonateDetail.emailId);
+						setLocalStorageItem('authName', isImpersonateDetail.impersonatedByUserName);
 					}
 				} catch (e) {
 					console.log(e);
@@ -57,6 +71,7 @@ export default function Login(props) {
 		if (isImpersonateDetail.forgetPassword === 'true' && isImpersonateDetail.isSSO === 'false') {
 			setLocalStorageItem('isResetLink', isImpersonateDetail.emailId);
 			props.history.push('/reset-password');
+			removeLocalStorageItem('isStorageClear');
 		} else {
 			tenantActionOkrAPI();
 		}
@@ -65,10 +80,10 @@ export default function Login(props) {
 	const tenantActionOkrAPI = () => {
 		const isAuthenticated = getLocalStorageItem('isAuthenticated');
 		const isSSO = getLocalStorageItem('isSSO');
+		let impersonateUserDetail = getLocalStorageItem('impersonateUserDetail')
+			? JSON.parse(getDecryptString(getLocalStorageItem('impersonateUserDetail')))
+			: '';
 		if (!isAuthenticated && !isSSO) {
-			let impersonateUserDetail = getLocalStorageItem('impersonateUserDetail')
-				? JSON.parse(getDecryptString(getLocalStorageItem('impersonateUserDetail')))
-				: '';
 			let emailId = impersonateUserDetail && impersonateUserDetail.emailId ? impersonateUserDetail.emailId : false;
 			props
 				.tenantActionOKR({
@@ -88,19 +103,29 @@ export default function Login(props) {
 						if (impersonateUserDetail && impersonateUserDetail.emailId && !impersonateUserDetail.isImpersonate) {
 							//Instance creation db/SSO login
 							authenticatedTenantAPI(impersonateUserDetail.emailId);
+						}
+						if (impersonateUserDetail && impersonateUserDetail.emailId && impersonateUserDetail.isImpersonate) {
+							//Impersonate from support portal
+							authenticatedTenantAPI(impersonateUserDetail.emailId);
 						} else if (resp.data.entity.isSSO) {
 							auth.signinRedirect();
 						} else {
 							//normal db login
 							props.history.push('/custom-login');
 							props.updateStatus();
+							removeLocalStorageItem('isStorageClear');
 						}
 					}
 				});
-		} else if (getLocalStorageItem('authEmailId') && !auth.isAuthenticated && isSSO === 'true') {
+		} else if (
+			getLocalStorageItem('authEmailId') &&
+			!auth.isAuthenticated &&
+			(isSSO === 'true' || impersonateUserDetail.isImpersonate)
+		) {
 			authenticatedTenantAPI(getLocalStorageItem('authEmailId'));
 		} else if (!auth.isAuthenticated && isSSO === 'false') {
 			props.history.push('/custom-login');
+			removeLocalStorageItem('isStorageClear');
 		}
 	};
 
@@ -108,18 +133,20 @@ export default function Login(props) {
 		setLocalStorageItem('signInStatus', 200);
 		setLocalStorageItem('isAuthenticated', true);
 
-		props.tenantAction({ subDomain: origin, emailId: emailId }).then((resp) => {
-			if (resp.data.isSuccess) {
-				setLocalStorageItem('TenantData', JSON.stringify(resp.data.entity));
-				//call user by token API
-				userValidationAPI();
-			} else {
-				setLoadingMessage(resp.data.messageList.record);
-				setTimeout(function () {
-					logoutUser();
-				}, 3000);
-			}
-		});
+		if (!getLocalStorageItem('TenantData')) {
+			props.tenantAction({ subDomain: origin, emailId: emailId }).then((resp) => {
+				if (resp.data.isSuccess) {
+					setLocalStorageItem('TenantData', JSON.stringify(resp.data.entity));
+					//call user by token API
+					userValidationAPI();
+				} else {
+					setLoadingMessage(resp.data.messageList.record);
+					setTimeout(function () {
+						logoutUser();
+					}, 3000);
+				}
+			});
+		}
 	};
 
 	const userValidationAPI = () => {
@@ -136,13 +163,12 @@ export default function Login(props) {
 		let impersonateUserDetail = getLocalStorageItem('impersonateUserDetail')
 			? JSON.parse(getDecryptString(getLocalStorageItem('impersonateUserDetail')))
 			: '';
-		let userDetail = getLocalStorageItem('userDetail') ? JSON.parse(getLocalStorageItem('userDetail')) : '';
 		let impersonateUserObj = {
 			isImpersonate: true,
 			impersonateUser: impersonateUserDetail.emailId,
-			impersonatedByUser: getLocalStorageItem('authEmailId'),
-			impersonatedById: userDetail ? userDetail?.employeeId : 1,
-			impersonatedByUserName: getLocalStorageItem('authName'),
+			impersonatedByUser: impersonateUserDetail.impersonatedByUser,
+			impersonatedById: impersonateUserDetail.impersonatedById,
+			impersonatedByUserName: impersonateUserDetail.impersonatedByUserName,
 			impersonatedBySupport: true,
 		};
 		props.impersonateUser(impersonateUserObj).then((resp) => {
@@ -233,9 +259,24 @@ export default function Login(props) {
 				if (redirectUrl.url.includes('Organization') && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin') {
 					setLocalStorageItem('LoginAs', 'admin');
 					props.history.push(ORGANIZATIONS);
-				} else if (redirectUrl.url.includes('perform') && empId && parseInt(empId) === props.entity.employeeId) {
+				} else if (redirectUrl.url.includes('perform') && empId && parseInt(empId) === userDetail?.employeeId) {
+					const urlItem = redirectUrl?.url.split('/');
+					const performanceCycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+					const threeSixtyStatus = urlItem[2] ? parseInt(urlItem[2]) : 0;
+					const nomineeForEmpId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+					const payload = {
+						cycleId: performanceCycleId,
+						employeeId: empId,
+						threeSixtyStatus,
+						nomineeForEmpId,
+					};
+					setTimeout(() => {
+						threeSixtyStatus === 3 && dispatch(setNomineeDetailsForRedirection(payload));
+						dispatch(currentDashboardTab(threeSixtyStatus === 3 ? 2 : 0));
+						dispatch(updateRoute(PERFORM));
+					}, 3000);
 					history.push(PERFORM);
-				} else if (redirectUrl.url.includes('recognize') && empId && parseInt(empId) === props.entity.employeeId) {
+				} else if (redirectUrl.url.includes('recognize') && empId && parseInt(empId) === userDetail?.employeeId) {
 					const itemArray = redirectUrl.url.split('/');
 					let recognitionId = 0;
 					let commentDetailsId = 0;
@@ -264,7 +305,7 @@ export default function Login(props) {
 				} else {
 					//== if redirect url is set and redirection
 					//== is not for login user
-					if (empId && parseInt(empId) !== props.entity.employeeId) {
+					if (empId && parseInt(empId) !== userDetail.employeeId) {
 						removeLocalStorageItem('redirectUrl');
 						removeLocalStorageItem('empId');
 					}
@@ -287,9 +328,11 @@ export default function Login(props) {
 				props.history.push(redirectUrl.url);
 			}
 			removeLocalStorageItem('empId');
+			removeLocalStorageItem('isStorageClear');
 		} else {
 			setLocalStorageItem('LoginAs', 'user');
 			props.history.push(DASHBOARD);
+			removeLocalStorageItem('isStorageClear');
 			//removeLocalStorageItem('impersonateUserDetail');
 		}
 

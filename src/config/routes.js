@@ -39,7 +39,7 @@ import {
 	PERFORM,
 	RECOGNIZE,
 } from './app-url';
-import { updateRoute, changeCycleId, currentDashboardTab } from '../action/common';
+import { updateRoute, changeCycleId, currentDashboardTab, setNomineeDetailsForRedirection } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
 import Insight from '../containers/Insight';
@@ -263,13 +263,7 @@ export default function AppRoutes(props) {
 			}
 			// setLocalStorageItem('empId', empId);
 		} else if (urlType === 'perform') {
-			const assessmentId = Boolean(urlItem[1]) ? urlItem[1] : 0;
-			setLocalStorageItem(
-				'redirectUrl',
-				JSON.stringify({
-					url: `perform/${assessmentId}}`,
-				})
-			);
+			setLocalStorageItem('redirectUrl', JSON.stringify({ url: url }));
 			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'recognize') {
 			let recognitionId = 0;
@@ -380,8 +374,18 @@ export default function AppRoutes(props) {
 					setLocalStorageItem('isPeopleViewRedirectionInProgress', true);
 					setLocalStorageItem('otherCycleObjective', JSON.stringify({ cycleId: cycleId, year: year }));
 				} else if (urlType === 'perform') {
+					const performanceCycleId = urlItem[1] ? parseInt(urlItem[1]) : 0;
+					const threeSixtyStatus = urlItem[2] ? parseInt(urlItem[2]) : 0;
+					const nomineeForEmpId = urlItem[3] ? parseInt(urlItem[3]) : 0;
+					const payload = {
+						cycleId: performanceCycleId,
+						employeeId: empId,
+						threeSixtyStatus,
+						nomineeForEmpId,
+					};
 					setTimeout(() => {
-						store.dispatch(currentDashboardTab(0));
+						threeSixtyStatus === 3 && store.dispatch(setNomineeDetailsForRedirection(payload));
+						store.dispatch(currentDashboardTab(threeSixtyStatus === 3 ? 2 : 0));
 						store.dispatch(updateRoute(PERFORM));
 					}, 3000);
 					history.push(PERFORM);

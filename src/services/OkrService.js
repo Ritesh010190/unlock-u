@@ -103,6 +103,11 @@ import {
 	GET_SNAPSHOT_DATA,
 	IS_USER_EXLUDED,
 	DASHBOARD_CHECKIN_DETAILS,
+	GET_THREE_SIXTY_ASSESSMENT_LIST,
+	GET_NOMINEE_LIST,
+	ADD_NOMINEE,
+	DELETE_NOMINEE,
+	VALIDATE_IS_NOMINEE_DELETED,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -234,8 +239,14 @@ export const getPerformAlertAPI = () => getRequest(`${GET_PERFORMANCE_ALERT}`);
 export const getFinalRatingMasterDataAPI = () => getRequest(`${GET_FINAL_RATING}`);
 export const getEmployeesFinalRatingAPI = (data) => postRequest(`${GET_EMPLOYEES_FINAL_RATING}`, data);
 export const updateEmployeesFinalRatingAPI = (data) => postRequest(`${SAVE_EMPLOYEES_FINAL_RATING}`, data);
+export const getThreeSixtyAssessmentListAPI = (data) => postRequest(`${GET_THREE_SIXTY_ASSESSMENT_LIST}`, data);
+export const validateIsNomineeDeletedAPI = (data) => getRequest(`${VALIDATE_IS_NOMINEE_DELETED}?${data}`, data);
 
-export const multipleEmployeesManagerRatingAPI = (data) => postRequest(`${SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT}`, data);
+export const multipleEmployeesManagerRatingAPI = (data) =>
+	postRequest(`${SAVE_MULTIPLE_EMPLOYEES_MANAGER_ASSESSMENT}`, data);
 export const getSnapshotDataAPI = (data) => postRequest(`${GET_SNAPSHOT_DATA}`, data);
 export const saveSelfAssessmentAPI = (data) => postRequest(`${SAVE_SELF_ASSESSMENT}`, data);
 export const isUserExludedAPI = (data) => getRequest(`${IS_USER_EXLUDED}?${data}`);
+export const getNomineeList = (data) => getRequest(`${GET_NOMINEE_LIST}?${data}`);
+export const saveNomineeApi = (data) => postRequest(`${ADD_NOMINEE}`, data);
+export const deleteNomineeApi = (data) => deleteRequest(`${DELETE_NOMINEE}?${data}`, data);

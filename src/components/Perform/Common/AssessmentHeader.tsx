@@ -27,12 +27,14 @@ export const AssessmentHeader = (props: any) => {
 	);
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
 	const [isShowTakeAssessment, setIsShowTakeAssessment] = useState<boolean>(false);
+	const [finalActiveClass, setFinalActiveClass] = useState(false);
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
 	const { t } = useTranslation();
 	useEffect(() => {
 		if (props.isFinalRating) {
 			setOpen(true);
+			setFinalActiveClass(true);
 		}
 	}, [props.isFinalRating]);
 
@@ -92,7 +94,6 @@ export const AssessmentHeader = (props: any) => {
 	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
 	const [openSnapshot, setOpenSnapshot] = useState(false);
 	const [selectedUser, setSelectedUser] = useState<any>(userDetail);
-
 	const handleClick = (e: any) => {
 		if (props.isFinalRating && !e.target.classList.contains('MuiButton-label')) {
 			setOpen(true);
@@ -240,13 +241,12 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
 					</Box>
 				</Box>
-				{/* <Box className={`assessment-box assessment-box-type-1`}>
+				{!employeeAssessmentResponse.isThreeSixtyEnabled && <Box className={`assessment-box assessment-box-type-1`}>
 					<Box className='box-head'>
 						<Assessment360DegreeIcon />
 						<Typography variant='h2'>- -</Typography>
 					</Box>
 					<Box className='box-setting-des'>
-						
 						<Typography variant='h6' className='font-weight-normal'>
 							15/15 Assessed
 						</Typography>
@@ -255,9 +255,9 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h5' dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
 						<Typography variant='h6'>{t('assessment360degreeDes')}</Typography>
 					</Box>
-				</Box> */}
+				</Box>}
 				{employeeAssessmentResponse?.isOkrProgressPercentage ? (
-					<Box className='assessment-box assessment-box-type-2'>
+					<Box className='assessment-box assessment-box-type-2 disable-box'>
 						<Box className='box-head'>
 							<CommittedColoredIcon />
 							<Typography variant='h2'>
@@ -285,7 +285,9 @@ export const AssessmentHeader = (props: any) => {
 				)}
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box
-						className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''}`}
+						className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} ${
+							finalActiveClass ? 'enable-box' : 'disable-box'
+						}`}
 						onClick={(e: any) => handleClick(e)}
 					>
 						<Box className='default-final-rating'>

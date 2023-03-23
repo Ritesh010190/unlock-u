@@ -607,7 +607,7 @@ export const OkrCard: React.FC<any> = (props) => {
 			updateTeamData();
 		}
 	}, [isProgressUpdate]);
-	
+
 	return (
 		<Fragment>
 			{(showTeamsBar && teamDetails && teamDetails?.length > 1) ||
@@ -615,7 +615,9 @@ export const OkrCard: React.FC<any> = (props) => {
 				<Box className='okr-tabpanel-actions pad-container'>
 					<Box className='teams-filter'>
 						<Box className='teams-filter-btns'>
-							{showTeamsBar && teamDetails && teamDetails?.length > 1 && <span className='team-label'>Select Team:</span>}
+							{showTeamsBar && teamDetails && teamDetails?.length > 1 && (
+								<span className='team-label'>Select Team:</span>
+							)}
 							{showTeamsBar && teamDetails && teamDetails?.length > 1 ? (
 								[0].map((team: any) =>
 									teamDetails[team].teamName && teamDetails[team].teamName.length > 12 ? (
@@ -623,7 +625,9 @@ export const OkrCard: React.FC<any> = (props) => {
 											<OKRButton
 												key={teamDetails[team]?.teamId}
 												id={`team-name-${teamDetails[team]?.teamId}`}
-												className={`team-btn team-btn-no-cursor ${teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''}`}
+												className={`team-btn team-btn-no-cursor ${
+													teamsOKR?.teamId === teamDetails[team]?.teamId ? 'active' : ''
+												}`}
 												text={teamDetails[team].teamName.substring(0, 12) + '...'}
 												// handleClick={(event: any) =>
 												// 	viewSelectedTeamsOkr(event, teamDetails[team], teamDetails[team]?.teamName)
@@ -729,9 +733,7 @@ export const OkrCard: React.FC<any> = (props) => {
 							{teamsOKRDetails?.myGoalOkrResponses.length > 0 && teamsOKR && teamsOKR.teamScore < 1 ? (
 								isAnyOkrCreatedBefore(6) ? (
 									<Box className='nudge-bar'>
-										<Typography variant='body2'>
-											{`No progress in last 7 days. Take the next few mins to update progress.`}
-										</Typography>
+										<Typography variant='body2'>{t('teamOkrInfoMsg')}</Typography>
 										<OKRButton
 											className='cancel-btn'
 											icon={<CancelIcon />}
@@ -745,9 +747,7 @@ export const OkrCard: React.FC<any> = (props) => {
 								teamDetails &&
 								teamDetails?.length > 0 && (
 									<Box className='nudge-bar'>
-										<Typography variant='body2'>
-											{`${getAttentionTeamsCount()} items need your attention. Take the next few mins to update progress.`}
-										</Typography>
+										<Typography variant='body2'>{`${getAttentionTeamsCount()} ${t('teamOkrInfoMsg2')}`}</Typography>
 										<OKRButton
 											className='cancel-btn'
 											icon={<CancelIcon />}
@@ -811,7 +811,10 @@ export const OkrCard: React.FC<any> = (props) => {
 					<Box></Box>
 				)
 			) : (
-				<Box hidden className='okr-card-main pad-container'>
+				<Box
+					hidden
+					className={`okr-card-main pad-container ${teamDetails && teamDetails.length === 0 ? 'okr-card-center' : ''}`}
+				>
 					{showTeamsBar && teamDetails && teamDetails?.length > 0 ? (
 						teamDetails.map((team: any, index: number) => (
 							<Box
@@ -903,7 +906,7 @@ export const OkrCard: React.FC<any> = (props) => {
 							</Box>
 						))
 					) : teamDetails && teamDetails.length === 0 ? (
-						<Box>No Teams Available</Box>
+						<Box className='team-no-record'>No Teams Available</Box>
 					) : (
 						<Box></Box>
 					)}

@@ -12,6 +12,9 @@ const INITIAL_STATE = {
 	teamAssessmentResponseStatus: false,
 	employeeAssessmentResponseStatus: false,
 	employeeAssessmentCycleListStatus: '',
+	threeSixtyAssessmentList: null,
+	threeSixtyAssessmentListPending: false,
+	threeSixtyAssessmentListError: null,
 };
 
 export default function performReducer(state = INITIAL_STATE, action) {
@@ -143,6 +146,34 @@ export default function performReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				isDataLoading: action.data,
+			};
+		case actionTypes.GET_THREE_SIXTY_ASSESSMENT_API_PENDING:
+			return {
+				...state,
+				threeSixtyAssessmentList: null,
+				threeSixtyAssessmentListPending: true,
+				threeSixtyAssessmentListError: null,
+			};
+		case actionTypes.GET_THREE_SIXTY_ASSESSMENT_API_SUCCESS:
+			return {
+				...state,
+				threeSixtyAssessmentList: action.payload.entity,
+				threeSixtyAssessmentListPending: false,
+				threeSixtyAssessmentListError: null,
+			};
+		case actionTypes.GET_THREE_SIXTY_ASSESSMENT_API_FAILED:
+			return {
+				...state,
+				threeSixtyAssessmentList: null,
+				threeSixtyAssessmentListPending: false,
+				threeSixtyAssessmentListError: action.payload,
+			};
+		case actionTypes.RESET_THREE_SIXTY_ASSESSMENT_DETAILS:
+			return {
+				...state,
+				threeSixtyAssessmentList: null,
+				threeSixtyAssessmentListPending: false,
+				threeSixtyAssessmentListError: null,
 			};
 		default:
 			return state;
