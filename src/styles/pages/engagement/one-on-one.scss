@@ -320,7 +320,7 @@
 			}
 			.user-content-row {
 				background: $color-bg-form;
-				padding: 20px 30px;
+				padding: 20px 15px;
 				margin-bottom: 20px;
 				@include border-radius(6px);
 				h4 {
@@ -335,12 +335,12 @@
 					> h4,
 					.task-head-row,
 					.count-head {
-						padding-left: 30px;
-						padding-right: 30px;
+						padding-left: 15px;
+						padding-right: 15px;
 					}
 					.task-list-wrap {
-						padding-left: 30px;
-						padding-right: 30px;
+						padding-left: 15px;
+						padding-right: 15px;
 						&.scroll-active {
 							overflow-y: auto;
 							overflow-y: overlay;
@@ -350,10 +350,10 @@
 				}
 				&.collapsed-private-notes {
 					background: none;
-					padding: 10px 30px 20px;
+					padding: 10px 15px 20px;
 				}
 				&.open-private-notes {
-					padding: 10px 30px 20px;
+					padding: 10px 15px 20px;
 				}
 			}
 			.contributor-notes {
@@ -558,6 +558,7 @@
 .one-on-one-task {
 	.one-on-one-task-row {
 		@include flex;
+		@include flex-direction(column);
 		//@include align-items(center);
 		//margin-top: 13px;
 		margin-top: 2px;
@@ -631,6 +632,12 @@
 				}
 			}
 		}
+		.assigned-by-box {
+			padding-left: 37px;
+			p {
+				color: rgba($color-primary2, 0.5);
+			}
+		}
 	}
 	.ans-box {
 		position: relative;
@@ -679,6 +686,7 @@
 				position: relative;
 				background-color: transparent;
 				padding-right: 104px;
+				@include align-items(flex-start);
 				.MuiInputBase-input {
 					box-sizing: border-box;
 					background-color: transparent;
@@ -692,6 +700,7 @@
 				.MuiInputAdornment-root {
 					margin-right: 0;
 					margin-left: 8px;
+					margin-top: 16px;
 					svg {
 						width: 10px;
 						height: 10px;
@@ -926,6 +935,71 @@
 					}
 				}
 			}
+		}
+	}
+
+	/**task-list-self assigned user css start here**/
+	.task-list-self,
+	&.task-left-col {
+		.one-on-one-task-row,
+		&.assigned-user-task {
+			width: 89%;
+			.assigned-user-box {
+				position: absolute;
+				right: -34px;
+				top: 6px;
+				cursor: pointer;
+				.user-avatar {
+					position: relative;
+					.MuiAvatar-root {
+						width: 24px;
+						height: 24px;
+						font-size: 10px;
+					}
+					.hover-action {
+						background: rgba($color-primary2, 0.5);
+						width: 24px;
+						height: 24px;
+						@include border-radius(50%);
+						@include flex;
+						@include align-items(center);
+						@include justify-content(center);
+						position: absolute;
+						top: 0px;
+						left: 0px;
+						svg {
+							width: 10px;
+							height: 10px;
+							path {
+								fill: $color-white;
+								stroke: $color-white;
+							}
+						}
+					}
+					&.assigned-user {
+						.hover-action {
+							opacity: 0;
+						}
+						&:hover {
+							.hover-action {
+								opacity: 1;
+							}
+						}
+					}
+				}
+			}
+
+			.ans-box {
+				.accomplish-ans-box {
+					.delete-btn {
+						left: auto;
+						right: -65px;
+					}
+				}
+			}
+		}
+		&.assigned-user-task {
+			width: 89.5%;
 		}
 	}
 }

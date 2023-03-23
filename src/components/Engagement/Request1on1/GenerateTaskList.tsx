@@ -1,12 +1,13 @@
 import * as React from 'react';
-import { Box, Checkbox, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Button, Checkbox, TextField, Tooltip, Typography } from '@material-ui/core';
 import { BorderCheckboxIcon, CalendarIcon, CheckedIcon } from '../../../config/svg/formElementIcons';
-import { getMonthDateYear, getTime } from '../../../config/utils';
+import { getMonthDateYear, getTime, getUserName } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, DashIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { Enums } from '../../../config/enums';
+import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
 
 export const GenerateTaskList: React.FC<any> = (props: any) => {
 	const {
@@ -26,6 +27,9 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 		maxDateValue,
 		curCycleData,
 		handleDueDateChangeInList,
+		openLaunchForm,
+		handleAssignUserListChange,
+		userDetail,
 	} = props;
 	// const [loadTask, setLoadTask] = React.useState<any>();
 	// React.useEffect(() => {
@@ -146,13 +150,104 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 								</>
 							</Typography>
 						</Box> */}
+						{isOther ? (
+							<></>
+						) : (
+							<Box className='assigned-user-box'>
+								<Tooltip
+									arrow
+									title={
+										task?.assignedTo === userDetail?.employeeId
+											? `${t('assignTo')}  ${openLaunchForm?.details?.firstName || ''} ${
+													openLaunchForm?.details?.lastName || ''
+											  }`
+											: `${t('removeAssignee')}`
+									}
+								>
+									<Box className='user-avatar assigned-user'>
+										{task?.assignedTo === userDetail?.employeeId ? (
+											<>
+												{Boolean(userDetail?.imagePath) ? (
+													<Avatar
+														className='avatar-default'
+														alt={`${userDetail?.firstName} ${userDetail?.lastName}`}
+														src={userDetail?.imagePath}
+													/>
+												) : (
+													<Avatar>
+														{getUserName({
+															fullName: '',
+															firstName: userDetail?.firstName,
+															lastName: userDetail?.lastName,
+														})}
+													</Avatar>
+												)}
+											</>
+										) : (
+											<>
+												{Boolean(task?.assignedImagePath) ? (
+													<Avatar
+														className='avatar-default'
+														alt={`${task?.assignedByFirstName} ${task?.assignedByLastName}`}
+														src={task?.assignedByImagePath}
+													/>
+												) : (
+													<Avatar>
+														{getUserName({
+															fullName: '',
+															firstName: task?.assignedByFirstName,
+															lastName: task?.assignedByLastName,
+														})}
+													</Avatar>
+												)}
+											</>
+										)}
 
+										<Typography component={'span'} className='hover-action'>
+											{task?.assignedTo === userDetail?.employeeId ? (
+												<Button
+													onClick={(e: any) => {
+														handleAssignUserListChange(taskIndex, true);
+													}}
+												>
+													<AddIconSvg />
+												</Button>
+											) : (
+												<Button
+													onClick={(e: any) => {
+														handleAssignUserListChange(taskIndex, false);
+													}}
+												>
+													<CrossIcon />
+												</Button>
+											)}
+										</Typography>
+									</Box>
+								</Tooltip>
+								{/* )} */}
+							</Box>
+						)}
 						{isOther || task.disabled ? (
 							<></>
 						) : (
 							<OKRButton handleClick={handleDeleteTask} className='delete-btn' icon={<DeleteIcon />} />
 						)}
 					</Box>
+				</Box>
+
+				<Box className='assigned-by-box'>
+					<Typography variant='body2'>
+						{isOther && task?.assignedTo !== task?.assignedBy && (
+							<>
+								{t('assignedBy')}: {task?.assignedByFirstName} {task?.assignedByLastName}
+							</>
+						)}
+						{!isOther && userDetail?.employeeId !== task?.assignedBy && (
+							<>
+								{t('assignedBy')}: {openLaunchForm?.details?.firstName} {openLaunchForm?.details?.lastName}
+							</>
+						)}
+					</Typography>
 				</Box>
 			</Box>
 		</Box>
