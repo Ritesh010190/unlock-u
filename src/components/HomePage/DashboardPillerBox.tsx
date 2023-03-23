@@ -21,7 +21,6 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 		assessmentFinalRatingText,
 	} = props;
 	const { t } = useTranslation();
-
 	return (
 		<Box
 			className={`box-rectangle-info ${bgColor ? bgColor : ''}`}
@@ -89,9 +88,11 @@ export const DashboardPillerBox: React.FC<any> = (props: any) => {
 						{subHead}
 					</Typography>
 				)}
-				<Typography variant='h6' className='font-weight-normal'>
-					{description || ''}
-				</Typography>
+				{description && (
+					<Typography variant='h6' className='font-weight-normal'>
+						{description || ''}
+					</Typography>
+				)}
 			</Box>
 		</Box>
 	);

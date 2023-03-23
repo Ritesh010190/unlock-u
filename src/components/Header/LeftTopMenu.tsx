@@ -355,7 +355,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											></Badge>
 										</ListItem>
 									)}
-									{/* <ListItem
+									<ListItem
 										className={`${props.currentRoute === PERFORM && props.dashboardCurrentTab === 2 ? 'active' : ''}`}
 										id='assessment-three-sixty-link'
 										onClick={(e) => handleMenuClick(e, 2, PERFORM)}
@@ -365,7 +365,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											variant='h5'
 											dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
 										></Typography>
-									</ListItem> */}
+									</ListItem>
 								</List>
 							}
 						/>

@@ -54,9 +54,16 @@ import { UserSnapshotDrawer } from '../Snapshot/UserSnapshotDrawer';
 import { supportModuleAlign } from '../../Admin/AdminConstant';
 import assessmentYetToBegin from '../../../images/assessment-yet-to-begin.svg';
 import { getOkrMasterData } from '../../../action/myGoal';
+import { TeamNomineeeAssessment } from '../ThreeSixtyAssessment/TeamNomineeeAssessment';
+import { NominateMainDrawer } from '../NominateMainDrawer';
 
 export const TeamsAssessment = (props: any) => {
-	const { tabSelected, cycleData, handleOneOnOneClick, setLoader, setOpenNominateDrawer } = props;
+	const {
+		tabSelected,
+		cycleData,
+		handleOneOnOneClick,
+		setLoader
+	} = props;
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
 	const {
 		teamAssessmentResponse,
@@ -93,8 +100,14 @@ export const TeamsAssessment = (props: any) => {
 	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 
+	const [showNomineeThreeSixty, setShowNomineeThreeSixty] = useState<boolean>(false);
+	const [threeSixtyNominee, setThreeSixtyNominee] = useState<any>({});
+	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
+	const [reloadRequired, setReloadRequired] = useState<boolean>(false);
+	const [nominatedUser, setNominatedUser] = React.useState<any>({});
+
 	useEffect(() => {
-		if (performanceCycle?.performanceCycleId) {
+		if (performanceCycle?.performanceCycleId || reloadRequired) {
 			dispatch(resetTeamAssessmentList());
 			handleBack();
 			dispatch(showLoader(true));
@@ -103,8 +116,9 @@ export const TeamsAssessment = (props: any) => {
 			if (!Boolean(okrMasterData)) {
 				dispatch(getOkrMasterData());
 			}
+			setReloadRequired(false);
 		}
-	}, [performanceCycle]);
+	}, [performanceCycle, reloadRequired]);
 
 	useEffect(() => {
 		if (okrMasterData?.performanceRatings) {
@@ -172,6 +186,10 @@ export const TeamsAssessment = (props: any) => {
 		}
 	}, [userList]);
 
+	const showThreeSixtyForUser = (user: any) => {
+		setThreeSixtyNominee(user);
+		setShowNomineeThreeSixty(true);
+	};
 	const checkSupportPermission = (moduleId: any) => {
 		const permission =
 			tenantData && tenantData.modules.length && tenantData.modules.filter((item: any) => item === moduleId);
@@ -420,12 +438,17 @@ export const TeamsAssessment = (props: any) => {
 			console.error(error);
 		}
 	};
-	const handleClickNominate = (event: any) => {
+	const handleClickNominate = (event: any, user: any, isManaged: boolean) => {
 		setOpenNominateDrawer(true);
+		setNominatedUser({ ...user, isManaged });
 	};
+	
+	const handleBackClicked = () => {
+		setShowNomineeThreeSixty(false);
+	}
 	return (
 		<>
-			{!showAssessment && showMultipleFinalAssessment && (
+			{!showNomineeThreeSixty && !showAssessment && showMultipleFinalAssessment && (
 				<MultipleFinalAssessment
 					teamAssessmentResponse={teamAssessmentResponse}
 					getTeamAssessList={getTeamAssessList}
@@ -436,7 +459,7 @@ export const TeamsAssessment = (props: any) => {
 					{...props}
 				/>
 			)}
-			{showAssessment && (
+			{!showNomineeThreeSixty && showAssessment && (
 				<>
 					<EmployeeAssessment
 						{...props}
@@ -452,7 +475,25 @@ export const TeamsAssessment = (props: any) => {
 				</>
 			)}
 
-			{!showAssessment && showTeamAssessment && (
+			{showNomineeThreeSixty && (
+				<>
+					<TeamNomineeeAssessment
+						{...props}
+						employeeId={threeSixtyNominee?.employeeId}
+						fromTeamAssessment={true}
+						showNomineeThreeSixty={showNomineeThreeSixty}
+						backClicked={backClicked}
+						setLoader={setLoader}
+						handleBackClicked={handleBackClicked}
+						isFinalRating={isFinalRating}
+						handleOneOnOneClick={handleOneOnOneClick}
+						performanceRoleId={performanceRoleId}
+						getTeamAssessList={getTeamAssessList}
+						selectedUserAssessment={selectedUserAssessment}
+					/>
+				</>
+			)}
+			{!showNomineeThreeSixty && !showAssessment && showTeamAssessment && (
 				<>
 					{showManagerAssessment ? (
 						<MultipleAssessment
@@ -603,19 +644,25 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
-														{/* <TableCell align='center' id={`team-assessment-cell-3-1`} className='user-col3-1 col-small'>
-															<Box className='cell-wrap'>
-																<Typography variant='body2' className={'sort-title asc'} id={'sort-name'}>
-																	<span className='sortable-label'>
-																		<span
-																			className='txt-wrap'
-																			dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
-																		></span>
-																		<SortingIcon />
-																	</span>
-																</Typography>
-															</Box>
-														</TableCell> */}
+														{teamAssessmentResponse?.isThreeSixtyEnabled && (
+															<TableCell
+																align='center'
+																id={`team-assessment-cell-3-1`}
+																className='user-col3-1 col-small'
+															>
+																<Box className='cell-wrap'>
+																	<Typography variant='body2' className={'sort-title asc'} id={'sort-name'}>
+																		<span className='sortable-label'>
+																			<span
+																				className='txt-wrap'
+																				dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}
+																			></span>
+																			<SortingIcon />
+																		</span>
+																	</Typography>
+																</Box>
+															</TableCell>
+														)}
 														{checkSupportPermission(supportModuleAlign) &&
 															teamAssessmentResponse?.isOkrProgressPercentage && (
 																<TableCell align='center' id={`team-assessment-cell-4`} className='user-col4 col-small'>
@@ -783,7 +830,11 @@ export const TeamsAssessment = (props: any) => {
 																								teamTakeAssessment(e, user);
 																							}}
 																							icon={''}
-																							title={'Cannot take assessment as the performance cycle is over'}
+																							title={
+																								performanceCycle?.isCycleCompleted
+																									? 'Cannot take assessment as the performance cycle is over'
+																									: null
+																							}
 																							disabled={performanceCycle?.isCycleCompleted}
 																						/>
 																					)}
@@ -791,33 +842,52 @@ export const TeamsAssessment = (props: any) => {
 																			)}
 																		</Box>
 																	</TableCell>
-																	{/* <TableCell className='user-col3-1 three-sixty-column col-small'>
+																	<TableCell className='user-col3-1 three-sixty-column col-small'>
 																		<Box className='cell-wrap'>
 																			<Box className='inner-wrap'>
 																				<Box className='btn-wrap-box'>
-																					<Typography>{4.0}</Typography>
-																					<OKRButton
-																						className={'btn-link'}
-																						text={t('Nominate')}
-																						handleClick={(e: any) => handleClickNominate(e)}
-																					/>
+																					{user?.threeSixtyScore > 0 ? (
+																						<Typography>{user?.threeSixtyScore}</Typography>
+																					) : user?.threeSixtyScore === 0 && user?.nomineeTotalCount > 0 ? (
+																						'--'
+																					) : (
+																						<OKRButton
+																							className={'btn-link'}
+																							text={t('Nominate')}
+																							handleClick={(e: any) => handleClickNominate(e, user, false)}
+																						/>
+																					)}
 																				</Box>
-																				<Box className='btn-wrap-box'>
-																					<OKRButton
-																						className={'btn-link view-button'}
-																						title={
-																							<>
-																								<span dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}></span>
-																							</>
-																						}
-																						icon={<AssessedIcon />}
-																						text={t('10/15')}
-																					/>
-																					<OKRButton className={'btn-link edit-button'} text={t('manageText')} />
-																				</Box>
+																				{user?.nomineeTotalCount && user?.nomineeTotalCount > 0 ? (
+																					<Box className='btn-wrap-box'>
+																						<OKRButton
+																							className={'btn-link view-button'}
+																							title={
+																								<>
+																									<span
+																										dangerouslySetInnerHTML={{ __html: t('viewAssessments') }}
+																									></span>
+																								</>
+																							}
+																							handleClick={(e: any) => {
+																								console.log(user);
+																								showThreeSixtyForUser(user.employeeDetailsResponse);
+																							}}
+																							icon={<AssessedIcon />}
+																							text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}
+																						/>
+																						<OKRButton
+																							className={'btn-link edit-button'}
+																							text={t('manageText')}
+																							handleClick={(e: any) => handleClickNominate(e, user, true)}
+																						/>
+																					</Box>
+																				) : (
+																					<></>
+																				)}
 																			</Box>
 																		</Box>
-																	</TableCell> */}
+																	</TableCell>
 																	{checkSupportPermission(supportModuleAlign) &&
 																		teamAssessmentResponse?.isOkrProgressPercentage && (
 																			<TableCell className='user-col4 blue-color-column col-small'>
@@ -978,6 +1048,18 @@ export const TeamsAssessment = (props: any) => {
 						</>
 					)}
 				</>
+			)}
+			
+			{openNominateDrawer && (
+				<NominateMainDrawer
+					{...props}
+					setNominatedUser={setNominatedUser}
+					nominatedUser={nominatedUser}
+					performanceNomineeId={performanceCycle?.performanceCycleId}
+					setOpenNominateDrawer={setOpenNominateDrawer}
+					setReloadRequired={setReloadRequired}
+					openNominateDrawer={openNominateDrawer}
+				/>
 			)}
 			<UserSnapshotDrawer
 				openSnapshot={openSnapshot}

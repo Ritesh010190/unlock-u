@@ -58,6 +58,7 @@ interface ContributorDetailsProps {
 	teamName?: string;
 	backGroundColorCode?: any;
 	colorCode?: any;
+	startValue?: string;
 	targetValue?: string;
 	metricId?: any;
 	currencyId?: any;
@@ -65,6 +66,8 @@ interface ContributorDetailsProps {
 	actionLevel?: any;
 	emailId?: any;
 	fullEmailId?: boolean;
+	ownStartValue?: string;
+	ownTargetValue?: string;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -333,7 +336,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							</Box>
 							<Box className='col-2'>
 								<Box className='contributor-label'>
-									<Typography variant='body2'>{t('target')}</Typography>
+									<Typography variant='body2'>{t('startTarget')}</Typography>
 								</Box>
 							</Box>
 							<Box className='col-3'>
@@ -449,7 +452,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										<Box className='contributordetails-middle'>
 											<Typography variant='body2'>
 												{getTargetValueFormated(
-													loginUserAvatar?.targetValue,
+													loginUserAvatar?.ownStartValue,
+													loginUserAvatar?.metricId,
+													loginUserAvatar?.currencyId
+												)}
+												<span className='slash'>/</span>
+												{getTargetValueFormated(
+													loginUserAvatar?.ownTargetValue,
 													loginUserAvatar?.metricId,
 													loginUserAvatar?.currencyId
 												)}
@@ -606,7 +615,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												{props.showTarget && (
 													<Box className='contributordetails-middle'>
 														<Typography variant='body2'>
-															{getTargetValueFormated(item?.targetValue, item?.metricId, item?.currencyId)}
+															{getTargetValueFormated(item?.ownStartValue, item?.metricId, item?.currencyId)}
+															<span className='slash'>/</span>
+															{getTargetValueFormated(item?.ownTargetValue, item?.metricId, item?.currencyId)}
 														</Typography>
 													</Box>
 												)}
