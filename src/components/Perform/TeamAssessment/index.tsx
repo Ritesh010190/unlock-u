@@ -842,7 +842,7 @@ export const TeamsAssessment = (props: any) => {
 																			)}
 																		</Box>
 																	</TableCell>
-																	<TableCell className='user-col3-1 three-sixty-column col-small'>
+																	{teamAssessmentResponse?.isThreeSixtyEnabled && <TableCell className='user-col3-1 three-sixty-column col-small'>
 																		<Box className='cell-wrap'>
 																			<Box className='inner-wrap'>
 																				<Box className='btn-wrap-box'>
@@ -887,7 +887,7 @@ export const TeamsAssessment = (props: any) => {
 																				)}
 																			</Box>
 																		</Box>
-																	</TableCell>
+																	</TableCell>}
 																	{checkSupportPermission(supportModuleAlign) &&
 																		teamAssessmentResponse?.isOkrProgressPercentage && (
 																			<TableCell className='user-col4 blue-color-column col-small'>
