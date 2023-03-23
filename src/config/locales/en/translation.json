@@ -1156,7 +1156,7 @@
 	"generalSettings": "General Settings",
 	"performanceReviewName": "Performance Cycle Name",
 	"reviewName": "Enter performance cycle name",
-	"setaDuration": "Set Cycle Duration",
+	"setaDuration": "Cycle Duration",
 	"completeBy": "Complete Performance Cycle By",
 	"completeByNote": "Users will be able to take the assessment by this date.",
 	"durationLevel": "Duration",
@@ -1401,9 +1401,9 @@
 	"alertLaunchStart":"Are you sure you want to start the meeting?",
 	"performVisibilitySettings":"Performance Assessment Visibility Settings",
 	"performVisibilitySettingsSubHead":"Settings based on which user will be able to view their manager and final assessments.",
-	"isVisibleIfEachCompleted":"Allow direct reports to view manager and final assessment score once each of it is completed",
-	"isVisibleIfFinalCompleted":"Allow direct reports to view manager and final assessment once final assessment is completed",
-	"isVisibleOnlyFinalIfFinalCompleted":"Allow direct reports to view only final assessment once final assessment is completed",
+	"isVisibleIfEachCompleted":"Once the manager assessment is finished, display the results of the manager assessment. Once the final assessment is finished, display the final assessment result",
+	"isVisibleIfFinalCompleted":"Allow direct reports to view manager and final assessment both, once final assessment is completed",
+	"isVisibleOnlyFinalIfFinalCompleted":"Allow direct reports to view only final assessment and not the manager assessment, once final assessment is completed",
 	"isVisibleThreeSixtyCompleted":"Enable users to view averaged 360 scores once completed",
 	"setDuration":"Set a Duration",
 	"finalRatingLabel":"Final Rating",
@@ -1441,5 +1441,6 @@
 	"assignaContributor":"Assign a contributor",
 	"teamOkrInfoMsg":"No progress in last 7 days. Take a few minutes to update your progress.",
 	"teamOkrInfoMsg2":"items need your attention. Take a few minutes to update your progress.",
-	"isNomineeDeleted": "The item you are looking for does not exist/has been deleted. No action required"
+	"isNomineeDeleted": "The item you are looking for does not exist/has been deleted. No action required",
+	"infoVisibilitySettings":"If all the settings are turned off, then direct reports will not be able to see Manager, 360&#176; and Final assessment score"
 }

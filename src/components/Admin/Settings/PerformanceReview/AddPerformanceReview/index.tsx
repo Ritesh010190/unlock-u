@@ -932,6 +932,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							) : (
 								<></>
 							)}
+							<InformationMessage messageText={<>t('infoVisibilitySettings')</>} icon={true} html={true} />
 							<Box className='perform-visibility-settings'>
 								<Box className='visibility-settings-blue-box'>
 									<Box className='setting-row'>
