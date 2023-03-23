@@ -24,6 +24,8 @@ import Header from '../../containers/Header';
 import { MainDrawer } from '../Admin/CommonComponent/MainDrawer';
 import { NominateDrawer } from './NominateDrawer';
 import { ThreeSixtyList } from './ThreeSixtyAssessment';
+import { NominateMainDrawer } from './NominateMainDrawer';
+import { TeamNomineeeAssessment } from './ThreeSixtyAssessment/TeamNomineeeAssessment';
 
 export const Perform = (props: any) => {
 	const { userSelectedCycle, currentEngageTab, dashboardCurrentTab } = useSelector((state: any) => state.commonReducer);
@@ -40,6 +42,8 @@ export const Perform = (props: any) => {
 	const [loader, setLoader] = useState<boolean>(false);
 	const [requestOneOnOneDrawer, setRequestOneOnOneDrawer] = useState<any>({ open: false, type: '' });
 	const [openNominateDrawer, setOpenNominateDrawer] = useState<boolean>(false);
+	const [reloadRequired, setReloadRequired] = useState<boolean>(false);
+	const [nominatedUser, setNominatedUser] = React.useState<any>({});
 
 	const { performanceCycle, performanceAlert, employeeAssessmentCycleListStatus } = useSelector(
 		(state: any) => state.performReducer
@@ -127,6 +131,14 @@ export const Perform = (props: any) => {
 		setOpenNominateDrawer(false);
 	};
 
+	const handleNominateDrawerOpen = (event: React.ChangeEvent<HTMLInputElement>, user: any, isManaged: boolean) => {
+		setOpenNominateDrawer(true);
+		setNominatedUser({ ...user, isManaged });
+	};
+	const showThreeSixtyForUser = (user: any) => {
+		//setThreeSixtyNominee(user);
+		//setShowNomineeThreeSixty(true);
+	};
 	return (
 		<>
 			{loader && (
@@ -173,15 +185,24 @@ export const Perform = (props: any) => {
 							tabSelected={tabSelected}
 							handleOneOnOneClick={handleOneOnOneClick}
 							setLoader={setLoader}
-							setOpenNominateDrawer={setOpenNominateDrawer}
+							reloadRequired={reloadRequired}
+							setReloadRequired={setReloadRequired}
+							setOpenNominateDrawer={handleNominateDrawerOpen}
+							showThreeSixtyForUser={showThreeSixtyForUser}
 						/>
 					)}
 				</PerformTabPanel>
 				<PerformTabPanel value={tabSelected} index={2}>
-					<ThreeSixtyList {...props} />
+					<ThreeSixtyList
+						{...props}
+						cycleData={performanceCycle}
+						tabSelected={tabSelected}
+						handleOneOnOneClick={handleOneOnOneClick}
+						setLoader={setLoader}
+						loader={loader}
+					/>
 				</PerformTabPanel>
 			</Box>
-
 			{requestOneOnOneDrawer && requestOneOnOneDrawer?.open ? (
 				<CreateOneOnOne
 					requestOneOnOneDrawer={requestOneOnOneDrawer}
@@ -190,27 +211,6 @@ export const Perform = (props: any) => {
 			) : (
 				<></>
 			)}
-			<MainDrawer
-				open={openNominateDrawer}
-				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={
-					<>
-						<span dangerouslySetInnerHTML={{ __html: t('nominate360degree') }}></span>
-					</>
-				}
-				rightCloseBtn={false}
-				drawerClassName={'main-drawer-panel '}
-				//loader={loader}
-				saveButtonText={t('update')}
-				children={
-					<Box className='drawer-inner-content'>
-						<NominateDrawer {...props} />
-					</Box>
-				}
-				handleDrawerClose={(event: any) => handleNominateDrawerClose(event, 'close')}
-				handleSaveClick={(event: any) => handleNominateDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleNominateDrawerClose(event, 'cancel')}
-			/>
 		</>
 	);
 };
