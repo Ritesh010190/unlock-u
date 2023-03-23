@@ -1438,9 +1438,10 @@
 	"oneOnOneReport": "1-on-1 Report",
 	"recognitionReport": "Recognition Report",
 	"checkInReport": "Check-ins Report",
+	"srcNominatePlaceholder":"Search colleagues to nominate",
+	"userAlreadyNominated": "This user is already nominated",
 	"assignaContributor":"Assign a contributor",
 	"teamOkrInfoMsg":"No progress in last 7 days. Take a few minutes to update your progress.",
 	"teamOkrInfoMsg2":"items need your attention. Take a few minutes to update your progress.",
-	"srcNominatePlaceholder":"Search colleagues to nominate",
 	"isNomineeDeleted": "The item you are looking for does not exist/has been deleted. No action required"
 }

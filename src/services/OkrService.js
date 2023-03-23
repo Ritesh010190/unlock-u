@@ -107,6 +107,8 @@ import {
 	GET_NOMINEE_LIST,
 	ADD_NOMINEE,
 	DELETE_NOMINEE,
+	NOMINEE_CHECK,
+	MANAGER_ACCESSOR_VIEW,
 	VALIDATE_IS_NOMINEE_DELETED,
 } from '../config/api-url';
 
@@ -250,3 +252,6 @@ export const isUserExludedAPI = (data) => getRequest(`${IS_USER_EXLUDED}?${data}
 export const getNomineeList = (data) => getRequest(`${GET_NOMINEE_LIST}?${data}`);
 export const saveNomineeApi = (data) => postRequest(`${ADD_NOMINEE}`, data);
 export const deleteNomineeApi = (data) => deleteRequest(`${DELETE_NOMINEE}?${data}`, data);
+export const validateNomineeApi = (data) => getRequest(`${NOMINEE_CHECK}?${data}`);
+export const ManagerNomineeApi = (data) => getRequest(`${MANAGER_ACCESSOR_VIEW}?${data}`);
+

@@ -246,11 +246,12 @@ export const AssessmentHeader = (props: any) => {
 						<Assessment360DegreeIcon />
 						<Typography variant='h2'>- -</Typography>
 					</Box>
-					<Box className='box-setting-des'>
+					{employeeAssessmentResponse?.nomineeTotalCount > 0 ? <Box className='box-setting-des'>
 						<Typography variant='h6' className='font-weight-normal'>
-							15/15 Assessed
-						</Typography>
-					</Box>
+						{employeeAssessmentResponse?.nomineeApproveCount}/{employeeAssessmentResponse?.nomineeTotalCount} Assessed						</Typography>
+					</Box> : <Box className='box-setting-des'>
+						<Typography variant='h6' className='font-weight-normal'></Typography>
+					</Box>}
 					<Box className='box-content'>
 						<Typography variant='h5' dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
 						<Typography variant='h6'>{t('assessment360degreeDes')}</Typography>
