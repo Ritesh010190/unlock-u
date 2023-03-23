@@ -18,6 +18,7 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const [checkinSettingList, setCheckinSettingList] = React.useState<any>([]);
 	const [selectedUser, setSelectedUser] = React.useState<any>([]);
+	const [isButtonDisabled, setIsButtonDisabled] = useState<boolean>(false);
 
 	const [paggingInfo, setPaggingInfo] = useState<any>({
 		page: 1,
@@ -56,6 +57,7 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 	};
 	const handleNominateDrawerClose = async (event: React.ChangeEvent<HTMLInputElement>, type: string) => {
 		if (type === 'save') {
+			setIsButtonDisabled(true)
 			let data: any = {
 				performanceCycleId: performanceNomineeId,
 				nomineeForEmployeeId: nominatedUser?.employeeDetailsResponse?.employeeId,
@@ -73,6 +75,7 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 						variant: 'success',
 						autoHideDuration: 5000,
 					});
+					setIsButtonDisabled(false);
 				} else {
 					enqueueSnackbar(t('someErrorOccurred'), {
 						variant: 'error',
@@ -127,7 +130,7 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 					/>
 				</Box>
 			}
-			isSaveButtonDisabled={checkinSettingList.length === 0}
+			isSaveButtonDisabled={checkinSettingList.length === 0 && isButtonDisabled}
 			handleDrawerClose={(event: any) => handleNominateDrawerClose(event, 'close')}
 			handleSaveClick={(event: any) => handleNominateDrawerClose(event, 'save')}
 			handleCancelClick={(event: any) => handleNominateDrawerClose(event, 'cancel')}
