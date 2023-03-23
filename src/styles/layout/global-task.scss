@@ -149,6 +149,7 @@
 				.MuiInputAdornment-root {
 					margin-right: 0;
 					margin-left: 8px;
+					margin-top: 16px;
 					svg {
 						width: 10px;
 						height: 10px;
@@ -387,6 +388,12 @@
 					}
 					.task-link-box {
 						min-height: 26px;
+						.assigned-by-box {
+							margin-top: 3px;
+							p {
+								color: rgba($color-primary2, 0.5);
+							}
+						}
 					}
 					.task-link {
 						margin-top: 8px;

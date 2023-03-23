@@ -1436,6 +1436,8 @@
 	"oneOnOneReport": "1-on-1 Report",
 	"recognitionReport": "Recognition Report",
 	"checkInReport": "Check-ins Report",
+	"removeAssignee":"Remove Assignee",
+	"assignedBy":"Assigned By",
 	"srcNominatePlaceholder":"Search colleagues to nominate",
 	"userAlreadyNominated": "This user is already nominated",
 	"assignaContributor":"Assign a contributor",

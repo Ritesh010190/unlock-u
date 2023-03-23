@@ -310,6 +310,15 @@ export const GlobalTasksList: React.FC<any> = (props: any) => {
 																<span>{item.requestLinkDetails.oneToOneTitel}</span>
 															)}
 														</Box>
+														{item?.assignedTo !== item?.assignedBy && (
+															<Box className='assigned-by-box'>
+																<Typography variant='body2'>
+																	<>
+																		{t('assignedBy')}: {item?.assignedByFirstName} {item?.assignedByLastName}
+																	</>
+																</Typography>
+															</Box>
+														)}
 													</Box>
 												) : (
 													<></>
