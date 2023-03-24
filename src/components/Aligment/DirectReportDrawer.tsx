@@ -29,7 +29,7 @@ export const DirectReportDrawer: React.FC<any> = (props) => {
 								<List component='ul' disablePadding className='reportees-members-list'>
 									{[...directReportList].map((rec: any) => (
 										<ListItem className={''} onClick={(event: any) => handleRecentSearchItemClick(event, rec)}>
-											<Box className='user-info user-info-ellipsis'>
+											<Box className='user-info'>
 												<Box className='user-img'>
 													<RenderUserAvatar rec={rec} />
 												</Box>
@@ -67,7 +67,7 @@ export const DirectReportDrawer: React.FC<any> = (props) => {
 								<List component='ul' disablePadding className='reportees-members-list'>
 									{[...recentSearchUserList].map((rec: any) => (
 										<ListItem className={''} onClick={(event: any) => handleRecentSearchItemClick(event, rec)}>
-											<Box className='user-info user-info-ellipsis'>
+											<Box className='user-info'>
 												<Box className='user-img'>
 													<RenderUserAvatar rec={rec} />
 												</Box>
