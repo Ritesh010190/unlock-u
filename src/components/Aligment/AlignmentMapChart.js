@@ -9,6 +9,7 @@ import {
 	List,
 	ListItem,
 	ClickAwayListener,
+	Tooltip,
 } from '@material-ui/core';
 import { OrgChart } from './TreeC10';
 import { Checkbox } from '@material-ui/core';
@@ -27,6 +28,8 @@ import { OKRDrawer } from '../Common/OKRDrawer';
 import { DirectReportDrawer } from './DirectReportDrawer';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
+import { getUserName } from '../../config/utils';
+import RecentSearchData from './RecentSearchData.json';
 
 const styles = {
 	orgChart: {
@@ -39,13 +42,73 @@ const AlignmentMapChart = (props) => {
 	const { completeData, organisations, loadTeamData } = props;
 	const d3Container = useRef(null);
 	const { t } = useTranslation();
+	const maxLength = 50;
 	const [cardShow, setCardShow] = useState(false);
 	const [virtualLink, setVirtualLink] = useState(false);
 	const defaultDataValue = { data: [], expand: false, nodeId: 0, screenLevel: 1, treeType: 'top', isVirtual: false };
 	const [treeData, setTreeData] = useState({ ...defaultDataValue });
 	const [tabValue, setTabValue] = useState(0);
-	const [openCFR, setOpenCFR] = useState(false);
+	const [openCFR, setOpenCFR] = useState({ open: false, details: null });
 	const [open, setOpen] = useState(false);
+	/**
+	 * Added code for RecentSearch
+	 */
+	const [recentSearchDetails, setRecentSearchData] = useState(null);
+	const [directReportDetails, setDirectReportDetails] = useState(null);
+	useEffect(() => {
+		if (RecentSearchData && RecentSearchData.length) {
+			setRecentSearchData([...RecentSearchData]);
+			setDirectReportDetails([...RecentSearchData]);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [RecentSearchData]);
+	const handleRecentSearchItemClick = (e, record) => {
+		e.preventDefault();
+		e.stopPropagation();
+		console.log('handleRecentSearchItemClick ===> ', record);
+		handleClickAway();
+	};
+	const RenderUserAvatar = ({ rec, className }) => {
+		return rec?.imagePath ? (
+			<Avatar className={className || 'user-avatar'} src={rec?.imagePath} />
+		) : (
+			<Avatar className={className || 'user-avatar'}>
+				{getUserName({
+					fullName: '',
+					firstName: rec?.firstName,
+					lastName: rec?.lastName,
+				})}
+			</Avatar>
+		);
+	};
+	const RenderUserName = ({ rec, textLimit }) => {
+		const textLimitValue = textLimit || maxLength;
+
+		return (rec?.firstName + rec?.lastName).length > textLimitValue ? (
+			<Tooltip title={rec?.firstName + ' ' + rec?.lastName} arrow>
+				<Typography variant='h4'>
+					{(rec?.firstName + ' ' + rec?.lastName).substring(0, textLimitValue)}
+					...
+				</Typography>
+			</Tooltip>
+		) : (
+			<Typography variant='h4'>{`${rec?.firstName} ${rec?.lastName}`}</Typography>
+		);
+	};
+	const RenderEmailAddress = ({ rec, textLimit }) => {
+		const textLimitValue = textLimit || maxLength;
+
+		return rec?.emailId?.length > textLimitValue ? (
+			<Tooltip title={rec?.emailId} arrow>
+				<Typography variant='subtitle2'>
+					{rec?.emailId?.substring(0, textLimitValue)}
+					...
+				</Typography>
+			</Tooltip>
+		) : (
+			<Typography variant='subtitle2'>{`${rec?.emailId}`}</Typography>
+		);
+	};
 
 	let chart;
 
@@ -190,10 +253,10 @@ const AlignmentMapChart = (props) => {
 		}
 	};
 	const handleAlignmentDrOpen = (event) => {
-		setOpenCFR(true);
+		setOpenCFR({ open: true, details: null });
 	};
 	const handleAlignmentDrDrawerClose = (event) => {
-		setOpenCFR(false);
+		setOpenCFR({ open: false, details: null });
 	};
 
 	const handleClickAway = () => {
@@ -255,42 +318,39 @@ const AlignmentMapChart = (props) => {
 										</InputAdornment>
 									),
 								}}
-								inputProps={{ onClick: () => setOpen((prev) => !prev) }}
+								inputProps={{
+									onClick: () => {
+										if (recentSearchDetails && recentSearchDetails.length) {
+											setOpen(true);
+										}
+									},
+								}}
 							/>
 							{open && (
 								<Box className='recent-src-dropdown rbt-menu dropdown-menu'>
-									<List>
-										<ListItem>
-											<Box className='user-info'>
-												<Box className='user-img'>
-													<Avatar className='avatar-default' key={`user-icon-`}>
-														SG
-													</Avatar>
-												</Box>
-												<Box className='user-info-details'>
-													<Typography variant='h4'>Smrita Gupta</Typography>
-													<Typography variant='subtitle2'>{'smrita.gupta@unclockokr.com'}</Typography>
-												</Box>
-											</Box>
-										</ListItem>
-										<ListItem>
-											<Box className='user-info'>
-												<Box className='user-img'>
-													<Avatar className='avatar-default' key={`user-icon-`}>
-														SG
-													</Avatar>
-												</Box>
-												<Box className='user-info-details'>
-													<Typography variant='h4'>Smrita Gupta</Typography>
-													<Typography variant='subtitle2'>{'smrita.gupta@unclockokr.com'}</Typography>
-												</Box>
-											</Box>
-										</ListItem>
-									</List>
-									<Box className='search-find'>
-										<Typography>Searching....</Typography>
-									</Box>
-									<Box className='search-no-record-global'>
+									{recentSearchDetails && recentSearchDetails.length ? (
+										<List>
+											{[...recentSearchDetails]?.map((rec) => (
+												<ListItem onClick={(event) => handleRecentSearchItemClick(event, rec)}>
+													<Box className='user-info'>
+														<Box className='user-img'>
+															<RenderUserAvatar rec={rec} className='avatar-default' />
+														</Box>
+														<Box className='user-info-details'>
+															<RenderUserName rec={rec} textLimit={maxLength} />
+															<RenderEmailAddress rec={rec} textLimit={maxLength} />
+														</Box>
+													</Box>
+												</ListItem>
+											))}
+										</List>
+									) : (
+										<Box className='search-find'>
+											<Typography>Searching....</Typography>
+										</Box>
+									)}
+
+									{/* <Box className='search-no-record-global'>
 										<Box className='no-record-message'>
 											<Typography variant='h2' component='h2'>
 												{t('CommonOOPS')}
@@ -307,7 +367,7 @@ const AlignmentMapChart = (props) => {
 												imagePath={noRecordFound}
 											/>
 										</Box>
-									</Box>
+									</Box> */}
 								</Box>
 							)}
 						</Box>
@@ -363,19 +423,32 @@ const AlignmentMapChart = (props) => {
 				<Typography variant='body2'>parent/contributor</Typography>
 			</Box>
 
-			<OKRDrawer
-				open={openCFR}
-				drawerClassName={'main-drawer-panel drawer-no-footer alignment-dr-drawer'}
-				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t(`View other's Alignment Map`)}
-				drawerHead={true}
-				children={<DirectReportDrawer {...props} />}
-				moreButton={false}
-				handleDrawerClose={(event) => handleAlignmentDrDrawerClose(event)}
-				handleSaveClick={(event) => handleAlignmentDrDrawerClose(event)}
-				handleCancelClick={(event) => handleAlignmentDrDrawerClose(event)}
-				hideDefaultButton={true}
-			/>
+			{openCFR && openCFR.open ? (
+				<OKRDrawer
+					open={openCFR.open || false}
+					drawerClassName={'main-drawer-panel drawer-no-footer alignment-dr-drawer'}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={t(`View other's Alignment Map`)}
+					drawerHead={true}
+					children={
+						<DirectReportDrawer
+							{...props}
+							recentSearchUserList={recentSearchDetails}
+							directReportList={directReportDetails}
+							RenderUserAvatar={RenderUserAvatar}
+							RenderUserName={RenderUserName}
+							RenderEmailAddress={RenderEmailAddress}
+						/>
+					}
+					moreButton={false}
+					handleDrawerClose={(event) => handleAlignmentDrDrawerClose(event)}
+					handleSaveClick={(event) => handleAlignmentDrDrawerClose(event)}
+					handleCancelClick={(event) => handleAlignmentDrDrawerClose(event)}
+					hideDefaultButton={true}
+				/>
+			) : (
+				<></>
+			)}
 		</>
 	);
 };
