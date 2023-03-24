@@ -104,14 +104,14 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 								>
 									<ListItemAvatar>
 										{item.teamLogo ? (
-											<Avatar src={item.teamLogo} className='team-avatar-smaller' />
+											<Avatar src={item.teamLogo} className='team-avatar-small' />
 										) : (
 											<Avatar
 												style={{
 													backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
 													color: getRandomColor(item.colorCode),
 												}}
-												className='team-avatar-smaller'
+												className='team-avatar-small'
 											>
 												{getUserName({
 													fullName: item.teamName,
