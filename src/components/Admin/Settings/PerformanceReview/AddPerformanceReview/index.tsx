@@ -614,14 +614,12 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 		}
 	};
 	const validateAssessmentDuration = (statusType: number) => {
-		// let status = false;
-		if (statusType !== 1 && !selfRatingDuration) {
+		if (statusType !== 1 && !selfRatingDuration && performanceFormData?.isSelfRatingPercentage) {
 			setSelfRatingDurationError({
 				helperText: t('selfRatingDurationErrorMsg'),
 				type: 'selfAssessmentDate',
 			});
 			return false;
-			// status = false;
 		}
 		if (statusType !== 1 && !managerRatingDuration) {
 			setManagerRatingDurationError({
@@ -629,15 +627,13 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				type: 'managerAssessmentDate',
 			});
 			return false;
-			// status = false;
 		}
-		if (statusType !== 1 && !threeSixtyRatingDuration) {
+		if (statusType !== 1 && !threeSixtyRatingDuration && performanceFormData?.isThreeSixtyEnabled) {
 			setThreeSixtyRatingDurationError({
 				helperText: t('threeSixtyRatingDurationErrorMsg'),
 				type: 'threeSixtyAssessmentDate',
 			});
 			return false;
-			// status = false;
 		}
 		if (statusType !== 1 && !finalRatingDuration) {
 			setFinalRatingDurationError({
@@ -645,13 +641,9 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 				type: 'finalRatingDate',
 			});
 			return false;
-			// status = false;
 		} else {
 			return true;
-			// status = true;
 		}
-
-		// return status;
 	};
 	const submitPerformanceReviewCreateRequest = async (statusType: number) => {
 		if (
@@ -940,6 +932,7 @@ export const AddPerformanceReview: React.FC<any> = (props: any) => {
 							) : (
 								<></>
 							)}
+							<InformationMessage messageText={<>t('infoVisibilitySettings')</>} icon={true} html={true} />
 							<Box className='perform-visibility-settings'>
 								<Box className='visibility-settings-blue-box'>
 									<Box className='setting-row'>

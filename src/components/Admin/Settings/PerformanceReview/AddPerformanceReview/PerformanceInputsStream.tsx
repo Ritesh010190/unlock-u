@@ -8,7 +8,7 @@ import { NumberFormatComponent } from '../../../../Common/NumberFormat';
 import { supportModuleAlign } from '../../../AdminConstant';
 import { checkSupportPermissionType } from '../../../../../config/utils';
 import ReactDateRangePicker from '../../../../Common/ReactDateRangePicker';
-import { SelfReviewIcon, TeamReviewIcon } from '../../../../../config/svg/CommonSvg';
+import { SelfReviewIcon, TeamReviewIcon, WeightIcon } from '../../../../../config/svg/CommonSvg';
 import { ErrorIcon } from '../../../../../config/svg/formElementIcons';
 
 export const PerformanceInputStream: React.FC<any> = (props: any) => {
@@ -57,11 +57,10 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 			{checkSupportPermissionType(supportModuleAlign) ? (
 				<Box className='setting-blue-box committed-okr-box'>
 					<Box className='setting-blue-box-head'>
-						<CommittedIcon />
-						<Typography>{t('committedOKRsPrg')}</Typography>
-					</Box>
-
-					<Box className='setting-user-action'>
+						<Box className='head-left'>
+							<CommittedIcon />
+							<Typography>{t('committedOKRsPrg')}</Typography>
+						</Box>
 						<FormControlLabel
 							control={
 								<Switch
@@ -71,14 +70,22 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 									onChange={handlePerformanceReviewValueChange}
 								/>
 							}
-							label={t('scoreConsidered')}
+							label={''}
 						/>
-						<Box className='setting-des'>
+					</Box>
+
+					<Box className='setting-user-action'>
+						<Box className='setting-des perform-txt-field'>
 							{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
 							<TextField
 								fullWidth
 								className='helperText-bottom'
 								placeholder={t('percentScore')}
+								label={
+									<>
+										<WeightIcon /> {t('Weightage')}
+									</>
+								}
 								disabled={
 									!performanceFormData?.isOkrProgressPercentage ||
 									type === 'View' ||
@@ -118,10 +125,10 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 			)}
 			<Box className='setting-blue-box'>
 				<Box className='setting-blue-box-head'>
-					<SelfReviewIcon />
-					<Typography>{t('selfRating')}</Typography>
-				</Box>
-				<Box className='setting-user-action'>
+					<Box className='head-left'>
+						<SelfReviewIcon />
+						<Typography>{t('selfRating')}</Typography>
+					</Box>
 					<FormControlLabel
 						control={
 							<Switch
@@ -131,14 +138,21 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								checked={Boolean(performanceFormData.isSelfRatingPercentage)}
 							/>
 						}
-						label={t('scoreConsidered')}
+						label={''}
 					/>
-					<Box className='setting-des'>
+				</Box>
+				<Box className='setting-user-action'>
+					<Box className='setting-des perform-txt-field'>
 						{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
 						<TextField
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
+							label={
+								<>
+									<WeightIcon /> {t('Weightage')}
+								</>
+							}
 							disabled={
 								!performanceFormData?.isSelfRatingPercentage ||
 								type === 'View' ||
@@ -170,9 +184,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='helperText-bottom perform-txt-field drawer-date-field'>
-					<FormLabel id='set-a-duration' component='legend'>
+					<FormLabel
+						id='set-a-duration'
+						component='legend'
+						className={`${isDateRangeDisable(performanceFormData?.isSelfRatingPercentage) ? 'disable-label' : ''}`}
+					>
 						<CalendarIcon />
-						{t('setDuration')}
+						{t('durationLevel')}
 					</FormLabel>
 					<ReactDateRangePicker
 						type={'ContributorList'}
@@ -212,10 +230,10 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='setting-blue-box'>
 				<Box className='setting-blue-box-head'>
-					<TeamReviewIcon />
-					<Typography>{t('managerRating')}</Typography>
-				</Box>
-				<Box className='setting-user-action'>
+					<Box className='head-left'>
+						<TeamReviewIcon />
+						<Typography>{t('managerRating')}</Typography>
+					</Box>
 					<FormControlLabel
 						control={
 							<Switch
@@ -225,14 +243,21 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								checked={Boolean(performanceFormData.isManagerRatingPercentage)}
 							/>
 						}
-						label={t('scoreConsidered')}
+						label={''}
 					/>
-					<Box className='setting-des'>
+				</Box>
+				<Box className='setting-user-action'>
+					<Box className='setting-des perform-txt-field'>
 						{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
 						<TextField
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
+							label={
+								<>
+									<WeightIcon /> {t('Weightage')}
+								</>
+							}
 							disabled={
 								!performanceFormData?.isManagerRatingPercentage ||
 								type === 'View' ||
@@ -264,9 +289,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='helperText-bottom perform-txt-field drawer-date-field'>
-					<FormLabel id='set-a-duration' component='legend'>
+					<FormLabel
+						id='set-a-duration'
+						component='legend'
+						className={`${isDateRangeDisable(performanceFormData?.isManagerRatingPercentage) ? 'disable-label' : ''}`}
+					>
 						<CalendarIcon />
-						{t('setDuration')}
+						{t('durationLevel')}
 					</FormLabel>
 					<ReactDateRangePicker
 						type={'ContributorList'}
@@ -306,10 +335,10 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='setting-blue-box'>
 				<Box className='setting-blue-box-head'>
-					<Perform360Icon />
-					<Typography dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
-				</Box>
-				<Box className='setting-user-action'>
+					<Box className='head-left'>
+						<Perform360Icon />
+						<Typography dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
+					</Box>
 					<FormControlLabel
 						control={
 							<Switch
@@ -320,14 +349,21 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 								onChange={handlePerformanceReviewValueChange}
 							/>
 						}
-						label={t('scoreConsidered')}
+						label={''}
 					/>
-					<Box className='setting-des'>
+				</Box>
+				<Box className='setting-user-action'>
+					<Box className='setting-des perform-txt-field'>
 						{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
 						<TextField
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
+							label={
+								<>
+									<WeightIcon /> {t('Weightage')}
+								</>
+							}
 							disabled={
 								!performanceFormData?.isThreeSixtyEnabled ||
 								type === 'View' ||
@@ -359,9 +395,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='helperText-bottom perform-txt-field drawer-date-field'>
-					<FormLabel id='set-a-duration' component='legend'>
+					<FormLabel
+						id='set-a-duration'
+						component='legend'
+						className={`${isDateRangeDisable(performanceFormData?.isThreeSixtyEnabled) ? 'disable-label' : ''}`}
+					>
 						<CalendarIcon />
-						{t('setDuration')}
+						{t('durationLevel')}
 					</FormLabel>
 					<ReactDateRangePicker
 						type={'ContributorList'}
@@ -402,20 +442,34 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 			</Box>
 			<Box className='setting-blue-box final-rating-box'>
 				<Box className='setting-blue-box-head'>
-					<FinalRatingIcon />
-					<Typography>{t('finalRatingLabel')}</Typography>
+					<Box className='head-left'>
+						<FinalRatingIcon />
+						<Typography>{t('finalRatingLabel')}</Typography>
+					</Box>
 				</Box>
 				<Box className='setting-user-action'>
 					<Typography className='equal' component={'span'} variant='h2'>
 						=
 					</Typography>
-					<FormControlLabel control={<></>} label={t('finalRatingLabel')} />
-					<Box className='setting-des'>
+					{/* <FormControlLabel
+						control={<></>}
+						label={
+							<>
+								<WeightIcon /> {t('Weightage')}
+							</>
+						}
+					/> */}
+					<Box className='setting-des perform-txt-field'>
 						{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
 						<TextField
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
+							label={
+								<>
+									<WeightIcon /> {t('Total Weightage')}
+								</>
+							}
 							disabled={true}
 							value={performanceFormData?.finalRatingPercentage || '100'}
 							name={'finalRatingPercentage'}
@@ -440,9 +494,13 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					</Box>
 				</Box>
 				<Box className='helperText-bottom perform-txt-field drawer-date-field'>
-					<FormLabel id='set-a-duration' component='legend'>
+					<FormLabel
+						id='set-a-duration'
+						component='legend'
+						className={`${isDateRangeDisable(performanceFormData?.finalRatingPercentage) ? 'disable-label' : ''}`}
+					>
 						<CalendarIcon />
-						{t('setDuration')}
+						{t('durationLevel')}
 					</FormLabel>
 					<ReactDateRangePicker
 						type={'ContributorList'}

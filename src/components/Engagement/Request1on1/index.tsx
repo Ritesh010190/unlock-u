@@ -818,6 +818,7 @@ export const Request1on1 = (props: any) => {
 						goalTypeId: task?.goalTypeId || Enums.THREE,
 						taskType: task?.taskType || Enums.THREE,
 						isCompleted: task?.isCompleted || false,
+						assignedTo: task?.assignedTo || Enums.ZERO,
 					};
 					taskCreateRequests.push(newTask);
 				});
