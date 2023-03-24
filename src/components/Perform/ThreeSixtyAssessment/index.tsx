@@ -650,13 +650,27 @@ export const ThreeSixtyList = (props: any) => {
 															  rec?.threeSixtyScore &&
 															  isThreeSixtyOpenValue ? (
 																<>
-																	<Typography>{t('doneLevel')}</Typography>
-																	<OKRButton
+																	{/* <Typography>{t('doneLevel')}</Typography> */}
+																	{/* <OKRButton
 																		className={'btn-link edit-button'}
 																		text={t('editLabel')}
 																		handleClick={(e: any) => {
 																			threeSixtyTakeAssessment(e, rec, 'edit');
 																		}}
+																	/> */}
+																	<OKRButton
+																		className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
+																		buttonType={performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null}
+																		text={t('takeAssessment')}
+																		handleClick={(e: any) => {
+																			threeSixtyTakeAssessment(e, rec, 'add');
+																		}}
+																		title={
+																			performanceCycle?.isCycleCompleted
+																				? 'Cannot take assessment as the last day for 360 assessment is over'
+																				: null
+																		}
+																		disabled={performanceCycle?.isCycleCompleted}
 																	/>
 																</>
 															) : rec?.threeSixtyStatusId === Enums.TWO &&
