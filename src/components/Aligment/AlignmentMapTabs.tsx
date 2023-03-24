@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { Box, Tab, Tabs, Badge, ListItem, ListItemAvatar, ListItemText, Avatar } from '@material-ui/core';
+import { Box, Tab, Tabs, Badge, ListItem, ListItemAvatar, ListItemText, Avatar, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
 import { BottomArrowIcon, OrgIcon } from '../../config/svg/CommonSvgIcon';
 import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
+import { OKRButton } from '../Common/OKRButton';
 
 export const AlignmentMapTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -64,7 +65,15 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 					}
 					{...a11yProps(1)}
 				/>
+				<OKRButton handleClick={handleClick} className={'tabs-team-btn'} text={<>{t('TeamOkrsLabel')}
+							<span className='arrowIcon' >
+								<BottomArrowIcon />
+							</span></>}
+				 />
 			</Tabs>
+			
+
+			
 			<PopperMenu
 				anchorEl={anchorEl}
 				open={open}
@@ -75,14 +84,14 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 				{...props}
 				children={
 					<>
-						<ListItem id='all-teams'>
+						{/* <ListItem id='all-teams'>
 							<ListItemAvatar>
 								<Avatar className='all-team team-avatar-small'>
 									<OrgIcon />
 								</Avatar>
 							</ListItemAvatar>
 							<ListItemText primary={'All Teams'} />
-						</ListItem>
+						</ListItem> */}
 						{organisations.map((item: any) => {
 							return (
 								<ListItem
@@ -112,7 +121,14 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 											</Avatar>
 										)}
 									</ListItemAvatar>
-									<ListItemText primary={item.teamName} />
+									{item.teamName && item.teamName.length > 25 ? (
+										<Tooltip arrow title={item?.teamName} aria-label='Teams'>
+											<Typography >{item?.teamName.substring(0, 25)}...</Typography>
+										</Tooltip>
+									) : (
+										<Typography >{item?.teamName || ''}</Typography>
+									)}
+									
 								</ListItem>
 							);
 						})}
