@@ -823,21 +823,31 @@ export const TeamsAssessment = (props: any) => {
 																						</>
 																					) : (
 																						<OKRButton
-																							className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
+																							className={`${
+																								performanceCycle?.isCycleCompleted ||
+																								(!teamAssessmentResponse?.isManagerRatingEnabled && 'grey-btn')
+																							} btn-link`}
 																							text={t('takeAssessment')}
 																							buttonType={
-																								performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.isManagerRatingEnabled
+																									? 'disableButtonTooltip'
+																									: null
 																							}
 																							handleClick={(e: any) => {
 																								teamTakeAssessment(e, user);
 																							}}
 																							icon={''}
 																							title={
-																								performanceCycle?.isCycleCompleted
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.isManagerRatingEnabled
 																									? 'Cannot take assessment as the performance cycle is over'
 																									: null
 																							}
-																							disabled={performanceCycle?.isCycleCompleted || !teamAssessmentResponse?.isManagerRatingEnabled}
+																							disabled={
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.isManagerRatingEnabled
+																							}
 																						/>
 																					)}
 																				</>
@@ -851,7 +861,7 @@ export const TeamsAssessment = (props: any) => {
 																					{user?.threeSixtyScore > 0 ? (
 																						<Typography>{user?.threeSixtyScore}</Typography>
 																					) : user?.threeSixtyScore === 0 && user?.nomineeTotalCount > 0 ? (
-																						'--'
+																						<Typography>--</Typography>
 																					) : (
 																						<OKRButton
 																							className={'btn-link'}
@@ -911,15 +921,27 @@ export const TeamsAssessment = (props: any) => {
 																									teamTakeAssessment(e, user, true);
 																								}}
 																								className={`${
-																									performanceCycle?.isCycleCompleted && 'grey-btn'
+																									performanceCycle?.isCycleCompleted ||
+																									(!teamAssessmentResponse?.isFinalRatingEnabled && 'grey-btn')
 																								} btn-link`}
 																								text={t('takeFinalAssessment')}
 																								buttonType={
-																									performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null
+																									performanceCycle?.isCycleCompleted ||
+																									!teamAssessmentResponse?.isFinalRatingEnabled
+																										? 'disableButtonTooltip'
+																										: null
 																								}
 																								icon={''}
-																								title={'Cannot take assessment as the performance cycle is over'}
-																								disabled={performanceCycle?.isCycleCompleted || !teamAssessmentResponse?.isFinalRatingEnabled}
+																								title={
+																									performanceCycle?.isCycleCompleted ||
+																									!teamAssessmentResponse?.isFinalRatingEnabled
+																									? 'Cannot take assessment as the performance cycle is over'
+																										: null
+																								}
+																								disabled={
+																									performanceCycle?.isCycleCompleted ||
+																									!teamAssessmentResponse?.isFinalRatingEnabled
+																								}
 																							/>
 																						) : (
 																							<Box className='text-wrap-box'>
