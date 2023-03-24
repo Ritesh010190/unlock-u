@@ -246,6 +246,7 @@ const AlignmentMapChart = (props) => {
 								id='user-src-field'
 								placeholder={t('searchPeopleText')}
 								fullWidth
+								autoComplete='off'
 								//value={searchValue}
 								InputProps={{
 									startAdornment: (
