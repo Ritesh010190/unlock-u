@@ -129,7 +129,7 @@ const AlignmentMapChart = (props) => {
 	const handleClose = () => setCardShow(false);
 
 	useEffect(() => {
-		if (props.tabMainValue === 7) {
+		if (props.tabMainValue === 5) {
 			const myElement = document.getElementById('okr-app');
 			myElement.classList.add('alignment-map-main');
 			return () => {

@@ -2394,17 +2394,18 @@ export const OkrListing: React.FC<any> = (props) => {
 
 							<OkrTabPanel value={tabValue} index={5}>
 								<Box className='pad-container'>
-									<AlignmentMap
+									{/* <AlignmentMap
 										directReportFilter={directReportFilter}
 										userDetail={userDetail}
 										year={year}
 										cycleId={cycleId}
 										{...props}
-									/>
+									/> */}
+									<AlignmentRoot tabMainValue={tabValue} />
 								</Box>
 							</OkrTabPanel>
 
-							<OkrTabPanel value={tabValue} index={6}>
+							{/* <OkrTabPanel value={tabValue} index={6}>
 								<Box className='pad-container'>
 									<POC {...props} isOrgDashboard={true} />
 								</Box>
@@ -2414,7 +2415,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								<Box className='pad-container'>
 									<AlignmentRoot tabMainValue={tabValue} />
 								</Box>
-							</OkrTabPanel>
+							</OkrTabPanel> */}
 						</>
 					)}
 				</Box>
