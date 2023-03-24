@@ -69,7 +69,7 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 		}
 	};
 	return (
-		<Box className='pad-container'>
+		<Box >
 			<AlignmentMapChart loadTeamData={loadTeamData} organisations={organisations} completeData={treeData} data={treeData} />
 		</Box>
 	);

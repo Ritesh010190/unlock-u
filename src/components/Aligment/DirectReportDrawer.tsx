@@ -12,20 +12,9 @@ export const DirectReportDrawer: React.FC<any> = (props) => {
 		<Box className='drawer-inner-content'>
 			<Box className='drawer-content-panel'>
 				<Box className='alignment-dr-wrapper'>
-					<GlobalSearch
-						{...props}
-						module={'myGoal'}
-						fetchCycleUsers={true}
-						customClass={'user-quick-search-type2'}
-						placeHolderText={t('searchPeopleText')}
-						//onSelectedUser={onSelectedUser}
-						customId={'alignment-map-src'}
-						//showApiMsgs={showApiMsgs}
-						//userDetail={userDetail}
-					/>
 					<Box className='reportees-members'>
 						<>
-							<Typography variant='h5'>{t('myTeamLabel')}</Typography>
+							<Typography variant='h5'>{t('Direct Reportees')}</Typography>
 
 							<List component='ul' disablePadding className='reportees-members-list'>
 								<ListItem className={''}>
@@ -43,6 +32,26 @@ export const DirectReportDrawer: React.FC<any> = (props) => {
 								</ListItem>
 							</List>
 						</>
+						<Box className='other-member-section'>
+							<Typography variant='h5' className='other-member-head'>
+								<span>{t('Recent Searches')}</span>
+							</Typography>
+						</Box>
+						<List component='ul' disablePadding className='reportees-members-list'>
+							<ListItem className={''}>
+								<Box className='user-info user-info-ellipsis'>
+									<Box className='user-img'>
+										<Avatar className='user-avatar' key={`user-avtar`}>
+											SG
+										</Avatar>
+									</Box>
+									<Box className='user-info-details'>
+										<Typography variant='h4'>{`Smrita Gupta`} </Typography>
+										<Typography variant='subtitle2'>{'Software Dev'}</Typography>
+									</Box>
+								</Box>
+							</ListItem>
+						</List>
 
 						<Box className='no-record'>
 							<Typography variant='h2'>No Direct Reportees</Typography>

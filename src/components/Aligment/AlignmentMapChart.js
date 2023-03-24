@@ -8,6 +8,7 @@ import {
 	Avatar,
 	List,
 	ListItem,
+	ClickAwayListener,
 } from '@material-ui/core';
 import { OrgChart } from './TreeC10';
 import { Checkbox } from '@material-ui/core';
@@ -24,6 +25,8 @@ import { BackArrow } from '../../config/svg/GlobalSvg';
 import { TeamIcon } from '../../config/svg/MyGoalSvg';
 import { OKRDrawer } from '../Common/OKRDrawer';
 import { DirectReportDrawer } from './DirectReportDrawer';
+import noRecordFound from '../../images/search-placeholder.svg';
+import { AnimatedIcon } from '../Common/AnimatedIcon';
 
 const styles = {
 	orgChart: {
@@ -42,6 +45,8 @@ const AlignmentMapChart = (props) => {
 	const [treeData, setTreeData] = useState({ ...defaultDataValue });
 	const [tabValue, setTabValue] = useState(0);
 	const [openCFR, setOpenCFR] = useState(false);
+	const [open, setOpen] = useState(false);
+
 	let chart;
 
 	useEffect(() => {
@@ -181,7 +186,7 @@ const AlignmentMapChart = (props) => {
 	const handleTabChange = (event, newValue) => {
 		setTabValue(newValue);
 		if (newValue === 0) {
-			loadTeamData({teamId: 0})
+			loadTeamData({ teamId: 0 });
 		}
 	};
 	const handleAlignmentDrOpen = (event) => {
@@ -189,6 +194,10 @@ const AlignmentMapChart = (props) => {
 	};
 	const handleAlignmentDrDrawerClose = (event) => {
 		setOpenCFR(false);
+	};
+
+	const handleClickAway = () => {
+		setOpen(false);
 	};
 	return (
 		<>
@@ -230,22 +239,78 @@ const AlignmentMapChart = (props) => {
 							label={t('teamLabel')}
 						/>
 					</Box>
-					<Box className='user-search'>
-						<TextField
-							className='search-text-field'
-							id='user-src-field'
-							placeholder={t('searchPeopleText')}
-							fullWidth
-							//value={searchValue}
-							InputProps={{
-								startAdornment: (
-									<InputAdornment position='start'>
-										<SearchIcon />
-									</InputAdornment>
-								),
-							}}
-						/>
-					</Box>
+					<ClickAwayListener onClickAway={handleClickAway}>
+						<Box className='user-search'>
+							<TextField
+								className='search-text-field'
+								id='user-src-field'
+								placeholder={t('searchPeopleText')}
+								fullWidth
+								//value={searchValue}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											<SearchIcon />
+										</InputAdornment>
+									),
+								}}
+								inputProps={{ onClick: () => setOpen((prev) => !prev) }}
+							/>
+							{open && (
+								<Box className='recent-src-dropdown rbt-menu dropdown-menu'>
+									<List>
+										<ListItem>
+											<Box className='user-info'>
+												<Box className='user-img'>
+													<Avatar className='avatar-default' key={`user-icon-`}>
+														SG
+													</Avatar>
+												</Box>
+												<Box className='user-info-details'>
+													<Typography variant='h4'>Smrita Gupta</Typography>
+													<Typography variant='subtitle2'>{'smrita.gupta@unclockokr.com'}</Typography>
+												</Box>
+											</Box>
+										</ListItem>
+										<ListItem>
+											<Box className='user-info'>
+												<Box className='user-img'>
+													<Avatar className='avatar-default' key={`user-icon-`}>
+														SG
+													</Avatar>
+												</Box>
+												<Box className='user-info-details'>
+													<Typography variant='h4'>Smrita Gupta</Typography>
+													<Typography variant='subtitle2'>{'smrita.gupta@unclockokr.com'}</Typography>
+												</Box>
+											</Box>
+										</ListItem>
+									</List>
+									<Box className='search-find'>
+										<Typography>Searching....</Typography>
+									</Box>
+									<Box className='search-no-record-global'>
+										<Box className='no-record-message'>
+											<Typography variant='h2' component='h2'>
+												{t('CommonOOPS')}
+											</Typography>
+											<Typography variant='h6' className='no-sentence-case'>
+												{t('globalSearchNoRecord')}
+											</Typography>
+
+											<AnimatedIcon
+												className=''
+												width='230'
+												type='image/svg+xml'
+												alt={t('globalSearchNoRecord')}
+												imagePath={noRecordFound}
+											/>
+										</Box>
+									</Box>
+								</Box>
+							)}
+						</Box>
+					</ClickAwayListener>
 					<Box className='al-map-direct-rpt'>
 						<OKRButton
 							icon={<TeamIcon />}
