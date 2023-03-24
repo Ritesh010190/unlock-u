@@ -198,9 +198,9 @@ export const ThreeSixtyList = (props: any) => {
 		setThreeSixtyAssessmentUserList(nomineeDetails && nomineeDetails.length ? [...nomineeDetails] : []);
 		let findDisabled =
 			nomineeDetails && nomineeDetails.length
-				? [...nomineeDetails].find((item: any) => item.threeSixtyStatusId !== Enums.ONE)
-				: null;
-		setShowNote(findDisabled ? true : false);
+				? [...nomineeDetails].filter((item: any) => item.threeSixtyStatusId !== Enums.ONE)
+				: [];
+		setShowNote(findDisabled?.length > 0 && findDisabled?.length !== nomineeDetails?.length ? true : false);
 		setThreeSixtyRoleList(performanceRoleEmployeeResponse);
 		setIsOkrProgressPercentageValue(isOkrProgressPercentage);
 		setIsThreeSixtyEnabledValue(isThreeSixtyEnabled);
@@ -281,7 +281,7 @@ export const ThreeSixtyList = (props: any) => {
 			(item: any) => item.isChecked && item.threeSixtyStatusId === Enums.ONE
 		);
 		let checkableItems = threeSixtyAssessmentUserList.filter((item: any) => item.threeSixtyStatusId === Enums.ONE);
-		if (findChecked.length === checkableItems.length) {
+		if (checkableItems.length > 0 && findChecked.length === checkableItems.length) {
 			return true;
 		} else {
 			return false;
