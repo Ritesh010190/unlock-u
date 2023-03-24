@@ -203,7 +203,12 @@ export const AssessmentHeader = (props: any) => {
 				)}
 				<Box
 					className={`assessment-box assessment-box-type-1 ${
-						props.fromTeamAssessment || (!props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
+						props.fromTeamAssessment ||
+						(!props.fromTeamAssessment &&
+							employeeAssessmentResponse.isManagerAssessmentDone &&
+							props.showManagerEvaluation)
+							? 'active'
+							: 'disable-box'
 					}`}
 					onClick={() => {
 						!props.fromTeamAssessment &&
@@ -241,22 +246,34 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
 					</Box>
 				</Box>
-				{!employeeAssessmentResponse.isThreeSixtyEnabled && <Box className={`assessment-box assessment-box-type-1`}>
-					<Box className='box-head'>
-						<Assessment360DegreeIcon />
-						<Typography variant='h2'>- -</Typography>
+				{employeeAssessmentResponse.isThreeSixtyEnabled && (
+					<Box className={`assessment-box assessment-box-type-1`}>
+						<Box className='box-head'>
+							<Assessment360DegreeIcon />
+							<Typography variant='h2'>
+								{employeeAssessmentResponse.isThreeSixtyEnabled
+									? employeeAssessmentResponse.threeSixtyScore
+									: '- -'}
+							</Typography>
+						</Box>
+						{employeeAssessmentResponse?.nomineeTotalCount > 0 ? (
+							<Box className='box-setting-des'>
+								<Typography variant='h6' className='font-weight-normal'>
+									{employeeAssessmentResponse?.nomineeApproveCount}/{employeeAssessmentResponse?.nomineeTotalCount}{' '}
+									Assessed{' '}
+								</Typography>
+							</Box>
+						) : (
+							<Box className='box-setting-des'>
+								<Typography variant='h6' className='font-weight-normal'></Typography>
+							</Box>
+						)}
+						<Box className='box-content'>
+							<Typography variant='h5' dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
+							<Typography variant='h6'>{t('assessment360degreeDes')}</Typography>
+						</Box>
 					</Box>
-					{employeeAssessmentResponse?.nomineeTotalCount > 0 ? <Box className='box-setting-des'>
-						<Typography variant='h6' className='font-weight-normal'>
-						{employeeAssessmentResponse?.nomineeApproveCount}/{employeeAssessmentResponse?.nomineeTotalCount} Assessed						</Typography>
-					</Box> : <Box className='box-setting-des'>
-						<Typography variant='h6' className='font-weight-normal'></Typography>
-					</Box>}
-					<Box className='box-content'>
-						<Typography variant='h5' dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
-						<Typography variant='h6'>{t('assessment360degreeDes')}</Typography>
-					</Box>
-				</Box>}
+				)}
 				{employeeAssessmentResponse?.isOkrProgressPercentage ? (
 					<Box className='assessment-box assessment-box-type-2 disable-box'>
 						<Box className='box-head'>

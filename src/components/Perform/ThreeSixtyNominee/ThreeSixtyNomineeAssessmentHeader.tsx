@@ -160,8 +160,8 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 			<Box className='assessment-area-top-left'>
 				{employeeAssessmentResponse?.isSelfRatingPercentage ? (
 					<Box
-						className={`assessment-box assessment-box-type-1 ${
-							!props.fromTeamAssessment || (props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
+						className={`assessment-box assessment-box-type-1 disable-box ${
+							!props.fromTeamAssessment || (props.fromTeamAssessment && props.showManagerEvaluation) ? 'disable-box' : ''
 						}`}
 						/*onClick={() => {
 							props.fromTeamAssessment &&
@@ -241,12 +241,12 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
 					</Box>
 				</Box>
-				{!employeeAssessmentResponse.isThreeSixtyEnabled && (
+				{employeeAssessmentResponse.isThreeSixtyEnabled && (
 					<Box className={`assessment-box assessment-box-type-1 active`}>
 						<Box className='box-head'>
 							<Assessment360DegreeIcon />
 							<Typography variant='h2'>
-								{employeeAssessmentResponse.threeSixtyScore ? employeeAssessmentResponse.threeSixtyScore : '- -'}
+								{employeeAssessmentResponse.isVisibleThreeSixtyCompleted && employeeAssessmentResponse.threeSixtyScore ? employeeAssessmentResponse.threeSixtyScore : '- -'}
 							</Typography>
 						</Box>
 						<Box className='box-setting-des'>
