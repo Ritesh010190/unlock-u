@@ -171,7 +171,7 @@ export const ThreeSixtyAssessment = (props: any) => {
 			const response: any = await dispatch(saveSelfAssessment(requestPayload));
 			if (response && response?.status === Enums.STATUS_SUCCESS) {
 				if (!saveLater) {
-					enqueueSnackbar(`${t('selfAssessmentSaved')}`, {
+					enqueueSnackbar(`${t('threeSixtyAssessmentSaved')}`, {
 						variant: 'success',
 						autoHideDuration: 5000,
 					});
@@ -453,7 +453,7 @@ export const ThreeSixtyAssessment = (props: any) => {
 									</Box>
 									{employeeAssessmentQuestionsDetails &&
 									employeeAssessmentQuestionsDetails.length &&
-									assessmentType === 'add' ? (
+									(assessmentType === 'add' || assessmentType === 'edit') ? (
 										<Box className='assessment-footer-action'>
 											<OKRButton
 												handleClick={(e) => handleSubmitAssessment(true)}
@@ -472,21 +472,22 @@ export const ThreeSixtyAssessment = (props: any) => {
 												buttonType={'disableButtonTooltip'}
 											/>
 										</Box>
-									) : employeeAssessmentQuestionsDetails &&
-									  employeeAssessmentQuestionsDetails.length &&
-									  assessmentType === 'edit' &&
-									  canEdit ? (
-										<>
-											<OKRButton
-												handleClick={(e) => handleSubmitAssessment(false)}
-												className='btn-primary'
-												id={'btn-save'}
-												text={'Submit'}
-												disabled={!isFormEdited || checkButtonIsDisabled() || buttonDisabled}
-												buttonType={'disableButtonTooltip'}
-											/>
-										</>
 									) : (
+										// employeeAssessmentQuestionsDetails &&
+										//   employeeAssessmentQuestionsDetails.length &&
+										//   assessmentType === 'edit' &&
+										//   canEdit ? (
+										// 	<>
+										// 		<OKRButton
+										// 			handleClick={(e) => handleSubmitAssessment(false)}
+										// 			className='btn-primary'
+										// 			id={'btn-save'}
+										// 			text={'Submit'}
+										// 			disabled={!isFormEdited || checkButtonIsDisabled() || buttonDisabled}
+										// 			buttonType={'disableButtonTooltip'}
+										// 		/>
+										// 	</>
+										// ) :
 										<></>
 									)}
 								</Box>

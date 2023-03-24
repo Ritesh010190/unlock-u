@@ -242,7 +242,7 @@ export const MultipleThreeSixtyAssessment = (props: any) => {
 				handleBack();
 				getTeamAssessList();
 				if (type === 'submit') {
-					enqueueSnackbar(`${t('managerAssessmentSaved')}`, {
+					enqueueSnackbar(`${t('threeSixtyAssessmentSaved')}`, {
 						variant: 'success',
 						autoHideDuration: 5000,
 					});
