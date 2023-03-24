@@ -27,6 +27,7 @@ import { OKRDrawer } from '../Common/OKRDrawer';
 import { DirectReportDrawer } from './DirectReportDrawer';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
+import AlignmentImage from '../../images/alignment-bg.svg';
 
 const styles = {
 	orgChart: {
@@ -64,14 +65,14 @@ const AlignmentMapChart = (props) => {
 	const handleClose = () => setCardShow(false);
 
 	useEffect(() => {
-		if (props.tabValue === 7) {
+		if (props.tabMainValue === 7) {
 			const myElement = document.getElementById('okr-app');
 			myElement.classList.add('alignment-map-main');
 			return () => {
 				myElement.classList.remove('alignment-map-main');
 			};
 		}
-	}, [props.tabValue]);
+	}, [props.tabMainValue]);
 
 	const renderTree = () => {
 		if (treeData.data && treeData.data.length > 0 && d3Container.current) {
@@ -340,6 +341,35 @@ const AlignmentMapChart = (props) => {
 						</Box>
 					)}
 					<div style={styles.orgChart} ref={d3Container}></div>
+					{/* panding status */}
+					{/* <Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography>{t('loading')}</Typography>
+						</Box>
+					</Box> */}
+					{/* //else pa */}
+					{/* <Box className='welcome-content'>
+						<Box textAlign='center'>
+							<AnimatedIcon
+								className=''
+								width='440'
+								type='image/svg+xml'
+								alt='WelcomeImage'
+								imagePath={AlignmentImage}
+							/>
+							{prevCycleMsg ? (
+								<>
+									<Typography variant='h2'>{t('NoRecord')}</Typography>
+									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+								</>
+							) : (
+								<>
+									<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+									<Typography>{t('myGoalNoDataMsg2')}</Typography>
+								</>
+							)}
+						</Box>
+					</Box> */}
 				</AlignmentMapTabPanel>
 				<AlignmentMapTabPanel value={tabValue} index={1}>
 					{treeData.screenLevel !== 1 && (
@@ -356,6 +386,35 @@ const AlignmentMapChart = (props) => {
 						</Box>
 					)}
 					<div style={styles.orgChart} ref={d3Container}></div>
+					{/* panding status */}
+					{/* <Box className='welcome-content'>
+						<Box textAlign='center'>
+							<Typography>{t('loading')}</Typography>
+						</Box>
+					</Box> */}
+					{/* //else pa */}
+					{/* <Box className='welcome-content'>
+						<Box textAlign='center'>
+							<AnimatedIcon
+								className=''
+								width='440'
+								type='image/svg+xml'
+								alt='WelcomeImage'
+								imagePath={AlignmentImage}
+							/>
+							{prevCycleMsg ? (
+								<>
+									<Typography variant='h2'>{t('NoRecord')}</Typography>
+									<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+								</>
+							) : (
+								<>
+									<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+									<Typography>{t('myGoalNoDataMsg2')}</Typography>
+								</>
+							)}
+						</Box>
+					</Box> */}
 				</AlignmentMapTabPanel>
 			</Box>
 			<Box class='scroll-drag-info alignment-map-scroll-info'>

@@ -44,19 +44,14 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
 	};
-	const handleClose = (teamId= 0) => {
+	const handleClose = (teamId = 0) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
 	return (
 		<>
 			<Tabs className='okr-tabs okr-tabs-space' value={tabValue} onChange={handleTabChange} aria-label='OKR Tabs'>
-				<Tab
-					className={`not-filled-icon`}
-					//icon={<ObjectiveIcon />}
-					label={t('myOkrsLabel')}
-					{...a11yProps(0)}
-				/>
+				<Tab className={`not-filled-icon`} label={t('myOkrsLabel')} {...a11yProps(0)} />
 				<Tab
 					//icon={<TeamIcon />}
 					label={
@@ -90,7 +85,14 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 						</ListItem>
 						{organisations.map((item: any) => {
 							return (
-								<ListItem key={''} id={`leading-teams-`} onClick={() => {loadTeamData(item); handleClose();}}>
+								<ListItem
+									key={''}
+									id={`leading-teams-`}
+									onClick={() => {
+										loadTeamData(item);
+										handleClose();
+									}}
+								>
 									<ListItemAvatar>
 										{item.teamLogo ? (
 											<Avatar src={item.teamLogo} className='team-avatar-smaller' />
