@@ -451,21 +451,25 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 					<Typography className='equal' component={'span'} variant='h2'>
 						=
 					</Typography>
-					<FormControlLabel control={<></>} label={t('finalRatingLabel')} />
-					<Box className='setting-des'>
+					{/* <FormControlLabel
+						control={<></>}
+						label={
+							<>
+								<WeightIcon /> {t('Weightage')}
+							</>
+						}
+					/> */}
+					<Box className='setting-des perform-txt-field'>
 						{/* <Typography variant='h6'>{t('scoreFinalAssessment')}</Typography> */}
 						<TextField
 							fullWidth
 							className='helperText-bottom'
 							placeholder={t('percentScore')}
-							// label={
-							// 	<>
-							// 		<Typography className='equal' component={'span'} variant='h2'>
-							// 			=
-							// 		</Typography>
-							// 		{t('finalRatingLabel')}
-							// 	</>
-							// }
+							label={
+								<>
+									<WeightIcon /> {t('Total Weightage')}
+								</>
+							}
 							disabled={true}
 							value={performanceFormData?.finalRatingPercentage || '100'}
 							name={'finalRatingPercentage'}
