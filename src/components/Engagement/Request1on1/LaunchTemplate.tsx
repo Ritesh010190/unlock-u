@@ -340,11 +340,12 @@ export const LaunchTemplate = (props: any) => {
 				? openLaunchForm?.details?.requestedFrom
 				: openLaunchForm?.details?.requestedTo
 			: userDetail?.employeeId;
-		tasksCopy[index].assignedBy = isUserAssigned
-			? userDetail?.employeeId
-			: openLaunchForm?.details?.isReciver
-			? openLaunchForm?.details?.requestedFrom
-			: openLaunchForm?.details?.requestedTo;
+		tasksCopy[index].assignedBy =
+			isUserAssigned || tasksCopy[index].isTaskAddedNew
+				? userDetail?.employeeId
+				: openLaunchForm?.details?.isReciver
+				? openLaunchForm?.details?.requestedFrom
+				: openLaunchForm?.details?.requestedTo;
 		tasksCopy[index].assignedByEmailId = isUserAssigned ? openLaunchForm?.details?.emailId : userDetail?.emailId;
 		tasksCopy[index].assignedByImagePath = isUserAssigned ? openLaunchForm?.details?.imagePath : userDetail?.imagePath;
 		tasksCopy[index].assignedByFirstName = isUserAssigned ? openLaunchForm?.details?.firstName : userDetail?.firstName;
@@ -482,7 +483,6 @@ export const LaunchTemplate = (props: any) => {
 						<Box className='user-col'>
 							<Box className='user-info v-center'>
 								<Box className='user-img'>
-									{/* <Avatar className='avatar-default'>SG</Avatar> */}
 									{Boolean(userDetail?.imagePath) ? (
 										<Avatar
 											className='avatar-default'
@@ -499,20 +499,11 @@ export const LaunchTemplate = (props: any) => {
 									</Typography>
 								</Box>
 								<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
-								{/* <Typography variant='h6'>
-								Last updated:{' '}
-								{formDetails?.updatedOn
-									? getMonthDateYear(formDetails?.updatedOn)
-									: formDetails?.createdOn
-									? getMonthDateYear(formDetails?.createdOn)
-									: ''}
-							</Typography> */}
 							</Box>
 						</Box>
 						<Box className='user-col'>
 							<Box className='user-info v-center'>
 								<Box className='user-img'>
-									{/* <Avatar className='avatar-default'>SG</Avatar> */}
 									{Boolean(openLaunchForm?.details?.imagePath) ? (
 										<Avatar
 											className='avatar-default'
@@ -528,15 +519,6 @@ export const LaunchTemplate = (props: any) => {
 										{openLaunchForm?.details?.firstName || ''} {openLaunchForm?.details?.lastName || ''}
 									</Typography>
 								</Box>
-
-								{/* <Typography variant='h6'>
-								Last updated:{' '}
-								{formDetails?.updatedOn
-									? getMonthDateYear(formDetails?.updatedOn)
-									: formDetails?.createdOn
-									? getMonthDateYear(formDetails?.createdOn)
-									: ''}
-							</Typography> */}
 							</Box>
 						</Box>
 					</Box>
