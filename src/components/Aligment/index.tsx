@@ -14,7 +14,7 @@ import { getMyTeamDetails } from '../../action/myGoal';
 import { Enums } from '../../config/enums';
 
 export const AlignmentRoot: React.FC<any> = (props: any) => {
-	const { children, value, index, ...other } = props;
+	const { children, value, index, tabMainValue, ...other } = props;
 	const dispatch = useDispatch();
 	let userDetail = getUserDetails();
 	const year = getLocalStorageItem('currentYear' || 'year') || null;
@@ -42,8 +42,8 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 		}
 	}, [alignDataResult]);
 	const loadTeamData = (team: any) => {
-		getAlignment(team.teamId)
-	}
+		getAlignment(team.teamId);
+	};
 	const getAlignment = (teamId = 0) => {
 		dispatch(getAlignmentApiCall(`empId=${userDetail?.employeeId}&cycle=${cycleId}&teamId=${teamId}`));
 	};
@@ -69,8 +69,14 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 		}
 	};
 	return (
-		<Box >
-			<AlignmentMapChart loadTeamData={loadTeamData} organisations={organisations} completeData={treeData} data={treeData} />
+		<Box>
+			<AlignmentMapChart
+				loadTeamData={loadTeamData}
+				organisations={organisations}
+				completeData={treeData}
+				data={treeData}
+				tabMainValue={tabMainValue}
+			/>
 		</Box>
 	);
 };

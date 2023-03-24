@@ -8,6 +8,9 @@
 	.wrapper {
 		padding-bottom: 0px;
 	}
+	.wrapper-container {
+		padding-bottom: 10px;
+	}
 }
 /**alignment chart head css start here**/
 .alignment-chart-head {
@@ -28,7 +31,8 @@
 	.col-left {
 		.okr-tabs {
 			min-height: 50px !important;
-			.MuiTab-root {
+			.MuiTab-root,
+			.tabs-team-btn {
 				font-size: $font-size-h5;
 				line-height: $line-height3;
 				font-weight: normal;
@@ -47,6 +51,27 @@
 							stroke-width: 2px;
 							stroke: $color-primary2;
 						}
+					}
+				}
+			}
+			.tabs-team-btn {
+				margin: 0 0.5em;
+				position: relative;
+				.MuiTouchRipple-root {
+					display: none;
+				}
+				&:hover {
+					background: none;
+				}
+				&.active {
+					&::after {
+						content: '';
+						width: 100%;
+						height: 3px;
+						position: absolute;
+						left: 0;
+						bottom: 0;
+						border-bottom: 3px solid $color-primary1;
 					}
 				}
 			}
