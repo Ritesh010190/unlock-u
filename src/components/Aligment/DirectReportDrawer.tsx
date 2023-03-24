@@ -7,7 +7,14 @@ import { AnimatedIcon } from '../Common/AnimatedIcon';
 import NotesImg from '../../images/no-direct-reportees.svg';
 
 export const DirectReportDrawer: React.FC<any> = (props) => {
-	const { recentSearchUserList, directReportList, RenderUserAvatar, RenderUserName, RenderEmailAddress } = props;
+	const {
+		recentSearchUserList,
+		directReportList,
+		RenderUserAvatar,
+		RenderUserName,
+		RenderEmailAddress,
+		handleRecentSearchItemClick,
+	} = props;
 	const { t } = useTranslation();
 
 	return (
@@ -21,7 +28,7 @@ export const DirectReportDrawer: React.FC<any> = (props) => {
 							{directReportList && directReportList.length ? (
 								<List component='ul' disablePadding className='reportees-members-list'>
 									{[...directReportList].map((rec: any) => (
-										<ListItem className={''}>
+										<ListItem className={''} onClick={(event: any) => handleRecentSearchItemClick(event, rec)}>
 											<Box className='user-info user-info-ellipsis'>
 												<Box className='user-img'>
 													<RenderUserAvatar rec={rec} />
@@ -59,7 +66,7 @@ export const DirectReportDrawer: React.FC<any> = (props) => {
 								</Box>
 								<List component='ul' disablePadding className='reportees-members-list'>
 									{[...recentSearchUserList].map((rec: any) => (
-										<ListItem className={''}>
+										<ListItem className={''} onClick={(event: any) => handleRecentSearchItemClick(event, rec)}>
 											<Box className='user-info user-info-ellipsis'>
 												<Box className='user-img'>
 													<RenderUserAvatar rec={rec} />

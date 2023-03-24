@@ -68,6 +68,7 @@ const AlignmentMapChart = (props) => {
 		e.stopPropagation();
 		console.log('handleRecentSearchItemClick ===> ', record);
 		handleClickAway();
+		handleAlignmentDrDrawerClose(e);
 	};
 	const RenderUserAvatar = ({ rec, className }) => {
 		return rec?.imagePath ? (
@@ -497,6 +498,7 @@ const AlignmentMapChart = (props) => {
 							RenderUserAvatar={RenderUserAvatar}
 							RenderUserName={RenderUserName}
 							RenderEmailAddress={RenderEmailAddress}
+							handleRecentSearchItemClick={handleRecentSearchItemClick}
 						/>
 					}
 					moreButton={false}
