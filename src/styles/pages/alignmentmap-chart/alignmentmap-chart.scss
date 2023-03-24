@@ -537,6 +537,28 @@ foreignObject[class*='alignment-card-wrap_'] {
 			.reportees-members {
 				margin-top: 0px;
 			}
+			/**other member list css start here**/
+			.other-member-section {
+				margin-top: 10px;
+				.other-member-head {
+					position: relative;
+					span {
+						background: $color-white;
+						padding-right: 4px;
+						z-index: 9;
+						position: relative;
+					}
+					&::after {
+						content: '';
+						border-bottom: 2px solid $color-hover;
+						width: 100%;
+						position: absolute;
+						top: 50%;
+						left: 0px;
+						margin-top: 1px;
+					}
+				}
+			}
 		}
 	}
 }
