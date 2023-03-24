@@ -35,8 +35,9 @@ export class OrgChart {
 			data: null,
 			duration: 400,
 			setActiveNodeCentered: true,
+			activeNode: 0,
 			expandLevel: 1,
-			showLinks:true,
+			showLinks: true,
 			compact: true,
 			rootMargin: 5,
 			nodeDefaultBackground: 'none',
@@ -186,8 +187,10 @@ export class OrgChart {
 					linkParentY: (node) => node.parent.y,
 					buttonX: (node) => node.width,
 					buttonY: (node) => node.height / 2,
-					centerTransform: ({ root, rootMargin, centerY, scale, centerX }) =>
-						`translate(${rootMargin},${centerY}) scale(${scale})`,
+					centerTransform: ({ root, rootMargin, centerY, scale, centerX }) => {
+						console.log('sdfdafad');
+						return `translate(${rootMargin},${centerY}) scale(${scale})`;
+					},
 					compactDimension: {
 						sizeColumn: (node) => node.height,
 						sizeRow: (node) => node.width,
@@ -200,7 +203,10 @@ export class OrgChart {
 						}
 						return [height + siblingsMargin, width + childrenMargin];
 					},
-					zoomTransform: ({ centerY, scale }) => `translate(${0},${centerY}) scale(${scale})`,
+					zoomTransform: ({ centerY, scale }) => {
+						console.log('zoomTransform');
+						return `translate(${0},${centerY}) scale(${scale})`;
+					},
 					diagonal: this.hdiagonal.bind(this),
 					swap: (d) => {
 						const x = d.x;
@@ -234,8 +240,10 @@ export class OrgChart {
 					linkParentY: (node) => node.parent.y + node.parent.height,
 					buttonX: (node) => node.width / 2,
 					buttonY: (node) => node.height,
-					centerTransform: ({ root, rootMargin, centerY, scale, centerX }) =>
-						`translate(${centerX},${rootMargin}) scale(${scale})`,
+					centerTransform: ({ root, rootMargin, centerY, scale, centerX }) => {
+						console.log('adadadsadafsgdgkijdgjgjw');
+						return `translate(${centerX},${rootMargin}) scale(${scale})`;
+					},
 					nodeFlexSize: ({ height, width, siblingsMargin, childrenMargin, state, node, compactViewIndex }) => {
 						if (state.compact && node.flexCompactDim) {
 							const result = [node.flexCompactDim[0], node.flexCompactDim[1]];
@@ -243,7 +251,10 @@ export class OrgChart {
 						}
 						return [width + siblingsMargin, height + childrenMargin];
 					},
-					zoomTransform: ({ centerX, scale }) => `translate(${centerX},0}) scale(${scale})`,
+					zoomTransform: ({ centerX, scale }) => {
+						console.log('zoomTransform K!');
+						return `translate(${centerX},0}) scale(${scale})`;
+					},
 					diagonal: this.diagonal.bind(this),
 					swap: (d) => {},
 					nodeUpdateTransform: ({ x, y, width, height }) => `translate(${x - width / 2},${y})`,
@@ -413,7 +424,7 @@ export class OrgChart {
 			console.log('ORG CHART - Data is empty');
 			return this;
 		}
-
+		console.log(attrs.activeNode);
 		//Drawing containers
 		const container = d3.select(attrs.container);
 		const containerRect = container.node().getBoundingClientRect();
@@ -429,18 +440,23 @@ export class OrgChart {
 
 		// Calculate max node depth (it's needed for layout heights calculation)
 		calc.centerX = calc.chartWidth / 2;
-		calc.centerY = calc.chartHeight / 2;
+		calc.centerY = typeof calc.chartHeight === 'number' ? calc.chartHeight / 2 : 10;
 
 		// ******************* BEHAVIORS  **********************
 		if (attrs.firstDraw) {
 			const behaviors = {
 				zoom: null,
 			};
-
+			/*gElem.transition()
+			.duration(750)
+			.call(zoom.transform, d3.zoomIdentity);*/
 			// Get zooming function
 			behaviors.zoom = d3
 				.zoom()
-				.on('zoom', (event, d) => this.zoomed(event, d))
+				.on('zoom', (event, d) => {
+					console.log('a');
+					this.zoomed(event, d)
+				})
 				.scaleExtent(attrs.scaleExtent);
 			attrs.zoomBehavior = behaviors.zoom;
 		}
@@ -489,7 +505,6 @@ export class OrgChart {
 			tag: 'g',
 			selector: 'chart',
 		});
-
 		// Add one more container g element, for better positioning controls
 		attrs.centerG = chart.patternify({
 			tag: 'g',
@@ -517,6 +532,7 @@ export class OrgChart {
 		});
 
 		if (attrs.firstDraw) {
+			console.log(calc, calc.centerY);
 			attrs.centerG.attr('transform', () => {
 				return attrs.layoutBindings[attrs.layout].centerTransform({
 					centerX: calc.centerX,
@@ -549,6 +565,10 @@ export class OrgChart {
 			attrs.firstDraw = false;
 		}
 		//console.log('88');
+
+		chart.attr('transform', () => {
+			return '';
+		});
 		return this;
 	}
 
@@ -751,73 +771,73 @@ export class OrgChart {
 		}
 		// --------------------------  LINKS ----------------------
 		if (!hideLinks) {
-		// Get links selection
-		const linkSelection = attrs.linksWrapper.selectAll('path.link').data(links, (d) => attrs.nodeId(d.data));
+			// Get links selection
+			const linkSelection = attrs.linksWrapper.selectAll('path.link').data(links, (d) => attrs.nodeId(d.data));
 
-		// Enter any new links at the parent's previous position.
-		const linkEnter = linkSelection
-			.enter()
-			.insert('path', 'g')
-			.attr('class', 'link')
-			.attr('d', (d) => {
-				const xo = attrs.layoutBindings[attrs.layout].linkJoinX({ x: x0, y: y0, width, height });
-				const yo = attrs.layoutBindings[attrs.layout].linkJoinY({ x: x0, y: y0, width, height });
-				const o = { x: xo, y: yo };
-				return attrs.layoutBindings[attrs.layout].diagonal(o, o, o);
-			});
+			// Enter any new links at the parent's previous position.
+			const linkEnter = linkSelection
+				.enter()
+				.insert('path', 'g')
+				.attr('class', 'link')
+				.attr('d', (d) => {
+					const xo = attrs.layoutBindings[attrs.layout].linkJoinX({ x: x0, y: y0, width, height });
+					const yo = attrs.layoutBindings[attrs.layout].linkJoinY({ x: x0, y: y0, width, height });
+					const o = { x: xo, y: yo };
+					return attrs.layoutBindings[attrs.layout].diagonal(o, o, o);
+				});
 
-		// Get links update selection
-		const linkUpdate = linkEnter.merge(linkSelection);
+			// Get links update selection
+			const linkUpdate = linkEnter.merge(linkSelection);
 
-		// Styling links
-		linkUpdate.attr('fill', 'none');
+			// Styling links
+			linkUpdate.attr('fill', 'none');
 
-		// Allow external modifications
-		linkUpdate.each(attrs.linkUpdate);
+			// Allow external modifications
+			linkUpdate.each(attrs.linkUpdate);
 
-		// Transition back to the parent element position
-		linkUpdate
-			.transition()
-			.duration(attrs.duration)
-			.attr('d', (d) => {
-				const n =
-					attrs.compact && d.flexCompactDim
-						? {
-								x: attrs.layoutBindings[attrs.layout].compactLinkMidX(d, attrs),
-								y: attrs.layoutBindings[attrs.layout].compactLinkMidY(d, attrs),
-						  }
-						: {
-								x: attrs.layoutBindings[attrs.layout].linkX(d),
-								y: attrs.layoutBindings[attrs.layout].linkY(d),
-						  };
+			// Transition back to the parent element position
+			linkUpdate
+				.transition()
+				.duration(attrs.duration)
+				.attr('d', (d) => {
+					const n =
+						attrs.compact && d.flexCompactDim
+							? {
+									x: attrs.layoutBindings[attrs.layout].compactLinkMidX(d, attrs),
+									y: attrs.layoutBindings[attrs.layout].compactLinkMidY(d, attrs),
+							  }
+							: {
+									x: attrs.layoutBindings[attrs.layout].linkX(d),
+									y: attrs.layoutBindings[attrs.layout].linkY(d),
+							  };
 
-				const p = {
-					x: attrs.layoutBindings[attrs.layout].linkParentX(d),
-					y: attrs.layoutBindings[attrs.layout].linkParentY(d),
-				};
+					const p = {
+						x: attrs.layoutBindings[attrs.layout].linkParentX(d),
+						y: attrs.layoutBindings[attrs.layout].linkParentY(d),
+					};
 
-				const m =
-					attrs.compact && d.flexCompactDim
-						? {
-								x: attrs.layoutBindings[attrs.layout].linkCompactXStart(d),
-								y: attrs.layoutBindings[attrs.layout].linkCompactYStart(d),
-						  }
-						: n;
-				return attrs.layoutBindings[attrs.layout].diagonal(n, p, m);
-			});
+					const m =
+						attrs.compact && d.flexCompactDim
+							? {
+									x: attrs.layoutBindings[attrs.layout].linkCompactXStart(d),
+									y: attrs.layoutBindings[attrs.layout].linkCompactYStart(d),
+							  }
+							: n;
+					return attrs.layoutBindings[attrs.layout].diagonal(n, p, m);
+				});
 
-		// Remove any  links which is exiting after animation
-		const linkExit = linkSelection
-			.exit()
-			.transition()
-			.duration(attrs.duration)
-			.attr('d', (d) => {
-				const xo = attrs.layoutBindings[attrs.layout].linkJoinX({ x, y, width, height });
-				const yo = attrs.layoutBindings[attrs.layout].linkJoinY({ x, y, width, height });
-				const o = { x: xo, y: yo };
-				return attrs.layoutBindings[attrs.layout].diagonal(o, o);
-			})
-			.remove();
+			// Remove any  links which is exiting after animation
+			const linkExit = linkSelection
+				.exit()
+				.transition()
+				.duration(attrs.duration)
+				.attr('d', (d) => {
+					const xo = attrs.layoutBindings[attrs.layout].linkJoinX({ x, y, width, height });
+					const yo = attrs.layoutBindings[attrs.layout].linkJoinY({ x, y, width, height });
+					const o = { x: xo, y: yo };
+					return attrs.layoutBindings[attrs.layout].diagonal(o, o);
+				})
+				.remove();
 		}
 
 		// --------------------------  CONNECTIONS ----------------------
@@ -989,7 +1009,7 @@ export class OrgChart {
 											y: attrs.layoutBindings[attrs.layout].linkCompactYStart(d),
 									  }
 									: n;
-							console.log(n, p, m);
+							//console.log(n, p, m);
 							return attrs.layoutBindings[attrs.layout].diagonal(n, p, m);
 						});
 				});
@@ -1051,6 +1071,7 @@ export class OrgChart {
 			.attr('opacity', 0)
 			.duration(attrs.duration)
 			.attr('transform', ({ x, y, width, height }) => {
+				console.log('opacity: 1055');
 				return attrs.layoutBindings[attrs.layout].nodeUpdateTransform({ x, y, width, height });
 			})
 			.attr('opacity', 1);
@@ -1085,7 +1106,7 @@ export class OrgChart {
 			});
 
 		// Restyle node button circle
-		if(!hideLinks){
+		if (!hideLinks) {
 			nodeUpdate.select('.node-button-foreign-object .node-button-div').html((node) => {
 				return attrs.buttonContent({ node, state: attrs });
 			});
@@ -1406,12 +1427,13 @@ export class OrgChart {
 
 	// Zoom handler function
 	zoomed(event, d) {
+		console.log('zoomed');
 		const attrs = this.getChartState();
 		const chart = attrs.chart;
 
 		// Get d3 event's transform object
 		const transform = event.transform;
-
+		console.log(event)
 		// Store it
 		attrs.lastTransform = transform;
 
@@ -1425,6 +1447,7 @@ export class OrgChart {
 	}
 
 	zoomTreeBounds({ x0, x1, y0, y1, params = { animate: true, scale: true } }) {
+		console.log(';treebiuyhsdkf');
 		const { centerG, svgWidth: w, svgHeight: h, svg, zoomBehavior, duration, lastTransform } = this.getChartState();
 		let scaleVal = Math.min(8, 0.9 / Math.max((x1 - x0) / w, (y1 - y0) / h));
 		let identity = d3.zoomIdentity.translate(w / 2, h / 2);
@@ -1436,6 +1459,8 @@ export class OrgChart {
 			.transition()
 			.duration(params.animate ? duration : 0)
 			.call(zoomBehavior.transform, identity);
+
+		console.log('zoomTreeBounds');
 		centerG
 			.transition()
 			.duration(params.animate ? duration : 0)

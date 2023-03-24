@@ -151,6 +151,7 @@
 		@include align-items(center);
 		@include justify-content(center);
 		@include flex-direction(column);
+		margin-top: 0px !important;
 		.circle-icon {
 			border: 1.4px solid $color-border-tile;
 			background: $color-white;

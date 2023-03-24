@@ -1,15 +1,51 @@
 import * as actionTypes from './actionTypes';
-import {
-	alignmentMapAPI,
+import {getAlignmentListData,
+	
+	/*old*/alignmentMapAPI,
 	getChildByObjective,
 	getAllParentByObjective,
 	alignmentMapGraphAPI,
 	peopleMapAPI,
 	alignmentTeamMapAPI,
 	alignmentDirectsReportsMapAPI,
-	updateDueDateAPI,
+	updateDueDateAPI,/*old*/
 } from '../services/OkrService';
 import { showLoader } from './common';
+
+const fetchAlignmentDataPending = () => ({
+	type: actionTypes.FETCH_ALIGN_DATA_PENDING,
+});
+const fetchAlignmentDataCompleted = (payload) => ({
+	type: actionTypes.FETCH_ALIGN_DATA_SUCCESS,
+	payload,
+});
+const fetchAlignmentDataFailed = (error) => ({
+	type: actionTypes.FETCH_ALIGN_DATA_FAILED,
+	error,
+});
+
+export const getAlignmentApiCall = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchAlignmentDataPending());
+		return getAlignmentListData(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchAlignmentDataCompleted(response.data));
+				} else {
+					dispatch(fetchAlignmentDataFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchAlignmentDataFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+/*old code below */
 
 const fetchAlignmentPending = () => ({
 	type: actionTypes.FETCH_ALIGN_PENDING,

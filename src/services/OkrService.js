@@ -110,6 +110,7 @@ import {
 	NOMINEE_CHECK,
 	MANAGER_ACCESSOR_VIEW,
 	VALIDATE_IS_NOMINEE_DELETED,
+	GET_ALIGNMENT_LIST,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -254,4 +255,5 @@ export const saveNomineeApi = (data) => postRequest(`${ADD_NOMINEE}`, data);
 export const deleteNomineeApi = (data) => deleteRequest(`${DELETE_NOMINEE}?${data}`, data);
 export const validateNomineeApi = (data) => getRequest(`${NOMINEE_CHECK}?${data}`);
 export const ManagerNomineeApi = (data) => getRequest(`${MANAGER_ACCESSOR_VIEW}?${data}`);
+export const getAlignmentListData = (data) => getRequest(`${GET_ALIGNMENT_LIST}?${data}`);
 

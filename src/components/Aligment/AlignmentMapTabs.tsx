@@ -4,6 +4,7 @@ import { Box, Tab, Tabs, Badge, ListItem, ListItemAvatar, ListItemText, Avatar }
 import { useTranslation } from 'react-i18next';
 import { PopperMenu } from '../Admin/CommonComponent/PopperMenu';
 import { BottomArrowIcon, OrgIcon } from '../../config/svg/CommonSvgIcon';
+import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../config/utils';
 
 export const AlignmentMapTabPanel: React.FC<any> = (props: any) => {
 	const { children, value, index, ...other } = props;
@@ -35,7 +36,7 @@ function a11yProps(index: number) {
 }
 
 export const AlignmentMapTabs: React.FC<any> = (props) => {
-	const { tabValue, handleTabChange } = props;
+	const { tabValue, handleTabChange, organisations, loadTeamData } = props;
 	const { t } = useTranslation();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState<boolean>(false);
@@ -43,7 +44,7 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 		setOpen(true);
 	};
-	const handleClose = (teamId: any) => {
+	const handleClose = (teamId= 0) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
@@ -87,12 +88,32 @@ export const AlignmentMapTabs: React.FC<any> = (props) => {
 							</ListItemAvatar>
 							<ListItemText primary={'All Teams'} />
 						</ListItem>
-						<ListItem key={''} id={`leading-teams-`}>
-							<ListItemAvatar>
-								<Avatar className='team-avatar-small'>{'BC'}</Avatar>
-							</ListItemAvatar>
-							<ListItemText primary={'Bridge UI  Child'} />
-						</ListItem>
+						{organisations.map((item: any) => {
+							return (
+								<ListItem key={''} id={`leading-teams-`} onClick={() => {loadTeamData(item); handleClose();}}>
+									<ListItemAvatar>
+										{item.teamLogo ? (
+											<Avatar src={item.teamLogo} className='team-avatar-smaller' />
+										) : (
+											<Avatar
+												style={{
+													backgroundColor: getRandomBackgroundColor(item.backGroundColorCode),
+													color: getRandomColor(item.colorCode),
+												}}
+												className='team-avatar-smaller'
+											>
+												{getUserName({
+													fullName: item.teamName,
+													firstName: '',
+													lastName: '',
+												})}
+											</Avatar>
+										)}
+									</ListItemAvatar>
+									<ListItemText primary={item.teamName} />
+								</ListItem>
+							);
+						})}
 					</>
 				}
 			></PopperMenu>

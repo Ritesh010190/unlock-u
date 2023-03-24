@@ -22,6 +22,26 @@ const INITIAL_STATE = {
 
 export default function alignReducer(state = INITIAL_STATE, action) {
 	switch (action.type) {
+
+		case actionTypes.FETCH_ALIGN_DATA_PENDING:
+			return {
+				...state,
+				alignmentStatus: 'pending',
+			};
+		case actionTypes.FETCH_ALIGN_DATA_SUCCESS:
+			return {
+				...state,
+				alignmentStatus: 'success',
+				alignDataResult: action.payload.entityList,
+			};
+		case actionTypes.FETCH_ALIGN_DATA_FAILED:
+			return {
+				...state,
+				alignmentStatus: 'error',
+			};
+		
+/**old below */
+
 		case actionTypes.FETCH_ALIGN_PENDING:
 			return {
 				...state,
