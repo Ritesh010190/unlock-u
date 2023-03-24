@@ -825,7 +825,9 @@ export const TeamsAssessment = (props: any) => {
 																						<OKRButton
 																							className={`${
 																								performanceCycle?.isCycleCompleted ||
-																								(!teamAssessmentResponse?.isManagerRatingEnabled && 'grey-btn')
+																								!teamAssessmentResponse?.isManagerRatingEnabled
+																									? 'grey-btn'
+																									: ''
 																							} btn-link`}
 																							text={t('takeAssessment')}
 																							buttonType={
@@ -922,7 +924,9 @@ export const TeamsAssessment = (props: any) => {
 																								}}
 																								className={`${
 																									performanceCycle?.isCycleCompleted ||
-																									(!teamAssessmentResponse?.isFinalRatingEnabled && 'grey-btn')
+																									!teamAssessmentResponse?.isFinalRatingEnabled
+																										? 'grey-btn'
+																										: ''
 																								} btn-link`}
 																								text={t('takeFinalAssessment')}
 																								buttonType={
