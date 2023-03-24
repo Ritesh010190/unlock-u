@@ -116,7 +116,7 @@ export const TeamNomineeeAssessment = (props: any) => {
 			<>
 				{employeeList && employeeList.length > 0 && (
 					<div ref={ref}>
-						<Box className='page-sub-head'>
+						<Box className='page-sub-head no-pad-bottom'>
 							<Box className='back-to-main'>
 								<Typography variant='body2' onClick={() => handleBackClicked()}>
 									<Link id='back-btn'>
@@ -156,12 +156,15 @@ export const TeamNomineeeAssessment = (props: any) => {
 								handleOneOnOneClick={handleOneOnOneClick}
 							/>
 						)}
-						<Box className='page-sub-head'>
-							<Typography variant='h5' dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
+						<Box className='perform-assess-head'>
+							<Box className='perform-assess-head-left'>
+								<Typography variant='h2' dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
+								{/* <OKRButton text={'Manage'} className='btn-link' /> */}
+							</Box>
 						</Box>
 						{employeeList && employeeList.length > 0 && (
 							<Box className='perform-assess-content-area'>
-								<Box className='assessment-ques-list-area'>
+								<Box className='assessment-ques-list-area self-assessment-list'>
 									<TableContainer>
 										<Table stickyHeader>
 											<TableHead>
@@ -262,13 +265,15 @@ export const TeamNomineeeAssessment = (props: any) => {
 																											item.performanceRoleLinkedFormDetailsId && (
 																											<Box className='assessment-rating-box'>
 																												{item.ratingValue ? (
-																													<Typography variant='h6'>
+																													<Typography variant='h5'>
 																														{getPerformanceRatings(
 																															performanceRatings,
 																															item.ratingValue
 																														)}
 																													</Typography>
-																												) : '- -'}
+																												) : (
+																													<Typography variant='h5'>- -</Typography>
+																												)}
 																											</Box>
 																										)
 																								)}
@@ -323,13 +328,14 @@ export const TeamNomineeeAssessment = (props: any) => {
 																							multipleAssessResponse.map((values: any, questionIndex: number) => (
 																								<TableCell>
 																									<Box className='cell-wrap'>
-																										{values.employeeAssessmentQuestionResponse.map(
-																											(item: any, indexRating: number) =>
-																												question.performanceRoleLinkedFormDetailsId ===
-																													item.performanceRoleLinkedFormDetailsId && (
-																														item.ratingValue ? item.ratingValue : '- -'
-																												)
-																										)}
+																										<Typography variant='h5' className='font-weight-normal'>
+																											{values.employeeAssessmentQuestionResponse.map(
+																												(item: any, indexRating: number) =>
+																													question.performanceRoleLinkedFormDetailsId ===
+																														item.performanceRoleLinkedFormDetailsId &&
+																													(item.ratingValue ? item.ratingValue : '- -')
+																											)}
+																										</Typography>
 																									</Box>
 																								</TableCell>
 																							))}

@@ -409,7 +409,7 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 			{modalProps.open && (
 				<AlertDialog
 					module='information'
-					message={t('deletePost')}
+					message={t('deleteNominee')}
 					handleCloseModal={handleDialogCancelClick}
 					modalOpen={modalProps.open}
 				/>

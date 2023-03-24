@@ -1444,5 +1444,6 @@
 	"teamOkrInfoMsg":"No progress in last 7 days. Take a few minutes to update your progress.",
 	"teamOkrInfoMsg2":"items need your attention. Take a few minutes to update your progress.",
 	"isNomineeDeleted": "The item you are looking for does not exist/has been deleted. No action required",
-	"infoVisibilitySettings":"If all the settings are turned off, then direct reports will not be able to see Manager, 360&#176; and Final assessment score"
+	"infoVisibilitySettings":"If all the settings are turned off, then direct reports will not be able to see Manager, 360&#176; and Final assessment score",
+	"deleteNominee":"The user has already submitted the assessment, removing this user will also remove the assessment scores. Are you sure to remove the user?"
 }
