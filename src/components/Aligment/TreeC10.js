@@ -38,8 +38,9 @@ export class OrgChart {
 			activeNode: 0,
 			expandLevel: 1,
 			showLinks: true,
-			compact: true,
+			compact: false,
 			rootMargin: 5,
+			rootOtherMargin: 5,
 			nodeDefaultBackground: 'none',
 			connections: [],
 			lastTransform: { x: 0, y: 0, k: 1 },
@@ -176,8 +177,8 @@ export class OrgChart {
 					linkParentY: (node) => node.parent.y,
 					buttonX: (node) => node.width,
 					buttonY: (node) => node.height / 2,
-					centerTransform: ({ root, rootMargin, centerY, scale, centerX }) => {
-						return `translate(${rootMargin},${centerY}) scale(${scale})`;
+					centerTransform: ({ root, rootMargin, centerY, scale, centerX, rootOtherMargin }) => {
+						return `translate(${rootMargin},${centerY + rootOtherMargin}) scale(${scale})`;
 					},
 					compactDimension: {
 						sizeColumn: (node) => node.height,
@@ -424,7 +425,7 @@ export class OrgChart {
 
 		// Calculate max node depth (it's needed for layout heights calculation)
 		calc.centerX = calc.chartWidth / 2;
-		calc.centerY = typeof calc.chartHeight === 'number' ? calc.chartHeight / 2 : 100;
+		calc.centerY = typeof calc.chartHeight === 'number' ? calc.chartHeight / 2 : 10;
 
 		// ******************* BEHAVIORS  **********************
 		if (attrs.firstDraw) {
@@ -448,6 +449,15 @@ export class OrgChart {
 				const height = attrs.nodeHeight(node);
 				const siblingsMargin = attrs.siblingsMargin(node);
 				const childrenMargin = attrs.childrenMargin(node);
+				/**
+				 nodeFlexSize: ({ height, width, siblingsMargin, childrenMargin, state, node }) => {
+						if (state.compact && node.flexCompactDim) {
+							const result = [node.flexCompactDim[0], node.flexCompactDim[1]];
+							return result;
+						}
+						return [height + siblingsMargin, width + childrenMargin];
+					},
+				 */
 				return attrs.layoutBindings[attrs.layout].nodeFlexSize({
 					state: attrs,
 					node: node,
@@ -515,11 +525,27 @@ export class OrgChart {
 		if (attrs.firstDraw) {
 			//console.log(calc, calc.centerY);
 			attrs.centerG.attr('transform', () => {
+				console.log(
+					attrs.layout,
+					attrs.rootOtherMargin,
+					attrs.rootMargin,
+					attrs.layoutBindings[attrs.layout].centerTransform({
+						centerX: calc.centerX,
+						centerY: calc.centerY,
+						scale: attrs.lastTransform.k,
+						rootMargin: attrs.rootMargin,
+						rootOtherMargin: attrs.rootOtherMargin,
+						root: attrs.root,
+						chartHeight: calc.chartHeight,
+						chartWidth: calc.chartWidth,
+					})
+				);
 				return attrs.layoutBindings[attrs.layout].centerTransform({
 					centerX: calc.centerX,
 					centerY: calc.centerY,
 					scale: attrs.lastTransform.k,
 					rootMargin: attrs.rootMargin,
+					rootOtherMargin: attrs.rootOtherMargin,
 					root: attrs.root,
 					chartHeight: calc.chartHeight,
 					chartWidth: calc.chartWidth,
@@ -925,7 +951,7 @@ export class OrgChart {
 		let nodeH = 0;
 		let ind = 0;
 		nodes.forEach(function (d) {
-			//sfs
+			console.log('node data', d, d.x, d.y);
 			if (document.getElementById(`my-custom-chart_${d.id}`)) {
 				ReactDOM.render(attrs.nodeContent(d), document.getElementById(`my-custom-chart_${d.id}`), () => {
 					let elementHeight = document
@@ -937,18 +963,31 @@ export class OrgChart {
 					attrs.svg.selectAll(`#my-custom-chart_${d.id}`).selectChild('foreignObject').attr('height', elementHeight);
 					const nodesSelection = attrs.nodesWrapper.selectAll(`g#my_node_${d.id}`);
 					nodesSelection.attr('transform', (d) => {
-						if (d == attrs.root || attrs.layout === 'left') return attrs.layoutBindings[attrs.layout].nodeUpdateTransform({ x:d.x, y:d.y, width: d.width, height: elementHeight });
+						if (d == attrs.root || attrs.layout === 'left') {
+							//`translate(${x},${y - height / 2})`
+							console.log(attrs.layoutBindings[attrs.layout].nodeUpdateTransform({
+								x: d.x,
+								y: d.y,
+								width: d.width,
+								height: elementHeight,
+							}));
+							return attrs.layoutBindings[attrs.layout].nodeUpdateTransform({
+								x: d.x,
+								y: d.y,
+								width: d.width,
+								height: elementHeight,
+							});
+						}
 						let tXj = x - width / 2;
 						let tYj = nodeY + nodeH + 40;
-						d.y = tYj
-						//console.log(ind, nodeY, nodeH, 'total::', tYj);
-						return `translate(${tXj},${(tYj)})`;
+						d.y = tYj;
+						return `translate(${tXj},${tYj})`;
 					});
 					nodeX = d.x;
 					nodeY = d.y;
 					nodeH = elementHeight;
 					ind++;
-					
+
 					nodeUpdate.select('.node-button-g').attr('transform', ({ data, width, height }) => {
 						//console.log(data, width, height, elementHeight);
 						const x = attrs.layoutBindings[attrs.layout].buttonX({ width, height });

@@ -23,8 +23,10 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 	const [organisations, setOrganisations] = useState<any[]>([]);
 	const [selectedYear, setSelectedYear] = useState<any>(getLocalStorageItem('year') || year);
 	const { alignmentStatus, alignDataResult } = useSelector((state: any) => state.alignReducer);
+	const [selectedTeamDetails, setSelectedTeamDetails] = useState({});
 
 	useEffect(() => {
+		setSelectedTeamDetails({});
 		getAlignment();
 		getTeamDetails();
 	}, []);
@@ -42,6 +44,7 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 		}
 	}, [alignDataResult]);
 	const loadTeamData = (team: any) => {
+		setSelectedTeamDetails(team);
 		getAlignment(team.teamId);
 	};
 	const getAlignment = (teamId = 0) => {
@@ -72,6 +75,7 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 		<Box>
 			<AlignmentMapChart
 				loadTeamData={loadTeamData}
+				selectedTeamDetail={selectedTeamDetails}
 				organisations={organisations}
 				completeData={treeData}
 				data={treeData}

@@ -29,7 +29,7 @@ import { DirectReportDrawer } from './DirectReportDrawer';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import AlignmentImage from '../../images/alignment-bg.svg';
-import { getUserName } from '../../config/utils';
+import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
 import RecentSearchData from './RecentSearchData.json';
 
 const styles = {
@@ -40,13 +40,22 @@ const styles = {
 };
 
 const AlignmentMapChart = (props) => {
-	const { completeData, organisations, loadTeamData } = props;
+	const { completeData, organisations, loadTeamData, selectedTeamDetail } = props;
 	const d3Container = useRef(null);
 	const { t } = useTranslation();
 	const maxLength = 50;
 	const [cardShow, setCardShow] = useState(false);
 	const [virtualLink, setVirtualLink] = useState(false);
-	const defaultDataValue = { data: [], expand: false, nodeId: 0, screenLevel: 1, treeType: 'top', isVirtual: false };
+	const defaultDataValue = {
+		data: [],
+		expand: false,
+		nodeId: 0,
+		screenLevel: 1,
+		treeType: 'top',
+		isVirtual: false,
+		rootMargin: 10,
+		rootOtherMargin: 10,
+	};
 	const [treeData, setTreeData] = useState({ ...defaultDataValue });
 	const [tabValue, setTabValue] = useState(0);
 	const [openCFR, setOpenCFR] = useState({ open: false, details: null });
@@ -121,7 +130,15 @@ const AlignmentMapChart = (props) => {
 	useEffect(() => {
 		if (completeData.length > 0) {
 			chart = new OrgChart();
-			setTreeData({ data: [...completeData], expand: false, nodeId: 0, screenLevel: 1, treeType: 'top' });
+			setTreeData({
+				data: [...completeData],
+				expand: false,
+				nodeId: 0,
+				screenLevel: 1,
+				treeType: 'top',
+				rootMargin: 10,
+				rootOtherMargin: 10,
+			});
 		}
 	}, [completeData]);
 
@@ -162,6 +179,8 @@ const AlignmentMapChart = (props) => {
 				.data(treeData.data)
 				.nodeWidth((d) => 340)
 				.nodeHeight((d) => 150)
+				.rootMargin(treeData.rootMargin)
+				.rootOtherMargin(treeData.rootOtherMargin)
 				.compactMarginBetween((d) => 50)
 				.nodeContent((d) => {
 					return (
@@ -170,14 +189,12 @@ const AlignmentMapChart = (props) => {
 							virtualLink={virtualLink}
 							loadOkr={toggleDetailsCard}
 							loadKRList={toggleKrDetailsCard}
+							toggleVirtualLink={toggleVirtualLink}
 						/>
 					);
 				})
 				.render(treeData.expand, treeData.screenLevel === 1);
 			treeData.expand && chart.expandAll();
-			if (treeData.nodeId) {
-				//chart.setCentered(treeData.nodeId);
-			}
 		}
 	};
 	const toggleDetailsCard = (nodeId) => {
@@ -200,8 +217,49 @@ const AlignmentMapChart = (props) => {
 			nodeId: treeData.length > 0 ? treeData[0].id : 0,
 			screenLevel: 2,
 			treeType: 'top',
+			rootMargin: 10,
+			rootOtherMargin: 10,
 		});
 	};
+
+	const toggleVirtualLink = (nodeData) => {
+		const dataKr = completeData && completeData.length ? completeData.filter((item) => item.id === nodeData.id) : [];
+		const data1 = dataKr.map((item) => ({ ...item }));
+		if (data1.length > 0 && data1[0].virtualOKRs.length > 0) {
+			let newChartData = [];
+			let treeD = { ...data1[0] };
+			treeD.parentId = '';
+			treeD.type = 2;
+			newChartData.push({...treeD});
+			let lastParentId = treeD.id;
+			/*const data = kr.parent;
+			let cnt = 0;
+			let currentId = '';
+			do {
+				newChartData.push({...treeData[cnt]});
+				lastParentId = treeData[cnt].id;
+				cnt++;
+			} while (currentId === nodeData.id)*/
+			data1[0].virtualOKRs.forEach((item,index) => {
+				item.type = 5;
+				item.parentId = lastParentId;
+				item.id = lastParentId + '_' + index;
+				newChartData.push({...item});
+				//lastParentId = item.id;
+			});
+			
+			setTreeData({
+				data: newChartData,
+				expand: false,
+				nodeId: treeD.id,
+				screenLevel: 3,
+				treeType: 'left',
+				rootMargin: 10,
+				rootOtherMargin: 400,
+			});
+		}
+	};
+
 	const toggleKrDetailsCard = (nodeId, kr, nodeData) => {
 		const dataKr = completeData && completeData.length ? completeData.filter((item) => item.id === nodeId) : [];
 		const data1 = dataKr.map((item) => ({ ...item }));
@@ -209,30 +267,67 @@ const AlignmentMapChart = (props) => {
 			let newChartData = [];
 			let treeD = { ...data1[0] };
 			const data = kr.parent;
-			data.tileType = 3;
-			data.okrViewKeyResults = kr.parent.parentChildContributors;
-			if (kr.parent.parentChildContributors.length === 0) {
-				data.isNoParent = true;
-				data.isNoParentType = 'parent';
-			}
-			data.parentId = '';
-			data.type = 3;
-			data.id = 'parent_' + kr.goalKeyId;
-			newChartData.push(data);
-			treeD.type = 2;
-			treeD.parentId = data.id;
-			newChartData.push(treeD);
+			if (kr.parent.parentChildContributors && kr.parent.parentChildContributors.length > 0) {
+				data.tileType = 3;
+				data.okrViewKeyResults = kr.parent.parentChildContributors;
+				if (kr.parent.parentChildContributors.length === 0) {
+					data.isNoParent = true;
+					data.isNoParentType = 'parent';
+				}
+				data.parentId = '';
+				data.type = 3;
+				data.id = 'parent_' + kr.goalKeyId;
+				newChartData.push(data);
+				treeD.type = 2;
+				treeD.parentId = data.id;
+				newChartData.push(treeD);
 
-			kr.child.parentId = treeD.id;
-			kr.child.okrViewKeyResults = kr.child.parentChildContributors;
-			kr.child.type = 4;
-			kr.child.id = 'child_' + kr.goalKeyId;
-			if (kr.child.parentChildContributors.length === 0) {
-				kr.child.isNoParent = true;
-				kr.child.isNoParentType = 'child';
+				if (kr.child.parentChildContributors && kr.child.parentChildContributors.length > 0) {
+					kr.child.parentId = treeD.id;
+					kr.child.okrViewKeyResults = kr.child.parentChildContributors;
+					kr.child.type = 4;
+					kr.child.id = 'child_' + kr.goalKeyId;
+					if (kr.child.parentChildContributors.length === 0) {
+						kr.child.isNoParent = true;
+						kr.child.isNoParentType = 'child';
+					}
+					newChartData.push(kr.child);
+				}
+				setTreeData({
+					data: newChartData,
+					expand: false,
+					nodeId: treeD.id,
+					screenLevel: 3,
+					treeType: 'left',
+					rootMargin: 10,
+					rootOtherMargin: 100,
+				});
+			} else {
+				treeD.type = 2;
+				treeD.parentId = '';
+				newChartData.push(treeD);
+				if (kr.child.parentChildContributors && kr.child.parentChildContributors.length > 0) {
+					kr.child.parentId = treeD.id;
+					kr.child.okrViewKeyResults = kr.child.parentChildContributors;
+					kr.child.type = 4;
+					kr.child.id = 'child_' + kr.goalKeyId;
+					if (kr.child.parentChildContributors.length === 0) {
+						kr.child.isNoParent = true;
+						kr.child.isNoParentType = 'child';
+					}
+					newChartData.push(kr.child);
+					setTreeData({
+						data: newChartData,
+						expand: true,
+						nodeId: treeD.id,
+						screenLevel: 3,
+						treeType: 'left',
+						rootMargin: 400,
+						rootOtherMargin: 100,
+					});
+				}
 			}
-			newChartData.push(kr.child);
-			setTreeData({ data: newChartData, expand: true, nodeId: treeD.id, screenLevel: 3, treeType: 'left' });
+			console.log(newChartData);
 		} else if (0 && nodeData.type === 4) {
 			let dataT = [...treeData.data];
 
@@ -245,9 +340,10 @@ const AlignmentMapChart = (props) => {
 				kr.child.isNoParentType = 'child';
 			}
 			dataT.push(kr.child);
-			setTreeData({ ...treeData, data: dataT, nodeId: dataT[0].id });
+			setTreeData({ ...treeData, data: dataT, nodeId: dataT[0].id, rootMargin: 10, rootOtherMargin: 10 });
 		}
 	};
+	
 	const handleTabChange = (event, newValue) => {
 		setTabValue(newValue);
 		if (newValue === 0) {
@@ -291,7 +387,7 @@ const AlignmentMapChart = (props) => {
 									onChange={(e) => {
 										let isChecked = e.target.checked ? true : false;
 										setVirtualLink(isChecked);
-										setTreeData({ ...treeData, isVirtual: isChecked });
+										setTreeData({ ...treeData, isVirtual: isChecked, rootMargin: 10, rootOtherMargin: 10 });
 									}}
 								/>
 							}
@@ -388,12 +484,63 @@ const AlignmentMapChart = (props) => {
 			</Box>
 			<Box className='alignment-chart-content'>
 				<AlignmentMapTabPanel value={tabValue} index={0}>
-					{treeData.screenLevel !== 1 && (
+					{selectedTeamDetail && selectedTeamDetail.teamId ? (
+						<>
+							<Box className='alignment-logged-in-profile'>
+								{treeData.screenLevel !== 1 && (
+									<OKRButton
+										className='view-all-okr'
+										handleClick={(e) => {
+											setTreeData({
+												data: [...completeData],
+												expand: false,
+												nodeId: 0,
+												screenLevel: 1,
+												treeType: 'top',
+												rootMargin: 10,
+												rootOtherMargin: 10,
+											});
+										}}
+										icon={<BackArrow />}
+										text={'View all OKRs'}
+									/>
+								)}
+								{selectedTeamDetail.teamLogo ? (
+									<Avatar src={selectedTeamDetail.teamLogo} className='team-avatar-small' />
+								) : (
+									<Avatar
+										style={{
+											backgroundColor: getRandomBackgroundColor(selectedTeamDetail.backGroundColorCode),
+											color: getRandomColor(selectedTeamDetail.colorCode),
+										}}
+										className='team-avatar-small'
+									>
+										{getUserName({
+											fullName: selectedTeamDetail.teamName,
+											firstName: '',
+											lastName: '',
+										})}
+									</Avatar>
+								)}
+							</Box>
+						</>
+					) : (
+						<></>
+					)}
+					{treeData.screenLevel !== 1 && !selectedTeamDetail?.teamId && (
 						<Box className='alignment-logged-in-profile'>
 							<OKRButton
 								className='view-all-okr'
 								handleClick={(e) => {
-									setTreeData({ data: [...completeData], expand: false, nodeId: 0, screenLevel: 1, treeType: 'top' });
+									setTreeData({
+										data: [...completeData],
+										expand: false,
+										nodeId: 0,
+										screenLevel: 1,
+										treeType: 'top',
+										rootMargin: 10,
+										rootOtherMargin: 10,
+									});
 								}}
 								icon={<BackArrow />}
 								text={'View all OKRs'}
@@ -401,7 +548,7 @@ const AlignmentMapChart = (props) => {
 							<Avatar>SG</Avatar>
 						</Box>
 					)}
-					<div style={styles.orgChart} ref={d3Container}></div>
+					{completeData.length > 0 ? <div style={styles.orgChart} ref={d3Container}></div> : <>No Records</>}
 					{/* panding status */}
 					{/* <Box className='welcome-content'>
 						<Box textAlign='center'>
@@ -438,7 +585,15 @@ const AlignmentMapChart = (props) => {
 							<OKRButton
 								className='view-all-okr'
 								handleClick={(e) => {
-									setTreeData({ data: [...completeData], expand: false, nodeId: 0, screenLevel: 1, treeType: 'top' });
+									setTreeData({
+										data: [...completeData],
+										expand: false,
+										nodeId: 0,
+										screenLevel: 1,
+										treeType: 'top',
+										rootMargin: 10,
+										rootOtherMargin: 10,
+									});
 								}}
 								icon={<BackArrow />}
 								text={'View all OKRs'}
