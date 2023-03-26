@@ -523,23 +523,7 @@ export class OrgChart {
 		});
 
 		if (attrs.firstDraw) {
-			//console.log(calc, calc.centerY);
 			attrs.centerG.attr('transform', () => {
-				console.log(
-					attrs.layout,
-					attrs.rootOtherMargin,
-					attrs.rootMargin,
-					attrs.layoutBindings[attrs.layout].centerTransform({
-						centerX: calc.centerX,
-						centerY: calc.centerY,
-						scale: attrs.lastTransform.k,
-						rootMargin: attrs.rootMargin,
-						rootOtherMargin: attrs.rootOtherMargin,
-						root: attrs.root,
-						chartHeight: calc.chartHeight,
-						chartWidth: calc.chartWidth,
-					})
-				);
 				return attrs.layoutBindings[attrs.layout].centerTransform({
 					centerX: calc.centerX,
 					centerY: calc.centerY,
@@ -571,7 +555,6 @@ export class OrgChart {
 		if (attrs.firstDraw) {
 			attrs.firstDraw = false;
 		}
-		//console.log('88');
 
 		chart.attr('transform', () => {
 			return '';
@@ -951,7 +934,6 @@ export class OrgChart {
 		let nodeH = 0;
 		let ind = 0;
 		nodes.forEach(function (d) {
-			console.log('node data', d, d.x, d.y);
 			if (document.getElementById(`my-custom-chart_${d.id}`)) {
 				ReactDOM.render(attrs.nodeContent(d), document.getElementById(`my-custom-chart_${d.id}`), () => {
 					let elementHeight = document
@@ -964,13 +946,6 @@ export class OrgChart {
 					const nodesSelection = attrs.nodesWrapper.selectAll(`g#my_node_${d.id}`);
 					nodesSelection.attr('transform', (d) => {
 						if (d == attrs.root || attrs.layout === 'left') {
-							//`translate(${x},${y - height / 2})`
-							console.log(attrs.layoutBindings[attrs.layout].nodeUpdateTransform({
-								x: d.x,
-								y: d.y,
-								width: d.width,
-								height: elementHeight,
-							}));
 							return attrs.layoutBindings[attrs.layout].nodeUpdateTransform({
 								x: d.x,
 								y: d.y,
@@ -989,7 +964,6 @@ export class OrgChart {
 					ind++;
 
 					nodeUpdate.select('.node-button-g').attr('transform', ({ data, width, height }) => {
-						//console.log(data, width, height, elementHeight);
 						const x = attrs.layoutBindings[attrs.layout].buttonX({ width, height });
 						const y = attrs.layoutBindings[attrs.layout].buttonY({ width, height });
 						return `translate(${x},${y})`;
@@ -1041,7 +1015,6 @@ export class OrgChart {
 											y: attrs.layoutBindings[attrs.layout].linkCompactYStart(d),
 									  }
 									: n;
-							//console.log(n, p, m);
 							return attrs.layoutBindings[attrs.layout].diagonal(n, p, m);
 						});
 				});
@@ -1291,7 +1264,6 @@ export class OrgChart {
 
 	restyleForeignObjectElements() {
 		const attrs = this.getChartState();
-		//console.log(attrs);
 		attrs.svg
 			.selectAll('.node-foreign-object')
 			.attr('width', ({ width }) => width)
@@ -1307,7 +1279,7 @@ export class OrgChart {
 
 	// Toggle children on click.
 	onButtonClick(event, d) {
-		const attrs = this.getChartState();
+		/*const attrs = this.getChartState();
 		if (attrs.setActiveNodeCentered) {
 			d.data._centered = true;
 			d.data._centeredWithDescendants = true;
@@ -1333,7 +1305,7 @@ export class OrgChart {
 		}
 
 		// Redraw Graph
-		this.update(d);
+		this.update(d);*/
 	}
 
 	// This function changes `expanded` property to descendants
@@ -1492,7 +1464,6 @@ export class OrgChart {
 			.duration(params.animate ? duration : 0)
 			.call(zoomBehavior.transform, identity);
 
-		console.log('zoomTreeBounds');
 		centerG
 			.transition()
 			.duration(params.animate ? duration : 0)
