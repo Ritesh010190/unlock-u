@@ -455,7 +455,7 @@ export class OrgChart {
 				.zoom()
 				.on('zoom', (event, d) => {
 					console.log('a');
-					this.zoomed(event, d)
+					this.zoomed(event, d);
 				})
 				.scaleExtent(attrs.scaleExtent);
 			attrs.zoomBehavior = behaviors.zoom;
@@ -1433,7 +1433,7 @@ export class OrgChart {
 
 		// Get d3 event's transform object
 		const transform = event.transform;
-		console.log(event)
+		console.log(event);
 		// Store it
 		attrs.lastTransform = transform;
 
