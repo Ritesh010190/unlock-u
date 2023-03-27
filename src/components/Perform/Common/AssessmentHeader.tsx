@@ -260,9 +260,11 @@ export const AssessmentHeader = (props: any) => {
 							<Assessment360DegreeIcon />
 							<Typography variant='h2'>
 								{employeeAssessmentResponse.isVisibleThreeSixtyCompleted
-									? employeeAssessmentResponse.isThreeSixtyScoreDone
+									? employeeAssessmentResponse.isThreeSixtyScoreDone && !props.fromTeamAssessment
 										? 'Done'
 										: employeeAssessmentResponse.threeSixtyScore
+										? employeeAssessmentResponse.threeSixtyScore
+										: '- -'
 									: '- -'}
 							</Typography>
 						</Box>
