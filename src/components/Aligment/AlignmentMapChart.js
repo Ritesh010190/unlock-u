@@ -40,7 +40,7 @@ const styles = {
 };
 
 const AlignmentMapChart = (props) => {
-	const { completeData, organisations, loadTeamData, selectedTeamDetail } = props;
+	const { completeData, organisations, loadTeamData, selectedTeamDetail, selectedUserDetails } = props;
 	const d3Container = useRef(null);
 	const { t } = useTranslation();
 	const maxLength = 50;
@@ -573,7 +573,23 @@ const AlignmentMapChart = (props) => {
 								icon={<BackArrow />}
 								text={'View all OKRs'}
 							/>
-							<Avatar>SG</Avatar>
+							{selectedUserDetails.imagePath ? (
+									<Avatar src={selectedUserDetails.imagePath} className='team-avatar-small' />
+								) : (
+									<Avatar
+										style={{
+											backgroundColor: getRandomBackgroundColor(selectedUserDetails.backGroundColorCode),
+											color: getRandomColor(selectedUserDetails.colorCode),
+										}}
+										className='team-avatar-small'
+									>
+										{getUserName({
+											fullName: selectedUserDetails.fullName,
+											firstName: '',
+											lastName: '',
+										})}
+									</Avatar>
+								)}
 						</Box>
 					)}
 					{completeData.length > 0 ? (
@@ -654,8 +670,23 @@ const AlignmentMapChart = (props) => {
 								icon={<BackArrow />}
 								text={'View all OKRs'}
 							/>
-							<Avatar>SG</Avatar>
-						</Box>
+	{selectedUserDetails.imagePath ? (
+									<Avatar src={selectedUserDetails.imagePath} className='team-avatar-small' />
+								) : (
+									<Avatar
+										style={{
+											backgroundColor: getRandomBackgroundColor(selectedUserDetails.backGroundColorCode),
+											color: getRandomColor(selectedUserDetails.colorCode),
+										}}
+										className='team-avatar-small'
+									>
+										{getUserName({
+											fullName: selectedUserDetails.fullName,
+											firstName: '',
+											lastName: '',
+										})}
+									</Avatar>
+								)}						</Box>
 					)}
 					<div style={styles.orgChart} ref={d3Container}></div>
 					{/* panding status */}
