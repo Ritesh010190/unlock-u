@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, Typography } from '@material-ui/core';
+import { Box, Button, Typography, Tooltip } from '@material-ui/core';
 import DateRangePicker from 'react-daterange-picker';
 import { CycleDropdown } from './CycleDropdown';
 import 'react-daterange-picker/dist/css/react-calendar.css';
@@ -87,6 +87,7 @@ export default function ReactDateRangePicker(props) {
 		isResetButtonVisible = false,
 		handleResetButtonClick,
 		calendarTitle,
+		isTooltip = false,
 	} = props;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleId = getLocalStorageItem('cycleId') || null;
@@ -323,25 +324,41 @@ export default function ReactDateRangePicker(props) {
 				</Box>
 			)}
 			{type !== 'GlobalTask' && type !== 'OneOnOneTask' && type !== 'WeeklyTrend' && isDateRangeTextFieldVisible && (
-				<input
-					id='date-range-inputfield'
-					placeholder={placeholderText ? placeholderText : ''}
-					type='text'
-					className='form-control'
-					readOnly={true}
-					disabled={isDatePickerDisable || false}
-					value={
-						selectionType === 'range'
-							? selectedDateRange && selectedDateRange.start && selectedDateRange.end
-								? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+				<Tooltip
+					title={`${
+						isTooltip
+							? selectionType === 'range'
+								? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+									? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+									: ''
+								: selectedDateRange
+								? `${getMonthDateYear(selectedDateRange)}`
 								: ''
-							: selectedDateRange
-							? `${getMonthDateYear(selectedDateRange)}`
 							: ''
-					}
-					onClick={handleCalenderToggle}
-					aria-label='CalenderDate'
-				/>
+					}`}
+					classes={{ popper: `tooltip-layout9` }}
+					arrow
+				>
+					<input
+						id='date-range-inputfield'
+						placeholder={placeholderText ? placeholderText : ''}
+						type='text'
+						className='form-control'
+						readOnly={true}
+						disabled={isDatePickerDisable || false}
+						value={
+							selectionType === 'range'
+								? selectedDateRange && selectedDateRange.start && selectedDateRange.end
+									? `${getMonthDateYear(selectedDateRange.start)} - ${getMonthDateYear(selectedDateRange.end)}`
+									: ''
+								: selectedDateRange
+								? `${getMonthDateYear(selectedDateRange)}`
+								: ''
+						}
+						onClick={handleCalenderToggle}
+						aria-label='CalenderDate'
+					/>
+				</Tooltip>
 			)}
 			{type !== 'GlobalTask' && type !== 'OneOnOneTask' && type !== 'WeeklyTrend' && isOnlyDueDateVisible && (
 				<Box className='timeline-field'>
