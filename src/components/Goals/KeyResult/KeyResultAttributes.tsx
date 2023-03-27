@@ -471,7 +471,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 	const handelTargetValueChange = (event: any) => {
 		let { value } = event.target;
-		if (value == 0) {
+		if (value === '0') {
 			value = 0;
 		}
 		checkNumber(value, 'targetValue');
@@ -811,13 +811,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		// setIsUpdated(true);
 	};
 	const checkTargetValue = () => {
-		return keyAttribute.targetValue
-			? keyAttribute.targetValue
-			: isTargetValueUpdated
-			? keyAttribute.targetValue
+		let targetValue =
+			keyAttribute.targetValue || keyAttribute.targetValue === 0
 				? keyAttribute.targetValue
-				: ''
-			: keyAttribute.targetValue || '';
+				: isTargetValueUpdated
+				? keyAttribute.targetValue
+					? keyAttribute.targetValue
+					: ''
+				: keyAttribute.targetValue || '';
+		return keyAttribute.targetValue === 0 ? true : targetValue;
 	};
 
 	return (
@@ -1151,7 +1153,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.okr?.goalStatusId !== Enums.ONE}
 												// disabled={goalDetail?.actionType === 'editKR' && goalDetail?.kr?.isAssigned}
 												value={
-													keyAttribute.targetValue
+													keyAttribute.targetValue || keyAttribute.targetValue === 0
 														? keyAttribute.targetValue
 														: isTargetValueUpdated
 														? keyAttribute.targetValue

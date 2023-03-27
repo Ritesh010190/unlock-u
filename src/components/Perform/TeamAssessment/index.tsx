@@ -818,17 +818,26 @@ export const TeamsAssessment = (props: any) => {
 																						</>
 																					) : (
 																						<OKRButton
-																							className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
+																							className={`${
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.isManagerRatingEnabled
+																									? 'grey-btn'
+																									: ''
+																							} btn-link`}
 																							text={t('takeAssessment')}
 																							buttonType={
-																								performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.isManagerRatingEnabled
+																									? 'disableButtonTooltip'
+																									: null
 																							}
 																							handleClick={(e: any) => {
 																								teamTakeAssessment(e, user);
 																							}}
 																							icon={''}
 																							title={
-																								performanceCycle?.isCycleCompleted
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.isManagerRatingEnabled
 																									? 'Cannot take assessment as the performance cycle is over'
 																									: null
 																							}
