@@ -576,16 +576,43 @@ const AlignmentMapChart = (props) => {
 							<Avatar>SG</Avatar>
 						</Box>
 					)}
-					{completeData.length > 0 ? <div style={styles.orgChart} ref={d3Container}></div> : <>No Records</>}
+					{completeData.length > 0 ? (
+						<div style={styles.orgChart} ref={d3Container}></div>
+					) : (
+						<>
+							<Box className='welcome-content'>
+								<Box className='align-center'>
+									<AnimatedIcon
+										className=''
+										width='440'
+										type='image/svg+xml'
+										alt='WelcomeImage'
+										imagePath={AlignmentImage}
+									/>
+									{props.prevCycleMsg ? (
+										<>
+											<Typography variant='h2'>{t('NoRecord')}</Typography>
+											<Typography className='no-record-max'>{t('pastCycleNotFoundText')}</Typography>
+										</>
+									) : (
+										<>
+											<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+											<Typography>{t('myGoalNoDataMsg2')}</Typography>
+										</>
+									)}
+								</Box>
+							</Box>
+						</>
+					)}
 					{/* panding status */}
 					{/* <Box className='welcome-content'>
-						<Box textAlign='center'>
+						<Box className='align-center'>
 							<Typography>{t('loading')}</Typography>
 						</Box>
 					</Box> */}
 					{/* //else pa */}
 					{/* <Box className='welcome-content'>
-						<Box textAlign='center'>
+						<Box className='align-center'>
 							<AnimatedIcon
 								className=''
 								width='440'

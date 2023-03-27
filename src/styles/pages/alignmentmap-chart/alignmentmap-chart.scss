@@ -165,6 +165,12 @@
 }
 .alignment-chart-content {
 	margin-top: 25px;
+	.welcome-content {
+		padding-top: 10px;
+		.align-center {
+			text-align: center;
+		}
+	}
 	.alignment-logged-in-profile {
 		text-align: center;
 		margin-bottom: 15px;
@@ -200,6 +206,10 @@
 			height: 40px;
 			margin: 0 auto;
 			font-size: $font-size-h5;
+			&.team-avatar-small {
+				width: 40px;
+				height: 30px;
+			}
 		}
 	}
 

@@ -260,9 +260,9 @@ const CustomNodeContent = (props: any) => {
 				{((props.data.type === 2 && props.data.teams) || (props.data.type !== 3 && props.data.type !== 4)) && (
 					<Box className='card-top'>
 						{getTitleName()}
-						<Box className='teams-chips' style={{display: 'flex'}}>
+
 						{props.data.type !== 1 && props.data.teamName && props.data.teamId && (
-							<>
+							<Box className='teams-avatars teams-chips'>
 								{props.data.teamLogoImagePath ? (
 									<Avatar src={props.data.teamLogoImagePath} className='team-avatar-smaller' />
 								) : (
@@ -280,10 +280,10 @@ const CustomNodeContent = (props: any) => {
 										})}
 									</Avatar>
 								)}
-							</>
+							</Box>
 						)}
 						{props.data.type === 5 && props.data.virtualOwnerName && (
-							<>
+							<Box className='teams-avatars teams-chips'>
 								{props.data.virtualOwnerImagePath ? (
 									<Avatar src={props.data.virtualOwnerImagePath} className='team-avatar-smaller' />
 								) : (
@@ -302,11 +302,11 @@ const CustomNodeContent = (props: any) => {
 											})}
 										</Avatar>
 									</>
-								)}
-								{' '}
+								)}{' '}
 								{props.data.virtualOwnerName}
-							</>
-						)}</Box>
+							</Box>
+						)}
+
 						{props.data.type !== 3 && props.data.type !== 4 && (
 							<Box className='alignment-card-progress'>
 								<ProgressBar score={props.data.progress} t={t} />
@@ -314,9 +314,13 @@ const CustomNodeContent = (props: any) => {
 						)}
 					</Box>
 				)}
-				<Box className='card-bottom'>
-					<Box className='kr-list'>{getKrOrcontributorList()}</Box>
-				</Box>
+				{(props.data.type === 2 || props.data.type === 3 || props.data.type === 4) && props.data.okrViewKeyResults ? (
+					<Box className='card-bottom'>
+						<Box className='kr-list'>{getKrOrcontributorList()}</Box>
+					</Box>
+				) : (
+					<></>
+				)}
 			</Box>
 		</foreignObject>
 	);
