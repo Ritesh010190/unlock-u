@@ -232,6 +232,8 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 										helperText={''}
 										onInputFocus={() => {}}
 										disabled={props.disabled}
+										hideLoggedIn={true}
+										loggedInUserIds={[userDetail.employeeId, nominatedUser?.employeeDetailsResponse?.employeeId]}
 										performSearch={globalSearchWithTeam}
 									/>
 									{selectedUser && selectedUser.length > 0 && (
@@ -351,7 +353,15 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 																		</ListItem>
 																		<ListItem className='user-col2'>
 																			<Box className='chip-group'>
-																				<Chip className={'chip'} label={<>Assessed</>} component='h2' />
+																				{item.isNew ? (
+																					'- -'
+																				) : (
+																					<Chip
+																						className={'chip'}
+																						label={item.status === 2 ? 'Assessment Done' : 'Assessment Pending'}
+																						component='h2'
+																					/>
+																				)}
 																			</Box>
 																		</ListItem>
 																		<ListItem className='user-col3'>
