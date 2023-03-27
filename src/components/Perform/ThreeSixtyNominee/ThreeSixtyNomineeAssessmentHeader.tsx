@@ -227,9 +227,6 @@ export const ThreeSixtyNomineeAssessmentHeader = (props: any) => {
 						)}
 					</Box>
 					<Box className='box-setting-des'>
-						{props.fromTeamAssessment && !employeeAssessmentResponse.isManagerAssessmentDone && (
-							<OKRButton className={'btn-link'} text={t('takeAssessment')} />
-						)}
 						{employeeAssessmentResponse.managerRatingPercentage && props.isFinalRating && (
 							<Typography variant='h6' className='font-weight-normal'>
 								{t('performsubText', { performsubText: employeeAssessmentResponse.managerRatingPercentage })}
