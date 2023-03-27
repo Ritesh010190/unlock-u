@@ -36,6 +36,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 		blurInputOnSelect = false,
 		isLoadMore = false,
 		setOptionsList,
+		hideLoggedIn,
+		loggedInUserIds,
 	} = props;
 	const { t } = useTranslation();
 
@@ -186,10 +188,18 @@ export const MultiSelect: React.FC<any> = (props) => {
 	};
 	const performLoadMoreSearch = async (finder = '', pageIndex = 1, pageSize = 6, append = false) => {
 		setApiLoading(true);
-		const response = await performSearch('finder=' + finder + '&pageIndex=' + pageIndex + '&pageSize=' + pageSize, finder, pageIndex, pageSize);
+		const response = await performSearch(
+			'finder=' + finder + '&pageIndex=' + pageIndex + '&pageSize=' + pageSize,
+			finder,
+			pageIndex,
+			pageSize
+		);
 		if (response.data.status === 200) {
 			let options = Object.assign([], optionsList);
 			let optionId = 0;
+			if (hideLoggedIn) {
+				response.data.entityList = response.data.entityList.filter((item: any) => !loggedInUserIds.includes(item.employeeId));
+			}
 			let finalOptions = response.data.entityList.map((userData: any) => {
 				if (optionId === 0) {
 					optionId = userData.teamId ? userData.teamId : userData.employeeId;
