@@ -606,34 +606,59 @@ export const AssignContributors: React.FC<any> = (props) => {
 	) => {
 		const { isAddedNew, employeeId, goalId, targetValue, startValue } = contributor;
 		setDeletedContributor(contributor);
+
+		let ownStartValue = parseInt(keyAttribute.startValue || 0);
+		let ownTargetValue = parseInt(keyAttribute.targetValue || 0);
+		let isPositiveFlow = ownStartValue < ownTargetValue;
+		let differenceValue = isPositiveFlow ? ownTargetValue - ownStartValue : ownStartValue - ownTargetValue;
+
+		const updatedContributorDetails =
+			contributorDetails && contributorDetails.length
+				? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
+				: [];
+
+		updatedContributorDetails.forEach((item: any) => {
+			const start = parseInt(item.startValue === '' ? 0 : item.startValue);
+			const target = parseInt(item.targetValue === '' ? 0 : item.targetValue);
+			if (isPositiveFlow) {
+				differenceValue = differenceValue - (target - start);
+			} else {
+				differenceValue = differenceValue - (start - target);
+			}
+		});
+
+		//Formula: {|main start-target|- Summation of the absolute target of the contributors}= +ve value will get added to the owner's target value. If the value is 0/-ve nothing will be added
+		differenceValue = differenceValue <= 0 ? 0 : differenceValue;
+
 		if (isAddedNew) {
 			if (updateContributor) {
-				const updatedContributorDetails =
-					contributorDetails && contributorDetails.length
-						? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
-						: [];
-
 				if (updatedContributorDetails.length > 0 && updatedContributorDetails[0].isKrOwner) {
-					updatedContributorDetails[0].targetValue =
-						parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
-					updatedContributorDetails[0].startValue =
-						parseInt(updatedContributorDetails[0].startValue) + parseInt(startValue);
+					if (isPositiveFlow) {
+						updatedContributorDetails[0].targetValue =
+							parseInt(updatedContributorDetails[0].targetValue) + differenceValue;
+					} else {
+						updatedContributorDetails[0].startValue =
+							parseInt(updatedContributorDetails[0].startValue) + differenceValue;
+					}
 				}
 				if (treeNodesData) {
 					let treeNodesDataCp: any = treeNodesData.map((item: any) => item);
 					if (goalTypeId === 2 && treeNodesDataCp.length > 0 && treeNodesDataCp[0].isKrOwner) {
-						treeNodesDataCp[0].targetValue = parseInt(treeNodesDataCp[0].targetValue) + parseInt(targetValue);
-						treeNodesDataCp[0].startValue = parseInt(treeNodesDataCp[0].startValue) + parseInt(startValue);
+						treeNodesDataCp[0].targetValue = parseInt(treeNodesDataCp[0].targetValue) + differenceValue;
+						treeNodesDataCp[0].startValue = parseInt(treeNodesDataCp[0].startValue) + differenceValue;
 					} else if (goalTypeId === 1) {
 						if (
 							treeNodesDataCp.length > 0 &&
 							treeNodesDataCp?.children?.length > 0 &&
 							treeNodesDataCp?.children[0].isKrOwner
 						) {
-							treeNodesDataCp.children[0].targetValue =
-								parseInt(treeNodesDataCp.children[0].targetValue) + parseInt(targetValue);
-							treeNodesDataCp.children[0].startValue =
-								parseInt(treeNodesDataCp.children[0].startValue) + parseInt(startValue);
+							if (isPositiveFlow) {
+								treeNodesDataCp.children[0].targetValue =
+									parseInt(treeNodesDataCp.children[0].targetValue) + differenceValue;
+							} else {
+								treeNodesDataCp.children[0].startValue =
+									parseInt(treeNodesDataCp.children[0].startValue) + differenceValue;
+							}
 						}
 					}
 					setTreeNodesData(treeNodesDataCp);
@@ -650,13 +675,14 @@ export const AssignContributors: React.FC<any> = (props) => {
 			if (response && response?.data?.status === Enums.STATUS_SUCCESS) {
 				/** Remove Contributor from List */
 				if (updateContributor) {
-					const updatedContributorDetails =
-						contributorDetails && contributorDetails.length
-							? contributorDetails.filter((item: any) => item.employeeId !== employeeId)
-							: [];
 					if (updatedContributorDetails.length > 0 && updatedContributorDetails[0].isKrOwner) {
-						updatedContributorDetails[0].targetValue =
-							parseInt(updatedContributorDetails[0].targetValue) + parseInt(targetValue);
+						if (isPositiveFlow) {
+							updatedContributorDetails[0].targetValue =
+								parseInt(updatedContributorDetails[0].targetValue) + differenceValue;
+						} else {
+							updatedContributorDetails[0].startValue =
+								parseInt(updatedContributorDetails[0].startValue) + differenceValue;
+						}
 					}
 					setContributorDetails(updatedContributorDetails);
 					updateKeyAttrDetail('contributors', updatedContributorDetails);
@@ -859,7 +885,7 @@ export const AssignContributors: React.FC<any> = (props) => {
 						data: {
 							value: Math.abs(apiRes.data.entity.deviationValue),
 							contributors: updatedContributorList,
-							deviationOn: apiRes.data.entity.IsReverseProgress,
+							deviationOn: apiRes.data.entity.isReverseProgress,
 							type,
 						},
 					});

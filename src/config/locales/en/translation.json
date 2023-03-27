@@ -468,7 +468,7 @@
 	"deleteOkrAlertMessageNew": "Deleting this objective will permanently delete all key results under it. Do you still want to delete it?",
 	"decline": "Decline",
 	"deleteNewKRContributor": "Are you sure you want to delete this contributor?",
-	"deleteKRContributor": "You will be given the target amount of \"{{amount}}\" while removing the contributor.<br />Are you sure you want to remove contributor?",
+	"deleteKRContributor": "The pending target will be assigned to you.<br />Are you sure you want to remove the contributor?",
 	"blankValueText": "Please enter objective title",
 	"saved": "Draft Saved",
 	"draft": "Draft",
@@ -1447,6 +1447,8 @@
 	"isNomineeDeleted": "The item you are looking for does not exist/has been deleted. No action required",
 	"infoVisibilitySettings":"If all the settings are turned off, then direct reports will not be able to see Manager, 360&#176; and Final assessment score",
 	"deleteNominee":"The user has already submitted the assessment, removing this user will also remove the assessment scores. Are you sure to remove the user?",
+	"startValueCannotBeGreater":"Start value cannot be greater than the target value",
+	"startValueCannotBeLesser":"Start value cannot be lesser than the target value",
 	"deleteNonNominee": "Are you sure you want to delete this nominee?"
 
 }
