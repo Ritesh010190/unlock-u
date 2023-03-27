@@ -495,7 +495,7 @@ const AlignmentMapChart = (props) => {
 								addKey={{ type: 'map' }}
 								fieldLabel={''}
 								fetchCycleUsers={true}
-								customClass={'user-quick-search-type2'}
+								customClass={'alignment-map-src'}
 								customId={'give-pf-src'}
 								multiple={false}
 								defaultValue={null}
