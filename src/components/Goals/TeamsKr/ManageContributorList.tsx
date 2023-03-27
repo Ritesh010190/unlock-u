@@ -86,7 +86,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	const checkContributorsUpdated = (e: any) => {
 		let list = _.orderBy(updatedContributorList, 'firstName', 'asc');
 		let list2 = _.orderBy(contributorDetails, 'firstName', 'asc');
-		if(_.isEqual(list, list2)) {
+		if (_.isEqual(list, list2)) {
 			setOpen(false);
 		} else {
 			setSubModalProps(true);
@@ -104,17 +104,26 @@ export const ManageContributorList: React.FC<any> = (props) => {
 	const validateSave = () => {
 		let dis: boolean = false;
 		let list = [...updatedContributorList];
+		let isPositiveFlow = parseInt(keyAttribute.startValue || 0) < parseInt(keyAttribute.targetValue || 0);
+
 		list.forEach((item: any) => {
 			const start = parseInt(item.startValue === '' ? 0 : item.startValue);
 			const target = parseInt(item.targetValue === '' ? 0 : item.targetValue);
-			if((item.isKrOwner && target > 0 && start === target) || (!item.isKrOwner && start === target)) {
+			if ((item.isKrOwner && target > 0 && start === target) || (!item.isKrOwner && start === target)) {
 				item.targetErrorText = t('startTargetSame');
+				dis = true;
+			}
+			if (
+				(isPositiveFlow && item.startValue > item.targetValue) ||
+				(!isPositiveFlow && item.startValue < item.targetValue)
+			) {
+				item.targetErrorText = isPositiveFlow ? t('startValueCannotBeGreater') : t('startValueCannotBeLesser');
 				dis = true;
 			}
 		});
 		setUpdatedContributorList(list);
 		return dis;
-	}
+	};
 
 	return (
 		<Fragment>
@@ -152,7 +161,7 @@ export const ManageContributorList: React.FC<any> = (props) => {
 				moreButton={false}
 				handleDrawerClose={checkContributorsUpdated}
 				handleSaveClick={(event: any) => {
-					if(!validateSave()) {
+					if (!validateSave()) {
 						onSaveContributorDetails(updatedContributorList, 'manage');
 					}
 				}}
