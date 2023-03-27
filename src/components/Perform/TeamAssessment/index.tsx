@@ -904,7 +904,7 @@ export const TeamsAssessment = (props: any) => {
 																		<Box className='cell-wrap'>
 																			{teamAssessmentResponse?.isSelfRatingPercentage ? (
 																				<>
-																					{user.isSelfAssessmentCompleted && user.isManagerAssessmentCompleted ? (
+																					{user.isSelfVisibleEnabled && user.isManagerAssessmentCompleted ? (
 																						user.finalRatingId <= 0 ? (
 																							<OKRButton
 																								handleClick={(e: any) => {
