@@ -10,7 +10,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getAlignmentApiCall } from '../../action/alignment';
 import { getUserDetails } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getMyTeamDetails } from '../../action/myGoal';
+import { getMyTeamDetails, getRecentSearchAndDirectReporterList } from '../../action/myGoal';
 import { Enums } from '../../config/enums';
 
 export const AlignmentRoot: React.FC<any> = (props: any) => {
@@ -24,11 +24,16 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 	const [selectedYear, setSelectedYear] = useState<any>(getLocalStorageItem('year') || year);
 	const { alignmentStatus, alignDataResult } = useSelector((state: any) => state.alignReducer);
 	const [selectedTeamDetails, setSelectedTeamDetails] = useState({});
+	/**
+	 * Added code for RecentSearch
+	 */
+	const [recentSearchDetails, setRecentSearchData] = useState<any>(null);
+	const [directReportDetails, setDirectReportDetails] = useState<any>(null);
 
 	useEffect(() => {
 		setSelectedTeamDetails({});
-		getAlignment();
-		getTeamDetails();
+		getAlignment(0, userDetail.employeeId);
+		getTeamDetails(userDetail.employeeId);
 	}, []);
 
 	useEffect(() => {
@@ -41,20 +46,22 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 				return data;
 			});
 			setTreeData(alData);
+			// Make API call for Recent Search
+			getRecentSearchAndDirectReporter(userDetail?.employeeId);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [alignDataResult]);
 	const loadTeamData = (team: any) => {
 		setSelectedTeamDetails(team);
-		getAlignment(team.teamId);
+		getAlignment(team.teamId, userDetail?.employeeId);
 	};
-	const getAlignment = (teamId = 0) => {
-		dispatch(getAlignmentApiCall(`empId=${userDetail?.employeeId}&cycle=${cycleId}&teamId=${teamId}`));
+	const getAlignment = (teamId = 0, empId: any) => {
+		dispatch(getAlignmentApiCall(`empId=${empId || userDetail?.employeeId}&cycle=${cycleId}&teamId=${teamId}`));
 	};
 
-	const getTeamDetails = async () => {
-		let response: any = await dispatch(
-			getMyTeamDetails(`empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`)
-		);
+	const getTeamDetails = async (empId: any) => {
+		const requestParam = `empId=${empId || userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+		const response: any = await dispatch(getMyTeamDetails(requestParam));
 		if (
 			response?.data &&
 			response?.data?.status === Enums.STATUS_SUCCESS &&
@@ -71,6 +78,29 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 			setOrganisations([]);
 		}
 	};
+
+	const getRecentSearchAndDirectReporter = async (empId: any) => {
+		try {
+			const requestParam = `empId=${empId || 0}`;
+			const response: any = await dispatch(getRecentSearchAndDirectReporterList(requestParam));
+
+			if (response && response?.status === Enums.STATUS_SUCCESS) {
+				console.log(response.data);
+				const { entity } = response?.data || {};
+				const { aLignmentDirectResponse, recentSearch } = entity || {};
+				recentSearch && recentSearch.length ? setRecentSearchData([...recentSearch]) : setRecentSearchData([]);
+				aLignmentDirectResponse && aLignmentDirectResponse.length
+					? setDirectReportDetails([...aLignmentDirectResponse])
+					: setDirectReportDetails([]);
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleUserSelection = (record: any) => {
+		record && record?.employeeId && getAlignment(0, record?.employeeId);
+	};
+
 	return (
 		<Box>
 			<AlignmentMapChart
@@ -80,6 +110,11 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 				completeData={treeData}
 				data={treeData}
 				tabMainValue={tabMainValue}
+				recentSearchDetails={recentSearchDetails}
+				setRecentSearchData={setRecentSearchData}
+				directReportDetails={directReportDetails}
+				setDirectReportDetails={setDirectReportDetails}
+				handleUserSelection={handleUserSelection}
 			/>
 		</Box>
 	);

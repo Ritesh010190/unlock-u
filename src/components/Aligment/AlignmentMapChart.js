@@ -30,7 +30,10 @@ import noRecordFound from '../../images/search-placeholder.svg';
 import { AnimatedIcon } from '../Common/AnimatedIcon';
 import AlignmentImage from '../../images/alignment-bg.svg';
 import { getUserName, getRandomBackgroundColor, getRandomColor } from '../../config/utils';
-import RecentSearchData from './RecentSearchData.json';
+import { useDispatch } from 'react-redux';
+import { globalSearchAPIWithTeam, searchEmployee } from '../../action/search';
+import { getUserById, updatePage } from '../../action/common';
+import AssignContributor from '../OkrAction/AssignContributor';
 
 const styles = {
 	orgChart: {
@@ -40,8 +43,19 @@ const styles = {
 };
 
 const AlignmentMapChart = (props) => {
-	const { completeData, organisations, loadTeamData, selectedTeamDetail } = props;
+	const {
+		completeData,
+		organisations,
+		loadTeamData,
+		selectedTeamDetail,
+		recentSearchDetails,
+		setRecentSearchData,
+		directReportDetails,
+		setDirectReportDetails,
+		handleUserSelection,
+	} = props;
 	const d3Container = useRef(null);
+	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const maxLength = 50;
 	const [cardShow, setCardShow] = useState(false);
@@ -61,24 +75,11 @@ const AlignmentMapChart = (props) => {
 	const [tabValue, setTabValue] = useState(0);
 	const [openCFR, setOpenCFR] = useState({ open: false, details: null });
 	const [open, setOpen] = useState(false);
-	/**
-	 * Added code for RecentSearch
-	 */
-	const [recentSearchDetails, setRecentSearchData] = useState(null);
-	const [directReportDetails, setDirectReportDetails] = useState(null);
-	useEffect(() => {
-		if (RecentSearchData && RecentSearchData.length) {
-			setRecentSearchData([...RecentSearchData]);
-			setDirectReportDetails([...RecentSearchData]);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [RecentSearchData]);
+
 	const handleRecentSearchItemClick = (e, record) => {
-		e.preventDefault();
-		e.stopPropagation();
-		console.log('handleRecentSearchItemClick ===> ', record);
 		handleClickAway();
 		handleAlignmentDrDrawerClose(e);
+		handleUserSelection(record);
 	};
 	const RenderUserAvatar = ({ rec, className }) => {
 		return rec?.imagePath ? (
@@ -118,7 +119,7 @@ const AlignmentMapChart = (props) => {
 				</Typography>
 			</Tooltip>
 		) : (
-			<Typography variant='subtitle2'>{`${rec?.emailId}`}</Typography>
+			<Typography variant='subtitle2'>{`${rec?.emailId || ''}`}</Typography>
 		);
 	};
 
@@ -367,6 +368,41 @@ const AlignmentMapChart = (props) => {
 	const handleClickAway = () => {
 		setOpen(false);
 	};
+
+	const [localArrList, setLocalArrList] = useState({
+		selectedUser: [],
+		raisedForId: [],
+	});
+	const onSelectedUser = async (selected) => {
+		const isExist =
+			selected && selected.length && localArrList.selectedUser && localArrList.selectedUser.length
+				? localArrList.selectedUser.find((item) => item.employeeId === selected[0].employeeId)
+				: false;
+		if (selected.length > 0 && !isExist) {
+			const allUser = [...selected];
+			const allUserIds = allUser.map((item) => item.employeeId);
+
+			setLocalArrList({
+				...localArrList,
+				selectedUser: allUser,
+				raisedForId: allUserIds,
+			});
+			handleRecentSearchItemClick({}, selected[0]);
+		}
+	};
+	const searchCustomEmployee = (searchStr, page, pageSize) => {
+		return dispatch(searchEmployee(searchStr, page, pageSize));
+	};
+	const updateCustomPage = (page) => {
+		return dispatch(updatePage(page));
+	};
+	const globalSearchWithTeam = (searchStr, page, pageSize, type) => {
+		return dispatch(globalSearchAPIWithTeam(searchStr, page, pageSize, type));
+	};
+	const getCustomUserById = (data) => {
+		return dispatch(getUserById(data));
+	};
+
 	return (
 		<>
 			<Box className='alignment-chart-head'>
@@ -428,7 +464,7 @@ const AlignmentMapChart = (props) => {
 					</Box>
 					<ClickAwayListener onClickAway={handleClickAway}>
 						<Box className='user-search'>
-							<TextField
+							{/* <TextField
 								className='search-text-field'
 								id='user-src-field'
 								placeholder={t('searchPeopleText')}
@@ -449,8 +485,33 @@ const AlignmentMapChart = (props) => {
 										}
 									},
 								}}
+							/> */}
+							<AssignContributor
+								{...props}
+								goal={{ selectedUser: [], raisedForId: [] }}
+								onSelectedUser={onSelectedUser}
+								removeUser={() => {}}
+								addKey={{ type: 'map' }}
+								fieldLabel={''}
+								fetchCycleUsers={true}
+								customClass={'user-quick-search-type2'}
+								customId={'give-pf-src'}
+								multiple={false}
+								defaultValue={null}
+								defaultFocus={null}
+								placeHolderText={t('searchPeopleText')}
+								searchEmployee={searchCustomEmployee}
+								updatePage={updateCustomPage}
+								globalSearchAPIWithTeam={globalSearchWithTeam}
+								getUserById={getCustomUserById}
+								isChipsHide={true}
+								handleGlobalSearchClick={(value) => {
+									if (recentSearchDetails && recentSearchDetails.length) {
+										setOpen(value || false);
+									}
+								}}
 							/>
-							{open && (
+							{open && localArrList?.selectedUser?.length === 0 && (
 								<Box className='recent-src-dropdown rbt-menu dropdown-menu'>
 									{recentSearchDetails && recentSearchDetails.length ? (
 										<List>
@@ -468,6 +529,8 @@ const AlignmentMapChart = (props) => {
 												</ListItem>
 											))}
 										</List>
+									) : recentSearchDetails && recentSearchDetails.length === 0 ? (
+										<></>
 									) : (
 										<Box className='search-find'>
 											<Typography>Searching....</Typography>

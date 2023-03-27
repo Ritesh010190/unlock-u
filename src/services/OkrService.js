@@ -111,6 +111,7 @@ import {
 	MANAGER_ACCESSOR_VIEW,
 	VALIDATE_IS_NOMINEE_DELETED,
 	GET_ALIGNMENT_LIST,
+	GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -257,3 +258,5 @@ export const validateNomineeApi = (data) => getRequest(`${NOMINEE_CHECK}?${data}
 export const ManagerNomineeApi = (data) => getRequest(`${MANAGER_ACCESSOR_VIEW}?${data}`);
 export const getAlignmentListData = (data) => getRequest(`${GET_ALIGNMENT_LIST}?${data}`);
 
+export const getRecentSearchAndDirectReporterListAPI = (data) =>
+	getRequest(`${GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST}?${data}`);
