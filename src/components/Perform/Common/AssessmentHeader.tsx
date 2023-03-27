@@ -158,15 +158,22 @@ export const AssessmentHeader = (props: any) => {
 	return (
 		<Box className='assessment-area-top'>
 			<Box className='assessment-area-top-left'>
-				{employeeAssessmentResponse?.isSelfVisibleEnabled || employeeAssessmentResponse?.isSelfRatingPercentage? (
+				{employeeAssessmentResponse?.isSelfVisibleEnabled || employeeAssessmentResponse?.isSelfRatingPercentage ? (
 					<Box
 						className={`assessment-box assessment-box-type-1 ${
 							!props.fromTeamAssessment || (props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
-						} ${(props.fromTeamAssessment &&
-							employeeAssessmentResponse.isSelfAssessmentDone) || !props.fromTeamAssessment ? '' : 'disable-box'}`}
+						} ${
+							(props.fromTeamAssessment &&
+								employeeAssessmentResponse.isSelfAssessmentDone &&
+								employeeAssessmentResponse.isManagerAssessmentDone) ||
+							!props.fromTeamAssessment
+								? ''
+								: 'disable-box'
+						}`}
 						onClick={() => {
 							props.fromTeamAssessment &&
 								employeeAssessmentResponse.isSelfAssessmentDone &&
+								employeeAssessmentResponse.isManagerAssessmentDone &&
 								props.setShowManagerEvaluation(!props.showManagerEvaluation);
 						}}
 					>
