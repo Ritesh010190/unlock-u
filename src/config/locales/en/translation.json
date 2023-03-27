@@ -468,7 +468,7 @@
 	"deleteOkrAlertMessageNew": "Deleting this objective will permanently delete all key results under it. Do you still want to delete it?",
 	"decline": "Decline",
 	"deleteNewKRContributor": "Are you sure you want to delete this contributor?",
-	"deleteKRContributor": "You will be given the target amount of \"{{amount}}\" while removing the contributor.<br />Are you sure you want to remove contributor?",
+	"deleteKRContributor": "The pending target will be assigned to you.<br />Are you sure you want to remove the contributor?",
 	"blankValueText": "Please enter objective title",
 	"saved": "Draft Saved",
 	"draft": "Draft",
@@ -1404,10 +1404,10 @@
 	"visibleLabel":"Visible",
 	"performVisibilitySettings":"Performance Assessment Visibility Settings",
 	"performVisibilitySettingsSubHead":"Settings based on which user will be able to view their manager and final assessments.",
-	"isVisibleIfEachCompleted":"Once the manager assessment is finished, display the results of the manager assessment. Once the final assessment is finished, display the final assessment result",
+	"isVisibleIfEachCompleted":"Once the manager assessment is finished, display the results of the manager assessment. Once the final assessment is finished, display the score & final assessment",
 	"isVisibleIfFinalCompleted":"Allow direct reports to view manager and final assessment both, once final assessment is completed",
 	"isVisibleOnlyFinalIfFinalCompleted":"Allow direct reports to view only final assessment and not the manager assessment, once final assessment is completed",
-	"isVisibleThreeSixtyCompleted":"Enable users to view averaged 360 scores once completed",
+	"isVisibleThreeSixtyCompleted":"Enable users to view averaged 360 scores once assessment is completed",
 	"setDuration":"Set a Duration",
 	"finalRatingLabel":"Final Rating",
 	"performCommittedOkr":"The committed OKRs have the same duration as the OKR cycle.",
@@ -1448,5 +1448,9 @@
 	"teamOkrInfoMsg2":"items need your attention. Take a few minutes to update your progress.",
 	"isNomineeDeleted": "The item you are looking for does not exist/has been deleted. No action required",
 	"infoVisibilitySettings":"If all the settings are turned off, then direct reports will not be able to see Manager, 360&#176; and Final assessment score",
-	"deleteNominee":"The user has already submitted the assessment, removing this user will also remove the assessment scores. Are you sure to remove the user?"
+	"deleteNominee":"The user has already submitted the assessment, removing this user will also remove the assessment scores. Are you sure to remove the user?",
+	"startValueCannotBeGreater":"Start value cannot be greater than the target value",
+	"startValueCannotBeLesser":"Start value cannot be lesser than the target value",
+	"deleteNonNominee": "Are you sure you want to delete this nominee?"
+
 }

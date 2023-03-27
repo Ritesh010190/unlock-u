@@ -202,12 +202,24 @@ export const ContributorList: React.FC<any> = (props) => {
 			selectedMetricDetail.selectedMetric.metricId !== 4
 		) {
 			const selectedUsersDataList = selectedUsersData.map((item: any) => item);
+			let isPositiveFlow = parseInt(keyAttribute.startValue || 0) < parseInt(keyAttribute.targetValue || 0);
+
 			selectedUsersDataList.forEach((item: any) => {
 				const start = parseInt(item.startValue === '' ? 0 : item.startValue);
 				const target = parseInt(item.targetValue === '' ? 0 : item.targetValue);
 				if ((item.isKrOwner && target > 0 && start === target) || (!item.isKrOwner && start === target)) {
 					item['invalid'] = {};
 					item['invalid']['targetValue'] = t('startTargetSame');
+					isError = true;
+				}
+				if (
+					(isPositiveFlow && item.startValue > item.targetValue) ||
+					(!isPositiveFlow && item.startValue < item.targetValue)
+				) {
+					item['invalid'] = {};
+					item['invalid']['targetValue'] = isPositiveFlow
+						? t('startValueCannotBeGreater')
+						: t('startValueCannotBeLesser');
 					isError = true;
 				}
 			});

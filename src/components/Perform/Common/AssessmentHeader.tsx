@@ -158,14 +158,22 @@ export const AssessmentHeader = (props: any) => {
 	return (
 		<Box className='assessment-area-top'>
 			<Box className='assessment-area-top-left'>
-				{employeeAssessmentResponse?.isSelfRatingPercentage ? (
+				{employeeAssessmentResponse?.isSelfVisibleEnabled || employeeAssessmentResponse?.isSelfRatingPercentage ? (
 					<Box
 						className={`assessment-box assessment-box-type-1 ${
 							!props.fromTeamAssessment || (props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
+						} ${
+							(props.fromTeamAssessment &&
+								employeeAssessmentResponse.isSelfAssessmentDone &&
+								employeeAssessmentResponse.isManagerAssessmentDone) ||
+							!props.fromTeamAssessment
+								? ''
+								: 'disable-box'
 						}`}
 						onClick={() => {
 							props.fromTeamAssessment &&
 								employeeAssessmentResponse.isSelfAssessmentDone &&
+								employeeAssessmentResponse.isManagerAssessmentDone &&
 								props.setShowManagerEvaluation(!props.showManagerEvaluation);
 						}}
 					>
@@ -247,12 +255,14 @@ export const AssessmentHeader = (props: any) => {
 					</Box>
 				</Box>
 				{employeeAssessmentResponse.isThreeSixtyEnabled && (
-					<Box className={`assessment-box assessment-box-type-1`}>
+					<Box className={`assessment-box assessment-box-type-1 disable-box`}>
 						<Box className='box-head'>
 							<Assessment360DegreeIcon />
 							<Typography variant='h2'>
-								{employeeAssessmentResponse.isThreeSixtyEnabled
-									? employeeAssessmentResponse.threeSixtyScore
+								{employeeAssessmentResponse.isVisibleThreeSixtyCompleted
+									? employeeAssessmentResponse.isThreeSixtyScoreDone
+										? 'Done'
+										: employeeAssessmentResponse.threeSixtyScore
 									: '- -'}
 							</Typography>
 						</Box>

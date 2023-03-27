@@ -506,7 +506,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 										</Box>
 										<TextField
 											value={krContributorDetail.targetValue || ''}
-											className='target-value helperText-bottom'
+											className='target-value helperText-bottom target-txt-column'
 											id='kr-contributor-target-value'
 											label={t('target')}
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}

@@ -217,6 +217,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						setSelectedDateRange={setSelfRatingDuration}
 						placeholderText={t('selectedDateRange')}
 						isDatePickerDisable={isDateRangeDisable(performanceFormData?.isSelfRatingPercentage)}
+						isTooltip={true}
 					/>
 
 					{selfRatingDurationError?.type === 'selfAssessmentDate' && selfRatingDurationError?.helperText ? (
@@ -322,6 +323,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						setSelectedDateRange={setManagerRatingDuration}
 						placeholderText={t('selectedDateRange')}
 						isDatePickerDisable={isDateRangeDisable(performanceFormData?.isManagerRatingPercentage)}
+						isTooltip={true}
 					/>
 
 					{managerRatingDurationError?.type === 'managerAssessmentDate' && managerRatingDurationError?.helperText ? (
@@ -428,6 +430,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						setSelectedDateRange={setThreeSixtyRatingDuration}
 						placeholderText={t('selectedDateRange')}
 						isDatePickerDisable={isDateRangeDisable(performanceFormData?.isThreeSixtyEnabled)}
+						isTooltip={true}
 					/>
 
 					{threeSixtyRatingDurationError?.type === 'threeSixtyAssessmentDate' &&
@@ -527,6 +530,7 @@ export const PerformanceInputStream: React.FC<any> = (props: any) => {
 						setSelectedDateRange={setFinalRatingDuration}
 						placeholderText={t('selectedDateRange')}
 						isDatePickerDisable={isDateRangeDisable(performanceFormData?.finalRatingPercentage)}
+						isTooltip={true}
 						// isDatePickerDisable={
 						// 	(!selectedDateRange && !completeByDate) ||
 						// 	type === 'View' ||
