@@ -29,6 +29,7 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 	 */
 	const [recentSearchDetails, setRecentSearchData] = useState<any>(null);
 	const [directReportDetails, setDirectReportDetails] = useState<any>(null);
+	const [selectedUserDetails, setSelectedUserDetails] = useState(userDetail);
 
 	useEffect(() => {
 		setSelectedTeamDetails({});
@@ -115,6 +116,7 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 				directReportDetails={directReportDetails}
 				setDirectReportDetails={setDirectReportDetails}
 				handleUserSelection={handleUserSelection}
+				selectedUserDetails={selectedUserDetails}
 			/>
 		</Box>
 	);

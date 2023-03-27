@@ -47,7 +47,7 @@ export const DirectReportDrawer: React.FC<any> = (props) => {
 									<Typography>However you can search for anyone and view their alignment map</Typography>
 									<AnimatedIcon
 										className='no-record-img'
-										width={'300'}
+										width={'200'}
 										type='image/svg+xml'
 										alt={'No Conversation Available'}
 										imagePath={NotesImg}

@@ -48,6 +48,7 @@ const AlignmentMapChart = (props) => {
 		organisations,
 		loadTeamData,
 		selectedTeamDetail,
+		selectedUserDetails,
 		recentSearchDetails,
 		setRecentSearchData,
 		directReportDetails,
@@ -575,7 +576,7 @@ const AlignmentMapChart = (props) => {
 				<AlignmentMapTabPanel value={tabValue} index={0}>
 					{selectedTeamDetail && selectedTeamDetail.teamId ? (
 						<>
-							<Box className='alignment-logged-in-profile'>
+							<Box className='alignment-logged-in-profile '>
 								{treeData.screenLevel !== 1 && (
 									<OKRButton
 										className='view-all-okr'
@@ -618,7 +619,7 @@ const AlignmentMapChart = (props) => {
 						<></>
 					)}
 					{treeData.screenLevel !== 1 && !selectedTeamDetail?.teamId && (
-						<Box className='alignment-logged-in-profile'>
+						<Box className='alignment-logged-in-profile '>
 							<OKRButton
 								className='view-all-okr'
 								handleClick={(e) => {
@@ -636,7 +637,22 @@ const AlignmentMapChart = (props) => {
 								icon={<BackArrow />}
 								text={'View all OKRs'}
 							/>
-							<Avatar>SG</Avatar>
+							{selectedUserDetails.imagePath ? (
+								<Avatar src={selectedUserDetails.imagePath} />
+							) : (
+								<Avatar
+									style={{
+										backgroundColor: getRandomBackgroundColor(selectedUserDetails.backGroundColorCode),
+										color: getRandomColor(selectedUserDetails.colorCode),
+									}}
+								>
+									{getUserName({
+										fullName: selectedUserDetails.fullName,
+										firstName: '',
+										lastName: '',
+									})}
+								</Avatar>
+							)}
 						</Box>
 					)}
 					{completeData.length > 0 ? (
@@ -717,7 +733,23 @@ const AlignmentMapChart = (props) => {
 								icon={<BackArrow />}
 								text={'View all OKRs'}
 							/>
-							<Avatar>SG</Avatar>
+							{selectedUserDetails.imagePath ? (
+								<Avatar src={selectedUserDetails.imagePath} className='team-avatar-small' />
+							) : (
+								<Avatar
+									style={{
+										backgroundColor: getRandomBackgroundColor(selectedUserDetails.backGroundColorCode),
+										color: getRandomColor(selectedUserDetails.colorCode),
+									}}
+									className='team-avatar-small'
+								>
+									{getUserName({
+										fullName: selectedUserDetails.fullName,
+										firstName: '',
+										lastName: '',
+									})}
+								</Avatar>
+							)}{' '}
 						</Box>
 					)}
 					<div style={styles.orgChart} ref={d3Container}></div>
