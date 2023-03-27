@@ -52,7 +52,6 @@ import Header from '../../../containers/Header';
 import POC from '../../../containers/POC';
 import { AlignmentRoot } from '../../Aligment';
 
-
 export const OkrListing: React.FC<any> = (props) => {
 	const {
 		durationCycleDetail,
@@ -157,7 +156,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [isTabChanged, setIsTabChanged] = useState<boolean>(false);
 	const userDetail: any = getUserDetails();
 	const currentYear: any = getLocalStorageItem('year') || null;
-	const [tabValue, setTabValue] = useState<Number>(6);
+	const [tabValue, setTabValue] = useState<Number>(0);
 	const [openTeamDetails, setOpenTeamDetails] = useState<any>(null);
 	const [saveActionType, setSaveActionType] = useState<any>(null);
 	const [currentObjective, setCurrentObjective] = useState<any>({});
@@ -226,7 +225,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (notificationRedirection && notificationRedirection.url) {
 			if (notificationRedirection.tabToOpen && notificationRedirection.tabToOpen === 'TEAMSOKR') {
 				addAlignmentFilter([]);
-				setTabValue(6);
+				setTabValue(1);
 			}
 		}
 	}, [props.location, addAlignmentFilter]);
@@ -241,7 +240,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (tabZeroOnTeamCreateObjecive === true) {
-			setTabValue(6);
+			setTabValue(0);
 			setTabZeroOnTeamCreateObjecive(false);
 			setTimeout(function () {
 				let element = document.getElementById('create-okr-card');
@@ -272,7 +271,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		if (backUrl && backUrl.url && cUrl.indexOf(backUrl.url.substr(1)) > -1) {
 			if (backUrl.tabToOpen && backUrl.tabToOpen === 'TEAMSOKR') {
 				addAlignmentFilter([]);
-				setTabValue(6);
+				setTabValue(1);
 				// execute when back to teams deatails view
 				const teamDetails = JSON.parse(getLocalStorageItem('teamId') || '{}');
 				if (backUrl.teamDetails && teamDetails) {
@@ -287,7 +286,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.userSelectedCycle?.cycleStatus !== Enums.FUTURE_CYCLE_ID
 			) {
 				addAlignmentFilter([]);
-				setTabValue(6);
+				setTabValue(2);
 				props.currentDashboardTab(2);
 			} else if (
 				backUrl.tabToOpen &&
@@ -296,7 +295,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			) {
 				removeLocalStorageItem('backUrl');
 				removeLocalStorageItem('backUrlAlignmentMaps');
-				setTabValue(6);
+				setTabValue(4);
 				props.currentDashboardTab(4);
 			} else if (
 				backUrl.tabToOpen &&
@@ -700,7 +699,8 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.getConfidenceAlertDetails(confidenceData);
 			}
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore, targetValue, actualValue } = respData;
+			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore, targetValue, actualValue } =
+				respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -1837,7 +1837,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	}, [showArchiveList]);
 	const handleOkrTypeChange = (tabValue: any) => {
-		setTabValue(6);
+		setTabValue(0);
 		setOkrType(tabValue);
 		// currentDashboardTab(tabValue);
 	};
@@ -1998,7 +1998,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	useEffect(() => {
 		if (props.userImpersonated?.redirection && tabValue !== 0) {
-			setTabValue(6);
+			setTabValue(0);
 			props.isImpersonated({});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -2061,7 +2061,7 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	const showAddGoalFormAndUpdateList = (type: boolean) => {
 		if (tabValue !== 0) {
-			setTabValue(6);
+			setTabValue(0);
 			setIsTabChanged(true);
 			setLastProgressUpdate({});
 			removeLocalStorageItem('lastSavedGoal');

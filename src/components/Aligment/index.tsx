@@ -24,6 +24,8 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 	const [selectedYear, setSelectedYear] = useState<any>(getLocalStorageItem('year') || year);
 	const { alignmentStatus, alignDataResult } = useSelector((state: any) => state.alignReducer);
 	const [selectedTeamDetails, setSelectedTeamDetails] = useState({});
+	const [selectedUserDetails, setSelectedUserDetails] = useState(userDetail);
+
 
 	useEffect(() => {
 		setSelectedTeamDetails({});
@@ -80,6 +82,7 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 				completeData={treeData}
 				data={treeData}
 				tabMainValue={tabMainValue}
+				selectedUserDetails={selectedUserDetails}
 			/>
 		</Box>
 	);
