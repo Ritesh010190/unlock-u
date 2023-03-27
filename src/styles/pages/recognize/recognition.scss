@@ -351,6 +351,9 @@
 											padding-right: 13px;
 											margin-right: 10px;
 											position: relative;
+											&::first-letter {
+												text-transform: capitalize;
+											}
 											&:after {
 												position: absolute;
 												top: 8px;

@@ -334,8 +334,7 @@ export const Notes: React.FC<any> = (props) => {
 															</Box>
 
 															<Box className='timestamp'>
-																<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
-
+																<Typography variant='body2'>{getTime(item.createdOn)}</Typography>{' '}
 																{item.isEdited && canEditOrModify() ? (
 																	<Typography variant='body2'>{t('editedLabel')}</Typography>
 																) : (
