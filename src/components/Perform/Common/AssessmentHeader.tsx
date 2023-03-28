@@ -192,8 +192,11 @@ export const AssessmentHeader = (props: any) => {
 							)}
 						</Box>
 						<Box className='box-setting-des'>
-							{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone && employeeAssessmentResponse?.isSelfVisibleEnabled && (
-								<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+							{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone && (
+								<OKRButton
+									className={`${!employeeAssessmentResponse?.isSelfVisibleEnabled && 'grey-btn'} btn-link`}
+									text={t('takeAssessment')}
+								/>
 							)}
 							{employeeAssessmentResponse.selfRatingPercentage && props.isFinalRating && (
 								<Typography variant='h6' className='font-weight-normal'>
@@ -216,7 +219,11 @@ export const AssessmentHeader = (props: any) => {
 							employeeAssessmentResponse.isManagerAssessmentDone &&
 							props.showManagerEvaluation)
 							? 'active'
-							: ''
+							: !props.fromTeamAssessment &&
+							  employeeAssessmentResponse.isSelfAssessmentDone &&
+							  employeeAssessmentResponse.isManagerAssessmentDone
+							? ''
+							: 'disable-box'
 					}`}
 					onClick={() => {
 						!props.fromTeamAssessment &&
@@ -254,17 +261,20 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
 					</Box>
 				</Box>
-				{employeeAssessmentResponse.isThreeSixtyEnabled && (
+				{(employeeAssessmentResponse.isThreeSixtyEnabled ||  employeeAssessmentResponse.isThreeSixtyVisible)  && (
 					<Box className={`assessment-box assessment-box-type-1 disable-box`}>
 						<Box className='box-head'>
 							<Assessment360DegreeIcon />
 							<Typography variant='h2'>
 								{employeeAssessmentResponse.isVisibleThreeSixtyCompleted
-									? employeeAssessmentResponse.isThreeSixtyScoreDone && !props.fromTeamAssessment
-										&& employeeAssessmentResponse.threeSixtyScore
+									? employeeAssessmentResponse.isThreeSixtyScoreDone &&
+									  !props.fromTeamAssessment &&
+									  employeeAssessmentResponse.threeSixtyScore
 										? employeeAssessmentResponse.threeSixtyScore
 										: '- -'
-									:  employeeAssessmentResponse.isThreeSixtyScoreDone && !props.fromTeamAssessment ? 'Done' : '- -'}
+									: employeeAssessmentResponse.isThreeSixtyScoreDone && !props.fromTeamAssessment
+									? 'Done'
+									: '- -'}
 							</Typography>
 						</Box>
 						{employeeAssessmentResponse?.nomineeTotalCount > 0 ? (
