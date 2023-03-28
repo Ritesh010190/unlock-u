@@ -194,7 +194,7 @@ export const AssessmentHeader = (props: any) => {
 						<Box className='box-setting-des'>
 							{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone && (
 								<OKRButton
-									className={`${!employeeAssessmentResponse?.isSelfVisibleEnabled && 'grey-btn'} btn-link`}
+									className={`${!employeeAssessmentResponse?.isSelfVisibleEnabled ? 'grey-btn' : ''} btn-link`}
 									text={t('takeAssessment')}
 								/>
 							)}
