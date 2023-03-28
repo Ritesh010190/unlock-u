@@ -217,9 +217,11 @@ export const ContributorList: React.FC<any> = (props) => {
 					(!isPositiveFlow && item.startValue < item.targetValue)
 				) {
 					item['invalid'] = {};
-					item['invalid']['targetValue'] = isPositiveFlow
-						? t('startValueCannotBeGreater')
-						: t('startValueCannotBeLesser');
+					if (isPositiveFlow) {
+						item['invalid']['targetValue'] = t('startValueCannotBeGreater');
+					} else {
+						item['invalid']['startValue'] = t('startValueCannotBeLesser');
+					}
 					isError = true;
 				}
 			});

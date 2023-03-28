@@ -159,6 +159,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 		let list = [...updatedContributorList];
 		list[keyIndex][key] = checkNumber(key, keyValue, selectedCurrencyData);
 		delete list[keyIndex].targetErrorText;
+		delete list[keyIndex].startErrorText;
 		setUpdatedContributorList(list);
 	};
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -380,6 +381,14 @@ export const KrContributorList: React.FC<any> = (props) => {
 																					</InputAdornment>
 																				),
 																			}}
+																			error={item.startErrorText}
+																			helperText={
+																				item.startErrorText && (
+																					<>
+																						<ErrorIcon /> {item.startErrorText}
+																					</>
+																				)
+																			}
 																		/>
 																		<Box className='matrics-field-seprator' component='span'>
 																			{'/'}
