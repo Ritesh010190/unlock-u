@@ -691,7 +691,14 @@ export const ThreeSixtyList = (props: any) => {
 																	<Typography>{t('doneLevel')}</Typography>
 																</>
 															) : (
-																<></>
+																<OKRButton
+																	className={`grey-btn btn-link`}
+																	buttonType={'disableButtonTooltip'}
+																	text={t('takeAssessment')}
+																	handleClick={(e: any) => {}}
+																	title={'Cannot take assessment as the last day for 360 assessment is over'}
+																	disabled={true}
+																/>
 															)}
 														</Box>
 													</TableCell>
