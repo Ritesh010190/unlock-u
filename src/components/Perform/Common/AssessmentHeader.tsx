@@ -192,7 +192,7 @@ export const AssessmentHeader = (props: any) => {
 							)}
 						</Box>
 						<Box className='box-setting-des'>
-							{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone && (
+							{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone && employeeAssessmentResponse?.isSelfVisibleEnabled && (
 								<OKRButton className={'btn-link'} text={t('takeAssessment')} />
 							)}
 							{employeeAssessmentResponse.selfRatingPercentage && props.isFinalRating && (
