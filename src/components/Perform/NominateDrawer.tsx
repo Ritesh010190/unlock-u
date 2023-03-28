@@ -26,6 +26,8 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 		getNominee,
 		performanceNomineeId,
 		setCheckinSettingList,
+		setSelectedUserList,
+		selectedUserList,
 	} = props;
 	const [modalProps, setModalProps] = React.useState<any>({
 		open: false,
@@ -132,6 +134,13 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 				selectedIds.splice(index, 1);
 			}
 			setCheckinSettingList(selectedIds);
+
+			let selectedTempIds = [...selectedUserList];
+			const tempIndex = selectedTempIds.findIndex((item) => item.employeeId === user.employeeId);
+			if (tempIndex > -1) {
+				selectedTempIds.splice(tempIndex, 1);
+			}
+			setSelectedUserList(selectedTempIds);
 			return;
 		}
 
@@ -264,8 +273,8 @@ export const NominateDrawer: React.FC<any> = (props: any) => {
 								{checkinSettingList && checkinSettingList.length > 0 ? (
 									<Box className={'users-listing users-listing-three-col'}>
 										<Box className='userCount'>
-											<Typography variant='subtitle2'>{`(${checkinSettingList.length}/${
-												checkinSettingList.totalRecords
+											<Typography variant='subtitle2'>{`(${paggingInfo.totalRecords}/${
+												paggingInfo.totalRecords + selectedUserList.length
 											} ${t('assessed')})`}</Typography>
 										</Box>
 
