@@ -210,11 +210,19 @@ export const BecomeContributor: React.FC<any> = (props) => {
 			(isPositiveFlow && formData.startValue > formData.targetValue) ||
 			(!isPositiveFlow && formData.startValue < formData.targetValue)
 		) {
-			setKRAttrDateError({
-				error: isPositiveFlow ? t('startValueCannotBeGreater') : t('startValueCannotBeLesser'),
-				helperText: isPositiveFlow ? t('startValueCannotBeGreater') : t('startValueCannotBeLesser'),
-				type: 'targetValue',
-			});
+			if (isPositiveFlow) {
+				setKRAttrDateError({
+					error: t('startValueCannotBeGreater'),
+					helperText: t('startValueCannotBeGreater'),
+					type: 'targetValue',
+				});
+			} else {
+				setKRAttrDateError({
+					error: t('startValueCannotBeLesser'),
+					helperText: t('startValueCannotBeLesser'),
+					type: 'startValue',
+				});
+			}
 			return false;
 		}
 
