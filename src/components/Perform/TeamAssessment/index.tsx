@@ -805,6 +805,9 @@ export const TeamsAssessment = (props: any) => {
 																										}}
 																										disabled={!teamAssessmentResponse?.isManagerRatingEnabled}
 																									/>
+																								) : performanceCycle?.isCycleCompleted ||
+																								  !teamAssessmentResponse?.isManagerRatingEnabled ? (
+																									<></>
 																								) : (
 																									<OKRButton
 																										className={'btn-link edit-button'}
@@ -836,9 +839,10 @@ export const TeamsAssessment = (props: any) => {
 																							}}
 																							icon={''}
 																							title={
-																								performanceCycle?.isCycleCompleted ||
-																								!teamAssessmentResponse?.isManagerRatingEnabled
+																								performanceCycle?.isCycleCompleted
 																									? 'Cannot take assessment as the performance cycle is over'
+																									: !teamAssessmentResponse?.isManagerRatingEnabled
+																									? 'Cannot take assessment as the last day for manager assessment is over'
 																									: null
 																							}
 																							disabled={
@@ -911,42 +915,52 @@ export const TeamsAssessment = (props: any) => {
 																		)}
 																	<TableCell className='user-col5 col-small'>
 																		<Box className='cell-wrap'>
-																			{teamAssessmentResponse.isFinalRatingEnabled &&
-																			user.isManagerAssessmentCompleted ? (
-																				user.finalRatingId <= 0 ? (
-																					<OKRButton
-																						handleClick={(e: any) => {
-																							teamTakeAssessment(e, user, true);
-																						}}
-																						className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
-																						text={t('takeFinalAssessment')}
-																						buttonType={
-																							performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null
-																						}
-																						icon={''}
-																						title={
-																							performanceCycle?.isCycleCompleted ||
-																							!teamAssessmentResponse?.isFinalRatingEnabled
-																								? 'Cannot take assessment as the performance cycle is over'
-																								: null
-																						}
-																						disabled={
-																							performanceCycle?.isCycleCompleted ||
-																							!teamAssessmentResponse?.isFinalRatingEnabled
-																						}
-																					/>
+																			{teamAssessmentResponse.isFinalRatingEnabled ? (
+																				user.isManagerAssessmentCompleted ? (
+																					user.finalRatingId <= 0 ? (
+																						<OKRButton
+																							handleClick={(e: any) => {
+																								teamTakeAssessment(e, user, true);
+																							}}
+																							className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
+																							text={t('takeFinalAssessment')}
+																							buttonType={
+																								performanceCycle?.isCycleCompleted ? 'disableButtonTooltip' : null
+																							}
+																							icon={''}
+																							title={
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.isFinalRatingEnabled
+																									? 'Cannot take assessment as the performance cycle is over'
+																									: null
+																							}
+																							disabled={
+																								performanceCycle?.isCycleCompleted ||
+																								!teamAssessmentResponse?.isFinalRatingEnabled
+																							}
+																						/>
+																					) : (
+																						<Box className='text-wrap-box'>
+																							<Box className='btn-wrap-box '>
+																								<Typography>{user.finalScore} </Typography>
+																							</Box>
+																							<Box className='btn-wrap-box '>
+																								<span className='short-text'>{user.finalRating}</span>
+																							</Box>
+																						</Box>
+																					)
 																				) : (
-																					<Box className='text-wrap-box'>
-																						<Box className='btn-wrap-box '>
-																							<Typography>{user.finalScore} </Typography>
-																						</Box>
-																						<Box className='btn-wrap-box '>
-																							<span className='short-text'>{user.finalRating}</span>
-																						</Box>
-																					</Box>
+																					''
 																				)
 																			) : (
-																				''
+																				<OKRButton
+																					className={`${performanceCycle?.isCycleCompleted && 'grey-btn'} btn-link`}
+																					text={t('takeFinalAssessment')}
+																					buttonType={'disableButtonTooltip'}
+																					icon={''}
+																					title={'Cannot take assessment as the last day for final assessment is over'}
+																					disabled={true}
+																				/>
 																			)}
 																		</Box>
 																	</TableCell>
