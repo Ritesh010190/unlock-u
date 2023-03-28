@@ -45,7 +45,7 @@ export const AssessmentQuestion = (props: any) => {
 	const [canEdit, setCanEdit] = React.useState<boolean>(false);
 	const [buttonDisabled, setButtonDisabled] = React.useState<boolean>(false);
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
-
+console.log('props.finalSubmitted', props.finalSubmitted);
 	useEffect(() => {
 		if (employeeAssessment) {
 			let ratingQuestions: any = [];

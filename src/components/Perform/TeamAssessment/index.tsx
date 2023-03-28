@@ -639,7 +639,7 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
-														{teamAssessmentResponse?.isThreeSixtyEnabled && (
+														{(teamAssessmentResponse?.isThreeSixtyEnabled || teamAssessmentResponse?.isThreeSixtyVisible) && (
 															<TableCell
 																align='center'
 																id={`team-assessment-cell-3-1`}
@@ -855,7 +855,7 @@ export const TeamsAssessment = (props: any) => {
 																			)}
 																		</Box>
 																	</TableCell>
-																	{teamAssessmentResponse?.isThreeSixtyEnabled && (
+																	{(teamAssessmentResponse?.isThreeSixtyEnabled || teamAssessmentResponse?.isThreeSixtyVisible) && (
 																		<TableCell className='user-col3-1 three-sixty-column col-small'>
 																			<Box className='cell-wrap'>
 																				<Box className='inner-wrap'>
@@ -868,7 +868,7 @@ export const TeamsAssessment = (props: any) => {
 																							<OKRButton
 																								className={'btn-link'}
 																								text={t('Nominate')}
-																								disabled={!teamAssessmentResponse?.isThreeSixtyEnabled}
+																								disabled={!teamAssessmentResponse?.isThreeSixtyVisible}
 																								handleClick={(e: any) => handleClickNominate(e, user, false)}
 																							/>
 																						)}
@@ -894,7 +894,7 @@ export const TeamsAssessment = (props: any) => {
 																							<OKRButton
 																								className={'btn-link edit-button'}
 																								text={t('manageText')}
-																								disabled={!teamAssessmentResponse?.isThreeSixtyEnabled}
+																								disabled={!teamAssessmentResponse?.isThreeSixtyVisible}
 																								handleClick={(e: any) => handleClickNominate(e, user, true)}
 																							/>
 																						</Box>
