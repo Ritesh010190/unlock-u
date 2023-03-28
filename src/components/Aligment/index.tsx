@@ -39,7 +39,6 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 
 	useEffect(() => {
 		if (alignDataResult) {
-			console.log(alignDataResult);
 			let parentId = '';
 			let alData = alignDataResult.map((item: any) => {
 				let data = { ...item, parentId: parentId, id: item.goalObjectiveId, _expanded: true };
@@ -86,7 +85,6 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 			const response: any = await dispatch(getRecentSearchAndDirectReporterList(requestParam));
 
 			if (response && response?.status === Enums.STATUS_SUCCESS) {
-				console.log(response.data);
 				const { entity } = response?.data || {};
 				const { aLignmentDirectResponse, recentSearch } = entity || {};
 				recentSearch && recentSearch.length ? setRecentSearchData([...recentSearch]) : setRecentSearchData([]);
