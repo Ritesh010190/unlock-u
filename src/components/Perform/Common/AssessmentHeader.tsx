@@ -216,7 +216,7 @@ export const AssessmentHeader = (props: any) => {
 							employeeAssessmentResponse.isManagerAssessmentDone &&
 							props.showManagerEvaluation)
 							? 'active'
-							: 'disable-box'
+							: ''
 					}`}
 					onClick={() => {
 						!props.fromTeamAssessment &&
