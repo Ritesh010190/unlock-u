@@ -203,6 +203,15 @@ export const EmployeeAssessment = (props: any) => {
 		}
 	}, [performanceCycle]);
 
+	const finalSubmitted = () => {
+		return (!props.fromTeamAssessment &&
+			!employeeAssessmentResponse?.isSelfRatingPercentage &&
+			employeeAssessmentResponse?.isManagerAssessmentDone) ||
+		(employeeAssessmentResponse?.isSelfAssessmentDone && !props.fromTeamAssessment) ||
+		(!employeeAssessmentResponse?.isSelfVisibleEnabled &&
+			!props.fromTeamAssessment) ||
+		(employeeAssessmentResponse?.isManagerAssessmentDone && props.fromTeamAssessment);
+	}
 	return (
 		<>
 			{employeeAssessmentCycleList && employeeAssessmentCycleList.length ? (
@@ -288,13 +297,7 @@ export const EmployeeAssessment = (props: any) => {
 											employeeAssessment={assesmentData}
 											getEmployeeList={getEmployeeList}
 											fromTeamAssessment={props.fromTeamAssessment}
-											finalSubmitted={
-												(!props.fromTeamAssessment &&
-													!employeeAssessmentResponse?.isSelfRatingPercentage &&
-													employeeAssessmentResponse?.isManagerAssessmentDone) ||
-												(employeeAssessmentResponse?.isSelfAssessmentDone && !props.fromTeamAssessment) ||
-												(employeeAssessmentResponse?.isManagerAssessmentDone && props.fromTeamAssessment)
-											}
+											finalSubmitted={finalSubmitted()}
 											showManagerEvaluation={showManagerEvaluation}
 											setShowManagerEvaluation={setShowManagerEvaluation}
 											isFinalRating={props.isFinalRating}
