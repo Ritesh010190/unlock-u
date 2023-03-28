@@ -639,7 +639,7 @@ export const TeamsAssessment = (props: any) => {
 																</Typography>
 															</Box>
 														</TableCell>
-														{teamAssessmentResponse?.isVisibleThreeSixtyCompleted && (
+														{teamAssessmentResponse?.isThreeSixtyEnabled && (
 															<TableCell
 																align='center'
 																id={`team-assessment-cell-3-1`}
@@ -851,7 +851,7 @@ export const TeamsAssessment = (props: any) => {
 																			)}
 																		</Box>
 																	</TableCell>
-																	{teamAssessmentResponse?.isVisibleThreeSixtyCompleted && (
+																	{teamAssessmentResponse?.isThreeSixtyEnabled && (
 																		<TableCell className='user-col3-1 three-sixty-column col-small'>
 																			<Box className='cell-wrap'>
 																				<Box className='inner-wrap'>
