@@ -196,6 +196,7 @@ export const AssessmentHeader = (props: any) => {
 								<OKRButton
 									className={`${!employeeAssessmentResponse?.isSelfVisibleEnabled ? 'grey-btn' : ''} btn-link`}
 									text={t('takeAssessment')}
+									disabled={!employeeAssessmentResponse?.isSelfVisibleEnabled}
 								/>
 							)}
 							{employeeAssessmentResponse.selfRatingPercentage && props.isFinalRating && (
