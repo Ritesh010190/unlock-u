@@ -35,7 +35,7 @@ export const ThreeSixtyAssessment = (props: any) => {
 		// handleOneOnOneClick,
 		// performanceRoleId,
 		// getThreeSixtyAssessment,
-		// selectedUserAssessment,
+		selectedUserAssessment,
 		// okrMasterData,
 		// performanceRatings,
 		// setPerformanceRatings,
@@ -200,14 +200,27 @@ export const ThreeSixtyAssessment = (props: any) => {
 		}
 	};
 	const checkButtonIsDisabled = () => {
-		const isDisabled =
+		const { threeSixtyStatusId, threeSixtyScore } = selectedUserAssessment;
+		let isDisabled =
 			employeeAssessmentQuestionsDetails &&
 			employeeAssessmentQuestionsDetails.length &&
 			employeeAssessmentQuestionsDetails.filter((item: any) => {
 				return !item.ratingValue || (item.questionsType === 1 && item.ratingValue === '0');
 			}).length;
 
-		return isDisabled;
+		if (assessmentType === 'add' && threeSixtyStatusId === Enums.ONE && threeSixtyScore && !isDisabled) {
+			return false;
+		} else {
+			return !isFormEdited || isDisabled || buttonDisabled;
+		}
+	};
+	const checkSaveLaterDisabled = () => {
+		const { threeSixtyStatusId, threeSixtyScore } = selectedUserAssessment;
+		if (assessmentType === 'add' && threeSixtyStatusId === Enums.ONE && threeSixtyScore) {
+			return false;
+		} else {
+			return !isFormEdited || buttonDisabled;
+		}
 	};
 
 	return (
@@ -461,14 +474,14 @@ export const ThreeSixtyAssessment = (props: any) => {
 												icon={<DraftIcon />}
 												id={'btn-save'}
 												text={t('saveSubmitLater')}
-												disabled={!isFormEdited || buttonDisabled}
+												disabled={checkSaveLaterDisabled()}
 											/>
 											<OKRButton
 												handleClick={(e) => handleSubmitAssessment(false)}
 												className='btn-primary'
 												id={'btn-save'}
 												text={'Submit'}
-												disabled={!isFormEdited || checkButtonIsDisabled() || buttonDisabled}
+												disabled={checkButtonIsDisabled()}
 												buttonType={'disableButtonTooltip'}
 											/>
 										</Box>
