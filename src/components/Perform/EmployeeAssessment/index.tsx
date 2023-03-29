@@ -204,14 +204,14 @@ export const EmployeeAssessment = (props: any) => {
 	}, [performanceCycle]);
 
 	const finalSubmitted = () => {
-		return (!props.fromTeamAssessment &&
-			!employeeAssessmentResponse?.isSelfRatingPercentage &&
-			employeeAssessmentResponse?.isManagerAssessmentDone) ||
-		(employeeAssessmentResponse?.isSelfAssessmentDone && !props.fromTeamAssessment) ||
-		(!employeeAssessmentResponse?.isSelfVisibleEnabled &&
-			!props.fromTeamAssessment) ||
-		(employeeAssessmentResponse?.isManagerAssessmentDone && props.fromTeamAssessment);
-	}
+		return (
+			(!props.fromTeamAssessment &&
+				!employeeAssessmentResponse?.isSelfRatingPercentage &&
+				employeeAssessmentResponse?.isManagerAssessmentDone) ||
+			(employeeAssessmentResponse?.isSelfAssessmentDone && !props.fromTeamAssessment) ||
+			(employeeAssessmentResponse?.isManagerAssessmentDone && props.fromTeamAssessment)
+		);
+	};
 	return (
 		<>
 			{employeeAssessmentCycleList && employeeAssessmentCycleList.length ? (
@@ -292,6 +292,9 @@ export const EmployeeAssessment = (props: any) => {
 											ref1={ref1}
 											ref2={ref2}
 										/>
+										{console.log(
+											!performanceCycle?.isCycleCompleted && !employeeAssessmentResponse?.isSelfVisibleEnabled
+										)}
 										<AssessmentQuestion
 											employeeAssessmentResponse={employeeAssessmentResponse}
 											employeeAssessment={assesmentData}
@@ -303,7 +306,9 @@ export const EmployeeAssessment = (props: any) => {
 											isFinalRating={props.isFinalRating}
 											isFormEdited={isFormEdited}
 											setIsFormEdited={setIsFormEdited}
-											canEditQuestionsWithRating={!performanceCycle?.isCycleCompleted}
+											canEditQuestionsWithRating={
+												!performanceCycle?.isCycleCompleted && employeeAssessmentResponse?.isSelfVisibleEnabled
+											}
 											performanceRatings={performanceRatings}
 										/>
 									</div>
