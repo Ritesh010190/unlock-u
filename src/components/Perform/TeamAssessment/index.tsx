@@ -870,7 +870,7 @@ export const TeamsAssessment = (props: any) => {
 																							<OKRButton
 																								className={'btn-link'}
 																								text={t('Nominate')}
-																								disabled={!teamAssessmentResponse?.isThreeSixtyVisible}
+																								disabled={!teamAssessmentResponse?.isThreeSixtyVisible || performanceCycle?.isCycleCompleted}
 																								handleClick={(e: any) => handleClickNominate(e, user, false)}
 																							/>
 																						)}
@@ -887,13 +887,12 @@ export const TeamsAssessment = (props: any) => {
 																									</>
 																								}
 																								handleClick={(e: any) => {
-																									console.log(user);
 																									showThreeSixtyForUser(user.employeeDetailsResponse);
 																								}}
 																								icon={<AssessedIcon />}
 																								text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}
 																							/>
-																							{teamAssessmentResponse?.isThreeSixtyVisible ? (
+																							{teamAssessmentResponse?.isThreeSixtyVisible && !performanceCycle?.isCycleCompleted ? (
 																								<OKRButton
 																									className={'btn-link edit-button'}
 																									text={t('manageText')}
