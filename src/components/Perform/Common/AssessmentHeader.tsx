@@ -196,6 +196,13 @@ export const AssessmentHeader = (props: any) => {
 								<OKRButton
 									className={`${!employeeAssessmentResponse?.isSelfVisibleEnabled ? 'grey-btn' : ''} btn-link`}
 									text={t('takeAssessment')}
+									buttonType={!employeeAssessmentResponse?.isSelfVisibleEnabled ? 'disableButtonTooltip' : null}
+									icon={''}
+									title={
+										!employeeAssessmentResponse?.isSelfVisibleEnabled
+											? 'Cannot take assessment as the last day for self-assessment is over'
+											: null
+									}
 									disabled={!employeeAssessmentResponse?.isSelfVisibleEnabled}
 								/>
 							)}
@@ -262,7 +269,7 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
 					</Box>
 				</Box>
-				{(employeeAssessmentResponse.isThreeSixtyEnabled ||  employeeAssessmentResponse.isThreeSixtyVisible)  && (
+				{(employeeAssessmentResponse.isThreeSixtyEnabled || employeeAssessmentResponse.isThreeSixtyVisible) && (
 					<Box className={`assessment-box assessment-box-type-1 disable-box`}>
 						<Box className='box-head'>
 							<Assessment360DegreeIcon />
