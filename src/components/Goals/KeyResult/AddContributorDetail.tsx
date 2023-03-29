@@ -453,7 +453,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 									<Box className='kr-metrics-fileds-inner'>
 										<TextField
 											value={krContributorDetail.startValue || ''}
-											className='current-value helperText-bottom'
+											className='current-value helperText-bottom target-txt-column'
 											id='kr-contributor-start-value'
 											label={t('current')}
 											placeholder={keyData.currencyId === 1 ? '0' : '0'}

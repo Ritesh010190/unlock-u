@@ -18,6 +18,7 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const [checkinSettingList, setCheckinSettingList] = React.useState<any>([]);
 	const [selectedUser, setSelectedUser] = React.useState<any>([]);
+	const [selectedUserList, setSelectedUserList] = React.useState<any>([]);
 	const [isButtonDisabled, setIsButtonDisabled] = useState<boolean>(false);
 
 	const [paggingInfo, setPaggingInfo] = useState<any>({
@@ -99,6 +100,7 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 			user.push({ ...item, isNew: true });
 		});
 		setCheckinSettingList([...checkinSettingList, ...user]);
+		setSelectedUserList([...user]);
 		setSelectedUser([]);
 	};
 	return (
@@ -127,6 +129,8 @@ export const NominateMainDrawer: React.FC<any> = (props: any) => {
 						setCheckinSettingList={setCheckinSettingList}
 						paggingInfo={paggingInfo}
 						getNominee={getNominee}
+						setSelectedUserList={setSelectedUserList}
+						selectedUserList={selectedUserList}
 					/>
 				</Box>
 			}
