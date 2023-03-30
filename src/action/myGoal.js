@@ -83,6 +83,7 @@ import {
 	checkInDetailsDashboardAPI,
 	checkinSettingData,
 	saveSettingCheckInAPI,
+	deleteSettingCheckInAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -963,6 +964,12 @@ export const getCheckInSettingList = (data) => {
 export const saveCheckInSettingList = (data) => {
 	return () => {
 		return saveSettingCheckInAPI(data);
+	};
+};
+
+export const deleteCheckInSettingList = (data) => {
+	return () => {
+		return deleteSettingCheckInAPI(data);
 	};
 };
 

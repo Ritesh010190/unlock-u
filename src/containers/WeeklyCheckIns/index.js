@@ -79,6 +79,7 @@ import {
 	underAssign,
 	getCheckInSettingList,
 	saveCheckInSettingList,
+	deleteCheckInSettingList,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { addAlignmentFilter, updateObjetciveDueDate } from '../../action/alignment';
@@ -401,6 +402,7 @@ const mapDispatchToProps = (dispatch) =>
 			searchEmployeeInRole,
 			getCheckInSettingList,
 			saveCheckInSettingList,
+			deleteCheckInSettingList,
 		},
 		dispatch
 	);

@@ -215,7 +215,6 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 			setIsDataLoaded(() => true);
 			setDirectReporteesLoaded(true);
 			if (directEmployeeRes.data.entity.directReports.length || directEmployeeRes.data.entity.otherReports.length) {
-				console.log(handleSelectedReportee(directEmployeeRes.data.entity))
 				setDirectReportees(handleSelectedReportee(directEmployeeRes.data.entity));
 			}
 		}
@@ -488,19 +487,8 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 							{checkInResult.remainingDays}
 						</Typography>
 					</Box>
-					{checkInResult?.isChangeCheckInVisibilty && checkinVisibility && (
+					{(checkInResult?.isChangeCheckInVisibilty && checkinVisibility) ? (
 						<Box className='check-ins-head-right'>
-							<Typography variant='h5'>{t('myCheckinsVisibility')}</Typography>
-							<Select
-								isMulti={false}
-								id='myCheckinsVisibility'
-								value={checkinVisibility}
-								options={checkinVisibilityList}
-								onChange={handleCheckInChange}
-								className='okr-select-dropdown'
-								classNamePrefix='okr-select'
-								isSearchable={false}
-							/>
 							<OKRButton
 								icon={<SettingIcon />}
 								title={t('checkInsSettingLabel')}
@@ -508,7 +496,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 								handleClick={handleOpenSettingDrawer}
 							/>
 						</Box>
-					)}
+					) : ''}
 				</Box>
 				{/* <Box>
 					<TextField value={createTaskValue} onChange={handleTaskChange} />

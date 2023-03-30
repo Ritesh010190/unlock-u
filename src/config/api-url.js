@@ -291,6 +291,7 @@ export const POST_TASK_IMPORT = `${okrCheckins}/checkIn/Import`;
 export const DASHBOARD_CHECKIN_DETAILS = `${okrCheckins}/checkIn/DashboardCheckIn`;
 export const CHECKINSETTINGLIST = `${okrCheckins}/checkIn/employeecheckinvisible`;
 export const SAVECHECKINDATA = `${okrCheckins}/checkIn/addemployeecheckin`;
+export const DELETE_CHECKINDATA = `${okrCheckins}/checkIn/employeecheckinvisible`;
 
 
 //confidence

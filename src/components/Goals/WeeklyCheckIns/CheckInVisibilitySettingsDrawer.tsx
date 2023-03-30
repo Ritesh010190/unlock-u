@@ -44,16 +44,20 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 		setAddUserOpen(true);
 	};
 	useEffect(() => {
-		setCheckinSettingList([{
-			employeeId: userDetail.reportingTo,
-			fullName: userDetail.reportingName,
-			isReportingTo: true,
-		}])
+		setCheckinSettingList([
+			{
+				employeeId: userDetail.reportingTo,
+				fullName: userDetail.reportingName,
+				isReportingTo: true,
+			},
+		]);
 		checkinSettingData();
 	}, []);
 
 	const checkinSettingData = async (pageIndex = 1, pageSize = 10) => {
-		const response: any = await props.getCheckInSettingList(`employeeId=${userDetail.employeeId}&pageIndex=${pageIndex}&pageSize=${pageSize}`);
+		const response: any = await props.getCheckInSettingList(
+			`employeeId=${userDetail.employeeId}&pageIndex=${pageIndex}&pageSize=${pageSize}`
+		);
 		if (Boolean(response) && response.data.status === 200) {
 			setPagingInfo(response.data.pagingInfo);
 			if (response.data.pagingInfo?.pageIndex === 1) {
@@ -61,10 +65,7 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 			} else {
 				if (response.data.entityList && response.data.pagingInfo?.pageIndex > 1) {
 					setCheckinSettingList([...checkinSettingList, ...response.data.entityList]);
-				} else if (
-					response.data.entityList === null ||
-					response.data.entityList.length === 0
-				) {
+				} else if (response.data.entityList === null || response.data.entityList.length === 0) {
 					setCheckinSettingList([]);
 				}
 			}
@@ -85,23 +86,32 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 	};
 
 	const saveCheckin = async () => {
-		let postData: any = []
+		let postData: any = [];
 		let list: any[] = checkinSettingList.forEach((data: any) => {
 			if (data.isNew) {
-				postData.push({employeeId : data.employeeId});
+				postData.push({ employeeId: data.employeeId });
 			}
 		});
-		if (1 || postData.employeeId.length > 0) {
+		if (postData.length > 0) {
 			const response: any = await props.saveCheckInSettingList(postData);
 			if (Boolean(response) && response.data.status === 200) {
 				checkinSettingData();
 				setOpenSettingDrawer(false);
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(messages, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
 			} else {
 				enqueueSnackbar(t('someErrorOccurred'), {
 					variant: 'error',
 					autoHideDuration: 5000,
 				});
 			}
+		} else {
+			setOpenSettingDrawer(false);
 		}
 	};
 
@@ -110,6 +120,25 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 			saveCheckin();
 		} else {
 			setOpenSettingDrawer(false);
+		}
+	};
+
+	const deleteCheckin = async (data: any) => {
+		const response: any = await props.deleteCheckInSettingList(`employeeId=${data.employeeId}`);
+		if (Boolean(response) && response.data.status === 200) {
+			checkinSettingData();
+			const responseAPI = response.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(messages, {
+				variant: 'success',
+				autoHideDuration: 5000,
+			});
+		} else {
+			enqueueSnackbar(t('someErrorOccurred'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
 		}
 	};
 	return (
@@ -128,6 +157,7 @@ export const CheckInVisibilitySettingsDrawer: React.FC<any> = (props) => {
 							setCheckinSettingList={setCheckinSettingList}
 							pagingInfo={pagingInfo}
 							checkinSettingData={checkinSettingData}
+							deleteCheckin={deleteCheckin}
 						/>
 					</Box>
 				</Box>

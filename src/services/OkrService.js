@@ -112,6 +112,7 @@ import {
 	NOMINEE_CHECK,
 	MANAGER_ACCESSOR_VIEW,
 	VALIDATE_IS_NOMINEE_DELETED,
+	DELETE_CHECKINDATA,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -210,6 +211,7 @@ export const postCheckInAPI = (data) => postRequest(`${CHECKINDATA}`, data);
 export const updateCheckInVisibilityDataApi = (data) => putRequest(`${CHECKIN_VISIBILTY_UPDATE_DATA}?${data}`, data);
 export const checkinSettingData = (data) => getRequest(`${CHECKINSETTINGLIST}?${data}`, data);
 export const saveSettingCheckInAPI = (data) => postRequest(`${SAVECHECKINDATA}`, data);
+export const deleteSettingCheckInAPI = (data) => deleteRequest(`${DELETE_CHECKINDATA}?${data}`, data);
 
 
 //Confidence

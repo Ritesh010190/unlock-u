@@ -19,14 +19,20 @@ import { OKRButton } from '../../Common/OKRButton';
 import { SearchUserPopover } from '../../Common/SearchUserPopover';
 import { NameIcon, ReportingToIcon } from '../../../config/svg/formElementIcons';
 import { getUserDetails, getUserName } from '../../../config/utils';
+import AlertDialog from '../../Common/Dialog';
 
 export const CheckInVisibilitySettings: React.FC<any> = (props) => {
-	const { checkinSettingList, setCheckinSettingList, pagingInfo, checkinSettingData } = props;
+	const { checkinSettingList, setCheckinSettingList, pagingInfo, checkinSettingData, deleteCheckin } = props;
 	const { t } = useTranslation();
 	const [addUserAnchorEl, setAddUserAnchorEl] = useState<HTMLElement | null>(null);
 	const [addUserOpen, setAddUserOpen] = React.useState<boolean>(false);
 	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const userDetail: any = getUserDetails();
+	const [selectedTab, setSelectedTab] = React.useState<Number>(2);
+	const [modalProps, setModalProps] = React.useState<any>({
+		open: false,
+		data: {},
+	});
 	const handleAddUsersClick = (event: any) => {
 		setAddUserAnchorEl(addUserAnchorEl ? null : event.currentTarget);
 		setAddUserOpen(true);
@@ -44,9 +50,25 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 		setCheckinSettingList([...checkinSettingList, selected[0]]);
 		setAddUserOpen(false);
 	};
+	
+	
+	const handleDeleteCheckin = (handleDeleteCheckin: any) => {
+		setModalProps({
+			open: true,
+			data: handleDeleteCheckin,
+		});
+	};
+	const handleDialogCancelClick = (e: any, type: any) => {
+		if (type === 1) {
+			deleteCheckin(modalProps.data);
+		}
+		setModalProps({
+			open: false,
+			data: {},
+		});
+	};
 	return (
 		<Box className='drawer-form-fields checkins-drawer-setting'>
-			{console.log(checkinSettingList)}
 			<Box className='drawer-field-row'>
 				<Box className='okr-assign-btn-grp helperText-bottom'>
 					<Box className='assigned-btn'>
@@ -55,12 +77,13 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 						</FormLabel>
 					</Box>
 					<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
-						<OKRButton icon={<NameIcon />} text={t('Visible to all')} id={'visible-btn'} />
+						<OKRButton icon={<NameIcon />} text={t('Visible to all')} id={'visible-btn'} className={`${selectedTab === 1 ? 'active' : ''}`} handleClick={()=> {setSelectedTab(1)}}/>
 						<OKRButton
 							icon={<ReportingToIcon />}
 							text={t('Visible to Reporting Manager')}
-							className={'active'}
+							className={`${selectedTab === 2 ? 'active' : ''}`}
 							id={'manager-btn'}
+							handleClick={()=> {setSelectedTab(2)}}
 						/>
 					</ButtonGroup>
 				</Box>
@@ -106,7 +129,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 			<Box className='drawer-field-row'>
 				<Box className='users-listing'>
 					<Box className='userCount'>
-						<Typography variant='subtitle2'>{`(3 ${t('membersLabel')})`}</Typography>
+						<Typography variant='subtitle2'>{`(${pagingInfo.totalRecords} ${t('membersLabel')})`}</Typography>
 					</Box>
 					<Box className='okr-list-panel-head'>
 						<List component='ul' disablePadding>
@@ -131,35 +154,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 						</List>
 					</Box>
 					<Box className='users-list-content'>
-						<Box className='users-list-row' key={`selectedUser`} id={`selected-user-id`}>
-							<List component='ul' disablePadding>
-								<ListItem className='user-col1'>
-									<Box className='user-info'>
-										<Box className='user-img'>
-											<Avatar
-												className='avatar-default'
-												key={`user-icon-${userDetail.reportingTo}`}
-												src={userDetail.reportingToImagePath || ''}
-											>
-												{getUserName({
-													firstName: '',
-													lastName: '',
-													fullName: userDetail.reportingName || '',
-												})}
-											</Avatar>
-										</Box>
-										<Box className='user-info-details'>
-											<Typography variant='h4'>{userDetail.reportingName}</Typography>
-											<Typography variant='subtitle2'>{userDetail.reportingToDesignation}</Typography>
-										</Box>
-									</Box>
-								</ListItem>
-								<ListItem className='user-col2'>
-									<Typography variant='h4'>{userDetail.reportingToEmail}</Typography>
-								</ListItem>
-							</List>
-						</Box>
-						{checkinSettingList.map((item: any) => (
+						{checkinSettingList.map((item: any, index:number) => (
 							<Box className='users-list-row' key={`selectedUser`} id={`selected-user-id`}>
 								<List component='ul' disablePadding>
 									<ListItem className='user-col1'>
@@ -187,7 +182,7 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 									</ListItem>
 									<ListItem className='user-col2'>
 										<Typography variant='h4'>{item.emailId}</Typography>
-										<OKRButton icon={<CrossIcon />} className={'btn-cross'} id={'btn-close'} />
+										{index !== 0 && <OKRButton handleClick={() => {handleDeleteCheckin(item)}} icon={<CrossIcon />} className={'btn-cross'} id={'btn-close'} />}
 									</ListItem>
 								</List>
 							</Box>
@@ -201,13 +196,23 @@ export const CheckInVisibilitySettings: React.FC<any> = (props) => {
 										checkinSettingData(pagingInfo.pageIndex + 1 || 1, 10);
 									}}
 									className={`load-more-btn btn-small-text`}
-									text={t('viewMoreComments')}
+									text={t('loadMore')}
 								/>
 							</ListItem>
 						</List>
 					)}
 				</Box>
 			</Box>
+			
+
+			{modalProps.open && (
+				<AlertDialog
+					module='information'
+					message={t('deleteCheckin')}
+					handleCloseModal={handleDialogCancelClick}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</Box>
 	);
 };

@@ -80,7 +80,6 @@ export const MembersList: React.FC<any> = (props) => {
 						</List>
 					</>
 				)}
-				{console.log(directReportees)}
 				{directReportees?.otherReports && directReportees?.otherReports?.length > 0 && directReporteesLoaded && (
 					<>
 						<Box className='other-member-section'>
