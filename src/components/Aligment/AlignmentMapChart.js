@@ -374,6 +374,7 @@ const AlignmentMapChart = (props) => {
 		selectedUser: [],
 		raisedForId: [],
 	});
+
 	const onSelectedUser = async (selected) => {
 		const isExist =
 			selected && selected.length && localArrList.selectedUser && localArrList.selectedUser.length
@@ -512,7 +513,7 @@ const AlignmentMapChart = (props) => {
 									}
 								}}
 							/>
-							{open && localArrList?.selectedUser?.length === 0 && (
+							{open && (
 								<Box className='recent-src-dropdown rbt-menu dropdown-menu'>
 									{recentSearchDetails && recentSearchDetails.length ? (
 										<List>
