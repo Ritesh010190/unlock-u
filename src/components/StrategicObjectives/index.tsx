@@ -29,7 +29,7 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 					</Typography>
 				</Box>
 				<Box className='okr-listing-head-right'>
-					<Tooltip title={`${t('strategicObjLabel')}`} arrow>
+					<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>
 						<Button className={'add-btn'} id='so-create-okr-btn' onClick={handleDrawerOpen}>
 							<AddIconSvg />
 						</Button>

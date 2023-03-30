@@ -2,7 +2,7 @@
 .strategic-obj-wrap {
 	.so-obj-list-head {
 		.add-btn {
-			display: block;
+			@include flex;
 		}
 	}
 }
