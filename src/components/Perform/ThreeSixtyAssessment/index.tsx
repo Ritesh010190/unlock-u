@@ -641,7 +641,7 @@ export const ThreeSixtyList = (props: any) => {
 																	}}
 																	title={
 																		performanceCycle?.isCycleCompleted
-																			? 'Cannot take assessment as the last day for 360 assessment is over'
+																			? 'Cannot take assessment as the performance cycle is over'
 																			: null
 																	}
 																	disabled={performanceCycle?.isCycleCompleted}
@@ -659,7 +659,7 @@ export const ThreeSixtyList = (props: any) => {
 																		}}
 																		title={
 																			performanceCycle?.isCycleCompleted
-																				? 'Cannot take assessment as the last day for 360 assessment is over'
+																				? 'Cannot take assessment as the performance cycle is over'
 																				: null
 																		}
 																		disabled={performanceCycle?.isCycleCompleted}
