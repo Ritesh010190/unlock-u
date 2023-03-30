@@ -278,6 +278,8 @@ body {
 		padding: 0.5em;
 		@include border-radius(50%);
 		svg {
+			width: 10px;
+			min-width: 10px;
 			path {
 				fill: $color-primary2;
 			}
