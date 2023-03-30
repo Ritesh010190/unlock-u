@@ -468,7 +468,7 @@
 	"deleteOkrAlertMessageNew": "Deleting this objective will permanently delete all key results under it. Do you still want to delete it?",
 	"decline": "Decline",
 	"deleteNewKRContributor": "Are you sure you want to delete this contributor?",
-	"deleteKRContributor": "The pending target will be assigned to you.<br />Are you sure you want to remove the contributor?",
+	"deleteKRContributor": "Respective contributor target will be assigned to you.<br />Are you sure you want to remove the contributor?",
 	"blankValueText": "Please enter objective title",
 	"saved": "Draft Saved",
 	"draft": "Draft",
