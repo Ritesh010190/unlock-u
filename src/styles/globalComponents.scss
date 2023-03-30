@@ -715,8 +715,8 @@
 			@include flex;
 			.create-align-card {
 				max-width: 385px;
-				padding: 30px;
-				margin: 0 15px;
+				padding: 20px 15px;
+				margin: 0 5px;
 				@include flex;
 				@include align-items(center);
 				background: $color-white;
@@ -749,6 +749,13 @@
 				}
 				&.active {
 					border: 1.4px solid $color-primary1;
+				}
+				&.so-obj-crd {
+					.add-btn-white {
+						svg {
+							@include transform(rotate(180deg));
+						}
+					}
 				}
 			}
 		}

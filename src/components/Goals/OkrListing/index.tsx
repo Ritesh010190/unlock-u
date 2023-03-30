@@ -22,7 +22,7 @@ import {
 	isTrialVersion,
 } from '../../../config/utils';
 import { AnimatedIcon } from '../../Common/AnimatedIcon';
-import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, LockIcon, StrategicObjColorIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
@@ -43,11 +43,12 @@ import OrganisationChart from '../OrganisationChart';
 import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
-import { BackArrow } from '../../../config/svg/GlobalSvg';
+import { BackArrow, RightArrowIcon } from '../../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
 import AlignmentMap from '../../../containers/AlignmentMap';
 import Header from '../../../containers/Header';
+import { StrategicObjectives } from '../../StrategicObjectives';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -696,7 +697,8 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.getConfidenceAlertDetails(confidenceData);
 			}
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore, targetValue, actualValue } = respData;
+			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore, targetValue, actualValue } =
+				respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -1256,6 +1258,23 @@ export const OkrListing: React.FC<any> = (props) => {
 											</>
 										) : (
 											<Box className='create-align-link-area'>
+												<Box className='create-align-card so-obj-crd'>
+													<Box className='card-left'>
+														<StrategicObjColorIcon />
+														<Box>
+															<Typography variant='h2'>{t('strategicObjLabel')}</Typography>
+															<Typography>{t('orgStrategicObjLabel')}</Typography>
+														</Box>
+													</Box>
+													<Box className='card-right'>
+														<OKRButton
+															title={t('strategicObjLabel')}
+															className='add-btn-white'
+															id='create-new-so'
+															icon={<BackArrow />}
+														/>
+													</Box>
+												</Box>
 												<Box
 													className='create-align-card create-new-obj-card'
 													onClick={(e) => {
@@ -2323,6 +2342,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						<>
 							<OkrTabPanel value={tabValue} index={0}>
 								{getListing()}
+								<StrategicObjectives {...props} />
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={1}>
 								<OkrCard
