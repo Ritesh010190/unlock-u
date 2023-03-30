@@ -47,7 +47,7 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 						>
 							<>
 								<Checkbox
-									disabled={isOther || task.disabled}
+									disabled={isOther || task.disabled || task?.assignedTo !== userDetail?.employeeId}
 									className='task-checkbox'
 									icon={<BorderCheckboxIcon />}
 									checkedIcon={<CheckedIcon />}
@@ -138,20 +138,50 @@ export const GenerateTaskList: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 						</Box>
-
-						{/* <Box className='timestamp'>
-							<Typography variant='body2'>
-								<>
-									{task.isCompleted ? (
-										<>Completed {task.isUpdatingMode ? '...' : getTime(task.completedDate)}</>
-									) : (
-										<>Created {getTime(task.createdOn)}</>
-									)}
-								</>
-							</Typography>
-						</Box> */}
 						{isOther ? (
 							<></>
+						) : task?.isCompleted ? (
+							<Box className='assigned-user-box disabled'>
+								<Box className='user-avatar assigned-user'>
+									{task?.assignedTo === userDetail?.employeeId ? (
+										<>
+											{Boolean(userDetail?.imagePath) ? (
+												<Avatar
+													className='avatar-default'
+													alt={`${userDetail?.firstName} ${userDetail?.lastName}`}
+													src={userDetail?.imagePath}
+												/>
+											) : (
+												<Avatar>
+													{getUserName({
+														fullName: '',
+														firstName: userDetail?.firstName,
+														lastName: userDetail?.lastName,
+													})}
+												</Avatar>
+											)}
+										</>
+									) : (
+										<>
+											{Boolean(task?.assignedImagePath) ? (
+												<Avatar
+													className='avatar-default'
+													alt={`${task?.assignedByFirstName} ${task?.assignedByLastName}`}
+													src={task?.assignedByImagePath}
+												/>
+											) : (
+												<Avatar>
+													{getUserName({
+														fullName: '',
+														firstName: task?.assignedByFirstName,
+														lastName: task?.assignedByLastName,
+													})}
+												</Avatar>
+											)}
+										</>
+									)}
+								</Box>
+							</Box>
 						) : (
 							<Box className='assigned-user-box'>
 								<Tooltip
