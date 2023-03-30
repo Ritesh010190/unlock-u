@@ -65,7 +65,7 @@ function SimpleDialog(props) {
 					//id='close-icon'
 					icon={<CloseIcon />}
 					className='close-icon'
-					onClick={(e) => openAboutUs(e, false)}
+					handleClick={(e) => openAboutUs(e, false)}
 				/>
 			</Box>
 
@@ -150,18 +150,6 @@ export default function MyAccount(props) {
 	const openPersonalFeedback = () => {
 		setFeedbackRedirection(true);
 		setShowPersonalFeedback('view');
-	};
-
-	const logoutUser = () => {
-		const isAzureLogout = getLocalStorageItem('isAzureLogout');
-		const isDBLogout = getLocalStorageItem('isSSO');
-		if (isDBLogout === 'false') {
-			window.location.href = window.location.origin + '/logout';
-		} else {
-			window.location.href = isAzureLogout === 'false' ? window.location.origin + '/logout' : AZURE_LOGOUTURI;
-		}
-		clearLocalStorage();
-		sessionStorage.clear();
 	};
 
 	const resetPFData = () => {

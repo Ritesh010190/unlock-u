@@ -74,6 +74,12 @@ export const azureSignInAction = (data) => {
 	};
 };
 
+export const userByTokenAction = (data) => {
+	return () => {
+		return azureSignInAPI(data);
+	};
+};
+
 export const orgCurrentCycleAction = () => {
 	return () => {
 		return orgCurrentCycleAPI();

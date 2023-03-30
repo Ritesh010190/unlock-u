@@ -159,6 +159,9 @@ export const BecomeContributor: React.FC<any> = (props) => {
 		}
 	};
 	const validateAddContributorForm = (formData: any) => {
+		let isPositiveFlow =
+			parseInt(objectiveKRDetails.krDetails.startValue || 0) < parseInt(objectiveKRDetails.krDetails.targetValue || 0);
+
 		if (formData.assignmentTypeId === Enums.TWO) {
 			if (!formData.objectiveName) {
 				setKRAttrDateError({
@@ -203,6 +206,26 @@ export const BecomeContributor: React.FC<any> = (props) => {
 				return false;
 			}
 		}
+		if (
+			(isPositiveFlow && formData.startValue > formData.targetValue) ||
+			(!isPositiveFlow && formData.startValue < formData.targetValue)
+		) {
+			if (isPositiveFlow) {
+				setKRAttrDateError({
+					error: t('startValueCannotBeGreater'),
+					helperText: t('startValueCannotBeGreater'),
+					type: 'targetValue',
+				});
+			} else {
+				setKRAttrDateError({
+					error: t('startValueCannotBeLesser'),
+					helperText: t('startValueCannotBeLesser'),
+					type: 'startValue',
+				});
+			}
+			return false;
+		}
+
 		return true;
 	};
 

@@ -16,6 +16,9 @@ import {
 	performanceAssessmentDetailedStatusReportAPI,
 	userListReportAPI,
 	updateUserForceLogoutAPI,
+	oneOnOneReportAPI,
+	recognitionReportAPI,
+	checkInReportAPI,
 } from '../services/CommonService';
 import { setLocalStorageItem } from '../services/StorageService';
 
@@ -368,6 +371,23 @@ export const userListReport = (data) => {
 	};
 };
 
+export const oneOnOneReport = (data) => {
+	return () => {
+		return oneOnOneReportAPI(data);
+	};
+};
+
+export const recognitionReport = (data) => {
+	return () => {
+		return recognitionReportAPI(data);
+	};
+};
+
+export const checkInReport = (data) => {
+	return () => {
+		return checkInReportAPI(data);
+	};
+};
 /**current dashboard tab  */
 export const globalTaskDrawer = (globalTaskDrawerOpen, globalTaskAutoFocus) => {
 	return {
@@ -381,5 +401,12 @@ export const globalTaskDrawer = (globalTaskDrawerOpen, globalTaskAutoFocus) => {
 export const updateUserForceLogout = (data) => {
 	return () => {
 		return updateUserForceLogoutAPI(data);
+	};
+};
+
+export const setNomineeDetailsForRedirection = (payload) => {
+	return {
+		type: actionTypes.SET_NOMINEE_DETAIL_FOR_REDIRECTION,
+		payload,
 	};
 };

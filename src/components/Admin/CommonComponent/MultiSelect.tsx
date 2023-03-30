@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import Select, { components, StylesConfig } from 'react-select';
 import _ from 'lodash';
 import { Avatar, Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
@@ -7,6 +7,7 @@ import { getRandomBackgroundColor, getRandomColor, getUserName } from '../../../
 import { LeaderIcon, TeamCountIcon } from '../../../config/svg/formElementIcons';
 import { DisableIconSmall, StarIcon } from '../../../config/svg/CommonSvgIcon';
 import { useTranslation } from 'react-i18next';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const MultiSelect: React.FC<any> = (props) => {
 	const {
@@ -32,9 +33,17 @@ export const MultiSelect: React.FC<any> = (props) => {
 		id,
 		disabled,
 		onInputFocus,
-		blurInputOnSelect=false,
+		blurInputOnSelect = false,
+		isLoadMore = false,
+		setOptionsList,
+		hideLoggedIn,
+		loggedInUserIds,
 	} = props;
 	const { t } = useTranslation();
+
+	const [paggingInfo, setPaggingInfo] = useState<any>({ pageIndex: 1, pageSize: 6, totalRecords: 0, totalPages: 1 });
+	const [apiLoading, setApiLoading] = useState<boolean>(false);
+	const [searchText, setSearchText] = useState<string>('');
 
 	const formatOptionLabel = (props: any, context: any) => {
 		const {
@@ -79,14 +88,14 @@ export const MultiSelect: React.FC<any> = (props) => {
 								</Typography>
 							</Tooltip>
 						) : (
-								<Typography
-									variant='h4'
-									style={{
-										color: getRandomColor(colorCode),
-									}}
-								>
-									{label}
-								</Typography>
+							<Typography
+								variant='h4'
+								style={{
+									color: getRandomColor(colorCode),
+								}}
+							>
+								{label}
+							</Typography>
 						)}
 					</Box>
 				</Box>
@@ -170,6 +179,62 @@ export const MultiSelect: React.FC<any> = (props) => {
 				);
 		}
 	};
+	const performInternalSearch = async (finder = '', pageIndex = 1, pageSize = 6, append = false) => {
+		if (!isLoadMore) {
+			performSearch(finder);
+		} else {
+			performLoadMoreSearch(finder, pageIndex, pageSize, append);
+		}
+	};
+	const performLoadMoreSearch = async (finder = '', pageIndex = 1, pageSize = 6, append = false) => {
+		setApiLoading(true);
+		const response = await performSearch(
+			'finder=' + finder + '&pageIndex=' + pageIndex + '&pageSize=' + pageSize,
+			finder,
+			pageIndex,
+			pageSize
+		);
+		if (response.data.status === 200) {
+			let options = Object.assign([], optionsList);
+			let optionId = 0;
+			if (hideLoggedIn) {
+				response.data.entityList = response.data.entityList.filter((item: any) => !loggedInUserIds.includes(item.employeeId));
+			}
+			let finalOptions = response.data.entityList.map((userData: any) => {
+				if (optionId === 0) {
+					optionId = userData.teamId ? userData.teamId : userData.employeeId;
+				}
+				return {
+					...userData,
+					label: userData.teamId ? userData.teamName : userData.firstName + ' ' + userData.lastName,
+					value: userData.teamId ? userData.teamId : userData.employeeId,
+					secondaryText: userData.teamId ? 'Leader Name: ' + userData.leaderName : userData.emailId,
+					imagePath: userData.teamId ? userData.teamLogoImagePath : userData.imagePath,
+					emailId: userData.emailId,
+					classList: userData.teamId ? 'user-team-chip' : '',
+				};
+			});
+			if (append === true) {
+				finalOptions = options.concat(finalOptions);
+			}
+			setOptionsList(finalOptions);
+			setPaggingInfo(response.data.paggingInfo);
+			setTimeout(() => {
+				const selectedEl = document.getElementById('option-' + optionId);
+				if (selectedEl) {
+					selectedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+				}
+			}, 6);
+			setApiLoading(false);
+		} else if (response.data.status === 204) {
+			setApiLoading(false);
+			setPaggingInfo({ pageIndex: 1, pageSize: 6, totalRecords: 0, totalPages: 1 });
+		}
+	};
+
+	const loadMore = () => {
+		performInternalSearch(searchText, paggingInfo.page + 1, paggingInfo.pageSize, true);
+	};
 
 	const handleSearchThrottled = (value: any) => {
 		delayedQuery(value);
@@ -180,7 +245,8 @@ export const MultiSelect: React.FC<any> = (props) => {
 	);
 	const _handleSearch = async (value: string) => {
 		if (value.trim() !== '') {
-			performSearch(value);
+			setSearchText(value);
+			performInternalSearch(value, 1, paggingInfo.pageSize);
 		}
 	};
 
@@ -226,7 +292,7 @@ export const MultiSelect: React.FC<any> = (props) => {
 			},
 		}),
 	};
-	const MultiValueRemove = (props1: any) => {
+	const MenuList = (props1: any) => {
 		const isNotDeletable = props1?.data?.isNotDeletable;
 		return isNotDeletable ? (
 			<Tooltip arrow title={`${t('disableUserDeleteMsg')}`} className='delete-icon-select'>
@@ -240,13 +306,21 @@ export const MultiSelect: React.FC<any> = (props) => {
 				</span>
 			</Tooltip>
 		) : (
-			<components.MultiValueRemove {...props1}></components.MultiValueRemove>
+			<components.MenuList {...props1}>
+				<Box className='menu-list'>{props1.children}</Box>
+				{isLoadMore && !apiLoading && paggingInfo.totalPages > 1 && paggingInfo.page !== paggingInfo.totalPages ? (
+					<Box className='dropdown-footer'>
+						<OKRButton className='btn-link' handleClick={loadMore} text={t('loadMore')}></OKRButton>
+					</Box>
+				) : (
+					<></>
+				)}
+			</components.MenuList>
 		);
 	};
 	return (
 		<Box className={`width-100 `}>
 			<Select
-				components={{ MultiValueRemove }}
 				key={key}
 				styles={labelTemplate === 'teamAvatarLabel' ? colourStyles : undefined}
 				id={id || ''}
@@ -279,11 +353,12 @@ export const MultiSelect: React.FC<any> = (props) => {
 				isSearchable={!disableSearch}
 				inputId={`${id || 'input-id'}`}
 				instanceId={`${id || 'input-placeholder'}`}
-				onFocus={()=> {
-					onInputFocus && onInputFocus()
+				onFocus={() => {
+					onInputFocus && onInputFocus();
 				}}
-
-			//menuIsOpen={true}
+				components={{
+					MenuList,
+				}}
 			/>
 			{helperText && helperText !== '' ? <p className='MuiFormHelperText-root Mui-error'>{helperText}</p> : <></>}
 		</Box>

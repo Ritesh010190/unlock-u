@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Box, InputAdornment, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Button, InputAdornment, TextField, Tooltip, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { OKRButton } from '../../Common/OKRButton';
 import { CancelIcon, TickIcon } from '../../../config/svg/Action';
@@ -11,6 +11,8 @@ import { Enums } from '../../../config/enums';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { GenerateTaskList } from './GenerateTaskList';
+import { CrossIcon } from '../../../config/svg/CommonSvgIcon';
+import { getUserName } from '../../../config/utils';
 
 export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 	const {
@@ -36,6 +38,10 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 		handleCancelUpdate,
 		handleTaskUpdate,
 		taskListHeight,
+		userDetail,
+		handleAssignUserOnChange,
+		isUserAssigned,
+		handleAssignUserListChange,
 	} = props;
 	const { t } = useTranslation();
 	const currentCycleDetails = getLocalStorageItem('currentCycle');
@@ -50,7 +56,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 			{isOther ? (
 				<></>
 			) : (
-				<Box className='one-on-one-task-row task-head-row'>
+				<Box className='one-on-one-task-row task-head-row assigned-user-task'>
 					<Box className='ans-box helperText-bottom'>
 						<TextField
 							fullWidth
@@ -166,6 +172,65 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 								</Box>
 							</Box>
 						</Box>
+						<Box className='assigned-user-box'>
+							<Tooltip
+								arrow
+								title={
+									isUserAssigned
+										? `${t('removeAssignee')}`
+										: `${t('assignTo')} ${openLaunchForm?.details?.firstName || ''} ${
+												openLaunchForm?.details?.lastName || ''
+										  }`
+								}
+							>
+								<Box className={`user-avatar ${isUserAssigned ? 'assigned-user' : 'no-assigned-user'}`}>
+									{isUserAssigned ? (
+										Boolean(openLaunchForm?.details?.imagePath) ? (
+											<Avatar
+												className='avatar-default'
+												alt={`${openLaunchForm?.details?.firstName} ${openLaunchForm?.details?.lastName}`}
+												src={openLaunchForm?.details?.imagePath}
+											/>
+										) : (
+											<Avatar>{getUserName(openLaunchForm?.details)}</Avatar>
+										)
+									) : Boolean(userDetail?.imagePath) ? (
+										<Avatar
+											className='avatar-default'
+											alt={`${userDetail?.firstName} ${userDetail?.lastName}`}
+											src={userDetail?.imagePath}
+										/>
+									) : (
+										<Avatar>{getUserName(userDetail)}</Avatar>
+									)}
+
+									<Typography component={'span'} className='hover-action'>
+										{isUserAssigned ? (
+											<Button
+												onClick={() => {
+													handleAssignUserOnChange(false, `${userDetail?.employeeId}`);
+												}}
+											>
+												<CrossIcon />
+											</Button>
+										) : (
+											<Button
+												onClick={() => {
+													handleAssignUserOnChange(
+														true,
+														openLaunchForm?.details?.isReciver
+															? openLaunchForm?.details?.requestedFrom
+															: openLaunchForm?.details?.requestedTo
+													);
+												}}
+											>
+												<AddIconSvg />
+											</Button>
+										)}
+									</Typography>
+								</Box>
+							</Tooltip>
+						</Box>
 					</Box>
 				</Box>
 			)}
@@ -199,6 +264,8 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 								startDateValue={startDateValue}
 								maxDateValue={maxDateValue}
 								curCycleData={curCycleData}
+								openLaunchForm={openLaunchForm}
+								userDetail={userDetail}
 								handleTaskOnEnterEdit={(e: any, task: any, taskIndex: number) =>
 									handleTaskOnEnterEdit(e, task, taskIndex, formDetails?.tasksDetails?.myTasks)
 								}
@@ -228,6 +295,9 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 										formDetails?.tasksDetails?.myTasks,
 										openLaunchForm?.details || formDetails
 									)
+								}
+								handleAssignUserListChange={(taskIndex: number, isUserAssigned: boolean) =>
+									handleAssignUserListChange(taskIndex, formDetails?.tasksDetails?.myTasks, isUserAssigned)
 								}
 							/>
 						))}
@@ -280,7 +350,7 @@ export const OneOnOneTaskList: React.FC<any> = (props: any) => {
 						style={{ maxHeight: taskListHeight.otherHeight }}
 					>
 						{formDetails?.tasksDetails?.otherTasks.map((record: any) => (
-							<GenerateTaskList t={t} isOther={isOther} task={record} />
+							<GenerateTaskList t={t} isOther={isOther} task={record} userDetail={userDetail} />
 						))}
 					</Box>
 				</>

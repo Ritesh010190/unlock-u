@@ -16,3 +16,6 @@ export const searchEmployeeRoleAPI = (data, page, pageSize) =>
 export const recognitionSearchAPI = (data, page, pageSize, type = 1) =>
 	getRequest(`${RECOGNITION_SEARCH_WITH_TEAM}?finder=${data}&page=${page}&pagesize=${pageSize}`, data);
 
+export const recognitionSearchAPIData = (data) =>
+	getRequest(`${RECOGNITION_SEARCH_WITH_TEAM}?${data}`, data);
+

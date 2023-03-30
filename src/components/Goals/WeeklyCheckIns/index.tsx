@@ -597,6 +597,7 @@ export const WeeklyCheckIns: React.FC<any> = (props) => {
 									userDetail={userDetail}
 									isOldVersion={isOldVersion}
 									setCheckInDataCopy={setCheckInDataCopy}
+									getCheckInDates={getCheckInDates}
 									{...props}
 								/>
 							) : (

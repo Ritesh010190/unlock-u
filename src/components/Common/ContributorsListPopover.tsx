@@ -58,6 +58,7 @@ interface ContributorDetailsProps {
 	teamName?: string;
 	backGroundColorCode?: any;
 	colorCode?: any;
+	startValue?: string;
 	targetValue?: string;
 	metricId?: any;
 	currencyId?: any;
@@ -65,6 +66,8 @@ interface ContributorDetailsProps {
 	actionLevel?: any;
 	emailId?: any;
 	fullEmailId?: boolean;
+	ownStartValue?: string;
+	ownTargetValue?: string;
 }
 
 export const ContributorsListPopover: React.FC<any> = (props) => {
@@ -109,7 +112,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 	};
 	const userDetail = getUserDetails();
 	const loggedInUserDetail = currentUser ? currentUser : userDetail;
-	const okrOwnerInfo = okr?.contributors && okr?.contributors.length > 0 ? okr?.contributors[0]?.emailId : '';
+	const okrOwnerInfo =
+		okr?.contributors && okr?.contributors.length > 0
+			? okr?.contributors[0]?.emailId
+			: loggedInUserDetail?.emailId || '';
 
 	const getScoreDetails = (kr: any) => {
 		const { color } = getOkrProgressDetails({
@@ -330,7 +336,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 							</Box>
 							<Box className='col-2'>
 								<Box className='contributor-label'>
-									<Typography variant='body2'>{t('target')}</Typography>
+									<Typography variant='body2'>{t('startTarget')}</Typography>
 								</Box>
 							</Box>
 							<Box className='col-3'>
@@ -344,7 +350,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 					{popupView === 0 && (
 						<MenuList
 							className={`contributor-details-list contributorsList ${hideLinks === true ? 'hide-linking' : ''} ${
-								props.showTarget ? 'show-target' : ''
+								props.showTarget ? 'show-target' : 'show-target obj-without-target'
 							}`}
 						>
 							{loginUserAvatar && (
@@ -408,7 +414,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 															loginUserAvatar.userType
 														)
 													) : loginUserAvatar.employeeId === loggedInUserDetail.employeeId ? (
-														'Owner'
+														<Fragment>
+															<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
+														</Fragment>
 													) : (
 														<Fragment>
 															<LinkIcon /> <Typography variant='inherit'>Parent</Typography>
@@ -418,8 +426,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 											/>
 											{fullEmailId === true ? (
 												<>
-													<Typography variant='subtitle2'>{okrOwnerInfo}</Typography>
-													<Typography variant='subtitle2'>{loginUserAvatar?.emailId}</Typography>
+													{/* <Typography variant='subtitle2'>{okrOwnerInfo}</Typography> */}
+													<Typography variant='subtitle2'>{okrOwnerInfo || loginUserAvatar?.emailId}</Typography>
 												</>
 											) : props.viewType === 'okrList' ? (
 												okrOwnerInfo && okrOwnerInfo.length > 25 ? (
@@ -444,7 +452,13 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										<Box className='contributordetails-middle'>
 											<Typography variant='body2'>
 												{getTargetValueFormated(
-													loginUserAvatar?.targetValue,
+													loginUserAvatar?.ownStartValue,
+													loginUserAvatar?.metricId,
+													loginUserAvatar?.currencyId
+												)}
+												<span className='slash'>/</span>
+												{getTargetValueFormated(
+													loginUserAvatar?.ownTargetValue,
 													loginUserAvatar?.metricId,
 													loginUserAvatar?.currencyId
 												)}
@@ -455,8 +469,10 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 										<Box className='contributordetails-right'>
 											<Typography variant='h6'>{t('notSubmitted')}</Typography>
 										</Box>
-									) : (
+									) : props.viewType !== 'okrList' ? (
 										getScoreDetails(loginUserAvatar)
+									) : (
+										<></>
 									)}
 								</MenuItem>
 							)}
@@ -498,7 +514,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																			? ''
 																			: item.userType
 																		: item.employeeId === loggedInUserDetail.employeeId
-																		? 'Owner'
+																		? ''
 																		: ''
 																}`}
 															/>
@@ -560,7 +576,7 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 																			? ''
 																			: item.userType
 																		: item.employeeId === loggedInUserDetail.employeeId
-																		? 'Owner'
+																		? ''
 																		: ''
 																}`}
 															/>
@@ -599,7 +615,9 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 												{props.showTarget && (
 													<Box className='contributordetails-middle'>
 														<Typography variant='body2'>
-															{getTargetValueFormated(item?.targetValue, item?.metricId, item?.currencyId)}
+															{getTargetValueFormated(item?.ownStartValue, item?.metricId, item?.currencyId)}
+															<span className='slash'>/</span>
+															{getTargetValueFormated(item?.ownTargetValue, item?.metricId, item?.currencyId)}
 														</Typography>
 													</Box>
 												)}

@@ -361,6 +361,9 @@ export const GET_SNAPSHOT_DATA = `${UserManagement}/PerformanceCycleEmployee/All
 export const SAVE_SELF_ASSESSMENT = `${UserManagement}/Assessment`;
 export const IS_USER_EXLUDED = `${UserManagement}/PerformanceCycleEmployee/IsExcluded`;
 
+export const GET_THREE_SIXTY_ASSESSMENT_LIST = `${UserManagement}/Assessment/ThreeSixtyNominee`;
+export const VALIDATE_IS_NOMINEE_DELETED = `${UserManagement}/Nominee/IsNomineeDeleted`;
+
 /**
  * Request 1-On-1 related API urls
  */
@@ -402,3 +405,14 @@ export const GET_GLOBAL_TASK = `${OkrTask}/task/GlobalTask`;
 export const GET_GLOBAL_TASK_SOURCE_LIST = `${OkrTask}/task/TaskSourceList`;
 
 export const USER_LIST_REPORT = `${FEEDBACK_BASE_URL}/Export/users-report`;
+
+//Nominee
+export const GET_NOMINEE_LIST = `${UserManagement}/Nominee`;
+export const DELETE_NOMINEE = `${UserManagement}/Nominee`;
+export const ADD_NOMINEE = `${UserManagement}/Nominee`;
+export const NOMINEE_CHECK = `${UserManagement}/Nominee/IsNomineeAdded`;
+export const MANAGER_ACCESSOR_VIEW = `${UserManagement}/Nominee/ManagerAccessorView`;
+
+export const ONE_ON_ONE_REPORT = `${FEEDBACK_BASE_URL}/Export/oneonone-report`;
+export const RECOGNITION_REPORT = `${FEEDBACK_BASE_URL}/Export/recognition-report`;
+export const CHECK_IN_REPORT = `${FEEDBACK_BASE_URL}/Export/check-in-report`;

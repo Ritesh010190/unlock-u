@@ -975,7 +975,7 @@ body {
 		padding: 0.625em 0.875em 0 0.875em;
 		.contributor-label {
 			.MuiTypography-body2 {
-				text-transform: uppercase;
+				//text-transform: uppercase;
 				color: rgba($color-primary2, 0.5);
 			}
 		}
@@ -1190,6 +1190,9 @@ body {
 				margin-top: -1px;
 				display: inline-block;
 			}
+			.slash {
+				padding: 0 1.5px;
+			}
 		}
 		.contributordetails-right {
 			width: 25%;
@@ -1256,6 +1259,13 @@ body {
 						}
 					}
 				}
+			}
+		}
+	}
+	.obj-without-target {
+		li {
+			.contributordetails-left {
+				width: 75%;
 			}
 		}
 	}

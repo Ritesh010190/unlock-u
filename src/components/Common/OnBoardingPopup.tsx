@@ -264,7 +264,7 @@ export const OnBoardingPopup: React.FC<any> = (props) => {
 											<img src={wavehand} alt='wavehand' />
 										</Typography>
 										<Typography variant='body1'>
-											<strong>I welcome you to Unlock:OKR.</strong>
+											<strong>I welcome you to Unlock:Talent.</strong>
 										</Typography>
 										<Typography variant='body1'>
 											I am the CEO of the organization and I will help you to create and align yourself to your

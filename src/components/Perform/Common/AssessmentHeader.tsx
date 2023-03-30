@@ -2,6 +2,7 @@ import { Box, ClickAwayListener, List, ListItem, Typography } from '@material-ui
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
+	Assessment360DegreeIcon,
 	CommittedColoredIcon,
 	FinalAssessmentIcon,
 	ManagerAssessmentIcon,
@@ -26,12 +27,14 @@ export const AssessmentHeader = (props: any) => {
 	);
 	const [finalRatingList, setFinalRatingList] = React.useState<any>([]);
 	const [isShowTakeAssessment, setIsShowTakeAssessment] = useState<boolean>(false);
+	const [finalActiveClass, setFinalActiveClass] = useState(false);
 	const dispatch = useDispatch();
 	const userDetail = getUserDetails();
 	const { t } = useTranslation();
 	useEffect(() => {
 		if (props.isFinalRating) {
 			setOpen(true);
+			setFinalActiveClass(true);
 		}
 	}, [props.isFinalRating]);
 
@@ -91,7 +94,6 @@ export const AssessmentHeader = (props: any) => {
 	const [openFinalRating, setOpenFinalRating] = React.useState<Boolean>(false);
 	const [openSnapshot, setOpenSnapshot] = useState(false);
 	const [selectedUser, setSelectedUser] = useState<any>(userDetail);
-
 	const handleClick = (e: any) => {
 		if (props.isFinalRating && !e.target.classList.contains('MuiButton-label')) {
 			setOpen(true);
@@ -156,14 +158,22 @@ export const AssessmentHeader = (props: any) => {
 	return (
 		<Box className='assessment-area-top'>
 			<Box className='assessment-area-top-left'>
-				{employeeAssessmentResponse?.isSelfRatingPercentage ? (
+				{employeeAssessmentResponse?.isSelfVisibleEnabled || employeeAssessmentResponse?.isSelfRatingPercentage ? (
 					<Box
 						className={`assessment-box assessment-box-type-1 ${
 							!props.fromTeamAssessment || (props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
+						} ${
+							(props.fromTeamAssessment &&
+								employeeAssessmentResponse.isSelfAssessmentDone &&
+								employeeAssessmentResponse.isManagerAssessmentDone) ||
+							!props.fromTeamAssessment
+								? ''
+								: 'disable-box'
 						}`}
 						onClick={() => {
 							props.fromTeamAssessment &&
 								employeeAssessmentResponse.isSelfAssessmentDone &&
+								employeeAssessmentResponse.isManagerAssessmentDone &&
 								props.setShowManagerEvaluation(!props.showManagerEvaluation);
 						}}
 					>
@@ -183,7 +193,18 @@ export const AssessmentHeader = (props: any) => {
 						</Box>
 						<Box className='box-setting-des'>
 							{!props.fromTeamAssessment && !employeeAssessmentResponse.isSelfAssessmentDone && (
-								<OKRButton className={'btn-link'} text={t('takeAssessment')} />
+								<OKRButton
+									className={`${!employeeAssessmentResponse?.isSelfVisibleEnabled ? 'grey-btn' : ''} btn-link`}
+									text={t('takeAssessment')}
+									buttonType={!employeeAssessmentResponse?.isSelfVisibleEnabled ? 'disableButtonTooltip' : null}
+									icon={''}
+									title={
+										!employeeAssessmentResponse?.isSelfVisibleEnabled
+											? 'Cannot take assessment as the last day for self-assessment is over'
+											: null
+									}
+									disabled={!employeeAssessmentResponse?.isSelfVisibleEnabled}
+								/>
 							)}
 							{employeeAssessmentResponse.selfRatingPercentage && props.isFinalRating && (
 								<Typography variant='h6' className='font-weight-normal'>
@@ -201,10 +222,20 @@ export const AssessmentHeader = (props: any) => {
 				)}
 				<Box
 					className={`assessment-box assessment-box-type-1 ${
-						props.fromTeamAssessment || (!props.fromTeamAssessment && props.showManagerEvaluation) ? 'active' : ''
+						props.fromTeamAssessment ||
+						(!props.fromTeamAssessment &&
+							employeeAssessmentResponse.isManagerAssessmentDone &&
+							props.showManagerEvaluation)
+							? 'active'
+							: !props.fromTeamAssessment &&
+							  employeeAssessmentResponse.isSelfAssessmentDone &&
+							  employeeAssessmentResponse.isManagerAssessmentDone
+							? ''
+							: 'disable-box'
 					}`}
 					onClick={() => {
-						!props.fromTeamAssessment && employeeAssessmentResponse.isSelfAssessmentDone &&
+						!props.fromTeamAssessment &&
+							employeeAssessmentResponse.isSelfAssessmentDone &&
 							employeeAssessmentResponse.isManagerAssessmentDone &&
 							props.setShowManagerEvaluation(!props.showManagerEvaluation);
 					}}
@@ -238,8 +269,42 @@ export const AssessmentHeader = (props: any) => {
 						<Typography variant='h6'>{t('managerAssessmentDes')}</Typography>
 					</Box>
 				</Box>
+				{(employeeAssessmentResponse.isThreeSixtyEnabled || employeeAssessmentResponse.isThreeSixtyVisible) && (
+					<Box className={`assessment-box assessment-box-type-1 disable-box`}>
+						<Box className='box-head'>
+							<Assessment360DegreeIcon />
+							<Typography variant='h2'>
+								{employeeAssessmentResponse.isVisibleThreeSixtyCompleted
+									? employeeAssessmentResponse.isThreeSixtyScoreDone &&
+									  !props.fromTeamAssessment &&
+									  employeeAssessmentResponse.threeSixtyScore
+										? employeeAssessmentResponse.threeSixtyScore
+										: '- -'
+									: employeeAssessmentResponse.isThreeSixtyScoreDone && !props.fromTeamAssessment
+									? 'Done'
+									: '- -'}
+							</Typography>
+						</Box>
+						{employeeAssessmentResponse?.nomineeTotalCount > 0 ? (
+							<Box className='box-setting-des'>
+								<Typography variant='h6' className='font-weight-normal'>
+									{employeeAssessmentResponse?.nomineeApproveCount}/{employeeAssessmentResponse?.nomineeTotalCount}{' '}
+									Assessed{' '}
+								</Typography>
+							</Box>
+						) : (
+							<Box className='box-setting-des'>
+								<Typography variant='h6' className='font-weight-normal'></Typography>
+							</Box>
+						)}
+						<Box className='box-content'>
+							<Typography variant='h5' dangerouslySetInnerHTML={{ __html: t('assessment360degree') }}></Typography>
+							<Typography variant='h6'>{t('assessment360degreeDes')}</Typography>
+						</Box>
+					</Box>
+				)}
 				{employeeAssessmentResponse?.isOkrProgressPercentage ? (
-					<Box className='assessment-box assessment-box-type-2'>
+					<Box className='assessment-box assessment-box-type-2 disable-box'>
 						<Box className='box-head'>
 							<CommittedColoredIcon />
 							<Typography variant='h2'>
@@ -267,7 +332,9 @@ export const AssessmentHeader = (props: any) => {
 				)}
 				<ClickAwayListener onClickAway={handleClickAway}>
 					<Box
-						className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''}`}
+						className={`assessment-box assessment-box-type-2 ${open ? 'open-final-rating' : ''} ${
+							finalActiveClass ? 'enable-box' : 'disable-box'
+						}`}
 						onClick={(e: any) => handleClick(e)}
 					>
 						<Box className='default-final-rating'>
@@ -379,7 +446,7 @@ export const AssessmentHeader = (props: any) => {
 												}}
 											/>
 											<OKRButton
-												className='btn-primary'
+												className='btn-secondary'
 												text={t('submit')}
 												handleClick={() => {
 													saveRating();

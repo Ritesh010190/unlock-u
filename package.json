@@ -1,6 +1,6 @@
 {
 	"name": "okr-portal",
-	"version": "3.2.9",
+	"version": "3.3.2",
 	"private": true,
 	"devDependencies": {
 		"@azure/msal-browser": "^2.14.2",
@@ -95,6 +95,7 @@
 		"moment-range": "^4.0.2",
 		"node-sass": "^4.14.1",
 		"notistack": "^0.9.17",
+		"oidc-client-ts": "^2.2.1",
 		"prop-types": "^15.7.2",
 		"react": "^16.13.1",
 		"react-append-to-body": "^2.0.26",
@@ -115,6 +116,7 @@
 		"react-modal-video": "^1.2.8",
 		"react-native-base64": "^0.2.1",
 		"react-number-format": "^4.6.4",
+		"react-oidc-context": "^2.2.2",
 		"react-phone-number-input": "^3.0.25",
 		"react-product-fruits": "^1.4.5",
 		"react-redux": "^7.0.2",

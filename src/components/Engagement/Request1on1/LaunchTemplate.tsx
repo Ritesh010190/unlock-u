@@ -55,6 +55,8 @@ export const LaunchTemplate = (props: any) => {
 	const [collapsePrivate, setCollapsePrivate] = useState<boolean>(false);
 	const [taskListHeight, setTaskListHeight] = useState<any>({ myHeight: null, otherHeight: null });
 	const [otherTaskListHeight, setOtherTaskListHeight] = useState<any>({ myHeight: null, otherHeight: null });
+	const [isUserAssigned, setIsUserAssigned] = useState<boolean>(false);
+	const [assignedEmployeeId, setAssignedEmployeeId] = useState<Number>(userDetail?.employeeId);
 
 	useEffect(() => {
 		const { myTasks, otherTasks } = formDetails?.tasksDetails || {};
@@ -144,6 +146,13 @@ export const LaunchTemplate = (props: any) => {
 		setTaskDueDateError(staticErrorObj);
 		setFormDetails({ ...formDetails, taskDueDate: value });
 	};
+	const handleAssignUserOnChange = (isUserAssigned: any, employeeId: any) => {
+		setIsLaunchFormEdited(true);
+		setIsUserAssigned(isUserAssigned);
+		setAssignedEmployeeId(employeeId);
+		setFormDetails({ ...formDetails, isUserAssigned: isUserAssigned });
+	};
+
 	const validateCreateTask = (taskName: any, taskDueDate: any, isEdit: boolean) => {
 		if (!isEdit) {
 			if (!taskName) {
@@ -199,6 +208,8 @@ export const LaunchTemplate = (props: any) => {
 		e.preventDefault();
 		e.stopPropagation();
 		setCompleteBy(null);
+		setIsUserAssigned(false);
+		setAssignedEmployeeId(userDetail?.employeeId);
 		setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
 	};
 	const handleAddNewTask = (e: any) => {
@@ -214,10 +225,18 @@ export const LaunchTemplate = (props: any) => {
 				goalTypeId: Enums.THREE,
 				taskType: Enums.THREE,
 				isCompleted: false,
+				assignedTo: assignedEmployeeId || 0,
+				assignedBy: userDetail?.employeeId,
+				assignedByEmailId: isUserAssigned ? openLaunchForm?.details?.emailId : userDetail?.emailId,
+				assignedByFirstName: isUserAssigned ? openLaunchForm?.details?.firstName : userDetail?.firstName,
+				assignedByLastName: isUserAssigned ? openLaunchForm?.details?.lastName : userDetail?.lastName,
+				assignedByImagePath: isUserAssigned ? openLaunchForm?.details?.imagePath : userDetail?.imagePath,
 			};
 			addUpdateTask(newTask, false, openLaunchForm?.details || formDetails);
 			setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
 			setCompleteBy(null);
+			setIsUserAssigned(false);
+			setAssignedEmployeeId(userDetail?.employeeId);
 		} else {
 			console.log('handleAddNewTask ===> ', taskDueDateError, taskNameError);
 		}
@@ -235,6 +254,8 @@ export const LaunchTemplate = (props: any) => {
 			addUpdateTask(requestParams, true, openLaunchForm?.details || formDetails);
 			setFormDetails({ ...formDetails, taskName: '', taskDueDate: null });
 			setCompleteBy(null);
+			setIsUserAssigned(false);
+			setAssignedEmployeeId(userDetail?.employeeId);
 		} else {
 			console.log('handleTaskUpdate ===> ', taskDetail);
 		}
@@ -310,6 +331,25 @@ export const LaunchTemplate = (props: any) => {
 			}
 		});
 		setIsLaunchFormEdited(true);
+		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
+	};
+	const handleAssignUserListChange = (index: number, allTasks: any, isUserAssigned: boolean) => {
+		const tasksCopy = [...allTasks];
+		tasksCopy[index].assignedTo = isUserAssigned
+			? openLaunchForm?.details?.isReciver
+				? openLaunchForm?.details?.requestedFrom
+				: openLaunchForm?.details?.requestedTo
+			: userDetail?.employeeId;
+		tasksCopy[index].assignedBy =
+			isUserAssigned || tasksCopy[index].isTaskAddedNew
+				? userDetail?.employeeId
+				: openLaunchForm?.details?.isReciver
+				? openLaunchForm?.details?.requestedFrom
+				: openLaunchForm?.details?.requestedTo;
+		tasksCopy[index].assignedByEmailId = isUserAssigned ? openLaunchForm?.details?.emailId : userDetail?.emailId;
+		tasksCopy[index].assignedByImagePath = isUserAssigned ? openLaunchForm?.details?.imagePath : userDetail?.imagePath;
+		tasksCopy[index].assignedByFirstName = isUserAssigned ? openLaunchForm?.details?.firstName : userDetail?.firstName;
+		tasksCopy[index].assignedByLastName = isUserAssigned ? openLaunchForm?.details?.lastName : userDetail?.lastName;
 		setFormDetails({ ...formDetails, tasksDetails: { ...formDetails?.tasksDetails, myTasks: tasksCopy } });
 	};
 	const handleDueDateChangeInList = (value: any, index: number, dateRange: any, allTasks: any) => {
@@ -443,7 +483,6 @@ export const LaunchTemplate = (props: any) => {
 						<Box className='user-col'>
 							<Box className='user-info v-center'>
 								<Box className='user-img'>
-									{/* <Avatar className='avatar-default'>SG</Avatar> */}
 									{Boolean(userDetail?.imagePath) ? (
 										<Avatar
 											className='avatar-default'
@@ -460,20 +499,11 @@ export const LaunchTemplate = (props: any) => {
 									</Typography>
 								</Box>
 								<Typography className='owner-chip'>{t('mySelfTab')}</Typography>
-								{/* <Typography variant='h6'>
-								Last updated:{' '}
-								{formDetails?.updatedOn
-									? getMonthDateYear(formDetails?.updatedOn)
-									: formDetails?.createdOn
-									? getMonthDateYear(formDetails?.createdOn)
-									: ''}
-							</Typography> */}
 							</Box>
 						</Box>
 						<Box className='user-col'>
 							<Box className='user-info v-center'>
 								<Box className='user-img'>
-									{/* <Avatar className='avatar-default'>SG</Avatar> */}
 									{Boolean(openLaunchForm?.details?.imagePath) ? (
 										<Avatar
 											className='avatar-default'
@@ -489,21 +519,12 @@ export const LaunchTemplate = (props: any) => {
 										{openLaunchForm?.details?.firstName || ''} {openLaunchForm?.details?.lastName || ''}
 									</Typography>
 								</Box>
-
-								{/* <Typography variant='h6'>
-								Last updated:{' '}
-								{formDetails?.updatedOn
-									? getMonthDateYear(formDetails?.updatedOn)
-									: formDetails?.createdOn
-									? getMonthDateYear(formDetails?.createdOn)
-									: ''}
-							</Typography> */}
 							</Box>
 						</Box>
 					</Box>
 					<Box className='user-content white-box'>
 						<Box className='user-col'>
-							<Box className={`user-content-row one-on-one-task task-row-scroll`}>
+							<Box className={`user-content-row one-on-one-task task-row-scroll task-left-col`}>
 								<Typography variant='h4'>{t('tasksLabel')}</Typography>
 								<OneOnOneTaskList
 									openLaunchForm={openLaunchForm}
@@ -527,6 +548,10 @@ export const LaunchTemplate = (props: any) => {
 									handleTaskUpdate={handleTaskUpdate}
 									handleDueDateChangeInList={handleDueDateChangeInList}
 									taskListHeight={taskListHeight}
+									userDetail={userDetail}
+									handleAssignUserOnChange={handleAssignUserOnChange}
+									isUserAssigned={isUserAssigned}
+									handleAssignUserListChange={handleAssignUserListChange}
 								/>
 							</Box>
 							<Box className='user-content-row editor-fifteen-line'>

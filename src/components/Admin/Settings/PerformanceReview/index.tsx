@@ -46,6 +46,7 @@ import AlertDialog from '../../../Common/Dialog';
 import LinearLoader from '../../../Common/Loader';
 import { supportModulePerform } from '../../AdminConstant';
 import { DialogComponent } from '../../CommonComponent/DialogComponent';
+import { getOkrMasterData } from '../../../../action/myGoal';
 
 export const PerformanceReview: React.FC<any> = (props: any) => {
 	const {
@@ -64,6 +65,8 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const dispatch = useDispatch();
 	const { enqueueSnackbar } = useSnackbar();
 	const { competencyRatingSettingTabValue } = useSelector((state: any) => state?.adminSettingReducer);
+	const { okrMasterDataStatus, okrMasterData } = useSelector((state: any) => state?.okrReducer);
+
 	const maxLen = 12;
 	const staticAssessMentFormData = {
 		questionsType: 1,
@@ -116,6 +119,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const [isPerformanceFormEdited, setIsPerformanceFormEdited] = useState<boolean>(false);
 	const [modalPerformanceProps, setModalPerformanceProps] = useState<any>({ open: false, message: '', details: '' });
 	const [openUserDrawer, setOpenUserDrawer] = useState<any>({ open: false, type: '' });
+	const [performanceRatings, setPerformanceRatings] = useState<any>([]);
 
 	useEffect(() => {
 		if (!settingDropdownSelected?.open) {
@@ -139,8 +143,18 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				}
 			}
 		}
+		if (!Boolean(okrMasterData)) {
+			dispatch(getOkrMasterData());
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [settingDropdownSelected]);
+
+	useEffect(() => {
+		if (okrMasterDataStatus === 'success') {
+			setPerformanceRatings(okrMasterData.performanceRatings);
+		}
+	}, [okrMasterDataStatus]);
+
 	useEffect(() => {
 		if (assessmentTabSelected?.activeTab === 1) {
 			const { editDetails, cloneDetails } = assessmentTabSelected;
@@ -194,17 +208,7 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
 	// }, [isPerformanceFormEdited]);
 	const handleClickOutside = (event: any) => {
-		console.log('handleClickOutside ==> Event ===> ', refObject, event.target, event.target.tagName);
-		console.log(
-			refObject.current &&
-				!refObject.current?.contains(event.target) &&
-				(checkUnSavePopUpVisible(event) || event.target.id === 'back-btn') &&
-				// !openAssessmentForm?.open &&
-				// !openUserDrawer?.open &&
-				// !modalPerformanceProps.open &&
-				// !modalProps.open &&
-				isPerformanceFormEdited
-		);
+		
 		if (
 			refObject.current &&
 			!refObject.current?.contains(event.target) &&
@@ -571,7 +575,6 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 	const handlePerformNoTemplateClick = (e: any, details: any) => {
 		e.preventDefault();
 		e.stopPropagation();
-		console.log('handlePerformNoTemplateClick ===> ', details);
 	};
 	const handleCloseDialog = () => {
 		setAssessmentPreview({ open: false, details: null });
@@ -877,10 +880,14 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 				if (ratingFormDetails && ratingFormDetails.length > 0) {
 					if (tabDefaultValue) {
 						// Core Values
-						setSelectedCoreValueTemplateDetails([...ratingFormDetails]);
+						let filterData = [...ratingFormDetails];
+						filterData = [...ratingFormDetails].filter((item: any) => item.performanceRoleId === 0);
+						setSelectedCoreValueTemplateDetails(filterData);
 					} else {
 						// Performance Review Roles
-						setSelectedTemplateDetails([...ratingFormDetails]);
+						let filterData = [...ratingFormDetails];
+						filterData = [...ratingFormDetails].filter((item: any) => item.performanceRoleId !== 0);
+						setSelectedTemplateDetails([...filterData]);
 					}
 				}
 				dispatch(updateCompetencyRatingSettingTabValue(tabDefaultValue ? 1 : 0));
@@ -1345,7 +1352,11 @@ export const PerformanceReview: React.FC<any> = (props: any) => {
 			)}
 
 			{assessmentPreview && assessmentPreview?.open ? (
-				<AssessmentPreviewDialog assessmentPreview={assessmentPreview} handleCloseDialog={handleCloseDialog} />
+				<AssessmentPreviewDialog
+					assessmentPreview={assessmentPreview}
+					handleCloseDialog={handleCloseDialog}
+					performanceRatings={performanceRatings}
+				/>
 			) : (
 				<></>
 			)}

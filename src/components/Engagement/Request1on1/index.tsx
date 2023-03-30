@@ -547,13 +547,14 @@ export const Request1on1 = (props: any) => {
 			setBoxSelected(true);
 		}
 	};
-	const handleBackButtonOnClick = () => {
+	const handleBackButtonOnClick = (event: any) => {
 		if (isLaunchFormEdited) {
 			setModalProps({
 				open: true,
 				type: 'unSaveChange',
 				message: t('unSavedItemAlert'),
 				details: null,
+				event: event,
 			});
 		} else {
 			getOneOnOneListOnBackClick();
@@ -741,9 +742,11 @@ export const Request1on1 = (props: any) => {
 				// setIsLaunchFormEdited(false);
 				await setIsLaunchFormEdited(false);
 				const { target } = modalProps?.event || {};
-				const clonedNativeEvent = document.createEvent('HTMLEvents');
-				clonedNativeEvent.initEvent('click', true, false);
-				target.dispatchEvent(clonedNativeEvent);
+				if (target) {
+					const clonedNativeEvent = document.createEvent('HTMLEvents');
+					clonedNativeEvent.initEvent('click', true, false);
+					target.dispatchEvent(clonedNativeEvent);
+				}
 
 				setModalProps({ open: false, type: '', message: '', details: '' });
 			} else if (modalProps?.type === 'unSaveChangeOneOnOne') {
@@ -818,6 +821,7 @@ export const Request1on1 = (props: any) => {
 						goalTypeId: task?.goalTypeId || Enums.THREE,
 						taskType: task?.taskType || Enums.THREE,
 						isCompleted: task?.isCompleted || false,
+						assignedTo: task?.assignedTo || Enums.ZERO,
 					};
 					taskCreateRequests.push(newTask);
 				});

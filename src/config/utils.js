@@ -24,6 +24,7 @@ import {
 	UNLOCKKEY,
 	globalTaskSourceLabels,
 	globalTaskDaysFilterLabels,
+	openIdConnectType,
 } from './constant';
 import base64 from 'react-native-base64';
 import { DASHBOARD, ENGAGE, HOME, RECOGNIZE } from './app-url';
@@ -873,7 +874,6 @@ export const signalRConnection = (topicName) => {
 		 * TopicRecognitionNotifications // notify bell Icon
 		 * TopicRequestOneToOne // Notify bell Icon and refresh 1-on-1 and Dashboard
 		 */
-		console.log('topicName', topicName, data, isCurrentUser);
 		if (isCurrentUser) {
 			store.dispatch(showNotification(true));
 			if (
@@ -1151,6 +1151,10 @@ export const getGlobalTaskDaysFilterDetails = (indexValue) => {
 	return indexValue ? globalTaskDaysFilterLabels[indexValue] : '';
 };
 
+export const getOpenIdConnectType = (indexValue) => {
+	return indexValue ? openIdConnectType[indexValue] : '';
+};
+
 export const checkSupportPermissionType = (moduleId) => {
 	const tenantData = JSON.parse(getLocalStorageItem('TenantData') || '{}');
 	const { modules } = tenantData || {};
@@ -1183,4 +1187,32 @@ export const checkUnSavePopUpVisible = (event) => {
 
 export const validatePassword = (value) => {
 	return value && value.match(PASSWORD_REGEX) ? true : false;
+};
+
+export const getCryptoToken = () => {
+	let key = CryptoJS.enc.Utf8.parse('aB8978GGjkio02K4');
+	let iv = CryptoJS.enc.Utf8.parse('huI5K8o90Lhn4Jel');
+	let encryptedToken = CryptoJS.AES.encrypt(CryptoJS.enc.Utf8.parse(new Date().toUTCString()), key, {
+		keySize: 128 / 8,
+		iv: iv,
+		mode: CryptoJS.mode.CBC,
+		padding: CryptoJS.pad.Pkcs7,
+	});
+	return encryptedToken;
+};
+
+export const getLastParamFromCurrentUrl = () => {
+	return window.location.href.substring(window.location.href.lastIndexOf('/') + 1);
+};
+
+export const getPerformanceRatings = (performanceRating, ratingValue) => {
+	if (performanceRating && ratingValue) {
+		const ratingsDetails =
+			performanceRating && performanceRating?.length
+				? performanceRating.filter((item) => item.ratingValue === Number(ratingValue))
+				: [];
+		return ratingsDetails.length ? ratingsDetails[0].ratingName : '';
+	} else {
+		return '';
+	}
 };

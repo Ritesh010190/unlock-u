@@ -51,7 +51,9 @@
 	&.perform-input-stream {
 		position: relative;
 		.setting-blue-box {
-			margin-right: 10px;
+			margin-right: 5px;
+			min-width: auto;
+			flex: 1 1;
 			&:last-child {
 				margin-right: 0px;
 			}
@@ -68,12 +70,63 @@
 			}
 		}
 	}
+	.perform-visibility-settings {
+		.setting-row {
+			@include flex;
+			margin: 0px 0 8px;
+			&:last-child {
+				margin-bottom: 0px;
+			}
+		}
+		.MuiFormControlLabel-root {
+			margin: 0px;
+			@include inline-flex;
+			@include align-items(flex-start);
+			.MuiSwitch-root {
+				margin-top: 3px;
+			}
+			.MuiFormControlLabel-label {
+				font-size: $font-size-h5;
+				line-height: $line-height4;
+				margin-left: 9px;
+			}
+			&:last-child {
+				margin-bottom: 0px;
+			}
+		}
+		.visibility-settings-blue-box {
+			background: $color-bg-form;
+			padding: 15px;
+			@include border-radius(6px);
+		}
+		.is-visible-three-sixty {
+			padding: 15px;
+		}
+	}
+	&.perform-visibility {
+		.perform-card-head {
+			margin-bottom: 50px;
+		}
+		.information-message {
+			top: 72px;
+		}
+		&.information-selected {
+			.perform-card-head {
+				margin-bottom: 50px;
+			}
+		}
+	}
 }
 /**perform text field css start here**/
 .perform-txt-field {
 	@include flex;
 	@include justify-content(space-between);
 	margin-bottom: 25px;
+	input[disabled] {
+		background: $color-white;
+		opacity: 0.7;
+		color: rgba($color-primary2, 0.5);
+	}
 	.MuiFormLabel-root {
 		svg {
 			width: 14px;
@@ -104,7 +157,7 @@
 /**setting blue box css start here**/
 .setting-blue-box {
 	background: $color-bg-form;
-	padding: 25px;
+	padding: 20px 15px;
 	@include border-radius(6px);
 	width: 25%;
 	min-width: 25%;
@@ -112,11 +165,28 @@
 	.setting-blue-box-head {
 		@include flex;
 		@include align-items(center);
+		@include justify-content(space-between);
 		margin-bottom: 20px;
+		@media screen and (max-width: 1250px) {
+			@include align-items(flex-start);
+			@include flex-direction(column);
+		}
 		svg {
 			width: 14px;
 			height: 14px;
+			min-width: 14px;
 			margin-right: 10px;
+		}
+		.head-left {
+			@include flex;
+			@include align-items(center);
+		}
+		.MuiFormControlLabel-root {
+			margin: 0px;
+			@media screen and (max-width: 1250px) {
+				padding-left: 24px;
+				padding-top: 5px;
+			}
 		}
 	}
 	&:last-child {
@@ -140,7 +210,7 @@
 			padding-left: 33px;
 		}
 		.setting-des {
-			padding-left: 34px;
+			//padding-left: 34px;
 			h6 {
 				padding: 0px 0 15px 0;
 			}
@@ -151,6 +221,57 @@
 			}
 		}
 		.Mui-disabled {
+		}
+	}
+	.perform-txt-field {
+		margin-top: 15px;
+		display: block;
+		&.drawer-date-field {
+			.error-field {
+				min-width: 311px;
+				z-index: 2;
+				margin-left: -155px;
+				left: 50%;
+				&.final-error-field {
+					min-width: 264px;
+					margin-left: -134px;
+				}
+			}
+			.disable-label {
+				color: rgba($color-primary2, 0.5);
+				svg {
+					path {
+						fill: rgba($color-primary2, 0.5);
+					}
+				}
+			}
+		}
+	}
+	&.final-rating-box {
+		.setting-user-action {
+			padding-left: 24px;
+			position: relative;
+			.equal {
+				position: absolute;
+				left: 0px;
+				top: 29px;
+				font-size: $font-size-h1;
+				line-height: $line-height1;
+			}
+			.MuiFormControlLabel-root {
+				cursor: default;
+				.MuiFormControlLabel-label {
+					margin-left: 0px;
+				}
+			}
+			.setting-des {
+				padding-left: 0px;
+			}
+		}
+	}
+	&.committed-okr-box {
+		.committed-okr-des-box {
+			margin-top: 50px;
 		}
 	}
 }

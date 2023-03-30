@@ -147,6 +147,7 @@ export default function OrganizationList(props) {
 					closeSlider={props.closeDrawer}
 					openDrawer={props.openDrawer}
 					isSearch={isSearch}
+					t={t}
 				/>
 			) : (
 				!loaderStatus &&
