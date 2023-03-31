@@ -13,7 +13,7 @@ import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 export const SOObjectiveList: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	return (
-		<>
+		<Box className='so-objective-list'>
 			<Box className='drawer-form-fields'>
 				<Box className='drawer-input-field'>
 					<Box className='src-okr-head'>
@@ -189,6 +189,6 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 					</List>
 				</Box>
 			</Box>
-		</>
+		</Box>
 	);
 };

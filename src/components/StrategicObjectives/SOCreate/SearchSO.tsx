@@ -13,7 +13,7 @@ export const SearchSO: React.FC<any> = (props: any) => {
 		setSearchSotabSelected(newValue);
 	};
 	return (
-		<>
+		<Box className='search-so-tab'>
 			<SearchSoTabs t={t} tabSelected={searchSotabSelected} handleTabChange={handleTabChange} {...props} />
 			<Box className='drawer-tabs-panel import-okr-tabpanel'>
 				<SearchSoTabPanel value={searchSotabSelected} index={0} className='my-okrs-tab'>
@@ -23,6 +23,6 @@ export const SearchSO: React.FC<any> = (props: any) => {
 					<SearchSOPeopleOkr {...props} />
 				</SearchSoTabPanel>
 			</Box>
-		</>
+		</Box>
 	);
 };
