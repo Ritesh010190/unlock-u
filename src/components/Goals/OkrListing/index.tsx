@@ -49,6 +49,7 @@ import { updateRecognition } from '../../../action/myGoal';
 import AlignmentMap from '../../../containers/AlignmentMap';
 import Header from '../../../containers/Header';
 import { StrategicObjectives } from '../../StrategicObjectives';
+import { currentDashboardTabForSO } from '../../../action/common';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -90,6 +91,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		isFutureCycle = true,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
+	const { dashboardCurrentTabForSO } = useSelector((state: any) => state.commonReducer);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
@@ -275,6 +277,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (backUrl.teamDetails && teamDetails) {
 					setOpenTeamDetails(teamDetails);
 				}
+				dispatch(currentDashboardTabForSO(false));
 				props.currentDashboardTab(1);
 				removeLocalStorageItem('backUrl');
 				removeLocalStorageItem('backUrlAlignmentMaps');
@@ -285,6 +288,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			) {
 				addAlignmentFilter([]);
 				setTabValue(2);
+				dispatch(currentDashboardTabForSO(false));
 				props.currentDashboardTab(2);
 			} else if (
 				backUrl.tabToOpen &&
@@ -294,6 +298,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				removeLocalStorageItem('backUrl');
 				removeLocalStorageItem('backUrlAlignmentMaps');
 				setTabValue(4);
+				dispatch(currentDashboardTabForSO(false));
 				props.currentDashboardTab(4);
 			} else if (
 				backUrl.tabToOpen &&
@@ -305,6 +310,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				setTabValue(3);
 			} else if (backUrl.tabToOpen && backUrl.tabToOpen === 'AlignmentMap') {
 				setTabValue(5);
+				dispatch(currentDashboardTabForSO(false));
 				props.currentDashboardTab(5);
 			}
 		}
@@ -2025,6 +2031,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		removeLocalStorageItem('teamId');
 		setOpenTeamDetails(null);
 		setTabValue(newValue);
+		dispatch(currentDashboardTabForSO(false));
 		currentDashboardTab(newValue);
 		addAlignmentFilter([]);
 		setIsTabChanged(true);
@@ -2082,6 +2089,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			removeLocalStorageItem('lastSavedGoal');
 			removeLocalStorageItem('teamId');
 			setOpenTeamDetails(null);
+			dispatch(currentDashboardTabForSO(false));
 			currentDashboardTab(0);
 		}
 		setShowProgressCard(true);
@@ -2146,6 +2154,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			const data = `cycle=${cycleId}`;
 			props.getConfidenceAlertDetails(data);
 		}
+	};
+	const handleBackButtonOnClick = () => {
+		dispatch(currentDashboardTabForSO(false));
 	};
 
 	return (
@@ -2289,6 +2300,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				!showArchiveList &&
 				isFutureCycle != true &&
 				tabValue === 0 &&
+				!dashboardCurrentTabForSO &&
 				((myGoalList.length > 0 &&
 					((props.listOkrResult &&
 						props.listOkrResult.myGoalOkrResponses &&
@@ -2341,8 +2353,11 @@ export const OkrListing: React.FC<any> = (props) => {
 					) : (
 						<>
 							<OkrTabPanel value={tabValue} index={0}>
-								{getListing()}
-								<StrategicObjectives {...props} />
+								{!dashboardCurrentTabForSO ? (
+									getListing()
+								) : (
+									<StrategicObjectives handleBackButtonOnClick={handleBackButtonOnClick} />
+								)}
 							</OkrTabPanel>
 							<OkrTabPanel value={tabValue} index={1}>
 								<OkrCard

@@ -39,7 +39,13 @@ import {
 	PERFORM,
 	RECOGNIZE,
 } from './app-url';
-import { updateRoute, changeCycleId, currentDashboardTab, setNomineeDetailsForRedirection } from '../action/common';
+import {
+	updateRoute,
+	changeCycleId,
+	currentDashboardTab,
+	setNomineeDetailsForRedirection,
+	currentDashboardTabForSO,
+} from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
 import Insight from '../containers/Insight';
@@ -384,6 +390,7 @@ export default function AppRoutes(props) {
 						nomineeForEmpId,
 					};
 					setTimeout(() => {
+						store.dispatch(currentDashboardTabForSO(false));
 						threeSixtyStatus === 3 && store.dispatch(setNomineeDetailsForRedirection(payload));
 						store.dispatch(currentDashboardTab(threeSixtyStatus === 3 ? 2 : 0));
 						store.dispatch(updateRoute(PERFORM));
@@ -391,6 +398,7 @@ export default function AppRoutes(props) {
 					history.push(PERFORM);
 				} else if (urlType === 'recognize') {
 					setTimeout(() => {
+						store.dispatch(currentDashboardTabForSO(false));
 						store.dispatch(currentDashboardTab(0));
 						store.dispatch(updateRoute(RECOGNIZE));
 					}, 3000);

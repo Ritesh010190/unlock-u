@@ -33,6 +33,8 @@ import Feedback from '../../Feedback';
 import { CreateAlignOkr } from '../../OkrAction/CreateAlignOkr';
 import { AlignmentMap } from '../../../config/url';
 import Header from '../../../containers/Header';
+import { currentDashboardTabForSO } from '../../../action/common';
+import { useDispatch } from 'react-redux';
 
 export const AlignmentHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -46,6 +48,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 		alignResult,
 	} = props;
 	const { t } = useTranslation();
+	const dispatch = useDispatch();
 	const [tabValue, setTabValue] = useState<Number>(0);
 	const [tabFilter, setTabFilter] = useState<string>('relaxed');
 	const [openDrawer, setOpenDrawer] = useState<any>({});
@@ -205,6 +208,7 @@ export const AlignmentHeader: React.FC<any> = (props) => {
 				props.history.push(props.prevRoute);
 				props.updateRoute(props.prevRoute);
 			} else if (backUrl && backUrl.url === ALIGNMENTMAPS) {
+				dispatch(currentDashboardTabForSO(false));
 				props.currentDashboardTab(5);
 				props.history.push(HOME);
 				props.updateRoute(HOME);
