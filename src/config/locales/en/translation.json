@@ -1464,5 +1464,6 @@
 	"strategicObjPlaceholder":"Add Strategic Objective Name",
 	"perspectiveSO":"Perspective of Strategic Objective",
 	"timeframeLabel":"Timeframe",
-	"deleteCheckin": "Are you sure you want to delete this employee to view your check-ins?"
+	"deleteCheckin": "Are you sure you want to delete this employee to view your check-ins?",
+	"createTimeframe":"Create Timeframe"
 }

@@ -81,4 +81,38 @@
 			}
 		}
 	}
+	&.dropdown-list-item {
+		min-width: 268px;
+		max-width: 268px;
+		.dropdown-button {
+			width: 100%;
+		}
+		.team-dropdown {
+			.MuiList-root {
+				border-top: 1.4px solid $color-hover;
+				@include border-radius(0px);
+				max-height: 162px;
+				.MuiListItem-root {
+					border-bottom: 1px solid rgba($color-input-field, 0.2);
+					padding: 0 0.9375em;
+					min-height: 40px;
+					cursor: pointer;
+					.MuiTypography-body1 {
+						font-size: $font-size-h5;
+						line-height: $line-height4;
+					}
+				}
+			}
+			.dropdown-bottom-link {
+				padding: 0 0.9375em;
+				min-height: 40px;
+				@include flex;
+				@include align-items(center);
+				.btn-link-type1 {
+					font-size: $font-size-h5;
+					line-height: $line-height4;
+				}
+			}
+		}
+	}
 }

@@ -7,6 +7,8 @@ import {
 	List,
 	ListItem,
 	ListItemText,
+	MenuItem,
+	Select,
 	TextField,
 	Typography,
 } from '@material-ui/core';
@@ -17,6 +19,7 @@ import { PerspectiveSOIcon, StrategicObjIcon } from '../../../config/svg/CommonS
 import FormGroup from '@material-ui/core/FormGroup';
 import FormControlLabel from '@material-ui/core/FormControlLabel';
 import { OKRButton } from '../../Common/OKRButton';
+import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 
 export const Attributes: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
@@ -28,40 +31,61 @@ export const Attributes: React.FC<any> = (props: any) => {
 		setOpen(false);
 	};
 	return (
-		<Box className='so-attribute-tab'>
-			<Box className='drawer-input-field helperText-bottom'>
+		<Box className='so-attributes'>
+			<Box className='drawer-input-field helperText-bottom drawer-date-field'>
+				
 				<FormLabel id='set-a-duration' component='legend'>
 					<CalendarIcon />
 					{t('timeframeLabel')}
 				</FormLabel>
-				<Box className={`okr-team-dropdown ${open ? 'active' : ''}`}>
+				<ReactDateRangePicker
+					type={'ContributorList'}
+					selectedCycleDetails={{}}
+					startDateValue={null}
+					endDateValue={null}
+					minimumDate={new Date()}
+					maximumDate={new Date()}
+					isDateRangeTextFieldVisible={true}
+					isOnlyDueDateVisible={false}
+					allCycleDetails={[]}
+					isCycleVisible={false}
+					isEndOfMonthVisible={false}
+					numberOfCalendars={2}
+					selectionType={'range'}
+					selectedDateRange={() => {}}
+					setSelectedDateRange={() => {}}
+					placeholderText={t('timeFramePlaceholdar')}
+				/>
+				{/* //dropdown of timeframe */}
+				<Box className={`okr-team-dropdown  ${open ? 'active' : ''}`}>
 					<OKRButton
 						className={'dropdown-button'}
-						text={'Select Your Team'}
+						text={'8 Jan, 2023 - 31 Dec, 2024'}
 						icon={<BottomArrowIcon />}
 						handleClick={handleClick}
 					></OKRButton>
 					{open && (
 						<ClickAwayListener onClickAway={handleClickAway}>
 							<Box className='team-dropdown'>
-								<Box className='dropdown-head'></Box>
+								{/* <Box className='dropdown-head'></Box> */}
 								<List component='div' disablePadding>
-									<ListItem component='div' key={'key'} id={`team-list-`}>
-										<ListItemText className='team-details' disableTypography>
-											<Typography variant='h4'>{'8 Jan, 2023 - 31 Dec, 2028'}</Typography>
-										</ListItemText>
+									<ListItem component='div' key={'key'} id={`time-frame-list-`}>
+										<ListItemText>8 Jan, 2023 - 31 Dec, 2024</ListItemText>
+									</ListItem>
+									<ListItem component='div' key={'key'} id={`time-frame-list-`}>
+										<ListItemText>8 Jan, 2023 - 31 Dec, 2025</ListItemText>
+									</ListItem>
+									<ListItem component='div' key={'key'} id={`time-frame-list-`}>
+										<ListItemText>8 Jan, 2023 - 31 Dec, 2026</ListItemText>
 									</ListItem>
 								</List>
 								<Box className='dropdown-bottom-link'>
 									<OKRButton
-										id={'edit-btn'}
-										className={'action-btn'}
+										id={'create-timeframe-btn'}
+										className={'btn-link-type1'}
 										icon={<CalendarIcon />}
-										text={t('Create Timeframe')}
+										text={t('createTimeframe')}
 									/>
-									{/* <Typography>
-										<CalendarIcon /> {t('')}
-									</Typography> */}
 								</Box>
 							</Box>
 						</ClickAwayListener>
@@ -102,7 +126,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 							<PerspectiveSOIcon />
 							{t('perspectiveSO')}
 						</FormLabel>
-						<FormGroup aria-label='position' row className='checkbox-btn-style'>
+						<FormGroup aria-label='position' row className=''>
 							<FormControlLabel value='top' control={<Checkbox />} label='Finance' />
 							<FormControlLabel value='start' control={<Checkbox />} label='Customer' />
 							<FormControlLabel value='bottom' control={<Checkbox />} label='Internal Process' />
