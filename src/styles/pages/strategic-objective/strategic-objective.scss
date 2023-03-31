@@ -56,4 +56,9 @@
 			}
 		}
 	}
+	.selected-obj-count {
+		@include flex;
+		@include align-items(center);
+		@include justify-content(flex-end);
+	}
 }
