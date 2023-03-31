@@ -1,6 +1,28 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Box } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
+import { SearchSoTabPanel, SearchSoTabs } from './SearchSOTabs';
+import { SearchSOMyOkr } from './SearchSOMyOkr';
+import { SearchSOPeopleOkr } from './SearchSOPeopleOkr';
 
 export const SearchSO: React.FC<any> = (props: any) => {
-	return <Fragment>SearchSO</Fragment>;
+	const { t } = useTranslation();
+	const { searchSotabSelected, setSearchSotabSelected } = props;
+
+	const handleTabChange = (event: any, newValue: any) => {
+		setSearchSotabSelected(newValue);
+	};
+	return (
+		<>
+			<SearchSoTabs t={t} tabSelected={searchSotabSelected} handleTabChange={handleTabChange} {...props} />
+			<Box className='drawer-tabs-panel import-okr-tabpanel'>
+				<SearchSoTabPanel value={searchSotabSelected} index={0} className='my-okrs-tab'>
+					<SearchSOMyOkr {...props} />
+				</SearchSoTabPanel>
+				<SearchSoTabPanel value={searchSotabSelected} index={1} className='people-search-tab'>
+					<SearchSOPeopleOkr {...props} />
+				</SearchSoTabPanel>
+			</Box>
+		</>
+	);
 };

@@ -33,7 +33,6 @@ export const Attributes: React.FC<any> = (props: any) => {
 	return (
 		<Box className='so-attributes'>
 			<Box className='drawer-input-field helperText-bottom drawer-date-field'>
-				
 				<FormLabel id='set-a-duration' component='legend'>
 					<CalendarIcon />
 					{t('timeframeLabel')}
@@ -57,7 +56,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 					placeholderText={t('timeFramePlaceholdar')}
 				/>
 				{/* //dropdown of timeframe */}
-				<Box className={`okr-team-dropdown  ${open ? 'active' : ''}`}>
+				<Box className={`okr-team-dropdown dropdown-list-item ${open ? 'active' : ''}`}>
 					<OKRButton
 						className={'dropdown-button'}
 						text={'8 Jan, 2023 - 31 Dec, 2024'}
@@ -126,7 +125,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 							<PerspectiveSOIcon />
 							{t('perspectiveSO')}
 						</FormLabel>
-						<FormGroup aria-label='position' row className=''>
+						<FormGroup aria-label='position' row className='checkbox-btn-style'>
 							<FormControlLabel value='top' control={<Checkbox />} label='Finance' />
 							<FormControlLabel value='start' control={<Checkbox />} label='Customer' />
 							<FormControlLabel value='bottom' control={<Checkbox />} label='Internal Process' />

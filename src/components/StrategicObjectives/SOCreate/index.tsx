@@ -8,6 +8,8 @@ import { LinkSO } from './LinkSO';
 export const SoCreate: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
 	const [soObjCreateTabSelected, setSoObjCreateTabSelected] = useState<Number>(0);
+	const [searchSotabSelected, setSearchSotabSelected] = React.useState<Number>(0);
+
 	const handleTabChange = (event: any, newValue: Number) => {
 		setSoObjCreateTabSelected(newValue);
 	};
@@ -38,7 +40,11 @@ export const SoCreate: React.FC<any> = (props: any) => {
 					)}
 					{soObjCreateTabSelected === 1 && (
 						<>
-							<SearchSO {...props} />
+							<SearchSO
+								{...props}
+								setSearchSotabSelected={setSearchSotabSelected}
+								searchSotabSelected={searchSotabSelected}
+							/>
 						</>
 					)}
 					{soObjCreateTabSelected === 2 && (

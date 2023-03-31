@@ -49,9 +49,10 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 						<SoCreate {...props} />
 					</Box>
 				}
-				saveButtonText={t('saveBtn')}
+				saveButtonText={t('Next')}
 				rightCloseBtn={false}
 				isSaveButtonVisible={true}
+				isSaveDraft={true}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
