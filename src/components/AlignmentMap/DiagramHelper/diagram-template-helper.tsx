@@ -130,14 +130,13 @@ export class DiagramTemplateHelper {
 					let getKRDetail =
 						Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
 					if (getOKRDetail.status === 200 && getKRDetail.status === 200) {
-							this.props.setModalProps({
-								open: true,
-								type: 'AcceptKR',
-								message: t('actionAlreadyTaken'),
-								module: 'user',
-								isCancel: true,
-							});
-						
+						this.props.setModalProps({
+							open: true,
+							type: 'AcceptKR',
+							message: t('actionAlreadyTaken'),
+							module: 'user',
+							isCancel: true,
+						});
 					}
 				}
 			});
@@ -159,7 +158,9 @@ export class DiagramTemplateHelper {
 		getKR[0] = {
 			...getKR[0],
 			contributors: getKR[0].contributors.filter(
-				(item: any) => !item.isSource && item.employeeId !== this.userDetail.employeeId
+				(item: any) =>
+					(!item.isSource && item.employeeId !== this.userDetail.employeeId) ||
+					(item.employeeId === userDetail.employeeId && item.isKrOwner)
 			),
 		};
 		this.setKeyRes(true);
@@ -571,35 +572,34 @@ function getKrItemTemplate(data: any, relaxMapContext: any) {
 							isScoreLocked={props.listOkrResult.isScoreLocked}
 						/>
 
-						
-							<OkrPopperMenu
-								// key={kr[DiagramJsonHelper.bindProps.krId]}
-								{...props}
-								poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
-								okr={okr}
-								kr={kr}
-								type={2}
-								t={t}
-								handleDeleteOkr={handleDeleteOkr}
-								alignmentMap={true}
-								currentUser={currentUser}
-								poperPlacement={'bottom-start'}
-								poperContainer={false}
-								handleKRClick={handleKRClick}
-								keyAttribute={keyAttribute}
-								setKeyAttribute={setKeyAttribute}
-								keyRes={keyRes}
-								// setKeyRes={setKeyRes}
-								showKr={showKr}
-								dataUpdated={dataUpdated}
-								setdataUpdated={setdataUpdated}
-								goalDetail={dataUpdated}
-								setGoalDetail={setdataUpdated}
-								handleDrawerClose={handleDrawerClose}
-								keyData={dataUpdated.kr}
-								loader={krLoader}
-								handleKebabClick={handleKebabClick}
-							/>
+						<OkrPopperMenu
+							// key={kr[DiagramJsonHelper.bindProps.krId]}
+							{...props}
+							poperClassName={'alignment-popper-menu popper-menu-list okr-list-popper-menu'}
+							okr={okr}
+							kr={kr}
+							type={2}
+							t={t}
+							handleDeleteOkr={handleDeleteOkr}
+							alignmentMap={true}
+							currentUser={currentUser}
+							poperPlacement={'bottom-start'}
+							poperContainer={false}
+							handleKRClick={handleKRClick}
+							keyAttribute={keyAttribute}
+							setKeyAttribute={setKeyAttribute}
+							keyRes={keyRes}
+							// setKeyRes={setKeyRes}
+							showKr={showKr}
+							dataUpdated={dataUpdated}
+							setdataUpdated={setdataUpdated}
+							goalDetail={dataUpdated}
+							setGoalDetail={setdataUpdated}
+							handleDrawerClose={handleDrawerClose}
+							keyData={dataUpdated.kr}
+							loader={krLoader}
+							handleKebabClick={handleKebabClick}
+						/>
 					</Box>
 					{openObjectAttribute && (
 						<GoalAttributes

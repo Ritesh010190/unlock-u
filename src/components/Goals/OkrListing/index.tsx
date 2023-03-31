@@ -696,7 +696,8 @@ export const OkrListing: React.FC<any> = (props) => {
 				props.getConfidenceAlertDetails(confidenceData);
 			}
 			const respData = resp?.data?.entity;
-			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore, targetValue, actualValue } = respData;
+			const { employeeId, score, updatedOn, currentValue, metricId, currencyId, okrScore, targetValue, actualValue } =
+				respData;
 			let newScore = 0;
 			if (respData?.score) {
 				newScore = respData.score < 0 ? 0 : respData.score > 100 ? 100 : respData.score;
@@ -915,7 +916,9 @@ export const OkrListing: React.FC<any> = (props) => {
 					? {
 							...okr,
 							contributors: okr.contributors.filter(
-								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+								(item: any) =>
+									(!item.isSource && item.employeeId !== userDetail.employeeId) ||
+									(item.employeeId === userDetail.employeeId && item.isKrOwner)
 							),
 							myGoalsDetails:
 								okr?.myGoalsDetails.length > 0
@@ -949,7 +952,9 @@ export const OkrListing: React.FC<any> = (props) => {
 					? {
 							...okr,
 							contributors: okr.contributors.filter(
-								(item: any) => !item.isSource && item.employeeId !== userDetail.employeeId
+								(item: any) =>
+									(!item.isSource && item.employeeId !== userDetail.employeeId) ||
+									(item.employeeId === userDetail.employeeId && item.isKrOwner)
 							),
 							myGoalsDetails:
 								okr?.myGoalsDetails.length > 0
