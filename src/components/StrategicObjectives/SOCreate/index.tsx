@@ -7,16 +7,18 @@ import { LinkSO } from './LinkSO';
 
 export const SoCreate: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
+
 	const [soObjCreateTabSelected, setSoObjCreateTabSelected] = useState<Number>(0);
+
 	const handleTabChange = (event: any, newValue: Number) => {
 		setSoObjCreateTabSelected(newValue);
 	};
-	function a11yProps(index: number) {
+	const a11yProps = (index: number) => {
 		return {
 			id: `so-obj-create-tabpanel-${index}`,
 			'aria-controls': `so-obj-create-tabpanel-${index}`,
 		};
-	}
+	};
 	return (
 		<Fragment>
 			<Tabs
