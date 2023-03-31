@@ -1,13 +1,15 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Typography, Button, Tooltip } from '@material-ui/core';
+import { Box, Typography, Button, Tooltip, Link } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { SoListing } from './SOListing';
 import { AddIconSvg } from '../../config/svg/CommonSvg';
 import { MainDrawer } from '../Admin/CommonComponent/MainDrawer';
 import '../../styles/pages/strategic-objective/strategic-objective.scss';
 import { SoCreate } from './SOCreate';
+import { BackArrow } from '../../config/svg/GlobalSvg';
 
 export const StrategicObjectives: React.FC<any> = (props: any) => {
+	const { handleBackButtonOnClick } = props;
 	const { t } = useTranslation();
 	const [openSoObjDrawer, setSoObjDrawer] = useState<any>(false);
 
@@ -20,7 +22,11 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 	return (
 		<Box className='strategic-obj-wrap'>
 			<Box className='so-obj-top pad-container'>
-				<Typography variant='body2'>Back</Typography>
+				<Typography variant='body2'>
+					<Link id='back-btn' onClick={handleBackButtonOnClick}>
+						<BackArrow /> {t('back')}
+					</Link>
+				</Typography>
 			</Box>
 			<Box className='so-obj-list-head okr-listing-head pad-container'>
 				<Box className='okr-listing-head-left'>
