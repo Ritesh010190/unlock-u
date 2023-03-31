@@ -11,14 +11,59 @@ import { BackArrow } from '../../config/svg/GlobalSvg';
 export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const { handleBackButtonOnClick } = props;
 	const { t } = useTranslation();
-	const [openSoObjDrawer, setSoObjDrawer] = useState<any>(false);
+	const startDateValue = new Date();
+	startDateValue.setMonth(startDateValue.getMonth() - 60);
+	const maxDateValue = new Date();
+	maxDateValue.setMonth(maxDateValue.getMonth() + 240);
+	const staticFormDetails = {
+		timeFrameStartDate: '',
+		timeFrameEndDate: '',
+		strategicObjectiveName: '',
+		finance: false,
+		customer: false,
+		internalProcess: false,
+		learningGrowth: false,
+		leadership: false,
+		culture: false,
+	};
+
+	const [soDetailsDrawer, setSODetailsDrawer] = useState<any>({ open: false, type: '' });
+	const [selectedDateRange, setSelectedDateRange] = useState(null);
+	const [soAttributeDetails, setSOAttributeDetails] = useState<any>({ ...staticFormDetails });
 
 	const handleDrawerOpen = (event: any) => {
-		setSoObjDrawer(true);
+		setSODetailsDrawer({ open: true, type: 'Add' });
 	};
-	const handleDrawerClose = (event: any, type: string) => {
-		setSoObjDrawer(false);
+	const handleDrawerClose = (event: any, actionType: string) => {
+		console.log('handleDrawerClose ===> ', actionType);
+		setSODetailsDrawer({ open: false, type: '' });
 	};
+	const handleTimeFrameSelection = (range: any, start: any, end: any) => {
+		console.log('handleTimeFrameSelection ===> ', range, start, end);
+		range && setSelectedDateRange(range);
+		if (start && end) {
+			setSOAttributeDetails({ ...soAttributeDetails, timeFrameStartDate: start, timeFrameEndDate: end });
+		}
+	};
+	const handleSONameChange = (event: any) => {
+		try {
+			const { name, value } = event.target;
+			setSOAttributeDetails({ ...soAttributeDetails, [name]: value });
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handlePerspectiveOfSOChange = (event: any) => {
+		try {
+			const { name, checked } = event.target;
+			setSOAttributeDetails({ ...soAttributeDetails, [name]: checked });
+		} catch (error) {
+			console.error(error);
+		}
+	};
+
+	console.log('soAttributeDetails ===>', soAttributeDetails);
+
 	return (
 		<Box className='strategic-obj-wrap'>
 			<Box className='so-obj-top pad-container'>
@@ -43,27 +88,40 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 				</Box>
 			</Box>
 			<Box className='so-obj-listing pad-container'>
-				<SoListing {...props} />
+				<SoListing />
 			</Box>
-			<MainDrawer
-				open={openSoObjDrawer}
-				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={t('strategicObjLabel')}
-				//loader={ratingFormLoader}
-				children={
-					<Box className='drawer-inner-content'>
-						<SoCreate {...props} />
-					</Box>
-				}
-				saveButtonText={t('Next')}
-				rightCloseBtn={false}
-				isSaveButtonVisible={true}
-				isSaveDraft={true}
-				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
-				handleDraftButtonClick={(event: any) => handleDrawerClose(event, 'draft')}
-			/>
+			{soDetailsDrawer && soDetailsDrawer.open ? (
+				<MainDrawer
+					open={soDetailsDrawer?.open || false}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={t('strategicObjLabel')}
+					//loader={ratingFormLoader}
+					children={
+						<Box className='drawer-inner-content'>
+							<SoCreate
+								soDetailsDrawer={soDetailsDrawer}
+								startDateValue={startDateValue}
+								maxDateValue={maxDateValue}
+								selectedDateRange={selectedDateRange}
+								setSelectedDateRange={setSelectedDateRange}
+								soAttributeDetails={soAttributeDetails}
+								handleTimeFrameSelection={handleTimeFrameSelection}
+								handleSONameChange={handleSONameChange}
+								handlePerspectiveOfSOChange={handlePerspectiveOfSOChange}
+							/>
+						</Box>
+					}
+					saveButtonText={t('saveBtn')}
+					rightCloseBtn={false}
+					isSaveButtonVisible={true}
+					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
+					handleDraftButtonClick={(event: any) => handleDrawerClose(event, 'draft')}
+				/>
+			) : (
+				<></>
+			)}
 		</Box>
 	);
 };
