@@ -103,6 +103,8 @@ import {
 	GET_SNAPSHOT_DATA,
 	IS_USER_EXLUDED,
 	DASHBOARD_CHECKIN_DETAILS,
+	CHECKINSETTINGLIST,
+	SAVECHECKINDATA,
 	GET_THREE_SIXTY_ASSESSMENT_LIST,
 	GET_NOMINEE_LIST,
 	ADD_NOMINEE,
@@ -112,6 +114,7 @@ import {
 	VALIDATE_IS_NOMINEE_DELETED,
 	GET_ALIGNMENT_LIST,
 	GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST,
+	DELETE_CHECKINDATA,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -208,6 +211,10 @@ export const checkInData = (data) => getRequest(`${CHECKINDATA}?${data}`, data);
 export const getReportingEmployeeDataAPI = (data) => getRequest(`${DIRECT_REPORTEES}/${data}`, data);
 export const postCheckInAPI = (data) => postRequest(`${CHECKINDATA}`, data);
 export const updateCheckInVisibilityDataApi = (data) => putRequest(`${CHECKIN_VISIBILTY_UPDATE_DATA}?${data}`, data);
+export const checkinSettingData = (data) => getRequest(`${CHECKINSETTINGLIST}?${data}`, data);
+export const saveSettingCheckInAPI = (data) => postRequest(`${SAVECHECKINDATA}`, data);
+export const deleteSettingCheckInAPI = (data) => deleteRequest(`${DELETE_CHECKINDATA}?${data}`, data);
+
 
 //Confidence
 export const updateConfidenceApi = (data) => putRequest(`${UPDATE_CONFIDENCE}`, data);
