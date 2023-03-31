@@ -32,5 +32,28 @@
 		.import-okr-actions {
 			margin-left: 0px;
 		}
+		.import-progress {
+			margin-right: 10px;
+			&.import-kr-progress {
+				margin-right: 10px;
+			}
+		}
+		.link-toggle {
+			margin-right: 15px;
+			label {
+				margin: 7px 0 0 0;
+				vertical-align: initial;
+			}
+		}
+		.import-kr-progress-col {
+			.link-toggle {
+				margin-right: 0px;
+			}
+		}
+		.import-okr-actions {
+			.cycle-info {
+				margin-left: 7px;
+			}
+		}
 	}
 }

@@ -1466,5 +1466,7 @@
 	"timeframeLabel":"Timeframe",
 	"deleteCheckin": "Are you sure you want to delete this employee to view your check-ins?",
 	"createTimeframe":"Create Timeframe",
-	"peopleSoOkrDes": "By searching for people and link his or her OKRs <br /> that are valuable to you"
+	"peopleSoOkrDes": "By searching for people and link his or her OKRs <br /> that are valuable to you",
+	"switchToLink":"Switch to Link",
+	"switchToUnLink":"Switch to UnLink"
 }
