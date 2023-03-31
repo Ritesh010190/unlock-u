@@ -1454,6 +1454,10 @@
 	"orgStrategicObjLabel":"Organizational strategic objectives",
 	"srcLinkOkrs":"Search & Link OKRs",
 	"linkedOKRs":"Linked OKRs",
-	"createStrategicObjLabel":"Create Strategic Objective"
+	"createStrategicObjLabel":"Create Strategic Objective",
+	"strategicObjNameLabel":"Strategic Objective Name",
+	"strategicObjPlaceholder":"Add Strategic Objective Name",
+	"perspectiveSO":"Perspective of Strategic Objective",
+	"timeframeLabel":"Timeframe"
 
 }

@@ -236,7 +236,7 @@ export const LeftTopMenu: React.FC<any> = (props: any) => {
 											<Typography variant='h5'>{t('DirectReportsLable')}</Typography>
 										</ListItem>
 									)}
-									<ListItem className='so-obj-link' id='so-link'>
+									<ListItem className='so-obj-link' id='so-link' >
 										<StrategicObjIcon />
 										<Typography variant='h5'>{t('strategicObjLabel')}</Typography>
 									</ListItem>
