@@ -160,7 +160,7 @@ export class DiagramTemplateHelper {
 			contributors: getKR[0].contributors.filter(
 				(item: any) =>
 					(!item.isSource && item.employeeId !== this.userDetail.employeeId) ||
-					(item.employeeId === userDetail.employeeId && item.isKrOwner)
+					(item.employeeId === this.userDetail.employeeId && item.isKrOwner)
 			),
 		};
 		this.setKeyRes(true);
