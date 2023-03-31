@@ -111,9 +111,14 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 							/>
 						</Box>
 					}
-					saveButtonText={t('saveBtn')}
 					rightCloseBtn={false}
 					isSaveButtonVisible={true}
+					saveButtonText={'Next' || t('saveBtn')}
+					isSaveDraft={true}
+					isDraftButtonDisabled={false}
+					draftButtonText={'Save as Draft'}
+					isShowSeparator={true}
+					separatorContent={'or'}
 					handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 					handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 					handleCancelClick={(event: any) => handleDrawerClose(event, 'cancel')}
