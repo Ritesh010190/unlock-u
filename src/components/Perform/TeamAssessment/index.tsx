@@ -870,7 +870,23 @@ export const TeamsAssessment = (props: any) => {
 																							<OKRButton
 																								className={'btn-link'}
 																								text={t('Nominate')}
-																								disabled={!teamAssessmentResponse?.isThreeSixtyVisible || performanceCycle?.isCycleCompleted}
+																								buttonType={
+																									!teamAssessmentResponse?.isThreeSixtyVisible ||
+																									performanceCycle?.isCycleCompleted
+																										? 'disableButtonTooltip'
+																										: null
+																								}
+																								title={
+																									performanceCycle?.isCycleCompleted
+																										? 'Cannot nominate as the performance cycle is over'
+																										: !teamAssessmentResponse?.isThreeSixtyVisible
+																										? 'Cannot nominate as the last day for 360 assessment is over'
+																										: null
+																								}
+																								disabled={
+																									!teamAssessmentResponse?.isThreeSixtyVisible ||
+																									performanceCycle?.isCycleCompleted
+																								}
 																								handleClick={(e: any) => handleClickNominate(e, user, false)}
 																							/>
 																						)}
@@ -892,7 +908,8 @@ export const TeamsAssessment = (props: any) => {
 																								icon={<AssessedIcon />}
 																								text={`${user?.nomineeApproveCount}/${user?.nomineeTotalCount}`}
 																							/>
-																							{teamAssessmentResponse?.isThreeSixtyVisible && !performanceCycle?.isCycleCompleted ? (
+																							{teamAssessmentResponse?.isThreeSixtyVisible &&
+																							!performanceCycle?.isCycleCompleted ? (
 																								<OKRButton
 																									className={'btn-link edit-button'}
 																									text={t('manageText')}
