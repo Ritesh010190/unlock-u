@@ -30,7 +30,7 @@ export const SoCreate: React.FC<any> = (props: any) => {
 			>
 				<Tab label={t('attributesLabel')} value={0} {...a11yProps(0)} />
 				<Tab label={t('srcLinkOkrs')} value={1} {...a11yProps(1)} />
-				<Tab label={t('Linked OKRs')} value={2} {...a11yProps(1)} />
+				<Tab label={t('linkedOKRs')} value={2} {...a11yProps(1)} />
 			</Tabs>
 			<Box className='drawer-tabs-panel'>
 				<form className='drawer-form-fields' noValidate autoComplete='off'>

@@ -66,7 +66,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 								<Typography component={'span'}>{'Objectives(2)'}</Typography>
 							</Typography>
 						</Box>
-
+						{/* //repeat OKR */}
 						<Box className={`import-okr-list import-myokr-list `}>
 							<Box className='okr-status-info'>
 								<Chip className='draft-chip' label={t('draft')} />
@@ -79,17 +79,6 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 							<Box className='import-obj-row'>
 								<Box className='import-obj-col'>
 									<Box className='import-obj-title'>
-										{/* <Checkbox
-											checkedIcon={<CheckedIcon />}
-											aria-label='OKR Checkbox'
-											indeterminateIcon={<UnCheckedIcon />}
-											icon={<BorderCheckboxIcon />}
-											onChange={(e) => {
-												//parentSelected(myOkrData, e);
-											}}
-											checked={false}
-											indeterminate={false}
-										/> */}
 										<Typography variant='h4'>
 											{'Expand the business faster to emerge as a sustainable business leader'}
 										</Typography>
@@ -147,6 +136,7 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 							</Box>
 
 							<Collapse className='department-kr-collapsible-content' in={true} timeout='auto' unmountOnExit>
+								{/* //repeat KR */}
 								<Box className='import-kr-list'>
 									<Box className='import-kr-content'>
 										<Box className='import-kr-row'>
@@ -211,6 +201,142 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 							</Collapse>
 						</Box>
 					</Box>
+
+					{/* //Link So Key Result */}
+					<Box className='department-content so-link-kr-group'>
+						<Box className='department-title'>
+							<Typography variant='h6'>
+								<Typography component={'span'}>{'Key Results (2)'}</Typography>
+							</Typography>
+						</Box>
+
+						<Box className={`import-okr-list import-myokr-list `}>
+							{/* //repeat KR */}
+							<Box className='import-kr-list'>
+								<Box className='import-kr-content'>
+									<Box className='import-kr-row'>
+										<Box className='import-kr-col'>
+											<Typography>{'$970M Annual Recurring Revenue (ARR)'}</Typography>
+											<Box className='import-kr-actions'>
+												<OKRButton
+													title={t('weightHover')}
+													className='btn-oval-shape'
+													text={`${'1'}x`}
+													buttonType={'disableButtonTooltip'}
+													wrapClassName='btn-weight'
+													disabled={true}
+												/>
+												<Box className='teams-info-chip'>
+													<Tooltip title={'myKrData.teamName'} arrow>
+														<Chip
+															className='team-avatar-smaller'
+															style={
+																{
+																	//backgroundColor: getRandomBackgroundColor(myKrData?.backGroundColorCode),
+																	//color: getRandomColor(myKrData?.colorCode),
+																}
+															}
+															label={'WQ'}
+														/>
+													</Tooltip>
+												</Box>
+												<Typography variant='h6' className='cycle-info'>
+													Mar 31 (Q1), 2023
+												</Typography>
+											</Box>
+										</Box>
+										<Box className='import-kr-progress-col'>
+											<Box className='import-progress import-kr-progress'>
+												<OkrProgressBar
+													{...props}
+													parentOkr={[]}
+													okr={[]}
+													type={'kr'}
+													t={t}
+													updateProgress={() => {}}
+													showEditLoader={false}
+													currentUser={{}}
+													okrMasterData={props.okrMasterData}
+													teamsOkr={false}
+													showArchiveList={false}
+													isScoreLocked={true}
+													enqueueSnackbar={() => {}}
+													hideProgressText={true}
+												/>
+											</Box>
+											<Box className='link-toggle'>
+												<Tooltip arrow title={t('switchToLink')}>
+													<FormControlLabel control={<Switch name='isOneToOneReview' />} label={''} />
+												</Tooltip>
+											</Box>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
+							<Box className='import-kr-list'>
+								<Box className='import-kr-content'>
+									<Box className='import-kr-row'>
+										<Box className='import-kr-col'>
+											<Typography>{'$970M Annual Recurring Revenue (ARR)'}</Typography>
+											<Box className='import-kr-actions'>
+												<OKRButton
+													title={t('weightHover')}
+													className='btn-oval-shape'
+													text={`${'1'}x`}
+													buttonType={'disableButtonTooltip'}
+													wrapClassName='btn-weight'
+													disabled={true}
+												/>
+												<Box className='teams-info-chip'>
+													<Tooltip title={'myKrData.teamName'} arrow>
+														<Chip
+															className='team-avatar-smaller'
+															style={
+																{
+																	//backgroundColor: getRandomBackgroundColor(myKrData?.backGroundColorCode),
+																	//color: getRandomColor(myKrData?.colorCode),
+																}
+															}
+															label={'WQ'}
+														/>
+													</Tooltip>
+												</Box>
+												<Typography variant='h6' className='cycle-info'>
+													Mar 31 (Q1), 2023
+												</Typography>
+											</Box>
+										</Box>
+										<Box className='import-kr-progress-col'>
+											<Box className='import-progress import-kr-progress'>
+												<OkrProgressBar
+													{...props}
+													parentOkr={[]}
+													okr={[]}
+													type={'kr'}
+													t={t}
+													updateProgress={() => {}}
+													showEditLoader={false}
+													currentUser={{}}
+													okrMasterData={props.okrMasterData}
+													teamsOkr={false}
+													showArchiveList={false}
+													isScoreLocked={true}
+													enqueueSnackbar={() => {}}
+													hideProgressText={true}
+												/>
+											</Box>
+											<Box className='link-toggle'>
+												<Tooltip arrow title={t('switchToLink')}>
+													<FormControlLabel control={<Switch name='isOneToOneReview' />} label={''} />
+												</Tooltip>
+											</Box>
+										</Box>
+									</Box>
+								</Box>
+							</Box>
+						</Box>
+					</Box>
+
 					<NoSearchRecord />
 					<Box className='loading-center'>
 						<Typography>{t('loading')}</Typography>

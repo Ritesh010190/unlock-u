@@ -61,4 +61,14 @@
 		@include align-items(center);
 		@include justify-content(flex-end);
 	}
+	.so-link-kr-group {
+		.import-okr-list {
+			padding: 0px;
+			box-shadow: none;
+			.import-kr-list {
+				padding: 0px;
+				margin-bottom: 10px;
+			}
+		}
+	}
 }

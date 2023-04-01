@@ -1468,5 +1468,7 @@
 	"createTimeframe":"Create Timeframe",
 	"peopleSoOkrDes": "By searching for people and link his or her OKRs <br /> that are valuable to you",
 	"switchToLink":"Switch to Link",
-	"switchToUnLink":"Switch to UnLink"
+	"switchToUnLink":"Switch to UnLink",
+	"linkSoHead":"Search and Link your or Colleagues OKRs",
+	"linkSoSubHead":"You can link multiple OKRs to this Strategic Objectives"
 }
