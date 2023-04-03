@@ -2292,6 +2292,11 @@ export const OkrListing: React.FC<any> = (props) => {
 									) : (
 										<></>
 									)}
+									<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>
+										<Button className={'add-btn'} color='primary' id='create-okr-bn'>
+											<AddIconSvg />
+										</Button>
+									</Tooltip>
 								</Box>
 							</Box>
 						</Box>
