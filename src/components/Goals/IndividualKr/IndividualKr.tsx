@@ -37,6 +37,10 @@ export const IndividualKr: React.FC<any> = (props) => {
 		onDeleteContributor,
 		deletedContributor,
 		setDeletedContributor,
+		currentScreen,
+		setCurrentScreen,
+		selectedUsersData,
+		setSelectedUsersData,
 	} = props;
 	const [modalProps, setModalProps] = useState<any>({
 		open: false,
@@ -44,22 +48,22 @@ export const IndividualKr: React.FC<any> = (props) => {
 		message: '',
 	});
 	const [selectedTeamIds, setSelectedTeamIds] = useState<any[]>([]);
-	const [currentScreen, setCurrentScreen] = useState<number>(0);
-	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
+	// const [currentScreen, setCurrentScreen] = useState<number>(0);
+	// const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 	const [targetValue, setTargetValue] = useState<number>(0);
 
 	useEffect(() => {
-		if(deletedContributor && deletedContributor.employeeId) {
-			let sTeams: any = []
-			let extstingList = selectedUsersData.filter((item:any) => {
-				if(item.employeeId !== deletedContributor.employeeId) {
+		if (deletedContributor && deletedContributor.employeeId) {
+			let sTeams: any = [];
+			let extstingList = selectedUsersData.filter((item: any) => {
+				if (item.employeeId !== deletedContributor.employeeId) {
 					sTeams.push(item.id);
 				}
-				return item.employeeId !== deletedContributor.employeeId
+				return item.employeeId !== deletedContributor.employeeId;
 			});
 			setSelectedTeamIds(sTeams);
 			setSelectedUsersData(extstingList);
-			setDeletedContributor({})
+			setDeletedContributor({});
 		}
 	}, [deletedContributor]);
 
@@ -185,14 +189,27 @@ export const IndividualKr: React.FC<any> = (props) => {
 		let nonOwnerData: any[] = [];
 		completeOrgData.forEach((child: any) => {
 			if (selectedT.indexOf(child.id) !== -1) {
-				if (child.isKrOwner){
+				if (child.isKrOwner) {
 					ownerData.push(child);
 				} else {
 					nonOwnerData.push(child);
 				}
 			}
 		});
-		selectedTeamsData = [...ownerData, ...nonOwnerData]
+
+		selectedTeamsData = [...ownerData, ...nonOwnerData];
+		//update contributor start and target value
+		if (selectedUsersData.length > 0) {
+			selectedUsersData.forEach((usersData: any) => {
+				selectedTeamsData.forEach((teamsData: any) => {
+					if (teamsData.employeeId === usersData.employeeId) {
+						teamsData.startValue = usersData.startValue;
+						teamsData.targetValue = usersData.targetValue;
+					}
+				});
+			});
+		}
+
 		setSelectedUsersData(selectedTeamsData);
 	};
 	const handleCancel = () => {
