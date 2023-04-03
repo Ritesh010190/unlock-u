@@ -1465,5 +1465,6 @@
 	"perspectiveSO":"Perspective of Strategic Objective",
 	"timeframeLabel":"Timeframe",
 	"deleteCheckin": "Are you sure you want to delete this employee to view your check-ins?",
-	"createTimeframe":"Create Timeframe"
+	"createTimeframe":"Create Timeframe",
+	"watchingOrgStrategicObj": "You are watching Organizational Strategic Objectives"
 }

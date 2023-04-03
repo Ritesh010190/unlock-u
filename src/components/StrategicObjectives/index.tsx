@@ -66,13 +66,15 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 
 	return (
 		<Box className='strategic-obj-wrap'>
-			<Box className='so-obj-top pad-container'>
+			<Box className='back-to-main pad-container'>
 				<Typography variant='body2'>
 					<Link id='back-btn' onClick={handleBackButtonOnClick}>
 						<BackArrow /> {t('back')}
 					</Link>
+					{t('watchingOrgStrategicObj')}
 				</Typography>
 			</Box>
+			<Box className='so-obj-top pad-container'></Box>
 			<Box className='so-obj-list-head okr-listing-head pad-container'>
 				<Box className='okr-listing-head-left'>
 					<Typography className='sort-obj-title' variant='h2'>

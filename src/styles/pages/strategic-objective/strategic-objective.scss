@@ -1,5 +1,12 @@
 @import '../../sass-utils/variables';
 .strategic-obj-wrap {
+	background: url(../../../images/bg-with-mission-vision.svg) -55px 0 no-repeat;
+	.back-to-main {
+		padding-top: 20px;
+	}
+	.so-obj-top {
+		min-height: 496px;
+	}
 	.so-obj-list-head {
 		.add-btn {
 			@include flex;
