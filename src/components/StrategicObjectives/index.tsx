@@ -7,7 +7,7 @@ import { MainDrawer } from '../Admin/CommonComponent/MainDrawer';
 import '../../styles/pages/strategic-objective/strategic-objective.scss';
 import { SoCreate } from './SOCreate';
 import { BackArrow } from '../../config/svg/GlobalSvg';
-import { TimeFrameDropdown } from './TimeframeDropdown';
+import { TimeFrameDropdown } from './TimeFrameDropdown';
 
 export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const { handleBackButtonOnClick } = props;

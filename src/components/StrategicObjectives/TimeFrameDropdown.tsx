@@ -25,7 +25,7 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 	return (
 		<Box
 			className={`okr-team-dropdown ${open ? 'active' : ''} ${
-				subPanel ? 'dropdown-multilist-item' : 'dropdown-list-item'
+				subPanel ? 'dropdown-multilist-items' : 'dropdown-list-item'
 			}`}
 		>
 			<OKRButton
@@ -64,7 +64,6 @@ export const TimeFrameDropdown: React.FC<any> = (props: any) => {
 											className={'btn-link-type1'}
 											icon={<CalendarIcon />}
 											text={t('pastTimeframes')}
-											handleClick={handlePastTimeFrame}
 										/>
 									</Box>
 									<Box className='dropdown-multi-list-sub-panel'>
