@@ -547,7 +547,7 @@
 			font-weight: $font-weight-bold;
 			@include border-radius(20px);
 			margin-left: 0px;
-			text-transform: uppercase;
+			//text-transform: uppercase;
 			border: 1.4px solid $color-border-tile;
 			margin-top: 2px;
 		}

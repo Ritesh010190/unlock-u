@@ -292,7 +292,9 @@ export const QuesAns: React.FC<any> = (props) => {
 																				: item.checkInPointsId === 2
 																				? t('learnPlaceholder')
 																				: item.checkInPointsId === 4
-																				? t('challengesPlaceholder')
+																				? selectedDate.checkInWeekType === Enums.FUTURE_WEEK
+																					? t('challengesPlaceholder')
+																					: t('challengesExecutingWeekPlaceholder')
 																				: ''
 																		}
 																	/>
@@ -383,7 +385,9 @@ export const QuesAns: React.FC<any> = (props) => {
 																	item.checkInPointsId === 2
 																		? t('learnPlaceholder')
 																		: item.checkInPointsId === 4
-																		? t('challengesPlaceholder')
+																		? selectedDate.checkInWeekType === Enums.FUTURE_WEEK
+																			? t('challengesPlaceholder')
+																			: t('challengesExecutingWeekPlaceholder')
 																		: ''
 																}
 															/>
