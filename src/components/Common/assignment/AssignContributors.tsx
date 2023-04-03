@@ -110,6 +110,8 @@ export const AssignContributors: React.FC<any> = (props) => {
 	const [teamDetails, setTeamDetails] = useState<any>(null);
 	const [disabledNodes, setDisabledNodes] = React.useState<any>([]);
 	const [deletedContributor, setDeletedContributor] = React.useState<any>({});
+	const [currentScreen, setCurrentScreen] = useState<number>(0);
+	const [selectedUsersData, setSelectedUsersData] = useState<any[]>([]);
 
 	useEffect(() => {
 		if (actionType === 'editKR') {
@@ -832,6 +834,15 @@ export const AssignContributors: React.FC<any> = (props) => {
 			if (modalProps.type === 'DeleteKRContributor') {
 				deleteContributorFromKR(modalProps.data);
 			}
+			if (modalProps.type === 'underAssign') {
+				setCurrentScreen(0);
+				setSelectedUsersData(modalProps.data.contributors);
+				if (completeOrgData.length > 0) {
+					setAddContributorOpen(true);
+				} else {
+					onHandleAddUserClick(event);
+				}
+			}
 		} else {
 			if (modalProps.type === 'underAssign') {
 				let contData = modalProps.data.contributors.map((item: any) => item);
@@ -1136,6 +1147,10 @@ export const AssignContributors: React.FC<any> = (props) => {
 					setShowAssignKrTitleCallouts={setShowAssignKrTitleCallouts}
 					calloutsData={calloutsData}
 					onDeleteContributor={onDeleteContributor}
+					currentScreen={currentScreen}
+					setCurrentScreen={setCurrentScreen}
+					selectedUsersData={selectedUsersData}
+					setSelectedUsersData={setSelectedUsersData}
 				/>
 			) : (
 				<></>
