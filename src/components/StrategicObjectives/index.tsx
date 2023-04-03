@@ -2,11 +2,12 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Typography, Button, Tooltip, Link } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { SoListing } from './SOListing';
-import { AddIconSvg } from '../../config/svg/CommonSvg';
+import { AddIconSvg, DeleteIcon, EditIcon } from '../../config/svg/CommonSvg';
 import { MainDrawer } from '../Admin/CommonComponent/MainDrawer';
 import '../../styles/pages/strategic-objective/strategic-objective.scss';
 import { SoCreate } from './SOCreate';
 import { BackArrow } from '../../config/svg/GlobalSvg';
+import { TimeFrameDropdown } from './TimeframeDropdown';
 
 export const StrategicObjectives: React.FC<any> = (props: any) => {
 	const { handleBackButtonOnClick } = props;
@@ -76,8 +77,9 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 			<Box className='so-obj-list-head okr-listing-head pad-container'>
 				<Box className='okr-listing-head-left'>
 					<Typography className='sort-obj-title' variant='h2'>
-						{t('strategicObjLabel')}
+						{t('strategicObjLabel')} (Q2, 2020 - Q1, 2025)
 					</Typography>
+					<TimeFrameDropdown {...props} subPanel={true} />
 				</Box>
 				<Box className='okr-listing-head-right'>
 					<Tooltip title={`${t('createStrategicObjLabel')}`} arrow>

@@ -764,6 +764,15 @@
 						}
 					}
 				}
+				&.create-new-obj-card {
+					.card-left {
+						.MuiTypography-body1 {
+							@media screen and (max-width: 1300px) {
+								margin-right: -8px;
+							}
+						}
+					}
+				}
 			}
 		}
 	}

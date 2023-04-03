@@ -1470,5 +1470,9 @@
 	"switchToLink":"Switch to Link",
 	"switchToUnLink":"Switch to UnLink",
 	"linkSoHead":"Search and Link your or Colleagues OKRs",
-	"linkSoSubHead":"You can link multiple OKRs to this Strategic Objectives"
+	"linkSoSubHead":"You can link multiple OKRs to this Strategic Objectives",
+	"editTimeFrame":"Edit Timeframe",
+	"pastTimeframes":"Past Timeframes",
+	"pastTimeframesHead":"Past SO's Timeframe",
+	"deleteTimeFrame":"Delete Timeframe"
 }
