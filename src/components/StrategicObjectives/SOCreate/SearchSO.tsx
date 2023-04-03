@@ -7,19 +7,19 @@ import { SearchSOPeopleOkr } from './SearchSOPeopleOkr';
 
 export const SearchSO: React.FC<any> = (props: any) => {
 	const { t } = useTranslation();
-	const { searchSotabSelected, setSearchSotabSelected } = props;
+	const { searchSoTabSelected, setSearchSoTabSelected } = props;
 
 	const handleTabChange = (event: any, newValue: any) => {
-		setSearchSotabSelected(newValue);
+		setSearchSoTabSelected(newValue);
 	};
 	return (
 		<Box className='search-so-tab'>
-			<SearchSoTabs t={t} tabSelected={searchSotabSelected} handleTabChange={handleTabChange} {...props} />
+			<SearchSoTabs t={t} tabSelected={searchSoTabSelected} handleTabChange={handleTabChange} {...props} />
 			<Box className='drawer-tabs-panel import-okr-tabpanel'>
-				<SearchSoTabPanel value={searchSotabSelected} index={0} className='my-okrs-tab'>
+				<SearchSoTabPanel value={searchSoTabSelected} index={0} className='my-okrs-tab'>
 					<SearchSOMyOkr {...props} />
 				</SearchSoTabPanel>
-				<SearchSoTabPanel value={searchSotabSelected} index={1} className='people-search-tab'>
+				<SearchSoTabPanel value={searchSoTabSelected} index={1} className='people-search-tab'>
 					<SearchSOPeopleOkr {...props} />
 				</SearchSoTabPanel>
 			</Box>

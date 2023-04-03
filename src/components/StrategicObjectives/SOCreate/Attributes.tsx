@@ -33,10 +33,16 @@ export const Attributes: React.FC<any> = (props: any) => {
 		handleTimeFrameSelection,
 		handleSONameChange,
 		handlePerspectiveOfSOChange,
+		perspectiveList,
 	} = props;
 	const { t } = useTranslation();
 
 	const [open, setOpen] = React.useState<Boolean>(false);
+
+	useEffect(() => {
+		if (soDetailsDrawer && soDetailsDrawer.type === 'Add') {
+		}
+	}, [soDetailsDrawer]);
 
 	const handleClick = () => {
 		setOpen((prev: Boolean) => !prev);
@@ -44,6 +50,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 	const handleClickAway = () => {
 		setOpen(false);
 	};
+	// console.log('perspectiveList ===> ', perspectiveList);
 	return (
 		<Box className='so-attributes'>
 			<Box className='drawer-input-field helperText-bottom drawer-date-field'>
@@ -145,7 +152,26 @@ export const Attributes: React.FC<any> = (props: any) => {
 							{t('perspectiveSO')}
 						</FormLabel>
 						<FormGroup aria-label='position' row className='checkbox-btn-style'>
-							<FormControlLabel
+							{perspectiveList && perspectiveList.length ? (
+								perspectiveList.map((rec: any) => (
+									<>
+										<FormControlLabel
+											value={rec?.perspectiveNameValue || false}
+											control={
+												<Checkbox
+													checked={soAttributeDetails?.finance}
+													onChange={(event) => handlePerspectiveOfSOChange(event, rec)}
+													name={rec?.perspectiveTagId}
+												/>
+											}
+											label={rec?.perspectiveNameTag || ''}
+										/>
+									</>
+								))
+							) : (
+								<></>
+							)}
+							{/* <FormControlLabel
 								value='Finance'
 								control={
 									<Checkbox
@@ -210,7 +236,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 									/>
 								}
 								label='Leadership'
-							/>
+							/> */}
 						</FormGroup>
 					</Box>
 				</Box>

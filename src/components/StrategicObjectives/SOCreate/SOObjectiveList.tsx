@@ -10,20 +10,65 @@ import {
 	Tooltip,
 	Typography,
 } from '@material-ui/core';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Enums } from '../../../config/enums';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { parentTeamIcon } from '../../../config/svg/CommonSvg';
 import { BorderCheckboxIcon, CheckedIcon, UnCheckedIcon } from '../../../config/svg/formElementIcons';
-import { getRandomBackgroundColor, getRandomColor } from '../../../config/utils';
+import { getMonthDate, getRandomBackgroundColor, getRandomColor, getUserName } from '../../../config/utils';
+import { getLocalStorageItem } from '../../../services/StorageService';
 import { NoSearchRecord } from '../../Admin/CommonComponent/NoSearchRecord';
 import { CycleDropdown } from '../../Common/CycleDropdown';
 import { CycleDropdownQuickLinks } from '../../Common/CycleDropdownQuickLinks';
 import { OKRButton } from '../../Common/OKRButton';
+import OkrNature from '../../Common/OkrNature';
 import { SearchField } from '../../Common/SearchField';
 import { OkrProgressBar } from '../../OkrAction/OkrProgressBar';
 
 export const SOObjectiveList: React.FC<any> = (props) => {
+	const {
+		cycleId,
+		cycleDetail,
+		currentCycleYear,
+		cycleDuration,
+		getObjectiveListBasedOnCycleChange,
+		okrMasterData,
+		selectedCycleDetails,
+		currentCycleSelection,
+		currentCycleId,
+		currentSelectedCycleYear,
+		handleCycleChange,
+		isCurrentCycle,
+		searchText,
+		setSearchText,
+		myGoalList,
+		setMyGoalList,
+	} = props;
 	const { t } = useTranslation();
+
+	const showActionButton = (e: any, goal: any, key: any) => {
+		const updatedList = myGoalList.map((item: any) => {
+			if (item.goalObjectiveId === goal.goalObjectiveId) {
+				if (item[key]) {
+					item[key] = false;
+				} else {
+					item[key] = true;
+				}
+			}
+			return item;
+		});
+		setMyGoalList(updatedList);
+	};
+	const expandKeyResult = (e: any, okr: any, expand: any) => {
+		if (e) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
+		showActionButton(e, okr, expand);
+	};
+	console.log('SOObjectiveList ===> ', myGoalList, selectedCycleDetails);
+
 	return (
 		<Box className='so-objective-list'>
 			<Box className='drawer-form-fields'>
@@ -31,187 +76,246 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 					<Box className='src-okr-head'>
 						<SearchField
 							{...props}
-							// checkSelection={checkSelection}
-							// clearSelection={clearSelection}
-							// currentCycleSelection={currentCycleSelection}
-							// performSearch={performSearch}
-							// searchText={searchText}
-							// setSearchText={setSearchText}
+							checkSelection={() => {}}
+							clearSelection={() => {}}
+							performSearch={() => {}}
+							currentCycleSelection={currentCycleSelection}
+							searchText={searchText}
+							setSearchText={setSearchText}
 						/>
-						{/* {!searchText && ( */}
-						<CycleDropdown
-						// allCycleDetails={allCycleDetails}
-						// currentCycleId={currentCycleId}
-						// currentSelectedCycleYear={currentSelectedCycleYear}
-						// cycleDuration={cycleDuration}
-						// handleCycleChange={handleCycleChange}
-						// selectedCycleDetails={selectedCycleDetails}
-						// currentCycleYear={currentCycleYear}
-						// isCurrentCycle={isCurrentCycle}
-						// isCycleDisable={isCycleDisable}
-						// resToUseInCalendar={resToUseInCalendar}
-						// editModee={editModee}
-						// setEditModee={setEditModee}
-						/>
-						{/* )} */}
+						{selectedCycleDetails ? (
+							<CycleDropdown
+								allCycleDetails={cycleDetail}
+								currentCycleId={currentCycleId}
+								currentSelectedCycleYear={currentSelectedCycleYear}
+								cycleDuration={cycleDuration}
+								handleCycleChange={handleCycleChange}
+								selectedCycleDetails={selectedCycleDetails}
+								currentCycleYear={currentCycleYear}
+								isCurrentCycle={isCurrentCycle}
+								isCycleDisable={false}
+							/>
+						) : (
+							<></>
+						)}
 					</Box>
 				</Box>
 				<Box className='drawer-input-field'>
-					<Box className='department-content'>
-						<Box className='selected-obj-count'>
-							<Typography variant='h6'>Selected 3 Key Results</Typography>
-						</Box>
-						<Box className='department-title'>
-							<Typography variant='h6'>
-								<Typography component={'span'}>{'Objectives(2)'}</Typography>
-							</Typography>
-						</Box>
-						{/* //repeat OKR */}
-						<Box className={`import-okr-list import-myokr-list `}>
-							<Box className='okr-status-info'>
-								<Chip className='draft-chip' label={t('draft')} />
-								<Box className='okr-nature-type-tag'>
-									<Typography variant='subtitle2' className='operational'>
-										{'COMMITTED'}
-									</Typography>
-								</Box>
+					{myGoalList && myGoalList.length ? (
+						<Box className='department-content'>
+							<Box className='selected-obj-count'>
+								<Typography variant='h6'>Selected 3 Key Results</Typography>
 							</Box>
-							<Box className='import-obj-row'>
-								<Box className='import-obj-col'>
-									<Box className='import-obj-title'>
-										<Typography variant='h4'>
-											{'Expand the business faster to emerge as a sustainable business leader'}
-										</Typography>
+							<Box className='department-title'>
+								<Typography variant='h6'>
+									<Typography component={'span'}>{`Objectives(${myGoalList.length})`}</Typography>
+								</Typography>
+							</Box>
+							{myGoalList.map((obj: any) => (
+								<Box className={`import-okr-list import-myokr-list `}>
+									<Box className='okr-status-info'>
+										{obj?.goalStatusId === Enums.GOAL_STATUS_DRAFT ? (
+											<Chip className='draft-chip' label={t('draft')} />
+										) : obj?.goalStatusId === Enums.GOAL_STATUS_ARCHIVE && obj?.isLastStatusDraft ? (
+											<Chip className='draft-chip' label={t('draft')} />
+										) : (
+											<></>
+										)}
+										<OkrNature okrMasterData={okrMasterData} okr={obj} />
 									</Box>
-									<Box className='import-okr-actions'>
-										<OKRButton
-											className={`btn-blue-chip `}
-											icon={<RightArrowIcon />}
-											text={`${'2'} Key Results`}
-											//handleClick={(e) => handleExpandKeyResult(e, myOkrData)}
-										/>
-										<Box className='teams-info-chip'>
-											<Tooltip title={'myOkrData.teamName'} arrow>
-												<Chip
-													className='team-avatar-smaller'
-													style={
-														{
-															//backgroundColor: getRandomBackgroundColor(myOkrData?.backGroundColorCode),
-															//color: getRandomColor(myOkrData?.colorCode),
-														}
-													}
-													label={'UW'}
+									<Box className='import-obj-row'>
+										<Box className='import-obj-col'>
+											<Box className='import-obj-title'>
+												<Typography variant='h4'>{obj?.objectiveName || ''}</Typography>
+											</Box>
+											<Box className='import-okr-actions'>
+												<OKRButton
+													className={obj?.expand ? 'btn-blue-chip expand' : 'btn-blue-chip collapse'}
+													icon={<RightArrowIcon />}
+													text={`${obj?.linkedKrResponses?.length ? obj?.linkedKrResponses?.length : 0} Key Results`}
+													handleClick={(e) => expandKeyResult(e, obj, 'expand')}
 												/>
-											</Tooltip>
-										</Box>
-										<Typography variant='h6' className='cycle-info'>
-											Mar 31 (Q1), 2023
-										</Typography>
-									</Box>
-								</Box>
-								<Box className='import-obj-progress-col'>
-									<Box className='import-progress '>
-										<OkrProgressBar
-											{...props}
-											parentOkr={[]}
-											okr={[]}
-											type={'okr'}
-											t={t}
-											showArchiveList={false}
-											updateProgress={() => {}}
-											showEditLoader={false}
-											currentUser={{}}
-											okrMasterData={props.okrMasterData}
-											isScoreLocked={true}
-											enqueueSnackbar={() => {}}
-											hideProgressText={true}
-										/>
-									</Box>
-									<Box className='link-toggle'>
-										<Tooltip arrow title={t('switchToLink')}>
-											<FormControlLabel control={<Switch name='isOneToOneReview' />} label={''} />
-										</Tooltip>
-									</Box>
-								</Box>
-							</Box>
-
-							<Collapse className='department-kr-collapsible-content' in={true} timeout='auto' unmountOnExit>
-								{/* //repeat KR */}
-								<Box className='import-kr-list'>
-									<Box className='import-kr-content'>
-										<Box className='import-kr-row'>
-											<Box className='import-kr-col'>
-												<Typography>{'$970M Annual Recurring Revenue (ARR)'}</Typography>
-												<Box className='import-kr-actions'>
-													<OKRButton
-														title={t('weightHover')}
-														className='btn-oval-shape'
-														text={`${'1'}x`}
-														buttonType={'disableButtonTooltip'}
-														wrapClassName='btn-weight'
-														disabled={true}
-													/>
-													<Box className='teams-info-chip'>
-														<Tooltip title={'myKrData.teamName'} arrow>
+												<Box className='teams-info-chip'>
+													{obj.teamName && obj.teamName.length > 0 ? (
+														<Tooltip title={obj.teamName} arrow>
 															<Chip
-																className='team-avatar-smaller'
-																style={
-																	{
-																		//backgroundColor: getRandomBackgroundColor(myKrData?.backGroundColorCode),
-																		//color: getRandomColor(myKrData?.colorCode),
-																	}
-																}
-																label={'WQ'}
+																style={{
+																	backgroundColor: getRandomBackgroundColor(obj?.backGroundColorCode),
+																	color: getRandomColor(obj?.colorCode),
+																}}
+																label={getUserName({
+																	firstName: '',
+																	lastName: '',
+																	fullName: obj.teamName || '',
+																})}
 															/>
 														</Tooltip>
-													</Box>
-													<Typography variant='h6' className='cycle-info'>
-														Mar 31 (Q1), 2023
-													</Typography>
+													) : (
+														<></>
+													)}
+													{obj.parentTeamDetail && obj.parentTeamDetail.teamName ? (
+														<Tooltip title={obj.parentTeamDetail.teamName} arrow>
+															<Chip
+																style={{
+																	backgroundColor: getRandomBackgroundColor(obj.parentTeamDetail.backGroundColorCode),
+																	color: getRandomColor(obj.parentTeamDetail.colorCode),
+																}}
+																icon={parentTeamIcon(obj.parentTeamDetail.colorCode)}
+																label={getUserName({
+																	firstName: '',
+																	lastName: '',
+																	fullName: obj.parentTeamDetail.teamName || '',
+																})}
+															/>
+														</Tooltip>
+													) : (
+														<></>
+													)}
 												</Box>
+												<Typography variant='h6' className='cycle-info'>
+													{`${getMonthDate(obj.dueDate)} (${selectedCycleDetails?.symbol}, ${
+														selectedCycleDetails?.year
+													})`}
+												</Typography>
 											</Box>
-											<Box className='import-kr-progress-col'>
-												<Box className='import-progress import-kr-progress'>
-													<OkrProgressBar
-														{...props}
-														parentOkr={[]}
-														okr={[]}
-														type={'kr'}
-														t={t}
-														updateProgress={() => {}}
-														showEditLoader={false}
-														currentUser={{}}
-														okrMasterData={props.okrMasterData}
-														teamsOkr={false}
-														showArchiveList={false}
-														isScoreLocked={true}
-														enqueueSnackbar={() => {}}
-														hideProgressText={true}
-													/>
-												</Box>
-												<Box className='link-toggle'>
-													<Tooltip arrow title={t('switchToLink')}>
-														<FormControlLabel control={<Switch name='isOneToOneReview' />} label={''} />
-													</Tooltip>
-												</Box>
+										</Box>
+										<Box className='import-obj-progress-col'>
+											<Box className='import-progress '>
+												<OkrProgressBar
+													{...props}
+													parentOkr={[]}
+													okr={obj}
+													type={'okr'}
+													t={t}
+													showArchiveList={false}
+													updateProgress={() => {}}
+													showEditLoader={false}
+													currentUser={{}}
+													okrMasterData={okrMasterData}
+													isScoreLocked={true}
+													enqueueSnackbar={() => {}}
+													hideProgressText={true}
+												/>
+											</Box>
+											<Box className='link-toggle'>
+												<Tooltip arrow title={t('switchToLink')}>
+													<FormControlLabel control={<Switch name='isOneToOneReview' />} label={''} />
+												</Tooltip>
 											</Box>
 										</Box>
 									</Box>
+
+									<Collapse className='department-kr-collapsible-content' in={obj.expand} timeout='auto' unmountOnExit>
+										{obj?.linkedKrResponses && obj?.linkedKrResponses.length ? (
+											obj?.linkedKrResponses.map((kr: any) => (
+												<Box className='import-kr-list'>
+													<Box className='import-kr-content'>
+														<Box className='import-kr-row'>
+															<Box className='import-kr-col'>
+																<Typography>{kr?.keyDescription || ''}</Typography>
+																<Box className='import-kr-actions'>
+																	<OKRButton
+																		title={t('weightHover')}
+																		className='btn-oval-shape'
+																		text={`${kr.krWeight}x`}
+																		buttonType={'disableButtonTooltip'}
+																		wrapClassName='btn-weight'
+																		disabled={true}
+																	/>
+																	<Box className='teams-info-chip'>
+																		{kr.teamName && kr.teamName.length > 0 ? (
+																			<Tooltip title={kr.teamName} arrow>
+																				<Chip
+																					style={{
+																						backgroundColor: getRandomBackgroundColor(kr?.backGroundColorCode),
+																						color: getRandomColor(kr?.colorCode),
+																					}}
+																					label={getUserName({
+																						firstName: '',
+																						lastName: '',
+																						fullName: kr.teamName || '',
+																					})}
+																				/>
+																			</Tooltip>
+																		) : (
+																			<></>
+																		)}
+																		{kr.parentTeamDetail && kr.parentTeamDetail.teamName ? (
+																			<Tooltip title={kr.parentTeamDetail.teamName} arrow>
+																				<Chip
+																					style={{
+																						backgroundColor: getRandomBackgroundColor(
+																							kr.parentTeamDetail.backGroundColorCode
+																						),
+																						color: getRandomColor(kr.parentTeamDetail.colorCode),
+																					}}
+																					icon={parentTeamIcon(kr.parentTeamDetail.colorCode)}
+																					label={getUserName({
+																						firstName: '',
+																						lastName: '',
+																						fullName: kr.parentTeamDetail.teamName || '',
+																					})}
+																				/>
+																			</Tooltip>
+																		) : (
+																			<></>
+																		)}
+																	</Box>
+																	<Typography variant='h6' className='cycle-info'>
+																		{`${getMonthDate(kr.dueDate)} (${selectedCycleDetails?.symbol}, ${
+																			selectedCycleDetails?.year
+																		})`}
+																	</Typography>
+																</Box>
+															</Box>
+															<Box className='import-kr-progress-col'>
+																<Box className='import-progress import-kr-progress'>
+																	<OkrProgressBar
+																		{...props}
+																		parentOkr={[]}
+																		okr={kr}
+																		type={'kr'}
+																		t={t}
+																		updateProgress={() => {}}
+																		showEditLoader={false}
+																		currentUser={{}}
+																		okrMasterData={okrMasterData}
+																		teamsOkr={false}
+																		showArchiveList={false}
+																		isScoreLocked={true}
+																		enqueueSnackbar={() => {}}
+																		hideProgressText={true}
+																	/>
+																</Box>
+																<Box className='link-toggle'>
+																	<Tooltip arrow title={t('switchToLink')}>
+																		<FormControlLabel control={<Switch name='isOneToOneReview' />} label={''} />
+																	</Tooltip>
+																</Box>
+															</Box>
+														</Box>
+													</Box>
+												</Box>
+											))
+										) : (
+											<></>
+										)}
+									</Collapse>
 								</Box>
-							</Collapse>
+							))}
 						</Box>
-					</Box>
+					) : (
+						<></>
+					)}
 
 					{/* //Link So Key Result */}
-					<Box className='department-content so-link-kr-group'>
+					{/* <Box className='department-content so-link-kr-group'>
 						<Box className='department-title'>
 							<Typography variant='h6'>
 								<Typography component={'span'}>{'Key Results (2)'}</Typography>
 							</Typography>
 						</Box>
-
 						<Box className={`import-okr-list import-myokr-list `}>
-							{/* //repeat KR */}
 							<Box className='import-kr-list'>
 								<Box className='import-kr-content'>
 									<Box className='import-kr-row'>
@@ -335,20 +439,25 @@ export const SOObjectiveList: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 						</Box>
-					</Box>
+					</Box> */}
 
-					<NoSearchRecord />
-					<Box className='loading-center'>
-						<Typography>{t('loading')}</Typography>
-					</Box>
+					{!myGoalList ? (
+						<Box className='loading-center'>
+							<Typography>{t('loading')}</Typography>
+						</Box>
+					) : myGoalList && myGoalList.length === 0 ? (
+						<NoSearchRecord />
+					) : (
+						<></>
+					)}
 				</Box>
-				<Box className='drawer-input-field'>
+				{/* <Box className='drawer-input-field'>
 					<List className='load-more-ul' disablePadding>
 						<ListItem className='load-more'>
 							<OKRButton className={`load-more-btn`} text={t('loadMore')} />
 						</ListItem>
 					</List>
-				</Box>
+				</Box> */}
 			</Box>
 		</Box>
 	);
