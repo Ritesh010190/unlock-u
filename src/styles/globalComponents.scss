@@ -714,23 +714,30 @@
 			margin-top: 30px;
 			@include flex;
 			.create-align-card {
-				max-width: 385px;
+				max-width: 312px;
 				padding: 20px 15px;
 				margin: 0 5px;
 				@include flex;
-				@include align-items(center);
+				@include justify-content(space-between);
 				background: $color-white;
 				border: 1.4px solid #cde4ef;
 				@include border-radius(6px);
 				cursor: pointer;
+				flex: 1 1;
 				.card-left {
-					margin-right: 30px;
+					margin-right: 10px;
 					@include flex;
 					@include align-items(flex-start);
 					svg {
 						margin-right: 0.5em;
 						margin-top: -3px;
+						min-width: 16px;
 					}
+				}
+				.card-right {
+					@include flex;
+					@include align-items(center);
+					//margin-right: -8px;
 				}
 				.MuiTypography-body1 {
 					font-size: $font-size-h5;
@@ -753,8 +760,22 @@
 				&.so-obj-crd {
 					.add-btn-white {
 						svg {
-							@include transform(rotate(180deg));
+							@include transform(rotate(-90deg));
 						}
+					}
+				}
+			}
+		}
+	}
+
+	&.request-no-record {
+		.no-record-message {
+			.create-align-link-area {
+				.create-align-card {
+					padding: 30px;
+					max-width: 385px;
+					.card-right {
+						margin: 0px;
 					}
 				}
 			}

@@ -43,7 +43,7 @@ import OrganisationChart from '../OrganisationChart';
 import { AlignObjectiveIcon, ImportOkrsIcon, ObjectiveIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import noRecordFound from '../../../images/search-placeholder.svg';
-import { BackArrow, RightArrowIcon } from '../../../config/svg/GlobalSvg';
+import { BackArrow, BigBackArrowIcon, RightArrowIcon } from '../../../config/svg/GlobalSvg';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateRecognition } from '../../../action/myGoal';
 import AlignmentMap from '../../../containers/AlignmentMap';
@@ -1281,7 +1281,7 @@ export const OkrListing: React.FC<any> = (props) => {
 															title={t('strategicObjLabel')}
 															className='add-btn-white'
 															id='create-new-so'
-															icon={<BackArrow />}
+															icon={<BigBackArrowIcon />}
 														/>
 													</Box>
 												</Box>
