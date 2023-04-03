@@ -4,6 +4,10 @@
 		.add-btn {
 			@include flex;
 		}
+		.okr-listing-head-left {
+			@include flex;
+			@include align-items(center);
+		}
 	}
 }
 

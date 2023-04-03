@@ -1,26 +1,14 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import {
-	Box,
-	Checkbox,
-	ClickAwayListener,
-	FormLabel,
-	List,
-	ListItem,
-	ListItemText,
-	MenuItem,
-	Select,
-	TextField,
-	Typography,
-} from '@material-ui/core';
+import { Box, Checkbox, FormLabel, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
-import { BottomArrowIcon, CalendarIcon } from '../../../config/svg/CommonSvgIcon';
+import { CalendarIcon } from '../../../config/svg/CommonSvgIcon';
 import { ErrorIcon } from '../../../config/svg/formElementIcons';
 import { PerspectiveSOIcon, StrategicObjIcon } from '../../../config/svg/CommonSvg';
 import FormGroup from '@material-ui/core/FormGroup';
 import FormControlLabel from '@material-ui/core/FormControlLabel';
-import { OKRButton } from '../../Common/OKRButton';
 import ReactDateRangePicker from '../../Common/ReactDateRangePicker';
 import { Enums } from '../../../config/enums';
+import { TimeFrameDropdown } from '../TimeFrameDropdown';
 
 export const Attributes: React.FC<any> = (props: any) => {
 	const {
@@ -82,40 +70,7 @@ export const Attributes: React.FC<any> = (props: any) => {
 						isDatePickerDisable={false}
 					/>
 				) : (
-					<Box className={`okr-team-dropdown dropdown-list-item ${open ? 'active' : ''}`}>
-						<OKRButton
-							className={'dropdown-button'}
-							text={'8 Jan, 2023 - 31 Dec, 2024'}
-							icon={<BottomArrowIcon />}
-							handleClick={handleClick}
-						/>
-						{open && (
-							<ClickAwayListener onClickAway={handleClickAway}>
-								<Box className='team-dropdown'>
-									{/* <Box className='dropdown-head'></Box> */}
-									<List component='div' disablePadding>
-										<ListItem component='div' key={'key'} id={`time-frame-list-`}>
-											<ListItemText>8 Jan, 2023 - 31 Dec, 2024</ListItemText>
-										</ListItem>
-										<ListItem component='div' key={'key'} id={`time-frame-list-`}>
-											<ListItemText>8 Jan, 2023 - 31 Dec, 2025</ListItemText>
-										</ListItem>
-										<ListItem component='div' key={'key'} id={`time-frame-list-`}>
-											<ListItemText>8 Jan, 2023 - 31 Dec, 2026</ListItemText>
-										</ListItem>
-									</List>
-									<Box className='dropdown-bottom-link'>
-										<OKRButton
-											id={'create-timeframe-btn'}
-											className={'btn-link-type1'}
-											icon={<CalendarIcon />}
-											text={t('createTimeframe')}
-										/>
-									</Box>
-								</Box>
-							</ClickAwayListener>
-						)}
-					</Box>
+					<TimeFrameDropdown {...props} subPanel={false} />
 				)}
 			</Box>
 			<Box className='drawer-blue-bg-full'>
