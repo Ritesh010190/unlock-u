@@ -7,7 +7,7 @@ import { BottomArrowIcon, OrgIcon } from '../../config/svg/CommonSvgIcon';
 import AlignmentMapChart from './AlignmentMapChart';
 import employees from './data-js';
 import { useDispatch, useSelector } from 'react-redux';
-import { getAlignmentApiCall } from '../../action/alignment';
+import { getAlignmentApiCall, getAllAlignmentApiCall } from '../../action/alignment';
 import { getUserDetails } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getMyTeamDetails, getRecentSearchAndDirectReporterList } from '../../action/myGoal';
@@ -22,8 +22,9 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 	const [treeData, setTreeData] = useState([]);
 	const [organisations, setOrganisations] = useState<any[]>([]);
 	const [selectedYear, setSelectedYear] = useState<any>(getLocalStorageItem('year') || year);
-	const { alignmentStatus, alignDataResult } = useSelector((state: any) => state.alignReducer);
+	const { alignmentStatus, alignDataResult, alignDataAllResult } = useSelector((state: any) => state.alignReducer);
 	const [selectedTeamDetails, setSelectedTeamDetails] = useState({});
+	const [searchSelectedUser, setSearchSelectedUser] = useState({});
 	/**
 	 * Added code for RecentSearch
 	 */
@@ -42,6 +43,12 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 			let parentId = '';
 			let alData = alignDataResult.map((item: any) => {
 				let data = { ...item, parentId: parentId, id: item.goalObjectiveId, _expanded: true };
+				data.okrViewKeyResults = data.okrViewKeyResults.map((item: any) => {
+					return {
+						...item,
+						id: item.goalKeyId,
+					};
+				});
 				parentId = item.goalObjectiveId;
 				return data;
 			});
@@ -57,6 +64,14 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 	};
 	const getAlignment = (teamId = 0, empId: any) => {
 		dispatch(getAlignmentApiCall(`empId=${empId || userDetail?.employeeId}&cycle=${cycleId}&teamId=${teamId}`));
+
+		dispatch(
+			getAllAlignmentApiCall(
+				`empId=${empId || userDetail?.employeeId}&cycle=${cycleId}${
+					teamId ? '&isTeams=true&teamId=' + teamId : ''
+				}&year=${year}`
+			)
+		);
 	};
 
 	const getTeamDetails = async (empId: any) => {
@@ -97,6 +112,7 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 		}
 	};
 	const handleUserSelection = (record: any) => {
+		setSearchSelectedUser(record);
 		record && record?.employeeId && getAlignment(0, record?.employeeId);
 	};
 
@@ -115,6 +131,9 @@ export const AlignmentRoot: React.FC<any> = (props: any) => {
 				setDirectReportDetails={setDirectReportDetails}
 				handleUserSelection={handleUserSelection}
 				selectedUserDetails={selectedUserDetails}
+				krData={alignDataAllResult}
+				setSearchSelectedUser={setSearchSelectedUser}
+				searchSelectedUser={searchSelectedUser}
 			/>
 		</Box>
 	);

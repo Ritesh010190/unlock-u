@@ -54,6 +54,9 @@ const AlignmentMapChart = (props) => {
 		directReportDetails,
 		setDirectReportDetails,
 		handleUserSelection,
+		krData,
+		searchSelectedUser,
+		setSearchSelectedUser,
 	} = props;
 	const d3Container = useRef(null);
 	const dispatch = useDispatch();
@@ -71,6 +74,7 @@ const AlignmentMapChart = (props) => {
 		isVirtual: false,
 		rootMargin: 10,
 		rootOtherMargin: 10,
+		activeKrId: [],
 	};
 	const [treeData, setTreeData] = useState({ ...defaultDataValue });
 	const [tabValue, setTabValue] = useState(0);
@@ -168,7 +172,7 @@ const AlignmentMapChart = (props) => {
 			treeData.data.forEach((item, index) => {
 				item._expanded = true;
 				item.isVirtual = treeData.isVirtual;
-				item.activeKrId = treeData.activeKrId;
+				//item.activeKrId = treeData.activeKrId;
 				if (index === 0) {
 					//item._centered = true
 				}
@@ -212,10 +216,6 @@ const AlignmentMapChart = (props) => {
 			treeData[0].parentId = '';
 			treeData[0].type = 2;
 		}
-		if (virtualLink) {
-			console.log('virtualLink');
-		}
-
 		//chart.data(treeData).updateNodesState().setCentered(treeData[0].id);;
 		setTreeData({
 			data: treeData,
@@ -282,9 +282,13 @@ const AlignmentMapChart = (props) => {
 				newChartData.push(treeD);
 				if (kr.child.parentChildContributors && kr.child.parentChildContributors.length > 0) {
 					kr.child.parentId = treeD.id;
-					kr.child.okrViewKeyResults = kr.child.parentChildContributors;
+					kr.child.okrViewKeyResults = kr.child.parentChildContributors.map((item) => {
+						return { ...item, id: 'child_' + item.goalKeyId };
+					});
 					kr.child.type = 4;
 					kr.child.id = 'child_' + kr.goalKeyId;
+					kr.child.keyDescription = kr.ownerName;
+					kr.child.nameKey = 'ownerName';
 					if (kr.child.parentChildContributors.length === 0) {
 						kr.child.isNoParent = true;
 						kr.child.isNoParentType = 'child';
@@ -296,7 +300,7 @@ const AlignmentMapChart = (props) => {
 					expand: false,
 					nodeId: treeD.id,
 					activeNodeId: treeD.id,
-					activeKrId: kr.goalKeyId,
+					activeKrId: [kr.goalKeyId],
 					screenLevel: 3,
 					treeType: 'left',
 					rootMargin: 10,
@@ -308,8 +312,12 @@ const AlignmentMapChart = (props) => {
 				newChartData.push(treeD);
 				if (kr.child.parentChildContributors && kr.child.parentChildContributors.length > 0) {
 					kr.child.parentId = treeD.id;
-					kr.child.okrViewKeyResults = kr.child.parentChildContributors;
+					kr.child.okrViewKeyResults = kr.child.parentChildContributors.map((item) => {
+						return { ...item, id: 'child_' + item.goalKeyId };
+					});
+					kr.child.keyDescription = kr.ownerName;
 					kr.child.type = 4;
+					kr.child.nameKey = 'ownerName';
 					kr.child.id = 'child_' + kr.goalKeyId;
 					if (kr.child.parentChildContributors.length === 0) {
 						kr.child.isNoParent = true;
@@ -322,34 +330,57 @@ const AlignmentMapChart = (props) => {
 					expand: true,
 					nodeId: treeD.id,
 					activeNodeId: treeD.id,
-					activeKrId: kr.goalKeyId,
+					activeKrId: [kr.goalKeyId],
 					screenLevel: 3,
 					treeType: 'left',
 					rootMargin: 400,
 					rootOtherMargin: 100,
 				});
 			}
-			console.log(newChartData);
-		} else if (0 && nodeData.type === 4) {
-			let dataT = [...treeData.data];
+		} else if (nodeData.type === 4) {
+			let childKrList = krData && krData.length ? krData.filter((item) => item.goalKeyId === kr.goalKeyId) : [];
+			if (childKrList.length > 0) {
+				let existingChartData = [...treeData.data];
+				let activeIds = [...treeData.activeKrId];
+				let newActiveIds = [];
+				const currentNodeIndex = existingChartData.findIndex((item) => item.id === nodeData.id);
+				existingChartData = existingChartData.filter((item, index) => {
+					return index <= currentNodeIndex;
+				});
 
-			kr.child.parentId = dataT[dataT.length - 1].id;
-			kr.child.okrViewKeyResults = kr.child.parentChildContributors || [];
-			kr.child.type = 5;
-			kr.child.id = 'child_' + kr.goalKeyId;
-			if (!kr.child.parentChildContributors || kr.child.parentChildContributors.length === 0) {
-				kr.child.isNoParent = true;
-				kr.child.isNoParentType = 'child';
+				existingChartData.forEach((item) => {
+					item.okrViewKeyResults.forEach((itemL1) => {
+						let itemIndex = activeIds.indexOf(itemL1.id);
+						if (item.id !== nodeData.id && itemIndex > -1) {
+							newActiveIds.push(itemL1.id);
+						}
+					});
+				});
+				newActiveIds.push(kr.id);
+				let dataT = childKrList.map((item) => ({ ...item }))[0];
+				if (dataT.child?.parentChildContributors && dataT.child.parentChildContributors.length > 0) {
+					dataT.parentId = existingChartData[existingChartData.length - 1].id;
+					dataT.okrViewKeyResults =
+						dataT.child?.parentChildContributors.map((item) => {
+							return { ...item, id: 'child_' + item.goalKeyId };
+						}) || [];
+					dataT.alignedCount = dataT.child?.alignedCount;
+					dataT.assignedCount = dataT.child?.assignedCount;
+					dataT.keyDescription = dataT.name;
+					dataT.nameKey = 'ownerName';
+					dataT.type = 4;
+					dataT.id = 'emp_' + dataT.employeeId + 'child_' + kr.goalKeyId;
+					existingChartData.push(dataT);
+					setTreeData({
+						...treeData,
+						data: existingChartData,
+						nodeId: existingChartData[existingChartData.length - 1].id,
+						activeKrId: newActiveIds, // check here
+						rootMargin: 10,
+						rootOtherMargin: 100,
+					});
+				}
 			}
-			dataT.push(kr.child);
-			setTreeData({
-				...treeData,
-				data: dataT,
-				nodeId: dataT[0].id,
-				activeKrId: kr.Id,
-				rootMargin: 10,
-				rootOtherMargin: 10,
-			});
 		}
 	};
 
@@ -357,6 +388,7 @@ const AlignmentMapChart = (props) => {
 		setTabValue(newValue);
 		if (newValue === 0) {
 			loadTeamData({ teamId: 0 });
+			setSearchSelectedUser({});
 		}
 	};
 	const handleAlignmentDrOpen = (event) => {
@@ -374,7 +406,6 @@ const AlignmentMapChart = (props) => {
 		selectedUser: [],
 		raisedForId: [],
 	});
-
 	const onSelectedUser = async (selected) => {
 		const isExist =
 			selected && selected.length && localArrList.selectedUser && localArrList.selectedUser.length
@@ -575,6 +606,19 @@ const AlignmentMapChart = (props) => {
 			</Box>
 			<Box className='alignment-chart-content'>
 				<AlignmentMapTabPanel value={tabValue} index={0}>
+					{searchSelectedUser && searchSelectedUser?.employeeId ? (
+						<OKRButton
+							className='view-all-okr'
+							handleClick={(e) => {
+								loadTeamData({ teamId: 0 });
+								setSearchSelectedUser({});
+							}}
+							icon={<BackArrow />}
+							text={'Back'}
+						/>
+					) : (
+						''
+					)}
 					{selectedTeamDetail && selectedTeamDetail.teamId ? (
 						<>
 							<Box className='alignment-logged-in-profile '>
@@ -619,7 +663,7 @@ const AlignmentMapChart = (props) => {
 					) : (
 						<></>
 					)}
-					{treeData.screenLevel !== 1 && !selectedTeamDetail?.teamId && (
+					{treeData.screenLevel !== 1 && !selectedTeamDetail?.teamId ? (
 						<Box className='alignment-logged-in-profile '>
 							<OKRButton
 								className='view-all-okr'
@@ -655,6 +699,46 @@ const AlignmentMapChart = (props) => {
 								</Avatar>
 							)}
 						</Box>
+					) : searchSelectedUser && searchSelectedUser?.employeeId ? (
+						<Box className='alignment-logged-in-profile '>
+							{treeData.screenLevel !== 1 && (
+								<OKRButton
+									className='view-all-okr'
+									handleClick={(e) => {
+										setTreeData({
+											data: [...completeData],
+											expand: false,
+											nodeId: 0,
+											screenLevel: 1,
+											treeType: 'top',
+											rootMargin: 10,
+											rootOtherMargin: 10,
+											activeNodeId: 0,
+										});
+									}}
+									icon={<BackArrow />}
+									text={'View all OKRs'}
+								/>
+							)}
+							{searchSelectedUser.imagePath ? (
+								<Avatar src={searchSelectedUser.imagePath} />
+							) : (
+								<Avatar
+									style={{
+										backgroundColor: getRandomBackgroundColor(searchSelectedUser.backGroundColorCode),
+										color: getRandomColor(searchSelectedUser.colorCode),
+									}}
+								>
+									{getUserName({
+										fullName: '',
+										firstName: searchSelectedUser.firstName,
+										lastName: searchSelectedUser.lastName,
+									})}
+								</Avatar>
+							)}
+						</Box>
+					) : (
+						''
 					)}
 					{completeData.length > 0 ? (
 						<div style={styles.orgChart} ref={d3Container}></div>

@@ -420,4 +420,5 @@ export const CHECK_IN_REPORT = `${FEEDBACK_BASE_URL}/Export/check-in-report`;
 
 //Aliognment map
 export const GET_ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentView`;
+export const GET_ALL_ALIGNMENT_LIST = `${OkrManagement}/Alignment/AllKrList`;
 export const GET_ALIGNMENT_RECENT_SEARCH_DIRECT_REPORTER_LIST = `${OkrManagement}/Alignment/AlignmentReportees`;

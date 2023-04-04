@@ -1,6 +1,6 @@
 import * as actionTypes from './actionTypes';
 import {getAlignmentListData,
-	
+	getAllAlignmentListData,
 	/*old*/alignmentMapAPI,
 	getChildByObjective,
 	getAllParentByObjective,
@@ -252,5 +252,39 @@ export const setAlignmentMapAction = (actionData) => ({
 export const updateObjetciveDueDate = (data, type) => {
 	return () => {
 		return updateDueDateAPI(data);
+	};
+};
+
+
+const fetchAllAlignmentDataPending = () => ({
+	type: actionTypes.FETCH_ALL_ALIGN_DATA_PENDING,
+});
+const fetchAllAlignmentDataCompleted = (payload) => ({
+	type: actionTypes.FETCH_ALL_ALIGN_DATA_SUCCESS,
+	payload,
+});
+const fetchAllAlignmentDataFailed = (error) => ({
+	type: actionTypes.FETCH_ALL_ALIGN_DATA_FAILED,
+	error,
+});
+
+export const getAllAlignmentApiCall = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchAllAlignmentDataPending());
+		return getAllAlignmentListData(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchAllAlignmentDataCompleted(response.data));
+				} else {
+					dispatch(fetchAllAlignmentDataFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchAllAlignmentDataFailed(error));
+				dispatch(showLoader(false));
+			});
 	};
 };
