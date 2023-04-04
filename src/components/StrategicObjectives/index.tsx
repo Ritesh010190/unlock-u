@@ -323,7 +323,9 @@ export const StrategicObjectives: React.FC<any> = (props: any) => {
 								cycleDuration={cycleDuration}
 								getObjectiveListBasedOnCycleChange={getObjectiveListBasedOnCycleChange}
 								objectiveListMyTab={objectiveListMyTab}
+								setObjectiveListMyTab={setObjectiveListMyTab}
 								objectiveListPeopleTab={objectiveListPeopleTab}
+								setObjectiveListPeopleTab={setObjectiveListPeopleTab}
 								okrMasterData={okrMasterData}
 								getObjectiveListForPeopleSearch={getObjectiveListForPeopleSearch}
 							/>
