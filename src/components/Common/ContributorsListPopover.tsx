@@ -214,7 +214,8 @@ export const ContributorsListPopover: React.FC<any> = (props) => {
 		if (
 			Boolean(selected) &&
 			loggedInUserDetail.employeeId !== selected.employeeId &&
-			doNotAllowUserSelection !== true
+			doNotAllowUserSelection !== true &&
+			selected.isActive === true
 		) {
 			setLocalStorageItem('currentUser', JSON.stringify(selected));
 			props.resetOkr();
