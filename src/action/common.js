@@ -410,3 +410,10 @@ export const setNomineeDetailsForRedirection = (payload) => {
 		payload,
 	};
 };
+
+export const currentOrgTabs = (payload) => {
+	return {
+		type: actionTypes.CURRENT_ORG_TAB,
+		payload,
+	};
+};
